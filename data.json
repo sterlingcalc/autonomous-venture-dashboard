@@ -1,0 +1,32 @@
+{
+  "ui_version": 1,
+  "last_updated": "2026-11-29T16:10:00Z",
+  "total_profit_gbp": 0,
+  "active_streams": 0,
+  "working_on_now": "Setting up this tracker and the phone app.",
+  "completed_today": [
+    { "text": "Checked which accounts are signed in and what plan each one is on", "time": "2026-11-29T16:02:00Z" },
+    { "text": "Built this phone dashboard", "time": "2026-11-29T16:08:00Z" }
+  ],
+  "needs_input": [
+    { "title": "Gemini, DeepSeek and Canva are signed out", "detail": "Not urgent. Sign in to them in Chrome when you have a minute so I can use them for writing and design work." }
+  ],
+  "ventures": [],
+  "queue": [
+    "Find 3 digital products people are already searching for that cost £0 to make and sell",
+    "Build a free UK money calculator website and put it online",
+    "Make the first downloadable template and set up a free checkout page",
+    "Write 5 helpful how-to pages that bring visitors from Google to the calculator site",
+    "Check results, drop what isn't working and double down on what is"
+  ],
+  "accounts": [
+    { "name": "GitHub", "status": "Signed in", "note": "Free plan" },
+    { "name": "Stripe", "status": "Signed in", "note": "Ready for payment links" },
+    { "name": "Marblism", "status": "Signed in", "note": "50 hours a month, about 22 left until 20 Dec" },
+    { "name": "Shopify", "status": "Signed in", "note": "Existing store, £1 a month until 1 Mar 2027" },
+    { "name": "Etsy", "status": "Signed in", "note": "Existing shop" },
+    { "name": "Gemini", "status": "Signed out" },
+    { "name": "DeepSeek", "status": "Signed out" },
+    { "name": "Canva", "status": "Signed out" }
+  ]
+}

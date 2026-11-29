@@ -1,0 +1,13 @@
+{
+  "appId": "uk.venturelab.tracker",
+  "appName": "Venture Tracker",
+  "webDir": "www",
+  "server": {
+    "url": "https://sterlingcalc.github.io/autonomous-venture-dashboard/",
+    "errorPath": "index.html",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

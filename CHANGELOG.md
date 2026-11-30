@@ -4,6 +4,11 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (Google Search Console done, 03:36 UTC)
+
+- **The owner verified the site in Google Search Console.** Google can now start listing the Fair Notice pages, which usually takes some days.
+- Nothing is waiting on the owner.
+
 ## 2026-11-30 (website back on, 4 new guides, 03:27 UTC)
 
 - **The website is back online.** The live check passed at 03:22 UTC, so the "switch the website back on" request was removed.

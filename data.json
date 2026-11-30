@@ -1,10 +1,14 @@
 {
   "ui_version": 3,
-  "last_updated": "2026-11-30T03:27:00Z",
+  "last_updated": "2026-11-30T03:36:00Z",
   "total_profit_gbp": 0,
   "active_streams": 0,
-  "working_on_now": "Growing Fair Notice. It now has 7 pages. Next up: guides for more eviction reasons, and getting the site listed on Google.",
+  "working_on_now": "Growing Fair Notice. It now has 7 pages. Next up: guides for more eviction reasons, and watching for the pages to appear on Google.",
   "completed_today": [
+    {
+      "text": "You verified the site in Google Search Console, so Google can now start listing the pages",
+      "time": "2026-11-30T03:36:00Z"
+    },
     {
       "text": "Published 4 new Fair Notice guides: rent arrears, landlord selling, landlord moving in, and antisocial behaviour",
       "time": "2026-11-30T03:27:00Z"
@@ -62,13 +66,7 @@
       "time": "2026-11-30T01:50:00Z"
     }
   ],
-  "needs_input": [
-    {
-      "title": "Press Verify in Google Search Console, then add the page list",
-      "detail": "The website is back online and the file Google asked for is on it. Open Search Console and press Verify. Then open 'Sitemaps' in the menu, type sites/fair-notice/sitemap.xml and press Submit, so Google finds all 7 pages.",
-      "link": "https://search.google.com/search-console"
-    }
-  ],
+  "needs_input": [],
   "ventures": [
     {
       "name": "Fair Notice",
@@ -84,7 +82,7 @@
     "Add guides for more eviction reasons",
     "Add a checker for tenants giving notice to leave",
     "Start counting visitors",
-    "Get the site listed on Google (needs you to press Verify, see above)",
+    "Watch for the pages starting to appear on Google (this usually takes days)",
     "Set up a way to earn once visitors arrive"
   ],
   "accounts": [

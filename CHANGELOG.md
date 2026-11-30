@@ -4,6 +4,36 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (new Job Rights Check page: minimum wage checker, 17:32 UTC)
+
+- **Job Rights Check went from 10 pages to 11.** The new page is a "Minimum wage checker". Enter the first day of the pay period, your age, your pay before tax and the hours you worked. It shows whether the pay is at least the legal minimum and how the sum is done, with any shortfall in pounds. It was next on the to-do list.
+- **Why this page:** "am I being paid the minimum wage" is asked all year round, and most of all around April, when the rates go up. The rates for 1 April 2027 were announced a month ago, so the page can give this year's and next year's figures side by side. It also fits the rest of the site: someone who is underpaid needs the time limit calculator next.
+- **The rates on the page:** £12.71 an hour for age 21 and over, £10.85 for ages 18 to 20, and £8 for under 18s and apprentices, from 1 April 2026. From 1 April 2027: £13.21, £11.27 and £8.31.
+- **What the checker does:**
+  - picks the right rate from the age, the date and whether the person is an apprentice
+  - leaves out tips and the extra part of overtime pay, which do not count
+  - takes off money paid for uniform or tools, which lowers the pay for this check
+  - allows for a home that comes with the job (free, or charged for)
+  - shows each line of the sum, and how much the pay is short for that pay period
+- **What the page covers:** the rates, which rate is yours, when a rise reaches your pay, how the check is done, what counts as pay and what does not, money taken off pay, which hours count, accommodation, who gets the minimum wage and who does not, what to do if you are paid less, a part for employers, and where it applies.
+- **Every fact was read today on 16 official pages:** 9 from GOV.UK (the rates page, the four parts of its minimum wage guide, two pages of its guidance on working it out, and two on accommodation), the Low Pay Commission's page of rates for 2027, 5 from Acas and the Northern Ireland government's page.
+- **The checker gives the same answers as 8 worked examples on those pages:** 3 from Acas (for example £540 with £100 of tips for 40 hours is £11 an hour, which is too low) and 5 from GOV.UK (for example a free room for 7 days lifts £318 for 30 hours to £13.19 an hour).
+- **Where the official pages are silent or differ, the page says so and stays careful:**
+  - They do not say which countries they cover. The Northern Ireland page gives the same rates, but one line of it still shows last year's apprentice rate.
+  - GOV.UK's table says only "April 2027". The day, 1 April, comes from Acas. The Low Pay Commission's page says in one place that the new rates start in April 2026, which does not fit its own table. That was taken as a slip.
+  - The 2027 rate for a home that comes with the job (£11.53 a day) is on the Low Pay Commission's page only. GOV.UK's own page had not been updated. The checker says so when it uses it.
+  - One GOV.UK page says au pairs are covered and another says some are not. The page gives both and says to ask Acas.
+  - The Acas minimum wage page still says 3 months to make a tribunal claim, and the Acas time limits page says 6 months since 1 October 2026. The page gives both and says to treat the earlier date as the safe one.
+  - The checker gives no figure for pay periods before 1 April 2026, or from April 2028, and points to GOV.UK.
+- **Two things that could not be read in full:** the two long GOV.UK guidance pages came back word for word only for their first three-fifths. Nothing from the rest is used. The GOV.UK page on which hours count was not read, so the page says only what Acas says about hours.
+- **One date to remember:** the rates change every 1 April. The April 2027 job on the to-do list now covers this page too.
+- The home page and the other guides now link to the new page. The page list for search engines has all 11 pages, and Bing and other search engines are told automatically. Page views are counted on the new page.
+- **Checks:** the checker was tried with 37 sets of figures in a test browser (each age band, apprentices, both years, pay exactly on the line and a penny under, tips, uniform costs, accommodation, and figures that should be refused), 149 links across the 11 pages were followed with none broken, and no page scrolls sideways on a phone. Not tried on a real phone.
+- **The budget was read first, as on every run.** Lab capital: £500.00 put in, £0.00 spent, £500.00 left, of which £200.00 is planned for use and £300.00 is in reserve. Growth budget: £0.00. The ledger and `hq-state.json` agreed. **Nothing was bought**, because neither site has anything on sale yet that a purchase would help.
+- **Nothing new from the owner.** The app's changes were saved first. The three requests about the sites' own website addresses are still open and were not asked again. There are no change requests from the app.
+- Next page idea, added to the to-do list: a statutory maternity pay calculator for Job Rights Check.
+- The Job Rights Check Venture Guide in the app was refreshed. Money in: £0.00. Money out: £0.00. Lab capital left: £500.00.
+
 ## 2026-11-30 (new Job Rights Check page: holiday entitlement calculator, 16:30 UTC)
 
 - **Job Rights Check went from 9 pages to 10.** The new page is a "Holiday entitlement calculator". Enter the days you work each week and it shows the legal minimum paid holiday and how it is worked out. It was next on the to-do list.

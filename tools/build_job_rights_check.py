@@ -394,6 +394,17 @@ def src_line(keys):
         "acas_irregular": "Acas on irregular hours and part-year workers",
         "acas_bank_holidays": "Acas on bank holidays and Christmas",
         "nidirect_holiday": "nidirect on holiday entitlements in Northern Ireland",
+        "govuk_nmw_rates": "GOV.UK on the minimum wage rates", "govuk_nmw": "GOV.UK on the minimum wage",
+        "govuk_nmw_who": "GOV.UK on who gets the minimum wage", "govuk_nmw_employers": "GOV.UK on employers and the minimum wage",
+        "govuk_nmw_disputes": "GOV.UK on disputes over the minimum wage",
+        "govuk_nmw_calculating": "the GOV.UK guidance on calculating the minimum wage",
+        "govuk_nmw_eligibility": "its page on eligibility", "govuk_nmw_accommodation": "GOV.UK on accommodation rates",
+        "govuk_nmw_accommodation_effect": "its page on how accommodation affects the minimum wage",
+        "lpc_rates_2027": "the Low Pay Commission's minimum wage rates for 2027",
+        "acas_nmw": "Acas on the minimum wage", "acas_nmw_check": "Acas on checking pay",
+        "acas_nmw_increase": "Acas on when increases are paid", "acas_nmw_less": "Acas on what to do if an employer pays less",
+        "acas_apprentice_pay": "Acas on pay for apprentices",
+        "nidirect_nmw": "nidirect on the minimum wage in Northern Ireland",
     }
     links = [f'<a href="{SRC[k]}" rel="noopener">{names[k]}</a>' for k in keys]
     return "<p>Sources: " + ", ".join(links[:-1]) + " and " + links[-1] + f". Checked on {CHECKED}.</p>"
@@ -422,6 +433,7 @@ ALL_PAGES = [
     ("redundancy-pay-calculator/", "Redundancy pay calculator: how much statutory redundancy pay?"),
     ("statutory-sick-pay-calculator/", "Statutory sick pay calculator: how much SSP will I get?"),
     ("holiday-entitlement-calculator/", "Holiday entitlement calculator: how much paid holiday do I get?"),
+    ("minimum-wage-checker/", "Minimum wage checker: am I being paid the minimum wage?"),
 ]
 
 DAY_ONE = "\n".join(f"<li>{e(x)}</li>" for x in facts["first_months"]["day_one_rights"])
@@ -1874,6 +1886,335 @@ guide("holiday-entitlement-calculator/",
        "govuk_holiday_reforms", "govuk_holiday_sums", "acas_holiday", "acas_irregular", "acas_bank_holidays", "nidirect_holiday"],
       HOLIDAY_JS)
 
+# ---------- Guide 9: minimum wage checker ----------
+# How the checker decides (every rule is on an official page, see "minimum_wage" in facts.json):
+#  - The rate is the one in force on the first day of the pay period: GOV.UK's guidance says a rise "applies to the
+#    first pay reference period starting on or after the date of any change", and the same for a birthday.
+#  - Apprentice rate if under 19, or 19 or over and in the first year. Otherwise the rate for the age (GOV.UK, Acas).
+#  - Pay that counts: pay before tax, less tips, the extra part of overtime or shift pay, allowances and expenses,
+#    less what the worker paid for uniform, tools and the like (GOV.UK guidance and Acas).
+#  - Accommodation from the employer: free adds the daily offset for each day; a charge above the offset takes the
+#    difference off; a charge at or below it changes nothing (GOV.UK accommodation pages).
+#  - Pay that counts divided by hours worked is compared, unrounded, with the rate. Shown cut to the penny.
+#  - No figure for pay periods that began before 1 April 2026, or from 1 April 2028 (rates not announced).
+#  - The tool matches the 8 official examples listed under examples_the_tool_matches in facts.json.
+MW = facts["minimum_wage"]
+MW_NOW, MW_NEXT = MW["rates"][0], MW["rates"][1]
+
+
+def gbp(n):
+    return "£" + (f"{n:,.2f}" if round(n * 100) % 100 else f"{n:,.0f}")
+
+
+WAGE_JS = DATE_JS + """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var RATES=__RATES__,NOFROM=parseDay('__NOFROM__');
+function p(n){return Math.round(n*100);}
+function m(pence){return '£'+(pence/100).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function num(id){var v=$(id).value;return v===''?0:parseFloat(v);}
+function hrs(n){return (Math.round(n*100)/100).toLocaleString('en-GB',{maximumFractionDigits:2})+(n===1?' hour':' hours');}
+function box(cls,big,items){
+  var h='<div class="result '+cls+'"><div class="big">'+big+'</div>';
+  if(items&&items.length)h+='<ul>'+items.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>';
+  $('wout').innerHTML=h+'</div>';$('wout').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function show(){
+  var a=$('wacc').value;
+  $('waccdaysbox').style.display=a==='none'?'none':'';
+  $('waccchargebox').style.display=a==='charged'?'':'none';
+}
+$('wacc').addEventListener('change',show);show();
+$('wgo').addEventListener('click',function(){
+  var S=parseDay($('wstart').value);
+  if(!S){box('warn','Please enter the first day of the pay period. That is the week or month the pay was for.');return;}
+  if(S<parseDay(RATES[0].from)){box('warn','This checker only has the rates from 1 April 2026.',['For an earlier pay period, use the <a href="https://www.gov.uk/am-i-getting-minimum-wage" rel="noopener">minimum wage calculator on GOV.UK</a>. GOV.UK says it can check if an employer owes you payment from the previous year.']);return;}
+  if(S>=NOFROM){box('warn','The rates from April 2028 have not been announced.',['GOV.UK says the rates change on 1 April every year. Please check the <a href="__RATESURL__" rel="noopener">GOV.UK rates page</a> for that pay period.']);return;}
+  var R=RATES[0],N=null,i;
+  for(i=0;i<RATES.length;i++){if(parseDay(RATES[i].from)<=S)R=RATES[i];else if(!N)N=RATES[i];}
+  var age=parseFloat($('wage').value);
+  if(isNaN(age)||age<10||age>110||age%1){box('warn','Please enter your age on the first day of the pay period, in whole years.');return;}
+  if(age<16){box('warn','The minimum wage does not apply below school leaving age.',['GOV.UK says workers younger than school leaving age (usually 16) are not entitled to the National Minimum Wage.']);return;}
+  var app=$('wapp').value,rate,why;
+  if(app!=='no'&&(age<19||app==='first')){rate=R.app;why='the apprentice rate, for apprentices who are under 19, or 19 or over and in the first year of their apprenticeship';}
+  else if(age>=21){rate=R.a21;why='the rate for age 21 and over, called the National Living Wage';}
+  else if(age>=18){rate=R.a18;why='the rate for ages 18 to 20';}
+  else{rate=R.u18;why='the rate for under 18s';}
+  if(app==='later'&&age>=19)why+='. GOV.UK says an apprentice aged 19 or over who has completed the first year gets the minimum wage for their age';
+  var pay=num('wpay'),out=num('wnot'),cost=num('wcost'),h=parseFloat($('whours').value);
+  if(isNaN(pay)||pay<=0){box('warn','Please enter the pay for the period before tax, in pounds.');return;}
+  if(isNaN(out)||out<0||isNaN(cost)||cost<0){box('warn','Please check the two boxes for money that does not count. Leave them empty if there is none.');return;}
+  if(isNaN(h)||h<=0||h>744){box('warn','Please enter the hours worked in the pay period. A pay period cannot be longer than a month.');return;}
+  if(out+cost>pay){box('warn','The money that does not count is more than the pay. Please check the figures.');return;}
+  var counted=p(pay)-p(out)-p(cost),items=[],acc=$('wacc').value;
+  items.push('<b>Your rate: '+m(p(rate))+' an hour.</b> That is '+why+', for pay periods that start on or after '+R.label+'.');
+  if(N&&addMonths(S,1)>parseDay(N.from)){
+    var nr=(app!=='no'&&(age<19||app==='first'))?N.app:(age>=21?N.a21:(age>=18?N.a18:N.u18));
+    items.push('<b>The rates go up on '+N.label+'</b>, to '+m(p(nr))+' an hour for you. GOV.UK\\'s guidance says a rise applies to the first pay period starting on or after the date of the change, so this pay period is still on the older rate.');
+  }
+  var line='<b>Pay that counts: '+m(p(pay));
+  if(out>0)line+=' − '+m(p(out))+' that does not count';
+  if(cost>0)line+=' − '+m(p(cost))+' for uniform, tools or the like';
+  if(out>0||cost>0)line+=' = '+m(counted);
+  items.push(line+'.</b> This is pay before tax and National Insurance.'+(out>0?' GOV.UK\\'s guidance says tips, the extra part of overtime or shift pay, allowances and expenses do not count.':'')+(cost>0?' It also says money a worker spends on something connected with the job, and is not paid back, reduces their pay for this check.':''));
+  if(acc!=='none'){
+    var d=parseFloat($('waccdays').value);
+    if(isNaN(d)||d<1||d>31||d%1){box('warn','Please enter the number of days in the pay period that the accommodation was provided, from 1 to 31.');return;}
+    var src=R.acc_note?' '+R.acc_note:'';
+    if(acc==='free'){
+      counted+=p(R.acc)*d;
+      items.push('<b>Free accommodation adds '+m(p(R.acc))+' × '+d+(d===1?' day':' days')+' = '+m(p(R.acc)*d)+'.</b> GOV.UK says that if the accommodation is free, the offset rate is added to the worker\\'s pay. Pay that counts is now '+m(counted)+'.'+src);
+    }else{
+      var ch=parseFloat($('wacccharge').value);
+      if(isNaN(ch)||ch<=0){box('warn','Please enter what the employer charges for the accommodation for each day, in pounds.');return;}
+      if(p(ch)>p(R.acc)){
+        var off=(p(ch)-p(R.acc))*d;counted-=off;
+        items.push('<b>The accommodation charge is above the offset rate of '+m(p(R.acc))+' a day, so '+m(off)+' comes off.</b> That is ('+m(p(ch))+' − '+m(p(R.acc))+') × '+d+(d===1?' day':' days')+'. GOV.UK says the difference is taken off the pay which counts for the minimum wage. Pay that counts is now '+m(counted)+'.'+src);
+      }else{
+        items.push('<b>The accommodation charge makes no difference.</b> It is at or below the offset rate of '+m(p(R.acc))+' a day, and GOV.UK says a charge at or below the offset rate does not have an effect on the worker\\'s pay.'+src);
+      }
+    }
+    if(counted<0)counted=0;
+  }
+  var need=Math.round(p(rate)*h),avg=Math.floor(counted/h+1e-6);
+  items.push('<b>'+m(counted)+' ÷ '+hrs(h)+' = '+m(avg)+' an hour.</b> GOV.UK\\'s guidance says to divide the pay for the period by the hours worked in the period, to give an average hourly rate.');
+  if(age===16)items.push('<b>Aged 16?</b> GOV.UK says you must be at least school leaving age to get the minimum wage, which is usually 16. If you were still of school age in this pay period, check with Acas.');
+  if(app==='first'&&age>=19)items.push('<b>The first year can start again.</b> Acas says it means the first year of the current apprenticeship agreement, so a new employer or a new apprenticeship with the same employer starts a new first year.');
+  var short=need-counted;
+  if(short>0.5){
+    short=Math.ceil(short-1e-6);
+    items.push('<b>For '+hrs(h)+' at '+m(p(rate))+' the pay that counts should be at least '+m(need)+'.</b> By this check it is '+m(short)+' short for this pay period.');
+    items.push('<b>Check the figures first.</b> Look at your payslip for the pay before tax, and count every hour you worked. Then see <a href="#paid-less">what to do if you are paid less</a>. GOV.UK says to talk to your employer first.');
+    items.push('<b>You cannot sign the right away.</b> GOV.UK says contracts for payments below the minimum wage are not legally binding.');
+    box('bad','Below the minimum wage: '+m(avg)+' an hour, and your rate is '+m(p(rate)),items);
+  }else{
+    items.push('<b>This is only as good as the figures.</b> The hours must be all the time that counts as working time, and the pay must leave out anything that does not count. If either is wrong, the answer will be too.');
+    items.push('<b>The minimum wage is the least the law allows.</b> Acas says employers can choose to pay more, and your contract may say more.');
+    box('','At or above the minimum wage: '+m(avg)+' an hour, and your rate is '+m(p(rate)),items);
+  }
+});
+})();
+"""
+WAGE_JS = (WAGE_JS.replace("__RATES__", json.dumps([
+    {"from": r["from"], "label": r["label"], "a21": r["age_21_and_over"], "a18": r["age_18_to_20"], "u18": r["under_18"],
+     "app": r["apprentice"], "acc": r["accommodation_daily"],
+     "acc_note": "" if r["accommodation_weekly"] else
+     "The offset rate for this period comes from the Low Pay Commission's page of rates for 2027. GOV.UK's own accommodation page did not show it yet when we read it."}
+    for r in MW["rates"]])).replace("__NOFROM__", MW["no_figures_from"]).replace("__RATESURL__", SRC["govuk_nmw_rates"]))
+MW_NOT = "\n".join(f"<li>{x}</li>" for x in MW["official_pages_do_not_say"])
+MW_YES = "\n".join(f"<li>{e(x)}</li>" for x in MW["entitled"])
+MW_NO = "\n".join(f"<li>{e(x)}</li>" for x in MW["not_entitled"])
+MW_ROWS = "\n".join(
+    f'<tr><th scope="row">{lab}</th><td>{gbp(MW_NOW[k])}</td><td>{gbp(MW_NEXT[k])}</td></tr>'
+    for lab, k in [("Age 21 and over (the National Living Wage)", "age_21_and_over"), ("Age 18 to 20", "age_18_to_20"),
+                   ("Under 18", "under_18"), ("Apprentice", "apprentice")])
+A21, A18, U18, APP = (gbp(MW_NOW[k]) for k in ("age_21_and_over", "age_18_to_20", "under_18", "apprentice"))
+N21, N18, NU18, NAPP = (gbp(MW_NEXT[k]) for k in ("age_21_and_over", "age_18_to_20", "under_18", "apprentice"))
+ACC_D, ACC_W, ACC_NEXT = gbp(MW_NOW["accommodation_daily"]), gbp(MW_NOW["accommodation_weekly"]), gbp(MW_NEXT["accommodation_daily"])
+
+g9 = f"""
+<h1>Minimum wage checker: am I being paid the minimum wage?</h1>
+<p class="lead">Enter your age, your pay and the hours you worked, and see whether your pay is at least the legal minimum. The sum is shown line by line. It has the rates from {MW_NOW["label"]} and the higher rates from {MW_NEXT["label"]}. Free, in plain English, for workers and small employers.</p>
+<dl class="facts">
+<div><dt>Age 21 and over</dt><dd>{A21} an hour now, {N21} from {MW_NEXT["label"]}</dd></div>
+<div><dt>Age 18 to 20</dt><dd>{A18} now, {N18} from {MW_NEXT["label"]}</dd></div>
+<div><dt>Under 18 and apprentices</dt><dd>{U18} now, {NU18} from {MW_NEXT["label"]}</dd></div>
+<div><dt>The check</dt><dd>Pay before tax ÷ hours worked</dd></div>
+</dl>
+
+<div class="card" id="wage-tool">
+<h2 style="margin-top:0">Check the pay</h2>
+<label for="wstart">The first day of the pay period<span class="hint">The week or month the pay was for, not the day it reached your bank. Your payslip should show it.</span></label>
+<input type="date" id="wstart">
+<label for="wage">Your age on that day</label>
+<input type="number" id="wage" min="10" max="110" step="1" inputmode="numeric" placeholder="e.g. 24">
+<label for="wapp">Are you an apprentice?</label>
+<select id="wapp">
+<option value="no">No</option>
+<option value="first">Yes, in the first year of my apprenticeship</option>
+<option value="later">Yes, and I have completed the first year</option>
+</select>
+<label for="wpay">Pay for the period before tax, in pounds<span class="hint">The total before tax and National Insurance come off. Bonuses and commission count.</span></label>
+<input type="number" id="wpay" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 510">
+<label for="wnot">How much of that was tips, the extra part of overtime or shift pay, allowances or expenses?<span class="hint">These do not count. For overtime, only the extra on top of your normal rate. Leave empty if none.</span></label>
+<input type="number" id="wnot" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 0">
+<label for="wcost">Money you paid, or had taken off, for uniform, tools or other things for the job<span class="hint">Only if it was not paid back to you. Leave empty if none.</span></label>
+<input type="number" id="wcost" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 0">
+<label for="whours">Hours worked in the period<span class="hint">All the time that counts as working time. Not holidays, or travel between home and your usual workplace.</span></label>
+<input type="number" id="whours" min="0" step="0.25" inputmode="decimal" placeholder="e.g. 40">
+<label for="wacc">Does your employer give you somewhere to live?</label>
+<select id="wacc">
+<option value="none">No</option>
+<option value="free">Yes, free</option>
+<option value="charged">Yes, and charges me for it</option>
+</select>
+<div id="waccdaysbox"><label for="waccdays">Days in the pay period you had the accommodation</label>
+<input type="number" id="waccdays" min="1" max="31" step="1" inputmode="numeric" placeholder="e.g. 7"></div>
+<div id="waccchargebox"><label for="wacccharge">What the employer charges for each day, in pounds<span class="hint">If you are charged by the week, divide by 7. Enter your pay above before this charge is taken off.</span></label>
+<input type="number" id="wacccharge" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 12.50"></div>
+<button id="wgo" type="button">Check the pay</button>
+<div id="wout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h2>The rates</h2>
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Who</th><th scope="col">From {MW_NOW["label"]}</th><th scope="col">From {MW_NEXT["label"]}</th></tr></thead>
+<tbody>
+{MW_ROWS}
+</tbody>
+</table></div>
+<ul>
+<li>These are hourly rates, read on the <a href="{SRC["govuk_nmw_rates"]}" rel="noopener">GOV.UK rates page</a> and on Acas, which show the same figures.</li>
+<li>GOV.UK says the rates change on 1 April every year.</li>
+<li><b>The April 2027 rates are settled.</b> The Low Pay Commission's page of 28 October 2026 says the government accepted its recommendations in full and has announced the 2027 increases. Each rate goes up by 3.9%.</li>
+<li>GOV.UK says the National Minimum Wage is the minimum pay per hour almost all workers are entitled to, and that it does not matter how small an employer is.</li>
+</ul>
+
+<h2>Which rate is yours</h2>
+<ul>
+<li><b>Age 21 and over:</b> the National Living Wage. GOV.UK says you must be aged 21 to get it.</li>
+<li><b>Under 21:</b> the National Minimum Wage for your age. GOV.UK says you must be at least school leaving age to get it. Workers younger than school leaving age, usually 16, are not entitled.</li>
+<li><b>Apprentices</b> get the apprentice rate if they are aged under 19, or aged 19 or over and in the first year of their apprenticeship.</li>
+<li><b>GOV.UK's example:</b> an apprentice aged 21 in the first year of their apprenticeship is entitled to at least {APP} an hour.</li>
+<li><b>After the first year,</b> an apprentice aged 19 or over gets the minimum wage for their age. GOV.UK's example: an apprentice aged 21 who has completed the first year is entitled to at least {A21} an hour.</li>
+<li><b>The first year can start again.</b> Acas says it is the first year of the current apprenticeship agreement. In its examples, an apprentice who moves to a new employer, or starts a new apprenticeship with the same employer, can be paid the apprentice rate for the first 12 months again.</li>
+<li><b>Training time is paid.</b> Acas says employers must pay apprentices for any time they spend doing work-related learning or training, including outside normal working hours or away from the usual workplace.</li>
+</ul>
+
+<h2>When a rise reaches your pay</h2>
+<ul>
+<li>GOV.UK's guidance says an increase applies to the <b>first pay period starting on or after the date of the change</b>.</li>
+<li>Acas says this means someone's pay might not go up straight away.</li>
+<li><b>Acas's example:</b> pay periods run from the 16th of one month to the 15th of the next. The old rate applies for 1 April to 15 April, and the new rate for 16 April to 15 May.</li>
+<li><b>Birthdays work the same way.</b> GOV.UK's guidance says the same approach applies when a worker reaches a birthday that moves them to a higher rate. Acas lists turning 18 or 21, and an apprentice turning 19 after finishing the first year.</li>
+<li>That is why the checker asks for the first day of the pay period and your age on that day.</li>
+</ul>
+
+<h2>How the check is done</h2>
+<ul>
+<li>GOV.UK's guidance: divide the pay for the period by the number of hours worked in the period. That gives an average hourly rate. It must not be less than the minimum wage rate.</li>
+<li><b>Pay before tax.</b> The guidance says the starting point is the worker's gross pay before any deductions are made. Acas says that is the total pay before tax and National Insurance are taken out.</li>
+<li><b>The pay period</b> is the time the pay covers, for example a week or a month. GOV.UK's guidance says it can be any period up to 1 calendar month, but never more. The day the money is paid does not change it.</li>
+<li>Acas says a worker must get the minimum wage on average for each pay period. So the check is done one pay period at a time.</li>
+<li><b>Acas's example:</b> Sam is 24, works 40 hours a week and is paid £510 before tax. £510 ÷ 40 = £12.75 an hour, which is above {A21}.</li>
+</ul>
+
+<h2>What counts as pay, and what does not</h2>
+<ul>
+<li><b>Counts:</b> Acas lists basic pay, bonuses, commission and incentive pay that is linked to performance.</li>
+<li><b>Acas's example:</b> Pat's weekly pay of £560 before tax includes a £100 bonus. £560 ÷ 40 = £14 an hour.</li>
+<li><b>Does not count:</b> GOV.UK's guidance lists tips, gratuities, service charges and cover charges; the extra part of overtime and shift pay; allowances; expenses paid back to the worker; benefits in kind; loans and advances of wages; pension payments; and redundancy payments.</li>
+<li><b>Overtime:</b> only the extra on top of the normal rate is left out. The guidance calls it the premium element of pay.</li>
+<li><b>Acas's example:</b> Alex is 22 and is paid £540 for 40 hours, including £100 in tips. The starting point is £440, which is £11 an hour. That is below the minimum wage, and Acas says the employer needs to pay at least {A21} an hour not including tips.</li>
+<li><b>Perks do not count.</b> GOV.UK says no kind of company benefit, such as food, a car or childcare vouchers, counts towards the minimum wage. The one exception is accommodation, below.</li>
+<li>Acas says pay given up under a salary sacrifice arrangement does not count either.</li>
+</ul>
+
+<h2>Money taken off your pay</h2>
+<ul>
+<li><b>Tax and National Insurance do not matter for this check.</b> Acas says an employer is allowed to make some deductions that could leave someone with less than the minimum wage in their take-home pay. Its list: tax and National Insurance, paying back an advance or an overpayment, pension contributions, trade union fees, and a charge for accommodation.</li>
+<li><b>Uniform, tools and the like do matter.</b> Acas says some deductions and work-related expenses must not reduce pay below the minimum wage. Its list: tools, uniforms, travel costs (except getting to and from work), and the cost of training courses you have to do.</li>
+<li>GOV.UK's guidance says that if a worker spends money on something connected with the job, such as tools or equipment, and is not repaid, that amount reduces their pay for the check.</li>
+<li><b>GOV.UK's example:</b> John is 27, works 40 hours and is paid £520 a week. He pays £15 a week to rent a uniform. That leaves £505, which GOV.UK says is below the minimum wage rate of {A21} an hour, so the employer will need to pay the arrears back to him.</li>
+</ul>
+
+<h2>Which hours count</h2>
+<ul>
+<li>Acas says you can only include time spent on tasks that count as working time.</li>
+<li>It says this includes tasks like travelling to training and being on standby.</li>
+<li>It does not include things like holidays and travelling between home and your usual place of work.</li>
+<li>The pages we read do not go into sleep-in shifts or on-call time. If that is you, ask Acas.</li>
+</ul>
+
+<h2>If your employer gives you somewhere to live</h2>
+<ul>
+<li>Accommodation is the only benefit that affects the check. GOV.UK sets an "offset rate", which from April 2026 is <b>{ACC_D} a day</b> or {ACC_W} a week.</li>
+<li><b>Free accommodation:</b> the offset rate is added to the worker's pay for the check.</li>
+<li><b>Charged at or below the offset rate:</b> it has no effect.</li>
+<li><b>Charged more than the offset rate:</b> the difference is taken off the pay that counts.</li>
+<li>GOV.UK says it does not matter whether the charge is taken from wages or paid by the worker afterwards.</li>
+<li><b>GOV.UK's example, free:</b> John earns £10.60 an hour for 30 hours a week and lives in for 7 days free. {ACC_W} + £318 = £395.70. ÷ 30 hours = £13.19 an hour, which is above {A21}.</li>
+<li><b>GOV.UK's example, charged more:</b> Sam earns £12.90 an hour for 120 hours over 3 weeks, which is £1,548. The charge is £12.50 a day for 21 days, £262.50. The offset is £233.10. Pay that counts is £1,518.60. ÷ 120 hours = £12.65 an hour, which is below {A21}.</li>
+<li><b>From April 2027</b> the Low Pay Commission's page gives an offset of {ACC_NEXT} a day. GOV.UK's own accommodation page did not show the new rate when we read it.</li>
+</ul>
+
+<h2>Who gets the minimum wage</h2>
+<p>GOV.UK says workers are also entitled to the correct minimum wage if they are:</p>
+<ul>
+{MW_YES}
+</ul>
+<p>GOV.UK says these are <b>not</b> entitled:</p>
+<ul>
+{MW_NO}
+</ul>
+<ul>
+<li><b>Internships and work experience:</b> GOV.UK says employers who offer them should check if the person is entitled to the minimum wage.</li>
+<li><b>You cannot agree to less.</b> GOV.UK says contracts for payments below the minimum wage are not legally binding, and the worker is still entitled to it.</li>
+</ul>
+
+<h2 id="paid-less">If you are paid less than the minimum wage</h2>
+<ul>
+<li><b>Talk to your employer first.</b> GOV.UK says this is the first step. Acas says it is usually best to raise the problem informally first.</li>
+<li><b>Ask to see the records.</b> GOV.UK says a worker can ask the employer in writing to see their payment records, take someone with them and make copies.</li>
+<li><b>Make a formal complaint.</b> Acas says that if talking does not work you can raise a grievance, which is a formal complaint to your employer.</li>
+<li><b>Call Acas.</b> GOV.UK says workers can call the confidential Acas helpline to help solve a payment dispute.</li>
+<li><b>Complain to HMRC.</b> You can use the <a href="https://www.gov.uk/government/publications/pay-and-work-rights-complaints" rel="noopener">pay and work rights complaints form on GOV.UK</a>. Acas says complaints to HMRC can be anonymous, and that someone else can complain for you.</li>
+<li>GOV.UK says that if the employer owes arrears they have to pay them back, and HMRC can take the employer to court on the worker's behalf. It says HMRC enforces the minimum wage on behalf of the Fair Work Agency.</li>
+<li><b>Or go to an employment tribunal.</b> Acas says you must choose either this or a complaint to HMRC: you cannot take the same issue through 2 legal processes.</li>
+<li><b>How far back:</b> Acas says a tribunal claim for non-payment of the minimum wage can go back 2 years, and that HMRC can order money owed going back a maximum of 6 years.</li>
+<li><b>Time limits are strict.</b> The Acas minimum wage page says you might only have 3 months minus 1 day from the date you should have been paid. The Acas page on time limits says 6 months minus 1 day for things that happened on or after 1 October 2026. The two differ, so treat the earlier date as the safe one. Our <a href="../employment-tribunal-time-limit-calculator/">time limit calculator</a> shows both.</li>
+<li><b>You are protected for asking.</b> Acas says an employer must not cause you "detriment" if you assert your right to the minimum wage. For an employee, being dismissed for it could be automatically unfair.</li>
+<li>GOV.UK has <a href="https://www.gov.uk/am-i-getting-minimum-wage" rel="noopener">its own minimum wage calculator</a>, which can also check pay from the previous year.</li>
+</ul>
+
+<h2>For employers</h2>
+<ul>
+<li>GOV.UK says it is a criminal offence not to pay someone the National Minimum Wage or National Living Wage, or to fake payment records.</li>
+<li>If you find you have paid a worker below the correct rate, GOV.UK says you must pay any arrears immediately.</li>
+<li>HMRC officers have the right to carry out checks at any time and ask to see payment records. They can also investigate if a worker complains.</li>
+<li>If HMRC finds underpayment, GOV.UK says arrears have to be paid back immediately, there will be a fine, and offenders might be named by the government.</li>
+<li>Acas says HMRC can issue a fine of up to £20,000 and a minimum of £100 for each worker affected, even if the underpayment is worth less.</li>
+<li><b>Records:</b> GOV.UK says payment records created on or after 1 April 2021 must be kept for at least 6 years.</li>
+<li><b>Check each April and each birthday.</b> A rise applies from the first pay period starting on or after the change. Put {MW_NEXT["label"]} in the diary: {N21}, {N18} and {NU18} an hour.</li>
+<li><b>Watch uniform and tool costs.</b> A deduction for them can take someone on the minimum wage below it, as in GOV.UK's uniform example above.</li>
+</ul>
+
+<h2>Where it applies</h2>
+<p>The GOV.UK and Acas pages we read do not say which countries they cover. The Northern Ireland government's page, <a href="{SRC["nidirect_nmw"]}" rel="noopener">on nidirect</a>, says the rates apply to most workers in the UK and gives the same four rates from April 2026. It says to report underpayment to HMRC, and that the Labour Relations Agency gives free advice there. One line of that page gives an apprentice rate of £7.55, which is last year's figure and does not match its own table. It did not show the April 2027 rates when we read it. GOV.UK's guidance says agricultural workers in Northern Ireland, Scotland and Wales have their own minimum rates of pay.</p>
+
+<h2>What the official pages do not say</h2>
+<ul>
+{MW_NOT}
+</ul>
+"""
+faq9 = [
+    ("What is the minimum wage in the UK now?",
+     f"From {MW_NOW['label']} it is {A21} an hour for people aged 21 and over (the National Living Wage), {A18} for ages 18 to 20, and {U18} for under 18s and apprentices. These are the figures on the GOV.UK rates page."),
+    ("What will the minimum wage be from April 2027?",
+     f"From {MW_NEXT['label']} it is {N21} an hour for people aged 21 and over, {N18} for ages 18 to 20, and {NU18} for under 18s and apprentices. The Low Pay Commission's page says the government accepted these rates in full."),
+    ("How do I work out if I am paid the minimum wage?",
+     "GOV.UK's guidance says to divide the pay for the pay period, before tax, by the hours worked in that period. Leave out tips and the extra part of overtime pay. The answer must not be less than the minimum wage rate for your age."),
+    ("Do tips count towards the minimum wage?",
+     "No. GOV.UK's guidance lists tips, gratuities, service charges and cover charges among the payments that do not count towards minimum wage pay. Acas's example takes £100 of tips off before doing the sum."),
+    ("Can my employer take money for a uniform if I am on the minimum wage?",
+     "Acas says deductions for uniforms, tools, work travel costs and mandatory training must not reduce pay below the minimum wage. In GOV.UK's example a £15 a week charge for a uniform takes a worker below the rate, and the employer has to pay the arrears back."),
+    ("When does my pay go up after the April rise or a birthday?",
+     "GOV.UK's guidance says an increase applies to the first pay period starting on or after the date of the change, and the same for a birthday that moves you to a higher rate. So pay might not go up straight away."),
+    ("What is the apprentice minimum wage?",
+     f"{APP} an hour from {MW_NOW['label']}, and {NAPP} from {MW_NEXT['label']}. It applies to apprentices aged under 19, and those aged 19 or over in the first year of their apprenticeship. After that they get the rate for their age."),
+    ("What can I do if I am paid less than the minimum wage?",
+     "GOV.UK says to talk to your employer first. You can ask in writing to see your payment records, call the Acas helpline, complain to HMRC, or go to an employment tribunal. Acas says complaints to HMRC can be anonymous."),
+]
+guide("minimum-wage-checker/",
+      "Minimum wage checker UK: am I being paid the minimum wage?",
+      f"Free UK minimum wage checker. Enter your age, pay and hours to see if you get the legal minimum: {A21} an hour for 21 and over now, {N21} from {MW_NEXT['label']}. Tips do not count.",
+      g9, faq9,
+      ["govuk_nmw_rates", "govuk_nmw", "govuk_nmw_who", "govuk_nmw_employers", "govuk_nmw_disputes", "govuk_nmw_calculating",
+       "govuk_nmw_eligibility", "govuk_nmw_accommodation", "govuk_nmw_accommodation_effect", "lpc_rates_2027", "acas_nmw",
+       "acas_nmw_check", "acas_nmw_increase", "acas_nmw_less", "acas_apprentice_pay", "nidirect_nmw"],
+      WAGE_JS)
+
 # ---------- Home ----------
 home = f"""
 <h1>Check your job rights, free</h1>
@@ -1891,6 +2232,7 @@ home = f"""
 <a href="redundancy-pay-calculator/"><b>Redundancy pay calculator</b>The legal minimum redundancy pay from your age, years worked and weekly pay, shown line by line, with the weekly limit and the most you can get.</a>
 <a href="statutory-sick-pay-calculator/"><b>Statutory sick pay calculator</b>The legal minimum sick pay from your pay and days off sick, under the rules from 6 April 2026: paid from the first full day, with no lowest amount of pay needed.</a>
 <a href="holiday-entitlement-calculator/"><b>Holiday entitlement calculator</b>The legal minimum paid holiday from the days you work each week, for a full year or part of one, and for hours that change from week to week.</a>
+<a href="minimum-wage-checker/"><b>Minimum wage checker</b>See whether your pay is at least the legal minimum for your age, from your pay and hours. With the rates from 1 April 2026 and the higher rates from 1 April 2027.</a>
 <a href="unfair-dismissal-changes-2027/"><b>The other changes</b>The limit on compensation goes, written reasons after 6 months, spent convictions, and 6 months to claim. With a tool for your own date.</a>
 </div>
 

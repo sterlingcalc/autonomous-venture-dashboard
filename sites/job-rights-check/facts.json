@@ -266,6 +266,86 @@
       "url": "https://www.nidirect.gov.uk/articles/holiday-entitlements",
       "name": "nidirect: Holiday entitlements (Northern Ireland)",
       "page_date": "No date shown on the page"
+    },
+    "govuk_nmw_rates": {
+      "url": "https://www.gov.uk/national-minimum-wage-rates",
+      "name": "GOV.UK: National Minimum Wage and National Living Wage rates",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_nmw": {
+      "url": "https://www.gov.uk/national-minimum-wage",
+      "name": "GOV.UK: The National Minimum Wage and Living Wage, overview",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_nmw_who": {
+      "url": "https://www.gov.uk/national-minimum-wage/who-gets-the-minimum-wage",
+      "name": "GOV.UK: Who gets the minimum wage",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_nmw_employers": {
+      "url": "https://www.gov.uk/national-minimum-wage/employers-and-the-minimum-wage",
+      "name": "GOV.UK: Employers and the minimum wage",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_nmw_disputes": {
+      "url": "https://www.gov.uk/national-minimum-wage/worker-disputes-over-minimum-wage",
+      "name": "GOV.UK: Worker disputes over minimum wage",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_nmw_calculating": {
+      "url": "https://www.gov.uk/guidance/calculating-the-minimum-wage/calculating-the-minimum-wage",
+      "name": "GOV.UK guidance: Calculating the minimum wage",
+      "page_date": "Published 1 March 2021, updated 23 October 2026 (as read at about 17:30 UTC on 30 November 2026). Only the first three-fifths came back word for word, so nothing from the rest is used"
+    },
+    "govuk_nmw_eligibility": {
+      "url": "https://www.gov.uk/guidance/calculating-the-minimum-wage/eligibility-for-the-minimum-wage",
+      "name": "GOV.UK guidance: Eligibility for the minimum wage",
+      "page_date": "Published 1 March 2021, updated 23 October 2026 (as read at about 17:30 UTC on 30 November 2026). Only the first three-fifths came back word for word, so nothing from the rest is used"
+    },
+    "govuk_nmw_accommodation": {
+      "url": "https://www.gov.uk/national-minimum-wage-accommodation",
+      "name": "GOV.UK: National Minimum Wage and Living Wage, accommodation rates",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_nmw_accommodation_effect": {
+      "url": "https://www.gov.uk/national-minimum-wage-accommodation/effect-on-the-minimum-wage",
+      "name": "GOV.UK: Accommodation, effect on the minimum wage",
+      "page_date": "No date shown on the page"
+    },
+    "lpc_rates_2027": {
+      "url": "https://www.gov.uk/government/publications/minimum-wage-rates-for-2027",
+      "name": "Low Pay Commission on GOV.UK: Minimum wage rates for 2027",
+      "page_date": "Published 28 October 2026"
+    },
+    "acas_nmw": {
+      "url": "https://www.acas.org.uk/national-minimum-wage-entitlement",
+      "name": "Acas: What is the minimum wage",
+      "page_date": "Last updated 23 November 2026"
+    },
+    "acas_nmw_check": {
+      "url": "https://www.acas.org.uk/national-minimum-wage-entitlement/check-if-you-are-getting-minimum-wage",
+      "name": "Acas: Checking pay",
+      "page_date": "Last updated 23 November 2026"
+    },
+    "acas_nmw_increase": {
+      "url": "https://www.acas.org.uk/national-minimum-wage-entitlement/when-your-rate-increases",
+      "name": "Acas: When increases are paid",
+      "page_date": "Last updated 23 November 2026"
+    },
+    "acas_nmw_less": {
+      "url": "https://www.acas.org.uk/national-minimum-wage-entitlement/if-an-employer-does-not-pay-minimum-wage",
+      "name": "Acas: If your employer pays less",
+      "page_date": "Last updated 23 November 2026"
+    },
+    "acas_apprentice_pay": {
+      "url": "https://www.acas.org.uk/apprentices/pay",
+      "name": "Acas: Apprentices, pay",
+      "page_date": "Last updated 25 November 2026"
+    },
+    "nidirect_nmw": {
+      "url": "https://www.nidirect.gov.uk/articles/national-minimum-wage-and-living-wage",
+      "name": "nidirect: The National Minimum Wage and Living Wage (Northern Ireland)",
+      "page_date": "No date shown on the page"
     }
   },
   "unfair_dismissal": {
@@ -490,6 +570,101 @@
       "<b>One difference in wording on notice.</b> GOV.UK says a worker gives notice of twice the length of the leave plus 1 day. For an employer telling staff to take leave, GOV.UK and Acas say at least twice the length of the leave, with no extra day.",
       "<b>One difference on carrying over after family leave.</b> GOV.UK's guidance says both that a worker can carry forward up to 28 days and that the employer must allow all of the holiday to be carried over.",
       "<b>What to do if an employer will not give the holiday or the pay.</b> The pages we read do not set out the steps. Acas says someone who is not sure of their holiday can talk with their manager, HR or their employer."
+    ]
+  },
+  "minimum_wage": {
+    "_read": "Read at about 17:30 UTC on 30 November 2026 for the minimum wage checker page: nine GOV.UK pages, the Low Pay Commission's page of rates for 2027, five Acas pages and nidirect. Read again on or after 1 April 2027 and each April after that: GOV.UK says 'The rates change on 1 April every year'. The two long GOV.UK guidance pages came back word for word only for their first 40,000 characters or so; nothing from the rest of either is used.",
+    "rates": [
+      {
+        "from": "2026-04-01",
+        "label": "1 April 2026",
+        "age_21_and_over": 12.71,
+        "age_18_to_20": 10.85,
+        "under_18": 8.0,
+        "apprentice": 8.0,
+        "accommodation_daily": 11.1,
+        "accommodation_weekly": 77.7,
+        "accommodation_source": "GOV.UK accommodation rates page: 'From April 2026, the rates are: £11.10 (daily rate) £77.70 (weekly rate)'"
+      },
+      {
+        "from": "2027-04-01",
+        "label": "1 April 2027",
+        "age_21_and_over": 13.21,
+        "age_18_to_20": 11.27,
+        "under_18": 8.31,
+        "apprentice": 8.31,
+        "accommodation_daily": 11.53,
+        "accommodation_weekly": null,
+        "accommodation_source": "Low Pay Commission page only ('Accommodation Offset £11.53'). The GOV.UK accommodation rates page did not show a rate for April 2027 on 30 November 2026, and no weekly figure was given anywhere"
+      }
+    ],
+    "no_figures_before": "2026-04-01",
+    "no_figures_from": "2028-04-01",
+    "rates_wording": "GOV.UK rates page, table 'Current rates': 'April 2026' £12.71 (21 and over), £10.85 (18 to 20), £8 (Under 18), £8 (Apprentice); 'April 2027' £13.21, £11.27, £8.31, £8.31. 'The rates change on 1 April every year.' Acas: 'Current rate (from 1 April 2026)' and 'Rates from 1 April 2027' with the same figures. Low Pay Commission page (28 October 2026): 'The Government accepted in full the recommendations' and 'has announced the 2027 increases', with a table headed 'NMW rate from April 2027'. That page's own text also says 'These will be effective from April 2026', which does not fit its table, the GOV.UK rates page or Acas; taken as a slip.",
+    "who_gets_which_rate": "'You must be at least: school leaving age to get the National Minimum Wage', 'aged 21 to get the National Living Wage - the minimum wage will still apply for workers aged 20 and under' (GOV.UK rates). 'workers younger than school leaving age (usually 16)' are not entitled (GOV.UK, who gets it). Acas: National Living Wage 'for anyone aged 21 or over', National Minimum Wage 'for anyone aged under 21 or an apprentice'; 'an employer must pay a minimum amount on average for the hours you work'; 'Employers can choose to pay more than the minimum wage.'",
+    "apprentices": "'Apprentices are entitled to the apprentice rate if they're either: aged under 19' or 'aged 19 or over and in the first year of their apprenticeship'. 'An apprentice aged 21 in the first year of their apprenticeship is entitled to a minimum hourly rate of £8.' Entitled to the minimum wage for their age if they 'are aged 19 or over' and 'have completed the first year of their apprenticeship': 'An apprentice aged 21 who has completed the first year of their apprenticeship is entitled to a minimum hourly rate of £12.71' (GOV.UK rates). Acas says 'in the first year of their current apprenticeship agreement', and that the first year starts again after a change of employer or a new agreement with the same employer (its examples Ali and Mo). 'Employers must pay apprentices for any time they spend doing work-related learning or training', including 'outside their normal working hours or away from their usual workplace' (Acas, apprentices pay).",
+    "the_sum": "'divide the pay for the period by the number of hours worked in the period, to give an average hourly rate for the period'; 'Check that the average hourly rate of pay for the period is not less than the relevant minimum wage rate. If it is less, you need to pay the worker an extra amount' (GOV.UK guidance, calculating). 'The starting point is the worker's gross pay before any deductions are made' (same). Acas: 'gross' pay is 'the total pay before tax and National Insurance (NI) are taken out'; 'On average, a worker must get the minimum wage for each 'pay reference period''.",
+    "pay_reference_period": "'a pay reference period is the period of time for which someone is paid. It can cover any period of time up to 1 calendar month, but never more than that'; 'The actual date of payment does not affect the pay reference period' (GOV.UK guidance). 'A pay reference period cannot be longer than 31 days' (GOV.UK, employers). 'The pay reference period cannot be longer than a month' (Acas).",
+    "when_a_rise_is_paid": "'the increase applies to the first pay reference period starting on or after the date of any change'; 'The same approach applies when a worker reaches a birthday that makes them eligible for a higher minimum wage rate' (GOV.UK guidance). 'The higher rate starts to apply from the next 'pay reference period' after the increase. This means someone's pay might not go up straight away' (Acas). Acas example: periods run from the 16th to the 15th, so 'the old rate for 1 April to 15 April' and 'the new rate for 16 April to 15 May'. Acas lists the same rule for when 'a worker turns 18 or 21' and when 'an apprentice turns 19' having finished the first year.",
+    "counts_as_pay": "Acas: 'basic pay', 'incentive pay - if performance related', 'bonuses', 'commission'. GOV.UK guidance: 'Bonus payments count towards minimum wage pay'; incentive payments count 'if they relate solely to the performance of a worker'.",
+    "does_not_count": "GOV.UK guidance: 'tips, gratuities, service charges and cover charges', 'overtime and shift premia' ('the premium element of pay ... does not count'), 'allowances' (unless consolidated into standard pay or related to performance), payments 'to reimburse a worker's expenses', 'benefits in kind', 'loans', 'advances of wages', 'pension payments', 'lump sums on retirement', 'redundancy payments', 'rewards under staff suggestions schemes', 'shares and share options'. Acas adds 'premium payments - for example, extra pay for working bank holidays or overtime' and pay given up under a salary sacrifice arrangement. 'No other kind of company benefit (such as food, a car, childcare vouchers) counts towards the minimum wage' (GOV.UK accommodation page).",
+    "money_taken_off": "Reduces minimum wage pay: 'if a worker spends money on something connected with their employment - for example, tools or equipment - and is not repaid by you then that amount will reduce their pay'; where specific items must be worn 'any deductions for those items will always reduce minimum wage pay' (GOV.UK guidance). Acas: 'Some pay deductions and work-related expenses must not reduce pay below the minimum wage. These include deductions for: tools; uniforms; travel costs, except getting to and from work; costs for mandatory training courses'. Does not reduce it: 'An employer is allowed to make some deductions from pay. This could leave someone with less than the minimum wage in their take-home pay. This includes: tax and National Insurance contributions; paying back an advance or overpayment; pension contributions; trade union fees; a charge for accommodation provided by an employer' (Acas). GOV.UK guidance: deductions 'in respect of an agreed loan or advance of wages' and 'an accidental overpayment of wages' do not reduce it. GOV.UK employers example: John, 27, 40 hours, £520 a week, pays £15 a week for a uniform, leaving £505, 'which is £12.67 per hour', 'below the minimum wage rate of £12.71' (£505 divided by 40 is £12.625 by our sum; either way it is below).",
+    "hours": "'you can only include time spent on tasks that count as working time'; 'This includes tasks like travelling to training and being on standby'; 'It does not include things like holidays and travelling between home and your usual place of work' (Acas, checking pay). The GOV.UK page on working hours was not read, so the page says no more than this.",
+    "accommodation": "'If an employer charges more than the offset rate, the difference is taken off the worker's pay which counts for the National Minimum Wage or National Living Wage.' 'If the accommodation charge is at or below the offset rate, it does not have an effect on the worker's pay.' 'If the accommodation is free, the offset rate is added to the worker's pay.' (GOV.UK accommodation rates). Worked out 'by pay period'; 'It does not matter if the cost of the accommodation is taken from the worker's wages beforehand or if the worker pays the cost after' (GOV.UK, effect). Examples: John, £10.60 an hour, 30 hours, free for 7 days: £77.70 + £318 = £395.70, divided by 30 = £13.19. Lisa, charged £6.50 a day: 'No offset rate is applied.' Sam, £12.90 an hour, 120 hours over 3 weeks (£1,548), charged £12.50 a day for 21 days (£262.50), offset £233.10: £1,518.60 divided by 120 = £12.65, 'below the National Living Wage'.",
+    "entitled": [
+      "part-time workers",
+      "casual labourers, for example someone hired for one day",
+      "agency workers",
+      "workers and homeworkers paid by the number of items they make",
+      "apprentices",
+      "trainees and workers on probation",
+      "disabled workers",
+      "agricultural workers",
+      "foreign workers",
+      "seafarers",
+      "offshore workers"
+    ],
+    "not_entitled": [
+      "self-employed people running their own business",
+      "company directors",
+      "volunteers and voluntary workers",
+      "workers on a government employment programme, such as the Work Programme",
+      "members of the armed forces",
+      "family members of the employer living in the employer's home",
+      "workers younger than school leaving age (usually 16)",
+      "higher and further education students on work experience or a work placement of up to one year",
+      "people shadowing others at work",
+      "workers on government pre-apprenticeship schemes",
+      "people on the European Union programmes Leonardo da Vinci, Erasmus+ and Comenius",
+      "people working on a Jobcentre Plus Work trial for up to 6 weeks",
+      "share fishermen",
+      "prisoners",
+      "people living and working in a religious community"
+    ],
+    "who_wording": "'The National Minimum Wage is the minimum pay per hour almost all workers are entitled to.' 'It does not matter how small an employer is, they still have to pay the correct minimum wage.' (GOV.UK overview). 'Contracts for payments below the minimum wage are not legally binding. The worker is still entitled' (GOV.UK, who gets it). 'An agreement cannot waive the requirement to pay minimum wage' (GOV.UK guidance, eligibility). Internships: employers 'should check if the person is entitled to the minimum wage'. Au pairs: the GOV.UK 'who gets it' page lists 'non-family members living in the employer's home who share in the work and leisure activities and are treated as one of the family, for example au pairs' under workers who are entitled; the GOV.UK eligibility guidance lists the same people, where they 'aren't charged for meals or accommodation, for example some au pairs', under people who do not qualify.",
+    "if_paid_less": "GOV.UK disputes page: 'should talk to their employer first'; 'they can ask the employer in writing to see their payment records'; 'The worker can take someone with them and make copies of the records'; 'Workers can call the confidential Acas helpline'; 'Workers can also make a complaint to HM Revenue and Customs', and someone can 'complain on behalf of someone else'; 'If an employer owes the worker any arrears they have to pay these back'; HMRC 'can take them to court on behalf of the worker'; 'Workers can also go directly to the employment tribunal themselves'; 'HMRC enforces the minimum wage on behalf of the Fair Work Agency (FWA)'; 'Workers who have been dismissed because of a minimum wage dispute can also complain to the employment tribunal for unfair dismissal'. Acas: 'It's usually best to raise the problem informally first', then 'you can raise a grievance'; then 'either: complain to HM Revenue and Customs (HMRC)' or 'make a claim to an employment tribunal'; 'You must choose either to do this or to complain to HMRC. You cannot take the same issue through 2 legal processes'; 'Complaints to HMRC can be anonymous'; 'you can claim for money owed going back 2 years'; 'An employer must not cause you 'detriment' if you: assert your right to the minimum wage' or 'become entitled to a higher rate'; dismissal for this 'could be classed as 'automatically unfair'' for employees. Complaint form: https://www.gov.uk/government/publications/pay-and-work-rights-complaints",
+    "tribunal_time_limit": "Acas 'If your employer pays less' (last updated 23 November 2026): 'There are strict time limits'; for 1 underpayment 'you might only have 3 months minus 1 day from the date you should have been paid'; for several in a row '3 months minus 1 day from the most recent wrong deduction'. The Acas time limits page read for our time limit calculator says 6 months minus 1 day for things that happened on or after 1 October 2026. The two Acas pages differ, so the page gives both and says to treat the earlier date as the safe one.",
+    "employers": "'It's a criminal offence for employers to not pay someone the National Minimum Wage or National Living Wage, or to fake payment records.' 'Employers who discover they've paid a worker below the correct minimum wage must pay any arrears immediately.' HMRC officers 'have the right to carry out checks at any time and ask to see payment records' and 'can also investigate employers if a worker complains to them'. 'There will also be a fine and offenders might be named by the government.' Records 'must be kept for at least 6 years' if created on or after 1 April 2021 (GOV.UK, employers). Acas: HMRC can 'issue a notice to pay money owed, going back a maximum of 6 years', 'issue a fine of up to £20,000 and a minimum of £100 for each worker affected, even if the underpayment is worth less' and 'take legal action including criminal legal proceedings'; employers 'must keep accurate pay records and make them available when requested'.",
+    "northern_ireland": "The GOV.UK and Acas pages do not say which countries they cover. nidirect says the rates apply to 'most workers in the UK' and gives 'From April 2026' £12.71, £10.85, £8.00 and £8.00. Its text also says apprentices get '£7.55 per hour', which does not match its own table or GOV.UK, and it showed no April 2027 rates. It says to 'report this online to HMRC' and that 'you can call Labour Relations Agency (LRA) or the ACAS helpline'; the employer 'must produce the records within 14 days of your request'. GOV.UK guidance: 'Agricultural workers in Northern Ireland, Scotland and Wales have their own minimum rates of pay.'",
+    "examples_the_tool_matches": [
+      "Acas, Sam: 24, £510 for 40 hours = £12.75 an hour",
+      "Acas, Pat: £560 including a £100 bonus for 40 hours = £14 an hour",
+      "Acas, Alex: 22, £540 including £100 in tips for 40 hours: use £440, £11 an hour, below £12.71",
+      "GOV.UK, John (uniform): 27, £520 for 40 hours less £15 for a uniform = £505, below £12.71",
+      "GOV.UK, John (free accommodation for 7 days): £318 + £77.70 = £395.70 for 30 hours = £13.19",
+      "GOV.UK, Lisa: charged £6.50 a day for accommodation, no effect on pay",
+      "GOV.UK, Sam: £1,548 for 120 hours, charged £12.50 a day for 21 days = £1,518.60 = £12.65, below £12.71",
+      "GOV.UK: an apprentice aged 21 in the first year gets at least £8; after the first year at least £12.71"
+    ],
+    "official_pages_do_not_say": [
+      "<b>Which countries the pages cover.</b> The GOV.UK and Acas pages we read do not say. The Northern Ireland government's page says the rates apply to most workers in the UK.",
+      "<b>The exact day in April 2027.</b> The GOV.UK rates table says only \"April 2027\", beside a line that the rates change on 1 April every year. Acas says \"from 1 April 2027\". The Low Pay Commission's page says in one place that the new rates \"will be effective from April 2026\", which does not fit its own table. We have taken that as a slip.",
+      "<b>The accommodation rate from April 2027 on GOV.UK's own accommodation page.</b> It showed only the rate from April 2026 when we read it. The £11.53 a day comes from the Low Pay Commission's page, which gives no weekly figure.",
+      "<b>How to round the hourly figure.</b> The pages give no rule. One GOV.UK example shows £505 for 40 hours as £12.67 an hour, where our sum gives £12.62. Both are below the rate. The checker compares the exact figure and shows it cut to the penny.",
+      "<b>Whether au pairs are covered.</b> One GOV.UK page lists au pairs who live as part of the family among the workers who are entitled. GOV.UK's longer guidance lists them, where they are not charged for meals or accommodation, among people who do not qualify. If this is you, ask Acas.",
+      "<b>How long a tribunal claim can wait.</b> The Acas minimum wage page says 3 months minus 1 day. The Acas page on time limits says 6 months minus 1 day for things that happened on or after 1 October 2026. Treat the earlier date as the safe one.",
+      "<b>How much time counts as working time in every case.</b> We give only the short list on the Acas page. Sleep-in shifts, on-call time and travel are not set out on the pages we read.",
+      "<b>Rates before 1 April 2026.</b> GOV.UK lists them, but the checker does not use them. GOV.UK's own calculator checks pay from the previous year."
     ]
   }
 }

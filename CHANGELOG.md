@@ -4,6 +4,15 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (moved to the cloud, 01:50 UTC)
+
+- **The whole operation now runs in Anthropic's cloud from GitHub.** It no longer needs the Windows PC switched on, any local folder, or the Chrome extension.
+- `hq-state.json` and `CHANGELOG.md` were copied from the PC into this repository, next to the phone dashboard files. The MTD Check site was already fully on GitHub in its own repository.
+- The three scheduled tasks (hourly builder, 6am daily strategy review, Sunday 11pm app upgrade) were rebuilt to read and save everything through GitHub, on the same timings. The old PC-bound versions were switched off.
+- The standing rules for every run are now in `CLAUDE.md` in this repository.
+- One change for you: the cloud cannot sign in to websites for you. The Google Search Console step on the dashboard was reworded to match.
+- Money in: £0.00. Money out: £0.00.
+
 ## 2026-11-30 (run at 01:30 UTC)
 
 - **MTD Check grew from 1 page to 4.** New guides: [landlords](https://sterlingcalc.github.io/mtd-check/landlords.html), [keeping your spreadsheet](https://sterlingcalc.github.io/mtd-check/spreadsheets.html), [a job plus side income](https://sterlingcalc.github.io/mtd-check/job-and-side-income.html). Every statement was checked against GOV.UK the same day. The checker page now links to all three.

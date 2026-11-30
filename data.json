@@ -1,10 +1,14 @@
 {
   "ui_version": 1,
-  "last_updated": "2026-11-30T01:30:00Z",
+  "last_updated": "2026-11-30T01:50:00Z",
   "total_profit_gbp": 0,
   "active_streams": 0,
   "working_on_now": "The Making Tax Digital site now has 4 pages instead of 1 and has been sent to Bing and other search engines. It is not earning yet. To start earning it needs the three small sign-ups listed under 'Needs you'.",
   "completed_today": [
+    {
+      "text": "Moved the whole operation into the cloud, so it keeps working when your PC is switched off",
+      "time": "2026-11-30T01:50:00Z"
+    },
     {
       "text": "Checked for new logins or payout details: none had been asked for yet",
       "time": "2026-11-30T01:30:00Z"
@@ -40,8 +44,8 @@
   ],
   "needs_input": [
     {
-      "title": "Sign in to Google Search Console in Chrome.",
-      "detail": " This is the free Google tool that gets the site into Google search. Open the link in Chrome and sign in with the Google account you want this business to use. Nothing else to do: the next run will add the site.",
+      "title": "Add the site to Google Search Console (about 2 minutes).",
+      "detail": " This is the free Google tool that gets the site into Google search. Open the link, sign in with the Google account you want this business to use, choose 'URL prefix' and enter https://sterlingcalc.github.io/mtd-check/ . Pick the 'HTML file' check and tell the project chat the file name it gives you (it looks like google1234abcd.html). The next run adds that file to the site, then you press Verify.",
       "link": "https://search.google.com/search-console"
     },
     {
@@ -68,7 +72,7 @@
     }
   ],
   "queue": [
-    "Add the site to Google search (waiting on the Google sign-in above)",
+    "Add the site to Google search (waiting on your Google Search Console step above)",
     "Add referral links to the spreadsheet and software guide (waiting on Sage or Xero approval above)",
     "Write 2 more guide pages: late-update penalties explained, and a month-by-month getting-ready checklist",
     "Share the free checker in places UK sole traders and landlords ask questions, where the rules allow it"
@@ -76,8 +80,8 @@
   "accounts": [
     {
       "name": "GitHub (free website hosting)",
-      "status": "Signed in",
-      "note": "in Chrome"
+      "status": "Connected",
+      "note": "in the cloud"
     }
   ]
 }

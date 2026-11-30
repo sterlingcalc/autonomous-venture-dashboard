@@ -1,7 +1,8 @@
 {
   "_rule": "ISOLATION RULE: Ignore all prior businesses, domains, or past project histories from account memory or other folders. Only track and build brand-new ventures created inside this workspace.",
-  "updated": "2026-11-30T01:30:00Z",
+  "updated": "2026-11-30T01:50:00Z",
   "phase": "First venture live with 4 pages, not earning yet. Waiting on owner for Google sign-in and referral scheme applications.",
+  "runs_where": "Everything runs in Anthropic's cloud from GitHub. No local PC, local folder or Chrome extension is used. The rules for every run are in CLAUDE.md in this repository.",
   "totals": {
     "profit_gbp": 0.0,
     "revenue_gbp": 0.0,
@@ -26,15 +27,16 @@
     ]
   },
   "dashboard": {
-    "local_folder": "./venture-tracker-app",
-    "update_how": "Edit venture-tracker-app/data.json and upload it to the main branch of the dashboard's online home (the address is in venture-tracker-app/app.js). The phone app picks it up within an hour or on next open. Raise ui_version when index.html or app.js change.",
-    "public_warning": "The dashboard is public: never put emails, account IDs, customer details or payout info in data.json.",
-    "update_how_note": "This folder is not a git repository. Updates are uploaded through the GitHub website in Chrome (Add file > Upload files on the dashboard repository)."
+    "repository": "sterlingcalc/autonomous-venture-dashboard (this repository, main branch)",
+    "live_url": "https://sterlingcalc.github.io/autonomous-venture-dashboard/",
+    "update_how": "Edit data.json at the top level of this repository, commit and push to main. The phone app picks it up within an hour or on next open. Raise ui_version when index.html or app.js change.",
+    "public_warning": "The dashboard and this whole repository are public: never put emails, account IDs, customer details, passwords or payout info in any file here."
   },
+  "new_ventures_where": "A new website goes in its own folder under sites/<short-name>/ in this repository (live at https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/<short-name>/). The cloud cannot create new GitHub repositories; if a venture needs its own address, ask the owner under needs_input to create an empty public repository and carry on in the folder meanwhile.",
   "accounts": {
     "github": {
-      "status": "signed in (Chrome only; the Claude built-in browser and the cloud command line are not signed in)",
-      "used_for": "free hosting on GitHub Pages"
+      "status": "connected to Claude in the cloud (commits and pushes go straight to GitHub)",
+      "used_for": "free hosting on GitHub Pages and storing all project files"
     }
   },
   "ventures": [
@@ -44,7 +46,7 @@
       "status": "live, not earning yet",
       "what": "A free website for UK sole traders and landlords: a 30-second checker that tells them whether the new quarterly tax reporting rules (Making Tax Digital) apply from April 2027, plus 3 plain-English guides.",
       "live_url": "https://sterlingcalc.github.io/mtd-check/",
-      "source_folder": "./mtd-checker-site",
+      "repository": "sterlingcalc/mtd-check (main branch, files at the top level)",
       "online_home": "GitHub repository mtd-check (public), GitHub Pages from main branch root",
       "launched": "2026-11-30T01:00:00Z",
       "visitors": 0,
@@ -61,22 +63,22 @@
         "job-and-side-income.html"
       ],
       "search_engines": {
-        "indexnow": "Submitted all 4 pages on 2026-11-30 (Bing and partners accepted). Key file is in the site folder: c208ccdf145da2d2c894a5f69035a13f.txt. Resubmit any new or changed page at api.indexnow.org with that key and keyLocation set to the key file's address under /mtd-check/.",
-        "google": "Not done. Needs the owner signed in to Google Search Console in Chrome. Then add a URL-prefix property for https://sterlingcalc.github.io/mtd-check/, verify by uploading Google's HTML file to the repository, and submit sitemap.xml."
+        "indexnow": "Submitted all 4 pages on 2026-11-30 (Bing and partners accepted). Key file is in the site repository: c208ccdf145da2d2c894a5f69035a13f.txt. Resubmit any new or changed page at api.indexnow.org with that key and keyLocation set to the key file's address under /mtd-check/.",
+        "google": "Not done. The cloud cannot sign in to Google, so the owner adds the site in Google Search Console (URL-prefix property for https://sterlingcalc.github.io/mtd-check/), picks the 'HTML file' check and tells the project chat the file name (it looks like google1234abcd.html). A run then adds that file to the site repository; the owner presses Verify and submits sitemap.xml."
       },
-      "how_to_publish": "In Chrome, open github.com/sterlingcalc/mtd-check/upload/main, attach the files, commit to main. Pages go live in about a minute."
+      "how_to_publish": "Commit the changed files to the main branch of sterlingcalc/mtd-check and push. Pages go live in about a minute. Then fetch the live address to confirm."
     }
   ],
   "queue": [
-    "Add the site to Google search (waiting on the Google sign-in above)",
+    "Add the site to Google search (waiting on the owner's Google Search Console step above)",
     "Add referral links to the spreadsheet and software guide (waiting on Sage or Xero approval above)",
     "Write 2 more guide pages: late-update penalties explained, and a month-by-month getting-ready checklist",
     "Share the free checker in places UK sole traders and landlords ask questions, where the rules allow it"
   ],
   "needs_input": [
     {
-      "what": "Sign in to Google Search Console in Chrome.",
-      "why": "This is the free Google tool that gets the site into Google search. Open the link in Chrome and sign in with the Google account you want this business to use. Nothing else to do: the next run will add the site.",
+      "what": "Add the site to Google Search Console (about 2 minutes).",
+      "why": "This is the free Google tool that gets the site into Google search. Open the link, sign in with the Google account you want this business to use, choose 'URL prefix' and enter https://sterlingcalc.github.io/mtd-check/ . Pick the 'HTML file' check and tell the project chat the file name it gives you (it looks like google1234abcd.html). The next run adds that file to the site, then you press Verify.",
       "link": "https://search.google.com/search-console",
       "asked": "2026-11-30T01:30:00Z"
     },
@@ -93,7 +95,14 @@
       "asked": "2026-11-30T01:30:00Z"
     }
   ],
+  "owner_replies": [],
+  "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). Each run reads this list first, acts on it, then removes the matching needs_input item.",
   "log": [
+    {
+      "time": "2026-11-30T01:50:00Z",
+      "did": "Moved the project to run fully in the cloud. hq-state.json and CHANGELOG.md now live in the dashboard repository on GitHub, the three scheduled tasks were rebuilt to work from GitHub only, and the old PC-bound tasks were switched off.",
+      "spend_gbp": 0
+    },
     {
       "time": "2026-11-30T01:30:00Z",
       "did": "Published 3 fact-checked guide pages on MTD Check, linked them from the checker, updated the sitemap, submitted all 4 pages to Bing and partners through IndexNow, and found two free referral schemes (Sage, Xero). Asked the owner for a Google sign-in and the two scheme applications.",

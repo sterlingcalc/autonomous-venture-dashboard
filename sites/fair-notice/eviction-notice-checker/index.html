@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eviction notice checker (England): section 8 notice periods for every ground</title>
+<meta name="description" content="Free checker for eviction notices in England after 1 May 2026. Pick the ground on the Form 3A notice, enter the date and see the notice period and earliest court date.">
+<link rel="canonical" href="https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/eviction-notice-checker/">
+<meta property="og:title" content="Eviction notice checker (England): section 8 notice periods for every ground">
+<meta property="og:description" content="Free checker for eviction notices in England after 1 May 2026. Pick the ground on the Form 3A notice, enter the date and see the notice period and earliest court date.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/eviction-notice-checker/">
+<meta property="og:locale" content="en_GB">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../">Fair <span>Notice</span></a>
+<nav><a href="../eviction-notice-checker/">Eviction notice</a><a href="../rent-increase-checker/">Rent increase</a></nav>
+</div></header>
+<main class="wrap">
+
+<h1>Eviction notice checker</h1>
+<p class="lead">Pick the reason written on the notice and the date it was given. See how much notice the law asks for and the earliest day the landlord can go to court. For private renting in England, for notices given on or after 1 May 2026.</p>
+
+<div class="card">
+<label for="ground">Reason on the notice
+<span class="hint">The notice (Form 3A) lists one or more numbered "grounds". If yours lists several, check each one in turn.</span></label>
+<select id="ground">
+<optgroup label="Most common reasons">
+<option value="1">Landlord or close family moving in (Ground 1)</option>
+<option value="1A">Landlord selling the home (Ground 1A)</option>
+<option value="2">Mortgage lender selling the home (Ground 2)</option>
+<option value="4A">Student house needed for new students (Ground 4A)</option>
+<option value="6">Major rebuilding work (Ground 6)</option>
+<option value="7A">Serious antisocial or criminal behaviour (Ground 7A)</option>
+<option value="8">Serious rent arrears (Ground 8)</option>
+<option value="10">Some rent is owed (Ground 10)</option>
+<option value="11">Rent is often paid late (Ground 11)</option>
+<option value="12">Tenancy agreement broken (Ground 12)</option>
+<option value="13">Damage to the home (Ground 13)</option>
+<option value="14">Antisocial behaviour (Ground 14)</option>
+</optgroup>
+<optgroup label="Less common and specialist reasons">
+<option value="1B">Sale of a Rent to Buy home (Ground 1B)</option>
+<option value="2ZA">The landlord&#x27;s own lease is ending (Ground 2ZA)</option>
+<option value="2ZB">The landlord&#x27;s long fixed lease is ending (Ground 2ZB)</option>
+<option value="2ZC">The building&#x27;s owner takes over as landlord (Ground 2ZC)</option>
+<option value="2ZD">The building&#x27;s owner takes over after a long fixed lease (Ground 2ZD)</option>
+<option value="4">Student halls (Ground 4)</option>
+<option value="5">Home for a minister of religion (Ground 5)</option>
+<option value="5A">Home needed for a farm worker (Ground 5A)</option>
+<option value="5B">Tenant no longer meets job rules (Ground 5B)</option>
+<option value="5C">Tenant no longer works for the landlord (Ground 5C)</option>
+<option value="5D">End of job conditions (Ground 5D)</option>
+<option value="5E">Home needed again as supported housing (Ground 5E)</option>
+<option value="5F">Supported housing no longer fits (Ground 5F)</option>
+<option value="5G">Temporary home for homeless households (Ground 5G)</option>
+<option value="5H">Stepping stone housing (Ground 5H)</option>
+<option value="6A">Temporary home during rebuilding (Ground 6A)</option>
+<option value="6B">Landlord must comply with enforcement action (Ground 6B)</option>
+<option value="7">The tenant has died (Ground 7)</option>
+<option value="7B">No right to rent (Ground 7B)</option>
+<option value="9">Another suitable home is offered (Ground 9)</option>
+<option value="14A">Domestic abuse (Ground 14A)</option>
+<option value="14ZA">Rioting (Ground 14ZA)</option>
+<option value="15">Damage to furniture (Ground 15)</option>
+<option value="17">False information (Ground 17)</option>
+<option value="18">Not taking part in support (Ground 18)</option>
+</optgroup>
+</select>
+<label for="given">Date the notice was given
+<span class="hint">The day the tenant received it. If it came by post, allow a few extra days.</span></label>
+<input type="date" id="given">
+<div id="startbox" class="hidden">
+<label for="start">Date the tenancy began (optional)
+<span class="hint">This reason cannot be used in the first 12 months of a new tenancy.</span></label>
+<input type="date" id="start">
+</div>
+<button id="go" type="button">Check the notice</button>
+</div>
+<div id="out" aria-live="polite"></div>
+
+<div class="note"><b>Important:</b> this is a guide to the dates only. A notice can be wrong for other reasons, and a court makes the final decision. If you have been given a notice, get free advice from <a href="https://england.shelter.org.uk/" rel="noopener">Shelter</a> or <a href="https://www.citizensadvice.org.uk/housing/" rel="noopener">Citizens Advice</a> as soon as you can.</div>
+
+<h2>How eviction works now</h2>
+<ul>
+<li>The landlord must fill in <b>Form 3A</b> and say which numbered reason, or "ground", they are relying on.</li>
+<li>Each reason has a minimum notice period. It is usually <b>4 months</b> when the tenant has done nothing wrong, <b>2 months</b> in some specialist cases, and shorter when the tenant is at fault, for example when rent is owed.</li>
+<li>The tenant <b>does not have to leave during the notice period</b>. When it ends, the landlord can apply to a court for a possession order.</li>
+<li>A landlord usually has <b>up to 12 months</b> to apply to the court after giving the notice.</li>
+<li>With a <b>"must-grant"</b> reason, the court must order the tenant to leave if the landlord proves the reason. With a <b>"court decides"</b> reason, the court only does so if it thinks it is reasonable.</li>
+<li>A court will not order a tenant to leave if the landlord has not dealt with the <b>deposit</b> properly, for example by protecting it in a government-approved scheme. This does not apply to the two antisocial behaviour reasons (Grounds 7A and 14).</li>
+<li>Old-style <b>section 21 "no-fault" notices</b> given before 1 May 2026 usually cannot be used to start an eviction after 31 July 2026.</li>
+</ul>
+
+<h2>Every reason and its notice period</h2>
+<p>All 37 reasons in the government's guide for landlords, in plain English.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Ground</th><th>Reason and when it applies</th><th>Minimum notice</th><th>Type</th></tr></thead>
+<tbody>
+<tr id="ground-1"><td class="n">1</td><td><b>Landlord or close family moving in</b><br>The landlord or a close family member needs to live in the home. It cannot be used in the first 12 months of a new tenancy. Notice can be given during that time, but it must not run out before the 12 months are up.<br><span class="hint">Who can use it: Any private landlord.</span></td><td class="n">4 months</td><td><span class="pill">Must-grant</span></td></tr>
+<tr id="ground-1a"><td class="n">1A</td><td><b>Landlord selling the home</b><br>The landlord plans to sell. It cannot be used in the first 12 months of a new tenancy. Notice can be given during that time, but it must not run out before the 12 months are up.<br><span class="hint">Who can use it: Most private landlords. Most social landlords cannot use it.</span></td><td class="n">4 months</td><td><span class="pill">Must-grant</span></td></tr>
+<tr id="ground-1b"><td class="n">1B</td><td><b>Sale of a Rent to Buy home</b><br>The tenant was offered the chance to buy at the end of a Rent to Buy scheme and did not buy.<br><span class="hint">Who can use it: Registered social housing providers only.</span></td><td class="n">4 months</td><td><span class="pill">Must-grant</span></td></tr>
+<tr id="ground-2"><td class="n">2</td><td><b>Mortgage lender selling the home</b><br>The lender wants the home back to sell it after mortgage payments were missed.<br><span class="hint">Who can use it: The landlord&#x27;s mortgage lender.</span></td><td class="n">4 months</td><td><span class="pill">Must-grant</span></td></tr>
+<tr id="ground-2za"><td class="n">2ZA</td><td><b>The landlord&#x27;s own lease is ending</b><br>The landlord rents the building from someone else and that lease ends within 12 months.<br><span class="hint">Who can use it: Farm landlords, supported housing providers, council-owned companies and registered providers.</span></td><td class="n">4 months</td><td><span class="pill">Must-grant</span></td></tr>
+<tr id="ground-2zb"><td class="n">2ZB</td><td><b>The landlord&#x27;s long fixed lease is ending</b><br>The landlord&#x27;s own lease has not been extended and has ended or will end within 12 months.<br><span class="hint">Who can use it: Landlords who hold a fixed lease of more than 21 years.</span></td><td class="n">4 months</td><td><span class="pill">Must-grant</span></td></tr>
+<tr id="ground-2zc"><td class="n">2ZC</td><td><b>The building&#x27;s owner takes over as landlord</b><br>The landlord&#x27;s own lease has ended and the owner above them has become the direct landlord.<br><span class="hint">Who can use it: The owner above the landlord, in limited cases.</span></td><td class="n">4 months</td><td><span class="pill">Must-grant</span></td></tr>
+<tr id="ground-2zd"><td class="n">2ZD</td><td><b>The building&#x27;s owner takes over after a long fixed lease</b><br>A fixed lease of more than 21 years has run out. The owner has up to 6 months from that date to apply to court.<br><span class="hint">Who can use it: The owner above the landlord.</span></td><td class="n">4 months</td><td><span class="pill">Must-grant</span></td></tr>
+<tr id="ground-4"><td class="n">4</td><td><b>Student halls</b><br>Student accommodation that was let to students in the 12 months before the tenancy began.<br><span class="hint">Who can use it: Universities and colleges only.</span></td><td class="n">2 weeks</td><td><span class="pill">Must-grant</span></td></tr>
+<tr id="ground-4a"><td class="n">4A</td><td><b>Student house needed for new students</b><br>A shared house let to full-time students is needed for a new group of students. It applies in the 1 June to 30 September window before a new academic year. The landlord must have told the tenants in advance that they might use it, and it cannot be used if the tenancy was agreed more than 6 months before it started.<br><span class="hint">Who can use it: Landlords of shared student houses.</span></td><td class="n">4 months</td><td><span class="pill">Must-grant</span></td></tr>
+<tr id="ground-5"><td class="n">5</td><td><b>Home for a minister of religion</b><br>The home normally houses a minister of religion and is needed for that again.<br><span class="hint">Who can use it: Religious bodies.</span></td><td class="n">2 months</td><td><span class="pill">Must-grant</span></td></tr>
+<tr id="ground-5a"><td class="n">5A</td><td><b>Home needed for a farm worker</b><br>The home is needed for someone who works for the landlord in farming.<br><span class="hint">Who can use it: Farm landlords.</span></td><td class="n">2 months</td><td><span class="pill">Must-grant</span></td></tr>
+<tr id="ground-5b"><td class="n">5B</td><td><b>Tenant no longer meets job rules</b><br>The home is normally let to people in certain jobs, such as key workers, and the tenant no longer qualifies.<br><span class="hint">Who can use it: Registered providers only.</span></td><td class="n">2 months</td><td><span class="pill">Must-grant</span></td></tr>
+<tr id="ground-5c"><td class="n">5C</td><td><b>Tenant no longer works for the landlord</b><br>The tenant got the home through their job with the landlord and that job has ended, or the home is needed for a new member of staff.<br><span class="hint">Who can use it: Landlords who house their own staff.</span></td><td class="n">2 months</td><td><span class="pill">Must-grant</span></td></tr>
+<tr id="ground-5d"><td class="n">5D</td><td><b>End of job conditions</b><br>The tenant no longer meets job conditions. GOV.UK says this one starts from 2027.<br><span class="hint">Who can use it: Registered providers only.</span></td><td class="n">2 months</td><td><span class="pill">Must-grant</span></td></tr>
+<tr id="ground-5e"><td class="n">5E</td><td><b>Home needed again as supported housing</b><br>The home is normally supported housing, is let privately for now, and is needed as supported housing again.<br><span class="hint">Who can use it: Supported housing providers.</span></td><td class="n">4 weeks</td><td><span class="pill">Must-grant</span></td></tr>
+<tr id="ground-5f"><td class="n">5F</td><td><b>Supported housing no longer fits</b><br>The home was let as supported housing and, for example, the support or its funding has ended or the tenant&#x27;s needs have changed.<br><span class="hint">Who can use it: Supported housing providers.</span></td><td class="n">4 weeks</td><td><span class="pill">Must-grant</span></td></tr>
+<tr id="ground-5g"><td class="n">5G</td><td><b>Temporary home for homeless households</b><br>The home was temporary housing arranged by the council and the council says it is no longer needed. The landlord has 12 months from the council&#x27;s notice to act.<br><span class="hint">Who can use it: Landlords housing people for the council.</span></td><td class="n">4 weeks</td><td><span class="pill">Must-grant</span></td></tr>
+<tr id="ground-5h"><td class="n">5H</td><td><b>Stepping stone housing</b><br>The tenant paid less than 80% of market rent under written rules about age or work, and no longer meets those rules or the set period has ended.<br><span class="hint">Who can use it: Registered social housing providers and charities.</span></td><td class="n">2 months</td><td><span class="pill">Must-grant</span></td></tr>
+<tr id="ground-6"><td class="n">6</td><td><b>Major rebuilding work</b><br>The home needs to be rebuilt or knocked down and the tenant cannot stay while the work is done. It usually cannot be used in the first 6 months.<br><span class="hint">Who can use it: Landlords planning major works.</span></td><td class="n">4 months</td><td><span class="pill">Must-grant</span></td></tr>
+<tr id="ground-6a"><td class="n">6A</td><td><b>Temporary home during rebuilding</b><br>The tenant was moved here while their own home is rebuilt. Another suitable home must be ready for them.<br><span class="hint">Who can use it: Some social landlords only.</span></td><td class="n">4 months</td><td><span class="pill">Must-grant</span></td></tr>
+<tr id="ground-6b"><td class="n">6B</td><td><b>Landlord must comply with enforcement action</b><br>The home has to be given back so the landlord can comply with enforcement action taken against them. The court can also order the landlord to pay the tenant compensation.<br><span class="hint">Who can use it: Landlords under enforcement action.</span></td><td class="n">4 months</td><td><span class="pill">Must-grant</span></td></tr>
+<tr id="ground-7"><td class="n">7</td><td><b>The tenant has died</b><br>Used when someone inherited the tenancy. It usually cannot be started more than 12 months after the death, and it does not apply to a husband, wife, civil partner or live-in partner who was living there.<br><span class="hint">Who can use it: Any landlord.</span></td><td class="n">2 months</td><td><span class="pill">Must-grant</span></td></tr>
+<tr id="ground-7a"><td class="n">7A</td><td><b>Serious antisocial or criminal behaviour</b><br>The tenant, someone living there or a visitor has been convicted of a serious offence, has broken a court order about antisocial behaviour, or a closure order has been applied for on the home.<br><span class="hint">Who can use it: Any landlord.</span></td><td class="n">No waiting time</td><td><span class="pill">Must-grant</span></td></tr>
+<tr id="ground-7b"><td class="n">7B</td><td><b>No right to rent</b><br>The Home Office has told the landlord that the tenant has no right to rent in the UK.<br><span class="hint">Who can use it: Any landlord.</span></td><td class="n">2 weeks</td><td><span class="pill">Must-grant</span></td></tr>
+<tr id="ground-8"><td class="n">8</td><td><b>Serious rent arrears</b><br>The tenant owes at least 3 months&#x27; rent (if rent is paid monthly) or 13 weeks&#x27; rent (if paid weekly or fortnightly), both on the day notice is given and on the day of the court hearing. Rent owed only because a Universal Credit payment has not arrived does not count.<br><span class="hint">Who can use it: Any landlord.</span></td><td class="n">4 weeks</td><td><span class="pill">Must-grant</span></td></tr>
+<tr id="ground-9"><td class="n">9</td><td><b>Another suitable home is offered</b><br>The tenant has been offered another suitable home.<br><span class="hint">Who can use it: Any landlord.</span></td><td class="n">2 months</td><td><span class="pill c">Court decides</span></td></tr>
+<tr id="ground-10"><td class="n">10</td><td><b>Some rent is owed</b><br>Any amount of rent is owed. The court only orders the tenant to leave if it thinks that is reasonable.<br><span class="hint">Who can use it: Any landlord.</span></td><td class="n">4 weeks</td><td><span class="pill c">Court decides</span></td></tr>
+<tr id="ground-11"><td class="n">11</td><td><b>Rent is often paid late</b><br>The tenant has repeatedly paid the rent late.<br><span class="hint">Who can use it: Any landlord.</span></td><td class="n">4 weeks</td><td><span class="pill c">Court decides</span></td></tr>
+<tr id="ground-12"><td class="n">12</td><td><b>Tenancy agreement broken</b><br>The tenant has broken a rule in the tenancy agreement that is not about rent.<br><span class="hint">Who can use it: Any landlord.</span></td><td class="n">2 weeks</td><td><span class="pill c">Court decides</span></td></tr>
+<tr id="ground-13"><td class="n">13</td><td><b>Damage to the home</b><br>The tenant has let the condition of the home get worse.<br><span class="hint">Who can use it: Any landlord.</span></td><td class="n">2 weeks</td><td><span class="pill c">Court decides</span></td></tr>
+<tr id="ground-14"><td class="n">14</td><td><b>Antisocial behaviour</b><br>The tenant, someone living there or a visitor has behaved antisocially or committed a serious offence in or near the home.<br><span class="hint">Who can use it: Any landlord.</span></td><td class="n">No waiting time</td><td><span class="pill c">Court decides</span></td></tr>
+<tr id="ground-14a"><td class="n">14A</td><td><b>Domestic abuse</b><br>The tenant has been abusive, and the partner or household member they abused has left and is unlikely to return.<br><span class="hint">Who can use it: Social landlords only.</span></td><td class="n">2 weeks</td><td><span class="pill c">Court decides</span></td></tr>
+<tr id="ground-14za"><td class="n">14ZA</td><td><b>Rioting</b><br>The tenant or another adult living there has been convicted of an offence during a riot.<br><span class="hint">Who can use it: Any landlord.</span></td><td class="n">2 weeks</td><td><span class="pill c">Court decides</span></td></tr>
+<tr id="ground-15"><td class="n">15</td><td><b>Damage to furniture</b><br>The tenant has let the condition of the landlord&#x27;s furniture get worse.<br><span class="hint">Who can use it: Any landlord.</span></td><td class="n">2 weeks</td><td><span class="pill c">Court decides</span></td></tr>
+<tr id="ground-17"><td class="n">17</td><td><b>False information</b><br>The tenant, or someone acting for them, gave false information to get the tenancy.<br><span class="hint">Who can use it: Any landlord.</span></td><td class="n">2 weeks</td><td><span class="pill c">Court decides</span></td></tr>
+<tr id="ground-18"><td class="n">18</td><td><b>Not taking part in support</b><br>A tenant in supported housing is not co-operating with the support that comes with the home.<br><span class="hint">Who can use it: Supported housing providers.</span></td><td class="n">4 weeks</td><td><span class="pill c">Court decides</span></td></tr>
+</tbody></table></div>
+<p>Sources: GOV.UK, <a href="https://www.gov.uk/government/publications/grounds-for-possession-guidance-for-landlords-and-letting-agents/grounds-for-possession-guidance-for-landlords-and-letting-agents" rel="noopener">Grounds for possession: guidance for landlords and letting agents</a> and <a href="https://www.gov.uk/evicting-tenants/giving-notice-to-evict-tenants" rel="noopener">Giving notice to evict tenants</a>. Checked on 30 November 2026.</p>
+
+</main>
+<footer><div class="wrap">
+<p><b>Fair Notice</b> is a free, independent guide to the renting rules in England. It is general information, not legal advice, and it is not run by the government. The rules are different in Wales, Scotland and Northern Ireland.</p>
+<p>Facts last checked against GOV.UK on 30 November 2026. If you have been given a notice or are worried about losing your home, get free advice from <a href="https://england.shelter.org.uk/" rel="noopener">Shelter</a> or <a href="https://www.citizensadvice.org.uk/housing/" rel="noopener">Citizens Advice</a>.</p>
+</div></footer>
+<script>
+var GROUNDS={"1":{"name":"Landlord or close family moving in","type":"Must-grant","notice":"4 months","m":4,"d":0,"min12":true},"1A":{"name":"Landlord selling the home","type":"Must-grant","notice":"4 months","m":4,"d":0,"min12":true},"1B":{"name":"Sale of a Rent to Buy home","type":"Must-grant","notice":"4 months","m":4,"d":0},"2":{"name":"Mortgage lender selling the home","type":"Must-grant","notice":"4 months","m":4,"d":0},"2ZA":{"name":"The landlord's own lease is ending","type":"Must-grant","notice":"4 months","m":4,"d":0},"2ZB":{"name":"The landlord's long fixed lease is ending","type":"Must-grant","notice":"4 months","m":4,"d":0},"2ZC":{"name":"The building's owner takes over as landlord","type":"Must-grant","notice":"4 months","m":4,"d":0},"2ZD":{"name":"The building's owner takes over after a long fixed lease","type":"Must-grant","notice":"4 months","m":4,"d":0},"4":{"name":"Student halls","type":"Must-grant","notice":"2 weeks","m":0,"d":14},"4A":{"name":"Student house needed for new students","type":"Must-grant","notice":"4 months","m":4,"d":0},"5":{"name":"Home for a minister of religion","type":"Must-grant","notice":"2 months","m":2,"d":0},"5A":{"name":"Home needed for a farm worker","type":"Must-grant","notice":"2 months","m":2,"d":0},"5B":{"name":"Tenant no longer meets job rules","type":"Must-grant","notice":"2 months","m":2,"d":0},"5C":{"name":"Tenant no longer works for the landlord","type":"Must-grant","notice":"2 months","m":2,"d":0},"5D":{"name":"End of job conditions","type":"Must-grant","notice":"2 months","m":2,"d":0},"5E":{"name":"Home needed again as supported housing","type":"Must-grant","notice":"4 weeks","m":0,"d":28},"5F":{"name":"Supported housing no longer fits","type":"Must-grant","notice":"4 weeks","m":0,"d":28},"5G":{"name":"Temporary home for homeless households","type":"Must-grant","notice":"4 weeks","m":0,"d":28},"5H":{"name":"Stepping stone housing","type":"Must-grant","notice":"2 months","m":2,"d":0},"6":{"name":"Major rebuilding work","type":"Must-grant","notice":"4 months","m":4,"d":0},"6A":{"name":"Temporary home during rebuilding","type":"Must-grant","notice":"4 months","m":4,"d":0},"6B":{"name":"Landlord must comply with enforcement action","type":"Must-grant","notice":"4 months","m":4,"d":0},"7":{"name":"The tenant has died","type":"Must-grant","notice":"2 months","m":2,"d":0},"7A":{"name":"Serious antisocial or criminal behaviour","type":"Must-grant","notice":"No waiting time","m":0,"d":0,"immediate":true},"7B":{"name":"No right to rent","type":"Must-grant","notice":"2 weeks","m":0,"d":14},"8":{"name":"Serious rent arrears","type":"Must-grant","notice":"4 weeks","m":0,"d":28},"9":{"name":"Another suitable home is offered","type":"Court decides","notice":"2 months","m":2,"d":0},"10":{"name":"Some rent is owed","type":"Court decides","notice":"4 weeks","m":0,"d":28},"11":{"name":"Rent is often paid late","type":"Court decides","notice":"4 weeks","m":0,"d":28},"12":{"name":"Tenancy agreement broken","type":"Court decides","notice":"2 weeks","m":0,"d":14},"13":{"name":"Damage to the home","type":"Court decides","notice":"2 weeks","m":0,"d":14},"14":{"name":"Antisocial behaviour","type":"Court decides","notice":"No waiting time","m":0,"d":0,"immediate":true},"14A":{"name":"Domestic abuse","type":"Court decides","notice":"2 weeks","m":0,"d":14},"14ZA":{"name":"Rioting","type":"Court decides","notice":"2 weeks","m":0,"d":14},"15":{"name":"Damage to furniture","type":"Court decides","notice":"2 weeks","m":0,"d":14},"17":{"name":"False information","type":"Court decides","notice":"2 weeks","m":0,"d":14},"18":{"name":"Not taking part in support","type":"Court decides","notice":"4 weeks","m":0,"d":28}};
+
+function parseDay(v){if(!v)return null;var p=v.split('-');var d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));return isNaN(d)?null:d;}
+function addMonths(d,n){var y=d.getUTCFullYear(),m=d.getUTCMonth()+n,day=d.getUTCDate();var last=new Date(Date.UTC(y,m+1,0)).getUTCDate();return new Date(Date.UTC(y,m,Math.min(day,last)));}
+function addDays(d,n){return new Date(d.getTime()+n*86400000);}
+function nice(d){return d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});}
+function later(a,b){return a>b?a:b;}
+function today(){var t=new Date();var m=('0'+(t.getMonth()+1)).slice(-2),d=('0'+t.getDate()).slice(-2);return t.getFullYear()+'-'+m+'-'+d;}
+
+(function(){
+var $=function(i){return document.getElementById(i);};
+$('given').value=today();
+function toggle(){var g=GROUNDS[$('ground').value];$('startbox').classList.toggle('hidden',!g.min12);}
+$('ground').addEventListener('change',toggle);toggle();
+$('go').addEventListener('click',function(){
+  var key=$('ground').value,g=GROUNDS[key],given=parseDay($('given').value),out=$('out');
+  if(!given){out.innerHTML='<div class="result warn"><div class="big">Please enter the date the notice was given.</div></div>';return;}
+  var h='',cls='result',items=[];
+  if(given<parseDay('2026-05-01')){
+    out.innerHTML='<div class="result warn"><div class="big">This notice was given before 1 May 2026</div>Different rules applied then. A notice given before 1 May 2026 can only be used to start a court case for a limited time, and no later than 31 July 2026. This checker covers notices given on or after 1 May 2026.</div>';return;
+  }
+  if(g.immediate){
+    h='<div class="big">No waiting time for Ground '+key+'</div>The landlord can apply to court straight away. The court cannot make an order until at least 14 days after the notice date, which is <b>'+nice(addDays(given,14))+'</b>.';
+  }else{
+    var end=g.m?addMonths(given,g.m):addDays(given,g.d);
+    var start=g.min12?parseDay($('start').value):null,pushed=false;
+    if(start){var yr=addMonths(start,12);if(yr>end){end=yr;pushed=true;}}
+    h='<div class="big">Earliest court date: '+nice(end)+'</div>Ground '+key+' ('+g.name+') needs at least <b>'+g.notice+"</b> of notice. Counting from "+nice(given)+', the landlord cannot apply to court before <b>'+nice(end)+'</b>.';
+    if(pushed)items.push('The date is later than '+g.notice+' because this reason cannot be used in the first 12 months of the tenancy, so the notice must not run out before then.');
+    else if(g.min12)items.push('This reason cannot be used in the first 12 months of a new tenancy. Add the tenancy start date above to check that too.');
+    items.push('If the date written on the notice is earlier than this, the notice may be too short. Get advice before doing anything.');
+  }
+  items.push('The tenant does not have to leave when the notice period ends. The landlord must get a court order first.');
+  items.push(g.type==='Must-grant'?'This is a "must-grant" reason: if the landlord proves it, the court must order the tenant to leave.':'This is a "court decides" reason: the court only orders the tenant to leave if it thinks that is reasonable.');
+  items.push('The landlord usually has up to 12 months from giving the notice to apply to court.');
+  out.innerHTML='<div class="'+cls+'">'+h+'<ul><li>'+items.join('</li><li>')+'</li></ul><p style="margin:10px 0 0"><a href="#ground-'+key.toLowerCase()+'">Read when Ground '+key+' applies</a></p></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+</script>
+</body>
+</html>

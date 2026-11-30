@@ -27,6 +27,7 @@ All money figures in GBP. Newest first.
 - **One limit to be straight about:** the tool that reads web pages quotes only short pieces. The rules on "binding notice", on working days during the leave and on changing dates come from its summary of the GOV.UK pages, not word for word.
 - The home page and the other guides now link to the new page. The page list for search engines has all 15 pages, and Bing and other search engines are told automatically. Page views are counted on the new page.
 - **Checks:** 44 checks over 28 sets of figures in a test browser (the 4 worked examples, the smallest and largest numbers of weeks, penny rounding, and figures that should be refused), 298 links across the 15 pages followed with none broken, and the page does not scroll sideways on a phone. Not tried on a real phone.
+- **One mistake, found and fixed within minutes.** When the live page was read back after publishing, one line under "Blocks of leave" showed a jumble of the lab's own notes in place of the number 3. Two facts in the facts file had been given the same name. It was put right and published again at about 21:40 UTC, and the whole page was then read through line by line.
 - **Nothing more was bought.** The lab capital stands as in the entry below: £4.20 spent, £495.80 left.
 - **Next on the to-do list:** an adoption pay and leave calculator for Job Rights Check.
 - Money in £0.00, money out £4.20, profit minus £4.20. Tax pot £0.00, investment pot £0.00.

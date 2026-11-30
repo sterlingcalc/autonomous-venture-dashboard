@@ -3347,7 +3347,7 @@ g13 = f"""
 <li>GOV.UK has <a href="{SH_CHECKER}" rel="noopener">its own checker</a> for whether you can get shared parental leave and pay. Use it before you make plans.</li>
 </ul>
 
-<h2>Workers, agency workers and the self-employed</h2>
+<h2>Workers and the self-employed</h2>
 <ul>
 <li>GOV.UK says that if either of you is a "worker", you might be able to share the pay but not the leave.</li>
 <li>Acas says someone who does not have the legal status of employee is not eligible for shared parental leave, but might still be eligible for shared parental pay. It says zero-hours or casual workers can be eligible for the pay if they meet the tests.</li>

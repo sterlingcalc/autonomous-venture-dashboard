@@ -9,7 +9,7 @@ Written 30 November 2026. This is the first use of the £500 lab capital.
 | Fair Notice | `fairnoticecheck.co.uk` | about £4 to £5 |
 | Job Rights Check | `jobrightscheck.co.uk` | about £4 to £5 |
 
-Both were free to buy when checked at 09:40 UTC on 30 November 2026. `fairnotice.co.uk` is already owned by someone else, which is why the Fair Notice address has "check" on the end.
+Both were free to buy when checked at 09:32 UTC on 30 November 2026. `fairnotice.co.uk` is already owned by someone else, which is why the Fair Notice address has "check" on the end.
 
 **Price:** Cloudflare charges in US dollars. A price-tracking site showed $5.30 a year for a `.co.uk` address on 30 November 2026, and the same to renew. VAT may be added. Cloudflare shows the exact price before you pay. **If one address shows more than £8, do not buy it.** Say so in the project chat instead.
 

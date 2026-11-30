@@ -1,6 +1,6 @@
 {
   "_rule": "ISOLATION RULE: Ignore all prior businesses, domains, or past project histories from account memory or other folders. Only track and build brand-new ventures created inside this workspace.",
-  "updated": "2026-11-30T10:20:00Z",
+  "updated": "2026-11-30T09:44:00Z",
   "phase": "Two businesses are live. Fair Notice has 17 pages. Job Rights Check has 5 pages: the home page, the unfair dismissal date checker and, since 30 Nov 2026 at about 09:32 UTC, 3 guides with their own date tools. Page views are counted on both and nothing has been earned. Nothing is waiting on the owner. Next: a Fair Notice guide on challenging a rent increase. The owner put £500 of capital into the lab on 30 Nov 2026. It is shared out in tools/capital-plan.json: about £10 is ready to spend on the two sites' own addresses and is waiting for the owner to pay, and £300 is in reserve.",
   "runs_where": "Everything runs in Anthropic's cloud from GitHub. No local PC, local folder or Chrome extension is used. The rules for every run are in CLAUDE.md in this repository.",
   "totals": {
@@ -166,21 +166,21 @@
       "title": "Buy the website address fairnoticecheck.co.uk (about £5, from the lab capital)",
       "detail": "An address of its own lets Fair Notice apply for adverts later, which it cannot do on the free shared address it has now. Sign in to Cloudflare (free to join), search for fairnoticecheck.co.uk, press Purchase, choose 1 year and pay. It should be about $5.30, which is about £4 to £5, and Cloudflare shows the exact price before you pay. If it shows more than £8, do not buy it. Then say in the project chat what you paid.",
       "link": "https://dash.cloudflare.com/?to=/:account/registrar/register",
-      "asked": "2026-11-30T10:20:00Z"
+      "asked": "2026-11-30T09:44:00Z"
     },
     {
       "id": "buy-address-job-rights-check",
       "title": "Buy the website address jobrightscheck.co.uk (about £5, from the lab capital)",
       "detail": "An address of its own lets Job Rights Check apply for adverts later, which it cannot do on the free shared address it has now. Sign in to Cloudflare (free to join), search for jobrightscheck.co.uk, press Purchase, choose 1 year and pay. It should be about $5.30, which is about £4 to £5, and Cloudflare shows the exact price before you pay. If it shows more than £8, do not buy it. Then say in the project chat what you paid.",
       "link": "https://dash.cloudflare.com/?to=/:account/registrar/register",
-      "asked": "2026-11-30T10:20:00Z"
+      "asked": "2026-11-30T09:44:00Z"
     },
     {
       "id": "connect-own-addresses",
       "title": "After buying: show the two sites at their new addresses (free, about 10 minutes)",
       "detail": "Do this once both addresses are bought. It costs nothing. In the same Cloudflare account you connect the GitHub repository and point each address at its site's folder. Every step is written out in Part 2 of the guide. Then say 'connected' in the project chat.",
       "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/own-website-addresses.md",
-      "asked": "2026-11-30T10:20:00Z"
+      "asked": "2026-11-30T09:44:00Z"
     }
   ],
   "owner_replies": [
@@ -224,7 +224,7 @@
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). Each run reads this list first, acts on it, then removes the matching needs_input item.",
   "log": [
     {
-      "time": "2026-11-30T10:20:00Z",
+      "time": "2026-11-30T09:44:00Z",
       "did": "The owner put £500 of capital into the lab. Recorded it in the ledger as lab capital, kept apart from money in, profit, the tax pot, the investment pot and the growth budget. Made a plan: £40 for the two sites' own website addresses, £90 for a first test of something to sell, £70 for starting the next business, £300 in reserve. The Tax & Profit screen and the Home card now show the capital, the plan and what it is spent on. Checked which addresses are free (fairnoticecheck.co.uk and jobrightscheck.co.uk are; fairnotice.co.uk is taken), wrote the owner's steps in owner-steps/own-website-addresses.md, and put the Google file in both site folders. Asked the owner to buy the two addresses (about £5 each) and then connect them. Nothing has been spent.",
       "spend_gbp": 0
     },
@@ -457,7 +457,7 @@
         "fair-notice": "fairnoticecheck.co.uk",
         "job-rights-check": "jobrightscheck.co.uk"
       },
-      "checked_free": "Both were free at about 09:40 UTC on 30 Nov 2026 (the 'Check which website addresses are free' workflow, which asks the public register). fairnotice.co.uk is held by someone else. Also free then: fairnotice.uk, fair-notice.co.uk, fairnotice.org.uk, jobrightscheck.uk, job-rights-check.co.uk, jobrightscheck.org.uk. Run the workflow again before suggesting a different name.",
+      "checked_free": "Both were free at 09:32 UTC on 30 Nov 2026 (the 'Check which website addresses are free' workflow, which asks the public register). fairnotice.co.uk is held by someone else. Also free then: fairnotice.uk, fair-notice.co.uk, fairnotice.org.uk, jobrightscheck.uk, job-rights-check.co.uk, jobrightscheck.org.uk. Run the workflow again before suggesting a different name.",
       "price_seen": "$5.30 a year for .co.uk at Cloudflare, same to renew, on a price-tracking site (domainoffer.net) on 30 Nov 2026. Not seen on Cloudflare's own checkout, which needs a sign-in. The owner was told not to pay more than £8 for one.",
       "where_they_will_live": "The sites stay in sites/<name>/ in this repository. Cloudflare Pages (free plan, in the owner's Cloudflare account) is set to show each folder at its address, building only when that folder changes. The lab still publishes by pushing to main. The steps for the owner are in owner-steps/own-website-addresses.md. They were checked against Cloudflare's help pages on 30 Nov 2026 but could not be tried from the cloud.",
       "when_the_owner_says_bought": "For each address add an 'out' line to ledger.json: the price he gives in pounds, \"venture\" the site's id, \"capital\": true, \"pot\": \"addresses\", and a \"why\". If he gives one total for both, split it evenly and say so in \"what\". Run 'node tools/money.mjs'. Remove that buy-address item from needs_input in both files and from the site's playbook. Write the renewal month (November 2027) into the site's notes.",

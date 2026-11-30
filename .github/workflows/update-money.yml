@@ -12,6 +12,7 @@ on:
     paths:
       - ledger.json
       - tools/money.config.json
+      - tools/capital-plan.json
       - tools/money.mjs
   workflow_dispatch:
 

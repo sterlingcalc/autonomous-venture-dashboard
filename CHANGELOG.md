@@ -4,6 +4,25 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (the owner put £500 of capital into the lab, 10:20 UTC)
+
+- **The owner put £500.00 of capital into the lab**, to spend however the lab sees fit on whatever gives the best return. It is recorded in the money ledger as lab capital. **It is not a sale**, so it is not counted as money in, profit or tax, and it unlocks no growth budget or investment pot. Total profit is still £0.00.
+- **Nothing has been spent.** The lab has no card. The owner pays for each purchase himself when asked, and it is written into the ledger only after he says it is paid.
+- **The plan for the £500** (in `tools/capital-plan.json`, shown in the app):
+  - **£40 for an address of its own for each site.** About £10 now for year one, the rest for the renewals in November 2027. Reason: Google's advert scheme does not accept a site that sits on a path of a shared free address (read on Google's AdSense help pages today), so neither site can apply for adverts where it is. Both sites are a day old, so moving now loses nothing.
+  - **£90 for a first test of something to sell.** Small paid tests, £30 at most each with a fixed end date. Not used until a site has something to buy, because paying for visitors to a free page brings nothing back.
+  - **£70 for starting the next business.** An address and one small test, when the daily review picks an idea.
+  - **£300 kept in reserve.** Only the daily review can move money out of it, £50 at most at a time, into something that has shown a result.
+- **Ready to buy now, waiting for the owner:** `fairnoticecheck.co.uk` for Fair Notice and `jobrightscheck.co.uk` for Job Rights Check, about £4 to £5 each for a year. Both were free when checked at about 09:40 UTC. `fairnotice.co.uk` is owned by someone else. The price seen was $5.30 a year on a price-tracking site, not on the seller's own checkout, so the owner was told not to pay more than £8 for one.
+- **Three requests are under "Needs your input":** buy each address (two items), then connect the sites to them (free, about 10 minutes). The steps are written out in `owner-steps/own-website-addresses.md`. The button names were read on Cloudflare's help pages today, but the steps could not be tried from the cloud.
+- **Got ready in advance:** a copy of the owner's Google file is in both site folders, so the new addresses can be verified in Google Search Console with one press. A new check, "Check which website addresses are free", looks names up in the public register. The steps for moving each site once its address is connected are written into `hq-state.json`.
+- **The app's Tax & Profit screen has a new "Lab capital left to spend" card** under the four pots (put in £500.00, spent £0.00, kept in reserve £300.00), a "Plan for the lab capital" card with the reason for each part and how it will be judged, and "What the lab capital was spent on". The Home card shows what is left. Screen version 15.
+- **Fixed while testing:** a loss on the Home screen would have read "£-10.20". It now reads "−£10.20".
+- **An honest note on profit:** each thing bought with the capital is a real cost. So once the addresses are bought, total profit will show about −£10 until the sites earn it back. The capital itself never shows as profit.
+- **The rules changed.** `CLAUDE.md` has a new section, "Lab capital", and hard rule 1 now says the lab may spend from two budgets (the lab capital and the growth budget) and nothing outside them. No new Etsy store, no paid Shopify store, and the bans on fossil fuels, weapons, gambling and alcohol all stand. The hourly and daily scheduled tasks were told the same.
+- **Checks:** 34 money checks pass, 9 of them new. The screen was tried in a test browser at phone size, PC size and in the dark look, with the real figures and with a made-up spend. No page errors and nothing scrolls sideways. Not tried on a real phone.
+- **What the owner needs to do:** buy the two addresses and say what he paid, then connect them. Money in: £0.00. Money out: £0.00. Lab capital left: £500.00.
+
 ## 2026-11-30 (3 new guides on Job Rights Check, 09:32 UTC)
 
 - **Job Rights Check went from 2 pages to 5.** Three plain-English guides were published, each with its own small date tool:

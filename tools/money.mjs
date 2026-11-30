@@ -18,6 +18,11 @@
 //  - The growth budget is a share of all money received (10p in the £1), worked out before tax and before
 //    the investment pot. It is the most the lab may spend on growing the businesses. A cost paid from it is
 //    an ordinary "out" line marked "growth": true with a "why". A ledger that spends past the budget is refused.
+//  - Lab capital is money the owner puts into the lab to spend on the businesses (a "capital_in" line).
+//    It is not a sale, not profit and not taxed, so it never touches money in, the tax pot, the investment
+//    pot, the growth budget or the safe-to-spend profit. A cost paid from it is an ordinary "out" line marked
+//    "capital": true with a "why" and the "pot" of the plan it comes from (tools/capital-plan.json).
+//    A ledger that spends more capital than was put in, or more than a pot of the plan holds, is refused.
 //  - This repository is public, so a ledger line must never hold a customer's name, an email address,
 //    an order number or payout details. A line that looks like it holds an email address is refused.
 //  - The "sales" block and every other part of data.json are left as they were.
@@ -32,12 +37,14 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DATA_FILE = path.join(ROOT, "data.json");
 const LEDGER_FILE = path.join(ROOT, "ledger.json");
 const CONFIG_FILE = path.join(ROOT, "tools", "money.config.json");
+const PLAN_FILE = path.join(ROOT, "tools", "capital-plan.json");
 
 const TIME_ZONE = "Europe/London";
-const TYPES = ["in", "out", "tax_paid", "invested"];
+const TYPES = ["in", "out", "tax_paid", "invested", "capital_in"];
 const SHARED = "lab";            // a cost or payment that belongs to no single business
 const RECENT_LINES = 50;         // how many ledger lines the app lists
 const GROWTH_LINES = 100;        // how many growth budget lines the app lists
+const CAPITAL_LINES = 100;       // how many lab capital lines the app lists
 const HISTORY_DAYS = 60;         // how many days the profit chart keeps
 const TRADING_ALLOWANCE_PENCE = 100000; // £1,000, checked on GOV.UK (see money.config.json)
 
@@ -80,7 +87,8 @@ const longDay = (day) => new Date(day + "T12:00:00Z").toLocaleDateString("en-GB"
 // Returns a list of plain-English problems. An empty list means the ledger is fine.
 // "growthPct" is the growth budget's share of money received. When it is given, a growth spend that
 // would take the budget below zero on the day it was made is refused.
-export function checkLedger(ledger, ventureIds, today, growthPct) {
+// "plan" is tools/capital-plan.json. When it is given, each capital spend must name one of its pots and fit inside it.
+export function checkLedger(ledger, ventureIds, today, growthPct, plan) {
   const problems = [];
   if (!ledger || !Array.isArray(ledger.entries)) return ["ledger.json must have a list called \"entries\"."];
   ledger.entries.forEach((e, i) => {
@@ -88,7 +96,7 @@ export function checkLedger(ledger, ventureIds, today, growthPct) {
     if (!e || typeof e !== "object") { problems.push(`${where}: is not a ledger line.`); return; }
     if (!isDay(e.date)) problems.push(`${where}: "date" must be a real day written like 2026-11-30.`);
     else if (e.date > today) problems.push(`${where}: the date is in the future. Only record money once it has really moved.`);
-    if (!TYPES.includes(e.type)) problems.push(`${where}: "type" must be "in", "out", "tax_paid" or "invested".`);
+    if (!TYPES.includes(e.type)) problems.push(`${where}: "type" must be "in", "out", "tax_paid", "invested" or "capital_in".`);
     const amount = Number(e.amount_gbp);
     if (typeof e.amount_gbp !== "number" || !isFinite(amount) || amount <= 0) problems.push(`${where}: "amount_gbp" must be a number above 0. Use "type" to say whether it came in or went out.`);
     else if (Math.abs(amount * 100 - Math.round(amount * 100)) > 1e-6) problems.push(`${where}: "amount_gbp" has more than 2 decimal places.`);
@@ -103,15 +111,32 @@ export function checkLedger(ledger, ventureIds, today, growthPct) {
       if (typeof e.why !== "string" || e.why.trim().length < 10) problems.push(`${where}: a growth budget line needs a "why" that says in plain English how it helps the lab.`);
       else if (e.why.length > 240) problems.push(`${where}: "why" is longer than 240 characters.`);
       else if (/[^\s@]+@[^\s@]+\.[^\s@]+/.test(e.why)) problems.push(`${where}: "why" looks like it holds an email address. This file is public, so leave private details out.`);
-    } else if (e.why !== undefined && (e.growth === undefined || e.growth === false)) problems.push(`${where}: "why" is only for a line marked "growth": true.`);
+    } else if (e.capital === true) {
+      if (e.type !== "out" && e.type !== "in") problems.push(`${where}: only a cost ("out"), or money back from one ("in"), can be marked "capital".`);
+      if (typeof e.why !== "string" || e.why.trim().length < 10) problems.push(`${where}: a lab capital line needs a "why" that says in plain English how it helps the lab.`);
+      else if (e.why.length > 240) problems.push(`${where}: "why" is longer than 240 characters.`);
+      else if (/[^\s@]+@[^\s@]+\.[^\s@]+/.test(e.why)) problems.push(`${where}: "why" looks like it holds an email address. This file is public, so leave private details out.`);
+      if (typeof e.pot !== "string" || !/^[a-z0-9-]{2,40}$/.test(e.pot)) problems.push(`${where}: a lab capital line needs a "pot": the id of the part of the plan in tools/capital-plan.json it comes from.`);
+    } else if (e.why !== undefined && (e.growth === undefined || e.growth === false) && (e.capital === undefined || e.capital === false)) problems.push(`${where}: "why" is only for a line marked "growth": true or "capital": true.`);
+    if (e.capital !== undefined && e.capital !== true && e.capital !== false) problems.push(`${where}: "capital" must be true or left out.`);
+    if (e.capital === true && e.growth === true) problems.push(`${where}: a line is paid from the growth budget or from lab capital, never both.`);
+    if (e.pot !== undefined && e.capital !== true) problems.push(`${where}: "pot" is only for a line marked "capital": true.`);
+    if (e.type === "capital_in" && e.venture !== SHARED) problems.push(`${where}: capital put in by the owner belongs to the whole lab, so "venture" must be "${SHARED}".`);
+    if (e.type === "capital_in" && (e.growth !== undefined || e.capital !== undefined)) problems.push(`${where}: a "capital_in" line takes no "growth" or "capital" mark.`);
   });
   if (!problems.length && growthPct !== undefined) problems.push(...checkGrowthLimit(ledger.entries, growthPct));
+  if (!problems.length) problems.push(...checkCapitalLimit(ledger.entries));
+  if (!problems.length && plan !== undefined) problems.push(...checkPlan(plan, ledger.entries));
   return problems;
 }
 
 const isGrowthSpend = (e) => e.growth === true && e.type === "out";
 const isGrowthRefund = (e) => e.growth === true && e.type === "in";
-const isRevenue = (e) => e.type === "in" && e.growth !== true;
+const isCapitalIn = (e) => e.type === "capital_in";
+const isCapitalSpend = (e) => e.capital === true && e.type === "out";
+const isCapitalRefund = (e) => e.capital === true && e.type === "in";
+// Money received from the businesses. Money back from a spend, and capital the owner put in, are not sales.
+const isRevenue = (e) => e.type === "in" && e.growth !== true && e.capital !== true;
 // The budget is rounded down to the penny, so it can never be a penny over.
 const growthShare = (revenuePence, pct) => Math.floor(revenuePence * pct / 100 + 1e-9);
 
@@ -131,6 +156,62 @@ function checkGrowthLimit(list, pct) {
       problems.push(`Line ${i + 1} ("${String(e.what).slice(0, 40)}"): this growth spend of ${gbp(p)} is more than the growth budget had left on that day (${gbp(Math.max(0, left))}). The budget is ${pct}p of every £1 received.`);
     }
     spent += p;
+  }
+  return problems;
+}
+
+// Walks through the lab capital spends in date order. Each one must fit inside the capital that had been
+// put in by that day, less what was already spent (money back from a spend counts as unspent again).
+function checkCapitalLimit(list) {
+  const problems = [];
+  const gbp = (p) => "£" + (p / 100).toFixed(2);
+  const spends = list.map((e, i) => ({ e, i })).filter((x) => isCapitalSpend(x.e)).sort((a, b) => (a.e.date < b.e.date ? -1 : a.e.date > b.e.date ? 1 : a.i - b.i));
+  let spent = 0;
+  for (const { e, i } of spends) {
+    const putIn = list.filter((o) => isCapitalIn(o) && o.date <= e.date).reduce((sum, o) => sum + pence(o.amount_gbp), 0);
+    const back = list.filter((o) => isCapitalRefund(o) && o.date <= e.date).reduce((sum, o) => sum + pence(o.amount_gbp), 0);
+    const left = putIn - (spent - back);
+    const p = pence(e.amount_gbp);
+    if (p > left) {
+      problems.push(`Line ${i + 1} ("${String(e.what).slice(0, 40)}"): this lab capital spend of ${gbp(p)} is more than the lab capital had left on that day (${gbp(Math.max(0, left))}).`);
+    }
+    spent += p;
+  }
+  return problems;
+}
+
+// Checks the plan for the lab capital (tools/capital-plan.json) against the ledger: the pots must not add
+// up to more than was put in, and no pot may have more spent from it than it holds.
+export function checkPlan(plan, list) {
+  const problems = [];
+  const gbp = (p) => "£" + (p / 100).toFixed(2);
+  if (!plan || !Array.isArray(plan.pots)) return ["tools/capital-plan.json must have a list called \"pots\"."];
+  const seen = new Set();
+  let planned = 0;
+  for (const pot of plan.pots) {
+    const where = `Capital plan pot "${pot && pot.id}"`;
+    if (!pot || typeof pot.id !== "string" || !/^[a-z0-9-]{2,40}$/.test(pot.id)) { problems.push("tools/capital-plan.json: every pot needs a short \"id\" in small letters, like \"reserve\"."); continue; }
+    if (seen.has(pot.id)) problems.push(`${where}: this id is used twice.`);
+    seen.add(pot.id);
+    if (typeof pot.name !== "string" || pot.name.trim().length < 3 || pot.name.length > 80) problems.push(`${where}: needs a short plain-English "name".`);
+    if (typeof pot.planned_gbp !== "number" || !isFinite(pot.planned_gbp) || pot.planned_gbp < 0 || Math.abs(pot.planned_gbp * 100 - Math.round(pot.planned_gbp * 100)) > 1e-6) problems.push(`${where}: "planned_gbp" must be a number of pounds, 0 or more.`);
+    else planned += pence(pot.planned_gbp);
+    if (typeof pot.why !== "string" || pot.why.trim().length < 10 || pot.why.length > 400) problems.push(`${where}: needs a "why" in plain English (400 characters at most).`);
+    for (const key of ["status", "measure"]) if (pot[key] !== undefined && (typeof pot[key] !== "string" || pot[key].length > 400)) problems.push(`${where}: "${key}" must be plain text of 400 characters at most.`);
+    for (const key of ["name", "why", "status", "measure"]) if (typeof pot[key] === "string" && /[^\s@]+@[^\s@]+\.[^\s@]+/.test(pot[key])) problems.push(`${where}: "${key}" looks like it holds an email address. This file is public, so leave private details out.`);
+  }
+  if (problems.length) return problems;
+  const putIn = list.filter(isCapitalIn).reduce((sum, e) => sum + pence(e.amount_gbp), 0);
+  if (planned > putIn) problems.push(`tools/capital-plan.json: the pots add up to ${gbp(planned)}, which is more than the ${gbp(putIn)} of lab capital put in.`);
+  const spentBy = new Map();
+  list.forEach((e, i) => {
+    if (e.capital !== true) return;
+    if (!seen.has(e.pot)) { problems.push(`Line ${i + 1} ("${String(e.what).slice(0, 40)}"): "pot" must be one of the pots in tools/capital-plan.json (${[...seen].join(", ") || "none yet"}).`); return; }
+    spentBy.set(e.pot, (spentBy.get(e.pot) || 0) + (e.type === "out" ? 1 : -1) * pence(e.amount_gbp));
+  });
+  for (const pot of plan.pots) {
+    const spent = spentBy.get(pot.id) || 0;
+    if (spent > pence(pot.planned_gbp)) problems.push(`Capital plan pot "${pot.id}": ${gbp(spent)} has been spent from it but it only holds ${gbp(pence(pot.planned_gbp))}. Move money between the pots in tools/capital-plan.json first, and say why in the changelog.`);
   }
   return problems;
 }
@@ -175,7 +256,8 @@ function investmentApp(config) {
 }
 
 // Works out everything the "Tax & Profit" screen shows. Changes nothing on disk.
-export function buildMoney(ledger, config, ventures, now = new Date()) {
+// "plan" is tools/capital-plan.json (how the lab capital is shared out). It may be left out.
+export function buildMoney(ledger, config, ventures, now = new Date(), plan = null) {
   const today = ukDay(now);
   const pct = potPercent(config);
   const investPct = investPercent(config);
@@ -192,7 +274,8 @@ export function buildMoney(ledger, config, ventures, now = new Date()) {
     return years.get(id);
   };
   const perBusiness = new Map(ventures.map((v) => [v.id, { in: 0, out: 0 }]));
-  const totals = { in: 0, out: 0, paid: 0, invested: 0, growthSpent: 0 };
+  const totals = { in: 0, out: 0, paid: 0, invested: 0, growthSpent: 0, capitalIn: 0, capitalSpent: 0 };
+  const capitalByPot = new Map();
 
   for (const e of entries) {
     if (e.type === "tax_paid") {
@@ -206,8 +289,20 @@ export function buildMoney(ledger, config, ventures, now = new Date()) {
       totals.invested += e.p;
       continue;
     }
+    if (isCapitalIn(e)) {
+      // Capital the owner puts in is his own money, not a sale. It is not profit and it is not taxed.
+      totals.capitalIn += e.p;
+      continue;
+    }
     const y = yearFor(taxYearOf(e.date).id);
     if (!perBusiness.has(e.venture)) perBusiness.set(e.venture, { in: 0, out: 0 });
+    if (isCapitalRefund(e)) {
+      // Money back from a capital spend is not a sale. It makes the costs smaller and goes back into the capital.
+      y.out -= e.p; totals.out -= e.p; perBusiness.get(e.venture).out -= e.p;
+      totals.capitalSpent -= e.p;
+      capitalByPot.set(e.pot, (capitalByPot.get(e.pot) || 0) - e.p);
+      continue;
+    }
     if (isGrowthRefund(e)) {
       // Money back from a growth spend is not a sale. It makes the costs smaller and goes back into the budget.
       y.out -= e.p; totals.out -= e.p; perBusiness.get(e.venture).out -= e.p;
@@ -219,6 +314,11 @@ export function buildMoney(ledger, config, ventures, now = new Date()) {
     perBusiness.get(e.venture)[e.type] += e.p;
     // A growth spend is an ordinary business cost that is also counted against the growth budget.
     if (isGrowthSpend(e)) totals.growthSpent += e.p;
+    // A lab capital spend is an ordinary business cost too, counted against the capital and its pot of the plan.
+    if (isCapitalSpend(e)) {
+      totals.capitalSpent += e.p;
+      capitalByPot.set(e.pot, (capitalByPot.get(e.pot) || 0) + e.p);
+    }
   }
 
   const thisYear = taxYearOf(today);
@@ -254,6 +354,21 @@ export function buildMoney(ledger, config, ventures, now = new Date()) {
   // What is left of the growth budget is kept back too, so it is still there when the lab comes to spend it.
   const safe = Math.max(0, profit - totals.paid - pot - totals.invested - investPot - growthLeft);
 
+  // Lab capital: what the owner put in, what has been spent from it, and how the rest is shared out.
+  const capitalSpent = Math.max(0, totals.capitalSpent);
+  const capitalLeft = Math.max(0, totals.capitalIn - capitalSpent);
+  const planPots = plan && Array.isArray(plan.pots) ? plan.pots : [];
+  const pots = planPots.map((pot) => {
+    const planned = pence(pot.planned_gbp), spent = Math.max(0, capitalByPot.get(pot.id) || 0);
+    return {
+      id: pot.id, name: pot.name, planned_gbp: pounds(planned), spent_gbp: pounds(spent), left_gbp: pounds(Math.max(0, planned - spent)),
+      ...(pot.reserve === true ? { reserve: true } : {}),
+      why: pot.why, ...(pot.status ? { status: pot.status } : {}), ...(pot.measure ? { measure: pot.measure } : {}),
+    };
+  });
+  const plannedTotal = planPots.reduce((sum, pot) => sum + pence(pot.planned_gbp), 0);
+  const reserveLeft = pots.filter((p) => p.reserve).reduce((sum, p) => sum + pence(p.left_gbp), 0);
+
   const newestFirst = [...entries].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : b.order - a.order));
   const lastDay = newestFirst.length ? newestFirst[0].date : "";
 
@@ -269,6 +384,10 @@ export function buildMoney(ledger, config, ventures, now = new Date()) {
     "The investment pot is a figure for budgeting, not advice on what to invest in. No money is ever moved for you.",
     `The growth budget is ${growthPct}p of every £1 received, worked out before costs, before tax and before the investment pot. It is the most that can be spent on growing the businesses. Until money comes in it is £0.00 and nothing is spent.`,
     "A cost paid from the growth budget is a normal business cost, so it lowers the profit, and the tax pot and investment pot with it. Each one is listed with the reason for it.",
+    ...(totals.capitalIn > 0 ? [
+      "Lab capital is the owner's own money put in for the lab to spend on the businesses. It is not a sale, so it is never counted as money in or profit, it is not taxed, and it unlocks no growth budget or investment pot.",
+      "A cost paid from lab capital is a normal business cost. It is listed with the reason for it, and it lowers the profit and the tax pot like any other cost. Nothing is bought until the owner has paid for it himself.",
+    ] : []),
     "Safe-to-spend profit is what is left after the tax pot, any tax already paid, the investment pot, anything already invested and the part of the growth budget not yet spent.",
     `Rates were last checked on GOV.UK on ${longDay(config.checked)}, for the tax year ${config.checked_for_tax_year.replace("-", " to 20")}.`,
   ];
@@ -301,6 +420,23 @@ export function buildMoney(ledger, config, ventures, now = new Date()) {
           ...(isGrowthRefund(e) ? { refund: true } : {}),
         })),
       },
+      capital: {
+        put_in_gbp: pounds(totals.capitalIn),
+        spent_gbp: pounds(capitalSpent),
+        left_gbp: pounds(capitalLeft),
+        reserve_gbp: pounds(Math.min(reserveLeft, capitalLeft)),
+        to_use_gbp: pounds(Math.max(0, capitalLeft - reserveLeft)),
+        not_planned_gbp: pounds(Math.max(0, totals.capitalIn - plannedTotal)),
+        ...(plan && plan.updated ? { plan_updated: plan.updated } : {}),
+        pots,
+        items: entries.filter((e) => e.capital === true).length,
+        // Capital put in, newest first, then every lab capital spend, newest first, with the reason for it.
+        put_in: newestFirst.filter(isCapitalIn).map((e) => ({ date: e.date, amount_gbp: pounds(e.p), what: e.what })),
+        log: newestFirst.filter((e) => e.capital === true).slice(0, CAPITAL_LINES).map((e) => ({
+          date: e.date, venture: e.venture, name: names[e.venture] || e.venture, amount_gbp: pounds(e.p), what: e.what, why: e.why, pot: e.pot,
+          ...(isCapitalRefund(e) ? { refund: true } : {}),
+        })),
+      },
       safe_to_spend_gbp: pounds(safe),
       pot_percent: pct,
       band: config.band,
@@ -315,6 +451,7 @@ export function buildMoney(ledger, config, ventures, now = new Date()) {
       recent: newestFirst.slice(0, RECENT_LINES).map((e) => ({
         date: e.date, venture: e.venture, name: names[e.venture] || e.venture, type: e.type, amount_gbp: pounds(e.p), what: e.what,
         ...(e.growth === true ? { growth: true } : {}),
+        ...(e.capital === true ? { capital: true } : {}),
       })),
       assumptions,
     },
@@ -353,20 +490,25 @@ async function main() {
   const config = JSON.parse(await readFile(CONFIG_FILE, "utf8"));
   const ventures = (data.ventures || []).filter((v) => v && v.id).map((v) => ({ id: v.id, name: v.name || v.id }));
   const now = new Date();
+  // The plan for the lab capital. With no file there is no plan, and then no capital may be spent.
+  let plan;
+  try { plan = JSON.parse(await readFile(PLAN_FILE, "utf8")); } catch (e) { if (e.code !== "ENOENT") throw new Error("tools/capital-plan.json could not be read: " + e.message); plan = { pots: [] }; }
 
-  const problems = checkLedger(ledger, ventures.map((v) => v.id), ukDay(now), growthPercent(config));
+  const problems = checkLedger(ledger, ventures.map((v) => v.id), ukDay(now), growthPercent(config), plan);
   if (problems.length) {
     console.error("The ledger has a problem, so nothing was saved:");
     for (const p of problems) console.error(" - " + p);
     process.exit(1);
   }
 
-  const result = buildMoney(ledger, config, ventures, now);
+  const result = buildMoney(ledger, config, ventures, now, plan);
   const m = result.money;
   const gbp = (n) => "£" + Number(n).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   console.log(`Ledger lines: ${m.entries}. Money in ${gbp(m.money_in_gbp)}, money out ${gbp(m.money_out_gbp)}, profit ${gbp(m.profit_gbp)}.`);
   console.log(`Tax pot to set aside ${gbp(m.tax_pot_gbp)} (${m.pot_percent}% of profit). Investment pot to put in ${gbp(m.investment_pot_gbp)} (${m.investment_percent}% of profit before tax).`);
   console.log(`Growth budget: ${m.growth.percent}% of ${gbp(m.growth.gross_revenue_gbp)} received is ${gbp(m.growth.unlocked_gbp)} unlocked, ${gbp(m.growth.spent_gbp)} spent, ${gbp(m.growth.left_gbp)} left to spend.`);
+  console.log(`Lab capital: ${gbp(m.capital.put_in_gbp)} put in by the owner, ${gbp(m.capital.spent_gbp)} spent, ${gbp(m.capital.left_gbp)} left (${gbp(m.capital.to_use_gbp)} to use, ${gbp(m.capital.reserve_gbp)} in reserve). Not counted as profit and not taxed.`);
+  for (const p of m.capital.pots) console.log(`   ${p.id}: ${gbp(p.left_gbp)} left of ${gbp(p.planned_gbp)} (${p.name})`);
   console.log(`Safe-to-spend profit ${gbp(m.safe_to_spend_gbp)}.`);
   if (m.rates_need_checking) console.log("A new tax year has started. Check the rates on GOV.UK and update tools/money.config.json.");
   if (checkOnly) { console.log("Check only: nothing was saved."); return; }

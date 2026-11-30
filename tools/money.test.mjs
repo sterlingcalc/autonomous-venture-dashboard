@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { buildMoney, checkLedger, applyToData, sameFigures, taxYearOf, ukDay } from "./money.mjs";
+import { buildMoney, checkLedger, checkPlan, applyToData, sameFigures, taxYearOf, ukDay } from "./money.mjs";
 
 const config = JSON.parse(await readFile(new URL("./money.config.json", import.meta.url), "utf8"));
 const ventures = [{ id: "fair-notice", name: "Fair Notice" }, { id: "second", name: "Second Shop" }];
@@ -317,4 +317,108 @@ test("nothing private can reach the app: only the agreed fields are copied from 
   ]).money;
   assert.deepEqual(Object.keys(g.recent[0]).sort(), ["amount_gbp", "date", "growth", "name", "type", "venture", "what"]);
   assert.deepEqual(Object.keys(g.growth.log[0]).sort(), ["amount_gbp", "date", "name", "venture", "what", "why"]);
+});
+
+// ---------- lab capital (owner's cash injection, 30 Nov 2026) ----------
+
+const PLAN = { updated: "2026-11-30", pots: [
+  { id: "addresses", name: "Website addresses", planned_gbp: 40, why: "An address of its own for each site." },
+  { id: "tests", name: "Small tests", planned_gbp: 160, why: "Small paid tests with a fixed end date.", status: "Waiting.", measure: "Money back for each pound." },
+  { id: "reserve", name: "Reserve", planned_gbp: 300, reserve: true, why: "Kept back until a test shows a result." },
+] };
+const capIn = (date, amount = 500) => line(date, "lab", "capital_in", amount, "Capital put in by the owner");
+const capOut = (date, venture, amount, pot = "addresses", what = "Website address") => line(date, venture, "out", amount, what, { capital: true, pot, why: "Lets the site apply for adverts later." });
+const runPlan = (entries) => buildMoney({ entries }, config, ventures, NOW, PLAN);
+const ids = ventures.map((v) => v.id);
+
+test("capital put in by the owner is not money in, not profit and not taxed", () => {
+  const { money, profit_gbp, revenue } = runPlan([capIn("2026-11-30")]);
+  assert.equal(profit_gbp, 0);
+  assert.deepEqual([money.money_in_gbp, money.money_out_gbp, money.profit_gbp, money.tax_pot_gbp, money.investment_pot_gbp, money.safe_to_spend_gbp], [0, 0, 0, 0, 0, 0]);
+  assert.deepEqual([money.growth.gross_revenue_gbp, money.growth.unlocked_gbp, money.growth.left_gbp], [0, 0, 0]);
+  assert.equal(money.tax_year.money_in_gbp, 0);
+  assert.equal(money.tax_year.over_trading_allowance, false);
+  assert.deepEqual(revenue, { "fair-notice": 0, second: 0 });
+  assert.deepEqual([money.capital.put_in_gbp, money.capital.spent_gbp, money.capital.left_gbp, money.capital.reserve_gbp, money.capital.to_use_gbp, money.capital.not_planned_gbp], [500, 0, 500, 300, 200, 0]);
+  assert.equal(money.capital.put_in[0].amount_gbp, 500);
+  assert.equal(money.by_business.find((b) => b.id === "lab"), undefined); // it is not a cost or a sale of any business
+  assert.equal(money.recent[0].type, "capital_in");
+});
+
+test("a cost paid from lab capital is a normal cost, counted against the capital and its pot", () => {
+  const { money, profit_gbp } = runPlan([capIn("2026-11-30"), capOut("2026-11-30", "fair-notice", 5.1), capOut("2026-11-30", "second", 4.9)]);
+  assert.equal(profit_gbp, -10);                 // the lab is £10 down: real costs, no sales yet
+  assert.equal(money.money_in_gbp, 0);
+  assert.equal(money.money_out_gbp, 10);
+  assert.deepEqual([money.tax_pot_gbp, money.investment_pot_gbp, money.safe_to_spend_gbp], [0, 0, 0]);
+  assert.deepEqual([money.capital.spent_gbp, money.capital.left_gbp, money.capital.to_use_gbp, money.capital.reserve_gbp], [10, 490, 190, 300]);
+  const pot = money.capital.pots.find((p) => p.id === "addresses");
+  assert.deepEqual([pot.planned_gbp, pot.spent_gbp, pot.left_gbp], [40, 10, 30]);
+  assert.equal(money.capital.items, 2);
+  assert.equal(money.capital.log.length, 2);
+  assert.match(money.capital.log[0].why, /adverts/);
+  assert.equal(money.growth.spent_gbp, 0);       // it is not a growth budget spend
+  assert.equal(money.recent.filter((r) => r.capital).length, 2);
+});
+
+test("capital and earned money stay apart: sales still unlock the growth budget, capital never does", () => {
+  const { money } = runPlan([capIn("2026-11-01"), line("2026-11-10", "fair-notice", "in", 100), capOut("2026-11-12", "fair-notice", 20)]);
+  assert.equal(money.money_in_gbp, 100);
+  assert.equal(money.profit_gbp, 80);
+  assert.equal(money.tax_pot_gbp, 24);           // 30% of the £80 profit
+  assert.equal(money.growth.unlocked_gbp, 10);   // 10% of the £100 of sales only
+  assert.equal(money.capital.left_gbp, 480);
+});
+
+test("money back from a capital spend goes back into the capital and its pot, and is not a sale", () => {
+  const { money } = runPlan([capIn("2026-11-01"), capOut("2026-11-02", "fair-notice", 30),
+    line("2026-11-05", "fair-notice", "in", 30, "Refund for the address", { capital: true, pot: "addresses", why: "The address was cancelled and refunded in full." })]);
+  assert.deepEqual([money.money_in_gbp, money.money_out_gbp, money.profit_gbp], [0, 0, 0]);
+  assert.deepEqual([money.capital.spent_gbp, money.capital.left_gbp], [0, 500]);
+  assert.equal(money.capital.pots.find((p) => p.id === "addresses").left_gbp, 40);
+  assert.equal(money.growth.gross_revenue_gbp, 0);
+  assert.equal(money.capital.log[0].refund, true);
+});
+
+test("a ledger that spends more capital than was put in, or before it was put in, is refused", () => {
+  const big = { ...PLAN, pots: [{ ...PLAN.pots[0], planned_gbp: 500 }] };
+  assert.match(checkLedger({ entries: [capIn("2026-11-30", 50), capOut("2026-11-30", "fair-notice", 50.01)] }, ids, "2026-11-30", 10, big).join(" "), /more than the lab capital had left/);
+  assert.match(checkLedger({ entries: [capOut("2026-11-29", "fair-notice", 5), capIn("2026-11-30")] }, ids, "2026-11-30", 10, PLAN).join(" "), /more than the lab capital had left/);
+  assert.match(checkLedger({ entries: [capOut("2026-11-30", "fair-notice", 5)] }, ids, "2026-11-30", 10, PLAN).join(" "), /more than the lab capital had left/);
+  assert.deepEqual(checkLedger({ entries: [capIn("2026-11-30"), capOut("2026-11-30", "fair-notice", 40)] }, ids, "2026-11-30", 10, PLAN), []);
+});
+
+test("a capital spend must name a pot of the plan and fit inside it", () => {
+  assert.match(checkLedger({ entries: [capIn("2026-11-30"), capOut("2026-11-30", "fair-notice", 40.01)] }, ids, "2026-11-30", 10, PLAN).join(" "), /only holds £40\.00/);
+  assert.match(checkLedger({ entries: [capIn("2026-11-30"), capOut("2026-11-30", "fair-notice", 5, "nowhere")] }, ids, "2026-11-30", 10, PLAN).join(" "), /must be one of the pots/);
+  const noPot = line("2026-11-30", "fair-notice", "out", 5, "Website address", { capital: true, why: "Lets the site apply for adverts later." });
+  assert.match(checkLedger({ entries: [capIn("2026-11-30"), noPot] }, ids, "2026-11-30", 10, PLAN).join(" "), /needs a "pot"/);
+  const noWhy = line("2026-11-30", "fair-notice", "out", 5, "Website address", { capital: true, pot: "addresses" });
+  assert.match(checkLedger({ entries: [capIn("2026-11-30"), noWhy] }, ids, "2026-11-30", 10, PLAN).join(" "), /needs a "why"/);
+});
+
+test("capital lines are checked for the wrong marks", () => {
+  const both = line("2026-11-30", "fair-notice", "out", 5, "Website address", { capital: true, growth: true, pot: "addresses", why: "Lets the site apply for adverts later." });
+  assert.match(checkLedger({ entries: [capIn("2026-11-30"), both] }, ids, "2026-11-30", 10, PLAN).join(" "), /never both/);
+  assert.match(checkLedger({ entries: [line("2026-11-30", "fair-notice", "capital_in", 500, "Capital put in")] }, ids, "2026-11-30", 10, PLAN).join(" "), /must be "lab"/);
+  assert.match(checkLedger({ entries: [line("2026-11-30", "lab", "out", 5, "A cost", { pot: "addresses" })] }, ids, "2026-11-30", 10, PLAN).join(" "), /"pot" is only for/);
+  assert.match(checkLedger({ entries: [line("2026-11-30", "lab", "tax_paid", 5, "Tax", { capital: true, pot: "addresses", why: "Not allowed for a tax payment." })] }, ids, "2026-11-30", 10, PLAN).join(" "), /only a cost/);
+});
+
+test("the plan cannot share out more than was put in, and its pots must be well formed", () => {
+  assert.match(checkLedger({ entries: [capIn("2026-11-30", 499.99)] }, ids, "2026-11-30", 10, PLAN).join(" "), /more than the £499\.99 of lab capital put in/);
+  assert.deepEqual(checkLedger({ entries: [capIn("2026-11-30", 600)] }, ids, "2026-11-30", 10, PLAN), []);
+  assert.equal(buildMoney({ entries: [capIn("2026-11-30", 600)] }, config, ventures, NOW, PLAN).money.capital.not_planned_gbp, 100);
+  const twice = { pots: [PLAN.pots[0], PLAN.pots[0]] };
+  assert.match(checkPlan(twice, []).join(" "), /used twice/);
+  assert.match(checkPlan({ pots: [{ id: "x1", name: "Pot", planned_gbp: -1, why: "A reason that is long enough." }] }, []).join(" "), /0 or more/);
+  assert.match(checkPlan({}, []).join(" "), /list called "pots"/);
+  assert.deepEqual(checkPlan({ pots: [] }, []), []);   // no plan and no capital is fine
+});
+
+test("the plan file in the repository fits the ledger in the repository", async () => {
+  const plan = JSON.parse(await readFile(new URL("./capital-plan.json", import.meta.url), "utf8"));
+  const ledger = JSON.parse(await readFile(new URL("../ledger.json", import.meta.url), "utf8"));
+  assert.deepEqual(checkPlan(plan, ledger.entries), []);
+  assert.equal(plan.pots.filter((p) => p.reserve === true).length, 1);
 });

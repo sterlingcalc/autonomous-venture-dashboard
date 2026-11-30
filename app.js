@@ -303,7 +303,8 @@
       : "Last 7 days <b>" + sign + esc(money(Math.abs(change))) + "</b>";
     $("hero-note").textContent = last > 0
       ? "Confirmed money only. Shop sales are shown separately until the money is confirmed."
-      : "Confirmed money only. Nothing has been earned yet.";
+      : last < 0 ? "Confirmed money only. More has been spent than earned so far."
+        : "Confirmed money only. Nothing has been earned yet.";
   }
   var resizeTimer = null;
   window.addEventListener("resize", function () {
@@ -438,6 +439,48 @@
       (!store && safeLink(a.android) ? '<a href="' + esc(a.android) + '"' + how + ">Android app</a>" : "") + "</div></div>";
   }
 
+  // Lab capital (owner's cash injection, 30 Nov 2026): the owner's own money put in for the lab to spend on the
+  // businesses. It is not a sale, so it is shown apart from profit, the tax pot and the growth budget.
+  function paintCapital(c) {
+    c = c && typeof c === "object" ? c : {};
+    var putIn = Number(c.put_in_gbp) || 0, spent = Number(c.spent_gbp) || 0, left = Number(c.left_gbp) || 0;
+    var reserve = Number(c.reserve_gbp) || 0, toUse = Number(c.to_use_gbp) || 0;
+    var has = putIn > 0;
+    ["capital-pot-card", "capital-plan-card", "capital-log-card", "home-capital-row"].forEach(function (id) { $(id).classList.toggle("hidden", !has); });
+    if (!has) return;
+    $("home-capital").textContent = money(left);
+    $("capital-pot").textContent = money(left);
+    var first = Array.isArray(c.put_in) && c.put_in.length ? c.put_in[c.put_in.length - 1] : null;
+    $("capital-sub").textContent = "Your own money, put in" + (first && c.put_in.length === 1 ? " on " + plainDay(first.date, true) : "") +
+      " for the lab to spend on the businesses. It is not a sale, so it is never counted as profit and it is not taxed. Nothing is bought until you have paid for it yourself.";
+    $("capital-three").innerHTML = "<span>Put in<b>" + esc(money(putIn)) + "</b></span><span>Spent so far<b>" + esc(money(spent)) + "</b></span>" +
+      "<span>Kept in reserve<b>" + esc(money(reserve)) + "</b></span>";
+    var pots = Array.isArray(c.pots) ? c.pots : [];
+    $("capital-plan-date").textContent = c.plan_updated ? "Set " + plainDay(c.plan_updated) : "";
+    $("capital-plan").innerHTML = (pots.length ? pots.map(function (p) {
+      var planned = Number(p.planned_gbp) || 0, potSpent = Number(p.spent_gbp) || 0;
+      var used = planned > 0 ? Math.min(100, potSpent / planned * 100).toFixed(1) : "0";
+      return '<div class="cap-pot"><div class="top"><span>' + esc(p.name) + "</span><b>" + esc(money(planned)) + "</b></div>" +
+        '<div class="bar" role="img" aria-label="' + esc(money(potSpent)) + " spent of " + esc(money(planned)) + '"><i style="width:' + used + '%"></i></div>' +
+        '<p><b>' + esc(money(potSpent)) + " spent, " + esc(money(p.left_gbp)) + " left.</b>" + (p.status ? " " + esc(p.status) : "") + "</p>" +
+        "<p><b>Why:</b> " + esc(p.why || "") + "</p>" +
+        (p.measure ? "<p><b>How it is judged:</b> " + esc(p.measure) + "</p>" : "") + "</div>";
+    }).join("") : '<p class="empty">No plan has been set for the capital yet.</p>') +
+      (Number(c.not_planned_gbp) > 0 ? '<p class="sales-note">' + esc(money(c.not_planned_gbp)) + " of the capital is not in any part of the plan yet.</p>" : "") +
+      '<ul class="year-lines"><li>' + esc(money(toUse)) + " is planned for use and " + esc(money(reserve)) + " is kept in reserve.</li>" +
+      "<li>Each thing bought is a business cost, so it lowers the profit. The capital itself is never counted as money in.</li>" +
+      "<li>This is separate from the growth budget, which is 10p of every £1 the businesses earn.</li></ul>";
+    var rows = Array.isArray(c.log) ? c.log : [], total = Number(c.items) || rows.length;
+    $("capital-count").textContent = total ? total + (total === 1 ? " line" : " lines") : "";
+    $("capital-log").innerHTML = rows.length ? rows.map(function (r) {
+      return '<li><span class="sign' + (r.refund ? " in" : "") + '">' + (r.refund ? "+" : "−") + '</span><span class="what">' + esc(r.what) +
+        '<span class="sub">' + esc((r.refund ? "Money back · " : "") + (r.name || r.venture || "")) + " · " + esc(plainDay(r.date)) + "</span>" +
+        '<span class="why"><b>Why:</b> ' + esc(r.why || "") + "</span></span>" +
+        '<span class="amt' + (r.refund ? " in" : "") + '">' + (r.refund ? "+" : "−") + esc(money(r.amount_gbp)) + "</span></li>";
+    }).join("") + (total > rows.length ? '<li class="empty">Showing the newest ' + rows.length + " of " + total + " lines.</li>" : "")
+      : '<li class="empty">Nothing has been spent from the lab capital. Each thing bought will be listed here with the reason for it.</li>';
+  }
+
   function paintMoney(d) {
     var m = d.money && typeof d.money === "object" ? d.money : null;
     $("money-card").classList.toggle("hidden", !m);
@@ -451,8 +494,10 @@
       $("assume").innerHTML = $("invest-app").innerHTML = "";
       $("year-dates").textContent = $("ledger-count").textContent = "";
       $("years-card").classList.add("hidden");
+      paintCapital(null);
       return;
     }
+    paintCapital(m.capital);
     var pot = Number(m.tax_pot_gbp) || 0, safe = Number(m.safe_to_spend_gbp) || 0, profit = Number(m.profit_gbp) || 0;
     var pct = Number(m.pot_percent) || 0;
     // The investment pot: a share of profit worked out before tax. "invest" is what is still to put in.
@@ -553,9 +598,10 @@
     var total = Number(m.entries) || rows.length;
     $("ledger-count").textContent = total ? total + (total === 1 ? " line" : " lines") : "";
     $("ledger").innerHTML = rows.length ? rows.map(function (r) {
-      var isIn = r.type === "in", isTax = r.type === "tax_paid", isInvest = r.type === "invested";
-      return '<li><span class="sign' + (isIn ? " in" : "") + '">' + (isIn ? "+" : "−") + '</span><span class="what">' + (r.growth ? '<span class="tag-grow">Growth budget</span>' : "") + esc(r.what) +
-        '<span class="sub">' + esc(isTax ? "Tax paid to HMRC" : isInvest ? "Moved into investments" : r.name || r.venture || "") + " · " + esc(plainDay(r.date)) + "</span></span>" +
+      var isCap = r.type === "capital_in", isIn = r.type === "in" || isCap, isTax = r.type === "tax_paid", isInvest = r.type === "invested";
+      return '<li><span class="sign' + (isIn ? " in" : "") + '">' + (isIn ? "+" : "−") + '</span><span class="what">' + (r.growth ? '<span class="tag-grow">Growth budget</span>' : "") +
+        (r.capital || isCap ? '<span class="tag-cap">Lab capital</span>' : "") + esc(r.what) +
+        '<span class="sub">' + esc(isTax ? "Tax paid to HMRC" : isInvest ? "Moved into investments" : isCap ? "Your own money put in. Not a sale and not profit" : r.name || r.venture || "") + " · " + esc(plainDay(r.date)) + "</span></span>" +
         '<span class="amt' + (isIn ? " in" : "") + '">' + (isIn ? "+" : "−") + esc(money(r.amount_gbp)) + "</span></li>";
     }).join("") + (total > rows.length ? '<li class="empty">Showing the newest ' + rows.length + " of " + total + " lines.</li>" : "")
       : '<li class="empty">No money has come in or gone out yet. Every pound will be listed here on the day it is confirmed.</li>';
@@ -658,7 +704,7 @@
 
   function render(d) {
     current = d;
-    $("profit").textContent = money(d.total_profit_gbp);
+    $("profit").textContent = signed(d.total_profit_gbp);   // a loss reads "−£10.20", never "£-10.20"
     $("streams").textContent = d.active_streams || 0;
     $("now").textContent = d.working_on_now || "Taking a short break between tasks.";
 

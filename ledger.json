@@ -18,6 +18,25 @@
     "amount_gbp": 12.5,
     "what": "Advert income for November"
   },
-  "updated": "2026-11-30T06:00:00Z",
-  "entries": []
+  "_capital": "Lab capital (owner's cash injection of 30 Nov 2026) is money the owner puts in for the lab to spend on the businesses. It is recorded as a \"capital_in\" line with \"venture\": \"lab\", only when the owner says in the project chat how much he is putting in. It is not a sale: it is never counted as money in, profit or tax, and it unlocks no growth budget. A cost paid from it is an \"out\" line with three extra fields: \"capital\": true, \"pot\" (the id of the pot in tools/capital-plan.json it comes from) and \"why\". Money back from one is an \"in\" line marked \"capital\": true with the same \"pot\" and a \"why\". A spend bigger than the capital left, or bigger than its pot has left, is refused by tools/money.mjs.",
+  "_capital_example": {
+    "date": "2026-12-02",
+    "venture": "fair-notice",
+    "type": "out",
+    "amount_gbp": 5.1,
+    "what": "Website address for one year",
+    "capital": true,
+    "pot": "addresses",
+    "why": "An address of its own lets the site apply for adverts later and is easier to share and trust."
+  },
+  "updated": "2026-11-30T09:28:00Z",
+  "entries": [
+    {
+      "date": "2026-11-30",
+      "venture": "lab",
+      "type": "capital_in",
+      "amount_gbp": 500,
+      "what": "Capital put into the lab by the owner, to spend on the businesses"
+    }
+  ]
 }

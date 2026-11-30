@@ -1,10 +1,22 @@
 {
-  "ui_version": 14,
-  "last_updated": "2026-11-30T09:32:00Z",
+  "ui_version": 15,
+  "last_updated": "2026-11-30T10:20:00Z",
   "total_profit_gbp": 0,
   "active_streams": 0,
-  "working_on_now": "Job Rights Check now has 5 pages: 3 new guides went live today, each with its own date tool. Fair Notice has 17 pages. Both have earned £0.00 and cost £0.00. Next: a Fair Notice guide on challenging a rent increase.",
+  "working_on_now": "Job Rights Check now has 5 pages: 3 new guides went live today, each with its own date tool. Fair Notice has 17 pages. Both have earned £0.00 and cost £0.00. Next: a Fair Notice guide on challenging a rent increase. You put £500 of capital into the lab today. About £10 of it is ready to spend on an address of its own for each site, and £300 is kept in reserve.",
   "completed_today": [
+    {
+      "text": "Recorded the £500 you put in as lab capital. It is kept apart from profit, the tax pot, the investment pot and the growth budget, and shows on the Tax & Profit screen",
+      "time": "2026-11-30T10:20:00Z"
+    },
+    {
+      "text": "Made a plan for the £500: £40 for the sites' own addresses, £90 for a first test of something to sell, £70 for starting the next business and £300 kept in reserve. Only about £10 is to be spent now",
+      "time": "2026-11-30T10:20:00Z"
+    },
+    {
+      "text": "Got everything ready for each site to have its own website address: checked which names are free, wrote out the steps, and put the Google file in both site folders. Buying them needs your card, so they are under 'Needs your input'",
+      "time": "2026-11-30T10:20:00Z"
+    },
     {
       "text": "Published 3 new guides on Job Rights Check: your rights in the first 6 months of a job, what small employers should do before 1 January 2027, and the other changes (compensation limit, written reasons, time limits). Each has its own date tool",
       "time": "2026-11-30T09:32:00Z"
@@ -242,7 +254,26 @@
       "time": "2026-11-30T01:50:00Z"
     }
   ],
-  "needs_input": [],
+  "needs_input": [
+    {
+      "id": "buy-address-fair-notice",
+      "title": "Buy the website address fairnoticecheck.co.uk (about £5, from the lab capital)",
+      "detail": "An address of its own lets Fair Notice apply for adverts later, which it cannot do on the free shared address it has now. Sign in to Cloudflare (free to join), search for fairnoticecheck.co.uk, press Purchase, choose 1 year and pay. It should be about $5.30, which is about £4 to £5, and Cloudflare shows the exact price before you pay. If it shows more than £8, do not buy it. Then say in the project chat what you paid.",
+      "link": "https://dash.cloudflare.com/?to=/:account/registrar/register"
+    },
+    {
+      "id": "buy-address-job-rights-check",
+      "title": "Buy the website address jobrightscheck.co.uk (about £5, from the lab capital)",
+      "detail": "An address of its own lets Job Rights Check apply for adverts later, which it cannot do on the free shared address it has now. Sign in to Cloudflare (free to join), search for jobrightscheck.co.uk, press Purchase, choose 1 year and pay. It should be about $5.30, which is about £4 to £5, and Cloudflare shows the exact price before you pay. If it shows more than £8, do not buy it. Then say in the project chat what you paid.",
+      "link": "https://dash.cloudflare.com/?to=/:account/registrar/register"
+    },
+    {
+      "id": "connect-own-addresses",
+      "title": "After buying: show the two sites at their new addresses (free, about 10 minutes)",
+      "detail": "Do this once both addresses are bought. It costs nothing. In the same Cloudflare account you connect the GitHub repository and point each address at its site's folder. Every step is written out in Part 2 of the guide. Then say 'connected' in the project chat.",
+      "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/own-website-addresses.md"
+    }
+  ],
   "ventures": [
     {
       "id": "fair-notice",
@@ -254,11 +285,12 @@
       "revenue_gbp": 0,
       "next_step": "Add a guide on challenging a rent increase.",
       "playbook": {
-        "updated": "2026-11-30T07:32:00Z",
+        "updated": "2026-11-30T10:20:00Z",
         "site": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/",
         "what_it_does": "Fair Notice is a free website that helps people in England check an eviction notice or a rent increase against the renting rules that began on 1 May 2026. It is used by renters who have been handed a notice, and by landlords who want to get their dates right.",
         "how_it_makes_money": [
           "Right now it earns nothing. Money in so far: £0.00.",
+          "Costs: £0.00 so far. An address of its own, fairnoticecheck.co.uk, is ready to buy for about £5 a year from the lab capital. Google's advert scheme does not take a site on a shared free address, so this is what makes adverts possible later. It is not bought yet.",
           "Everything on the site is free to use. There are no adverts, nothing to buy and no paid links.",
           "Plan, step 1: adverts on the pages once there are steady visitors. This needs an advert account in your name, so you will only be asked when the visitor numbers make it worth doing.",
           "Plan, step 2: a paid paperwork pack for landlords. This is only an idea. No price has been set and nothing has been built.",
@@ -350,7 +382,14 @@
           "It all runs in the cloud, so it keeps going when your PC and phone are switched off."
         ],
         "what_you_need_to_do": [
-          "Nothing right now.",
+          {
+            "text": "Buy the website address fairnoticecheck.co.uk (about £5, paid from the lab capital). The steps are in this guide.",
+            "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/own-website-addresses.md"
+          },
+          {
+            "text": "After buying: show the site at its new address in the same Cloudflare account (free, about 10 minutes). Part 2 of the same guide.",
+            "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/own-website-addresses.md"
+          },
           "Later: when there are enough visitors for adverts, you will be asked to sign in to an advert account and add your payout details. The request will show under 'Needs your input'."
         ]
       },
@@ -379,11 +418,12 @@
       "revenue_gbp": 0,
       "next_step": "Read the official pages again in mid December and update anything that has changed. Watch the page view counts to see which guide people read.",
       "playbook": {
-        "updated": "2026-11-30T09:32:00Z",
+        "updated": "2026-11-30T10:20:00Z",
         "site": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/job-rights-check/",
         "what_it_does": "Job Rights Check is a free website with date checkers and plain-English guides to the unfair dismissal rules that change on 1 January 2027 in England, Scotland and Wales, when the wait for protection falls from 2 years to 6 months. It is used by people in their first two years in a job, and by small employers who want to get their dates right.",
         "how_it_makes_money": [
           "Right now it earns nothing. Money in so far: £0.00.",
+          "Costs: £0.00 so far. An address of its own, jobrightscheck.co.uk, is ready to buy for about £5 a year from the lab capital. Google's advert scheme does not take a site on a shared free address, so this is what makes adverts possible later. It is not bought yet.",
           "Everything on the site is free to use. There are no adverts, nothing to buy and no paid links.",
           "Plan: adverts on the pages once there are steady visitors. This needs an advert account in your name, so you will only be asked when the page view counts make it worth doing.",
           "Honest goals (these are goals, not money earned): the first goal is 1,000 page views a month. Adverts tend to pay only a few pounds for every 1,000 page views, so that would be pocket money. These are rough guesses until the site has real numbers.",
@@ -426,7 +466,14 @@
           "It all runs in the cloud, so it keeps going when your PC and phone are switched off."
         ],
         "what_you_need_to_do": [
-          "Nothing right now.",
+          {
+            "text": "Buy the website address jobrightscheck.co.uk (about £5, paid from the lab capital). The steps are in this guide.",
+            "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/own-website-addresses.md"
+          },
+          {
+            "text": "After buying: show the site at its new address in the same Cloudflare account (free, about 10 minutes). Part 2 of the same guide.",
+            "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/own-website-addresses.md"
+          },
           "Later: when there are enough visitors for adverts, you will be asked to sign in to an advert account and add your payout details. The request will show under 'Needs your input'."
         ]
       },
@@ -440,6 +487,7 @@
     }
   ],
   "queue": [
+    "When you have bought the two website addresses and connected them: move Fair Notice and Job Rights Check to their new addresses and tell the search engines",
     "Fair Notice: add a guide on challenging a rent increase",
     "Job Rights Check: read the Acas and government pages again in mid December, and add a 'fire and rehire' page once the government gives a date",
     "From 3 December: check whether the pages of both sites are showing on Google and Bing",
@@ -551,6 +599,10 @@
     }
   ],
   "appUpgrades": [
+    {
+      "date": "2026-11-30",
+      "note": "The Tax & Profit screen now shows Lab Capital: the £500 you put in, what has been spent, what is left, the plan for it and the reason for each thing bought. It is kept apart from profit and is not taxed. The Home card shows what is left."
+    },
     {
       "date": "2026-11-30",
       "note": "Fixed: a new PIN now sticks. If you type a new PIN in Admin & Users and press Done, it is saved for you and a message says so. It works on that phone straight away and reaches other phones in about a minute."
@@ -665,9 +717,9 @@
     "recent": []
   },
   "money": {
-    "updated": "2026-11-30T08:42:31Z",
-    "last_entry": "",
-    "entries": 0,
+    "updated": "2026-11-30T09:39:29Z",
+    "last_entry": "2026-11-30",
+    "entries": 1,
     "money_in_gbp": 0,
     "money_out_gbp": 0,
     "profit_gbp": 0,
@@ -690,6 +742,67 @@
       "spent_gbp": 0,
       "left_gbp": 0,
       "items": 0,
+      "log": []
+    },
+    "capital": {
+      "put_in_gbp": 500,
+      "spent_gbp": 0,
+      "left_gbp": 500,
+      "reserve_gbp": 300,
+      "to_use_gbp": 200,
+      "not_planned_gbp": 0,
+      "plan_updated": "2026-11-30",
+      "pots": [
+        {
+          "id": "addresses",
+          "name": "Own website addresses for both sites",
+          "planned_gbp": 40,
+          "spent_gbp": 0,
+          "left_gbp": 40,
+          "why": "Google's advert scheme does not take a site that sits on a path of someone else's free address, which is where both sites are now. An address of their own is what lets them apply for adverts later, and it is easier to share and to trust. Both sites are a day old, so moving now loses nothing.",
+          "status": "Ready to buy now: about £10 for year one of both addresses. Waiting for the owner to pay. The rest is kept for the renewals in November 2027.",
+          "measure": "By 28 December 2026: pages listed on Google and Bing under the new addresses, and page views no lower than before the move. Paid off in full if either site is later accepted for adverts."
+        },
+        {
+          "id": "first-sale-test",
+          "name": "First test of something to sell",
+          "planned_gbp": 90,
+          "spent_gbp": 0,
+          "left_gbp": 90,
+          "why": "Paying for visitors to a free page with nothing to sell brings nothing back. Once one site has something to buy, small paid tests of £30 at most, each with a fixed end date, show quickly whether strangers will pay for it.",
+          "status": "Waiting. Nothing to buy yet: there is no product to sell and no steady visitors.",
+          "measure": "Money received for each £1 of advert. A test that brings no sale by the time its £30 is spent is stopped and not repeated."
+        },
+        {
+          "id": "new-business",
+          "name": "Starting the next business",
+          "planned_gbp": 70,
+          "spent_gbp": 0,
+          "left_gbp": 70,
+          "why": "Keeps enough to give a third business its own address and one small test on day one, when the daily review finds an idea that passes its checks.",
+          "status": "Waiting. No third business has been chosen yet.",
+          "measure": "Judged like the others: pages listed after 7 days and page views after 4 weeks."
+        },
+        {
+          "id": "reserve",
+          "name": "Reserve, not to be touched yet",
+          "planned_gbp": 300,
+          "spent_gbp": 0,
+          "left_gbp": 300,
+          "reserve": true,
+          "why": "Neither site has had a visitor counted for a full week, so there is nothing yet to show where money works. Most of the capital stays put until a small test shows something that earns back its cost.",
+          "status": "Untouched.",
+          "measure": "Only the daily review moves money out of the reserve, £50 at most at a time, and only into a pot that has shown a result."
+        }
+      ],
+      "items": 0,
+      "put_in": [
+        {
+          "date": "2026-11-30",
+          "amount_gbp": 500,
+          "what": "Capital put into the lab by the owner, to spend on the businesses"
+        }
+      ],
       "log": []
     },
     "safe_to_spend_gbp": 0,
@@ -730,7 +843,16 @@
         "profit_gbp": 0
       }
     ],
-    "recent": [],
+    "recent": [
+      {
+        "date": "2026-11-30",
+        "venture": "lab",
+        "name": "Shared costs",
+        "type": "capital_in",
+        "amount_gbp": 500,
+        "what": "Capital put into the lab by the owner, to spend on the businesses"
+      }
+    ],
     "assumptions": [
       "The tax pot is 30p of every £1 of profit. That is 20p Income Tax and 6p National Insurance, rounded up to 30p to be safe.",
       "This fits someone whose total income for the year, from everything, is £50,270 or less. If yours is higher, say so in the project chat and the pot will move to 45p in the £1.",
@@ -743,6 +865,8 @@
       "The investment pot is a figure for budgeting, not advice on what to invest in. No money is ever moved for you.",
       "The growth budget is 10p of every £1 received, worked out before costs, before tax and before the investment pot. It is the most that can be spent on growing the businesses. Until money comes in it is £0.00 and nothing is spent.",
       "A cost paid from the growth budget is a normal business cost, so it lowers the profit, and the tax pot and investment pot with it. Each one is listed with the reason for it.",
+      "Lab capital is the owner's own money put in for the lab to spend on the businesses. It is not a sale, so it is never counted as money in or profit, it is not taxed, and it unlocks no growth budget or investment pot.",
+      "A cost paid from lab capital is a normal business cost. It is listed with the reason for it, and it lowers the profit and the tax pot like any other cost. Nothing is bought until the owner has paid for it himself.",
       "Safe-to-spend profit is what is left after the tax pot, any tax already paid, the investment pot, anything already invested and the part of the growth budget not yet spent.",
       "Rates were last checked on GOV.UK on 30 November 2026, for the tax year 2026 to 2027."
     ]

@@ -22,7 +22,7 @@
     --navy: #232b4f; --on-navy: #ffffff; --on-navy-soft: #b4bcd8;
     --brand: #1fae78; --brand-strong: #0f9463; --good: #0b7f54; --good-bg: #e1f5ec;
     --warn: #a15c00; --warn-bg: #fff3e0; --alert: #d93f4c;
-    --accent: #232b4f; --accent-bg: #e8ecf5; --btn: #232b4f; --btn-text: #ffffff; --link: #0b7f54; --invest: #2f5fd0; --invest-bg: #e4ecfd; --grow: #7a3fc4; --grow-bg: #f0e8fb;
+    --accent: #232b4f; --accent-bg: #e8ecf5; --btn: #232b4f; --btn-text: #ffffff; --link: #0b7f54; --invest: #2f5fd0; --invest-bg: #e4ecfd; --grow: #7a3fc4; --grow-bg: #f0e8fb; --capital: #a85a00; --capital-bg: #fcefd9;
     --shadow: 0 1px 2px rgba(26, 32, 64, .05), 0 8px 24px rgba(26, 32, 64, .07);
   }
   :root[data-theme="dark"] {
@@ -30,7 +30,7 @@
     --navy: #222a4d; --on-navy: #ffffff; --on-navy-soft: #aab3d3;
     --brand: #27b982; --brand-strong: #159a69; --good: #4cd9a0; --good-bg: #123226;
     --warn: #ffb44d; --warn-bg: #2d2210; --alert: #ff6b76;
-    --accent: #c9d1f2; --accent-bg: #222846; --btn: #e9ecf7; --btn-text: #141833; --link: #4cd9a0; --invest: #8fb0ff; --invest-bg: #1c2748; --grow: #c3a2ff; --grow-bg: #2a2046;
+    --accent: #c9d1f2; --accent-bg: #222846; --btn: #e9ecf7; --btn-text: #141833; --link: #4cd9a0; --invest: #8fb0ff; --invest-bg: #1c2748; --grow: #c3a2ff; --grow-bg: #2a2046; --capital: #f2b866; --capital-bg: #38290f;
     --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
   }
   @media (prefers-color-scheme: dark) {
@@ -39,7 +39,7 @@
       --navy: #222a4d; --on-navy: #ffffff; --on-navy-soft: #aab3d3;
       --brand: #27b982; --brand-strong: #159a69; --good: #4cd9a0; --good-bg: #123226;
       --warn: #ffb44d; --warn-bg: #2d2210; --alert: #ff6b76;
-      --accent: #c9d1f2; --accent-bg: #222846; --btn: #e9ecf7; --btn-text: #141833; --link: #4cd9a0; --invest: #8fb0ff; --invest-bg: #1c2748; --grow: #c3a2ff; --grow-bg: #2a2046;
+      --accent: #c9d1f2; --accent-bg: #222846; --btn: #e9ecf7; --btn-text: #141833; --link: #4cd9a0; --invest: #8fb0ff; --invest-bg: #1c2748; --grow: #c3a2ff; --grow-bg: #2a2046; --capital: #f2b866; --capital-bg: #38290f;
       --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
     }
   }
@@ -192,6 +192,9 @@
   .money-card .num.safe { color: var(--good); }
   .money-card .num.invest { color: var(--invest); }
   .money-card .num.grow { color: var(--grow); }
+  .money-card .num.capital { color: var(--capital); }
+  .money-card .half.wide { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 2px; }
+  .money-card .half.wide .note { font-size: 13px; color: var(--muted); }
   .money-card .half.wide { grid-column: 1 / -1; }
   .money-card .foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; border-top: 1px solid var(--line); padding-top: 10px; margin-top: 6px; font-size: 13px; color: var(--muted); }
   .money-card .foot b { color: var(--link); font-weight: 700; }
@@ -208,6 +211,22 @@
   .pot.invest .ico { background: var(--invest-bg); color: var(--invest); }
   .pot.grow .pot-num { color: var(--grow); }
   .pot.grow .ico { background: var(--grow-bg); color: var(--grow); }
+  /* Lab capital: the owner's own money put in for the lab to spend. Kept apart from the four pots above it. */
+  .pot.capital { margin-bottom: 14px; }
+  .pot.capital .pot-num { color: var(--capital); }
+  .pot.capital .ico { background: var(--capital-bg); color: var(--capital); }
+  .cap-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; border-top: 1px solid var(--line); padding-top: 12px; }
+  .cap-three span { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--muted); min-width: 0; }
+  .cap-three b { font-size: 17px; color: var(--text); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .cap-pot { border-top: 1px solid var(--line); padding: 12px 0; }
+  .cap-pot:first-child { border-top: 0; padding-top: 2px; }
+  .cap-pot .top { display: flex; justify-content: space-between; gap: 10px; font-size: 15px; font-weight: 700; }
+  .cap-pot .top b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cap-pot .bar { height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; margin: 8px 0 6px; }
+  .cap-pot .bar i { display: block; height: 100%; background: var(--capital); border-radius: 999px; }
+  .cap-pot p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  .cap-pot p b { color: var(--text); font-weight: 600; }
+  .tag-cap { display: inline-block; background: var(--capital-bg); color: var(--capital); border-radius: 999px; padding: 1px 8px; font-size: 11px; font-weight: 700; margin-right: 6px; vertical-align: 1px; }
   .pot p { margin: 0; font-size: 13px; color: var(--muted); }
   .pot.tax p { color: var(--on-navy-soft); }
   .tax-note { display: flex; gap: 10px; align-items: flex-start; background: var(--warn-bg); color: var(--warn); border-radius: 14px; padding: 12px 14px; font-size: 14px; font-weight: 600; margin: 0 0 14px; }
@@ -595,6 +614,7 @@
         <span class="half"><span class="lbl">Investment pot</span><span class="num invest" id="home-invest">£0.00</span></span>
         <span class="half"><span class="lbl">Growth budget left</span><span class="num grow" id="home-grow">£0.00</span></span>
         <span class="half"><span class="lbl">Safe-to-spend profit</span><span class="num safe" id="home-safe">£0.00</span></span>
+        <span class="half wide hidden" id="home-capital-row"><span class="lbl">Lab capital left to spend</span><span class="num capital" id="home-capital">£0.00</span><span class="note">Your own money put in. Not profit and not taxed.</span></span>
         <span class="foot"><span>Tax figures are estimates for budgeting.</span><b>Open Tax &amp; Profit</b></span>
       </button>
 
@@ -630,7 +650,7 @@
 
     <!-- Tax & Profit -->
     <section class="view" id="view-money">
-      <div class="view-head"><div><h2>Tax &amp; Profit</h2><p class="sub">Every pound in and out, and how much to keep back for tax, for investing and for growing the businesses</p></div></div>
+      <div class="view-head"><div><h2>Tax &amp; Profit</h2><p class="sub">Every pound in and out, how much to keep back for tax, for investing and for growing the businesses, and the capital you have put in</p></div></div>
       <div class="pot-grid">
         <section class="pot tax" aria-label="Tax pot to set aside">
           <div class="pot-top"><span class="ico" data-icon="lock"></span><span class="pot-lbl">Tax pot to set aside</span></div>
@@ -653,6 +673,12 @@
           <p id="safe-sub"></p>
         </section>
       </div>
+      <section class="pot capital hidden" id="capital-pot-card" aria-label="Lab capital left to spend">
+        <div class="pot-top"><span class="ico" data-icon="pound"></span><span class="pot-lbl">Lab capital left to spend</span></div>
+        <div class="pot-num" id="capital-pot">£0.00</div>
+        <p id="capital-sub"></p>
+        <div class="cap-three" id="capital-three"></div>
+      </section>
       <p class="tax-note" id="tax-note"><span data-icon="info"></span><span id="tax-note-text">These tax figures are estimates for budgeting only. Check them, or ask an accountant, before filing with HMRC.</span></p>
       <div class="cols">
         <section class="card">
@@ -671,6 +697,14 @@
         <section class="card" id="grow-log-card">
           <h2><span>What the growth budget was spent on</span><span class="sub" id="grow-count" style="font-weight:500"></span></h2>
           <ul class="list ledger" id="grow-log"></ul>
+        </section>
+        <section class="card hidden" id="capital-plan-card">
+          <h2><span>Plan for the lab capital</span><span class="sub" id="capital-plan-date" style="font-weight:500"></span></h2>
+          <div id="capital-plan"></div>
+        </section>
+        <section class="card hidden" id="capital-log-card">
+          <h2><span>What the lab capital was spent on</span><span class="sub" id="capital-count" style="font-weight:500"></span></h2>
+          <ul class="list ledger" id="capital-log"></ul>
         </section>
         <section class="card">
           <h2><span>This tax year</span><span class="sub" id="year-dates" style="font-weight:500"></span></h2>
@@ -831,9 +865,9 @@
   </dialog>
   </div>
 
-  <script src="guide.js?v=14"></script>
-  <script src="mailbox.js?v=14"></script>
-  <script src="profiles.js?v=14"></script>
-  <script src="app.js?v=14"></script>
+  <script src="guide.js?v=15"></script>
+  <script src="mailbox.js?v=15"></script>
+  <script src="profiles.js?v=15"></script>
+  <script src="app.js?v=15"></script>
 </body>
 </html>

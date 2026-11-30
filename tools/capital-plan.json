@@ -1,0 +1,40 @@
+{
+  "_note": "How the lab capital is shared out. Lab capital is money the owner put in for the lab to spend on the businesses (a \"capital_in\" line in ledger.json). It is not a sale, not profit and not taxed. tools/money.mjs reads this file and writes the \"capital\" part of the \"money\" block of data.json, which the app shows on the Tax & Profit screen. This file is public: no card, account, order or payout details.",
+  "_how": "Each pot has an \"id\", a plain \"name\", \"planned_gbp\", a \"why\", a \"status\" (what is happening with it now) and a \"measure\" (how the lab will tell whether it paid off). The pots must not add up to more than the capital put in. A capital spend in ledger.json names the pot it comes from, and the script refuses a spend bigger than the pot has left. The lab may move money between pots when the facts change: change the numbers here, change \"updated\", and say why in the changelog. Money leaves the pot marked \"reserve\": true only as set out in CLAUDE.md under \"Lab capital\".",
+  "updated": "2026-11-30",
+  "pots": [
+    {
+      "id": "addresses",
+      "name": "Own website addresses for both sites",
+      "planned_gbp": 40,
+      "why": "Google's advert scheme does not take a site that sits on a path of someone else's free address, which is where both sites are now. An address of their own is what lets them apply for adverts later, and it is easier to share and to trust. Both sites are a day old, so moving now loses nothing.",
+      "status": "Ready to buy now: about £10 for year one of both addresses. Waiting for the owner to pay. The rest is kept for the renewals in November 2027.",
+      "measure": "By 28 December 2026: pages listed on Google and Bing under the new addresses, and page views no lower than before the move. Paid off in full if either site is later accepted for adverts."
+    },
+    {
+      "id": "first-sale-test",
+      "name": "First test of something to sell",
+      "planned_gbp": 90,
+      "why": "Paying for visitors to a free page with nothing to sell brings nothing back. Once one site has something to buy, small paid tests of £30 at most, each with a fixed end date, show quickly whether strangers will pay for it.",
+      "status": "Waiting. Nothing to buy yet: there is no product to sell and no steady visitors.",
+      "measure": "Money received for each £1 of advert. A test that brings no sale by the time its £30 is spent is stopped and not repeated."
+    },
+    {
+      "id": "new-business",
+      "name": "Starting the next business",
+      "planned_gbp": 70,
+      "why": "Keeps enough to give a third business its own address and one small test on day one, when the daily review finds an idea that passes its checks.",
+      "status": "Waiting. No third business has been chosen yet.",
+      "measure": "Judged like the others: pages listed after 7 days and page views after 4 weeks."
+    },
+    {
+      "id": "reserve",
+      "name": "Reserve, not to be touched yet",
+      "planned_gbp": 300,
+      "reserve": true,
+      "why": "Neither site has had a visitor counted for a full week, so there is nothing yet to show where money works. Most of the capital stays put until a small test shows something that earns back its cost.",
+      "status": "Untouched.",
+      "measure": "Only the daily review moves money out of the reserve, £50 at most at a time, and only into a pot that has shown a result."
+    }
+  ]
+}

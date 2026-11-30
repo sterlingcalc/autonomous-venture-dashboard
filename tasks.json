@@ -1,5 +1,30 @@
 {
   "_note": "The 'needs you' items the admin has marked as done in the app, each with the time and any short note typed (such as the price paid). Saved here by tools/notify.mjs, which then takes the item off the list and tells the lab under owner_replies in hq-state.json. This file is public, so a note must never hold private details.",
-  "updated": "",
-  "done": []
+  "updated": "2026-11-30T21:01:33.434Z",
+  "done": [
+    {
+      "id": "buy-address-fair-notice",
+      "title": "Buy the website address fairnoticecheck.co.uk (about £5, from the lab capital)",
+      "at": "2026-11-30T20:51:38.450Z",
+      "note": "£4.20",
+      "recorded": "2026-11-30T21:19:51Z",
+      "matched": true
+    },
+    {
+      "id": "buy-address-job-rights-check",
+      "title": "Buy the website address jobrightscheck.co.uk (about £5, from the lab capital)",
+      "at": "2026-11-30T20:55:29.860Z",
+      "note": "$5.30",
+      "recorded": "2026-11-30T21:19:51Z",
+      "matched": true
+    },
+    {
+      "id": "connect-own-addresses",
+      "title": "After buying: show the two sites at their new addresses (free, about 10 minutes)",
+      "at": "2026-11-30T21:01:33.434Z",
+      "note": "Linked to github repo then app kept crashing if you can please do the rest of the steps at yiur next run",
+      "recorded": "2026-11-30T21:19:51Z",
+      "matched": true
+    }
+  ]
 }

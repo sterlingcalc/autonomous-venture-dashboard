@@ -350,28 +350,7 @@
       "time": "2026-11-30T01:50:00Z"
     }
   ],
-  "needs_input": [
-    {
-      "id": "buy-address-fair-notice",
-      "title": "Buy the website address fairnoticecheck.co.uk (about £5, from the lab capital)",
-      "detail": "An address of its own lets Fair Notice apply for adverts later, which it cannot do on the free shared address it has now. Sign in to Cloudflare (free to join), search for fairnoticecheck.co.uk, press Purchase, choose 1 year and pay. It should be about $5.30, which is about £4 to £5, and Cloudflare shows the exact price before you pay. If it shows more than £8, do not buy it. Then press 'Mark as done' here and type what you paid in pounds.",
-      "link": "https://dash.cloudflare.com/?to=/:account/registrar/register",
-      "done_asks": "What did you pay, in pounds? For example £4.20"
-    },
-    {
-      "id": "buy-address-job-rights-check",
-      "title": "Buy the website address jobrightscheck.co.uk (about £5, from the lab capital)",
-      "detail": "An address of its own lets Job Rights Check apply for adverts later, which it cannot do on the free shared address it has now. Sign in to Cloudflare (free to join), search for jobrightscheck.co.uk, press Purchase, choose 1 year and pay. It should be about $5.30, which is about £4 to £5, and Cloudflare shows the exact price before you pay. If it shows more than £8, do not buy it. Then press 'Mark as done' here and type what you paid in pounds.",
-      "link": "https://dash.cloudflare.com/?to=/:account/registrar/register",
-      "done_asks": "What did you pay, in pounds? For example £4.20"
-    },
-    {
-      "id": "connect-own-addresses",
-      "title": "After buying: show the two sites at their new addresses (free, about 10 minutes)",
-      "detail": "Do this once both addresses are bought. It costs nothing. In the same Cloudflare account you connect the GitHub repository and point each address at its site's folder. Every step is written out in Part 2 of the guide. Then press 'Mark as done' here.",
-      "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/own-website-addresses.md"
-    }
-  ],
+  "needs_input": [],
   "ventures": [
     {
       "id": "fair-notice",

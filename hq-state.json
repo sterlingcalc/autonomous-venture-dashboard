@@ -173,31 +173,7 @@
     "Dashboard: read requests.json each run. Weigh any request marked 'approved' as an idea (see CLAUDE.md), and mark it 'done' when acted on",
     "Money: on every run, add any confirmed money in or out to ledger.json and run 'node tools/money.mjs'. On or after 6 April 2027, check the new tax year's rates on GOV.UK and update tools/money.config.json. If the owner says in the project chat that he has moved money into investments, add an 'invested' line for that amount"
   ],
-  "needs_input": [
-    {
-      "id": "buy-address-fair-notice",
-      "title": "Buy the website address fairnoticecheck.co.uk (about £5, from the lab capital)",
-      "detail": "An address of its own lets Fair Notice apply for adverts later, which it cannot do on the free shared address it has now. Sign in to Cloudflare (free to join), search for fairnoticecheck.co.uk, press Purchase, choose 1 year and pay. It should be about $5.30, which is about £4 to £5, and Cloudflare shows the exact price before you pay. If it shows more than £8, do not buy it. Then press 'Mark as done' here and type what you paid in pounds.",
-      "link": "https://dash.cloudflare.com/?to=/:account/registrar/register",
-      "asked": "2026-11-30T09:44:00Z",
-      "done_asks": "What did you pay, in pounds? For example £4.20"
-    },
-    {
-      "id": "buy-address-job-rights-check",
-      "title": "Buy the website address jobrightscheck.co.uk (about £5, from the lab capital)",
-      "detail": "An address of its own lets Job Rights Check apply for adverts later, which it cannot do on the free shared address it has now. Sign in to Cloudflare (free to join), search for jobrightscheck.co.uk, press Purchase, choose 1 year and pay. It should be about $5.30, which is about £4 to £5, and Cloudflare shows the exact price before you pay. If it shows more than £8, do not buy it. Then press 'Mark as done' here and type what you paid in pounds.",
-      "link": "https://dash.cloudflare.com/?to=/:account/registrar/register",
-      "asked": "2026-11-30T09:44:00Z",
-      "done_asks": "What did you pay, in pounds? For example £4.20"
-    },
-    {
-      "id": "connect-own-addresses",
-      "title": "After buying: show the two sites at their new addresses (free, about 10 minutes)",
-      "detail": "Do this once both addresses are bought. It costs nothing. In the same Cloudflare account you connect the GitHub repository and point each address at its site's folder. Every step is written out in Part 2 of the guide. Then press 'Mark as done' here.",
-      "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/own-website-addresses.md",
-      "asked": "2026-11-30T09:44:00Z"
-    }
-  ],
+  "needs_input": [],
   "owner_replies": [
     {
       "time": "2026-11-30T03:08:00Z",
@@ -234,6 +210,48 @@
       "about": "lab-capital-500",
       "answer": "Cash injection: £500.00 of capital into the lab. Full discretion to allocate and spend it however the lab sees fit, across live businesses, new businesses, tools, website addresses or promotion, on whatever gives the best return. Record it as injected lab capital, completely separate from earned total profit, safe-to-spend profit and the tax pots. Decide an allocation plan with what stays in reserve and what is used now. Scheduled tasks are no longer held to a £0-only rule and can draw from it. Only pause to ask when a spend needs card details, payout setup or an account login.",
       "done": "Recorded on 2026-11-30 as a 'capital_in' line in ledger.json, shared out in tools/capital-plan.json and shown on the Tax & Profit screen. The rules are in CLAUDE.md under 'Lab capital' and under lab_capital here. This is a standing rule for every run, so it stays in force. First purchases prepared: the two sites' own addresses (see needs_input)."
+    },
+    {
+      "time": "2026-11-30T20:51:38.450Z",
+      "about": "buy-address-fair-notice",
+      "from": "app",
+      "acted_on": false,
+      "answer": "Marked as done in the app: \"Buy the website address fairnoticecheck.co.uk (about £5, from the lab capital)\". Note typed in the app: \"£4.20\".",
+      "item": {
+        "id": "buy-address-fair-notice",
+        "title": "Buy the website address fairnoticecheck.co.uk (about £5, from the lab capital)",
+        "detail": "An address of its own lets Fair Notice apply for adverts later, which it cannot do on the free shared address it has now. Sign in to Cloudflare (free to join), search for fairnoticecheck.co.uk, press Purchase, choose 1 year and pay. It should be about $5.30, which is about £4 to £5, and Cloudflare shows the exact price before you pay. If it shows more than £8, do not buy it. Then press 'Mark as done' here and type what you paid in pounds.",
+        "link": "https://dash.cloudflare.com/?to=/:account/registrar/register"
+      },
+      "done": "Not acted on yet. Saved from the app at 2026-11-30T21:19:51Z and taken off the 'needs you' list. This came from the app, which has no real sign-in: follow 'Marking a task as done in the app' in CLAUDE.md, then set acted_on to true and say here what was done."
+    },
+    {
+      "time": "2026-11-30T20:55:29.860Z",
+      "about": "buy-address-job-rights-check",
+      "from": "app",
+      "acted_on": false,
+      "answer": "Marked as done in the app: \"Buy the website address jobrightscheck.co.uk (about £5, from the lab capital)\". Note typed in the app: \"$5.30\".",
+      "item": {
+        "id": "buy-address-job-rights-check",
+        "title": "Buy the website address jobrightscheck.co.uk (about £5, from the lab capital)",
+        "detail": "An address of its own lets Job Rights Check apply for adverts later, which it cannot do on the free shared address it has now. Sign in to Cloudflare (free to join), search for jobrightscheck.co.uk, press Purchase, choose 1 year and pay. It should be about $5.30, which is about £4 to £5, and Cloudflare shows the exact price before you pay. If it shows more than £8, do not buy it. Then press 'Mark as done' here and type what you paid in pounds.",
+        "link": "https://dash.cloudflare.com/?to=/:account/registrar/register"
+      },
+      "done": "Not acted on yet. Saved from the app at 2026-11-30T21:19:51Z and taken off the 'needs you' list. This came from the app, which has no real sign-in: follow 'Marking a task as done in the app' in CLAUDE.md, then set acted_on to true and say here what was done."
+    },
+    {
+      "time": "2026-11-30T21:01:33.434Z",
+      "about": "connect-own-addresses",
+      "from": "app",
+      "acted_on": false,
+      "answer": "Marked as done in the app: \"After buying: show the two sites at their new addresses (free, about 10 minutes)\". Note typed in the app: \"Linked to github repo then app kept crashing if you can please do the rest of the steps at yiur next run\".",
+      "item": {
+        "id": "connect-own-addresses",
+        "title": "After buying: show the two sites at their new addresses (free, about 10 minutes)",
+        "detail": "Do this once both addresses are bought. It costs nothing. In the same Cloudflare account you connect the GitHub repository and point each address at its site's folder. Every step is written out in Part 2 of the guide. Then press 'Mark as done' here.",
+        "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/own-website-addresses.md"
+      },
+      "done": "Not acted on yet. Saved from the app at 2026-11-30T21:19:51Z and taken off the 'needs you' list. This came from the app, which has no real sign-in: follow 'Marking a task as done in the app' in CLAUDE.md, then set acted_on to true and say here what was done."
     }
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",

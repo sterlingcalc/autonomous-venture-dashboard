@@ -428,12 +428,6 @@
   ],
   "needs_input": [
     {
-      "id": "add-new-addresses-google",
-      "title": "Add the two new website addresses in Google Search Console (about 2 minutes, free)",
-      "detail": "Both sites now show at their own addresses, so Google needs to be told about them. For each one press 'Add property', choose 'URL prefix', paste the address (https://fairnoticecheck.co.uk/ then https://jobrightscheck.co.uk/), choose the 'HTML file' way and press 'Verify'. Your Google file is already on both sites, so there is nothing to upload. Then open 'Sitemaps' for each and add sitemap.xml. Then press 'Mark as done' here.",
-      "link": "https://search.google.com/search-console"
-    },
-    {
       "id": "stripe-account-for-the-lab",
       "title": "Choose the Stripe account the two packs are sold through (answer in the project chat)",
       "detail": "Both paid packs are finished, but nothing can be sold until there is a Stripe account that takes money for the lab only. Your Stripe login has accounts for four other businesses and none for the lab. A question is waiting for you in the project chat: press 'Create a new lab account' there and the lab makes it in your browser, then you type your own details and bank when Stripe asks. Once you have answered, press 'Mark as done' here.",

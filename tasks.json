@@ -1,6 +1,6 @@
 {
   "_note": "The 'needs you' items the admin has marked as done in the app, each with the time and any short note typed (such as the price paid). Saved here by tools/notify.mjs, which then takes the item off the list and tells the lab under owner_replies in hq-state.json. This file is public, so a note must never hold private details.",
-  "updated": "2026-11-30T21:55:31.112Z",
+  "updated": "2026-11-30T22:57:30.058Z",
   "done": [
     {
       "id": "buy-address-fair-notice",
@@ -48,6 +48,14 @@
       "at": "2026-11-30T21:55:31.112Z",
       "note": "im on my pc just go on chrome or your internal browser and any sign ins ill do",
       "recorded": "2026-11-30T22:23:06Z",
+      "matched": true
+    },
+    {
+      "id": "add-new-addresses-google",
+      "title": "Add the two new website addresses in Google Search Console (about 2 minutes, free)",
+      "at": "2026-11-30T22:57:30.058Z",
+      "note": "You can do this",
+      "recorded": "2026-11-30T23:12:54Z",
       "matched": true
     }
   ]

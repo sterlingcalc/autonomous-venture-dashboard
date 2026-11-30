@@ -596,6 +596,91 @@
       "url": "https://www.nidirect.gov.uk/articles/taking-your-holidays",
       "name": "nidirect (Northern Ireland): Taking your holidays",
       "page_date": "No date shown on the page"
+    },
+    "govuk_spl": {
+      "url": "https://www.gov.uk/shared-parental-leave-and-pay",
+      "name": "GOV.UK: Shared Parental Leave and Pay, how it works",
+      "page_date": "no date shown on the page"
+    },
+    "govuk_spl_get": {
+      "url": "https://www.gov.uk/shared-parental-leave-and-pay/what-youll-get",
+      "name": "GOV.UK: Shared Parental Leave and Pay, what you'll get",
+      "page_date": "no date shown on the page"
+    },
+    "govuk_spl_birth": {
+      "url": "https://www.gov.uk/shared-parental-leave-and-pay/eligibility-for-birth-parents",
+      "name": "GOV.UK: Shared Parental Leave and Pay, eligibility for birth parents",
+      "page_date": "no date shown on the page (the page's own hidden date says it was changed on 18 November 2026)"
+    },
+    "govuk_spl_start": {
+      "url": "https://www.gov.uk/shared-parental-leave-and-pay/when-you-can-start",
+      "name": "GOV.UK: Shared Parental Leave and Pay, when you can start",
+      "page_date": "no date shown on the page"
+    },
+    "govuk_spl_blocks": {
+      "url": "https://www.gov.uk/shared-parental-leave-and-pay/booking-blocks-of-leave",
+      "name": "GOV.UK: Shared Parental Leave and Pay, booking blocks of leave",
+      "page_date": "no date shown on the page"
+    },
+    "govuk_spl_apply": {
+      "url": "https://www.gov.uk/shared-parental-leave-and-pay/applying-for-leave-and-pay",
+      "name": "GOV.UK: Shared Parental Leave and Pay, applying for leave and pay",
+      "page_date": "no date shown on the page"
+    },
+    "govuk_employers_spl": {
+      "url": "https://www.gov.uk/shared-parental-leave-and-pay-employer-guide",
+      "name": "GOV.UK: Shared Parental Leave and Pay, employer guide, overview",
+      "page_date": "no date shown on the page"
+    },
+    "govuk_employers_spl_eligibility": {
+      "url": "https://www.gov.uk/shared-parental-leave-and-pay-employer-guide/eligibility",
+      "name": "GOV.UK: Shared Parental Leave and Pay, employer guide, eligibility",
+      "page_date": "no date shown on the page"
+    },
+    "govuk_employers_spl_entitlement": {
+      "url": "https://www.gov.uk/shared-parental-leave-and-pay-employer-guide/entitlement",
+      "name": "GOV.UK: Shared Parental Leave and Pay, employer guide, entitlement",
+      "page_date": "no date shown on the page"
+    },
+    "govuk_employers_spl_starting": {
+      "url": "https://www.gov.uk/shared-parental-leave-and-pay-employer-guide/starting-shared-parental-leave",
+      "name": "GOV.UK: Shared Parental Leave and Pay, employer guide, starting Shared Parental Leave",
+      "page_date": "no date shown on the page"
+    },
+    "govuk_employers_spl_blocks": {
+      "url": "https://www.gov.uk/shared-parental-leave-and-pay-employer-guide/blocks-of-leave",
+      "name": "GOV.UK: Shared Parental Leave and Pay, employer guide, blocks of leave",
+      "page_date": "no date shown on the page"
+    },
+    "govuk_employers_spl_records": {
+      "url": "https://www.gov.uk/shared-parental-leave-and-pay-employer-guide/record-keeping",
+      "name": "GOV.UK: Shared Parental Leave and Pay, employer guide, record keeping",
+      "page_date": "no date shown on the page"
+    },
+    "govuk_employers_spl_help": {
+      "url": "https://www.gov.uk/shared-parental-leave-and-pay-employer-guide/help-with-statutory-pay",
+      "name": "GOV.UK: Shared Parental Leave and Pay, employer guide, help with statutory pay",
+      "page_date": "no date shown on the page"
+    },
+    "acas_spl": {
+      "url": "https://www.acas.org.uk/shared-parental-leave-and-pay",
+      "name": "Acas: shared parental leave and pay, how shared parental leave works",
+      "page_date": "Last updated 25 June 2026"
+    },
+    "acas_spl_eligibility": {
+      "url": "https://www.acas.org.uk/shared-parental-leave-and-pay/checking-eligibility-for-shared-parental-leave",
+      "name": "Acas: shared parental leave and pay, checking eligibility for leave",
+      "page_date": "Last updated 25 June 2026"
+    },
+    "acas_spl_pay": {
+      "url": "https://www.acas.org.uk/shared-parental-leave-and-pay/shared-parental-pay",
+      "name": "Acas: shared parental leave and pay, shared parental pay",
+      "page_date": "Last updated 25 June 2026"
+    },
+    "acas_spl_planning": {
+      "url": "https://www.acas.org.uk/shared-parental-leave-and-pay/taking-shared-parental-leave",
+      "name": "Acas: shared parental leave and pay, planning leave",
+      "page_date": "Last updated 25 June 2026"
     }
   },
   "unfair_dismissal": {
@@ -1099,6 +1184,60 @@
       "<b>Whether a particular bonus counts.</b> The pages differ, as set out above. If a bonus is a regular part of your pay, ask Acas.",
       "<b>How holiday pay is taxed.</b> The pages we read do not cover it. The calculator's answers are before tax, like the pay you enter.",
       "<b>What the 'basic' rate is for the last 1.6 weeks.</b> GOV.UK says regular-hours workers can be paid the remaining 1.6 weeks at a 'basic' rate, but the pages we read do not spell out what it must include."
+    ]
+  },
+  "shared_parental": {
+    "_read": "Read at about 21:30 UTC on 30 November 2026 for the shared parental leave and pay calculator page: five parts of the GOV.UK guide for employees and its page on eligibility for birth parents, seven parts of the GOV.UK guide for employers, and four Acas pages. Not read: the GOV.UK page on eligibility for adopters and parents using a surrogate, the employers' technical guide, the two official online tools themselves, and any Northern Ireland page. The helper that reads pages quotes short pieces only, so longer rules are in our own words. Read again in the first week of April 2027: the weekly figure and the lowest average pay change each April.",
+    "standard_weekly_rate_gbp": 194.32,
+    "percent_of_average_weekly_earnings": 90,
+    "lowest_average_weekly_pay_gbp": 129,
+    "maternity_leave_weeks": 52,
+    "maternity_pay_weeks": 39,
+    "most_leave_weeks_to_share": 50,
+    "most_pay_weeks_to_share": 37,
+    "compulsory_maternity_weeks": 2,
+    "compulsory_maternity_weeks_factory": 4,
+    "notice_weeks": 8,
+    "blocks": "GOV.UK: up to 3 separate blocks each, more if the employer agrees. A block can be split 'into shorter periods of at least a week' if the employer agrees. 'You can take leave at different times or both at the same time.' GOV.UK employer guide: 'a statutory right to a maximum of 3 separate blocks of leave, although you can allow more if you wish.' 'You cannot turn down a request for a block of leave if the employee is eligible and gives you the right notice.' 'You do not have to agree to the employee breaking the block of leave into shorter periods.' Acas: 'Each parent can give up to 3 notices' to book or change leave. 'Employers may allow more than 3 notices, but do not have to.' 'Continuous leave is one block of leave. Employers cannot refuse continuous leave.' Leave with work in between: 'Employers can refuse this if it does not suit the organisation.' 'If the employer does not agree a leave pattern within 14 days, the employee can' withdraw the request or take the leave as one continuous block. 'If the employee withdraws the notice within 15 days, it does not count towards the 3 notices.' 'Leave must be in blocks of whole weeks but can start on any day.' 'From 6 April 2026, paternity leave can be taken after shared parental leave.'",
+    "split_days": 20,
+    "partner_weeks_worked": 26,
+    "partner_weeks_window": 66,
+    "partner_earnings_total_gbp": 390,
+    "partner_earnings_weeks": 13,
+    "official_tools": {
+      "checker": "https://www.check-shared-parental-leave.service.gov.uk/",
+      "planner": "https://www.gov.uk/plan-shared-parental-leave-pay"
+    },
+    "how_much": "GOV.UK, how it works: 'You can share up to 50 weeks of leave and up to 37 weeks of pay between you.' Acas: 'Eligible parents can get up to 50 weeks of shared parental leave between them' and 'up to 37 weeks of statutory shared parental pay'. GOV.UK employer guide, entitlement: 'take the rest of the 52 weeks of leave (up to a maximum of 50 weeks) as Shared Parental Leave' and 'take the rest of the 39 weeks of pay (up to a maximum of 37 weeks) as Statutory Shared Parental Pay'.",
+    "worked_examples_the_tool_matches": [
+      "GOV.UK, how it works: 22 weeks of maternity leave and pay taken leaves 30 weeks of leave and 17 weeks of pay to share.",
+      "GOV.UK employer guide, overview: 'The mother ends her maternity leave and pay after 12 weeks, leaving 40 weeks available for SPL ... and 27 weeks available for ShPP'.",
+      "Acas, overview: 'a birth parent stops their maternity leave after 30 weeks. They can share the remaining 22 weeks' leave with their partner.'",
+      "Acas, pay: 'a birth parent stops their maternity pay after 30 weeks.' 'They or their partner could get shared parental pay for the remaining 9 weeks.'"
+    ],
+    "rate": "GOV.UK, what you'll get: '£194.32 a week or 90% of your average weekly earnings, whichever is lower.' It says Statutory Maternity Pay in the first 6 weeks is 'paid at 90% of whatever you earn (with no maximum)'. GOV.UK employer guide, entitlement: 'ShPP is paid at the rate of £194.32 a week or 90% of an employee's average weekly earnings, whichever is lower.' Acas: 'either of the following, whichever is lower', '£194.32 a week', '90% of the employee's average weekly earnings', and 'The rate is usually reviewed every year.' None of these pages gives a tax year for the figure.",
+    "when": "GOV.UK, how it works: 'in the first year after your child is born or placed with your family'. Acas: 'can get shared parental leave in the year after' the birth, adoption or parental order.",
+    "how_it_starts": "GOV.UK, when you can start: the mother must return to work or give 'binding notice' of the date her maternity leave or pay will end. 'compulsory 2 weeks of maternity leave following the birth (4 weeks if they work in a factory)'. The partner can start shared leave while the mother is still on maternity leave if she has given binding notice. Acas: 'The birth parent must take a minimum of 2 weeks' leave after the birth (4 weeks if they work in a factory).' and 'They must take a minimum of 2 weeks' pay after the birth or adoption.'",
+    "who": "GOV.UK, eligibility for birth parents: both parents must 'share responsibility for the child at birth'. 'You're not eligible if you started sharing responsibility for the child after it was born.' The parent taking the leave must 'have been employed continuously by the same employer for at least 26 weeks by the end of the 15th week before the due date' and 'stay with the same employer until at least the week before you start your SPL'. For the leave 'you must be 'employees' (not 'workers')'. For the pay 'you must each earn on average at least £129 a week'. 'If either of you is a 'worker', you might be able to share ShPP but not SPL.' The other parent must 'have been working for at least 26 weeks out of the 66 weeks before the week the baby's due (the 26 weeks do not need to be in a row)' and 'have earned at least £390 in total in 13 of the 66 weeks (add up the highest paying weeks - they do not need to be in a row)'.",
+    "who_acas": "Acas, eligibility: 'share responsibility with the other parent from the day of the child's birth or adoption placement', 'have the legal status of employee', 'have worked for the same employer for at least 26 weeks by the end of the 15th week before their baby is due', 'still be working for the same employer a week before the start of each block of leave they take'. The other parent: 'worked for at least 26 weeks in the 66 weeks before the expected birth date or adoption match date', 'it does not have to be for the same employer', 'earned an average of at least £30 a week in any 13 weeks of those 66 weeks (that's £390 in total)', with 'the legal status of employee, worker or self-employed'. 'Someone who does not have the legal status of employee is not eligible for shared parental leave.' 'But they might still be eligible for shared parental pay.' 'Someone who is self-employed is not eligible for shared parental leave or pay.' 'But if they pass the employment and earnings test, their partner could get shared parental leave and pay.' 'This is as long as their partner is not also self-employed.' Pay: 'earn at least £129 a week, for 8 weeks before the 15th week of the expected birth or adoption match date'.",
+    "notice": "GOV.UK, applying: 'at least 8 weeks' written notice of your leave dates'. GOV.UK employer guide: 'The employee must give you at least 8 weeks' notice before a block of leave begins.' Acas: 'parents must send a 'notice of entitlement'. They must do this at least 8 weeks before their leave starts.' 'Parents must give their employer 8 weeks of notice when booking shared parental leave.' 'They must give notice in writing. For example in a letter or email.'",
+    "split_days_wording": "GOV.UK: up to 20 'shared parental leave in touch' (SPLIT) days for each parent, on top of the 10 'keeping in touch' days of maternity leave. They are optional and both sides must agree. GOV.UK employer guide: 'Your employee can work up to 20 days during SPL'.",
+    "employers": "GOV.UK employer guide: 'you can usually only reclaim 92% of that amount. You may be able to reclaim 109% if you qualify for Small Employers' Relief.' 'You must keep records for at least 3 years from the end of the tax year they relate to.' 'You have 14 days to ask for this information. Your employee then has a further 14 days to provide it.' Eligibility: 'have been continuously employed by you for at least 26 weeks up to any day of the 'qualifying week'', 'The 'qualifying week' is the 15th week before the baby is due.', and the employee gives 'a declaration that their partner meets the employment and income requirements'.",
+    "countries": "GOV.UK employer guide, overview: 'SPL ... and ShPP ... are only available in England, Scotland and Wales.' The GOV.UK guide for employees and the Acas pages name no country. No Northern Ireland page was read.",
+    "where_the_pages_differ": [
+      "GOV.UK's guide for employees says you can book up to 3 separate blocks of leave. Acas says each parent can give up to 3 notices to book or change leave. Changing your dates may use one of them up, so plan the dates before you book.",
+      "GOV.UK says you must stay with the same employer until at least the week before you start your shared parental leave. Acas says you must still be working for the same employer a week before the start of each block of leave.",
+      "For the pay, GOV.UK says you must earn on average at least £129 a week. Acas says at least £129 a week for 8 weeks before the 15th week before the expected birth.",
+      "GOV.UK's guide for employees says 26 weeks with the same employer by the end of the 15th week before the due date. Its guide for employers says 26 weeks up to any day of the qualifying week, which is the 15th week before the baby is due."
+    ],
+    "how_the_calculator_counts": "Leave to share = 52 weeks minus the weeks of maternity leave taken. Pay to share = 39 weeks minus the weeks of maternity pay or Maternity Allowance taken. This matches the four worked examples above. The official pages give the rule in words ('the rest of the 52 weeks', 'the rest of the 39 weeks'), not as a sum. Whole weeks only, at least 2 weeks of maternity leave and pay. Each week of pay is the lower of the weekly figure and 90% of average weekly pay, and monthly pay is turned into a weekly figure by × 12 ÷ 52, as on the maternity and paternity pages. The notice date is the start day minus 56 days, our own count of '8 weeks'.",
+    "official_pages_do_not_say": [
+      "<b>Which year the weekly figure is for.</b> The shared parental pages give £194.32 with no year. It is the same figure this site's maternity and paternity pages give for 6 April 2026 to 5 April 2027, and Acas says the rate is usually reviewed every year. Weeks taken after 5 April 2027 may be paid at a different figure.",
+      "<b>The last day the leave can be taken, to the day.</b> GOV.UK says the first year after your child is born. Acas says the year after the birth. Neither counts it to the day, so do not leave leave to the last week.",
+      "<b>What happens if there are more weeks of pay left than weeks of leave.</b> The pages we read do not say. Ask your employer or use the government's planning tool.",
+      "<b>How your employer works out average weekly pay for shared parental pay.</b> The pages we read do not give the sum. The calculator turns monthly pay into a weekly figure the way HMRC tells employers to for maternity pay, so treat it as a guide.",
+      "<b>Adoption and surrogacy.</b> GOV.UK has a separate page on eligibility for adopters and parents using a surrogate. We did not read it today, so this page is about births.",
+      "<b>Northern Ireland.</b> GOV.UK's guide for employers says shared parental leave and pay as described here are only available in England, Scotland and Wales. We did not read the Northern Ireland government's pages, so this page says nothing about the rules there."
     ]
   }
 }

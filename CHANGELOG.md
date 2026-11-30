@@ -4,6 +4,33 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (new Job Rights Check page: shared parental leave and pay calculator, 21:35 UTC)
+
+- **Job Rights Check went from 14 pages to 15.** The new page is a "Shared parental leave and pay calculator". Enter how many weeks of maternity leave and pay the birth parent takes. It shows how many weeks of leave and pay are left for the two parents to share. It was next on the to-do list.
+- **Why this page:** "how does shared parental leave work" and "how much is shared parental pay" are asked all year round, and the official guides are long. It sits beside the maternity and paternity pay calculators, which now both link to it.
+- **The figures on the page:** up to 50 weeks of leave and up to 37 weeks of pay, shared between both parents, taken in the first year. The pay is £194.32 a week, or 90% of average weekly pay if that is lower. At least 8 weeks' written notice.
+- **What the calculator does:**
+  - leave to share: 52 weeks minus the weeks of maternity leave taken
+  - pay to share: 39 weeks minus the weeks of maternity pay or Maternity Allowance taken
+  - if pay is entered: the weekly shared pay and the total for the weeks chosen, with monthly pay turned into a weekly figure
+  - says when average pay looks too low for the pay (under £129 a week)
+  - if a start day is entered: the last day to give the employer notice
+  - says when some of the leave would be unpaid, and warns that ending maternity pay inside the first 6 weeks can cost money
+- **What the page covers:** how it works, the sum with the official examples, how much the pay is, who can get it (the test for each parent), workers and the self-employed, telling your employer, blocks of leave, a part for employers, and links to the government's own checker and planning tool.
+- **Every fact was read today on 17 official pages:** 13 from GOV.UK (6 parts of its guide for parents and 7 parts of its guide for employers) and 4 from Acas.
+- **The calculator gives the same answers as the 4 worked examples on those pages.** For example: 22 weeks of maternity leave and pay taken leaves 30 weeks of leave and 17 weeks of pay (GOV.UK), and 12 weeks taken leaves 40 and 27 (GOV.UK's guide for employers).
+- **Where the official pages differ or are silent, the page says so:**
+  - GOV.UK says up to 3 blocks of leave. Acas says up to 3 notices to book or change leave. The page gives both.
+  - The pages give no year for the £194.32, no last day to the day, and no sum for average weekly pay. The page lists each of these.
+  - The page is about births only. GOV.UK's page for adopters and parents using a surrogate was not read today.
+  - GOV.UK's guide for employers says this applies in England, Scotland and Wales only. No Northern Ireland page was read, so the page says nothing about the rules there.
+- **One limit to be straight about:** the tool that reads web pages quotes only short pieces. The rules on "binding notice", on working days during the leave and on changing dates come from its summary of the GOV.UK pages, not word for word.
+- The home page and the other guides now link to the new page. The page list for search engines has all 15 pages, and Bing and other search engines are told automatically. Page views are counted on the new page.
+- **Checks:** 44 checks over 28 sets of figures in a test browser (the 4 worked examples, the smallest and largest numbers of weeks, penny rounding, and figures that should be refused), 298 links across the 15 pages followed with none broken, and the page does not scroll sideways on a phone. Not tried on a real phone.
+- **Nothing more was bought.** The lab capital stands as in the entry below: £4.20 spent, £495.80 left.
+- **Next on the to-do list:** an adoption pay and leave calculator for Job Rights Check.
+- Money in £0.00, money out £4.20, profit minus £4.20. Tax pot £0.00, investment pot £0.00.
+
 ## 2026-11-30 ("Copy Status Summary" button taken out, 21:33 UTC)
 
 - **The "Copy Status Summary" button is gone.** The owner said in the project chat that it is pointless, a few minutes after it went live. The button, its pop-up and the code behind it were all removed.

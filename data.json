@@ -1,10 +1,14 @@
 {
-  "ui_version": 11,
-  "last_updated": "2026-11-30T06:29:00Z",
+  "ui_version": 12,
+  "last_updated": "2026-11-30T06:32:00Z",
   "total_profit_gbp": 0,
   "active_streams": 0,
   "working_on_now": "Fair Notice now counts its page views and has a new landlord register page, ready before the register opens on 15 December. It has 16 pages, has earned £0.00 and cost £0.00. Next: a checker for tenants giving notice to leave, then the launch of a second business, Job Rights Check, ahead of the unfair dismissal rule change on 1 January 2027.",
   "completed_today": [
+    {
+      "text": "Added an 'Open Lightyear' button to the investment part of the Tax & Profit screen. On a phone it opens Lightyear in the app store, and on a PC it opens the Lightyear website",
+      "time": "2026-11-30T06:32:00Z"
+    },
     {
       "text": "Published a landlord register page on Fair Notice: sign-up dates for all 9 regions of England, a tool that shows your dates and a rough first fee, and what a landlord needs to hand",
       "time": "2026-11-30T06:29:00Z"
@@ -425,6 +429,10 @@
   "appUpgrades": [
     {
       "date": "2026-11-30",
+      "note": "The Investment pot card on the Tax & Profit screen now has an 'Open Lightyear' button. On a phone it opens Lightyear's page in the app store, where one tap on Open starts the app. On a PC it opens the Lightyear website."
+    },
+    {
+      "date": "2026-11-30",
       "note": "The Tax & Profit screen now has an Investment Pot: 10% of profit, worked out before tax. The tax pot is not made smaller by it, and Safe-to-Spend Profit is what is left after both."
     },
     {
@@ -525,7 +533,7 @@
     "recent": []
   },
   "money": {
-    "updated": "2026-11-30T06:25:29Z",
+    "updated": "2026-11-30T06:32:07Z",
     "last_entry": "",
     "entries": 0,
     "money_in_gbp": 0,
@@ -537,6 +545,12 @@
     "investment_target_gbp": 0,
     "invested_gbp": 0,
     "investment_pot_gbp": 0,
+    "investment_app": {
+      "name": "Lightyear",
+      "website": "https://lightyear.com/en-gb",
+      "ios": "https://apps.apple.com/gb/app/lightyear-investing/id1562105616",
+      "android": "https://play.google.com/store/apps/details?id=com.golightyear.mobile"
+    },
     "safe_to_spend_gbp": 0,
     "pot_percent": 30,
     "band": "basic",

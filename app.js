@@ -104,7 +104,8 @@
     lock: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
     wallet: '<path d="M19 9V6a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V7"/><path d="M16.5 14.5h.01"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',
-    trend: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'
+    trend: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+    out: '<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'
   };
   function icon(name) {
     return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[name] || ICONS.clock) + "</svg>";
@@ -415,6 +416,27 @@
     return html;
   }
 
+  // The "Open Lightyear" button in the investment card. The owner asked for it (30 Nov 2026): it is a shortcut
+  // to the investing app he uses, not a recommendation. A web page can only open another app when that app
+  // publishes a link for it, and Lightyear does not. So on a phone the button opens Lightyear's page in the
+  // app store, where the button says "Open" once the app is installed. On a PC it opens Lightyear's website.
+  function safeLink(u) { return typeof u === "string" && /^https:\/\//.test(u) ? u : ""; }
+  function investAppHtml(a) {
+    var site = a && typeof a === "object" ? safeLink(a.website) : "";
+    if (!site || !a.name) return "";
+    var store = device === "ios" ? safeLink(a.ios) : device === "android" ? safeLink(a.android) : "";
+    // Inside the Android app a plain link is handed to the phone, which opens the store. In a browser it opens a new tab.
+    var how = guideInApp ? "" : ' target="_blank" rel="noopener"';
+    var name = esc(a.name);
+    return '<div class="invest-app"><a class="navbtn" href="' + esc(store || site) + '"' + how + ">" + icon("out") + "Open " + name + "</a>" +
+      '<p class="sales-note">' + (store
+        ? "This opens " + name + " in the " + (device === "ios" ? "App Store" : "Play Store") + ". Tap <b>Open</b> there to go into the app. If it is not installed yet, the same page has the button to get it."
+        : "This opens the " + name + " website. Use <b>Login</b> at the top to open your account in the browser.") + "</p>" +
+      '<div class="more">' + (store ? '<a href="' + esc(site) + '"' + how + ">" + name + " website</a>" : "") +
+      (!store && safeLink(a.ios) ? '<a href="' + esc(a.ios) + '"' + how + ">iPhone app</a>" : "") +
+      (!store && safeLink(a.android) ? '<a href="' + esc(a.android) + '"' + how + ">Android app</a>" : "") + "</div></div>";
+  }
+
   function paintMoney(d) {
     var m = d.money && typeof d.money === "object" ? d.money : null;
     $("money-card").classList.toggle("hidden", !m);
@@ -424,7 +446,7 @@
       $("split-body").innerHTML = $("year-body").innerHTML = $("money-by").innerHTML = $("invest-body").innerHTML =
         '<p class="empty">The tax and profit figures have not been worked out yet.</p>';
       $("ledger").innerHTML = '<li class="empty">Nothing to show yet.</li>';
-      $("assume").innerHTML = "";
+      $("assume").innerHTML = $("invest-app").innerHTML = "";
       $("year-dates").textContent = $("ledger-count").textContent = "";
       $("years-card").classList.add("hidden");
       return;
@@ -449,6 +471,7 @@
       '<ul class="year-lines"><li>This is worked out on profit <b>before tax</b>. The tax pot is not made smaller by it, because money put into investments is not a business cost.</li>' +
       "<li>When you have moved money into investments, say how much in the project chat and it comes off this pot.</li>" +
       "<li>It is a figure for budgeting, not advice on what to invest in.</li></ul>";
+    $("invest-app").innerHTML = investAppHtml(m.investment_app);
     $("home-pot").textContent = money(pot);
     $("home-safe").textContent = money(safe);
     $("tax-pot").textContent = money(pot);

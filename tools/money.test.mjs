@@ -137,6 +137,19 @@ test("the investment share comes from the settings file", () => {
   assert.throws(() => run([], { ...config, investment_percent: "lots" }));
 });
 
+test("the investing app button gets a name and plain https links only", () => {
+  const app = run([]).money.investment_app;
+  assert.deepEqual(Object.keys(app).sort(), ["android", "ios", "name", "website"]);
+  assert.equal(app.name, "Lightyear");
+  for (const key of ["website", "ios", "android"]) assert.match(app[key], /^https:\/\//);
+  assert.doesNotMatch(JSON.stringify(app), /ref=|referral|utm_|invite/i); // a plain link, no referral or tracking code
+  const none = { ...config }; delete none.investment_app;
+  assert.equal("investment_app" in run([], none).money, false);
+  assert.throws(() => run([], { ...config, investment_app: { name: "X", website: "http://example.com" } }));
+  assert.throws(() => run([], { ...config, investment_app: { name: "X", website: "javascript:alert(1)" } }));
+  assert.throws(() => run([], { ...config, investment_app: { name: "X" } }));
+});
+
 test("it says when the lab's money in passes the £1,000 trading allowance", () => {
   assert.equal(run([line("2026-11-01", "fair-notice", "in", 1000)]).money.tax_year.over_trading_allowance, false);
   assert.equal(run([line("2026-11-01", "fair-notice", "in", 1000.01)]).money.tax_year.over_trading_allowance, true);

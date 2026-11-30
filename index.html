@@ -236,6 +236,11 @@
   .ledger .amt.in { color: var(--good); }
   .sign { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--accent-bg); font-size: 15px; font-weight: 700; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
   .sign.in { background: var(--good-bg); color: var(--good); }
+  .invest-app { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 14px; }
+  .invest-app .navbtn { gap: 8px; }
+  .invest-app .navbtn svg.i { width: 18px; height: 18px; }
+  .invest-app .more { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: 14px; }
+  .invest-app .more a { color: var(--link); font-weight: 700; }
   ul.plain { margin: 0; padding-left: 18px; font-size: 14px; }
   ul.plain li { margin: 8px 0; }
   ul.plain li:first-child { margin-top: 0; }
@@ -641,6 +646,7 @@
         <section class="card" id="invest-card">
           <h2><span>Investment pot</span><span class="sub" id="invest-rate" style="font-weight:500"></span></h2>
           <div id="invest-body"></div>
+          <div id="invest-app"></div>
         </section>
         <section class="card">
           <h2><span>This tax year</span><span class="sub" id="year-dates" style="font-weight:500"></span></h2>
@@ -798,9 +804,9 @@
   </dialog>
   </div>
 
-  <script src="guide.js?v=11"></script>
-  <script src="mailbox.js?v=11"></script>
-  <script src="profiles.js?v=11"></script>
-  <script src="app.js?v=11"></script>
+  <script src="guide.js?v=12"></script>
+  <script src="mailbox.js?v=12"></script>
+  <script src="profiles.js?v=12"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>

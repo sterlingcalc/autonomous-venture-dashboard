@@ -4,6 +4,18 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 ("Open Lightyear" button in Tax & Profit, 06:32 UTC)
+
+- **The Investment pot card on the Tax & Profit screen now has an "Open Lightyear" button**, as the owner asked.
+- **On an iPhone or Android phone** it opens Lightyear's page in the App Store or Play Store. Tap "Open" there and the app starts. If the app is not installed, the same page has the button to get it.
+- **On a Windows PC** it opens the Lightyear website, where "Login" at the top opens the account in the browser.
+- **Why it is two taps on a phone:** a web page can only open another app directly when that app publishes a link for it. Lightyear's public files were checked today and it does not publish one, so the app store page is the honest shortest route.
+- The links were taken from Lightyear's own help page today. It is a plain link with no referral or tracking code.
+- Lightyear is the owner's own choice of app. The button is a shortcut, not a recommendation, and the card still says the pot is a budgeting figure, not advice.
+- 19 checks on the sums pass. The button was tried in a test browser set up as an Android phone, an iPhone and a Windows PC. Not yet tried on a real phone.
+- Nothing is waiting on the owner.
+- Money in: £0.00. Money out: £0.00.
+
 ## 2026-11-30 (page view counting and a landlord register page, 06:30 UTC)
 
 - **Fair Notice now counts its page views.** Every page adds one to a free counter each time it is opened. It needs no account, uses no cookies and collects nothing personal. A line at the bottom of every page says so.

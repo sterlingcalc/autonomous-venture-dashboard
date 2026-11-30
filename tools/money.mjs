@@ -110,11 +110,30 @@ function investPercent(config) {
   return pct;
 }
 
+// The investing app the owner asked for a button to (see "investment_app" in money.config.json).
+// Only a name and plain https links are passed on to the app. Anything else is refused.
+function investmentApp(config) {
+  const a = config && config.investment_app;
+  if (!a) return null;
+  const out = { name: String(a.name || "").trim() };
+  if (!out.name || out.name.length > 40) throw new Error("tools/money.config.json: \"investment_app\" needs a short \"name\".");
+  for (const key of ["website", "ios", "android"]) {
+    if (a[key] === undefined) continue;
+    let url;
+    try { url = new URL(a[key]); } catch { url = null; }
+    if (!url || url.protocol !== "https:" || url.username || url.password) throw new Error(`tools/money.config.json: "investment_app.${key}" must be a plain https link.`);
+    out[key] = url.href;
+  }
+  if (!out.website) throw new Error("tools/money.config.json: \"investment_app\" needs a \"website\" link.");
+  return out;
+}
+
 // Works out everything the "Tax & Profit" screen shows. Changes nothing on disk.
 export function buildMoney(ledger, config, ventures, now = new Date()) {
   const today = ukDay(now);
   const pct = potPercent(config);
   const investPct = investPercent(config);
+  const investApp = investmentApp(config);
   const band = config.bands[config.band];
   const names = { [SHARED]: "Shared costs" };
   for (const v of ventures) names[v.id] = v.name;
@@ -206,6 +225,7 @@ export function buildMoney(ledger, config, ventures, now = new Date()) {
       investment_target_gbp: pounds(investTarget),
       invested_gbp: pounds(totals.invested),
       investment_pot_gbp: pounds(investPot),
+      ...(investApp ? { investment_app: investApp } : {}),
       safe_to_spend_gbp: pounds(safe),
       pot_percent: pct,
       band: config.band,

@@ -1,0 +1,60 @@
+name: Sync sales
+
+# Every 15 minutes, reads sales from Stripe, Shopify and WooCommerce and saves the totals
+# into the "sales" block of data.json, which the phone dashboard shows.
+# A shop whose keys are not set is skipped, so this never fails on a shop that is not connected.
+# Keys live only in this repository's secrets (Settings > Secrets and variables > Actions):
+#   STRIPE_SECRET_KEY
+#   SHOPIFY_STORE_DOMAIN + SHOPIFY_ACCESS_TOKEN   (or SHOPIFY_CLIENT_ID + SHOPIFY_CLIENT_SECRET for newer Shopify apps)
+#   WOO_URL + WOO_CONSUMER_KEY + WOO_CONSUMER_SECRET
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-sales
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch sales and save them if anything changed
+        env:
+          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+          SHOPIFY_STORE_DOMAIN: ${{ secrets.SHOPIFY_STORE_DOMAIN }}
+          SHOPIFY_ACCESS_TOKEN: ${{ secrets.SHOPIFY_ACCESS_TOKEN }}
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
+          WOO_URL: ${{ secrets.WOO_URL }}
+          WOO_CONSUMER_KEY: ${{ secrets.WOO_CONSUMER_KEY }}
+          WOO_CONSUMER_SECRET: ${{ secrets.WOO_CONSUMER_SECRET }}
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Another run may save to the repository at the same moment, so try up to three times.
+          for attempt in 1 2 3; do
+            node tools/sync-sales.mjs
+            if git diff --quiet -- data.json; then
+              exit 0
+            fi
+            git add data.json
+            git commit -q -m "Update sales figures"
+            if git push -q origin HEAD:main; then
+              echo "Saved the new sales figures."
+              exit 0
+            fi
+            echo "Someone else saved first. Fetching their changes and trying again."
+            git fetch -q origin main
+            git reset -q --hard origin/main
+          done
+          echo "::error::Could not save the sales figures after three tries."
+          exit 1

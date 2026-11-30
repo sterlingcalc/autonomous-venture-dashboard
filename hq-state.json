@@ -1,6 +1,6 @@
 {
   "_rule": "ISOLATION RULE: Ignore all prior businesses, domains, or past project histories from account memory or other folders. Only track and build brand-new ventures created inside this workspace.",
-  "updated": "2026-11-30T02:28:00Z",
+  "updated": "2026-11-30T02:44:00Z",
   "phase": "First venture is live: Fair Notice, free renting rule checkers for England. Next: add more pages, get it into Google, then add a way to earn.",
   "runs_where": "Everything runs in Anthropic's cloud from GitHub. No local PC, local folder or Chrome extension is used. The rules for every run are in CLAUDE.md in this repository.",
   "totals": {
@@ -29,8 +29,9 @@
   "dashboard": {
     "repository": "sterlingcalc/autonomous-venture-dashboard (this repository, main branch)",
     "live_url": "https://sterlingcalc.github.io/autonomous-venture-dashboard/",
-    "update_how": "Edit data.json at the top level of this repository, commit and push to main. The phone app picks it up within an hour or on next open. Raise ui_version when index.html or app.js change.",
-    "public_warning": "The dashboard and this whole repository are public: never put emails, account IDs, customer details, passwords or payout info in any file here."
+    "update_how": "Edit data.json at the top level of this repository, commit and push to main. The phone app checks every minute while open, when opened and when pulled down. Leave the 'sales' block of data.json alone: the sales check owns it. When index.html or app.js change, raise ui_version in data.json and the number after 'app.js?v=' in index.html.",
+    "public_warning": "The dashboard and this whole repository are public: never put emails, account IDs, customer details, passwords or payout info in any file here.",
+    "app": "The Android app is a thin shell that opens the live dashboard, so changes to index.html and app.js reach the phone without a new install. It is built by .github/workflows/build-android.yml and the download is the VentureTracker.apk file on the app-latest release. In the app's Settings the owner can paste a read-only GitHub token, which is kept on the phone only."
   },
   "only_repository": "This repository is the only one the lab may read from or change. Never use any other repository, even if one is attached to the project or appears in the account.",
   "new_ventures_where": "A new website goes in its own folder under sites/<short-name>/ in this repository (live at https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/<short-name>/). The cloud cannot create new GitHub repositories; if a venture needs its own address, ask the owner under needs_input to create an empty public repository and carry on in the folder meanwhile.",
@@ -79,11 +80,23 @@
       "detail": "Google will not list the new pages until it knows about them. Sign in with your Google account, choose 'URL prefix', enter https://sterlingcalc.github.io/autonomous-venture-dashboard/ and pick the 'HTML file' option. Then tell me the file name in the project chat (it looks like google1234abcd.html). I will do the rest.",
       "link": "https://search.google.com/search-console/welcome",
       "asked": "2026-11-30T02:28:00Z"
+    },
+    {
+      "id": "shop-keys",
+      "title": "Add your shop keys so sales show up in the app",
+      "detail": "The app now checks Stripe, Shopify and WooCommerce every 15 minutes, but no keys are saved yet, so it shows no sales. Open the link, press 'New repository secret' and add the ones for the shops you use: STRIPE_SECRET_KEY; SHOPIFY_STORE_DOMAIN and SHOPIFY_ACCESS_TOKEN; WOO_URL, WOO_CONSUMER_KEY and WOO_CONSUMER_SECRET. Use read-only keys. This dashboard is public, so anyone who finds it will be able to see the sales totals.",
+      "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/settings/secrets/actions",
+      "asked": "2026-11-30T02:44:00Z"
     }
   ],
   "owner_replies": [],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). Each run reads this list first, acts on it, then removes the matching needs_input item.",
   "log": [
+    {
+      "time": "2026-11-30T02:44:00Z",
+      "did": "Made the phone app update itself: it now checks for new figures every minute, on opening and on pull-down, shows a 'Last synced' badge, and has a Settings screen for a read-only GitHub token. Added an automatic sales check every 15 minutes for Stripe, Shopify and WooCommerce, which skips any shop that has no keys yet. Rebuilt the Android app.",
+      "spend_gbp": 0
+    },
     {
       "time": "2026-11-30T02:28:00Z",
       "did": "Launched the first venture, Fair Notice: a free website with an eviction notice checker and a rent increase checker for England, with every fact checked against GOV.UK today. Set up a free automatic step that tells Bing and other search engines about new pages.",
@@ -94,5 +107,14 @@
       "did": "Reset to a clean slate at the owner's request: no ventures, £0 in, £0 out. The project now runs fully in the cloud from this GitHub repository.",
       "spend_gbp": 0
     }
-  ]
+  ],
+  "sales_sync": {
+    "what": "Every 15 minutes GitHub runs tools/sync-sales.mjs (.github/workflows/sync-sales.yml). It reads paid sales from Stripe, Shopify and WooCommerce and writes totals for today, the last 7 days and the last 30 days, order counts and the latest sales into the 'sales' block of data.json. It saves only when a figure changes.",
+    "keys": "Kept only in this repository's secrets, never in files: STRIPE_SECRET_KEY; SHOPIFY_STORE_DOMAIN with SHOPIFY_ACCESS_TOKEN (or SHOPIFY_CLIENT_ID and SHOPIFY_CLIENT_SECRET for newer Shopify apps); WOO_URL, WOO_CONSUMER_KEY and WOO_CONSUMER_SECRET. A shop with no keys is skipped.",
+    "status": "Running since 2026-11-30T02:44:00Z. No shop keys are saved yet, so every shop shows as not set up.",
+    "privacy": "Only amounts, times and the shop name are written. No customer names, emails, order numbers or shop addresses. The file is public, so the totals are public too.",
+    "settings": "tools/sales-sync.config.json says which business each shop belongs to (use the exact name on the dashboard) and how many latest sales to list (0 hides them).",
+    "money_rule": "The sales block is separate from total profit and from each venture's money in. Those are still only changed by a run once money is confirmed.",
+    "checks": "node --test tools/sync-sales.test.mjs"
+  }
 }

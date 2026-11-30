@@ -1,10 +1,22 @@
 {
-  "ui_version": 1,
-  "last_updated": "2026-11-30T02:28:00Z",
+  "ui_version": 2,
+  "last_updated": "2026-11-30T02:44:00Z",
   "total_profit_gbp": 0,
   "active_streams": 0,
   "working_on_now": "The first business is live: Fair Notice, a free website that checks eviction notices and rent increases against the new renting rules in England. Next I am adding more pages so more people find it.",
   "completed_today": [
+    {
+      "text": "The app now checks for new figures every minute, when you open it and when you pull down, and shows a 'Last synced' badge",
+      "time": "2026-11-30T02:44:00Z"
+    },
+    {
+      "text": "Set up an automatic sales check every 15 minutes for Stripe, Shopify and WooCommerce (waiting for your shop keys)",
+      "time": "2026-11-30T02:44:00Z"
+    },
+    {
+      "text": "Added a Settings screen in the app where you can paste a read-only GitHub token",
+      "time": "2026-11-30T02:44:00Z"
+    },
     {
       "text": "Launched Fair Notice, the first business: a free website with 2 renting rule checkers",
       "time": "2026-11-30T02:28:00Z"
@@ -31,6 +43,11 @@
       "title": "Add the new site to Google Search Console",
       "detail": " Google will not list the new pages until it knows about them. Sign in with your Google account, choose 'URL prefix', enter https://sterlingcalc.github.io/autonomous-venture-dashboard/ and pick the 'HTML file' option. Then tell me the file name in the project chat (it looks like google1234abcd.html). I will do the rest.",
       "link": "https://search.google.com/search-console/welcome"
+    },
+    {
+      "title": "Add your shop keys so sales show up in the app",
+      "detail": " The app now checks Stripe, Shopify and WooCommerce every 15 minutes, but no keys are saved yet, so it shows no sales. Open the link, press 'New repository secret' and add the ones for the shops you use: STRIPE_SECRET_KEY; SHOPIFY_STORE_DOMAIN and SHOPIFY_ACCESS_TOKEN; WOO_URL, WOO_CONSUMER_KEY and WOO_CONSUMER_SECRET. Use read-only keys. This dashboard is public, so anyone who finds it will be able to see the sales totals.",
+      "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/settings/secrets/actions"
     }
   ],
   "ventures": [

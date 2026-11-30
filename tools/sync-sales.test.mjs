@@ -1,0 +1,168 @@
+// Checks for the sales sync, using made-up shop replies. Run with:  node --test tools/sync-sales.test.mjs
+import test from "node:test";
+import assert from "node:assert/strict";
+import { runSync, dayStart, putSalesBlock, findTopLevelValue } from "./sync-sales.mjs";
+
+const NOW = Date.parse("2026-11-30T12:00:00Z");
+const DATA = '{\n  "ui_version": 1,\n  "last_updated": "2026-11-30T02:28:00Z",\n  "working_on_now": "Say \\"hi\\" {to} £ [it]",\n  "accounts": [\n    {\n      "name": "GitHub"\n    }\n  ]\n}';
+const reply = (body, status = 200) => ({ ok: status >= 200 && status < 300, status, json: async () => body });
+const secs = (iso) => Date.parse(iso) / 1000;
+
+function fakeShops(routes) {
+  const calls = [];
+  return {
+    calls, retryDelayMs: 0,
+    fetch: async (url, options = {}) => {
+      calls.push({ url, options });
+      for (const [match, handler] of routes) if (url.includes(match)) return handler(url, options);
+      throw new Error("no route");
+    },
+  };
+}
+
+test("no keys set: every shop is skipped and nothing fails", async () => {
+  const http = fakeShops([]);
+  const r = await runSync({ env: {}, dataText: DATA, now: NOW, http });
+  assert.equal(http.calls.length, 0);
+  assert.equal(r.changed, true); // first run adds the block
+  assert.deepEqual(r.sales.platforms.map((p) => p.status), ["not_set_up", "not_set_up", "not_set_up"]);
+  assert.deepEqual(r.sales.last_30_days, { total: 0, orders: 0 });
+  const again = await runSync({ env: {}, dataText: r.text, now: NOW + 15 * 60000, http });
+  assert.equal(again.changed, false);
+  assert.equal(again.text, r.text);
+});
+
+test("only the sales block changes; the rest of the file is kept letter for letter", async () => {
+  const r = await runSync({ env: {}, dataText: DATA, now: NOW, http: fakeShops([]) });
+  assert.ok(r.text.startsWith(DATA.slice(0, DATA.lastIndexOf("\n}"))));
+  const parsed = JSON.parse(r.text);
+  assert.equal(parsed.working_on_now, 'Say "hi" {to} £ [it]');
+  assert.equal(parsed.last_updated, "2026-11-30T02:28:00Z");
+  const replaced = putSalesBlock(r.text, { hello: [1, 2] });
+  assert.deepEqual(JSON.parse(replaced).sales, { hello: [1, 2] });
+  assert.ok(replaced.startsWith(DATA.slice(0, DATA.lastIndexOf("\n}"))));
+  assert.equal(findTopLevelValue('{"a":{"sales":1},"b":"}"}', "sales").found, false);
+  assert.deepEqual(JSON.parse(putSalesBlock("{}", { a: 1 })), { sales: { a: 1 } });
+  assert.deepEqual(JSON.parse(putSalesBlock('{"sales":1,"z":[{"sales":2}]}', { a: 1 })), { sales: { a: 1 }, z: [{ sales: 2 }] });
+});
+
+test("UK day starts are right in winter and summer", () => {
+  assert.equal(new Date(dayStart(Date.parse("2026-11-30T12:00:00Z"))).toISOString(), "2026-11-30T00:00:00.000Z");
+  assert.equal(new Date(dayStart(Date.parse("2026-07-10T23:30:00Z"))).toISOString(), "2026-07-10T23:00:00.000Z");
+  assert.equal(new Date(dayStart(Date.parse("2026-07-10T12:00:00Z"), 1)).toISOString(), "2026-07-08T23:00:00.000Z");
+  assert.equal(new Date(dayStart(Date.parse("2026-10-26T12:00:00Z"), 2)).toISOString(), "2026-10-23T23:00:00.000Z");
+});
+
+test("Stripe: paid sales counted, refunds taken off, test and failed payments ignored, pages followed", async () => {
+  const page1 = { has_more: true, data: [
+    { id: "ch_1", paid: true, status: "succeeded", captured: true, livemode: true, currency: "gbp", amount: 24900, amount_refunded: 0, created: secs("2026-11-30T09:15:42Z"), billing_details: { email: "private@example.com" } },
+    { id: "ch_2", paid: true, status: "succeeded", captured: true, livemode: true, currency: "gbp", amount: 9900, amount_refunded: 900, created: secs("2026-11-27T10:00:00Z") },
+    { id: "ch_3", paid: false, status: "failed", livemode: true, currency: "gbp", amount: 5000, amount_refunded: 0, created: secs("2026-11-30T08:00:00Z") },
+  ] };
+  const page2 = { has_more: false, data: [
+    { id: "ch_4", paid: true, status: "succeeded", captured: true, livemode: true, currency: "gbp", amount: 1000, amount_refunded: 1000, created: secs("2026-11-20T08:00:00Z") },
+    { id: "ch_5", paid: true, status: "succeeded", captured: true, livemode: false, currency: "gbp", amount: 7777, amount_refunded: 0, created: secs("2026-11-20T08:00:00Z") },
+    { id: "ch_6", paid: true, status: "succeeded", captured: true, livemode: true, currency: "usd", amount: 2000, amount_refunded: 0, created: secs("2026-11-10T08:00:00Z") },
+    { id: "ch_7", paid: true, status: "succeeded", captured: true, livemode: true, currency: "jpy", amount: 500, amount_refunded: 0, created: secs("2026-11-10T08:00:00Z") },
+  ] };
+  const http = fakeShops([["api.stripe.com", (url) => reply(url.includes("starting_after=ch_3") ? page2 : page1)]]);
+  const r = await runSync({ env: { STRIPE_SECRET_KEY: "sk_live_abc" }, dataText: DATA, now: NOW, http, config: { ventures: { stripe: "Fair Notice" } } });
+  const stripe = r.sales.platforms[0];
+  assert.equal(stripe.status, "connected");
+  assert.deepEqual(stripe.today, { total: 249, orders: 1 });
+  assert.deepEqual(stripe.last_7_days, { total: 339, orders: 2 });
+  assert.deepEqual(r.sales.last_30_days, { total: 339, orders: 2 });
+  assert.deepEqual(r.sales.other_currencies, [{ currency: "JPY", total: 500, orders: 1 }, { currency: "USD", total: 20, orders: 1 }]);
+  assert.deepEqual(r.sales.recent[0], { time: "2026-11-30T09:15:00Z", platform: "Stripe", venture: "Fair Notice", amount: 249, currency: "GBP" });
+  assert.equal(http.calls[0].options.headers.Authorization, "Bearer sk_live_abc");
+  assert.ok(http.calls[0].url.includes(`created[gte]=${secs("2026-11-01T00:00:00Z")}`));
+  // Nothing private or secret reaches the file.
+  assert.ok(!/private@example|sk_live|ch_1/.test(r.text));
+});
+
+test("Stripe test key is refused in plain words", async () => {
+  const http = fakeShops([]);
+  const r = await runSync({ env: { STRIPE_SECRET_KEY: "sk_test_abc" }, dataText: DATA, now: NOW, http });
+  assert.equal(r.sales.platforms[0].status, "problem");
+  assert.match(r.sales.platforms[0].note, /test key/);
+  assert.equal(http.calls.length, 0);
+});
+
+test("Shopify: fixed token, paid orders only, second page followed", async () => {
+  const order = (createdAt, amount, status = "PAID", extra = {}) => ({ createdAt, cancelledAt: null, test: false, displayFinancialStatus: status, currentTotalPriceSet: { shopMoney: { amount, currencyCode: "GBP" } }, ...extra });
+  const pages = [
+    { data: { orders: { pageInfo: { hasNextPage: true, endCursor: "c1" }, nodes: [order("2026-11-30T10:00:00Z", "19.99"), order("2026-11-29T10:00:00Z", "5.01", "PENDING"), order("2026-11-29T11:00:00Z", "30.00", "PAID", { test: true })] } } },
+    { data: { orders: { pageInfo: { hasNextPage: false, endCursor: null }, nodes: [order("2026-11-12T10:00:00Z", "10.00", "PARTIALLY_REFUNDED"), order("2026-11-12T12:00:00Z", "40.00", "PAID", { cancelledAt: "2026-11-13T00:00:00Z" })] } } },
+  ];
+  const http = fakeShops([["/graphql.json", (url, o) => reply(JSON.parse(o.body).variables.after ? pages[1] : pages[0])]]);
+  const r = await runSync({ env: { SHOPIFY_STORE_DOMAIN: "https://My-Shop.myshopify.com/", SHOPIFY_ACCESS_TOKEN: "shpat_x" }, dataText: DATA, now: NOW, http });
+  const shop = r.sales.platforms[1];
+  assert.equal(shop.status, "connected");
+  assert.deepEqual(shop.today, { total: 19.99, orders: 1 });
+  assert.deepEqual(shop.last_30_days, { total: 29.99, orders: 2 });
+  assert.ok(http.calls[0].url.startsWith("https://my-shop.myshopify.com/admin/api/"));
+  assert.equal(http.calls[0].options.headers["X-Shopify-Access-Token"], "shpat_x");
+  assert.ok(!/my-shop|shpat_x/i.test(r.text));
+});
+
+test("Shopify: client ID and secret are swapped for a token; a wrong address is refused", async () => {
+  const http = fakeShops([
+    ["/admin/oauth/access_token", () => reply({ access_token: "day-token", expires_in: 86399 })],
+    ["/graphql.json", () => reply({ data: { orders: { pageInfo: { hasNextPage: false }, nodes: [] } } })],
+  ]);
+  const r = await runSync({ env: { SHOPIFY_STORE_DOMAIN: "my-shop", SHOPIFY_CLIENT_ID: "id", SHOPIFY_CLIENT_SECRET: "sec" }, dataText: DATA, now: NOW, http });
+  assert.equal(r.sales.platforms[1].status, "connected");
+  assert.equal(http.calls[0].options.body, "grant_type=client_credentials&client_id=id&client_secret=sec");
+  assert.equal(http.calls[1].options.headers["X-Shopify-Access-Token"], "day-token");
+  const bad = await runSync({ env: { SHOPIFY_STORE_DOMAIN: "shop.example.com", SHOPIFY_ACCESS_TOKEN: "t" }, dataText: DATA, now: NOW, http: fakeShops([]) });
+  assert.equal(bad.sales.platforms[1].status, "problem");
+  const half = await runSync({ env: { SHOPIFY_STORE_DOMAIN: "my-shop" }, dataText: DATA, now: NOW, http: fakeShops([]) });
+  assert.equal(half.sales.platforms[1].status, "not_set_up");
+  assert.match(half.sales.platforms[1].note, /missing/);
+});
+
+test("WooCommerce: paid orders, refunds taken off, falls back when the host drops the sign-in header", async () => {
+  const rows = [
+    { id: 1, status: "completed", currency: "GBP", total: "50.00", date_created_gmt: "2026-11-30T07:30:10", refunds: [{ id: 9, total: "-12.50" }] },
+    { id: 2, status: "processing", currency: "GBP", total: "20.00", date_created_gmt: "2026-11-25T07:30:10", refunds: [] },
+    { id: 3, status: "on-hold", currency: "GBP", total: "99.00", date_created_gmt: "2026-11-25T07:30:10", refunds: [] },
+    { id: 4, status: "refunded", currency: "GBP", total: "15.00", date_created_gmt: "2026-11-25T07:30:10", refunds: [{ id: 8, total: "-15.00" }] },
+  ];
+  const http = fakeShops([["/wp-json/wc/v3/orders", (url, o) => (o.headers?.Authorization ? reply({}, 401) : reply(rows))]]);
+  const r = await runSync({ env: { WOO_URL: "https://shop.example.com/", WOO_CONSUMER_KEY: "ck_1", WOO_CONSUMER_SECRET: "cs_1" }, dataText: DATA, now: NOW, http });
+  const woo = r.sales.platforms[2];
+  assert.equal(woo.status, "connected");
+  assert.deepEqual(woo.today, { total: 37.5, orders: 1 });
+  assert.deepEqual(woo.last_30_days, { total: 57.5, orders: 2 });
+  assert.ok(http.calls.at(-1).url.includes("consumer_key=ck_1"));
+  assert.ok(http.calls[0].url.includes("after=2026-11-01T00%3A00%3A00&"));
+  assert.ok(!/shop\.example|ck_1|cs_1/.test(r.text));
+  const plain = await runSync({ env: { WOO_URL: "http://shop.example.com", WOO_CONSUMER_KEY: "a", WOO_CONSUMER_SECRET: "b" }, dataText: DATA, now: NOW, http: fakeShops([]) });
+  assert.match(plain.sales.platforms[2].note, /https/);
+});
+
+test("a shop that stops answering keeps its last good figures and never fails the run", async () => {
+  const good = fakeShops([["api.stripe.com", () => reply({ has_more: false, data: [{ id: "ch_1", paid: true, status: "succeeded", captured: true, livemode: true, currency: "gbp", amount: 4200, amount_refunded: 0, created: secs("2026-11-30T09:00:00Z") }] })]]);
+  const first = await runSync({ env: { STRIPE_SECRET_KEY: "rk_live_1" }, dataText: DATA, now: NOW, http: good });
+  const down = fakeShops([["api.stripe.com", () => reply({}, 503)]]);
+  const second = await runSync({ env: { STRIPE_SECRET_KEY: "rk_live_1" }, dataText: first.text, now: NOW + 900000, http: down });
+  assert.equal(down.calls.length, 3); // tried three times
+  assert.equal(second.sales.platforms[0].status, "problem");
+  assert.deepEqual(second.sales.today, { total: 42, orders: 1 });
+  assert.equal(second.sales.recent.length, 1);
+  assert.equal(second.warnings.length, 1);
+  const denied = fakeShops([["api.stripe.com", () => reply({}, 401)]]);
+  const third = await runSync({ env: { STRIPE_SECRET_KEY: "rk_live_1" }, dataText: first.text, now: NOW, http: denied });
+  assert.equal(denied.calls.length, 1);
+  assert.match(third.sales.platforms[0].note, /did not accept the key/);
+  const back = await runSync({ env: { STRIPE_SECRET_KEY: "rk_live_1" }, dataText: second.text, now: NOW + 1800000, http: good });
+  assert.equal(back.sales.platforms[0].status, "connected");
+  assert.equal(back.sales.last_updated, "2026-11-30T12:30:00Z");
+});
+
+test("recent sales can be switched off", async () => {
+  const http = fakeShops([["api.stripe.com", () => reply({ has_more: false, data: [{ id: "ch_1", paid: true, status: "succeeded", captured: true, livemode: true, currency: "gbp", amount: 4200, amount_refunded: 0, created: secs("2026-11-30T09:00:00Z") }] })]]);
+  const r = await runSync({ env: { STRIPE_SECRET_KEY: "sk_live_1" }, dataText: DATA, now: NOW, http, config: { recent_sales_to_show: 0 } });
+  assert.deepEqual(r.sales.recent, []);
+  assert.deepEqual(r.sales.today, { total: 42, orders: 1 });
+});

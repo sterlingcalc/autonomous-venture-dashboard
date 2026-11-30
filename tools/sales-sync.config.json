@@ -1,0 +1,10 @@
+{
+  "_note": "Settings for the sales check (tools/sync-sales.mjs). Never put keys or shop addresses here: this file is public. 'ventures' says which business each shop belongs to, using the exact name shown on the dashboard, or leave it empty. Set 'recent_sales_to_show' to 0 to stop listing single sales.",
+  "currency": "GBP",
+  "recent_sales_to_show": 10,
+  "ventures": {
+    "stripe": "",
+    "shopify": "",
+    "woocommerce": ""
+  }
+}

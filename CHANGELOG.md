@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (app updates itself, sales check added, 02:44 UTC)
+
+- **The phone app now keeps itself up to date.** It checks for new figures when you open it, when you pull down, and every minute while it is open. A green "Last synced" badge shows when it last got through. With no signal it shows the copy saved on the phone and the badge turns amber.
+- **New Settings screen in the app** (the cog button). You can paste a read-only GitHub token there so the app reads the newest figures straight from GitHub. The token stays on the phone and is never saved in this repository. Without a token the app still works from the public copy.
+- **Automatic sales check every 15 minutes** for Stripe, Shopify and WooCommerce. It adds a "Shop sales" card with totals for today, the last 7 days and the last 30 days, order counts and the latest sales. A shop with no keys is skipped, so nothing breaks while shops are not connected. It saves only when a figure changes.
+- Only amounts, times and the shop name are saved. No customer names, emails or order numbers. This repository is public, so the totals can be seen by anyone.
+- The dashboard figures are in `data.json` at the top of this repository (not in a `venture-tracker-app` folder).
+- Rebuilt the Android app. The installed app picks up all of this by itself, so there is no need to reinstall.
+- **Needs you (1 new item):** add your shop keys in the repository's secrets so sales start to show.
+- Money in: £0.00. Money out: £0.00.
+
 ## 2026-11-30 (first venture launched, 02:28 UTC)
 
 - **Launched the first venture: Fair Notice**, a free website that checks renting notices against the rules that began in England on 1 May 2026. Live at https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/

@@ -18,6 +18,14 @@ Every run happens in Anthropic's cloud. There is no local PC, no local folder, n
 
 This repository is the only one the lab may read from or change. Never use any other repository, even if one is attached to the project or appears in the account. If this repository is not already in the workspace, attach it with the `add_repo` tool (push access) and clone it. The cloud cannot create new GitHub repositories. If a venture needs its own address, add a `needs_input` item asking the owner to create an empty public repository, and keep building in the `sites/` folder meanwhile.
 
+## Sales figures on the dashboard
+
+- `.github/workflows/sync-sales.yml` runs `tools/sync-sales.mjs` every 15 minutes. It reads paid sales from Stripe, Shopify and WooCommerce with keys kept in the repository's secrets, and writes the `sales` block of `data.json`. A shop with no keys is skipped.
+- The `sales` block belongs to that script. Never edit or remove it, and keep it in place when you change the rest of `data.json`. The script never touches any other line.
+- Sales in that block are not profit. Only change `total_profit_gbp` or a venture's `revenue_gbp` when the money is confirmed, as before.
+- `tools/sales-sync.config.json` says which business each shop belongs to. Never put keys or shop addresses in it.
+- When `index.html` or `app.js` change, raise `ui_version` in `data.json` and the number after `app.js?v=` in `index.html`, so phones pick up the new screen.
+
 ## How to work
 
 - Start every run with `git pull --rebase` on `main`, then read `hq-state.json` and `CHANGELOG.md`.

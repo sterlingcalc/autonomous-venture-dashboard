@@ -26,7 +26,7 @@ Both were free to buy when checked at 09:32 UTC on 30 November 2026. `fairnotice
 5. Fill in your contact details and your card. The lab never sees or stores these.
 6. Press **Complete purchase**.
 7. Do steps 2 to 6 again for `jobrightscheck.co.uk`.
-8. In the project chat say what you paid, for example: "bought both addresses, £4.90 and £4.90". Only then is it written into the money ledger.
+8. In the app, press **Mark as done** on each address under "Needs your input" and type what you paid in pounds, for example "£4.20". (Or say it in the project chat, for example: "bought both addresses, £4.90 and £4.90".) Only then is it written into the money ledger.
 
 ## Part 2: show each site at its new address (about 10 minutes, free)
 
@@ -55,7 +55,7 @@ For **Job Rights Check**, do the same seven steps with:
 - Include paths: `sites/job-rights-check/*`
 - Custom domain: `jobrightscheck.co.uk`
 
-Then say "connected" in the project chat.
+Then press **Mark as done** on that item in the app, or say "connected" in the project chat.
 
 If a screen does not match these steps, stop and say in the project chat what you see. Cloudflare changes its screens from time to time. The button and box names were read on Cloudflare's own help pages on 30 November 2026. Those pages do not show an example of a site kept in a folder like ours, so the "Build output directory" line is the lab's best reading, and none of this could be tried from the cloud. If the first build fails, say so and the lab will give you the one line to change.
 

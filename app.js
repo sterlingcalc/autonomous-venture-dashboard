@@ -708,13 +708,23 @@
     $("streams").textContent = d.active_streams || 0;
     $("now").textContent = d.working_on_now || "Taking a short break between tasks.";
 
-    var needs = d.needs_input || [];
-    $("needs").classList.toggle("hidden", needs.length === 0);
-    $("needs-list").innerHTML = needs.map(function (n) {
+    // Things waiting on the owner. One he has marked as done drops out of the list at once and is
+    // shown underneath as "Marked as done", so he can see it stuck.
+    var needs = openNeeds(d);
+    var marks = recentMarks();
+    $("needs").classList.toggle("hidden", !needs.length && !marks.length);
+    $("needs-list").innerHTML = needs.length ? needs.map(function (x) {
+      var n = x.item;
       return "<li><div><b>" + esc(n.title) + "</b>" + esc(n.detail || "") +
         (n.link ? ' <a href="' + esc(n.link) + '" target="_blank" rel="noopener">Open</a>' : "") +
-        "</div></li>";
-    }).join("");
+        doneButton(x.index) + "</div></li>";
+    }).join("") : '<li><span class="empty">Nothing needs you right now.</span></li>';
+    $("done-marks").innerHTML = marks.length ? '<div class="sales-sub">Marked as done</div><ul class="list">' + marks.map(function (m) {
+      return '<li><span class="tick">' + icon("check") + "</span><div><b>" + esc(m.title) + '</b><span class="done-line">Marked as done ' + esc(ago(m.at)) +
+        (m.note ? " · Your note: " + esc(m.note) : "") + " · " +
+        (!m.recorded ? "The lab picks this up on its next run." : m.matched ? "Passed on to the lab." : "It was already off the list.") +
+        "</span></div></li>";
+    }).join("") + "</ul>" : "";
 
     var sales = d.sales && typeof d.sales === "object" ? d.sales : null;
     $("sales").classList.toggle("hidden", !sales);
@@ -791,6 +801,68 @@
     if (t && Profiles) Profiles.openRequest(t.getAttribute("data-request"));
   });
 
+  // ---------- "Mark as done" on the things that need the owner ----------
+
+  // The items still waiting, each with its place in needs_input so a button can point back at it.
+  function openNeeds(d) {
+    var list = [];
+    ((d && d.needs_input) || []).forEach(function (n, i) {
+      if (!n || !n.title) return;
+      if (Profiles && Profiles.doneMark && Profiles.doneMark(n)) return;
+      list.push({ item: n, index: i });
+    });
+    return list;
+  }
+  // The last few items the owner marked as done, from the past week.
+  function recentMarks() {
+    if (!Profiles || !Profiles.doneList || !Profiles.isAdmin()) return [];
+    var weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+    return Profiles.doneList().filter(function (m) { return Date.parse(m.at) > weekAgo; }).slice(0, 5);
+  }
+  function doneButton(index) {
+    return '<button class="iconbtn primary done-btn" type="button" data-done="' + index + '">' + icon("check") + "Mark as done</button>";
+  }
+
+  var doneItem = null;
+  function openDone(index) {
+    var n = ((current && current.needs_input) || [])[index];
+    if (!n || !n.title || !Profiles || !Profiles.isAdmin()) return;
+    doneItem = n;
+    $("done-what").textContent = n.title;
+    // The lab can ask for one thing to be typed with the tick, such as the price paid ("done_asks").
+    var asks = typeof n.done_asks === "string" ? n.done_asks.trim().slice(0, 120) : "";
+    $("done-note-label").textContent = asks || "Add a note (you can leave this empty)";
+    $("done-note").value = "";
+    $("done-msg").textContent = "";
+    openBox($("done-box"));
+  }
+  function confirmDone() {
+    if (!doneItem || !Profiles) return;
+    var r = Profiles.markDone(doneItem, $("done-note").value);
+    if (!r.applied) {
+      $("done-msg").textContent = "This could not be saved. Check that this phone's clock is right, then try again.";
+      return;
+    }
+    doneItem = null;
+    closeBox($("done-box"));
+    Profiles.toast("Marked as done. The lab picks this up on its next run.");
+    if (current) render(current);
+    paintAlerts();
+    r.sent.then(function (ok) {
+      if (!ok) Profiles.toast("Marked as done on this phone. It will be sent as soon as the phone is back online.");
+    });
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest ? e.target.closest("[data-done]") : null;
+    if (!t) return;
+    var box = t.closest("dialog");
+    if (box) closeBox(box);
+    openDone(Number(t.getAttribute("data-done")));
+  });
+  $("done-yes").addEventListener("click", confirmDone);
+  $("done-no").addEventListener("click", function () { doneItem = null; closeBox($("done-box")); });
+  $("done-note").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); confirmDone(); } });
+
   // ---------- who is signed in, and the bell ----------
 
   // The name and first letter shown in the left menu, the top corner and the pop-up menu.
@@ -811,9 +883,11 @@
     var waiting = admin && Profiles.waiting ? Profiles.waiting() : 0;
     var items = [];
     if (admin) {
-      ((current && current.needs_input) || []).forEach(function (n) {
+      openNeeds(current).forEach(function (x) {
+        var n = x.item;
         items.push('<div class="alert-item warn"><b>' + esc(n.title) + "</b>" + esc(n.detail || "") +
-          (n.link ? ' <a href="' + esc(n.link) + '" target="_blank" rel="noopener">Open</a>' : "") + "</div>");
+          (n.link ? ' <a href="' + esc(n.link) + '" target="_blank" rel="noopener">Open</a>' : "") +
+          "<br>" + doneButton(x.index) + "</div>");
       });
       if (waiting) {
         items.push('<div class="alert-item"><b>' + waiting + (waiting === 1 ? " change request is" : " change requests are") + " waiting for you</b>" +

@@ -4,6 +4,21 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 ("Mark as done" button in the app, 10:27 UTC)
+
+- **The owner asked: "In the app when I have completed a task give me the option to say it's done."** Every item under "Needs your input" on the Home screen, and in the bell, now has a **"Mark as done"** button. It is for the admin only.
+- **How it works for him:** press the button, type a short note if he likes (for the two website addresses it asks "What did you pay, in pounds?"), press "Yes, it's done". The item leaves the list on that phone straight away and shows underneath as "Marked as done" with the time and his note. "Not yet" closes the box and changes nothing.
+- **How it reaches the lab, with no sign-in or key in the app:** the app posts a signed note to its mailbox, the same way a PIN change is saved. The saving step writes it into a new file, `tasks.json`, takes the item off the list in `data.json` and `hq-state.json`, and adds a line to `owner_replies` in `hq-state.json` marked as from the app and not yet acted on. The next run reads that line and carries on, for example by checking the address is registered and writing the price into the money ledger.
+- **Every run now starts by saving the app's changes** (it starts the saving step by hand and waits about a minute), so a task marked as done is seen at the very next run. Before this, a change made in the app could wait an hour or more for GitHub's own timer.
+- **Honest timing:** the tick is instant on his phone. The lab acts on it at its next run, which is usually within an hour or two. The app says so in the box.
+- **Limits written into the rules** (`CLAUDE.md`, "Marking a task as done in the app"), because the app has only a 4-digit PIN and no real sign-in: a mark can only say that one item the lab asked for is finished. It can never ask for anything new. The lab checks what it can before acting (for an address, that the public register shows it as taken). A price typed with a mark goes into the ledger only if it is one clear amount in pounds and no more than the top price the request named (£8 for each address). Anything else, the lab asks again. Capital put in, tax paid and money invested still need his own words in the project chat.
+- **A note typed in the app is cleaned before it is saved**, because these files are public: anything that looks like an email address or a long number (a card, phone or order number) is replaced with "[removed]". A price is left alone.
+- **Nothing is lost:** if the phone has no signal, the mark is kept on the phone and sent when it is back online. If the mailbox loses the note before it is saved, the phone posts it again.
+- The three open requests (buy `fairnoticecheck.co.uk`, buy `jobrightscheck.co.uk`, connect the sites) now end with "press 'Mark as done'" instead of "say in the project chat". Answering in the project chat still works. The steps page `owner-steps/own-website-addresses.md` says the same.
+- **Found and fixed while testing:** the pretend-phone check of the PIN lock had stopped working, because it used the real profiles file and the owner has since changed his PIN from the starting one. It now uses made-up profiles and tasks, so it no longer depends on the real ones.
+- **Checked:** 20 checks of the saving step and 50 checks in a pretend phone all pass (button, box, note, no signal, lost note, a second phone, the saving step, the line the lab reads). **Not yet tried on a real phone.**
+- Screen version 16. Money in: £0.00. Money out: £0.00. Lab capital left: £500.00. Nothing was spent.
+
 ## 2026-11-30 (Hourly builder card and wording, 09:58 UTC)
 
 - **The owner asked for the "Hourly builder" card on the Schedule screen to stop saying "Picks the most useful free job".** It now reads: "Picks the most useful job and does it by itself, such as writing and publishing a new guide. Most jobs cost nothing. It reads what is left of the £500 lab capital on every run, and when a small purchase is the best next step it gets everything ready and asks you to pay."

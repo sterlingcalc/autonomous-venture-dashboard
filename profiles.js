@@ -1,5 +1,5 @@
 // Profiles for the dashboard: the "Who's viewing?" screen, the 4-digit PIN keypad, the
-// "Admin & Users" panel, change requests and phone alerts.
+// "Admin & Users" panel, change requests, phone alerts and marking a "needs you" item as done.
 //
 // Nothing here needs a sign-in or a key. Profiles are read from users.json on the public site.
 // Changes are posted as signed notes to a public mailbox and saved by a GitHub workflow.
@@ -23,10 +23,10 @@
   var MAX_TRIES = 5, WAIT_MS = 30 * 1000;
   var STARTING_ADMIN_PIN = "0000";
 
-  var base = null;     // users, alerts and requests exactly as saved on the site
+  var base = null;     // users, alerts, requests and done tasks exactly as saved on the site
   var health = null;   // health.json: which venture websites are online
   var notes = [];      // notes read from the mailbox
-  var outbox = [];     // notes this phone has written: { m: note, t: when, sent: true/false }
+  var outbox = [];     // notes this phone has written: { m: note, t: when, sent: true/false, k: kind, r: when last re-sent }
   var state = null;    // what is true right now: the saved files plus every valid note
   var session = null;  // who is unlocked on this phone: { id, key }
   // The last change to the profiles made on this phone: { at, users, tried }. It is kept until
@@ -162,15 +162,31 @@
     postNote(note).then(function (ok) { entry.sending = false; entry.sent = ok; saveOutbox(); });
   }
 
+  // A "done" mark must not be lost either. If the mailbox no longer holds the note and the site has
+  // still not saved the mark, the same note is posted again (it is only ever counted once).
+  function resendTasks() {
+    if (!mailboxRead || !base) return;
+    var now = Date.now();
+    outbox.forEach(function (o) {
+      if (o.k !== "task_done" || !o.sent || o.sending || now - (o.r || o.t) < RESEND_MS || notes.indexOf(o.m) !== -1) return;
+      var c = MB.parseCommand(o.m);
+      if (!c || MB.taskDone(MB.normaliseTasks(base.tasks), { id: c.data.tid, title: c.data.title })) return;
+      o.r = now;
+      o.sending = true;
+      postNote(o.m).then(function () { o.sending = false; saveOutbox(); });
+    });
+  }
+
   function sync() {
     if (syncing) return syncing;
-    syncing = Promise.all([getFile("users.json"), getFile("alerts.json"), getFile("requests.json"), getFile("health.json")])
+    syncing = Promise.all([getFile("users.json"), getFile("alerts.json"), getFile("requests.json"), getFile("health.json"), getFile("tasks.json")])
       .then(function (r) {
         base = base || {};
         if (r[0]) base.users = r[0];
         if (r[1]) base.alerts = r[1];
         if (r[2]) base.requests = r[2];
         if (r[3]) health = r[3];
+        if (r[4]) base.tasks = r[4];
         var topic = mailboxName();
         if (!topic) return;
         // "mailboxRead" is only true when the saved profiles and the mailbox were both read just now.
@@ -181,6 +197,7 @@
         if (state) saveCache();
         flushOutbox();
         resendPending();
+        resendTasks();
         changed();
       })
       .catch(function (e) { if (window.console) console.error(e); })
@@ -201,7 +218,7 @@
     var result = MB.applyCommands(state, [note], Date.now());
     if (result.applied.length !== 1) return { applied: false, sent: Promise.resolve(false) };
     state = result.state;
-    var entry = { m: note, t: Date.now(), sent: false, sending: true };
+    var entry = { m: note, t: Date.now(), sent: false, sending: true, k: action };
     outbox.push(entry);
     saveOutbox();
     var sent = postNote(note).then(function (ok) {
@@ -452,6 +469,16 @@
     paintQueue();
     paintUserBar();
   }
+
+  // ---------- marking a "needs you" item as done ----------
+
+  // Admin only. Shows as done on this phone at once, then goes to the mailbox like any other change.
+  // "item" is the entry from needs_input in data.json. Returns { applied, sent } like send().
+  function markDone(item, note) {
+    if (!isAdmin() || !item || !item.title) return { applied: false, sent: Promise.resolve(false) };
+    return send("task_done", { tid: MB.taskKey(item), title: MB.tidy(item.title, MB.MAX_TITLE), note: MB.tidy(note, MB.MAX_NOTE) });
+  }
+  function doneMark(item) { return state ? MB.taskDone(state.tasks, item) : null; }
 
   // ---------- the Admin & Users panel ----------
 
@@ -705,7 +732,7 @@
       notes = Array.isArray(cached.notes) ? cached.notes : [];
     }
     var saved = local.get(OUTBOX_KEY);
-    outbox = Array.isArray(saved) ? saved.map(function (o) { return { m: o.m, t: o.t, sent: !!o.sent }; }) : [];
+    outbox = Array.isArray(saved) ? saved.map(function (o) { return { m: o.m, t: o.t, sent: !!o.sent, k: o.k || "", r: o.r || 0 }; }) : [];
     var held = local.get(PENDING_KEY);
     pending = held && typeof held === "object" && typeof held.at === "string" && Array.isArray(held.users) ? held : null;
     recompute();
@@ -777,7 +804,12 @@
 
   window.VentureProfiles = {
     start: start, sync: sync, lock: lock, openRequest: openRequest,
-    user: currentUser, isAdmin: isAdmin,
+    user: currentUser, isAdmin: isAdmin, toast: toast,
+    // "Needs you" items: mark one as done, ask whether one has been, and list the marks (newest first).
+    markDone: markDone, doneMark: doneMark,
+    doneList: function () {
+      return state ? state.tasks.done.slice().sort(function (a, b) { return stamp(b.at) - stamp(a.at); }) : [];
+    },
     // How many change requests are waiting for the admin (0 for everyone else). Used for the bell and the menu.
     waiting: function () {
       return state && isAdmin() ? state.requests.requests.filter(function (r) { return r.status === "waiting"; }).length : 0;

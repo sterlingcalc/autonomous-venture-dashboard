@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { diffAlerts, applyMailbox, healthAlerts, checkSites, sendAlerts } from "./notify.mjs";
+import { diffAlerts, applyMailbox, recordDone, healthAlerts, checkSites, sendAlerts } from "./notify.mjs";
 
 const MB = createRequire(import.meta.url)("../mailbox.js");
 const NOW = Date.parse("2026-11-30T12:00:00Z");
@@ -19,11 +19,12 @@ function startingState() {
     },
     alerts: { _note: "kept", updated: at(-600), topic: "", types: {} },
     requests: { _note: "kept", updated: at(-600), requests: [] },
+    tasks: { _note: "kept", updated: "", done: [] },
   };
 }
 const keyOf = (state, id, pin) => MB.signKey(state.users.users.find((u) => u.id === id).salt, pin);
 const run = (state, notes) => applyMailbox({
-  usersText: JSON.stringify(state.users), alertsText: JSON.stringify(state.alerts), requestsText: JSON.stringify(state.requests), notes, now: NOW,
+  usersText: JSON.stringify(state.users), alertsText: JSON.stringify(state.alerts), requestsText: JSON.stringify(state.requests), tasksText: JSON.stringify(state.tasks), notes, now: NOW,
 });
 
 test("a standard user's request is added and raises an alert", () => {
@@ -293,4 +294,86 @@ test("sending: a failed alert is retried and then reported, without stopping the
   const sent = await sendAlerts([{ type: "needs_you", title: "A", message: "a" }, { type: "needs_you", title: "B", message: "b" }], { env: {}, settings: { topic: "t" }, http, log: (l) => lines.push(l) });
   assert.equal(sent, 1);
   assert.match(lines[0], /Could not send .*429.*: A/);
+});
+
+test("admin marks a 'needs you' item as done; only the admin can, and only once", () => {
+  const s = startingState();
+  const admin = keyOf(s, "admin", "0000");
+  const done = MB.makeCommand("admin", admin, "task_done", { tid: "buy-address-fair-notice", title: "Buy the  address", note: "Paid £4.20, card 4242 4242 4242 4242, me@example.com" }, at(-5));
+  const notes = [
+    done, done,
+    MB.makeCommand("admin", admin, "task_done", { tid: "buy-address-fair-notice", title: "Buy the address", note: "again" }, at(-4)),   // same item again
+    MB.makeCommand("user1", keyOf(s, "user1", "1111"), "task_done", { tid: "other", title: "Not theirs to tick" }, at(-3)),              // standard user
+    MB.makeCommand("admin", admin, "task_done", { tid: "Bad Id!", title: "x" }, at(-3)),
+    MB.makeCommand("admin", admin, "task_done", { tid: "no-title", title: "  " }, at(-3)),
+  ];
+  const r = run(s, notes);
+  assert.deepEqual(Object.keys(r.files), ["tasks.json"]);
+  const saved = JSON.parse(r.files["tasks.json"]);
+  assert.equal(saved._note, "kept");
+  assert.equal(saved.updated, at(-5));
+  assert.deepEqual(saved.done, [{ id: "buy-address-fair-notice", title: "Buy the address", at: at(-5), note: "Paid £4.20, card [removed], [removed]", recorded: "", matched: false }]);
+  assert.equal(r.alerts.length, 0);
+  // Reading the same mailbox again later changes nothing.
+  assert.deepEqual(run({ ...s, tasks: saved }, notes).files, {});
+  // The same id asked again in different words is a new item, so it can be ticked again.
+  const again = MB.makeCommand("admin", admin, "task_done", { tid: "buy-address-fair-notice", title: "Buy the address (second try)" }, at(-1));
+  assert.equal(JSON.parse(run({ ...s, tasks: saved }, [again]).files["tasks.json"]).done.length, 2);
+});
+
+test("an item with no id is known by its title", () => {
+  assert.equal(MB.taskKey({ id: "connect-own-addresses", title: "x" }), "connect-own-addresses");
+  assert.match(MB.taskKey({ title: "Verify the site" }), /^t-[0-9a-f]{16}$/);
+  assert.equal(MB.taskKey({ title: "Verify  the site " }), MB.taskKey({ title: "Verify the site" }));
+  assert.notEqual(MB.taskKey({ id: "Not Valid", title: "A" }), MB.taskKey({ id: "Not Valid", title: "B" }));
+});
+
+test("a done mark takes the item off both lists and tells the lab, touching nothing else", () => {
+  const buy = { id: "buy-address", title: "Buy the address", detail: "Do not pay more than £8.", link: "https://example.com/buy" };
+  const other = { id: "connect", title: "Connect it", detail: "", link: "" };
+  const old = { title: "An older item with no id", detail: "x" };
+  const hq = { updated: "x", needs_input: [{ ...buy, asked: at(-60) }, other, old], owner_replies: [{ time: at(-600), about: "earlier", answer: "kept", done: "kept" }], log: ["kept"] };
+  const data = { ui_version: 16, total_profit_gbp: 0, needs_input: [buy, other, old], sales: { kept: true }, money: { kept: 1.5 } };
+  const tasks = { _note: "kept", updated: at(-5), done: [
+    { id: "buy-address", title: "Buy the address", at: at(-5), note: "Paid £4.20" },
+    { id: MB.taskKey(old), title: old.title, at: at(-4), note: "" },
+    { id: "connect", title: "Connect it (older wording)", at: at(-3), note: "" },     // the title has changed since: not the same item
+    { id: "gone", title: "Already removed by the lab", at: at(-2), note: "" },
+  ] };
+  const hqText = JSON.stringify(hq, null, 2) + "\n", dataText = JSON.stringify(data, null, 2);
+  const r = recordDone({ tasksText: JSON.stringify(tasks), hqText, dataText, nowIso: at(0) });
+  assert.deepEqual(Object.keys(r.files).sort(), ["data.json", "hq-state.json", "tasks.json"]);
+  assert.ok(r.files["hq-state.json"].endsWith("}\n") && !r.files["data.json"].endsWith("\n"));
+
+  const newData = JSON.parse(r.files["data.json"]);
+  assert.deepEqual(newData, { ...data, needs_input: [other] });
+  const newHq = JSON.parse(r.files["hq-state.json"]);
+  assert.deepEqual(newHq.needs_input, [other]);
+  assert.deepEqual(newHq.log, ["kept"]);
+  assert.equal(newHq.owner_replies.length, 3);
+  assert.deepEqual(newHq.owner_replies[0], hq.owner_replies[0]);
+  const reply = newHq.owner_replies[1];
+  assert.equal(reply.time, at(-5));
+  assert.equal(reply.about, "buy-address");
+  assert.equal(reply.from, "app");
+  assert.equal(reply.acted_on, false);
+  assert.equal(reply.answer, 'Marked as done in the app: "Buy the address". Note typed in the app: "Paid £4.20".');
+  assert.deepEqual(reply.item, { id: "buy-address", title: "Buy the address", detail: "Do not pay more than £8.", link: "https://example.com/buy" });
+  assert.match(reply.done, /Not acted on yet/);
+  assert.match(newHq.owner_replies[2].answer, /An older item with no id.*No note was typed/);
+
+  const newTasks = JSON.parse(r.files["tasks.json"]);
+  assert.equal(newTasks._note, "kept");
+  assert.deepEqual(newTasks.done.map((t) => [t.recorded, t.matched]), [[at(0), true], [at(0), true], [at(0), false], [at(0), false]]);
+  assert.deepEqual(r.recorded.map((t) => t.matched), [true, true, false, false]);
+
+  // Run again with what was saved: nothing more to do.
+  assert.deepEqual(recordDone({ tasksText: r.files["tasks.json"], hqText: r.files["hq-state.json"], dataText: r.files["data.json"], nowIso: at(1) }).files, {});
+});
+
+test("a done mark is left for next time when a file cannot be read", () => {
+  const tasks = JSON.stringify({ done: [{ id: "a", title: "A", at: at(-1), note: "" }] });
+  const r = recordDone({ tasksText: tasks, hqText: "{ not json", dataText: "{}", nowIso: at(0) });
+  assert.deepEqual(r.files, {});
+  assert.ok(r.problem);
 });

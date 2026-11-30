@@ -1,5 +1,6 @@
-// Checks the PIN lock and "Admin & Users" in a phone-sized test browser, with the live site and
-// the mailbox faked, so nothing real is changed and no note is posted. It needs Playwright, which
+// Checks the PIN lock, "Admin & Users" and "Mark as done" in a phone-sized test browser, with the
+// live site and the mailbox faked, so nothing real is changed and no note is posted. The profiles
+// and the "needs you" items are made up here too, so the check does not depend on the real ones. It needs Playwright, which
 // the cloud workspace has:   NODE_PATH=$(npm root -g) node tools/profiles.browser-check.cjs
 // Run it after changing profiles.js, mailbox.js or the Admin & Users part of index.html.
 // Every PIN below is made up for the check.
@@ -12,8 +13,21 @@ const types = { '.html': 'text/html', '.js': 'application/javascript', '.json': 
 let pass = 0, fail = 0;
 const check = (name, ok) => { ok ? pass++ : fail++; console.log((ok ? 'ok   ' : 'FAIL ') + name); };
 
+// Every pretend phone starts from the same saved profiles, as real phones do.
+const ADMIN_0000 = { id: 'admin', name: 'Tom', role: 'admin', ...MB.newPin('0000') };
+
 async function world(browser, { ntfy = 'up', storage } = {}) {
-  const w = { mailbox: [], ntfy, users: fs.readFileSync(path.join(ROOT, 'users.json'), 'utf8'), posts: 0 };
+  // A made-up admin whose PIN is 0000, and two made-up "needs you" items.
+  const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data.json'), 'utf8'));
+  data.needs_input = [
+    { id: 'buy-test-address', title: 'Buy the test address', detail: 'Made up for the check.', link: 'https://example.com/', done_asks: 'What did you pay?' },
+    { title: 'An older item with no id', detail: 'Also made up.' },
+  ];
+  const w = {
+    mailbox: [], ntfy, posts: 0,
+    users: JSON.stringify({ updated: '2026-01-01T00:00:00Z', mailbox: 'vt-mail-check0000', users: [ADMIN_0000] }),
+    data: JSON.stringify(data), tasks: JSON.stringify({ updated: '', done: [] }), hq: JSON.stringify({ needs_input: data.needs_input, owner_replies: [] }),
+  };
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, storageState: storage });
   await ctx.route('**/*', async (route) => {
     const url = new URL(route.request().url());
@@ -25,6 +39,8 @@ async function world(browser, { ntfy = 'up', storage } = {}) {
     if (url.href.startsWith(LIVE)) {
       const p = url.pathname.replace('/autonomous-venture-dashboard/', '') || 'index.html';
       if (p === 'users.json') return route.fulfill({ status: 200, body: w.users, headers: { 'content-type': 'application/json' } });
+      if (p === 'data.json') return route.fulfill({ status: 200, body: w.data, headers: { 'content-type': 'application/json' } });
+      if (p === 'tasks.json') return route.fulfill({ status: 200, body: w.tasks, headers: { 'content-type': 'application/json' } });
       if (p === 'sw.js') return route.fulfill({ status: 404, body: 'no' });
       const f = path.join(ROOT, p);
       if (!fs.existsSync(f)) return route.fulfill({ status: 404, body: 'no' });
@@ -48,10 +64,16 @@ async function world(browser, { ntfy = 'up', storage } = {}) {
   w.admin = () => page.evaluate(() => document.getElementById('open-admin').click());
   w.press = (id) => page.evaluate((id) => document.getElementById(id).click(), id);
   w.sync = async () => { await page.evaluate(() => window.VentureProfiles.sync()); await page.waitForTimeout(300); };
-  // What the workflow does: apply the mailbox to users.json.
-  w.workflow = () => {
-    const r = MB.applyCommands({ users: JSON.parse(w.users) }, w.mailbox, Date.now());
+  // What the workflow does: apply the mailbox to users.json and tasks.json, then pass "done" marks on.
+  w.workflow = async () => {
+    const r = MB.applyCommands({ users: JSON.parse(w.users), tasks: JSON.parse(w.tasks) }, w.mailbox, Date.now());
     w.users = JSON.stringify({ ...r.state.users });
+    w.tasks = JSON.stringify({ ...r.state.tasks });
+    const { recordDone } = await import(path.join(ROOT, 'tools', 'notify.mjs'));
+    const d = recordDone({ tasksText: w.tasks, hqText: w.hq, dataText: w.data, nowIso: new Date().toISOString() });
+    if (d.files['tasks.json']) w.tasks = d.files['tasks.json'];
+    if (d.files['hq-state.json']) w.hq = d.files['hq-state.json'];
+    if (d.files['data.json']) w.data = d.files['data.json'];
     return r.applied.length;
   };
   return w;
@@ -74,7 +96,7 @@ async function world(browser, { ntfy = 'up', storage } = {}) {
   check('new PIN unlocks straight away', await w.tryPin('4821'));
   check('old PIN no longer unlocks', !(await w.tryPin('0000')));
   await w.enter('4821');
-  check('workflow saves it into users.json', w.workflow() === 1 && !MB.checkPin(JSON.parse(w.users).users[0], '0000') && MB.checkPin(JSON.parse(w.users).users[0], '4821'));
+  check('workflow saves it into users.json', (await w.workflow()) === 1 && !MB.checkPin(JSON.parse(w.users).users[0], '0000') && MB.checkPin(JSON.parse(w.users).users[0], '4821'));
   await w.sync();
   check('this phone forgets its own copy once the site has it', await w.page.evaluate(() => localStorage.getItem('vt-pending-users')) === 'null');
   check('new PIN still unlocks after the site caught up', await w.tryPin('4821'));
@@ -102,7 +124,7 @@ async function world(browser, { ntfy = 'up', storage } = {}) {
   await w.enter('7315');
   await w.sync(); await w.sync();
   check('the phone posted the change again, once', w.mailbox.length === 1);
-  check('the workflow accepts the re-sent note', w.workflow() === 1 && MB.checkPin(JSON.parse(w.users).users[0], '7315'));
+  check('the workflow accepts the re-sent note', (await w.workflow()) === 1 && MB.checkPin(JSON.parse(w.users).users[0], '7315'));
   await w.sync();
   check('own copy dropped once saved', await w.page.evaluate(() => localStorage.getItem('vt-pending-users')) === 'null');
   check('still unlocks with the new PIN', await w.tryPin('7315'));
@@ -115,7 +137,7 @@ async function world(browser, { ntfy = 'up', storage } = {}) {
   await w.page.reload(); await w.page.waitForTimeout(800);
   check('new PIN unlocks with no signal, after a reload', await w.tryPin('2468'));
   w.ntfy = 'up'; await w.sync(); await w.sync();
-  check('sent once the signal is back, only once', w.mailbox.length === 1 && w.workflow() === 1);
+  check('sent once the signal is back, only once', w.mailbox.length === 1 && (await w.workflow()) === 1);
   await w.ctx.close();
 
   // 5. Someone else changes the profiles later: their change wins and this phone lets go of its copy.
@@ -142,7 +164,60 @@ async function world(browser, { ntfy = 'up', storage } = {}) {
   check('Enter on the keyboard saves', w.mailbox.length === 2 && /Saved/.test(await w.page.textContent('#users-msg')));
   await w.press('close-admin');
   check('PIN set with Enter unlocks', await w.tryPin('3141'));
-  check('workflow applies both notes in order', w.workflow() === 2 && JSON.parse(w.users).users.length === 3);
+  check('workflow applies both notes in order', (await w.workflow()) === 2 && JSON.parse(w.users).users.length === 2);
+  await w.ctx.close();
+
+  // 7. "Mark as done" on a "needs you" item.
+  const waiting = (x) => x.page.locator('#needs-list [data-done]').count();
+  const boxOpen = (x) => x.page.evaluate(() => document.getElementById('done-box').hasAttribute('open'));
+  w = await world(browser); await w.open(); await w.tryPin('0000'); await w.page.waitForSelector('#needs-list [data-done]');
+  check('each waiting item has a "Mark as done" button', await waiting(w) === 2 && await w.page.isVisible('#needs-list [data-done="0"]'));
+  await w.page.click('#needs-list [data-done="0"]');
+  check('the pop-up names the item and asks what the lab wanted to know', await boxOpen(w) && await w.page.textContent('#done-what') === 'Buy the test address' && await w.page.textContent('#done-note-label') === 'What did you pay?');
+  await w.press('done-no'); await w.page.waitForTimeout(200);
+  check('"Not yet" closes the pop-up and changes nothing', !(await boxOpen(w)) && await waiting(w) === 2 && w.mailbox.length === 0);
+  await w.page.click('#needs-list [data-done="0"]');
+  await w.page.fill('#done-note', 'Paid £4.20 with card 4242 4242 4242 4242');
+  await w.press('done-yes'); await w.page.waitForTimeout(400);
+  check('"Yes, it\'s done" closes the pop-up with a message: ' + await w.page.textContent('#toast'), !(await boxOpen(w)) && /Marked as done/.test(await w.page.textContent('#toast')) && await w.page.isVisible('#toast'));
+  check('the item leaves the waiting list at once', await waiting(w) === 1);
+  let marks = await w.page.textContent('#done-marks');
+  check('it shows under "Marked as done" with the note, and the card number is taken out: ' + marks, /Buy the test address/.test(marks) && /Paid £4\.20 with card \[removed\]/.test(marks) && !/4242/.test(marks) && /next run/.test(marks));
+  check('one note was posted to the mailbox', w.mailbox.length === 1);
+  await w.press('open-alerts'); await w.page.waitForTimeout(200);
+  check('the bell only lists what is still waiting, with its own button', await w.page.locator('#alerts-list [data-done]').count() === 1);
+  await w.page.click('#alerts-list [data-done]'); await w.page.waitForTimeout(200);
+  check('the button in the bell opens the same pop-up, for an older item with no id', await boxOpen(w) && await w.page.textContent('#done-what') === 'An older item with no id' && /leave this empty/.test(await w.page.textContent('#done-note-label')));
+  await w.press('done-no');
+  await w.page.reload(); await w.page.waitForSelector('#needs-list [data-done]');
+  check('still marked as done after the screen reloads', await waiting(w) === 1);
+  w2 = await world(browser); w2.mailbox = w.mailbox; await w2.open(); await w2.tryPin('0000'); await w2.page.waitForSelector('#needs-list [data-done]');
+  check('another phone sees it as done from the mailbox', await waiting(w2) === 1);
+  await w2.ctx.close();
+  // The mailbox loses the note before the workflow has saved it: the phone posts the same note again.
+  const firstNote = w.mailbox[0];
+  w.mailbox.length = 0;
+  await w.page.evaluate(() => { const o = JSON.parse(localStorage.getItem('vt-outbox')); o.forEach(x => { x.t -= 10 * 60 * 1000; }); localStorage.setItem('vt-outbox', JSON.stringify(o)); });
+  await w.page.reload(); await w.page.waitForSelector('#needs-list [data-done]'); await w.sync(); await w.sync();
+  check('a lost "done" note is posted again, once, unchanged', w.mailbox.length === 1 && w.mailbox[0] === firstNote);
+  check('the workflow saves the mark', (await w.workflow()) === 1 && JSON.parse(w.tasks).done.length === 1 && !!JSON.parse(w.tasks).done[0].recorded);
+  const hq = JSON.parse(w.hq), reply = hq.owner_replies[0] || {};
+  check('the workflow takes the item off both lists', hq.needs_input.length === 1 && JSON.parse(w.data).needs_input.length === 1 && JSON.parse(w.data).needs_input[0].title === 'An older item with no id');
+  check('and tells the lab under owner_replies: ' + reply.answer, hq.owner_replies.length === 1 && reply.about === 'buy-test-address' && reply.from === 'app' && reply.acted_on === false && /Paid £4\.20 with card \[removed\]/.test(reply.answer));
+  check('a second workflow run changes nothing', (await w.workflow()) === 0 && JSON.parse(w.hq).owner_replies.length === 1);
+  await w.page.reload(); await w.page.waitForSelector('#needs-list [data-done]'); await w.sync();
+  marks = await w.page.textContent('#done-marks');
+  check('afterwards the phone shows one item waiting and the mark as passed on: ' + marks, await waiting(w) === 1 && /Passed on to the lab/.test(marks));
+  await w.ctx.close();
+
+  // 8. Marking as done with no signal: done on this phone, sent later.
+  w = await world(browser, { ntfy: 'down' }); await w.open(); await w.tryPin('0000'); await w.page.waitForSelector('#needs-list [data-done]');
+  await w.page.click('#needs-list [data-done="1"]'); await w.page.fill('#done-note', ''); await w.page.press('#done-note', 'Enter'); await w.page.waitForTimeout(500);
+  check('no-signal message: ' + await w.page.textContent('#toast'), /on this phone/.test(await w.page.textContent('#toast')) && await waiting(w) === 1);
+  await w.page.reload(); await w.page.waitForSelector('#needs-list [data-done]');
+  check('still done after a reload with no signal', await waiting(w) === 1);
+  w.ntfy = 'up'; await w.sync(); await w.sync();
+  check('sent once the signal is back, only once', w.mailbox.length === 1 && (await w.workflow()) === 1 && JSON.parse(w.data).needs_input.length === 1);
   await w.ctx.close();
 
   await browser.close();

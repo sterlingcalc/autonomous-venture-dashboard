@@ -6,8 +6,8 @@
 //  - The app has no password or key for GitHub, so it cannot write to the repository itself.
 //  - Instead it posts each change as a small signed note to a free public "mailbox" (a topic on ntfy.sh).
 //  - Every phone reads the mailbox, so a change shows up on other phones within about a minute.
-//  - The workflow reads the mailbox too and saves the changes into users.json, alerts.json and
-//    requests.json, where they are kept for good. GitHub is asked to run it every 10 minutes but
+//  - The workflow reads the mailbox too and saves the changes into users.json, alerts.json,
+//    requests.json and tasks.json, where they are kept for good. GitHub is asked to run it every 10 minutes but
 //    often leaves over an hour between runs, so it also runs after each sales check and each time
 //    the dashboard figures change.
 //  - The phone that made a change to the profiles keeps its own copy until users.json shows it
@@ -124,6 +124,8 @@
     { id: "change_request", label: "A standard user sends a change request", urgent: false }
   ];
   var MAX_NAME = 24, MAX_TEXT = 600, MAX_NOTE = 200, MAX_WAITING = 30, MAX_KEPT = 60;
+  var MAX_TITLE = 200, MAX_DONE_WAITING = 20, MAX_DONE_KEPT = 40;
+  var TASK_ID_RE = /^[a-z0-9][a-z0-9._-]{0,63}$/;
   var TOO_OLD_MS = 13 * 60 * 60 * 1000;   // the mailbox keeps notes for 12 hours
   var TOO_NEW_MS = 10 * 60 * 1000;        // allow for a phone clock that runs a little fast
 
@@ -137,6 +139,28 @@
     // Longer text: line breaks are kept, other control characters are not.
     return String(s == null ? "" : s).replace(/\r\n?/g, "\n").replace(/[\u0000-\u0009\u000b-\u001f\u007f]+/g, " ")
       .replace(/\n{3,}/g, "\n\n").trim().slice(0, max);
+  }
+
+  // The files are public, so anything that looks like an email address or a long number (a card,
+  // phone, order or account number) is taken out of a note typed in the app. A price is left alone.
+  function noPrivate(s) {
+    return String(s == null ? "" : s).replace(/[^\s@]+@[^\s@]+\.[^\s@]+/g, "[removed]").replace(/\d(?:[ -]?\d){8,}/g, "[removed]");
+  }
+
+  // The name a "needs you" item is known by when the admin marks it as done: its own id, or one
+  // made from its title for an older item that has no id.
+  function taskKey(item) {
+    item = item || {};
+    if (typeof item.id === "string" && TASK_ID_RE.test(item.id)) return item.id;
+    return "t-" + sha256(tidy(item.title, MAX_TITLE)).slice(0, 16);
+  }
+  // Has the admin marked this "needs you" item as done? The title has to match as well as the id,
+  // so an item the lab asks again in different words is not hidden by an old mark.
+  function taskDone(tasksDoc, item) {
+    var key = taskKey(item), title = tidy(item && item.title, MAX_TITLE);
+    var list = (tasksDoc && Array.isArray(tasksDoc.done)) ? tasksDoc.done : [];
+    for (var i = 0; i < list.length; i++) if (list[i] && list[i].id === key && list[i].title === title) return list[i];
+    return null;
   }
 
   // The phone alert topic, as typed or pasted. "https://ntfy.sh/my-topic" becomes "my-topic".
@@ -197,12 +221,28 @@
     return { updated: typeof doc.updated === "string" ? doc.updated : "", requests: list };
   }
 
+  // tasks.json: the "needs you" items the admin has marked as done in the app. "recorded" is filled
+  // in by the workflow once it has passed the mark on to the lab (see recordDone in tools/notify.mjs).
+  function normaliseTasks(doc) {
+    doc = doc && typeof doc === "object" ? doc : {};
+    var list = (Array.isArray(doc.done) ? doc.done : []).filter(function (t) {
+      return t && TASK_ID_RE.test(t.id || "") && typeof t.title === "string" && ms(t.at);
+    }).map(function (t) {
+      return {
+        id: t.id, title: tidy(t.title, MAX_TITLE), at: String(t.at), note: tidy(t.note, MAX_NOTE),
+        recorded: typeof t.recorded === "string" ? t.recorded : "", matched: t.matched === true
+      };
+    });
+    return { updated: typeof doc.updated === "string" ? doc.updated : "", done: list };
+  }
+
   function normalise(state) {
     state = state || {};
     return {
       users: normaliseUsers(state.users),
       alerts: normaliseAlerts(state.alerts),
-      requests: normaliseRequests(state.requests)
+      requests: normaliseRequests(state.requests),
+      tasks: normaliseTasks(state.tasks)
     };
   }
 
@@ -302,6 +342,28 @@
       req.note = tidy(c.data.note, MAX_NOTE);
       if (ms(c.at) > ms(state.requests.updated)) state.requests.updated = c.at;
       return { kind: "decision", request: req };
+    },
+
+    // Admin marks a "needs you" item as done, with an optional short note (such as the price paid).
+    // It only ever says "this item is finished": it cannot add an item or change one.
+    task_done: function (state, c, signer) {
+      if (signer.role !== "admin" || !TASK_ID_RE.test(c.data.tid || "")) return null;
+      var title = tidy(c.data.title, MAX_TITLE);
+      if (!title) return null;
+      var list = state.tasks.done;
+      if (taskDone(state.tasks, { id: c.data.tid, title: title })) return null;
+      if (list.filter(function (t) { return !t.recorded; }).length >= MAX_DONE_WAITING) return null;
+      var entry = { id: c.data.tid, title: title, at: c.at, note: tidy(noPrivate(c.data.note), MAX_NOTE), recorded: "", matched: false };
+      list.push(entry);
+      // Keep the file small: drop the oldest marks that have already been passed on.
+      while (list.length > MAX_DONE_KEPT) {
+        var drop = -1;
+        for (var i = 0; i < list.length; i++) if (list[i].recorded) { drop = i; break; }
+        if (drop === -1) break;
+        list.splice(drop, 1);
+      }
+      if (ms(c.at) > ms(state.tasks.updated)) state.tasks.updated = c.at;
+      return { kind: "task_done", task: entry };
     }
   };
 
@@ -332,10 +394,11 @@
   }
 
   var api = {
-    ADMIN: ADMIN, MAX_USERS: MAX_USERS, ALERT_TYPES: ALERT_TYPES, PIN_RE: PIN_RE, MAX_NAME: MAX_NAME, MAX_TEXT: MAX_TEXT, MAX_NOTE: MAX_NOTE,
+    ADMIN: ADMIN, MAX_USERS: MAX_USERS, ALERT_TYPES: ALERT_TYPES, PIN_RE: PIN_RE, MAX_NAME: MAX_NAME, MAX_TEXT: MAX_TEXT, MAX_NOTE: MAX_NOTE, MAX_TITLE: MAX_TITLE,
     sha256: sha256, randomHex: randomHex, pinHash: pinHash, signKey: signKey, checkPin: checkPin, newPin: newPin, newUserId: newUserId, keyFor: keyFor,
-    cleanTopic: cleanTopic, tidy: tidy, tidyBlock: tidyBlock,
+    cleanTopic: cleanTopic, tidy: tidy, tidyBlock: tidyBlock, noPrivate: noPrivate, taskKey: taskKey, taskDone: taskDone,
     normalise: normalise, normaliseUsers: normaliseUsers, normaliseAlerts: normaliseAlerts, normaliseRequests: normaliseRequests,
+    normaliseTasks: normaliseTasks,
     makeCommand: makeCommand, usersNote: usersNote, parseCommand: parseCommand, applyCommands: applyCommands
   };
 

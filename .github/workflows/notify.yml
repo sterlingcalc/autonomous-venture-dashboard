@@ -6,8 +6,10 @@ name: Phone alerts and app mailbox
 #  - When data.json changes (a push to main, or the sales check saving new figures) it works out
 #    what happened and sends the alerts that are switched on in alerts.json.
 #  - On every run it reads the app's "mailbox" and saves profile, PIN, alert and change-request
-#    changes into users.json, alerts.json and requests.json. It also checks each venture's website
-#    and records the result in health.json.
+#    changes into users.json, alerts.json and requests.json, and "needs you" items the admin marked
+#    as done into tasks.json. An item marked as done is also taken off the list in data.json and
+#    hq-state.json and noted under owner_replies in hq-state.json, so the lab's next run acts on it.
+#    It also checks each venture's website and records the result in health.json.
 #  - GitHub is asked to start it every 10 minutes, but on a free repository it often leaves an hour
 #    or more between timed runs (30 Nov 2026: 05:33, 06:54 and 08:33 UTC). That is why the mailbox
 #    is also read on the other two kinds of run, so a change made in the app is saved sooner.
@@ -93,7 +95,7 @@ jobs:
           set -eu
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          FILES="users.json alerts.json requests.json health.json"
+          FILES="users.json alerts.json requests.json tasks.json health.json hq-state.json data.json"
           # Another run may save to the repository at the same moment, so try up to three times.
           # Alerts are only sent once the save has gone through, so nothing is sent twice.
           for attempt in 1 2 3; do

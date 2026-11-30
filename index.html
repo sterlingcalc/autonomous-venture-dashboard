@@ -145,6 +145,11 @@
   .input > h2 { color: var(--warn); }
   .input li b { display: block; }
   .input a { color: var(--warn); font-weight: 700; }
+  .done-btn { margin-top: 10px; }
+  .done-btn svg.i { width: 16px; height: 16px; stroke-width: 3; }
+  .input .done-btn { display: flex; }
+  .done-line { display: block; font-size: 13px; color: var(--muted); }
+  .done-what { color: var(--text) !important; font-size: 15px !important; font-weight: 700; margin: 0 0 14px !important; }
   .empty { color: var(--muted); font-size: 15px; margin: 0; }
 
   /* ---------- Businesses ---------- */
@@ -621,6 +626,7 @@
       <section class="card input hidden admin-only" id="needs">
         <h2>Needs your input</h2>
         <ul class="list" id="needs-list"></ul>
+        <div id="done-marks"></div>
       </section>
 
       <div class="cols">
@@ -809,6 +815,19 @@
     <div class="btnrow"><button class="iconbtn primary" id="close-alerts" type="button">Done</button></div>
   </dialog>
 
+  <dialog id="done-box" aria-labelledby="done-box-title">
+    <h2 id="done-box-title" tabindex="-1" autofocus>Mark this as done?</h2>
+    <p class="done-what" id="done-what"></p>
+    <label for="done-note" id="done-note-label">Add a note (you can leave this empty)</label>
+    <input id="done-note" type="text" maxlength="200" autocomplete="off">
+    <p>The lab sees this on its next run and carries on from there. That is usually within an hour or two.</p>
+    <p class="msg" id="done-msg" role="status"></p>
+    <div class="btnrow">
+      <button class="iconbtn primary" id="done-yes" type="button">Yes, it's done</button>
+      <button class="iconbtn" id="done-no" type="button">Not yet</button>
+    </div>
+  </dialog>
+
   <div class="toast hidden" id="toast" role="status"></div>
 
   <dialog id="admin" aria-labelledby="admin-title">
@@ -865,9 +884,9 @@
   </dialog>
   </div>
 
-  <script src="guide.js?v=15"></script>
-  <script src="mailbox.js?v=15"></script>
-  <script src="profiles.js?v=15"></script>
-  <script src="app.js?v=15"></script>
+  <script src="guide.js?v=16"></script>
+  <script src="mailbox.js?v=16"></script>
+  <script src="profiles.js?v=16"></script>
+  <script src="app.js?v=16"></script>
 </body>
 </html>

@@ -8,14 +8,20 @@
 //     ntfy.sh, a free service that needs no sign-in. Each kind of alert can be switched off in the
 //     app's "Admin & Users" screen (saved in alerts.json).
 //  2. Mailbox. The app has no key for GitHub, so it posts changes (profiles and PINs, alert
-//     settings, change requests, approvals) as signed notes to a public ntfy.sh topic. This script
-//     reads those notes, checks them with the shared rules in mailbox.js, and saves the result into
-//     users.json, alerts.json and requests.json.
+//     settings, change requests, approvals, "needs you" items marked as done) as signed notes to a
+//     public ntfy.sh topic. This script reads those notes, checks them with the shared rules in
+//     mailbox.js, and saves the result into users.json, alerts.json, requests.json and tasks.json.
+//     When the admin has marked a "needs you" item as done, it also takes that item off the list
+//     in data.json and hq-state.json and adds a line to owner_replies in hq-state.json, so the
+//     lab's next run sees it and acts.
 //  3. Website check. It opens each venture's website and records in health.json whether it is
 //     online, so the dashboard can show it and an alert can go out when one goes offline.
 //
 // Rules this script keeps:
-//  - It only ever writes users.json, alerts.json, requests.json and health.json.
+//  - It only ever writes users.json, alerts.json, requests.json, tasks.json and health.json, plus
+//    two narrow changes for an item marked as done: it removes that one item from needs_input in
+//    data.json and hq-state.json, and adds one line to owner_replies in hq-state.json. It never
+//    touches the ledger, the money figures or anything else in those two files.
 //  - The alert topic is never printed in the log. If a repository secret called NTFY_TOPIC exists
 //    it is used; otherwise the topic saved from the app in alerts.json is used.
 //  - If no topic is saved, nothing is sent and nothing fails.
@@ -128,9 +134,9 @@ const asFile = (doc) => JSON.stringify(doc, null, 2) + "\n";
 
 // Applies the mailbox notes to the three saved files. Returns the new file texts (only for files
 // that really changed) and the alerts to send.
-export function applyMailbox({ usersText, alertsText, requestsText, notes, now = Date.now() }) {
+export function applyMailbox({ usersText, alertsText, requestsText, tasksText, notes, now = Date.now() }) {
   const parse = (t) => { try { return JSON.parse(t); } catch { return {}; } };
-  const raw = { users: parse(usersText), alerts: parse(alertsText), requests: parse(requestsText) };
+  const raw = { users: parse(usersText), alerts: parse(alertsText), requests: parse(requestsText), tasks: parse(tasksText) };
   const before = MB.normalise(raw);
   const { state, applied } = MB.applyCommands(before, notes, now);
   const files = {};
@@ -139,6 +145,7 @@ export function applyMailbox({ usersText, alertsText, requestsText, notes, now =
   if (!same(before.users, state.users)) files["users.json"] = asFile({ ...note(raw.users), ...state.users });
   if (!same(before.alerts, state.alerts)) files["alerts.json"] = asFile({ ...note(raw.alerts), ...state.alerts });
   if (!same(before.requests, state.requests)) files["requests.json"] = asFile({ ...note(raw.requests), ...state.requests });
+  if (!same(before.tasks, state.tasks)) files["tasks.json"] = asFile({ ...note(raw.tasks), ...state.tasks });
   const alerts = applied
     .filter((x) => x.kind === "request" && !x.alerted)
     .map((x) => ({
@@ -148,6 +155,55 @@ export function applyMailbox({ usersText, alertsText, requestsText, notes, now =
       tags: ["speech_balloon"],
     }));
   return { files, alerts, applied, state };
+}
+
+// ---------- 2b. "needs you" items the admin marked as done ----------
+
+// Passes each new "done" mark on to the lab. For a mark that matches an item still on the list
+// (same id and same title), the item is taken off needs_input in data.json and hq-state.json and
+// one line is added to owner_replies in hq-state.json, marked as not acted on yet. A mark that
+// matches nothing is just noted as such. Returns the new file texts, only for files that changed.
+//
+// The app has no real sign-in, so the line says plainly that it came from the app. What a run may
+// do on the strength of it is written in CLAUDE.md under "Marking a task as done in the app".
+export function recordDone({ tasksText, hqText, dataText, nowIso }) {
+  const files = {}, recorded = [];
+  let tasksRaw, hq, data;
+  try { tasksRaw = JSON.parse(tasksText); hq = JSON.parse(hqText); data = JSON.parse(dataText); } catch { return { files, recorded, problem: "one of the files could not be read" }; }
+  if (!hq || typeof hq !== "object" || !data || typeof data !== "object") return { files, recorded, problem: "one of the files is not what was expected" };
+  const tasks = MB.normaliseTasks(tasksRaw);
+  const fresh = tasks.done.filter((t) => !t.recorded);
+  if (!fresh.length) return { files, recorded };
+  const isIt = (t) => (n) => !!n && MB.taskKey(n) === t.id && MB.tidy(n.title, MB.MAX_TITLE) === t.title;
+  let hqChanged = false, dataChanged = false;
+  for (const t of fresh) {
+    const inHq = (Array.isArray(hq.needs_input) ? hq.needs_input : []).find(isIt(t));
+    const inData = (Array.isArray(data.needs_input) ? data.needs_input : []).find(isIt(t));
+    const item = inHq || inData;
+    t.recorded = nowIso;
+    t.matched = !!item;
+    recorded.push({ id: t.id, title: t.title, matched: t.matched });
+    if (!item) continue;
+    if (inHq) hq.needs_input = hq.needs_input.filter((n) => n !== inHq);
+    if (inData) { data.needs_input = data.needs_input.filter((n) => n !== inData); dataChanged = true; }
+    if (!Array.isArray(hq.owner_replies)) hq.owner_replies = [];
+    hq.owner_replies.push({
+      time: t.at,
+      about: t.id,
+      from: "app",
+      acted_on: false,
+      answer: `Marked as done in the app: "${t.title}".` + (t.note ? ` Note typed in the app: "${t.note}".` : " No note was typed."),
+      item: { id: t.id, title: t.title, detail: String(item.detail || ""), link: String(item.link || "") },
+      done: `Not acted on yet. Saved from the app at ${nowIso} and taken off the 'needs you' list. This came from the app, which has no real sign-in: follow 'Marking a task as done in the app' in CLAUDE.md, then set acted_on to true and say here what was done.`,
+    });
+    hqChanged = true;
+  }
+  const keepEnd = (text, doc) => JSON.stringify(doc, null, 2) + (text.endsWith("\n") ? "\n" : "");
+  const note = typeof tasksRaw._note === "string" ? { _note: tasksRaw._note } : {};
+  files["tasks.json"] = asFile({ ...note, ...tasks });
+  if (hqChanged) files["hq-state.json"] = keepEnd(hqText, hq);
+  if (dataChanged) files["data.json"] = keepEnd(dataText, data);
+  return { files, recorded };
 }
 
 // ---------- 3. are the websites online? ----------
@@ -246,13 +302,13 @@ async function main(argv) {
   if (command === "inbox") {
     const outFile = rest[0] === "--out" ? rest[1] : "";
     const alerts = [];
-    const [usersText, alertsText, requestsText] = await Promise.all([read("users.json"), read("alerts.json"), read("requests.json")]);
+    const [usersText, alertsText, requestsText, tasksText] = await Promise.all([read("users.json"), read("alerts.json"), read("requests.json"), read("tasks.json").catch(() => "{}")]);
     const mailbox = MB.normaliseUsers(JSON.parse(usersText)).mailbox;
     if (!mailbox) console.log("No mailbox name in users.json, so there is nothing to read.");
     else {
       try {
         const notes = await readMailbox(mailbox);
-        const r = applyMailbox({ usersText, alertsText, requestsText, notes });
+        const r = applyMailbox({ usersText, alertsText, requestsText, tasksText, notes });
         for (const [name, text] of Object.entries(r.files)) await writeFile(path.join(ROOT, name), text);
         alerts.push(...r.alerts);
         console.log(`Mailbox: ${notes.length} notes waiting, ${r.applied.length} new changes applied` +
@@ -260,6 +316,16 @@ async function main(argv) {
       } catch (e) {
         console.log(`The mailbox could not be read just now (${e.message}). It will be tried again at the next run.`);
       }
+    }
+    // Pass on anything marked as done in the app (including a mark saved by an earlier run that
+    // could not finish this step).
+    try {
+      const d = recordDone({ tasksText: await read("tasks.json"), hqText: await read("hq-state.json"), dataText: await read("data.json"), nowIso: new Date().toISOString().replace(/\.\d+Z$/, "Z") });
+      for (const [name, text] of Object.entries(d.files)) await writeFile(path.join(ROOT, name), text);
+      if (d.problem) console.log(`Marked as done: not passed on this time (${d.problem}).`);
+      for (const t of d.recorded) console.log(`Marked as done in the app: "${cut(t.title, 100)}"` + (t.matched ? ". Taken off the list and passed on to the lab." : ". Nothing matching was on the list, so there was nothing to take off."));
+    } catch (e) {
+      console.log(`Marked as done: could not be passed on just now (${e.message}). It will be tried again at the next run.`);
     }
     const data = await readJson(path.join(ROOT, "data.json"));
     const prev = await readJson(path.join(ROOT, "health.json"));

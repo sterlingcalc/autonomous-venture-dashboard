@@ -4,6 +4,26 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (first things to buy on both sites, 23:15 UTC)
+
+You asked at 22:45 UTC for real sales on both sites as fast as possible, with the lab deciding everything and using your browser.
+
+- **Each site now has one thing to buy.** Fair Notice: the Landlord Paperwork Pack, £12, 24 Word and Excel files (letters, checklists and record sheets for the new renting rules). Job Rights Check: the Six-Month Rule Kit for small employers, £19, 19 Word and Excel files (probation plan, review forms, letters and a start-date tracker for the unfair dismissal change due on 1 January 2027). Each comes with a PDF copy. The guides and tools stay free.
+- **Nothing is on sale yet, and nothing has been sold.** The sales pages are live and say "Not on sale yet". The buy buttons, the boxes on the other pages and the menu links switch on by themselves once the pay links exist.
+- **Why it is not on sale: your Stripe login has no account for the lab.** It holds accounts for four of your other businesses. The lab did not make or change anything in any of them. A question is waiting for you in the project chat: a separate Stripe account for the lab (the lab's advice), or sell through one you already have. Once you answer, the lab makes the two pay links in your browser. Stripe will ask you for your own details and bank, which only you can type.
+- **Where the facts in the packs come from.** Every fact is one already on the site, checked against GOV.UK or Acas today. For the employer kit the Acas Code of Practice on disciplinary procedures and the Acas probation pages were also read today. The official forms (Form 3A, Form 4A) are not copied: the packs point to them on GOV.UK.
+- **The packs themselves are not in this public repository.** Only locked copies are. After paying, the buyer lands on a download page that unlocks the files in their own browser. The key is kept out of the repository.
+- **Tried in a test browser:** the download page with the right link, a wrong link and no link, on both sites. The files that came out matched the originals exactly. A return visit on the same device still works. No sideways scroll on a phone-sized screen.
+- **Not proven yet:** no real payment has been made, so the step from paying to the download page has not been seen for real. Not tried on a real phone. The sales pages show no trading name or contact email: buyers are told to reply to their payment receipt, and the 14-day money-back promise on the pages is one you would have to honour in Stripe.
+- **Your new rules are written into the rule book (CLAUDE.md) so every scheduled run follows them.** The cloud does code, site builds and logging when your laptop is off. When your laptop is on with Chrome open, the lab uses your browser for checkouts, adverts and distribution, and stops only for a new account, a sign-in or card details. Jobs waiting for your browser are listed under `browser_jobs` in `hq-state.json`.
+- **Your profit rule is now in the sums:** 10p of every £1 of profit is added to the lab capital the lab can spend. The app's lab capital card shows it. Added so far: £0.00, because there is no profit yet. The lab reads "net profit" as all money received less all costs, before tax: say so if you meant after tax.
+- **One thing you have not settled:** this morning you set a growth budget of 10% of all money received, and tonight 10% of profit added to the lab capital. The lab has kept both and shows them side by side. With both, 40p of every £1 with no costs is safe to spend. Tell the lab if the new rule was meant to replace the old one.
+- **The plan for the lab capital was redrawn**, because you now let the lab use all of it: £230 for adverts for the two packs (was £90), £200 kept in reserve (was £300), £50 for the next business (was £70), £20 for the two addresses (was £40, and £8.40 of it is spent). The lab's own limits: one advert test is £50 at most, with a fixed limit and an end date, and only for a page with a working buy button. Money leaves the reserve only after an advert test has brought a sale.
+- **To be straight about the odds:** the sites are a day old and have had a handful of page views, so a first sale is most likely to come from adverts, not from Google. At £12 and £19 an advert sale may cost more than it brings in. That is why the first tests are small and have a hard limit.
+- **Budget:** lab capital £500.00 put in, £0.00 added from profit, £8.40 spent, £491.60 left (£291.60 to use, £200.00 in reserve). Growth budget £0.00. Nothing was bought in this run.
+- **Money earned so far: £0.00.** Total profit shows as minus £8.40, the cost of the two addresses.
+- Checks: 36 money checks pass. The dashboard's screen version went from 19 to 20.
+
 ## 2026-11-30 (Job Rights Check: adoption pay and leave calculator, 22:37 UTC)
 
 - **Published a new Job Rights Check page: an adoption pay and leave calculator.** It was next on the to-do list. Enter your pay and your dates, and it shows the legal minimum adoption pay (90% of average weekly pay for 6 weeks, then £194.32 a week, or 90% if that is lower, for 33 weeks), when the leave can start and end, the day to tell your employer by, the notice for the pay, and whether you have been in the job long enough. The site now has 16 pages.

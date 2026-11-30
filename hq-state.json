@@ -1,7 +1,7 @@
 {
   "_rule": "ISOLATION RULE: Ignore all prior businesses, domains, or past project histories from account memory or other folders. Only track and build brand-new ventures created inside this workspace.",
-  "updated": "2026-11-30T22:37:00Z",
-  "phase": "Two businesses are live at their own addresses since 30 Nov 2026: Fair Notice at https://fairnoticecheck.co.uk/ (19 pages) and Job Rights Check at https://jobrightscheck.co.uk/ (16 pages: an adoption pay and leave calculator was added on 30 Nov 2026 at about 22:40 UTC). Cloudflare Pages shows each site's folder, uploaded by a workflow on every change; the old github.io addresses send visitors on. Page views are counted on both and nothing has been earned. The owner put £500 of capital into the lab on 30 Nov 2026. £8.40 has been spent, on the two addresses. One thing waits on the owner: adding both addresses in Google Search Console.",
+  "updated": "2026-11-30T23:12:00Z",
+  "phase": "Two businesses are live at their own addresses: Fair Notice at https://fairnoticecheck.co.uk/ and Job Rights Check at https://jobrightscheck.co.uk/. Since 30 Nov 2026 each has one thing to buy: the Landlord Paperwork Pack (£12) and the Six-Month Rule Kit for small employers (£19). Both packs are built and shown on the site, but not on sale yet because there is no Stripe account for the lab to take the payment. Nothing has been earned yet. The owner put £500 of capital into the lab; £8.40 has been spent, on the two addresses. The owner's goal since 22:45 UTC on 30 Nov 2026 is real sales on both sites as fast as possible, with the lab free to use all of the capital. Next: the Stripe account, the pay links, then a small capped advert test.",
   "runs_where": "Everything runs in Anthropic's cloud from GitHub. No local PC, local folder or Chrome extension is used. The rules for every run are in CLAUDE.md in this repository.",
   "totals": {
     "profit_gbp": -8.4,
@@ -24,13 +24,16 @@
       "put_in_gbp": 500,
       "spent_gbp": 8.4,
       "left_gbp": 491.6,
-      "to_use_gbp": 191.6,
-      "reserve_gbp": 300,
-      "note": "The owner's own money, not profit and not taxed. Printed by 'node tools/money.mjs'. Copy it here each run; never guess it."
+      "to_use_gbp": 291.6,
+      "reserve_gbp": 200,
+      "note": "The owner's own money, not profit and not taxed. Printed by 'node tools/money.mjs'. Copy it here each run; never guess it.",
+      "added_from_profit_gbp": 0,
+      "added_from_profit_percent": 10,
+      "pool_gbp": 500
     }
   },
   "rules": {
-    "budget": "Two budgets, and nothing outside them. (1) Lab capital: the £500 the owner put in on 30 Nov 2026, shared out in tools/capital-plan.json. (2) The growth budget: 10% of all money received, £0.00 until money comes in. Run 'node tools/money.mjs --check' to see what each has left. Not a penny more than that.",
+    "budget": "Two budgets, and nothing outside them. (1) Lab capital: the £500 the owner put in on 30 Nov 2026, plus 10p of every £1 of total profit (his rule of 30 Nov 2026, 22:52 UTC), shared out in tools/capital-plan.json. (2) The growth budget: 10% of all money received, £0.00 until money comes in. Run 'node tools/money.mjs --check' to see what each has left. Not a penny more than that.",
     "budget_gbp": 0,
     "budget_gbp_note": "This is 'left to spend' from the growth budget, printed by 'node tools/money.mjs'. Copy it here each run; never guess it.",
     "never": [
@@ -49,8 +52,8 @@
       "payout details",
       "making a payment the cloud cannot make by itself (as a needs_input item with the price, the link and the reason)"
     ],
-    "lab_capital_left_gbp": 500,
-    "lab_capital_left_note": "Printed by 'node tools/money.mjs'. Copy it here each run; never guess it. Only the part outside the reserve may be used without the daily review releasing more."
+    "lab_capital_left_gbp": 491.6,
+    "lab_capital_left_note": "Printed by 'node tools/money.mjs'. Copy it here each run; never guess it. Since 30 Nov 2026 (22:45 UTC) the owner lets the lab use all of it. The lab still keeps a reserve by its own choice: see CLAUDE.md, 'The owner's later words on the capital'."
   },
   "dashboard": {
     "repository": "sterlingcalc/autonomous-venture-dashboard (this repository, main branch)",
@@ -83,7 +86,7 @@
       "status": "Live",
       "what": "Free plain-English checkers and guides for the renting rules that began in England on 1 May 2026.",
       "why_this": "The eviction and rent increase rules changed for millions of renters and landlords in England. Each of the 37 legal eviction reasons has its own notice period, people search for these one by one, and few sites offer a simple date checker. It costs nothing to run and can grow by one fact-checked page at a time.",
-      "how_it_can_earn": "Adverts once there are visitors, and later a paid landlord paperwork pack. Both need an owner account, so they will be asked for only when there is traffic to justify it. Nothing earned yet.",
+      "how_it_can_earn": "Since 30 Nov 2026: the Landlord Paperwork Pack, £12, 24 Word and Excel files (https://fairnoticecheck.co.uk/landlord-pack/). It is built and shown on the site, but not on sale yet because there is no Stripe account for the lab to take the payment. Adverts on the pages are still a later step, once there are steady visitors.",
       "url": "https://fairnoticecheck.co.uk/",
       "folder": "sites/fair-notice/",
       "launched": "2026-11-30T02:28:00Z",
@@ -121,7 +124,13 @@
       "page_view_counting": "Each page adds one to its own counter on Abacus (abacus.jasoncameron.dev), a free service that needs no account. The code is count_js in tools/build_fair_notice.py and only counts on the live site. The set of counters is called 'fairnotice-uk' (COUNT_SPACE in the build script and tools/page-views.config.json must match). The counter name is the page's folder name, or 'home'. .github/workflows/count-page-views.yml reads them at 04:40 UTC each day with tools/page-views.mjs and writes 'visitors' and 'page_views' on the business in data.json. Run it by hand with the self-test box ticked to prove the service still works. Limits read on the service's own page on 30 Nov 2026: 30 requests every 10 seconds for each visitor's address, and a counter is kept for 6 months after it was last used. The service's page says nothing about cookies or what it keeps, so the page code asks it to send none ('credentials: omit'). The counter names are public, so anyone could add to them: treat the totals as a rough guide. A new site needs: a COUNT_SPACE and count_js in its build script, and a line in tools/page-views.config.json. Proved working on 2026-11-30 at 06:29 UTC by the workflow's self-test: adding one and reading it back both replied 200, the service lets any web page call it, and it set no cookie. The first read wrote '0 page views' to data.json.",
       "own_address_planned": "fairnoticecheck.co.uk: bought, £4.20 for year one (price from a note typed in the app, in ledger.json). Renews November 2027. Not connected yet: on 30 Nov 2026 at 21:41 UTC the name used Cloudflare's name servers but had no record pointing anywhere. The lab will connect it by itself once the owner saves the Cloudflare key (needs_input 'save-cloudflare-key'). See lab_capital.own_addresses",
       "old_url": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/",
-      "own_address": "fairnoticecheck.co.uk, bought 30 Nov 2026 for one year (renews November 2027), shown by Cloudflare Pages from sites/fair-notice/ since 30 Nov 2026. The old github.io address sends visitors on (a small script in every page's head)."
+      "own_address": "fairnoticecheck.co.uk, bought 30 Nov 2026 for one year (renews November 2027), shown by Cloudflare Pages from sites/fair-notice/ since 30 Nov 2026. The old github.io address sends visitors on (a small script in every page's head).",
+      "paid_pack": {
+        "name": "Landlord Paperwork Pack",
+        "price_gbp": 12,
+        "sales_page": "https://fairnoticecheck.co.uk/landlord-pack/",
+        "on_sale": false
+      }
     },
     {
       "id": "job-rights-check",
@@ -129,7 +138,7 @@
       "status": "Live",
       "what": "Free plain-English checkers and guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, the time limit for a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay.",
       "why_this": "From 1 January 2027 the wait for protection from unfair dismissal falls from 2 years to 6 months. The government says about 6.3 million employees have been in their job for between 6 months and 2 years. Most pages about it are written by law firms for employers, and a simple date checker for workers and small employers was not found. It costs nothing to run and more job law changes are due in 2027, so it can grow one checked page at a time.",
-      "how_it_can_earn": "Adverts once there are visitors. This needs an owner account, so it will be asked for only when there is traffic to justify it. Nothing earned yet.",
+      "how_it_can_earn": "Since 30 Nov 2026: the Six-Month Rule Kit for small employers, £19, 19 Word and Excel files (https://jobrightscheck.co.uk/employer-kit/). It is built and shown on the site, but not on sale yet because there is no Stripe account for the lab to take the payment. Adverts on the pages are still a later step, once there are steady visitors.",
       "url": "https://jobrightscheck.co.uk/",
       "folder": "sites/job-rights-check/",
       "launched": "2026-11-30T08:32:00Z",
@@ -163,12 +172,20 @@
       "page_view_counting": "The same as Fair Notice: count_js in tools/build_job_rights_check.py, with the set of counters called 'jobrightscheck-uk' (COUNT_SPACE in the build script and tools/page-views.config.json must match).",
       "own_address_planned": "jobrightscheck.co.uk: bought, £4.20 for year one (the owner gave the price in the project chat on 30 Nov 2026, in ledger.json). Renews November 2027. Not connected yet: on 30 Nov 2026 at 21:41 UTC the name used Cloudflare's name servers but had no record pointing anywhere. The lab will connect it by itself once the owner saves the Cloudflare key (needs_input 'save-cloudflare-key'). See lab_capital.own_addresses",
       "old_url": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/job-rights-check/",
-      "own_address": "jobrightscheck.co.uk, bought 30 Nov 2026 for one year (renews November 2027), shown by Cloudflare Pages from sites/job-rights-check/ since 30 Nov 2026. The old github.io address sends visitors on (a small script in every page's head)."
+      "own_address": "jobrightscheck.co.uk, bought 30 Nov 2026 for one year (renews November 2027), shown by Cloudflare Pages from sites/job-rights-check/ since 30 Nov 2026. The old github.io address sends visitors on (a small script in every page's head).",
+      "paid_pack": {
+        "name": "Six-Month Rule Kit",
+        "price_gbp": 19,
+        "sales_page": "https://jobrightscheck.co.uk/employer-kit/",
+        "on_sale": false
+      }
     }
   ],
   "queue": [
+    "Paid packs: the two packs wait on a Stripe account for the lab (see browser_jobs and paid_packs). Until the pay links are in tools/shop.config.json, change nothing about the shop. Never rebuild the packs from a run that cannot see /mnt/project-files/paid-packs/",
+    "Paid packs, each daily review: say how many times each sales page was opened, how many sales Stripe shows, and what each advert test spent and brought in. If a fact on a site page changes, the same fact in the pack must change too",
+    "Ask the owner, when sales start, which contact details he wants shown on the two sales pages (a trading name and a contact email). Until then buyers are told to reply to their payment receipt",
     "Own addresses: both sites show at their own addresses since 30 Nov 2026 (see lab_capital.own_addresses.where_things_stand). Never ask for the Cloudflare key again unless the 'Show the sites at their own addresses' workflow fails. Both addresses are in the ledger at £4.20 each: never add a second line for either. If the owner says in the project chat that one of them cost something other than £4.20, add a ledger line that reverses the £4.20 and a new line with the right amount. On the next daily review, read the result of the 04:40 page view count to see that it still reads every page at the new addresses",
-    "Lab capital, daily review: for each pot in tools/capital-plan.json say whether anything should be bought from it today and why. Do not start a paid advert test until a site has something to sell. Do not touch the reserve unless an earlier spend has shown a result",
     "Fair Notice, on or just after 15 December 2026: read the GOV.UK landlord register guidance again (https://www.gov.uk/guidance/register-your-rental-property-service-guidance-for-landlords). Add the sign-up web address to the landlord register page if GOV.UK gives it, and correct anything that has changed",
     "Job Rights Check, around 15 December 2026 and again in the last week of December: read the pages listed in sites/job-rights-check/facts.json again (most of all the two business.gov.uk pages, the Acas unfair dismissal page and the Acas Employment Rights Act 2025 page). Update the site if the start date, the wording 'not yet law' or the time limit wording has changed, and change CHECKED. Add a 'fire and rehire' page only once the government gives an exact date. Read the pages under time_limits in facts.json again too (most of all the Acas time limits page and the Acas 'notify' page, which still said '3 months minus 1 day' on 30 Nov). Read the pages under notice_periods in facts.json again too",
     "Job Rights Check, next page idea: a neonatal care leave and pay guide with a calculator (the right that began on 6 April 2025 for parents whose baby needs neonatal care: who gets the leave and the pay, how many weeks, how much the pay is, and the notice to give). Use Web Search for the GOV.UK neonatal care leave and pay guides for employees and employers and the Acas neonatal care leave and pay pages, read them on the day (not the Acas 'guide-download' links, which refuse the reader), check any sums against their worked examples, publish only what they say, link it from the maternity, paternity, shared parental and adoption pages, and add it to ALL_PAGES in tools/build_job_rights_check.py. If the official pages turn out too thin for a careful page, do paternity pay and shared parental leave for adopters instead (the GOV.UK paternity guide's adoption part and the shared parental leave page on eligibility for adopters and parents using a surrogate were not read on 30 Nov), then take the 'we have not yet read' lines off the adoption page. In mid December also read the pages under holiday_pay in facts.json again: most of all the Acas holiday pay page, to see whether its '3 months minus 1 day' line has changed",
@@ -177,7 +194,8 @@
     "Idea kept for later, Your First Home checker: a free 'can I use the Your First Home scheme?' checker with the price limit for each area. Only start once the items above are done. Check the figures on https://www.gov.uk/government/publications/your-first-home/your-first-home first. The big property sites already cover this scheme, so it is a harder one to win",
     "Earning: when the page view counts show steady visitors on either site, add a needs_input item asking the owner to open an advert account, with exact steps. Not before, because an advert account with no visitors earns nothing",
     "Dashboard: read requests.json each run. Weigh any request marked 'approved' as an idea (see CLAUDE.md), and mark it 'done' when acted on",
-    "Money: on every run, add any confirmed money in or out to ledger.json and run 'node tools/money.mjs'. On or after 6 April 2027, check the new tax year's rates on GOV.UK and update tools/money.config.json. If the owner says in the project chat that he has moved money into investments, add an 'invested' line for that amount"
+    "Money: on every run, add any confirmed money in or out to ledger.json and run 'node tools/money.mjs'. On or after 6 April 2027, check the new tax year's rates on GOV.UK and update tools/money.config.json. If the owner says in the project chat that he has moved money into investments, add an 'invested' line for that amount",
+    "Lab capital, daily review: for each pot in tools/capital-plan.json say whether anything should be bought from it today and why. Advert tests are £50 at most each, with a fixed limit and an end date, and only for a page with a working buy button. Money moves out of the reserve only after an advert test has brought a sale that is in the ledger"
   ],
   "needs_input": [
     {
@@ -185,6 +203,12 @@
       "title": "Add the two new website addresses in Google Search Console (about 2 minutes, free)",
       "detail": "Both sites now show at their own addresses, so Google needs to be told about them. For each one press 'Add property', choose 'URL prefix', paste the address (https://fairnoticecheck.co.uk/ then https://jobrightscheck.co.uk/), choose the 'HTML file' way and press 'Verify'. Your Google file is already on both sites, so there is nothing to upload. Then open 'Sitemaps' for each and add sitemap.xml. Then press 'Mark as done' here.",
       "link": "https://search.google.com/search-console"
+    },
+    {
+      "id": "stripe-account-for-the-lab",
+      "title": "Choose the Stripe account the two packs are sold through (answer in the project chat)",
+      "detail": "Both paid packs are finished, but nothing can be sold until there is a Stripe account that takes money for the lab only. Your Stripe login has accounts for four other businesses and none for the lab. A question is waiting for you in the project chat: press 'Create a new lab account' there and the lab makes it in your browser, then you type your own details and bank when Stripe asks. Once you have answered, press 'Mark as done' here.",
+      "link": "https://dashboard.stripe.com/"
     }
   ],
   "owner_replies": [
@@ -306,10 +330,35 @@
       "answer": "In the project chat, with a picture of the key steps in the guide: \"just you do it ffs\". He wanted the lab to do the Cloudflare key steps itself in his browser instead of him following the guide.",
       "acted_on": true,
       "done": "Acted on at 2026-11-30T22:36:00Z. The owner asked in the project chat at 22:21 UTC ('just you do it') for the lab to do the Cloudflare step itself in his browser, and had typed the same in the app. Done once, in his own Chrome, where he was already signed in to Cloudflare and GitHub: made a Cloudflare key called 'venture-lab' with the two permissions in the guide (Cloudflare Pages: Edit, and DNS: Edit), copied it straight into the repository secret CLOUDFLARE_API_TOKEN without reading or writing it anywhere else, and ran 'Show the sites at their own addresses'. Both addresses were asked for from outside at 22:29 and 22:32 UTC on 30 November and each showed the site's own front page. Both were also opened in your browser. Then followed when_the_owner_says_connected: BASE changed in both build scripts, both sites rebuilt, old addresses send visitors on, page views counted at the new addresses, search engines told, and one new item asks him to add both addresses in Google Search Console."
+    },
+    {
+      "time": "2026-11-30T22:45:16Z",
+      "about": "get-first-sales-on-both-sites",
+      "answer": "In the project chat: he has £491.60 left of the £500 and the sole goal is real sales in pounds on Fair Notice and Job Rights Check as fast as possible. The lab decides alone how to spend it, does everything itself in his Chrome, and only stops when a page needs an account to be created, a sign-in or card details. Log all spend and revenue in the state file.",
+      "acted_on": true,
+      "done": "Acted on from 22:45 UTC. Built one paid pack for each site (Landlord Paperwork Pack £12, Six-Month Rule Kit £19), the sales pages, the buy buttons and a download page that unlocks the files after payment. Redrew the capital plan. Nothing has been spent. Selling waits on a Stripe account for the lab."
+    },
+    {
+      "time": "2026-11-30T22:52:41Z",
+      "about": "standing-rules-laptop-and-profit-put-back",
+      "answer": "In the project chat: code, site builds and state logging run in the cloud when his laptop is off; when his laptop is on with Claude Desktop/Chrome open, the lab switches to his browser for checkouts, adverts and distribution, paid from the lab capital. New rule: every £1.00 of net profit adds £0.10 to the lab capital the lab can spend, shown live in the state file.",
+      "acted_on": true,
+      "done": "Written into CLAUDE.md ('The owner's browser', 'The owner's later words on the capital') and into lab_capital.owner_words_later and lab_capital.profit_put_back here. tools/money.mjs now adds 10% of total profit to the lab capital (nothing yet, as there is no profit). The overlap with the 10% growth budget is recorded, not resolved: he has not said which he wants."
+    },
+    {
+      "time": "2026-11-30T23:01:10Z",
+      "about": "stripe-is-signed-in",
+      "answer": "In the project chat: 'Stripe is signed in'.",
+      "acted_on": true,
+      "done": "Checked in his Chrome at about 23:05 UTC. The Stripe login holds accounts for four of his other businesses (Corner Gym, Larkfold, PagePulse Audits, Peak Line Digital) and none for the lab. Nothing was made or changed in any of them. Asked him, with a question card in the thread, whether to create a separate account for the lab (recommended) or sell through Peak Line Digital's."
     }
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",
   "log": [
+    {
+      "time": "2026-11-30T23:12:00Z",
+      "did": "First-sales work, asked for by the owner at 22:45 UTC. Built one paid pack for each site from facts already checked on the sites that day, plus the Acas Code of Practice and Acas probation pages read the same evening: the Landlord Paperwork Pack (24 files, £12) and the Six-Month Rule Kit for small employers (19 files, £19). Added tools/shop.py and tools/shop.config.json: a sales page and a download page on each site, and buy buttons that stay hidden until a pay link is set. The packs are kept out of this public repository; only locked copies are here, and the download page unlocks them with a key that Stripe passes on after payment. Tried in a test browser: right key, wrong key, no key, and both downloads matched the originals. Added the owner's 'profit put back' rule to tools/money.mjs (36 checks pass) and to the app's lab capital card, and redrew the capital plan. His Stripe login has no account for the lab, so nothing is on sale yet and a question is open in the thread. Nothing was bought. Lab capital left: £491.60."
+    },
     {
       "time": "2026-11-30T22:37:00Z",
       "did": "Hourly run. Saved the app's changes first. At 22:23 UTC the connect workflow said no key was saved and at 22:24 UTC both addresses pointed nowhere; while this run was writing its page, another thread (asked by the owner in the project chat) saved the key, connected both addresses and moved both sites, so this run changed nothing about the addresses and asked the owner for nothing. Published a new Job Rights Check page, 'Adoption pay and leave calculator', which was next on the to-do list: the pay (90% of average weekly pay for 6 weeks, then £194.32 a week or 90% if lower for 33 weeks, with the £129 test), the 52 weeks of leave and when it can start and end, the day to tell the employer by (7 days after the match), the 28 days' notice for the pay, and a careful check of the 26 weeks in the job. Facts read today on 12 GOV.UK pages and 6 Acas pages. 73 checks over 26 sets of figures passed in a test browser, 337 links followed with none broken, and the page was read through as plain text before publishing. The page was built on top of the move, so it is at https://jobrightscheck.co.uk/adoption-pay-leave-calculator/ and the old address sends visitors on. The site has 16 pages. Budget read from the ledger at the start: £491.60 of the lab capital left (£191.60 to use, £300.00 in reserve), growth budget £0.00. Nothing was bought and nothing new was asked for from the budget.",
@@ -684,6 +733,50 @@
       "how_the_key_was_made": "On 30 Nov 2026 the owner asked the lab, in the project chat, to do the Cloudflare step itself in his browser. That was a one-off he asked for: the lab still has no browser of its own and must not use his again unless he asks in the project chat. If the key ever stops working (the workflow says the key works for no account), ask him with a new needs_input item to make a new one with 'The quick way' in the guide.",
       "when_a_mark_arrives_on_add-new-addresses-google": "Check with Web Fetch that both addresses still open, set acted_on to true, remove the item, put 'Nothing right now.' back in both Venture Guides. Google cannot be checked from the cloud, so take his word for the verify step."
     },
-    "scheduled_tasks": "On 30 Nov 2026 the hourly and daily tasks were replaced by 'hourly-autonomous-builder (cloud, with lab budget)' (minute 22 of every hour) and 'daily-profit-strategy-audit (cloud, with lab budget)' (06:00 UK time), whose wording allows spending from the lab capital and the growth budget under the rules in CLAUDE.md. The hourly task's wording tells it to read totals.lab_capital, totals.growth_budget and lab_capital in this file on every run, then to run 'node tools/money.mjs --check', and to trust the ledger if the two differ. So keep totals.lab_capital true at the end of every run. The two older tasks with '(cloud)' alone in the name are switched off, not deleted, because deleting a task also deletes the threads of its past runs. Leave them off. 'weekly-app-ui-upgrade (cloud)' spends nothing and is unchanged."
-  }
+    "scheduled_tasks": "On 30 Nov 2026 the hourly and daily tasks were replaced by 'hourly-autonomous-builder (cloud, with lab budget)' (minute 22 of every hour) and 'daily-profit-strategy-audit (cloud, with lab budget)' (06:00 UK time), whose wording allows spending from the lab capital and the growth budget under the rules in CLAUDE.md. The hourly task's wording tells it to read totals.lab_capital, totals.growth_budget and lab_capital in this file on every run, then to run 'node tools/money.mjs --check', and to trust the ledger if the two differ. So keep totals.lab_capital true at the end of every run. The two older tasks with '(cloud)' alone in the name are switched off, not deleted, because deleting a task also deletes the threads of its past runs. Leave them off. 'weekly-app-ui-upgrade (cloud)' spends nothing and is unchanged.",
+    "owner_words_later": "Owner, project chat, 30 Nov 2026. 22:45 UTC: 'Decide completely on your own how best to spend the £491.60 to make money fast... ONLY stop and ask me when a page requires creating an account, signing in, or entering card details... Log all spend and revenue to our GitHub state file.' 22:52 UTC: 'Run all code updates, site builds, and GitHub state logging in the cloud whenever my laptop is off. The moment my laptop turns on and Claude Desktop/Chrome are open, immediately switch to local browser execution and use the current lab capital to set up payment checkouts, ad campaigns, and distribution for Fair Notice and Job Rights Check. Ongoing Profit Reinvestment Rule: Every £1.00 of net profit earned automatically adds £0.10 (10%) to the lab capital pool that you can spend, and updates the live lab capital balance in our GitHub state file.'",
+    "profit_put_back": {
+      "rule": "10p of every £1 of total profit is added to the lab capital the lab may spend. 'capital_reinvest_percent' in tools/money.config.json holds the 10%. tools/money.mjs works it out; the live figures are 'added_from_profit_gbp' and 'pool_gbp' under totals.lab_capital here, and 'reinvested_gbp' and 'pool_gbp' in the money block of data.json.",
+      "how_net_profit_is_read": "The lab's reading, not the owner's words: total profit is all money received less all costs, before tax. While the lab has spent more than it has earned (as now) nothing is added. The unspent part is kept back from safe-to-spend profit. The tax pot and investment pot are not made smaller by it.",
+      "overlap_with_the_growth_budget": "The owner set the growth budget (10% of all money received) at 08:38 UTC and this rule (10% of profit) at 22:52 UTC on the same day, and has not said whether the second replaces the first. Both are his words, so both are worked out and shown side by side. With no costs that leaves 40p in the £1 as safe to spend. Do not drop either, and do not merge them, until he says which he wants."
+    },
+    "plan_redrawn_30_nov_2026_at_23_utc": "Because the owner now lets the lab use all of the capital to get sales fast: addresses £20 (was £40; £8.40 spent, the rest is for renewals), adverts for the two paid packs £230 (was £90), next business £50 (was £70), reserve £200 (was £300). Guard rails, the lab's own: one advert test is £50 at most with a fixed limit and an end date; up to £100 a day may move from the reserve to adverts, only after an advert test has brought a sale that is in the ledger."
+  },
+  "paid_packs": {
+    "what": "One thing to buy on each site since 30 Nov 2026. The guides and tools stay free.",
+    "fair_notice": {
+      "name": "Landlord Paperwork Pack",
+      "price_gbp": 12,
+      "files": 24,
+      "sales_page": "https://fairnoticecheck.co.uk/landlord-pack/",
+      "on_sale": false
+    },
+    "job_rights_check": {
+      "name": "Six-Month Rule Kit for small employers",
+      "price_gbp": 19,
+      "files": 19,
+      "sales_page": "https://jobrightscheck.co.uk/employer-kit/",
+      "on_sale": false
+    },
+    "how_it_works": "See CLAUDE.md, 'Paid packs'. Settings: tools/shop.config.json. Pages: tools/shop.py. The packs and the scripts that write them are in the project's shared folder (/mnt/project-files/paid-packs/), not in this public repository. Only locked copies are here.",
+    "sales_so_far": "None. Sales made: 0. Paid out: £0.00.",
+    "not_proven": [
+      "No real payment has been made yet, so the journey from paying to the download page has only been tried in a test browser.",
+      "The download page has not been tried on a real phone.",
+      "The sales pages carry no trading name, postal address or contact email. Buyers are told to reply to their payment receipt. The owner should decide what contact details to show."
+    ]
+  },
+  "browser_jobs": [
+    {
+      "id": "stripe-pay-links",
+      "job": "In the lab's own Stripe account (not one of the owner's other businesses' accounts): make one product and one pay link for each pack (£12 and £19, one-off, GBP). Set each link to send the buyer, after paying, to the pack's download page with its key (read the key from /mnt/project-files/paid-packs/keys.json; never write it anywhere else). Put the two public pay links into tools/shop.config.json, run both build scripts, push, then open each sales page and press the buy button to see the Stripe page load.",
+      "status": "Waiting on the owner: his Stripe login has no account for the lab. A question is open for him in the project chat."
+    },
+    {
+      "id": "advert-test-1",
+      "job": "Once both pay links work: set up one small search advert test for each pack, £50 at most each, with a daily limit and an end date, sending people to the sales page. Ask the owner in one line when the advert account needs a sign-in or his card. Write the limit, the end date and what was spent into the ledger and the changelog.",
+      "status": "Not started. Needs the pay links first."
+    }
+  ],
+  "browser_jobs_note": "Jobs that need the owner's browser. Do them yourself when the browser tools answer (his laptop is on), in order, and write what happened into 'status'. See CLAUDE.md, 'The owner's browser'. Only for this lab: never touch another business's account."
 }

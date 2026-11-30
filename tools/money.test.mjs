@@ -4,7 +4,11 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { buildMoney, checkLedger, checkPlan, applyToData, sameFigures, taxYearOf, ukDay } from "./money.mjs";
 
-const config = JSON.parse(await readFile(new URL("./money.config.json", import.meta.url), "utf8"));
+const fileConfig = JSON.parse(await readFile(new URL("./money.config.json", import.meta.url), "utf8"));
+// The older checks below are about the tax pot, the investment pot and the growth budget on their own, so they run
+// with "profit put back" switched off. That rule has its own checks further down, which use withBack.
+const config = { ...fileConfig, capital_reinvest_percent: 0 };
+const withBack = { ...fileConfig, capital_reinvest_percent: 10 };
 const ventures = [{ id: "fair-notice", name: "Fair Notice" }, { id: "second", name: "Second Shop" }];
 const NOW = new Date("2026-11-30T06:00:00Z");
 const line = (date, venture, type, amount_gbp, what = "Test line", extra = {}) => ({ date, venture, type, amount_gbp, what, ...extra });
@@ -414,6 +418,38 @@ test("the plan cannot share out more than was put in, and its pots must be well 
   assert.match(checkPlan({ pots: [{ id: "x1", name: "Pot", planned_gbp: -1, why: "A reason that is long enough." }] }, []).join(" "), /0 or more/);
   assert.match(checkPlan({}, []).join(" "), /list called "pots"/);
   assert.deepEqual(checkPlan({ pots: [] }, []), []);   // no plan and no capital is fine
+});
+
+test("profit put back: 10p of every £1 of total profit is added to the lab capital, and nothing on a loss", () => {
+  const plan = { pots: [{ id: "tests", name: "Sales tests", planned_gbp: 500, why: "Small paid tests of something to sell." }] };
+  const cap = line("2026-11-30", "lab", "capital_in", 500, "Capital put in");
+  // A loss: nothing is added.
+  let m = buildMoney({ entries: [cap, line("2026-11-30", "fair-notice", "out", 8.4, "Address", { capital: true, pot: "tests", why: "An address of its own for the site." })] }, withBack, ventures, NOW, plan).money;
+  assert.deepEqual([m.capital.reinvest_percent, m.capital.reinvested_gbp, m.capital.pool_gbp, m.capital.left_gbp], [10, 0, 500, 491.6]);
+  // A profit of 100 - 8.40 = 91.60: 9.16 is added to the capital.
+  const sale = line("2026-11-30", "fair-notice", "in", 100, "Pack sales");
+  m = buildMoney({ entries: [cap, line("2026-11-30", "fair-notice", "out", 8.4, "Address", { capital: true, pot: "tests", why: "An address of its own for the site." }), sale] }, withBack, ventures, NOW, plan).money;
+  assert.deepEqual([m.profit_gbp, m.capital.reinvested_gbp, m.capital.pool_gbp, m.capital.spent_gbp, m.capital.left_gbp], [91.6, 9.16, 509.16, 8.4, 500.76]);
+  // The tax pot and the investment pot are still worked out on the whole profit.
+  assert.deepEqual([m.tax_pot_gbp, m.investment_pot_gbp, m.growth.left_gbp], [27.48, 9.16, 10]);
+  // Safe to spend keeps back the profit put into the capital as well: 91.60 - 27.48 - 9.16 - 10 - 9.16.
+  assert.equal(m.safe_to_spend_gbp, 35.8);
+  // The settings file in the repository has the rule switched on at 10%.
+  assert.equal(fileConfig.capital_reinvest_percent, 10);
+  // With the rule switched off nothing is added.
+  m = buildMoney({ entries: [cap, sale] }, config, ventures, NOW, plan).money;
+  assert.deepEqual([m.capital.reinvested_gbp, m.capital.pool_gbp], [0, 500]);
+});
+
+test("profit put back can be planned and spent, but no more than that", () => {
+  const cap = line("2026-11-30", "lab", "capital_in", 500, "Capital put in");
+  const sale = line("2026-11-30", "fair-notice", "in", 1000, "Pack sales");
+  const ids = ventures.map((v) => v.id);
+  const plan = (n) => ({ pots: [{ id: "tests", name: "Sales tests", planned_gbp: n, why: "Small paid tests of something to sell." }] });
+  // 10% of the 1,000 profit is 100, so the pots may share out 600 but not 601.
+  assert.deepEqual(checkLedger({ entries: [cap, sale] }, ids, "2026-11-30", 10, plan(600), 10), []);
+  assert.match(checkLedger({ entries: [cap, sale] }, ids, "2026-11-30", 10, plan(601), 10).join(" "), /more than/);
+  assert.match(checkLedger({ entries: [cap, sale] }, ids, "2026-11-30", 10, plan(600), 0).join(" "), /more than/);
 });
 
 test("the plan file in the repository fits the ledger in the repository", async () => {

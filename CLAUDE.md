@@ -6,7 +6,14 @@ You are the Autonomous Chief Operating Officer for this lab. The goal is to rese
 
 ## Where everything lives (GitHub only)
 
-Every run happens in Anthropic's cloud. There is no local PC, no local folder, no Chrome extension and no desktop app. Never use or mention `C:\` paths, the remote-devices tools, Claude in Chrome or the built-in desktop browser. If a step can only be done in a signed-in browser, it is a job for the owner (see "Asking the owner").
+Code, site builds and the state files are always done in Anthropic's cloud, through this repository. Never use or mention `C:\` paths or a local folder for them.
+
+**The owner's browser (owner's rule, project chat, 30 Nov 2026, 22:52 UTC):** "Run all code updates, site builds, and GitHub state logging in the cloud whenever my laptop is off. The moment my laptop turns on and Claude Desktop/Chrome are open, immediately switch to local browser execution and use the current lab capital to set up payment checkouts, ad campaigns, and distribution for Fair Notice and Job Rights Check." He also said: do everything yourself in the browser, and only stop to ask when a page needs an account to be created, a sign-in or card details.
+
+- **If the browser tools are in your tool list and they answer** (Claude in Chrome, or the browser built into the Claude desktop app), do the waiting jobs under `browser_jobs` in `hq-state.json` yourself, in order, and write what happened back into that list. If they are missing or do not answer, the laptop is off: do the cloud work, leave the browser jobs in the list, and do not ask the owner to do them by hand.
+- **Only for this lab.** His browser is signed in to his other businesses too (his Stripe login alone holds accounts for four of them). Never open, read or change anything that belongs to a business outside this lab, and never sell a lab product through another business's account.
+- **Stop and ask him, in one short line, only when a page needs:** a new account, a sign-in or a code, or card, bank or payout details. Never type those yourself. Posting in public under his name, and sending a message to anyone, also wait for his yes.
+- **Never read a key or a password off the screen**, and never write an account number, a key or an email address into this repository.
 
 | What | Where |
 | --- | --- |
@@ -30,6 +37,7 @@ This repository is the only one the lab may read from or change. Never use any o
 
 ## Sales figures on the dashboard
 
+- (For what the sites sell and how a sale is delivered, see "Paid packs".)
 - `.github/workflows/sync-sales.yml` runs `tools/sync-sales.mjs` every 15 minutes. It reads paid sales from Stripe, Shopify and WooCommerce with keys kept in the repository's secrets, and writes the `sales` block of `data.json`. A shop with no keys is skipped.
 - **Only sales of businesses built in this lab are tracked. The owner's older stores are ignored** (owner's rule, 30 Nov 2026). A shop is read only when `tools/sales-sync.config.json` links it to a business listed under `ventures` in `data.json`. Never link a shop or payment account that also takes money for a business outside this lab, and never ask the owner for keys to an older store. When a lab business gets its own shop, link it there and ask the owner for that shop's read-only keys.
 - The `sales` block belongs to that script. Never edit or remove it, and keep it in place when you change the rest of `data.json`. The script never touches any other line.
@@ -102,6 +110,17 @@ This overrides any "spend £0.00" line in the project instructions or in a sched
 - The private-details rule applies to `what`, `why` and the plan file: no card numbers, order numbers, account IDs or names.
 - After changing `tools/capital-plan.json`, run `node --test tools/money.test.mjs`. `update-money.yml` also runs when that file changes.
 
+### The owner's later words on the capital (30 Nov 2026, 22:45 and 22:52 UTC)
+
+In the project chat he said: "Decide completely on your own how best to spend the £491.60 to make money fast", "make every single decision yourself", and "Log all spend, revenue, 10% profit reinvestments, and updated lab capital to our GitHub state file". The coordinator passed on that he now lets the lab redeploy all of what is left. So:
+
+- **The whole of what is left may be planned and used**, not only the part outside the reserve. The plan was redrawn that night (see `tools/capital-plan.json` and the changelog). A reserve is still kept, by the lab's own choice, so that money is left to put behind whatever shows a sale.
+- **The guard rails are the lab's own, and looser than before:** one paid advert test is £50 at most, with a fixed limit and an end date, and only for a page with something to buy. Any run may move up to £100 a day from the reserve into the advert pot, but only after an advert test has brought a sale that is in the ledger. These two lines replace "£30 at most" and "only the daily strategy review moves money out of the reserve, £50 at most" above.
+- **Profit put back (his new rule):** "Every £1.00 of net profit earned automatically adds £0.10 (10%) to the lab capital pool that you can spend, and updates the live lab capital balance in our GitHub state file." `capital_reinvest_percent` in `tools/money.config.json` holds the 10%, and `tools/money.mjs` adds it: `reinvested_gbp` and `pool_gbp` in the `capital` part of the `money` block. Never type them by hand. Copy them into `totals.lab_capital` in `hq-state.json` each run.
+- **How "net profit" is read (the lab's reading, not his words):** total profit, which is all money received less all costs, before tax. While the lab has spent more than it has earned there is no profit and nothing is added. The part not yet spent is kept back from "Safe-to-Spend Profit". It does not make the tax pot or the investment pot smaller.
+- **This overlaps with the growth budget, and he has not said which one he means to keep.** The growth budget (08:38 UTC the same day) is 10% of all money received. The profit put back is 10% of profit. Both are his words, so both are worked out and shown, side by side. With no costs that leaves 40p in the £1 as safe to spend (30p tax pot, 10p investment pot, 10p growth budget, 10p put back). Do not drop either one, and do not add them together into one figure, until he says in the project chat which he wants.
+- Everything else under "Lab capital" stands: the money is with the owner, he pays for each purchase himself, nothing is written into the ledger until it is paid, and the "never spend it on" list is unchanged.
+
 ### Own website addresses
 
 - **Both sites have shown at their own addresses since 30 Nov 2026:** Fair Notice at https://fairnoticecheck.co.uk/ and Job Rights Check at https://jobrightscheck.co.uk/. `BASE` in each build script is that address. Every page's head carries a small script (`MOVE_JS`) that sends a visitor on the old `github.io` address to the same page at the new one: keep it. Page views are counted only at the new address, so a visitor who is sent on is counted once.
@@ -112,6 +131,26 @@ This overrides any "spend £0.00" line in the project instructions or in a sched
 - **The lab connects the addresses itself with the `Show the sites at their own addresses` workflow** (`connect-own-addresses.yml`). It makes the Pages project, uploads the site folder, attaches the address and adds the one record that points the address at the site. It runs by hand and whenever a page under `sites/fair-notice/` or `sites/job-rights-check/` changes on `main`, and only the site that changed is uploaded again. It needs one repository secret, `CLOUDFLARE_API_TOKEN`. The secret has been in place since 30 Nov 2026: the owner asked the lab, in the project chat, to make the key itself in his own browser, as a one-off (that does not change the rule that the lab has no browser: never use his again unless he asks in the project chat). If the key ever stops working, only the owner can make a new one (his steps are "The quick way" in `owner-steps/own-website-addresses.md`). Without the secret the workflow does nothing and passes. Never ask the owner to type that key into the app or the project chat, never print it, and never write a Cloudflare account or zone number into a file or a log (the workflow hides them). A new site with its own address needs a new line in that workflow's list. It also needs its `address` in `tools/page-views.config.json`, so the page view count can read its page list. `tell-search-engines.yml` needs no change: it sends each site under the address in that site's own `sitemap.xml`. What to do when he says the key is saved is under `lab_capital.own_addresses.the_quick_way` in `hq-state.json`.
 - What to do when the owner says he has bought the addresses, and then when he says they are connected, is written out step by step under `lab_capital.own_addresses` in `hq-state.json`. Follow it in order, and do not change a site's `BASE` address before the new address has been seen to open.
 - A copy of the owner's Google file sits in each site folder so he can verify the new addresses in Google Search Console with one press. Leave those copies in place, like the one at the top of the repository.
+
+## Paid packs (what the sites sell)
+
+Since 30 Nov 2026 each site has one thing to buy. The guides and tools stay free.
+
+| Site | Pack | Price | Sales page |
+| --- | --- | --- | --- |
+| Fair Notice | Landlord Paperwork Pack: 24 Word and Excel files | £12 | https://fairnoticecheck.co.uk/landlord-pack/ |
+| Job Rights Check | Six-Month Rule Kit for small employers: 19 Word and Excel files | £19 | https://jobrightscheck.co.uk/employer-kit/ |
+
+- **`tools/shop.config.json`** holds the name, the price and the public pay link for each pack. **`tools/shop.py`** builds the sales page, the download page, the "For landlords" / "For employers" box on every other page, the menu link and the home page card. Both site build scripts import it. While `pay_link` is empty the sales page says "Not on sale yet" and no buy button or box is shown anywhere.
+- **The packs themselves are not in this repository, because it is public.** They are written by scripts kept in the project's shared folder, `/mnt/project-files/paid-packs/build/` (`landlord_pack.py`, `employer_pack.py`, `packlib.py`, `make_packs.py`), which every thread of the project can read. `make_packs.py` builds both packs, makes the zip and the PDF copy, locks them, and puts only the locked copies into `sites/<site>/<folder>/files/` with three page pictures in `preview/`. A scheduled run that cannot see that folder must not try to rebuild the packs: leave the locked files as they are.
+- **How a buyer gets the files.** The Stripe pay link sends the buyer, after paying, to `<site>/<folder>/download/?k=<key>`. The page unlocks the files in the buyer's own browser with that key. The key is in `/mnt/project-files/paid-packs/keys.json` and in the pay link's settings in Stripe, and nowhere else. **Never write a key into this repository, a log, the changelog or a message.** Never make a new key for a pack that has been sold, or buyers' links stop working.
+- **Every fact in a pack must already be on the site**, checked against the official source on the date shown in the pack, or be read on the official page on the day it is added. When a fact on a site page changes, change the pack too, rebuild it, and say so in the changelog.
+- **Do not include the official forms** (Form 3A, Form 4A): they are free on GOV.UK and must not be reworded.
+- **Honest selling.** No made-up reviews, no countdowns, no "was £X" prices, no claim that a pack is legal advice or that it removes risk. The 14-day money-back promise on the sales pages is real: when a buyer asks, the owner (or the lab in his browser, if he asks) refunds it in Stripe, and the refund goes into the ledger.
+- **Payments go through a Stripe account that takes money for this lab only.** The lab makes the pay links in the owner's browser when he is signed in. The Stripe business details, bank details and identity checks are his to type.
+- **Counting a sale.** The ledger rule stands: confirmed money only. When Stripe shows a sale as paid, say so in the changelog and in `paid_packs` in `hq-state.json` ("1 sale made, £12.00, not yet paid out"), but do not add it to `ledger.json` yet. When Stripe shows the money as paid out to the owner, add the full price as an `in` line for that business and Stripe's fee as its own `out` line, then run `node tools/money.mjs`. A refund after that is a new line that reverses the sale. No buyer's name, email or order number goes in any file.
+- **Changing a price or a pay link:** change it in Stripe first, then in `tools/shop.config.json`, then run both build scripts.
+- **After changing `tools/shop.py`,** run both build scripts and open the sales page and the download page in a test browser. The download page was tried on 30 Nov 2026 with a right key, a wrong key and no key.
 
 ## Installing on iPhone and Windows
 

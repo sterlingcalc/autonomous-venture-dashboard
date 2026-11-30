@@ -6,35 +6,35 @@
     {
       "id": "addresses",
       "name": "Own website addresses for both sites",
-      "planned_gbp": 40,
+      "planned_gbp": 20,
       "why": "Google's advert scheme does not take a site that sits on a path of someone else's free address, which is where both sites are now. An address of their own is what lets them apply for adverts later, and it is easier to share and to trust. Both sites are a day old, so moving now loses nothing.",
-      "status": "Both addresses are bought: fairnoticecheck.co.uk and jobrightscheck.co.uk, £4.20 each for year one, £8.40 in all. Neither site shows at its new address yet: both names are with Cloudflare but point nowhere, which waits on the owner's last Cloudflare steps. Both addresses renew in November 2027, and the rest of this pot is kept for that.",
+      "status": "Both addresses are bought and both sites show at them: fairnoticecheck.co.uk and jobrightscheck.co.uk, £4.20 each for year one, £8.40 in all. Both renew in November 2027, and the £11.60 left in this pot is kept for that. The pot was cut from £40 to £20 on 30 November 2026, because the first year cost far less than planned.",
       "measure": "By 28 December 2026: pages listed on Google and Bing under the new addresses, and page views no lower than before the move. Paid off in full if either site is later accepted for adverts."
     },
     {
       "id": "first-sale-test",
-      "name": "First test of something to sell",
-      "planned_gbp": 90,
-      "why": "Paying for visitors to a free page with nothing to sell brings nothing back. Once one site has something to buy, small paid tests of £30 at most, each with a fixed end date, show quickly whether strangers will pay for it.",
-      "status": "Waiting. Nothing to buy yet: there is no product to sell and no steady visitors.",
-      "measure": "Money received for each £1 of advert. A test that brings no sale by the time its £30 is spent is stopped and not repeated."
+      "name": "Adverts that send buyers to the two paid packs",
+      "planned_gbp": 230,
+      "why": "Both sites are new and have almost no visitors, so the fastest honest way to a first sale is to pay for a small number of people who are searching for exactly what the packs cover. Each test is £50 at most, has a fixed limit and an end date, and is judged on sales, not clicks.",
+      "status": "Both packs are built. No advert has run yet: adverts wait until the pay links work, and the advert account needs the owner's card.",
+      "measure": "Money received for each £1 of advert. A test that brings no sale by the time its £50 is spent is stopped and changed or dropped, not repeated as it was."
     },
     {
       "id": "new-business",
       "name": "Starting the next business",
-      "planned_gbp": 70,
+      "planned_gbp": 50,
       "why": "Keeps enough to give a third business its own address and one small test on day one, when the daily review finds an idea that passes its checks.",
-      "status": "Waiting. No third business has been chosen yet.",
+      "status": "Waiting. No third business has been chosen. The owner's goal right now is sales on the two live sites, so this pot was cut from £70 to £50.",
       "measure": "Judged like the others: pages listed after 7 days and page views after 4 weeks."
     },
     {
       "id": "reserve",
-      "name": "Reserve, not to be touched yet",
-      "planned_gbp": 300,
+      "name": "Reserve, for whatever shows a sale",
+      "planned_gbp": 200,
       "reserve": true,
-      "why": "Neither site has had a visitor counted for a full week, so there is nothing yet to show where money works. Most of the capital stays put until a small test shows something that earns back its cost.",
-      "status": "Untouched.",
-      "measure": "Only the daily review moves money out of the reserve, £50 at most at a time, and only into a pot that has shown a result."
+      "why": "The owner has said all of the capital may be used. The lab still keeps this part back by its own choice, so there is money to put behind an advert or a pack once one has shown it can sell.",
+      "status": "Untouched. Cut from £300 to £200 on 30 November 2026 so more could go to advert tests.",
+      "measure": "Any run may move up to £100 a day from here into the advert pot, but only after an advert test has brought a sale that is in the ledger."
     }
   ]
 }

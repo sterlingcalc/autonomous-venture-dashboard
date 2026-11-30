@@ -8,6 +8,8 @@ import html
 import json
 import os
 
+import shop  # the paid pack: sales page, buy buttons and download page (tools/shop.py)
+
 # The site has had its own address since 30 November 2026. It is still built into sites/fair-notice/ in this
 # repository, and Cloudflare Pages shows that folder at the address below (see CLAUDE.md, "Own website addresses").
 BASE = "https://fairnoticecheck.co.uk/"
@@ -18,6 +20,7 @@ OLD_PATH = "/autonomous-venture-dashboard/sites/fair-notice/"
 MOVE_JS = ("(function(){try{var l=location;if(l.hostname==='" + OLD_HOST + "'&&l.pathname.indexOf('" + OLD_PATH + "')===0)"
            "l.replace('" + BASE + "'+l.pathname.slice(" + str(len(OLD_PATH)) + ")+l.search+l.hash);}catch(e){}})();")
 OUT = os.path.join(os.path.dirname(__file__), "..", "sites", "fair-notice")
+SITE_ID = "fair-notice"
 CHECKED = "30 November 2026"
 CHECKED_ISO = "2026-11-30"
 
@@ -70,14 +73,15 @@ def page(path, title, desc, body, depth, script="", head=""):
 <body>
 <header class="site"><div class="wrap">
 <a class="logo" href="{up or './'}">Fair <span>Notice</span></a>
-<nav><a href="{up}eviction-notice-checker/">Eviction notice</a><a href="{up}rent-increase-checker/">Rent increase</a><a href="{up or "./"}#guides">Guides</a></nav>
+<nav><a href="{up}eviction-notice-checker/">Eviction notice</a><a href="{up}rent-increase-checker/">Rent increase</a><a href="{up or "./"}#guides">Guides</a>{shop.nav(SITE_ID, up)}</nav>
 </div></header>
 <main class="wrap">
 {body}
+{shop.cta(SITE_ID, up, path)}
 </main>
 <footer><div class="wrap">
 <p><b>Fair Notice</b> is a free, independent guide to the renting rules in England. It is general information, not legal advice, and it is not run by the government. The rules are different in Wales, Scotland and Northern Ireland.</p>
-<p>Facts last checked against GOV.UK on {CHECKED}. If you have been given a notice or are worried about losing your home, get free advice from <a href="https://england.shelter.org.uk/" rel="noopener">Shelter</a> or <a href="https://www.citizensadvice.org.uk/housing/" rel="noopener">Citizens Advice</a>.</p>
+{shop.footer(SITE_ID)}<p>Facts last checked against GOV.UK on {CHECKED}. If you have been given a notice or are worried about losing your home, get free advice from <a href="https://england.shelter.org.uk/" rel="noopener">Shelter</a> or <a href="https://www.citizensadvice.org.uk/housing/" rel="noopener">Citizens Advice</a>.</p>
 <p>This site counts how many times each page is opened, using a free counting service. It uses no cookies and collects no names or other personal details.</p>
 </div></footer>
 {script}
@@ -1795,6 +1799,7 @@ home = f"""
 {TOPIC_CARDS}
 </div>
 
+{('<h2 id="landlords">For landlords</h2>' + chr(10) + '<div class="tools">' + chr(10) + shop.home_card(SITE_ID) + chr(10) + '</div>' + chr(10)) if shop.on_sale(SITE_ID) else ""}
 <h2>Who is this for?</h2>
 <p>Private tenants who have had a notice and want to know where they stand, and landlords who want to get their dates right before sending one. It covers private renting in England only.</p>
 <p>Worried about your job? Our sister site <a href="https://jobrightscheck.co.uk/">Job Rights Check</a> has a free checker for the unfair dismissal rule that changes on 1 January 2027.</p>
@@ -2111,8 +2116,11 @@ for tp in TOPICS:
     head = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
     page(tp["path"], tp["title"], tp["desc"], body, 1, js, head)
 
+# ---------- The paid pack: sales page and download page (see tools/shop.py) ----------
+SHOP_PATH = shop.build(SITE_ID, page, BASE, CHECKED)
+
 # ---------- Sitemap ----------
-urls = ["", "eviction-notice-checker/", "rent-increase-checker/"] + [g["path"] for g in GUIDES] + [t["path"] for t in TOPICS]
+urls = ["", "eviction-notice-checker/", "rent-increase-checker/"] + [g["path"] for g in GUIDES] + [t["path"] for t in TOPICS] + [SHOP_PATH]
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in urls:

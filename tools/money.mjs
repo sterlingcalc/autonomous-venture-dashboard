@@ -18,6 +18,8 @@
 //  - The growth budget is a share of all money received (10p in the £1), worked out before tax and before
 //    the investment pot. It is the most the lab may spend on growing the businesses. A cost paid from it is
 //    an ordinary "out" line marked "growth": true with a "why". A ledger that spends past the budget is refused.
+//  - Profit put back (owner's rule, 30 Nov 2026): 10p of every £1 of total profit is added to the lab capital
+//    the lab may spend ("capital_reinvest_percent" in money.config.json). There is nothing to add on a loss.
 //  - Lab capital is money the owner puts into the lab to spend on the businesses (a "capital_in" line).
 //    It is not a sale, not profit and not taxed, so it never touches money in, the tax pot, the investment
 //    pot, the growth budget or the safe-to-spend profit. A cost paid from it is an ordinary "out" line marked
@@ -88,7 +90,8 @@ const longDay = (day) => new Date(day + "T12:00:00Z").toLocaleDateString("en-GB"
 // "growthPct" is the growth budget's share of money received. When it is given, a growth spend that
 // would take the budget below zero on the day it was made is refused.
 // "plan" is tools/capital-plan.json. When it is given, each capital spend must name one of its pots and fit inside it.
-export function checkLedger(ledger, ventureIds, today, growthPct, plan) {
+// "reinvestPct" is the share of total profit that is added to the lab capital (0 when left out).
+export function checkLedger(ledger, ventureIds, today, growthPct, plan, reinvestPct = 0) {
   const problems = [];
   if (!ledger || !Array.isArray(ledger.entries)) return ["ledger.json must have a list called \"entries\"."];
   ledger.entries.forEach((e, i) => {
@@ -125,8 +128,9 @@ export function checkLedger(ledger, ventureIds, today, growthPct, plan) {
     if (e.type === "capital_in" && (e.growth !== undefined || e.capital !== undefined)) problems.push(`${where}: a "capital_in" line takes no "growth" or "capital" mark.`);
   });
   if (!problems.length && growthPct !== undefined) problems.push(...checkGrowthLimit(ledger.entries, growthPct));
-  if (!problems.length) problems.push(...checkCapitalLimit(ledger.entries));
-  if (!problems.length && plan !== undefined) problems.push(...checkPlan(plan, ledger.entries));
+  const extra = problems.length ? 0 : reinvestShare(profitOf(ledger.entries), reinvestPct);
+  if (!problems.length) problems.push(...checkCapitalLimit(ledger.entries, extra));
+  if (!problems.length && plan !== undefined) problems.push(...checkPlan(plan, ledger.entries, extra));
   return problems;
 }
 
@@ -139,6 +143,10 @@ const isCapitalRefund = (e) => e.capital === true && e.type === "in";
 const isRevenue = (e) => e.type === "in" && e.growth !== true && e.capital !== true;
 // The budget is rounded down to the penny, so it can never be a penny over.
 const growthShare = (revenuePence, pct) => Math.floor(revenuePence * pct / 100 + 1e-9);
+// Total profit in pence: every "in" line less every "out" line. Capital put in, tax paid and money invested are left out.
+const profitOf = (list) => list.reduce((sum, e) => sum + (e.type === "in" ? pence(e.amount_gbp) : e.type === "out" ? -pence(e.amount_gbp) : 0), 0);
+// The share of total profit that is added to the lab capital. Rounded down to the penny, and nothing on a loss.
+const reinvestShare = (profitPence, pct) => (profitPence > 0 && pct > 0 ? Math.floor(profitPence * pct / 100 + 1e-9) : 0);
 
 // Walks through the growth spends in date order. Each one must fit inside the budget as it stood that day:
 // the share of all money received up to and including that day, less what was already spent.
@@ -162,7 +170,8 @@ function checkGrowthLimit(list, pct) {
 
 // Walks through the lab capital spends in date order. Each one must fit inside the capital that had been
 // put in by that day, less what was already spent (money back from a spend counts as unspent again).
-function checkCapitalLimit(list) {
+// "extra" is profit put back into the capital (see reinvestShare). It is worked out on the whole ledger, not day by day.
+function checkCapitalLimit(list, extra = 0) {
   const problems = [];
   const gbp = (p) => "£" + (p / 100).toFixed(2);
   const spends = list.map((e, i) => ({ e, i })).filter((x) => isCapitalSpend(x.e)).sort((a, b) => (a.e.date < b.e.date ? -1 : a.e.date > b.e.date ? 1 : a.i - b.i));
@@ -170,7 +179,7 @@ function checkCapitalLimit(list) {
   for (const { e, i } of spends) {
     const putIn = list.filter((o) => isCapitalIn(o) && o.date <= e.date).reduce((sum, o) => sum + pence(o.amount_gbp), 0);
     const back = list.filter((o) => isCapitalRefund(o) && o.date <= e.date).reduce((sum, o) => sum + pence(o.amount_gbp), 0);
-    const left = putIn - (spent - back);
+    const left = putIn + extra - (spent - back);
     const p = pence(e.amount_gbp);
     if (p > left) {
       problems.push(`Line ${i + 1} ("${String(e.what).slice(0, 40)}"): this lab capital spend of ${gbp(p)} is more than the lab capital had left on that day (${gbp(Math.max(0, left))}).`);
@@ -182,7 +191,8 @@ function checkCapitalLimit(list) {
 
 // Checks the plan for the lab capital (tools/capital-plan.json) against the ledger: the pots must not add
 // up to more than was put in, and no pot may have more spent from it than it holds.
-export function checkPlan(plan, list) {
+// "extra" is profit put back into the capital, which the pots may share out as well.
+export function checkPlan(plan, list, extra = 0) {
   const problems = [];
   const gbp = (p) => "£" + (p / 100).toFixed(2);
   if (!plan || !Array.isArray(plan.pots)) return ["tools/capital-plan.json must have a list called \"pots\"."];
@@ -201,7 +211,7 @@ export function checkPlan(plan, list) {
     for (const key of ["name", "why", "status", "measure"]) if (typeof pot[key] === "string" && /[^\s@]+@[^\s@]+\.[^\s@]+/.test(pot[key])) problems.push(`${where}: "${key}" looks like it holds an email address. This file is public, so leave private details out.`);
   }
   if (problems.length) return problems;
-  const putIn = list.filter(isCapitalIn).reduce((sum, e) => sum + pence(e.amount_gbp), 0);
+  const putIn = list.filter(isCapitalIn).reduce((sum, e) => sum + pence(e.amount_gbp), 0) + extra;
   if (planned > putIn) problems.push(`tools/capital-plan.json: the pots add up to ${gbp(planned)}, which is more than the ${gbp(putIn)} of lab capital put in.`);
   const spentBy = new Map();
   list.forEach((e, i) => {
@@ -237,6 +247,13 @@ function growthPercent(config) {
   return pct;
 }
 
+function reinvestPercent(config) {
+  if (!config || config.capital_reinvest_percent === undefined) return 0;
+  const pct = Number(config.capital_reinvest_percent);
+  if (!isFinite(pct) || pct < 0 || pct > 100) throw new Error("tools/money.config.json: \"capital_reinvest_percent\" must be a number between 0 and 100.");
+  return pct;
+}
+
 // The investing app the owner asked for a button to (see "investment_app" in money.config.json).
 // Only a name and plain https links are passed on to the app. Anything else is refused.
 function investmentApp(config) {
@@ -262,6 +279,7 @@ export function buildMoney(ledger, config, ventures, now = new Date(), plan = nu
   const pct = potPercent(config);
   const investPct = investPercent(config);
   const growthPct = growthPercent(config);
+  const reinvestPct = reinvestPercent(config);
   const investApp = investmentApp(config);
   const band = config.bands[config.band];
   const names = { [SHARED]: "Shared costs" };
@@ -351,12 +369,17 @@ export function buildMoney(ledger, config, ventures, now = new Date(), plan = nu
   const growthUnlocked = growthShare(totals.in, growthPct);
   const growthSpent = Math.max(0, totals.growthSpent);
   const growthLeft = Math.max(0, growthUnlocked - growthSpent);
-  // What is left of the growth budget is kept back too, so it is still there when the lab comes to spend it.
-  const safe = Math.max(0, profit - totals.paid - pot - totals.invested - investPot - growthLeft);
 
-  // Lab capital: what the owner put in, what has been spent from it, and how the rest is shared out.
+  // Lab capital: what the owner put in, plus the share of profit put back, less what has been spent from it.
   const capitalSpent = Math.max(0, totals.capitalSpent);
-  const capitalLeft = Math.max(0, totals.capitalIn - capitalSpent);
+  const reinvested = reinvestShare(profit, reinvestPct);
+  const capitalPool = totals.capitalIn + reinvested;
+  const capitalLeft = Math.max(0, capitalPool - capitalSpent);
+  // The owner's own capital is counted as spent first, so profit put back is the last part of the capital to go.
+  const reinvestLeft = Math.min(reinvested, capitalLeft);
+  // What is left of the growth budget, and of the profit put back into the capital, is kept back from
+  // "safe to spend", so it is still there when the lab comes to spend it.
+  const safe = Math.max(0, profit - totals.paid - pot - totals.invested - investPot - growthLeft - reinvestLeft);
   const planPots = plan && Array.isArray(plan.pots) ? plan.pots : [];
   const pots = planPots.map((pot) => {
     const planned = pence(pot.planned_gbp), spent = Math.max(0, capitalByPot.get(pot.id) || 0);
@@ -388,7 +411,10 @@ export function buildMoney(ledger, config, ventures, now = new Date(), plan = nu
       "Lab capital is the owner's own money put in for the lab to spend on the businesses. It is not a sale, so it is never counted as money in or profit, it is not taxed, and it unlocks no growth budget or investment pot.",
       "A cost paid from lab capital is a normal business cost. It is listed with the reason for it, and it lowers the profit and the tax pot like any other cost. Nothing is bought until the owner has paid for it himself.",
     ] : []),
-    "Safe-to-spend profit is what is left after the tax pot, any tax already paid, the investment pot, anything already invested and the part of the growth budget not yet spent.",
+    ...(reinvestPct > 0 ? [
+      `Profit put back: ${reinvestPct}p of every £1 of total profit is added to the lab capital the lab may spend. Total profit is all money received less all costs, before tax. While the lab has spent more than it has earned there is no profit, so nothing is added. Putting profit back does not make the tax pot or the investment pot smaller.`,
+    ] : []),
+    "Safe-to-spend profit is what is left after the tax pot, any tax already paid, the investment pot, anything already invested, the part of the growth budget not yet spent and any profit put back into the lab capital that is not yet spent.",
     `Rates were last checked on GOV.UK on ${longDay(config.checked)}, for the tax year ${config.checked_for_tax_year.replace("-", " to 20")}.`,
   ];
 
@@ -422,11 +448,14 @@ export function buildMoney(ledger, config, ventures, now = new Date(), plan = nu
       },
       capital: {
         put_in_gbp: pounds(totals.capitalIn),
+        reinvest_percent: reinvestPct,
+        reinvested_gbp: pounds(reinvested),
+        pool_gbp: pounds(capitalPool),
         spent_gbp: pounds(capitalSpent),
         left_gbp: pounds(capitalLeft),
         reserve_gbp: pounds(Math.min(reserveLeft, capitalLeft)),
         to_use_gbp: pounds(Math.max(0, capitalLeft - reserveLeft)),
-        not_planned_gbp: pounds(Math.max(0, totals.capitalIn - plannedTotal)),
+        not_planned_gbp: pounds(Math.max(0, capitalPool - plannedTotal)),
         ...(plan && plan.updated ? { plan_updated: plan.updated } : {}),
         pots,
         items: entries.filter((e) => e.capital === true).length,
@@ -494,7 +523,7 @@ async function main() {
   let plan;
   try { plan = JSON.parse(await readFile(PLAN_FILE, "utf8")); } catch (e) { if (e.code !== "ENOENT") throw new Error("tools/capital-plan.json could not be read: " + e.message); plan = { pots: [] }; }
 
-  const problems = checkLedger(ledger, ventures.map((v) => v.id), ukDay(now), growthPercent(config), plan);
+  const problems = checkLedger(ledger, ventures.map((v) => v.id), ukDay(now), growthPercent(config), plan, reinvestPercent(config));
   if (problems.length) {
     console.error("The ledger has a problem, so nothing was saved:");
     for (const p of problems) console.error(" - " + p);
@@ -507,7 +536,7 @@ async function main() {
   console.log(`Ledger lines: ${m.entries}. Money in ${gbp(m.money_in_gbp)}, money out ${gbp(m.money_out_gbp)}, profit ${gbp(m.profit_gbp)}.`);
   console.log(`Tax pot to set aside ${gbp(m.tax_pot_gbp)} (${m.pot_percent}% of profit). Investment pot to put in ${gbp(m.investment_pot_gbp)} (${m.investment_percent}% of profit before tax).`);
   console.log(`Growth budget: ${m.growth.percent}% of ${gbp(m.growth.gross_revenue_gbp)} received is ${gbp(m.growth.unlocked_gbp)} unlocked, ${gbp(m.growth.spent_gbp)} spent, ${gbp(m.growth.left_gbp)} left to spend.`);
-  console.log(`Lab capital: ${gbp(m.capital.put_in_gbp)} put in by the owner, ${gbp(m.capital.spent_gbp)} spent, ${gbp(m.capital.left_gbp)} left (${gbp(m.capital.to_use_gbp)} to use, ${gbp(m.capital.reserve_gbp)} in reserve). Not counted as profit and not taxed.`);
+  console.log(`Lab capital: ${gbp(m.capital.put_in_gbp)} put in by the owner, ${gbp(m.capital.reinvested_gbp)} added from profit (${m.capital.reinvest_percent}p of every £1 of profit), ${gbp(m.capital.spent_gbp)} spent, ${gbp(m.capital.left_gbp)} left (${gbp(m.capital.to_use_gbp)} to use, ${gbp(m.capital.reserve_gbp)} in reserve). Not counted as profit and not taxed.`);
   for (const p of m.capital.pots) console.log(`   ${p.id}: ${gbp(p.left_gbp)} left of ${gbp(p.planned_gbp)} (${p.name})`);
   console.log(`Safe-to-spend profit ${gbp(m.safe_to_spend_gbp)}.`);
   if (m.rates_need_checking) console.log("A new tax year has started. Check the rates on GOV.UK and update tools/money.config.json.");

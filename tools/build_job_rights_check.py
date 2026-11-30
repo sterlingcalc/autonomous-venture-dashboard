@@ -10,6 +10,8 @@ import html
 import json
 import os
 
+import shop  # the paid kit: sales page, buy buttons and download page (tools/shop.py)
+
 # The site has had its own address since 30 November 2026. It is still built into sites/job-rights-check/ in this
 # repository, and Cloudflare Pages shows that folder at the address below (see CLAUDE.md, "Own website addresses").
 BASE = "https://jobrightscheck.co.uk/"
@@ -20,6 +22,7 @@ OLD_PATH = "/autonomous-venture-dashboard/sites/job-rights-check/"
 MOVE_JS = ("(function(){try{var l=location;if(l.hostname==='" + OLD_HOST + "'&&l.pathname.indexOf('" + OLD_PATH + "')===0)"
            "l.replace('" + BASE + "'+l.pathname.slice(" + str(len(OLD_PATH)) + ")+l.search+l.hash);}catch(e){}})();")
 OUT = os.path.join(os.path.dirname(__file__), "..", "sites", "job-rights-check")
+SITE_ID = "job-rights-check"
 CHECKED = "30 November 2026"
 CHECKED_ISO = "2026-11-30"
 
@@ -71,14 +74,15 @@ def page(path, title, desc, body, depth, script="", head=""):
 <body>
 <header class="site"><div class="wrap">
 <a class="logo" href="{up or './'}">Job Rights <span>Check</span></a>
-<nav><a href="{up}unfair-dismissal-checker/">Checker</a><a href="{up or "./"}#guides">Guides</a><a href="{up or "./"}#changes">What is changing</a></nav>
+<nav><a href="{up}unfair-dismissal-checker/">Checker</a><a href="{up or "./"}#guides">Guides</a><a href="{up or "./"}#changes">What is changing</a>{shop.nav(SITE_ID, up)}</nav>
 </div></header>
 <main class="wrap">
 {body}
+{shop.cta(SITE_ID, up, path)}
 </main>
 <footer><div class="wrap">
 <p><b>Job Rights Check</b> is a free, independent guide to job rights in England, Scotland and Wales. It is general information, not legal advice, and it is not run by the government or by Acas. The rules are different in Northern Ireland.</p>
-<p>Facts last checked against GOV.UK, business.gov.uk and Acas on {CHECKED}. If you have lost your job or think you are about to, get free advice from {ADVICE}.</p>
+{shop.footer(SITE_ID)}<p>Facts last checked against GOV.UK, business.gov.uk and Acas on {CHECKED}. If you have lost your job or think you are about to, get free advice from {ADVICE}.</p>
 <p>This site counts how many times each page is opened, using a free counting service. It uses no cookies and collects no names or other personal details. Nothing you type into a checker leaves your phone or computer.</p>
 </div></footer>
 {script}
@@ -3832,6 +3836,7 @@ home = f"""
 </div>
 <p>Sources: business.gov.uk guides for <a href="{SRC["employee"]}" rel="noopener">employees</a> and <a href="{SRC["employer"]}" rel="noopener">employers</a>, <a href="{SRC["govuk_eligibility"]}" rel="noopener">GOV.UK</a> and <a href="{SRC["acas_probation"]}" rel="noopener">Acas</a>. Checked on {CHECKED}.</p>
 
+{('<h2 id="employers">For employers</h2>' + chr(10) + '<div class="tools">' + chr(10) + shop.home_card(SITE_ID) + chr(10) + '</div>' + chr(10)) if shop.on_sale(SITE_ID) else ""}
 <h2>Who is this for?</h2>
 <p>People in their first two years in a job who want to know where they stand, and small employers who want to get their dates right before the rule changes. It covers England, Scotland and Wales.</p>
 <p>Renting a home in England? Our sister site <a href="https://fairnoticecheck.co.uk/">Fair Notice</a> has free checkers for eviction notices and rent increases.</p>
@@ -3840,8 +3845,11 @@ page("", "Job Rights Check: free unfair dismissal checker for the 6-month rule",
      "Free plain-English checker for the unfair dismissal rule change on 1 January 2027 in England, Scotland and Wales. See if you have been in your job long enough to be protected.",
      home, 0)
 
+# ---------- The paid kit: sales page and download page (see tools/shop.py) ----------
+SHOP_PATH = shop.build(SITE_ID, page, BASE, CHECKED)
+
 # ---------- Sitemap ----------
-urls = [""] + [p for p, _ in ALL_PAGES]
+urls = [""] + [p for p, _ in ALL_PAGES] + [SHOP_PATH]
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in urls:

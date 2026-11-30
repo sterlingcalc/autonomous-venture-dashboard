@@ -455,7 +455,9 @@
     $("capital-pot").textContent = money(left);
     var first = Array.isArray(c.put_in) && c.put_in.length ? c.put_in[c.put_in.length - 1] : null;
     $("capital-sub").textContent = "Your own money, put in" + (first && c.put_in.length === 1 ? " on " + plainDay(first.date, true) : "") +
-      " for the lab to spend on the businesses. It is not a sale, so it is never counted as profit and it is not taxed. Nothing is bought until you have paid for it yourself.";
+      " for the lab to spend on the businesses. It is not a sale, so it is never counted as profit and it is not taxed. Nothing is bought until you have paid for it yourself." +
+      // Profit put back (owner's rule, 30 Nov 2026): a share of total profit is added to the lab capital.
+      (Number(c.reinvest_percent) > 0 ? " Your rule: " + Number(c.reinvest_percent) + "p of every £1 of profit is added to it. Added from profit so far: " + money(Number(c.reinvested_gbp) || 0) + "." : "");
     $("capital-three").innerHTML = "<span>Put in<b>" + esc(money(putIn)) + "</b></span><span>Spent so far<b>" + esc(money(spent)) + "</b></span>" +
       "<span>Kept in reserve<b>" + esc(money(reserve)) + "</b></span>";
     var pots = Array.isArray(c.pots) ? c.pots : [];

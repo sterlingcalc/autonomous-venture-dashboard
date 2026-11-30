@@ -1,0 +1,57 @@
+{
+  "_note": "What each lab website sells. tools/shop.py reads this and builds the sales page, the buy buttons and the download page. This file is public: never put a key, an account number or the download key here. 'pay_link' is the public Stripe pay link a buyer presses (it is safe to show). While 'pay_link' is empty the sales page says the pack is not on sale yet and no buy button is shown anywhere. 'file_count', 'pdf_pages' and 'downloads' are written by the pack build script, which is kept outside this repository with the packs themselves (see CLAUDE.md, 'Paid packs').",
+  "fair-notice": {
+    "folder": "landlord-pack",
+    "name": "Landlord Paperwork Pack",
+    "price_gbp": 12,
+    "pay_link": "",
+    "on_sale_since": "",
+    "file_count": 24,
+    "pdf_pages": 28,
+    "downloads": [
+      {
+        "file": "files/pack.bin",
+        "name": "Fair-Notice-Landlord-Paperwork-Pack.zip",
+        "type": "application/zip",
+        "bytes": 1323863,
+        "label": "Download the whole pack (zip file)",
+        "hint": "Every Word and Excel file, plus a PDF copy. Best on a computer."
+      },
+      {
+        "file": "files/read.bin",
+        "name": "Fair-Notice-Landlord-Paperwork-Pack-to-read.pdf",
+        "type": "application/pdf",
+        "bytes": 604721,
+        "label": "Download the PDF copy",
+        "hint": "The whole pack in one file, to read or print. Easier on a phone."
+      }
+    ]
+  },
+  "job-rights-check": {
+    "folder": "employer-kit",
+    "name": "Six-Month Rule Kit",
+    "price_gbp": 19,
+    "pay_link": "",
+    "on_sale_since": "",
+    "file_count": 19,
+    "pdf_pages": 29,
+    "downloads": [
+      {
+        "file": "files/pack.bin",
+        "name": "Job-Rights-Check-Six-Month-Rule-Kit.zip",
+        "type": "application/zip",
+        "bytes": 1104668,
+        "label": "Download the whole pack (zip file)",
+        "hint": "Every Word and Excel file, plus a PDF copy. Best on a computer."
+      },
+      {
+        "file": "files/read.bin",
+        "name": "Job-Rights-Check-Six-Month-Rule-Kit-to-read.pdf",
+        "type": "application/pdf",
+        "bytes": 517089,
+        "label": "Download the PDF copy",
+        "hint": "The whole pack in one file, to read or print. Easier on a phone."
+      }
+    ]
+  }
+}

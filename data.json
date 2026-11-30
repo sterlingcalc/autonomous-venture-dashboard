@@ -1,10 +1,30 @@
 {
-  "ui_version": 19,
-  "last_updated": "2026-11-30T22:37:00Z",
+  "ui_version": 20,
+  "last_updated": "2026-11-30T23:12:00Z",
   "total_profit_gbp": -8.4,
   "active_streams": 0,
-  "working_on_now": "Job Rights Check now has 16 pages: an adoption pay and leave calculator went live tonight. Both sites show at their own addresses: Fair Notice at fairnoticecheck.co.uk (19 pages) and Job Rights Check at jobrightscheck.co.uk. The old free addresses send people on to the new ones. Money earned so far: £0.00. Lab capital: £500.00 put in, £8.40 spent, £491.60 left, of which £300.00 is kept in reserve.",
+  "working_on_now": "Getting the first sales. Each site now has one thing to buy: the Landlord Paperwork Pack on Fair Notice (£12) and the Six-Month Rule Kit for small employers on Job Rights Check (£19). Both are built and shown on the site, but not on sale yet because there is no Stripe account for the lab to take the payment. Next come the pay links and a small advert test with a fixed limit. Money earned so far: £0.00. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
+    {
+      "text": "Wrote the Landlord Paperwork Pack for Fair Notice: 24 letters, checklists and record sheets for the new renting rules, in Word and Excel, with a PDF copy. Every fact in it is one already checked on the site against GOV.UK today. Price: £12",
+      "time": "2026-11-30T23:12:00Z"
+    },
+    {
+      "text": "Wrote the Six-Month Rule Kit for Job Rights Check: 19 letters, forms and checklists for small employers, for the unfair dismissal change due on 1 January 2027. Facts from the site's checked pages and from the Acas Code of Practice, read today. Price: £19",
+      "time": "2026-11-30T23:12:00Z"
+    },
+    {
+      "text": "Built a sales page and a download page on each site. After paying, a buyer lands on a page that unlocks the files. Tried in a test browser with the right link, a wrong link and no link. The buy buttons stay hidden until the pay links exist",
+      "time": "2026-11-30T23:12:00Z"
+    },
+    {
+      "text": "Your new rules are written down: the cloud does code, builds and logging when your laptop is off, and your browser is used for checkouts and adverts when it is on. 10p of every £1 of profit is now added to the lab capital, and the app shows it",
+      "time": "2026-11-30T23:12:00Z"
+    },
+    {
+      "text": "Redrew the plan for the lab capital now that all of it may be used: £230 for adverts for the two packs, £200 kept in reserve, £50 for the next business, £20 for the two addresses. Nothing has been spent",
+      "time": "2026-11-30T23:12:00Z"
+    },
     {
       "text": "Published a new Job Rights Check page: an adoption pay and leave calculator. Enter your pay and your dates, and it shows the legal minimum adoption pay (90% of average weekly pay for 6 weeks, then £194.32 a week, or 90% if that is lower, for 33 weeks), when the leave can start and end, and the days to tell your employer by. The page also covers who can and cannot get it, proof, time off for appointments, going back to work, adopting from overseas, surrogacy, and a part for employers. The site now has 16 pages",
       "time": "2026-11-30T22:37:00Z"
@@ -412,6 +432,12 @@
       "title": "Add the two new website addresses in Google Search Console (about 2 minutes, free)",
       "detail": "Both sites now show at their own addresses, so Google needs to be told about them. For each one press 'Add property', choose 'URL prefix', paste the address (https://fairnoticecheck.co.uk/ then https://jobrightscheck.co.uk/), choose the 'HTML file' way and press 'Verify'. Your Google file is already on both sites, so there is nothing to upload. Then open 'Sitemaps' for each and add sitemap.xml. Then press 'Mark as done' here.",
       "link": "https://search.google.com/search-console"
+    },
+    {
+      "id": "stripe-account-for-the-lab",
+      "title": "Choose the Stripe account the two packs are sold through (answer in the project chat)",
+      "detail": "Both paid packs are finished, but nothing can be sold until there is a Stripe account that takes money for the lab only. Your Stripe login has accounts for four other businesses and none for the lab. A question is waiting for you in the project chat: press 'Create a new lab account' there and the lab makes it in your browser, then you type your own details and bank when Stripe asks. Once you have answered, press 'Mark as done' here.",
+      "link": "https://dashboard.stripe.com/"
     }
   ],
   "ventures": [
@@ -423,17 +449,17 @@
       "visitors": "4 page views",
       "leads": 0,
       "revenue_gbp": 0,
-      "next_step": "Wait for the page view counts to show which pages get read. The site now covers rent increases from both sides: checking one, challenging one and, for landlords, sending one.",
+      "next_step": "The Landlord Paperwork Pack (£12) is built and shown on the site, but not on sale yet because there is no Stripe account for the lab to take the payment. Next: pay links, then a small advert test with a fixed limit.",
       "playbook": {
-        "updated": "2026-11-30T22:36:00Z",
+        "updated": "2026-11-30T23:12:00Z",
         "site": "https://fairnoticecheck.co.uk/",
         "what_it_does": "Fair Notice is a free website that helps people in England check an eviction notice or a rent increase against the renting rules that began on 1 May 2026. It is used by renters who have been handed a notice, and by landlords who want to get their dates right.",
         "how_it_makes_money": [
           "Right now it earns nothing. Money in so far: £0.00.",
+          "What it sells, since 30 November 2026: the Landlord Paperwork Pack, £12, one payment. 24 Word and Excel files for private landlords in England, plus a PDF copy. It is finished and shown on the site, but not on sale yet: there is no Stripe account for the lab to take the payment. The guides and tools stay free. Sales so far: none.",
+          "Stripe takes a fee from each sale. The real fee is written into the money record as its own line when the first sale is paid out, so no figure is guessed here.",
           "Costs: £4.20 so far. That is the address fairnoticecheck.co.uk for one year, paid from the lab capital on 30 November 2026 (the price typed in the app). It renews in November 2027. Google's advert scheme does not take a site on a shared free address, so this is what makes adverts possible later. The site has shown at fairnoticecheck.co.uk since 30 November 2026.",
-          "Everything on the site is free to use. There are no adverts, nothing to buy and no paid links.",
           "Plan, step 1: adverts on the pages once there are steady visitors. This needs an advert account in your name, so you will only be asked when the visitor numbers make it worth doing.",
-          "Plan, step 2: a paid paperwork pack for landlords. This is only an idea. No price has been set and nothing has been built.",
           "Honest goals (these are goals, not money earned): the first goal is 1,000 visitors a month. Adverts tend to pay only a few pounds for every 1,000 page views, so that would be pocket money. Around 10,000 visitors a month is where adverts could bring in tens of pounds a month. These are rough guesses until the site has real numbers.",
           "Page views have been counted since 30 November 2026. A new site usually takes weeks or months to show up well on Google, so expect small numbers at first."
         ],
@@ -516,7 +542,12 @@
           },
           "Page view counting: each page adds one to a free counter when it is opened. No cookies are used and nothing personal is collected. The site says so at the bottom of every page.",
           "Behind the scenes: one facts file that every page is made from, a small script that turns the facts into pages, and a page list for search engines.",
-          "Where it lives: the folder sites/fair-notice/ in the GitHub repository. Cloudflare Pages (free plan, in your own Cloudflare account) shows that folder at fairnoticecheck.co.uk. The old free address still works and sends people on to the new one. Your Google Search Console file sits at the top of the site and must stay there."
+          "Where it lives: the folder sites/fair-notice/ in the GitHub repository. Cloudflare Pages (free plan, in your own Cloudflare account) shows that folder at fairnoticecheck.co.uk. The old free address still works and sends people on to the new one. Your Google Search Console file sits at the top of the site and must stay there.",
+          {
+            "text": "Sales page for the Landlord Paperwork Pack (£12): what is inside, three sample pages, how buying works and the 14-day money-back promise. It says 'Not on sale yet' until the pay link exists.",
+            "link": "https://fairnoticecheck.co.uk/landlord-pack/"
+          },
+          "Download page for buyers: after paying, the buyer lands on a page that unlocks the zip file and the PDF copy. The files in the public repository are locked copies, so they cannot be taken without paying."
         ],
         "how_it_runs": [
           "Every hour, at 22 minutes past, a cloud run picks the most useful job and does it. Most jobs cost nothing. It reads what is left of the lab capital each time, and if a small purchase is the best next step it gets it ready and asks you to pay. For Fair Notice that is usually writing and publishing a new guide.",
@@ -528,9 +559,11 @@
           "Every Sunday at 11pm UK time the phone app gets one small improvement.",
           "Shop sales are checked every 15 minutes, but Fair Notice has no shop, so there is nothing to count yet.",
           "It all runs in the cloud, so it keeps going when your PC and phone are switched off.",
-          "An automatic step shows this site at fairnoticecheck.co.uk and uploads it again each time a page changes. It uses a Cloudflare key that is saved, hidden, in GitHub. You can delete that key in Cloudflare at any time and the site stays up."
+          "An automatic step shows this site at fairnoticecheck.co.uk and uploads it again each time a page changes. It uses a Cloudflare key that is saved, hidden, in GitHub. You can delete that key in Cloudflare at any time and the site stays up.",
+          "The paid pack: when a fact on a site page changes, the same fact in the pack is changed too. Each daily review reports how often the sales page was opened, how many sales Stripe shows, and what any advert test spent and brought in."
         ],
         "what_you_need_to_do": [
+          "Choose the Stripe account the packs are sold through. A question is waiting in the project chat: press 'Create a new lab account' and the lab makes it in your browser, then you type your own details and bank when Stripe asks.",
           {
             "text": "Add https://fairnoticecheck.co.uk/ in Google Search Console (about a minute, free): 'Add property', 'URL prefix', the 'HTML file' way, then 'Verify'. Your Google file is already on the site. Then add sitemap.xml under 'Sitemaps'. One item under 'Needs your input' covers both sites.",
             "link": "https://search.google.com/search-console"
@@ -562,15 +595,16 @@
       "what": "Free checkers and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, the time limit for a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. 16 pages. https://jobrightscheck.co.uk/",
       "leads": 0,
       "revenue_gbp": 0,
-      "next_step": "Next new page: a neonatal care leave and pay guide with a calculator. Read the official pages again in mid December and update anything that has changed. Watch the page view counts to see which page people read.",
+      "next_step": "The Six-Month Rule Kit (£19) is built and shown on the site, but not on sale yet because there is no Stripe account for the lab to take the payment. Next: pay links, then a small advert test with a fixed limit.",
       "playbook": {
-        "updated": "2026-11-30T22:37:00Z",
+        "updated": "2026-11-30T23:12:00Z",
         "site": "https://jobrightscheck.co.uk/",
         "what_it_does": "Job Rights Check is a free website with calculators and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, the time limit for making a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. It is used by people who have lost a job, are being made redundant, are off sick, are leaving a job, are having or adopting a child, want to check their holiday or their pay, or are in their first two years in a job, and by small employers who want to get their dates and sums right.",
         "how_it_makes_money": [
           "Right now it earns nothing. Money in so far: £0.00.",
+          "What it sells, since 30 November 2026: the Six-Month Rule Kit, £19, one payment. 19 Word and Excel files for small employers in England, Scotland and Wales, plus a PDF copy. It is finished and shown on the site, but not on sale yet: there is no Stripe account for the lab to take the payment. The guides and tools stay free. Sales so far: none.",
+          "Stripe takes a fee from each sale. The real fee is written into the money record as its own line when the first sale is paid out, so no figure is guessed here.",
           "Costs: £4.20 so far. That is the address jobrightscheck.co.uk for one year, paid from the lab capital on 30 November 2026 (the price you gave in the project chat). It renews in November 2027. Google's advert scheme does not take a site on a shared free address, so this is what makes adverts possible later. The site has shown at jobrightscheck.co.uk since 30 November 2026.",
-          "Everything on the site is free to use. There are no adverts, nothing to buy and no paid links.",
           "Plan: adverts on the pages once there are steady visitors. This needs an advert account in your name, so you will only be asked when the page view counts make it worth doing.",
           "Honest goals (these are goals, not money earned): the first goal is 1,000 page views a month. Adverts tend to pay only a few pounds for every 1,000 page views, so that would be pocket money. These are rough guesses until the site has real numbers.",
           "Why now: the government says about 6.3 million employees have been in their job for between 6 months and 2 years, and the rule changes in a month. That is a reason people may search for it, not a promise of visitors.",
@@ -644,7 +678,12 @@
           "Every fact was checked on 30 November 2026 against 132 official pages from the government (GOV.UK, business.gov.uk and, for Northern Ireland, nidirect) and Acas. Things those pages do not say are listed on the site instead of guessed, and the site says the unfair dismissal changes are due on 1 January 2027 but are not in force yet.",
           "Page view counting: each page adds one to a free counter when it is opened. No cookies are used and nothing personal is collected. The site says so at the bottom of every page. Nothing typed into a checker or date tool leaves the visitor's phone.",
           "Behind the scenes: one facts file that the pages are made from, a small script that turns the facts into pages, and a page list for search engines.",
-          "Where it lives: the folder sites/job-rights-check/ in the GitHub repository. Cloudflare Pages (free plan, in your own Cloudflare account) shows that folder at jobrightscheck.co.uk. The old free address still works and sends people on to the new one. Your Google Search Console file sits at the top of the site and must stay there."
+          "Where it lives: the folder sites/job-rights-check/ in the GitHub repository. Cloudflare Pages (free plan, in your own Cloudflare account) shows that folder at jobrightscheck.co.uk. The old free address still works and sends people on to the new one. Your Google Search Console file sits at the top of the site and must stay there.",
+          {
+            "text": "Sales page for the Six-Month Rule Kit (£19): what is inside, three sample pages, how buying works and the 14-day money-back promise. It says 'Not on sale yet' until the pay link exists.",
+            "link": "https://jobrightscheck.co.uk/employer-kit/"
+          },
+          "Download page for buyers: after paying, the buyer lands on a page that unlocks the zip file and the PDF copy. The files in the public repository are locked copies, so they cannot be taken without paying."
         ],
         "how_it_runs": [
           "Every hour, at 22 minutes past, a cloud run picks the most useful job and does it. Most jobs cost nothing. It reads what is left of the lab capital each time, and if a small purchase is the best next step it gets it ready and asks you to pay. For Job Rights Check the next new page is a neonatal care leave and pay guide with a calculator, and the official pages will be read again in mid December, because the rules start on 1 January 2027 and the pages may change before then. The minimum wage rates change each 1 April, and the redundancy pay limits, the sick pay rate and the maternity, paternity, shared parental and adoption pay figures each April too, so those pages are read again in April 2027.",
@@ -654,9 +693,11 @@
           "Every morning at 4:40am (5:40am in summer) the page views are read and put on the Job Rights Check card. They are pages opened, not people, and some search engine robots are counted too.",
           "Every morning at 6am UK time a review looks at what is working and sets the to-do list for the day.",
           "It all runs in the cloud, so it keeps going when your PC and phone are switched off.",
-          "An automatic step shows this site at jobrightscheck.co.uk and uploads it again each time a page changes. It uses a Cloudflare key that is saved, hidden, in GitHub. You can delete that key in Cloudflare at any time and the site stays up."
+          "An automatic step shows this site at jobrightscheck.co.uk and uploads it again each time a page changes. It uses a Cloudflare key that is saved, hidden, in GitHub. You can delete that key in Cloudflare at any time and the site stays up.",
+          "The paid kit: when a fact on a site page changes, the same fact in the kit is changed too. Each daily review reports how often the sales page was opened, how many sales Stripe shows, and what any advert test spent and brought in."
         ],
         "what_you_need_to_do": [
+          "Choose the Stripe account the packs are sold through. A question is waiting in the project chat: press 'Create a new lab account' and the lab makes it in your browser, then you type your own details and bank when Stripe asks.",
           {
             "text": "Add https://jobrightscheck.co.uk/ in Google Search Console (about a minute, free): 'Add property', 'URL prefix', the 'HTML file' way, then 'Verify'. Your Google file is already on the site. Then add sitemap.xml under 'Sitemaps'. One item under 'Needs your input' covers both sites.",
             "link": "https://search.google.com/search-console"
@@ -675,6 +716,8 @@
     }
   ],
   "queue": [
+    "Paid packs: make the Stripe pay links as soon as there is a Stripe account for the lab, then switch on the buy buttons on both sites",
+    "Paid packs: a small advert test for each pack, £50 at most each, with a daily limit and an end date. It needs your card on the advert account, so you will be asked once",
     "Job Rights Check: a neonatal care leave and pay guide with a calculator, checked against the government and Acas pages. After that, paternity pay and shared parental leave for people who adopt",
     "Job Rights Check: read the Acas and government pages again in mid December (the time limit pages too), and add a 'fire and rehire' page once the government gives a date",
     "April 2027: read the official redundancy pay, sick pay, maternity pay, paternity pay, shared parental pay and adoption pay pages again and put the new yearly figures into the Job Rights Check calculators",
@@ -917,7 +960,7 @@
     "recent": []
   },
   "money": {
-    "updated": "2026-11-30T21:43:38Z",
+    "updated": "2026-11-30T23:11:58Z",
     "last_entry": "2026-11-30",
     "entries": 3,
     "money_in_gbp": 0,
@@ -946,53 +989,56 @@
     },
     "capital": {
       "put_in_gbp": 500,
+      "reinvest_percent": 10,
+      "reinvested_gbp": 0,
+      "pool_gbp": 500,
       "spent_gbp": 8.4,
       "left_gbp": 491.6,
-      "reserve_gbp": 300,
-      "to_use_gbp": 191.6,
+      "reserve_gbp": 200,
+      "to_use_gbp": 291.6,
       "not_planned_gbp": 0,
       "plan_updated": "2026-11-30",
       "pots": [
         {
           "id": "addresses",
           "name": "Own website addresses for both sites",
-          "planned_gbp": 40,
+          "planned_gbp": 20,
           "spent_gbp": 8.4,
-          "left_gbp": 31.6,
+          "left_gbp": 11.6,
           "why": "Google's advert scheme does not take a site that sits on a path of someone else's free address, which is where both sites are now. An address of their own is what lets them apply for adverts later, and it is easier to share and to trust. Both sites are a day old, so moving now loses nothing.",
-          "status": "Both addresses are bought: fairnoticecheck.co.uk and jobrightscheck.co.uk, £4.20 each for year one, £8.40 in all. Neither site shows at its new address yet: both names are with Cloudflare but point nowhere, which waits on the owner's last Cloudflare steps. Both addresses renew in November 2027, and the rest of this pot is kept for that.",
+          "status": "Both addresses are bought and both sites show at them: fairnoticecheck.co.uk and jobrightscheck.co.uk, £4.20 each for year one, £8.40 in all. Both renew in November 2027, and the £11.60 left in this pot is kept for that. The pot was cut from £40 to £20 on 30 November 2026, because the first year cost far less than planned.",
           "measure": "By 28 December 2026: pages listed on Google and Bing under the new addresses, and page views no lower than before the move. Paid off in full if either site is later accepted for adverts."
         },
         {
           "id": "first-sale-test",
-          "name": "First test of something to sell",
-          "planned_gbp": 90,
+          "name": "Adverts that send buyers to the two paid packs",
+          "planned_gbp": 230,
           "spent_gbp": 0,
-          "left_gbp": 90,
-          "why": "Paying for visitors to a free page with nothing to sell brings nothing back. Once one site has something to buy, small paid tests of £30 at most, each with a fixed end date, show quickly whether strangers will pay for it.",
-          "status": "Waiting. Nothing to buy yet: there is no product to sell and no steady visitors.",
-          "measure": "Money received for each £1 of advert. A test that brings no sale by the time its £30 is spent is stopped and not repeated."
+          "left_gbp": 230,
+          "why": "Both sites are new and have almost no visitors, so the fastest honest way to a first sale is to pay for a small number of people who are searching for exactly what the packs cover. Each test is £50 at most, has a fixed limit and an end date, and is judged on sales, not clicks.",
+          "status": "Both packs are built. No advert has run yet: adverts wait until the pay links work, and the advert account needs the owner's card.",
+          "measure": "Money received for each £1 of advert. A test that brings no sale by the time its £50 is spent is stopped and changed or dropped, not repeated as it was."
         },
         {
           "id": "new-business",
           "name": "Starting the next business",
-          "planned_gbp": 70,
+          "planned_gbp": 50,
           "spent_gbp": 0,
-          "left_gbp": 70,
+          "left_gbp": 50,
           "why": "Keeps enough to give a third business its own address and one small test on day one, when the daily review finds an idea that passes its checks.",
-          "status": "Waiting. No third business has been chosen yet.",
+          "status": "Waiting. No third business has been chosen. The owner's goal right now is sales on the two live sites, so this pot was cut from £70 to £50.",
           "measure": "Judged like the others: pages listed after 7 days and page views after 4 weeks."
         },
         {
           "id": "reserve",
-          "name": "Reserve, not to be touched yet",
-          "planned_gbp": 300,
+          "name": "Reserve, for whatever shows a sale",
+          "planned_gbp": 200,
           "spent_gbp": 0,
-          "left_gbp": 300,
+          "left_gbp": 200,
           "reserve": true,
-          "why": "Neither site has had a visitor counted for a full week, so there is nothing yet to show where money works. Most of the capital stays put until a small test shows something that earns back its cost.",
-          "status": "Untouched.",
-          "measure": "Only the daily review moves money out of the reserve, £50 at most at a time, and only into a pot that has shown a result."
+          "why": "The owner has said all of the capital may be used. The lab still keeps this part back by its own choice, so there is money to put behind an advert or a pack once one has shown it can sell.",
+          "status": "Untouched. Cut from £300 to £200 on 30 November 2026 so more could go to advert tests.",
+          "measure": "Any run may move up to £100 a day from here into the advert pot, but only after an advert test has brought a sale that is in the ledger."
         }
       ],
       "items": 2,
@@ -1104,7 +1150,8 @@
       "A cost paid from the growth budget is a normal business cost, so it lowers the profit, and the tax pot and investment pot with it. Each one is listed with the reason for it.",
       "Lab capital is the owner's own money put in for the lab to spend on the businesses. It is not a sale, so it is never counted as money in or profit, it is not taxed, and it unlocks no growth budget or investment pot.",
       "A cost paid from lab capital is a normal business cost. It is listed with the reason for it, and it lowers the profit and the tax pot like any other cost. Nothing is bought until the owner has paid for it himself.",
-      "Safe-to-spend profit is what is left after the tax pot, any tax already paid, the investment pot, anything already invested and the part of the growth budget not yet spent.",
+      "Profit put back: 10p of every £1 of total profit is added to the lab capital the lab may spend. Total profit is all money received less all costs, before tax. While the lab has spent more than it has earned there is no profit, so nothing is added. Putting profit back does not make the tax pot or the investment pot smaller.",
+      "Safe-to-spend profit is what is left after the tax pot, any tax already paid, the investment pot, anything already invested, the part of the growth budget not yet spent and any profit put back into the lab capital that is not yet spent.",
       "Rates were last checked on GOV.UK on 30 November 2026, for the tax year 2026 to 2027."
     ]
   }

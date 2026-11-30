@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (phone alerts fixed, 21:20 UTC)
+
+- **Why no alerts were arriving.** The owner said the ntfy app had shown nothing since 5:57 in the morning. The alert name saved from the app at 05:57 UTC was the same name twice over, end to end, most likely because it was pasted into a box that already held it. The test alert sent from the phone at 5:57 used the single name, so that one arrived.
+- **What that did.** The alert service accepted every automatic alert, so the log said "Sent", but they went to a name no phone was following. 5 alerts were lost this way: the launch of Job Rights Check and one "needs you" item at 08:29 UTC, and the three "needs you" items about the website addresses at 09:42 UTC.
+- **The fix.** The single name is back in `alerts.json`. Pasting a name into the box in Admin & Users now replaces what is there. If a doubled name ever gets through, it is put back to the single name by itself.
+- **New kind of alert: "A new page or tool is published".** Until now there were five kinds, and none of them covered a new page, so the phone stayed silent while Job Rights Check went from 5 pages to 14. It is a normal alert, not an urgent one, it opens the new page, and it can be switched off in Admin & Users.
+- **A test alert was sent at 21:20 UTC (9:20 pm UK time)** through the same route the automatic alerts use, called "Test alert from the Venture Lab". The alert service accepted it. The lab cannot see the owner's phone, so it is not yet confirmed that it showed there.
+- **The lab can now send that test whenever it is needed**, with a switch on the "Phone alerts and app mailbox" workflow. How to do it is written in `CLAUDE.md` under "Phone alerts".
+- Checked with the 22 automatic tests and the 52 test-browser checks, all passing. The app is now version 17.
+- Nothing was bought. No money moved.
+
 ## 2026-11-30 (new Job Rights Check page: holiday pay calculator, 20:32 UTC)
 
 - **Job Rights Check went from 13 pages to 14.** The new page is a "Holiday pay calculator". Choose how you are paid, enter your pay and the holiday in weeks or days, and it shows the legal minimum holiday pay with the sum line by line. It was next on the to-do list.

@@ -74,5 +74,85 @@
       "status": "Connected",
       "note": "in the cloud"
     }
-  ]
+  ],
+  "sales": {
+    "last_updated": "2026-11-30T02:45:04Z",
+    "currency": "GBP",
+    "today": {
+      "total": 0,
+      "orders": 0
+    },
+    "last_7_days": {
+      "total": 0,
+      "orders": 0
+    },
+    "last_30_days": {
+      "total": 0,
+      "orders": 0
+    },
+    "other_currencies": [],
+    "platforms": [
+      {
+        "id": "stripe",
+        "name": "Stripe",
+        "venture": "",
+        "status": "not_set_up",
+        "note": "",
+        "today": {
+          "total": 0,
+          "orders": 0
+        },
+        "last_7_days": {
+          "total": 0,
+          "orders": 0
+        },
+        "last_30_days": {
+          "total": 0,
+          "orders": 0
+        },
+        "other_currencies": []
+      },
+      {
+        "id": "shopify",
+        "name": "Shopify",
+        "venture": "",
+        "status": "not_set_up",
+        "note": "",
+        "today": {
+          "total": 0,
+          "orders": 0
+        },
+        "last_7_days": {
+          "total": 0,
+          "orders": 0
+        },
+        "last_30_days": {
+          "total": 0,
+          "orders": 0
+        },
+        "other_currencies": []
+      },
+      {
+        "id": "woocommerce",
+        "name": "WooCommerce",
+        "venture": "",
+        "status": "not_set_up",
+        "note": "",
+        "today": {
+          "total": 0,
+          "orders": 0
+        },
+        "last_7_days": {
+          "total": 0,
+          "orders": 0
+        },
+        "last_30_days": {
+          "total": 0,
+          "orders": 0
+        },
+        "other_currencies": []
+      }
+    ],
+    "recent": []
+  }
 }

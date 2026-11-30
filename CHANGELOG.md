@@ -4,6 +4,15 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (Hourly builder card and wording, 09:58 UTC)
+
+- **The owner asked for the "Hourly builder" card on the Schedule screen to stop saying "Picks the most useful free job".** It now reads: "Picks the most useful job and does it by itself, such as writing and publishing a new guide. Most jobs cost nothing. It reads what is left of the £500 lab capital on every run, and when a small purchase is the best next step it gets everything ready and asks you to pay."
+- The "Daily strategy review" card now also says it checks whether anything bought with the lab capital has paid off. The same wording was put into the "How it runs" part of both Venture Guides.
+- **The hourly task now reads the live budget on every run.** Its own wording tells it to read `totals.lab_capital` and `lab_capital` in `hq-state.json` before choosing a job, then to run `node tools/money.mjs --check`, which works the same figures out from the ledger, and to trust the ledger if the two differ. It ends each run by copying the fresh totals back into `hq-state.json`.
+- The live figures it will read at the next run (10:22 UTC): £500.00 put in, £0.00 spent, £500.00 left, of which £200.00 is planned for use and £300.00 is in reserve.
+- This is the lab capital the owner put in today. It is a different thing from the "growth budget", which is 10% of money the businesses earn and is still £0.00.
+- Money in: £0.00. Money out: £0.00. Lab capital left: £500.00.
+
 ## 2026-11-30 (the owner put £500 of capital into the lab, 09:44 UTC)
 
 - **The owner put £500.00 of capital into the lab**, to spend however the lab sees fit on whatever gives the best return. It is recorded in the money ledger as lab capital. **It is not a sale**, so it is not counted as money in, profit or tax, and it unlocks no growth budget or investment pot. Total profit is still £0.00.

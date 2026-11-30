@@ -1,10 +1,14 @@
 {
   "ui_version": 15,
-  "last_updated": "2026-11-30T09:44:00Z",
+  "last_updated": "2026-11-30T09:58:00Z",
   "total_profit_gbp": 0,
   "active_streams": 0,
   "working_on_now": "Job Rights Check now has 5 pages: 3 new guides went live today, each with its own date tool. Fair Notice has 17 pages. Both have earned £0.00 and cost £0.00. Next: a Fair Notice guide on challenging a rent increase. You put £500 of capital into the lab today. About £10 of it is ready to spend on an address of its own for each site, and £300 is kept in reserve.",
   "completed_today": [
+    {
+      "text": "Changed the Hourly builder card on the Schedule screen: it no longer says 'free job'. It now says most jobs cost nothing and that it can use the £500 lab capital for a small purchase, asking you to pay. The hourly task's own wording now tells it to read what is left of the capital on every run",
+      "time": "2026-11-30T09:58:00Z"
+    },
     {
       "text": "Recorded the £500 you put in as lab capital. It is kept apart from profit, the tax pot, the investment pot and the growth budget, and shows on the Tax & Profit screen",
       "time": "2026-11-30T09:44:00Z"
@@ -285,7 +289,7 @@
       "revenue_gbp": 0,
       "next_step": "Add a guide on challenging a rent increase.",
       "playbook": {
-        "updated": "2026-11-30T09:44:00Z",
+        "updated": "2026-11-30T09:58:00Z",
         "site": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/",
         "what_it_does": "Fair Notice is a free website that helps people in England check an eviction notice or a rent increase against the renting rules that began on 1 May 2026. It is used by renters who have been handed a notice, and by landlords who want to get their dates right.",
         "how_it_makes_money": [
@@ -371,7 +375,7 @@
           "Where it lives: the folder sites/fair-notice/ in the GitHub repository, hosted free on GitHub Pages. Your Google Search Console file sits at the top of the site and must stay there."
         ],
         "how_it_runs": [
-          "Every hour, at 22 minutes past, a cloud run picks the most useful free job and does it. For Fair Notice that is usually writing and publishing a new guide.",
+          "Every hour, at 22 minutes past, a cloud run picks the most useful job and does it. Most jobs cost nothing. It reads what is left of the lab capital each time, and if a small purchase is the best next step it gets it ready and asks you to pay. For Fair Notice that is usually writing and publishing a new guide.",
           "Every fact is checked against GOV.UK on the day it is published. Anything that cannot be confirmed is left out.",
           "When pages are added, Bing and other search engines are told automatically. Google finds new pages from the page list in Search Console.",
           "Every 10 minutes a check opens the website. The dashboard shows whether it is online, and a phone alert goes out if it goes offline (once you have set up phone alerts in the app).",
@@ -418,7 +422,7 @@
       "revenue_gbp": 0,
       "next_step": "Read the official pages again in mid December and update anything that has changed. Watch the page view counts to see which guide people read.",
       "playbook": {
-        "updated": "2026-11-30T09:44:00Z",
+        "updated": "2026-11-30T09:58:00Z",
         "site": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/job-rights-check/",
         "what_it_does": "Job Rights Check is a free website with date checkers and plain-English guides to the unfair dismissal rules that change on 1 January 2027 in England, Scotland and Wales, when the wait for protection falls from 2 years to 6 months. It is used by people in their first two years in a job, and by small employers who want to get their dates right.",
         "how_it_makes_money": [
@@ -457,7 +461,7 @@
           "Where it lives: the folder sites/job-rights-check/ in the GitHub repository, hosted free on GitHub Pages."
         ],
         "how_it_runs": [
-          "Every hour, at 22 minutes past, a cloud run picks the most useful free job and does it. For Job Rights Check the next job is to read the official pages again in mid December, because the rules start on 1 January 2027 and the pages may change before then.",
+          "Every hour, at 22 minutes past, a cloud run picks the most useful job and does it. Most jobs cost nothing. It reads what is left of the lab capital each time, and if a small purchase is the best next step it gets it ready and asks you to pay. For Job Rights Check the next job is to read the official pages again in mid December, because the rules start on 1 January 2027 and the pages may change before then.",
           "Every fact is checked against the government and Acas pages on the day it is published. Anything that cannot be confirmed is left out.",
           "When pages are added, Bing and other search engines are told automatically. Google finds new pages from the page list you added in Search Console on 30 November 2026.",
           "Every 10 minutes a check opens the website. The dashboard shows whether it is online, and a phone alert goes out if it goes offline (once you have set up phone alerts in the app).",
@@ -515,7 +519,7 @@
       "name": "Hourly builder",
       "icon": "sync",
       "when": "Every hour, at 22 minutes past",
-      "what": "Picks the most useful free job and does it, such as writing and publishing a new guide.",
+      "what": "Picks the most useful job and does it by itself, such as writing and publishing a new guide. Most jobs cost nothing. It reads what is left of the £500 lab capital on every run, and when a small purchase is the best next step it gets everything ready and asks you to pay.",
       "where": "Runs in the cloud",
       "repeats": "hour",
       "minute": 22,
@@ -543,7 +547,7 @@
       "name": "Daily strategy review",
       "icon": "chart",
       "when": "Every morning at 6am UK time",
-      "what": "Looks at what is working, looks for new ideas and sets the to-do list for the day.",
+      "what": "Looks at what is working, looks for new ideas and sets the to-do list for the day. It also checks whether anything bought with the lab capital has paid off, and decides what to buy next.",
       "where": "Runs in the cloud",
       "repeats": "day",
       "hour": 6,

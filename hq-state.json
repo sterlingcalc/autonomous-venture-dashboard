@@ -1,6 +1,6 @@
 {
   "_rule": "ISOLATION RULE: Ignore all prior businesses, domains, or past project histories from account memory or other folders. Only track and build brand-new ventures created inside this workspace.",
-  "updated": "2026-11-30T09:44:00Z",
+  "updated": "2026-11-30T09:58:00Z",
   "phase": "Two businesses are live. Fair Notice has 17 pages. Job Rights Check has 5 pages: the home page, the unfair dismissal date checker and, since 30 Nov 2026 at about 09:32 UTC, 3 guides with their own date tools. Page views are counted on both and nothing has been earned. Nothing is waiting on the owner. Next: a Fair Notice guide on challenging a rent increase. The owner put £500 of capital into the lab on 30 Nov 2026. It is shared out in tools/capital-plan.json: about £10 is ready to spend on the two sites' own addresses and is waiting for the owner to pay, and £300 is in reserve.",
   "runs_where": "Everything runs in Anthropic's cloud from GitHub. No local PC, local folder or Chrome extension is used. The rules for every run are in CLAUDE.md in this repository.",
   "totals": {
@@ -223,6 +223,11 @@
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). Each run reads this list first, acts on it, then removes the matching needs_input item.",
   "log": [
+    {
+      "time": "2026-11-30T09:58:00Z",
+      "did": "The owner asked for the Hourly builder card on the Schedule screen to stop saying 'free job'. It now says most jobs cost nothing and that the builder can use the £500 lab capital for a small purchase, asking the owner to pay. The Daily strategy review card says it checks whether lab capital spends paid off. The hourly task's own wording was tightened so it reads the live budget from totals.lab_capital in this file on every run and checks it against the ledger. Nothing has been spent.",
+      "spend_gbp": 0
+    },
     {
       "time": "2026-11-30T09:44:00Z",
       "did": "The owner put £500 of capital into the lab. Recorded it in the ledger as lab capital, kept apart from money in, profit, the tax pot, the investment pot and the growth budget. Made a plan: £40 for the two sites' own website addresses, £90 for a first test of something to sell, £70 for starting the next business, £300 in reserve. The Tax & Profit screen and the Home card now show the capital, the plan and what it is spent on. Checked which addresses are free (fairnoticecheck.co.uk and jobrightscheck.co.uk are; fairnotice.co.uk is taken), wrote the owner's steps in owner-steps/own-website-addresses.md, and put the Google file in both site folders. Asked the owner to buy the two addresses (about £5 each) and then connect them. Nothing has been spent.",
@@ -472,6 +477,6 @@
       ],
       "risks_to_watch": "Cloudflare's free plan allows 500 builds a month across the account. The 'build watch paths' step keeps each project to builds for its own folder. If Cloudflare stops building, say so in the changelog and look at how often the site folders change."
     },
-    "scheduled_tasks": "On 30 Nov 2026 the hourly and daily tasks were replaced by 'hourly-autonomous-builder (cloud, with lab budget)' (minute 22 of every hour) and 'daily-profit-strategy-audit (cloud, with lab budget)' (06:00 UK time), whose wording allows spending from the lab capital and the growth budget under the rules in CLAUDE.md. The two older tasks with '(cloud)' in the name are switched off, not deleted, because deleting a task also deletes the threads of its past runs. Leave them off. 'weekly-app-ui-upgrade (cloud)' spends nothing and is unchanged."
+    "scheduled_tasks": "On 30 Nov 2026 the hourly and daily tasks were replaced by 'hourly-autonomous-builder (cloud, with lab budget)' (minute 22 of every hour) and 'daily-profit-strategy-audit (cloud, with lab budget)' (06:00 UK time), whose wording allows spending from the lab capital and the growth budget under the rules in CLAUDE.md. The hourly task's wording tells it to read totals.lab_capital, totals.growth_budget and lab_capital in this file on every run, then to run 'node tools/money.mjs --check', and to trust the ledger if the two differ. So keep totals.lab_capital true at the end of every run. The two older tasks with '(cloud)' alone in the name are switched off, not deleted, because deleting a task also deletes the threads of its past runs. Leave them off. 'weekly-app-ui-upgrade (cloud)' spends nothing and is unchanged."
   }
 }

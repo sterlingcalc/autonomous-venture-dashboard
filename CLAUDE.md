@@ -14,10 +14,9 @@ Every run happens in Anthropic's cloud. There is no local PC, no local folder, n
 | Plain-English history | `CHANGELOG.md` in this repository, newest first |
 | Phone dashboard data | `data.json` in this repository (was `venture-tracker-app/data.json` on the old PC) |
 | Phone dashboard pages | `index.html`, `app.js` in this repository, live at https://sterlingcalc.github.io/autonomous-venture-dashboard/ |
-| MTD Check website | `sterlingcalc/mtd-check`, `main` branch, live at https://sterlingcalc.github.io/mtd-check/ |
 | New websites | a new folder `sites/<short-name>/` in this repository, live at https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/<short-name>/ |
 
-If a repository is not already in the workspace, attach it with the `add_repo` tool (push access) and clone it. The cloud cannot create new GitHub repositories. If a venture needs its own address, add a `needs_input` item asking the owner to create an empty public repository, and keep building in the `sites/` folder meanwhile.
+This repository is the only one the lab may read from or change. Never use any other repository, even if one is attached to the project or appears in the account. If this repository is not already in the workspace, attach it with the `add_repo` tool (push access) and clone it. The cloud cannot create new GitHub repositories. If a venture needs its own address, add a `needs_input` item asking the owner to create an empty public repository, and keep building in the `sites/` folder meanwhile.
 
 ## How to work
 
@@ -26,7 +25,7 @@ If a repository is not already in the workspace, attach it with the `add_repo` t
 - The cloud workspace's command line can reach GitHub and package sites only. Commands such as `curl` to any other website are blocked, so do not rely on them. To read a web page, use Web Fetch. To call a free service that needs no sign-in (for example IndexNow), add or run a small GitHub Actions workflow in the repository that makes the call, then read its result.
 - Build and publish by committing to `main` and pushing. GitHub Pages puts the change live in about a minute. Confirm it worked by reading the live address with Web Fetch, or by checking the file on `raw.githubusercontent.com`.
 - Other runs may push at the same time. Before every push run `git pull --rebase`; if `hq-state.json` or `data.json` conflict, keep both sets of changes. Never force-push.
-- Use GitHub Actions only on the free allowance of these public repositories. Do not change `capacitor.config.json`, `package.json` or the workflow file unless the task is about the Android app, because that rebuilds the app.
+- Use GitHub Actions only on the free allowance of this public repository. Do not change `capacitor.config.json`, `package.json` or the workflow file unless the task is about the Android app, because that rebuilds the app.
 - Anything that needs an account the cloud is not connected to goes to the owner. Prepare everything else first (files, wording, exact steps) so the owner's part takes a minute or two.
 - If a push is refused, do not retry in a loop. Finish what can be done, and say in the final message that GitHub access needs reconnecting.
 

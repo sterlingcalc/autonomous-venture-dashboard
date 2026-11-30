@@ -1,10 +1,14 @@
 {
-  "ui_version": 12,
-  "last_updated": "2026-11-30T08:32:00Z",
+  "ui_version": 13,
+  "last_updated": "2026-11-30T08:44:00Z",
   "total_profit_gbp": 0,
   "active_streams": 0,
   "working_on_now": "A second business, Job Rights Check, went live today with a free checker for the unfair dismissal rule that changes on 1 January 2027. Fair Notice has 17 pages. Both have earned £0.00 and cost £0.00. Next: 3 guides for Job Rights Check.",
   "completed_today": [
+    {
+      "text": "Added a growth budget to the Tax & Profit screen: 10% of all money received, worked out before tax and investing, with what is left to spend and a list of what it was spent on and why. It is £0.00 until money comes in",
+      "time": "2026-11-30T08:44:00Z"
+    },
     {
       "text": "Launched a second business, Job Rights Check: a free website with an 'Am I protected from unfair dismissal?' date checker, ready for the rule change on 1 January 2027",
       "time": "2026-11-30T08:32:00Z"
@@ -527,6 +531,10 @@
   "appUpgrades": [
     {
       "date": "2026-11-30",
+      "note": "The Tax & Profit screen now has a Growth Budget: 10% of all money received, worked out before tax and before the investment pot. It shows how much is unlocked, spent and left, and lists everything it was spent on with the reason."
+    },
+    {
+      "date": "2026-11-30",
       "note": "The Investment pot card on the Tax & Profit screen now has an 'Open Lightyear' button. On a phone it opens Lightyear's page in the app store, where one tap on Open starts the app. On a PC it opens the Lightyear website."
     },
     {
@@ -631,7 +639,7 @@
     "recent": []
   },
   "money": {
-    "updated": "2026-11-30T08:29:11Z",
+    "updated": "2026-11-30T08:42:31Z",
     "last_entry": "",
     "entries": 0,
     "money_in_gbp": 0,
@@ -648,6 +656,15 @@
       "website": "https://lightyear.com/en-gb",
       "ios": "https://apps.apple.com/gb/app/lightyear-investing/id1562105616",
       "android": "https://play.google.com/store/apps/details?id=com.golightyear.mobile"
+    },
+    "growth": {
+      "percent": 10,
+      "gross_revenue_gbp": 0,
+      "unlocked_gbp": 0,
+      "spent_gbp": 0,
+      "left_gbp": 0,
+      "items": 0,
+      "log": []
     },
     "safe_to_spend_gbp": 0,
     "pot_percent": 30,
@@ -697,8 +714,10 @@
       "Money is counted on the day it is confirmed as received or paid. Sales that have not been paid out yet are not counted.",
       "It uses the rates for England, Wales and Northern Ireland. VAT, student loan repayments and payments on account are not included.",
       "The investment pot is 10p of every £1 of profit, worked out before tax. Money put into investments is not a business cost, so the tax pot is still worked out on the whole profit.",
-      "Safe-to-spend profit is what is left after the tax pot, any tax already paid, the investment pot and anything already invested.",
       "The investment pot is a figure for budgeting, not advice on what to invest in. No money is ever moved for you.",
+      "The growth budget is 10p of every £1 received, worked out before costs, before tax and before the investment pot. It is the most that can be spent on growing the businesses. Until money comes in it is £0.00 and nothing is spent.",
+      "A cost paid from the growth budget is a normal business cost, so it lowers the profit, and the tax pot and investment pot with it. Each one is listed with the reason for it.",
+      "Safe-to-spend profit is what is left after the tax pot, any tax already paid, the investment pot, anything already invested and the part of the growth budget not yet spent.",
       "Rates were last checked on GOV.UK on 30 November 2026, for the tax year 2026 to 2027."
     ]
   }

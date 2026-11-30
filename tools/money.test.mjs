@@ -47,8 +47,9 @@ test("the tax pot is 30% of profit, the investment pot is 10% before tax, and th
   assert.equal(profit_gbp, 120.5);
   assert.equal(money.tax_pot_gbp, 36.15);       // 30% of the whole £120.50, not of what is left after investing
   assert.equal(money.investment_pot_gbp, 12.05); // 10% of the whole £120.50, before tax
-  assert.equal(money.safe_to_spend_gbp, 72.3);
-  assert.equal(Math.round((money.tax_pot_gbp + money.investment_pot_gbp + money.safe_to_spend_gbp) * 100), Math.round(money.profit_gbp * 100));
+  assert.equal(money.growth.left_gbp, 15.05);    // 10% of the £150.50 received, before costs and tax
+  assert.equal(money.safe_to_spend_gbp, 57.25);
+  assert.equal(Math.round((money.tax_pot_gbp + money.investment_pot_gbp + money.growth.left_gbp + money.safe_to_spend_gbp) * 100), Math.round(money.profit_gbp * 100));
   assert.deepEqual(revenue, { "fair-notice": 100, second: 50.5 });
   const shared = money.by_business.find((b) => b.id === "lab");
   assert.deepEqual([shared.name, shared.money_out_gbp, shared.profit_gbp], ["Shared costs", 10, -10]);
@@ -62,7 +63,8 @@ test("the pot is rounded up to the next penny, never down", () => {
   const b = run([line("2026-11-01", "fair-notice", "in", 33.33)]).money;
   assert.equal(b.tax_pot_gbp, 10); // 30% of £33.33 is £9.999
   assert.equal(b.investment_pot_gbp, 3.33);
-  assert.equal(b.safe_to_spend_gbp, 20);
+  assert.equal(b.growth.left_gbp, 3.33);  // the growth budget is rounded down, so it is never a penny over
+  assert.equal(b.safe_to_spend_gbp, 16.67);
 });
 
 test("pennies do not drift over many small lines", () => {
@@ -90,7 +92,7 @@ test("each tax year has its own pot, and a loss in one does not shrink another's
   assert.equal(money.profit_gbp, 150);
   assert.equal(money.tax_pot_gbp, 60);
   assert.equal(money.investment_pot_gbp, 15); // 10% of the £150 left after the loss
-  assert.equal(money.safe_to_spend_gbp, 75);
+  assert.equal(money.safe_to_spend_gbp, 55); // 150, less 60 tax, less 15 for investing, less 20 growth budget (10% of the 200 received)
 });
 
 test("a tax payment comes off the pot and is not counted as a business cost", () => {
@@ -103,15 +105,15 @@ test("a tax payment comes off the pot and is not counted as a business cost", ()
   assert.equal(money.tax_paid_gbp, 45);
   assert.equal(money.earlier_years[0].tax_pot_gbp, 15);
   assert.equal(money.tax_pot_gbp, 15);
-  assert.equal(money.safe_to_spend_gbp, 120); // 200 profit, less 45 paid, less 15 still to keep, less 20 to invest
+  assert.equal(money.safe_to_spend_gbp, 100); // 200 profit, less 45 paid, less 15 still to keep, less 20 to invest, less 20 growth budget
   const over = run([line("2026-03-01", "fair-notice", "in", 200), line("2026-11-20", "lab", "tax_paid", 80, "Tax paid to HMRC", { tax_year: "2025-26" })]).money;
   assert.equal(over.tax_pot_gbp, 0);
-  assert.equal(over.safe_to_spend_gbp, 100);
+  assert.equal(over.safe_to_spend_gbp, 80);
 });
 
 test("the higher band uses 45%", () => {
   const { money } = run([line("2026-11-01", "fair-notice", "in", 100)], { ...config, band: "higher" });
-  assert.deepEqual([money.pot_percent, money.tax_pot_gbp, money.investment_pot_gbp, money.safe_to_spend_gbp], [45, 45, 10, 45]);
+  assert.deepEqual([money.pot_percent, money.tax_pot_gbp, money.investment_pot_gbp, money.safe_to_spend_gbp], [45, 45, 10, 35]);
 });
 
 test("money already invested comes off the investment pot and is not a business cost", () => {
@@ -125,16 +127,113 @@ test("money already invested comes off the investment pot and is not a business 
   assert.equal(money.investment_target_gbp, 50);
   assert.equal(money.invested_gbp, 30);
   assert.equal(money.investment_pot_gbp, 20);      // still to put in
-  assert.equal(money.safe_to_spend_gbp, 300);      // 500, less 150 tax, less 50 for investing
+  assert.equal(money.safe_to_spend_gbp, 250);      // 500, less 150 tax, less 50 for investing, less 50 growth budget
   const more = run([line("2026-11-01", "fair-notice", "in", 500), line("2026-11-10", "lab", "invested", 80, "Moved into investments")]).money;
   assert.equal(more.investment_pot_gbp, 0);        // never below zero
-  assert.equal(more.safe_to_spend_gbp, 270);       // the extra £30 invested is no longer there to spend
+  assert.equal(more.safe_to_spend_gbp, 220);       // the extra £30 invested is no longer there to spend
 });
 
 test("the investment share comes from the settings file", () => {
   const { money } = run([line("2026-11-01", "fair-notice", "in", 100)], { ...config, investment_percent: 0 });
-  assert.deepEqual([money.investment_pot_gbp, money.safe_to_spend_gbp], [0, 70]);
+  assert.deepEqual([money.investment_pot_gbp, money.safe_to_spend_gbp], [0, 60]);
   assert.throws(() => run([], { ...config, investment_percent: "lots" }));
+});
+
+const grow = (date, venture, amount_gbp, what = "Website address", why = "A short address is easier to share.") =>
+  line(date, venture, "out", amount_gbp, what, { growth: true, why });
+
+test("the growth budget is 10% of all money received, before costs, tax and investing", () => {
+  const empty = run([]).money.growth;
+  assert.deepEqual(empty, { percent: 10, gross_revenue_gbp: 0, unlocked_gbp: 0, spent_gbp: 0, left_gbp: 0, items: 0, log: [] });
+
+  const { money } = run([
+    line("2026-11-01", "fair-notice", "in", 300),
+    line("2026-11-02", "fair-notice", "out", 100),  // an ordinary cost does not touch the growth budget
+    line("2026-11-03", "lab", "tax_paid", 10, "Tax paid to HMRC"),
+    line("2026-11-04", "lab", "invested", 5, "Moved into investments"),
+  ]);
+  assert.deepEqual([money.growth.gross_revenue_gbp, money.growth.unlocked_gbp, money.growth.spent_gbp, money.growth.left_gbp], [300, 30, 0, 30]);
+  assert.equal(money.profit_gbp, 200);
+  assert.equal(money.tax_year.tax_estimate_gbp, 60);   // the tax pot is not made smaller by the unspent growth budget
+  assert.equal(money.investment_target_gbp, 20);       // nor is the investment pot
+  assert.equal(money.safe_to_spend_gbp, 90);           // 200, less 60 tax, less 20 for investing, less 30 growth budget
+});
+
+test("a growth spend is a business cost, comes off the budget and is listed with its reason", () => {
+  const { money, revenue } = run([
+    line("2026-11-01", "fair-notice", "in", 200),
+    grow("2026-11-05", "fair-notice", 8.99, "Website address for one year", "A short address of its own is easier to remember and share."),
+    grow("2026-11-06", "lab", 5),
+  ]);
+  assert.deepEqual([money.growth.unlocked_gbp, money.growth.spent_gbp, money.growth.left_gbp, money.growth.items], [20, 13.99, 6.01, 2]);
+  assert.equal(money.money_out_gbp, 13.99);
+  assert.equal(money.profit_gbp, 186.01);
+  assert.equal(money.tax_pot_gbp, 55.81);              // 30% of the smaller profit, rounded up
+  assert.equal(money.growth.gross_revenue_gbp, 200);   // spending does not shrink the money received
+  assert.deepEqual(revenue, { "fair-notice": 200, second: 0 });
+  assert.deepEqual(money.growth.log.map((g) => g.date), ["2026-11-06", "2026-11-05"]); // newest first
+  assert.deepEqual(money.growth.log[1], {
+    date: "2026-11-05", venture: "fair-notice", name: "Fair Notice", amount_gbp: 8.99,
+    what: "Website address for one year", why: "A short address of its own is easier to remember and share.",
+  });
+  assert.equal(money.growth.log[0].name, "Shared costs");
+  assert.equal(money.recent.find((r) => r.date === "2026-11-05").growth, true);
+  assert.equal(money.recent.find((r) => r.date === "2026-11-01").growth, undefined);
+});
+
+test("money back from a growth spend goes back into the budget and is not a sale", () => {
+  const { money, revenue } = run([
+    line("2026-11-01", "fair-notice", "in", 100),
+    grow("2026-11-05", "fair-notice", 10),
+    line("2026-11-08", "fair-notice", "in", 10, "Website address refunded", { growth: true, why: "The address was cancelled inside the refund window." }),
+  ]);
+  assert.deepEqual([money.money_in_gbp, money.money_out_gbp, money.profit_gbp], [100, 0, 100]);
+  assert.deepEqual([money.growth.gross_revenue_gbp, money.growth.unlocked_gbp, money.growth.spent_gbp, money.growth.left_gbp], [100, 10, 0, 10]);
+  assert.deepEqual(revenue, { "fair-notice": 100, second: 0 });
+  assert.equal(money.growth.log[0].refund, true);
+  assert.equal(money.tax_year.over_trading_allowance, false);
+});
+
+test("a growth spend bigger than the budget on that day is refused", () => {
+  const ids = ventures.map((v) => v.id);
+  const check = (entries) => checkLedger({ entries }, ids, "2026-11-30", 10);
+  assert.match(check([grow("2026-11-05", "lab", 0.01)])[0], /more than the growth budget had left on that day \(£0\.00\)/); // no money in yet, so nothing can be spent
+  assert.deepEqual(check([line("2026-11-01", "fair-notice", "in", 100), grow("2026-11-05", "lab", 10)]), []);
+  assert.equal(check([line("2026-11-01", "fair-notice", "in", 100), grow("2026-11-05", "lab", 10.01)]).length, 1);
+  // Money that came in later does not excuse an earlier spend, whatever order the lines were written in.
+  assert.equal(check([line("2026-11-20", "fair-notice", "in", 100), grow("2026-11-05", "lab", 5)]).length, 1);
+  // Two spends that each fit alone but not together: the second is the one refused.
+  const two = check([line("2026-11-01", "fair-notice", "in", 100), grow("2026-11-05", "lab", 6), grow("2026-11-06", "lab", 6, "Second thing")]);
+  assert.equal(two.length, 1);
+  assert.match(two[0], /Second thing/);
+  assert.match(two[0], /£4\.00/);
+  // Money in on the same day counts, and so does money back from an earlier spend.
+  assert.deepEqual(check([grow("2026-11-05", "lab", 10), line("2026-11-05", "fair-notice", "in", 100)]), []);
+  assert.deepEqual(check([
+    line("2026-11-01", "fair-notice", "in", 100), grow("2026-11-02", "lab", 10),
+    line("2026-11-03", "lab", "in", 10, "Refund of that cost", { growth: true, why: "It was cancelled and paid back." }),
+    grow("2026-11-04", "lab", 10, "Something better"),
+  ]), []);
+});
+
+test("a growth line must say why, and only a cost or money back from one can be a growth line", () => {
+  const ids = ventures.map((v) => v.id);
+  const bad = (e) => checkLedger({ entries: [line("2026-11-01", "fair-notice", "in", 500), e] }, ids, "2026-11-30", 10);
+  assert.deepEqual(bad(grow("2026-11-05", "lab", 5)), []);
+  assert.match(bad(line("2026-11-05", "lab", "out", 5, "Advert", { growth: true }))[0], /needs a "why"/);
+  assert.match(bad(line("2026-11-05", "lab", "out", 5, "Advert", { growth: true, why: "Good" }))[0], /needs a "why"/);
+  assert.match(bad(line("2026-11-05", "lab", "out", 5, "Advert", { growth: true, why: "Ask someone@example.com about it" }))[0], /email/);
+  assert.equal(bad(line("2026-11-05", "lab", "out", 5, "Advert", { growth: "yes", why: "It brings in readers." })).length, 1);
+  assert.equal(bad(line("2026-11-05", "lab", "invested", 5, "Moved", { growth: true, why: "It brings in readers." })).length, 1);
+  assert.equal(bad(line("2026-11-05", "lab", "out", 5, "Advert", { why: "It brings in readers." })).length, 1); // a "why" with no growth mark
+});
+
+test("the growth share comes from the settings file", () => {
+  const { money } = run([line("2026-11-01", "fair-notice", "in", 100)], { ...config, growth_percent: 0 });
+  assert.deepEqual([money.growth.unlocked_gbp, money.growth.left_gbp, money.safe_to_spend_gbp], [0, 0, 60]);
+  assert.throws(() => run([], { ...config, growth_percent: "lots" }));
+  const { growth_percent, ...old } = config;
+  assert.throws(() => run([], old)); // a settings file with no growth share is a mistake, not a silent 0%
 });
 
 test("the investing app button gets a name and plain https links only", () => {
@@ -212,4 +311,10 @@ test("the profit chart keeps the last 60 days", () => {
 test("nothing private can reach the app: only the agreed fields are copied from a ledger line", () => {
   const { money } = run([line("2026-11-01", "fair-notice", "in", 5, "Template sale", { customer: "A. Person", order: "12345" })]);
   assert.deepEqual(Object.keys(money.recent[0]).sort(), ["amount_gbp", "date", "name", "type", "venture", "what"]);
+  const g = run([
+    line("2026-11-01", "fair-notice", "in", 500),
+    line("2026-11-02", "fair-notice", "out", 5, "Advert", { growth: true, why: "It brings in readers.", card: "1234", paid_by: "A. Person" }),
+  ]).money;
+  assert.deepEqual(Object.keys(g.recent[0]).sort(), ["amount_gbp", "date", "growth", "name", "type", "venture", "what"]);
+  assert.deepEqual(Object.keys(g.growth.log[0]).sort(), ["amount_gbp", "date", "name", "venture", "what", "why"]);
 });

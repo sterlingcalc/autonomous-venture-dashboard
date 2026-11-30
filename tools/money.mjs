@@ -3,7 +3,7 @@
 //
 // Reads ledger.json (every pound in and out) and tools/money.config.json (the tax assumptions),
 // and writes the "money" block of data.json, which the app shows on its "Tax & Profit" screen:
-// money in and out, profit, the tax pot, the investment pot and the safe-to-spend profit.
+// money in and out, profit, the tax pot, the investment pot, the growth budget and the safe-to-spend profit.
 // Run it by hand after changing the ledger:   node tools/money.mjs
 // GitHub also runs it when the ledger changes (.github/workflows/update-money.yml).
 // To check the ledger without saving anything:  node tools/money.mjs --check
@@ -15,6 +15,9 @@
 //  - The tax pot is an estimate for budgeting. It is deliberately on the high side. It is not a tax return.
 //  - The investment pot is a share of profit worked out before tax (10p in the £1). It never shrinks the
 //    tax pot, because money put into investments is not a business cost. It is a budgeting figure, not advice.
+//  - The growth budget is a share of all money received (10p in the £1), worked out before tax and before
+//    the investment pot. It is the most the lab may spend on growing the businesses. A cost paid from it is
+//    an ordinary "out" line marked "growth": true with a "why". A ledger that spends past the budget is refused.
 //  - This repository is public, so a ledger line must never hold a customer's name, an email address,
 //    an order number or payout details. A line that looks like it holds an email address is refused.
 //  - The "sales" block and every other part of data.json are left as they were.
@@ -34,6 +37,7 @@ const TIME_ZONE = "Europe/London";
 const TYPES = ["in", "out", "tax_paid", "invested"];
 const SHARED = "lab";            // a cost or payment that belongs to no single business
 const RECENT_LINES = 50;         // how many ledger lines the app lists
+const GROWTH_LINES = 100;        // how many growth budget lines the app lists
 const HISTORY_DAYS = 60;         // how many days the profit chart keeps
 const TRADING_ALLOWANCE_PENCE = 100000; // £1,000, checked on GOV.UK (see money.config.json)
 
@@ -74,7 +78,9 @@ const longDay = (day) => new Date(day + "T12:00:00Z").toLocaleDateString("en-GB"
 // ---------- checking the ledger ----------
 
 // Returns a list of plain-English problems. An empty list means the ledger is fine.
-export function checkLedger(ledger, ventureIds, today) {
+// "growthPct" is the growth budget's share of money received. When it is given, a growth spend that
+// would take the budget below zero on the day it was made is refused.
+export function checkLedger(ledger, ventureIds, today, growthPct) {
   const problems = [];
   if (!ledger || !Array.isArray(ledger.entries)) return ["ledger.json must have a list called \"entries\"."];
   ledger.entries.forEach((e, i) => {
@@ -91,7 +97,41 @@ export function checkLedger(ledger, ventureIds, today) {
     else if (e.what.length > 160) problems.push(`${where}: "what" is longer than 160 characters.`);
     else if (/[^\s@]+@[^\s@]+\.[^\s@]+/.test(e.what)) problems.push(`${where}: "what" looks like it holds an email address. This file is public, so leave private details out.`);
     if (e.type === "tax_paid" && e.tax_year !== undefined && !/^\d{4}-\d{2}$/.test(String(e.tax_year))) problems.push(`${where}: "tax_year" must look like 2026-27.`);
+    if (e.growth !== undefined && e.growth !== true && e.growth !== false) problems.push(`${where}: "growth" must be true or left out.`);
+    if (e.growth === true) {
+      if (e.type !== "out" && e.type !== "in") problems.push(`${where}: only a cost ("out"), or money back from one ("in"), can be marked "growth".`);
+      if (typeof e.why !== "string" || e.why.trim().length < 10) problems.push(`${where}: a growth budget line needs a "why" that says in plain English how it helps the lab.`);
+      else if (e.why.length > 240) problems.push(`${where}: "why" is longer than 240 characters.`);
+      else if (/[^\s@]+@[^\s@]+\.[^\s@]+/.test(e.why)) problems.push(`${where}: "why" looks like it holds an email address. This file is public, so leave private details out.`);
+    } else if (e.why !== undefined && (e.growth === undefined || e.growth === false)) problems.push(`${where}: "why" is only for a line marked "growth": true.`);
   });
+  if (!problems.length && growthPct !== undefined) problems.push(...checkGrowthLimit(ledger.entries, growthPct));
+  return problems;
+}
+
+const isGrowthSpend = (e) => e.growth === true && e.type === "out";
+const isGrowthRefund = (e) => e.growth === true && e.type === "in";
+const isRevenue = (e) => e.type === "in" && e.growth !== true;
+// The budget is rounded down to the penny, so it can never be a penny over.
+const growthShare = (revenuePence, pct) => Math.floor(revenuePence * pct / 100 + 1e-9);
+
+// Walks through the growth spends in date order. Each one must fit inside the budget as it stood that day:
+// the share of all money received up to and including that day, less what was already spent.
+function checkGrowthLimit(list, pct) {
+  const problems = [];
+  const gbp = (p) => "£" + (p / 100).toFixed(2);
+  const spends = list.map((e, i) => ({ e, i })).filter((x) => isGrowthSpend(x.e)).sort((a, b) => (a.e.date < b.e.date ? -1 : a.e.date > b.e.date ? 1 : a.i - b.i));
+  let spent = 0;
+  for (const { e, i } of spends) {
+    const revenue = list.filter((o) => isRevenue(o) && o.date <= e.date).reduce((sum, o) => sum + pence(o.amount_gbp), 0);
+    const back = list.filter((o) => isGrowthRefund(o) && o.date <= e.date).reduce((sum, o) => sum + pence(o.amount_gbp), 0);
+    const left = growthShare(revenue, pct) - (spent - back);
+    const p = pence(e.amount_gbp);
+    if (p > left) {
+      problems.push(`Line ${i + 1} ("${String(e.what).slice(0, 40)}"): this growth spend of ${gbp(p)} is more than the growth budget had left on that day (${gbp(Math.max(0, left))}). The budget is ${pct}p of every £1 received.`);
+    }
+    spent += p;
+  }
   return problems;
 }
 
@@ -107,6 +147,12 @@ function potPercent(config) {
 function investPercent(config) {
   const pct = Number(config && config.investment_percent);
   if (!isFinite(pct) || pct < 0 || pct > 100) throw new Error("tools/money.config.json: \"investment_percent\" must be a number between 0 and 100.");
+  return pct;
+}
+
+function growthPercent(config) {
+  const pct = Number(config && config.growth_percent);
+  if (!isFinite(pct) || pct < 0 || pct > 100) throw new Error("tools/money.config.json: \"growth_percent\" must be a number between 0 and 100.");
   return pct;
 }
 
@@ -133,6 +179,7 @@ export function buildMoney(ledger, config, ventures, now = new Date()) {
   const today = ukDay(now);
   const pct = potPercent(config);
   const investPct = investPercent(config);
+  const growthPct = growthPercent(config);
   const investApp = investmentApp(config);
   const band = config.bands[config.band];
   const names = { [SHARED]: "Shared costs" };
@@ -145,7 +192,7 @@ export function buildMoney(ledger, config, ventures, now = new Date()) {
     return years.get(id);
   };
   const perBusiness = new Map(ventures.map((v) => [v.id, { in: 0, out: 0 }]));
-  const totals = { in: 0, out: 0, paid: 0, invested: 0 };
+  const totals = { in: 0, out: 0, paid: 0, invested: 0, growthSpent: 0 };
 
   for (const e of entries) {
     if (e.type === "tax_paid") {
@@ -160,10 +207,18 @@ export function buildMoney(ledger, config, ventures, now = new Date()) {
       continue;
     }
     const y = yearFor(taxYearOf(e.date).id);
+    if (!perBusiness.has(e.venture)) perBusiness.set(e.venture, { in: 0, out: 0 });
+    if (isGrowthRefund(e)) {
+      // Money back from a growth spend is not a sale. It makes the costs smaller and goes back into the budget.
+      y.out -= e.p; totals.out -= e.p; perBusiness.get(e.venture).out -= e.p;
+      totals.growthSpent -= e.p;
+      continue;
+    }
     y[e.type] += e.p;
     totals[e.type] += e.p;
-    if (!perBusiness.has(e.venture)) perBusiness.set(e.venture, { in: 0, out: 0 });
     perBusiness.get(e.venture)[e.type] += e.p;
+    // A growth spend is an ordinary business cost that is also counted against the growth budget.
+    if (isGrowthSpend(e)) totals.growthSpent += e.p;
   }
 
   const thisYear = taxYearOf(today);
@@ -192,7 +247,12 @@ export function buildMoney(ledger, config, ventures, now = new Date()) {
   // The investment pot is a share of the profit before any tax is taken off. Nothing is set for a loss.
   const investTarget = profit > 0 ? Math.round(profit * investPct / 100) : 0;
   const investPot = Math.max(0, investTarget - totals.invested);
-  const safe = Math.max(0, profit - totals.paid - pot - totals.invested - investPot);
+  // The growth budget is a share of all money received, before costs, tax and investing.
+  const growthUnlocked = growthShare(totals.in, growthPct);
+  const growthSpent = Math.max(0, totals.growthSpent);
+  const growthLeft = Math.max(0, growthUnlocked - growthSpent);
+  // What is left of the growth budget is kept back too, so it is still there when the lab comes to spend it.
+  const safe = Math.max(0, profit - totals.paid - pot - totals.invested - investPot - growthLeft);
 
   const newestFirst = [...entries].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : b.order - a.order));
   const lastDay = newestFirst.length ? newestFirst[0].date : "";
@@ -206,8 +266,10 @@ export function buildMoney(ledger, config, ventures, now = new Date()) {
     "Money is counted on the day it is confirmed as received or paid. Sales that have not been paid out yet are not counted.",
     "It uses the rates for England, Wales and Northern Ireland. VAT, student loan repayments and payments on account are not included.",
     `The investment pot is ${investPct}p of every £1 of profit, worked out before tax. Money put into investments is not a business cost, so the tax pot is still worked out on the whole profit.`,
-    "Safe-to-spend profit is what is left after the tax pot, any tax already paid, the investment pot and anything already invested.",
     "The investment pot is a figure for budgeting, not advice on what to invest in. No money is ever moved for you.",
+    `The growth budget is ${growthPct}p of every £1 received, worked out before costs, before tax and before the investment pot. It is the most that can be spent on growing the businesses. Until money comes in it is £0.00 and nothing is spent.`,
+    "A cost paid from the growth budget is a normal business cost, so it lowers the profit, and the tax pot and investment pot with it. Each one is listed with the reason for it.",
+    "Safe-to-spend profit is what is left after the tax pot, any tax already paid, the investment pot, anything already invested and the part of the growth budget not yet spent.",
     `Rates were last checked on GOV.UK on ${longDay(config.checked)}, for the tax year ${config.checked_for_tax_year.replace("-", " to 20")}.`,
   ];
 
@@ -226,6 +288,19 @@ export function buildMoney(ledger, config, ventures, now = new Date()) {
       invested_gbp: pounds(totals.invested),
       investment_pot_gbp: pounds(investPot),
       ...(investApp ? { investment_app: investApp } : {}),
+      growth: {
+        percent: growthPct,
+        gross_revenue_gbp: pounds(totals.in),
+        unlocked_gbp: pounds(growthUnlocked),
+        spent_gbp: pounds(growthSpent),
+        left_gbp: pounds(growthLeft),
+        items: entries.filter((e) => e.growth === true).length,
+        // Every growth budget line, newest first, with the reason for it.
+        log: newestFirst.filter((e) => e.growth === true).slice(0, GROWTH_LINES).map((e) => ({
+          date: e.date, venture: e.venture, name: names[e.venture] || e.venture, amount_gbp: pounds(e.p), what: e.what, why: e.why,
+          ...(isGrowthRefund(e) ? { refund: true } : {}),
+        })),
+      },
       safe_to_spend_gbp: pounds(safe),
       pot_percent: pct,
       band: config.band,
@@ -239,6 +314,7 @@ export function buildMoney(ledger, config, ventures, now = new Date()) {
       })),
       recent: newestFirst.slice(0, RECENT_LINES).map((e) => ({
         date: e.date, venture: e.venture, name: names[e.venture] || e.venture, type: e.type, amount_gbp: pounds(e.p), what: e.what,
+        ...(e.growth === true ? { growth: true } : {}),
       })),
       assumptions,
     },
@@ -278,7 +354,7 @@ async function main() {
   const ventures = (data.ventures || []).filter((v) => v && v.id).map((v) => ({ id: v.id, name: v.name || v.id }));
   const now = new Date();
 
-  const problems = checkLedger(ledger, ventures.map((v) => v.id), ukDay(now));
+  const problems = checkLedger(ledger, ventures.map((v) => v.id), ukDay(now), growthPercent(config));
   if (problems.length) {
     console.error("The ledger has a problem, so nothing was saved:");
     for (const p of problems) console.error(" - " + p);
@@ -290,6 +366,7 @@ async function main() {
   const gbp = (n) => "£" + Number(n).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   console.log(`Ledger lines: ${m.entries}. Money in ${gbp(m.money_in_gbp)}, money out ${gbp(m.money_out_gbp)}, profit ${gbp(m.profit_gbp)}.`);
   console.log(`Tax pot to set aside ${gbp(m.tax_pot_gbp)} (${m.pot_percent}% of profit). Investment pot to put in ${gbp(m.investment_pot_gbp)} (${m.investment_percent}% of profit before tax).`);
+  console.log(`Growth budget: ${m.growth.percent}% of ${gbp(m.growth.gross_revenue_gbp)} received is ${gbp(m.growth.unlocked_gbp)} unlocked, ${gbp(m.growth.spent_gbp)} spent, ${gbp(m.growth.left_gbp)} left to spend.`);
   console.log(`Safe-to-spend profit ${gbp(m.safe_to_spend_gbp)}.`);
   if (m.rates_need_checking) console.log("A new tax year has started. Check the rates on GOV.UK and update tools/money.config.json.");
   if (checkOnly) { console.log("Check only: nothing was saved."); return; }

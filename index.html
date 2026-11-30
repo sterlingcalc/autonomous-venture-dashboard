@@ -22,7 +22,7 @@
     --navy: #232b4f; --on-navy: #ffffff; --on-navy-soft: #b4bcd8;
     --brand: #1fae78; --brand-strong: #0f9463; --good: #0b7f54; --good-bg: #e1f5ec;
     --warn: #a15c00; --warn-bg: #fff3e0; --alert: #d93f4c;
-    --accent: #232b4f; --accent-bg: #e8ecf5; --btn: #232b4f; --btn-text: #ffffff; --link: #0b7f54; --invest: #2f5fd0; --invest-bg: #e4ecfd;
+    --accent: #232b4f; --accent-bg: #e8ecf5; --btn: #232b4f; --btn-text: #ffffff; --link: #0b7f54; --invest: #2f5fd0; --invest-bg: #e4ecfd; --grow: #7a3fc4; --grow-bg: #f0e8fb;
     --shadow: 0 1px 2px rgba(26, 32, 64, .05), 0 8px 24px rgba(26, 32, 64, .07);
   }
   :root[data-theme="dark"] {
@@ -30,7 +30,7 @@
     --navy: #222a4d; --on-navy: #ffffff; --on-navy-soft: #aab3d3;
     --brand: #27b982; --brand-strong: #159a69; --good: #4cd9a0; --good-bg: #123226;
     --warn: #ffb44d; --warn-bg: #2d2210; --alert: #ff6b76;
-    --accent: #c9d1f2; --accent-bg: #222846; --btn: #e9ecf7; --btn-text: #141833; --link: #4cd9a0; --invest: #8fb0ff; --invest-bg: #1c2748;
+    --accent: #c9d1f2; --accent-bg: #222846; --btn: #e9ecf7; --btn-text: #141833; --link: #4cd9a0; --invest: #8fb0ff; --invest-bg: #1c2748; --grow: #c3a2ff; --grow-bg: #2a2046;
     --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
   }
   @media (prefers-color-scheme: dark) {
@@ -39,7 +39,7 @@
       --navy: #222a4d; --on-navy: #ffffff; --on-navy-soft: #aab3d3;
       --brand: #27b982; --brand-strong: #159a69; --good: #4cd9a0; --good-bg: #123226;
       --warn: #ffb44d; --warn-bg: #2d2210; --alert: #ff6b76;
-      --accent: #c9d1f2; --accent-bg: #222846; --btn: #e9ecf7; --btn-text: #141833; --link: #4cd9a0; --invest: #8fb0ff; --invest-bg: #1c2748;
+      --accent: #c9d1f2; --accent-bg: #222846; --btn: #e9ecf7; --btn-text: #141833; --link: #4cd9a0; --invest: #8fb0ff; --invest-bg: #1c2748; --grow: #c3a2ff; --grow-bg: #2a2046;
       --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
     }
   }
@@ -191,6 +191,7 @@
   .money-card .num { font-size: 24px; line-height: 1.15; font-weight: 800; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
   .money-card .num.safe { color: var(--good); }
   .money-card .num.invest { color: var(--invest); }
+  .money-card .num.grow { color: var(--grow); }
   .money-card .half.wide { grid-column: 1 / -1; }
   .money-card .foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; border-top: 1px solid var(--line); padding-top: 10px; margin-top: 6px; font-size: 13px; color: var(--muted); }
   .money-card .foot b { color: var(--link); font-weight: 700; }
@@ -205,6 +206,8 @@
   .pot.safe .pot-num { color: var(--good); }
   .pot.invest .pot-num { color: var(--invest); }
   .pot.invest .ico { background: var(--invest-bg); color: var(--invest); }
+  .pot.grow .pot-num { color: var(--grow); }
+  .pot.grow .ico { background: var(--grow-bg); color: var(--grow); }
   .pot p { margin: 0; font-size: 13px; color: var(--muted); }
   .pot.tax p { color: var(--on-navy-soft); }
   .tax-note { display: flex; gap: 10px; align-items: flex-start; background: var(--warn-bg); color: var(--warn); border-radius: 14px; padding: 12px 14px; font-size: 14px; font-weight: 600; margin: 0 0 14px; }
@@ -215,6 +218,11 @@
   .split .s { background: var(--brand); }
   .split .v { background: var(--invest); }
   .legend .v::before { background: var(--invest); }
+  .split .g { background: var(--grow); }
+  .legend .g::before { background: var(--grow); }
+  .ledger .why { display: block; font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .ledger .why b { color: var(--text); font-weight: 600; }
+  .tag-grow { display: inline-block; background: var(--grow-bg); color: var(--grow); border-radius: 999px; padding: 1px 8px; font-size: 11px; font-weight: 700; margin-right: 6px; vertical-align: 1px; }
   :root[data-theme="dark"] .split .t { background: #7f8bc4; }
   @media (prefers-color-scheme: dark) { :root[data-theme="auto"] .split .t { background: #7f8bc4; } }
   .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); }
@@ -246,13 +254,11 @@
   ul.plain li:first-child { margin-top: 0; }
   @media (min-width: 620px) {
     .pot-grid { grid-template-columns: 1fr 1fr; }
-    .pot-grid .pot.safe { grid-column: 1 / -1; }
-    .money-card { grid-template-columns: repeat(3, 1fr); }
-    .money-card .half.wide { grid-column: auto; }
+    .money-card { grid-template-columns: repeat(4, 1fr); }
   }
   @media (min-width: 1100px) {
-    .pot-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .pot-grid .pot.safe { grid-column: auto; }
+    .pot-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .pot-num { font-size: 32px; }
   }
   @media (max-width: 350px) { .tabs button { font-size: 9.5px; } }
 
@@ -583,7 +589,8 @@
       <button class="card money-card" id="money-card" type="button" data-go="money" aria-label="Open Tax and Profit">
         <span class="half"><span class="lbl">Tax pot to set aside</span><span class="num" id="home-pot">£0.00</span></span>
         <span class="half"><span class="lbl">Investment pot</span><span class="num invest" id="home-invest">£0.00</span></span>
-        <span class="half wide"><span class="lbl">Safe-to-spend profit</span><span class="num safe" id="home-safe">£0.00</span></span>
+        <span class="half"><span class="lbl">Growth budget left</span><span class="num grow" id="home-grow">£0.00</span></span>
+        <span class="half"><span class="lbl">Safe-to-spend profit</span><span class="num safe" id="home-safe">£0.00</span></span>
         <span class="foot"><span>Tax figures are estimates for budgeting.</span><b>Open Tax &amp; Profit</b></span>
       </button>
 
@@ -619,7 +626,7 @@
 
     <!-- Tax & Profit -->
     <section class="view" id="view-money">
-      <div class="view-head"><div><h2>Tax &amp; Profit</h2><p class="sub">Every pound in and out, and how much to keep back for tax and for investing</p></div></div>
+      <div class="view-head"><div><h2>Tax &amp; Profit</h2><p class="sub">Every pound in and out, and how much to keep back for tax, for investing and for growing the businesses</p></div></div>
       <div class="pot-grid">
         <section class="pot tax" aria-label="Tax pot to set aside">
           <div class="pot-top"><span class="ico" data-icon="lock"></span><span class="pot-lbl">Tax pot to set aside</span></div>
@@ -630,6 +637,11 @@
           <div class="pot-top"><span class="ico" data-icon="trend"></span><span class="pot-lbl">Investment pot to put in</span></div>
           <div class="pot-num" id="invest-pot">£0.00</div>
           <p id="invest-sub"></p>
+        </section>
+        <section class="pot grow" aria-label="Growth budget left to spend">
+          <div class="pot-top"><span class="ico" data-icon="grow"></span><span class="pot-lbl">Growth budget left to spend</span></div>
+          <div class="pot-num" id="grow-pot">£0.00</div>
+          <p id="grow-sub"></p>
         </section>
         <section class="pot safe" aria-label="Safe-to-spend profit">
           <div class="pot-top"><span class="ico" data-icon="wallet"></span><span class="pot-lbl">Safe-to-spend profit</span></div>
@@ -647,6 +659,14 @@
           <h2><span>Investment pot</span><span class="sub" id="invest-rate" style="font-weight:500"></span></h2>
           <div id="invest-body"></div>
           <div id="invest-app"></div>
+        </section>
+        <section class="card" id="grow-card">
+          <h2><span>Growth budget</span><span class="sub" id="grow-rate" style="font-weight:500"></span></h2>
+          <div id="grow-body"></div>
+        </section>
+        <section class="card" id="grow-log-card">
+          <h2><span>What the growth budget was spent on</span><span class="sub" id="grow-count" style="font-weight:500"></span></h2>
+          <ul class="list ledger" id="grow-log"></ul>
         </section>
         <section class="card">
           <h2><span>This tax year</span><span class="sub" id="year-dates" style="font-weight:500"></span></h2>
@@ -667,7 +687,7 @@
           </section>
         </div>
         <section class="card">
-          <h2>How the tax pot is worked out</h2>
+          <h2>How these figures are worked out</h2>
           <ul class="plain" id="assume"></ul>
         </section>
       </div>
@@ -804,9 +824,9 @@
   </dialog>
   </div>
 
-  <script src="guide.js?v=12"></script>
-  <script src="mailbox.js?v=12"></script>
-  <script src="profiles.js?v=12"></script>
-  <script src="app.js?v=12"></script>
+  <script src="guide.js?v=13"></script>
+  <script src="mailbox.js?v=13"></script>
+  <script src="profiles.js?v=13"></script>
+  <script src="app.js?v=13"></script>
 </body>
 </html>

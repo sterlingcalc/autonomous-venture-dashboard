@@ -4,6 +4,20 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (growth budget: 10% of money received, 08:44 UTC)
+
+- **New standing rule from the owner:** once the lab starts making money, it may spend up to 10% of all money received on whatever best grows the lab and its businesses. The 10% is worked out before costs, before tax and before the investment pot.
+- **It is separate from the 10% investment pot.** The investment pot is 10% of profit, for the owner to invest. The growth budget is 10% of money received, for the lab to spend on the businesses.
+- **Nothing can be spent yet.** No money has come in, so the budget is £0.00 and the "spend nothing" rule still stands in full. Money that is only expected unlocks nothing.
+- **The Tax & Profit screen now shows "Growth budget left to spend"** beside the tax pot and the investment pot. A new card shows all money received, the 10% unlocked, what has been spent and what is left. Another lists everything the budget was spent on, with the reason for each. The Home card shows what is left too.
+- **Every spend is written in the ledger with a reason.** The sums refuse a ledger where a spend is bigger than what the budget had left on that day, so the limit cannot be passed by mistake.
+- **A choice made on the owner's behalf:** the part of the budget not yet spent is kept back from "Safe-to-Spend Profit", so the money is still there when the lab comes to use it. With no costs, that leaves 50p in every £1 as safe to spend (30p tax pot, 10p investment pot, 10p growth budget).
+- **Still the same:** the lab never types card or payout details. If something has to be paid for and the cloud cannot pay by itself, the lab gets it ready and asks the owner to pay, with the price, the link and the reason. A new Etsy store or a paid Shopify store stays off limits until the owner says otherwise.
+- The rule is saved in `CLAUDE.md` ("Growth budget") and in `hq-state.json`, so the hourly builder and the daily review follow it. The daily review will say whether each spend earned back its cost.
+- 25 checks on the sums pass, 6 of them new. The screen was tried in a phone-sized and a PC-sized test browser with made-up figures, then put back to the real ones. Not yet tried on a real phone.
+- Nothing new is waiting on the owner.
+- Money in: £0.00. Money out: £0.00. Tax pot: £0.00. Investment pot: £0.00. Growth budget: £0.00 unlocked, £0.00 spent, £0.00 left. Safe to spend: £0.00.
+
 ## 2026-11-30 (second business launched: Job Rights Check, 08:32 UTC)
 
 - **A second business is live: Job Rights Check.** It is a free website about the unfair dismissal rule that changes on 1 January 2027 in England, Scotland and Wales. https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/job-rights-check/

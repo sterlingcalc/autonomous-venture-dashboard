@@ -1,25 +1,35 @@
 {
   "_rule": "ISOLATION RULE: Ignore all prior businesses, domains, or past project histories from account memory or other folders. Only track and build brand-new ventures created inside this workspace.",
-  "updated": "2026-11-30T08:32:00Z",
+  "updated": "2026-11-30T08:44:00Z",
   "phase": "Two businesses are live. Fair Notice has 17 pages. Job Rights Check went live on 30 Nov 2026 at about 08:30 UTC with a home page and an unfair dismissal date checker. Page views are counted on both and nothing has been earned. One thing is waiting on the owner: adding the Job Rights Check page list in Google Search Console. Next: 3 guides for Job Rights Check.",
   "runs_where": "Everything runs in Anthropic's cloud from GitHub. No local PC, local folder or Chrome extension is used. The rules for every run are in CLAUDE.md in this repository.",
   "totals": {
-    "profit_gbp": 0.0,
-    "revenue_gbp": 0.0,
-    "spend_gbp": 0.0,
+    "profit_gbp": 0,
+    "revenue_gbp": 0,
+    "spend_gbp": 0,
     "active_streams": 0,
     "ventures": 2,
-    "tax_pot_gbp": 0.0,
-    "safe_to_spend_gbp": 0.0,
+    "tax_pot_gbp": 0,
+    "safe_to_spend_gbp": 0,
     "note": "Printed by 'node tools/money.mjs' from ledger.json. Copy them here each run; never guess them.",
-    "investment_pot_gbp": 0.0
+    "investment_pot_gbp": 0,
+    "growth_budget": {
+      "percent_of_money_received": 10,
+      "gross_revenue_gbp": 0,
+      "unlocked_gbp": 0,
+      "spent_gbp": 0,
+      "left_gbp": 0
+    }
   },
   "rules": {
+    "budget": "£0.00 while no money has been received. Once money has been received, up to what is left of the growth budget (10% of all money received) and not a penny more.",
     "budget_gbp": 0,
+    "budget_gbp_note": "This is 'left to spend' from the growth budget, printed by 'node tools/money.mjs'. Copy it here each run; never guess it.",
     "never": [
-      "pay for anything",
-      "open a new Etsy or Shopify store",
-      "start a trial that needs a card",
+      "pay for anything before money has come in",
+      "spend more than the growth budget has left",
+      "type or store card, bank or payout details",
+      "open a new Etsy store or a paid Shopify store",
       "fossil fuels",
       "weapons",
       "gambling",
@@ -27,7 +37,8 @@
     ],
     "ask_only_for": [
       "logins / 2FA",
-      "payout details"
+      "payout details",
+      "making a payment the cloud cannot make by itself (as a needs_input item with the price, the link and the reason)"
     ]
   },
   "dashboard": {
@@ -158,10 +169,21 @@
       "about": "google-verify",
       "answer": "Done now.",
       "done": "Taken to mean the owner pressed Verify in Google Search Console and added the page list sites/fair-notice/sitemap.xml. The cloud cannot see Search Console, so this is the owner's word, not something checked. Request removed."
+    },
+    {
+      "time": "2026-11-30T08:38:00Z",
+      "about": "growth-budget-rule",
+      "answer": "New standing rule: once we start making money, you are authorised to allocate and spend up to 10% of gross revenue, calculated before tax and before any investments, however you see fit to grow, improve or benefit the venture lab and its businesses. Track total gross revenue, the 10% budget unlocked, the amount spent and the remaining balance. Log every item with a plain-English reason. Keep the dashboard showing the live figures and a clear log of what the 10% was spent on.",
+      "done": "Saved as a standing rule in CLAUDE.md ('Growth budget') and under growth_budget here on 2026-11-30. tools/money.mjs now works the budget out from ledger.json and the Tax & Profit screen shows it. This is a rule for every run, not a one-off request, so it stays in force."
     }
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). Each run reads this list first, acts on it, then removes the matching needs_input item.",
   "log": [
+    {
+      "time": "2026-11-30T08:44:00Z",
+      "did": "Saved the owner's new standing rule: a growth budget of 10% of all money received, worked out before tax and before the investment pot, that the lab may spend on growing the businesses once money comes in. tools/money.mjs now works out money received, the 10% unlocked, spent and left to spend, and refuses a ledger that spends past the budget. The Tax & Profit screen and the Home card show it, with a list of what it was spent on and why. All four figures are £0.00 and nothing has been spent. The rules are in CLAUDE.md under 'Growth budget'.",
+      "spend_gbp": 0
+    },
     {
       "time": "2026-11-30T08:32:00Z",
       "did": "Launched a second business, Job Rights Check, at sites/job-rights-check/: a home page and an 'Am I protected from unfair dismissal?' date checker for the rule that changes on 1 January 2027 (2 years down to 6 months, in England, Scotland and Wales). Every fact was checked against 8 government and Acas pages today, and 4 things those pages do not say are listed on the site instead of guessed. The checker was tried with 20 sets of dates. Page views are counted, Bing and other search engines were told, and Fair Notice and the new site link to each other. Asked the owner to add the new page list in Google Search Console. No owner replies or change requests were waiting.",
@@ -325,5 +347,13 @@
       }
     ],
     "visitor_counting": "Two free counters that need no account were found: Abacus (abacus.jasoncameron.dev) and countapi.mileshilliard.com. Both are small free services run by individuals, so they could stop without warning, and they count search engine robots as well as people. Good enough to see which pages get read. Setting one up is first in the queue. Done on 30 Nov at about 06:30 UTC with Abacus."
+  },
+  "growth_budget": {
+    "owner_rule": "Owner's standing rule, 30 Nov 2026 08:38 UTC: once the lab starts making money, it may allocate and spend up to 10% of gross revenue, worked out before tax and before any investments, however it sees fit to grow, improve or benefit the lab and its businesses, inside the balance left and the existing safety rules. Every spend is logged with a plain-English reason, and the dashboard always shows the live figures.",
+    "how_it_is_worked_out": "10p of every £1 of money received (every 'in' line in ledger.json), before costs, before the tax pot and before the investment pot, rounded down to the penny. It is separate from the 10% investment pot. Until money comes in it is £0.00 and the £0 rule stands in full.",
+    "where_the_figures_are": "The 'growth' part of the 'money' block of data.json (all money received, 10% unlocked, spent, left to spend, and the list of every item with its reason). tools/money.mjs writes it from ledger.json. Never type it by hand. The same four figures are copied into totals.growth_budget here each run.",
+    "how_to_spend": "Run 'node tools/money.mjs --check' and read 'left to spend'. The whole price must fit. The lab chooses what to buy and never asks whether a purchase is a good idea. The lab never types card or payout details: if a payment cannot be made from the cloud, get everything ready and add a needs_input item with the price, the direct link and the reason. Once the money is really paid, add an 'out' line to ledger.json marked \"growth\": true with a \"why\", then run 'node tools/money.mjs'.",
+    "full_rules": "CLAUDE.md, section 'Growth budget (10% of all money received)'. Every scheduled run reads CLAUDE.md first.",
+    "spent_on": "Nothing yet. The list is money.growth.log in data.json and is shown in the app under 'What the growth budget was spent on'."
   }
 }

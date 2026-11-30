@@ -14,6 +14,8 @@ Every run happens in Anthropic's cloud. There is no local PC, no local folder, n
 | Plain-English history | `CHANGELOG.md` in this repository, newest first |
 | Phone dashboard data | `data.json` in this repository (was `venture-tracker-app/data.json` on the old PC) |
 | Phone dashboard pages | `index.html`, `app.js` in this repository, live at https://sterlingcalc.github.io/autonomous-venture-dashboard/ |
+| Every pound in and out | `ledger.json` in this repository (see "Money ledger and the Tax & Profit screen") |
+| Tax pot assumptions and the sums | `tools/money.config.json` and `tools/money.mjs`, which writes the `money` block of `data.json` |
 | Profiles, PIN lock, admin screen | `profiles.js` (the screens) and `mailbox.js` (the rules, shared with the workflow) in this repository |
 | Files the app changes | `users.json`, `alerts.json`, `requests.json`, and `health.json` (website checks), saved by `tools/notify.mjs` |
 | Installing on iPhone and Windows | `manifest.webmanifest`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`, `sw.js`, and the "Install this app" pop-up in `index.html` and `app.js` |
@@ -29,9 +31,26 @@ This repository is the only one the lab may read from or change. Never use any o
 - `.github/workflows/sync-sales.yml` runs `tools/sync-sales.mjs` every 15 minutes. It reads paid sales from Stripe, Shopify and WooCommerce with keys kept in the repository's secrets, and writes the `sales` block of `data.json`. A shop with no keys is skipped.
 - **Only sales of businesses built in this lab are tracked. The owner's older stores are ignored** (owner's rule, 30 Nov 2026). A shop is read only when `tools/sales-sync.config.json` links it to a business listed under `ventures` in `data.json`. Never link a shop or payment account that also takes money for a business outside this lab, and never ask the owner for keys to an older store. When a lab business gets its own shop, link it there and ask the owner for that shop's read-only keys.
 - The `sales` block belongs to that script. Never edit or remove it, and keep it in place when you change the rest of `data.json`. The script never touches any other line.
-- Sales in that block are not profit. Only change `total_profit_gbp` or a venture's `revenue_gbp` when the money is confirmed, as before.
+- Sales in that block are not profit. `total_profit_gbp` and a venture's `revenue_gbp` only change when confirmed money is written into `ledger.json` (see the next section).
 - Never put keys or shop addresses in `tools/sales-sync.config.json`.
 - When `index.html`, `app.js`, `guide.js`, `mailbox.js`, `profiles.js` or `guide.html` change, raise `ui_version` in `data.json` and every number after `?v=` in `index.html` and `guide.html`, so phones pick up the new screen.
+
+## Money ledger and the Tax & Profit screen
+
+Owner's rule, 30 Nov 2026: **track every pound in and out in this repository, keep a conservative tax pot worked out, and keep the app's "Tax & Profit" screen up to date. Tax figures are always shown as estimates for budgeting that must be checked before filing with HMRC.**
+
+- **`ledger.json` is the one record of money.** Add one line to `entries` each time money really moves: money received (`"type": "in"`), a cost paid (`"out"`), or a tax payment to HMRC (`"tax_paid"`, with the `tax_year` it was for, like `2026-27`). Each line has `date` (the day the money moved), `venture` (the business `id`, or `lab` for a cost shared by all of them), `amount_gbp` (always above 0) and `what` (a few plain words).
+- **Confirmed money only.** Never add an estimate, a goal, or a sale that has not been paid out. Record the full sale as `in` and any fee taken from it as its own `out` line. If only the amount after fees is known, record that and say so in `what`.
+- **Never change or delete an old line.** To put a mistake right, add a new line that reverses it and say so in `what`.
+- **Nothing private.** The file is public: no customer names, emails, order numbers, account IDs or payout details.
+- **Then run `node tools/money.mjs`.** It checks the ledger and writes the `money` block of `data.json`: money in, money out, profit, "Tax Pot to Set Aside", "Safe-to-Spend Profit", this tax year, each business, and the newest ledger lines. It also sets `total_profit_gbp`, each venture's `revenue_gbp` and today's entry in `profit_history` from the ledger. **Never type those figures, or anything in the `money` block, by hand.** Copy the totals it prints into `totals` in `hq-state.json`.
+- **Run it on every run, even when no money moved**, so today's point on the profit chart and the tax year are right. `.github/workflows/update-money.yml` also runs it whenever the ledger changes, as a safety net.
+- **How the tax pot is worked out** (`tools/money.config.json`): the owner is treated as a sole trader whose Personal Allowance is already used by other income, so every pound of profit is taxed. The pot is 30p in the £1 (20p Income Tax and 6p Class 4 National Insurance, rounded up). Each tax year (6 April to 5 April) has its own pot. A loss has no pot and is not carried over. The £1,000 trading allowance is ignored on purpose. Safe-to-spend profit is what is left after the pot and any tax already paid.
+- **Only the owner's own words in the project chat change `band`** (`basic` is 30%, `higher` is 45%, for total income over £50,270). Never lower the pot to make "safe to spend" look better.
+- **Check the rates on GOV.UK at the start of each tax year**, and any time the script prints that a new tax year has started. Update `tools/money.config.json` (`bands`, `facts_checked`, `checked`, `checked_for_tax_year`) from the pages listed under `sources` there.
+- **The note that the figures are estimates must stay on the Tax & Profit screen and the Home card.** Never describe the tax pot as the amount owed, as tax advice, or as a tax return. The lab never files anything with HMRC.
+- When money in passes £1,000 in a tax year, the screen tells the owner that HMRC must be told by 5 October after that tax year. Say so in the changelog too.
+- After changing `tools/money.mjs` or `tools/money.config.json`, run `node --test tools/money.test.mjs`.
 
 ## Installing on iPhone and Windows
 
@@ -45,12 +64,12 @@ Owner's request, 30 Nov 2026: the dashboard can be added to an iPhone or iPad ho
 
 Owner's request, 30 Nov 2026: the dashboard follows the two designs he sent. Light grey page, white rounded cards, a dark navy profit card with a green line chart, navy buttons, and green for anything good. Keep this look when changing the app. Light is the usual look; dark is a choice in Settings.
 
-- **Five screens:** Home, Businesses, Schedule, Tasks and Settings. A phone shows them as tabs along the bottom. A wide screen (900 pixels or more, such as the Windows app) shows a menu down the left, with a bell and the profile picture top right. It is one page, `index.html`, for the Android app, the iPhone home screen app and the Windows app.
+- **Six screens:** Home, Businesses, Tax & Profit, Schedule, Tasks and Settings. (The phone tab for Tax & Profit just says "Tax", to fit.) A phone shows them as tabs along the bottom. A wide screen (900 pixels or more, such as the Windows app) shows a menu down the left, with a bell and the profile picture top right. It is one page, `index.html`, for the Android app, the iPhone home screen app and the Windows app.
 - **The profit chart is real figures only.** It shows total confirmed profit for the last 7 days from `profit_history` in `data.json`: a list of `{ "date": "2026-11-30", "profit_gbp": 0 }`, one entry per day. Today's point is always `total_profit_gbp`. A day with no entry carries the last entry forward. Never add a made-up entry to make the chart look better.
 - **The Schedule screen is drawn from `schedule` in `data.json`**, one card per task that runs by itself. The app works out each next run time and the countdown ring from the timetable fields: `repeats` is `hour` (with `minute`), `day` (with `hour`, `minute`, `timezone`), `week` (also `weekday`, 0 is Sunday) or `minutes` (with `every` and `offset`). `on: false` shows the card as paused. `opens` is the screen its button goes to, for example `tasks#queue-card`. If a scheduled task or a workflow timetable is added, removed, switched off or re-timed, change `schedule` in the same run so the cards stay true.
 - **The bell** lists `needs_input` items, change requests waiting for the admin, and any business website that is offline. It shows a red dot when there is something in the list.
 - **No store badges.** There is no App Store or Google Play listing, so the green card on Home opens the "Install this app" steps instead.
-- Keep `profit_history`, `schedule` and `appUpgrades` in place when you change the rest of `data.json`.
+- Keep `profit_history`, `schedule`, `appUpgrades` and `money` in place when you change the rest of `data.json`.
 
 ## Profiles, PINs and saving from the app
 
@@ -124,7 +143,7 @@ Each business under `ventures` in `data.json` has a short `id` (the same as its 
 3. **Only ask the owner for** account logins / 2FA codes, and bank, card or Stripe payout details. Never ask permission for copy, code, publishing, niche choice or marketing. Never type or store passwords, codes or payout details yourself.
 4. **Plain English.** Every log line, task and dashboard figure is written in simple words with no jargon (for example "Published 10 new templates").
 5. **Public repository.** Everything here can be read by anyone. Never write emails, account IDs, customer details, passwords or payout information into any file.
-6. **Accuracy.** Check facts on a live site against the official source on the day you publish them. Count money only when it is confirmed, never estimated.
+6. **Accuracy.** Check facts on a live site against the official source on the day you publish them. Count money only when it is confirmed, never estimated, and only by adding it to `ledger.json`.
 
 ## Asking the owner
 
@@ -134,8 +153,9 @@ Each business under `ventures` in `data.json` has a short `id` (the same as its 
 
 ## End of every run
 
-1. Update `hq-state.json` (state, queue, log) and `data.json` (the phone dashboard) in plain English.
-2. If a business was launched or changed in this run, write or refresh its `playbook` in `data.json` (see "Venture Guide").
-3. Make sure `profit_history` in `data.json` has an entry for today with the confirmed `total_profit_gbp` (add it, or update today's entry). Keep the last 60 days.
-4. Add a dated entry at the top of `CHANGELOG.md`.
-5. Commit and push to `main`, then confirm the live dashboard address shows the new `last_updated` time.
+1. If any money was confirmed in or out during this run, add it to `ledger.json`. Then run `node tools/money.mjs` (every run, even with no new money) so total profit, the profit chart and the Tax & Profit screen are right.
+2. Update `hq-state.json` (state, queue, log) and `data.json` (the phone dashboard) in plain English.
+3. If a business was launched or changed in this run, write or refresh its `playbook` in `data.json` (see "Venture Guide").
+4. Check that `profit_history` in `data.json` has an entry for today (`tools/money.mjs` adds it and keeps the last 60 days).
+5. Add a dated entry at the top of `CHANGELOG.md`.
+6. Commit and push to `main`, then confirm the live dashboard address shows the new `last_updated` time.

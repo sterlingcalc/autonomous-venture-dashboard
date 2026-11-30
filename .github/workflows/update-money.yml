@@ -1,0 +1,56 @@
+name: Update tax and profit
+
+# When the money ledger changes, works out the figures for the app's "Tax & Profit" screen again:
+# money in, money out, profit, the tax pot to set aside and the safe-to-spend profit.
+# It reads ledger.json and tools/money.config.json and saves the "money" block of data.json.
+# The cloud runs do the same thing themselves (node tools/money.mjs). This is the safety net for
+# a run that forgets, so the app can never show figures that disagree with the ledger.
+# It needs no keys and calls no outside service.
+on:
+  push:
+    branches: [main]
+    paths:
+      - ledger.json
+      - tools/money.config.json
+      - tools/money.mjs
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-money
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the sums
+        run: node --test tools/money.test.mjs
+      - name: Work out the figures and save them if anything changed
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Another run may save to the repository at the same moment, so try up to three times.
+          for attempt in 1 2 3; do
+            node tools/money.mjs
+            if git diff --quiet -- data.json; then
+              exit 0
+            fi
+            git add data.json
+            git commit -q -m "Update tax and profit figures"
+            if git push -q origin HEAD:main; then
+              echo "Saved the new tax and profit figures."
+              exit 0
+            fi
+            echo "Someone else saved first. Fetching their changes and trying again."
+            git fetch -q origin main
+            git reset -q --hard origin/main
+          done
+          echo "::error::Could not save the tax and profit figures after three tries."
+          exit 1

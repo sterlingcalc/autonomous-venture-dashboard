@@ -1,10 +1,22 @@
 {
-  "ui_version": 9,
-  "last_updated": "2026-11-30T05:27:00Z",
+  "ui_version": 10,
+  "last_updated": "2026-11-30T05:50:00Z",
   "total_profit_gbp": 0,
   "active_streams": 0,
   "working_on_now": "Growing Fair Notice. It now has 15 pages: 2 checkers, a home page, 8 guides to eviction reasons and 4 guides to other renting questions. Next up: a checker for tenants giving notice to leave, and watching for the pages to appear on Google.",
   "completed_today": [
+    {
+      "text": "Added a Tax & Profit screen to the app: 'Tax Pot to Set Aside', 'Safe-to-Spend Profit', this tax year, and a list of every pound in and out",
+      "time": "2026-11-30T05:50:00Z"
+    },
+    {
+      "text": "Started a money ledger that records every pound in and out. Total profit, the profit chart and the tax pot are now all worked out from it",
+      "time": "2026-11-30T05:50:00Z"
+    },
+    {
+      "text": "Checked this year's Income Tax and National Insurance rates on GOV.UK and set the tax pot at 30p in every £1 of profit, on the safe side",
+      "time": "2026-11-30T05:50:00Z"
+    },
     {
       "text": "Published 4 new Fair Notice guides: whether an old 'no-fault' section 21 notice still counts, asking to keep a pet, rent in advance and deposits, and the ban on bidding wars",
       "time": "2026-11-30T05:27:00Z"
@@ -351,6 +363,10 @@
   "appUpgrades": [
     {
       "date": "2026-11-30",
+      "note": "New Tax & Profit screen. It shows the tax pot to set aside, the safe-to-spend profit, this tax year's money in and out, and every pound recorded. Tax figures are estimates for budgeting and should be checked before filing with HMRC."
+    },
+    {
+      "date": "2026-11-30",
       "note": "New look to match the two designs you sent: light cards, a dark blue profit card with a 7-day chart, tabs along the bottom on a phone and a menu down the left on a Windows PC. There is a new Schedule screen showing when each automatic task runs next, and a bell that lists anything waiting on you."
     },
     {
@@ -441,5 +457,57 @@
       }
     ],
     "recent": []
+  },
+  "money": {
+    "updated": "2026-11-30T05:48:22Z",
+    "last_entry": "",
+    "entries": 0,
+    "money_in_gbp": 0,
+    "money_out_gbp": 0,
+    "profit_gbp": 0,
+    "tax_paid_gbp": 0,
+    "tax_pot_gbp": 0,
+    "safe_to_spend_gbp": 0,
+    "pot_percent": 30,
+    "band": "basic",
+    "rates_checked": "2026-11-30",
+    "rates_need_checking": false,
+    "note": "These tax figures are estimates for budgeting only. Check them, or ask an accountant, before filing with HMRC.",
+    "tax_year": {
+      "id": "2026-27",
+      "label": "2026 to 2027",
+      "starts": "2026-04-06",
+      "ends": "2027-04-05",
+      "tell_hmrc_by": "2027-10-05",
+      "pay_by": "2028-01-31",
+      "money_in_gbp": 0,
+      "money_out_gbp": 0,
+      "profit_gbp": 0,
+      "tax_estimate_gbp": 0,
+      "tax_paid_gbp": 0,
+      "tax_pot_gbp": 0,
+      "over_trading_allowance": false
+    },
+    "earlier_years": [],
+    "by_business": [
+      {
+        "id": "fair-notice",
+        "name": "Fair Notice",
+        "money_in_gbp": 0,
+        "money_out_gbp": 0,
+        "profit_gbp": 0
+      }
+    ],
+    "recent": [],
+    "assumptions": [
+      "The tax pot is 30p of every £1 of profit. That is 20p Income Tax and 6p National Insurance, rounded up to 30p to be safe.",
+      "This fits someone whose total income for the year, from everything, is £50,270 or less. If yours is higher, say so in the project chat and the pot will move to 45p in the £1.",
+      "It assumes you are a sole trader, not a limited company, and that your tax-free Personal Allowance is already used up by your other income. So every pound of profit here is treated as taxed.",
+      "It ignores the £1,000 tax-free trading allowance, to stay on the safe side, because your other self-employed income may already use it up.",
+      "A tax year runs from 6 April to 5 April. A year that ends in a loss has no tax pot, and the loss is not carried into another year.",
+      "Money is counted on the day it is confirmed as received or paid. Sales that have not been paid out yet are not counted.",
+      "It uses the rates for England, Wales and Northern Ireland. VAT, student loan repayments and payments on account are not included.",
+      "Rates were last checked on GOV.UK on 30 November 2026, for the tax year 2026 to 2027."
+    ]
   }
 }

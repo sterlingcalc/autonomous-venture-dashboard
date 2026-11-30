@@ -1,0 +1,259 @@
+#!/usr/bin/env node
+// Money ledger and tax pot for the phone dashboard.
+//
+// Reads ledger.json (every pound in and out) and tools/money.config.json (the tax assumptions),
+// and writes the "money" block of data.json, which the app shows on its "Tax & Profit" screen.
+// Run it by hand after changing the ledger:   node tools/money.mjs
+// GitHub also runs it when the ledger changes (.github/workflows/update-money.yml).
+// To check the ledger without saving anything:  node tools/money.mjs --check
+//
+// Rules this script keeps:
+//  - ledger.json is the one record of money. This script never changes it.
+//  - Total profit, each business's "money in" and today's point on the profit chart are worked out
+//    from the ledger, so they can never disagree with it.
+//  - The tax pot is an estimate for budgeting. It is deliberately on the high side. It is not a tax return.
+//  - This repository is public, so a ledger line must never hold a customer's name, an email address,
+//    an order number or payout details. A line that looks like it holds an email address is refused.
+//  - The "sales" block and every other part of data.json are left as they were.
+//  - data.json is only rewritten when a figure has really changed.
+//  - All sums are done in whole pence, so pennies never drift.
+
+import { readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const DATA_FILE = path.join(ROOT, "data.json");
+const LEDGER_FILE = path.join(ROOT, "ledger.json");
+const CONFIG_FILE = path.join(ROOT, "tools", "money.config.json");
+
+const TIME_ZONE = "Europe/London";
+const TYPES = ["in", "out", "tax_paid"];
+const SHARED = "lab";            // a cost or payment that belongs to no single business
+const RECENT_LINES = 50;         // how many ledger lines the app lists
+const HISTORY_DAYS = 60;         // how many days the profit chart keeps
+const TRADING_ALLOWANCE_PENCE = 100000; // £1,000, checked on GOV.UK (see money.config.json)
+
+// ---------- small helpers ----------
+
+const pence = (pounds) => Math.round(Number(pounds) * 100);
+const pounds = (p) => Math.round(p) / 100;
+const isDay = (s) => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(Date.parse(s + "T00:00:00Z")) &&
+  new Date(s + "T00:00:00Z").toISOString().slice(0, 10) === s;
+
+// Today's date in the UK, as "2026-11-30".
+export function ukDay(now = new Date()) {
+  const parts = {};
+  for (const p of new Intl.DateTimeFormat("en-GB", { timeZone: TIME_ZONE, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(now)) {
+    parts[p.type] = p.value;
+  }
+  return `${parts.year}-${parts.month}-${parts.day}`;
+}
+
+// The UK tax year a day falls in. It runs from 6 April to 5 April.
+export function taxYearOf(day) {
+  const y = Number(day.slice(0, 4));
+  const start = day >= `${y}-04-06` ? y : y - 1;
+  return {
+    id: `${start}-${String((start + 1) % 100).padStart(2, "0")}`,
+    label: `${start} to ${start + 1}`,
+    starts: `${start}-04-06`,
+    ends: `${start + 1}-04-05`,
+    // Dates from GOV.UK: tell HMRC by 5 October after the tax year ends, and send the online
+    // return and pay by 31 January after that.
+    tell_hmrc_by: `${start + 1}-10-05`,
+    pay_by: `${start + 2}-01-31`,
+  };
+}
+
+const longDay = (day) => new Date(day + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
+// ---------- checking the ledger ----------
+
+// Returns a list of plain-English problems. An empty list means the ledger is fine.
+export function checkLedger(ledger, ventureIds, today) {
+  const problems = [];
+  if (!ledger || !Array.isArray(ledger.entries)) return ["ledger.json must have a list called \"entries\"."];
+  ledger.entries.forEach((e, i) => {
+    const where = `Line ${i + 1}` + (e && e.what ? ` ("${String(e.what).slice(0, 40)}")` : "");
+    if (!e || typeof e !== "object") { problems.push(`${where}: is not a ledger line.`); return; }
+    if (!isDay(e.date)) problems.push(`${where}: "date" must be a real day written like 2026-11-30.`);
+    else if (e.date > today) problems.push(`${where}: the date is in the future. Only record money once it has really moved.`);
+    if (!TYPES.includes(e.type)) problems.push(`${where}: "type" must be "in", "out" or "tax_paid".`);
+    const amount = Number(e.amount_gbp);
+    if (typeof e.amount_gbp !== "number" || !isFinite(amount) || amount <= 0) problems.push(`${where}: "amount_gbp" must be a number above 0. Use "type" to say whether it came in or went out.`);
+    else if (Math.abs(amount * 100 - Math.round(amount * 100)) > 1e-6) problems.push(`${where}: "amount_gbp" has more than 2 decimal places.`);
+    if (e.venture !== SHARED && !ventureIds.includes(e.venture)) problems.push(`${where}: "venture" must be the id of a business in data.json (${ventureIds.join(", ") || "none yet"}) or "${SHARED}".`);
+    if (typeof e.what !== "string" || e.what.trim().length < 3) problems.push(`${where}: "what" must say in plain English what the money was for.`);
+    else if (e.what.length > 160) problems.push(`${where}: "what" is longer than 160 characters.`);
+    else if (/[^\s@]+@[^\s@]+\.[^\s@]+/.test(e.what)) problems.push(`${where}: "what" looks like it holds an email address. This file is public, so leave private details out.`);
+    if (e.type === "tax_paid" && e.tax_year !== undefined && !/^\d{4}-\d{2}$/.test(String(e.tax_year))) problems.push(`${where}: "tax_year" must look like 2026-27.`);
+  });
+  return problems;
+}
+
+// ---------- the sums ----------
+
+function potPercent(config) {
+  const band = config && config.bands && config.bands[config.band];
+  const pct = Number(band && band.pot_percent);
+  if (!isFinite(pct) || pct < 0 || pct > 100) throw new Error("tools/money.config.json: the chosen band must have a \"pot_percent\" between 0 and 100.");
+  return pct;
+}
+
+// Works out everything the "Tax & Profit" screen shows. Changes nothing on disk.
+export function buildMoney(ledger, config, ventures, now = new Date()) {
+  const today = ukDay(now);
+  const pct = potPercent(config);
+  const band = config.bands[config.band];
+  const names = { [SHARED]: "Shared costs" };
+  for (const v of ventures) names[v.id] = v.name;
+
+  const entries = ledger.entries.map((e, i) => ({ ...e, p: pence(e.amount_gbp), order: i }));
+  const years = new Map();
+  const yearFor = (id) => {
+    if (!years.has(id)) years.set(id, { in: 0, out: 0, paid: 0 });
+    return years.get(id);
+  };
+  const perBusiness = new Map(ventures.map((v) => [v.id, { in: 0, out: 0 }]));
+  const totals = { in: 0, out: 0, paid: 0 };
+
+  for (const e of entries) {
+    if (e.type === "tax_paid") {
+      // A tax payment is not a business cost. It comes off the pot for the tax year it was paid for.
+      yearFor(e.tax_year || taxYearOf(e.date).id).paid += e.p;
+      totals.paid += e.p;
+      continue;
+    }
+    const y = yearFor(taxYearOf(e.date).id);
+    y[e.type] += e.p;
+    totals[e.type] += e.p;
+    if (!perBusiness.has(e.venture)) perBusiness.set(e.venture, { in: 0, out: 0 });
+    perBusiness.get(e.venture)[e.type] += e.p;
+  }
+
+  const thisYear = taxYearOf(today);
+  yearFor(thisYear.id);
+  const yearBlock = (id) => {
+    const y = years.get(id);
+    const start = Number(id.slice(0, 4));
+    const info = taxYearOf(`${start}-04-06`);
+    const profit = y.in - y.out;
+    // Rounded up to the next penny, so the pot is never a penny short.
+    const estimate = profit > 0 ? Math.ceil(profit * pct / 100 - 1e-9) : 0;
+    return {
+      ...info,
+      money_in_gbp: pounds(y.in), money_out_gbp: pounds(y.out), profit_gbp: pounds(profit),
+      tax_estimate_gbp: pounds(estimate), tax_paid_gbp: pounds(y.paid),
+      tax_pot_gbp: pounds(Math.max(0, estimate - y.paid)),
+      over_trading_allowance: y.in > TRADING_ALLOWANCE_PENCE,
+    };
+  };
+  const allYears = [...years.keys()].sort().reverse().map(yearBlock);
+  const current = allYears.find((y) => y.id === thisYear.id);
+  const earlier = allYears.filter((y) => y.id !== thisYear.id);
+
+  const profit = totals.in - totals.out;
+  const pot = allYears.reduce((sum, y) => sum + pence(y.tax_pot_gbp), 0);
+  const safe = Math.max(0, profit - totals.paid - pot);
+
+  const newestFirst = [...entries].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : b.order - a.order));
+  const lastDay = newestFirst.length ? newestFirst[0].date : "";
+
+  const assumptions = [
+    `The tax pot is ${pct}p of every £1 of profit. ${band.made_of}`,
+    band.fits,
+    "It assumes you are a sole trader, not a limited company, and that your tax-free Personal Allowance is already used up by your other income. So every pound of profit here is treated as taxed.",
+    "It ignores the £1,000 tax-free trading allowance, to stay on the safe side, because your other self-employed income may already use it up.",
+    "A tax year runs from 6 April to 5 April. A year that ends in a loss has no tax pot, and the loss is not carried into another year.",
+    "Money is counted on the day it is confirmed as received or paid. Sales that have not been paid out yet are not counted.",
+    "It uses the rates for England, Wales and Northern Ireland. VAT, student loan repayments and payments on account are not included.",
+    `Rates were last checked on GOV.UK on ${longDay(config.checked)}, for the tax year ${config.checked_for_tax_year.replace("-", " to 20")}.`,
+  ];
+
+  return {
+    money: {
+      updated: now.toISOString().replace(/\.\d+Z$/, "Z"),
+      last_entry: lastDay,
+      entries: entries.length,
+      money_in_gbp: pounds(totals.in),
+      money_out_gbp: pounds(totals.out),
+      profit_gbp: pounds(profit),
+      tax_paid_gbp: pounds(totals.paid),
+      tax_pot_gbp: pounds(pot),
+      safe_to_spend_gbp: pounds(safe),
+      pot_percent: pct,
+      band: config.band,
+      rates_checked: config.checked,
+      rates_need_checking: config.checked_for_tax_year !== thisYear.id,
+      note: "These tax figures are estimates for budgeting only. Check them, or ask an accountant, before filing with HMRC.",
+      tax_year: current,
+      earlier_years: earlier,
+      by_business: [...perBusiness.entries()].map(([id, b]) => ({
+        id, name: names[id] || id, money_in_gbp: pounds(b.in), money_out_gbp: pounds(b.out), profit_gbp: pounds(b.in - b.out),
+      })),
+      recent: newestFirst.slice(0, RECENT_LINES).map((e) => ({
+        date: e.date, venture: e.venture, name: names[e.venture] || e.venture, type: e.type, amount_gbp: pounds(e.p), what: e.what,
+      })),
+      assumptions,
+    },
+    profit_gbp: pounds(profit),
+    revenue: Object.fromEntries(ventures.map((v) => [v.id, pounds((perBusiness.get(v.id) || { in: 0 }).in)])),
+    today,
+  };
+}
+
+// Puts the results into the dashboard data. Returns a new object; the one passed in is left alone.
+export function applyToData(data, result) {
+  const out = { ...data };
+  out.total_profit_gbp = result.profit_gbp;
+  out.ventures = (data.ventures || []).map((v) => (v.id in result.revenue ? { ...v, revenue_gbp: result.revenue[v.id] } : v));
+  const history = (Array.isArray(data.profit_history) ? data.profit_history : []).filter((h) => h && h.date !== result.today);
+  history.push({ date: result.today, profit_gbp: result.profit_gbp });
+  history.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+  out.profit_history = history.slice(-HISTORY_DAYS);
+  out.money = result.money;
+  return out;
+}
+
+// True when nothing but the "worked out at" time differs, so the file need not be saved again.
+export function sameFigures(a, b) {
+  const strip = (d) => JSON.stringify({ ...d, money: d.money ? { ...d.money, updated: "" } : null });
+  return strip(a) === strip(b);
+}
+
+// ---------- running it ----------
+
+async function main() {
+  const checkOnly = process.argv.includes("--check");
+  const text = await readFile(DATA_FILE, "utf8");
+  const data = JSON.parse(text);
+  const ledger = JSON.parse(await readFile(LEDGER_FILE, "utf8"));
+  const config = JSON.parse(await readFile(CONFIG_FILE, "utf8"));
+  const ventures = (data.ventures || []).filter((v) => v && v.id).map((v) => ({ id: v.id, name: v.name || v.id }));
+  const now = new Date();
+
+  const problems = checkLedger(ledger, ventures.map((v) => v.id), ukDay(now));
+  if (problems.length) {
+    console.error("The ledger has a problem, so nothing was saved:");
+    for (const p of problems) console.error(" - " + p);
+    process.exit(1);
+  }
+
+  const result = buildMoney(ledger, config, ventures, now);
+  const m = result.money;
+  const gbp = (n) => "£" + Number(n).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  console.log(`Ledger lines: ${m.entries}. Money in ${gbp(m.money_in_gbp)}, money out ${gbp(m.money_out_gbp)}, profit ${gbp(m.profit_gbp)}.`);
+  console.log(`Tax pot to set aside ${gbp(m.tax_pot_gbp)} (${m.pot_percent}% of profit). Safe-to-spend profit ${gbp(m.safe_to_spend_gbp)}.`);
+  if (m.rates_need_checking) console.log("A new tax year has started. Check the rates on GOV.UK and update tools/money.config.json.");
+  if (checkOnly) { console.log("Check only: nothing was saved."); return; }
+
+  const next = applyToData(data, result);
+  if (sameFigures(data, next)) { console.log("No figure has changed, so data.json was left as it is."); return; }
+  await writeFile(DATA_FILE, JSON.stringify(next, null, 2) + (text.endsWith("\n") ? "\n" : ""));
+  console.log("Saved the new figures into data.json.");
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((e) => { console.error(e.message || e); process.exit(1); });
+}

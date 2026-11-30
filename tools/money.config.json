@@ -1,0 +1,31 @@
+{
+  "_note": "The assumptions behind the tax pot on the app's Tax & Profit screen. tools/money.mjs reads this. The pot is an estimate for budgeting, set on the high side on purpose. It is not tax advice and not a tax return.",
+  "_how": "\"band\" picks which line of \"bands\" is used. Only change it when the owner says in the project chat which fits him. At the start of each tax year (6 April), check the rates on the GOV.UK pages under \"sources\", update the bands if they have changed, and set \"checked\" and \"checked_for_tax_year\".",
+  "band": "basic",
+  "bands": {
+    "basic": {
+      "pot_percent": 30,
+      "made_of": "That is 20p Income Tax and 6p National Insurance, rounded up to 30p to be safe.",
+      "fits": "This fits someone whose total income for the year, from everything, is £50,270 or less. If yours is higher, say so in the project chat and the pot will move to 45p in the £1."
+    },
+    "higher": {
+      "pot_percent": 45,
+      "made_of": "That is 40p Income Tax and 2p National Insurance, rounded up to 45p to be safe.",
+      "fits": "This fits someone whose total income for the year, from everything, is between £50,271 and £100,000. Above £100,000 the real rate can be higher still, so ask an accountant."
+    }
+  },
+  "checked": "2026-11-30",
+  "checked_for_tax_year": "2026-27",
+  "facts_checked": [
+    "Income Tax, 6 April 2026 to 5 April 2027: Personal Allowance £12,570; basic rate 20% on £12,571 to £50,270; higher rate 40% on £50,271 to £125,140; additional rate 45% above that. Scotland has different bands.",
+    "Class 4 National Insurance for the self-employed, 2026 to 2027: 6% on profits over £12,570 up to £50,270, and 2% on profits over £50,270. Class 2 does not have to be paid.",
+    "Trading allowance: up to £1,000 a year of self-employed income is tax-free. If gross trading income for a tax year is more than £1,000, register for Self Assessment by 5 October in the following tax year.",
+    "Self Assessment: the online return and the payment are both due by 31 January after the tax year ends."
+  ],
+  "sources": [
+    "https://www.gov.uk/income-tax-rates",
+    "https://www.gov.uk/self-employed-national-insurance-rates",
+    "https://www.gov.uk/guidance/tax-free-allowances-on-property-and-trading-income",
+    "https://www.gov.uk/self-assessment-tax-returns/deadlines"
+  ]
+}

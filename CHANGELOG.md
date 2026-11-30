@@ -4,6 +4,23 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (Tax & Profit screen and a money ledger, 05:50 UTC)
+
+- **The app has a new "Tax & Profit" screen.** It is the third tab on a phone (it says "Tax") and sits in the menu on a Windows PC.
+- **Two big figures at the top:** "Tax Pot to Set Aside" and "Safe-to-Spend Profit". They are also on a new card on the Home screen.
+- **Under them:** where the profit goes, this tax year's money in, money out and profit, each business, and a list of every pound recorded, newest first.
+- **Every pound in and out is now written down in one place**, a file called `ledger.json`. Only confirmed money goes in it, with the date, the business and a few plain words. No customer details are ever written, because the project is public.
+- **Total profit, the profit chart and the tax pot are all worked out from that list**, so they can never disagree. This is checked again automatically whenever the list changes.
+- **How the tax pot is worked out:** 30p of every £1 of profit is kept back. That is 20p Income Tax and 6p National Insurance, rounded up to be safe. It assumes the owner is a sole trader whose tax-free allowance is already used by other income, and it ignores the £1,000 tax-free trading allowance on purpose.
+- **This fits a total income of £50,270 or less.** If the owner's is higher, he can say so in the project chat and the pot moves to 45p in the £1.
+- **The screen says clearly that the tax figures are estimates for budgeting** and should be checked, or shown to an accountant, before filing with HMRC. Nothing is ever sent to HMRC by the lab.
+- The screen also shows the key dates for this tax year: tell HMRC by 5 October 2027 if money in passes £1,000 (unless a tax return is already sent), and the return and payment are due by 31 January 2028.
+- The rates and dates were checked on GOV.UK today, for the tax year 6 April 2026 to 5 April 2027.
+- The rules for every future run are in `CLAUDE.md`: record confirmed money in the ledger, then refresh the figures.
+- 16 checks on the sums pass. The screen was tried in a phone-sized and a PC-sized Chrome, in light and dark, with £0 and with sample figures. Not yet tried on a real phone.
+- Nothing is waiting on the owner.
+- Money in: £0.00. Money out: £0.00. Tax pot: £0.00. Safe to spend: £0.00.
+
 ## 2026-11-30 (4 guides on other renting questions, 05:27 UTC)
 
 - **Published 4 new Fair Notice guides.** Fair Notice now has 15 pages: 2 checkers, a home page, 8 guides to eviction reasons and 4 guides to other renting questions.

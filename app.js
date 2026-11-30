@@ -5,6 +5,8 @@
 // Everything is read from the public site, so there is nothing to sign in to and no key to paste.
 // The same page is the Android app, the iPhone home screen app and the Windows app:
 // phones get tabs along the bottom, wide screens get a menu down the left.
+// The "Tax & Profit" screen is drawn from the "money" block of data.json, which tools/money.mjs
+// works out from ledger.json. This file only shows those figures. It never does the tax sums itself.
 (function () {
   "use strict";
 
@@ -97,7 +99,11 @@
     globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
     phone: '<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>',
     pound: '<path d="M17 20H7c1.6-1.5 2.2-3.2 2.2-5.2V8.5a3.8 3.8 0 0 1 7.3-1.5M6 13h8"/>',
-    layers: '<path d="M12 3 3 8l9 5 9-5z"/><path d="M3 13l9 5 9-5"/>'
+    layers: '<path d="M12 3 3 8l9 5 9-5z"/><path d="M3 13l9 5 9-5"/>',
+    percent: '<path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',
+    lock: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+    wallet: '<path d="M19 9V6a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V7"/><path d="M16.5 14.5h.01"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>'
   };
   function icon(name) {
     return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[name] || ICONS.clock) + "</svg>";
@@ -133,12 +139,13 @@
     drawChart();
   });
 
-  // ---------- moving between the five screens ----------
+  // ---------- moving between the six screens ----------
 
   // [screen, name on the phone tabs, name in the left menu, picture]
   var NAV = [
     ["home", "Home", "Dashboard", "home"],
     ["businesses", "Businesses", "Businesses", "store"],
+    ["money", "Tax", "Tax &amp; Profit", "percent"],
     ["schedule", "Schedule", "Schedule", "calendar"],
     ["tasks", "Tasks", "Tasks", "tasks"],
     ["settings", "Settings", "Settings", "settings"]
@@ -386,6 +393,110 @@
     }).join("");
   }
 
+  // ---------- Tax & Profit ----------
+
+  // "2026-11-30" as "30 Nov 2026", with no clock or time zone involved.
+  function plainDay(s, long) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ""));
+    if (!m) return "";
+    return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])).toLocaleDateString("en-GB", { day: "numeric", month: long ? "long" : "short", year: "numeric" });
+  }
+  // "−£12.50" for a loss, "£12.50" otherwise.
+  function signed(n) { n = Number(n || 0); return (n < 0 ? "−" : "") + money(Math.abs(n)); }
+
+  function yearHtml(y) {
+    var tax = Number(y.tax_estimate_gbp) || 0, paid = Number(y.tax_paid_gbp) || 0;
+    var html = '<div class="row3 fit" style="margin-top:0"><div><b>' + esc(money(y.money_in_gbp)) + "</b>Money in</div><div><b>" + esc(money(y.money_out_gbp)) +
+      "</b>Money out</div><div><b>" + esc(signed(y.profit_gbp)) + "</b>" + (Number(y.profit_gbp) < 0 ? "Loss" : "Profit") + "</div></div>" +
+      '<div class="acc"><span>Estimated tax on this profit</span><b>' + esc(money(tax)) + "</b></div>";
+    if (paid > 0) html += '<div class="acc"><span>Tax already paid</span><b>' + esc(money(paid)) + "</b></div>";
+    html += '<div class="acc"><span>Still to set aside</span><b>' + esc(money(y.tax_pot_gbp)) + "</b></div>";
+    return html;
+  }
+
+  function paintMoney(d) {
+    var m = d.money && typeof d.money === "object" ? d.money : null;
+    $("money-card").classList.toggle("hidden", !m);
+    if (!m) {
+      $("tax-pot").textContent = $("safe").textContent = "–";
+      $("tax-pot-sub").textContent = $("safe-sub").textContent = "";
+      $("split-body").innerHTML = $("year-body").innerHTML = $("money-by").innerHTML =
+        '<p class="empty">The tax and profit figures have not been worked out yet.</p>';
+      $("ledger").innerHTML = '<li class="empty">Nothing to show yet.</li>';
+      $("assume").innerHTML = "";
+      $("year-dates").textContent = $("ledger-count").textContent = "";
+      $("years-card").classList.add("hidden");
+      return;
+    }
+    var pot = Number(m.tax_pot_gbp) || 0, safe = Number(m.safe_to_spend_gbp) || 0, profit = Number(m.profit_gbp) || 0;
+    var pct = Number(m.pot_percent) || 0;
+    $("home-pot").textContent = money(pot);
+    $("home-safe").textContent = money(safe);
+    $("tax-pot").textContent = money(pot);
+    $("safe").textContent = money(safe);
+    $("tax-pot-sub").textContent = pot > 0
+      ? "Keep this back for HMRC. It is " + pct + "p of every £1 of profit."
+      : profit > 0 ? "Nothing more to set aside right now."
+        : "Nothing to set aside yet. When profit comes in, " + pct + "p of every £1 goes here.";
+    $("safe-sub").textContent = safe > 0
+      ? "What is left of the profit after the tax pot."
+      : profit < 0 ? "More has been spent than earned so far (" + signed(profit) + "), so nothing is safe to spend."
+        : "Nothing has been earned yet.";
+    if (m.note) $("tax-note-text").textContent = m.note;
+
+    // The bar that splits confirmed profit into the tax pot, tax already paid, and what is safe to spend.
+    var paid = Number(m.tax_paid_gbp) || 0, whole = pot + paid + safe;
+    var part = function (n) { return (n / whole * 100).toFixed(1); };
+    $("split-body").innerHTML =
+      '<div class="acc"><span>Money in</span><b>' + esc(money(m.money_in_gbp)) + "</b></div>" +
+      '<div class="acc"><span>Money out</span><b>' + esc(money(m.money_out_gbp)) + "</b></div>" +
+      '<div class="acc"><span>' + (profit < 0 ? "Loss so far" : "Confirmed profit") + "</span><b>" + esc(signed(profit)) + "</b></div>" +
+      (whole > 0
+        ? '<div class="split" style="margin-top:14px" role="img" aria-label="Tax pot ' + esc(money(pot + paid)) + ", safe to spend " + esc(money(safe)) + '">' +
+          '<i class="t" style="width:' + part(pot + paid) + '%"></i><i class="s" style="width:' + part(safe) + '%"></i></div>' +
+          '<div class="legend"><span class="t">Tax' + (paid > 0 ? " (pot and already paid) " : " pot ") + esc(money(pot + paid)) + "</span><span>Safe to spend " + esc(money(safe)) + "</span></div>"
+        : '<p class="sales-note">No profit to split yet. As soon as money is confirmed, this shows how much of it is tax pot and how much is safe to spend.</p>');
+
+    var y = m.tax_year || {};
+    $("year-dates").textContent = y.starts ? plainDay(y.starts) + " to " + plainDay(y.ends) : "";
+    var lines = [];
+    if (y.over_trading_allowance) {
+      lines.push("Money in has passed <b>£1,000</b> in this tax year. HMRC must be told by <b>" + esc(plainDay(y.tell_hmrc_by, true)) +
+        "</b>, unless you already send a tax return.");
+    } else {
+      lines.push("Money in is under <b>£1,000</b> in this tax year. If all of your self-employed income together stays at £1,000 or less, there may be no tax to pay on it. The pot is kept anyway, to be safe.");
+    }
+    if (y.pay_by) lines.push("The tax return and the payment for this tax year are due by <b>" + esc(plainDay(y.pay_by, true)) + "</b>.");
+    if (m.rates_need_checking) lines.push("A new tax year has started. The rates are being checked again.");
+    $("year-body").innerHTML = yearHtml(y) + '<ul class="year-lines">' + lines.map(function (l) { return "<li>" + l + "</li>"; }).join("") + "</ul>";
+
+    var rows = Array.isArray(m.recent) ? m.recent : [];
+    var total = Number(m.entries) || rows.length;
+    $("ledger-count").textContent = total ? total + (total === 1 ? " line" : " lines") : "";
+    $("ledger").innerHTML = rows.length ? rows.map(function (r) {
+      var isIn = r.type === "in", isTax = r.type === "tax_paid";
+      return '<li><span class="sign' + (isIn ? " in" : "") + '">' + (isIn ? "+" : "−") + '</span><span class="what">' + esc(r.what) +
+        '<span class="sub">' + esc(isTax ? "Tax paid to HMRC" : r.name || r.venture || "") + " · " + esc(plainDay(r.date)) + "</span></span>" +
+        '<span class="amt' + (isIn ? " in" : "") + '">' + (isIn ? "+" : "−") + esc(money(r.amount_gbp)) + "</span></li>";
+    }).join("") + (total > rows.length ? '<li class="empty">Showing the newest ' + rows.length + " of " + total + " lines.</li>" : "")
+      : '<li class="empty">No money has come in or gone out yet. Every pound will be listed here on the day it is confirmed.</li>';
+
+    var by = Array.isArray(m.by_business) ? m.by_business : [];
+    $("money-by").innerHTML = by.length ? by.map(function (b) {
+      return '<div class="acc"><span>' + esc(b.name) + '<br><span class="sub">In ' + esc(money(b.money_in_gbp)) + " · Out " + esc(money(b.money_out_gbp)) +
+        "</span></span><b>" + esc(signed(b.profit_gbp)) + "</b></div>";
+    }).join("") : '<p class="empty">No businesses yet.</p>';
+
+    var earlier = Array.isArray(m.earlier_years) ? m.earlier_years : [];
+    $("years-card").classList.toggle("hidden", !earlier.length);
+    $("years-body").innerHTML = earlier.map(function (e) {
+      return '<div class="sales-sub" style="margin-top:6px">' + esc(plainDay(e.starts)) + " to " + esc(plainDay(e.ends)) + "</div>" + yearHtml(e) +
+        (Number(e.tax_pot_gbp) > 0 && e.pay_by ? '<p class="sales-note">Due to HMRC by ' + esc(plainDay(e.pay_by, true)) + ".</p>" : "");
+    }).join("");
+
+    $("assume").innerHTML = (Array.isArray(m.assumptions) ? m.assumptions : []).map(function (a) { return "<li>" + esc(a) + "</li>"; }).join("");
+  }
+
   function salesHtml(s) {
     var cur = s.currency || "GBP";
     var shops = s.platforms || [];
@@ -537,6 +648,7 @@
     }).join("");
 
     $("ver").textContent = "Screen version " + (d.ui_version || 1);
+    paintMoney(d);
     drawChart();
     paintSchedule();
     paintAlerts();

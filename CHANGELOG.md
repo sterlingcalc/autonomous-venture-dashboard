@@ -4,6 +4,21 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (both sites now show at their own addresses, 22:36 UTC)
+
+- **Both new addresses are live.** Fair Notice is at https://fairnoticecheck.co.uk/ and Job Rights Check is at https://jobrightscheck.co.uk/.
+- **You asked the lab to just do the Cloudflare step for you, so it did.** It was done once, in your own Chrome, where you were already signed in to Cloudflare and GitHub. The lab made the key (called "venture-lab", with only the two permissions from the guide), pasted it straight into the hidden GitHub box and ran the automatic step. It worked first time for both sites.
+- **The key is not written anywhere else.** GitHub hides it, and nobody can read it back. You can delete it in Cloudflare at any time and the sites stay up.
+- **Checked from outside, as always.** The automatic step asked for both addresses and got each site's own front page back. Both were also opened in your browser.
+- **The new addresses are now the main ones.** Every page names its new address for search engines. The old free addresses still work and send people on to the same page at the new address.
+- **Page views are now counted at the new addresses.** A visitor who is sent on from an old address is counted once, not twice.
+- **Bing and other search engines have been told** about the pages at the new addresses.
+- **Your phone will not buzz with "new pages published" for this.** A change of address no longer counts as new pages.
+- **One small thing is left for you:** add the two new addresses in Google Search Console, about 2 minutes. Your Google file is already on both sites, so it should be one press of "Verify" for each. It is on your list in the app.
+- "Save a Cloudflare key" has been taken off your list.
+- Using your browser was a one-off because you asked for it. The lab still runs in the cloud and will not use your browser again unless you ask.
+- Nothing was bought. Lab capital: £491.60 left.
+
 ## 2026-11-30 (the lab can now connect the two new addresses by itself, 21:50 UTC)
 
 - **You ticked "Finish showing the two sites at their new addresses"** and asked the lab to do it in a browser while you sign in. The lab runs in the cloud and has no browser you can sign in to, so it could not do that.

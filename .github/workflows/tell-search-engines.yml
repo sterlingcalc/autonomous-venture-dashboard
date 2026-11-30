@@ -20,15 +20,25 @@ jobs:
       - name: Send page lists
         run: |
           set -u
-          HOST="sterlingcalc.github.io"
-          BASE="https://$HOST/autonomous-venture-dashboard"
+          SHARED_HOST="sterlingcalc.github.io"
+          SHARED_BASE="https://$SHARED_HOST/autonomous-venture-dashboard"
           for map in sites/*/sitemap.xml; do
             dir=$(dirname "$map")
             keyfile=$(ls "$dir" | grep -E '^[0-9a-f]{32}\.txt$' | head -n 1 || true)
             if [ -z "$keyfile" ]; then echo "No key file in $dir, skipping"; continue; fi
             key="${keyfile%.txt}"
-            keyurl="$BASE/$dir/$keyfile"
-            # Wait until GitHub Pages has put the key file live (up to 5 minutes).
+            # Each site is sent under the address its own page list uses. A site with an address
+            # of its own (for example fairnoticecheck.co.uk) keeps its key file at the top of that
+            # address. A site still on the shared free address keeps it in its folder there.
+            first=$(grep -o '<loc>[^<]*</loc>' "$map" | head -n 1 | sed 's/<[^>]*>//g')
+            HOST=$(echo "$first" | sed -E 's#^https?://([^/]+).*#\1#')
+            if [ -z "$HOST" ]; then echo "No pages listed in $map, skipping"; continue; fi
+            if [ "$HOST" = "$SHARED_HOST" ]; then
+              keyurl="$SHARED_BASE/$dir/$keyfile"
+            else
+              keyurl="https://$HOST/$keyfile"
+            fi
+            # Wait until the key file is live at that address (up to 5 minutes).
             for i in $(seq 1 20); do
               if [ "$(curl -s "$keyurl")" = "$key" ]; then break; fi
               sleep 15

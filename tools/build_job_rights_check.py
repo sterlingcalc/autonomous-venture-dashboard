@@ -10,7 +10,15 @@ import html
 import json
 import os
 
-BASE = "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/job-rights-check/"
+# The site has had its own address since 30 November 2026. It is still built into sites/job-rights-check/ in this
+# repository, and Cloudflare Pages shows that folder at the address below (see CLAUDE.md, "Own website addresses").
+BASE = "https://jobrightscheck.co.uk/"
+HOST = "jobrightscheck.co.uk"
+# Where the same pages still sit on the free shared address. A visitor who lands there is sent on to BASE.
+OLD_HOST = "sterlingcalc.github.io"
+OLD_PATH = "/autonomous-venture-dashboard/sites/job-rights-check/"
+MOVE_JS = ("(function(){try{var l=location;if(l.hostname==='" + OLD_HOST + "'&&l.pathname.indexOf('" + OLD_PATH + "')===0)"
+           "l.replace('" + BASE + "'+l.pathname.slice(" + str(len(OLD_PATH)) + ")+l.search+l.hash);}catch(e){}})();")
 OUT = os.path.join(os.path.dirname(__file__), "..", "sites", "job-rights-check")
 CHECKED = "30 November 2026"
 CHECKED_ISO = "2026-11-30"
@@ -22,7 +30,7 @@ RP = facts["redundancy_pay"]
 e = html.escape
 
 # ---------- Page view counting ----------
-# The same free counter as Fair Notice (see CLAUDE.md, "Page view counts"). No cookies. Only counts on the live site.
+# The same free counter as Fair Notice (see CLAUDE.md, "Page view counts"). No cookies. Only counts on the live site, at its own address.
 # Keep COUNT_SPACE the same as in tools/page-views.config.json.
 COUNT_SPACE = "jobrightscheck-uk"
 
@@ -32,7 +40,7 @@ def count_key(path):
 
 
 def count_js(path):
-    return ("(function(){try{if(location.hostname!=='sterlingcalc.github.io'||navigator.webdriver)return;"
+    return ("(function(){try{if(location.hostname!=='" + HOST + "'||navigator.webdriver)return;"
             "fetch('https://abacus.jasoncameron.dev/hit/" + COUNT_SPACE + "/" + count_key(path) + "',"
             "{mode:'no-cors',credentials:'omit',keepalive:true}).catch(function(){});}catch(e){}})();")
 
@@ -52,6 +60,7 @@ def page(path, title, desc, body, depth, script="", head=""):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
+<script>{MOVE_JS}</script>
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="website">
@@ -3464,7 +3473,7 @@ home = f"""
 
 <h2>Who is this for?</h2>
 <p>People in their first two years in a job who want to know where they stand, and small employers who want to get their dates right before the rule changes. It covers England, Scotland and Wales.</p>
-<p>Renting a home in England? Our sister site <a href="../fair-notice/">Fair Notice</a> has free checkers for eviction notices and rent increases.</p>
+<p>Renting a home in England? Our sister site <a href="https://fairnoticecheck.co.uk/">Fair Notice</a> has free checkers for eviction notices and rent increases.</p>
 """
 page("", "Job Rights Check: free unfair dismissal checker for the 6-month rule",
      "Free plain-English checker for the unfair dismissal rule change on 1 January 2027 in England, Scotland and Wales. See if you have been in your job long enough to be protected.",

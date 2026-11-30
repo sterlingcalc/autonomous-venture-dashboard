@@ -1,8 +1,8 @@
 {
-  "_note": "Which businesses have their page views counted, and the name of each one's set of counters on Abacus (abacus.jasoncameron.dev), a free counting service that needs no account. The name must match COUNT_SPACE in that site's build script. The counter names are public (they are in the page code), so anyone could add to them: treat the totals as a rough guide.",
+  "_note": "Which businesses have their page views counted, and the name of each one's set of counters on Abacus (abacus.jasoncameron.dev), a free counting service that needs no account. The name must match COUNT_SPACE in that site's build script. 'address' is the site's own website address, as its sitemap.xml lists the pages (leave it out for a site still on the shared free address). The counter names are public (they are in the page code), so anyone could add to them: treat the totals as a rough guide.",
   "service": "https://abacus.jasoncameron.dev",
   "sites": {
-    "fair-notice": { "space": "fairnotice-uk" },
-    "job-rights-check": { "space": "jobrightscheck-uk" }
+    "fair-notice": { "space": "fairnotice-uk", "address": "https://fairnoticecheck.co.uk/" },
+    "job-rights-check": { "space": "jobrightscheck-uk", "address": "https://jobrightscheck.co.uk/" }
   }
 }

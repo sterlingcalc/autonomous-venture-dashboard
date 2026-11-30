@@ -8,7 +8,15 @@ import html
 import json
 import os
 
-BASE = "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/"
+# The site has had its own address since 30 November 2026. It is still built into sites/fair-notice/ in this
+# repository, and Cloudflare Pages shows that folder at the address below (see CLAUDE.md, "Own website addresses").
+BASE = "https://fairnoticecheck.co.uk/"
+HOST = "fairnoticecheck.co.uk"
+# Where the same pages still sit on the free shared address. A visitor who lands there is sent on to BASE.
+OLD_HOST = "sterlingcalc.github.io"
+OLD_PATH = "/autonomous-venture-dashboard/sites/fair-notice/"
+MOVE_JS = ("(function(){try{var l=location;if(l.hostname==='" + OLD_HOST + "'&&l.pathname.indexOf('" + OLD_PATH + "')===0)"
+           "l.replace('" + BASE + "'+l.pathname.slice(" + str(len(OLD_PATH)) + ")+l.search+l.hash);}catch(e){}})();")
 OUT = os.path.join(os.path.dirname(__file__), "..", "sites", "fair-notice")
 CHECKED = "30 November 2026"
 CHECKED_ISO = "2026-11-30"
@@ -35,7 +43,7 @@ def count_key(path):
 
 
 def count_js(path):
-    return ("(function(){try{if(location.hostname!=='sterlingcalc.github.io'||navigator.webdriver)return;"
+    return ("(function(){try{if(location.hostname!=='" + HOST + "'||navigator.webdriver)return;"
             "fetch('https://abacus.jasoncameron.dev/hit/" + COUNT_SPACE + "/" + count_key(path) + "',"
             "{mode:'no-cors',credentials:'omit',keepalive:true}).catch(function(){});}catch(e){}})();")
 
@@ -51,6 +59,7 @@ def page(path, title, desc, body, depth, script="", head=""):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
+<script>{MOVE_JS}</script>
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="website">
@@ -1788,7 +1797,7 @@ home = f"""
 
 <h2>Who is this for?</h2>
 <p>Private tenants who have had a notice and want to know where they stand, and landlords who want to get their dates right before sending one. It covers private renting in England only.</p>
-<p>Worried about your job? Our sister site <a href="../job-rights-check/">Job Rights Check</a> has a free checker for the unfair dismissal rule that changes on 1 January 2027.</p>
+<p>Worried about your job? Our sister site <a href="https://jobrightscheck.co.uk/">Job Rights Check</a> has a free checker for the unfair dismissal rule that changes on 1 January 2027.</p>
 """
 page("", "Fair Notice: free eviction notice and rent increase checkers for England",
      "Free plain-English checkers for the renting rules that began in England on 1 May 2026. Check eviction notice periods and rent increase dates in seconds.",

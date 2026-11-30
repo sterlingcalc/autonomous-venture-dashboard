@@ -14,13 +14,22 @@ test("counter names come from the page list: 'home' for the front page, the fold
   assert.deepEqual(keysFromSitemap(xml, "fair-notice"), ["home", "landlord-register"]);
 });
 
+test("a site at its own address: counter names come from what follows the address", () => {
+  const base = "https://example.co.uk/";
+  const xml = `<urlset><url><loc>${base}</loc></url><url><loc>${base}landlord-register/</loc></url>` +
+    `<url><loc>https://other.example/x-page/</loc></url></urlset>`;
+  assert.deepEqual(keysFromSitemap(xml, "fair-notice", base), ["home", "landlord-register"]);
+  assert.deepEqual(keysFromSitemap(xml, "fair-notice", "https://example.co.uk"), ["home", "landlord-register"]);
+  assert.deepEqual(keysFromSitemap(xml, "fair-notice"), []);
+});
+
 test("every page in the real Fair Notice page list has a counter name, and the build script uses the same space", async () => {
   const xml = await readFile(new URL("../sites/fair-notice/sitemap.xml", import.meta.url), "utf8");
   const config = JSON.parse(await readFile(new URL("./page-views.config.json", import.meta.url), "utf8"));
   const build = await readFile(new URL("./build_fair_notice.py", import.meta.url), "utf8");
   const pages = (xml.match(/<loc>/g) || []).length;
   assert.ok(pages >= 16);
-  assert.equal(keysFromSitemap(xml, "fair-notice").length, pages);
+  assert.equal(keysFromSitemap(xml, "fair-notice", config.sites["fair-notice"].address).length, pages);
   assert.ok(build.includes(`COUNT_SPACE = "${config.sites["fair-notice"].space}"`));
   const page = await readFile(new URL("../sites/fair-notice/landlord-register/index.html", import.meta.url), "utf8");
   assert.ok(page.includes(`${config.service}/hit/${config.sites["fair-notice"].space}/landlord-register'`));

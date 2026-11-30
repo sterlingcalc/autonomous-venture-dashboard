@@ -388,6 +388,19 @@ test("a topic name pasted twice over is put right, and ordinary names are left a
   assert.equal(MB.normaliseAlerts({ topic: one + one }).topic, one);
 });
 
+test("a business that moves to its own website address does not count as new pages", () => {
+  const oldSite = "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/x/";
+  const newSite = "https://x-example.co.uk/";
+  const pages = (site, extra = []) => [{ text: "Front page", link: site }, { text: "Page 1", link: site + "p1/" }, ...extra];
+  const venture = (site, extra) => ({ id: "x", name: "X", status: "Live", revenue_gbp: 0, playbook: { site, what_was_built: ["Plain line", ...pages(site, extra)] } });
+  assert.deepEqual(diffAlerts({ ventures: [venture(oldSite)] }, { ventures: [venture(newSite)] }, NOW), []);
+  // A page added in the same change is still announced.
+  const moved = diffAlerts({ ventures: [venture(oldSite)] }, { ventures: [venture(newSite, [{ text: "Page 2", link: newSite + "p2/" }])] }, NOW);
+  assert.equal(moved.length, 1);
+  assert.equal(moved[0].title, "X: new page published");
+  assert.equal(moved[0].message, "Page 2");
+});
+
 test("a newly published page gets its own alert, which can be switched off", async () => {
   const page = (n) => ({ text: `Page ${n}`, link: `https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/x/p${n}/` });
   const venture = (pages) => ({ id: "x", name: "X", status: "Live", revenue_gbp: 0, playbook: { what_was_built: ["Plain line", ...pages] } });

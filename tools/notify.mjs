@@ -84,8 +84,15 @@ export function diffAlerts(before, after, now = Date.now()) {
     const old = oldVentures.get(ventureId(v));
     if (!old || !old.playbook) continue;
     const built = (x) => (x && x.playbook && Array.isArray(x.playbook.what_was_built) ? x.playbook.what_was_built : []).filter((l) => l && typeof l.link === "string" && l.link);
+    // A business that moves to a new website address keeps the same pages, so each link is
+    // compared by the part after the business's own address ("site"), not only as a whole.
+    const within = (x, l) => {
+      const site = x && x.playbook && typeof x.playbook.site === "string" ? x.playbook.site : "";
+      return site && l.link.startsWith(site) ? l.link.slice(site.length) : l.link;
+    };
     const had = new Set(built(old).map((l) => l.link));
-    const fresh = built(v).filter((l) => !had.has(l.link));
+    const hadWithin = new Set(built(old).map((l) => within(old, l)));
+    const fresh = built(v).filter((l) => !had.has(l.link) && !hadWithin.has(within(v, l)));
     if (fresh.length === 1) {
       out.push({ type: "venture_updated", title: `${v.name}: new page published`, message: cut(fresh[0].text, 300) || "Open the dashboard to see it.", tags: ["page_facing_up"], click: fresh[0].link });
     } else if (fresh.length > 1) {

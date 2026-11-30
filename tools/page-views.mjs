@@ -32,13 +32,21 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // The counter name for each page in a site's page list. The front page is "home"; every other page
 // is its folder name. This must match count_key in the site's build script.
-export function keysFromSitemap(xml, id) {
+// A site is listed either under its own address (pass it as `address`, for example
+// "https://fairnoticecheck.co.uk/") or under /sites/<id>/ on the shared free address.
+export function keysFromSitemap(xml, id, address = "") {
   const marker = `/sites/${id}/`;
+  const own = address ? String(address).replace(/\/+$/, "") + "/" : "";
   const keys = [];
   for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
-    const at = m[1].indexOf(marker);
-    if (at < 0) continue;
-    const rest = m[1].slice(at + marker.length).replace(/^\/+|\/+$/g, "");
+    let rest;
+    if (own && m[1].startsWith(own)) rest = m[1].slice(own.length);
+    else {
+      const at = m[1].indexOf(marker);
+      if (at < 0) continue;
+      rest = m[1].slice(at + marker.length);
+    }
+    rest = rest.replace(/^\/+|\/+$/g, "");
     const key = rest || "home";
     if (/^[A-Za-z0-9_.-]{3,64}$/.test(key) && !keys.includes(key)) keys.push(key);
   }
@@ -99,7 +107,7 @@ async function main() {
     if (!(data.ventures || []).some((v) => v.id === id)) { console.log(`${id}: not a business on the dashboard, skipped.`); continue; }
     const xml = await readFile(path.join(ROOT, "sites", id, "sitemap.xml"), "utf8");
     const counts = {};
-    for (const key of keysFromSitemap(xml, id)) {
+    for (const key of keysFromSitemap(xml, id, site.address)) {
       counts[key] = await readCounter(service, site.space, key);
       await sleep(PAUSE_MS);
     }

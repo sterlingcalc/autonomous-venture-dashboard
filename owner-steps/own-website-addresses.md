@@ -2,12 +2,15 @@
 
 Written 30 November 2026. This is the first use of the £500 lab capital.
 
-## Where things stand (30 November 2026, 21:50 UTC, 9:50 pm UK time)
+## Where things stand (30 November 2026, 22:36 UTC, 10:36 pm UK time)
 
-- **Part 1 is done, and both prices are written down.** `fairnoticecheck.co.uk` and `jobrightscheck.co.uk` are each in the money ledger at £4.20, so £8.40 of the lab capital has been spent. If your card or bank statement shows a different amount for either one, say so in the project chat.
-- **Neither site shows at its new address yet.** The lab tried both from outside at 21:41 and 21:46 UTC. Both names are looked after by Cloudflare, which is right. But neither one points at a site yet, so neither opens.
-- **You asked the lab to do the rest in a browser while you sign in.** The lab runs in the cloud and has no browser you can sign in to. So it has built a shorter way, just below, where it does the Cloudflare steps by itself. Your part is one key.
-- You do **not** need to do Part 2 any more. It is kept further down in case you would rather click through it yourself.
+- **It is all done. Both sites show at their own addresses:** <https://fairnoticecheck.co.uk/> and <https://jobrightscheck.co.uk/>.
+- **You asked the lab to just do the Cloudflare step for you, and it did.** It was done once, in your own Chrome, where you were already signed in to Cloudflare and GitHub. The lab made the key (called `venture-lab`), pasted it straight into the hidden GitHub box and ran the automatic step. The key was not written anywhere else.
+- **The old addresses still work.** They send people on to the same page at the new address.
+- **About the key.** It lets the lab change two things in your Cloudflare account: Pages projects and the records of your website addresses. It cannot buy anything and cannot see your card. You can delete it at any time at <https://dash.cloudflare.com/profile/api-tokens> and the sites stay up. The lab would then need a new one to update the sites at their new addresses.
+- **One small thing is left for you:** adding the two new addresses in Google Search Console. It is on your list in the app, and the steps are at the bottom of this page.
+- **Prices.** `fairnoticecheck.co.uk` and `jobrightscheck.co.uk` are each in the money ledger at £4.20, so £8.40 of the lab capital has been spent. If your card or bank statement shows a different amount for either one, say so in the project chat.
+- The rest of this page is kept as a record of the steps. You do not need to do "The quick way", Part 1 or Part 2.
 
 ## The quick way: one key, then the lab does the rest (about 3 minutes, free)
 
@@ -97,10 +100,22 @@ Then press **Mark as done** on that item in the app, or say "connected" in the p
 
 If a screen does not match these steps, stop and say in the project chat what you see. Cloudflare changes its screens from time to time. The button and box names were read on Cloudflare's own help pages on 30 November 2026, and read again at about 21:25 UTC that day: they still matched. Those pages do not show an example of a site kept in a folder like ours, so the "Build output directory" line is the lab's best reading, and none of this could be tried from the cloud. If the first build fails, say so and the lab will give you the one line to change.
 
-## What the lab does next, with nothing more from you
+## What the lab did next (30 November 2026)
 
-- Checks that both new addresses open.
-- Changes each site so search engines treat the new address as the main one, and so the old address sends people on to the new one.
-- Keeps counting page views at the new addresses.
-- Tells Bing and other search engines about the new addresses.
-- Asks you for one last small step: adding the two new addresses in Google Search Console. Your Google file is already in place in both site folders, so it should be one press of **Verify** for each.
+- Checked that both new addresses open.
+- Changed each site so search engines treat the new address as the main one, and so the old address sends people on to the new one.
+- Kept counting page views, now at the new addresses.
+- Told Bing and other search engines about the new addresses.
+
+## The one step left for you: Google Search Console (about 2 minutes, free)
+
+Do this once for each address: `https://fairnoticecheck.co.uk/` and `https://jobrightscheck.co.uk/`.
+
+1. Open <https://search.google.com/search-console> and sign in.
+2. Open the list of sites at the top left and press **Add property**.
+3. Choose **URL prefix**, paste the address and press **Continue**.
+4. Choose the **HTML file** way and press **Verify**. Your Google file is already on both sites, so there is nothing to download or upload.
+5. Open **Sitemaps** in the menu, type `sitemap.xml` and press **Submit**.
+6. In the app press **Mark as done** on "Add the two new website addresses in Google Search Console", or say so in the project chat.
+
+If a screen does not match, say in the project chat what you see.

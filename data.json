@@ -1,10 +1,22 @@
 {
   "ui_version": 19,
-  "last_updated": "2026-11-30T21:50:00Z",
+  "last_updated": "2026-11-30T22:36:00Z",
   "total_profit_gbp": -8.4,
   "active_streams": 0,
-  "working_on_now": "Job Rights Check now has 15 pages: a shared parental leave and pay calculator went live today. Fair Notice has 19. Both website addresses are bought, at £4.20 each from the lab capital. Neither site shows at its new address yet. The lab can now connect both addresses by itself as soon as you save a Cloudflare key in GitHub, which takes about 3 minutes. Money earned so far: £0.00. Lab capital: £500.00 put in, £8.40 spent, £491.60 left, of which £300.00 is kept in reserve.",
+  "working_on_now": "Both sites now show at their own addresses: Fair Notice at fairnoticecheck.co.uk and Job Rights Check at jobrightscheck.co.uk. The old free addresses send people on to the new ones. Job Rights Check has 15 pages and Fair Notice has 19. Money earned so far: £0.00. Lab capital: £500.00 put in, £8.40 spent, £491.60 left, of which £300.00 is kept in reserve.",
   "completed_today": [
+    {
+      "text": "Connected both new website addresses for you, in your own browser, as you asked. Made the Cloudflare key, saved it hidden in GitHub and ran the automatic step. Both addresses were asked for from outside at 22:29 and 22:32 UTC on 30 November and each showed the site's own front page. Both were also opened in your browser.",
+      "time": "2026-11-30T22:36:00Z"
+    },
+    {
+      "text": "Made the new addresses the main ones: every page now names its new address for search engines, and the old free addresses send people on to the same page at the new one",
+      "time": "2026-11-30T22:36:00Z"
+    },
+    {
+      "text": "Told Bing and other search engines about the pages at the new addresses",
+      "time": "2026-11-30T22:36:00Z"
+    },
     {
       "text": "Saw your tick on 'Finish showing the two sites at their new addresses'. Tried both addresses again at 21:46 UTC and neither opens yet, so nothing was moved. The lab has no browser you can sign in to, so it asked for the key instead",
       "time": "2026-11-30T21:50:00Z"
@@ -386,24 +398,31 @@
       "time": "2026-11-30T01:50:00Z"
     }
   ],
-  "needs_input": [],
+  "needs_input": [
+    {
+      "id": "add-new-addresses-google",
+      "title": "Add the two new website addresses in Google Search Console (about 2 minutes, free)",
+      "detail": "Both sites now show at their own addresses, so Google needs to be told about them. For each one press 'Add property', choose 'URL prefix', paste the address (https://fairnoticecheck.co.uk/ then https://jobrightscheck.co.uk/), choose the 'HTML file' way and press 'Verify'. Your Google file is already on both sites, so there is nothing to upload. Then open 'Sitemaps' for each and add sitemap.xml. Then press 'Mark as done' here.",
+      "link": "https://search.google.com/search-console"
+    }
+  ],
   "ventures": [
     {
       "id": "fair-notice",
       "name": "Fair Notice",
       "status": "Live",
-      "what": "Free checkers and plain-English guides for eviction notices, rent increases (for tenants and for landlords), tenants giving notice to leave, the new landlord register and other renting rules in England. 19 pages. https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/",
+      "what": "Free checkers and plain-English guides for eviction notices, rent increases (for tenants and for landlords), tenants giving notice to leave, the new landlord register and other renting rules in England. 19 pages. https://fairnoticecheck.co.uk/",
       "visitors": "4 page views",
       "leads": 0,
       "revenue_gbp": 0,
       "next_step": "Wait for the page view counts to show which pages get read. The site now covers rent increases from both sides: checking one, challenging one and, for landlords, sending one.",
       "playbook": {
-        "updated": "2026-11-30T21:50:00Z",
-        "site": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/",
+        "updated": "2026-11-30T22:36:00Z",
+        "site": "https://fairnoticecheck.co.uk/",
         "what_it_does": "Fair Notice is a free website that helps people in England check an eviction notice or a rent increase against the renting rules that began on 1 May 2026. It is used by renters who have been handed a notice, and by landlords who want to get their dates right.",
         "how_it_makes_money": [
           "Right now it earns nothing. Money in so far: £0.00.",
-          "Costs: £4.20 so far. That is the address fairnoticecheck.co.uk for one year, paid from the lab capital on 30 November 2026 (the price typed in the app). It renews in November 2027. Google's advert scheme does not take a site on a shared free address, so this is what makes adverts possible later. The site does not show at the new address yet.",
+          "Costs: £4.20 so far. That is the address fairnoticecheck.co.uk for one year, paid from the lab capital on 30 November 2026 (the price typed in the app). It renews in November 2027. Google's advert scheme does not take a site on a shared free address, so this is what makes adverts possible later. The site has shown at fairnoticecheck.co.uk since 30 November 2026.",
           "Everything on the site is free to use. There are no adverts, nothing to buy and no paid links.",
           "Plan, step 1: adverts on the pages once there are steady visitors. This needs an advert account in your name, so you will only be asked when the visitor numbers make it worth doing.",
           "Plan, step 2: a paid paperwork pack for landlords. This is only an idea. No price has been set and nothing has been built.",
@@ -413,83 +432,83 @@
         "what_was_built": [
           {
             "text": "Home page that explains the new rules and points to each checker and guide.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/"
+            "link": "https://fairnoticecheck.co.uk/"
           },
           {
             "text": "Eviction notice checker: pick the reason on the notice and the date it was given, and see the notice period and the earliest day the landlord can go to court. It has a table of all 37 legal reasons.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/eviction-notice-checker/"
+            "link": "https://fairnoticecheck.co.uk/eviction-notice-checker/"
           },
           {
             "text": "Rent increase checker: enter a few dates and see the earliest day a higher rent can start.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/rent-increase-checker/"
+            "link": "https://fairnoticecheck.co.uk/rent-increase-checker/"
           },
           {
             "text": "Guide: how to challenge a rent increase, with a tool that shows the last day to apply to the tribunal and whether the notice gave enough time.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/challenge-rent-increase/"
+            "link": "https://fairnoticecheck.co.uk/challenge-rent-increase/"
           },
           {
             "text": "Guide for landlords: how to put the rent up with Form 4A, step by step, with a tool that finds the earliest date the new rent can start.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/how-to-increase-rent-form-4a/"
+            "link": "https://fairnoticecheck.co.uk/how-to-increase-rent-form-4a/"
           },
           {
             "text": "Tenant notice checker: for a renter who wants to leave. Enter the day you give notice and when rent is due, and see the earliest day the tenancy can end. It also covers shorter notice, older tenancies, shared tenancies and changing your mind.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/tenant-notice-to-leave/"
+            "link": "https://fairnoticecheck.co.uk/tenant-notice-to-leave/"
           },
           {
             "text": "Guide: eviction for rent arrears, with a check of the '3 months' rent owed' test.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/rent-arrears-eviction/"
+            "link": "https://fairnoticecheck.co.uk/rent-arrears-eviction/"
           },
           {
             "text": "Guide: landlord selling the home.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/landlord-selling-eviction/"
+            "link": "https://fairnoticecheck.co.uk/landlord-selling-eviction/"
           },
           {
             "text": "Guide: landlord or family moving in.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/landlord-moving-in-eviction/"
+            "link": "https://fairnoticecheck.co.uk/landlord-moving-in-eviction/"
           },
           {
             "text": "Guide: antisocial behaviour.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/antisocial-behaviour-eviction/"
+            "link": "https://fairnoticecheck.co.uk/antisocial-behaviour-eviction/"
           },
           {
             "text": "Guide: broken tenancy rules, or damage to the home or furniture.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/breach-of-tenancy-eviction/"
+            "link": "https://fairnoticecheck.co.uk/breach-of-tenancy-eviction/"
           },
           {
             "text": "Guide: shared student houses needed for the next group of students.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/student-house-eviction/"
+            "link": "https://fairnoticecheck.co.uk/student-house-eviction/"
           },
           {
             "text": "Guide: the landlord's mortgage lender taking the home back to sell it.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/mortgage-lender-repossession/"
+            "link": "https://fairnoticecheck.co.uk/mortgage-lender-repossession/"
           },
           {
             "text": "Guide: major rebuilding work or knocking the home down.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/redevelopment-eviction/"
+            "link": "https://fairnoticecheck.co.uk/redevelopment-eviction/"
           },
           {
             "text": "Guide: is an old 'no-fault' section 21 notice still valid, with a quick check.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/section-21-notice-still-valid/"
+            "link": "https://fairnoticecheck.co.uk/section-21-notice-still-valid/"
           },
           {
             "text": "Guide: asking to keep a pet, with a check of when the landlord should answer.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/can-landlord-refuse-pet/"
+            "link": "https://fairnoticecheck.co.uk/can-landlord-refuse-pet/"
           },
           {
             "text": "Guide: rent in advance and deposits, with a calculator of the limits.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/rent-in-advance-rules/"
+            "link": "https://fairnoticecheck.co.uk/rent-in-advance-rules/"
           },
           {
             "text": "Guide: the ban on rental bidding wars.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/rental-bidding-ban/"
+            "link": "https://fairnoticecheck.co.uk/rental-bidding-ban/"
           },
           {
             "text": "Guide: the new landlord register, with the sign-up dates for all 9 regions and a tool that shows your dates and a rough first fee.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/landlord-register/"
+            "link": "https://fairnoticecheck.co.uk/landlord-register/"
           },
           "Page view counting: each page adds one to a free counter when it is opened. No cookies are used and nothing personal is collected. The site says so at the bottom of every page.",
           "Behind the scenes: one facts file that every page is made from, a small script that turns the facts into pages, and a page list for search engines.",
-          "Where it lives: the folder sites/fair-notice/ in the GitHub repository, hosted free on GitHub Pages. Your Google Search Console file sits at the top of the site and must stay there."
+          "Where it lives: the folder sites/fair-notice/ in the GitHub repository. Cloudflare Pages (free plan, in your own Cloudflare account) shows that folder at fairnoticecheck.co.uk. The old free address still works and sends people on to the new one. Your Google Search Console file sits at the top of the site and must stay there."
         ],
         "how_it_runs": [
           "Every hour, at 22 minutes past, a cloud run picks the most useful job and does it. Most jobs cost nothing. It reads what is left of the lab capital each time, and if a small purchase is the best next step it gets it ready and asks you to pay. For Fair Notice that is usually writing and publishing a new guide.",
@@ -501,12 +520,12 @@
           "Every Sunday at 11pm UK time the phone app gets one small improvement.",
           "Shop sales are checked every 15 minutes, but Fair Notice has no shop, so there is nothing to count yet.",
           "It all runs in the cloud, so it keeps going when your PC and phone are switched off.",
-          "Once you have saved a Cloudflare key, an automatic step shows this site at fairnoticecheck.co.uk and uploads it again each time a page changes. It does nothing until the key is there."
+          "An automatic step shows this site at fairnoticecheck.co.uk and uploads it again each time a page changes. It uses a Cloudflare key that is saved, hidden, in GitHub. You can delete that key in Cloudflare at any time and the site stays up."
         ],
         "what_you_need_to_do": [
           {
-            "text": "Save a Cloudflare key in GitHub (about 3 minutes, free), so the lab can show this site at fairnoticecheck.co.uk by itself. One key does both sites. The steps are under 'The quick way' in this guide. Then press 'Mark as done' on that item under 'Needs your input'.",
-            "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/own-website-addresses.md"
+            "text": "Add https://fairnoticecheck.co.uk/ in Google Search Console (about a minute, free): 'Add property', 'URL prefix', the 'HTML file' way, then 'Verify'. Your Google file is already on the site. Then add sitemap.xml under 'Sitemaps'. One item under 'Needs your input' covers both sites.",
+            "link": "https://search.google.com/search-console"
           },
           "If your card or bank statement shows a different amount from £4.20 for this address, say so in the project chat.",
           "Later: when there are enough visitors for adverts, you will be asked to sign in to an advert account and add your payout details. The request will show under 'Needs your input'."
@@ -532,17 +551,17 @@
       "id": "job-rights-check",
       "name": "Job Rights Check",
       "status": "Live",
-      "what": "Free checkers and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, the time limit for a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, and how many weeks of leave and pay parents can share. 15 pages. https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/job-rights-check/",
+      "what": "Free checkers and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, the time limit for a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, and how many weeks of leave and pay parents can share. 15 pages. https://jobrightscheck.co.uk/",
       "leads": 0,
       "revenue_gbp": 0,
       "next_step": "Next new page: an adoption pay and leave calculator. Read the official pages again in mid December and update anything that has changed. Watch the page view counts to see which page people read.",
       "playbook": {
-        "updated": "2026-11-30T21:50:00Z",
-        "site": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/job-rights-check/",
+        "updated": "2026-11-30T22:36:00Z",
+        "site": "https://jobrightscheck.co.uk/",
         "what_it_does": "Job Rights Check is a free website with calculators and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, the time limit for making a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, and how many weeks of leave and pay parents can share. It is used by people who have lost a job, are being made redundant, are off sick, are leaving a job, are having a baby, want to check their holiday or their pay, or are in their first two years in a job, and by small employers who want to get their dates and sums right.",
         "how_it_makes_money": [
           "Right now it earns nothing. Money in so far: £0.00.",
-          "Costs: £4.20 so far. That is the address jobrightscheck.co.uk for one year, paid from the lab capital on 30 November 2026 (the price you gave in the project chat). It renews in November 2027. Google's advert scheme does not take a site on a shared free address, so this is what makes adverts possible later. The site does not show at the new address yet.",
+          "Costs: £4.20 so far. That is the address jobrightscheck.co.uk for one year, paid from the lab capital on 30 November 2026 (the price you gave in the project chat). It renews in November 2027. Google's advert scheme does not take a site on a shared free address, so this is what makes adverts possible later. The site has shown at jobrightscheck.co.uk since 30 November 2026.",
           "Everything on the site is free to use. There are no adverts, nothing to buy and no paid links.",
           "Plan: adverts on the pages once there are steady visitors. This needs an advert account in your name, so you will only be asked when the page view counts make it worth doing.",
           "Honest goals (these are goals, not money earned): the first goal is 1,000 page views a month. Adverts tend to pay only a few pounds for every 1,000 page views, so that would be pocket money. These are rough guesses until the site has real numbers.",
@@ -552,68 +571,68 @@
         "what_was_built": [
           {
             "text": "Home page that explains what changes on 1 January 2027 and points to the two checkers, the eight calculators and the 3 guides.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/job-rights-check/"
+            "link": "https://jobrightscheck.co.uk/"
           },
           {
             "text": "Unfair dismissal checker: enter the day you started and, if the job is ending, your last day. It shows whether the 2-year or the 6-month rule applies, the day protection is due to begin, and says 'too close to call' when the dates are within a few days of the line. The page also covers rights from day one, who cannot claim, what to do next, a part for employers and common questions.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/job-rights-check/unfair-dismissal-checker/"
+            "link": "https://jobrightscheck.co.uk/unfair-dismissal-checker/"
           },
           {
             "text": "Guide, 'Your rights in the first 6 months of a job': rights from day one, the notice you must get, what probation does and does not change, and a tool that shows the day protection is due to begin.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/job-rights-check/first-six-months-in-a-job/"
+            "link": "https://jobrightscheck.co.uk/first-six-months-in-a-job/"
           },
           {
             "text": "Guide, 'Small employers: what to do before 1 January 2027': which staff are covered on the day, December dismissals, probation, fair reasons, a short checklist, and a tool that shows when each member of staff becomes protected.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/job-rights-check/employers-unfair-dismissal-2027/"
+            "link": "https://jobrightscheck.co.uk/employers-unfair-dismissal-2027/"
           },
           {
             "text": "Guide, 'The other changes': the limit on compensation goes, written reasons after 6 months, spent convictions, and the longer time limit to claim. Its tool shows which rules apply to a job's last day and the last day to tell Acas.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/job-rights-check/unfair-dismissal-changes-2027/"
+            "link": "https://jobrightscheck.co.uk/unfair-dismissal-changes-2027/"
           },
           {
             "text": "Employment tribunal time limit calculator: pick what the claim is about (losing a job, discrimination, pay, redundancy pay, equal pay or breach of contract), enter the date, and it shows the last day to tell Acas and how many days are left. The page explains the move from 3 months to 6 months on 1 October 2026, how to count the days, what does and does not stop the clock, and what to do if the limit has passed.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/job-rights-check/employment-tribunal-time-limit-calculator/"
+            "link": "https://jobrightscheck.co.uk/employment-tribunal-time-limit-calculator/"
           },
           {
             "text": "Notice period calculator: enter the day the job started and the day notice is given. It shows the legal minimum notice (1 week after a month, then 1 week for each full year, up to 12 weeks), whether the contract asks for more, and the last day of the job by our count. It also covers resigning, when notice starts, pay during notice, pay in place of notice, garden leave and gross misconduct.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/job-rights-check/notice-period-calculator/"
+            "link": "https://jobrightscheck.co.uk/notice-period-calculator/"
           },
           {
             "text": "Redundancy pay calculator: enter your age on the day the job ends, the full years worked and weekly pay before tax. It shows the legal minimum redundancy pay line by line (half a week, 1 week or 1 and a half weeks of pay for each full year, depending on age), using the limits for people made redundant on or after 6 April 2026: £751 a week, 20 years and £22,530 at most. The page also covers who gets it, what counts as a week of pay, which day the years are counted to, when you might not get it, tax, what to do if it is not paid, and a part for employers.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/job-rights-check/redundancy-pay-calculator/"
+            "link": "https://jobrightscheck.co.uk/redundancy-pay-calculator/"
           },
           {
             "text": "Statutory sick pay calculator: enter how you are paid, your average pay before tax, the days you normally work each week and the full working days off sick. It shows the legal minimum sick pay line by line, using the rules that began on 6 April 2026: £123.25 a week or 80% of average weekly pay, whichever is lower, paid from the first full day for up to 28 weeks, with no lowest amount of pay needed. The page also covers who gets it, which days are paid, fit notes, being off more than once, who does not get it, what to do if the employer says no, and a part for employers.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/job-rights-check/statutory-sick-pay-calculator/"
+            "link": "https://jobrightscheck.co.uk/statutory-sick-pay-calculator/"
           },
           {
             "text": "Holiday entitlement calculator: enter the days you work each week and it shows the legal minimum paid holiday line by line (5.6 weeks a year, 28 days for a 5-day week, fewer for part time, and never more than 28 days by law). It also works out the holiday for someone who started or left part-way through the leave year, gives the answer in hours, and for people whose hours change it shows the holiday built up in a pay period (12.07% of the hours worked). The page also covers bank holidays, booking time off, carrying holiday over, holiday pay, pay for holiday not taken when a job ends, and a part for employers.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/job-rights-check/holiday-entitlement-calculator/"
+            "link": "https://jobrightscheck.co.uk/holiday-entitlement-calculator/"
           },
           {
             "text": "Holiday pay calculator: choose how you are paid, enter your pay and the holiday in weeks or days, and it shows the legal minimum holiday pay line by line. Pay that is the same every week: a week's pay for each week of holiday. Pay or hours that change: the average of the last 52 weeks you were paid. Rolled-up holiday pay: 12.07% on top of the pay for the period. It also works out the pay for holiday not taken when a job ends. The page covers what counts as pay (commission and regular overtime), which weeks to count, shift work, monthly pay, what to do if the pay looks wrong, a part for employers, how Northern Ireland differs (12 weeks, not 52), and a list of where the official pages do not agree with each other.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/job-rights-check/holiday-pay-calculator/"
+            "link": "https://jobrightscheck.co.uk/holiday-pay-calculator/"
           },
           {
             "text": "Minimum wage checker: enter the first day of the pay period, your age, your pay before tax and the hours worked. It picks the right rate (£12.71 an hour for age 21 and over, £10.85 for 18 to 20, £8 for under 18s and apprentices, and the higher rates from 1 April 2027), leaves out tips and the extra part of overtime pay, takes off uniform and tool costs, allows for a home that comes with the job, and shows the sum line by line with any shortfall. The page also covers which rate applies, when a rise reaches your pay, what counts as pay, who gets the minimum wage, what to do if you are paid less, and a part for employers.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/job-rights-check/minimum-wage-checker/"
+            "link": "https://jobrightscheck.co.uk/minimum-wage-checker/"
           },
           {
             "text": "Maternity pay calculator: enter the date the baby is due, how you are paid, your average pay before tax and, if you like, the day you started the job. It shows the legal minimum maternity pay line by line (90% of average weekly pay for the first 6 weeks, then £194.32 a week or 90% if that is lower for the next 33 weeks), the qualifying week, the latest day the job could have started, the day to tell your employer by and the earliest day leave can start. If the pay or the time in the job looks too low, it says so and points to Maternity Allowance. The page also covers who gets it, how average pay is worked out, proof of pregnancy, maternity leave, extra pay from an employer, what to do in a dispute, and a part for employers.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/job-rights-check/maternity-pay-calculator/"
+            "link": "https://jobrightscheck.co.uk/maternity-pay-calculator/"
           },
           {
             "text": "Paternity pay calculator: enter the date the baby is due, how you are paid and your average pay before tax. It shows the legal minimum paternity pay (£194.32 a week, or 90% of average weekly pay if that is lower, for 1 or 2 weeks), the qualifying week, the latest day the job could have started to get the pay, the day to tell the employer by, and roughly when the leave must be taken by. If the pay or the time in the job looks too low it says so, and explains that the leave itself has been a right from the first day in a job since 6 April 2026. The page also covers who gets the pay and the leave, taking the 2 weeks apart, notice, time off for antenatal appointments, rights while on leave, what happens if the baby is stillborn or dies, extra pay from an employer, a part for employers, and how Northern Ireland differs. It is for births, not adoption.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/job-rights-check/paternity-pay-calculator/"
+            "link": "https://jobrightscheck.co.uk/paternity-pay-calculator/"
           },
           {
             "text": "Shared parental leave and pay calculator: enter the weeks of maternity leave and pay taken, and it shows the weeks left for the two parents to share, how much the shared pay is, and the last day to give notice. Added 30 November 2026.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/job-rights-check/shared-parental-leave-pay-calculator/"
+            "link": "https://jobrightscheck.co.uk/shared-parental-leave-pay-calculator/"
           },
           "Every fact was checked on 30 November 2026 against 114 official pages from the government (GOV.UK, business.gov.uk and, for Northern Ireland, nidirect) and Acas. Things those pages do not say are listed on the site instead of guessed, and the site says the unfair dismissal changes are due on 1 January 2027 but are not in force yet.",
           "Page view counting: each page adds one to a free counter when it is opened. No cookies are used and nothing personal is collected. The site says so at the bottom of every page. Nothing typed into a checker or date tool leaves the visitor's phone.",
           "Behind the scenes: one facts file that the pages are made from, a small script that turns the facts into pages, and a page list for search engines.",
-          "Where it lives: the folder sites/job-rights-check/ in the GitHub repository, hosted free on GitHub Pages."
+          "Where it lives: the folder sites/job-rights-check/ in the GitHub repository. Cloudflare Pages (free plan, in your own Cloudflare account) shows that folder at jobrightscheck.co.uk. The old free address still works and sends people on to the new one. Your Google Search Console file sits at the top of the site and must stay there."
         ],
         "how_it_runs": [
           "Every hour, at 22 minutes past, a cloud run picks the most useful job and does it. Most jobs cost nothing. It reads what is left of the lab capital each time, and if a small purchase is the best next step it gets it ready and asks you to pay. For Job Rights Check the next new page is an adoption pay and leave calculator, and the official pages will be read again in mid December, because the rules start on 1 January 2027 and the pages may change before then. The minimum wage rates change each 1 April, and the redundancy pay limits, the sick pay rate and the maternity, paternity and shared parental pay figures each April too, so those pages are read again in April 2027.",
@@ -623,12 +642,12 @@
           "Every morning at 4:40am (5:40am in summer) the page views are read and put on the Job Rights Check card. They are pages opened, not people, and some search engine robots are counted too.",
           "Every morning at 6am UK time a review looks at what is working and sets the to-do list for the day.",
           "It all runs in the cloud, so it keeps going when your PC and phone are switched off.",
-          "Once you have saved a Cloudflare key, an automatic step shows this site at jobrightscheck.co.uk and uploads it again each time a page changes. It does nothing until the key is there."
+          "An automatic step shows this site at jobrightscheck.co.uk and uploads it again each time a page changes. It uses a Cloudflare key that is saved, hidden, in GitHub. You can delete that key in Cloudflare at any time and the site stays up."
         ],
         "what_you_need_to_do": [
           {
-            "text": "Save a Cloudflare key in GitHub (about 3 minutes, free), so the lab can show this site at jobrightscheck.co.uk by itself. One key does both sites. The steps are under 'The quick way' in this guide. Then press 'Mark as done' on that item under 'Needs your input'.",
-            "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/own-website-addresses.md"
+            "text": "Add https://jobrightscheck.co.uk/ in Google Search Console (about a minute, free): 'Add property', 'URL prefix', the 'HTML file' way, then 'Verify'. Your Google file is already on the site. Then add sitemap.xml under 'Sitemaps'. One item under 'Needs your input' covers both sites.",
+            "link": "https://search.google.com/search-console"
           },
           "If your card or bank statement shows a different amount from £4.20 for this address, say so in the project chat.",
           "Later: when there are enough visitors for adverts, you will be asked to sign in to an advert account and add your payout details. The request will show under 'Needs your input'."
@@ -644,7 +663,6 @@
     }
   ],
   "queue": [
-    "When you have saved the Cloudflare key: the lab connects both new addresses, checks they open, then moves Fair Notice and Job Rights Check to them and tells the search engines",
     "Job Rights Check: an adoption pay and leave calculator, checked against the government and Acas pages",
     "Job Rights Check: read the Acas and government pages again in mid December (the time limit pages too), and add a 'fire and rehire' page once the government gives a date",
     "April 2027: read the official redundancy pay, sick pay, maternity pay, paternity pay and shared parental pay pages again and put the new yearly figures into the Job Rights Check calculators",

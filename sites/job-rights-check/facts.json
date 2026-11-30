@@ -71,6 +71,41 @@
       "url": "https://www.acas.org.uk/dismissals/dismissals-with-and-without-notice",
       "name": "Acas: dismissals with and without notice",
       "page_date": "Last updated 27 October 2026"
+    },
+    "acas_notify": {
+      "url": "https://www.acas.org.uk/notify-acas",
+      "name": "Acas: notify Acas about making a claim to an employment tribunal",
+      "page_date": "no date shown"
+    },
+    "acas_early_conciliation": {
+      "url": "https://www.acas.org.uk/early-conciliation",
+      "name": "Acas: early conciliation",
+      "page_date": "Last updated 01 October 2026"
+    },
+    "acas_interim": {
+      "url": "https://www.acas.org.uk/interim-relief",
+      "name": "Acas: interim relief",
+      "page_date": "Last updated 10 February 2025"
+    },
+    "acas_redundancy_pay": {
+      "url": "https://www.acas.org.uk/your-rights-during-redundancy/redundancy-pay",
+      "name": "Acas: redundancy pay",
+      "page_date": "Last updated 16 November 2026"
+    },
+    "bizgov_time_employee": {
+      "url": "https://www.business.gov.uk/campaign/employment-changes/employee/employment-tribunal-time-limits/",
+      "name": "business.gov.uk: employment tribunal time limits, for employees",
+      "page_date": "Last updated: 15 November 2026"
+    },
+    "bizgov_time_employer": {
+      "url": "https://www.business.gov.uk/campaign/employment-changes/employers/employment-tribunal-time-limits/",
+      "name": "business.gov.uk: employment tribunal time limits, for employers",
+      "page_date": "Last updated: 15 November 2026"
+    },
+    "govuk_tribunal": {
+      "url": "https://www.gov.uk/employment-tribunals",
+      "name": "GOV.UK: make a claim to an employment tribunal",
+      "page_date": "no date shown on the page"
     }
   },
   "unfair_dismissal": {
@@ -118,6 +153,28 @@
     "compensation_more": "No change to the basis on which compensatory awards are calculated; claims continue to be calculated on actual and projected losses evidenced by the claimant; the vast majority of awards are well below the cap (business.gov.uk). 646 awards reported in 2023/24, median £6,746; the government's reasons for removing the cap (factsheet). The factsheet does not mention the basic award.",
     "written_reasons_today": "GOV.UK dismissal overview: an employee who has completed 2 years' service can ask for a written statement of reasons; the employer must supply it within 14 days of being asked; if dismissed while on Statutory Maternity Leave the employer must give one even if not asked and regardless of length of service. The factsheet says the 2-year period does not apply where the dismissal takes place during pregnancy, maternity leave or adoption leave. That GOV.UK page did not yet mention 1 January 2027.",
     "fixed_term": "Non-renewal of a fixed-term contract on expiry counts as a dismissal, and that stays unchanged. For employees with at least 6 months' qualifying service the employer will need to ensure the non-renewal is a fair dismissal (business.gov.uk, both pages)."
+  },
+  "time_limits": {
+    "_read": "Read at about 11:30 UTC on 30 November 2026 for the tribunal time limit calculator page.",
+    "change": "The law on time limits changed on 1 October 2026. How long you have depends on when the problem happened (Acas time limits page). 6 months if the problem happened on or after 1 October 2026, 3 months if before (GOV.UK). The limit increased from 3 months to 6 months and brings the majority of claims in line with statutory redundancy and equal pay claims (business.gov.uk).",
+    "most_claims": "On or after 1 October 2026: 6 months minus 1 day for most claims. Before: 3 months minus 1 day for most claims, 6 months minus 1 day for a few (statutory redundancy pay, equal pay, certain claims against a trade union, certain claims by members of the armed forces) (Acas).",
+    "how_to_count": "Acas's examples: paid the wrong amount on 30 September 2026, add 3 calendar months then take off 1 day, ends at 11:59pm on 29 December 2026. Paid the wrong amount on 1 October 2026, add 6 calendar months then take off 1 day, ends at 11:59pm on 31 March 2027.",
+    "start_day": "In most cases from the date the problem at work happened. Unfair dismissal: the last day of the notice period, or the date of dismissal if no notice. Discrimination: the most recent date of discrimination included in the claim. Pay and wages: the date not paid correctly (Acas; GOV.UK says the same three). Statutory redundancy pay: the date the job ends (Acas redundancy pay page).",
+    "redundancy_pay": "Statutory redundancy pay claim: 6 months minus 1 day. Contractual redundancy pay claim: 'might only have 3 months minus 1 day'. The time limit starts from the date the job ends (Acas redundancy pay page, 16 November 2026).",
+    "breach_of_contract": "England and Wales: the 6 months applies by the date of the termination of the contract giving rise to the claim, from 1 October 2026 (business.gov.uk, employees). Scotland: the change commenced on 9 November 2026; before it 3 months minus 1 day, on or after it 6 months minus 1 day (Acas and business.gov.uk).",
+    "acas_first": "The first step is to notify Acas, within the time limit. The time limit is paused until early conciliation ends, only if Acas is notified within the limit (Acas time limits page). Early conciliation is voluntary and can last up to 12 weeks; on 30 November 2026 the notify page said the service was very busy and could take around 9 weeks to start (Acas notify page). The process for making a claim, including notifying Acas, has not changed (business.gov.uk).",
+    "does_not_change_limit": "Going through grievance, disciplinary or appeal procedures does not change the time limit; raising the problem with the employer first does not change it (Acas). You may not be able to claim if you miss the deadline, even if it is because you were trying to resolve the dispute directly (GOV.UK).",
+    "late_claims": "You can still make a claim after the limit has passed; it is up to the judge whether to accept it; in most cases time limits are strictly enforced (Acas). Judges still have the discretion to consider out of time claims case by case (business.gov.uk, employees).",
+    "interim_relief": "An application for interim relief must be made within 7 days of the effective date of termination (Acas interim relief page).",
+    "where": "The changes apply to England, Wales and Scotland, and to certain cases heard by industrial tribunals in Northern Ireland (business.gov.uk). There is a different way to claim in Northern Ireland (GOV.UK).",
+    "employers": "Employers are told to amend references from three months to six months in their policies (business.gov.uk, employers).",
+    "official_pages_do_not_say": [
+      "which limit applies when notice was given before 1 October 2026 and the job ended on or after it, or for a problem that started before that day and carried on after it",
+      "how the pause for early conciliation is counted",
+      "which day the count starts from for equal pay and breach of contract claims",
+      "the Acas notify page and the Acas unfair dismissal page still said 'might only have 3 months minus 1 day' on 30 November 2026"
+    ],
+    "lab_choices": "Two things on the calculator are the lab's own careful choices, not official wording: for a job that ended from 1 October to 31 December 2026 it also shows the 3-month date as the safer one, in case notice was given before 1 October; and for breach of contract it counts from the day the contract ended. The line telling employers to keep records for longer is labelled on the page as our suggestion."
   },
   "kept_for_later": "A page on 'fire and rehire' once the government gives an exact date. Spent convictions: the official pages read on 30 November 2026 give one sentence only, so the site says no more than that.",
   "first_months": {

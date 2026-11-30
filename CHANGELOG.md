@@ -4,6 +4,23 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (new Job Rights Check page: tribunal time limit calculator, 11:30 UTC)
+
+- **Job Rights Check went from 5 pages to 6.** The new page is an "Employment tribunal time limit calculator". Pick what the claim is about (losing a job, discrimination, pay, redundancy pay, equal pay or breach of contract), enter the date, and it shows the last day to tell Acas and how many days are left.
+- **Why this page:** the time limit for most claims went from 3 months to 6 months on 1 October 2026. That is two months ago, and older calculators, and even two Acas pages, still say 3 months. People who have just lost a job search for exactly this.
+- **What it covers:** the limits before and after 1 October 2026, how to count the days, which day the clock starts for each kind of claim, the claims with their own limits (redundancy pay, equal pay, breach of contract, and the later date of 9 November 2026 for breach of contract in Scotland), telling Acas first, what does and does not stop the clock, what happens if the limit has passed, a short part for employers, and Northern Ireland.
+- **Every fact was read today on 8 official pages:** 5 from Acas (tribunal time limits, notifying Acas, early conciliation, interim relief, redundancy pay), 2 from business.gov.uk (time limits for employees and for employers) and GOV.UK's "Make a claim to an employment tribunal".
+- **The calculator counts the way Acas does** (add the calendar months, take off 1 day) and gives the same answers as Acas's own two examples: 30 September 2026 ends on 29 December 2026, and 1 October 2026 ends on 31 March 2027.
+- **Where the official pages are silent, the page says so and stays careful:**
+  - They do not say which limit applies when notice was given before 1 October 2026 and the job ended after it. For a job that ended from 1 October to 31 December 2026 the calculator also shows the earlier date as the safe one.
+  - They do not say which day the count starts for an equal pay claim, so no date is shown for that, only the length.
+  - They do not say how the pause while Acas tries to settle things is counted, so the page does not try to add it on.
+- The home page and the "other changes" guide now link to the calculator. The page list for search engines has all 6 pages, and Bing and other search engines are told automatically. Page views are counted on the new page.
+- **Checks:** the calculator was tried with 12 sets of dates in a test browser, 9 links on the site were followed with none broken, and the page does not scroll sideways on a phone. Not tried on a real phone.
+- **The budget was read first, as on every run.** Lab capital: £500.00 put in, £0.00 spent, £500.00 left, of which £200.00 is planned for use and £300.00 is in reserve. Growth budget: £0.00. The ledger and `hq-state.json` agreed. **Nothing was bought**, because neither site has anything on sale yet that a purchase would help.
+- **Nothing new from the owner.** The app's changes were saved first. The three requests about the sites' own website addresses are still open and were not asked again. There are no change requests from the app.
+- The Job Rights Check Venture Guide in the app was refreshed. Money in: £0.00. Money out: £0.00. Lab capital left: £500.00.
+
 ## 2026-11-30 (new Fair Notice guide: challenging a rent increase, 10:30 UTC)
 
 - **Fair Notice went from 17 pages to 18.** The new page is "How to challenge a rent increase in England". It was next on the to-do list.

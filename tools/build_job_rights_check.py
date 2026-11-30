@@ -363,6 +363,11 @@ def src_line(keys):
         "acas_probation": "Acas on probation periods", "acas_probation_dismissal": "Acas on dismissal during probation",
         "acas_time_limits": "Acas on tribunal time limits", "acas_era": "Acas on the Employment Rights Act 2025",
         "acas_notice": "Acas on dismissal with and without notice",
+        "acas_notify": "Acas on notifying it of a claim", "acas_early_conciliation": "Acas on early conciliation",
+        "acas_interim": "Acas on interim relief", "acas_redundancy_pay": "Acas on redundancy pay",
+        "bizgov_time_employee": "business.gov.uk on tribunal time limits for employees",
+        "bizgov_time_employer": "business.gov.uk on tribunal time limits for employers",
+        "govuk_tribunal": "GOV.UK on making a claim to an employment tribunal",
     }
     links = [f'<a href="{SRC[k]}" rel="noopener">{names[k]}</a>' for k in keys]
     return "<p>Sources: " + ", ".join(links[:-1]) + " and " + links[-1] + f". Checked on {CHECKED}.</p>"
@@ -386,6 +391,7 @@ ALL_PAGES = [
     ("first-six-months-in-a-job/", "Your rights in the first 6 months of a job"),
     ("employers-unfair-dismissal-2027/", "Small employers: what to do before 1 January 2027"),
     ("unfair-dismissal-changes-2027/", "Compensation limit, written reasons and time limits: the other changes"),
+    ("employment-tribunal-time-limit-calculator/", "Employment tribunal time limit calculator"),
 ]
 
 DAY_ONE = "\n".join(f"<li>{e(x)}</li>" for x in facts["first_months"]["day_one_rights"])
@@ -625,6 +631,7 @@ g3 = f"""
 <li><b>You must tell Acas first.</b> Acas will offer free "early conciliation". Telling Acas pauses the clock until early conciliation ends, but only if you tell Acas inside the time limit.</li>
 <li>The government says that once you get your certificate from Acas, you have at least 1 month left to make the claim.</li>
 <li>The Acas page on unfair dismissal still said "3 months minus 1 day" when we read it on {CHECKED}. Its newer time limits page and the government pages say 6 months.</li>
+<li>For other kinds of claim, such as pay, discrimination or redundancy pay, use the <a href="../employment-tribunal-time-limit-calculator/">tribunal time limit calculator</a>.</li>
 </ul>
 
 <h2>What stays the same</h2>
@@ -662,6 +669,215 @@ guide("unfair-dismissal-changes-2027/",
       ["employee", "employer", "factsheet", "govuk_dismissal", "govuk_what_to_do", "govuk_eligibility", "acas", "acas_time_limits", "acas_era"],
       RULES_JS)
 
+# ----- Guide 4: the tribunal time limit calculator -----
+# Every rule is on an official page listed in facts.json under "time_limits" (read on CHECKED).
+#  - Most claims: 6 months minus 1 day if the problem happened on or after 1 October 2026, 3 months minus 1 day before it.
+#  - The count is Acas's own: add the calendar months, then take off 1 day. Acas's two examples are checked in the tool.
+#  - Statutory redundancy pay was 6 months minus 1 day before and after, counted from the day the job ends.
+#  - Equal pay: the official pages give the length but not the day the count starts, so no date is shown.
+#  - Breach of contract: the day the contract ended decides (1 October 2026 in England and Wales, 9 November 2026 in Scotland).
+#  - A job that ended from 1 October to 31 December 2026 may have been ended by a notice given before 1 October. The official
+#    pages do not say which limit that falls under, so the tool also shows the earlier, safer date.
+TIME_JS = DATE_JS + """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var OCT=parseDay('2026-10-01'),NOV=parseDay('2026-11-09'),YEAR_END=parseDay('2026-12-31');
+var LABEL={
+ dismissal:['The last day of the job','The last day of your notice period. If you got no notice, the day you were dismissed.'],
+ discrimination:['The most recent date of discrimination in your claim','If it happened more than once, the latest date you want to include.'],
+ pay:['The date you were not paid correctly','For example the pay day when the money was short or missing.'],
+ redundancy:['The date your job ended',''],
+ equalpay:['',''],
+ contract:['The date the contract ended','For example the last day of the job.'],
+ other:['The date the problem at work happened','']
+};
+function limitDay(d,months){return addDays(addMonths(d,months),-1);}
+function show(){
+  var k=$('tkind').value;
+  $('twhererow').className=k==='contract'?'':'hidden';
+  $('tdaterow').className=k==='equalpay'?'hidden':'';
+  $('tdatelabel').firstChild.nodeValue=LABEL[k][0];
+  $('tdatehint').textContent=LABEL[k][1];
+}
+$('tkind').addEventListener('change',show);show();
+$('tgo').addEventListener('click',function(){
+  var k=$('tkind').value,out=$('tout');
+  if(k==='equalpay'){
+    out.innerHTML='<div class="result warn"><div class="big">6 months minus 1 day</div><ul><li>Acas lists equal pay claims among the few that already had 6 months minus 1 day before 1 October 2026.</li><li>The official pages we read do not say which day the count starts from for an equal pay claim, so we do not show a date. <b>Ask Acas for your own date.</b></li><li>You must tell Acas before you can make a claim, and inside the time limit.</li></ul></div>';
+    out.scrollIntoView({behavior:'smooth',block:'nearest'});return;
+  }
+  var d=parseDay($('tdate').value);
+  if(!d){out.innerHTML='<div class="result warn"><div class="big">Please enter the date.</div></div>';return;}
+  var change=(k==='contract'&&$('twhere').value==='scot')?NOV:OCT;
+  var months=(k==='redundancy'||d>=change)?6:3;
+  var last=limitDay(d,months),now=todayDay(),left=Math.round((last-now)/86400000);
+  var items=[];
+  if(k==='redundancy')items.push('<b>Time limit:</b> 6 months minus 1 day. Acas says this is the limit for a statutory redundancy pay claim, counted from the date your job ends. It was already 6 months before 1 October 2026.');
+  else if(k==='contract')items.push('<b>Time limit:</b> '+months+' months minus 1 day. For breach of contract the government says the day the contract ended decides: 6 months if it ended on or after '+(change===NOV?'9 November 2026 in Scotland':'1 October 2026 in England and Wales')+', 3 months if before.');
+  else items.push('<b>Time limit:</b> '+months+' months minus 1 day. '+(months===6?'The date is on or after 1 October 2026, when the limit for most claims became longer.':'The date is before 1 October 2026, so the older, shorter limit applies.'));
+  items.push('<b>How we counted:</b> the way Acas shows it. Start from '+nice(d)+', add '+months+' calendar months, then take off 1 day. The limit ends at 11:59pm on that day.');
+  if(addMonths(d,months).getUTCDate()!==d.getUTCDate())items.push('<b>Take extra care:</b> the month the count lands in is shorter than the one it starts in, so the last day is less certain. Tell Acas well before it.');
+  if(k==='dismissal'&&d>=OCT&&d<=YEAR_END)items.push('<b>Were you given notice before 1 October 2026?</b> The official pages do not say which limit applies when notice was given before that day and the job ended after it. To be safe, treat <b>'+nice(limitDay(d,3))+'</b> as your last day unless Acas tells you otherwise.');
+  if(k==='contract')items.push('The official pages we read do not say which day the count starts from for a breach of contract claim. We counted from the day the contract ended. Check with Acas.');
+  if(k==='discrimination')items.push('If it happened more than once or is still happening, Acas says working out the limit can be complex. Ask Acas.');
+  if(k==='other')items.push('A few claims have their own limit. One example: asking a tribunal for "interim relief" has a limit of 7 days.');
+  if(last<now){
+    items.push('<b>You can still try.</b> Acas says you can still make a claim after the limit has passed and it is up to the judge whether to accept it, but in most cases time limits are strictly enforced. Contact Acas today.');
+  }else{
+    items.push('<b>Telling Acas pauses the clock</b> until early conciliation ends, but only if you tell Acas inside the time limit.');
+    items.push('Raising a grievance or appealing with your employer does <b>not</b> change the time limit.');
+  }
+  items.push('This date is our count from the official rules. It is too important to rest on a website, so check your own date with Acas.');
+  var big=last<now?'The time limit looks to have passed on '+nice(last):'Tell Acas by '+nice(last);
+  var sub=last<now?'':'<p style="margin:.3em 0 0"><b>'+(left===0?'That is today.':left===1?'That is tomorrow.':'That is '+left+' days from today.')+'</b> Do not leave it to the last day.</p>';
+  out.innerHTML='<div class="result '+(last<now?'bad':'warn')+'"><div class="big">'+big+'</div>'+sub+'<ul>'+items.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+"""
+
+g4 = f"""
+<h1>Employment tribunal time limit calculator</h1>
+<p class="lead">The time limit for most employment tribunal claims went up from 3 months to 6 months on 1 October 2026. Choose what your claim is about, enter the date, and see the last day to tell Acas. Free, in plain English, for England, Scotland and Wales.</p>
+<dl class="facts">
+<div><dt>Problem on or after 1 October 2026</dt><dd>6 months minus 1 day, for most claims</dd></div>
+<div><dt>Problem before 1 October 2026</dt><dd>3 months minus 1 day, for most claims</dd></div>
+<div><dt>First step</dt><dd>Tell Acas, inside the time limit</dd></div>
+<div><dt>If you miss it</dt><dd>A judge decides, and limits are strictly enforced</dd></div>
+</dl>
+
+<div class="card" id="time-tool">
+<h2 style="margin-top:0">Work out your last day</h2>
+<label for="tkind">What is the claim about?</label>
+<select id="tkind">
+<option value="dismissal">Losing my job unfairly (unfair dismissal)</option>
+<option value="discrimination">Discrimination</option>
+<option value="pay">Not being paid correctly (pay and wages)</option>
+<option value="redundancy">Statutory redundancy pay not paid</option>
+<option value="equalpay">Equal pay</option>
+<option value="contract">Breach of contract</option>
+<option value="other">Something else</option>
+</select>
+<div id="twhererow" class="hidden">
+<label for="twhere">Where was the job?</label>
+<select id="twhere"><option value="ew">England or Wales</option><option value="scot">Scotland</option></select>
+</div>
+<div id="tdaterow">
+<label for="tdate" id="tdatelabel">The last day of the job<span class="hint" id="tdatehint"></span></label>
+<input type="date" id="tdate">
+</div>
+<button id="tgo" type="button">Show my last day</button>
+<div id="tout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h2>The time limits now</h2>
+<ul>
+<li>Acas says the law on time limits changed on <b>1 October 2026</b>, and that how long you have depends on when the problem happened.</li>
+<li><b>Problem on or after 1 October 2026:</b> 6 months minus 1 day for most claims.</li>
+<li><b>Problem before 1 October 2026:</b> 3 months minus 1 day for most claims.</li>
+<li>GOV.UK says the same: you usually have 6 months if the problem happened on or after 1 October 2026, and 3 months if it happened before.</li>
+<li>The government says the change brings most claims into line with statutory redundancy pay and equal pay claims, which already had 6 months.</li>
+</ul>
+
+<h2>How to count the days</h2>
+<ul>
+<li>Acas's method: <b>add the calendar months, then take off 1 day</b>. The limit ends at 11:59pm on that day.</li>
+<li><b>Acas's example, old limit:</b> paid the wrong amount on 30 September 2026. Add 3 calendar months and take off 1 day. The limit ends at 11:59pm on 29 December 2026.</li>
+<li><b>Acas's example, new limit:</b> paid the wrong amount on 1 October 2026. Add 6 calendar months and take off 1 day. The limit ends at 11:59pm on 31 March 2027.</li>
+<li>One day's difference in the problem, three months' difference in the limit. The calculator above counts the same way.</li>
+</ul>
+
+<h2>Which day does the clock start?</h2>
+<ul>
+<li>Acas says that in most cases the time limit starts from the date the problem at work happened.</li>
+<li><b>Unfair dismissal:</b> in most cases, the last day of your notice period, or the date you were dismissed if your employer gave no notice.</li>
+<li><b>Discrimination:</b> the most recent date of discrimination you are including in your claim.</li>
+<li><b>Pay and wages:</b> the date you were not paid correctly.</li>
+<li><b>Statutory redundancy pay:</b> the date your job ends.</li>
+<li>Acas says working it out can be complex, most of all when there have been several incidents or the problem is still happening. If that is you, ask Acas.</li>
+</ul>
+
+<h2>Claims with their own limits</h2>
+<ul>
+<li><b>Statutory redundancy pay:</b> 6 months minus 1 day, both before and after the change.</li>
+<li><b>Contractual redundancy pay</b> (extra redundancy pay promised in your contract): Acas says you might only have 3 months minus 1 day.</li>
+<li><b>Equal pay:</b> 6 months minus 1 day, both before and after the change.</li>
+<li><b>Certain claims against a trade union, and certain claims by members of the armed forces:</b> Acas lists these as 6 months minus 1 day before the change too.</li>
+<li><b>Breach of contract in England and Wales:</b> the government says the 6 months applies where the contract ended on or after 1 October 2026.</li>
+<li><b>Breach of contract in Scotland:</b> the change came later, on <b>9 November 2026</b>. Before that day it is 3 months minus 1 day.</li>
+<li><b>Interim relief</b> (an urgent application that can go with some unfair dismissal claims): Acas says it must be made within <b>7 days</b> of the day the job ended. Acas has <a href="{SRC["acas_interim"]}" rel="noopener">a page on it</a>.</li>
+</ul>
+
+<h2>You must tell Acas first</h2>
+<ul>
+<li><b>The first step is to tell Acas</b> that you are thinking about a claim. It is free. Acas calls this "notifying" them.</li>
+<li><b>Do it inside your time limit.</b></li>
+<li><b>Telling Acas pauses the clock</b> until early conciliation ends. Acas says this only applies if you tell them inside the time limit.</li>
+<li><b>Early conciliation</b> is when an Acas conciliator speaks to you and your employer separately to help you reach an agreement. It is voluntary for both sides.</li>
+<li>Acas says early conciliation can last <b>up to 12 weeks</b>. When we read its page on {CHECKED}, Acas said its service was very busy and it could take around 9 weeks to start.</li>
+<li>The government's guide to unfair dismissal says that once you get your certificate from Acas, you have at least 1 month left to make the claim.</li>
+<li>You can tell Acas with its <a href="{SRC["acas_notify"]}" rel="noopener">online form</a>.</li>
+</ul>
+
+<h2>What does not stop the clock</h2>
+<ul>
+<li><b>A grievance, a disciplinary or an appeal.</b> Acas says going through these does not change your time limit. If they take a long time, you still need to tell Acas before the limit runs out.</li>
+<li><b>Raising the problem with your employer first.</b> Still worth doing, but the limit stays the same.</li>
+<li>GOV.UK warns that you may not be able to claim if you miss the deadline, even if that is because you were trying to sort it out directly.</li>
+</ul>
+
+<h2>If the time limit has passed</h2>
+<ul>
+<li>Acas says you can still make a claim, and it is up to the judge to decide whether to accept it.</li>
+<li>The government says judges can consider late claims case by case.</li>
+<li><b>Do not count on it.</b> Acas says that in most cases time limits are strictly enforced. Contact Acas straight away.</li>
+</ul>
+
+<h2>For employers</h2>
+<ul>
+<li>The government's guide for employers says to change "three months" to "six months" wherever your policies and letters mention the time limit for a tribunal claim.</li>
+<li>Our suggestion, not an official rule: a claim can now arrive 6 months after the event, and later once early conciliation is added, so keep notes, letters and records of decisions for longer than you used to.</li>
+<li>The steps for a claim have not changed. The person still has to tell Acas first.</li>
+</ul>
+
+<h2>Where this applies</h2>
+<ul>
+<li>The government says the change applies in <b>England, Wales and Scotland</b>.</li>
+<li><b>Northern Ireland</b> has its own tribunals and its own way to claim. The government says the change reaches only certain kinds of case there. If you work in Northern Ireland, do not rely on this page.</li>
+</ul>
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li>Which limit applies when you were given notice before 1 October 2026 and the job ended on or after it. The calculator shows the earlier date as well, to be safe.</li>
+<li>Exactly how the pause for early conciliation is counted. Acas will tell you your own date.</li>
+<li>Which day the count starts from for equal pay and breach of contract claims.</li>
+<li>Some older Acas pages still said "3 months minus 1 day" when we read them on {CHECKED}. Its time limits page, updated on 16 November 2026, and the government pages give the 6 months.</li>
+</ul>
+"""
+faq4 = [
+    ("How long do I have to make an employment tribunal claim?",
+     "Acas says the law changed on 1 October 2026. If the problem happened on or after that date you have 6 months minus 1 day for most claims. If it happened before, you have 3 months minus 1 day for most claims. You must tell Acas first, inside that time limit."),
+    ("When did the tribunal time limit change from 3 months to 6 months?",
+     "On 1 October 2026, for problems at work that happened on or after that date. For breach of contract claims in Scotland the change came on 9 November 2026."),
+    ("How do I work out 6 months minus 1 day?",
+     "Acas says to add 6 calendar months to the date of the problem, then take off 1 day. Its example: paid the wrong amount on 1 October 2026, the time limit ends at 11:59pm on 31 March 2027."),
+    ("Does telling Acas stop the clock?",
+     "Acas says that when you notify it, your time limit is paused until early conciliation ends. This only applies if you notify Acas within your time limit. Early conciliation can last up to 12 weeks."),
+    ("Does a grievance or an appeal extend the time limit?",
+     "No. Acas says going through grievance, disciplinary or appeal procedures does not change your time limit. You still need to notify Acas before the limit runs out."),
+    ("Can I still claim if I missed the time limit?",
+     "Acas says you can still make a claim and it is up to the judge to decide whether to accept it. However, in most cases time limits are strictly enforced."),
+    ("What is the time limit to claim redundancy pay?",
+     "Acas says that for a statutory redundancy pay claim you have 6 months minus 1 day, starting from the date your job ends. For a contractual redundancy pay claim you might only have 3 months minus 1 day."),
+]
+guide("employment-tribunal-time-limit-calculator/",
+      "Employment tribunal time limit calculator: 6 months from October 2026",
+      "Free calculator for the employment tribunal time limit in England, Scotland and Wales. It rose from 3 months to 6 months on 1 October 2026. Enter your date to see the last day to tell Acas.",
+      g4, faq4,
+      ["acas_time_limits", "acas_notify", "acas_early_conciliation", "acas_interim", "acas_redundancy_pay", "bizgov_time_employee", "bizgov_time_employer", "govuk_tribunal", "employee"],
+      TIME_JS)
+
 # ---------- Home ----------
 home = f"""
 <h1>Check your job rights, free</h1>
@@ -674,6 +890,7 @@ home = f"""
 <div class="tools">
 <a href="first-six-months-in-a-job/"><b>Your first 6 months in a job</b>The rights you have from day one, the notice you must get, what probation does and does not change, and the day your protection begins.</a>
 <a href="employers-unfair-dismissal-2027/"><b>Small employers: before 1 January 2027</b>Which staff are covered on the day, December dismissals, probation, fair reasons and a short list to work through.</a>
+<a href="employment-tribunal-time-limit-calculator/"><b>Tribunal time limit calculator</b>The limit for most claims went from 3 months to 6 months on 1 October 2026. Pick the kind of claim, enter the date and see the last day to tell Acas.</a>
 <a href="unfair-dismissal-changes-2027/"><b>The other changes</b>The limit on compensation goes, written reasons after 6 months, spent convictions, and 6 months to claim. With a tool for your own date.</a>
 </div>
 

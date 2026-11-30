@@ -32,6 +32,10 @@ on:
         description: "Also check that ntfy.sh behaves as expected (uses a throwaway topic)"
         type: boolean
         default: false
+      test_alert:
+        description: "Send one test alert to the owner's phone (to the saved topic)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -59,6 +63,10 @@ jobs:
         env:
           NTFY_TOPIC: ""
         run: node tools/notify.mjs selftest
+
+      - name: Send a test alert to the owner's phone (only when asked)
+        if: github.event_name == 'workflow_dispatch' && inputs.test_alert
+        run: node tools/notify.mjs test
 
       - name: Alerts for a change to the dashboard figures
         if: github.event_name == 'push'

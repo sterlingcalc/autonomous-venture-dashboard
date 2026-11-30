@@ -118,6 +118,7 @@
   var SALT_RE = /^[0-9a-f]{8,64}$/, HASH_RE = /^[0-9a-f]{64}$/;
   var ALERT_TYPES = [
     { id: "venture_launched", label: "New venture launched", urgent: false },
+    { id: "venture_updated", label: "A new page or tool is published", urgent: false },
     { id: "sales_up", label: "Sales or revenue increase", urgent: false },
     { id: "needs_you", label: "New item in \"What I need to do\"", urgent: true },
     { id: "venture_problem", label: "A venture hits an error or goes offline", urgent: true },
@@ -168,7 +169,12 @@
   function cleanTopic(raw) {
     var t = String(raw == null ? "" : raw).trim().replace(/^https?:\/\//i, "").replace(/^ntfy\.sh\//i, "").replace(/\/+$/, "");
     if (!t) return "";
-    return /^[A-Za-z0-9_-]{1,64}$/.test(t) ? t : null;
+    if (!/^[A-Za-z0-9_-]{1,64}$/.test(t)) return null;
+    // A long name that is the same text twice over was pasted twice by mistake (this happened on
+    // 30 Nov 2026: alerts went to the doubled name while the phone followed the single one).
+    var half = t.length / 2;
+    if (half >= 12 && half % 1 === 0 && t.slice(0, half) === t.slice(half)) t = t.slice(0, half);
+    return t;
   }
 
   // Makes whatever is in users.json safe to use: the admin first, then the users the admin added.

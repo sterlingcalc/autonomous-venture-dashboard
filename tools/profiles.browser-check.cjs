@@ -87,6 +87,21 @@ async function world(browser, { ntfy = 'up', storage } = {}) {
   await w.open();
   check('starting PIN unlocks', await w.tryPin('0000'));
   await w.admin();
+  // Pasting a topic name into a box that already holds it must not give the name twice over
+  // (30 Nov 2026: that sent every automatic alert to a topic the owner's phone did not follow).
+  const pasted = await w.page.evaluate(() => {
+    const box = document.getElementById('ntfy-topic');
+    document.getElementById('topic-suggest').click();
+    const name = box.value;
+    const data = new DataTransfer(); data.setData('text', ' ' + name + '\n');
+    const e = new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true });
+    const untouched = box.dispatchEvent(e);
+    const result = { name, after: box.value, stopped: !untouched };
+    box.value = '';
+    return result;
+  });
+  check('a random topic name is made', /^venture-[0-9a-f]{20}$/.test(pasted.name));
+  check('pasting the topic name again replaces it, it is not doubled', pasted.stopped && pasted.after === pasted.name);
   await w.page.fill('#u-admin-pin', '4821');
   await w.press('close-admin');
   await w.page.waitForTimeout(400);

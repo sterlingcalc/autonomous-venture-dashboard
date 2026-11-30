@@ -30,6 +30,7 @@
 //   node tools/notify.mjs diff before.json after.json    work out and send alerts for a change to data.json
 //   node tools/notify.mjs inbox --out alerts.json        read the mailbox, check the websites, list alerts to send
 //   node tools/notify.mjs send alerts.json               send a list made by "inbox"
+//   node tools/notify.mjs test                           send one test alert to the owner's phone (the saved topic)
 //   node tools/notify.mjs selftest                       check that ntfy.sh behaves the way this script expects
 
 import { readFile, writeFile } from "node:fs/promises";
@@ -74,6 +75,21 @@ export function diffAlerts(before, after, now = Date.now()) {
     }
     if (num(v.revenue_gbp) > num(old.revenue_gbp)) {
       out.push({ type: "sales_up", title: `${v.name}: money in is up`, message: `Confirmed money in went from ${money(old.revenue_gbp)} to ${money(v.revenue_gbp)}.`, tags: ["moneybag"] });
+    }
+  }
+
+  // New pages and tools. The Venture Guide lists every live page with its link, so a link that was
+  // not there before is a page that has just been published.
+  for (const v of a.ventures || []) {
+    const old = oldVentures.get(ventureId(v));
+    if (!old || !old.playbook) continue;
+    const built = (x) => (x && x.playbook && Array.isArray(x.playbook.what_was_built) ? x.playbook.what_was_built : []).filter((l) => l && typeof l.link === "string" && l.link);
+    const had = new Set(built(old).map((l) => l.link));
+    const fresh = built(v).filter((l) => !had.has(l.link));
+    if (fresh.length === 1) {
+      out.push({ type: "venture_updated", title: `${v.name}: new page published`, message: cut(fresh[0].text, 300) || "Open the dashboard to see it.", tags: ["page_facing_up"], click: fresh[0].link });
+    } else if (fresh.length > 1) {
+      out.push({ type: "venture_updated", title: `${v.name}: ${fresh.length} new pages published`, message: cut(fresh.map((l) => cut(l.text, 90)).join(" | "), 300) || "Open the dashboard to see them.", tags: ["page_facing_up"] });
     }
   }
 
@@ -267,7 +283,8 @@ export async function sendAlerts(alerts, { env = process.env, settings, http = {
       message: cut(alert.message, 500) || cut(alert.title, 120),
       priority: alert.priority || (urgentTypes.has(alert.type) ? 5 : alert.type === "sales_up" ? 4 : 3),
       tags: alert.tags || [],
-      click: DASHBOARD,
+      // An alert may open one of the lab's own pages. Anything else opens the dashboard.
+      click: typeof alert.click === "string" && alert.click.startsWith(DASHBOARD) ? alert.click : DASHBOARD,
     });
     let ok = false, code = 0;
     for (let attempt = 0; attempt < 3 && !ok; attempt++) {
@@ -347,6 +364,17 @@ async function main(argv) {
     return;
   }
 
+  if (command === "test") {
+    // A real alert to the owner's phone, sent the same way as every automatic one, so it proves
+    // the saved topic name and the phone agree. Sent even when every kind is switched off.
+    const settings = MB.normaliseAlerts(await readJson(path.join(ROOT, "alerts.json")));
+    console.log(MB.cleanTopic(process.env.NTFY_TOPIC) ? "Using the topic name kept as a repository secret." : settings.topic ? "Using the topic name saved from the app." : "No topic name has been saved.");
+    const when = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/London" });
+    const sent = await sendAlerts([{ type: "test", title: "Test alert from the Venture Lab", message: `Phone alerts are working. Sent at ${when} UK time by the same robot that sends the automatic ones.`, tags: ["white_check_mark"] }], { settings });
+    if (sent !== 1) { console.log("::error::The test alert was not sent."); process.exitCode = 1; }
+    return;
+  }
+
   if (command === "selftest") {
     // Uses a throwaway topic, so nothing reaches anyone's phone.
     const topic = "vt-selftest-" + MB.randomHex(10);
@@ -375,7 +403,7 @@ async function main(argv) {
     return;
   }
 
-  console.log("Usage: node tools/notify.mjs diff <before.json> <after.json> | inbox [--out file] | send <file> | selftest");
+  console.log("Usage: node tools/notify.mjs diff <before.json> <after.json> | inbox [--out file] | send <file> | test | selftest");
   process.exitCode = 1;
 }
 

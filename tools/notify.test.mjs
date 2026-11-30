@@ -377,3 +377,37 @@ test("a done mark is left for next time when a file cannot be read", () => {
   assert.deepEqual(r.files, {});
   assert.ok(r.problem);
 });
+
+test("a topic name pasted twice over is put right, and ordinary names are left alone", () => {
+  const one = "venture-0123456789abcdef0123";
+  assert.equal(MB.cleanTopic(one + one), one);
+  assert.equal(MB.cleanTopic("https://ntfy.sh/" + one + one), one);
+  assert.equal(MB.cleanTopic(one), one);
+  assert.equal(MB.cleanTopic("testtest"), "testtest"); // short names may repeat on purpose
+  assert.equal(MB.cleanTopic("abcdefghijklabcdefghijkm"), "abcdefghijklabcdefghijkm");
+  assert.equal(MB.normaliseAlerts({ topic: one + one }).topic, one);
+});
+
+test("a newly published page gets its own alert, which can be switched off", async () => {
+  const page = (n) => ({ text: `Page ${n}`, link: `https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/x/p${n}/` });
+  const venture = (pages) => ({ id: "x", name: "X", status: "Live", revenue_gbp: 0, playbook: { what_was_built: ["Plain line", ...pages] } });
+  const before = { ventures: [venture([page(1)])] };
+  assert.deepEqual(diffAlerts(before, { ventures: [venture([page(1)])] }, NOW), []);
+  const one = diffAlerts(before, { ventures: [venture([page(1), page(2)])] }, NOW);
+  assert.equal(one.length, 1);
+  assert.equal(one[0].type, "venture_updated");
+  assert.equal(one[0].title, "X: new page published");
+  assert.equal(one[0].message, "Page 2");
+  const two = diffAlerts(before, { ventures: [venture([page(1), page(2), page(3)])] }, NOW);
+  assert.equal(two[0].title, "X: 2 new pages published");
+  // A brand-new venture is announced once, not once more for each of its pages.
+  assert.deepEqual(diffAlerts({ ventures: [] }, { ventures: [venture([page(1)])] }, NOW).map((a) => a.type), ["venture_launched"]);
+
+  const posts = [];
+  const http = { retryDelayMs: 0, fetch: async (url, o) => { posts.push(JSON.parse(o.body)); return { ok: true, status: 200 }; } };
+  await sendAlerts([...one, { type: "needs_you", title: "N", message: "n", click: "https://example.com/" }], { env: {}, settings: { topic: "t" }, http, log: () => {} });
+  assert.equal(posts[0].priority, 3);
+  assert.equal(posts[0].click, page(2).link); // opens the new page
+  assert.equal(posts[1].click, "https://sterlingcalc.github.io/autonomous-venture-dashboard/"); // never an outside address
+  assert.equal(await sendAlerts(one, { env: {}, settings: { topic: "t", types: { venture_updated: false } }, http, log: () => {} }), 0);
+});

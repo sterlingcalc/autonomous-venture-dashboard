@@ -697,7 +697,7 @@
 
   function suggestTopic() {
     $("ntfy-topic").value = "venture-" + MB.randomHex(10);
-    $("alerts-msg").textContent = "New name made. Add this exact name in the ntfy app, then press Save alerts.";
+    $("alerts-msg").textContent = "New name made. Add this exact name in the ntfy app, then press Save alerts. There is no need to paste it back in here.";
   }
 
   function openAdmin() {
@@ -782,6 +782,14 @@
     $("alerts-save").addEventListener("click", saveAlerts);
     $("alerts-test").addEventListener("click", testAlert);
     $("topic-suggest").addEventListener("click", suggestTopic);
+    // Pasting a name replaces what is in the box. Before this, pasting into a box that already
+    // held the name gave the name twice over, and alerts went to a topic no phone followed.
+    $("ntfy-topic").addEventListener("paste", function (e) {
+      var text = e.clipboardData && e.clipboardData.getData ? e.clipboardData.getData("text") : "";
+      if (!text || !text.trim()) return;
+      e.preventDefault();
+      this.value = text.trim();
+    });
 
     $("open-request").addEventListener("click", function () { openRequest(""); });
     $("close-request").addEventListener("click", function () { closeDialog($("request")); });

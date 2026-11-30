@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (new probation period guide on Job Rights Check, 23:27 UTC)
+
+- **A new page for small employers and staff:** [Probation periods: the rules, and how they fit the 6-month rule](https://jobrightscheck.co.uk/probation-period-rules/). It covers how long a probation can be, what must be written down, review meetings, passing, extending and dismissal during probation.
+- **It has a tool.** Enter the first day in the job, the length of the probation and any extension. It shows the day the probation ends, the day protection from unfair dismissal begins, and which comes first. If the two are within two weeks it warns that notice can tip a dismissal over the line.
+- **Why this page.** The Six-Month Rule Kit (£19) is written for small employers, but most of the site's pages are for workers. Employers looking up probation rules before 1 January 2027 are the people most likely to want the kit. Once the pay link exists, the "For employers" box will show on this page by itself.
+- **Where the facts come from.** All five Acas pages on probation periods, read today. Each shows "Last updated 7 October 2026". Acas gives no usual length for a probation and does not say what happens if the end date passes with nothing said, and the page says so plainly. The date comparison and the short list for employers are the lab's own work and are labelled that way.
+- **Checked before it went live.** The tool was tried in a test browser with 9 sets of dates, the whole page was read through as plain text, and it fits a phone screen with no sideways scroll.
+- The page is linked from the home page, the "first 6 months" guide and the small employers guide. Job Rights Check now has 17 pages and its sales page.
+- **Still waiting on you:** the Stripe account question in the project chat. Nothing can be sold until that is answered. This run left the packs and the shop alone.
+- Nothing was bought. Lab capital left: £491.60. Growth budget: £0.00. Money earned so far: £0.00.
+
 ## 2026-11-30 (both addresses added in Google Search Console, done for you, 23:20 UTC)
 
 - **Both new addresses are now in Google Search Console, and Google has read both page lists.** Fair Notice: 20 pages found. Job Rights Check: 17 pages found. Search Console showed "Success" for both.

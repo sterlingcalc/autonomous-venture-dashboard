@@ -375,6 +375,8 @@ def src_line(keys):
         "govuk_what_to_do": "GOV.UK on what to do if you are dismissed", "govuk_dismissal": "GOV.UK on dismissal",
         "govuk_fair": "GOV.UK on fair dismissals", "acas": "Acas on unfair dismissal",
         "acas_probation": "Acas on probation periods", "acas_probation_dismissal": "Acas on dismissal during probation",
+        "acas_probation_process": "Acas on a fair process for probation", "acas_probation_reviews": "Acas on probation reviews",
+        "acas_probation_extension": "Acas on extending probation",
         "acas_time_limits": "Acas on tribunal time limits", "acas_era": "Acas on the Employment Rights Act 2025",
         "acas_notice": "Acas on dismissal with and without notice",
         "acas_notify": "Acas on notifying it of a claim", "acas_early_conciliation": "Acas on early conciliation",
@@ -492,6 +494,7 @@ ALL_PAGES = [
     ("unfair-dismissal-checker/", "Unfair dismissal checker: do I have long enough in the job?"),
     ("first-six-months-in-a-job/", "Your rights in the first 6 months of a job"),
     ("employers-unfair-dismissal-2027/", "Small employers: what to do before 1 January 2027"),
+    ("probation-period-rules/", "Probation periods: the rules, and how they fit the 6-month rule"),
     ("unfair-dismissal-changes-2027/", "Compensation limit, written reasons and time limits: the other changes"),
     ("employment-tribunal-time-limit-calculator/", "Employment tribunal time limit calculator"),
     ("notice-period-calculator/", "Notice period calculator: how much notice must an employer give?"),
@@ -554,6 +557,7 @@ g1 = f"""
 <li>Acas says employers might want probation to end before someone gets protection from unfair dismissal, but that this "does not avoid legal risks". Protection from discrimination, whistleblowing rights and your contract all apply during probation.</li>
 <li><b>If you are dismissed during probation,</b> Acas says the employer must give the correct notice, and should follow a fair procedure and give the reasons in writing.</li>
 <li>Acas says employees have a right to ask to be accompanied to meetings that could end in dismissal. It adds that this might not apply to some probation review meetings.</li>
+<li>Our <a href="../probation-period-rules/">guide to probation periods</a> covers reviews, extensions and passing, with a tool for your own dates.</li>
 </ul>
 
 <h2>What changes once you reach 6 months</h2>
@@ -643,6 +647,7 @@ g2 = f"""
 <li>Acas says employers might want probation to end before someone gets protection from unfair dismissal, but that this "does not avoid legal risks", because other protections apply during probation: discrimination, whistleblowing and breach of contract.</li>
 <li>Acas also says probations of 6 months or less might not suit every role, for example technical or specialist ones.</li>
 <li><b>Dismissing during probation:</b> Acas says it should be a last resort. Give the correct notice, follow a fair procedure, give the reasons in writing, and make reasonable adjustments for disabled employees.</li>
+<li>Our <a href="../probation-period-rules/">guide to probation periods</a> has what Acas says on reviews, extensions and passing, and a tool that shows whether a probation ends before protection begins.</li>
 </ul>
 
 <h2>Fixed-term contracts and notice</h2>
@@ -3796,6 +3801,193 @@ guide("adoption-pay-leave-calculator/",
        "acas_adoption_returning", "acas_surrogacy_adoption"],
       ADOPT_JS)
 
+# ---------- Guide: probation periods ----------
+# Every rule here is on one of the five Acas probation pages (see "probation" in facts.json). The tool only compares two
+# dates: the start date plus the probation length (and any extension), and the day protection from unfair dismissal is
+# due to begin, worked out the same way as the date tool on the other guides. The comparison is the site's own.
+PB = facts["probation"]
+PB_EXPECT = "\n".join(f"<li>{e(x)}</li>" for x in PB["expectations"])
+PB_COVERS = "\n".join(f"<li>{e(x)}</li>" for x in PB["review_covers"])
+PB_PLAN = "\n".join(f"<li>{e(x)}</li>" for x in PB["extension_plan"])
+PB_NOT = "\n".join(f"<li>{x}</li>" for x in PB["official_pages_do_not_say"])
+PROBATION_JS = DATE_JS + """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var CHANGE=parseDay('__CHANGE__');
+function months(n){return n+(n===1?' month':' months');}
+$('pgo').addEventListener('click',function(){
+  var s=parseDay($('pstart').value);
+  if(!s){$('pout').innerHTML='<div class="result warn"><div class="big">Please enter the start date.</div></div>';return;}
+  var len=+$('plen').value,ext=+$('pext').value,total=len+ext;
+  var pEnd=addMonths(s,total),six=addMonths(s,6),two=addMonths(s,24),now=todayDay(),from,why;
+  if(two<CHANGE){from=two;why='2 years in the job is reached on <b>'+nice(two)+'</b>. That is before the rule changes on 1 January 2027, so the 2-year rule decides it.';}
+  else if(six<=CHANGE){from=CHANGE;why='6 months in the job is reached on <b>'+nice(six)+'</b>, '+(six<CHANGE?'before the rule changes':'the day the rule is due to change')+'. Acas says someone will be protected if they already have at least 6 months\\' service on 1 January 2027. If the job ends before that day, the 2-year rule still applies.';}
+  else{from=six;why='That is the day 6 months in the job is reached. It is after 1 January 2027, when the 6-month rule is due to start.';}
+  var gap=Math.round((from-pEnd)/86400000),items=[];
+  items.push('<b>The probation:</b> '+months(len)+(ext?' plus an extension of '+months(ext)+', which is '+months(total)+' in all':'')+'. '+months(total)+' after the start date is <b>'+nice(pEnd)+'</b>.');
+  items.push('<b>Protection from unfair dismissal</b> '+(from<=now?'began':'is due to begin')+' on <b>'+nice(from)+'</b>. '+why);
+  var kind,big;
+  if(gap>0){
+    kind='ok';big='By our count, this probation is over before protection from unfair dismissal begins';
+    items.push('That leaves <b>'+gap+(gap===1?' day':' days')+'</b> between the two dates.');
+    if(gap<=14)items.push('<b>That is a small gap.</b> The government says the legal minimum notice (1 week, once someone has worked for a month) counts as time in the job, whether or not it is given. A dismissal in the last week or two before the date can fall on the other side of it. Get advice first.');
+    items.push('Acas says employers might want probation to end before protection begins, but that this "does not avoid legal risks". Protection from discrimination, whistleblowing rights and the contract all apply during probation.');
+  }else{
+    kind='warn';big=gap===0?'This probation runs right up to the day protection from unfair dismissal begins':'This probation runs past the day protection from unfair dismissal begins';
+    if(gap<0)items.push('The probation would still be running for <b>'+(-gap)+(gap===-1?' day':' days')+'</b> after protection begins.');
+    items.push('From <b>'+nice(from)+'</b> the employer needs a <b>fair reason</b> and a <b>fair process</b> to dismiss'+(gap<0?', even if the probation has not finished':'')+'. Protection depends on time in the job, not on what the probation wording says.');
+    items.push('Acas says having protection does not mean an employee cannot be dismissed. Employers can still dismiss fairly after 6 months.');
+    if(ext)items.push('Extending a probation does not move the day protection begins.');
+  }
+  items.push('We count to the same day of the month. A contract may count the last day of probation differently, and the official pages do not spell out how the 6 months is counted to the day. Within a week or so of a date, get advice.');
+  items.push('For a job that is ending, use the <a href="../unfair-dismissal-checker/">full checker</a>, which looks at the last day of the job too.');
+  $('pout').innerHTML='<div class="result '+kind+'"><div class="big">'+big+'</div><ul>'+items.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul></div>';
+  $('pout').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""".replace("__CHANGE__", UD["starts"])
+PB_LEN = "".join(f'<option value="{n}"{" selected" if n == 6 else ""}>{n} month{"" if n == 1 else "s"}</option>' for n in range(1, 13))
+PB_EXT = '<option value="0">No extension</option>' + "".join(f'<option value="{n}">{n} month{"" if n == 1 else "s"}</option>' for n in (1, 2, 3, 4, 5, 6))
+g_pb = f"""
+<h1>Probation periods: the rules, and how they fit the 6-month rule</h1>
+<p class="lead">No law says a job must have a probation period, or how long one can be. But from 1 January 2027 protection from unfair dismissal is due to begin after 6 months in a job in England, Scotland and Wales, so the length of a probation matters more than it did. This is what Acas says, for staff and for small employers, with a tool for your own dates.</p>
+<dl class="facts">
+<div><dt>Does the law require one?</dt><dd>No</dd></div>
+<div><dt>How long can it be?</dt><dd>Any length</dd></div>
+<div><dt>Unfair dismissal protection</dt><dd>After 6 months, from 1 January 2027</dd></div>
+<div><dt>Extending a probation</dt><dd>Confirm it before the first period ends</dd></div>
+</dl>
+<div class="card" id="probation-tool">
+<h2 style="margin-top:0">Does the probation end before protection begins?</h2>
+<label for="pstart">The first day in the job</label>
+<input type="date" id="pstart">
+<label for="plen">Length of the probation period <span class="hint">As written in the contract or written statement.</span></label>
+<select id="plen">{PB_LEN}</select>
+<label for="pext">Any extension <span class="hint">Leave as "No extension" if there is none.</span></label>
+<select id="pext">{PB_EXT}</select>
+<button id="pgo" type="button">Compare the dates</button>
+<div id="pout" aria-live="polite"></div>
+</div>
+<p>{NOT_YET}</p>
+
+<h2>The basics</h2>
+<ul>
+<li><b>No legal requirement.</b> Acas says there is no legal requirement to have a probation period, and they can be any length of time.</li>
+<li><b>What it is for.</b> Acas says probation can help to identify an employee's training needs and give them the support they need to do the job well.</li>
+<li><b>The terms must be written down.</b> Acas says employers must set out the terms and conditions of probation in the employee's written statement of employment particulars, or in the contract if there is one. They should also be in any relevant policy.</li>
+<li><b>Say what passing looks like.</b> Acas says employers should set out expectations for successfully completing probation. Its examples:
+<ul>
+{PB_EXPECT}
+</ul></li>
+<li><b>Managers.</b> Acas says employers should make sure managers are trained in handling probation periods.</li>
+</ul>
+
+<h2>Your rights during probation</h2>
+<p>Acas says "day one" employment rights apply during a probation period. They include:</p>
+<ul>
+{DAY_ONE}
+</ul>
+<ul>
+<li><b>Sick leave and sick pay.</b> Acas says employees can take time off sick during probation, following the employer's usual process, and are entitled to sick pay. Our <a href="../statutory-sick-pay-calculator/">statutory sick pay calculator</a> shows the legal minimum.</li>
+<li><b>Pension.</b> Acas says an employer can delay enrolment for up to 3 months, and must enrol an employee who asks.</li>
+<li><b>Notice from the employer.</b> Acas says the employer must give the correct notice to end someone's employment. Our <a href="../notice-period-calculator/">notice period calculator</a> shows the legal minimum, which is 1 week once someone has worked for a month.</li>
+<li><b>Leaving during probation.</b> Acas says an employee must give the correct notice too: the legal minimum, or the notice set out in the contract or written statement.</li>
+</ul>
+
+<h2>Review meetings</h2>
+<ul>
+<li>Acas says probation reviews should always involve meeting the employee to discuss their progress, and the meeting should be one-to-one.</li>
+<li><b>How many is up to the employer.</b> Acas says employers should decide how many reviews to have and when. It describes regular formal reviews during the probation and a final review to discuss the outcome.</li>
+<li>Acas says employees should also have regular informal check-ins throughout probation.</li>
+<li><b>Keep a record.</b> Acas says managers should keep records of probation reviews and share them with the employee after each meeting.</li>
+<li><b>Off sick on the day?</b> Acas says the employer should rearrange the review.</li>
+</ul>
+<p>Acas says a review is a chance to:</p>
+<ul>
+{PB_COVERS}
+</ul>
+
+<h2>Passing probation</h2>
+<ul>
+<li>Acas says that when an employee successfully completes probation, the employer should confirm it in writing, for example in a letter or email.</li>
+<li><b>Terms can change.</b> Acas says employees should check which terms change when they complete probation. They might get more benefits, or a longer notice period. It says the employer must give the employee their new terms of employment.</li>
+<li><b>If you do not understand what is expected,</b> Acas says to raise it early with your employer.</li>
+</ul>
+
+<h2>Extending a probation period</h2>
+<ul>
+<li><b>When.</b> Acas says an employer might extend probation when the employee's performance is not satisfactory at the end of it and they are likely to improve with more support or training.</li>
+<li><b>Clear conditions.</b> Acas says an employer should have clear conditions for when it can extend probation, explained in the probation policy if there is one.</li>
+<li><b>In writing.</b> Acas says the employer should tell the employee in writing about an extension, and must do so if the terms of probation are part of the employee's contract.</li>
+<li><b>Before the first period ends.</b> Acas says to confirm an extension before the original probation period ends, and that "failing to do this could be a breach of contract".</li>
+<li><b>Update the written statement.</b> Acas says to update the employee's written statement of employment particulars within one month.</li>
+<li><b>Time off work.</b> Acas says an employee who has been off work can still pass without an extension, and the employer can use reasonable evidence of performance to decide. If absence means performance cannot be properly assessed, it might be appropriate to extend. Acas says employers must not discriminate in the way they handle extensions due to absence.</li>
+<li><b>An extension does not move the 6-month point.</b> Protection from unfair dismissal depends on time in the job, not on the probation wording. The tool at the top shows both dates.</li>
+</ul>
+<p>Acas says the plan for an extension should cover:</p>
+<ul>
+{PB_PLAN}
+</ul>
+
+<h2>Dismissal during probation</h2>
+<ul>
+<li><b>A last resort.</b> Acas says dismissing an employee during probation should be a last resort. It also says that if an employee still fails their probation, they are likely to be dismissed.</li>
+<li><b>Notice.</b> Acas says the employer must give the correct notice.</li>
+<li><b>Process and reasons.</b> Acas says the employer should follow a fair procedure and give the reasons in writing, for example in a letter or email.</li>
+<li><b>Someone with you.</b> Acas says employees have a right to ask to be accompanied to meetings that could result in dismissal. It says this right might not apply to some or all probation review meetings, but employers can offer it if they want to.</li>
+<li><b>Disabled employees.</b> Acas says employers must make reasonable adjustments, which might include allowing an employee to be accompanied to review meetings.</li>
+<li><b>Appeals.</b> Acas says a probation policy should include how to appeal decisions, including probation reviews and the final outcome.</li>
+<li><b>Some rights need no time in the job.</b> Protection from discrimination and from dismissal for an "automatically unfair" reason applies from the first day. Our <a href="../first-six-months-in-a-job/">guide to the first 6 months</a> lists them.</li>
+</ul>
+
+<h2>Probation and the 6-month rule</h2>
+<ul>
+<li>Acas says the Employment Rights Act 2025 does not affect probation periods. There is still no legal requirement to have one, and they can be any length.</li>
+<li>Acas says that from 1 January 2027 protection from unfair dismissal will become a right after 6 months in a job, and someone will be protected if they already have at least 6 months' service on that day.</li>
+<li>Acas says employers might want probation periods to end before someone gets that protection, but that this "does not avoid legal risks".</li>
+<li>Acas also says probations of 6 months or less might not be appropriate for all roles.</li>
+<li>Acas says having protection does not mean an employee cannot be dismissed. Employers can still dismiss employees fairly after 6 months.</li>
+<li>The government says: if you use a contractual probation period, consider how it will work with a 6-month qualifying period. Our <a href="../employers-unfair-dismissal-2027/">guide for small employers</a> has the rest.</li>
+</ul>
+
+<h2>A short list for employers</h2>
+<p>This is our own plain checklist, built from the official points above. It is not a legal requirement.</p>
+<ol>
+<li><b>Work out both dates for each new starter</b> with the tool at the top: the end of probation, and the day protection begins.</li>
+<li><b>Choose a length that suits the role.</b> A short probation is not right for every job, as Acas points out.</li>
+<li><b>Put the reviews in the diary on day one,</b> with the final review well before the end date, so there is time to confirm an extension before the first period runs out.</li>
+<li><b>Write up each review</b> and give the employee a copy.</li>
+<li><b>Check the written terms</b> say what passing looks like and when the probation can be extended.</li>
+<li><b>Confirm the result in writing,</b> whether it is a pass, an extension or a dismissal.</li>
+</ol>
+
+<h2>What the official pages do not say</h2>
+<ul>
+{PB_NOT}
+</ul>
+"""
+faq_pb = [
+    ("Is a probation period a legal requirement?",
+     "No. Acas says there is no legal requirement to have a probation period, and they can be any length of time. Acas says employers must set out the terms of probation in the written statement of employment particulars, or the contract if there is one."),
+    ("How long can a probation period be?",
+     "Any length. Acas does not give a usual length. It says probations of 6 months or less might not be appropriate for all roles. From 1 January 2027, protection from unfair dismissal is due to begin after 6 months in a job, whatever the probation wording says."),
+    ("Can my employer extend my probation?",
+     "Acas says an employer might extend probation when performance is not satisfactory at the end of it and the employee is likely to improve with more support or training. It says to confirm an extension before the original probation period ends, and that failing to do this could be a breach of contract."),
+    ("Does a probation of under 6 months avoid the new unfair dismissal rule?",
+     "It can mean the probation ends before protection begins, but Acas says this does not avoid legal risks. Protection from discrimination, whistleblowing rights and the contract apply during probation. Protection from unfair dismissal depends on time in the job, and the government says legal minimum notice counts as time in the job."),
+    ("Can I be dismissed during my probation period?",
+     "Yes, but Acas says it should be a last resort. The employer must give the correct notice, and should follow a fair procedure and give the reasons in writing. Protection from discrimination and from dismissal for an automatically unfair reason needs no minimum time in the job."),
+    ("Do I get sick pay and holiday during probation?",
+     "Acas says day one rights apply during probation, including the minimum wage and paid holiday. It also says employees can take time off sick during probation and are entitled to sick pay."),
+]
+guide("probation-period-rules/",
+      "Probation period rules: length, reviews, extension and the 6-month rule from 2027",
+      "What Acas says about probation periods in England, Scotland and Wales: length, reviews, extending, passing and dismissal. With a tool that shows whether a probation ends before unfair dismissal protection begins.",
+      g_pb, faq_pb,
+      ["acas_probation", "acas_probation_process", "acas_probation_reviews", "acas_probation_extension", "acas_probation_dismissal",
+       "acas", "employer", "factsheet", "acas_notice_dismissal"],
+      PROBATION_JS)
+
 # ---------- Home ----------
 home = f"""
 <h1>Check your job rights, free</h1>
@@ -3807,6 +3999,7 @@ home = f"""
 <h2 id="guides">Guides</h2>
 <div class="tools">
 <a href="first-six-months-in-a-job/"><b>Your first 6 months in a job</b>The rights you have from day one, the notice you must get, what probation does and does not change, and the day your protection begins.</a>
+<a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="employers-unfair-dismissal-2027/"><b>Small employers: before 1 January 2027</b>Which staff are covered on the day, December dismissals, probation, fair reasons and a short list to work through.</a>
 <a href="employment-tribunal-time-limit-calculator/"><b>Tribunal time limit calculator</b>The limit for most claims went from 3 months to 6 months on 1 October 2026. Pick the kind of claim, enter the date and see the last day to tell Acas.</a>
 <a href="notice-period-calculator/"><b>Notice period calculator</b>The legal minimum notice from an employer, from 1 week up to 12 weeks by years worked, the notice when you resign, and the last day of the job by our count.</a>

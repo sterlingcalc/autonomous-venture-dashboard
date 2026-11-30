@@ -771,6 +771,21 @@
       "url": "https://www.acas.org.uk/leave-and-pay-when-you-have-a-child-through-surrogacy/adoption-leave-and-pay",
       "name": "Acas: Surrogacy rights at work, adoption leave and pay",
       "page_date": "Last updated 15 May 2026"
+    },
+    "acas_probation_process": {
+      "url": "https://www.acas.org.uk/probation-periods/following-a-fair-process",
+      "name": "Acas: probation periods, following a fair process",
+      "page_date": "Last updated 7 October 2026"
+    },
+    "acas_probation_reviews": {
+      "url": "https://www.acas.org.uk/probation-periods/reviews",
+      "name": "Acas: probation periods, reviews",
+      "page_date": "Last updated 7 October 2026"
+    },
+    "acas_probation_extension": {
+      "url": "https://www.acas.org.uk/probation-periods/extension",
+      "name": "Acas: probation periods, extension",
+      "page_date": "Last updated 7 October 2026"
     }
   },
   "unfair_dismissal": {
@@ -1393,5 +1408,49 @@
       "<b>What happens to the pay if the placement ends.</b> Acas says the leave ends 8 weeks after the placement ended. The pages we read do not say what happens to the pay.",
       "<b>Shared parental leave for adopters.</b> GOV.UK has a separate page on it, which we did not read today. Our shared parental leave calculator is about births."
     ]
+  },
+  "probation": {
+    "_read": "Read at about 23:25 UTC on 30 November 2026 for the probation period page: all five parts of the Acas guide to probation periods (what probation is, following a fair process, reviews, extension, dismissal), each showing 'Last updated 7 October 2026'. Not read: the law itself, any GOV.UK page on probation (none was found), and any Northern Ireland page. The helper that reads pages quotes short pieces only, so longer rules are in our own words. Read again around 15 December 2026 and in the last week of December with the other unfair dismissal pages.",
+    "no_legal_requirement": "There's no legal requirement to have a probation period. And they can be any length of time (Acas, what probation is).",
+    "what_it_is_for": "Probation can help identify an employee's training needs and give an employee the support they need to do their job well (Acas, what probation is).",
+    "in_writing": "Employers must set out the terms and conditions of probation in employees' written statements of employment particulars, or employees' contracts if they have them. They should also include them in any relevant policy, if there is one (Acas, following a fair process).",
+    "expectations": [
+      "meeting targets and objectives",
+      "satisfactory attendance",
+      "doing mandatory training"
+    ],
+    "expectations_wording": "Employers should set out expectations for successfully completing probation (Acas, following a fair process).",
+    "policy_appeals": "A probation policy should include how to appeal decisions, including probation reviews and the final probation outcome (Acas, following a fair process).",
+    "managers": "Employers should make sure managers are trained in handling probation periods (Acas, following a fair process).",
+    "employee_leaving": "An employee who leaves during probation must give their employer the correct notice: the minimum statutory notice period, or the notice period set out in their contract or written statement (Acas, what probation is).",
+    "reviews": "Probation reviews should always involve meeting with an employee to discuss their progress. The meeting should be one-to-one. Employers should decide how many reviews to have and when to have them. Acas describes regular formal reviews during the probation period and a final review to discuss the outcome of probation, and says employees should also have regular informal check-ins (Acas, reviews).",
+    "review_covers": [
+      "check the employee's progress and performance",
+      "discuss the employee's wellbeing",
+      "give constructive feedback",
+      "talk about what the employee needs to perform well at work"
+    ],
+    "review_records": "Managers should keep records of probation reviews and share the records with the employee after each review meeting. If an employee is off sick for their probation review, their employer should rearrange it (Acas, reviews).",
+    "passing": "When an employee successfully completes probation, the employer should confirm it in writing, for example in a letter or email. The employer must give the employee their new terms of employment. Employees should check which terms change when they complete probation: they might get access to more employee benefits, or have a longer notice period (Acas, following a fair process).",
+    "extension_when": "An employer might extend probation when the employee's performance is not satisfactory at the end of probation and they are likely to improve with more support or training. An employer should have clear conditions for when they can extend probation, explained in the probation policy if there is one (Acas, extension).",
+    "extension_in_writing": "An employer should tell the employee in writing about an extension. They must do this if the terms of probation are part of the employee's contract (Acas, extension).",
+    "extension_plan": [
+      "the length of the extension",
+      "what review points there will be",
+      "expectations for improving performance, including any training",
+      "when the final review will happen"
+    ],
+    "extension_timing": "Confirm an extension before the original probation period ends: failing to do this could be a breach of contract. Update the employee's written statement of employment particulars within one month (Acas, extension).",
+    "extension_absence": "An employee who has been off work can still successfully complete their probation without extension. An employer can use reasonable evidence of performance to decide if an employee will pass. Sometimes absence means the employer cannot properly assess someone's performance, and it might be appropriate to extend probation in this case. Employers must not discriminate in the way they handle probation extensions due to absence (Acas, extension).",
+    "failing": "If an employee still fails their probation, they are likely to be dismissed (Acas, dismissal).",
+    "accompanied": "Employees have a right to request to be accompanied to meetings that could result in dismissal. The right to be accompanied might not apply for some or all of an employee's probation review meetings, but employers can offer this if they want to (Acas, dismissal).",
+    "after_six_months": "Having protection from unfair dismissal does not mean an employee cannot be dismissed. Employers can still dismiss employees fairly after 6 months of employment (Acas, what probation is).",
+    "official_pages_do_not_say": [
+      "<b>A usual length.</b> Acas gives no typical length for a probation period. It says only that they can be any length, and that 6 months or less might not suit every role.",
+      "<b>What happens if the end date passes and nothing is said.</b> The Acas pages do not say whether the employee is then treated as having passed. Look at the contract, and ask Acas if it matters.",
+      "<b>Whether notice can be shorter during probation.</b> Acas says only that the correct notice must be given: the legal minimum or what the contract says.",
+      "<b>How the 6 months is counted to the day.</b> Our tool counts to the same day of the month. Within a week or so of a date, get advice."
+    ],
+    "our_own": "The tool's comparison of the probation end date with the day protection begins, and the short list for employers, are the site's own work built from the official points, and the page says so."
   }
 }

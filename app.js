@@ -130,7 +130,7 @@
     var shops = s.platforms || [];
     var active = shops.filter(function (p) { return p.status === "connected" || p.status === "problem"; });
     if (!active.length) {
-      return '<p class="empty">No shops are connected yet, so there are no sales to show. Once your shop keys are added in GitHub, sales appear here within 15 minutes.</p>';
+      return '<p class="empty">None of the businesses built here has a shop yet, so there are no sales to show. Only shops that belong to these businesses are counted.</p>';
     }
     var cell = function (label, p) {
       p = p || {};

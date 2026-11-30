@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (Google file added, sales tracking kept to lab businesses, 03:10 UTC)
+
+- **Added the Google Search Console file** the owner sent (`google1cb4a31f034c98dd.html`) at the top of the site. This file must stay in place.
+- **Sales tracking now covers only businesses built in this lab**, as the owner asked. A shop is read only when it is linked to one of the lab's businesses. The owner's older stores are ignored, even if their keys were ever saved. No lab business has a shop yet, so the dashboard shows no sales.
+- Withdrew the request for shop keys. The repository stays public.
+- **Needs you (1 item):** press Verify in Google Search Console, then add the page list `sites/fair-notice/sitemap.xml` under Sitemaps.
+- Money in: £0.00. Money out: £0.00.
+
 ## 2026-11-30 (app updates itself, sales check added, 02:44 UTC)
 
 - **The phone app now keeps itself up to date.** It checks for new figures when you open it, when you pull down, and every minute while it is open. A green "Last synced" badge shows when it last got through. With no signal it shows the copy saved on the phone and the badge turns amber.

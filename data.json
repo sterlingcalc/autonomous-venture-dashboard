@@ -1,10 +1,18 @@
 {
-  "ui_version": 2,
-  "last_updated": "2026-11-30T02:44:00Z",
+  "ui_version": 3,
+  "last_updated": "2026-11-30T03:10:00Z",
   "total_profit_gbp": 0,
   "active_streams": 0,
   "working_on_now": "The first business is live: Fair Notice, a free website that checks eviction notices and rent increases against the new renting rules in England. Next I am adding more pages so more people find it.",
   "completed_today": [
+    {
+      "text": "Added the Google Search Console file to the site, as you asked",
+      "time": "2026-11-30T03:10:00Z"
+    },
+    {
+      "text": "Sales tracking now counts only shops that belong to businesses built here. Your older stores are ignored",
+      "time": "2026-11-30T03:10:00Z"
+    },
     {
       "text": "The app now checks for new figures every minute, when you open it and when you pull down, and shows a 'Last synced' badge",
       "time": "2026-11-30T02:44:00Z"
@@ -40,14 +48,9 @@
   ],
   "needs_input": [
     {
-      "title": "Add the new site to Google Search Console",
-      "detail": " Google will not list the new pages until it knows about them. Sign in with your Google account, choose 'URL prefix', enter https://sterlingcalc.github.io/autonomous-venture-dashboard/ and pick the 'HTML file' option. Then tell me the file name in the project chat (it looks like google1234abcd.html). I will do the rest.",
-      "link": "https://search.google.com/search-console/welcome"
-    },
-    {
-      "title": "Add your shop keys so sales show up in the app",
-      "detail": " The app now checks Stripe, Shopify and WooCommerce every 15 minutes, but no keys are saved yet, so it shows no sales. Open the link, press 'New repository secret' and add the ones for the shops you use: STRIPE_SECRET_KEY; SHOPIFY_STORE_DOMAIN and SHOPIFY_ACCESS_TOKEN; WOO_URL, WOO_CONSUMER_KEY and WOO_CONSUMER_SECRET. Use read-only keys. This dashboard is public, so anyone who finds it will be able to see the sales totals.",
-      "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/settings/secrets/actions"
+      "title": "Press Verify in Google Search Console, then add the page list",
+      "detail": " The file Google asked for is now on the site. Open Search Console and press Verify. Then open 'Sitemaps' in the menu, type sites/fair-notice/sitemap.xml and press Submit, so Google finds every page.",
+      "link": "https://search.google.com/search-console"
     }
   ],
   "ventures": [
@@ -65,7 +68,7 @@
     "Add pages for the most searched eviction reasons",
     "Add a checker for tenants giving notice to leave",
     "Start counting visitors",
-    "Get the site listed on Google (needs you, see above)",
+    "Get the site listed on Google (needs you to press Verify, see above)",
     "Set up a way to earn once visitors arrive"
   ],
   "accounts": [

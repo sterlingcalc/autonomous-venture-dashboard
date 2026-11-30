@@ -1,5 +1,5 @@
 {
-  "_note": "Settings for the sales check (tools/sync-sales.mjs). Never put keys or shop addresses here: this file is public. 'ventures' says which business each shop belongs to, using the exact name shown on the dashboard, or leave it empty. Set 'recent_sales_to_show' to 0 to stop listing single sales.",
+  "_note": "Settings for the sales check (tools/sync-sales.mjs). Only shops that belong to a business built in this lab are tracked. A shop is read only when its line under 'ventures' holds the exact name of a business listed in data.json. Leave a line empty and that shop is ignored, even if its keys are saved. Never link a shop or payment account that also takes money for a business outside this lab. Never put keys or shop addresses here: this file is public. Set 'recent_sales_to_show' to 0 to stop listing single sales.",
   "currency": "GBP",
   "recent_sales_to_show": 10,
   "ventures": {

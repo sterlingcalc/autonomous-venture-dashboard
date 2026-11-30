@@ -6,6 +6,9 @@
 // by .github/workflows/sync-sales.yml, and can be run by hand:  node tools/sync-sales.mjs
 //
 // Rules this script keeps:
+//  - Only shops that belong to a business built in this lab are read. A shop is read only when
+//    tools/sales-sync.config.json links it to a business listed under "ventures" in data.json.
+//    Any other shop is ignored, even if its keys have been saved. Older, outside shops stay out.
 //  - A shop whose keys are not set is skipped quietly. Nothing fails.
 //  - This repository is public, so only amounts, times and the shop name are written.
 //    No customer names, emails, order numbers, shop addresses or keys ever reach a file or the log.
@@ -373,20 +376,25 @@ export async function runSync({ env, dataText, config = {}, now = Date.now(), ht
   const currency = String(config.currency || "GBP").toUpperCase();
   const recentLimit = Number.isInteger(config.recent_sales_to_show) ? config.recent_sales_to_show : 10;
   const since = dayStart(now, DAYS - 1);
+  const labVentures = new Set((Array.isArray(data.ventures) ? data.ventures : []).map((v) => String(v?.name || "").trim()).filter(Boolean));
   const warnings = [];
   const platforms = [];
   let recent = [];
 
   for (const { id, name } of PLATFORMS) {
-    const venture = String(config.ventures?.[id] || "");
+    const wanted = String(config.ventures?.[id] || "").trim();
+    // Only a shop linked to a business that exists in this lab may be read.
+    const venture = labVentures.has(wanted) ? wanted : "";
     const before = old?.platforms?.find((p) => p.id === id);
-    const state = setupState(id, env);
+    const state = venture ? setupState(id, env) : "unlinked";
     const entry = {
       id, name, venture, status: "not_set_up", note: "",
       today: emptyPeriod(), last_7_days: emptyPeriod(), last_30_days: emptyPeriod(), other_currencies: [],
     };
 
-    if (state === "none") {
+    if (state === "unlinked") {
+      log(`${name}: not linked to a lab business, so it is not read.`);
+    } else if (state === "none") {
       log(`${name}: no keys set, skipped.`);
     } else if (state === "partly") {
       entry.note = `Some of the ${name} details are missing, so it was skipped.`;

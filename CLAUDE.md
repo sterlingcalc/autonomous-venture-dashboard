@@ -18,12 +18,15 @@ Every run happens in Anthropic's cloud. There is no local PC, no local folder, n
 
 This repository is the only one the lab may read from or change. Never use any other repository, even if one is attached to the project or appears in the account. If this repository is not already in the workspace, attach it with the `add_repo` tool (push access) and clone it. The cloud cannot create new GitHub repositories. If a venture needs its own address, add a `needs_input` item asking the owner to create an empty public repository, and keep building in the `sites/` folder meanwhile.
 
+`google1cb4a31f034c98dd.html` at the top of the repository is the owner's Google Search Console file. Never delete, move or change it, or Google drops the site.
+
 ## Sales figures on the dashboard
 
 - `.github/workflows/sync-sales.yml` runs `tools/sync-sales.mjs` every 15 minutes. It reads paid sales from Stripe, Shopify and WooCommerce with keys kept in the repository's secrets, and writes the `sales` block of `data.json`. A shop with no keys is skipped.
+- **Only sales of businesses built in this lab are tracked. The owner's older stores are ignored** (owner's rule, 30 Nov 2026). A shop is read only when `tools/sales-sync.config.json` links it to a business listed under `ventures` in `data.json`. Never link a shop or payment account that also takes money for a business outside this lab, and never ask the owner for keys to an older store. When a lab business gets its own shop, link it there and ask the owner for that shop's read-only keys.
 - The `sales` block belongs to that script. Never edit or remove it, and keep it in place when you change the rest of `data.json`. The script never touches any other line.
 - Sales in that block are not profit. Only change `total_profit_gbp` or a venture's `revenue_gbp` when the money is confirmed, as before.
-- `tools/sales-sync.config.json` says which business each shop belongs to. Never put keys or shop addresses in it.
+- Never put keys or shop addresses in `tools/sales-sync.config.json`.
 - When `index.html` or `app.js` change, raise `ui_version` in `data.json` and the number after `app.js?v=` in `index.html`, so phones pick up the new screen.
 
 ## How to work

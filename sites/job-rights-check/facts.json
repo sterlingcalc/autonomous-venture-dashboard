@@ -211,6 +211,61 @@
       "url": "https://www.business.gov.uk/campaign/employment-changes/employers/statutory-sick-pay/",
       "name": "business.gov.uk: Statutory Sick Pay changes, guidance for employers",
       "page_date": "Last updated: 15 November 2026"
+    },
+    "govuk_holiday": {
+      "url": "https://www.gov.uk/holiday-entitlement-rights",
+      "name": "GOV.UK: Holiday entitlement, Entitlement",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_holiday_calc": {
+      "url": "https://www.gov.uk/holiday-entitlement-rights/calculate-leave-entitlement",
+      "name": "GOV.UK: Holiday entitlement, Calculate leave entitlement",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_holiday_pay": {
+      "url": "https://www.gov.uk/holiday-entitlement-rights/holiday-pay",
+      "name": "GOV.UK: Holiday entitlement, Holiday pay",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_holiday_booking": {
+      "url": "https://www.gov.uk/holiday-entitlement-rights/booking-time-off",
+      "name": "GOV.UK: Holiday entitlement, Booking time off",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_holiday_leaving": {
+      "url": "https://www.gov.uk/holiday-entitlement-rights/taking-holiday-before-leaving-a-job",
+      "name": "GOV.UK: Holiday entitlement, Taking holiday before leaving a job",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_holiday_reforms": {
+      "url": "https://www.gov.uk/government/publications/simplifying-holiday-entitlement-and-holiday-pay-calculations/holiday-pay-and-entitlement-reforms-from-1-january-2024",
+      "name": "GOV.UK guidance: Holiday pay and entitlement reforms from 1 January 2024",
+      "page_date": "Updated 1 April 2024"
+    },
+    "govuk_holiday_sums": {
+      "url": "https://www.gov.uk/government/publications/calculating-holiday-entitlement-for-workers/how-to-calculate-holiday-entitlement-for-workers-on-different-types-of-contract",
+      "name": "GOV.UK guidance: How to calculate holiday entitlement for workers on different types of contract",
+      "page_date": "Published 5 November 2019"
+    },
+    "acas_holiday": {
+      "url": "https://www.acas.org.uk/checking-holiday-entitlement",
+      "name": "Acas: How much holiday someone gets",
+      "page_date": "Last updated 01 October 2026"
+    },
+    "acas_irregular": {
+      "url": "https://www.acas.org.uk/irregular-hours-and-part-year-workers",
+      "name": "Acas: Irregular hours and part-year workers, building up holiday",
+      "page_date": "Last updated 22 April 2026"
+    },
+    "acas_bank_holidays": {
+      "url": "https://www.acas.org.uk/checking-holiday-entitlement/bank-holidays-and-christmas",
+      "name": "Acas: Bank holidays and Christmas",
+      "page_date": "Last updated 1 October 2026"
+    },
+    "nidirect_holiday": {
+      "url": "https://www.nidirect.gov.uk/articles/holiday-entitlements",
+      "name": "nidirect: Holiday entitlements (Northern Ireland)",
+      "page_date": "No date shown on the page"
     }
   },
   "unfair_dismissal": {
@@ -402,6 +457,39 @@
       "<b>What happens when your working days change from week to week.</b> The daily rate depends on the days you would have worked in that week. Acas says to agree the days with your employer.",
       "<b>Whether an employer can claim sick pay back from the government.</b> The pages we read do not say.",
       "<b>One difference in wording.</b> GOV.UK tells employees it is 80% of \"normal weekly earnings\" and tells employers it is 80% of \"average weekly earnings\". The employer pages explain how the average is worked out."
+    ]
+  },
+  "holiday": {
+    "_read": "Read at about 16:30 UTC on 30 November 2026 for the holiday entitlement calculator page: the five parts of the GOV.UK 'Holiday entitlement' guide, two GOV.UK guidance pages, three Acas pages and nidirect. The print versions of the two Acas guides could not be read (the site refuses automatic readers), so the normal pages were read instead.",
+    "weeks_a_year": 5.6,
+    "most_days": 28,
+    "percent_of_hours_worked": 12.07,
+    "minimum": "'legally entitled to 5.6 weeks' paid holiday a year (known as statutory leave entitlement or annual leave)', including agency workers, workers with irregular hours and part-year workers (GOV.UK, entitlement). 'By law, workers are entitled to 5.6 weeks' statutory paid holiday a year', whether they work full time, part time or under a zero-hours contract; 'Workers accrue (build up) holiday from the day they start working' (Acas). 'All full-year workers, except those who are genuinely self-employed' (GOV.UK reforms guidance).",
+    "five_days_and_part_time": "5 days a week: 'must receive at least 28 days' paid annual leave a year' (GOV.UK); 'statutory paid holiday is 28 days a year (5 x 5.6)' (Acas). Part time: 'if they work 3 days a week, they must get at least 16.8 days' leave a year (3 x 5.6)' (GOV.UK and Acas).",
+    "limit": "'Statutory paid holiday entitlement is limited to 28 days. For example, staff working 6 days a week are only entitled to 28 days' paid holiday' (GOV.UK). 'This rule applies regardless of how many days a week someone works' (Acas). 'In practice, this cap only affects a worker if they work for more than 5 days a week' (GOV.UK guide to the sums).",
+    "bank_holidays": "'Bank or public holidays do not have to be given as paid leave.' 'An employer can choose to include bank holidays as part of a worker's statutory annual leave' (GOV.UK). 'Whether a worker has to work on bank holidays is up to their employer'; someone who works on one 'must still get their full 5.6 weeks'; some employers give bank holidays in addition; if a bank holiday falls on a day a part-timer does not usually work 'the employer cannot make them use that day as part of their holiday entitlement' (Acas, bank holidays).",
+    "in_hours_and_shifts": "'Statutory Leave = annual entitlement in days x average working day in hours'; 'average working day = hours worked per week / days worked per week'; the limit is taken as '28 days of the average working day'. Shifts: '(Shifts per shift pattern / Calendar days per shift pattern) x 7', then the lower of 5.6 weeks x average shifts a week or 28 days' worth of shifts; not for shifts of different lengths (GOV.UK guide to the sums, 2019).",
+    "irregular_and_part_year": "Irregular hours: 'where the number of hours they work in a pay period often or always changes'. Part-year: 'where there are periods of at least a week in a leave year where they do not need to work and are not paid' (GOV.UK). 'Their entitlement will be 12.07% of the hours they worked in a pay period. It must be rounded up to the nearest hour if the entitlement is 0.5 of an hour or more' (GOV.UK, calculate leave). 'the hours can be rounded down (to zero if it is less than 30 minutes)'; for someone paid weekly who works 4 hours a week or less it may be appropriate to 'round up to the next half hour or hour'; applies to 'leave years beginning on or after 1 April 2024'; 12.07% is '5.6 weeks of statutory annual leave divided by 46.4 working weeks of the year' (GOV.UK reforms guidance). Built up 'on the last day of the pay period'; 'the most holiday they can accrue in a year is 28 days'; usually includes zero-hours, casual and bank contracts; a fixed rota of 15 hours one week and 20 the next is not irregular (Acas).",
+    "starting_part_way": "'Leave entitlement for full leave year x (months started / 12) rounded up to the next half or whole day'; the first month begins on the first day of the job, in a view the guide says 'is not legally binding' (GOV.UK guide to the sums). 'a worker gets one-twelfth of their leave in each month'; 28 days gives 7 days after the third month; starting on 13 January gives 2.5 days for January; the employer can instead work out the first month 'pro-rata' (GOV.UK, calculate leave). 'During the first year of employment, employers must round up part days to the nearest half day' (Acas).",
+    "leave_year": "'An employer should tell their staff the dates of their statutory leave year as soon as they start working, for example, it might run from 1 January to 31 December.' If the contract does not set it: 'on the first day of a new job (if started after 1 October 1998)', 'on 1 October (if started on or before 1 October 1998)' (GOV.UK, calculate leave).",
+    "leaving_part_way": "'Leave entitlement for full year x Proportion of leave year in employment'; 'calculates leave based on calendar days in employment (not days spent working)' (GOV.UK guide to the sums). 'A worker is entitled to a proportion of a full year's holiday entitlement if their employment contract: lasts for less than a year; ends part way through a holiday year' (Acas). 'Employers must pay for untaken statutory leave, even if the worker is dismissed for gross misconduct'; payment in place of leave is only allowed when someone leaves; the worker may be able to take what is left during notice; the employer 'must not take money from their final pay unless it's been agreed beforehand in writing' (GOV.UK, before leaving a job).",
+    "rounding": "'Employers cannot round down part days. During the first year of employment, employers must round up part days to the nearest half day. After that, they can choose to round them up, but they do not have to' (Acas). 'you must not round the entitlement down'; 'Answers are rounded up to the same accuracy as in the statutory holiday entitlement calculator' (GOV.UK guide to the sums).",
+    "booking": "'at least twice as long as the amount of leave a worker wants to take, plus 1 day', for example 3 days' notice for 1 day's leave. An employer can refuse or cancel with 'as much notice as the amount of leave requested, plus 1 day' (11 days for 10 days' leave), can refuse leave at a certain time but 'cannot refuse to let workers take the leave at all', and can tell staff to take leave with notice 'at least twice as long as the leave'. The contract applies if it says something different (GOV.UK, booking time off). 'This is calendar days, not working days' (Acas, bank holidays).",
+    "carry_over": "'The worker's contract says how many days' leave they can carry over'; with 28 days 'a maximum of 8 days'; off sick, 'up to 20 of their 28 days' for regular hours for the whole year and 'up to 28 days' for irregular hours or part of the year (GOV.UK, calculate leave). Taken 'by the end of the period of 18 months starting from the end of the leave year in which it was accrued'; family leave and cases where the employer refused or gave no reasonable chance also carry over (GOV.UK reforms guidance).",
+    "sick_and_family_leave": "Workers 'build up holiday entitlement while off work sick', during 'maternity, paternity, or adoption leave', and can 'request holiday at the same time as sick leave' (GOV.UK).",
+    "holiday_pay": "'Workers are entitled to a week's pay for each week of statutory leave that they take.' Regular hours and fixed pay: 'A worker's pay for a week'. Irregular hours and part-year: 'average pay from the previous 52 weeks (only counting weeks in which they were paid)'. Rolled-up holiday pay only for irregular-hours and part-year workers, '12.07% of a worker's total pay', 'clearly marked as a separate item on each payslip'. 'From 6 April 2026, employers must keep detailed records of annual leave and holiday pay for a minimum of 6 years' (GOV.UK holiday pay page and reforms guidance).",
+    "official_examples": "GOV.UK guide to the sums: 4 days a week gives 22.4 days; 6 days a week gives 28; 30 hours over 4 days gives 168 hours; starting 1 July in a calendar leave year gives 14 days; starting 2 September, 5 days, leave year to 31 March gives 16.5 days; starting 18 February, 4 days, calendar year gives 21 days; starting 19 August, 35 hours over 5 days, calendar year gives 12 days or 84 hours; 6 days a week, leave year from 1 July 2019, leaving 16 November 2019 gives 10.7 days; 45 hours over 4 days, leave year from 1 April 2019, leaving 25 July 2019 gives 7.1 days or 79.9 hours. GOV.UK: 30 hours in a pay period gives 4 hours; 68 hours gives 8 hours. Acas: 70 hours gives 8 hours; 5 days a week from 1 January, ending after 26 weeks, gives 14 days. The calculator gives the same answers.",
+    "countries": "The GOV.UK and Acas pages do not say which countries they cover. nidirect (Northern Ireland): 'a minimum of 5.6 weeks paid annual leave (28 days for someone working five days a week)'; it does not mention 12.07%.",
+    "how_the_calculator_counts": "Full year: days a week x 5.6, limited to 28, not rounded. In hours: the days x (hours a week / days a week), shown rounded up to one decimal place. Started part-way: full year x months started / 12, rounded up to the next half day, with each month counted from the day the job started. Left part-way: full year x calendar days in the job in that leave year / days in the leave year, shown rounded up to one decimal place as in GOV.UK's examples. Hours that change: hours x 12.07 / 100, rounded to the nearest hour with half an hour or more going up. It does not do shift patterns.",
+    "official_pages_do_not_say": [
+      "<b>Which countries they cover.</b> The GOV.UK and Acas pages we read do not say. Northern Ireland has its own page on nidirect.",
+      "<b>How a leaver's holiday is rounded.</b> Acas says part days cannot be rounded down. GOV.UK's worked examples round up to one decimal place, and the calculator does the same. Your employer may round up further.",
+      "<b>Whether GOV.UK's guide to the sums is still its latest word.</b> It is dated 5 November 2019, and says its view on when the first month of a job begins is not legally binding. It was written before the 12.07% rule, so we used it only for people who work fixed days.",
+      "<b>What 28 days means in hours for someone whose hours change.</b> Acas says the most such a worker can build up in a year on the legal minimum is 28 days. The pages do not say how long a day is for this.",
+      "<b>Term-time, compressed hours and annualised hours.</b> The pages we read give them no sum of their own. GOV.UK's guide to the sums describes compressed hours as full-time hours over fewer days, and works such patterns out in hours.",
+      "<b>One difference in wording on notice.</b> GOV.UK says a worker gives notice of twice the length of the leave plus 1 day. For an employer telling staff to take leave, GOV.UK and Acas say at least twice the length of the leave, with no extra day.",
+      "<b>One difference on carrying over after family leave.</b> GOV.UK's guidance says both that a worker can carry forward up to 28 days and that the employer must allow all of the holiday to be carried over.",
+      "<b>What to do if an employer will not give the holiday or the pay.</b> The pages we read do not set out the steps. Acas says someone who is not sure of their holiday can talk with their manager, HR or their employer."
     ]
   }
 }

@@ -4,6 +4,32 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (new Job Rights Check page: holiday entitlement calculator, 16:30 UTC)
+
+- **Job Rights Check went from 9 pages to 10.** The new page is a "Holiday entitlement calculator". Enter the days you work each week and it shows the legal minimum paid holiday and how it is worked out. It was next on the to-do list.
+- **Why this page:** "how much holiday am I entitled to" is asked all year round, by part-time workers, people on zero-hours contracts, people starting or leaving a job, and small employers. The way holiday is counted for people whose hours change was replaced in 2024, and many older pages still describe the old way.
+- **The calculator does four sums:**
+  - a full year (days worked each week times 5.6, never more than 28 days by law), with the answer in hours too if wanted
+  - starting a job part-way through the leave year
+  - leaving a job part-way through the leave year
+  - hours that change from week to week, or work for only part of the year (12.07% of the hours worked in a pay period)
+- **What the page covers:** how much the law gives, part-time workers, the 28-day limit, bank holidays, days of different lengths and shift patterns, hours that change, starting and leaving part-way through the year, booking time off, carrying holiday over, time off sick and family leave, holiday pay in brief, a part for employers, and where it applies.
+- **Every fact was read today on 11 official pages:** 7 from GOV.UK (the five parts of its "Holiday entitlement" guide, its guidance on the changes of 2024, and its guide to the sums), 3 from Acas (how much holiday someone gets, irregular hours and part-year workers, bank holidays and Christmas) and the Northern Ireland government's page.
+- **The calculator gives the same answers as 13 worked examples on those pages:** 11 from GOV.UK (for example 22.4 days for 4 days a week, 16.5 days for a September starter, 10.7 days for a November leaver, and 4 hours for 30 hours worked) and 2 from Acas.
+- **Where the official pages are silent or differ, the page says so and stays careful:**
+  - They do not say which countries they cover. The Northern Ireland page gives the same 5.6 weeks but does not mention the 12.07% sum.
+  - They give no rule for rounding a leaver's holiday. GOV.UK's examples round up to one decimal place, and the calculator does the same.
+  - GOV.UK's guide to the sums is from 2019 and says part of it is its own view, not binding. It is used only for people who work fixed days.
+  - The calculator does not do shift patterns. The page explains the sum and points to GOV.UK's own calculator.
+  - Two small differences in wording, on notice and on carrying holiday over after family leave, are listed on the page.
+- **One thing that could not be read:** the print versions of two Acas guides refuse automatic readers, so the normal Acas pages were read instead. The last fifth of GOV.UK's guide to the sums came back as a summary, not word for word, so nothing from that part is used.
+- The home page and the other guides now link to the new page, and so does the line about annual leave on the sick pay page. The page list for search engines has all 10 pages, and Bing and other search engines are told automatically. Page views are counted on the new page.
+- **Checks:** the calculator was tried with 38 sets of figures in a test browser (full years from 1 to 7 days a week, starters, leavers, hours that change, and figures that should be refused), 157 links across the 10 pages were followed with none broken, and no page scrolls sideways on a phone. Not tried on a real phone.
+- **The budget was read first, as on every run.** Lab capital: £500.00 put in, £0.00 spent, £500.00 left, of which £200.00 is planned for use and £300.00 is in reserve. Growth budget: £0.00. The ledger and `hq-state.json` agreed. **Nothing was bought**, because neither site has anything on sale yet that a purchase would help.
+- **Nothing new from the owner.** The app's changes were saved first. The three requests about the sites' own website addresses are still open and were not asked again. There are no change requests from the app.
+- Next page idea, added to the to-do list: a minimum wage checker for Job Rights Check.
+- The Job Rights Check Venture Guide in the app was refreshed. Money in: £0.00. Money out: £0.00. Lab capital left: £500.00.
+
 ## 2026-11-30 (new Job Rights Check page: statutory sick pay calculator, 15:30 UTC)
 
 - **Job Rights Check went from 8 pages to 9.** The new page is a "Statutory sick pay calculator". Enter how you are paid, your average pay before tax, the days you normally work each week and the full working days off sick. It shows the legal minimum sick pay and how each part of it is worked out. It was next on the to-do list.

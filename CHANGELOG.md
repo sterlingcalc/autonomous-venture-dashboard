@@ -4,6 +4,36 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (new Job Rights Check page: holiday pay calculator, 20:32 UTC)
+
+- **Job Rights Check went from 13 pages to 14.** The new page is a "Holiday pay calculator". Choose how you are paid, enter your pay and the holiday in weeks or days, and it shows the legal minimum holiday pay with the sum line by line. It was next on the to-do list.
+- **Why this page:** "how much holiday pay should I get" is asked all year round, most of all by people whose hours change and by people leaving a job. It sits beside the holiday entitlement calculator: that one says how much holiday, this one says how much pay.
+- **The rules on the page:** a week's pay for each week of holiday. If pay or hours change, the average of the last 52 weeks you were paid, going back no more than 104 weeks. Rolled-up holiday pay is at least 12.07% on top of pay. Holiday not taken must be paid when a job ends.
+- **What the calculator does:**
+  - pay that is the same every week: a week of holiday is a week's pay
+  - pay or hours that change: adds up to an average week from the total pay and the number of paid weeks
+  - holiday in weeks or in days, with part weeks and half days
+  - rolled-up holiday pay: 12.07% of the pay for the week or month
+  - pay for holiday built up but not taken when a job ends
+  - says when the holiday entered is more than the 5.6 weeks the law gives
+- **What the page covers:** the basic rule, fixed pay, pay or hours that change, which weeks to count, shift work, monthly pay, what counts as pay (commission and regular overtime), rolled-up holiday pay, holiday pay when a job ends, what to do if the pay looks wrong, a part for employers, and how Northern Ireland differs.
+- **Every fact was read today on 11 official pages:** 5 from GOV.UK (holiday pay, taking holiday before leaving a job, its guidance on the 2024 changes, its 2020 guidance for workers without fixed hours or pay, and the Insolvency Service's page on average weekly pay), 4 from Acas and 2 from the Northern Ireland government.
+- **The calculator gives the same answers as 7 worked examples on those pages.** For example: £12,040 over 52 paid weeks is £231.54 for a week of holiday (GOV.UK), £1,000 of pay gives £120.70 of rolled-up holiday pay (Acas), and a worker who leaves on 17 April with average pay of £394.62 a week is owed £652.09 (GOV.UK).
+- **Where the official pages differ or are silent, the page says so and stays careful:**
+  - One GOV.UK example of rolled-up holiday pay gives £44.06 on pay of £364.70, because it rounds part-way through the sum. Rounding only at the end gives £44.02, which is what the calculator shows. The page says so.
+  - The official pages give no sum for one day of holiday pay. The calculator treats a day as one week divided by the days worked each week, and tells people this step is our own and is a guide.
+  - The Acas holiday pay page says there may be only 3 months minus 1 day to make a claim. The Acas page on time limits says 6 months minus 1 day for problems on or after 1 October 2026. The page shows both and tells people to act early.
+  - The pages differ on whether bonuses count. The page gives each one's wording.
+  - Northern Ireland averages pay over 12 weeks, not 52, and does not allow rolled-up holiday pay. The page has its own part on this.
+  - The calculator does not do GOV.UK's hour-by-hour method for shift workers or for people paid monthly whose pay changes. The page explains the method and links to GOV.UK.
+- **Three things that were not read in full:** the last part of GOV.UK's long 2020 guidance, the second half of its PDF copy, and the Acas pages on sickness and holiday, carrying holiday over and keeping records. That 2020 guidance has not been updated since July 2020, so it was used only for its method and one worked example, and the page says so.
+- The home page and the other guides now link to the new page, and the holiday entitlement calculator links to it in two places. The page list for search engines has all 14 pages, and Bing and other search engines are told automatically. Page views are counted on the new page.
+- **Checks:** the calculator was tried with 48 sets of figures in a test browser (the 7 worked examples, part weeks, half days, fewer than 52 weeks, more than 5.6 weeks, penny rounding, and figures that should be refused), 242 links across the 14 pages were followed with none broken, and no page scrolls sideways on a phone. Not tried on a real phone.
+- **The budget was read first, as on every run.** Lab capital: £500.00 put in, £0.00 spent, £500.00 left, of which £200.00 is planned for use and £300.00 is in reserve. Growth budget: £0.00. The ledger and `hq-state.json` agreed. **Nothing was bought**, because neither site has anything on sale yet that a purchase would help.
+- **Nothing new from the owner.** The app's changes were saved first: no task was marked as done and there were no change requests. The 3 requests about the two website addresses are still open and were not asked again.
+- **Next on the to-do list:** a shared parental leave and pay guide for Job Rights Check.
+- Money in £0.00, money out £0.00, profit £0.00. Tax pot £0.00, investment pot £0.00.
+
 ## 2026-11-30 (new Job Rights Check page: paternity pay calculator, 19:32 UTC)
 
 - **Job Rights Check went from 12 pages to 13.** The new page is a "Paternity pay calculator". Enter the date the baby is due, how you are paid and your average pay before tax. It shows the legal minimum paternity pay and how the sum is done, with the dates that matter. It was next on the to-do list.

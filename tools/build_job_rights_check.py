@@ -430,6 +430,12 @@ def src_line(keys):
         "acas_paternity_news": "Acas's news item on the changes to paternity leave",
         "nidirect_spp": "nidirect on paternity pay in Northern Ireland",
         "nidirect_paternity_leave": "nidirect on paternity leave in Northern Ireland",
+        "govuk_holiday_pay_no_fixed": "the GOV.UK guidance on holiday pay for workers without fixed hours or pay",
+        "govuk_holiday_pay_varied": "GOV.UK on working out average weekly pay",
+        "acas_holiday_pay": "Acas on calculating holiday pay",
+        "acas_irregular_pay": "Acas on holiday pay for irregular hours and part-year workers",
+        "acas_rolled_up": "Acas on rolled-up holiday pay",
+        "nidirect_taking_holidays": "nidirect on taking your holidays in Northern Ireland",
     }
     links = [f'<a href="{SRC[k]}" rel="noopener">{names[k]}</a>' for k in keys]
     return "<p>Sources: " + ", ".join(links[:-1]) + " and " + links[-1] + f". Checked on {CHECKED}.</p>"
@@ -458,6 +464,7 @@ ALL_PAGES = [
     ("redundancy-pay-calculator/", "Redundancy pay calculator: how much statutory redundancy pay?"),
     ("statutory-sick-pay-calculator/", "Statutory sick pay calculator: how much SSP will I get?"),
     ("holiday-entitlement-calculator/", "Holiday entitlement calculator: how much paid holiday do I get?"),
+    ("holiday-pay-calculator/", "Holiday pay calculator: how much holiday pay should I get?"),
     ("minimum-wage-checker/", "Minimum wage checker: am I being paid the minimum wage?"),
     ("maternity-pay-calculator/", "Maternity pay calculator: how much statutory maternity pay will I get?"),
     ("paternity-pay-calculator/", "Paternity pay calculator: how much statutory paternity pay will I get?"),
@@ -1831,7 +1838,7 @@ g8 = f"""
 <li>GOV.UK's guide to the sums: a full year's leave × the proportion of the leave year in the job, counted in <b>calendar days in the job</b>, not days spent working.</li>
 <li><b>Its example:</b> 6 days a week, leave year from 1 July, leaves on 16 November. 139 days of the leave year, which gives 10.7 days.</li>
 <li><b>Acas's example:</b> starts on 1 January, 5 days a week, job ends after 26 weeks. 14 days of holiday built up.</li>
-<li><b>Pay for holiday not taken:</b> GOV.UK says employers must pay for untaken statutory leave when someone leaves, even if the worker is dismissed for gross misconduct. Leaving a job is the only time someone can be paid in place of taking statutory leave.</li>
+<li><b>Pay for holiday not taken:</b> GOV.UK says employers must pay for untaken statutory leave when someone leaves, even if the worker is dismissed for gross misconduct. Leaving a job is the only time someone can be paid in place of taking statutory leave. Our <a href="../holiday-pay-calculator/">holiday pay calculator</a> works out the pay.</li>
 <li><b>During notice:</b> GOV.UK says the worker may be able to take whatever is left of their statutory leave during the notice period.</li>
 <li><b>Taken too much?</b> GOV.UK says the employer must not take money from the final pay unless that was agreed beforehand in writing.</li>
 <li>Working out the notice? Try our <a href="../notice-period-calculator/">notice period calculator</a>.</li>
@@ -1868,6 +1875,7 @@ g8 = f"""
 <li><b>Regular hours and fixed pay:</b> a worker's pay for a week.</li>
 <li><b>Irregular hours and part-year work:</b> the worker's average pay from the previous 52 weeks, only counting weeks in which they were paid.</li>
 <li><b>Rolled-up holiday pay:</b> GOV.UK says employers can add holiday pay to the hourly rate only for irregular-hours and part-year workers. Its guidance says the extra is {HO_PCT}% of total pay in the pay period and must be shown as a separate item on each payslip.</li>
+<li>Want the sum for your own pay? Try our <a href="../holiday-pay-calculator/">holiday pay calculator</a>.</li>
 </ul>
 
 <h2>For employers</h2>
@@ -2863,6 +2871,303 @@ guide("paternity-pay-calculator/",
        "acas_paternity_return", "acas_paternity_news", "acas_era", "nidirect_spp", "nidirect_paternity_leave"],
       PATERNITY_JS)
 
+# ---------- Guide 12: holiday pay calculator ----------
+# How the calculator counts (every rule is on an official page, see "holiday_pay" in facts.json):
+#  - Same hours and pay each week: a week of holiday is a week's pay (GOV.UK table, Acas £500 example).
+#  - Pay or hours that change: total pay in the paid weeks counted, divided by the number of those weeks
+#    (52, or the full weeks worked if fewer). GOV.UK and Acas give the rules on which weeks to count.
+#  - Holiday pay = the week's pay x the weeks of holiday. Exact figures, rounded to the penny at the end only,
+#    as GOV.UK's 2020 guidance says. This matches its leaving example (£652.09).
+#  - Holiday in days is turned into weeks by dividing by the days worked each week. That is our own sum:
+#    the official pages give none for a single day, and the page says so.
+#  - Rolled-up holiday pay: 12.07% of the pay in the pay period (GOV.UK and Acas). Matches Acas's Jian and
+#    GOV.UK's Mark. GOV.UK's Hana example rounds part-way through and is 4p higher; the page says so.
+#  - It does not do GOV.UK's hour-by-hour method for shift workers or people paid monthly.
+HP = facts["holiday_pay"]
+HP_PCT = HP["rolled_up_percent"]
+HP_NOT = "\n".join(f"<li>{x}</li>" for x in HP["official_pages_do_not_say"])
+HP_DIFFER = "\n".join(f"<li>{e(x)}</li>" for x in HP["where_the_pages_differ"])
+HOLPAY_JS = """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var PCT=__PCT__,WEEKS=__WEEKS__,CAP=__CAP__;
+function gbp(n){return '£'+(Math.round((n+1e-9)*100)/100).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fx(n,d){return (Math.round((n+1e-9)*Math.pow(10,d))/Math.pow(10,d)).toLocaleString('en-GB',{maximumFractionDigits:d});}
+function box(cls,big,items){
+  var h='<div class="result '+cls+'"><div class="big">'+big+'</div>';
+  if(items&&items.length)h+='<ul>'+items.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>';
+  $('pout').innerHTML=h+'</div>';$('pout').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function show(){
+  var k=$('pkind').value,roll=k==='rolled';
+  $('pfix').style.display=k==='fixed'?'':'none';
+  $('pvar').style.display=k==='varies'?'':'none';
+  $('proll').style.display=roll?'':'none';
+  $('pamount').style.display=roll?'none':'';
+  $('pdaysbox').style.display=$('punit').value==='days'?'':'none';
+  $('pqtylabel').firstChild.nodeValue=$('pwhat').value==='leaving'?'Holiday built up but not taken':'Holiday you are taking';
+}
+['pkind','punit','pwhat'].forEach(function(i){$(i).addEventListener('change',show);});show();
+var MIN='<b>This is the legal minimum.</b> Your contract may give more, and pay for holiday above the legal minimum depends on the contract.';
+var TAX='<b>Before tax.</b> The answer is before any tax or other deductions, like the pay you entered.';
+var NI='<b>Northern Ireland is different.</b> nidirect says pay that varies is averaged over the previous 12 weeks there.';
+$('pgo').addEventListener('click',function(){
+  var k=$('pkind').value,it=[];
+  if(k==='rolled'){
+    var p=parseFloat($('ppay').value);
+    if(isNaN(p)||p<=0||p>1000000){box('warn','Please enter your pay for the pay period, before tax.');return;}
+    var r=p*PCT/100;
+    it.push('<b>'+gbp(p)+' × '+PCT+' ÷ 100 = '+gbp(r)+'.</b> GOV.UK\\'s guidance says rolled-up holiday pay is '+PCT+'% of a worker\\'s total pay in a pay period. Acas says at least '+PCT+'%.');
+    it.push('<b>It is paid on top of your pay,</b> at the same time as the pay for that period, Acas says, and must be shown as a separate payment on your payslip.');
+    it.push('<b>No pay when you take the holiday.</b> With rolled-up holiday pay the holiday has been paid for already. In Acas\\'s example the worker gets no pay for the 2 weeks of holiday itself.');
+    it.push('<b>Only for some workers.</b> GOV.UK says employers can use rolled-up holiday pay for irregular-hours and part-year workers, unless their leave year began on or before 31 March 2024. It cannot be used for regular-hours workers.');
+    it.push('<b>A few pennies of difference.</b> We round at the end only. One GOV.UK example rounds part-way through and comes out 4p higher on £364.70.');
+    it.push('<b>Northern Ireland is different.</b> nidirect says an employer there cannot include holiday pay in the hourly rate.');
+    box('','Rolled-up holiday pay for this pay period: at least '+gbp(r),it);return;
+  }
+  var W;
+  if(k==='fixed'){
+    W=parseFloat($('pweek').value);
+    if(isNaN(W)||W<=0||W>100000){box('warn','Please enter your pay for a week, before tax.');return;}
+    it.push('<b>A week of holiday is a week\\'s pay: '+gbp(W)+'.</b> GOV.UK says that for regular hours and fixed pay it is the worker\\'s pay for a week. Acas says the usual pay rate is used, full time or part time.');
+  }else{
+    var T=parseFloat($('ptotal').value),n=parseFloat($('pweeks').value);
+    if(isNaN(T)||T<=0||T>5000000){box('warn','Please enter your total pay, before tax, for the weeks you are counting.');return;}
+    if(isNaN(n)||n<1||n>52||n%1){box('warn','Please enter how many paid weeks that pay covers, from 1 to 52. Use 52 if you have them.');return;}
+    W=T/n;
+    it.push('<b>'+gbp(T)+' ÷ '+n+(n===1?' week':' weeks')+' = '+gbp(W)+' for an average week.</b> GOV.UK says it is the average pay from the previous 52 weeks, only counting weeks in which you were paid.');
+    if(n<52)it.push('<b>Fewer than 52 weeks.</b> GOV.UK says that if a worker has less than 52 weeks of pay, the average for the full weeks they have worked is used. If you have 52 paid weeks in the last 104 weeks, use all 52.');
+    it.push('<b>Check the weeks you counted.</b> Leave out any week with no pay and count an earlier one in its place, going back no more than 104 weeks. A week usually runs from Sunday to Saturday.');
+  }
+  var q=parseFloat($('pqty').value),unit=$('punit').value,wk,leaving=$('pwhat').value==='leaving';
+  if(isNaN(q)||q<=0){box('warn','Please enter how much holiday, in weeks or in days.');return;}
+  if(unit==='days'){
+    var d=parseFloat($('pdays').value);
+    if(isNaN(d)||d<0.5||d>7||(d*2)%1){box('warn','Please enter the days you work each week, from half a day to 7. Half days are fine, for example 4.5.');return;}
+    if(q>366){box('warn','Please check the number of days of holiday.');return;}
+    wk=q/d;
+    it.push('<b>'+fx(q,2)+(q===1?' day':' days')+' ÷ '+fx(d,1)+(d===1?' day':' days')+' a week = '+fx(wk,4)+(Math.abs(wk-1)<1e-9?' week':' weeks')+' of holiday.</b> The official pages give no sum for a single day, so this step is our own. Treat it as a guide.');
+  }else{
+    if(q>52){box('warn','Please check the number of weeks of holiday.');return;}
+    wk=q;
+  }
+  var pay=W*wk;
+  it.push('<b>'+gbp(W)+' × '+fx(wk,4)+(Math.abs(wk-1)<1e-9?' week':' weeks')+' = '+gbp(pay)+'.</b> GOV.UK says workers are entitled to a week\\'s pay for each week of statutory leave they take.');
+  if(wk>WEEKS+1e-9)it.push('<b>More than '+WEEKS+' weeks.</b> The law gives '+WEEKS+' weeks of paid holiday a year, '+CAP+' days at most. Pay for holiday above that depends on your contract.');
+  if(leaving){
+    it.push('<b>It must be paid.</b> GOV.UK says employers must pay for untaken statutory leave when someone leaves, even if they are dismissed for gross misconduct.');
+    it.push('<b>Check the holiday figure.</b> It is the holiday built up by your last day, less the holiday already taken in this leave year. Our <a href="../holiday-entitlement-calculator/">holiday entitlement calculator</a> works out how much you have built up.');
+  }
+  if(k==='fixed'){
+    it.push('<b>Regular overtime or commission?</b> GOV.UK says at least 4 weeks of the holiday must be paid at the \\'normal\\' rate, which includes commission and regular overtime. If you get these, choose "My pay or hours change" above and use your average.');
+  }else{
+    it.push('<b>What to count as pay.</b> GOV.UK says the \\'normal\\' rate includes commission, regular overtime payments and payments for length of service or professional qualifications. It says it does not usually include bonus payments.');
+    it.push('<b>Regular hours but pay that changes?</b> GOV.UK says employers must pay at least 4 weeks at this \\'normal\\' rate and can pay the remaining 1.6 weeks at a \\'basic\\' rate. For irregular-hours and part-year workers all the leave must be at the \\'normal\\' rate.');
+    it.push(NI);
+  }
+  it.push(TAX);it.push(MIN);
+  box('',(leaving?'Pay for holiday not taken: ':'Holiday pay: ')+gbp(pay),it);
+});
+})();
+"""
+HOLPAY_JS = (HOLPAY_JS.replace("__PCT__", str(HP_PCT)).replace("__WEEKS__", str(HO_WEEKS))
+             .replace("__CAP__", str(HO_CAP)))
+
+g12 = f"""
+<h1>Holiday pay calculator: how much holiday pay should I get?</h1>
+<p class="lead">Enter your pay and the holiday you are taking and see the legal minimum holiday pay, with the sum shown line by line. It works if your pay is the same every week, if your pay or hours change, for rolled-up holiday pay, and for holiday not taken when a job ends. Free, in plain English, for workers and small employers.</p>
+<dl class="facts">
+<div><dt>The basic rule</dt><dd>A week's pay for each week of holiday</dd></div>
+<div><dt>Pay or hours that change</dt><dd>Average of the last {HP["weeks_averaged"]} paid weeks</dd></div>
+<div><dt>Rolled-up holiday pay</dt><dd>At least {HP_PCT}% on top of pay</dd></div>
+<div><dt>When a job ends</dt><dd>Holiday not taken must be paid</dd></div>
+</dl>
+
+<div class="card" id="holiday-pay-tool">
+<h2 style="margin-top:0">Work out the holiday pay</h2>
+<label for="pkind">How are you paid?</label>
+<select id="pkind">
+<option value="fixed">The same hours and the same pay every week</option>
+<option value="varies">My pay or hours change</option>
+<option value="rolled">Holiday pay is added to each pay packet (rolled-up)</option>
+</select>
+<div id="pfix">
+<label for="pweek">Your pay for a week, before tax<span class="hint">On a fixed monthly salary? You are simply paid as usual while on holiday. To use this calculator, enter what you are paid for one week.</span></label>
+<input type="number" id="pweek" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 500">
+</div>
+<div id="pvar">
+<label for="ptotal">Your total pay, before tax, in the last {HP["weeks_averaged"]} weeks you were paid<span class="hint">Add up your payslips. Leave out any week with no pay and count an earlier week in its place, going back no more than {HP["furthest_back_weeks"]} weeks. Include commission and regular overtime.</span></label>
+<input type="number" id="ptotal" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 13000">
+<label for="pweeks">How many paid weeks that covers<span class="hint">{HP["weeks_averaged"]} if you have them. If you have been paid for fewer weeks, enter the full weeks you have.</span></label>
+<input type="number" id="pweeks" min="1" max="52" step="1" inputmode="numeric" value="52">
+</div>
+<div id="proll">
+<label for="ppay">Your pay for the pay period, before tax<span class="hint">The week or the month you were paid for, not counting the holiday pay itself.</span></label>
+<input type="number" id="ppay" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 1000">
+</div>
+<div id="pamount">
+<label for="pwhat">What do you want to work out?</label>
+<select id="pwhat">
+<option value="taking">Pay for holiday I am taking</option>
+<option value="leaving">Pay for holiday not taken when a job ends</option>
+</select>
+<label for="pqty" id="pqtylabel">Holiday you are taking<span class="hint">A number of weeks or days. Part weeks and half days are fine, for example 1.5.</span></label>
+<input type="number" id="pqty" min="0" step="any" inputmode="decimal" placeholder="e.g. 1">
+<label for="punit">Is that in weeks or days?</label>
+<select id="punit">
+<option value="weeks">Weeks</option>
+<option value="days">Days</option>
+</select>
+<div id="pdaysbox"><label for="pdays">Days you work each week<span class="hint">From half a day to 7. Half days are fine, for example 4.5.</span></label>
+<input type="number" id="pdays" min="0.5" max="7" step="0.5" inputmode="decimal" placeholder="e.g. 5"></div>
+</div>
+<button id="pgo" type="button">Show the holiday pay</button>
+<div id="pout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h2>The basic rule</h2>
+<ul>
+<li>GOV.UK says workers are entitled to <b>a week's pay for each week of statutory leave</b> that they take.</li>
+<li>It says a week's pay is worked out according to the kind of hours someone works and how they are paid for them. This includes full-time, part-time, term-time and casual workers.</li>
+<li>Most workers are entitled to {HO_WEEKS} weeks' paid holiday a year. Our <a href="../holiday-entitlement-calculator/">holiday entitlement calculator</a> shows how many days that is for you.</li>
+</ul>
+
+<h2>If your hours and pay are the same every week</h2>
+<ul>
+<li>GOV.UK says that for regular hours and fixed pay, full time or part time, a week's holiday pay is the worker's pay for a week.</li>
+<li>Acas says that if a worker's hours and pay do not vary, their holiday pay is worked out using their usual pay rate.</li>
+<li><b>Acas's example:</b> a worker works 37 hours every week and is paid £500 a week. When they take a week's holiday, they must get £500.</li>
+<li><b>Fixed monthly salary:</b> GOV.UK's guidance says that where a worker is paid a regular monthly salary, with fixed hours and fixed pay, there is no need to make a separate holiday pay calculation. You are paid as usual.</li>
+</ul>
+
+<h2>If your pay or hours change</h2>
+<ul>
+<li>GOV.UK says that for irregular-hours and part-year work, a week's pay is the worker's <b>average pay from the previous {HP["weeks_averaged"]} weeks</b>, only counting weeks in which they were paid.</li>
+<li><b>A week with no pay is left out.</b> GOV.UK says to count back another week, so the average is based on {HP["weeks_averaged"]} weeks in which pay was paid.</li>
+<li><b>No further back than {HP["furthest_back_weeks"]} weeks.</b> GOV.UK says you can count back a maximum of {HP["furthest_back_weeks"]} weeks to find them.</li>
+<li><b>Fewer than {HP["weeks_averaged"]} weeks of pay:</b> GOV.UK says to use the average for the full weeks the worker has worked. Acas says the same for someone not yet employed for {HP["weeks_averaged"]} weeks.</li>
+<li><b>What a week is:</b> GOV.UK says a week usually runs from Sunday to Saturday. Another 7-day period, such as Thursday to Wednesday, is used only if that is how the worker's pay is calculated.</li>
+<li><b>Weeks off sick or on family leave:</b> for irregular-hours and part-year workers, GOV.UK's guidance says weeks with time off sick or on maternity or other family leave are left out too, and earlier paid weeks are counted in their place.</li>
+<li><b>Acas's example:</b> Mo's average weekly pay from the previous {HP["weeks_averaged"]} weeks is £250. Mo gets £250 for a week's holiday.</li>
+<li><b>GOV.UK's example:</b> a worker had 7 weeks with no pay, so 7 earlier weeks are counted. The pay in the {HP["weeks_averaged"]} paid weeks adds up to £12,040. £12,040 ÷ {HP["weeks_averaged"]} = £231.54 for a week of holiday.</li>
+<li><b>Holiday pay you got in those weeks:</b> Acas says that for irregular-hours and part-year workers it is included in the sum. For someone with fixed hours but pay that varies, Acas says it is not included.</li>
+</ul>
+
+<h2>Shift work with regular hours</h2>
+<ul>
+<li>GOV.UK says a week's pay is the average number of weekly fixed hours the worker has worked in the previous {HP["weeks_averaged"]} weeks, at their average hourly rate.</li>
+<li>To work out the average hourly rate, GOV.UK says only the hours worked and how much was paid for them are counted, averaged over the last {HP["weeks_averaged"]} weeks.</li>
+<li>The calculator above does not do this hour by hour. If your shifts are the same each week, use your pay for a week. If your pay changes, use your average.</li>
+</ul>
+
+<h2>If you are paid monthly and your pay changes</h2>
+<ul>
+<li>GOV.UK says to work out the average hourly pay for the month: the month's pay divided by the hours worked in the month.</li>
+<li>Then the weekly pay: the average hourly pay times the hours worked in a week.</li>
+<li>That is done for each of the last {HP["weeks_averaged"]} weeks to get an average week's pay.</li>
+<li>GOV.UK's guidance says that in most cases it will not be possible to simply use 12 months of pay figures. The calculator above does not do this method. <a href="{SRC["govuk_holiday_pay_no_fixed"]}" rel="noopener">GOV.UK's guidance</a> has worked examples.</li>
+</ul>
+
+<h2>What counts as pay</h2>
+<ul>
+<li>GOV.UK says the 'normal' rate of pay includes <b>commission, regular overtime payments</b>, and any payments related to length of service or professional qualifications.</li>
+<li>Acas says that by law holiday pay must include payments linked to doing tasks required in the contract, such as commission, payments related to professional or personal status, and other payments, such as overtime, if the worker has regularly been paid these during the last year.</li>
+<li><b>Bonuses:</b> GOV.UK's holiday pay page says the 'normal' rate does not usually include bonus payments. Its guidance on the 2024 changes says it depends on the nature of the bonus.</li>
+<li><b>Expenses:</b> GOV.UK's guidance says it does not include payments for expenses the worker normally has when working but does not have when on leave.</li>
+<li><b>Regular-hours workers, 4 weeks and 1.6 weeks:</b> GOV.UK says employers must pay at least 4 weeks of the statutory holiday at the 'normal' rate, and can pay the remaining 1.6 weeks at a 'basic' rate. Its guidance says many employers choose to pay all {HO_WEEKS} weeks at the 'normal' rate.</li>
+<li><b>Irregular-hours and part-year workers:</b> GOV.UK says all leave must be paid at their 'normal' rate.</li>
+</ul>
+
+<h2>Rolled-up holiday pay</h2>
+<ul>
+<li>Acas says rolled-up holiday pay is when an employer spreads holiday pay over the year, by adding an amount on top of someone's normal pay, instead of paying for the holiday when it is taken.</li>
+<li><b>Who it is for:</b> GOV.UK says employers can use it for irregular-hours and part-year workers, unless their leave year began on or before 31 March 2024. For regular-hours workers, full time or part time, an employer cannot include holiday pay in the hourly rate.</li>
+<li>Acas says employers can choose whether to use it.</li>
+<li><b>How much:</b> GOV.UK's guidance says {HP_PCT}% of the worker's total pay in a pay period. Acas says at least {HP_PCT}%. A pay period is how often someone is paid, for example weekly or monthly.</li>
+<li><b>On the payslip:</b> it must be paid at the same time as the pay for the work, and shown as a separate payment on the payslip.</li>
+<li><b>Acas's example:</b> Jian earns £1,000 in June and gets £120.70 of rolled-up holiday pay on top. In July Jian works 2 weeks, takes 2 weeks' holiday and earns £500, so gets £60.35 on top. Jian gets no pay for the 2 weeks of holiday itself.</li>
+<li><b>GOV.UK's example:</b> Mark is paid £460 for a fortnight. £460 × {HP_PCT} ÷ 100 = £55.52.</li>
+<li><b>One example that differs by pennies:</b> GOV.UK's guidance gives £44.06 on pay of £364.70, because it rounds part-way through the sum. Rounding only at the end gives £44.02, which is what the calculator shows.</li>
+</ul>
+
+<h2>Holiday pay when a job ends</h2>
+<ul>
+<li>GOV.UK says employers <b>must pay for untaken statutory leave</b> when someone leaves, even if the worker is dismissed for gross misconduct.</li>
+<li>Leaving a job is the only time someone can be paid in place of taking statutory leave.</li>
+<li>GOV.UK says how much they get depends on how much of the leave year has passed or how much leave they have built up.</li>
+<li><b>The method:</b> GOV.UK's guidance says to work out the holiday that is left, taking off any holiday already taken, and then the holiday pay for it.</li>
+<li><b>GOV.UK's example:</b> a leave year starts on 1 January 2020 and the worker leaves on 17 April 2020. That is 108 of the 366 days. 5.6 weeks × 108 ÷ 366 is about 1.6525 weeks of holiday, which the page shows as 1.66. Their pay over the last {HP["weeks_averaged"]} weeks adds up to £20,520, an average of £394.62 a week. They are owed £652.09. The calculator gives the same answer when the weeks are entered as 1.65246. Entered as 1.65 it gives £651.12, so use as many decimal places as you have.</li>
+<li><b>Taken too much?</b> GOV.UK says the employer must not take money from the final pay unless that was agreed beforehand in writing.</li>
+<li><b>During notice:</b> GOV.UK says the worker may be able to take whatever is left of their statutory leave during the notice period. Our <a href="../notice-period-calculator/">notice period calculator</a> shows the legal minimum notice.</li>
+<li>Made redundant? See our <a href="../redundancy-pay-calculator/">redundancy pay calculator</a> too.</li>
+</ul>
+
+<h2>If your holiday pay looks wrong</h2>
+<ul>
+<li>Acas says workers should talk with their employer if they think they are not getting as much paid holiday as they are entitled to.</li>
+<li>If an employer does not correct a problem with holiday pay, Acas says a worker could make a claim to an employment tribunal.</li>
+<li><b>There are strict time limits.</b> Acas's holiday pay page says a worker might only have 3 months minus 1 day from the date of the most recent wrong holiday payment. Acas's page on time limits says that for most claims the limit is 6 months minus 1 day when the problem happened on or after 1 October 2026. The two pages do not match, so act early and check with Acas.</li>
+<li>Our <a href="../employment-tribunal-time-limit-calculator/">tribunal time limit calculator</a> shows the last day by our count.</li>
+<li>Paid by the hour? Our <a href="../minimum-wage-checker/">minimum wage checker</a> shows whether your pay is at least the legal minimum.</li>
+</ul>
+
+<h2>For employers</h2>
+<ul>
+<li>Use the last {HP["weeks_averaged"]} weeks in which the worker was paid, going back no more than {HP["furthest_back_weeks"]} weeks, GOV.UK says.</li>
+<li>Rolled-up holiday pay is only for irregular-hours and part-year workers. Acas says to work it out at a rate of at least {HP_PCT}% of total pay in the pay period, pay it with that period's pay, and show it as a separate payment on the payslip.</li>
+<li>For regular-hours workers, at least 4 weeks must be paid at the 'normal' rate, which includes commission and regular overtime.</li>
+<li>GOV.UK says that from 6 April 2026 employers must keep detailed records of annual leave and holiday pay for a minimum of 6 years.</li>
+<li>Pay for holiday not taken must be in the final pay, even after a dismissal for gross misconduct.</li>
+</ul>
+
+<h2>Northern Ireland</h2>
+<ul>
+<li>Northern Ireland has its own page, <a href="{SRC["nidirect_taking_holidays"]}" rel="noopener">on nidirect</a>, and the rules there differ.</li>
+<li>It says holiday pay is based on your normal weekly wage, taking into account guaranteed and non-guaranteed overtime, commission and work-related travel payments.</li>
+<li><b>12 weeks, not 52:</b> it says that if your pay varies from week to week, your holiday pay should be your average weekly wage over the previous 12 weeks.</li>
+<li><b>No rolled-up holiday pay:</b> it says your employer cannot include an amount for holiday pay in your hourly rate.</li>
+<li>It also says you have the right to be paid for untaken statutory holiday you have built up when you leave.</li>
+<li>The calculator above uses the rules read on GOV.UK and Acas. GOV.UK's 2020 guidance says it covers England, Scotland and Wales only.</li>
+</ul>
+
+<h2>Where the official pages differ</h2>
+<ul>
+{HP_DIFFER}
+</ul>
+
+<h2>What the official pages do not say</h2>
+<ul>
+{HP_NOT}
+</ul>
+"""
+faq12 = [
+    ("How is holiday pay calculated in the UK?",
+     "GOV.UK says workers are entitled to a week's pay for each week of statutory leave they take. With regular hours and fixed pay, that is the worker's pay for a week. With irregular hours or part-year work, it is the average pay from the previous 52 weeks, only counting weeks in which they were paid."),
+    ("How is holiday pay worked out on a zero-hours contract?",
+     "For irregular-hours workers, GOV.UK says a week's holiday pay is the average pay from the previous 52 weeks, only counting weeks in which the worker was paid. Weeks with no pay are left out and earlier weeks counted in their place, going back no more than 104 weeks. An employer can choose rolled-up holiday pay instead."),
+    ("Is overtime included in holiday pay?",
+     "GOV.UK says the 'normal' rate of pay includes commission, regular overtime payments and payments related to length of service or professional qualifications. For regular-hours workers at least 4 weeks of the statutory holiday must be paid at that rate. For irregular-hours and part-year workers all of it must be."),
+    ("What is rolled-up holiday pay?",
+     f"Acas says it is when an employer spreads holiday pay over the year by adding an amount on top of normal pay, instead of paying for the holiday when it is taken. It is at least {HP_PCT}% of total pay in the pay period and must be shown separately on the payslip. GOV.UK says it can only be used for irregular-hours and part-year workers."),
+    ("Do I get paid for holiday I have not taken when I leave my job?",
+     "Yes. GOV.UK says employers must pay for untaken statutory leave when someone leaves, even if the worker is dismissed for gross misconduct. GOV.UK's guidance says to work out the holiday that is left, taking off any already taken, and then the holiday pay for it."),
+    ("What if I have worked for less than 52 weeks?",
+     "GOV.UK says that if a worker has less than 52 weeks of pay, the average pay for the full weeks they have worked is used."),
+    ("Are bonuses included in holiday pay?",
+     "The official pages differ. GOV.UK's holiday pay page says the 'normal' rate of pay does not usually include bonus payments. Its guidance on the 2024 changes says whether bonuses are included depends on the nature of the bonus."),
+    ("Is holiday pay different in Northern Ireland?",
+     "Yes. nidirect says that in Northern Ireland, if your pay varies from week to week, holiday pay should be your average weekly wage over the previous 12 weeks, and that an employer cannot include holiday pay in the hourly rate."),
+]
+guide("holiday-pay-calculator/",
+      "Holiday pay calculator UK: how much holiday pay should I get?",
+      f"Free UK holiday pay calculator. A week's pay for each week of holiday, the 52-week average if your pay or hours change, {HP_PCT}% rolled-up holiday pay, and pay for holiday not taken when a job ends.",
+      g12, faq12,
+      ["govuk_holiday_pay", "govuk_holiday_leaving", "govuk_holiday_reforms", "govuk_holiday_pay_no_fixed",
+       "govuk_holiday_pay_varied", "acas_holiday_pay", "acas_irregular_pay", "acas_rolled_up", "acas_holiday",
+       "acas_time_limits", "nidirect_holiday", "nidirect_taking_holidays"],
+      HOLPAY_JS)
+
 # ---------- Home ----------
 home = f"""
 <h1>Check your job rights, free</h1>
@@ -2880,6 +3185,7 @@ home = f"""
 <a href="redundancy-pay-calculator/"><b>Redundancy pay calculator</b>The legal minimum redundancy pay from your age, years worked and weekly pay, shown line by line, with the weekly limit and the most you can get.</a>
 <a href="statutory-sick-pay-calculator/"><b>Statutory sick pay calculator</b>The legal minimum sick pay from your pay and days off sick, under the rules from 6 April 2026: paid from the first full day, with no lowest amount of pay needed.</a>
 <a href="holiday-entitlement-calculator/"><b>Holiday entitlement calculator</b>The legal minimum paid holiday from the days you work each week, for a full year or part of one, and for hours that change from week to week.</a>
+<a href="holiday-pay-calculator/"><b>Holiday pay calculator</b>The legal minimum holiday pay: a week's pay for each week of holiday, the 52-week average if your pay or hours change, rolled-up holiday pay, and pay for holiday not taken when a job ends.</a>
 <a href="minimum-wage-checker/"><b>Minimum wage checker</b>See whether your pay is at least the legal minimum for your age, from your pay and hours. With the rates from 1 April 2026 and the higher rates from 1 April 2027.</a>
 <a href="maternity-pay-calculator/"><b>Maternity pay calculator</b>The legal minimum maternity pay from your due date and pay: 90% of average pay for 6 weeks, then a set weekly figure for 33 weeks. With your qualifying week and the dates to tell your employer.</a>
 <a href="paternity-pay-calculator/"><b>Paternity pay calculator</b>The legal minimum paternity pay for 1 or 2 weeks from the due date and your pay, whether you have been in the job long enough, and the leave you can take from your first day in a job.</a>

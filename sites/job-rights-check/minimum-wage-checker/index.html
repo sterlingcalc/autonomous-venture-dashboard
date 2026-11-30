@@ -258,6 +258,7 @@
 <li><a href="../redundancy-pay-calculator/">Redundancy pay calculator: how much statutory redundancy pay?</a></li>
 <li><a href="../statutory-sick-pay-calculator/">Statutory sick pay calculator: how much SSP will I get?</a></li>
 <li><a href="../holiday-entitlement-calculator/">Holiday entitlement calculator: how much paid holiday do I get?</a></li>
+<li><a href="../holiday-pay-calculator/">Holiday pay calculator: how much holiday pay should I get?</a></li>
 <li><a href="../maternity-pay-calculator/">Maternity pay calculator: how much statutory maternity pay will I get?</a></li>
 <li><a href="../paternity-pay-calculator/">Paternity pay calculator: how much statutory paternity pay will I get?</a></li>
 </ul>
@@ -279,7 +280,7 @@ function todayDay(){var t=new Date();return new Date(Date.UTC(t.getFullYear(),t.
 
 (function(){
 var $=function(i){return document.getElementById(i);};
-var RATES=[{"from": "2026-04-01", "label": "1 April 2026", "a21": 12.71, "a18": 10.85, "u18": 8.0, "app": 8.0, "acc": 11.1, "acc_note": ""}, {"from": "2027-04-01", "label": "1 April 2027", "a21": 13.21, "a18": 11.27, "u18": 8.31, "app": 8.31, "acc": 11.53, "acc_note": "The offset rate for this period comes from the Low Pay Commission's page of rates for 2027. GOV.UK's own accommodation page did not show it yet when we read it."}],NOFROM=parseDay('2028-04-01');
+var RATES=[{"from": "2026-04-01", "label": "1 April 2026", "a21": 12.71, "a18": 10.85, "u18": 8, "app": 8, "acc": 11.1, "acc_note": ""}, {"from": "2027-04-01", "label": "1 April 2027", "a21": 13.21, "a18": 11.27, "u18": 8.31, "app": 8.31, "acc": 11.53, "acc_note": "The offset rate for this period comes from the Low Pay Commission's page of rates for 2027. GOV.UK's own accommodation page did not show it yet when we read it."}],NOFROM=parseDay('2028-04-01');
 function p(n){return Math.round(n*100);}
 function m(pence){return '£'+(pence/100).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});}
 function num(id){var v=$(id).value;return v===''?0:parseFloat(v);}

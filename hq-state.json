@@ -35,7 +35,7 @@
   "new_ventures_where": "A new website goes in its own folder under sites/<short-name>/ in this repository (live at https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/<short-name>/). The cloud cannot create new GitHub repositories; if a venture needs its own address, ask the owner under needs_input to create an empty public repository and carry on in the folder meanwhile.",
   "accounts": {
     "github": {
-      "status": "connected to Claude in the cloud (commits and pushes go straight to GitHub)",
+      "status": "connected to Claude in the cloud for the dashboard repository (saving tested and working on 2026-11-30). NOT yet connected for the mtd-check repository: saving there is refused until the owner adds it.",
       "used_for": "free hosting on GitHub Pages and storing all project files"
     }
   },
@@ -77,6 +77,12 @@
   ],
   "needs_input": [
     {
+      "what": "Let Claude save to the MTD Check website on GitHub (1 minute).",
+      "why": "The cloud can now save to the dashboard but GitHub still refuses changes to the MTD Check website. Open the link, choose the sterlingcalc account, and under 'Repository access' add mtd-check (or pick 'All repositories'), then press Save. Until then, new MTD Check pages are prepared but cannot go live.",
+      "link": "https://github.com/apps/claude/installations/select_target",
+      "asked": "2026-11-30T01:50:00Z"
+    },
+    {
       "what": "Add the site to Google Search Console (about 2 minutes).",
       "why": "This is the free Google tool that gets the site into Google search. Open the link, sign in with the Google account you want this business to use, choose 'URL prefix' and enter https://sterlingcalc.github.io/mtd-check/ . Pick the 'HTML file' check and tell the project chat the file name it gives you (it looks like google1234abcd.html). The next run adds that file to the site, then you press Verify.",
       "link": "https://search.google.com/search-console",
@@ -113,5 +119,6 @@
       "did": "Fact-checked, corrected and launched the MTD Check page on GitHub Pages. Updated the phone dashboard.",
       "spend_gbp": 0
     }
-  ]
+  ],
+  "cloud_note_mtd_check": "Until the needs_input item about mtd-check is cleared: test with 'git push --dry-run' in the mtd-check repository at the start of a run. If it works, remove that needs_input item from hq-state.json and data.json. If it is refused, draft MTD Check pages under drafts/mtd-check/ in this repository and work on other things."
 }

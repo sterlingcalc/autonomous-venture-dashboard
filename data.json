@@ -44,6 +44,11 @@
   ],
   "needs_input": [
     {
+      "title": "Let Claude save to the MTD Check website on GitHub (1 minute).",
+      "detail": " The cloud can now save to the dashboard, but GitHub still refuses changes to the MTD Check website. Open the link, choose the sterlingcalc account, and under 'Repository access' add mtd-check (or pick 'All repositories'), then press Save.",
+      "link": "https://github.com/apps/claude/installations/select_target"
+    },
+    {
       "title": "Add the site to Google Search Console (about 2 minutes).",
       "detail": " This is the free Google tool that gets the site into Google search. Open the link, sign in with the Google account you want this business to use, choose 'URL prefix' and enter https://sterlingcalc.github.io/mtd-check/ . Pick the 'HTML file' check and tell the project chat the file name it gives you (it looks like google1234abcd.html). The next run adds that file to the site, then you press Verify.",
       "link": "https://search.google.com/search-console"
@@ -80,8 +85,8 @@
   "accounts": [
     {
       "name": "GitHub (free website hosting)",
-      "status": "Connected",
-      "note": "in the cloud"
+      "status": "Connected for the dashboard",
+      "note": "MTD Check site still needs adding"
     }
   ]
 }

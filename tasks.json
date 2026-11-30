@@ -1,6 +1,6 @@
 {
   "_note": "The 'needs you' items the admin has marked as done in the app, each with the time and any short note typed (such as the price paid). Saved here by tools/notify.mjs, which then takes the item off the list and tells the lab under owner_replies in hq-state.json. This file is public, so a note must never hold private details.",
-  "updated": "2026-11-30T21:01:33.434Z",
+  "updated": "2026-11-30T21:42:05.981Z",
   "done": [
     {
       "id": "buy-address-fair-notice",
@@ -24,6 +24,22 @@
       "at": "2026-11-30T21:01:33.434Z",
       "note": "Linked to github repo then app kept crashing if you can please do the rest of the steps at yiur next run",
       "recorded": "2026-11-30T21:19:51Z",
+      "matched": true
+    },
+    {
+      "id": "price-in-pounds-job-rights-address",
+      "title": "Type what you paid in pounds for jobrightscheck.co.uk",
+      "at": "2026-11-30T21:40:26.662Z",
+      "note": "£4.20",
+      "recorded": "2026-11-30T21:44:17Z",
+      "matched": false
+    },
+    {
+      "id": "connect-own-addresses-2",
+      "title": "Finish showing the two sites at their new addresses (free, best done on a PC)",
+      "at": "2026-11-30T21:42:05.981Z",
+      "note": "Do it in your internal broswer and ill log in",
+      "recorded": "2026-11-30T21:44:17Z",
       "matched": true
     }
   ]

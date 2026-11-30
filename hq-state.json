@@ -174,14 +174,7 @@
     "Dashboard: read requests.json each run. Weigh any request marked 'approved' as an idea (see CLAUDE.md), and mark it 'done' when acted on",
     "Money: on every run, add any confirmed money in or out to ledger.json and run 'node tools/money.mjs'. On or after 6 April 2027, check the new tax year's rates on GOV.UK and update tools/money.config.json. If the owner says in the project chat that he has moved money into investments, add an 'invested' line for that amount"
   ],
-  "needs_input": [
-    {
-      "id": "connect-own-addresses-2",
-      "title": "Finish showing the two sites at their new addresses (free, best done on a PC)",
-      "detail": "Both addresses are bought and both are in your Cloudflare account. The lab tried them from outside at 21:41 UTC on 30 November: each name is looked after by Cloudflare but points nowhere yet, so neither site opens. That means the last step, 'Custom domains', has not been done for either site, and the two Pages projects may not have been made before the app crashed. The lab cannot do these steps for you, because they need your Cloudflare sign-in. Please do Part 2 of the guide in a web browser on a PC or laptop, not a phone app. GitHub is already linked, so that step may be skipped. If it crashes again, say in the project chat which step you were on. When both sites open at their new addresses, press 'Mark as done' here.",
-      "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/own-website-addresses.md"
-    }
-  ],
+  "needs_input": [],
   "owner_replies": [
     {
       "time": "2026-11-30T03:08:00Z",
@@ -266,6 +259,20 @@
       "about": "price-in-pounds-job-rights-address",
       "answer": "In the project chat: \"Jobsrightcheck was £4.20\". Asked whether fairnoticecheck.co.uk was bought too, he said at 21:39 UTC he was sure that one was already logged.",
       "done": "Acted on at 2026-11-30T21:44:00Z. The register already showed jobrightscheck.co.uk as taken (checked at about 21:25 UTC). Added one 'out' line to ledger.json: £4.20, venture job-rights-check, lab capital, pot 'addresses'. Checked that fairnoticecheck.co.uk was already in the ledger once at £4.20 and added nothing for it, so each address is counted once: £8.40 in all. Removed 'price-in-pounds-job-rights-address' from needs_input and from the Venture Guide. Ran 'node tools/money.mjs'."
+    },
+    {
+      "time": "2026-11-30T21:42:05.981Z",
+      "about": "connect-own-addresses-2",
+      "from": "app",
+      "acted_on": false,
+      "answer": "Marked as done in the app: \"Finish showing the two sites at their new addresses (free, best done on a PC)\". Note typed in the app: \"Do it in your internal broswer and ill log in\".",
+      "item": {
+        "id": "connect-own-addresses-2",
+        "title": "Finish showing the two sites at their new addresses (free, best done on a PC)",
+        "detail": "Both addresses are bought and both are in your Cloudflare account. The lab tried them from outside at 21:41 UTC on 30 November: each name is looked after by Cloudflare but points nowhere yet, so neither site opens. That means the last step, 'Custom domains', has not been done for either site, and the two Pages projects may not have been made before the app crashed. The lab cannot do these steps for you, because they need your Cloudflare sign-in. Please do Part 2 of the guide in a web browser on a PC or laptop, not a phone app. GitHub is already linked, so that step may be skipped. If it crashes again, say in the project chat which step you were on. When both sites open at their new addresses, press 'Mark as done' here.",
+        "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/own-website-addresses.md"
+      },
+      "done": "Not acted on yet. Saved from the app at 2026-11-30T21:44:17Z and taken off the 'needs you' list. This came from the app, which has no real sign-in: follow 'Marking a task as done in the app' in CLAUDE.md, then set acted_on to true and say here what was done."
     }
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",

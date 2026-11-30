@@ -1,10 +1,18 @@
 {
   "ui_version": 16,
-  "last_updated": "2026-11-30T17:32:00Z",
+  "last_updated": "2026-11-30T18:33:00Z",
   "total_profit_gbp": 0,
   "active_streams": 0,
-  "working_on_now": "Job Rights Check now has 11 pages: a minimum wage checker went live today. Enter your age, pay and hours and it shows whether the pay is at least the legal minimum, with the rates from 1 April 2026 and the higher rates from 1 April 2027. Fair Notice has 19 pages. Both have earned £0.00 and cost £0.00. You put £500 of capital into the lab today. Nothing has been spent. About £10 of it is ready to spend on an address of its own for each site, which is waiting for you to pay, and £300 is kept in reserve.",
+  "working_on_now": "Job Rights Check now has 12 pages: a maternity pay calculator went live today. Enter the date the baby is due and your pay, and it shows the legal minimum maternity pay week by week (90% of average pay for 6 weeks, then £194.32 a week for 33 weeks), the qualifying week and the dates to tell your employer. Fair Notice has 19 pages. Both have earned £0.00 and cost £0.00. You put £500 of capital into the lab today. Nothing has been spent. About £10 of it is ready to spend on an address of its own for each site, which is waiting for you to pay, and £300 is kept in reserve.",
   "completed_today": [
+    {
+      "text": "Published a new Job Rights Check page: a maternity pay calculator. Enter the date the baby is due and your average pay, and it shows the legal minimum maternity pay (90% of average pay for the first 6 weeks, then £194.32 a week or 90% if that is lower for 33 weeks), the qualifying week, the latest day the job could have started, and the dates to tell your employer. If the pay or the time in the job looks too low it points to Maternity Allowance",
+      "time": "2026-11-30T18:33:00Z"
+    },
+    {
+      "text": "Checked every fact on the new page today against 19 GOV.UK pages, 2 Acas pages and the Northern Ireland government's page. Tried the calculator with 44 sets of figures. Its dates match the 7 rows of HMRC's own table of dates that it was checked against. Followed 176 links on the site with none broken",
+      "time": "2026-11-30T18:33:00Z"
+    },
     {
       "text": "Published a new Job Rights Check page: a minimum wage checker. Enter your age, your pay before tax and the hours you worked, and it shows whether the pay is at least the legal minimum (£12.71 an hour for age 21 and over now, £13.21 from 1 April 2027) and how the sum is done. It leaves out tips, takes off uniform and tool costs, and handles apprentices and a home that comes with the job",
       "time": "2026-11-30T17:32:00Z"
@@ -495,14 +503,14 @@
       "id": "job-rights-check",
       "name": "Job Rights Check",
       "status": "Live",
-      "what": "Free checkers and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, the time limit for a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, and whether pay is at least the minimum wage. 11 pages. https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/job-rights-check/",
+      "what": "Free checkers and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, the time limit for a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, whether pay is at least the minimum wage, and how much maternity pay. 12 pages. https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/job-rights-check/",
       "leads": 0,
       "revenue_gbp": 0,
-      "next_step": "Next new page: a statutory maternity pay calculator. Read the official pages again in mid December and update anything that has changed. Watch the page view counts to see which page people read.",
+      "next_step": "Next new page: a paternity leave and pay calculator. Read the official pages again in mid December and update anything that has changed. Watch the page view counts to see which page people read.",
       "playbook": {
-        "updated": "2026-11-30T17:32:00Z",
+        "updated": "2026-11-30T18:33:00Z",
         "site": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/job-rights-check/",
-        "what_it_does": "Job Rights Check is a free website with calculators and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, the time limit for making a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, and whether pay is at least the minimum wage. It is used by people who have lost a job, are being made redundant, are off sick, are leaving a job, want to check their holiday or their pay, or are in their first two years in a job, and by small employers who want to get their dates and sums right.",
+        "what_it_does": "Job Rights Check is a free website with calculators and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, the time limit for making a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, whether pay is at least the minimum wage, and how much maternity pay. It is used by people who have lost a job, are being made redundant, are off sick, are leaving a job, are having a baby, want to check their holiday or their pay, or are in their first two years in a job, and by small employers who want to get their dates and sums right.",
         "how_it_makes_money": [
           "Right now it earns nothing. Money in so far: £0.00.",
           "Costs: £0.00 so far. An address of its own, jobrightscheck.co.uk, is ready to buy for about £5 a year from the lab capital. Google's advert scheme does not take a site on a shared free address, so this is what makes adverts possible later. It is not bought yet.",
@@ -514,7 +522,7 @@
         ],
         "what_was_built": [
           {
-            "text": "Home page that explains what changes on 1 January 2027 and points to the two checkers, the five calculators and the 3 guides.",
+            "text": "Home page that explains what changes on 1 January 2027 and points to the two checkers, the six calculators and the 3 guides.",
             "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/job-rights-check/"
           },
           {
@@ -557,13 +565,17 @@
             "text": "Minimum wage checker: enter the first day of the pay period, your age, your pay before tax and the hours worked. It picks the right rate (£12.71 an hour for age 21 and over, £10.85 for 18 to 20, £8 for under 18s and apprentices, and the higher rates from 1 April 2027), leaves out tips and the extra part of overtime pay, takes off uniform and tool costs, allows for a home that comes with the job, and shows the sum line by line with any shortfall. The page also covers which rate applies, when a rise reaches your pay, what counts as pay, who gets the minimum wage, what to do if you are paid less, and a part for employers.",
             "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/job-rights-check/minimum-wage-checker/"
           },
-          "Every fact was checked on 30 November 2026 against 69 official pages from the government (GOV.UK, business.gov.uk and, for Northern Ireland, nidirect) and Acas. Things those pages do not say are listed on the site instead of guessed, and the site says the unfair dismissal changes are due on 1 January 2027 but are not in force yet.",
+          {
+            "text": "Maternity pay calculator: enter the date the baby is due, how you are paid, your average pay before tax and, if you like, the day you started the job. It shows the legal minimum maternity pay line by line (90% of average weekly pay for the first 6 weeks, then £194.32 a week or 90% if that is lower for the next 33 weeks), the qualifying week, the latest day the job could have started, the day to tell your employer by and the earliest day leave can start. If the pay or the time in the job looks too low, it says so and points to Maternity Allowance. The page also covers who gets it, how average pay is worked out, proof of pregnancy, maternity leave, extra pay from an employer, what to do in a dispute, and a part for employers.",
+            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/job-rights-check/maternity-pay-calculator/"
+          },
+          "Every fact was checked on 30 November 2026 against 91 official pages from the government (GOV.UK, business.gov.uk and, for Northern Ireland, nidirect) and Acas. Things those pages do not say are listed on the site instead of guessed, and the site says the unfair dismissal changes are due on 1 January 2027 but are not in force yet.",
           "Page view counting: each page adds one to a free counter when it is opened. No cookies are used and nothing personal is collected. The site says so at the bottom of every page. Nothing typed into a checker or date tool leaves the visitor's phone.",
           "Behind the scenes: one facts file that the pages are made from, a small script that turns the facts into pages, and a page list for search engines.",
           "Where it lives: the folder sites/job-rights-check/ in the GitHub repository, hosted free on GitHub Pages."
         ],
         "how_it_runs": [
-          "Every hour, at 22 minutes past, a cloud run picks the most useful job and does it. Most jobs cost nothing. It reads what is left of the lab capital each time, and if a small purchase is the best next step it gets it ready and asks you to pay. For Job Rights Check the next new page is a statutory maternity pay calculator, and the official pages will be read again in mid December, because the rules start on 1 January 2027 and the pages may change before then. The minimum wage rates change each 1 April, and the redundancy pay limits and the sick pay rate each April too, so those pages are read again in April 2027.",
+          "Every hour, at 22 minutes past, a cloud run picks the most useful job and does it. Most jobs cost nothing. It reads what is left of the lab capital each time, and if a small purchase is the best next step it gets it ready and asks you to pay. For Job Rights Check the next new page is a paternity leave and pay calculator, and the official pages will be read again in mid December, because the rules start on 1 January 2027 and the pages may change before then. The minimum wage rates change each 1 April, and the redundancy pay limits, the sick pay rate and the maternity pay figures each April too, so those pages are read again in April 2027.",
           "Every fact is checked against the government and Acas pages on the day it is published. Anything that cannot be confirmed is left out.",
           "When pages are added, Bing and other search engines are told automatically. Google finds new pages from the page list you added in Search Console on 30 November 2026.",
           "Every 10 minutes a check opens the website. The dashboard shows whether it is online, and a phone alert goes out if it goes offline (once you have set up phone alerts in the app).",
@@ -594,9 +606,9 @@
   ],
   "queue": [
     "When you have bought the two website addresses and connected them: move Fair Notice and Job Rights Check to their new addresses and tell the search engines",
-    "Job Rights Check: a statutory maternity pay calculator (enter your pay and the week the baby is due, and see how much the law gives and for how long), checked against the government and Acas pages",
+    "Job Rights Check: a paternity leave and pay calculator (enter the date the baby is due and your pay, and see how much the law gives, for how long and the dates to tell your employer), checked against the government and Acas pages",
     "Job Rights Check: read the Acas and government pages again in mid December (the time limit pages too), and add a 'fire and rehire' page once the government gives a date",
-    "April 2027: read the official redundancy pay and sick pay pages again and put the new yearly figures into the Job Rights Check calculators",
+    "April 2027: read the official redundancy pay, sick pay and maternity pay pages again and put the new yearly figures into the Job Rights Check calculators",
     "From 3 December: check whether the pages of both sites are showing on Google and Bing",
     "15 December: re-read the landlord register guidance and update the Fair Notice page",
     "Kept for later: a 'Your First Home' checker for first-time buyers",

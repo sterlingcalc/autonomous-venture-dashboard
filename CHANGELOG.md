@@ -4,6 +4,36 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (new Job Rights Check page: maternity pay calculator, 18:33 UTC)
+
+- **Job Rights Check went from 11 pages to 12.** The new page is a "Maternity pay calculator". Enter the date the baby is due, how you are paid and your average pay before tax. It shows the legal minimum maternity pay and how the sum is done, with the dates that matter. It was next on the to-do list.
+- **Why this page:** "how much maternity pay will I get" is asked all year round, and it sits naturally beside the sick pay and holiday calculators. The government's own tool gives an answer but not the working. This page shows each line of the sum and says which official page each rule comes from.
+- **The figures on the page:** 90% of average weekly pay for the first 6 weeks, then £194.32 a week, or 90% if that is lower, for the next 33 weeks. Up to 39 weeks in all. You need to earn at least £129 a week on average.
+- **What the calculator does:**
+  - turns monthly pay into a weekly figure the way HMRC tells employers to
+  - shows the first 6 weeks, the next 33 weeks and the total, before tax
+  - works out the week the baby is due, the "qualifying week", and the latest day the job could have started
+  - gives the day to tell the employer by, the earliest day leave can start, and the day from which a pregnancy-related illness starts the pay automatically
+  - if you add the day you started the job, says whether that is long enough
+  - if the pay or the time in the job looks too low, says so and points to Maternity Allowance instead
+- **What the page covers:** how much it is, who gets it, the qualifying week, the lowest average pay, how average pay is worked out, when to tell your employer, proof of pregnancy, when the pay starts, maternity leave, what happens if the baby is born early or dies, Maternity Allowance, extra pay from an employer and paying it back, what to do in a dispute, and a part for employers.
+- **Every fact was read today on 22 official pages:** 19 from GOV.UK (the six parts of its guide for employees, the six parts of its guide for employers, HMRC's page on working it out by hand, HMRC's table of dates for 2026, HMRC's rates for employers for 2026 to 2027, the proposed rates for 2027 to 2028, and three pages on Maternity Allowance), 2 from Acas and the Northern Ireland government's page.
+- **The calculator's dates match HMRC's own table.** It was checked against 7 rows of that table, for babies due from July 2026 to June 2027, and gives the same qualifying week, latest start date and leave dates as each one. Its date sums also match the 2 earlier rows that were read, for babies due before July 2026, which it gives no figures for. For example, a baby due in the week of 3 January 2027 has a qualifying week of 20 to 26 September 2026 and the job must have started by 4 April 2026.
+- **Where the official pages differ or are silent, the page says so and stays careful:**
+  - GOV.UK's guide for employees says £129 a week. Its guide for employers still says £125. The Northern Ireland page explains that £125 was last year's figure, so the page uses £129 for babies due from 19 July 2026 and £125 before that.
+  - HMRC's page on working it out by hand was last updated in April 2025 and still shows last year's figures. Its method is used, not its figures. One example on it gives a qualifying week a week earlier than HMRC's own table. The calculator follows the table.
+  - £194.32 is the figure for 2026 to 2027. The government has proposed £201.11 a week and £133 a week for 2027 to 2028, but they are not final and no start day is given. So the calculator uses £194.32 throughout and tells anyone whose weeks run past April 2027 that those weeks may be a little higher.
+  - The pages do not say which countries they cover, or how pennies are rounded.
+  - The calculator gives no figure for babies due before 1 July 2026 or after 31 December 2027, and points to GOV.UK.
+- **Two things that were not read:** the GOV.UK page on agency workers, directors and people who work in education, and the GOV.UK maternity planner itself. The page says it does not cover those workers. The web page of the proposed rates came back only in part, so the two proposed figures were read in its PDF copy instead.
+- **One date to remember:** the figures change each April. The April 2027 job on the to-do list now covers this page too.
+- The home page and the other guides now link to the new page, and the sick pay page links to it where it mentions maternity pay. The page list for search engines has all 12 pages, and Bing and other search engines are told automatically. Page views are counted on the new page.
+- **Checks:** the calculator was tried with 44 sets of figures in a test browser (7 rows of HMRC's table on three different days of the week each, pay exactly on the line and a penny under, monthly pay, a start date a day too late, and figures that should be refused), 176 links across the 12 pages were followed with none broken, and no page scrolls sideways on a phone. Not tried on a real phone.
+- **The budget was read first, as on every run.** Lab capital: £500.00 put in, £0.00 spent, £500.00 left, of which £200.00 is planned for use and £300.00 is in reserve. Growth budget: £0.00. The ledger and `hq-state.json` agreed. **Nothing was bought**, because neither site has anything on sale yet that a purchase would help.
+- **Nothing new from the owner.** The app's changes were saved first: no task was marked as done and there were no change requests. The 3 requests about the two website addresses are still open and were not asked again.
+- **Next on the to-do list:** a paternity leave and pay calculator for Job Rights Check.
+- Money in £0.00, money out £0.00, profit £0.00. Tax pot £0.00, investment pot £0.00.
+
 ## 2026-11-30 (new Job Rights Check page: minimum wage checker, 17:32 UTC)
 
 - **Job Rights Check went from 10 pages to 11.** The new page is a "Minimum wage checker". Enter the first day of the pay period, your age, your pay before tax and the hours you worked. It shows whether the pay is at least the legal minimum and how the sum is done, with any shortfall in pounds. It was next on the to-do list.

@@ -405,6 +405,17 @@ def src_line(keys):
         "acas_nmw_increase": "Acas on when increases are paid", "acas_nmw_less": "Acas on what to do if an employer pays less",
         "acas_apprentice_pay": "Acas on pay for apprentices",
         "nidirect_nmw": "nidirect on the minimum wage in Northern Ireland",
+        "govuk_smp_pay": "GOV.UK on maternity pay", "govuk_smp_eligibility": "GOV.UK on who is eligible",
+        "govuk_smp_leave": "GOV.UK on maternity leave", "govuk_smp_claim": "GOV.UK on how to claim",
+        "govuk_employers_smp": "the GOV.UK maternity pay guide for employers",
+        "govuk_employers_smp_eligibility": "its page on eligibility and proof of pregnancy",
+        "govuk_smp_manual": "HMRC on working out maternity pay by hand",
+        "govuk_smp_tables": "HMRC's table of dates for 2026",
+        "govuk_employer_rates": "HMRC's rates and thresholds for employers 2026 to 2027",
+        "dwp_rates_2027": "the government's proposed rates for 2027 to 2028",
+        "govuk_ma_get": "GOV.UK on Maternity Allowance", "govuk_ma_eligibility": "GOV.UK on who can get Maternity Allowance",
+        "acas_maternity_pay": "Acas on maternity pay", "acas_maternity_leave": "Acas on maternity leave",
+        "nidirect_smp": "nidirect on maternity pay in Northern Ireland",
     }
     links = [f'<a href="{SRC[k]}" rel="noopener">{names[k]}</a>' for k in keys]
     return "<p>Sources: " + ", ".join(links[:-1]) + " and " + links[-1] + f". Checked on {CHECKED}.</p>"
@@ -434,6 +445,7 @@ ALL_PAGES = [
     ("statutory-sick-pay-calculator/", "Statutory sick pay calculator: how much SSP will I get?"),
     ("holiday-entitlement-calculator/", "Holiday entitlement calculator: how much paid holiday do I get?"),
     ("minimum-wage-checker/", "Minimum wage checker: am I being paid the minimum wage?"),
+    ("maternity-pay-calculator/", "Maternity pay calculator: how much statutory maternity pay will I get?"),
 ]
 
 DAY_ONE = "\n".join(f"<li>{e(x)}</li>" for x in facts["first_months"]["day_one_rights"])
@@ -1516,7 +1528,7 @@ g7 = f"""
 <p>GOV.UK tells employers that an employee does not qualify if they:</p>
 <ul>
 <li>have received the maximum amount of statutory sick pay ({SP_WEEKS} weeks in total)</li>
-<li>are getting Statutory Maternity Pay or Maternity Allowance</li>
+<li>are getting Statutory Maternity Pay or Maternity Allowance (our <a href="../maternity-pay-calculator/">maternity pay calculator</a> shows how much that is)</li>
 <li>are off work for a pregnancy-related illness in the 4 weeks before the week their baby is due</li>
 <li>were in custody or on strike on the first day of sickness, including any linked periods</li>
 <li>are working outside the EU and the employer is not liable for their National Insurance contributions</li>
@@ -2215,6 +2227,312 @@ guide("minimum-wage-checker/",
        "acas_nmw_check", "acas_nmw_increase", "acas_nmw_less", "acas_apprentice_pay", "nidirect_nmw"],
       WAGE_JS)
 
+# ---------- Guide 10: maternity pay calculator ----------
+# How the calculator counts (every rule is on an official page, see "maternity_pay" in facts.json):
+#  - The week the baby is due runs Sunday to Saturday. The qualifying week starts 15 weeks before that Sunday.
+#  - The latest day the job could have started is 25 weeks before the Saturday of the qualifying week, and the earliest
+#    day leave can start is the Sunday 11 weeks before the week the baby is due. These match every row read from HMRC's
+#    table of dates for 2026 (table_rows_the_tool_matches in facts.json).
+#  - Average weekly pay: a weekly figure as entered, a monthly figure times 12 divided by 52 (HMRC). Not rounded.
+#  - First 6 weeks at 90% of it. Next 33 weeks at the standard weekly rate or 90%, whichever is lower.
+#  - The lowest average pay is the one in force on the Saturday of the qualifying week (nidirect and HMRC). For a
+#    qualifying week that ends after 5 April 2027 only the government's proposed figure exists, and the tool says so.
+#  - The standard rate for 2026 to 2027 is used for all 33 weeks. The tool says that weeks from April 2027 may differ.
+#  - No figure for babies due before 1 July 2026 (some weeks would be at an older rate) or after 31 December 2027.
+MP = facts["maternity_pay"]
+MP_RATE = f'£{MP["standard_weekly_rate_gbp"]:,.2f}'
+MP_LELS = MP["lowest_average_weekly_pay"]
+MP_LEL = f'£{MP_LELS[-1]["gbp"]}'
+MP_LEL_OLD = f'£{MP_LELS[0]["gbp"]}'
+MP_NEXT = MP.get("proposed_next_rate_gbp")
+MP_NEXT_LEL = MP.get("proposed_next_lowest_pay_gbp")
+MP_NEXT_TXT = f"£{MP_NEXT:,.2f}" if MP_NEXT else ""
+MP_NOT = "\n".join(f"<li>{x}</li>" for x in MP["official_pages_do_not_say"])
+MP_DIFFER = "\n".join(f"<li>{e(x)}</li>" for x in MP["where_the_pages_differ"])
+
+MATERNITY_JS = DATE_JS + """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var RATE=__RATE__,PCT=__PCT__,W1=__W1__,W2=__W2__,LELS=__LELS__,NEXT=__NEXT__,NEXTLEL=__NEXTLEL__;
+var MINDUE=parseDay('__MINDUE__'),MAXDUE=parseDay('__MAXDUE__'),APRIL=parseDay('2027-04-01');
+var PLANNER='<a href="__PLANNER__" rel="noopener">GOV.UK maternity planner</a>',MA='<a href="__MAURL__" rel="noopener">Maternity Allowance</a>';
+function r2(n){return Math.round((n+1e-9)*100)/100;}
+function gbp(n){return '£'+r2(n).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function box(cls,big,items){
+  var h='<div class="result '+cls+'"><div class="big">'+big+'</div>';
+  if(items&&items.length)h+='<ul>'+items.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>';
+  $('mout').innerHTML=h+'</div>';$('mout').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function hint(){
+  var m=$('mfreq').value==='month';
+  $('mpayhint').textContent=m?'Add up the 2 monthly payslips before your qualifying week ends and divide by 2. Not sure of the dates? Enter the due date and your usual pay first.':'Add up the 8 weekly payslips before your qualifying week ends and divide by 8. Not sure of the dates? Enter the due date and your usual pay first.';
+  $('mpay').placeholder=m?'e.g. 2000':'e.g. 450';
+}
+$('mfreq').addEventListener('change',hint);hint();
+$('mgo').addEventListener('click',function(){
+  var due=parseDay($('mdue').value),month=$('mfreq').value==='month',pay=parseFloat($('mpay').value),start=parseDay($('mstart').value);
+  if(!due){box('warn','Please enter the date your baby is due.');return;}
+  if(due<MINDUE){box('warn','This calculator is for babies due from 1 July 2026',['For a baby due earlier, some weeks were paid at an older weekly figure. Use the '+PLANNER+', or ask your employer how they worked it out.']);return;}
+  if(due>MAXDUE){box('warn','That date is too far ahead',['This calculator gives figures for babies due up to 31 December 2027. Please check the date.']);return;}
+  if(isNaN(pay)||pay<=0){box('warn','Please enter your average pay before tax.');return;}
+  if($('mstart').value&&!start){box('warn','Please check the day you started the job, or leave it empty.');return;}
+  var ewc=addDays(due,-due.getUTCDay()),ewcEnd=addDays(ewc,6),qw=addDays(ewc,-105),qwEnd=addDays(qw,6);
+  var latest=addDays(qwEnd,-175),early=addDays(ewc,-77),four=addDays(ewc,-28),tell=addDays(due,-105);
+  var awe=month?pay*12/52:pay,lel=null,proposed=false;
+  LELS.forEach(function(l){if(qwEnd>=parseDay(l.qualifying_week_ends_from)&&qwEnd<=parseDay(l.qualifying_week_ends_to))lel=l;});
+  if(!lel){lel=LELS[LELS.length-1];if(NEXTLEL){lel={gbp:NEXTLEL,year:'2027 to 2028'};proposed=true;}}
+  var dates=[];
+  dates.push('<b>The week your baby is due:</b> '+nice(ewc)+' to '+nice(ewcEnd)+'. The law counts in weeks that run Sunday to Saturday.');
+  dates.push('<b>Your "qualifying week":</b> '+nice(qw)+' to '+nice(qwEnd)+'. It is the 15th week before the week the baby is due.');
+  var jobLine;
+  if(!start)jobLine='<b>Time in the job:</b> you must have worked for your employer continuously for at least 26 weeks continuing into the qualifying week. Counted the way HMRC\\'s table of dates counts, the job must have started on or before <b>'+nice(latest)+'</b>.';
+  else if(start<=latest)jobLine='<b>Time in the job: long enough, by our count.</b> You started on '+nice(start)+'. Counted the way HMRC\\'s table of dates counts, the job had to start on or before '+nice(latest)+'. You must also still be employed in the qualifying week.';
+  else jobLine='<b>Time in the job: not long enough, by our count.</b> You started on '+nice(start)+'. Counted the way HMRC\\'s table of dates counts, the job had to start on or before '+nice(latest)+'.';
+  var tooNew=start&&start>latest;
+  var lelTxt=proposed?'£'+lel.gbp+' a week, the government\\'s proposed figure for the tax year '+lel.year+'. Your qualifying week ends after 5 April 2027, and the figure for that year is not final yet':'£'+lel.gbp+' a week, the figure for the tax year '+lel.year+', which is the year your qualifying week ends in';
+  var aweLine=month?'<b>Your pay as a weekly figure: '+gbp(awe)+'.</b> That is '+gbp(pay)+' a month × 12 ÷ 52, the way HMRC tells employers to do it.':'';
+  if(awe<lel.gbp||tooNew){
+    var why=[];
+    if(aweLine)why.push(aweLine);
+    if(awe<lel.gbp)why.push('<b>Average pay: too low, by our count.</b> You need to earn on average at least '+lelTxt+'. Yours is '+gbp(awe)+'.');
+    why=why.concat(dates);why.push(jobLine);
+    why.push('<b>Your employer decides, not this page.</b> If they say no, GOV.UK says they must give you form SMP1, explaining why, within 7 days of making their decision.');
+    why.push('<b>You may be able to get '+MA+' instead.</b> GOV.UK gives it as £'+RATE.toFixed(2)+' a week or 90% of your average weekly earnings, whichever is less, for up to 39 weeks. You need to have been employed or self-employed for at least 26 of the 66 weeks before the baby is due, earning £30 a week or more in at least 13 of them. You can apply once you have been pregnant for 26 weeks.');
+    why.push('<b>You can still take maternity leave.</b> GOV.UK says it does not matter how long you have been with your employer, how many hours you work or how much you get paid.');
+    box('warn','It looks like you may not get statutory maternity pay from this employer',why);return;
+  }
+  var ninety=awe*PCT/100,flat=r2(ninety)>=RATE,lower=flat?RATE:ninety,first=ninety*W1,rest=lower*W2,total=first+rest,items=[];
+  if(aweLine)items.push(aweLine);
+  items.push('<b>First '+W1+' weeks: '+gbp(ninety)+' a week.</b> That is 90% of your average weekly pay of '+gbp(awe)+'. '+W1+' weeks is '+gbp(first)+'.');
+  if(flat)items.push('<b>Next '+W2+' weeks: '+gbp(RATE)+' a week.</b> 90% of your average weekly pay is '+gbp(ninety)+', which is more than '+gbp(RATE)+', and the law pays whichever is lower. '+W2+' weeks is '+gbp(rest)+'.');
+  else items.push('<b>Next '+W2+' weeks: '+gbp(ninety)+' a week.</b> 90% of your average weekly pay is lower than '+gbp(RATE)+', and the law pays whichever is lower. '+W2+' weeks is '+gbp(rest)+'.');
+  items.push('<b>Average pay: high enough.</b> You need to earn on average at least '+lelTxt+'.');
+  items=items.concat(dates);items.push(jobLine);
+  items.push('<b>Tell your employer by '+nice(tell)+'.</b> GOV.UK says to tell them at least 15 weeks before your due date when the baby is due and when you want your leave to start. For the pay you must give at least 28 days\\' notice.');
+  items.push('<b>The earliest your leave can usually start is '+nice(early)+',</b> 11 weeks before the week the baby is due. The pay usually starts when the leave does.');
+  items.push('<b>Off work with a pregnancy-related illness on or after '+nice(four)+'?</b> GOV.UK says the pay then starts automatically. That is 4 weeks before the week the baby is due.');
+  if(addDays(due,(W1+W2)*7)>=APRIL)items.push('<b>Weeks paid from April 2027 may be a little different.</b> '+gbp(RATE)+' is the figure for the year 2026 to 2027.'+(NEXT?' The government\\'s proposed figure for 2027 to 2028 is '+gbp(NEXT)+' a week. It is not final and the paper gives no start day, so this sum uses '+gbp(RATE)+' throughout.':' The pages we read give no figure for after that.'));
+  items.push('<b>Tax and National Insurance</b> will be deducted, GOV.UK says. These figures are before tax.');
+  items.push('<b>This is the legal minimum.</b> Your contract may give more. Check it for "enhanced" or "contractual" maternity pay.');
+  items.push('<b>Your employer works out the real figure</b> from your actual payslips, and must confirm it within 28 days of your notice. If it is very different, ask how they worked it out.');
+  box('','Statutory maternity pay: '+gbp(total)+'<br><span style="font-size:17px;font-weight:600">over '+(W1+W2)+' weeks, before tax</span>',items);
+});
+})();
+"""
+MATERNITY_JS = (MATERNITY_JS.replace("__RATE__", str(MP["standard_weekly_rate_gbp"]))
+                .replace("__PCT__", str(MP["percent_of_average_weekly_earnings"]))
+                .replace("__W1__", str(MP["weeks_at_90_percent"])).replace("__W2__", str(MP["weeks_at_lower_rate"]))
+                .replace("__LELS__", json.dumps(MP_LELS))
+                .replace("__NEXTLEL__", json.dumps(MP_NEXT_LEL)).replace("__NEXT__", json.dumps(MP_NEXT))
+                .replace("__MINDUE__", MP["no_figures_for_babies_due_before"])
+                .replace("__MAXDUE__", MP["no_figures_for_babies_due_after"])
+                .replace("__PLANNER__", SRC["govuk_planner"]).replace("__MAURL__", SRC["govuk_ma_eligibility"]))
+
+MP_NEXT_RATE_LI = (f'<li><b>From April 2027:</b> the government\'s <a href="{SRC["dwp_rates_2027"]}" rel="noopener">proposed rates for 2027 to 2028</a> '
+                   f'give {MP_NEXT_TXT} a week. It is a proposal, and the paper does not give the day it starts.</li>') if MP_NEXT else ""
+MP_NEXT_LEL_LI = (f'<li><b>From April 2027:</b> the government\'s proposed figure for 2027 to 2028 is £{MP_NEXT_LEL} a week. '
+                  f'It would apply to a qualifying week that ends after 5 April 2027, which means babies due from about the middle of July 2027.</li>') if MP_NEXT_LEL else ""
+
+g10 = f"""
+<h1>Maternity pay calculator: how much statutory maternity pay will I get?</h1>
+<p class="lead">Enter the date your baby is due and your average pay. See the legal minimum maternity pay week by week, your qualifying week, and the dates that matter. Free, in plain English, for employees and small employers. Uses the figures for 2026 to 2027.</p>
+<dl class="facts">
+<div><dt>First 6 weeks</dt><dd>90% of your average weekly pay</dd></div>
+<div><dt>Next 33 weeks</dt><dd>{MP_RATE} a week, or 90% of your average weekly pay if that is lower</dd></div>
+<div><dt>Paid for</dt><dd>Up to 39 weeks</dd></div>
+<div><dt>Lowest average pay you need</dt><dd>{MP_LEL} a week</dd></div>
+</dl>
+
+<div class="card" id="maternity-pay-tool">
+<h2 style="margin-top:0">Work out the maternity pay</h2>
+<label for="mdue">The date your baby is due<span class="hint">The date on your MATB1 certificate, or the date your midwife or doctor gave you.</span></label>
+<input type="date" id="mdue">
+<label for="mfreq">How are you paid?</label>
+<select id="mfreq">
+<option value="week">Every week</option>
+<option value="month">Every month</option>
+</select>
+<label for="mpay">Average pay before tax, in pounds<span class="hint" id="mpayhint">Add up the 8 weekly payslips before your qualifying week ends and divide by 8.</span></label>
+<input type="number" id="mpay" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 450">
+<label for="mstart">The day you started this job (you can leave this empty)<span class="hint">Used to check you have been with your employer long enough.</span></label>
+<input type="date" id="mstart">
+<button id="mgo" type="button">Show the maternity pay</button>
+<div id="mout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h2>How much it is</h2>
+<ul>
+<li>GOV.UK says Statutory Maternity Pay is paid for <b>up to 39 weeks</b>.</li>
+<li><b>The first 6 weeks:</b> 90% of your average weekly earnings, before tax. There is no upper limit on this part.</li>
+<li><b>The next 33 weeks:</b> {MP_RATE} a week, or 90% of your average weekly earnings, whichever is lower.</li>
+<li>The Northern Ireland government's page gives {MP_RATE} as the standard rate for the year 2026 to 2027. HMRC says that rate applies from 5 April 2026.</li>
+{MP_NEXT_RATE_LI}
+<li>Maternity leave can last 52 weeks. Acas says an organisation does not have to provide maternity pay for the last 13 weeks.</li>
+<li>GOV.UK says it is paid in the same way as your wages, for example monthly or weekly, and that tax and National Insurance will be deducted.</li>
+<li><b>An example:</b> average weekly pay of £400. The first 6 weeks are £360 a week, which is £2,160. The next 33 weeks are {MP_RATE} a week, because that is lower than £360, which is £6,412.56. In all: £8,572.56 before tax.</li>
+<li><b>An example on lower pay:</b> average weekly pay of £200. 90% is £180, which is lower than {MP_RATE}, so all 39 weeks are £180 a week. In all: £7,020 before tax.</li>
+</ul>
+
+<h2>Who gets it</h2>
+<p>GOV.UK says that to qualify for Statutory Maternity Pay you must:</p>
+<ul>
+<li>earn on average at least <b>{MP_LEL} a week</b></li>
+<li>give the correct notice and proof you are pregnant</li>
+<li>have worked for your employer continuously for <b>at least 26 weeks</b> continuing into the "qualifying week", which is the 15th week before the week your baby is due</li>
+</ul>
+<ul>
+<li>GOV.UK tells employers the employee must be on the payroll in the qualifying week.</li>
+<li>Acas says you must be classed as employed for tax purposes. That includes anyone who has their tax paid automatically through PAYE, for example employees and agency workers.</li>
+<li>Acas says workers who pay tax through self-assessment are not eligible. They may be able to get Maternity Allowance (see below).</li>
+<li><b>More than one job?</b> Acas says you might be able to get statutory maternity pay from each employer, if you meet the conditions in each job.</li>
+<li><b>Leaving the job after you qualify?</b> The Northern Ireland government's page says that once you have qualified, your employer must pay it even if you leave your job with them.</li>
+</ul>
+
+<h2>The qualifying week, and how long you need in the job</h2>
+<ul>
+<li>HMRC says the qualifying week is the 15th week, Sunday to Saturday, before the week the baby is due.</li>
+<li>HMRC publishes a <a href="{SRC["govuk_smp_tables"]}" rel="noopener">table of dates</a>. For each week a baby is due it gives the qualifying week and the "latest start date for employment".</li>
+<li><b>From HMRC's table:</b> a baby due in the week of Sunday 3 January 2027 has a qualifying week of 20 to 26 September 2026, and the job must have started by 4 April 2026.</li>
+<li><b>Another row:</b> a baby due in the week of Sunday 4 April 2027 has a qualifying week of 20 to 26 December 2026, and the job must have started by 4 July 2026.</li>
+<li>The calculator above gives the same dates as the 7 rows of the table we checked it against, for babies due from July 2026 to June 2027. It counts the same way for weeks the table does not reach yet.</li>
+</ul>
+
+<h2>The lowest average pay you need</h2>
+<ul>
+<li>GOV.UK's guide for employees says you must earn on average at least <b>{MP_LEL} a week</b>.</li>
+<li>The Northern Ireland government's page says the figure was {MP_LEL_OLD} in the tax year 2025 to 2026 and is {MP_LEL} in 2026 to 2027.</li>
+<li>It says the figure that applies to you is the one in force on the <b>Saturday at the end of your qualifying week</b>. HMRC says the same.</li>
+<li>So {MP_LEL} applies when the qualifying week ends from 6 April 2026 to 5 April 2027. By our count that is babies due from 19 July 2026 to 17 July 2027.</li>
+{MP_NEXT_LEL_LI}
+<li>If your average pay is below the figure, you do not get Statutory Maternity Pay. You may get Maternity Allowance instead.</li>
+</ul>
+
+<h2>How average weekly pay is worked out</h2>
+<ul>
+<li>HMRC says your employer uses your earnings in a "relevant period", which is usually the 8 weeks before the qualifying week.</li>
+<li>The period ends on the last normal payday on or before the Saturday of the qualifying week.</li>
+<li>It starts the day after the last normal payday that falls at least 8 weeks before that.</li>
+<li><b>Paid weekly:</b> add up the earnings paid in the period and divide by 8.</li>
+<li><b>Paid monthly:</b> add up the earnings, divide by 2, multiply by 12, then divide by 52.</li>
+<li>HMRC says not to round the answer up or down to whole pence.</li>
+<li>It must include all earnings on which Class 1 National Insurance is due, or would be due if they were high enough.</li>
+<li><b>Off sick in those weeks?</b> Acas warns that someone who is off sick may only receive statutory sick pay in the 8 weeks before the qualifying week. That lowers the average. Our <a href="../statutory-sick-pay-calculator/">statutory sick pay calculator</a> shows how much sick pay is.</li>
+<li><b>A pay rise?</b> Acas says a pay rise could change how much someone gets once they are already on maternity leave. The Northern Ireland government's page says the employer must work the pay out again and pay any balance due.</li>
+</ul>
+
+<h2>When to tell your employer</h2>
+<ul>
+<li><b>At least 15 weeks before your due date,</b> GOV.UK says to tell your employer when the baby is due and when you want to start your maternity leave. They can ask for this in writing.</li>
+<li>Your employer must write to you within 28 days confirming your start and end dates.</li>
+<li><b>For the pay,</b> you must give at least 28 days' notice of the day you want it to start, in writing if they ask, and proof that you are pregnant.</li>
+<li>Your employer must confirm within 28 days how much you will get and when it will start and stop.</li>
+<li><b>Proof:</b> a letter from your doctor or midwife, or your MATB1 certificate. GOV.UK says doctors and midwives give this no more than 20 weeks before the due date.</li>
+<li>Give the proof within 21 days of the day the pay starts, or as soon as possible if the baby is born early. GOV.UK says you will not get the pay if you do not give proof that the baby is due.</li>
+<li>You do not need the proof for maternity leave itself.</li>
+</ul>
+
+<h2>When the pay starts</h2>
+<ul>
+<li>GOV.UK says it usually starts when you take your maternity leave.</li>
+<li>Usually, the earliest you can start your leave is 11 weeks before the week the baby is due.</li>
+<li>It starts automatically if you are off work for a pregnancy-related illness in the 4 weeks before the week, Sunday to Saturday, that your baby is due.</li>
+<li>Leave starts the day after the birth if the baby is early.</li>
+<li><b>Part weeks:</b> HMRC tells employers to divide the weekly rate by 7 and multiply by the number of days the pay is due in that week or month.</li>
+</ul>
+
+<h2>Maternity leave</h2>
+<ul>
+<li>GOV.UK says Statutory Maternity Leave is 52 weeks: 26 weeks of Ordinary Maternity Leave, then 26 weeks of Additional Maternity Leave.</li>
+<li>Acas says employees who have had a baby can take up to 52 weeks. GOV.UK says you must take 2 weeks' leave after your baby is born, or 4 weeks if you work in a factory.</li>
+<li>GOV.UK says that for leave it does not matter how long you have been with your employer, how many hours you work or how much you get paid. Acas says the right applies from the first day of work.</li>
+<li>Leave is for employees. Acas says someone who does not have the legal status of employee can still stop working to care for their child.</li>
+<li>To change the day you go back, you must give your employer at least 8 weeks' notice.</li>
+<li>GOV.UK tells employers that employment rights, like the right to pay, holidays and returning to a job, are protected during maternity leave. Our <a href="../holiday-entitlement-calculator/">holiday entitlement calculator</a> shows the legal minimum holiday.</li>
+</ul>
+
+<h2>If the baby is born early, or dies</h2>
+<p>GOV.UK says you can still get Statutory Maternity Leave and Statutory Maternity Pay if your baby:</p>
+<ul>
+<li>is born early</li>
+<li>is stillborn after the start of your 24th week of pregnancy</li>
+<li>dies after being born</li>
+</ul>
+
+<h2>If you do not qualify: Maternity Allowance</h2>
+<ul>
+<li>GOV.UK says your employer must give you <b>form SMP1</b>, explaining why you cannot get the pay, within 7 days of making their decision.</li>
+<li>You may be eligible for <a href="{SRC["govuk_ma_eligibility"]}" rel="noopener">Maternity Allowance</a> instead. Acas says it is paid by the government.</li>
+<li><b>How much:</b> GOV.UK gives {MP_RATE} a week or 90% of your average weekly earnings, whichever is less, for up to 39 weeks, if you are employed or have recently stopped working. For the self-employed it is between £27 and {MP_RATE} a week.</li>
+<li><b>Who:</b> you must have been employed, or registered as self-employed, for at least 26 weeks in the 66 weeks before your baby is due, earning £30 a week or more in at least 13 of those weeks. The weeks do not have to be together.</li>
+<li><b>When:</b> you can apply once you have been pregnant for 26 weeks. Payments can start any time between the 11th week before your baby is due and the day after the baby is born.</li>
+<li><b>How:</b> with a Maternity Allowance (MA1) claim form. GOV.UK says to claim within 3 months of the start date.</li>
+<li>GOV.UK also says you could get a £500 Sure Start Maternity Grant, usually if it is your first child.</li>
+</ul>
+
+<h2>Extra pay from your employer</h2>
+<ul>
+<li>Acas says some employers offer more than statutory maternity pay. This can be called "enhanced" or "contractual" maternity pay. For example, 26 weeks of full pay followed by 13 weeks of statutory maternity pay.</li>
+<li><b>You never have to repay statutory maternity pay,</b> Acas says.</li>
+<li>You might have to repay the enhanced part, the amount on top, if you do not return to work or leave shortly after. Acas says the contract must clearly explain when repayment is needed.</li>
+</ul>
+
+<h2>If you disagree, or your employer cannot pay</h2>
+<ul>
+<li>GOV.UK says that if you disagree about the amount, or your employer cannot pay, for example because they are insolvent, you should contact HMRC's Statutory Payment Disputes Team. The <a href="{SRC["govuk_smp_pay"]}" rel="noopener">GOV.UK pay page</a> links to it.</li>
+<li>GOV.UK says you cannot get the pay if you go into police custody during your maternity pay period, and it will not restart when you are discharged.</li>
+</ul>
+
+<h2>For employers</h2>
+<ul>
+<li>GOV.UK says you must get proof of the pregnancy before you pay. You do not have to pay if you have not received proof of the due date 13 weeks after the start date.</li>
+<li>You can refuse to pay if the employee does not give the 28 days' notice and has no reasonable excuse.</li>
+<li><b>Refusing pay:</b> give the employee form SMP1 within 7 days of your decision. They must get it within 28 days of their request for the pay or of the birth, whichever is earlier.</li>
+<li><b>Getting the money back:</b> GOV.UK says you can usually reclaim 92% of the statutory amount, and may be able to reclaim 109% if you qualify for Small Employers' Relief. HMRC's rates for 2026 to 2027 put the line at £45,000 of Class 1 National Insurance in the previous tax year: above it 92%, at or below it 109%.</li>
+<li>GOV.UK says you can apply for an advance if you cannot afford the payments.</li>
+<li><b>Records:</b> keep proof of the pregnancy, the date the pay began, the payments and their dates, what you reclaimed, and any weeks you did not pay and why. Keep them for 3 years from the end of the tax year they relate to.</li>
+<li>GOV.UK has <a href="https://www.gov.uk/maternity-paternity-calculator" rel="noopener">its own calculator for employers</a>. It says agency workers, directors and people who work in education have different rules, which this page does not cover.</li>
+</ul>
+
+<h2>Where the official pages differ</h2>
+<ul>
+{MP_DIFFER}
+</ul>
+
+<h2>What the official pages do not say</h2>
+<ul>
+{MP_NOT}
+</ul>
+"""
+faq10 = [
+    ("How much is statutory maternity pay in 2026 and 2027?",
+     f"GOV.UK says it is 90% of your average weekly earnings, before tax, for the first 6 weeks, then {MP_RATE} a week or 90% of your average weekly earnings, whichever is lower, for the next 33 weeks. {MP_RATE} is the figure for the year 2026 to 2027."
+     + (f" The government's proposed figure for 2027 to 2028 is {MP_NEXT_TXT} a week." if MP_NEXT else "")),
+    ("How long is statutory maternity pay paid for?",
+     "Up to 39 weeks, GOV.UK says. Statutory Maternity Leave can last 52 weeks, so if you take all of it the last 13 weeks are unpaid unless your employer offers more."),
+    ("How long do I need to have worked to get maternity pay?",
+     "GOV.UK says you must have worked for your employer continuously for at least 26 weeks continuing into the qualifying week, which is the 15th week before the week your baby is due. HMRC's table of dates gives the latest start date for each week. For example, for a baby due in the week of 3 January 2027 the job must have started by 4 April 2026."),
+    ("How much do I need to earn to get statutory maternity pay?",
+     f"On average at least {MP_LEL} a week, GOV.UK says. That is the figure for the tax year 2026 to 2027. The Northern Ireland government's page says the figure that applies is the one in force on the Saturday at the end of your qualifying week."),
+    ("What is the qualifying week for maternity pay?",
+     "HMRC says it is the 15th week, Sunday to Saturday, before the week the baby is due. For a baby due in the week of Sunday 4 April 2027, HMRC's table gives a qualifying week of 20 to 26 December 2026."),
+    ("Is tax taken off maternity pay?",
+     "Yes. GOV.UK says Statutory Maternity Pay is paid in the same way as your wages, and that tax and National Insurance will be deducted."),
+    ("What if I do not qualify for statutory maternity pay?",
+     f"GOV.UK says your employer must give you form SMP1 within 7 days of their decision, explaining why. You may be able to get Maternity Allowance instead: {MP_RATE} a week or 90% of your average weekly earnings, whichever is less, for up to 39 weeks, if you were employed for at least 26 of the 66 weeks before the baby is due and earned £30 a week or more in at least 13 of them."),
+    ("Do I have to pay maternity pay back if I do not go back to work?",
+     "Acas says you never have to repay statutory maternity pay. You might have to repay enhanced maternity pay, the amount your employer paid on top, and the contract must clearly explain when repayment is needed."),
+]
+guide("maternity-pay-calculator/",
+      "Maternity pay calculator UK 2026 to 2027: how much SMP will I get?",
+      f"Free UK statutory maternity pay (SMP) calculator. Enter your due date and pay to see your SMP: 90% of average pay for 6 weeks, then {MP_RATE} a week for 33 weeks. With your qualifying week and key dates.",
+      g10, faq10,
+      ["govuk_smp_pay", "govuk_smp_eligibility", "govuk_smp_leave", "govuk_smp_claim", "govuk_employers_smp",
+       "govuk_employers_smp_eligibility", "govuk_smp_manual", "govuk_smp_tables", "govuk_employer_rates"]
+      + (["dwp_rates_2027"] if MP_NEXT else []) +
+      ["govuk_ma_get", "govuk_ma_eligibility", "acas_maternity_pay", "acas_maternity_leave", "nidirect_smp"],
+      MATERNITY_JS)
+
 # ---------- Home ----------
 home = f"""
 <h1>Check your job rights, free</h1>
@@ -2233,6 +2551,7 @@ home = f"""
 <a href="statutory-sick-pay-calculator/"><b>Statutory sick pay calculator</b>The legal minimum sick pay from your pay and days off sick, under the rules from 6 April 2026: paid from the first full day, with no lowest amount of pay needed.</a>
 <a href="holiday-entitlement-calculator/"><b>Holiday entitlement calculator</b>The legal minimum paid holiday from the days you work each week, for a full year or part of one, and for hours that change from week to week.</a>
 <a href="minimum-wage-checker/"><b>Minimum wage checker</b>See whether your pay is at least the legal minimum for your age, from your pay and hours. With the rates from 1 April 2026 and the higher rates from 1 April 2027.</a>
+<a href="maternity-pay-calculator/"><b>Maternity pay calculator</b>The legal minimum maternity pay from your due date and pay: 90% of average pay for 6 weeks, then a set weekly figure for 33 weeks. With your qualifying week and the dates to tell your employer.</a>
 <a href="unfair-dismissal-changes-2027/"><b>The other changes</b>The limit on compensation goes, written reasons after 6 months, spent convictions, and 6 months to claim. With a tool for your own date.</a>
 </div>
 

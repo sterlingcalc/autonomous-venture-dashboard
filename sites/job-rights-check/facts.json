@@ -146,6 +146,21 @@
       "url": "https://www.gov.uk/handing-in-your-notice/giving-notice",
       "name": "GOV.UK: handing in your notice, giving notice",
       "page_date": "no date shown on the page"
+    },
+    "govuk_redundancy_pay": {
+      "url": "https://www.gov.uk/redundancy-your-rights/redundancy-pay",
+      "name": "GOV.UK: redundancy, your rights, statutory redundancy pay",
+      "page_date": "no date shown on the page"
+    },
+    "govuk_staff_redundancy_pay": {
+      "url": "https://www.gov.uk/staff-redundant/redundancy-pay",
+      "name": "GOV.UK: making staff redundant, redundancy pay",
+      "page_date": "no date shown on the page"
+    },
+    "acas_work_out_redundancy_pay": {
+      "url": "https://www.acas.org.uk/manage-staff-redundancies/work-out-redundancy-pay",
+      "name": "Acas: managing a redundancy process, step 6, work out redundancy pay",
+      "page_date": "Last updated 7 April 2026"
     }
   },
   "unfair_dismissal": {
@@ -274,5 +289,34 @@
       "Any change to notice periods in 2026 or 2027. None of the 8 pages mentions one."
     ],
     "how_the_calculator_counts": "Full years are counted from the start date to the day notice is given. The last day is the day notice is given plus 7 days for each week, which treats the notice as starting the next day (Acas's rule where the contract is silent and notice is given in person or by resigning). A contract period in months is counted in calendar months from the day notice is given. All of this is labelled 'by our count' on the page."
+  },
+  "redundancy_pay": {
+    "_read": "Read at about 14:30 UTC on 30 November 2026 for the redundancy pay calculator page. Read again on or after 6 April 2027: the weekly limit can change each year.",
+    "weekly_pay_limit_gbp": 751,
+    "most_years_counted": 20,
+    "most_you_can_get_gbp": 22530,
+    "figures_apply_from": "2026-04-06",
+    "who": "Normally entitled if you are an employee and have been working for your current employer for 2 years or more (GOV.UK). All of: selected for redundancy, continuously worked for the employer for 2 years or more, legal status of employee; not likely to be an employee if an agency worker, a casual worker or on a zero-hours contract (Acas).",
+    "rates": "Half a week's pay for each full year you were under 22; one week's pay for each full year you were 22 or older, but under 41; one and a half week's pay for each full year you were 41 or older. Length of service is capped at 20 years (GOV.UK). Capped at the last 20 years (Acas, for employers).",
+    "limits": "If made redundant on or after 6 April 2026, weekly pay is capped at £751 and the maximum statutory redundancy pay is £22,530. If made redundant before 6 April 2026, these amounts will be lower (GOV.UK). 'The maximum statutory pay for a week is £751. The rate can change each year' (Acas, for employers).",
+    "acas_example": "45-year-old, 22 years' service, £300 average weekly pay before tax: 1 and a half week's pay x 4 = £1,800, 1 week's pay x 16 = £4,800, nothing for 2 years because of the 20-year cap, total £6,600 (Acas, for employers). The calculator gives the same answer.",
+    "weekly_pay": "Weekly pay is the average earned per week over the 12 weeks before the day you got your redundancy notice (GOV.UK). Based on normal weekly pay before tax; if it varies, an average over the 12 weeks up to the day of the redundancy notice, with a week not fully worked replaced by an earlier week; includes guaranteed overtime agreed in the contract and contractual bonuses or commission; on family-related leave, the normal contractual weekly pay before tax (Acas, for employers). The Acas page for employees says 'average hourly rate over a 12-week period' where pay varies.",
+    "which_day": "Rates are 'counted back from the date of dismissal' (GOV.UK, for employers). 'The relevant date is usually the day the employee's notice period ends'; with payment in lieu of notice it is the date the employment would have ended if all of the statutory notice had been worked. Example: 8 years 11 months plus 8 weeks' statutory notice is 9 years 1 month, so redundancy pay for 9 years (Acas, both pages).",
+    "not_entitled": "Not entitled if the employer offers to keep you on, or offers suitable alternative work which you refuse without good reason. Dismissal for misconduct does not count as redundancy. Left out: former registered dock workers and share fishermen; crown servants, members of the armed forces or police services; apprentices who are not employees at the end of their training; a domestic servant who is a member of the employer's immediate family (GOV.UK). Those who opted for early retirement do not qualify (GOV.UK, for employers).",
+    "paying": "Should be paid when employment ends or on the final pay date; a different date can be agreed and should be put in writing; the employer must tell you in writing how it was worked out (Acas). 'You must make the payment when you dismiss the employee, or soon after' (GOV.UK, for employers).",
+    "tax": "Up to £30,000 of redundancy pay is tax free (Acas). The two GOV.UK pages link to separate tax pages, which were not read.",
+    "not_paid": "Write to the employer as soon as you can; then a tribunal claim: 6 months minus 1 day for statutory redundancy pay, 'might only have 3 months minus 1 day' for contractual, from the date the job ends (Acas). 'You have 6 months from the date your job ends to apply for statutory redundancy pay' (GOV.UK). If the employer is insolvent, apply to the Redundancy Payments Service (Acas).",
+    "lay_off": "Can claim if eligible and temporarily laid off (without pay or less than half a week's pay) for more than 4 weeks in a row or more than 6 non-consecutive weeks in a 13 week period; 'This must be done within 4 weeks of your last non-working day in the 4 or 6 week period' (GOV.UK).",
+    "employers": "Can give extra redundancy pay or have a qualifying period of less than 2 years. If the business would become insolvent as a result of making the payments, the Redundancy Payments Service may be able to help; any debt must be repaid as soon as possible. An employee has 6 months from the date employment ended to claim at a tribunal (GOV.UK, for employers).",
+    "northern_ireland": "'Statutory redundancy pay rates may be different in Northern Ireland', with a link to nidirect (GOV.UK, for employers). The nidirect page was not read.",
+    "how_the_calculator_counts": "It asks for age in whole years on the day the job ends and full years worked. It counts back one year at a time, at most 20: a year counts at 1.5 weeks if the age at the start of that year was 41 or more, 1 week if 22 or more, otherwise half a week. Weekly pay above the limit is cut to the limit. Under 2 years it gives no figure. Before 6 April 2026 and Northern Ireland it gives no figure.",
+    "official_pages_do_not_say": [
+      "<b>The figures before 6 April 2026.</b> GOV.UK only says they were lower. The calculator gives no figure for those dates.",
+      "<b>The figures from April 2027.</b> Acas says the weekly limit can change each year. We will read the pages again then.",
+      "<b>How to turn monthly pay into a weekly figure.</b> If you are paid monthly, ask your employer which weekly figure they used. They must show you in writing.",
+      "<b>What makes other work \"suitable\".</b> The pages we read do not explain it. Get advice before turning a job down.",
+      "<b>One difference in wording.</b> Where pay varies, GOV.UK and the Acas page for employers talk about average weekly pay over 12 weeks. The Acas page for employees says an average hourly rate over a 12-week period.",
+      "<b>Which countries the pages cover.</b> They do not say, apart from the line that rates may be different in Northern Ireland."
+    ]
   }
 }

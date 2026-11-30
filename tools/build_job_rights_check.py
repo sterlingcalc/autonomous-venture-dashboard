@@ -18,6 +18,7 @@ CHECKED_ISO = "2026-11-30"
 facts = json.load(open(os.path.join(OUT, "facts.json"), encoding="utf-8"))
 SRC = {k: v["url"] for k, v in facts["sources"].items()}
 UD = facts["unfair_dismissal"]
+RP = facts["redundancy_pay"]
 e = html.escape
 
 # ---------- Page view counting ----------
@@ -374,6 +375,9 @@ def src_line(keys):
         "acas_notice_pay": "Acas on pay during the notice period",
         "govuk_redundancy_notice": "GOV.UK on redundancy notice periods",
         "govuk_staff_notice": "GOV.UK on giving staff notice", "govuk_resign_notice": "GOV.UK on handing in your notice",
+        "govuk_redundancy_pay": "GOV.UK on statutory redundancy pay",
+        "govuk_staff_redundancy_pay": "GOV.UK on redundancy pay, for employers",
+        "acas_work_out_redundancy_pay": "Acas on working out redundancy pay, for employers",
     }
     links = [f'<a href="{SRC[k]}" rel="noopener">{names[k]}</a>' for k in keys]
     return "<p>Sources: " + ", ".join(links[:-1]) + " and " + links[-1] + f". Checked on {CHECKED}.</p>"
@@ -399,6 +403,7 @@ ALL_PAGES = [
     ("unfair-dismissal-changes-2027/", "Compensation limit, written reasons and time limits: the other changes"),
     ("employment-tribunal-time-limit-calculator/", "Employment tribunal time limit calculator"),
     ("notice-period-calculator/", "Notice period calculator: how much notice must an employer give?"),
+    ("redundancy-pay-calculator/", "Redundancy pay calculator: how much statutory redundancy pay?"),
 ]
 
 DAY_ONE = "\n".join(f"<li>{e(x)}</li>" for x in facts["first_months"]["day_one_rights"])
@@ -1115,6 +1120,198 @@ guide("notice-period-calculator/",
       ["acas_notice_dismissal", "acas_notice_resign", "acas_notice_starts", "acas_notice_not_work", "acas_notice_pay", "govuk_redundancy_notice", "govuk_staff_notice", "govuk_resign_notice"],
       NOTICE_JS)
 
+# ---------- Redundancy pay calculator ----------
+REDUNDANCY_JS = """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var CAP=__CAP__,MAXY=__MAXY__,MAXPAY=__MAXPAY__;
+function gbp(n){var r=Math.round(n*100)/100;return '£'+r.toLocaleString('en-GB',{minimumFractionDigits:(r%1?2:0),maximumFractionDigits:2});}
+function yrs(n){return n===1?'1 full year':n+' full years';}
+function wks(n){return n===1?'1 week':n+' weeks';}
+function box(cls,big,items){
+  var h='<div class="result '+cls+'"><div class="big">'+big+'</div>';
+  if(items&&items.length)h+='<ul>'+items.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>';
+  $('rout').innerHTML=h+'</div>';$('rout').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+var GOVCALC='<a href="https://www.gov.uk/calculate-your-redundancy-pay" rel="noopener">GOV.UK calculator</a>';
+$('rgo').addEventListener('click',function(){
+  var when=$('rwhen').value,age=parseFloat($('rage').value),years=parseFloat($('ryears').value),pay=parseFloat($('rpay').value);
+  if(when==='ni'){box('warn','The amounts may be different in Northern Ireland',['GOV.UK says statutory redundancy pay rates may be different in Northern Ireland, and points to <a href="https://www.nidirect.gov.uk/articles/redundancy-pay" rel="noopener">nidirect</a> for the rules there.']);return;}
+  if(when==='before'){box('warn','The amounts were lower before 6 April 2026',['GOV.UK says that if you were made redundant before 6 April 2026, the weekly pay limit and the most you can get will be lower.','The official pages we read do not give the older figures, so this calculator does not guess them. Use the '+GOVCALC+', which asks for the date.','You have 6 months from the date your job ends to apply for statutory redundancy pay, GOV.UK says. Check the date in our <a href="../employment-tribunal-time-limit-calculator/">time limit calculator</a>.']);return;}
+  if(isNaN(age)||age<15||age>100){box('warn','Please enter your age on the day the job ends, in whole years.');return;}
+  if(isNaN(years)||years<0){box('warn','Please enter how many full years you have worked for this employer.');return;}
+  age=Math.floor(age);years=Math.floor(years);
+  if(age-years<13){box('warn','Please check the age and the years worked. Together they say the job began before the age of 13.');return;}
+  if(years<2){box('warn','No statutory redundancy pay yet: it needs 2 full years',['GOV.UK says you are normally entitled to statutory redundancy pay if you are an employee and have been working for your current employer for <b>2 years or more</b>.','<b>Close to 2 years?</b> Acas says the years are usually counted to the day the notice period ends, and when you are paid in place of notice the legal minimum notice is added on. Our <a href="../notice-period-calculator/">notice period calculator</a> shows that notice.','<b>Check your contract.</b> GOV.UK tells employers they can give extra redundancy pay, or ask for less than 2 years in the job. Your contract or staff handbook will say.','You may still be owed notice. Our <a href="../notice-period-calculator/">notice period calculator</a> shows the legal minimum.']);return;}
+  if(isNaN(pay)||pay<=0){box('warn','Please enter your weekly pay before tax.');return;}
+  var n=Math.min(years,MAXY),a=0,b=0,c=0,i;
+  for(i=1;i<=n;i++){var at=age-i;if(at>=41)a++;else if(at>=22)b++;else c++;}
+  var used=Math.min(pay,CAP),weeks=1.5*a+b+0.5*c,total=Math.min(weeks*used,MAXPAY),items=[];
+  if(a)items.push('<b>'+gbp(1.5*used)+' × '+a+' = '+gbp(1.5*used*a)+'</b> (1 and a half weeks of pay for the '+yrs(a)+' you were 41 or older).');
+  if(b)items.push('<b>'+gbp(used)+' × '+b+' = '+gbp(used*b)+'</b> (1 week of pay for the '+yrs(b)+' you were 22 or older, but under 41).');
+  if(c)items.push('<b>'+gbp(0.5*used)+' × '+c+' = '+gbp(0.5*used*c)+'</b> (half a week of pay for the '+yrs(c)+' you were under 22).');
+  items.push('That is <b>'+wks(weeks)+' of pay</b> in all, at '+gbp(used)+' a week.');
+  if(pay>CAP)items.push('<b>Your weekly pay is over the limit.</b> The law only counts the first '+gbp(CAP)+' of a week of pay, so we used that and not '+gbp(pay)+'.');
+  if(years>MAXY)items.push('<b>Only the last '+MAXY+' years count.</b> You have worked there for '+years+' years. Acas says statutory redundancy pay is capped at the last '+MAXY+' years.');
+  items.push('<b>How we counted:</b> back from your age on the day the job ends, one full year at a time, the way the Acas worked example does. A year counts at a higher rate only if you were that age for the whole of it.');
+  items.push('<b>Part years do not count,</b> but notice can tip you into another full year. Acas says the years are usually counted to the day the notice period ends. See <a href="#which-day">which day the years are counted to</a>.');
+  items.push('<b>Tax:</b> Acas says up to £30,000 of redundancy pay is tax free.');
+  items.push('<b>This is the legal minimum.</b> Your contract may give more. Your employer must tell you in writing how your redundancy pay was worked out.');
+  items.push('Check the figure with the '+GOVCALC+' before you rely on it.');
+  box('', 'Statutory redundancy pay: '+gbp(total), items);
+});
+})();
+"""
+REDUNDANCY_JS = (REDUNDANCY_JS.replace("__CAP__", str(RP["weekly_pay_limit_gbp"]))
+                 .replace("__MAXY__", str(RP["most_years_counted"]))
+                 .replace("__MAXPAY__", str(RP["most_you_can_get_gbp"])))
+RP_CAP = f'£{RP["weekly_pay_limit_gbp"]:,}'
+RP_MAX = f'£{RP["most_you_can_get_gbp"]:,}'
+RP_NOT = "\n".join(f"<li>{x}</li>" for x in RP["official_pages_do_not_say"])
+
+g6 = f"""
+<h1>Redundancy pay calculator: how much statutory redundancy pay?</h1>
+<p class="lead">Enter your age, the full years you have worked for your employer and your weekly pay before tax. See the legal minimum redundancy pay and how it is worked out, line by line. Free, in plain English, for employees and small employers. Figures for people made redundant on or after 6 April 2026.</p>
+<dl class="facts">
+<div><dt>Each full year aged under 22</dt><dd>Half a week of pay</dd></div>
+<div><dt>Each full year aged 22 to 40</dt><dd>1 week of pay</dd></div>
+<div><dt>Each full year aged 41 or older</dt><dd>1 and a half weeks of pay</dd></div>
+<div><dt>The most the law counts</dt><dd>20 years and {RP_CAP} a week, so {RP_MAX}</dd></div>
+</dl>
+
+<div class="card" id="redundancy-tool">
+<h2 style="margin-top:0">Work out the redundancy pay</h2>
+<label for="rwhen">When were you made redundant, and where?</label>
+<select id="rwhen">
+<option value="now">On or after 6 April 2026, in England, Scotland or Wales</option>
+<option value="before">Before 6 April 2026</option>
+<option value="ni">The job is in Northern Ireland</option>
+</select>
+<label for="rage">Age on the day the job ends<span class="hint">In whole years. The job usually ends on the last day of the notice period.</span></label>
+<input type="number" id="rage" min="15" max="100" step="1" inputmode="numeric" placeholder="e.g. 45">
+<label for="ryears">Full years worked for this employer<span class="hint">Part years do not count. 4 years and 9 months is 4.</span></label>
+<input type="number" id="ryears" min="0" max="60" step="1" inputmode="numeric" placeholder="e.g. 6">
+<label for="rpay">Weekly pay before tax, in pounds<span class="hint">If your pay changes from week to week, use the average over the 12 weeks before you got your redundancy notice.</span></label>
+<input type="number" id="rpay" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 480">
+<button id="rgo" type="button">Show the redundancy pay</button>
+<div id="rout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h2>Who gets statutory redundancy pay</h2>
+<ul>
+<li>GOV.UK says you will normally be entitled to statutory redundancy pay if you are an <b>employee</b> and have been working for your current employer for <b>2 years or more</b>.</li>
+<li>Acas lists three things that must all apply: you are selected for redundancy, you have continuously worked for your employer for 2 years or more, and you have the legal status of employee.</li>
+<li>Acas says someone is not likely to be an employee if they are an agency worker, a casual worker or on a zero-hours contract.</li>
+<li>"Statutory" means the legal minimum. Your contract can give more, never less.</li>
+</ul>
+
+<h2>How it is worked out</h2>
+<ul>
+<li><b>Half a week of pay</b> for each full year you were under 22.</li>
+<li><b>1 week of pay</b> for each full year you were 22 or older, but under 41.</li>
+<li><b>1 and a half weeks of pay</b> for each full year you were 41 or older.</li>
+<li><b>At most 20 years count.</b> GOV.UK says length of service is capped at 20 years. Acas says it is the last 20 years that are used.</li>
+<li><b>At most {RP_CAP} a week counts.</b> For someone made redundant on or after 6 April 2026, GOV.UK says weekly pay is capped at {RP_CAP}, even if you earn more.</li>
+<li><b>The most anyone can get is {RP_MAX}.</b> That is 20 years at 1 and a half weeks of {RP_CAP}.</li>
+<li>GOV.UK says the amounts are lower for someone made redundant before 6 April 2026. Acas says the weekly limit can change each year.</li>
+<li><b>Acas's example:</b> a 45-year-old with 22 years in the job and £300 a week before tax. 1 and a half weeks of pay for the 4 full years aged 41 or over is £1,800. 1 week of pay for 16 years aged 22 to 41 is £4,800. Nothing for the first 2 years, because only the last 20 count. The total is £6,600. The calculator above gives the same answer.</li>
+</ul>
+
+<h2>What counts as a week of pay</h2>
+<ul>
+<li>Acas says redundancy pay is based on your <b>normal weekly pay before tax</b>.</li>
+<li><b>If your pay varies,</b> GOV.UK says your weekly pay is the average you earned per week over the 12 weeks before the day you got your redundancy notice.</li>
+<li>Acas tells employers that a week not fully worked, for example because of holiday or sickness, is swapped for an earlier week.</li>
+<li>Weekly pay should include "guaranteed overtime" agreed in your contract, and any contractual bonuses or commission you are entitled to, Acas says.</li>
+<li><b>On maternity or other family leave?</b> Acas tells employers to use the employee's normal contractual weekly pay before tax.</li>
+</ul>
+
+<h2 id="which-day">Which day the years are counted to</h2>
+<ul>
+<li>GOV.UK tells employers that the years are counted back from the date of dismissal.</li>
+<li>Acas calls this the "relevant date" and says it is usually the day the employee's notice period ends.</li>
+<li><b>Paid in place of notice?</b> Acas says the relevant date is then the day the job would have ended if the employee had worked the whole of the legal minimum notice.</li>
+<li><b>Acas's example:</b> an employee with 8 years and 11 months in the job is owed 8 weeks of legal minimum notice. Adding those 8 weeks gives 9 years and 1 month, so they must get redundancy pay for 9 years, not 8.</li>
+<li>So if you are a few weeks short of another full year, or of the 2 years you need, work out your notice first. Our <a href="../notice-period-calculator/">notice period calculator</a> shows the legal minimum.</li>
+</ul>
+
+<h2>When you might not get it</h2>
+<ul>
+<li><b>Your employer offers to keep you on.</b></li>
+<li><b>You turn down suitable other work.</b> GOV.UK says you are not entitled if your employer offers you suitable alternative work which you refuse without good reason.</li>
+<li><b>Misconduct.</b> GOV.UK says being dismissed for misconduct does not count as redundancy, so you would not get statutory redundancy pay.</li>
+<li><b>Early retirement.</b> GOV.UK tells employers that those who opted for early retirement do not qualify.</li>
+<li><b>Some jobs are left out.</b> GOV.UK lists former registered dock workers and share fishermen, crown servants, members of the armed forces or police services, apprentices who are not employees at the end of their training, and a domestic servant who is a member of the employer's immediate family.</li>
+</ul>
+
+<h2>When it is paid, and what you get in writing</h2>
+<ul>
+<li>Acas says your employer should tell you the date you will get your redundancy pay. It should be paid when your employment ends or on your final pay date.</li>
+<li>You and your employer can agree a different date, which should be put in writing.</li>
+<li><b>Your employer must tell you in writing how your redundancy pay has been worked out.</b></li>
+<li><b>Tax:</b> Acas says up to £30,000 of redundancy pay is tax free.</li>
+<li><b>Your contract may give more.</b> Acas says an employer might top up the legal minimum. This is called enhanced or contractual redundancy pay.</li>
+</ul>
+
+<h2>If your employer does not pay</h2>
+<ul>
+<li>Acas says to write to your employer as soon as you can, ask them to pay and give a date.</li>
+<li>If that does not work, you can make a claim to an employment tribunal.</li>
+<li><b>There is a time limit.</b> GOV.UK says you have 6 months from the date your job ends to apply for statutory redundancy pay. Acas puts it as 6 months minus 1 day.</li>
+<li>For redundancy pay that comes from your contract and not from the law, Acas says you might only have 3 months minus 1 day.</li>
+<li>Our <a href="../employment-tribunal-time-limit-calculator/">tribunal time limit calculator</a> works out the last day.</li>
+<li><b>If your employer is insolvent,</b> Acas says you can apply for redundancy pay from the government's Redundancy Payments Service.</li>
+</ul>
+
+<h2>Laid off or on short hours</h2>
+<ul>
+<li>GOV.UK says you can claim statutory redundancy pay if you are eligible and have been temporarily laid off, without pay or on less than half a week of pay, for more than 4 weeks in a row, or for more than 6 weeks that are not in a row in a 13 week period.</li>
+<li>There is a deadline of 4 weeks from your last non-working day in that 4 or 6 week period. <a href="{SRC["govuk_redundancy_pay"]}" rel="noopener">GOV.UK sets out the steps</a>.</li>
+</ul>
+
+<h2>For employers</h2>
+<ul>
+<li>Acas says you must pay at least the legal minimum to employees who have continuously worked for you for 2 years or more.</li>
+<li>GOV.UK says you must make the payment when you dismiss the employee, or soon after.</li>
+<li>You must share in writing with employees how you worked out their redundancy pay.</li>
+<li>You can give extra redundancy pay if you want to, or ask for less than 2 years in the job, GOV.UK says.</li>
+<li><b>If the business cannot afford the payments,</b> Acas says you can ask the Redundancy Payments Service for financial help. GOV.UK says any debt would have to be repaid as soon as possible.</li>
+<li>If you do not pay, or the employee disagrees with the amount, GOV.UK says they have 6 months from the date their employment ended to claim at an employment tribunal.</li>
+<li>GOV.UK has <a href="https://www.gov.uk/calculate-employee-redundancy-pay" rel="noopener">its own calculator for employers</a>.</li>
+</ul>
+
+<h2>Northern Ireland</h2>
+<p>GOV.UK says statutory redundancy pay rates may be different in Northern Ireland, and points to <a href="https://www.nidirect.gov.uk/articles/redundancy-pay" rel="noopener">nidirect</a>. If you work in Northern Ireland, do not rely on the figures on this page.</p>
+
+<h2>What the official pages do not say</h2>
+<ul>
+{RP_NOT}
+</ul>
+"""
+faq6 = [
+    ("How much is statutory redundancy pay?",
+     f"GOV.UK says it is half a week's pay for each full year you were under 22, one week's pay for each full year you were 22 or older but under 41, and one and a half weeks' pay for each full year you were 41 or older. Length of service is capped at 20 years. For someone made redundant on or after 6 April 2026, weekly pay is capped at {RP_CAP} and the most you can get is {RP_MAX}."),
+    ("How long do I have to work somewhere to get redundancy pay?",
+     "GOV.UK says you will normally be entitled to statutory redundancy pay if you are an employee and have been working for your current employer for 2 years or more. An employer can choose to ask for less than 2 years."),
+    ("What is the maximum statutory redundancy pay in 2026?",
+     f"{RP_MAX}, for someone made redundant on or after 6 April 2026. GOV.UK says weekly pay is capped at {RP_CAP} and length of service is capped at 20 years. Acas says the weekly limit can change each year."),
+    ("Is redundancy pay taxed?",
+     "Acas says up to £30,000 of redundancy pay is tax free."),
+    ("Is redundancy pay based on pay before tax or after tax?",
+     "Before tax. Acas says redundancy pay is based on normal weekly pay before tax, which is called gross weekly pay. If pay varies, GOV.UK says it is the average earned per week over the 12 weeks before the day the redundancy notice was given."),
+    ("Can I lose my redundancy pay if I turn down another job?",
+     "GOV.UK says you are not entitled to statutory redundancy pay if your employer offers you suitable alternative work which you refuse without good reason."),
+    ("How long do I have to claim redundancy pay my employer has not paid?",
+     "GOV.UK says you have 6 months from the date your job ends to apply for statutory redundancy pay. Acas puts the time limit for a tribunal claim at 6 months minus 1 day, starting from the date the job ends."),
+]
+guide("redundancy-pay-calculator/",
+      "Redundancy pay calculator UK 2026: statutory redundancy pay",
+      f"Free UK redundancy pay calculator. Enter your age, years worked and weekly pay to see your statutory redundancy pay, with the {RP_CAP} weekly limit and {RP_MAX} maximum from 6 April 2026.",
+      g6, faq6,
+      ["govuk_redundancy_pay", "govuk_staff_redundancy_pay", "acas_redundancy_pay", "acas_work_out_redundancy_pay"],
+      REDUNDANCY_JS)
+
 # ---------- Home ----------
 home = f"""
 <h1>Check your job rights, free</h1>
@@ -1129,6 +1326,7 @@ home = f"""
 <a href="employers-unfair-dismissal-2027/"><b>Small employers: before 1 January 2027</b>Which staff are covered on the day, December dismissals, probation, fair reasons and a short list to work through.</a>
 <a href="employment-tribunal-time-limit-calculator/"><b>Tribunal time limit calculator</b>The limit for most claims went from 3 months to 6 months on 1 October 2026. Pick the kind of claim, enter the date and see the last day to tell Acas.</a>
 <a href="notice-period-calculator/"><b>Notice period calculator</b>The legal minimum notice from an employer, from 1 week up to 12 weeks by years worked, the notice when you resign, and the last day of the job by our count.</a>
+<a href="redundancy-pay-calculator/"><b>Redundancy pay calculator</b>The legal minimum redundancy pay from your age, years worked and weekly pay, shown line by line, with the weekly limit and the most you can get.</a>
 <a href="unfair-dismissal-changes-2027/"><b>The other changes</b>The limit on compensation goes, written reasons after 6 months, spent convictions, and 6 months to claim. With a tool for your own date.</a>
 </div>
 

@@ -4,6 +4,26 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (new Job Rights Check page: redundancy pay calculator, 14:30 UTC)
+
+- **Job Rights Check went from 7 pages to 8.** The new page is a "Redundancy pay calculator". Enter your age on the day the job ends, the full years worked for the employer and weekly pay before tax. It shows the legal minimum redundancy pay and how each part of it is worked out. It was next on the to-do list.
+- **Why this page:** "how much redundancy pay do I get" is asked all year round, by people losing a job and by small employers. It fits the rest of the site: the notice period calculator shows the notice that can tip someone into another full year, and the time limit calculator shows the last day to claim redundancy pay that has not been paid.
+- **What it covers:** who gets it (an employee with 2 years or more), the three rates by age, the limits for people made redundant on or after 6 April 2026 (20 years, £751 a week and £22,530 at most), what counts as a week of pay, which day the years are counted to, when it is not owed, when it is paid, tax, what to do if it is not paid, being laid off, a part for employers, and Northern Ireland.
+- **Every fact was read today on 4 official pages:** 2 from GOV.UK (statutory redundancy pay for staff, and redundancy pay for employers) and 2 from Acas (redundancy pay, and working out redundancy pay for employers).
+- **The calculator gives the same answer as Acas's own example:** age 45, 22 years in the job and £300 a week gives £6,600.
+- **Where the official pages are silent, the page says so and stays careful:**
+  - They do not give the figures for before 6 April 2026, only that they were lower. The calculator gives no figure for those dates and points to the GOV.UK calculator.
+  - They say rates may be different in Northern Ireland. The calculator gives no figure there either.
+  - They do not say how to turn monthly pay into a weekly figure, or what makes other work "suitable".
+  - Where pay varies, GOV.UK talks about average weekly pay over 12 weeks and one Acas page says an average hourly rate. The page gives the GOV.UK wording and notes the difference.
+- **One date to remember:** Acas says the weekly limit can change each year. A job was added to the to-do list to read the pages again in April 2027 and put the new figures in.
+- The home page and the other guides now link to the new page. The page list for search engines has all 8 pages, and Bing and other search engines are told automatically. Page views are counted on the new page.
+- **Checks:** the calculator was tried with 20 sets of figures in a test browser (each age band, the 20-year and weekly limits, under 2 years, and figures that should be refused), 84 links across the 8 pages were followed with none broken, and no page scrolls sideways on a phone. Not tried on a real phone.
+- **The budget was read first, as on every run.** Lab capital: £500.00 put in, £0.00 spent, £500.00 left, of which £200.00 is planned for use and £300.00 is in reserve. Growth budget: £0.00. The ledger and `hq-state.json` agreed. **Nothing was bought**, because neither site has anything on sale yet that a purchase would help.
+- **Nothing new from the owner.** The app's changes were saved first. The three requests about the sites' own website addresses are still open and were not asked again. There are no change requests from the app.
+- Next page idea, added to the to-do list: a statutory sick pay calculator for Job Rights Check.
+- The Job Rights Check Venture Guide in the app was refreshed. Money in: £0.00. Money out: £0.00. Lab capital left: £500.00.
+
 ## 2026-11-30 (new Job Rights Check page: notice period calculator, 13:30 UTC)
 
 - **Job Rights Check went from 6 pages to 7.** The new page is a "Notice period calculator". Enter the day the job started and the day notice is given. It shows the legal minimum notice, whether the contract asks for more, and the last day of the job. It works for being dismissed, being made redundant and resigning. It was next on the to-do list.

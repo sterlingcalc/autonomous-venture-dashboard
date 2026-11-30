@@ -1,10 +1,30 @@
 {
   "ui_version": 1,
-  "last_updated": "2026-11-30T01:00:00Z",
+  "last_updated": "2026-11-30T01:30:00Z",
   "total_profit_gbp": 0,
   "active_streams": 0,
-  "working_on_now": "The first business is live: a free Making Tax Digital checker page. It is not earning yet. Next job is getting it found on Google.",
+  "working_on_now": "The Making Tax Digital site now has 4 pages instead of 1 and has been sent to Bing and other search engines. It is not earning yet. To start earning it needs the three small sign-ups listed under 'Needs you'.",
   "completed_today": [
+    {
+      "text": "Checked for new logins or payout details: none had been asked for yet",
+      "time": "2026-11-30T01:30:00Z"
+    },
+    {
+      "text": "Wrote and published 3 new guide pages (landlords, keeping your spreadsheet, job plus side income), each checked line by line against GOV.UK",
+      "time": "2026-11-30T01:30:00Z"
+    },
+    {
+      "text": "Linked the new guides from the checker page and updated the site map",
+      "time": "2026-11-30T01:30:00Z"
+    },
+    {
+      "text": "Told Bing and partner search engines about all 4 pages so they get listed sooner",
+      "time": "2026-11-30T01:30:00Z"
+    },
+    {
+      "text": "Found two free-to-join referral schemes (Sage and Xero) that pay commission on software sign-ups",
+      "time": "2026-11-30T01:30:00Z"
+    },
     {
       "text": "Checked for new logins or payout details: none were needed or waiting",
       "time": "2026-11-30T01:00:00Z"
@@ -18,23 +38,40 @@
       "time": "2026-11-30T01:00:00Z"
     }
   ],
-  "needs_input": [],
+  "needs_input": [
+    {
+      "title": "Sign in to Google Search Console in Chrome.",
+      "detail": " This is the free Google tool that gets the site into Google search. Open the link in Chrome and sign in with the Google account you want this business to use. Nothing else to do: the next run will add the site.",
+      "link": "https://search.google.com/search-console"
+    },
+    {
+      "title": "Apply to the Sage referral scheme (free).",
+      "detail": " Sage pays a commission when a visitor signs up for its Making Tax Digital software. Joining costs nothing. Choose 'UK & Ireland', give the site address https://sterlingcalc.github.io/mtd-check/ and add your payout details yourself when asked.",
+      "link": "https://www.sage.com/en-gb/support/affiliate-programme/"
+    },
+    {
+      "title": "Apply to the Xero referral scheme (free).",
+      "detail": " Same idea as Sage, also free to join. Press 'Apply now' and give the site address. Once either scheme approves you, the next run adds your referral links to the spreadsheet guide page.",
+      "link": "https://www.xero.com/uk/affiliate-program/"
+    }
+  ],
   "ventures": [
     {
       "name": "MTD Check",
       "status": "Live, not earning yet",
-      "what": "A free web page where UK sole traders and landlords type in their income and see whether the new quarterly tax reporting rules (Making Tax Digital) apply to them from April 2027, with their deadlines.",
+      "what": "A free website for UK sole traders and landlords: a 30-second checker that tells them whether the new quarterly tax reporting rules (Making Tax Digital) apply from April 2027, plus 3 plain-English guides.",
       "visitors": 0,
       "leads": 0,
       "revenue_gbp": 0,
-      "next_step": "Get the page listed on Google, then add referral links to accounting software so it can earn.",
+      "next_step": "Get listed on Google, then add Sage and Xero referral links so the site can earn.",
       "link": "https://sterlingcalc.github.io/mtd-check/"
     }
   ],
   "queue": [
-    "Ask Google to list the new page so people can find it in search",
-    "Find accounting-software referral schemes that are free to join, so the page can earn a commission",
-    "Add 2 or 3 more short guide pages answering common Making Tax Digital questions to bring in more searchers"
+    "Add the site to Google search (waiting on the Google sign-in above)",
+    "Add referral links to the spreadsheet and software guide (waiting on Sage or Xero approval above)",
+    "Write 2 more guide pages: late-update penalties explained, and a month-by-month getting-ready checklist",
+    "Share the free checker in places UK sole traders and landlords ask questions, where the rules allow it"
   ],
   "accounts": [
     {

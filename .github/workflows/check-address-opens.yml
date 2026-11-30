@@ -1,0 +1,48 @@
+name: Check whether a website address opens
+
+# Tries a website address (such as example.co.uk) from outside, so the lab can tell the owner
+# which step is missing when a new address does not open yet. Free, needs no sign-in, and
+# changes nothing. Started by hand only.
+# For each address it prints: who runs its name servers, whether it points anywhere (with and
+# without "www"), and what comes back when the page is asked for.
+on:
+  workflow_dispatch:
+    inputs:
+      names:
+        description: "Addresses to try, with spaces between them"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Try each address
+        env:
+          NAMES: ${{ inputs.names }}
+        run: |
+          set -u
+          command -v dig >/dev/null 2>&1 || sudo apt-get install -y -q dnsutils >/dev/null 2>&1 || true
+          one() { tr '\n' ' ' | sed 's/ *$//'; }
+          for name in $NAMES; do
+            case "$name" in *[!a-z0-9.-]*) echo "$name: skipped, not a plain address"; continue;; esac
+            ns=$(dig +short NS "$name" @1.1.1.1 | one)
+            a=$(dig +short A "$name" @1.1.1.1 | one)
+            www=$(dig +short "www.$name" @1.1.1.1 | one)
+            echo "== $name"
+            echo "name servers: ${ns:-none found}"
+            echo "points to: ${a:-nowhere (no record)}"
+            echo "www points to: ${www:-nowhere (no record)}"
+            for url in "https://$name/" "http://$name/" "https://www.$name/"; do
+              out=$(curl -s -o /tmp/page.html -m 20 -w '%{http_code} server=%header{server} to=%{redirect_url}' "$url" || true)
+              title=$(grep -o -i -m1 '<title>[^<]*' /tmp/page.html 2>/dev/null | sed 's/<title>//I' | cut -c1-80 || true)
+              echo "$url: reply ${out:-none} title: ${title:-none}"
+              rm -f /tmp/page.html
+            done
+            {
+              echo "- $name: name servers ${ns:-none found}; points to ${a:-nowhere}; www ${www:-nowhere}"
+            } >> "$GITHUB_STEP_SUMMARY"
+          done

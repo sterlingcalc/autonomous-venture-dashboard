@@ -4,6 +4,18 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (the address jobrightscheck.co.uk written down at £4.20, 21:44 UTC)
+
+- **You said in the project chat that jobrightscheck.co.uk cost £4.20.** It is now in the money record: £4.20, paid from the lab capital, from the "addresses" pot. Why it was bought: an address of its own lets Job Rights Check apply for adverts later, which it cannot do on the free shared address.
+- **Nothing was counted twice.** You said fairnoticecheck.co.uk was already logged, and it was: one line at £4.20, from the note you typed in the app. No second line was added. Each address is in the record once.
+- **Lab capital now:** £500.00 put in, £8.40 spent, £491.60 left. Of that, £300.00 is in reserve and £191.60 is free to use. The "addresses" pot has £31.60 left of £40.00, kept for the renewals in November 2027.
+- **Total profit shows as minus £8.40.** That is the honest figure while the lab has spent more than it has earned. Money earned so far: £0.00. There is no tax pot on a loss.
+- "Type what you paid in pounds for jobrightscheck.co.uk" has been taken off your list.
+- **Neither new address opens yet.** The lab tried both from outside at 21:41 UTC. Both names are looked after by Cloudflare, which is right, but neither points at a site. So the last Cloudflare step, "Custom domains", has not been done for either site, and the two Pages projects may not have been made before the app crashed.
+- **That step is still yours**, because it needs your Cloudflare sign-in. The request "Finish showing the two sites at their new addresses" now says exactly what was seen, and the guide in `owner-steps/own-website-addresses.md` says where to pick up. Best done in a web browser on a PC.
+- **New check the lab can run at any time:** a small workflow, "Check whether a website address opens". It shows who looks after a name, whether it points anywhere, and what comes back. It is free, signs in to nothing and changes nothing. The lab will run it as soon as you say the sites are connected.
+- The sites have not been moved. Both still live at their old addresses and work as before.
+
 ## 2026-11-30 (new Job Rights Check page: shared parental leave and pay calculator, 21:35 UTC)
 
 - **Job Rights Check went from 14 pages to 15.** The new page is a "Shared parental leave and pay calculator". Enter how many weeks of maternity leave and pay the birth parent takes. It shows how many weeks of leave and pay are left for the two parents to share. It was next on the to-do list.

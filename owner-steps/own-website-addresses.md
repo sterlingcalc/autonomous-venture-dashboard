@@ -2,12 +2,13 @@
 
 Written 30 November 2026. This is the first use of the £500 lab capital.
 
-## Where things stand (30 November 2026, 21:30 UTC, 9:30 pm UK time)
+## Where things stand (30 November 2026, 21:45 UTC, 9:45 pm UK time)
 
-- **Part 1 is done.** The public register shows both addresses are now taken. `fairnoticecheck.co.uk` is in the money ledger at £4.20, the price typed in the app. For `jobrightscheck.co.uk` the note said "$5.30": the ledger is kept in pounds, so the lab still needs that price in pounds (it is on your card or bank statement).
-- **Part 2 is not finished.** You said you linked GitHub and then the app kept crashing. When the lab tried the two new addresses at 21:25 UTC, neither opened, and no Cloudflare build has shown up on the repository yet.
+- **Part 1 is done, and both prices are written down.** `fairnoticecheck.co.uk` and `jobrightscheck.co.uk` are each in the money ledger at £4.20, so £8.40 of the lab capital has been spent. If your card or bank statement shows a different amount for either one, say so in the project chat.
+- **Part 2 is not finished.** You said you linked GitHub and then the app kept crashing. The lab tried both addresses from outside at 21:41 UTC. Both names are looked after by Cloudflare, which is right. But neither one points at a site yet, so neither opens.
+- **What that tells us:** the last step of Part 2, "Custom domains" (step 7), has not been done for either site. The two Pages projects (steps 1 to 5) may not have been made either, if the crash came straight after linking GitHub.
 - **The lab cannot do Part 2 for you.** It needs your Cloudflare sign-in, and the lab never signs in to your accounts.
-- **What should help:** do Part 2 in a web browser on a PC or laptop (Chrome or Edge), not in a phone app. This link opens the right screen: <https://dash.cloudflare.com/?to=/:account/workers-and-pages>. As GitHub is already linked, step 2 below may be skipped by Cloudflare. Start at step 1 and carry on from whatever screen it shows.
+- **What should help:** do Part 2 in a web browser on a PC or laptop (Chrome or Edge), not in a phone app. This link opens the right screen: <https://dash.cloudflare.com/?to=/:account/workers-and-pages>. If that screen already lists `fair-notice` or `job-rights-check`, open it and go straight to step 7 (and do step 6 if you have not). If it lists nothing, start at step 1. As GitHub is already linked, step 2 may be skipped by Cloudflare.
 - If it still crashes or a screen does not match, say in the project chat which step number you were on and what the screen said.
 
 **What you are buying:** two website addresses, for one year each.

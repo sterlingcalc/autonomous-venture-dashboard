@@ -96,6 +96,19 @@
   .btnrow { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
   .setrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; font-size: 14px; }
   #token-status { color: var(--text); }
+  .guide { border-top: 1px solid var(--line); margin-top: 12px; }
+  .guide summary { list-style: none; display: flex; justify-content: space-between; align-items: center; padding: 12px 0 0; color: var(--accent); font-weight: 600; font-size: 15px; min-height: 40px; }
+  .guide summary::-webkit-details-marker { display: none; }
+  .guide summary::after { content: "Show"; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--accent-bg); }
+  .guide[open] summary::after { content: "Hide"; }
+  .g-sec h4 { margin: 16px 0 4px; font-size: 15px; display: flex; gap: 8px; align-items: center; }
+  .g-num { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--accent-bg); color: var(--accent); font-size: 12px; display: inline-flex; align-items: center; justify-content: center; }
+  .g-sec p, .g-sec li { font-size: 14px; }
+  .g-sec p { margin: 0 0 0 30px; }
+  .g-sec ul { margin: 0 0 0 30px; padding-left: 16px; }
+  .g-sec li { margin: 6px 0; }
+  .g-sec a { color: var(--accent); font-weight: 600; white-space: nowrap; }
+  .guide-dl { display: block; text-align: center; text-decoration: none; margin-top: 18px; padding: 12px; border-radius: 12px; font-size: 15px; }
 </style>
 </head>
 <body>
@@ -171,6 +184,7 @@
     <div class="setrow"><span></span><button class="iconbtn primary" id="close-settings">Done</button></div>
   </dialog>
 
-  <script src="app.js?v=3"></script>
+  <script src="guide.js?v=4"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

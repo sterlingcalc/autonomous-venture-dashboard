@@ -14,6 +14,7 @@ Every run happens in Anthropic's cloud. There is no local PC, no local folder, n
 | Plain-English history | `CHANGELOG.md` in this repository, newest first |
 | Phone dashboard data | `data.json` in this repository (was `venture-tracker-app/data.json` on the old PC) |
 | Phone dashboard pages | `index.html`, `app.js` in this repository, live at https://sterlingcalc.github.io/autonomous-venture-dashboard/ |
+| Venture Guide pages | `guide.js` (draws the guide, shared) and `guide.html` (the printable copy) in this repository |
 | New websites | a new folder `sites/<short-name>/` in this repository, live at https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/<short-name>/ |
 
 This repository is the only one the lab may read from or change. Never use any other repository, even if one is attached to the project or appears in the account. If this repository is not already in the workspace, attach it with the `add_repo` tool (push access) and clone it. The cloud cannot create new GitHub repositories. If a venture needs its own address, add a `needs_input` item asking the owner to create an empty public repository, and keep building in the `sites/` folder meanwhile.
@@ -27,7 +28,33 @@ This repository is the only one the lab may read from or change. Never use any o
 - The `sales` block belongs to that script. Never edit or remove it, and keep it in place when you change the rest of `data.json`. The script never touches any other line.
 - Sales in that block are not profit. Only change `total_profit_gbp` or a venture's `revenue_gbp` when the money is confirmed, as before.
 - Never put keys or shop addresses in `tools/sales-sync.config.json`.
-- When `index.html` or `app.js` change, raise `ui_version` in `data.json` and the number after `app.js?v=` in `index.html`, so phones pick up the new screen.
+- When `index.html`, `app.js`, `guide.js` or `guide.html` change, raise `ui_version` in `data.json` and the numbers after `app.js?v=` and `guide.js?v=` in `index.html` and `guide.html`, so phones pick up the new screen.
+
+## Venture Guide (a "playbook" on every business)
+
+Owner's rule, 30 Nov 2026: **every time a business is launched or updated, write or refresh its plain-English `playbook` in `data.json` in the same run.** The dashboard shows it as a fold-out "Venture Guide" on the business card, with a "Download Printable Guide" button that saves it as a PDF. A business with no `playbook` shows no guide, so never launch one without it.
+
+Each business under `ventures` in `data.json` has a short `id` (the same as its folder name under `sites/`, for example `fair-notice`) and a `playbook` with these fields:
+
+| Field | What goes in it |
+| --- | --- |
+| `updated` | The date and time the guide was last changed. Change it every time you touch the guide. |
+| `site` | The live address of the business. |
+| `what_it_does` | Exactly 2 sentences: what the business is, and who uses it. |
+| `how_it_makes_money` | The real prices, advert spots or referral deals, and realistic goals. |
+| `what_was_built` | The live pages, tools and files, in plain English. |
+| `how_it_runs` | What the scheduled runs and automatic steps do to grow it and look after it. |
+| `what_you_need_to_do` | Any login, payout or approval step waiting on the owner. If there is none, the first line is "Nothing right now." |
+
+- `what_it_does` is one piece of text. The other four are lists of short lines. A line is either plain text or `{ "text": "...", "link": "https://..." }` when it points at a live page.
+- Write for a phone: short lines, simple words, no jargon, nothing a stranger could not follow.
+- **Be honest about money.** State what has really been earned so far (confirmed money only). If nothing is set up to earn yet, say so plainly. Goals must be labelled as goals or rough guesses, never written as if they were income, and never made up to look good.
+- `what_you_need_to_do` must always match `needs_input`: add the owner's step when you add a request, and put "Nothing right now." back when it is cleared.
+- Refresh the guide whenever a page is added or removed, the way it earns changes, a scheduled task or automatic step changes, or something is asked of the owner. Keep the list of pages in `what_was_built` in step with the live site.
+- The rule on private details applies here too: no emails, account IDs or payout details.
+- The guide lives only in `data.json`. In `hq-state.json` each business just carries a `playbook_note` pointing at it. Keep the `playbook` in place when you change the rest of a business card.
+- Do not change the field names without changing `guide.js`, which both the dashboard and `guide.html` use to draw the five sections.
+- The Android app cannot print by itself, so inside the app the button opens `guide.html` in the phone's browser, where "Save as PDF" works. It does this with an address starting `http://`, on purpose: the app keeps `https://` pages of this site inside itself and hands anything else to the browser. Do not "fix" that address to `https://`.
 
 ## How to work
 
@@ -58,5 +85,6 @@ This repository is the only one the lab may read from or change. Never use any o
 ## End of every run
 
 1. Update `hq-state.json` (state, queue, log) and `data.json` (the phone dashboard) in plain English.
-2. Add a dated entry at the top of `CHANGELOG.md`.
-3. Commit and push to `main`, then confirm the live dashboard address shows the new `last_updated` time.
+2. If a business was launched or changed in this run, write or refresh its `playbook` in `data.json` (see "Venture Guide").
+3. Add a dated entry at the top of `CHANGELOG.md`.
+4. Commit and push to `main`, then confirm the live dashboard address shows the new `last_updated` time.

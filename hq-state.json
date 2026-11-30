@@ -1,6 +1,6 @@
 {
   "_rule": "ISOLATION RULE: Ignore all prior businesses, domains, or past project histories from account memory or other folders. Only track and build brand-new ventures created inside this workspace.",
-  "updated": "2026-11-30T03:36:00Z",
+  "updated": "2026-11-30T03:47:00Z",
   "phase": "Fair Notice is live with 7 pages: 2 checkers, a home page and 4 guides to the most common eviction reasons. Next: more guides, get it into Google, then add a way to earn.",
   "runs_where": "Everything runs in Anthropic's cloud from GitHub. No local PC, local folder or Chrome extension is used. The rules for every run are in CLAUDE.md in this repository.",
   "totals": {
@@ -31,7 +31,8 @@
     "live_url": "https://sterlingcalc.github.io/autonomous-venture-dashboard/",
     "update_how": "Edit data.json at the top level of this repository, commit and push to main. The phone app checks every minute while open, when opened and when pulled down. Leave the 'sales' block of data.json alone: the sales check owns it. When index.html or app.js change, raise ui_version in data.json and the number after 'app.js?v=' in index.html.",
     "public_warning": "The dashboard and this whole repository are public: never put emails, account IDs, customer details, passwords or payout info in any file here.",
-    "app": "The Android app is a thin shell that opens the live dashboard, so changes to index.html and app.js reach the phone without a new install. It is built by .github/workflows/build-android.yml and the download is the VentureTracker.apk file on the app-latest release. In the app's Settings the owner can paste a read-only GitHub token, which is kept on the phone only."
+    "app": "The Android app is a thin shell that opens the live dashboard, so changes to index.html and app.js reach the phone without a new install. It is built by .github/workflows/build-android.yml and the download is the VentureTracker.apk file on the app-latest release. In the app's Settings the owner can paste a read-only GitHub token, which is kept on the phone only.",
+    "venture_guide": "Each business card on the dashboard has a fold-out Venture Guide with five sections, drawn from the 'playbook' on that business in data.json by guide.js. The 'Download Printable Guide' button opens guide.html, a clean copy that the phone's browser saves as a PDF. The Android app cannot print by itself, so there the button opens that page in the phone's browser. Owner's rule from 30 Nov 2026: every launch or update of a business fills in or refreshes its playbook."
   },
   "only_repository": "This repository is the only one the lab may read from or change. Never use any other repository, even if one is attached to the project or appears in the account.",
   "new_ventures_where": "A new website goes in its own folder under sites/<short-name>/ in this repository (live at https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/<short-name>/). The cloud cannot create new GitHub repositories; if a venture needs its own address, ask the owner under needs_input to create an empty public repository and carry on in the folder meanwhile.",
@@ -68,7 +69,8 @@
       "leads": 0,
       "revenue_gbp": 0.0,
       "spend_gbp": 0.0,
-      "search_console": "Google's verification file google1cb4a31f034c98dd.html sits at the top of this repository since 2026-11-30T03:10:00Z. It must stay there. The owner said on 2026-11-30 at 03:36 UTC that verification is done."
+      "search_console": "Google's verification file google1cb4a31f034c98dd.html sits at the top of this repository since 2026-11-30T03:10:00Z. It must stay there. The owner said on 2026-11-30 at 03:36 UTC that verification is done.",
+      "playbook_note": "The plain-English Venture Guide for this business is the 'playbook' on its card in data.json (id 'fair-notice'), written on 2026-11-30. Refresh it in the same run whenever this business changes: new or removed pages, a new way to earn, a change to the automatic steps, or anything asked of the owner. The rules are under 'Venture Guide' in CLAUDE.md."
     }
   ],
   "queue": [
@@ -101,6 +103,11 @@
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). Each run reads this list first, acts on it, then removes the matching needs_input item.",
   "log": [
+    {
+      "time": "2026-11-30T03:47:00Z",
+      "did": "Added a Venture Guide to every business card on the dashboard, with a 'Download Printable Guide' button that saves it as a PDF. Wrote the guide for Fair Notice, which says plainly that it has earned £0 and has no way to earn set up yet. Made it a standing rule in CLAUDE.md that every launch or update of a business fills in its guide.",
+      "spend_gbp": 0
+    },
     {
       "time": "2026-11-30T03:36:00Z",
       "did": "The owner said the Google Search Console step is done. Removed that request. Nothing is waiting on the owner now.",

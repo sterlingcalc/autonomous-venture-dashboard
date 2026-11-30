@@ -22,6 +22,10 @@
   var syncState = "checking"; // checking | ok | offline
   var tokenState = "unknown"; // unknown | none | checking | ok | rejected | limited | failed
   var inFlight = null;
+  // The Venture Guide helpers (guide.js). If that file did not load, the guides are simply left out.
+  var Guide = window.VentureGuide || null;
+  var guideInApp = Guide ? Guide.inApp() : false;
+  var openGuides = {};       // which guides are unfolded, so a refresh does not fold them shut
 
   var $ = function (id) { return document.getElementById(id); };
   var store = {
@@ -165,6 +169,26 @@
     return html;
   }
 
+  // The fold-out Venture Guide on a business card, with its "Download Printable Guide" button.
+  function guideHtml(x) {
+    if (!Guide || !Guide.hasGuide(x)) return "";
+    var id = Guide.idOf(x);
+    var updated = Guide.updatedText(x.playbook);
+    // In a browser the printable page opens in a new tab and goes straight to the print screen.
+    // The Android app cannot print, so there the button hands the page to the phone's browser.
+    var link = guideInApp
+      ? '<a class="iconbtn primary guide-dl" href="' + esc(Guide.pageUrl(id, { browser: true, print: true })) + '">'
+      : '<a class="iconbtn primary guide-dl" href="' + esc(Guide.pageUrl(id, { print: true })) + '" target="_blank" rel="noopener">';
+    return '<details class="guide" data-guide="' + esc(id) + '"' + (openGuides[id] ? " open" : "") + ">" +
+      "<summary><span>Venture Guide</span></summary>" +
+      '<div class="guide-body">' + Guide.sectionsHtml(x.playbook, false) +
+      link + "Download Printable Guide</a>" +
+      '<p class="sales-note">' + (guideInApp
+        ? "Opens a clean copy in your phone's browser. Choose \"Save as PDF\" there to keep it on your phone."
+        : "Opens a clean copy and the print screen. Choose \"Save as PDF\" to keep it on your phone.") +
+      (updated ? " Guide last updated " + esc(updated) + "." : "") + "</p></div></details>";
+  }
+
   function render(d) {
     current = d;
     $("profit").textContent = money(d.total_profit_gbp);
@@ -208,7 +232,7 @@
         '<div class="row3"><div><b>' + esc(x.visitors == null ? "0" : x.visitors) + "</b>Visitors</div>" +
         "<div><b>" + esc(x.leads == null ? "0" : x.leads) + "</b>Sales / sign-ups</div>" +
         "<div><b>" + money(x.revenue_gbp) + "</b>Money in</div></div>" + shopLines +
-        '<div class="next"><b>Next step:</b> ' + esc(x.next_step || "Deciding") + "</div></article>";
+        '<div class="next"><b>Next step:</b> ' + esc(x.next_step || "Deciding") + "</div>" + guideHtml(x) + "</article>";
     }).join("") : '<section class="card"><h2>My businesses</h2><p class="empty">No businesses launched yet. The first ones are being researched now.</p></section>';
 
     var q = d.queue || [];
@@ -224,6 +248,12 @@
 
     $("ver").textContent = "Screen version " + (d.ui_version || 1);
   }
+
+  // Remember which guides are unfolded ("toggle" does not bubble, so listen on the way down).
+  $("ventures").addEventListener("toggle", function (e) {
+    var el = e.target;
+    if (el && el.getAttribute && el.getAttribute("data-guide")) openGuides[el.getAttribute("data-guide")] = el.open;
+  }, true);
 
   // ---------- fetching ----------
 

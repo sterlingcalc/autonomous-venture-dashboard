@@ -4,6 +4,16 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (Venture Guides added, 03:47 UTC)
+
+- **Every business card on the dashboard now has a fold-out "Venture Guide".** It has five short sections: what it does, how it makes money, what was built and where it lives, how it runs automatically, and what you need to do.
+- **New "Download Printable Guide" button** on each guide. It opens a clean copy and the phone's print screen, where "Save as PDF" keeps an offline copy. The Android app cannot print by itself, so there the button opens the clean copy in the phone's browser first.
+- **Wrote the guide for Fair Notice.** It says plainly that Fair Notice has earned £0, has no adverts and nothing to buy, and that the visitor goals in it are goals, not income.
+- **New standing rule in `CLAUDE.md`:** every time a business is launched or updated, its guide (the `playbook` in `data.json`) is written or refreshed in the same run.
+- The installed app picks this up by itself. Nothing to reinstall.
+- Nothing is waiting on the owner.
+- Money in: £0.00. Money out: £0.00.
+
 ## 2026-11-30 (Google Search Console done, 03:36 UTC)
 
 - **The owner verified the site in Google Search Console.** Google can now start listing the Fair Notice pages, which usually takes some days.

@@ -1,9 +1,9 @@
 // Keeps a copy of the dashboard screen on the phone, so the app still opens with no signal.
 // It always asks the internet first and only uses the saved copy when that fails.
-// It only looks after the dashboard's own few files. Everything else on this address
+// It only looks after the dashboard's own few files (the screen and the printable Venture Guide page). Everything else on this address
 // (the figures in data.json, and the websites under sites/) is left completely alone.
 var CACHE = "vt-screen-v1";
-var FILES = ["", "index.html", "app.js", "icon.svg", "manifest.webmanifest"];
+var FILES = ["", "index.html", "app.js", "guide.js", "guide.html", "icon.svg", "manifest.webmanifest"];
 var scope = new URL(self.registration.scope);
 
 self.addEventListener("install", function (event) {

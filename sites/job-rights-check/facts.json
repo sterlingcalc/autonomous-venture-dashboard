@@ -2,14 +2,76 @@
   "_note": "The facts behind Job Rights Check. Every line was read on an official page on the 'checked' date. Leave out anything that is not on an official page. Pages are made by 'python3 tools/build_job_rights_check.py'.",
   "checked": "2026-11-30",
   "sources": {
-    "employee": { "url": "https://www.business.gov.uk/campaign/employment-changes/employee/unfair-dismissal-rights", "name": "business.gov.uk: unfair dismissal rights, for employees", "page_date": "Last updated: 1 October 2026" },
-    "employer": { "url": "https://www.business.gov.uk/campaign/employment-changes/employers/unfair-dismissal-rights", "name": "business.gov.uk: unfair dismissal rights, for employers", "page_date": "Last updated: 30 July 2026" },
-    "factsheet": { "url": "https://assets.publishing.service.gov.uk/media/6a049a3d22977ebc82cb3f1a/unfair-dismissal-factsheet.pdf", "name": "Government factsheet: Unfair Dismissal", "page_date": "no date shown" },
-    "govuk_eligibility": { "url": "https://www.gov.uk/dismiss-staff/eligibility-to-claim-unfair-dismissal", "name": "GOV.UK: eligibility to claim unfair dismissal", "page_date": "changed 18 November 2026" },
-    "govuk_what_to_do": { "url": "https://www.gov.uk/dismissal/what-to-do-if-youre-dismissed", "name": "GOV.UK: what to do if you're dismissed", "page_date": "changed 18 November 2026" },
-    "govuk_unfair": { "url": "https://www.gov.uk/dismissal/unfair-and-constructive-dismissal", "name": "GOV.UK: unfair and constructive dismissal", "page_date": "changed 5 November 2026" },
-    "acas": { "url": "https://www.acas.org.uk/dismissals/unfair-dismissal", "name": "Acas: unfair dismissal", "page_date": "Last updated 27 October 2026" },
-    "acas_probation": { "url": "https://www.acas.org.uk/probation-periods", "name": "Acas: probation periods", "page_date": "Last updated 07 October 2026" }
+    "employee": {
+      "url": "https://www.business.gov.uk/campaign/employment-changes/employee/unfair-dismissal-rights",
+      "name": "business.gov.uk: unfair dismissal rights, for employees",
+      "page_date": "Last updated: 15 November 2026 (as read at about 09:25 UTC on 30 November 2026; the 08:25 UTC read recorded 1 October 2026)"
+    },
+    "employer": {
+      "url": "https://www.business.gov.uk/campaign/employment-changes/employers/unfair-dismissal-rights",
+      "name": "business.gov.uk: unfair dismissal rights, for employers",
+      "page_date": "Last updated: 15 November 2026 (as read at about 09:25 UTC on 30 November 2026; the 08:25 UTC read recorded 30 July 2026)"
+    },
+    "factsheet": {
+      "url": "https://assets.publishing.service.gov.uk/media/6a049a3d22977ebc82cb3f1a/unfair-dismissal-factsheet.pdf",
+      "name": "Government factsheet: Unfair Dismissal",
+      "page_date": "no date shown"
+    },
+    "govuk_eligibility": {
+      "url": "https://www.gov.uk/dismiss-staff/eligibility-to-claim-unfair-dismissal",
+      "name": "GOV.UK: eligibility to claim unfair dismissal",
+      "page_date": "changed 18 November 2026"
+    },
+    "govuk_what_to_do": {
+      "url": "https://www.gov.uk/dismissal/what-to-do-if-youre-dismissed",
+      "name": "GOV.UK: what to do if you're dismissed",
+      "page_date": "changed 18 November 2026"
+    },
+    "govuk_unfair": {
+      "url": "https://www.gov.uk/dismissal/unfair-and-constructive-dismissal",
+      "name": "GOV.UK: unfair and constructive dismissal",
+      "page_date": "changed 5 November 2026"
+    },
+    "acas": {
+      "url": "https://www.acas.org.uk/dismissals/unfair-dismissal",
+      "name": "Acas: unfair dismissal",
+      "page_date": "Last updated 27 October 2026"
+    },
+    "acas_probation": {
+      "url": "https://www.acas.org.uk/probation-periods",
+      "name": "Acas: probation periods",
+      "page_date": "Last updated 07 October 2026"
+    },
+    "govuk_dismissal": {
+      "url": "https://www.gov.uk/dismissal",
+      "name": "GOV.UK: dismissal, your rights (overview)",
+      "page_date": "changed 18 November 2026"
+    },
+    "govuk_fair": {
+      "url": "https://www.gov.uk/dismiss-staff/fair-dismissals",
+      "name": "GOV.UK: dismissing staff, fair dismissals",
+      "page_date": "changed 5 November 2026"
+    },
+    "acas_time_limits": {
+      "url": "https://www.acas.org.uk/employment-tribunal-time-limits",
+      "name": "Acas: employment tribunal time limits",
+      "page_date": "Last updated 16 November 2026"
+    },
+    "acas_era": {
+      "url": "https://www.acas.org.uk/employment-rights-act-2025",
+      "name": "Acas: Employment Rights Act 2025",
+      "page_date": "Last updated 25 November 2026"
+    },
+    "acas_probation_dismissal": {
+      "url": "https://www.acas.org.uk/probation-periods/dismissal",
+      "name": "Acas: dismissal during probation",
+      "page_date": "Last updated 7 October 2026"
+    },
+    "acas_notice": {
+      "url": "https://www.acas.org.uk/dismissals/dismissals-with-and-without-notice",
+      "name": "Acas: dismissals with and without notice",
+      "page_date": "Last updated 27 October 2026"
+    }
   },
   "unfair_dismissal": {
     "starts": "2027-01-01",
@@ -24,7 +86,7 @@
     "written_reasons": "The qualifying period for the right to request written reasons for dismissal falls from 2 years to 6 months (business.gov.uk, factsheet).",
     "spent_convictions": "The qualifying period for protection against unfair dismissal for reason of spent convictions is removed (business.gov.uk, factsheet).",
     "people_affected": "Around 6.3 million employees have been with their current employer for between six months and two years (business.gov.uk, factsheet).",
-    "time_limit": "business.gov.uk (employees): you must notify Acas within the time limit, which is usually 6 months minus 1 day; extended from 3 months on 1 October 2026. GOV.UK: usually within 6 months of being dismissed; if dismissed before 1 October 2026 you may need to claim within 3 months. Acas unfair dismissal page (27 October 2026) still says someone might only have 3 months minus 1 day. The pages disagree, so the site tells people to act quickly and check with Acas.",
+    "time_limit": "Acas time limits page (16 November 2026): the law on time limits changed on 1 October 2026. Problem on or after that date: 6 months minus 1 day for most claims. Before it: 3 months minus 1 day for most claims. For unfair dismissal the limit starts in most cases from the last day of the notice period, or the date of dismissal if no notice was given. Notifying Acas pauses the limit until early conciliation ends, but only if Acas is notified within the limit. business.gov.uk (employees) and GOV.UK say the same 6 months. The Acas unfair dismissal page (27 October 2026) still says someone 'might only have 3 months minus 1 day'; the site says so and points to the newer page.",
     "automatically_unfair_examples": [
       "making a flexible working request",
       "being pregnant or on maternity leave",
@@ -50,8 +112,49 @@
       "exactly how the 6 months is counted to the day",
       "how pay in place of notice affects the day the job ends",
       "whether unpaid legal minimum notice can move an end date in late December 2026 to 1 January 2027 or later",
-      "from which day the time limit for a tribunal claim is counted, on the government pages. Acas says it runs from the date employment ended"
-    ]
+      "exactly which dismissals the removal of the compensation limit covers by date, or whether the separate basic award changes"
+    ],
+    "not_in_force_yet": "The factsheet says the government 'intends to commence the package of changes relating to unfair dismissal on 1 January 2027'. The Acas Employment Rights Act 2025 page (25 November 2026) lists it under law changes that 'have not happened yet', and the Acas unfair dismissal page says it 'is not yet law'. The site says 'due to' and 'intends', not 'has changed'.",
+    "compensation_more": "No change to the basis on which compensatory awards are calculated; claims continue to be calculated on actual and projected losses evidenced by the claimant; the vast majority of awards are well below the cap (business.gov.uk). 646 awards reported in 2023/24, median £6,746; the government's reasons for removing the cap (factsheet). The factsheet does not mention the basic award.",
+    "written_reasons_today": "GOV.UK dismissal overview: an employee who has completed 2 years' service can ask for a written statement of reasons; the employer must supply it within 14 days of being asked; if dismissed while on Statutory Maternity Leave the employer must give one even if not asked and regardless of length of service. The factsheet says the 2-year period does not apply where the dismissal takes place during pregnancy, maternity leave or adoption leave. That GOV.UK page did not yet mention 1 January 2027.",
+    "fixed_term": "Non-renewal of a fixed-term contract on expiry counts as a dismissal, and that stays unchanged. For employees with at least 6 months' qualifying service the employer will need to ensure the non-renewal is a fair dismissal (business.gov.uk, both pages)."
   },
-  "kept_for_later": "Acas says 'fire and rehire' will become an automatically unfair dismissal in most cases in March 2027, and also that the government has not given an exact date. Check the government page before writing about it."
+  "kept_for_later": "A page on 'fire and rehire' once the government gives an exact date. Spent convictions: the official pages read on 30 November 2026 give one sentence only, so the site says no more than that.",
+  "first_months": {
+    "day_one_rights": [
+      "the minimum wage",
+      "paid holiday",
+      "protection against discrimination",
+      "protection from being treated badly for whistleblowing (Acas calls this 'detriment')",
+      "the right to join a trade union"
+    ],
+    "sick": "Employees can take time off sick during their probation period and are entitled to sick pay during it (Acas, probation periods).",
+    "pension": "An employer can delay enrolment for up to 3 months and must enrol an employee if they ask (Acas, probation periods).",
+    "notice": "You must be given at least the notice stated in your contract or the statutory minimum notice period, whichever is longer (GOV.UK dismissal overview).",
+    "wrongful_dismissal": "For a wrongful dismissal claim it does not matter how long someone has worked for their employer (Acas, unfair dismissal).",
+    "gross_misconduct": "An employer can dismiss without notice for gross misconduct but should always follow a fair procedure; the employer must still pay for work not yet paid, accrued holiday and expenses owed (Acas, dismissals with and without notice).",
+    "probation_dismissal": "Dismissal during probation should be a last resort; the employer must give the correct notice and should follow a fair procedure and give the reasons in writing; employees have a right to request to be accompanied to meetings that could result in dismissal, which might not apply for some probation review meetings; employers must make reasonable adjustments for disabled employees (Acas, dismissal during probation).",
+    "probation_and_the_act": "The Act does not affect probation periods. Employers might want probation periods to end before someone gets protection from unfair dismissal; however, this does not avoid legal risks. Other protections apply during probation, for example discrimination, whistleblowing, breach of contract. Probations of 6 months or less might not be appropriate for all roles (Acas, probation periods).",
+    "political_opinion": "No qualifying period if dismissed since 25 June 2013 because of political opinions or affiliation (GOV.UK, what to do if you're dismissed)."
+  },
+  "employers": {
+    "fair_reasons": [
+      "their capability or conduct",
+      "making them redundant",
+      "something that prevents them from legally being able to do their job, for example a driver losing their driving licence",
+      "other fair reasons, sometimes called 'other substantial reasons'"
+    ],
+    "acting_reasonably": [
+      "genuinely believed the reason was fair",
+      "carried out proper investigations where appropriate",
+      "followed the relevant procedures",
+      "told the employee why they were being considered for dismissal and listened to their views",
+      "allowed the employee to be accompanied at disciplinary or dismissal hearings",
+      "gave the employee the chance to appeal"
+    ],
+    "written_rules": "You must set out your dismissal and disciplinary rules and procedures in writing (GOV.UK, fair dismissals).",
+    "government_actions": "Your organisation may want to seek independent advice when considering updating employment policies; if you use a contractual probation period, consider how it will operate with a 6-month qualifying period; continue to consider both statutory and contractual notice periods (business.gov.uk, employers).",
+    "our_own_count": "'Anyone who started on or before 1 July 2026 has 6 months on 1 January 2027' is the site's own count to the same day of the month, and the page says so. It is not on an official page."
+  },
+  "also_in_2027": "Acas Employment Rights Act 2025 page (25 November 2026): from 1 January 2027 employers will have a duty to tell workers about their right to join a trade union, and will need to consult before creating, updating or reviewing a tipping policy; in January 2027 clauses that prevent workers alleging or disclosing work-related harassment or discrimination become void; in March 2027 'fire and rehire' becomes automatically unfair in most cases, with no exact date given. Acas says that in most cases how these changes will be implemented is subject to government consultations."
 }

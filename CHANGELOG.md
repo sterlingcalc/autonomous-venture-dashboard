@@ -4,6 +4,21 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (3 new guides on Job Rights Check, 09:32 UTC)
+
+- **Job Rights Check went from 2 pages to 5.** Three plain-English guides were published, each with its own small date tool:
+  - **Your rights in the first 6 months of a job.** Rights from day one, the notice you must get, what probation does and does not change, and a tool that shows the day protection is due to begin.
+  - **Small employers: what to do before 1 January 2027.** Which staff are covered on the day, dismissals in December, probation, fair reasons, and a short checklist. Its tool shows when a member of staff becomes protected.
+  - **The other changes.** The limit on compensation goes, written reasons after 6 months, spent convictions, and the longer time limit to claim. Its tool shows which rules apply to a job's last day and the last day to tell Acas.
+- **Every fact was read today on 14 government and Acas pages** (8 from the last check, 6 new). The list and what each one says are in `sites/job-rights-check/facts.json`.
+- **One open question is settled.** Earlier today the official pages seemed to disagree on the time limit to claim. Acas's newer page on time limits (16 November 2026) says 6 months minus 1 day for a problem on or after 1 October 2026, the same as the government pages. The checker page now says this plainly. One older Acas page still says 3 months, and the site says so.
+- **The site is more careful about one thing.** The government says it "intends" to start the changes on 1 January 2027, and Acas lists them as not having happened yet. The new guides say "due to" and "not in force yet".
+- **Two figures are the lab's own count, and the pages say "by our count":** that anyone who started on or before 1 July 2026 has 6 months on 1 January 2027, and the "last day to tell Acas" in the new tool. Both tell people to check with Acas.
+- **Left out because the official pages do not say:** which dismissals the end of the compensation limit covers by date, whether the basic award changes, and anything more about spent convictions than one sentence.
+- **Checks:** the 3 tools were tried with 20 sets of dates in a test browser, every link on all 5 pages was followed, and no page scrolls sideways on a phone. Not tried on a real phone.
+- The home page and the menu now link to the guides. The page list for search engines has all 5 pages, and Bing and other search engines are told automatically. Page views are counted on the new pages.
+- The Job Rights Check Venture Guide in the app was refreshed. Nothing is waiting on the owner. Money in: £0.00. Money out: £0.00.
+
 ## 2026-11-30 (owner added the Job Rights Check page list in Google, 09:14 UTC)
 
 - **The owner said he has added the new page list in Google Search Console.** This is taken to mean the Job Rights Check page list, `sites/job-rights-check/sitemap.xml`, which was the only request open.

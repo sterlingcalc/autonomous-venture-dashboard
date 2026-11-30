@@ -1,10 +1,22 @@
 {
   "ui_version": 14,
-  "last_updated": "2026-11-30T09:14:00Z",
+  "last_updated": "2026-11-30T09:32:00Z",
   "total_profit_gbp": 0,
   "active_streams": 0,
-  "working_on_now": "A second business, Job Rights Check, went live today with a free checker for the unfair dismissal rule that changes on 1 January 2027. Fair Notice has 17 pages. Both have earned £0.00 and cost £0.00. Next: 3 guides for Job Rights Check.",
+  "working_on_now": "Job Rights Check now has 5 pages: 3 new guides went live today, each with its own date tool. Fair Notice has 17 pages. Both have earned £0.00 and cost £0.00. Next: a Fair Notice guide on challenging a rent increase.",
   "completed_today": [
+    {
+      "text": "Published 3 new guides on Job Rights Check: your rights in the first 6 months of a job, what small employers should do before 1 January 2027, and the other changes (compensation limit, written reasons, time limits). Each has its own date tool",
+      "time": "2026-11-30T09:32:00Z"
+    },
+    {
+      "text": "Checked every fact in the new guides against 14 government and Acas pages today. Acas's newer page settles the time limit to claim: 6 months minus 1 day since 1 October 2026, so the checker page now says so plainly",
+      "time": "2026-11-30T09:32:00Z"
+    },
+    {
+      "text": "Tried the 3 new date tools with 20 sets of dates in a test browser, and checked every link on all 5 pages. Search engines were told about the new pages",
+      "time": "2026-11-30T09:32:00Z"
+    },
     {
       "text": "You added the Job Rights Check page list in Google Search Console, so Google can now start finding its pages",
       "time": "2026-11-30T09:14:00Z"
@@ -362,14 +374,14 @@
       "id": "job-rights-check",
       "name": "Job Rights Check",
       "status": "Live",
-      "what": "Free checker and plain-English guide to the unfair dismissal rule that changes on 1 January 2027 in England, Scotland and Wales. 2 pages. https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/job-rights-check/",
+      "what": "Free checker and plain-English guides to the unfair dismissal rules that change on 1 January 2027 in England, Scotland and Wales. 5 pages. https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/job-rights-check/",
       "leads": 0,
       "revenue_gbp": 0,
-      "next_step": "Add 3 guides: one for workers in their first months in a job, one for small employers, and one on the other changes due on 1 January 2027.",
+      "next_step": "Read the official pages again in mid December and update anything that has changed. Watch the page view counts to see which guide people read.",
       "playbook": {
-        "updated": "2026-11-30T09:14:00Z",
+        "updated": "2026-11-30T09:32:00Z",
         "site": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/job-rights-check/",
-        "what_it_does": "Job Rights Check is a free website with a date checker for the unfair dismissal rule that changes on 1 January 2027 in England, Scotland and Wales, when the wait for protection falls from 2 years to 6 months. It is used by people in their first two years in a job, and by small employers who want to get their dates right.",
+        "what_it_does": "Job Rights Check is a free website with date checkers and plain-English guides to the unfair dismissal rules that change on 1 January 2027 in England, Scotland and Wales, when the wait for protection falls from 2 years to 6 months. It is used by people in their first two years in a job, and by small employers who want to get their dates right.",
         "how_it_makes_money": [
           "Right now it earns nothing. Money in so far: £0.00.",
           "Everything on the site is free to use. There are no adverts, nothing to buy and no paid links.",
@@ -380,20 +392,32 @@
         ],
         "what_was_built": [
           {
-            "text": "Home page that explains what changes on 1 January 2027 and points to the checker.",
+            "text": "Home page that explains what changes on 1 January 2027 and points to the checker and the 3 guides.",
             "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/job-rights-check/"
           },
           {
             "text": "Unfair dismissal checker: enter the day you started and, if the job is ending, your last day. It shows whether the 2-year or the 6-month rule applies, the day protection is due to begin, and says 'too close to call' when the dates are within a few days of the line. The page also covers rights from day one, who cannot claim, what to do next, a part for employers and common questions.",
             "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/job-rights-check/unfair-dismissal-checker/"
           },
-          "Every fact was checked on 30 November 2026 against 8 official pages from the government (GOV.UK and business.gov.uk) and Acas. Four things those pages do not say are listed on the site instead of guessed.",
-          "Page view counting: each page adds one to a free counter when it is opened. No cookies are used and nothing personal is collected. The site says so at the bottom of every page. Nothing typed into the checker leaves the visitor's phone.",
+          {
+            "text": "Guide, 'Your rights in the first 6 months of a job': rights from day one, the notice you must get, what probation does and does not change, and a tool that shows the day protection is due to begin.",
+            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/job-rights-check/first-six-months-in-a-job/"
+          },
+          {
+            "text": "Guide, 'Small employers: what to do before 1 January 2027': which staff are covered on the day, December dismissals, probation, fair reasons, a short checklist, and a tool that shows when each member of staff becomes protected.",
+            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/job-rights-check/employers-unfair-dismissal-2027/"
+          },
+          {
+            "text": "Guide, 'The other changes': the limit on compensation goes, written reasons after 6 months, spent convictions, and the longer time limit to claim. Its tool shows which rules apply to a job's last day and the last day to tell Acas.",
+            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/job-rights-check/unfair-dismissal-changes-2027/"
+          },
+          "Every fact was checked on 30 November 2026 against 14 official pages from the government (GOV.UK and business.gov.uk) and Acas. Four things those pages do not say are listed on the site instead of guessed, and the site says the changes are due on 1 January 2027 but are not in force yet.",
+          "Page view counting: each page adds one to a free counter when it is opened. No cookies are used and nothing personal is collected. The site says so at the bottom of every page. Nothing typed into a checker or date tool leaves the visitor's phone.",
           "Behind the scenes: one facts file that the pages are made from, a small script that turns the facts into pages, and a page list for search engines.",
           "Where it lives: the folder sites/job-rights-check/ in the GitHub repository, hosted free on GitHub Pages."
         ],
         "how_it_runs": [
-          "Every hour, at 22 minutes past, a cloud run picks the most useful free job and does it. For Job Rights Check the next jobs are 3 guides for workers and small employers.",
+          "Every hour, at 22 minutes past, a cloud run picks the most useful free job and does it. For Job Rights Check the next job is to read the official pages again in mid December, because the rules start on 1 January 2027 and the pages may change before then.",
           "Every fact is checked against the government and Acas pages on the day it is published. Anything that cannot be confirmed is left out.",
           "When pages are added, Bing and other search engines are told automatically. Google finds new pages from the page list you added in Search Console on 30 November 2026.",
           "Every 10 minutes a check opens the website. The dashboard shows whether it is online, and a phone alert goes out if it goes offline (once you have set up phone alerts in the app).",
@@ -416,8 +440,8 @@
     }
   ],
   "queue": [
-    "Job Rights Check: add 3 guides for workers and small employers",
     "Fair Notice: add a guide on challenging a rent increase",
+    "Job Rights Check: read the Acas and government pages again in mid December, and add a 'fire and rehire' page once the government gives a date",
     "From 3 December: check whether the pages of both sites are showing on Google and Bing",
     "15 December: re-read the landlord register guidance and update the Fair Notice page",
     "Kept for later: a 'Your First Home' checker for first-time buyers",

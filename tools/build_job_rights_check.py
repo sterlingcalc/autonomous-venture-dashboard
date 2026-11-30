@@ -61,7 +61,7 @@ def page(path, title, desc, body, depth, script="", head=""):
 <body>
 <header class="site"><div class="wrap">
 <a class="logo" href="{up or './'}">Job Rights <span>Check</span></a>
-<nav><a href="{up}unfair-dismissal-checker/">Unfair dismissal checker</a><a href="{up or "./"}#changes">What is changing</a></nav>
+<nav><a href="{up}unfair-dismissal-checker/">Checker</a><a href="{up or "./"}#guides">Guides</a><a href="{up or "./"}#changes">What is changing</a></nav>
 </div></header>
 <main class="wrap">
 {body}
@@ -255,8 +255,10 @@ checker = f"""
 <ul>
 <li><b>Appeal first.</b> Acas says you can appeal through your employer's appeal process, and the employer should tell you how.</li>
 <li><b>Tell Acas before you claim.</b> You must tell Acas that you plan to make a claim to an employment tribunal. Acas will offer its free "early conciliation" service to try to settle it without a tribunal.</li>
-<li><b>Act quickly: there are strict time limits.</b> The government says you must notify Acas within the time limit, which is usually <b>6 months minus 1 day</b>, and that this was extended from 3 months on 1 October 2026. GOV.UK says that if you were dismissed before 1 October 2026 you may need to claim within 3 months.</li>
-<li>The Acas page on unfair dismissal, read on {CHECKED}, still says someone "might only have 3 months minus 1 day". The pages do not agree, so <b>do not wait</b>: check your own deadline with Acas in the first few weeks.</li>
+<li><b>Act quickly: there are strict time limits.</b> Acas says the law on time limits changed on 1 October 2026. For a job that ended on or after that day you have <b>6 months minus 1 day</b> to tell Acas. For a job that ended before it, the limit was 3 months minus 1 day.</li>
+<li><b>When the clock starts.</b> Acas says that in most cases it starts from the last day of your notice period, or the day you were dismissed if you were given no notice.</li>
+<li><b>Telling Acas pauses the clock</b> until early conciliation ends, but only if you tell Acas inside your time limit.</li>
+<li>One Acas page, on unfair dismissal, still said "3 months minus 1 day" when we read it on {CHECKED}. Its newer page on time limits and the government pages all say 6 months. If in doubt, ask Acas. <a href="../unfair-dismissal-changes-2027/#rules-tool">Work out your own date</a>.</li>
 <li>Once you get your certificate from Acas, you have at least 1 month left to make the claim.</li>
 </ul>
 
@@ -280,7 +282,7 @@ checker = f"""
 <h2>Common questions</h2>
 {FAQ_HTML}
 
-<p>Sources: business.gov.uk guides for <a href="{SRC["employee"]}" rel="noopener">employees</a> and <a href="{SRC["employer"]}" rel="noopener">employers</a>, the government's <a href="{SRC["factsheet"]}" rel="noopener">unfair dismissal factsheet</a>, GOV.UK on <a href="{SRC["govuk_eligibility"]}" rel="noopener">who can claim</a> and <a href="{SRC["govuk_what_to_do"]}" rel="noopener">what to do if you are dismissed</a>, and Acas on <a href="{SRC["acas"]}" rel="noopener">unfair dismissal</a> and <a href="{SRC["acas_probation"]}" rel="noopener">probation periods</a>. Checked on {CHECKED}.</p>
+<p>Sources: business.gov.uk guides for <a href="{SRC["employee"]}" rel="noopener">employees</a> and <a href="{SRC["employer"]}" rel="noopener">employers</a>, the government's <a href="{SRC["factsheet"]}" rel="noopener">unfair dismissal factsheet</a>, GOV.UK on <a href="{SRC["govuk_eligibility"]}" rel="noopener">who can claim</a> and <a href="{SRC["govuk_what_to_do"]}" rel="noopener">what to do if you are dismissed</a>, and Acas on <a href="{SRC["acas"]}" rel="noopener">unfair dismissal</a>, <a href="{SRC["acas_probation"]}" rel="noopener">probation periods</a> and <a href="{SRC["acas_time_limits"]}" rel="noopener">tribunal time limits</a>. Checked on {CHECKED}.</p>
 """
 ld = {"@context": "https://schema.org", "@type": "FAQPage",
       "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
@@ -290,12 +292,389 @@ page("unfair-dismissal-checker/",
      "Free checker for the new unfair dismissal rule in England, Scotland and Wales. Enter your start date to see whether the 2-year or 6-month rule applies and the day you are protected.",
      checker, 1, "<script>\n" + CHECK_JS + "</script>", head)
 
+# ---------- Guides ----------
+# Each guide has its own small tool. Every line is on an official page listed in facts.json (read on CHECKED).
+# Where we work a date out ourselves, the page says "by our count" and tells people to check with Acas.
+NOT_YET = ("The government says it intends to start these changes on 1 January 2027. They are part of the "
+           "Employment Rights Act 2025 and are not in force yet.")
+
+# Used on the two guides that ask for a start date.
+START_JS = DATE_JS + """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var CHANGE=parseDay('__CHANGE__');
+function box(kind,big,items){
+  var h='<div class="result '+kind+'"><div class="big">'+big+'</div><ul>';
+  items.forEach(function(t){h+='<li>'+t+'</li>';});
+  $('gout').innerHTML=h+'</ul></div>';$('gout').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+var COUNT='This counts to the same day of the month. The official pages do not spell out the count to the day, so within a week or so of a date, get advice.';
+var FULL='For a job that is ending, use the <a href="../unfair-dismissal-checker/">full checker</a>, which looks at the last day of the job too.';
+$('ggo').addEventListener('click',function(){
+  var s=parseDay($('gstart').value);
+  if(!s){$('gout').innerHTML='<div class="result warn"><div class="big">Please enter the start date.</div></div>';return;}
+  var six=addMonths(s,6),two=addMonths(s,24),now=todayDay(),from,why;
+  if(two<CHANGE){from=two;why='2 years in the job is reached on <b>'+nice(two)+'</b>. That is before the rule changes, so the 2-year rule decides it.';}
+  else if(six<=CHANGE){from=CHANGE;why='6 months in the job is reached on <b>'+nice(six)+'</b>, before the rule changes. Acas says someone will be protected if they already have at least 6 months\\' service on 1 January 2027. <b>If the job ends before that day, the 2-year rule still applies.</b>';}
+  else{from=six;why='That is the day 6 months in the job is reached. It is after 1 January 2027, when the 6-month rule is due to start.';}
+  if(from<=now){box('ok','Protection from unfair dismissal is already in place',['It began on <b>'+nice(from)+'</b>.',why,'It means the employer needs a <b>fair reason</b> and a <b>fair process</b> to dismiss. It does not mean the person can never be dismissed.']);return;}
+  box('warn','Protection from unfair dismissal is due to begin on '+nice(from),[why,'Until then, the rights that need no minimum time in the job still apply, such as protection from discrimination and from dismissal for an "automatically unfair" reason.',COUNT,FULL]);
+});
+})();
+""".replace("__CHANGE__", UD["starts"])
+
+START_TOOL = """<div class="card" id="date-tool">
+<h2 style="margin-top:0">__HEAD__</h2>
+<label for="gstart">__LABEL__</label>
+<input type="date" id="gstart">
+<button id="ggo" type="button">Show the date</button>
+<div id="gout" aria-live="polite"></div>
+</div>"""
+
+# Used on the guide to the other changes: which rules apply to a job that ends on a given day.
+RULES_JS = DATE_JS + """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var CHANGE=parseDay('__CHANGE__'),OCT=parseDay('2026-10-01');
+$('rgo').addEventListener('click',function(){
+  var end=parseDay($('rend').value);
+  if(!end){$('rout').innerHTML='<div class="result warn"><div class="big">Please enter the last day of the job.</div></div>';return;}
+  var old=end<CHANGE,months=end<OCT?3:6,last=addDays(addMonths(end,months),-1),now=todayDay();
+  var items=[];
+  items.push(old?'<b>Time in the job needed:</b> 2 years. The job ends before 1 January 2027, so the 2-year rule is still in force.':'<b>Time in the job needed:</b> 6 months. The job ends on or after 1 January 2027, when the 6-month rule is due to apply.');
+  items.push('<b>Time limit to tell Acas:</b> '+months+' months minus 1 day. '+(months===3?'The job ended before 1 October 2026, when the limit became longer.':'This has been the limit for most claims since 1 October 2026.'));
+  items.push('By our count, the last day to tell Acas is <b>'+nice(last)+'</b>. '+(last<now?'<b>That day has passed.</b> Contact Acas straight away and ask where you stand.':'Do not leave it to the last day.'));
+  items.push('Telling Acas pauses the clock until early conciliation ends, but only if you tell Acas inside the time limit.');
+  items.push(old?'<b>Limit on compensation:</b> the cap is due to be removed from 1 January 2027. The official pages do not say exactly which cases that covers, so ask Acas.':'<b>Limit on compensation:</b> the government says the cap is removed from 1 January 2027.');
+  items.push('We count from the last day of the job to the same day of the month, then take off 1 day. Check your own date with Acas, because it is too important to rest on a website.');
+  $('rout').innerHTML='<div class="result '+(last<now?'bad':'warn')+'"><div class="big">'+(last<now?'The time limit looks to have passed':'Tell Acas by '+nice(last))+'</div><ul>'+items.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul></div>';
+  $('rout').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""".replace("__CHANGE__", UD["starts"])
+
+
+def src_line(keys):
+    names = {
+        "employee": "business.gov.uk for employees", "employer": "business.gov.uk for employers",
+        "factsheet": "the government's unfair dismissal factsheet", "govuk_eligibility": "GOV.UK on who can claim",
+        "govuk_what_to_do": "GOV.UK on what to do if you are dismissed", "govuk_dismissal": "GOV.UK on dismissal",
+        "govuk_fair": "GOV.UK on fair dismissals", "acas": "Acas on unfair dismissal",
+        "acas_probation": "Acas on probation periods", "acas_probation_dismissal": "Acas on dismissal during probation",
+        "acas_time_limits": "Acas on tribunal time limits", "acas_era": "Acas on the Employment Rights Act 2025",
+        "acas_notice": "Acas on dismissal with and without notice",
+    }
+    links = [f'<a href="{SRC[k]}" rel="noopener">{names[k]}</a>' for k in keys]
+    return "<p>Sources: " + ", ".join(links[:-1]) + " and " + links[-1] + f". Checked on {CHECKED}.</p>"
+
+
+def guide(path, title, desc, body, faq, keys, script):
+    faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in faq)
+    ld = {"@context": "https://schema.org", "@type": "FAQPage",
+          "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
+    head = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+    note = (f'<div class="note"><b>Important:</b> this is general information, not legal advice. If you have lost your job, '
+            f'or you are about to dismiss someone, get advice from {ADVICE}.</div>')
+    more = ('<h2>More from Job Rights Check</h2>\n<ul>\n' + "\n".join(
+        f'<li><a href="../{p}">{e(t)}</a></li>' for p, t in ALL_PAGES if p != path) + "\n</ul>")
+    page(path, title, desc, body + "\n<h2>Common questions</h2>\n" + faq_html + "\n" + more + "\n" + note + "\n" + src_line(keys),
+         1, "<script>\n" + script + "</script>", head)
+
+
+ALL_PAGES = [
+    ("unfair-dismissal-checker/", "Unfair dismissal checker: do I have long enough in the job?"),
+    ("first-six-months-in-a-job/", "Your rights in the first 6 months of a job"),
+    ("employers-unfair-dismissal-2027/", "Small employers: what to do before 1 January 2027"),
+    ("unfair-dismissal-changes-2027/", "Compensation limit, written reasons and time limits: the other changes"),
+]
+
+DAY_ONE = "\n".join(f"<li>{e(x)}</li>" for x in facts["first_months"]["day_one_rights"])
+
+# ----- Guide 1: workers in their first months -----
+g1 = f"""
+<h1>Your rights in the first 6 months of a job</h1>
+<p class="lead">From 1 January 2027 most employees in England, Scotland and Wales are due to be protected from unfair dismissal after 6 months in a job, not 2 years. Here is what you can and cannot rely on before you get there, in plain English.</p>
+<dl class="facts">
+<div><dt>Protection from unfair dismissal</dt><dd>After 6 months, from 1 January 2027</dd></div>
+<div><dt>Until then</dt><dd>Usually 2 years</dd></div>
+<div><dt>Rights from day one</dt><dd>Pay, holiday, no discrimination and more</dd></div>
+<div><dt>Legal minimum notice</dt><dd>1 week, once you have worked 1 month</dd></div>
+</dl>
+{START_TOOL.replace("__HEAD__", "When will I be protected?").replace("__LABEL__", "The day you started work for this employer")}
+<p>{NOT_YET}</p>
+
+<h2>Rights you have from your first day</h2>
+<p>Acas says "day one" employment rights apply during a probation period. They include:</p>
+<ul>
+{DAY_ONE}
+</ul>
+<ul>
+<li><b>Sick leave and sick pay.</b> Acas says employees can take time off sick during probation and are entitled to sick pay.</li>
+<li><b>Pension.</b> Acas says an employer can delay putting you into the workplace pension for up to 3 months, but must enrol you if you ask.</li>
+</ul>
+
+<h2>Can I be dismissed in my first 6 months?</h2>
+<ul>
+<li><b>Yes, more easily than later on.</b> Until you have been there long enough, you usually cannot bring an "ordinary" unfair dismissal claim.</li>
+<li><b>But not for any reason.</b> No minimum time in the job is needed to be protected from <b>discrimination</b>, or from dismissal for an <b>"automatically unfair" reason</b>. The new law does not change that.</li>
+<li><b>You must still get notice.</b> GOV.UK says you must be given at least the notice in your contract or the legal minimum, whichever is longer. The government says the legal minimum is 1 week for someone who has worked there for 1 month to 2 years.</li>
+<li><b>Wrongful dismissal.</b> Acas says that for a wrongful dismissal claim, for example being dismissed without the notice you were owed, it does not matter how long you have worked there.</li>
+<li><b>Gross misconduct is different.</b> Acas says an employer can dismiss without notice for gross misconduct, but should still follow a fair procedure. You must still be paid for work done, holiday you have built up and any expenses owed.</li>
+</ul>
+
+<h2>"Automatically unfair" reasons</h2>
+<p>Acas says a dismissal is automatically unfair if the main reason is one of these. You do not need 6 months or 2 years:</p>
+<ul>
+{AUTO}
+</ul>
+<p>GOV.UK says there is also no minimum time if you were dismissed because of your political opinions or affiliation.</p>
+
+<h2>Does my probation period change anything?</h2>
+<ul>
+<li><b>No.</b> Acas says the Employment Rights Act 2025 does not affect probation periods. There is no legal requirement to have one, and they can be any length.</li>
+<li><b>Time in the job is what counts</b> for unfair dismissal, whatever your contract says about probation.</li>
+<li>Acas says employers might want probation to end before someone gets protection from unfair dismissal, but that this "does not avoid legal risks". Protection from discrimination, whistleblowing rights and your contract all apply during probation.</li>
+<li><b>If you are dismissed during probation,</b> Acas says the employer must give the correct notice, and should follow a fair procedure and give the reasons in writing.</li>
+<li>Acas says employees have a right to ask to be accompanied to meetings that could end in dismissal. It adds that this might not apply to some probation review meetings.</li>
+</ul>
+
+<h2>What changes once you reach 6 months</h2>
+<ul>
+<li><b>Your employer needs a fair reason and a fair process</b> to dismiss you. Acas says employers can still dismiss employees fairly after 6 months.</li>
+<li><b>You can ask for written reasons</b> for a dismissal. The time needed for this right is also due to fall from 2 years to 6 months.</li>
+<li><b>A fixed-term contract that is not renewed counts as a dismissal.</b> The government says that for someone with 6 months or more, the employer will need to make sure that not renewing it is fair.</li>
+<li><b>If you already have 6 months on 1 January 2027,</b> you are due to be protected from that day.</li>
+<li><b>If your job ends before 1 January 2027,</b> the 2-year rule still applies. The <a href="../unfair-dismissal-checker/">full checker</a> looks at your last day too.</li>
+</ul>
+
+<h2>If you are dismissed</h2>
+<ul>
+<li><b>Ask your employer to put the reason in writing,</b> and keep copies of your contract, payslips and any messages about the dismissal.</li>
+<li><b>Appeal.</b> Acas says the employer should tell you how to appeal.</li>
+<li><b>Tell Acas before any tribunal claim.</b> Acas says you have 6 months minus 1 day for most claims where the problem happened on or after 1 October 2026. For unfair dismissal the clock usually starts on the last day of your notice, or the day you were dismissed if you got no notice. <a href="../unfair-dismissal-changes-2027/#rules-tool">Work out your date</a>.</li>
+</ul>
+"""
+faq1 = [
+    ("Can I be sacked in my first 6 months?",
+     "Yes, but not for any reason. Until you have been in the job long enough you usually cannot claim ordinary unfair dismissal. You are still protected from discrimination and from dismissal for an automatically unfair reason, such as being pregnant or whistleblowing, and you must still be given notice."),
+    ("When do I get protection from unfair dismissal?",
+     "Today it usually takes 2 years in the job. The government says that from 1 January 2027 it will take 6 months in England, Scotland and Wales. Acas says someone will be protected if they already have at least 6 months' service on 1 January 2027."),
+    ("How much notice must I get in my first 6 months?",
+     "GOV.UK says you must be given at least the notice in your contract or the statutory minimum, whichever is longer. The government says the statutory notice period is 1 week for someone who has worked for their employer for 1 month to 2 years."),
+    ("Do I get holiday and sick pay during probation?",
+     "Acas says day one rights apply during probation, including minimum wage and paid holiday. It also says employees can take time off sick during probation and are entitled to sick pay."),
+    ("Can my employer extend my probation to avoid the 6-month rule?",
+     "Probation does not decide your unfair dismissal rights. Acas says the Act does not affect probation periods and they can be any length. Protection depends on how long you have been in the job."),
+]
+guide("first-six-months-in-a-job/",
+      "Your rights in the first 6 months of a job (2027 rules)",
+      "What you can rely on in the first 6 months of a job in England, Scotland and Wales: day one rights, notice, probation and when unfair dismissal protection begins from 1 January 2027.",
+      g1, faq1,
+      ["employee", "employer", "govuk_dismissal", "govuk_what_to_do", "acas", "acas_probation", "acas_probation_dismissal", "acas_notice", "acas_time_limits"],
+      START_JS)
+
+# ----- Guide 2: small employers -----
+FAIR = "\n".join(f"<li>{e(x)}</li>" for x in facts["employers"]["fair_reasons"])
+REASONABLE = "\n".join(f"<li>{e(x)}</li>" for x in facts["employers"]["acting_reasonably"])
+g2 = f"""
+<h1>Small employers: what to do before 1 January 2027</h1>
+<p class="lead">From 1 January 2027 staff in England, Scotland and Wales are due to be able to claim unfair dismissal after 6 months, not 2 years, and the limit on compensation goes. This is what the government and Acas say, and a short list to work through.</p>
+<dl class="facts">
+<div><dt>Who is covered on the day</dt><dd>Staff with 6 months or more on 1 January 2027</dd></div>
+<div><dt>Dismissals before then</dt><dd>Still under the 2-year rule</dd></div>
+<div><dt>Limit on compensation</dt><dd>Removed from 1 January 2027</dd></div>
+<div><dt>Notice periods</dt><dd>No change</dd></div>
+</dl>
+{START_TOOL.replace("__HEAD__", "When does a member of staff become protected?").replace("__LABEL__", "The day they started work for you")}
+<p>{NOT_YET}</p>
+
+<h2>What is changing</h2>
+<ul>
+<li><b>6 months, not 2 years.</b> The time an employee needs to claim "ordinary" unfair dismissal falls from 2 years to 6 months.</li>
+<li><b>It covers people you already employ.</b> The government says protection is extended immediately to employees who already have 6 months' service or more. Others get it when they reach 6 months.</li>
+<li><b>By our count, that is anyone who started on or before 1 July 2026</b> and is still with you on 1 January 2027. The official pages do not spell out the count to the day.</li>
+<li><b>No limit on the compensatory award.</b> Today it is the lower of £123,543 or 52 weeks' gross pay. The government says how awards are worked out does not change: they are based on the losses the person can show.</li>
+<li><b>Written reasons after 6 months.</b> The right to ask for written reasons for a dismissal also falls from 2 years to 6 months.</li>
+<li><b>Spent convictions.</b> There will be no minimum time in the job for protection from dismissal because of a spent conviction.</li>
+</ul>
+
+<h2>Dismissals between now and 1 January 2027</h2>
+<ul>
+<li>The government says that for a dismissal with an "effective date of termination" before 1 January 2027, the 2-year rule is still in force.</li>
+<li>Acas says that in almost all cases the job ends on the last day of the notice period, or the day of dismissal if no notice was given.</li>
+<li><b>Notice counts as time worked.</b> The government says statutory notice periods are regarded as service when working out whether a dismissal falls within the qualifying period, whether or not they are complied with. For someone with 1 month to 2 years, that is 1 week.</li>
+<li><b>Late December is the risky part.</b> The official pages do not say whether unpaid legal minimum notice can move an end date past 1 January 2027. If a dismissal would take effect in the last week or two of December 2026, get advice first.</li>
+<li>Rights that need no minimum time, such as protection from discrimination and "automatically unfair" dismissal, apply the whole way through.</li>
+</ul>
+
+<h2>You can still dismiss fairly</h2>
+<p>The government says employers will still be able to dismiss for legitimate reasons, such as poor performance, if the decision is fair, which includes following a suitable fair process. GOV.UK says valid reasons include:</p>
+<ul>
+{FAIR}
+</ul>
+<p>GOV.UK says that even with a fair reason, a dismissal is only fair if you also act reasonably. A tribunal would look at whether you:</p>
+<ul>
+{REASONABLE}
+</ul>
+<p>GOV.UK also says you must set out your dismissal and disciplinary rules and procedures in writing. Acas says a fair procedure should follow its <a href="https://www.acas.org.uk/acas-code-of-practice-on-disciplinary-and-grievance-procedures" rel="noopener">Code of Practice on disciplinary and grievance procedures</a> for conduct and capability cases.</p>
+
+<h2>Probation periods</h2>
+<ul>
+<li>Acas says the Act does not affect probation periods. There is no legal requirement to have one, and they can be any length.</li>
+<li>The government says: if you use a contractual probation period, consider how it will work with a 6-month qualifying period.</li>
+<li>Acas says employers might want probation to end before someone gets protection from unfair dismissal, but that this "does not avoid legal risks", because other protections apply during probation: discrimination, whistleblowing and breach of contract.</li>
+<li>Acas also says probations of 6 months or less might not suit every role, for example technical or specialist ones.</li>
+<li><b>Dismissing during probation:</b> Acas says it should be a last resort. Give the correct notice, follow a fair procedure, give the reasons in writing, and make reasonable adjustments for disabled employees.</li>
+</ul>
+
+<h2>Fixed-term contracts and notice</h2>
+<ul>
+<li><b>Not renewing a fixed-term contract counts as a dismissal.</b> For an employee with at least 6 months, the government says you will need to make sure that not renewing it is a fair dismissal.</li>
+<li><b>Notice periods do not change.</b> Keep looking at both the legal minimum and what the contract says.</li>
+</ul>
+
+<h2>A short list to work through</h2>
+<p>This is our own plain checklist, built from the official points above. It is not a legal requirement.</p>
+<ol>
+<li><b>List every start date.</b> Mark who will have 6 months on 1 January 2027 and when everyone else gets there. The date tool at the top does one person at a time.</li>
+<li><b>Look at your probation wording.</b> Check how its length, reviews and any extension fit with the 6-month point.</li>
+<li><b>Check your written rules.</b> Make sure your disciplinary and dismissal procedure is written down and follows the Acas Code.</li>
+<li><b>Keep notes.</b> Record performance reviews, warnings and meetings, so you can show the reason and the process if you are asked.</li>
+<li><b>Find fixed-term contracts that end after 1 January 2027</b> where the person will have 6 months or more.</li>
+<li><b>Get advice if unsure.</b> The government says you may want independent advice when updating your employment policies.</li>
+</ol>
+
+<h2>Other changes Acas lists for January 2027</h2>
+<ul>
+<li>Employers will have a duty to tell workers about their right to join a trade union.</li>
+<li>Employers will need to consult before creating, updating or reviewing a tipping policy.</li>
+<li>Acas says that in most cases how these changes will be brought in is subject to government consultations, so check its <a href="{SRC["acas_era"]}" rel="noopener">Employment Rights Act 2025 page</a> for the latest.</li>
+</ul>
+"""
+faq2 = [
+    ("Do existing staff get the 6-month right on 1 January 2027?",
+     "Yes. The government's factsheet says protection is extended immediately to employees who already have six months' service or more. Other employees gain it once they reach six months' service."),
+    ("Can I still dismiss someone after 6 months?",
+     "Yes. The government says employers will still be able to dismiss employees for legitimate reasons, such as poor performance, if the decision to dismiss is fair, which includes following a suitable fair process."),
+    ("Should I shorten my probation period to under 6 months?",
+     "That is your choice. The government says to consider how a contractual probation period will operate with a 6-month qualifying period. Acas says ending probation before protection begins does not avoid legal risks, and that 6 months or less might not suit all roles."),
+    ("What if I dismiss someone in December 2026?",
+     "The government says that for dismissals with an effective date of termination before 1 January 2027, the 2-year qualifying period is still in force. Statutory notice counts as service whether or not it is given, so get advice on any dismissal that takes effect close to 1 January 2027."),
+    ("Is there still a cap on unfair dismissal compensation?",
+     "The government says the cap on the compensatory award will be removed from 1 January 2027. As of 6 April 2026 it is the lower of £123,543 or 52 weeks' gross pay. The government says the vast majority of awards are well below the cap."),
+]
+guide("employers-unfair-dismissal-2027/",
+      "Small employers: the 6-month unfair dismissal rule from 1 January 2027",
+      "What small employers in England, Scotland and Wales need to know before 1 January 2027: who is covered, December dismissals, probation, fair reasons and a short checklist.",
+      g2, faq2,
+      ["employer", "factsheet", "govuk_fair", "govuk_eligibility", "acas", "acas_probation", "acas_probation_dismissal", "acas_era"],
+      START_JS)
+
+# ----- Guide 3: the other changes -----
+g3 = f"""
+<h1>Compensation limit, written reasons and time limits: the other unfair dismissal changes</h1>
+<p class="lead">The 6-month rule gets the headlines, but more is changing for unfair dismissal in England, Scotland and Wales. The limit on compensation goes, written reasons need less time in the job, and the time limit to claim has already doubled.</p>
+<dl class="facts">
+<div><dt>Limit on compensation</dt><dd>Removed from 1 January 2027</dd></div>
+<div><dt>Written reasons</dt><dd>After 6 months, down from 2 years</dd></div>
+<div><dt>Spent convictions</dt><dd>No minimum time in the job</dd></div>
+<div><dt>Time limit to tell Acas</dt><dd>6 months minus 1 day, since 1 October 2026</dd></div>
+</dl>
+
+<div class="card" id="rules-tool">
+<h2 style="margin-top:0">Which rules apply to my dates?</h2>
+<label for="rend">The last day of the job<span class="hint">The last day of the notice period. If no notice was given, the day of the dismissal.</span></label>
+<input type="date" id="rend">
+<button id="rgo" type="button">Show the rules</button>
+<div id="rout" aria-live="polite"></div>
+</div>
+<p>{NOT_YET} The longer time limit is already law.</p>
+
+<h2>The limit on compensation is removed</h2>
+<ul>
+<li><b>Today there is a cap</b> on the "compensatory award" a tribunal can make for unfair dismissal. The government's factsheet says that as of 6 April 2026 it is the lower of <b>£123,543 or 52 weeks' gross pay</b>.</li>
+<li><b>From 1 January 2027 the cap is removed.</b></li>
+<li><b>How awards are worked out does not change.</b> The government says claims will still be worked out from the actual and expected losses the person can show.</li>
+<li><b>Most awards are far below the cap.</b> The factsheet says there were 646 reported unfair dismissal awards in 2023 to 2024 and the middle award was <b>£6,746</b>.</li>
+<li><b>Why remove it?</b> The government says it will stop employers treating the cost of an unfair dismissal as part of business as usual, and that the cap gave people a reason to build more complex cases that allege discrimination as well.</li>
+<li>The official pages do not say whether the separate "basic award" changes, or exactly which dismissals the removal covers by date.</li>
+</ul>
+
+<h2>Written reasons for dismissal after 6 months</h2>
+<ul>
+<li><b>Today:</b> GOV.UK says you have the right to ask for a written statement of the reasons if you are an employee and have completed 2 years' service.</li>
+<li><b>From 1 January 2027:</b> the time needed falls to <b>6 months</b>.</li>
+<li><b>14 days.</b> GOV.UK says the employer must supply the statement within 14 days of you asking.</li>
+<li><b>Maternity leave.</b> GOV.UK says that if you are dismissed while on Statutory Maternity Leave, your employer must give you a written statement even if you have not asked, however long you have worked there. The government's factsheet says the time rule also does not apply where the dismissal takes place during pregnancy or adoption leave.</li>
+<li>The official pages do not say that the 14 days or the maternity rule change.</li>
+</ul>
+
+<h2>Spent convictions</h2>
+<ul>
+<li>The government says the qualifying period for protection against unfair dismissal "for reason of spent convictions" will be removed from 1 January 2027.</li>
+<li>In plain words: no minimum time in the job will be needed for that protection.</li>
+<li>The official pages we read give no more detail than this. If it affects you, ask Acas.</li>
+</ul>
+
+<h2>The time limit to claim has already changed</h2>
+<ul>
+<li>Acas says the law on time limits changed on <b>1 October 2026</b>.</li>
+<li><b>Problem on or after 1 October 2026:</b> you have 6 months minus 1 day for most claims.</li>
+<li><b>Problem before 1 October 2026:</b> 3 months minus 1 day for most claims.</li>
+<li><b>When the clock starts for unfair dismissal:</b> in most cases, the last day of your notice period, or the day you were dismissed if you got no notice.</li>
+<li><b>You must tell Acas first.</b> Acas will offer free "early conciliation". Telling Acas pauses the clock until early conciliation ends, but only if you tell Acas inside the time limit.</li>
+<li>The government says that once you get your certificate from Acas, you have at least 1 month left to make the claim.</li>
+<li>The Acas page on unfair dismissal still said "3 months minus 1 day" when we read it on {CHECKED}. Its newer time limits page and the government pages say 6 months.</li>
+</ul>
+
+<h2>What stays the same</h2>
+<ul>
+<li><b>Day one protections.</b> The government says the Act does not change the existing protections against discrimination and "automatically unfair" dismissal.</li>
+<li><b>Fixed-term contracts.</b> Not renewing one when it ends still counts as a dismissal.</li>
+<li><b>Notice periods.</b></li>
+<li><b>Northern Ireland.</b> The changes do not apply there. GOV.UK says the qualifying period in Northern Ireland is still usually 1 year.</li>
+</ul>
+
+<h2>What else Acas lists for 2027</h2>
+<ul>
+<li><b>January 2027:</b> a duty on employers to tell workers about their right to join a trade union, and a duty to consult before creating, updating or reviewing a tipping policy.</li>
+<li><b>January 2027:</b> clauses in agreements that stop workers speaking about work-related harassment or discrimination will no longer hold.</li>
+<li><b>March 2027:</b> "fire and rehire" will become an automatically unfair dismissal in most cases. Acas says the government has not given an exact date yet.</li>
+<li>Acas says that in most cases how these changes will be brought in is subject to government consultations. Its <a href="{SRC["acas_era"]}" rel="noopener">Employment Rights Act 2025 page</a> has the latest.</li>
+</ul>
+"""
+faq3 = [
+    ("Is the cap on unfair dismissal compensation being removed?",
+     "Yes. The government says the current cap on compensatory awards for unfair dismissal will be removed from 1 January 2027. As of 6 April 2026 the cap is the lower of £123,543 or 52 weeks' gross pay."),
+    ("Will unfair dismissal payouts get bigger?",
+     "The government says there is no change to how compensatory awards are calculated: they are based on actual and projected losses evidenced by the claimant. It says the vast majority of awards are well below the current cap. The median award in 2023/24 was £6,746."),
+    ("How long do I have to claim unfair dismissal?",
+     "Acas says the law changed on 1 October 2026. If the problem happened on or after that date you have 6 months minus 1 day for most claims. For unfair dismissal the time limit usually starts from the last day of your notice period, or the date you were dismissed if you got no notice."),
+    ("When can I ask for written reasons for my dismissal?",
+     "GOV.UK says you can ask if you are an employee and have completed 2 years' service, and the employer must supply the statement within 14 days. The government says the time needed will fall from 2 years to 6 months from 1 January 2027."),
+    ("What is changing for spent convictions?",
+     "The government says the qualifying period for protection against unfair dismissal for reason of spent convictions will be removed from 1 January 2027. The official pages give no more detail."),
+]
+guide("unfair-dismissal-changes-2027/",
+      "Unfair dismissal compensation cap removed, written reasons and time limits (2027)",
+      "The other unfair dismissal changes in England, Scotland and Wales: the compensation cap is removed from 1 January 2027, written reasons after 6 months, and 6 months to claim. With a date tool.",
+      g3, faq3,
+      ["employee", "employer", "factsheet", "govuk_dismissal", "govuk_what_to_do", "govuk_eligibility", "acas", "acas_time_limits", "acas_era"],
+      RULES_JS)
+
 # ---------- Home ----------
 home = f"""
 <h1>Check your job rights, free</h1>
-<p class="lead">The rules on unfair dismissal change on 1 January 2027. This free checker tells you, in plain English, whether you have been in your job long enough to be protected, and the day your protection is due to begin.</p>
+<p class="lead">The rules on unfair dismissal change on 1 January 2027. This free checker and its plain-English guides tell you whether you have been in your job long enough to be protected, the day your protection is due to begin, and what else is changing.</p>
 <div class="tools">
 <a href="unfair-dismissal-checker/"><b>Unfair dismissal checker</b>Enter the day you started and, if the job is ending, your last day. See whether the 2-year or the 6-month rule applies and where you stand.</a>
+</div>
+
+<h2 id="guides">Guides</h2>
+<div class="tools">
+<a href="first-six-months-in-a-job/"><b>Your first 6 months in a job</b>The rights you have from day one, the notice you must get, what probation does and does not change, and the day your protection begins.</a>
+<a href="employers-unfair-dismissal-2027/"><b>Small employers: before 1 January 2027</b>Which staff are covered on the day, December dismissals, probation, fair reasons and a short list to work through.</a>
+<a href="unfair-dismissal-changes-2027/"><b>The other changes</b>The limit on compensation goes, written reasons after 6 months, spent convictions, and 6 months to claim. With a tool for your own date.</a>
 </div>
 
 <h2 id="changes">What changes on 1 January 2027</h2>
@@ -321,7 +700,7 @@ page("", "Job Rights Check: free unfair dismissal checker for the 6-month rule",
      home, 0)
 
 # ---------- Sitemap ----------
-urls = ["", "unfair-dismissal-checker/"]
+urls = [""] + [p for p, _ in ALL_PAGES]
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in urls:

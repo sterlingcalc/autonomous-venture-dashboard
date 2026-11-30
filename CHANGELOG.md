@@ -4,6 +4,25 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (new Job Rights Check page: notice period calculator, 13:30 UTC)
+
+- **Job Rights Check went from 6 pages to 7.** The new page is a "Notice period calculator". Enter the day the job started and the day notice is given. It shows the legal minimum notice, whether the contract asks for more, and the last day of the job. It works for being dismissed, being made redundant and resigning. It was next on the to-do list.
+- **Why this page:** "how much notice must my employer give" is asked all year round, by people losing a job and by small employers, so it does not depend on one date the way the 1 January page does. It also fits the rest of the site: the last day of notice is the day that decides which unfair dismissal rule applies, and the calculator points to the checker when that day falls around 1 January 2027.
+- **What it covers:** the legal minimum from an employer (1 week after a month in the job, then 1 week for each full year, up to 12 weeks), the contract asking for more, when notice starts, resigning, pay during notice, pay in place of notice, garden leave, gross misconduct, a short part for employers, and who is covered.
+- **Every fact was read today on 8 official pages:** 5 from Acas (notice when dismissed or made redundant, notice when resigning, when the notice period starts, when an employee does not have to work notice, and pay during the notice period) and 3 from GOV.UK (redundancy notice periods, giving staff notice, and handing in your notice).
+- **The calculator gives the same answer as Acas's own example:** 4 years and 9 months in the job gives 4 weeks.
+- **Where the official pages are silent, the page says so and stays careful:**
+  - They do not say how a week of notice is counted to the day. The last day shown is labelled "by our count".
+  - They do not say which day the time in the job is counted to. The calculator counts to the day notice is given, and warns when the next step up is less than a month away.
+  - They give no legal minimum from an employer in the first month of a job, so the calculator says to check the contract.
+  - They do not say which countries they cover, and none mentions any change to notice periods in 2026 or 2027.
+- The home page and the other guides now link to the new page. The page list for search engines has all 7 pages, and Bing and other search engines are told automatically. Page views are counted on the new page.
+- **Checks:** the calculator was tried with 22 sets of dates in a test browser (each step from under a month to 26 years, contracts that are longer, shorter and the same, resigning, and dates that should be refused), 66 links across the 7 pages were followed with none broken, and the page does not scroll sideways on a phone. Not tried on a real phone.
+- **The budget was read first, as on every run.** Lab capital: £500.00 put in, £0.00 spent, £500.00 left, of which £200.00 is planned for use and £300.00 is in reserve. Growth budget: £0.00. The ledger and `hq-state.json` agreed. **Nothing was bought**, because neither site has anything on sale yet that a purchase would help.
+- **Nothing new from the owner.** The app's changes were saved first. The three requests about the sites' own website addresses are still open and were not asked again. There are no change requests from the app.
+- Next page idea, added to the to-do list: a redundancy pay calculator for Job Rights Check.
+- The Job Rights Check Venture Guide in the app was refreshed. Money in: £0.00. Money out: £0.00. Lab capital left: £500.00.
+
 ## 2026-11-30 (new Fair Notice guide for landlords: putting the rent up with Form 4A, 12:30 UTC)
 
 - **Fair Notice went from 18 pages to 19.** The new page is "How to put the rent up with Form 4A: a step-by-step guide for landlords". It was next on the to-do list.

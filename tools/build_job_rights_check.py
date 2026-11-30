@@ -368,6 +368,12 @@ def src_line(keys):
         "bizgov_time_employee": "business.gov.uk on tribunal time limits for employees",
         "bizgov_time_employer": "business.gov.uk on tribunal time limits for employers",
         "govuk_tribunal": "GOV.UK on making a claim to an employment tribunal",
+        "acas_notice_dismissal": "Acas on notice when dismissed or made redundant",
+        "acas_notice_resign": "Acas on notice when resigning", "acas_notice_starts": "Acas on when the notice period starts",
+        "acas_notice_not_work": "Acas on when an employee does not have to work notice",
+        "acas_notice_pay": "Acas on pay during the notice period",
+        "govuk_redundancy_notice": "GOV.UK on redundancy notice periods",
+        "govuk_staff_notice": "GOV.UK on giving staff notice", "govuk_resign_notice": "GOV.UK on handing in your notice",
     }
     links = [f'<a href="{SRC[k]}" rel="noopener">{names[k]}</a>' for k in keys]
     return "<p>Sources: " + ", ".join(links[:-1]) + " and " + links[-1] + f". Checked on {CHECKED}.</p>"
@@ -392,6 +398,7 @@ ALL_PAGES = [
     ("employers-unfair-dismissal-2027/", "Small employers: what to do before 1 January 2027"),
     ("unfair-dismissal-changes-2027/", "Compensation limit, written reasons and time limits: the other changes"),
     ("employment-tribunal-time-limit-calculator/", "Employment tribunal time limit calculator"),
+    ("notice-period-calculator/", "Notice period calculator: how much notice must an employer give?"),
 ]
 
 DAY_ONE = "\n".join(f"<li>{e(x)}</li>" for x in facts["first_months"]["day_one_rights"])
@@ -878,6 +885,236 @@ guide("employment-tribunal-time-limit-calculator/",
       ["acas_time_limits", "acas_notify", "acas_early_conciliation", "acas_interim", "acas_redundancy_pay", "bizgov_time_employee", "bizgov_time_employer", "govuk_tribunal", "employee"],
       TIME_JS)
 
+# ----- Guide 5: the notice period calculator -----
+# Every rule is on an official page listed in facts.json under "notice_periods" (read on CHECKED).
+#  - From the employer: nothing set by law in the first month, 1 week from 1 month to 2 years, then 1 week for each
+#    full year, up to 12 weeks from 12 years. Acas's example (4 years and 9 months gives 4 weeks) is checked in the tool.
+#  - From the employee: 1 week after at least 1 month in the job.
+#  - The contract can ask for more, never less. The tool shows whichever is longer.
+#  - The official pages do not say which day the time in the job is counted to, or how a week is counted to the day.
+#    The tool counts to the day notice is given, and treats the notice as starting the next day (Acas's rule where the
+#    contract is silent and notice is given in person or by resigning). The last day is always shown as "by our count".
+NOTICE_JS = DATE_JS + """
+(function(){
+var $=function(i){return document.getElementById(i);};
+function iso(d){return d.toISOString().slice(0,10);}
+$('ngiven').value=iso(todayDay());
+function fullYears(s,g){var y=0;while(y<80&&addMonths(s,12*(y+1))<=g)y++;return y;}
+function wk(n){return n===1?'1 week':n+' weeks';}
+function legalWeeks(who,s,g){
+  if(addMonths(s,1)>g)return 0;
+  if(who==='me')return 1;
+  var y=fullYears(s,g);
+  return y<2?1:Math.min(y,12);
+}
+function who(){return $('nwho').value;}
+function label(){
+  $('ngivenlabel').firstChild.nodeValue=who()==='me'?'The day you hand in your notice':'The day notice is given';
+  $('ngivenhint').textContent=who()==='me'?'':'The day the employer tells the employee, or plans to.';
+}
+$('nwho').addEventListener('change',label);label();
+$('ngo').addEventListener('click',function(){
+  var out=$('nout'),w=who(),s=parseDay($('nstart').value),g=parseDay($('ngiven').value);
+  function say(t){out.innerHTML='<div class="result warn"><div class="big">'+t+'</div></div>';}
+  if(!s){say('Please enter the day the job started.');return;}
+  if(!g){say('Please enter the day notice is given.');return;}
+  if(g<s){say('The day notice is given is before the day the job started. Please check the two dates.');return;}
+  var legal=legalWeeks(w,s,g),years=fullYears(s,g),items=[];
+  var legalEnd=addDays(g,7*legal);
+  var cn=parseFloat($('ncontract').value),unit=$('nunit').value,hasC=!isNaN(cn)&&cn>0,cEnd=null,cText='';
+  if(hasC){
+    cn=Math.round(cn);if(cn<1)cn=1;
+    cEnd=unit==='months'?addMonths(g,cn):addDays(g,unit==='weeks'?7*cn:cn);
+    cText=cn+' '+(cn===1?unit.slice(0,-1):unit);
+  }
+  var useC=hasC&&cEnd>legalEnd,last=useC?cEnd:legalEnd,big,cls='warn';
+  var timeIn=years>=1?(years===1?'1 full year':years+' full years'):(legal?'at least 1 month but less than 1 year':'less than 1 month');
+  items.push('<b>Time in the job</b> on the day notice is given: '+timeIn+'.');
+  if(w==='employer'){
+    if(legal===0)items.push('<b>Legal minimum:</b> the official pages only set a legal minimum once an employee has worked for at least a month. Before that, the notice is whatever the contract says.');
+    else if(years<2)items.push('<b>Legal minimum: 1 week.</b> Acas says the legal minimum is 1 week for an employee who has worked there for 1 month to 2 years.');
+    else if(years<12)items.push('<b>Legal minimum: '+wk(legal)+'.</b> Acas says it is 1 week for each full year worked, for an employee with 2 to 12 years.');
+    else items.push('<b>Legal minimum: 12 weeks.</b> Acas says 12 weeks is the legal minimum for an employee who has worked there for 12 years or more. It does not go higher.');
+  }else{
+    if(legal===0)items.push('<b>Legal minimum:</b> Acas says that if you have worked there for less than 1 month and your written statement does not say a notice period, you do not have to give any notice.');
+    else items.push('<b>Legal minimum: 1 week.</b> Acas says an employee who has worked there for at least 1 month must give a minimum of 1 week. The official pages give no higher legal minimum for longer service.');
+  }
+  if(hasC){
+    if(useC)items.push('<b>Your contract says '+cText+'.</b> That is longer than the legal minimum, so the contract is what counts.');
+    else if(legal>0&&cEnd<legalEnd)items.push('<b>Your contract says '+cText+'.</b> That is less than the legal minimum. '+(w==='employer'?'Acas says an employer can give more than the legal minimum but cannot give less, so the legal minimum applies.':'Acas says the minimum is 1 week once you have worked there for a month, so we have used that.'));
+    else items.push('<b>Your contract says '+cText+'.</b> That is the same as the legal minimum.');
+  }else{
+    items.push('<b>Check the contract.</b> You left the contract box empty. The contract, the written statement or a staff policy may ask for more notice than the legal minimum, and then the longer one applies.');
+  }
+  var length=useC?cText:(legal?wk(legal):'');
+  if(!length){
+    big=w==='employer'?'No legal minimum notice yet: check the contract':'No notice set by law yet: check your written statement';
+  }else{
+    big=(w==='employer'?'The employer must give at least '+length+' of notice':'You must give at least '+length+' of notice');
+    items.push('<b>Last day, by our count: '+nice(last)+'.</b> We treated the notice as starting the day after it is given, which is the rule Acas gives when the contract does not say and notice is given '+(w==='employer'?'in person':'by resigning')+'. The official pages do not say how a week is counted to the day, so check this date with Acas if it matters.');
+    if(w==='employer')items.push('<b>Notice in a letter can start later.</b> Acas says written notice starts when the employee has had a reasonable amount of time to read it. Sent by registered post, that might be the day after it arrives.');
+  }
+  if(w==='employer'){
+    var next=null,nextW=0;
+    if(legal===0){next=addMonths(s,1);nextW=1;}
+    else if(years<2){next=addMonths(s,24);nextW=2;}
+    else if(years<12){next=addMonths(s,12*(years+1));nextW=years+1;}
+    if(next&&Math.round((next-g)/86400000)<=31)items.push('<b>Close to the next step.</b> From '+nice(next)+' the legal minimum becomes '+wk(nextW)+'. The official pages do not say which day the time in the job is counted to. We counted to the day notice is given. Our suggestion, not an official rule: if you are within a few days of the step, treat the longer notice as the safe answer.');
+    if(length&&g<parseDay('2027-01-01')&&last>=parseDay('2026-12-01'))items.push('<b>Unfair dismissal rules are due to change on 1 January 2027,</b> and the day the job ends decides which rule applies. Try this last day in our <a href="../unfair-dismissal-checker/">unfair dismissal checker</a>.');
+    items.push('<b>Gross misconduct is different.</b> Acas says an employee dismissed for gross misconduct is not entitled to the legal minimum notice or pay for it.');
+  }else if(length){
+    items.push('<b>Giving less</b> than the notice you owe is likely to be a breach of contract, Acas says, unless you and your employer agree something else.');
+  }
+  items.push('These rules are for employees. Acas says agency workers, casual workers and people on zero-hours contracts are not likely to be employees.');
+  if(length)cls='';
+  out.innerHTML='<div class="result '+cls+'"><div class="big">'+big+'</div><ul>'+items.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+"""
+
+g5 = f"""
+<h1>Notice period calculator: how much notice must an employer give?</h1>
+<p class="lead">Enter the day the job started and the day notice is given. See the legal minimum notice, whether the contract asks for more, and the last day of the job by our count. It works for being dismissed, being made redundant and resigning. Free, in plain English, for employees and small employers.</p>
+<dl class="facts">
+<div><dt>1 month to 2 years in the job</dt><dd>At least 1 week from the employer</dd></div>
+<div><dt>2 to 12 years</dt><dd>1 week for each full year</dd></div>
+<div><dt>12 years or more</dt><dd>12 weeks</dd></div>
+<div><dt>If you resign</dt><dd>At least 1 week, after 1 month in the job</dd></div>
+</dl>
+
+<div class="card" id="notice-tool">
+<h2 style="margin-top:0">Work out the notice</h2>
+<label for="nwho">Who is ending the job?<span class="hint">Choose the employer for a dismissal or a redundancy.</span></label>
+<select id="nwho">
+<option value="employer">The employer is ending it</option>
+<option value="me">The employee is resigning</option>
+</select>
+<label for="nstart">The day the job started</label>
+<input type="date" id="nstart">
+<label for="ngiven" id="ngivenlabel">The day notice is given<span class="hint" id="ngivenhint"></span></label>
+<input type="date" id="ngiven">
+<label for="ncontract">Notice in the contract, if you know it<span class="hint">Leave empty if you do not know. Look in the contract, the written statement or the staff handbook.</span></label>
+<div style="display:flex;gap:8px"><input type="number" id="ncontract" min="1" max="52" step="1" inputmode="numeric" placeholder="e.g. 4" style="flex:1;min-width:0"><select id="nunit" aria-label="Weeks, months or days" style="flex:1;min-width:0"><option value="weeks">weeks</option><option value="months">months</option><option value="days">days</option></select></div>
+<button id="ngo" type="button">Show the notice</button>
+<div id="nout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h2>The legal minimum notice from an employer</h2>
+<ul>
+<li>Acas says the "statutory" notice period is the legal minimum once an employee has worked for an employer for <b>at least a month</b>.</li>
+<li><b>1 month to 2 years in the job:</b> 1 week.</li>
+<li><b>2 to 12 years:</b> 1 week for each full year worked.</li>
+<li><b>12 years or more:</b> 12 weeks. That is the most the law asks for.</li>
+<li><b>Acas's example:</b> someone who has worked for their employer for 4 years and 9 months is entitled to 4 weeks. Part years do not count.</li>
+<li>GOV.UK gives the same three steps on its pages about redundancy, for staff and for employers.</li>
+<li>The same legal minimum applies whether someone is dismissed or made redundant.</li>
+</ul>
+
+<h2>The contract can ask for more, never less</h2>
+<ul>
+<li>Acas says an employer may give more notice than the legal minimum, but <b>cannot give less</b>. Notice set by the employer is called "contractual" notice.</li>
+<li>It may be written in the contract, in the written statement of employment particulars, or in a staff policy.</li>
+<li>GOV.UK puts it this way: your employer may give you more than the statutory minimum, but they cannot give you less.</li>
+<li>So the notice you are owed is the longer of the two. The calculator above compares them for you.</li>
+<li>Acas says an employee who is not sure how much notice they will get should ask their employer.</li>
+</ul>
+
+<h2>When the notice starts</h2>
+<ul>
+<li>Acas says the contract might say when the notice period starts.</li>
+<li><b>If the contract does not say,</b> it starts <b>the day after</b> the employer tells the employee in person, or the day after the employee tells the employer they are resigning.</li>
+<li><b>Notice in writing</b> starts when the employee has had a reasonable amount of time to read it.</li>
+<li>Acas's examples: told only in a letter sent by registered post, the notice might start the day after the letter arrives. Told only by letter while on holiday, it might start after the employee is home and has had time to read it.</li>
+<li>GOV.UK says that when you resign, your notice usually runs from the start of the day after you handed it in.</li>
+</ul>
+
+<h2>If you are resigning</h2>
+<ul>
+<li><b>Less than 1 month in the job:</b> Acas says that if your written statement does not say a notice period, you do not have to give any notice.</li>
+<li><b>At least 1 month:</b> you must give a minimum of 1 week. The official pages give no higher legal minimum for longer service.</li>
+<li><b>Your contract may ask for more.</b> Acas says the contract, the written statement or a staff policy might say you need to give more than the legal minimum.</li>
+<li><b>Two exceptions Acas gives:</b> your employer has seriously breached your contract, or you and your employer agree something else.</li>
+<li><b>Giving too little notice</b> is likely to be a breach of contract. GOV.UK says your employer could take you to court.</li>
+<li><b>In writing or not?</b> GOV.UK says your contract will tell you whether notice has to be in writing, and otherwise you can give it verbally. It suggests written notice if you think you will need to refer to it later.</li>
+</ul>
+
+<h2>Pay during notice</h2>
+<ul>
+<li>Acas says an employee must be paid as normal for any time they work during their notice.</li>
+<li>With fixed hours and a steady rate of pay, that is full normal pay.</li>
+<li><b>If you are off work during notice</b> (off sick, on holiday, on maternity, paternity or adoption leave, or ready to work but told not to), Acas says the pay depends on the type of notice.</li>
+<li><b>The one-week rule:</b> Acas says an employee will not be entitled to full normal pay while off if their contractual notice is longer than the legal minimum by one week or more. They then get only the pay for the reason they are off, for example statutory sick pay.</li>
+<li><b>In a redundancy,</b> GOV.UK says notice pay is based on the average you earned per week over the 12 weeks before the notice period starts.</li>
+<li>Acas has <a href="{SRC["acas_notice_pay"]}" rel="noopener">a page on pay during the notice period</a> with each case set out.</li>
+</ul>
+
+<h2>Pay in place of notice, and garden leave</h2>
+<ul>
+<li><b>Payment in lieu of notice</b> (often called PILON) means the employee stops work straight away and is paid for the notice period.</li>
+<li>Acas says the employer must give full pay for the notice period, and the contract ends straight away.</li>
+<li><b>If it is not in the contract,</b> the employer can ask, but Acas says an employer cannot force an employee to agree to it.</li>
+<li>GOV.UK tells employers that these payments must have tax and National Insurance taken off.</li>
+<li><b>Garden leave</b> is when an employer tells an employee not to work part or all of their notice. Acas says the employee must be paid as usual, including benefits in their contract, and is still employed during garden leave, even though they are not working.</li>
+</ul>
+
+<h2>When the notice can be shorter or missing</h2>
+<ul>
+<li><b>Gross misconduct.</b> Acas says that if the employer believes the employee has done something serious enough to justify dismissal for gross misconduct, the employee is not entitled to the legal minimum notice or any payment for it.</li>
+<li><b>By agreement.</b> Acas says an employer and employee can agree to reduce the notice if it works for both of them, for example so the employee can start a new job sooner. It should be put in writing, such as in an email.</li>
+<li><b>Leaving early.</b> An employee can ask to leave before their notice ends. Acas says the employer then only has to pay for the time worked.</li>
+<li><b>Dismissed sooner than the notice you were owed?</b> Acas says an employee could make a breach of contract claim to an employment tribunal. There is a time limit, which our <a href="../employment-tribunal-time-limit-calculator/">time limit calculator</a> works out.</li>
+</ul>
+
+<h2>For employers</h2>
+<ul>
+<li>Work out the legal minimum, then read the contract. Give whichever is longer.</li>
+<li>Check for a step coming up. A person a few days short of a full year in the job is a few days short of an extra week.</li>
+<li>If you give notice by letter, remember it starts once the employee has had a reasonable time to read it.</li>
+<li>GOV.UK says that in a redundancy you must give notice and agree a leaving date once the consultations are finished.</li>
+<li><b>The last day matters more than usual this winter.</b> The day the job ends decides whether the 2-year or the 6-month rule on unfair dismissal applies. See <a href="../employers-unfair-dismissal-2027/">what to do before 1 January 2027</a>.</li>
+</ul>
+
+<h2>Who this covers</h2>
+<ul>
+<li>Acas says these rules are for people with the legal status of <b>employee</b>.</li>
+<li>Someone is not likely to be an employee if they are an agency worker, a casual worker or on a zero-hours contract.</li>
+<li>If you are not sure which you are, ask Acas.</li>
+</ul>
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>Notice from an employer in the first month of a job.</b> The pages only say the legal minimum applies after at least a month. Check the contract.</li>
+<li><b>Which day the time in the job is counted to.</b> The calculator counts to the day notice is given.</li>
+<li><b>How a week of notice is counted to the day.</b> The calculator's last day is our own count, and it says so.</li>
+<li><b>Which countries the pages cover.</b> They mention courts in England, Wales and Scotland, and do not mention Northern Ireland. If you work in Northern Ireland, do not rely on this page.</li>
+<li><b>Any change to notice periods in 2026 or 2027.</b> None of the 8 official pages we read on {CHECKED} mentions one.</li>
+</ul>
+"""
+faq5 = [
+    ("How much notice does my employer have to give me?",
+     "Acas says the legal minimum is 1 week if you have worked there for 1 month to 2 years, 1 week for each full year if you have worked there for 2 to 12 years, and 12 weeks if you have worked there for 12 years or more. Your contract may give you more, and your employer cannot give you less than the legal minimum."),
+    ("What is the statutory notice period after 5 years?",
+     "5 weeks. Acas says statutory notice is 1 week for each full year worked, for an employee with 2 to 12 years in the job. Part years do not count: its own example is 4 years and 9 months, which gives 4 weeks."),
+    ("What is the most notice the law requires?",
+     "12 weeks. Acas says statutory notice is 12 weeks for an employee who has worked for their employer for 12 years or more. A contract can ask for more."),
+    ("How much notice do I have to give when I resign?",
+     "Acas says an employee who has worked for at least 1 month must give a minimum of 1 week. If you have worked for less than 1 month and your written statement does not say a notice period, you do not have to give any. Your contract may ask for more than the legal minimum."),
+    ("When does a notice period start?",
+     "Acas says that if the contract does not say, it starts the day after the employee says they are resigning, or the day after the employer tells the employee in person. Notice given in writing starts when the employee has had a reasonable amount of time to read it."),
+    ("Do I get full pay during my notice period?",
+     "Acas says an employee must be paid as normal for any time they work during their notice. If they are off work, for example off sick, it depends on the type of notice: they will not be entitled to full normal pay if their contractual notice is longer than the statutory notice by one week or more."),
+    ("Can I be dismissed without notice?",
+     "Acas says that if an employer believes an employee has done something serious enough to justify dismissal for gross misconduct, the employee is not entitled to the statutory notice period or any payment for it. An employer and employee can also agree to reduce the notice, which should be put in writing."),
+]
+guide("notice-period-calculator/",
+      "Notice period calculator UK: statutory notice by years worked",
+      "Free UK notice period calculator. Enter your start date to see the legal minimum notice an employer must give (1 to 12 weeks), the notice when you resign, and the last day of the job.",
+      g5, faq5,
+      ["acas_notice_dismissal", "acas_notice_resign", "acas_notice_starts", "acas_notice_not_work", "acas_notice_pay", "govuk_redundancy_notice", "govuk_staff_notice", "govuk_resign_notice"],
+      NOTICE_JS)
+
 # ---------- Home ----------
 home = f"""
 <h1>Check your job rights, free</h1>
@@ -891,6 +1128,7 @@ home = f"""
 <a href="first-six-months-in-a-job/"><b>Your first 6 months in a job</b>The rights you have from day one, the notice you must get, what probation does and does not change, and the day your protection begins.</a>
 <a href="employers-unfair-dismissal-2027/"><b>Small employers: before 1 January 2027</b>Which staff are covered on the day, December dismissals, probation, fair reasons and a short list to work through.</a>
 <a href="employment-tribunal-time-limit-calculator/"><b>Tribunal time limit calculator</b>The limit for most claims went from 3 months to 6 months on 1 October 2026. Pick the kind of claim, enter the date and see the last day to tell Acas.</a>
+<a href="notice-period-calculator/"><b>Notice period calculator</b>The legal minimum notice from an employer, from 1 week up to 12 weeks by years worked, the notice when you resign, and the last day of the job by our count.</a>
 <a href="unfair-dismissal-changes-2027/"><b>The other changes</b>The limit on compensation goes, written reasons after 6 months, spent convictions, and 6 months to claim. With a tool for your own date.</a>
 </div>
 

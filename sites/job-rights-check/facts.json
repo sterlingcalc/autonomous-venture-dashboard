@@ -106,6 +106,46 @@
       "url": "https://www.gov.uk/employment-tribunals",
       "name": "GOV.UK: make a claim to an employment tribunal",
       "page_date": "no date shown on the page"
+    },
+    "acas_notice_dismissal": {
+      "url": "https://www.acas.org.uk/notice-periods/notice-when-being-dismissed-or-made-redundant",
+      "name": "Acas: notice periods, dismissal or redundancy",
+      "page_date": "Last updated 24 November 2025"
+    },
+    "acas_notice_resign": {
+      "url": "https://www.acas.org.uk/notice-periods/notice-when-resigning",
+      "name": "Acas: notice periods, resignation",
+      "page_date": "Last updated 24 November 2025"
+    },
+    "acas_notice_starts": {
+      "url": "https://www.acas.org.uk/notice-periods/when-the-notice-period-starts",
+      "name": "Acas: when the notice period starts",
+      "page_date": "Last updated 24 November 2025"
+    },
+    "acas_notice_not_work": {
+      "url": "https://www.acas.org.uk/notice-periods/when-an-employee-is-not-required-to-work-their-notice",
+      "name": "Acas: when an employee does not have to work notice",
+      "page_date": "Last updated 24 November 2025"
+    },
+    "acas_notice_pay": {
+      "url": "https://www.acas.org.uk/final-pay-when-someone-leaves-a-job/pay-during-the-notice-period",
+      "name": "Acas: pay during the notice period",
+      "page_date": "Last updated 19 May 2026"
+    },
+    "govuk_redundancy_notice": {
+      "url": "https://www.gov.uk/redundancy-your-rights/notice-periods",
+      "name": "GOV.UK: redundancy, your rights, notice periods",
+      "page_date": "no date shown on the page"
+    },
+    "govuk_staff_notice": {
+      "url": "https://www.gov.uk/staff-redundant/giving-staff-notice",
+      "name": "GOV.UK: making staff redundant, giving staff notice",
+      "page_date": "no date shown on the page"
+    },
+    "govuk_resign_notice": {
+      "url": "https://www.gov.uk/handing-in-your-notice/giving-notice",
+      "name": "GOV.UK: handing in your notice, giving notice",
+      "page_date": "no date shown on the page"
     }
   },
   "unfair_dismissal": {
@@ -213,5 +253,26 @@
     "government_actions": "Your organisation may want to seek independent advice when considering updating employment policies; if you use a contractual probation period, consider how it will operate with a 6-month qualifying period; continue to consider both statutory and contractual notice periods (business.gov.uk, employers).",
     "our_own_count": "'Anyone who started on or before 1 July 2026 has 6 months on 1 January 2027' is the site's own count to the same day of the month, and the page says so. It is not on an official page."
   },
-  "also_in_2027": "Acas Employment Rights Act 2025 page (25 November 2026): from 1 January 2027 employers will have a duty to tell workers about their right to join a trade union, and will need to consult before creating, updating or reviewing a tipping policy; in January 2027 clauses that prevent workers alleging or disclosing work-related harassment or discrimination become void; in March 2027 'fire and rehire' becomes automatically unfair in most cases, with no exact date given. Acas says that in most cases how these changes will be implemented is subject to government consultations."
+  "also_in_2027": "Acas Employment Rights Act 2025 page (25 November 2026): from 1 January 2027 employers will have a duty to tell workers about their right to join a trade union, and will need to consult before creating, updating or reviewing a tipping policy; in January 2027 clauses that prevent workers alleging or disclosing work-related harassment or discrimination become void; in March 2027 'fire and rehire' becomes automatically unfair in most cases, with no exact date given. Acas says that in most cases how these changes will be implemented is subject to government consultations.",
+  "notice_periods": {
+    "_read": "Read at about 13:30 UTC on 30 November 2026 for the notice period calculator page.",
+    "legal_minimum_from_employer": "The statutory notice period is the legal minimum if an employee has worked for an employer for at least a month. 1 month to 2 years: 1 week. 2 to 12 years: 1 week for each full year worked. 12 years or more: 12 weeks. Acas's example: 4 years and 9 months gives 4 weeks (Acas, dismissal or redundancy). GOV.UK gives the same three steps on its two redundancy pages.",
+    "contract": "The employer may give more notice than the statutory minimum but cannot give less; this is called contractual notice and may be in the contract, the written statement of employment particulars or a staff policy (Acas). 'Your employer may give you more than the statutory minimum, but they cannot give you less' (GOV.UK redundancy).",
+    "who": "Applies to someone with the legal status of employee. Someone is not likely to be an employee if they are an agency worker, a casual worker or on a zero-hours contract (Acas).",
+    "gross_misconduct": "If the employer believes the employee has done something serious enough to justify dismissal for gross misconduct, the employee would not be entitled to the statutory notice period or any payment for it (Acas).",
+    "agree_shorter": "The employer and employee can agree to reduce the notice period if it works for both; it should be put into writing, like in an email (Acas).",
+    "when_it_starts": "If the contract does not say, the notice period starts the day after the employee tells the employer they are resigning, or the day after the employer tells the employee in person. Notice given in writing starts when the employee has had a reasonable amount of time to read it; by registered post it might start the day after the letter is received (Acas, when the notice period starts). GOV.UK on resigning: usually runs from the start of the day after you handed your notice in.",
+    "resigning": "Worked less than 1 month and the written statement does not say the notice period: no notice has to be given. Worked at least 1 month: a minimum of 1 week, unless the employer has seriously breached the contract or the two agree something else. The contract, written statement or a staff policy might ask for more. Giving too little is likely to be a breach of contract (Acas, resignation). GOV.UK: at least a week's notice if in the job for more than a month; give written notice if you might need to refer to it later; the contract says whether it must be in writing, otherwise it can be verbal.",
+    "pay": "Employees must be paid as normal for time worked during notice; with fixed hours and a consistent rate of pay they must get full normal pay. If off work (sick, holiday, pregnancy or childbirth, statutory family leave, or willing to work but asked not to), pay depends on the type of notice: an employee will not be entitled to full normal pay if the contractual notice is longer than statutory notice by one week or more, and then gets only the pay for the reason they are off, for example statutory sick pay (Acas, pay during the notice period, 19 May 2026). GOV.UK redundancy: notice pay is based on the average earned per week over the 12 weeks before the notice period starts.",
+    "pay_in_lieu": "A contract clause might allow payment instead of working notice (payment in lieu of notice, PILON); the employee stops work straight away, the employer must give full pay for the notice period and the contract ends straight away. If it is not in the contract the employer can ask but cannot force the employee to agree. An employee could claim breach of contract at an employment tribunal if dismissed sooner than the notice period ends (Acas, when an employee does not have to work notice). GOV.UK employers' page: these payments must have tax and National Insurance deducted.",
+    "garden_leave": "Garden leave is when an employer tells an employee not to work part or all of the notice period. The employee must be paid as usual including contract benefits and is still employed (Acas).",
+    "official_pages_do_not_say": [
+      "The legal minimum notice from an employer in the first month of a job. The pages only say the legal minimum applies after at least a month.",
+      "Which day the length of time in the job is counted to. The calculator counts to the day notice is given.",
+      "How a week of notice is counted to the day, or which day is the last day of the job. The calculator's last day is our own count.",
+      "Which countries the notice pages cover. They mention courts in England, Wales and Scotland and do not mention Northern Ireland.",
+      "Any change to notice periods in 2026 or 2027. None of the 8 pages mentions one."
+    ],
+    "how_the_calculator_counts": "Full years are counted from the start date to the day notice is given. The last day is the day notice is given plus 7 days for each week, which treats the notice as starting the next day (Acas's rule where the contract is silent and notice is given in person or by resigning). A contract period in months is counted in calendar months from the day notice is given. All of this is labelled 'by our count' on the page."
+  }
 }

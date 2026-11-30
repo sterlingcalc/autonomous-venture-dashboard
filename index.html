@@ -288,6 +288,7 @@
 
   /* ---------- Settings ---------- */
   .setrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; border-top: 1px solid var(--line); padding: 12px 0; font-size: 15px; }
+  .setrow > .iconbtn { flex: none; }
   .setrow:first-of-type { border-top: 0; padding-top: 0; }
   .setrow:last-child { padding-bottom: 0; }
   .who { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; min-width: 0; }
@@ -295,6 +296,9 @@
   footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 20px; }
 
   /* ---------- pop-ups ---------- */
+  /* A short "Saved" message that shows for a few seconds after a panel closes. */
+  .toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(86px + env(safe-area-inset-bottom, 0px)); z-index: 60; width: max-content; max-width: min(92vw, 420px);
+    background: var(--navy); color: var(--on-navy); padding: 12px 18px; border-radius: 14px; font-size: 14px; font-weight: 700; text-align: center; box-shadow: 0 10px 28px rgba(10, 14, 40, .35); }
   dialog { border: 0; border-radius: 20px; background: var(--card); color: var(--text); padding: 20px; width: min(92vw, 460px); max-height: 88vh; box-shadow: 0 20px 60px rgba(10, 14, 40, .35); }
   dialog::backdrop { background: rgba(16, 20, 44, .55); }
   dialog h2 { font-size: 19px; font-weight: 800; margin: 0 0 12px; outline: none; }
@@ -771,6 +775,8 @@
     <div class="btnrow"><button class="iconbtn primary" id="close-alerts" type="button">Done</button></div>
   </dialog>
 
+  <div class="toast hidden" id="toast" role="status"></div>
+
   <dialog id="admin" aria-labelledby="admin-title">
     <h2 id="admin-title" tabindex="-1" autofocus>Admin &amp; Users</h2>
     <p id="admin-sync"></p>
@@ -780,7 +786,8 @@
 
     <h3>Users and PINs</h3>
     <div id="user-rows"></div>
-    <div class="btnrow"><button class="iconbtn" id="users-save" type="button">Save name and PIN changes</button></div>
+    <div class="btnrow"><button class="iconbtn primary" id="users-save" type="button">Save name and PIN changes</button></div>
+    <p class="msg" id="users-msg" role="status"></p>
     <div class="userrow" id="add-user">
       <div class="row-head"><b>Add a user</b><span class="sub">They can look, and send you change requests</span></div>
       <label for="new-name">Name</label>
@@ -788,9 +795,9 @@
       <label for="new-pin">Their 4-digit PIN</label>
       <input id="new-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password" placeholder="••••">
       <div class="btnrow" style="margin-bottom:0"><button class="iconbtn primary" id="user-add" type="button">Add user</button></div>
+      <p class="msg" id="add-msg" role="status" style="margin-bottom:0"></p>
     </div>
     <p class="hidden" id="add-full">You have the most users the app can hold. Remove one to add another.</p>
-    <p class="msg" id="users-msg" role="status"></p>
 
     <h3>Phone alerts</h3>
     <label for="ntfy-topic">Your ntfy.sh topic name</label>
@@ -824,9 +831,9 @@
   </dialog>
   </div>
 
-  <script src="guide.js?v=13"></script>
-  <script src="mailbox.js?v=13"></script>
-  <script src="profiles.js?v=13"></script>
-  <script src="app.js?v=13"></script>
+  <script src="guide.js?v=14"></script>
+  <script src="mailbox.js?v=14"></script>
+  <script src="profiles.js?v=14"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>

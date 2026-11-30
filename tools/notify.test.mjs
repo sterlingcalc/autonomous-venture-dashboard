@@ -93,6 +93,26 @@ test("admin can rename profiles, change PINs and then sign with the new PIN", ()
   assert.deepEqual(again.files, {});
 });
 
+test("a profile change can be signed again from the saved file alone, after the first note was lost", () => {
+  // The phone that changed a PIN keeps the new list. If the mailbox loses the note before it is
+  // saved, the phone signs the list again with the admin's key as it stands in users.json.
+  const s = startingState();
+  const users = asList(s);
+  const fresh = MB.newPin("4821");
+  users[0] = { ...users[0], ...fresh };
+  const again = MB.usersNote(s.users, users, at(-1));
+  const r = run(s, [again]);
+  const saved = JSON.parse(r.files["users.json"]);
+  assert.ok(MB.checkPin(saved.users[0], "4821"));
+  assert.ok(!MB.checkPin(saved.users[0], "0000"));
+  assert.equal(saved.updated, at(-1));
+  // Signed against a file that has since moved on, it no longer fits and is ignored.
+  const moved = { ...s, users: { ...s.users, users: [{ ...s.users.users[0], ...MB.newPin("7777") }, s.users.users[1]] } };
+  assert.deepEqual(run(moved, [again]).files, {});
+  // A file with no usable admin PIN gives no note at all.
+  assert.equal(MB.usersNote({ users: [{ id: "admin", name: "Tom" }] }, users, at(-1)), null);
+});
+
 test("admin can add a user, who can then send a request, and remove them again", () => {
   const s = startingState();
   const key = keyOf(s, "admin", "0000");

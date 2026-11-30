@@ -636,7 +636,7 @@
       (updated ? " Guide last updated " + esc(updated) + "." : "") + "</p></div></details>";
   }
 
-  // One line on a business card saying whether its website is opening. Checked every 10 minutes.
+  // One line on a business card saying whether its website is opening. Checked about once an hour.
   function siteLine(x) {
     var h = Profiles ? Profiles.health() : null;
     var site = h && h.sites && Guide ? h.sites[Guide.idOf(x)] : null;
@@ -779,7 +779,7 @@
       var site = h.sites[id];
       if (site && site.status === "offline") {
         items.push('<div class="alert-item warn"><b>' + esc(site.name || id) + " website is offline</b>" +
-          (site.since ? "Since " + esc(dayAndTime(site.since)) + ". " : "") + "It is checked every 10 minutes.</div>");
+          (site.since ? "Since " + esc(dayAndTime(site.since)) + ". " : "") + "It is checked about once an hour.</div>");
       }
     });
     $("bell-dot").classList.toggle("hidden", !items.length);
@@ -815,11 +815,14 @@
     inFlight = fetchLive()
       .then(function (d) {
         // If the screen design changed online, reload once to pick it up (no new app install needed).
-        if (loadedUiVersion !== null && d.ui_version && d.ui_version !== loadedUiVersion && onLiveSite) {
+        var newScreen = loadedUiVersion !== null && d.ui_version && d.ui_version !== loadedUiVersion && onLiveSite;
+        // Never reload over an open panel: something half typed there (a new PIN, a change request)
+        // would be lost. The reload happens at the next check after the panel is closed.
+        if (newScreen && !document.querySelector("dialog[open]")) {
           location.reload();
           return;
         }
-        loadedUiVersion = d.ui_version || 1;
+        if (!newScreen) loadedUiVersion = d.ui_version || 1;
         store.set(CACHE_KEY, JSON.stringify(d));
         store.set(SYNCED_KEY, String(Date.now()));
         syncState = "ok";

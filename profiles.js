@@ -15,9 +15,11 @@
   var BASE = onLiveSite ? "" : LIVE_BASE;
   var NTFY = "https://ntfy.sh";
   var CACHE_KEY = "vt-profiles", OUTBOX_KEY = "vt-outbox", SESSION_KEY = "vt-session", TRIES_KEY = "vt-pin-tries";
+  var PENDING_KEY = "vt-pending-users";
   var SYNC_MS = 60 * 1000, TIMEOUT_MS = 10 * 1000;
   var IDLE_LOCK_MS = 5 * 60 * 1000;          // lock again after 5 minutes in the background
   var OUTBOX_KEEP_MS = 13 * 60 * 60 * 1000;  // the mailbox keeps notes for 12 hours
+  var RESEND_MS = 3 * 60 * 1000;             // how long to wait before posting a lost profile change again
   var MAX_TRIES = 5, WAIT_MS = 30 * 1000;
   var STARTING_ADMIN_PIN = "0000";
 
@@ -27,6 +29,11 @@
   var outbox = [];     // notes this phone has written: { m: note, t: when, sent: true/false }
   var state = null;    // what is true right now: the saved files plus every valid note
   var session = null;  // who is unlocked on this phone: { id, key }
+  // The last change to the profiles made on this phone: { at, users, tried }. It is kept until
+  // users.json on the site shows that change (or a later one), so a new PIN works here at once and
+  // cannot quietly go back to the old one if the mailbox loses the note.
+  var pending = null;
+  var mailboxRead = false; // true once the mailbox has been read in full since the screen opened
   var opts = {};
   var syncing = null, lastStamp = 0, hiddenAt = 0, picked = null, typed = "";
 
@@ -95,6 +102,7 @@
   }
 
   function saveOutbox() { local.set(OUTBOX_KEY, outbox); }
+  function savePending() { local.set(PENDING_KEY, pending); }
   function saveCache() { local.set(CACHE_KEY, { base: base, health: health, notes: notes.slice(-100) }); }
 
   // Sends anything this phone wrote while it had no signal, and forgets notes too old to matter.
@@ -114,6 +122,44 @@
     if (!base || !base.users) { state = null; return; }
     var all = notes.concat(outbox.map(function (o) { return o.m; }));
     state = MB.applyCommands(base, all, Date.now()).state;
+    holdPending();
+  }
+
+  // Keeps this phone's own last change to the profiles in force until the site has it.
+  function holdPending() {
+    if (!pending || !state) return;
+    var at = stamp(pending.at);
+    var savedAt = stamp(MB.normaliseUsers(base.users).updated);
+    // The site has caught up, or someone changed the profiles again after this phone did.
+    if (!at || !Array.isArray(pending.users) || savedAt >= at || stamp(state.users.updated) > at) {
+      pending = null; savePending();
+      return;
+    }
+    if (stamp(state.users.updated) === at) return; // the note carrying it has been applied as usual
+    var held = MB.normaliseUsers({ updated: pending.at, mailbox: state.users.mailbox, users: pending.users });
+    if (held.users[0].pin_hash) state.users = held;
+  }
+
+  // If the mailbox no longer holds a note that carries this phone's change (it keeps notes for
+  // 12 hours) and the site still has not saved it, post it again so it is not lost.
+  function resendPending() {
+    if (!pending || !state || !mailboxRead || unsentCount()) return;
+    var now = Date.now();
+    if (now - (pending.tried || 0) < RESEND_MS) return;
+    var waiting = MB.applyCommands(base, notes, now).state.users; // what the workflow would save right now
+    if (stamp(waiting.updated) >= stamp(pending.at)) return;      // already on its way
+    var at = Math.max(now, stamp(pending.at) + 1, lastStamp + 1);
+    lastStamp = at;
+    var note = MB.usersNote(waiting, pending.users, new Date(at).toISOString());
+    if (!note || MB.applyCommands({ users: waiting }, [note], now).applied.length !== 1) { pending.tried = now; savePending(); return; }
+    pending.at = new Date(at).toISOString();
+    pending.tried = now;
+    savePending();
+    var entry = { m: note, t: now, sent: false, sending: true };
+    outbox.push(entry);
+    saveOutbox();
+    recompute();
+    postNote(note).then(function (ok) { entry.sending = false; entry.sent = ok; saveOutbox(); });
   }
 
   function sync() {
@@ -127,12 +173,14 @@
         if (r[3]) health = r[3];
         var topic = mailboxName();
         if (!topic) return;
-        return readMailbox(topic).then(function (list) { notes = list; }, function () { /* keep the notes already read */ });
+        // "mailboxRead" is only true when the saved profiles and the mailbox were both read just now.
+        return readMailbox(topic).then(function (list) { notes = list; mailboxRead = !!r[0]; }, function () { mailboxRead = false; /* keep the notes already read */ });
       })
       .then(function () {
         recompute();
         if (state) saveCache();
         flushOutbox();
+        resendPending();
         changed();
       })
       .catch(function (e) { if (window.console) console.error(e); })
@@ -428,11 +476,12 @@
     $("new-name").value = "";
     $("new-pin").value = "";
     $("users-msg").textContent = "";
+    $("add-msg").textContent = "";
   }
 
   // Reads the profile rows as they stand on screen. Returns the list to save, or a problem to show.
   function readUserRows() {
-    var out = { list: [], problem: "", ownPin: "" };
+    var out = { list: [], problem: "", ownPin: "", edited: false, newPins: [] };
     Array.prototype.forEach.call($("user-rows").querySelectorAll(".userrow"), function (row) {
       var u = userById(row.getAttribute("data-id"));
       if (!u) return;
@@ -440,10 +489,12 @@
       var pin = row.querySelector('[data-f="pin"]').value.trim();
       if (!name) out.problem = "Every profile needs a name.";
       if (pin && !MB.PIN_RE.test(pin)) out.problem = "A PIN must be exactly 4 digits.";
+      if (pin || name !== u.name) out.edited = true;
       var next = { id: u.id, name: name, salt: u.salt, pin_hash: u.pin_hash };
       if (pin && !out.problem) {
         var fresh = MB.newPin(pin);
         next.salt = fresh.salt; next.pin_hash = fresh.pin_hash;
+        out.newPins.push(u.id === session.id ? "your" : name + "'s");
         if (u.id === session.id) out.ownPin = pin;
       }
       out.list.push(next);
@@ -457,11 +508,27 @@
     return out;
   }
 
-  // Saves a new list of profiles and tells the admin how it went.
-  function commitUsers(list, ownPin, doneText) {
-    var msg = $("users-msg");
+  // "Your new PIN is" / "Your and Sam's new PINs are", for the message after saving.
+  function pinWords(newPins) {
+    if (!newPins.length) return "";
+    var who = newPins.length === 1 ? newPins[0] : newPins.slice(0, -1).join(", ") + " and " + newPins[newPins.length - 1];
+    who = who.charAt(0).toUpperCase() + who.slice(1);
+    return who + (newPins.length === 1 ? " new PIN is" : " new PINs are") + " in use on this phone now.";
+  }
+
+  // Saves a new list of profiles and tells the admin how it went, in the message line "msg".
+  // Returns true when the change was saved on this phone.
+  function commitUsers(list, ownPin, doneText, msg) {
+    msg = msg || $("users-msg");
     var r = send("set_users", { users: list });
-    if (!r.applied) { msg.textContent = "These changes could not be saved. Check that this phone's clock is right, then try again."; return; }
+    if (!r.applied) {
+      msg.textContent = "These changes could not be saved. Check that this phone's clock is right, then try again.";
+      show(msg);
+      return false;
+    }
+    // Keep this phone's own copy until the site shows the change (see holdPending).
+    pending = { at: state.users.updated, users: JSON.parse(JSON.stringify(state.users.users)), tried: Date.now() };
+    savePending();
     if (ownPin) {
       // The admin's own PIN changed, so later changes must be signed with the new one.
       var me = userById(session.id);
@@ -470,21 +537,63 @@
     }
     paintUserRows();
     paintUserBar();
-    msg.textContent = "Saving…";
+    msg.textContent = doneText + " Other phones pick this up within about a minute.";
+    show(msg);
     r.sent.then(function (ok) {
-      msg.textContent = ok ? doneText + " Other phones pick this up within about a minute."
-        : doneText + " This phone has no signal, so other phones will get it when it is back online.";
+      if (!ok) msg.textContent = doneText + " This phone has no signal, so other phones will get it when it is back online.";
     });
+    return true;
   }
+
+  function show(el) { if (el && el.scrollIntoView) el.scrollIntoView({ block: "nearest" }); }
 
   function saveUsers() {
     var rows = readUserRows();
-    if (rows.problem) { $("users-msg").textContent = rows.problem; return; }
-    commitUsers(rows.list, rows.ownPin, "Saved.");
+    if (rows.problem) { $("users-msg").textContent = rows.problem; show($("users-msg")); return false; }
+    if (!rows.edited) { $("users-msg").textContent = "Nothing to save yet. Type a new name or a new 4-digit PIN first."; show($("users-msg")); return false; }
+    var words = pinWords(rows.newPins);
+    if (!commitUsers(rows.list, rows.ownPin, "Saved." + (words ? " " + words : ""))) return false;
+    return words || "Your changes are saved.";
+  }
+
+  // A short message at the bottom of the screen that goes away by itself.
+  var toastTimer = null;
+  function toast(text) {
+    var t = $("toast");
+    if (!t) return;
+    t.textContent = text;
+    t.classList.remove("hidden");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.add("hidden"); }, 6000);
+  }
+
+  // "Done" (or the Escape key) on Admin & Users. A new name or PIN that was typed but not saved
+  // is saved here, so it can never be lost by closing the panel. Returns false when it stays open.
+  function closeAdmin() {
+    if (!session || !state || !isAdmin()) { closeDialog($("admin")); return true; }
+    var half = $("new-name").value.trim() || $("new-pin").value.trim();
+    if (half && !$("add-user").classList.contains("hidden")) {
+      $("add-msg").textContent = "Press \"Add user\" to finish adding this person, or clear these two boxes.";
+      show($("add-msg"));
+      return false;
+    }
+    var rows = readUserRows();
+    if (rows.problem) {
+      $("users-msg").textContent = rows.problem + " Put it right or clear the box, then press Done again.";
+      show($("users-msg"));
+      return false;
+    }
+    if (rows.edited) {
+      var saved = saveUsers();
+      if (!saved) return false;
+      toast("Saved. " + saved);
+    }
+    closeDialog($("admin"));
+    return true;
   }
 
   function addUser() {
-    var msg = $("users-msg");
+    var msg = $("add-msg");
     var rows = readUserRows();
     var name = MB.tidy($("new-name").value, MB.MAX_NAME);
     var pin = $("new-pin").value.trim();
@@ -495,7 +604,7 @@
     if (rows.list.length > MB.MAX_USERS) { msg.textContent = "That is the most profiles the app can hold. Remove one first."; return; }
     var fresh = MB.newPin(pin);
     rows.list.push({ id: MB.newUserId(), name: name, salt: fresh.salt, pin_hash: fresh.pin_hash });
-    commitUsers(rows.list, rows.ownPin, name + " has been added.");
+    commitUsers(rows.list, rows.ownPin, name + " has been added.", msg);
   }
 
   // "Remove" needs a second tap, so a slip of the thumb does not delete someone.
@@ -543,7 +652,7 @@
     msg.textContent = "Saving…";
     r.sent.then(function (ok) {
       msg.textContent = !ok ? "Saved on this phone. It will be sent when this phone is back online."
-        : form.topic ? "Saved. Automatic alerts start within about 10 minutes. Press \"Send a test alert\" to try it now."
+        : form.topic ? "Saved. Automatic alerts start once this has been saved online, which can take an hour or so. Press \"Send a test alert\" to try it now."
           : "Saved. With no topic, no alerts are sent.";
     });
   }
@@ -597,6 +706,8 @@
     }
     var saved = local.get(OUTBOX_KEY);
     outbox = Array.isArray(saved) ? saved.map(function (o) { return { m: o.m, t: o.t, sent: !!o.sent }; }) : [];
+    var held = local.get(PENDING_KEY);
+    pending = held && typeof held === "object" && typeof held.at === "string" && Array.isArray(held.users) ? held : null;
     recompute();
 
     // Still unlocked from a moment ago (for example after the screen reloaded itself)?
@@ -625,7 +736,12 @@
     $("lock-now").addEventListener("click", lock);
 
     $("open-admin").addEventListener("click", openAdmin);
-    $("close-admin").addEventListener("click", function () { closeDialog($("admin")); });
+    $("close-admin").addEventListener("click", closeAdmin);
+    // The Escape key (and the back button on some phones) closes a panel without pressing Done.
+    $("admin").addEventListener("cancel", function (e) { e.preventDefault(); closeAdmin(); });
+    // Enter on the keyboard saves, the same as pressing the button.
+    $("user-rows").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); saveUsers(); } });
+    $("add-user").addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); addUser(); } });
     $("req-queue").addEventListener("click", function (e) {
       var t = e.target.closest ? e.target.closest("[data-decide]") : null;
       if (t) decide(t.getAttribute("data-rid"), t.getAttribute("data-decide"));

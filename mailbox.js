@@ -6,8 +6,12 @@
 //  - The app has no password or key for GitHub, so it cannot write to the repository itself.
 //  - Instead it posts each change as a small signed note to a free public "mailbox" (a topic on ntfy.sh).
 //  - Every phone reads the mailbox, so a change shows up on other phones within about a minute.
-//  - Every 10 minutes the workflow reads the mailbox too and saves the changes into
-//    users.json, alerts.json and requests.json, where they are kept for good.
+//  - The workflow reads the mailbox too and saves the changes into users.json, alerts.json and
+//    requests.json, where they are kept for good. GitHub is asked to run it every 10 minutes but
+//    often leaves over an hour between runs, so it also runs after each sales check and each time
+//    the dashboard figures change.
+//  - The phone that made a change to the profiles keeps its own copy until users.json shows it
+//    (see "pending" in profiles.js), so a new PIN works on that phone at once and is never lost.
 //
 // Honest limits (please read before trusting this with anything that matters):
 //  - Everything here is public. A 4-digit PIN has only 10,000 possibilities, so anyone who reads
@@ -210,6 +214,14 @@
     return JSON.stringify({ b: body, s: sha256(key + "\n" + body) });
   }
 
+  // Signs a list of profiles again, with the admin's key as it stands in "usersDoc". The phone that
+  // made a change uses this when the mailbox no longer holds its first note and the change has
+  // still not been saved into users.json, so the change is not lost.
+  function usersNote(usersDoc, list, at) {
+    var key = keyFor(normaliseUsers(usersDoc).users[0]);
+    return key ? makeCommand(ADMIN.id, key, "set_users", { users: list }, at) : null;
+  }
+
   function parseCommand(text) {
     try {
       var outer = JSON.parse(text);
@@ -324,7 +336,7 @@
     sha256: sha256, randomHex: randomHex, pinHash: pinHash, signKey: signKey, checkPin: checkPin, newPin: newPin, newUserId: newUserId, keyFor: keyFor,
     cleanTopic: cleanTopic, tidy: tidy, tidyBlock: tidyBlock,
     normalise: normalise, normaliseUsers: normaliseUsers, normaliseAlerts: normaliseAlerts, normaliseRequests: normaliseRequests,
-    makeCommand: makeCommand, parseCommand: parseCommand, applyCommands: applyCommands
+    makeCommand: makeCommand, usersNote: usersNote, parseCommand: parseCommand, applyCommands: applyCommands
   };
 
   if (typeof module !== "undefined" && module.exports) module.exports = api;

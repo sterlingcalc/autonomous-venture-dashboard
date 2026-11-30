@@ -4,6 +4,21 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (fixed: a new PIN did not stick, 08:59 UTC)
+
+- **The owner reported that after changing his PIN, the lock screen still only took the starting PIN.**
+- **What was found:** no PIN change had ever reached the app's mailbox, although his earlier changes (a new user, the alert settings) had. So the new PIN was never saved. The most likely reason is the Admin & Users panel itself: it closed on "Done" without saving what had been typed and said nothing, the real save button was a plain grey one, and its "Saved" message appeared further down, out of sight. This is the likely cause, not a proven one, because the lab cannot see the owner's screen.
+- **Fixed, part 1: closing the panel no longer loses what was typed.** Pressing "Done", Enter on the keyboard or Escape now saves a new name or PIN. A message says "Saved. Your new PIN is in use on this phone now." The save button is now navy and its message sits right under it. A PIN that is not 4 digits, or a half-added user, keeps the panel open and says why.
+- **Fixed, part 2: the new PIN works at once on the phone that set it.** The phone keeps its own copy of the change until the saved file on the site shows it, so the PIN cannot slip back to the old one. Before, it depended on a note that the phone threw away after 13 hours.
+- **Fixed, part 3: the change cannot be lost on its way to other phones.** Other phones still get it in about a minute. If the mailbox loses the note before it is saved for good (it keeps notes for 12 hours), the phone that made the change now posts it again.
+- **Also found: the "every 10 minutes" saving really runs about every 80 to 100 minutes.** GitHub delays timed runs on free repositories (today: 05:33, 06:54 and 08:33 UTC). The same goes for the 15-minute sales check. The app's changes are now saved on every kind of run, including after each sales check and each dashboard update, so they are kept sooner. The Schedule cards and the wording in the app now say this honestly.
+- The app no longer reloads itself for a new screen version while a panel is open, which could wipe a half-typed PIN. It waits until the panel is closed.
+- A button on the Settings screen that was cut off on a narrow phone ("Admin & Users") now fits.
+- **Checks:** 16 mailbox checks pass (1 new). A new test-browser check, `tools/profiles.browser-check.cjs`, tries 30 things with the site and mailbox faked, and all pass: pressing Done, pressing Save, no signal, a second phone, a lost note and a later change made somewhere else. Not tried on a real phone.
+- **The owner's PIN is still the starting one.** The PIN he typed earlier was never sent anywhere, so it cannot be recovered. He needs to set it once more in Admin & Users.
+- No PIN was written into any file, log or message. The rules are in `CLAUDE.md` under "Profiles, PINs and saving from the app".
+- Nothing new is waiting on the owner in "What I need to do". Money in: £0.00. Money out: £0.00.
+
 ## 2026-11-30 (growth budget: 10% of money received, 08:44 UTC)
 
 - **New standing rule from the owner:** once the lab starts making money, it may spend up to 10% of all money received on whatever best grows the lab and its businesses. The 10% is worked out before costs, before tax and before the investment pot.

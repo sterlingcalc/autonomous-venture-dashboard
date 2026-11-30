@@ -5,9 +5,12 @@ name: Phone alerts and app mailbox
 #
 #  - When data.json changes (a push to main, or the sales check saving new figures) it works out
 #    what happened and sends the alerts that are switched on in alerts.json.
-#  - Every 10 minutes it reads the app's "mailbox" and saves profile, PIN, alert and change-request
+#  - On every run it reads the app's "mailbox" and saves profile, PIN, alert and change-request
 #    changes into users.json, alerts.json and requests.json. It also checks each venture's website
 #    and records the result in health.json.
+#  - GitHub is asked to start it every 10 minutes, but on a free repository it often leaves an hour
+#    or more between timed runs (30 Nov 2026: 05:33, 06:54 and 08:33 UTC). That is why the mailbox
+#    is also read on the other two kinds of run, so a change made in the app is saved sooner.
 #
 # The alert topic comes from alerts.json (saved from the app's Admin & Users screen). If a
 # repository secret called NTFY_TOPIC exists, that is used instead and never shown in the log.
@@ -31,7 +34,8 @@ on:
 permissions:
   contents: write
 
-# Runs for different pushes never wait on each other. The mailbox runs go one at a time.
+# Runs for different pushes never wait on each other. Two runs may read the mailbox at the same
+# moment: the save step below tries again when another run saved first, so nothing is lost or sent twice.
 concurrency:
   group: notify-${{ github.event_name == 'push' && github.sha || github.event_name }}
   cancel-in-progress: false
@@ -85,7 +89,6 @@ jobs:
           if [ "$found" = "0" ]; then echo "The sales figures did not change. Nothing sent."; fi
 
       - name: Save changes made in the app and check the websites
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: |
           set -eu
           git config user.name "github-actions[bot]"

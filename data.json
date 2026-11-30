@@ -1,10 +1,14 @@
 {
-  "ui_version": 13,
-  "last_updated": "2026-11-30T08:44:00Z",
+  "ui_version": 14,
+  "last_updated": "2026-11-30T08:59:00Z",
   "total_profit_gbp": 0,
   "active_streams": 0,
   "working_on_now": "A second business, Job Rights Check, went live today with a free checker for the unfair dismissal rule that changes on 1 January 2027. Fair Notice has 17 pages. Both have earned £0.00 and cost £0.00. Next: 3 guides for Job Rights Check.",
   "completed_today": [
+    {
+      "text": "Fixed the PIN change that did not stick: a new PIN typed in Admin & Users is now saved even if you press Done, works on that phone at once, and cannot be lost on its way to other phones",
+      "time": "2026-11-30T08:59:00Z"
+    },
     {
       "text": "Added a growth budget to the Tax & Profit screen: 10% of all money received, worked out before tax and investing, with what is left to spend and a list of what it was spent on and why. It is £0.00 until money comes in",
       "time": "2026-11-30T08:44:00Z"
@@ -504,7 +508,7 @@
       "name": "Shop sales check",
       "icon": "pound",
       "when": "Every 15 minutes",
-      "what": "Reads paid sales from shops that belong to these businesses. No shop is linked yet, so there is nothing to count.",
+      "what": "Reads paid sales from shops that belong to these businesses. No shop is linked yet, so there is nothing to count. GitHub often starts this later than planned, sometimes by an hour or more.",
       "where": "Runs on GitHub",
       "repeats": "minutes",
       "every": 15,
@@ -518,7 +522,7 @@
       "name": "Website check and phone alerts",
       "icon": "globe",
       "when": "Every 10 minutes",
-      "what": "Opens each business website to make sure it is online, saves changes made in this app, and sends your phone alerts.",
+      "what": "Opens each business website to make sure it is online, saves changes made in this app, and sends your phone alerts. GitHub often starts this later than planned, sometimes by an hour or more.",
       "where": "Runs on GitHub",
       "repeats": "minutes",
       "every": 10,
@@ -529,6 +533,10 @@
     }
   ],
   "appUpgrades": [
+    {
+      "date": "2026-11-30",
+      "note": "Fixed: a new PIN now sticks. If you type a new PIN in Admin & Users and press Done, it is saved for you and a message says so. It works on that phone straight away and reaches other phones in about a minute."
+    },
     {
       "date": "2026-11-30",
       "note": "The Tax & Profit screen now has a Growth Budget: 10% of all money received, worked out before tax and before the investment pot. It shows how much is unlocked, spent and left, and lists everything it was spent on with the reason."

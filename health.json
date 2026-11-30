@@ -1,0 +1,5 @@
+{
+  "_note": "Whether each venture's website is online. Written by tools/notify.mjs every 10 minutes, and only when something changes.",
+  "last_changed": "",
+  "sites": {}
+}

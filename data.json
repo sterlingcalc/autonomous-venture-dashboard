@@ -1,10 +1,34 @@
 {
-  "ui_version": 4,
-  "last_updated": "2026-11-30T03:47:00Z",
+  "ui_version": 5,
+  "last_updated": "2026-11-30T04:16:00Z",
   "total_profit_gbp": 0,
   "active_streams": 0,
   "working_on_now": "Growing Fair Notice. It now has 7 pages. Next up: guides for more eviction reasons, and watching for the pages to appear on Google.",
   "completed_today": [
+    {
+      "text": "The app now opens on a 'Who's viewing?' screen. Pick a profile, enter a 4-digit PIN, and use 'Lock / Switch User' to hand the phone over",
+      "time": "2026-11-30T04:16:00Z"
+    },
+    {
+      "text": "Added an 'Admin & Users' screen for Tom: rename the two extra profiles, change PINs, approve or reject change requests, and set up phone alerts",
+      "time": "2026-11-30T04:16:00Z"
+    },
+    {
+      "text": "Standard users can look at the figures and Venture Guides, and send a 'Request Change' to Tom's approval list",
+      "time": "2026-11-30T04:16:00Z"
+    },
+    {
+      "text": "Set up phone alerts through ntfy: paste a topic name in 'Admin & Users' and choose which of the 5 kinds of alert you want",
+      "time": "2026-11-30T04:16:00Z"
+    },
+    {
+      "text": "Each business card now shows whether its website is online. This is checked every 10 minutes",
+      "time": "2026-11-30T04:16:00Z"
+    },
+    {
+      "text": "Removed the GitHub token box. The app needs no sign-in or key: everything is read from the public dashboard page",
+      "time": "2026-11-30T04:16:00Z"
+    },
     {
       "text": "Added a Venture Guide to each business card, with a 'Download Printable Guide' button for saving it as a PDF",
       "time": "2026-11-30T03:47:00Z"
@@ -86,7 +110,7 @@
       "revenue_gbp": 0,
       "next_step": "Add guides for more eviction reasons, and get the site listed on Google.",
       "playbook": {
-        "updated": "2026-11-30T03:47:00Z",
+        "updated": "2026-11-30T04:16:00Z",
         "site": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/",
         "what_it_does": "Fair Notice is a free website that helps people in England check an eviction notice or a rent increase against the renting rules that began on 1 May 2026. It is used by renters who have been handed a notice, and by landlords who want to get their dates right.",
         "how_it_makes_money": [
@@ -133,6 +157,7 @@
           "Every hour, at 22 minutes past, a cloud run picks the most useful free job and does it. For Fair Notice that is usually writing and publishing a new guide.",
           "Every fact is checked against GOV.UK on the day it is published. Anything that cannot be confirmed is left out.",
           "When pages are added, Bing and other search engines are told automatically. Google finds new pages from the page list in Search Console.",
+          "Every 10 minutes a check opens the website. The dashboard shows whether it is online, and a phone alert goes out if it goes offline (once you have set up phone alerts in the app).",
           "Every morning at 6am UK time a review looks at what is working and sets the to-do list for the day.",
           "Every Sunday at 11pm UK time the phone app gets one small improvement.",
           "Shop sales are checked every 15 minutes, but Fair Notice has no shop, so there is nothing to count yet.",
@@ -160,6 +185,10 @@
     }
   ],
   "appUpgrades": [
+    {
+      "date": "2026-11-30",
+      "note": "The app now starts with a 'Who's viewing?' screen and a 4-digit PIN. Tom gets an 'Admin & Users' screen for profiles, PINs, change requests and phone alerts. No sign-in or key is needed anywhere."
+    },
     {
       "date": "2026-11-30",
       "note": "Each business card now has a fold-out Venture Guide with five plain-English sections, and a 'Download Printable Guide' button that saves it as a PDF."

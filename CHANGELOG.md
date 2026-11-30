@@ -4,6 +4,22 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (profiles, PIN lock and phone alerts, 04:16 UTC)
+
+- **The dashboard now opens on a "Who's viewing?" screen.** Pick a profile, enter a 4-digit PIN, and the dashboard opens. There are three profiles: Tom (Admin) and two standard users. A "Lock / Switch User" button in the top bar goes back to the profile screen. The app also locks itself after 5 minutes in the background.
+- **Starting PINs: 0000 for Tom, 1111 for the two standard users.** The app reminds the admin to change them.
+- **New "Admin & Users" screen for Tom.** Rename the two extra profiles, hide one, change any PIN, approve or reject change requests, and set up phone alerts.
+- **Standard users can only look.** They see the figures and the Venture Guides, and can press "Request Change" to send an idea to Tom's approval list. They see when it has been approved or rejected.
+- **Phone alerts through ntfy.** Paste a topic name in "Admin & Users" and switch each kind of alert on or off: a new venture, a sale or rise in money in, a new "needs you" item (urgent), a venture in trouble or offline (urgent), and a change request. There is a "Send a test alert" button. No topic is saved yet, so nothing is being sent.
+- **New automatic step (`.github/workflows/notify.yml`).** It sends the alerts when the dashboard figures change, saves changes made in the app every 10 minutes, and checks every 10 minutes that each business's website is online. Each business card now shows "Website online" or "Website offline".
+- **Removed the GitHub token box, as the owner asked.** The app needs no sign-in or key. It reads everything from the public dashboard page.
+- **How the app saves with no sign-in.** It posts each change as a signed note to a free public mailbox on ntfy.sh. Other phones pick the change up in about a minute, and the automatic step saves it into this repository within about 10 to 20 minutes.
+- **Honest limits.** This site is public, so the figures can be read by anyone with the address, PIN or no PIN. A 4-digit PIN can be worked out by someone determined, because the scrambled PINs are in a public file. The alert topic name is public too, so someone who found it could send alerts to that phone. The PIN is a convenience lock, not real security. Nothing private should ever go on the dashboard.
+- **An approved change request is treated as an idea, not an order.** Because there is no real sign-in, the lab only acts on one when it is something it would be free to do anyway and it breaks no rule. This is now written into `CLAUDE.md`.
+- The installed app picks all of this up by itself. Nothing to reinstall.
+- Nothing is waiting on the owner.
+- Money in: £0.00. Money out: £0.00.
+
 ## 2026-11-30 (Venture Guides added, 03:47 UTC)
 
 - **Every business card on the dashboard now has a fold-out "Venture Guide".** It has five short sections: what it does, how it makes money, what was built and where it lives, how it runs automatically, and what you need to do.

@@ -1,0 +1,237 @@
+// Checks for the phone alerts and the app mailbox, using made-up data. Run with:  node --test tools/notify.test.mjs
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+import { diffAlerts, applyMailbox, healthAlerts, checkSites, sendAlerts } from "./notify.mjs";
+
+const MB = createRequire(import.meta.url)("../mailbox.js");
+const NOW = Date.parse("2026-11-30T12:00:00Z");
+const at = (mins) => new Date(NOW + mins * 60000).toISOString();
+
+function startingState() {
+  return {
+    users: {
+      _note: "kept", updated: at(-600), mailbox: "vt-mail-test1234",
+      users: [
+        { id: "admin", name: "Tom", role: "admin", enabled: true, ...MB.newPin("0000") },
+        { id: "user1", name: "User 1", role: "standard", enabled: true, ...MB.newPin("1111") },
+        { id: "user2", name: "User 2", role: "standard", enabled: false, ...MB.newPin("1111") },
+      ],
+    },
+    alerts: { _note: "kept", updated: at(-600), topic: "", types: {} },
+    requests: { _note: "kept", updated: at(-600), requests: [] },
+  };
+}
+const keyOf = (state, id, pin) => MB.signKey(state.users.users.find((u) => u.id === id).salt, pin);
+const run = (state, notes) => applyMailbox({
+  usersText: JSON.stringify(state.users), alertsText: JSON.stringify(state.alerts), requestsText: JSON.stringify(state.requests), notes, now: NOW,
+});
+
+test("a standard user's request is added and raises an alert", () => {
+  const s = startingState();
+  const note = MB.makeCommand("user1", keyOf(s, "user1", "1111"), "request", { rid: "r_0011223344", venture: "fair-notice", text: "Please add a guide\nfor lodgers." }, at(-5));
+  const r = run(s, [note, note]); // the same note twice must only count once
+  assert.deepEqual(Object.keys(r.files), ["requests.json"]);
+  const saved = JSON.parse(r.files["requests.json"]);
+  assert.equal(saved._note, "kept");
+  assert.equal(saved.requests.length, 1);
+  assert.deepEqual({ ...saved.requests[0] }, { id: "r_0011223344", at: at(-5), user: "user1", name: "User 1", venture: "fair-notice", text: "Please add a guide\nfor lodgers.", status: "waiting", decided_at: "", note: "" });
+  assert.equal(r.alerts.length, 1);
+  assert.equal(r.alerts[0].type, "change_request");
+  assert.match(r.alerts[0].title, /User 1/);
+});
+
+test("no second alert when the phone already sent one", () => {
+  const s = startingState();
+  const note = MB.makeCommand("user1", keyOf(s, "user1", "1111"), "request", { rid: "r_0011223344", text: "Hello", alerted: true }, at(-5));
+  assert.equal(run(s, [note]).alerts.length, 0);
+});
+
+test("notes that are unsigned, wrongly signed, too old or from a hidden profile are ignored", () => {
+  const s = startingState();
+  const good = { rid: "r_aabbccddee", text: "Hi" };
+  const notes = [
+    "hello", "{}", JSON.stringify({ b: JSON.stringify({ v: 1, id: "c_1", at: at(-1), by: "user1", do: "request", data: good }), s: "00" }),
+    MB.makeCommand("user1", keyOf(s, "user1", "1111").replace(/^./, "0").replace(/.$/, "1"), "request", good, at(-1)), // wrong key
+    MB.makeCommand("user1", MB.signKey(s.users.users[1].salt, "2222"), "request", good, at(-1)),          // wrong PIN
+    MB.makeCommand("user1", keyOf(s, "user1", "1111"), "request", good, at(-14 * 60)),                     // too old
+    MB.makeCommand("user1", keyOf(s, "user1", "1111"), "request", good, at(60)),                           // from the future
+    MB.makeCommand("user2", keyOf(s, "user2", "1111"), "request", good, at(-1)),                           // profile switched off
+    MB.makeCommand("user1", keyOf(s, "user1", "1111"), "set_alerts", { topic: "stolen" }, at(-1)),         // standard user, admin job
+    MB.makeCommand("user1", keyOf(s, "user1", "1111"), "decide", { rid: "r_x", status: "approved" }, at(-1)),
+    MB.makeCommand("user1", keyOf(s, "user1", "1111"), "constructor", {}, at(-1)),
+  ];
+  const r = run(s, notes);
+  assert.deepEqual(r.files, {});
+  assert.equal(r.applied.length, 0);
+});
+
+test("admin can rename profiles, change PINs and then sign with the new PIN", () => {
+  const s = startingState();
+  const users = s.users.users.map((u) => ({ id: u.id, name: u.name, enabled: true, salt: u.salt, pin_hash: u.pin_hash }));
+  const fresh = MB.newPin("4821");
+  users[0] = { ...users[0], ...fresh };
+  users[1].name = "  Sam \u0007 ";
+  const first = MB.makeCommand("admin", keyOf(s, "admin", "0000"), "set_users", { users }, at(-10));
+  const second = MB.makeCommand("admin", MB.signKey(fresh.salt, "4821"), "set_alerts", { topic: "https://ntfy.sh/my-topic_1", types: { sales_up: false } }, at(-9));
+  const stale = MB.makeCommand("admin", keyOf(s, "admin", "0000"), "set_alerts", { topic: "old-pin" }, at(-8)); // signed with the old PIN
+  const r = run(s, [second, stale, first]); // order in the mailbox does not matter
+  const saved = JSON.parse(r.files["users.json"]);
+  assert.equal(saved.users[1].name, "Sam");
+  assert.equal(saved.users[2].enabled, true);
+  assert.equal(saved.users[0].role, "admin");
+  assert.equal(saved.mailbox, "vt-mail-test1234");
+  assert.ok(MB.checkPin(saved.users[0], "4821"));
+  assert.ok(!MB.checkPin(saved.users[0], "0000"));
+  const alerts = JSON.parse(r.files["alerts.json"]);
+  assert.equal(alerts.topic, "my-topic_1");
+  assert.equal(alerts.types.sales_up, false);
+  assert.equal(alerts.types.needs_you, true);
+  // Running again over the saved files changes nothing (the workflow reads the same notes for 12 hours).
+  const again = applyMailbox({ usersText: r.files["users.json"], alertsText: r.files["alerts.json"], requestsText: JSON.stringify(s.requests), notes: [second, stale, first], now: NOW });
+  assert.deepEqual(again.files, {});
+});
+
+test("a bad profile list or topic from the admin is refused", () => {
+  const s = startingState();
+  const key = keyOf(s, "admin", "0000");
+  const users = s.users.users.map((u) => ({ id: u.id, name: u.name, enabled: true, salt: u.salt, pin_hash: u.pin_hash }));
+  const r = run(s, [
+    MB.makeCommand("admin", key, "set_users", { users: users.slice(0, 2) }, at(-5)),
+    MB.makeCommand("admin", key, "set_users", { users: [{ ...users[0], pin_hash: "1234" }, users[1], users[2]] }, at(-4)),
+    MB.makeCommand("admin", key, "set_users", { users: [{ ...users[0], name: "   " }, users[1], users[2]] }, at(-3)),
+    MB.makeCommand("admin", key, "set_alerts", { topic: "has spaces/and?bits" }, at(-2)),
+  ]);
+  assert.deepEqual(r.files, {});
+});
+
+test("admin approves and rejects requests; the later decision wins", () => {
+  const s = startingState();
+  s.requests.requests.push({ id: "r_0011223344", at: at(-100), user: "user1", name: "User 1", venture: "", text: "One", status: "waiting", decided_at: "", note: "" });
+  const key = keyOf(s, "admin", "0000");
+  const r = run(s, [
+    MB.makeCommand("admin", key, "decide", { rid: "r_0011223344", status: "rejected", note: "Not now" }, at(-3)),
+    MB.makeCommand("admin", key, "decide", { rid: "r_0011223344", status: "approved" }, at(-2)),
+    MB.makeCommand("admin", key, "decide", { rid: "r_missing000", status: "approved" }, at(-1)),
+  ]);
+  const saved = JSON.parse(r.files["requests.json"]).requests[0];
+  assert.equal(saved.status, "approved");
+  assert.equal(saved.decided_at, at(-2));
+  assert.equal(saved.note, "");
+});
+
+const BASE = {
+  total_profit_gbp: 0,
+  needs_input: [],
+  ventures: [{ id: "fair-notice", name: "Fair Notice", status: "Live", what: "Free checkers.", revenue_gbp: 0, playbook: { site: "https://example.org/fair/" } }],
+  sales: {
+    last_updated: "2026-11-30T11:00:00Z", currency: "GBP", today: { total: 0, orders: 0 }, last_30_days: { total: 0, orders: 0 },
+    platforms: [{ id: "stripe", name: "Stripe", venture: "Fair Notice", status: "connected" }], recent: [],
+  },
+};
+const copy = (x) => JSON.parse(JSON.stringify(x));
+
+test("no change means no alerts", () => {
+  assert.deepEqual(diffAlerts(BASE, copy(BASE), NOW), []);
+});
+
+test("each kind of change raises its own alert", () => {
+  const after = copy(BASE);
+  after.ventures.push({ id: "second", name: "Second Shop", status: "Live", what: "A new thing." });
+  after.ventures[0].status = "Offline since noon";
+  after.ventures[0].revenue_gbp = 12.5;
+  after.total_profit_gbp = 10;
+  after.needs_input.push({ title: "Sign in to the advert account", detail: "It takes a minute." });
+  after.sales.recent = [{ time: "2026-11-30T11:30:00Z", amount: 12.5, currency: "GBP", platform: "Stripe", venture: "Fair Notice" }];
+  after.sales.today = { total: 12.5, orders: 1 };
+  const alerts = diffAlerts(BASE, after, NOW);
+  assert.deepEqual(alerts.map((x) => x.type).sort(), ["needs_you", "sales_up", "sales_up", "sales_up", "venture_launched", "venture_problem"]);
+  assert.ok(alerts.some((x) => x.title === "New venture launched: Second Shop"));
+  assert.ok(alerts.some((x) => x.title === "New sale: £12.50" && /Stripe for Fair Notice/.test(x.message)));
+  assert.ok(alerts.some((x) => x.title === "Needs you: Sign in to the advert account"));
+  assert.ok(alerts.some((x) => x.title === "Fair Notice needs attention"));
+});
+
+test("old sales are not announced when a shop is read for the first time", () => {
+  const before = copy(BASE);
+  before.sales.platforms[0].status = "not_set_up";
+  const after = copy(BASE);
+  after.sales.recent = [{ time: "2026-11-20T10:00:00Z", amount: 30, currency: "GBP", platform: "Stripe" }];
+  after.sales.last_30_days = { total: 30, orders: 1 };
+  assert.deepEqual(diffAlerts(before, after, NOW), []);
+});
+
+test("several sales at once are grouped, and falling figures stay quiet", () => {
+  const after = copy(BASE);
+  after.sales.recent = [
+    { time: "2026-11-30T11:40:00Z", amount: 5, currency: "GBP", platform: "Stripe" },
+    { time: "2026-11-30T11:30:00Z", amount: 7.5, currency: "GBP", platform: "Stripe" },
+  ];
+  const alerts = diffAlerts(BASE, after, NOW);
+  assert.equal(alerts.length, 1);
+  assert.equal(alerts[0].title, "2 new sales worth £12.50");
+  const down = copy(after);
+  down.sales.recent = [];
+  down.total_profit_gbp = -1;
+  assert.deepEqual(diffAlerts(after, down, NOW), []);
+});
+
+test("website check: only a real change is saved or announced", async () => {
+  const http = { retryDelayMs: 0, calls: 0, fetch: async () => { http.calls++; return { ok: http.up }; } };
+  http.up = true;
+  let results = await checkSites(BASE, http);
+  assert.deepEqual(results, [{ id: "fair-notice", name: "Fair Notice", ok: true }]);
+  let h = healthAlerts({ last_changed: "", sites: {} }, results, "T1");
+  assert.equal(h.changed, true);
+  assert.deepEqual(h.alerts, []); // first look, and it is online: nothing to say
+  assert.deepEqual(h.health, { last_changed: "T1", sites: { "fair-notice": { name: "Fair Notice", status: "online", since: "T1" } } });
+
+  const same = healthAlerts(h.health, results, "T2");
+  assert.equal(same.changed, false);
+  assert.deepEqual(same.health, h.health);
+
+  http.up = false; http.calls = 0;
+  results = await checkSites(BASE, http);
+  assert.equal(http.calls, 3); // three tries before calling it offline
+  const off = healthAlerts(h.health, results, "T3");
+  assert.equal(off.alerts[0].title, "Fair Notice is offline");
+  assert.equal(off.health.sites["fair-notice"].since, "T3");
+
+  const back = healthAlerts(off.health, [{ id: "fair-notice", name: "Fair Notice", ok: true }], "T4");
+  assert.equal(back.alerts[0].title, "Fair Notice is back online");
+  assert.equal(back.alerts[0].priority, 3);
+});
+
+test("sending: respects the switches, needs a topic, and never logs the topic", async () => {
+  const posts = [];
+  const lines = [];
+  const http = { retryDelayMs: 0, fetch: async (url, o) => { posts.push({ url, body: JSON.parse(o.body) }); return { ok: true, status: 200 }; } };
+  const alerts = [
+    { type: "needs_you", title: "Needs you: £5 “thing”", message: "Do it", tags: ["warning"] },
+    { type: "sales_up", title: "New sale", message: "x" },
+    { type: "venture_launched", title: "Launched", message: "" },
+  ];
+  const log = (l) => lines.push(l);
+  assert.equal(await sendAlerts(alerts, { env: {}, settings: { topic: "", types: {} }, http, log }), 0);
+  assert.equal(posts.length, 0);
+
+  const settings = { topic: "file-topic", types: { sales_up: false } };
+  assert.equal(await sendAlerts(alerts, { env: {}, settings, http, log }), 2);
+  assert.deepEqual(posts.map((p) => [p.url, p.body.topic, p.body.priority]), [["https://ntfy.sh/", "file-topic", 5], ["https://ntfy.sh/", "file-topic", 3]]);
+  assert.equal(posts[0].body.title, "Needs you: £5 “thing”");
+  assert.equal(posts[1].body.message, "Launched");
+
+  posts.length = 0;
+  await sendAlerts(alerts.slice(0, 1), { env: { NTFY_TOPIC: "secret-topic" }, settings, http, log });
+  assert.equal(posts[0].body.topic, "secret-topic"); // the repository secret wins
+  assert.ok(!lines.join("\n").includes("secret-topic") && !lines.join("\n").includes("file-topic"));
+});
+
+test("sending: a failed alert is retried and then reported, without stopping the rest", async () => {
+  let n = 0;
+  const lines = [];
+  const http = { retryDelayMs: 0, fetch: async () => { n++; return n <= 3 ? { ok: false, status: 429 } : { ok: true, status: 200 }; } };
+  const sent = await sendAlerts([{ type: "needs_you", title: "A", message: "a" }, { type: "needs_you", title: "B", message: "b" }], { env: {}, settings: { topic: "t" }, http, log: (l) => lines.push(l) });
+  assert.equal(sent, 1);
+  assert.match(lines[0], /Could not send .*429.*: A/);
+});

@@ -88,14 +88,13 @@
   .shop-sales b { color: var(--text); }
   dialog { border: 1px solid var(--line); border-radius: 16px; background: var(--card); color: var(--text); padding: 18px; width: min(92vw, 460px); max-height: 88vh; }
   dialog::backdrop { background: rgba(0, 0, 0, .5); }
-  dialog h2 { font-size: 18px; margin: 0 0 12px; }
+  dialog h2 { font-size: 18px; margin: 0 0 12px; outline: none; }
   dialog label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
   dialog input { width: 100%; font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
   dialog p { font-size: 13px; color: var(--muted); margin: 8px 0; }
   dialog a { color: var(--accent); font-weight: 600; }
   .btnrow { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
   .setrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; font-size: 14px; }
-  #token-status { color: var(--text); }
   .guide { border-top: 1px solid var(--line); margin-top: 12px; }
   .guide summary { list-style: none; display: flex; justify-content: space-between; align-items: center; padding: 12px 0 0; color: var(--accent); font-weight: 600; font-size: 15px; min-height: 40px; }
   .guide summary::-webkit-details-marker { display: none; }
@@ -109,9 +108,94 @@
   .g-sec li { margin: 6px 0; }
   .g-sec a { color: var(--accent); font-weight: 600; white-space: nowrap; }
   .guide-dl { display: block; text-align: center; text-decoration: none; margin-top: 18px; padding: 12px; border-radius: 12px; font-size: 15px; }
+
+  /* Lock screen, profiles and the admin panel */
+  #lock { display: none; }
+  body.locked #lock { display: flex; }
+  body.locked #app { display: none; }
+  .lock { position: fixed; inset: 0; z-index: 50; background: var(--bg); overflow-y: auto; align-items: flex-start; justify-content: center;
+    padding: calc(env(safe-area-inset-top) + 28px) 16px calc(env(safe-area-inset-bottom) + 24px); }
+  .lock-in { width: 100%; max-width: 380px; text-align: center; margin: auto 0; }
+  .lock h1 { font-size: 24px; margin: 0 0 6px; }
+  .lock .sub { font-size: 14px; }
+  .tiles { display: grid; gap: 10px; margin: 22px 0 14px; }
+  .tile { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; text-align: left; width: 100%; padding: 14px 16px;
+    border: 1px solid var(--line); border-radius: 16px; background: var(--card); color: var(--text); font: inherit; min-height: 72px; }
+  .tile .avatar { grid-row: span 2; }
+  .tile b { font-size: 17px; align-self: end; }
+  .tile .sub { align-self: start; }
+  .tile:active, .key:active { background: var(--accent-bg); }
+  .avatar { flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--accent-bg); color: var(--accent); font-weight: 700; font-size: 20px;
+    display: inline-flex; align-items: center; justify-content: center; }
+  .avatar.small { width: 26px; height: 26px; font-size: 13px; }
+  .avatar.big { width: 68px; height: 68px; font-size: 28px; margin-bottom: 10px; }
+  .dots { display: flex; justify-content: center; gap: 16px; margin: 20px 0 22px; }
+  .dots span { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--muted); }
+  .dots span.on { background: var(--accent); border-color: var(--accent); }
+  .dots.shake { animation: shake .35s; }
+  @keyframes shake { 20%, 60% { transform: translateX(-9px); } 40%, 80% { transform: translateX(9px); } }
+  #pin-msg.bad { color: var(--warn); font-weight: 600; }
+  .keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 300px; margin: 0 auto; }
+  .key { border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 16px; font: inherit; font-size: 24px; font-weight: 600;
+    min-height: 62px; touch-action: manipulation; }
+  .key.word { font-size: 14px; font-weight: 500; color: var(--muted); background: transparent; border-color: transparent; }
+  .userbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: -4px 0 14px; }
+  .who { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; }
+  .userbar .btns { flex-wrap: wrap; }
+  .userbar .iconbtn { padding: 8px 12px; font-size: 13px; }
+  .count { display: inline-block; min-width: 20px; margin-left: 6px; padding: 0 6px; border-radius: 999px; background: var(--warn); color: var(--card); font-size: 12px; font-weight: 700; line-height: 20px; text-align: center; }
+  body.role-standard .admin-only, body.role-admin .standard-only { display: none !important; }
+  .site-line { font-size: 13px; margin-top: 6px; color: var(--good); font-weight: 600; }
+  .site-line.no { color: var(--warn); }
+  .req-btn { margin-top: 12px; width: 100%; }
+  dialog h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; margin: 20px 0 10px; padding-top: 16px; border-top: 1px solid var(--line); }
+  dialog select, dialog textarea { width: 100%; font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+  dialog textarea { resize: vertical; min-height: 96px; }
+  dialog input[type="checkbox"] { width: auto; }
+  dialog .msg { color: var(--text); font-weight: 600; min-height: 1.2em; }
+  .userrow { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+  .userrow label { margin-top: 10px; }
+  .row-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .row-head .check { margin: 0 0 0 auto; font-weight: 500; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
+  .warnline { color: var(--warn) !important; font-weight: 600; }
+  .switchrow { display: flex !important; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-weight: 500 !important; margin: 0 !important; }
+  .switchrow:first-child { border-top: 0; }
+  .switch { appearance: none; -webkit-appearance: none; flex: none; width: 46px !important; height: 28px; border-radius: 999px !important; background: var(--line) !important; border: 0 !important; padding: 0 !important; position: relative; transition: background .15s; }
+  .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform .15s; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+  .switch:checked { background: var(--good) !important; }
+  .switch:checked::after { transform: translateX(18px); }
+  .req { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+  .req-top { display: flex; align-items: baseline; gap: 6px; font-size: 14px; }
+  .req-text { color: var(--text) !important; font-size: 15px !important; white-space: pre-wrap; overflow-wrap: anywhere; margin: 6px 0 8px !important; }
+  .req .btnrow { margin: 0; }
+  dialog details p { margin: 8px 0; }
 </style>
 </head>
-<body>
+<body class="locked">
+  <div class="lock" id="lock">
+    <div class="lock-in">
+      <div id="lock-pick">
+        <h1>Who's viewing?</h1>
+        <p class="sub" id="lock-msg">Loading profiles…</p>
+        <div class="tiles" id="lock-tiles"></div>
+        <button class="iconbtn hidden" id="lock-retry" type="button">Try again</button>
+      </div>
+      <div id="lock-pin" class="hidden">
+        <div class="avatar big" id="pin-avatar"></div>
+        <h1 id="pin-name"></h1>
+        <p class="sub" id="pin-msg" role="status">Enter your 4-digit PIN</p>
+        <div class="dots" id="pin-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <div class="keys" id="pin-keys">
+          <button class="key" type="button" data-key="1">1</button><button class="key" type="button" data-key="2">2</button><button class="key" type="button" data-key="3">3</button>
+          <button class="key" type="button" data-key="4">4</button><button class="key" type="button" data-key="5">5</button><button class="key" type="button" data-key="6">6</button>
+          <button class="key" type="button" data-key="7">7</button><button class="key" type="button" data-key="8">8</button><button class="key" type="button" data-key="9">9</button>
+          <button class="key word" type="button" data-key="back">‹ Profiles</button><button class="key" type="button" data-key="0">0</button><button class="key word" type="button" data-key="del" aria-label="Delete the last digit">⌫ Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="app">
   <div id="ptr" aria-hidden="true"><span id="ptr-text">Pull down to refresh</span></div>
 
   <header>
@@ -126,7 +210,16 @@
     </div>
   </header>
 
-  <section class="card input hidden" id="needs">
+  <div class="userbar">
+    <span class="who" id="who"></span>
+    <span class="btns">
+      <button class="iconbtn admin-only" id="open-admin" type="button">Admin &amp; Users<span class="count hidden" id="admin-count"></span></button>
+      <button class="iconbtn standard-only" id="open-request" type="button">Request Change</button>
+      <button class="iconbtn" id="lock-now" type="button">Lock / Switch User</button>
+    </span>
+  </div>
+
+  <section class="card input hidden admin-only" id="needs">
     <h2>Needs your input</h2>
     <ul class="list" id="needs-list"></ul>
   </section>
@@ -160,7 +253,7 @@
     <ul class="list" id="queue"></ul>
   </section>
 
-  <section class="card">
+  <section class="card admin-only">
     <details>
       <summary>Accounts I can use</summary>
       <div id="accounts" style="margin-top:10px"></div>
@@ -171,20 +264,66 @@
 
   <dialog id="settings" aria-labelledby="settings-title">
     <h2 id="settings-title">Settings</h2>
-    <label for="token">GitHub read-only token (optional)</label>
-    <input id="token" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste your token here">
-    <p id="token-status"></p>
-    <div class="btnrow">
-      <button class="iconbtn primary" id="token-save">Save token</button>
-      <button class="iconbtn" id="token-clear">Remove token</button>
-    </div>
-    <p>With a token the app reads the newest figures straight from GitHub the moment they change. Without one it still works, using the public copy, which can be a minute or two behind.</p>
-    <p>The token is kept on this phone only and is sent to GitHub and nowhere else. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Make a token on GitHub</a>, choose "Public repositories" and add no extra permissions, so it can only read what is already public.</p>
+    <p>The figures come straight from the public dashboard page. There is nothing to sign in to and no key to paste.</p>
     <div class="setrow"><span>Light or dark</span><button class="iconbtn" id="theme" aria-label="Switch light or dark">◐</button></div>
     <div class="setrow"><span></span><button class="iconbtn primary" id="close-settings">Done</button></div>
   </dialog>
 
-  <script src="guide.js?v=4"></script>
-  <script src="app.js?v=4"></script>
+  <dialog id="admin" aria-labelledby="admin-title">
+    <h2 id="admin-title" tabindex="-1" autofocus>Admin &amp; Users</h2>
+    <p id="admin-sync"></p>
+
+    <h3>Change requests</h3>
+    <div id="req-queue"></div>
+
+    <h3>Users and PINs</h3>
+    <div id="user-rows"></div>
+    <p class="msg" id="users-msg" role="status"></p>
+    <div class="btnrow"><button class="iconbtn primary" id="users-save" type="button">Save users</button></div>
+
+    <h3>Phone alerts</h3>
+    <label for="ntfy-topic">Your ntfy.sh topic name</label>
+    <input id="ntfy-topic" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="80" placeholder="Paste your topic name here">
+    <p>Install the free <a href="https://ntfy.sh/" target="_blank" rel="noopener">ntfy app</a> on your phone, follow a topic name of your choice there, then paste the same name here. Pick a long name nobody would guess.</p>
+    <div class="btnrow"><button class="iconbtn" id="topic-suggest" type="button">Make a random name for me</button></div>
+    <div id="alert-switches"></div>
+    <p class="msg" id="alerts-msg" role="status"></p>
+    <div class="btnrow">
+      <button class="iconbtn primary" id="alerts-save" type="button">Save alerts</button>
+      <button class="iconbtn" id="alerts-test" type="button">Send a test alert</button>
+    </div>
+
+    <h3>Good to know</h3>
+    <details>
+      <summary>How safe is the PIN lock?</summary>
+      <p>The PIN keeps the right screen in front of the right person. It is not real security.</p>
+      <p>This dashboard is a public web page, and the figures on it can be read by anyone who has the address, with or without a PIN. A 4-digit PIN can also be worked out by someone determined, because the file that holds the scrambled PINs is public too.</p>
+      <p>The alert topic name is saved in a public file as well, so that the automatic alerts can use it. Someone who found it could send alerts to your phone. If you ever get an alert that looks odd, choose a new topic name here.</p>
+      <p>So: never put anything private here, and treat the PIN like a "please knock" sign rather than a lock.</p>
+    </details>
+    <div class="setrow"><span></span><button class="iconbtn primary" id="close-admin" type="button">Done</button></div>
+  </dialog>
+
+  <dialog id="request" aria-labelledby="request-title">
+    <h2 id="request-title" tabindex="-1" autofocus>Request a change</h2>
+    <label for="req-venture">What is it about?</label>
+    <select id="req-venture"></select>
+    <label for="req-text" style="margin-top:12px">What would you like changed?</label>
+    <textarea id="req-text" maxlength="600" rows="4" placeholder="For example: please add a guide about lodgers"></textarea>
+    <p>Your request goes to <span id="req-who">the admin</span> to approve or reject. Requests are kept in a public place, so do not put private details in one.</p>
+    <p class="msg" id="req-msg" role="status"></p>
+    <div class="btnrow">
+      <button class="iconbtn primary" id="req-send" type="button">Send request</button>
+      <button class="iconbtn" id="close-request" type="button">Close</button>
+    </div>
+    <h3>Your requests</h3>
+    <div id="my-requests"></div>
+  </dialog>
+  </div>
+
+  <script src="guide.js?v=5"></script>
+  <script src="mailbox.js?v=5"></script>
+  <script src="profiles.js?v=5"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

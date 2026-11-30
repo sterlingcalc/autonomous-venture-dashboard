@@ -1,0 +1,114 @@
+name: Phone alerts and app mailbox
+
+# Sends push alerts to the owner's phone through ntfy.sh (free, no sign-in), and saves changes
+# made in the app. The work is done by tools/notify.mjs. See the notes at the top of that file.
+#
+#  - When data.json changes (a push to main, or the sales check saving new figures) it works out
+#    what happened and sends the alerts that are switched on in alerts.json.
+#  - Every 10 minutes it reads the app's "mailbox" and saves profile, PIN, alert and change-request
+#    changes into users.json, alerts.json and requests.json. It also checks each venture's website
+#    and records the result in health.json.
+#
+# The alert topic comes from alerts.json (saved from the app's Admin & Users screen). If a
+# repository secret called NTFY_TOPIC exists, that is used instead and never shown in the log.
+on:
+  push:
+    branches: [main]
+    paths:
+      - data.json
+  workflow_run:
+    workflows: ["Sync sales"]
+    types: [completed]
+  schedule:
+    - cron: '3-59/10 * * * *'
+  workflow_dispatch:
+    inputs:
+      selftest:
+        description: "Also check that ntfy.sh behaves as expected (uses a throwaway topic)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+# Runs for different pushes never wait on each other. The mailbox runs go one at a time.
+concurrency:
+  group: notify-${{ github.event_name == 'push' && github.sha || github.event_name }}
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check ntfy.sh (only when asked)
+        if: github.event_name == 'workflow_dispatch' && inputs.selftest
+        env:
+          NTFY_TOPIC: ""
+        run: node tools/notify.mjs selftest
+
+      - name: Alerts for a change to the dashboard figures
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -u
+          if ! git cat-file -e "$BEFORE:data.json" 2>/dev/null; then
+            echo "No earlier copy of data.json to compare with. Nothing sent."
+            exit 0
+          fi
+          git show "$BEFORE:data.json" > "$RUNNER_TEMP/before.json"
+          node tools/notify.mjs diff "$RUNNER_TEMP/before.json" data.json
+
+      - name: Alerts for new sales figures
+        if: github.event_name == 'workflow_run'
+        env:
+          SINCE: ${{ github.event.workflow_run.run_started_at }}
+        run: |
+          set -u
+          # The sales check saves with a built-in key, which does not start this workflow by itself.
+          # So look for what it saved during its run and compare each save with the one before it.
+          found=0
+          for sha in $(git log --since="$SINCE" --grep='^Update sales figures$' --format=%H --reverse -- data.json); do
+            found=1
+            git show "$sha~1:data.json" > "$RUNNER_TEMP/before.json"
+            git show "$sha:data.json" > "$RUNNER_TEMP/after.json"
+            node tools/notify.mjs diff "$RUNNER_TEMP/before.json" "$RUNNER_TEMP/after.json"
+          done
+          if [ "$found" = "0" ]; then echo "The sales figures did not change. Nothing sent."; fi
+
+      - name: Save changes made in the app and check the websites
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          FILES="users.json alerts.json requests.json health.json"
+          # Another run may save to the repository at the same moment, so try up to three times.
+          # Alerts are only sent once the save has gone through, so nothing is sent twice.
+          for attempt in 1 2 3; do
+            node tools/notify.mjs inbox --out "$RUNNER_TEMP/alerts.json"
+            if git diff --quiet -- $FILES; then
+              node tools/notify.mjs send "$RUNNER_TEMP/alerts.json"
+              exit 0
+            fi
+            git add $FILES
+            git commit -q -m "Save app changes and website status"
+            if git push -q origin HEAD:main; then
+              echo "Saved."
+              node tools/notify.mjs send "$RUNNER_TEMP/alerts.json"
+              exit 0
+            fi
+            echo "Someone else saved first. Fetching their changes and trying again."
+            git fetch -q origin main
+            git reset -q --hard origin/main
+          done
+          echo "::error::Could not save after three tries."
+          exit 1

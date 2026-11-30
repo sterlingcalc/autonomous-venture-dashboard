@@ -1,31 +1,32 @@
 // Venture Tracker: reads data.json live, draws the cards, and keeps itself fresh.
 // It checks for new figures when opened, when pulled down, and every minute while open.
 // The saved copy on the phone is only shown when the internet cannot be reached.
+// Nothing is shown until someone picks a profile and enters their PIN (see profiles.js).
+// Everything is read from the public site, so there is nothing to sign in to and no key to paste.
 (function () {
   "use strict";
 
   // When running inside the phone app, always read the live copy online.
   var LIVE_BASE = "https://sterlingcalc.github.io/autonomous-venture-dashboard/";
   var onLiveSite = location.hostname.indexOf("github.io") !== -1;
-  // Public copy: needs no sign-in, can be a minute or two behind.
+  // The public copy: needs no sign-in, and can be a minute or two behind.
   var PUBLIC_URL = (onLiveSite ? "" : LIVE_BASE) + "data.json";
-  // Straight from GitHub: used when a read-only token has been saved in Settings.
-  var API_URL = "https://api.github.com/repos/sterlingcalc/autonomous-venture-dashboard/contents/data.json?ref=main";
   var REFRESH_MS = 60 * 1000;
   var TIMEOUT_MS = 10 * 1000;
   var CACHE_KEY = "vt-data";
   var SYNCED_KEY = "vt-synced-at";
-  var TOKEN_KEY = "vt-github-token";
 
   var loadedUiVersion = null;
   var current = null;        // the figures on screen
   var syncState = "checking"; // checking | ok | offline
-  var tokenState = "unknown"; // unknown | none | checking | ok | rejected | limited | failed
   var inFlight = null;
   // The Venture Guide helpers (guide.js). If that file did not load, the guides are simply left out.
   var Guide = window.VentureGuide || null;
   var guideInApp = Guide ? Guide.inApp() : false;
   var openGuides = {};       // which guides are unfolded, so a refresh does not fold them shut
+  // Profiles and the PIN lock (profiles.js). The dashboard stays hidden until someone unlocks it.
+  var Profiles = window.VentureProfiles || null;
+  var started = false;
 
   var $ = function (id) { return document.getElementById(id); };
   var store = {
@@ -66,7 +67,8 @@
     var days = Math.round(h / 24);
     return days + (days === 1 ? " day ago" : " days ago");
   };
-  var getToken = function () { return (store.get(TOKEN_KEY) || "").trim(); };
+  // An earlier version let a GitHub token be saved on the phone. It is no longer used, so clear it out.
+  store.remove("vt-github-token");
 
   // Theme: follows the phone by default; the button in Settings cycles auto → light → dark.
   var themes = ["auto", "light", "dark"];
@@ -112,21 +114,6 @@
     } else if (syncState === "offline") {
       $("updated").textContent = "Can't reach the internet right now.";
     }
-  }
-
-  function paintTokenStatus() {
-    var token = getToken();
-    var text;
-    if (!token) text = "No token saved. Using the public copy.";
-    else if (tokenState === "ok") text = "Token saved and working (ends in " + token.slice(-4) + "). Reading straight from GitHub.";
-    else if (tokenState === "rejected") text = "GitHub did not accept this token. It may be mistyped or out of date. Using the public copy for now.";
-    else if (tokenState === "limited") text = "GitHub is limiting this token for the moment. Using the public copy for now.";
-    else if (tokenState === "failed") text = "GitHub could not be reached with the token just now. Using the public copy for now.";
-    else if (tokenState === "checking") text = "Checking the token…";
-    else text = "Token saved (ends in " + token.slice(-4) + "). It will be used as soon as the phone is online.";
-    $("token-status").textContent = text;
-    $("token-clear").classList.toggle("hidden", !token);
-    $("token").placeholder = token ? "Paste a new token to replace it" : "Paste your token here";
   }
 
   function salesHtml(s) {
@@ -189,6 +176,17 @@
       (updated ? " Guide last updated " + esc(updated) + "." : "") + "</p></div></details>";
   }
 
+  // One line on a business card saying whether its website is opening. Checked every 10 minutes.
+  function siteLine(x) {
+    var h = Profiles ? Profiles.health() : null;
+    var site = h && h.sites && Guide ? h.sites[Guide.idOf(x)] : null;
+    if (!site) return "";
+    if (site.status === "offline") {
+      return '<div class="site-line no">● Website offline' + (site.since ? " since " + esc(dayAndTime(site.since)) : "") + "</div>";
+    }
+    return '<div class="site-line">● Website online</div>';
+  }
+
   function render(d) {
     current = d;
     $("profit").textContent = money(d.total_profit_gbp);
@@ -228,11 +226,13 @@
       }).join("");
       return '<article class="card venture"><div class="top"><h3>' + esc(x.name) + '</h3><span class="pill ' + cls + '">' +
         esc(x.status) + "</span></div>" +
-        (x.what ? '<div class="next" style="margin-top:4px">' + esc(x.what) + "</div>" : "") +
+        (x.what ? '<div class="next" style="margin-top:4px">' + esc(x.what) + "</div>" : "") + siteLine(x) +
         '<div class="row3"><div><b>' + esc(x.visitors == null ? "0" : x.visitors) + "</b>Visitors</div>" +
         "<div><b>" + esc(x.leads == null ? "0" : x.leads) + "</b>Sales / sign-ups</div>" +
         "<div><b>" + money(x.revenue_gbp) + "</b>Money in</div></div>" + shopLines +
-        '<div class="next"><b>Next step:</b> ' + esc(x.next_step || "Deciding") + "</div>" + guideHtml(x) + "</article>";
+        '<div class="next"><b>Next step:</b> ' + esc(x.next_step || "Deciding") + "</div>" + guideHtml(x) +
+        (Guide ? '<button class="iconbtn req-btn standard-only" type="button" data-request="' + esc(Guide.idOf(x)) + '">Request Change</button>' : "") +
+        "</article>";
     }).join("") : '<section class="card"><h2>My businesses</h2><p class="empty">No businesses launched yet. The first ones are being researched now.</p></section>';
 
     var q = d.queue || [];
@@ -255,6 +255,12 @@
     if (el && el.getAttribute && el.getAttribute("data-guide")) openGuides[el.getAttribute("data-guide")] = el.open;
   }, true);
 
+  // "Request Change" on a business card (standard users only).
+  $("ventures").addEventListener("click", function (e) {
+    var t = e.target.closest ? e.target.closest("[data-request]") : null;
+    if (t && Profiles) Profiles.openRequest(t.getAttribute("data-request"));
+  });
+
   // ---------- fetching ----------
 
   function fetchJson(url, headers) {
@@ -272,23 +278,11 @@
       .finally(function () { if (timer) clearTimeout(timer); });
   }
 
-  // Tries GitHub directly when a token is saved, then falls back to the public copy.
-  function fetchLive() {
-    var token = getToken();
-    var fromPublic = function () { return fetchJson(PUBLIC_URL + "?t=" + Date.now()); };
-    if (!token) { tokenState = "none"; return fromPublic(); }
-    return fetchJson(API_URL, { Accept: "application/vnd.github.raw", Authorization: "Bearer " + token })
-      .then(function (d) { tokenState = "ok"; return d; })
-      .catch(function (err) {
-        var problem = err.status === 401 ? "rejected" : (err.status === 403 || err.status === 429) ? "limited" : "failed";
-        return fromPublic().then(
-          function (d) { tokenState = problem; return d; },
-          function (e) { tokenState = err.status ? problem : "unknown"; throw e; }
-        );
-      });
-  }
+  function fetchLive() { return fetchJson(PUBLIC_URL + "?t=" + Date.now()); }
 
   function load(showChecking) {
+    // Nothing is fetched or shown while the lock screen is up.
+    if (!Profiles || Profiles.locked()) return Promise.resolve();
     if (inFlight) return inFlight;
     if (showChecking) { syncState = "checking"; paintStatus(); }
     inFlight = fetchLive()
@@ -314,7 +308,6 @@
       .then(function () {
         inFlight = null;
         paintStatus();
-        paintTokenStatus();
       });
     return inFlight;
   }
@@ -322,35 +315,17 @@
   // ---------- settings ----------
 
   var dialog = $("settings");
-  var dialogOpen = function () { return dialog.hasAttribute("open"); };
+  var dialogOpen = function () { return !!document.querySelector("dialog[open]"); };
   $("open-settings").addEventListener("click", function () {
-    paintTokenStatus();
     if (dialog.showModal) dialog.showModal(); else dialog.setAttribute("open", "");
   });
   $("close-settings").addEventListener("click", function () {
-    $("token").value = "";
     if (dialog.close) dialog.close(); else dialog.removeAttribute("open");
-  });
-  $("token-save").addEventListener("click", function () {
-    var value = $("token").value.replace(/\s+/g, "");
-    if (!value) { $("token-status").textContent = "Paste a token into the box first."; return; }
-    store.set(TOKEN_KEY, value);
-    $("token").value = "";
-    tokenState = "checking";
-    paintTokenStatus();
-    (inFlight || Promise.resolve()).then(function () { tokenState = "checking"; return load(true); });
-  });
-  $("token-clear").addEventListener("click", function () {
-    store.remove(TOKEN_KEY);
-    $("token").value = "";
-    tokenState = "none";
-    paintTokenStatus();
-    (inFlight || Promise.resolve()).then(function () { return load(true); });
   });
 
   // ---------- refreshing ----------
 
-  $("refresh").addEventListener("click", function () { load(true); });
+  $("refresh").addEventListener("click", function () { load(true); if (Profiles) Profiles.sync(); });
 
   // Pull down from the top of the page to refresh.
   var ptr = $("ptr"), ptrText = $("ptr-text");
@@ -358,7 +333,8 @@
   var startY = null, pulled = 0;
   function closePull() { ptr.classList.remove("pulling"); ptr.style.height = "0px"; pulled = 0; startY = null; }
   document.addEventListener("touchstart", function (e) {
-    startY = (e.touches.length === 1 && window.scrollY <= 0 && !dialogOpen() && !inFlight) ? e.touches[0].clientY : null;
+    var locked = !Profiles || Profiles.locked();
+    startY = (e.touches.length === 1 && window.scrollY <= 0 && !dialogOpen() && !inFlight && !locked) ? e.touches[0].clientY : null;
     pulled = 0;
   }, { passive: true });
   document.addEventListener("touchmove", function (e) {
@@ -383,15 +359,40 @@
   document.addEventListener("touchend", endPull);
   document.addEventListener("touchcancel", closePull);
 
-  load(true);
-  // Every minute while the app is open and on screen.
-  setInterval(function () { if (!document.hidden) load(); }, REFRESH_MS);
-  // And each time the app comes back to the front.
-  document.addEventListener("visibilitychange", function () { if (!document.hidden) load(); });
-  window.addEventListener("focus", function () { load(); });
-  window.addEventListener("online", function () { load(); });
-  // Keep the "x min ago" wording fresh between checks.
-  setInterval(paintStatus, 15000);
+  // ---------- starting up ----------
+
+  // Runs once, the first time someone unlocks. From then on the timers keep the figures fresh,
+  // and load() does nothing by itself whenever the lock screen is up.
+  function startDashboard() {
+    if (started) { load(true); return; }
+    started = true;
+    load(true);
+    // Every minute while the app is open and on screen.
+    setInterval(function () { if (!document.hidden) load(); }, REFRESH_MS);
+    // And each time the app comes back to the front.
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) load(); });
+    window.addEventListener("focus", function () { load(); });
+    window.addEventListener("online", function () { load(); });
+    // Keep the "x min ago" wording fresh between checks.
+    setInterval(paintStatus, 15000);
+  }
+
+  if (Profiles) {
+    Profiles.start({
+      ago: ago,
+      ventures: function () {
+        return ((current && current.ventures) || []).map(function (v) {
+          return { id: Guide ? Guide.idOf(v) : v.id || v.name, name: v.name };
+        });
+      },
+      onUnlock: startDashboard,
+      onLock: function () { /* the lock screen covers everything; the figures stay in memory for next time */ },
+      // Profiles, requests or website checks changed: redraw so the cards stay in step.
+      onChange: function () { if (current && !Profiles.locked()) render(current); }
+    });
+  } else {
+    $("lock-msg").textContent = "This screen could not start. Check your connection, then close the app and open it again.";
+  }
 
   // On the live site, keep a copy of the screen itself so the app still opens with no signal.
   if (onLiveSite && "serviceWorker" in navigator) {

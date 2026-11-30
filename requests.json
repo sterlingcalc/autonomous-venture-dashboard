@@ -1,0 +1,5 @@
+{
+  "_note": "Change requests sent from the app with the Request Change button, and whether the admin approved or rejected them. Saved here by tools/notify.mjs. This file is public, so a request must never hold private details.",
+  "updated": "2026-11-30T04:00:00Z",
+  "requests": []
+}

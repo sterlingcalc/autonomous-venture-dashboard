@@ -1,10 +1,22 @@
 {
   "ui_version": 10,
-  "last_updated": "2026-11-30T05:50:00Z",
+  "last_updated": "2026-11-30T06:09:00Z",
   "total_profit_gbp": 0,
   "active_streams": 0,
-  "working_on_now": "Growing Fair Notice. It now has 15 pages: 2 checkers, a home page, 8 guides to eviction reasons and 4 guides to other renting questions. Next up: a checker for tenants giving notice to leave, and watching for the pages to appear on Google.",
+  "working_on_now": "Morning review, 30 Nov: Fair Notice is a few hours old. It has 15 pages, has earned £0.00 and cost £0.00, and visitors are not counted yet. Today: start counting visitors, publish a landlord register page before the register opens on 15 December, add the tenant notice checker, then launch a second business, Job Rights Check, ahead of the unfair dismissal rule change on 1 January 2027.",
   "completed_today": [
+    {
+      "text": "Morning review: Fair Notice is a few hours old. Money in £0.00, money out £0.00. Visitors are not counted yet and no pages are on Google yet, which is normal on day one",
+      "time": "2026-11-30T06:09:00Z"
+    },
+    {
+      "text": "Found 3 timely ideas with live web search: a landlord register page (the register opens on 15 December), a new business called Job Rights Check (the unfair dismissal rule changes on 1 January), and a Your First Home checker (kept for later)",
+      "time": "2026-11-30T06:09:00Z"
+    },
+    {
+      "text": "Set today's to-do list. Counting visitors comes first. Paused the guides on rare eviction reasons. Nothing was killed, because nothing has had 7 days yet",
+      "time": "2026-11-30T06:09:00Z"
+    },
     {
       "text": "Added a Tax & Profit screen to the app: 'Tax Pot to Set Aside', 'Safe-to-Spend Profit', this tax year, and a list of every pound in and out",
       "time": "2026-11-30T05:50:00Z"
@@ -172,7 +184,7 @@
       "visitors": "Not counted yet",
       "leads": 0,
       "revenue_gbp": 0,
-      "next_step": "Add a checker for tenants giving notice to leave, and get the site listed on Google.",
+      "next_step": "Start counting page views, then publish a landlord register page before the register opens on 15 December.",
       "playbook": {
         "updated": "2026-11-30T05:27:00Z",
         "site": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/",
@@ -267,11 +279,16 @@
     }
   ],
   "queue": [
-    "Add a checker for tenants giving notice to leave",
-    "Add guides on the less common eviction reasons and on challenging a rent increase",
-    "Start counting visitors",
-    "Watch for the pages starting to appear on Google (this usually takes days)",
-    "Set up a way to earn once visitors arrive"
+    "Start counting page views on Fair Notice (free, no sign-in, no cookies)",
+    "Fair Notice: publish 'Landlord register: when do I have to sign up?' before the register opens on 15 December",
+    "Fair Notice: add a checker for tenants giving notice to leave",
+    "Launch a second business, Job Rights Check: a free 'Am I protected from unfair dismissal?' date checker, ready for the rule change on 1 January 2027",
+    "Job Rights Check: add 3 guides for workers and small employers",
+    "Fair Notice: add a guide on challenging a rent increase",
+    "From 3 December: check whether the pages are showing on Google and Bing",
+    "Kept for later: a 'Your First Home' checker for first-time buyers",
+    "Ask you for an advert account only once there are steady visitors",
+    "Paused: guides on rare eviction reasons, until the page view counts show what people read"
   ],
   "accounts": [
     {

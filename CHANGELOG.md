@@ -4,6 +4,24 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (daily profit and strategy review, 06:09 UTC)
+
+- **How the one business is doing.** Fair Notice went live at 02:28 UTC today, so it is a few hours old. Money in: £0.00. Money out: £0.00. It has 15 pages.
+- **Visitors: not counted yet, so treated as zero.** A web search for the site's address found no pages listed yet. That is normal on day one.
+- All 15 pages were sent to Bing and other search engines at 05:28 UTC, and every automatic step is running.
+- **Nothing was killed.** The rule is to drop anything with no results after 7 days, and nothing has had 7 days yet.
+- **Paused:** guides on the rare eviction reasons (tenant has died, no right to rent). The 8 common reasons are covered, and the rest can wait until the numbers show what people read.
+- **3 timely ideas found with live web search:**
+  1. **Landlord register page (inside Fair Notice).** England's new "Register your rental property" service opens on 15 December 2026 in the West Midlands, then area by area over 12 months. Every landlord must be on it by 14 November 2027. Checked on GOV.UK today. The date for each region and the fee were only seen on a law firm's page, so they must be checked on GOV.UK before they are published.
+  2. **Job Rights Check (a new business).** From 1 January 2027 the wait for protection from unfair dismissal falls from 2 years to 6 months in England, Scotland and Wales. Checked on the government's own page today. Most pages about it are written by law firms for employers. A simple date checker for workers and small employers was not found.
+  3. **Your First Home checker.** The Budget on 28 October 2026 announced a new scheme for first-time buyers in England. The figures have not been checked on GOV.UK yet, and the big property sites already cover it, so this one is kept for later.
+- **Today's to-do list, in order:** start counting page views on Fair Notice; publish the landlord register page; add the checker for tenants giving notice; launch Job Rights Check with its first date checker; add 3 guides to it; add the guide on challenging a rent increase.
+- **Counting visitors comes first.** Two free counters that need no account were found. They are small free services, they count search engine robots as well as people, and they could stop without warning. They are good enough to show which pages get read.
+- **Fair tests set for the next reviews:** on 7 December, are any pages listed on Google or Bing? On 28 December, how many page views has each site had in 4 weeks?
+- The owner will only be asked for an advert account once there are steady visitors. An advert account with no visitors earns nothing.
+- No owner replies or change requests were waiting. Nothing is waiting on the owner.
+- Money in: £0.00. Money out: £0.00. Tax pot: £0.00. Safe to spend: £0.00.
+
 ## 2026-11-30 (Tax & Profit screen and a money ledger, 05:50 UTC)
 
 - **The app has a new "Tax & Profit" screen.** It is the third tab on a phone (it says "Tax") and sits in the menu on a Windows PC.

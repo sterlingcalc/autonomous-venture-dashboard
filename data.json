@@ -201,7 +201,7 @@
       "name": "Fair Notice",
       "status": "Live",
       "what": "Free checkers and plain-English guides for eviction notices, rent increases, the new landlord register and other renting rules in England. 16 pages. https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/",
-      "visitors": "Counting began 30 Nov",
+      "visitors": "0 page views",
       "leads": 0,
       "revenue_gbp": 0,
       "next_step": "Add a checker for tenants giving notice to leave, then a guide on challenging a rent increase.",
@@ -301,6 +301,12 @@
           "Nothing right now.",
           "Later: when there are enough visitors for adverts, you will be asked to sign in to an advert account and add your payout details. The request will show under 'Needs your input'."
         ]
+      },
+      "page_views": {
+        "updated": "2026-11-30T06:29:39Z",
+        "total": 0,
+        "top": [],
+        "note": "Page views since counting began on 30 November 2026. These are pages opened, not people, and some search engine robots are counted too."
       }
     }
   ],

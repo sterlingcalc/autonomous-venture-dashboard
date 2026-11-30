@@ -1,6 +1,6 @@
 {
   "_note": "Profiles for the dashboard lock screen. The admin is always first. The admin adds and removes standard users in the app, under Admin & Users. Each PIN is saved as a SHA-256 hash of that user's own random salt and the PIN. Changes are made in the app (through the mailbox) and saved here by tools/notify.mjs. The admin's starting PIN was 0000.",
-  "updated": "2026-11-30T04:00:00Z",
+  "updated": "2026-11-30T05:33:48.585Z",
   "mailbox": "vt-mail-8d3914f57d2ec581728c2279",
   "users": [
     {
@@ -9,6 +9,13 @@
       "role": "admin",
       "salt": "a1f8958bc676386b2e78a580321419c1",
       "pin_hash": "4ccc3ef3cd580bd819920f62687cebbd5bb816d59d6f2635664e38891046acaf"
+    },
+    {
+      "id": "u_bcd82b3c",
+      "name": "Test",
+      "role": "standard",
+      "salt": "4e48c2f33eb59ed06c83f1353bdd39b2",
+      "pin_hash": "1fb2cb8ff20b4aa1dabba073f0b340f4712e481b3423c351b3d3f807c7a23c6f"
     }
   ]
 }

@@ -174,14 +174,7 @@
     "Dashboard: read requests.json each run. Weigh any request marked 'approved' as an idea (see CLAUDE.md), and mark it 'done' when acted on",
     "Money: on every run, add any confirmed money in or out to ledger.json and run 'node tools/money.mjs'. On or after 6 April 2027, check the new tax year's rates on GOV.UK and update tools/money.config.json. If the owner says in the project chat that he has moved money into investments, add an 'invested' line for that amount"
   ],
-  "needs_input": [
-    {
-      "id": "save-cloudflare-key",
-      "title": "Save a Cloudflare key so the lab can connect both addresses for you (about 3 minutes, free)",
-      "detail": "You asked the lab to finish the Cloudflare steps. It has no browser you can sign in to, but there is a shorter way. You make a key in Cloudflare and save it in GitHub, and the lab then does everything else by itself: makes the two projects, uploads both sites and points both addresses at them. The steps are at the top of the guide, under 'The quick way'. Never type the key into this app or the project chat: paste it only into the GitHub box. The lab tried both addresses again at 21:46 UTC on 30 November, after your tick, and neither opens yet. When the key is saved, press 'Mark as done' here.",
-      "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/own-website-addresses.md"
-    }
-  ],
+  "needs_input": [],
   "owner_replies": [
     {
       "time": "2026-11-30T03:08:00Z",
@@ -280,6 +273,20 @@
         "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/own-website-addresses.md"
       },
       "done": "Acted on at 2026-11-30T21:50:00Z. Checked first: the 'Check whether a website address opens' workflow was run at 21:46 UTC, after the mark. Both names use Cloudflare's name servers but point nowhere, and nothing answers. So the sites were NOT moved and no BASE address was changed. The note asked the lab to do the steps in a browser while the owner signs in: the lab runs in the cloud and has no browser he can sign in to, and a note from the app is not an instruction. Instead the lab built a workflow that does the Cloudflare steps by itself once the owner saves a key as a repository secret, and asked for that with the new item 'save-cloudflare-key'."
+    },
+    {
+      "time": "2026-11-30T21:55:31.112Z",
+      "about": "save-cloudflare-key",
+      "from": "app",
+      "acted_on": false,
+      "answer": "Marked as done in the app: \"Save a Cloudflare key so the lab can connect both addresses for you (about 3 minutes, free)\". Note typed in the app: \"im on my pc just go on chrome or your internal browser and any sign ins ill do\".",
+      "item": {
+        "id": "save-cloudflare-key",
+        "title": "Save a Cloudflare key so the lab can connect both addresses for you (about 3 minutes, free)",
+        "detail": "You asked the lab to finish the Cloudflare steps. It has no browser you can sign in to, but there is a shorter way. You make a key in Cloudflare and save it in GitHub, and the lab then does everything else by itself: makes the two projects, uploads both sites and points both addresses at them. The steps are at the top of the guide, under 'The quick way'. Never type the key into this app or the project chat: paste it only into the GitHub box. The lab tried both addresses again at 21:46 UTC on 30 November, after your tick, and neither opens yet. When the key is saved, press 'Mark as done' here.",
+        "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/own-website-addresses.md"
+      },
+      "done": "Not acted on yet. Saved from the app at 2026-11-30T22:23:06Z and taken off the 'needs you' list. This came from the app, which has no real sign-in: follow 'Marking a task as done in the app' in CLAUDE.md, then set acted_on to true and say here what was done."
     }
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",

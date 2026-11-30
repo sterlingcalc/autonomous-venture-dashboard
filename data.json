@@ -386,14 +386,7 @@
       "time": "2026-11-30T01:50:00Z"
     }
   ],
-  "needs_input": [
-    {
-      "id": "save-cloudflare-key",
-      "title": "Save a Cloudflare key so the lab can connect both addresses for you (about 3 minutes, free)",
-      "detail": "You asked the lab to finish the Cloudflare steps. It has no browser you can sign in to, but there is a shorter way. You make a key in Cloudflare and save it in GitHub, and the lab then does everything else by itself: makes the two projects, uploads both sites and points both addresses at them. The steps are at the top of the guide, under 'The quick way'. Never type the key into this app or the project chat: paste it only into the GitHub box. The lab tried both addresses again at 21:46 UTC on 30 November, after your tick, and neither opens yet. When the key is saved, press 'Mark as done' here.",
-      "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/own-website-addresses.md"
-    }
-  ],
+  "needs_input": [],
   "ventures": [
     {
       "id": "fair-notice",

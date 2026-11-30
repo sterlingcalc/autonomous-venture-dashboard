@@ -1,0 +1,118 @@
+#!/usr/bin/env node
+// Page view counts for the phone dashboard.
+//
+// Every page of a lab website adds one to its own counter each time it is opened (see count_js in the
+// site's build script). This script reads those counters and writes the totals onto the business in
+// data.json: the "visitors" line (for example "42 page views") and a "page_views" block with the
+// most-read pages. GitHub runs it once a day (.github/workflows/count-page-views.yml).
+//
+// Rules this script keeps:
+//  - Real figures only. If the counting service cannot be read, nothing is saved and the old figures stay.
+//  - These are page views, not people. One person reading 3 pages counts as 3, and some search engine
+//    robots are counted too. Never call the figure "visitors" or "people" in a report.
+//  - Only the "visitors" and "page_views" lines of a business are changed. Everything else in data.json,
+//    including the "sales" and "money" blocks, is left as it was.
+//  - data.json is only rewritten when a figure has really changed.
+//  - No keys or sign-in are used. The counting service is free and is read slowly, well inside its limit.
+//
+// Run by hand:           node tools/page-views.mjs
+// Check without saving:  node tools/page-views.mjs --check
+
+import { readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const DATA_FILE = path.join(ROOT, "data.json");
+const CONFIG_FILE = path.join(ROOT, "tools", "page-views.config.json");
+const TOP_PAGES = 5;      // how many of the most-read pages to list
+const PAUSE_MS = 500;     // the service allows 30 requests every 10 seconds; this keeps to 20
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// The counter name for each page in a site's page list. The front page is "home"; every other page
+// is its folder name. This must match count_key in the site's build script.
+export function keysFromSitemap(xml, id) {
+  const marker = `/sites/${id}/`;
+  const keys = [];
+  for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    const at = m[1].indexOf(marker);
+    if (at < 0) continue;
+    const rest = m[1].slice(at + marker.length).replace(/^\/+|\/+$/g, "");
+    const key = rest || "home";
+    if (/^[A-Za-z0-9_.-]{3,64}$/.test(key) && !keys.includes(key)) keys.push(key);
+  }
+  return keys;
+}
+
+// Reads one counter. A counter that has never been added to does not exist yet, which means 0.
+export async function readCounter(service, space, key, fetcher = fetch) {
+  const res = await fetcher(`${service}/get/${space}/${key}`, { headers: { accept: "application/json" } });
+  if (res.status === 404) return 0;
+  if (!res.ok) throw new Error(`The counting service replied ${res.status} for "${key}".`);
+  const body = await res.json();
+  const n = Number(body && body.value);
+  if (!Number.isFinite(n) || n < 0) throw new Error(`The counting service gave no number for "${key}".`);
+  return Math.floor(n);
+}
+
+// Turns the counts for one site into the lines the dashboard shows.
+export function summarise(counts, now = new Date()) {
+  const pages = Object.entries(counts).map(([page, views]) => ({ page, views }));
+  const total = pages.reduce((sum, p) => sum + p.views, 0);
+  const top = pages.filter((p) => p.views > 0).sort((a, b) => b.views - a.views || a.page.localeCompare(b.page)).slice(0, TOP_PAGES);
+  return {
+    visitors: `${total.toLocaleString("en-GB")} page view${total === 1 ? "" : "s"}`,
+    page_views: {
+      updated: now.toISOString().replace(/\.\d+Z$/, "Z"),
+      total,
+      top,
+      note: "Page views since counting began on 30 November 2026. These are pages opened, not people, and some search engine robots are counted too."
+    }
+  };
+}
+
+const figures = (pv) => JSON.stringify(pv ? { total: pv.total, top: pv.top } : null);
+
+// Puts the summaries onto the matching businesses. Returns true when a figure really changed.
+export function applyToData(data, summaries) {
+  let changed = false;
+  for (const venture of data.ventures || []) {
+    const s = summaries[venture.id];
+    if (!s) continue;
+    if (venture.visitors === s.visitors && figures(venture.page_views) === figures(s.page_views)) continue;
+    venture.visitors = s.visitors;
+    venture.page_views = s.page_views;
+    changed = true;
+  }
+  return changed;
+}
+
+async function main() {
+  const check = process.argv.includes("--check");
+  const config = JSON.parse(await readFile(CONFIG_FILE, "utf8"));
+  const service = String(config.service || "").replace(/\/+$/, "");
+  const text = await readFile(DATA_FILE, "utf8");
+  const data = JSON.parse(text);
+  const summaries = {};
+  for (const [id, site] of Object.entries(config.sites || {})) {
+    if (!(data.ventures || []).some((v) => v.id === id)) { console.log(`${id}: not a business on the dashboard, skipped.`); continue; }
+    const xml = await readFile(path.join(ROOT, "sites", id, "sitemap.xml"), "utf8");
+    const counts = {};
+    for (const key of keysFromSitemap(xml, id)) {
+      counts[key] = await readCounter(service, site.space, key);
+      await sleep(PAUSE_MS);
+    }
+    summaries[id] = summarise(counts);
+    console.log(`${id}: ${summaries[id].visitors} across ${Object.keys(counts).length} pages.`);
+    for (const p of summaries[id].page_views.top) console.log(`  ${p.page}: ${p.views}`);
+  }
+  if (check) { console.log("Check only: nothing saved."); return; }
+  if (!applyToData(data, summaries)) { console.log("No figure changed, so data.json was left alone."); return; }
+  await writeFile(DATA_FILE, JSON.stringify(data, null, 2) + (text.endsWith("\n") ? "\n" : ""));
+  console.log("Saved the new page view figures to data.json.");
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((err) => { console.error("Page views were not updated: " + err.message); process.exit(1); });
+}

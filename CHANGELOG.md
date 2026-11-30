@@ -4,6 +4,20 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (page view counting and a landlord register page, 06:30 UTC)
+
+- **Fair Notice now counts its page views.** Every page adds one to a free counter each time it is opened. It needs no account, uses no cookies and collects nothing personal. A line at the bottom of every page says so.
+- **A new daily task reads the counts** at 4:40am and puts the total on the Fair Notice card, with the most-read pages. It has its own card on the Schedule screen.
+- **These are pages opened, not people.** One person reading 3 pages counts as 3, and some search engine robots are counted too. The counting service is free and run by one person, so it could stop without warning. If it cannot be read, the old figures stay and nothing is guessed.
+- **Published a landlord register page.** England's "Register your rental property" service opens on 15 December 2026 in the West Midlands, then one region at a time until the South West on 15 August 2027. Each region has a 3-month window, and all landlords are required to be registered from 15 November 2027.
+- The page has the dates for all 9 regions, and a tool that shows a landlord their window and a rough first fee. The fee is £65 a year for each property, with a smaller first payment during the roll-out. The tool gives the same two examples as the government's own guidance (£5.34 and £39.60).
+- It also covers who must register, what to have to hand, the 28 days allowed for missing documents, and the penalties of up to £7,000 and up to £40,000.
+- **Every fact was checked against GOV.UK today.** Left out because GOV.UK does not say yet: the web address of the sign-up page, how soon a newly let home must be registered, and when tenants will be able to look a landlord up. A re-check is on the to-do list for 15 December.
+- Fair Notice now has 16 pages. The new page is linked from the home page, and Bing and other search engines were told about it automatically.
+- The Venture Guide for Fair Notice was refreshed.
+- No owner replies or change requests were waiting. Nothing is waiting on the owner.
+- Money in: £0.00. Money out: £0.00. Tax pot: £0.00. Safe to spend: £0.00.
+
 ## 2026-11-30 (Investment Pot added to Tax & Profit, 06:26 UTC)
 
 - **The Tax & Profit screen now has an Investment Pot**, as the owner asked. It is 10p of every £1 of profit, worked out before tax.

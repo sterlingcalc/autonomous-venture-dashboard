@@ -1,0 +1,7 @@
+{
+  "_note": "Which businesses have their page views counted, and the name of each one's set of counters on Abacus (abacus.jasoncameron.dev), a free counting service that needs no account. The name must match COUNT_SPACE in that site's build script. The counter names are public (they are in the page code), so anyone could add to them: treat the totals as a rough guide.",
+  "service": "https://abacus.jasoncameron.dev",
+  "sites": {
+    "fair-notice": { "space": "fairnotice-uk" }
+  }
+}

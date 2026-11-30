@@ -22,6 +22,24 @@ grounds = json.load(open(os.path.join(OUT, "grounds.json"), encoding="utf-8"))
 e = html.escape
 
 
+# ---------- Page view counting ----------
+# Each page adds one to its own counter on Abacus (abacus.jasoncameron.dev), a free counting service that
+# needs no account. No cookies are used. It only counts on the live site, so tests do not add to it.
+# The counter name is the page's folder name ("home" for the front page). tools/page-views.mjs reads the
+# totals once a day and writes them to data.json. Keep COUNT_SPACE the same as in tools/page-views.config.json.
+COUNT_SPACE = "fairnotice-uk"
+
+
+def count_key(path):
+    return path.strip("/") or "home"
+
+
+def count_js(path):
+    return ("(function(){try{if(location.hostname!=='sterlingcalc.github.io'||navigator.webdriver)return;"
+            "fetch('https://abacus.jasoncameron.dev/hit/" + COUNT_SPACE + "/" + count_key(path) + "',"
+            "{mode:'no-cors',credentials:'omit',keepalive:true}).catch(function(){});}catch(e){}})();")
+
+
 def page(path, title, desc, body, depth, script="", head=""):
     up = "../" * depth
     url = BASE + path
@@ -51,8 +69,10 @@ def page(path, title, desc, body, depth, script="", head=""):
 <footer><div class="wrap">
 <p><b>Fair Notice</b> is a free, independent guide to the renting rules in England. It is general information, not legal advice, and it is not run by the government. The rules are different in Wales, Scotland and Northern Ireland.</p>
 <p>Facts last checked against GOV.UK on {CHECKED}. If you have been given a notice or are worried about losing your home, get free advice from <a href="https://england.shelter.org.uk/" rel="noopener">Shelter</a> or <a href="https://www.citizensadvice.org.uk/housing/" rel="noopener">Citizens Advice</a>.</p>
+<p>This site counts how many times each page is opened, using a free counting service. It uses no cookies and collects no names or other personal details.</p>
 </div></footer>
 {script}
+<script>{count_js(path)}</script>
 </body>
 </html>
 """
@@ -601,7 +621,185 @@ SRC_PETS = "https://www.gov.uk/assured-tenancy-agreements-a-guide-for-landlords/
 SRC_ADVANCE = "https://www.gov.uk/assured-tenancy-agreements-a-guide-for-landlords/rent-in-advance-and-deposits"
 SRC_BIDDING = "https://www.gov.uk/assured-tenancy-agreements-a-guide-for-landlords/rental-bidding"
 
+SRC_REGISTER = "https://www.gov.uk/guidance/register-your-rental-property-service-guidance-for-landlords"
+SRC_REGISTER_NEWS = "https://www.gov.uk/government/news/stronger-protections-and-greater-confidence-for-renters"
+
+# Landlord register: the 9 regions and their 3-month sign-up windows, read from the GOV.UK guidance
+# (table "region registration periods") on the CHECKED date. Each row: region, first day, last day.
+LR_REGIONS = [
+    ("West Midlands", "2026-12-15", "2027-03-14"),
+    ("East of England", "2027-01-15", "2027-04-14"),
+    ("East Midlands", "2027-02-15", "2027-05-14"),
+    ("South East", "2027-03-15", "2027-06-14"),
+    ("Yorkshire and Humberside", "2027-04-15", "2027-07-14"),
+    ("North West", "2027-05-15", "2027-08-14"),
+    ("North East", "2027-06-15", "2027-09-14"),
+    ("London", "2027-07-15", "2027-10-14"),
+    ("South West", "2027-08-15", "2027-11-14"),
+]
+_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+
+
+def _long(iso):
+    y, m, d = iso.split("-")
+    return f"{int(d)} {_MONTHS[int(m) - 1]} {y}"
+
+
+LR_ROWS = "\n".join(f"<tr><td>{e(n)}</td><td>{_long(a)}</td><td>{_long(b)}</td></tr>" for n, a, b in LR_REGIONS)
+LR_JS = "var LR_REGIONS=" + json.dumps(LR_REGIONS, separators=(",", ":")) + ";\n"
+
 TOPICS = [
+    {
+        "path": "landlord-register/",
+        "short": "Landlord register",
+        "card": "When your region opens, the 3-month window to sign up, the £65 a year fee for each home and what you need to hand.",
+        "title": "Landlord register England: when do I have to sign up? Dates for every region and the £65 fee",
+        "desc": "England's Register your rental property service opens on 15 December 2026. See the sign-up dates for all 9 regions, work out the first-year fee, and check what a landlord needs.",
+        "h1": "Landlord register in England: when do I have to sign up?",
+        "lead": "England's new \"Register your rental property\" service opens on 15 December 2026, starting in the West Midlands and then moving region by region. Each region gets a 3-month window, and every private landlord must be registered from 15 November 2027.",
+        "facts": [("Opens", "15 December 2026, West Midlands first"),
+                  ("Time to sign up", "A 3-month window for each region"),
+                  ("Fee", "£65 a year for each property, less in the first year"),
+                  ("Not registering", "A penalty of up to £7,000")],
+        "tool": """
+<h2>Find your sign-up dates and first fee</h2>
+<div class="card">
+<label for="lrregion">Which region is the rented home in?
+<span class="hint">Not sure? GOV.UK lists the region for every council. The link is under "Which region am I in?" below.</span></label>
+<select id="lrregion"></select>
+<label for="lrdate">Date you plan to register <span class="hint">Leave it empty to use the first day your region opens. The service does not open until 15 December 2026.</span></label>
+<input type="date" id="lrdate" min="2026-12-15">
+<label for="lrhomes">How many rented homes will you register that day?</label>
+<input type="number" id="lrhomes" min="1" step="1" value="1" inputmode="numeric">
+<button id="lrgo" type="button">Show my dates and fee</button>
+</div>
+<div id="lrout" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var R=LR_REGIONS,sel=$('lrregion');
+R.forEach(function(r,i){var o=document.createElement('option');o.value=i;o.textContent=r[0];sel.appendChild(o);});
+var OPEN=parseDay('2026-12-15'),ALL=parseDay('2027-11-15');
+function days(a,b){return Math.round((b-a)/86400000);}
+function money(n){return '£'+n.toFixed(2);}
+function fee(d){var renew=addMonths(d,12),len=days(d,renew),free=Math.max(0,Math.min(len,days(d,ALL)));return Math.floor(6500*(len-free)/len+1e-9)/100;}
+$('lrgo').addEventListener('click',function(){
+  var r=R[+sel.value],start=parseDay(r[1]),end=parseDay(r[2]),out=$('lrout'),now=parseDay(today());
+  var d=parseDay($('lrdate').value)||start,n=Math.max(1,Math.floor(+$('lrhomes').value||1));
+  if(d<OPEN){out.innerHTML='<div class="result warn"><div class="big">The service does not open until Tuesday 15 December 2026</div>Pick that day or a later one.</div>';return;}
+  var h='',cls='ok',head;
+  if(now<start){head=r[0]+' opens on '+nice(start);h+='Your 3-month window has not started yet. It runs from <b>'+nice(start)+'</b> to the end of <b>'+nice(end)+'</b>.';}
+  else if(now<=end){var left=days(now,end);cls=left<=14?'warn':'ok';head=r[0]+' is open now. Register by the end of '+nice(end);h+=(left===0?'<b>Today is the last day.</b>':'You have <b>'+left+' day'+(left===1?'':'s')+'</b> left, counting from today.');}
+  else{cls='bad';head='The window for '+r[0]+' closed on '+nice(end);h+='A landlord with a rented home in this region should already be registered. Register as soon as you can. The local council may take action against a landlord who has not registered.';}
+  var f=fee(d);
+  h+='<ul>';
+  if(d>end)h+='<li><b>The date you picked is after your region\\'s last day</b>, '+nice(end)+'.</li>';
+  else if(d<start)h+='<li>You picked a date before your region opens. The government says you <b>can register early</b>, for example to register homes in several regions together.</li>';
+  h+='<li>Rough fee if you register on '+nice(d)+': <b>'+money(f)+' for each home</b>'+(n>1?', so about <b>'+money(Math.floor(f*n*100+1e-6)/100)+'</b> for '+n+' homes':'')+'.</li>';
+  if(f<65)h+='<li>That is less than £65 because days before 15 November 2027 are not charged for.</li>';
+  h+='<li>Your first yearly renewal would be on <b>'+nice(addMonths(d,12))+'</b>, when the full <b>£65 for each home</b> is due.</li>';
+  h+='<li>This is a rough figure from the sum the government has published. The service works out the real fee when you pay. A home you add on a later day is worked out differently.</li>';
+  h+='</ul>';
+  out.innerHTML='<div class="result '+cls+'"><div class="big">'+head+'</div>'+h+'</div>';
+});
+})();
+""",
+        "body": f"""
+<h2>Sign-up dates for every region</h2>
+<p>The service is opening one region at a time. A landlord must register every occupied rented home in a region <b>by that region's last day</b>.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Region</th><th>Opens</th><th>Last day to register</th></tr></thead>
+<tbody>
+{LR_ROWS}
+</tbody>
+</table></div>
+<ul>
+<li>You <b>can register before your region opens</b>, as long as the service itself is open. So a landlord with homes in several regions can register them all at once.</li>
+<li>All landlords are required to be registered from <b>15 November 2027</b>.</li>
+</ul>
+
+<h3 id="which-region">Which region am I in?</h3>
+<ul>
+<li>The region depends on the <b>council area the rented home is in</b>, not where the landlord lives.</li>
+<li>First <a href="https://www.gov.uk/find-local-council" rel="noopener">find the home's council with its postcode on GOV.UK</a>.</li>
+<li>Then look that council up in the list "Regions of England and their local councils", which is linked from the <a href="{SRC_REGISTER}" rel="noopener">government's guidance for landlords</a>.</li>
+</ul>
+
+<h2>Who has to register</h2>
+<ul>
+<li><b>Private landlords</b> renting out a home in England that is lived in by tenants on an assured or regulated tenancy.</li>
+<li><b>Organisations</b> that act as private landlords.</li>
+<li><b>Every joint landlord.</b> One of them registers the home and invites the others to it.</li>
+<li><b>Part-owners</b> who are entitled to possession of the home, even if they are not named as a landlord on the tenancy agreement.</li>
+<li>If you use a <b>letting agent</b>, you must still start the registration yourself and you are responsible for it. The agent can add tenancy and safety information later.</li>
+<li>The guidance gives one exception: tenancies that count as <b>supported exempt accommodation</b>.</li>
+<li>During the roll-out, up to 14 November 2027, you only have to register homes that are <b>let now or become let</b> in that time. Later on, an empty home will have to be registered before it is advertised.</li>
+</ul>
+
+<h2>What it costs</h2>
+<ul>
+<li><b>£65 a year for each property.</b> There is no VAT on it.</li>
+<li>You pay when you register each property, then <b>once a year</b> to keep it on the service.</li>
+<li><b>Registering yourself as a landlord is free.</b> So is updating your details or a property's details.</li>
+<li><b>The first payment is smaller during the roll-out.</b> Days before 15 November 2027 are not charged for. The government's own examples: about <b>£5.34</b> for a property registered on 15 December 2026, and about <b>£39.60</b> for one registered on 25 June 2027.</li>
+<li>Your <b>renewal date</b> for all your properties is one year from the day you registered your first one.</li>
+<li>The government says the fee is <b>tax-deductible</b>.</li>
+</ul>
+
+<h2>What you need to hand</h2>
+<ul>
+<li><b>Your own details</b> and contact information.</li>
+<li><b>The property's details</b>, such as the address, the number of bedrooms and whether it is let at the moment.</li>
+<li><b>A correspondence address</b> in England or Wales.</li>
+<li><b>Contact details</b> for any managing agent, superior landlord and freeholder.</li>
+<li>Evidence of the <b>gas safety certificate</b>, if the home has a gas supply.</li>
+<li>Evidence of the <b>electrical safety certificate</b>.</li>
+<li>Evidence of the <b>Energy Performance Certificate</b>.</li>
+<li><b>Information about the tenancy</b>, including the rent.</li>
+<li>Any <b>licences</b>, such as a house in multiple occupation (HMO) licence.</li>
+</ul>
+<p>You can give the certificates and tenancy information when you register, or within <b>28 days</b> afterwards. If they are still missing after 28 days, the property's registration may be switched off.</p>
+
+<h2>How to register</h2>
+<ul>
+<li>You sign in with <b>GOV.UK One Login</b>.</li>
+<li>If you cannot get online, you can ask for a <b>paper application</b> once the service is live.</li>
+<li>When you have paid, you are given a <b>rental property number</b>.</li>
+<li>Putting landlord and property numbers on adverts is <b>not required yet</b>. The government says it will be in future and that it will update its guidance first.</li>
+<li>When this page was checked, the guidance did not yet give the web address of the sign-up page. Start from the <a href="{SRC_REGISTER}" rel="noopener">guidance for landlords on GOV.UK</a> so you reach the real service.</li>
+</ul>
+
+<h2>If you do not register</h2>
+<ul>
+<li>A penalty of <b>up to £7,000</b> for failing to register yourself and your property.</li>
+<li>A penalty of <b>up to £40,000</b> for knowingly or recklessly giving false or misleading information.</li>
+<li>The <b>local council</b> may take enforcement action.</li>
+<li>From 15 December 2026, and only once the window for their area has opened, <b>tenants can apply for a rent repayment order</b> if a landlord knowingly or recklessly gave the service false or misleading information, or kept breaking certain rules of the service. The First-tier Tribunal decides these.</li>
+</ul>
+
+<h2>If you are a tenant</h2>
+<ul>
+<li><b>You do not have to do anything.</b> Registering is the landlord's job.</li>
+<li><b>You cannot look your landlord up yet.</b> The guidance says landlord and property information is not shared publicly for now, but some may be in future. The government has said tenants will be able to see whether their landlord has signed up. It has not given a date.</li>
+<li><b>Had a notice?</b> Check the dates with the <a href="../eviction-notice-checker/">eviction notice checker</a>, and get free advice from {ADVICE}.</li>
+</ul>
+""",
+        "faq": [("When does the landlord register open in England?",
+                 "The Register your rental property service opens on 15 December 2026, starting in the West Midlands. It then opens one region at a time, finishing with the South West on 15 August 2027."),
+                ("How long do landlords have to register?",
+                 "Each region has a 3-month registration period. For example, the West Midlands runs from 15 December 2026 to 14 March 2027. All landlords are required to be registered from 15 November 2027."),
+                ("How much does it cost to register a rental property?",
+                 "£65 a year for each property, with no VAT. Registering yourself as a landlord is free. During the roll-out the first payment is reduced, because days before 15 November 2027 are not charged for."),
+                ("What is the fine for not registering as a landlord?",
+                 "The government's guidance says a landlord may face a penalty of up to £7,000 for failing to register themselves and their property, and up to £40,000 for knowingly or recklessly giving false or misleading information."),
+                ("Do I have to register if I use a letting agent?",
+                 "Yes. The landlord must start the registration and is responsible for meeting the requirements. A letting agent can supply tenancy and health and safety information afterwards."),
+                ("Does the landlord register cover Wales, Scotland or Northern Ireland?",
+                 "No. This service is for privately let properties in England. The other nations have their own rules.")],
+        "sources": [(SRC_REGISTER, "Register your rental property service: guidance for landlords"),
+                    (SRC_REGISTER_NEWS, "Stronger protections and greater confidence for renters")],
+    },
     {
         "path": "section-21-notice-still-valid/",
         "short": "Old \"no-fault\" section 21 notices",
@@ -1020,6 +1218,7 @@ home = f"""
 <li><b>No bidding wars.</b> The advert must show a price and the landlord cannot accept or encourage offers above it.</li>
 <li><b>Tenants can leave with 2 months' notice</b>, given in writing. A shorter time can be agreed in writing.</li>
 <li><b>You can ask to keep a pet.</b> The landlord must consider the request and should give a reason if they say no.</li>
+<li><b>Landlords must join a new register.</b> It opens on 15 December 2026 in the West Midlands, then one region at a time. See <a href="landlord-register/">when each region opens and what it costs</a>.</li>
 </ul>
 </div>
 <p>Sources: GOV.UK guides for <a href="{SRC_TENANTS}" rel="noopener">tenants</a>, on <a href="{SRC_NOTICE}" rel="noopener">giving notice</a>, on <a href="{SRC_GROUNDS}" rel="noopener">reasons for eviction</a> and on <a href="{SRC_RENT}" rel="noopener">rent increases</a>.</p>
@@ -1342,7 +1541,7 @@ for tp in TOPICS:
 </ul>
 <p>Sources: GOV.UK, {srcs}. Checked on {CHECKED}.</p>
 """
-    js = ("<script>\n" + DATE_JS + tp["js"] + "</script>") if tp["js"] else ""
+    js = ("<script>\n" + DATE_JS + (LR_JS if tp["path"] == "landlord-register/" else "") + tp["js"] + "</script>") if tp["js"] else ""
     ld = {"@context": "https://schema.org", "@type": "FAQPage",
           "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in tp["faq"]]}
     head = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"

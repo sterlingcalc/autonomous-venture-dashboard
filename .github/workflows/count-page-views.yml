@@ -1,0 +1,68 @@
+name: Count page views
+
+# Once a day, reads how many times each page of the lab's websites has been opened and saves the totals
+# onto each business in data.json, so the dashboard shows them (tools/page-views.mjs).
+# The pages add to free counters on abacus.jasoncameron.dev, which needs no account and no keys.
+# If the counting service cannot be read, nothing is saved and the old figures stay.
+# Run it by hand with "Try the counting service" ticked to prove the service still works: it adds one
+# to a spare counter called self-test (never to a real page) and reads it back.
+on:
+  schedule:
+    - cron: "40 4 * * *"
+  workflow_dispatch:
+    inputs:
+      self_test:
+        description: "Try the counting service (adds one to a spare counter and reads it back)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: count-page-views
+  cancel-in-progress: false
+
+jobs:
+  count:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the script
+        run: node --test tools/page-views.test.mjs
+      - name: Try the counting service
+        if: ${{ inputs.self_test }}
+        run: |
+          set -u
+          S="https://abacus.jasoncameron.dev"
+          echo "Adding one to the spare counter:"
+          curl -s -w '\nreply code %{http_code}\n' "$S/hit/fairnotice-uk/self-test"
+          echo "Reading it back:"
+          curl -s -w '\nreply code %{http_code}\n' "$S/get/fairnotice-uk/self-test"
+          echo "What the service tells a web page on our site (looking for access-control and set-cookie lines):"
+          curl -s -o /dev/null -D - -H "Origin: https://sterlingcalc.github.io" "$S/get/fairnotice-uk/self-test" | grep -i -E '^(HTTP|access-control|set-cookie|ratelimit)' || true
+      - name: Read the counters and save them if anything changed
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Another run may save to the repository at the same moment, so try up to three times.
+          for attempt in 1 2 3; do
+            node tools/page-views.mjs
+            if git diff --quiet -- data.json; then
+              exit 0
+            fi
+            git add data.json
+            git commit -q -m "Update page view counts"
+            if git push -q origin HEAD:main; then
+              echo "Saved the new page view counts."
+              exit 0
+            fi
+            echo "Someone else saved first. Fetching their changes and trying again."
+            git fetch -q origin main
+            git reset -q --hard origin/main
+          done
+          echo "::error::Could not save the page view counts after three tries."
+          exit 1

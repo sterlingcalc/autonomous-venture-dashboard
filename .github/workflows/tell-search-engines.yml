@@ -1,0 +1,44 @@
+name: Tell search engines about new pages
+
+# Sends the page list of every site under sites/ to IndexNow (Bing, Yandex and others).
+# Free, needs no sign-in. Runs when a sitemap changes, or by hand.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "sites/**/sitemap.xml"
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Send page lists
+        run: |
+          set -u
+          HOST="sterlingcalc.github.io"
+          BASE="https://$HOST/autonomous-venture-dashboard"
+          for map in sites/*/sitemap.xml; do
+            dir=$(dirname "$map")
+            keyfile=$(ls "$dir" | grep -E '^[0-9a-f]{32}\.txt$' | head -n 1 || true)
+            if [ -z "$keyfile" ]; then echo "No key file in $dir, skipping"; continue; fi
+            key="${keyfile%.txt}"
+            keyurl="$BASE/$dir/$keyfile"
+            # Wait until GitHub Pages has put the key file live (up to 5 minutes).
+            for i in $(seq 1 20); do
+              if [ "$(curl -s "$keyurl")" = "$key" ]; then break; fi
+              sleep 15
+            done
+            urls=$(grep -o '<loc>[^<]*</loc>' "$map" | sed 's/<[^>]*>//g' | jq -R . | jq -s .)
+            body=$(jq -n --arg host "$HOST" --arg key "$key" --arg loc "$keyurl" --argjson urls "$urls" \
+              '{host:$host,key:$key,keyLocation:$loc,urlList:$urls}')
+            code=$(curl -s -o /tmp/reply.txt -w '%{http_code}' -X POST 'https://api.indexnow.org/indexnow' \
+              -H 'Content-Type: application/json; charset=utf-8' -d "$body")
+            echo "$dir: sent $(echo "$urls" | jq length) pages, reply code $code"
+            cat /tmp/reply.txt || true
+            echo "- $dir: sent $(echo "$urls" | jq length) pages, reply code $code" >> "$GITHUB_STEP_SUMMARY"
+          done

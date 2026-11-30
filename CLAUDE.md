@@ -16,6 +16,7 @@ Every run happens in Anthropic's cloud. There is no local PC, no local folder, n
 | Phone dashboard pages | `index.html`, `app.js` in this repository, live at https://sterlingcalc.github.io/autonomous-venture-dashboard/ |
 | Profiles, PIN lock, admin screen | `profiles.js` (the screens) and `mailbox.js` (the rules, shared with the workflow) in this repository |
 | Files the app changes | `users.json`, `alerts.json`, `requests.json`, and `health.json` (website checks), saved by `tools/notify.mjs` |
+| Installing on iPhone and Windows | `manifest.webmanifest`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`, `sw.js`, and the "Install this app" pop-up in `index.html` and `app.js` |
 | Venture Guide pages | `guide.js` (draws the guide, shared) and `guide.html` (the printable copy) in this repository |
 | New websites | a new folder `sites/<short-name>/` in this repository, live at https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/<short-name>/ |
 
@@ -31,6 +32,14 @@ This repository is the only one the lab may read from or change. Never use any o
 - Sales in that block are not profit. Only change `total_profit_gbp` or a venture's `revenue_gbp` when the money is confirmed, as before.
 - Never put keys or shop addresses in `tools/sales-sync.config.json`.
 - When `index.html`, `app.js`, `guide.js`, `mailbox.js`, `profiles.js` or `guide.html` change, raise `ui_version` in `data.json` and every number after `?v=` in `index.html` and `guide.html`, so phones pick up the new screen.
+
+## Installing on iPhone and Windows
+
+Owner's request, 30 Nov 2026: the dashboard can be added to an iPhone or iPad home screen (Safari, Share, "Add to Home Screen") and installed on a Windows PC (Chrome or Edge), with no app store and nothing to pay. The steps are shown inside the app, from "Install this app" on the lock screen and "Install" in Settings.
+
+- `manifest.webmanifest` and the PNG icons are what make the browser offer to install it. Keep the 192 and 512 pixel icons, or Chrome and Edge stop offering. `apple-touch-icon.png` is the iPhone home screen icon and must stay a full square with no see-through corners.
+- `sw.js` keeps the screen files so the app opens with no signal. It always asks the internet first, and it must never keep `data.json`, `users.json`, `alerts.json`, `requests.json`, `health.json` or anything under `sites/`. If a new screen file is added, add it to the `FILES` list there and to the list in `check-live-site.yml`.
+- An installed copy is the same live page, so it updates by itself. There is nothing to rebuild or re-install.
 
 ## Profiles, PINs and saving from the app
 

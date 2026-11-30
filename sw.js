@@ -2,8 +2,9 @@
 // It always asks the internet first and only uses the saved copy when that fails.
 // It only looks after the dashboard's own few files (the screen and the printable Venture Guide page). Everything else on this address
 // (the figures in data.json, the profile and alert files, and the websites under sites/) is left completely alone.
-var CACHE = "vt-screen-v1";
-var FILES = ["", "index.html", "app.js", "guide.js", "mailbox.js", "profiles.js", "guide.html", "icon.svg", "manifest.webmanifest"];
+var CACHE = "vt-screen-v2";
+var FILES = ["", "index.html", "app.js", "guide.js", "mailbox.js", "profiles.js", "guide.html", "icon.svg", "manifest.webmanifest",
+  "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"];
 var scope = new URL(self.registration.scope);
 
 self.addEventListener("install", function (event) {
@@ -15,7 +16,15 @@ self.addEventListener("install", function (event) {
 });
 
 self.addEventListener("activate", function (event) {
-  event.waitUntil(self.clients.claim());
+  // Clear out saved copies left by an older version of this file, then start looking after open screens.
+  event.waitUntil(
+    caches.keys()
+      .then(function (names) {
+        return Promise.all(names.filter(function (n) { return n.indexOf("vt-screen-") === 0 && n !== CACHE; })
+          .map(function (n) { return caches.delete(n); }));
+      })
+      .then(function () { return self.clients.claim(); })
+  );
 });
 
 self.addEventListener("fetch", function (event) {

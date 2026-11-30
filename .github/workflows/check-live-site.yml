@@ -20,7 +20,7 @@ jobs:
           set -u
           BASE="https://sterlingcalc.github.io/autonomous-venture-dashboard"
           bad=0
-          for f in index.html app.js guide.js mailbox.js profiles.js guide.html sw.js icon.svg manifest.webmanifest data.json users.json alerts.json requests.json health.json google*.html; do
+          for f in index.html app.js guide.js mailbox.js profiles.js guide.html sw.js icon.svg icon-192.png icon-512.png icon-maskable-512.png apple-touch-icon.png manifest.webmanifest data.json users.json alerts.json requests.json health.json google*.html; do
             code=$(curl -s -o live.tmp -w '%{http_code}' "$BASE/$f?t=$(date +%s%N)")
             if cmp -s live.tmp "$f"; then same="same as main"; else same="not the same as main"; fi
             echo "$f: reply $code, $same"

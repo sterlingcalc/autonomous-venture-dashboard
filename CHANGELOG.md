@@ -4,6 +4,19 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (install on iPhone and Windows, 04:42 UTC)
+
+- **The dashboard can now be installed on an iPhone, an iPad and a Windows PC.** It sits on the home screen or desktop with its own icon and opens full screen like an app. There is no app store and nothing to pay.
+- **iPhone or iPad:** open the dashboard in Safari, tap the Share button, tap "Add to Home Screen", then "Add".
+- **Windows PC:** open the dashboard in Chrome or Edge and click the install picture at the end of the address bar, or press "Install now" inside the app.
+- **The steps are inside the app.** There is an "Install this app" button on the "Who's viewing?" screen and an "Install" button in Settings. The app works out which device it is on and shows those steps first.
+- Added proper app icons, so the home screen and taskbar show the green line on dark blue.
+- The installed app shows the same live figures, uses the same PINs, and still opens with no signal (showing the last figures it saved).
+- The printable Venture Guide now tells iPhone users how to save the PDF.
+- Tested in a phone-sized and a desktop-sized Chrome. Not yet tried on a real iPhone or Windows PC.
+- Nothing is waiting on the owner.
+- Money in: £0.00. Money out: £0.00.
+
 ## 2026-11-30 (4 more guides, 04:26 UTC)
 
 - **Published 4 new Fair Notice guides.** Fair Notice now has 11 pages: 2 checkers, a home page and 8 guides.

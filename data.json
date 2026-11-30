@@ -1,10 +1,14 @@
 {
-  "ui_version": 7,
-  "last_updated": "2026-11-30T04:33:00Z",
+  "ui_version": 8,
+  "last_updated": "2026-11-30T04:42:00Z",
   "total_profit_gbp": 0,
   "active_streams": 0,
   "working_on_now": "Growing Fair Notice. It now has 11 pages: 2 checkers, a home page and 8 guides. Next up: guides on other renting questions people search for, and watching for the pages to appear on Google.",
   "completed_today": [
+    {
+      "text": "The dashboard can now be installed on an iPhone or iPad home screen and on a Windows PC. Tap 'Install this app' on the 'Who's viewing?' screen, or 'Install' in Settings, for the steps",
+      "time": "2026-11-30T04:42:00Z"
+    },
     {
       "text": "You can now add and remove users yourself in 'Admin & Users'. The two placeholder profiles are gone, and so is the safety note",
       "time": "2026-11-30T04:33:00Z"

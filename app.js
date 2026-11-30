@@ -323,6 +323,95 @@
     if (dialog.close) dialog.close(); else dialog.removeAttribute("open");
   });
 
+  // ---------- installing on a home screen or desktop ----------
+
+  // The dashboard can be added to an iPhone home screen or installed on a Windows PC, where it opens
+  // like an app. There is no app store and nothing to pay. This pop-up shows the steps for each device.
+  var installBox = $("install");
+  var installOffer = null;   // Chrome and Edge hand over their own "Install" box when the page can be installed
+  var justInstalled = false;
+  var device = (function () {
+    var ua = navigator.userAgent || "";
+    if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return "ios";
+    if (/Android/.test(ua)) return "android";
+    if (/Windows/.test(ua)) return "windows";
+    if (/Macintosh/.test(ua)) return "mac";
+    return "";
+  })();
+  // True when this is already the installed app (or the Android app), not a browser tab.
+  function runningAsApp() {
+    if (guideInApp || navigator.standalone === true) return true;
+    try {
+      return window.matchMedia("(display-mode: standalone)").matches || window.matchMedia("(display-mode: window-controls-overlay)").matches;
+    } catch (e) { return false; }
+  }
+  function paintInstall() {
+    var asApp = runningAsApp() || justInstalled;
+    $("lock-install").classList.toggle("hidden", asApp);
+    $("install-row").textContent = asApp ? "Put this app on another device" : "Put this app on your home screen or desktop";
+    $("open-install").textContent = asApp ? "Show me how" : "Install";
+    $("install-title").textContent = asApp ? "Install on another device" : "Install this app";
+    $("install-lead").textContent = justInstalled
+      ? "Installed. Look for Venture Tracker on your home screen, desktop or Start menu."
+      : asApp
+        ? "This app is already installed here. To put it on another device, open the app's link there and follow the steps for that device."
+        : "Put Venture Tracker on your home screen or desktop. It is free, takes about a minute, and there is no app store.";
+    $("install-now-box").classList.toggle("hidden", !installOffer || asApp);
+    // Put this device's steps first and unfold them.
+    var steps = $("install-steps");
+    Array.prototype.forEach.call(steps.querySelectorAll(".how"), function (el) {
+      var mine = !asApp && el.getAttribute("data-device") === device;
+      var tag = el.querySelector(".yours");
+      if (mine && !tag) {
+        el.querySelector("summary").insertAdjacentHTML("beforeend", '<span class="yours">This device</span>');
+        steps.insertBefore(el, steps.firstChild);
+        el.open = true;
+      } else if (!mine && tag) tag.parentNode.removeChild(tag);
+    });
+  }
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault(); // keep the offer for the "Install now" button
+    installOffer = e;
+    paintInstall();
+  });
+  window.addEventListener("appinstalled", function () {
+    installOffer = null;
+    justInstalled = true;
+    paintInstall();
+  });
+  function openInstall() {
+    $("install-msg").textContent = "";
+    paintInstall();
+    if (installBox.showModal) installBox.showModal(); else installBox.setAttribute("open", "");
+  }
+  $("lock-install").addEventListener("click", openInstall);
+  $("open-install").addEventListener("click", function () {
+    if (dialog.close) dialog.close(); else dialog.removeAttribute("open");
+    openInstall();
+  });
+  $("close-install").addEventListener("click", function () {
+    if (installBox.close) installBox.close(); else installBox.removeAttribute("open");
+  });
+  $("install-now").addEventListener("click", function () {
+    var offer = installOffer;
+    if (!offer) return;
+    installOffer = null; // the browser lets each offer be used once
+    offer.prompt();
+    Promise.resolve(offer.userChoice).then(function (choice) {
+      if (choice && choice.outcome === "accepted") justInstalled = true;
+      else $("install-msg").textContent = "Not installed. You can still follow the steps below.";
+      paintInstall();
+    }, function () { paintInstall(); });
+  });
+  $("install-copy").addEventListener("click", function () {
+    var done = function (ok) {
+      $("install-msg").textContent = ok ? "Link copied. Paste it into the browser on the other device." : "The link is: " + LIVE_BASE;
+    };
+    try { navigator.clipboard.writeText(LIVE_BASE).then(function () { done(true); }, function () { done(false); }); }
+    catch (e) { done(false); }
+  });
+  paintInstall();
+
   // ---------- refreshing ----------
 
   $("refresh").addEventListener("click", function () { load(true); if (Profiles) Profiles.sync(); });

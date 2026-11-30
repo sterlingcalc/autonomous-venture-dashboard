@@ -6,8 +6,15 @@
 <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
 <title>Venture Tracker</title>
+<!-- Lets the dashboard be added to an iPhone home screen or installed on a Windows PC, where it opens like an app. -->
+<meta name="application-name" content="Venture Tracker">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ventures">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
   :root {
     --bg: #f5f6f8; --card: #ffffff; --text: #14161a; --muted: #5d6470; --line: #e4e7ec;
@@ -172,6 +179,16 @@
   .req-text { color: var(--text) !important; font-size: 15px !important; white-space: pre-wrap; overflow-wrap: anywhere; margin: 6px 0 8px !important; }
   .req .btnrow { margin: 0; }
   dialog details p { margin: 8px 0; }
+
+  /* "Install this app": the steps for each kind of device */
+  .lock-install { margin-top: 6px; }
+  .how { border-top: 1px solid var(--line); padding: 4px 0; }
+  .how summary { color: var(--text); font-weight: 600; font-size: 15px; padding: 10px 0; min-height: 40px; }
+  .how ol { margin: 0 0 12px; padding-left: 22px; }
+  .how li { font-size: 14px; margin: 8px 0; }
+  .how .yours { font-size: 12px; font-weight: 600; margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: var(--accent-bg); color: var(--accent); }
+  #install-now-box { margin-bottom: 14px; }
+  #install-now { width: 100%; padding: 12px; font-size: 16px; border-radius: 12px; }
 </style>
 </head>
 <body class="locked">
@@ -182,6 +199,7 @@
         <p class="sub" id="lock-msg">Loading profiles…</p>
         <div class="tiles" id="lock-tiles"></div>
         <button class="iconbtn hidden" id="lock-retry" type="button">Try again</button>
+        <div><button class="iconbtn lock-install hidden" id="lock-install" type="button">Install this app</button></div>
       </div>
       <div id="lock-pin" class="hidden">
         <div class="avatar big" id="pin-avatar"></div>
@@ -197,6 +215,55 @@
       </div>
     </div>
   </div>
+
+  <dialog id="install" aria-labelledby="install-title">
+    <h2 id="install-title" tabindex="-1" autofocus>Install this app</h2>
+    <p id="install-lead">Put Venture Tracker on your home screen or desktop. It is free, takes about a minute, and there is no app store.</p>
+    <div class="hidden" id="install-now-box">
+      <button class="iconbtn primary" id="install-now" type="button">Install now</button>
+    </div>
+    <p class="msg" id="install-msg" role="status"></p>
+    <div id="install-steps">
+      <details class="how" data-device="ios">
+        <summary>iPhone or iPad</summary>
+        <ol>
+          <li>Open this page in <b>Safari</b>.</li>
+          <li>Tap the <b>Share</b> button. It is a square with an arrow pointing up. If you cannot see it, tap the <b>•••</b> button first.</li>
+          <li>Scroll down the list and tap <b>Add to Home Screen</b>.</li>
+          <li>Tap <b>Add</b>. The app is now on your home screen. Tap it to open.</li>
+        </ol>
+      </details>
+      <details class="how" data-device="windows">
+        <summary>Windows PC</summary>
+        <ol>
+          <li>Open this page in <b>Chrome</b> or <b>Edge</b>.</li>
+          <li>Click the small <b>install</b> picture at the right-hand end of the address bar. It looks like a screen with a down arrow, or three squares and a plus.</li>
+          <li>Cannot see it? In Chrome, click <b>⋮</b>, then <b>Cast, save and share</b>, then the line that starts with <b>Install</b>. In Edge, click <b>⋯</b>, then <b>Apps</b>, then the line that starts with <b>Install</b>.</li>
+          <li>Click <b>Install</b>. The app opens in its own window, and you can keep it on your taskbar and Start menu.</li>
+        </ol>
+      </details>
+      <details class="how" data-device="android">
+        <summary>Android phone</summary>
+        <ol>
+          <li>Open this page in <b>Chrome</b>.</li>
+          <li>Tap <b>⋮</b> at the top, then <b>Add to Home screen</b>.</li>
+          <li>Tap <b>Install</b>. The app is now on your home screen.</li>
+        </ol>
+      </details>
+      <details class="how" data-device="mac">
+        <summary>Mac</summary>
+        <ol>
+          <li>In <b>Safari</b>: click <b>File</b>, then <b>Add to Dock</b>.</li>
+          <li>In <b>Chrome</b>: click <b>⋮</b>, then <b>Cast, save and share</b>, then the line that starts with <b>Install</b>.</li>
+        </ol>
+      </details>
+    </div>
+    <div class="btnrow">
+      <button class="iconbtn" id="install-copy" type="button">Copy the app's link</button>
+      <button class="iconbtn primary" id="close-install" type="button">Done</button>
+    </div>
+    <p id="install-tip">The installed app shows the same live figures and uses the same PIN.</p>
+  </dialog>
 
   <div id="app">
   <div id="ptr" aria-hidden="true"><span id="ptr-text">Pull down to refresh</span></div>
@@ -268,6 +335,7 @@
   <dialog id="settings" aria-labelledby="settings-title">
     <h2 id="settings-title">Settings</h2>
     <div class="setrow"><span>Light or dark</span><button class="iconbtn" id="theme" aria-label="Switch light or dark">◐</button></div>
+    <div class="setrow"><span id="install-row">Put this app on your home screen or desktop</span><button class="iconbtn" id="open-install" type="button">Install</button></div>
     <div class="setrow"><span></span><button class="iconbtn primary" id="close-settings">Done</button></div>
   </dialog>
 
@@ -324,9 +392,9 @@
   </dialog>
   </div>
 
-  <script src="guide.js?v=7"></script>
-  <script src="mailbox.js?v=7"></script>
-  <script src="profiles.js?v=7"></script>
-  <script src="app.js?v=7"></script>
+  <script src="guide.js?v=8"></script>
+  <script src="mailbox.js?v=8"></script>
+  <script src="profiles.js?v=8"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

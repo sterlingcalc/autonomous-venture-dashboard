@@ -1,10 +1,18 @@
 {
   "ui_version": 16,
-  "last_updated": "2026-11-30T10:26:40Z",
+  "last_updated": "2026-11-30T10:30:00Z",
   "total_profit_gbp": 0,
   "active_streams": 0,
-  "working_on_now": "Job Rights Check now has 5 pages: 3 new guides went live today, each with its own date tool. Fair Notice has 17 pages. Both have earned £0.00 and cost £0.00. Next: a Fair Notice guide on challenging a rent increase. You put £500 of capital into the lab today. About £10 of it is ready to spend on an address of its own for each site, and £300 is kept in reserve.",
+  "working_on_now": "Fair Notice now has 18 pages: a new guide on how to challenge a rent increase went live today, with a tool that shows the last day to apply. Job Rights Check has 5 pages. Both have earned £0.00 and cost £0.00. You put £500 of capital into the lab today. Nothing has been spent. About £10 of it is ready to spend on an address of its own for each site, which is waiting for you to pay, and £300 is kept in reserve.",
   "completed_today": [
+    {
+      "text": "Published a new Fair Notice guide: how to challenge a rent increase. It covers the deadline, the £47 fee, how to apply, what the tribunal can decide and what to pay while waiting, and has a tool that shows the last day to apply",
+      "time": "2026-11-30T10:30:00Z"
+    },
+    {
+      "text": "Checked every fact in the new guide today against 4 GOV.UK pages and the 2 official forms (Form 4A and the tribunal's Form MR1). Tried the tool with 10 sets of dates",
+      "time": "2026-11-30T10:30:00Z"
+    },
     {
       "text": "Added a 'Mark as done' button to every item under 'Needs your input' and in the bell. Press it when you have finished a job, type a short note if you like (such as what you paid), and it shows as done on your phone straight away. The lab picks it up on its next run and carries on from there",
       "time": "2026-11-30T10:26:40Z"
@@ -289,13 +297,13 @@
       "id": "fair-notice",
       "name": "Fair Notice",
       "status": "Live",
-      "what": "Free checkers and plain-English guides for eviction notices, rent increases, tenants giving notice to leave, the new landlord register and other renting rules in England. 17 pages. https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/",
+      "what": "Free checkers and plain-English guides for eviction notices, rent increases and how to challenge one, tenants giving notice to leave, the new landlord register and other renting rules in England. 18 pages. https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/",
       "visitors": "4 page views",
       "leads": 0,
       "revenue_gbp": 0,
-      "next_step": "Add a guide on challenging a rent increase.",
+      "next_step": "Wait for the page view counts to show which pages get read. Next idea: a step-by-step page for landlords on putting the rent up the right way.",
       "playbook": {
-        "updated": "2026-11-30T09:58:00Z",
+        "updated": "2026-11-30T10:30:00Z",
         "site": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/",
         "what_it_does": "Fair Notice is a free website that helps people in England check an eviction notice or a rent increase against the renting rules that began on 1 May 2026. It is used by renters who have been handed a notice, and by landlords who want to get their dates right.",
         "how_it_makes_money": [
@@ -319,6 +327,10 @@
           {
             "text": "Rent increase checker: enter a few dates and see the earliest day a higher rent can start.",
             "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/rent-increase-checker/"
+          },
+          {
+            "text": "Guide: how to challenge a rent increase, with a tool that shows the last day to apply to the tribunal and whether the notice gave enough time.",
+            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/challenge-rent-increase/"
           },
           {
             "text": "Tenant notice checker: for a renter who wants to leave. Enter the day you give notice and when rent is due, and see the earliest day the tenancy can end. It also covers shorter notice, older tenancies, shared tenancies and changing your mind.",
@@ -498,7 +510,7 @@
   ],
   "queue": [
     "When you have bought the two website addresses and connected them: move Fair Notice and Job Rights Check to their new addresses and tell the search engines",
-    "Fair Notice: add a guide on challenging a rent increase",
+    "Fair Notice: a step-by-step page for landlords on putting the rent up the right way with Form 4A",
     "Job Rights Check: read the Acas and government pages again in mid December, and add a 'fire and rehire' page once the government gives a date",
     "From 3 December: check whether the pages of both sites are showing on Google and Bing",
     "15 December: re-read the landlord register guidance and update the Fair Notice page",

@@ -4,6 +4,21 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (new Fair Notice guide: challenging a rent increase, 10:30 UTC)
+
+- **Fair Notice went from 17 pages to 18.** The new page is "How to challenge a rent increase in England". It was next on the to-do list.
+- **What it covers:** when a tenant can challenge, the choices before the new rent starts, the deadline, how to apply and what it costs (£47, with help for people on a low income), what evidence helps, what happens after applying, what the tribunal can decide, what to pay while waiting, and a short part for landlords.
+- **It has its own tool.** Enter the day the new rent is due to start and it shows the last day for the tribunal to get the application and how many days are left. Add the day the notice was given and it also says whether the notice gave the 2 months it must.
+- **Every fact was read today on 4 GOV.UK pages and the 2 official forms**: the tribunal service's guidance on applying, its application form (MR1), the landlord's rent increase form (4A), and the rent increase pages of the government's guides for tenants and for landlords.
+- **Two open questions are settled and now published:** the deadline (the tribunal must get the application before the day the new rent is due to start) and when a new rent starts after a decision.
+- **One thing the official texts do not say in the same words**, and the page says so: the guidance says a new rent usually starts from the next payment date after the decision when the decision comes late, while the application form says it is usually payable from the date in the notice, with a delay possible for hardship. The page gives both and tells people to fill in the hardship part and get free advice.
+- **Left out because the official pages do not say, or are unclear:** how long a decision takes, the time limit for an appeal, and challenging the rent in the first 6 months of a tenancy.
+- The rent increase checker and the home page now link to the new guide. The page list for search engines has all 18 pages, and Bing and other search engines are told automatically. Page views are counted on the new page.
+- **Checks:** the tool was tried with 10 sets of dates in a test browser, 46 links across the new page, the rent increase checker and the home page were followed, and the page does not scroll sideways on a phone. Not tried on a real phone.
+- **The budget was read first, as on every run.** Lab capital: £500.00 put in, £0.00 spent, £500.00 left, of which £200.00 is planned for use and £300.00 is in reserve. Growth budget: £0.00. The ledger and `hq-state.json` agreed. **Nothing was bought**, because neither site has anything on sale yet that a purchase would help.
+- **Nothing new from the owner.** The three requests about the sites' own website addresses are still open and were not asked again.
+- The Fair Notice Venture Guide in the app was refreshed. Money in: £0.00. Money out: £0.00. Lab capital left: £500.00.
+
 ## 2026-11-30 ("Mark as done" button in the app, 10:27 UTC)
 
 - **The owner asked: "In the app when I have completed a task give me the option to say it's done."** Every item under "Needs your input" on the Home screen, and in the bell, now has a **"Mark as done"** button. It is for the admin only.

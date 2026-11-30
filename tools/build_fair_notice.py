@@ -625,6 +625,11 @@ SRC_REGISTER = "https://www.gov.uk/guidance/register-your-rental-property-servic
 SRC_LEAVE = "https://www.gov.uk/assured-tenancy-agreements-a-guide-for-landlords/if-your-tenant-wants-to-leave"
 SRC_BEFORE = "https://www.gov.uk/assured-tenancy-agreements-a-guide-for-landlords/if-the-tenancy-started-before-1-may-2026"
 SRC_ENDING = "https://www.gov.uk/assured-tenancy-agreements-a-guide-for-landlords/ending-a-tenancy"
+SRC_T_RENT = "https://www.gov.uk/assured-periodic-tenancies-tenants/rent-increases"
+SRC_MR = "https://www.gov.uk/guidance/apply-for-an-open-market-rent-determination"
+SRC_L_RENT = "https://www.gov.uk/assured-tenancy-agreements-a-guide-for-landlords/rent-increases"
+SRC_FORMS = "https://www.gov.uk/guidance/assured-tenancy-forms-for-privately-rented-properties-from-1-may-2026#form-4a"
+SRC_HELP_FEES = "https://www.gov.uk/get-help-with-court-fees"
 SRC_REGISTER_NEWS ="https://www.gov.uk/government/news/stronger-protections-and-greater-confidence-for-renters"
 
 # Landlord register: the 9 regions and their 3-month sign-up windows, read from the GOV.UK guidance
@@ -652,6 +657,176 @@ LR_ROWS = "\n".join(f"<tr><td>{e(n)}</td><td>{_long(a)}</td><td>{_long(b)}</td><
 LR_JS = "var LR_REGIONS=" + json.dumps(LR_REGIONS, separators=(",", ":")) + ";\n"
 
 TOPICS = [
+    {
+        "path": "challenge-rent-increase/",
+        "short": "Challenging a rent increase",
+        "card": "How a tenant can ask a tribunal to decide the rent, the deadline, the £47 fee, and a checker that shows your last day to apply.",
+        "title": "How to challenge a rent increase in England: deadline, £47 fee and what the tribunal does",
+        "desc": "A private tenant in England can ask the First-tier Tribunal to decide a rent increase. The tribunal must get the application before the new rent starts. Check your last day, free.",
+        "h1": "How to challenge a rent increase in England",
+        "lead": "If you rent privately in England and think a rent increase is above the going rate, or that the notice is wrong, you can ask the First-tier Tribunal to decide. The tribunal must get your application before the day the new rent is due to start. This checker shows your last day.",
+        "facts": [("Deadline", "Before the start date on the notice"),
+                  ("Fee", "£47, with help if you are on a low income"),
+                  ("How to apply", "Form MR1: online, by email or by post"),
+                  ("The most you can be made to pay", "The rent the landlord first proposed")],
+        "tool": """
+<h2>Find your last day to apply</h2>
+<div class="card">
+<label for="crstart">Date the new rent is due to start
+<span class="hint">On Form 4A this is the answer to question 4.6.</span></label>
+<input type="date" id="crstart">
+<label for="crgiven">Date you were given the notice (optional)
+<span class="hint">Add this to check that the notice gave you enough time.</span></label>
+<input type="date" id="crgiven">
+<button id="crgo" type="button">Check my dates</button>
+</div>
+<div id="crout" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+function warn(t,x){$('crout').innerHTML='<div class="result warn"><div class="big">'+t+'</div>'+(x||'')+'</div>';}
+$('crgo').addEventListener('click',function(){
+  var out=$('crout'),start=parseDay($('crstart').value),given=parseDay($('crgiven').value),now=parseDay(today());
+  if(!start){warn('Please enter the date the new rent is due to start.');return;}
+  if(given&&given>=start){warn('The notice date is on or after the start date.','Please check the two dates.');return;}
+  var old=given&&given<parseDay('2026-05-01');
+  var last=addDays(start,-1),left=Math.round((last-now)/86400000),cls='result',h;
+  if(left<0){
+    cls='result bad';
+    h='<div class="big">The time to apply looks to have passed</div>The tribunal had to get your application before <b>'+nice(start)+'</b>. Get free advice straight away if you still want to challenge the rent.';
+  }else{
+    h='<div class="big">Last day: '+nice(last)+'</div>The tribunal must <b>get</b> your application before '+nice(start)+', the day the new rent is due to start. '
+      +(left===0?'<b>That means today.</b>':(left===1?'<b>That is tomorrow.</b>':'That is <b>'+left+' days</b> from today.'))
+      +' Apply in time even if you are still collecting your evidence.';
+    if(left<=7)cls='result warn';
+  }
+  var li=[];
+  if(given){
+    var need=old?addMonths(given,1):addMonths(given,2);
+    if(old){
+      li.push('Your notice was given before 1 May 2026, so the older rules apply to it: the notice had to give at least <b>1 month</b>, and there is <b>no fee</b> to apply.');
+      if(start<need)li.push('<b>The notice looks too short.</b> One month from the day it was given is '+nice(need)+'. You can ask the tribunal to look at this as well.');
+    }else{
+      if(start<need){li.push('<b>The notice looks too short.</b> It must be given at least 2 months before the new rent starts, and 2 months from the day it was given is '+nice(need)+'. You can ask the tribunal to look at this as well as the amount.');if(cls==='result')cls='result warn';}
+      else li.push('The notice gave at least 2 months: 2 months from the day it was given is '+nice(need)+'.');
+      if(left>=0)li.push('The fee to apply is <b>£47</b>. You may get help with it if you are on a low income.');
+    }
+  }else if(left>=0)li.push('The fee to apply is <b>£47</b> for a notice given on or after 1 May 2026. You may get help with it if you are on a low income.');
+  if(left>=0)li.push('Tell your landlord you have applied, or they may assume you agree to the new rent.');
+  out.innerHTML='<div class="'+cls+'">'+h+(li.length?'<ul><li>'+li.join('</li><li>')+'</li></ul>':'')+'<p style="margin:10px 0 0">This checks dates only. If you send the form by post, allow extra days for it to arrive.</p></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>When you can challenge a rent increase</h2>
+<p>A private landlord in England has to propose a new rent on <b>Form 4A</b> ("Landlord's notice proposing a new rent"). The form itself says a tenant can send the rent to the tribunal for two kinds of reason:</p>
+<ul>
+<li><b>The new rent is higher than the market rate.</b> GOV.UK calls this the "open market rent": the rent the landlord would expect to get if they let the home again on the open market.</li>
+<li><b>There is another problem with the notice</b>, for example it was not given at least 2 months before the new rent starts.</li>
+</ul>
+<p>The notes on Form 4A list the timing rules a notice has to meet:</p>
+<ul>
+<li>it must be given <b>at least 2 months</b> before the new rent can start</li>
+<li>the first increase cannot start until <b>52 weeks</b> after the tenancy began</li>
+<li>in most cases, a later increase must be <b>at least 52 weeks</b> after the one before</li>
+<li>the new rent must start at the <b>beginning of a rent period</b></li>
+</ul>
+<p>To check the timing of a notice, use the <a href="../rent-increase-checker/">rent increase checker</a>.</p>
+
+<h2>Your choices before the new rent starts</h2>
+<p>If you take no action, the new rent starts on the date in the notice. Form 4A says that if you do not accept it, you must act <b>before that date</b>. You can:</p>
+<ul>
+<li><b>Agree something different with your landlord, in writing.</b> The form says the two of you can agree to change the increase or to delay it.</li>
+<li><b>Ask the First-tier Tribunal to decide.</b> This is an independent tribunal that deals with housing disputes.</li>
+</ul>
+
+<h2>The deadline</h2>
+<ul>
+<li>The tribunal must <b>receive</b> your application <b>before the start date</b> of the new rent given in the notice.</li>
+<li>GOV.UK says to apply by then <b>even if you are still collecting your evidence</b>.</li>
+</ul>
+
+<h2>How to apply</h2>
+<ul>
+<li>Use <b>Form MR1</b>, "Apply for an open market rent determination". You can <a href="{SRC_MR}" rel="noopener">apply online, by email or by post on GOV.UK</a>.</li>
+<li>It costs <b>£47</b>. There is no fee if your notice is dated before 1 May 2026, or if you live in a social rented home.</li>
+<li>You may be able to <a href="{SRC_HELP_FEES}" rel="noopener">get help with the fee</a> if you have little or no savings and get certain benefits or are on a low income.</li>
+<li>You will need a <b>copy of your tenancy agreement</b> (or a good reason why you do not have one), your <b>landlord's name, address and contact details</b>, and a <b>copy of the landlord's notice</b>.</li>
+<li>If you <b>only</b> want to challenge whether the notice is legally valid, and not the amount, GOV.UK says you must use the paper MR1 form.</li>
+<li>If you apply online, the tribunal sends your landlord a copy. If you apply by email or post, you should send a copy to your landlord or their agent yourself.</li>
+<li><b>Tell your landlord you have applied.</b> Form 4A warns that they may otherwise assume you agree to the new rent.</li>
+</ul>
+
+<h2>Evidence that helps</h2>
+<ul>
+<li>A <b>recent photo of each room</b>, and any floor plans.</li>
+<li><b>Rents for similar homes nearby.</b> GOV.UK says evidence from lettings that were actually agreed is stronger.</li>
+<li><b>The condition of your home.</b> Form 4A says the tribunal can take this into account when deciding the rent.</li>
+</ul>
+
+<h2>What happens after you apply</h2>
+<ul>
+<li>Your landlord has <b>28 days</b> to reply if they want to, on a form called MR2. They must send you a copy.</li>
+<li>You can answer their reply on a form called MR3. The MR1 form gives you <b>14 days</b> for this.</li>
+<li>The tribunal decides whether it needs to inspect the home or hold a hearing. <b>The decision is often made on the documents alone.</b></li>
+<li>A hearing, if there is one, can be in person or online.</li>
+</ul>
+
+<h2>What the tribunal can decide</h2>
+<ul>
+<li>Its job is to decide what the <b>open market rent</b> for your home should be.</li>
+<li>Form 4A says the amount it decides <b>might be higher or lower</b> than the rent your landlord proposed, but you <b>will not have to pay more than the rent the landlord first proposed</b>.</li>
+<li>If the tribunal decides the <b>notice is not valid</b>, it does not set a rent, and you do not need to pay the proposed new rent.</li>
+</ul>
+
+<h2>What you pay while you wait, and when a new rent starts</h2>
+<ul>
+<li>Form 4A says you <b>do not have to pay the new amount until the tribunal has made its decision</b>. Your current rent is still due as normal.</li>
+<li>GOV.UK says the tribunal usually decides the new rent is payable <b>from the start date in the landlord's notice</b>, if that date is after the tribunal's decision.</li>
+<li>If the decision comes <b>after</b> that date, GOV.UK says any new rent will usually start from the <b>next payment date after the decision</b>.</li>
+<li><b>If paying from the proposed date would cause you hardship</b>, you can ask for the payment date to be put back. You must give full details of your money situation in the application and explain why.</li>
+</ul>
+
+<h2>Changing your mind, and appeals</h2>
+<ul>
+<li>You can <b>withdraw</b> your application before the rent is set, but the tribunal has to agree.</li>
+<li>If you do not agree with the decision, you can <b>apply for permission to appeal</b>. You must give your reasons.</li>
+</ul>
+
+<h2>If you are a landlord</h2>
+<ul>
+<li><b>Use Form 4A and give at least 2 months.</b> A notice that breaks the timing rules can be challenged for that alone. Check your dates with the <a href="../rent-increase-checker/">rent increase checker</a>.</li>
+<li><b>You have 28 days to reply</b> to a tenant's application, on form MR2. You must copy in the tenant and the tribunal.</li>
+<li><b>Bring evidence of rents for similar homes nearby.</b> Lettings that were actually agreed carry more weight.</li>
+<li><b>The tenant will not be made to pay more than you first proposed</b>, even if the tribunal puts the market rent higher.</li>
+<li><b>You and the tenant can still agree</b> in writing to change or delay the increase before the start date.</li>
+</ul>
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>How long a decision takes.</b></li>
+<li><b>Exactly the same thing about the start date.</b> The MR1 form puts it more briefly than the GOV.UK guide: it says the tribunal usually decides the new rent is payable from the date in the notice, and that it can order a delay where paying from that date would cause undue hardship. If the date matters to you, fill in the hardship part of the form and get free advice from {ADVICE}.</li>
+</ul>
+""",
+        "faq": [("How long do I have to challenge a rent increase?",
+                 "The First-tier Tribunal must receive your application before the start date of the new rent given in the landlord's notice. On Form 4A that date is the answer to question 4.6. GOV.UK says to apply by then even if you are still collecting your evidence."),
+                ("How much does it cost to challenge a rent increase?",
+                 "The application costs £47. There is no fee if the notice is dated before 1 May 2026 or if you live in a social rented home. You may get help with the fee if you have little or no savings and get certain benefits or are on a low income."),
+                ("Can the tribunal put my rent up by more than my landlord asked for?",
+                 "Form 4A says the amount the tribunal decides might be higher or lower than the rent the landlord proposed, but you will not be required to pay more than the rent the landlord first proposed."),
+                ("Do I have to pay the higher rent while the tribunal decides?",
+                 "Form 4A says you do not have to pay the new rent amount until the tribunal has made its decision. Your current rent is still due as normal."),
+                ("What form do I use to challenge a rent increase?",
+                 "Form MR1, 'Apply for an open market rent determination'. You can apply online, by email or by post. If you only want to challenge whether the notice is legally valid, GOV.UK says you must use the paper MR1 form."),
+                ("What happens if I do nothing about a rent increase notice?",
+                 "The new rent starts on the date given in the notice. To stop that, you must either agree something different with your landlord in writing, or make sure the tribunal receives your application, before that date.")],
+        "sources": [(SRC_MR, "Apply for an open market rent determination (with Form MR1)"),
+                    (SRC_FORMS, "Form 4A: Landlord's notice proposing a new rent"),
+                    (SRC_T_RENT, "Rent increases: a guide for tenants"),
+                    (SRC_L_RENT, "Rent increases: a guide for landlords")],
+    },
     {
         "path": "tenant-notice-to-leave/",
         "short": "Tenant giving notice to leave",
@@ -1393,7 +1568,7 @@ home = f"""
 <li><b>You do not have to leave when the notice runs out.</b> The landlord has to ask a court for a possession order first.</li>
 <li><b>"No-fault" section 21 notices are on the way out.</b> One given before 1 May 2026 usually cannot be used to start an eviction after 31 July 2026.</li>
 <li><b>Rent can go up once a year at most</b>, and not in the first 12 months of a new tenancy. The landlord must use Form 4A and give at least 2 months' notice.</li>
-<li><b>Tenants can challenge a rent increase</b> that is above the market rent by asking the First-tier Tribunal to decide.</li>
+<li><b>Tenants can <a href="challenge-rent-increase/">challenge a rent increase</a></b> that is above the market rent by asking the First-tier Tribunal to decide.</li>
 <li><b>Rent in advance is capped.</b> After you sign, a landlord can ask for no more than 1 month's rent in advance, and nothing before you sign.</li>
 <li><b>No bidding wars.</b> The advert must show a price and the landlord cannot accept or encourage offers above it.</li>
 <li><b>Tenants can leave with 2 months' notice</b>, given in writing. A shorter time can be agreed in writing. Find <a href="tenant-notice-to-leave/">the earliest day your tenancy can end</a>.</li>
@@ -1552,7 +1727,7 @@ rent = f"""
 </div>
 <div id="out" aria-live="polite"></div>
 
-<div class="note"><b>Important:</b> this checks the timing rules only. It does not tell you whether the new rent is a fair amount. If you think an increase is above the market rent, you can ask the First-tier Tribunal to decide.</div>
+<div class="note"><b>Important:</b> this checks the timing rules only. It does not tell you whether the new rent is a fair amount. If you think an increase is above the market rent, you can ask the First-tier Tribunal to decide. See <a href="../challenge-rent-increase/">how to challenge a rent increase</a>.</div>
 
 <h2>The rent increase rules in England</h2>
 <ul>
@@ -1562,7 +1737,7 @@ rent = f"""
 <li>This process must be followed <b>every time</b>, even if the landlord and tenant have already agreed the increase between themselves.</li>
 <li>The next increase cannot start until <b>at least a year after the last one took effect</b>. That includes increases made before 1 May 2026.</li>
 <li>The form can be handed over in person, sent by post, or sent by email if the tenancy agreement allows email.</li>
-<li>A tenant who thinks the new rent is higher than the open market rent can ask the <b>First-tier Tribunal</b> to decide what the rent should be.</li>
+<li>A tenant who thinks the new rent is higher than the open market rent can ask the <b>First-tier Tribunal</b> to decide what the rent should be. The tribunal must get the application before the new rent starts: see <a href="../challenge-rent-increase/">how to challenge a rent increase</a>.</li>
 </ul>
 <p>Sources: GOV.UK, <a href="{SRC_RENT}" rel="noopener">Rent increases: a guide for landlords</a> and <a href="{SRC_TENANTS}" rel="noopener">Renters' Rights Act: overview for tenants</a>. Checked on {CHECKED}.</p>
 """

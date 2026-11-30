@@ -1,5 +1,5 @@
 {
-  "_note": "Profiles for the dashboard lock screen. Each PIN is saved as a SHA-256 hash of that user's own random salt and the PIN. Honest limit: this file is public and a 4-digit PIN has only 10,000 possibilities, so the PIN is a convenience lock, not real security. Changes are made in the app (through the mailbox) and saved here by tools/notify.mjs. Starting PINs: admin 0000, standard users 1111.",
+  "_note": "Profiles for the dashboard lock screen. Each PIN is saved as a SHA-256 hash of that user's own random salt and the PIN. Honest limit: this file is public and a 4-digit PIN has only 10,000 possibilities, so the PIN is a convenience lock, not real security. Changes are made in the app (through the mailbox) and saved here by tools/notify.mjs. Starting PINs: admin 0000, standard users 1111. The two standard profiles start hidden until the admin shows them in Admin & Users.",
   "updated": "2026-11-30T04:00:00Z",
   "mailbox": "vt-mail-8d3914f57d2ec581728c2279",
   "users": [
@@ -15,7 +15,7 @@
       "id": "user1",
       "name": "User 1",
       "role": "standard",
-      "enabled": true,
+      "enabled": false,
       "salt": "ff51ebda3baf6525b9f3d5f15e4bc385",
       "pin_hash": "e4bc4b5f0b766f21f54cdd5839a0da65f742b886dd35c876c24bbc2e378b5953"
     },
@@ -23,7 +23,7 @@
       "id": "user2",
       "name": "User 2",
       "role": "standard",
-      "enabled": true,
+      "enabled": false,
       "salt": "6fd6ee1f1fb184f560d54acb5f36a4eb",
       "pin_hash": "9c50361279b157fd447e9522382ee43275339435b7d08be4909fd13c48f2e48b"
     }

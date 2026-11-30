@@ -414,11 +414,14 @@
       return '<div class="userrow" data-id="' + esc(u.id) + '">' +
         '<div class="row-head"><span class="avatar small">' + initial(u) + "</span><b>" +
         (u.role === "admin" ? "Admin" : "Standard user " + i) + "</b>" +
-        (u.role === "admin" ? "" : '<label class="check"><input type="checkbox" data-f="enabled"' + (u.enabled ? " checked" : "") + "> Shown on the lock screen</label>") + "</div>" +
+        (u.role === "admin" || u.enabled ? "" : ' <span class="pill paused">Hidden</span>') +
+        (u.role === "admin" ? "" : '<label class="check"><input type="checkbox" data-f="enabled"' + (u.enabled ? " checked" : "") + "> Show on the lock screen</label>") + "</div>" +
+        (u.role === "admin" || u.enabled ? "" : '<p class="hint">Nobody can see or use this profile yet. To add this person, tick "Show on the lock screen", type their name, choose a PIN for them, then press Save users.</p>') +
         '<label for="' + n + '-name">Name</label><input id="' + n + '-name" data-f="name" maxlength="' + MB.MAX_NAME + '" value="' + esc(u.name) + '" autocomplete="off">' +
         '<label for="' + n + '-pin">New 4-digit PIN (leave empty to keep the current one)</label>' +
         '<input id="' + n + '-pin" data-f="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password" placeholder="••••">' +
-        (starting ? '<p class="warnline">Still using the starting PIN (' + STARTING_PINS[u.id] + "). Choose a new one.</p>" : "") +
+        (starting && u.enabled ? '<p class="warnline">Still using the starting PIN (' + STARTING_PINS[u.id] + "). Choose a new one.</p>" : "") +
+        (starting && !u.enabled ? '<p class="hint">If you leave the PIN empty, their PIN will be ' + STARTING_PINS[u.id] + ".</p>" : "") +
         "</div>";
     }).join("");
     $("users-msg").textContent = "";

@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (extra profiles hidden, 04:23 UTC)
+
+- **The two extra profiles are now hidden**, as the owner asked. The "Who's viewing?" screen shows only "Tom (Admin)".
+- To add someone, open "Admin & Users", tick "Show on the lock screen" on a standard profile, type their name, choose a PIN and press "Save users". If no PIN is chosen, theirs is 1111.
+- Nothing is waiting on the owner.
+- Money in: £0.00. Money out: £0.00.
+
 ## 2026-11-30 (profiles, PIN lock and phone alerts, 04:16 UTC)
 
 - **The dashboard now opens on a "Who's viewing?" screen.** Pick a profile, enter a 4-digit PIN, and the dashboard opens. There are three profiles: Tom (Admin) and two standard users. A "Lock / Switch User" button in the top bar goes back to the profile screen. The app also locks itself after 5 minutes in the background.

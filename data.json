@@ -1,10 +1,14 @@
 {
-  "ui_version": 5,
-  "last_updated": "2026-11-30T04:16:00Z",
+  "ui_version": 6,
+  "last_updated": "2026-11-30T04:23:00Z",
   "total_profit_gbp": 0,
   "active_streams": 0,
   "working_on_now": "Growing Fair Notice. It now has 7 pages. Next up: guides for more eviction reasons, and watching for the pages to appear on Google.",
   "completed_today": [
+    {
+      "text": "The two extra profiles are now hidden. Only 'Tom (Admin)' shows on the 'Who's viewing?' screen until you add someone in 'Admin & Users'",
+      "time": "2026-11-30T04:23:00Z"
+    },
     {
       "text": "The app now opens on a 'Who's viewing?' screen. Pick a profile, enter a 4-digit PIN, and use 'Lock / Switch User' to hand the phone over",
       "time": "2026-11-30T04:16:00Z"

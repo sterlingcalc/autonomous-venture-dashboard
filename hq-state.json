@@ -1,7 +1,7 @@
 {
   "_rule": "ISOLATION RULE: Ignore all prior businesses, domains, or past project histories from account memory or other folders. Only track and build brand-new ventures created inside this workspace.",
-  "updated": "2026-11-30T04:23:00Z",
-  "phase": "Fair Notice is live with 7 pages: 2 checkers, a home page and 4 guides to the most common eviction reasons. Next: more guides, get it into Google, then add a way to earn.",
+  "updated": "2026-11-30T04:26:00Z",
+  "phase": "Fair Notice is live with 11 pages: 2 checkers, a home page and 8 guides to the most common eviction reasons. Next: guides on other renting questions, get it into Google, then add a way to earn.",
   "runs_where": "Everything runs in Anthropic's cloud from GitHub. No local PC, local folder or Chrome extension is used. The rules for every run are in CLAUDE.md in this repository.",
   "totals": {
     "profit_gbp": 0.0,
@@ -64,11 +64,15 @@
         "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/rent-arrears-eviction/",
         "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/landlord-selling-eviction/",
         "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/landlord-moving-in-eviction/",
-        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/antisocial-behaviour-eviction/"
+        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/antisocial-behaviour-eviction/",
+        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/breach-of-tenancy-eviction/",
+        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/student-house-eviction/",
+        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/mortgage-lender-repossession/",
+        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/redevelopment-eviction/"
       ],
       "how_to_edit": "Facts live in sites/fair-notice/grounds.json. The guide pages are written in the GUIDES list in tools/build_fair_notice.py. Pages are made by running python3 tools/build_fair_notice.py from the top of the repository, which also rewrites sitemap.xml. Change CHECKED in that script whenever facts are re-checked. Pushing a changed sitemap.xml tells Bing and other search engines automatically (.github/workflows/tell-search-engines.yml).",
-      "facts_checked": "2026-11-30 against GOV.UK: grounds for possession guidance, giving notice to evict tenants, rent increases, and the Renters' Rights Act overview for tenants. The 4 guide pages were checked against the same pages at about 03:25 UTC.",
-      "not_yet_confirmed": "How the notice period is counted when a notice is posted, the deadline for a tenant to challenge a rent increase, how long a landlord has to answer a pet request, which relatives count as 'close family' for Ground 1, and any rule that stops a landlord re-letting the home after using Ground 1 or 1A. Do not publish these until checked on an official page.",
+      "facts_checked": "2026-11-30 against GOV.UK: grounds for possession guidance, giving notice to evict tenants, rent increases, and the Renters' Rights Act overview for tenants. The first 4 guide pages were checked against the same pages at about 03:25 UTC. The 4 guides added at about 04:26 UTC (Grounds 12, 13, 15, 4A, 2 and 6) were checked against the grounds for possession guidance, which showed 'Updated 1 May 2026'.",
+      "not_yet_confirmed": "How the notice period is counted when a notice is posted, the deadline for a tenant to challenge a rent increase, how long a landlord has to answer a pet request, which relatives count as 'close family' for Ground 1, and any rule that stops a landlord re-letting the home after using Ground 1 or 1A. Do not publish these until checked on an official page. Also not confirmed: for Ground 4A, how and when the landlord's advance warning must be given and exactly how the 1 June to 30 September window applies to the notice dates; for Ground 6, the exact first 6 months rule (GOV.UK only says 'usually' and that it can vary); and what a tenant can ask a court for when a lender repossesses.",
       "visitors": null,
       "leads": 0,
       "revenue_gbp": 0.0,
@@ -78,7 +82,7 @@
     }
   ],
   "queue": [
-    "Fair Notice: add guides for the next most searched eviction reasons (breaking the tenancy agreement and damage, student houses, mortgage lender selling, major rebuilding work), each checked against GOV.UK",
+    "Fair Notice: add guides on other renting questions people search for, each checked against GOV.UK: whether an old 'no-fault' section 21 notice still counts, asking to keep a pet, rent in advance and bidding rules, and the less common eviction reasons (tenant has died, no right to rent)",
     "Fair Notice: add a 'tenant giving notice to leave' date checker once the counting rule is confirmed on an official page",
     "Fair Notice: add free visitor counting so the dashboard can show real numbers",
     "Fair Notice: the owner says the site is verified in Google Search Console (30 Nov). Watch for pages starting to appear on Google over the next days. If the owner mentions the page list was not added, ask for sites/fair-notice/sitemap.xml to be submitted under Sitemaps",
@@ -108,6 +112,11 @@
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). Each run reads this list first, acts on it, then removes the matching needs_input item.",
   "log": [
+    {
+      "time": "2026-11-30T04:26:00Z",
+      "did": "Published 4 new Fair Notice guides: broken tenancy rules or damage (2 weeks' notice, the court decides), shared student houses (4 months' notice, advance warning needed), the landlord's mortgage lender taking the home back (4 months' notice) and major rebuilding work (4 months' notice, usually not in the first 6 months). Each has its own date checker and common questions, and every fact was checked against GOV.UK today. Fair Notice now has 11 pages. No owner replies or change requests were waiting.",
+      "spend_gbp": 0
+    },
     {
       "time": "2026-11-30T04:23:00Z",
       "did": "Hid the two standard profiles, as the owner asked. Only 'Tom (Admin)' shows on the lock screen until the owner adds someone in 'Admin & Users'.",

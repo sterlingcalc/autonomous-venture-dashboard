@@ -4,6 +4,20 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (4 more guides, 04:26 UTC)
+
+- **Published 4 new Fair Notice guides.** Fair Notice now has 11 pages: 2 checkers, a home page and 8 guides.
+- **Broken tenancy rules or damage:** 2 weeks' notice, and the court decides whether eviction is reasonable.
+- **Student houses:** 4 months' notice, the landlord must have warned the tenants in advance, and it cannot be used if the tenancy was agreed more than 6 months before it started.
+- **Mortgage lender taking the home back:** 4 months' notice, and the tenant only has to leave on the date a court sets.
+- **Major rebuilding work:** 4 months' notice, and usually not in the first 6 months of a tenancy.
+- Each guide has its own date checker, a worked example, tips for tenants and for landlords, and answers to common questions.
+- Every fact was checked against GOV.UK today. A few details the official page does not spell out were left out, and are listed in `hq-state.json` so they are not published by mistake.
+- Bing and other search engines are told about the new pages automatically.
+- No owner replies or change requests were waiting. Nothing is waiting on the owner.
+- Money in: £0.00. Money out: £0.00. Visitors are not counted yet.
+- Next: guides on other renting questions people search for.
+
 ## 2026-11-30 (extra profiles hidden, 04:23 UTC)
 
 - **The two extra profiles are now hidden**, as the owner asked. The "Who's viewing?" screen shows only "Tom (Admin)".

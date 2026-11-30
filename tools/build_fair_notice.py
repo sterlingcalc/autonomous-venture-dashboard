@@ -335,6 +335,262 @@ GUIDES = [
                 ("Does the behaviour have to happen inside the home?",
                  "No. For Ground 14 the behaviour can happen in the home or nearby.")],
     },
+    {
+        "path": "breach-of-tenancy-eviction/",
+        "grounds": ["12", "13", "15"],
+        "short": "Broken tenancy rules or damage",
+        "card": "The 2 weeks' notice rule when a tenant has broken the tenancy agreement or let the home or furniture get worse, and why the court decides.",
+        "title": "Eviction for breaking the tenancy agreement or damage in England (Grounds 12, 13 and 15)",
+        "desc": "Plain-English guide to eviction for breaking a tenancy agreement or damaging the home in England after 1 May 2026. 2 weeks' notice, why the court decides, and a free date checker.",
+        "h1": "Eviction for breaking the tenancy agreement or damage in England",
+        "lead": "A landlord in England can give 2 weeks' notice if a tenant has broken a rule in the tenancy agreement, or has let the home or its furniture get worse. None of these reasons is automatic: a court decides whether it is reasonable to order the tenant to leave.",
+        "facts": [("Minimum notice", "2 weeks, for all three reasons"),
+                  ("Form", "Form 3A"),
+                  ("Ground 12", "A rule in the tenancy agreement, other than paying rent, has been broken"),
+                  ("Grounds 13 and 15", "The condition of the home (13) or the furniture (15) has been allowed to get worse"),
+                  ("Type", "Court decides: the tenant only has to leave if the court thinks that is reasonable")],
+        "body": f"""
+<h2>The three reasons</h2>
+<h3>Ground 12: the tenancy agreement has been broken</h3>
+<ul>
+<li>The tenant must have broken <b>one or more rules in the tenancy agreement</b>.</li>
+<li>It covers rules that are <b>not about paying rent</b>. Rent that is owed or paid late has its own reasons: see the <a href="../rent-arrears-eviction/">rent arrears guide</a>.</li>
+<li>The landlord must give at least <b>2 weeks' notice</b> before applying to court.</li>
+</ul>
+<h3>Ground 13: the home has got worse</h3>
+<ul>
+<li>The tenant must have <b>allowed the condition of the home to get worse</b>.</li>
+<li>The landlord must give at least <b>2 weeks' notice</b> before applying to court.</li>
+</ul>
+<h3>Ground 15: the furniture has got worse</h3>
+<ul>
+<li>The tenant must have <b>allowed the condition of the furniture to get worse</b>.</li>
+<li>The landlord must give at least <b>2 weeks' notice</b> before applying to court.</li>
+</ul>
+
+<h2>The court decides</h2>
+<ul>
+<li>All three are <b>"court decides"</b> reasons. Proving the reason is not enough on its own.</li>
+<li>The court can look at <b>whether eviction is reasonable</b>, even when there is evidence against the tenant.</li>
+<li>So both sides should be ready to explain what happened and what has been done to put it right.</li>
+</ul>
+
+{AFTER}
+
+<h2>If you are a tenant</h2>
+<ul>
+<li><b>Check which reason is on the notice</b> and what the landlord says you did. The notice must name the numbered reason.</li>
+<li><b>Check the dates</b> with the checker above. A notice that is too short may not be valid.</li>
+<li><b>Your side matters.</b> The court only orders a tenant to leave under these reasons if it thinks that is reasonable.</li>
+<li><b>You do not have to move out when the notice ends.</b> The landlord needs a court order.</li>
+<li><b>Get free advice quickly</b> from {ADVICE}. Two weeks is a short time.</li>
+</ul>
+
+<h2>If you are a landlord</h2>
+<ul>
+<li><b>Use Form 3A</b>, name each reason you are relying on, and give at least 2 weeks.</li>
+<li><b>Keep clear evidence</b>: the tenancy agreement, what was broken or damaged, dates, photos and any messages.</li>
+<li><b>Expect the court to weigh it up.</b> These reasons are not automatic, even with good evidence.</li>
+{DEPOSIT}
+</ul>
+""",
+        "faq": [("How much notice does a landlord have to give for breaking the tenancy agreement?",
+                 "At least 2 weeks, on Form 3A, using Ground 12. After that the landlord can apply to a court. The tenant does not have to leave unless a court orders it."),
+                ("Will the court always evict a tenant who broke the tenancy agreement?",
+                 "No. Ground 12 is a 'court decides' reason. The court can consider whether eviction is reasonable, even when there is evidence against the tenant."),
+                ("Can a tenant be evicted for damaging the home or the furniture?",
+                 "A landlord can use Ground 13 if the tenant has allowed the condition of the home to get worse, or Ground 15 if they have allowed the furniture to get worse. Both need at least 2 weeks' notice, and the court decides whether eviction is reasonable."),
+                ("Do I have to leave when the 2 weeks are up?",
+                 "No. If you stay, the landlord has to apply to a court for a possession order. Only a court can order you to leave.")],
+    },
+    {
+        "path": "student-house-eviction/",
+        "grounds": ["4A"],
+        "short": "Student houses",
+        "card": "The 4 months' notice a landlord must give to get a shared student house back for the next group of students, and when this reason cannot be used.",
+        "title": "Student house eviction in England: the 4 months' notice rule for student lets (Ground 4A)",
+        "desc": "Plain-English guide to Ground 4A for shared student houses in England after 1 May 2026. 4 months' notice, the advance warning rule, the 6 months rule, and a free date checker.",
+        "h1": "Student houses: the notice rules in England",
+        "lead": "Since 1 May 2026 a landlord of a shared student house in England can ask for the home back for the next group of students. They must give at least 4 months' notice, and must have warned the tenants in advance that they might do this.",
+        "facts": [("Minimum notice", "4 months"),
+                  ("Which homes", "Shared houses (HMOs) let to full-time students"),
+                  ("Advance warning", "The landlord must have given advance notice that they intend to use this reason"),
+                  ("Cannot be used", "If the tenancy was agreed more than 6 months before it started"),
+                  ("Type", "Must-grant: the court must order the tenants to leave if the landlord proves it")],
+        "body": f"""
+<h2>When a landlord can use this reason</h2>
+<ul>
+<li>The home must be a shared house, known as an <b>HMO</b> (house in multiple occupation), that is <b>let to full-time students</b>.</li>
+<li>The government's guide describes an HMO as a home where <b>at least 3 tenants</b> live, forming <b>more than 1 household</b>, who <b>share a toilet, bathroom or kitchen</b>.</li>
+<li>The home must be <b>needed for a new group of students</b>, in line with the academic year, <b>between 1 June and 30 September</b>.</li>
+<li>The landlord must have given <b>advance notice</b> that they intend to use this reason.</li>
+<li>It <b>cannot be used if the tenancy was agreed more than 6 months before it started</b>.</li>
+<li>The notice must be for <b>at least 4 months</b>.</li>
+<li>It is a <b>"must-grant"</b> reason. If the landlord proves it, the court must order the tenants to leave.</li>
+</ul>
+
+<h2>A worked example</h2>
+<div class="card">
+<p style="margin:0">A landlord gives a Form 3A notice to a house of full-time students on <b>1 March 2027</b>. Four months later is <b>1 July 2027</b>, so the landlord cannot apply to court before that day. If the landlord waited until 1 June 2027 to give notice, the earliest day would be 1 October 2027.</p>
+</div>
+
+{AFTER}
+
+<h2>If you are a student tenant</h2>
+<ul>
+<li><b>Check you were warned.</b> The landlord must have given advance notice that they intend to use this reason. If you were never told, get advice.</li>
+<li><b>Check when you signed.</b> This reason cannot be used if the tenancy was agreed more than 6 months before it started.</li>
+<li><b>Check the dates</b> with the checker above. The notice must be for at least 4 months.</li>
+<li><b>You do not have to move out when the notice ends.</b> The landlord needs a court order.</li>
+<li><b>Get free advice</b> from your students' union, {ADVICE}.</li>
+</ul>
+
+<h2>If you are a landlord</h2>
+<ul>
+<li><b>Give the advance notice.</b> Without it you cannot rely on this reason.</li>
+<li><b>Do not sign too early.</b> If the tenancy is agreed more than 6 months before it starts, this reason is not open to you.</li>
+<li><b>Use Form 3A</b>, name Ground 4A, and give at least 4 months.</li>
+<li><b>Keep proof</b> that the tenants are full-time students, of the advance notice, and of how and when you gave the Form 3A notice.</li>
+{DEPOSIT}
+</ul>
+<div class="note"><b>University halls are different.</b> Ground 4 is a separate reason that only universities and colleges can use for their own student accommodation, and it needs 2 weeks' notice. See the <a href="../eviction-notice-checker/#ground-4">full list of reasons</a>.</div>
+""",
+        "faq": [("How much notice does a student landlord have to give?",
+                 "At least 4 months, on Form 3A, using Ground 4A. This applies to shared student houses in England for notices given on or after 1 May 2026."),
+                ("Which student houses does Ground 4A cover?",
+                 "Shared houses (HMOs) let to full-time students. The government's guide describes an HMO as a home where at least 3 tenants live, forming more than 1 household, and share a toilet, bathroom or kitchen."),
+                ("Can a landlord use Ground 4A if we signed the tenancy a long time ahead?",
+                 "Not if the tenancy was agreed more than 6 months before it started. In that case the landlord cannot use this reason to evict."),
+                ("Does the landlord have to warn students in advance?",
+                 "Yes. The landlord must have given advance notice that they intend to use this reason."),
+                ("Do we have to leave when the notice ends?",
+                 "No. If you stay, the landlord has to apply to a court for a possession order. Only a court can order you to leave.")],
+    },
+    {
+        "path": "mortgage-lender-repossession/",
+        "grounds": ["2"],
+        "short": "Mortgage lender taking the home back",
+        "card": "What happens to a tenant when the landlord misses mortgage payments and the lender wants to sell: 4 months' notice and a court order.",
+        "title": "Landlord's home being repossessed: notice and tenant rights in England (Ground 2)",
+        "desc": "Plain-English guide for tenants in England when a landlord's mortgage lender wants the home back to sell it. 4 months' notice under the rules from 1 May 2026, and a free date checker.",
+        "h1": "Mortgage lender taking the home back: the notice rules in England",
+        "lead": "If a landlord in England misses mortgage payments, the lender can ask for the home back so it can be sold. Under the rules that began on 1 May 2026 the tenant must be given at least 4 months' notice first, and only has to leave on the date set by a court.",
+        "facts": [("Minimum notice", "4 months"),
+                  ("Who uses it", "The landlord's mortgage lender, for example a bank"),
+                  ("Why", "To sell the home after the landlord has missed mortgage payments"),
+                  ("Type", "Must-grant: the court must order the tenant to leave if the reason is proved")],
+        "body": f"""
+<h2>When this reason can be used</h2>
+<ul>
+<li>A <b>lender, such as a bank</b>, can use it to get the home back <b>so it can be sold</b>.</li>
+<li>It applies when the <b>landlord has missed mortgage payments</b>.</li>
+<li>The tenant must be given <b>at least 4 months' notice</b> before the landlord or the lender can apply to court.</li>
+<li>It is a <b>"must-grant"</b> reason. If it is proved, the court must make a possession order.</li>
+<li>The tenant then has to leave <b>on the date written in the court order</b>, not before.</li>
+</ul>
+
+<h2>A worked example</h2>
+<div class="card">
+<p style="margin:0">A tenant is given a Form 3A notice naming Ground 2 on <b>10 January 2027</b>. Four months later is <b>10 May 2027</b>. Nobody can apply to court for a possession order before that day, and the tenant does not have to leave until the date a court sets.</p>
+</div>
+
+<h2>What happens when the notice runs out</h2>
+<ul>
+<li><b>The tenant does not have to leave</b> during the notice period or on the day it ends.</li>
+<li>If the tenant stays, the lender or landlord has to <b>apply to a court for a possession order</b>. Only a court can order a tenant to leave.</li>
+<li>The notice must be on <b>Form 3A</b>, give the right notice period and say which numbered reason ("ground") is being used.</li>
+</ul>
+
+<h2>If you are a tenant</h2>
+<ul>
+<li><b>This is not about anything you did.</b> The reason is the landlord's missed mortgage payments.</li>
+<li><b>Check the dates</b> with the checker above. The notice must be for at least 4 months.</li>
+<li><b>Open every letter that comes to the home</b>, including ones addressed to "the occupier". They may be about a court date.</li>
+<li><b>You do not have to move out when the notice ends.</b> A court has to make an order first, and the order gives the date.</li>
+<li><b>Get free advice straight away</b> from {ADVICE}, and ask before you change who you pay your rent to.</li>
+</ul>
+
+<h2>If you are a landlord</h2>
+<ul>
+<li><b>This reason is for the lender.</b> If you want to sell the home yourself, the reason to use is Ground 1A: see the <a href="../landlord-selling-eviction/">landlord selling guide</a>.</li>
+<li><b>Talk to your lender early</b> if you are struggling with payments, and tell your tenant what is happening.</li>
+<li>The tenant must still get <b>at least 4 months' notice</b>, and can stay until a court orders otherwise.</li>
+</ul>
+""",
+        "faq": [("What happens to tenants if the landlord's home is repossessed?",
+                 "The lender can use Ground 2 to get the home back to sell it. The tenant must be given at least 4 months' notice, and then a court has to make a possession order. The tenant has to leave on the date written in the court order."),
+                ("How much notice does a tenant get if the mortgage lender wants the home?",
+                 "At least 4 months, under the rules that began in England on 1 May 2026. After that the lender or landlord can apply to a court."),
+                ("Can the court refuse to evict the tenant?",
+                 "Ground 2 is a 'must-grant' reason. If it is proved, the court must make a possession order. The tenant still does not have to leave until the date in that order."),
+                ("Do I have to leave when the notice ends?",
+                 "No. Only a court can order you to leave, and the order will give the date.")],
+    },
+    {
+        "path": "redevelopment-eviction/",
+        "grounds": ["6"],
+        "short": "Major rebuilding work",
+        "card": "The 4 months' notice a landlord must give to knock down or rebuild a home, and the first 6 months rule.",
+        "title": "Eviction for redevelopment or demolition in England: notice and tenant rights (Ground 6)",
+        "desc": "Plain-English guide to eviction when a landlord needs to rebuild or knock down a home in England after 1 May 2026. 4 months' notice, the first 6 months rule, and a free date checker.",
+        "h1": "Eviction for major rebuilding work in England",
+        "lead": "A landlord in England who needs to rebuild or knock down a home can ask the tenant to leave, but only if the tenant cannot live there while the work is done. The landlord must give at least 4 months' notice, and usually cannot use this reason in the first 6 months of a tenancy.",
+        "facts": [("Minimum notice", "4 months"),
+                  ("The work", "The home needs to be redeveloped or demolished, and the tenant cannot live there while it happens"),
+                  ("First 6 months", "Usually cannot be used, though the exact rules can vary"),
+                  ("Type", "Must-grant: the court must order the tenant to leave if the landlord proves it")],
+        "body": f"""
+<h2>When a landlord can use this reason</h2>
+<ul>
+<li>The landlord must <b>need to redevelop or demolish</b> the home.</li>
+<li>The tenant must be <b>unable to live there</b> while it is being demolished or redeveloped.</li>
+<li>The notice must be for <b>at least 4 months</b>.</li>
+<li><b>Usually it cannot be used in the first 6 months</b> of a tenancy. The government's guide says the exact requirements can vary.</li>
+<li>It is a <b>"must-grant"</b> reason. If the landlord proves it, the court must order the tenant to leave.</li>
+</ul>
+
+<h2>Extra rule for social landlords</h2>
+<ul>
+<li>A <b>social landlord</b> may also need to <b>provide another home</b> for the tenant.</li>
+<li>That home must be <b>affordable</b>, in an <b>appropriate location</b>, and big enough to house the tenant's household <b>without overcrowding</b>.</li>
+<li>This does not apply if the landlord told the tenant <b>before the tenancy started</b> that they intended to use this reason.</li>
+</ul>
+
+<h2>A worked example</h2>
+<div class="card">
+<p style="margin:0">A landlord gives a Form 3A notice naming Ground 6 on <b>15 February 2027</b>. Four months later is <b>15 June 2027</b>, so the landlord cannot apply to court before that day.</p>
+</div>
+
+{AFTER}
+
+<h2>If you are a tenant</h2>
+<ul>
+<li><b>Ask what the work is.</b> This reason is for rebuilding or knocking down a home that the tenant cannot live in while the work is done.</li>
+<li><b>Check how long you have lived there.</b> Usually this reason cannot be used in the first 6 months of a tenancy.</li>
+<li><b>Check the dates</b> with the checker above. The notice must be for at least 4 months.</li>
+<li><b>You do not have to move out when the notice ends.</b> The landlord needs a court order.</li>
+<li><b>Get free advice</b> from {ADVICE} before you agree to leave or sign anything.</li>
+</ul>
+
+<h2>If you are a landlord</h2>
+<ul>
+<li><b>Use Form 3A</b>, name Ground 6, and give at least 4 months.</li>
+<li><b>Be ready to show the work is needed</b> and that the tenant cannot stay while it is done. Keep plans, quotes and any permissions.</li>
+<li><b>Check the first 6 months rule</b> for your kind of tenancy before giving notice.</li>
+{DEPOSIT}
+</ul>
+""",
+        "faq": [("Can my landlord evict me to rebuild or knock down the home?",
+                 "Yes, using Ground 6, if the landlord needs to redevelop or demolish the home and the tenant cannot live there while the work is done. The landlord must give at least 4 months' notice and then get a court order."),
+                ("How much notice does a landlord have to give for redevelopment?",
+                 "At least 4 months, on Form 3A, using Ground 6. This applies to notices given in England on or after 1 May 2026."),
+                ("Can a landlord use this reason at the start of a tenancy?",
+                 "Usually not in the first 6 months of the tenancy, though the government's guide says the exact requirements can vary."),
+                ("Does the landlord have to find me somewhere else to live?",
+                 "A social landlord may need to provide another home that is affordable, in an appropriate location and not overcrowded. This does not apply if they told the tenant before the tenancy started that they intended to use this reason. The government's guide only mentions this for social landlords."),
+                ("Do I have to leave when the notice ends?",
+                 "No. If you stay, the landlord has to apply to a court for a possession order. Only a court can order you to leave.")],
+    },
 ]
 
 GUIDE_CARDS = "\n".join(f'<a href="{g["path"]}"><b>{e(g["short"])}</b>{e(g["card"])}</a>' for g in GUIDES)

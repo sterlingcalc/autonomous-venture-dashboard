@@ -1,7 +1,7 @@
 {
   "_note": "Phone alert settings, changed in the app under Admin & Users and saved here by tools/notify.mjs. 'topic' is the ntfy.sh topic name that alerts are sent to. Honest limit: this file is public, so anyone who reads it could send alerts to that topic. If a repository secret called NTFY_TOPIC exists, the workflow uses that instead and this topic can stay empty.",
-  "updated": "2026-11-30T05:32:29.282Z",
-  "topic": "",
+  "updated": "2026-11-30T05:57:03.605Z",
+  "topic": "venture-741b2a0d0fc37253db47venture-741b2a0d0fc37253db47",
   "types": {
     "venture_launched": true,
     "sales_up": true,

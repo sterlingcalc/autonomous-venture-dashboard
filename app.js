@@ -103,7 +103,8 @@
     percent: '<path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',
     lock: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
     wallet: '<path d="M19 9V6a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V7"/><path d="M16.5 14.5h.01"/>',
-    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>'
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',
+    trend: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'
   };
   function icon(name) {
     return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[name] || ICONS.clock) + "</svg>";
@@ -418,9 +419,9 @@
     var m = d.money && typeof d.money === "object" ? d.money : null;
     $("money-card").classList.toggle("hidden", !m);
     if (!m) {
-      $("tax-pot").textContent = $("safe").textContent = "–";
-      $("tax-pot-sub").textContent = $("safe-sub").textContent = "";
-      $("split-body").innerHTML = $("year-body").innerHTML = $("money-by").innerHTML =
+      $("tax-pot").textContent = $("safe").textContent = $("invest-pot").textContent = "–";
+      $("tax-pot-sub").textContent = $("safe-sub").textContent = $("invest-sub").textContent = $("invest-rate").textContent = "";
+      $("split-body").innerHTML = $("year-body").innerHTML = $("money-by").innerHTML = $("invest-body").innerHTML =
         '<p class="empty">The tax and profit figures have not been worked out yet.</p>';
       $("ledger").innerHTML = '<li class="empty">Nothing to show yet.</li>';
       $("assume").innerHTML = "";
@@ -430,6 +431,24 @@
     }
     var pot = Number(m.tax_pot_gbp) || 0, safe = Number(m.safe_to_spend_gbp) || 0, profit = Number(m.profit_gbp) || 0;
     var pct = Number(m.pot_percent) || 0;
+    // The investment pot: a share of profit worked out before tax. "invest" is what is still to put in.
+    var invest = Number(m.investment_pot_gbp) || 0, invested = Number(m.invested_gbp) || 0;
+    var investPct = Number(m.investment_percent) || 0, investTarget = Number(m.investment_target_gbp) || 0;
+    $("home-invest").textContent = money(invest);
+    $("invest-pot").textContent = money(invest);
+    $("invest-sub").textContent = invest > 0
+      ? "Put this into investments. It is " + investPct + "p of every £1 of profit, worked out before tax."
+      : investTarget > 0 ? "Nothing more to put in right now. " + money(invested) + " is already invested."
+        : "Nothing to invest yet. When profit comes in, " + investPct + "p of every £1 goes here, worked out before tax.";
+    $("invest-rate").textContent = investPct + "% of profit before tax";
+    $("invest-body").innerHTML =
+      '<div class="acc"><span>' + (profit < 0 ? "Loss so far" : "Profit before tax") + "</span><b>" + esc(signed(profit)) + "</b></div>" +
+      '<div class="acc"><span>' + investPct + "% of that for investing</span><b>" + esc(money(investTarget)) + "</b></div>" +
+      (invested > 0 ? '<div class="acc"><span>Already invested</span><b>' + esc(money(invested)) + "</b></div>" : "") +
+      '<div class="acc"><span>Still to put in</span><b>' + esc(money(invest)) + "</b></div>" +
+      '<ul class="year-lines"><li>This is worked out on profit <b>before tax</b>. The tax pot is not made smaller by it, because money put into investments is not a business cost.</li>' +
+      "<li>When you have moved money into investments, say how much in the project chat and it comes off this pot.</li>" +
+      "<li>It is a figure for budgeting, not advice on what to invest in.</li></ul>";
     $("home-pot").textContent = money(pot);
     $("home-safe").textContent = money(safe);
     $("tax-pot").textContent = money(pot);
@@ -439,23 +458,26 @@
       : profit > 0 ? "Nothing more to set aside right now."
         : "Nothing to set aside yet. When profit comes in, " + pct + "p of every £1 goes here.";
     $("safe-sub").textContent = safe > 0
-      ? "What is left of the profit after the tax pot."
+      ? "What is left of the profit after the tax pot and the investment pot."
       : profit < 0 ? "More has been spent than earned so far (" + signed(profit) + "), so nothing is safe to spend."
         : "Nothing has been earned yet.";
     if (m.note) $("tax-note-text").textContent = m.note;
 
     // The bar that splits confirmed profit into the tax pot, tax already paid, and what is safe to spend.
-    var paid = Number(m.tax_paid_gbp) || 0, whole = pot + paid + safe;
+    var paid = Number(m.tax_paid_gbp) || 0, forInvesting = invest + invested, whole = pot + paid + forInvesting + safe;
     var part = function (n) { return (n / whole * 100).toFixed(1); };
     $("split-body").innerHTML =
       '<div class="acc"><span>Money in</span><b>' + esc(money(m.money_in_gbp)) + "</b></div>" +
       '<div class="acc"><span>Money out</span><b>' + esc(money(m.money_out_gbp)) + "</b></div>" +
       '<div class="acc"><span>' + (profit < 0 ? "Loss so far" : "Confirmed profit") + "</span><b>" + esc(signed(profit)) + "</b></div>" +
       (whole > 0
-        ? '<div class="split" style="margin-top:14px" role="img" aria-label="Tax pot ' + esc(money(pot + paid)) + ", safe to spend " + esc(money(safe)) + '">' +
-          '<i class="t" style="width:' + part(pot + paid) + '%"></i><i class="s" style="width:' + part(safe) + '%"></i></div>' +
-          '<div class="legend"><span class="t">Tax' + (paid > 0 ? " (pot and already paid) " : " pot ") + esc(money(pot + paid)) + "</span><span>Safe to spend " + esc(money(safe)) + "</span></div>"
-        : '<p class="sales-note">No profit to split yet. As soon as money is confirmed, this shows how much of it is tax pot and how much is safe to spend.</p>');
+        ? '<div class="split" style="margin-top:14px" role="img" aria-label="Tax ' + esc(money(pot + paid)) + ", investing " + esc(money(forInvesting)) +
+          ", safe to spend " + esc(money(safe)) + '">' +
+          '<i class="t" style="width:' + part(pot + paid) + '%"></i><i class="v" style="width:' + part(forInvesting) + '%"></i><i class="s" style="width:' + part(safe) + '%"></i></div>' +
+          '<div class="legend"><span class="t">Tax' + (paid > 0 ? " (pot and already paid) " : " pot ") + esc(money(pot + paid)) + "</span>" +
+          '<span class="v">Investing' + (invested > 0 ? " (pot and already invested) " : " pot ") + esc(money(forInvesting)) + "</span>" +
+          "<span>Safe to spend " + esc(money(safe)) + "</span></div>"
+        : '<p class="sales-note">No profit to split yet. As soon as money is confirmed, this shows how much of it is tax pot, how much is for investing and how much is safe to spend.</p>');
 
     var y = m.tax_year || {};
     $("year-dates").textContent = y.starts ? plainDay(y.starts) + " to " + plainDay(y.ends) : "";
@@ -474,9 +496,9 @@
     var total = Number(m.entries) || rows.length;
     $("ledger-count").textContent = total ? total + (total === 1 ? " line" : " lines") : "";
     $("ledger").innerHTML = rows.length ? rows.map(function (r) {
-      var isIn = r.type === "in", isTax = r.type === "tax_paid";
+      var isIn = r.type === "in", isTax = r.type === "tax_paid", isInvest = r.type === "invested";
       return '<li><span class="sign' + (isIn ? " in" : "") + '">' + (isIn ? "+" : "−") + '</span><span class="what">' + esc(r.what) +
-        '<span class="sub">' + esc(isTax ? "Tax paid to HMRC" : r.name || r.venture || "") + " · " + esc(plainDay(r.date)) + "</span></span>" +
+        '<span class="sub">' + esc(isTax ? "Tax paid to HMRC" : isInvest ? "Moved into investments" : r.name || r.venture || "") + " · " + esc(plainDay(r.date)) + "</span></span>" +
         '<span class="amt' + (isIn ? " in" : "") + '">' + (isIn ? "+" : "−") + esc(money(r.amount_gbp)) + "</span></li>";
     }).join("") + (total > rows.length ? '<li class="empty">Showing the newest ' + rows.length + " of " + total + " lines.</li>" : "")
       : '<li class="empty">No money has come in or gone out yet. Every pound will be listed here on the day it is confirmed.</li>';

@@ -2,7 +2,8 @@
 // Money ledger and tax pot for the phone dashboard.
 //
 // Reads ledger.json (every pound in and out) and tools/money.config.json (the tax assumptions),
-// and writes the "money" block of data.json, which the app shows on its "Tax & Profit" screen.
+// and writes the "money" block of data.json, which the app shows on its "Tax & Profit" screen:
+// money in and out, profit, the tax pot, the investment pot and the safe-to-spend profit.
 // Run it by hand after changing the ledger:   node tools/money.mjs
 // GitHub also runs it when the ledger changes (.github/workflows/update-money.yml).
 // To check the ledger without saving anything:  node tools/money.mjs --check
@@ -12,6 +13,8 @@
 //  - Total profit, each business's "money in" and today's point on the profit chart are worked out
 //    from the ledger, so they can never disagree with it.
 //  - The tax pot is an estimate for budgeting. It is deliberately on the high side. It is not a tax return.
+//  - The investment pot is a share of profit worked out before tax (10p in the £1). It never shrinks the
+//    tax pot, because money put into investments is not a business cost. It is a budgeting figure, not advice.
 //  - This repository is public, so a ledger line must never hold a customer's name, an email address,
 //    an order number or payout details. A line that looks like it holds an email address is refused.
 //  - The "sales" block and every other part of data.json are left as they were.
@@ -28,7 +31,7 @@ const LEDGER_FILE = path.join(ROOT, "ledger.json");
 const CONFIG_FILE = path.join(ROOT, "tools", "money.config.json");
 
 const TIME_ZONE = "Europe/London";
-const TYPES = ["in", "out", "tax_paid"];
+const TYPES = ["in", "out", "tax_paid", "invested"];
 const SHARED = "lab";            // a cost or payment that belongs to no single business
 const RECENT_LINES = 50;         // how many ledger lines the app lists
 const HISTORY_DAYS = 60;         // how many days the profit chart keeps
@@ -79,7 +82,7 @@ export function checkLedger(ledger, ventureIds, today) {
     if (!e || typeof e !== "object") { problems.push(`${where}: is not a ledger line.`); return; }
     if (!isDay(e.date)) problems.push(`${where}: "date" must be a real day written like 2026-11-30.`);
     else if (e.date > today) problems.push(`${where}: the date is in the future. Only record money once it has really moved.`);
-    if (!TYPES.includes(e.type)) problems.push(`${where}: "type" must be "in", "out" or "tax_paid".`);
+    if (!TYPES.includes(e.type)) problems.push(`${where}: "type" must be "in", "out", "tax_paid" or "invested".`);
     const amount = Number(e.amount_gbp);
     if (typeof e.amount_gbp !== "number" || !isFinite(amount) || amount <= 0) problems.push(`${where}: "amount_gbp" must be a number above 0. Use "type" to say whether it came in or went out.`);
     else if (Math.abs(amount * 100 - Math.round(amount * 100)) > 1e-6) problems.push(`${where}: "amount_gbp" has more than 2 decimal places.`);
@@ -101,10 +104,17 @@ function potPercent(config) {
   return pct;
 }
 
+function investPercent(config) {
+  const pct = Number(config && config.investment_percent);
+  if (!isFinite(pct) || pct < 0 || pct > 100) throw new Error("tools/money.config.json: \"investment_percent\" must be a number between 0 and 100.");
+  return pct;
+}
+
 // Works out everything the "Tax & Profit" screen shows. Changes nothing on disk.
 export function buildMoney(ledger, config, ventures, now = new Date()) {
   const today = ukDay(now);
   const pct = potPercent(config);
+  const investPct = investPercent(config);
   const band = config.bands[config.band];
   const names = { [SHARED]: "Shared costs" };
   for (const v of ventures) names[v.id] = v.name;
@@ -116,13 +126,18 @@ export function buildMoney(ledger, config, ventures, now = new Date()) {
     return years.get(id);
   };
   const perBusiness = new Map(ventures.map((v) => [v.id, { in: 0, out: 0 }]));
-  const totals = { in: 0, out: 0, paid: 0 };
+  const totals = { in: 0, out: 0, paid: 0, invested: 0 };
 
   for (const e of entries) {
     if (e.type === "tax_paid") {
       // A tax payment is not a business cost. It comes off the pot for the tax year it was paid for.
       yearFor(e.tax_year || taxYearOf(e.date).id).paid += e.p;
       totals.paid += e.p;
+      continue;
+    }
+    if (e.type === "invested") {
+      // Money moved into investments is not a business cost either. It comes off the investment pot.
+      totals.invested += e.p;
       continue;
     }
     const y = yearFor(taxYearOf(e.date).id);
@@ -155,7 +170,10 @@ export function buildMoney(ledger, config, ventures, now = new Date()) {
 
   const profit = totals.in - totals.out;
   const pot = allYears.reduce((sum, y) => sum + pence(y.tax_pot_gbp), 0);
-  const safe = Math.max(0, profit - totals.paid - pot);
+  // The investment pot is a share of the profit before any tax is taken off. Nothing is set for a loss.
+  const investTarget = profit > 0 ? Math.round(profit * investPct / 100) : 0;
+  const investPot = Math.max(0, investTarget - totals.invested);
+  const safe = Math.max(0, profit - totals.paid - pot - totals.invested - investPot);
 
   const newestFirst = [...entries].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : b.order - a.order));
   const lastDay = newestFirst.length ? newestFirst[0].date : "";
@@ -168,6 +186,9 @@ export function buildMoney(ledger, config, ventures, now = new Date()) {
     "A tax year runs from 6 April to 5 April. A year that ends in a loss has no tax pot, and the loss is not carried into another year.",
     "Money is counted on the day it is confirmed as received or paid. Sales that have not been paid out yet are not counted.",
     "It uses the rates for England, Wales and Northern Ireland. VAT, student loan repayments and payments on account are not included.",
+    `The investment pot is ${investPct}p of every £1 of profit, worked out before tax. Money put into investments is not a business cost, so the tax pot is still worked out on the whole profit.`,
+    "Safe-to-spend profit is what is left after the tax pot, any tax already paid, the investment pot and anything already invested.",
+    "The investment pot is a figure for budgeting, not advice on what to invest in. No money is ever moved for you.",
     `Rates were last checked on GOV.UK on ${longDay(config.checked)}, for the tax year ${config.checked_for_tax_year.replace("-", " to 20")}.`,
   ];
 
@@ -181,6 +202,10 @@ export function buildMoney(ledger, config, ventures, now = new Date()) {
       profit_gbp: pounds(profit),
       tax_paid_gbp: pounds(totals.paid),
       tax_pot_gbp: pounds(pot),
+      investment_percent: investPct,
+      investment_target_gbp: pounds(investTarget),
+      invested_gbp: pounds(totals.invested),
+      investment_pot_gbp: pounds(investPot),
       safe_to_spend_gbp: pounds(safe),
       pot_percent: pct,
       band: config.band,
@@ -244,7 +269,8 @@ async function main() {
   const m = result.money;
   const gbp = (n) => "£" + Number(n).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   console.log(`Ledger lines: ${m.entries}. Money in ${gbp(m.money_in_gbp)}, money out ${gbp(m.money_out_gbp)}, profit ${gbp(m.profit_gbp)}.`);
-  console.log(`Tax pot to set aside ${gbp(m.tax_pot_gbp)} (${m.pot_percent}% of profit). Safe-to-spend profit ${gbp(m.safe_to_spend_gbp)}.`);
+  console.log(`Tax pot to set aside ${gbp(m.tax_pot_gbp)} (${m.pot_percent}% of profit). Investment pot to put in ${gbp(m.investment_pot_gbp)} (${m.investment_percent}% of profit before tax).`);
+  console.log(`Safe-to-spend profit ${gbp(m.safe_to_spend_gbp)}.`);
   if (m.rates_need_checking) console.log("A new tax year has started. Check the rates on GOV.UK and update tools/money.config.json.");
   if (checkOnly) { console.log("Check only: nothing was saved."); return; }
 

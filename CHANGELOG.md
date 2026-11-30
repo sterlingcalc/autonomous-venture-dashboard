@@ -4,6 +4,18 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (Investment Pot added to Tax & Profit, 06:26 UTC)
+
+- **The Tax & Profit screen now has an Investment Pot**, as the owner asked. It is 10p of every £1 of profit, worked out before tax.
+- **Three big figures now sit at the top:** "Tax Pot to Set Aside", "Investment Pot to Put In" and "Safe-to-Spend Profit". All three are on the Home card too.
+- **The tax pot is not made smaller by investing.** It is still 30p of the whole profit, because money put into investments is not a business cost. The screen says this in plain words.
+- **Safe-to-Spend Profit is what is left after both pots.** With the pots at 30p and 10p, that is 60p of every £1 of profit.
+- A new "Investment pot" card shows the profit before tax, 10% of it, anything already invested, and how much is still to put in. The coloured bar now has three parts: tax, investing and safe to spend.
+- When the owner says in the project chat that he has moved money into investments, it is written in the ledger and comes off the pot. The lab never moves money itself and never suggests what to invest in.
+- 18 checks on the sums pass. The screen was tried in a phone-sized and a PC-sized Chrome, in light and dark, with £0 and with sample figures.
+- Nothing is waiting on the owner.
+- Money in: £0.00. Money out: £0.00. Tax pot: £0.00. Investment pot: £0.00. Safe to spend: £0.00.
+
 ## 2026-11-30 (daily profit and strategy review, 06:09 UTC)
 
 - **How the one business is doing.** Fair Notice went live at 02:28 UTC today, so it is a few hours old. Money in: £0.00. Money out: £0.00. It has 15 pages.

@@ -27,7 +27,8 @@ test("the UK day is used, not the world clock", () => {
 test("an empty ledger gives zero everywhere", () => {
   const { money, profit_gbp, revenue } = run([]);
   assert.equal(profit_gbp, 0);
-  assert.deepEqual([money.money_in_gbp, money.money_out_gbp, money.tax_pot_gbp, money.safe_to_spend_gbp], [0, 0, 0, 0]);
+  assert.deepEqual([money.money_in_gbp, money.money_out_gbp, money.tax_pot_gbp, money.investment_pot_gbp, money.safe_to_spend_gbp], [0, 0, 0, 0, 0]);
+  assert.equal(money.investment_percent, 10);
   assert.equal(money.tax_year.id, "2026-27");
   assert.equal(money.earlier_years.length, 0);
   assert.deepEqual(revenue, { "fair-notice": 0, second: 0 });
@@ -36,7 +37,7 @@ test("an empty ledger gives zero everywhere", () => {
   assert.equal(money.rates_need_checking, false);
 });
 
-test("the pot is 30% of profit and the rest is safe to spend", () => {
+test("the tax pot is 30% of profit, the investment pot is 10% before tax, and the rest is safe to spend", () => {
   const { money, profit_gbp, revenue } = run([
     line("2026-11-01", "fair-notice", "in", 100),
     line("2026-11-02", "fair-notice", "out", 20),
@@ -44,9 +45,10 @@ test("the pot is 30% of profit and the rest is safe to spend", () => {
     line("2026-11-04", "lab", "out", 10),
   ]);
   assert.equal(profit_gbp, 120.5);
-  assert.equal(money.tax_pot_gbp, 36.15);
-  assert.equal(money.safe_to_spend_gbp, 84.35);
-  assert.equal(money.tax_pot_gbp + money.safe_to_spend_gbp, money.profit_gbp);
+  assert.equal(money.tax_pot_gbp, 36.15);       // 30% of the whole £120.50, not of what is left after investing
+  assert.equal(money.investment_pot_gbp, 12.05); // 10% of the whole £120.50, before tax
+  assert.equal(money.safe_to_spend_gbp, 72.3);
+  assert.equal(Math.round((money.tax_pot_gbp + money.investment_pot_gbp + money.safe_to_spend_gbp) * 100), Math.round(money.profit_gbp * 100));
   assert.deepEqual(revenue, { "fair-notice": 100, second: 50.5 });
   const shared = money.by_business.find((b) => b.id === "lab");
   assert.deepEqual([shared.name, shared.money_out_gbp, shared.profit_gbp], ["Shared costs", 10, -10]);
@@ -59,7 +61,8 @@ test("the pot is rounded up to the next penny, never down", () => {
   assert.equal(money.safe_to_spend_gbp, 0);
   const b = run([line("2026-11-01", "fair-notice", "in", 33.33)]).money;
   assert.equal(b.tax_pot_gbp, 10); // 30% of £33.33 is £9.999
-  assert.equal(b.safe_to_spend_gbp, 23.33);
+  assert.equal(b.investment_pot_gbp, 3.33);
+  assert.equal(b.safe_to_spend_gbp, 20);
 });
 
 test("pennies do not drift over many small lines", () => {
@@ -72,7 +75,7 @@ test("pennies do not drift over many small lines", () => {
 
 test("a loss has no tax pot and nothing safe to spend", () => {
   const { money } = run([line("2026-11-01", "fair-notice", "out", 40)]);
-  assert.deepEqual([money.profit_gbp, money.tax_pot_gbp, money.safe_to_spend_gbp], [-40, 0, 0]);
+  assert.deepEqual([money.profit_gbp, money.tax_pot_gbp, money.investment_pot_gbp, money.safe_to_spend_gbp], [-40, 0, 0, 0]);
 });
 
 test("each tax year has its own pot, and a loss in one does not shrink another's", () => {
@@ -86,7 +89,8 @@ test("each tax year has its own pot, and a loss in one does not shrink another's
   assert.equal(money.earlier_years[0].tax_pot_gbp, 60);
   assert.equal(money.profit_gbp, 150);
   assert.equal(money.tax_pot_gbp, 60);
-  assert.equal(money.safe_to_spend_gbp, 90);
+  assert.equal(money.investment_pot_gbp, 15); // 10% of the £150 left after the loss
+  assert.equal(money.safe_to_spend_gbp, 75);
 });
 
 test("a tax payment comes off the pot and is not counted as a business cost", () => {
@@ -99,15 +103,38 @@ test("a tax payment comes off the pot and is not counted as a business cost", ()
   assert.equal(money.tax_paid_gbp, 45);
   assert.equal(money.earlier_years[0].tax_pot_gbp, 15);
   assert.equal(money.tax_pot_gbp, 15);
-  assert.equal(money.safe_to_spend_gbp, 140); // 200 profit, less 45 paid, less 15 still to keep
+  assert.equal(money.safe_to_spend_gbp, 120); // 200 profit, less 45 paid, less 15 still to keep, less 20 to invest
   const over = run([line("2026-03-01", "fair-notice", "in", 200), line("2026-11-20", "lab", "tax_paid", 80, "Tax paid to HMRC", { tax_year: "2025-26" })]).money;
   assert.equal(over.tax_pot_gbp, 0);
-  assert.equal(over.safe_to_spend_gbp, 120);
+  assert.equal(over.safe_to_spend_gbp, 100);
 });
 
 test("the higher band uses 45%", () => {
   const { money } = run([line("2026-11-01", "fair-notice", "in", 100)], { ...config, band: "higher" });
-  assert.deepEqual([money.pot_percent, money.tax_pot_gbp, money.safe_to_spend_gbp], [45, 45, 55]);
+  assert.deepEqual([money.pot_percent, money.tax_pot_gbp, money.investment_pot_gbp, money.safe_to_spend_gbp], [45, 45, 10, 45]);
+});
+
+test("money already invested comes off the investment pot and is not a business cost", () => {
+  const { money } = run([
+    line("2026-11-01", "fair-notice", "in", 500),
+    line("2026-11-10", "lab", "invested", 30, "Moved into investments"),
+  ]);
+  assert.equal(money.money_out_gbp, 0);
+  assert.equal(money.profit_gbp, 500);
+  assert.equal(money.tax_pot_gbp, 150);            // still 30% of the whole profit
+  assert.equal(money.investment_target_gbp, 50);
+  assert.equal(money.invested_gbp, 30);
+  assert.equal(money.investment_pot_gbp, 20);      // still to put in
+  assert.equal(money.safe_to_spend_gbp, 300);      // 500, less 150 tax, less 50 for investing
+  const more = run([line("2026-11-01", "fair-notice", "in", 500), line("2026-11-10", "lab", "invested", 80, "Moved into investments")]).money;
+  assert.equal(more.investment_pot_gbp, 0);        // never below zero
+  assert.equal(more.safe_to_spend_gbp, 270);       // the extra £30 invested is no longer there to spend
+});
+
+test("the investment share comes from the settings file", () => {
+  const { money } = run([line("2026-11-01", "fair-notice", "in", 100)], { ...config, investment_percent: 0 });
+  assert.deepEqual([money.investment_pot_gbp, money.safe_to_spend_gbp], [0, 70]);
+  assert.throws(() => run([], { ...config, investment_percent: "lots" }));
 });
 
 test("it says when the lab's money in passes the £1,000 trading allowance", () => {
@@ -153,6 +180,7 @@ test("the dashboard data is updated without touching anything else", () => {
   assert.deepEqual(next.profit_history, [{ date: "2026-11-29", profit_gbp: 0 }, { date: "2026-11-30", profit_gbp: 10 }]);
   assert.deepEqual([next.sales, next.schedule, next.appUpgrades, next.ui_version], [data.sales, [1], [2], 9]);
   assert.equal(next.money.tax_pot_gbp, 3);
+  assert.equal(next.money.investment_pot_gbp, 1);
 
   // Running it again a minute later changes no figure, so the file is not saved again.
   const later = applyToData(next, buildMoney({ entries: [line("2026-11-30", "fair-notice", "in", 10)] }, config, ventures, new Date("2026-11-30T06:01:00Z")));

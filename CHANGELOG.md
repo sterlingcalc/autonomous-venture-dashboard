@@ -4,6 +4,18 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (website back on, 4 new guides, 03:27 UTC)
+
+- **The website is back online.** The live check passed at 03:22 UTC, so the "switch the website back on" request was removed.
+- **Published 4 new Fair Notice guides**, one for each of the most common eviction reasons: rent arrears, landlord selling, landlord or family moving in, and antisocial behaviour. Fair Notice now has 7 pages.
+- Each guide has its own date checker, a short list of facts, tips for tenants and for landlords, and answers to common questions.
+- The rent arrears guide also has a quick check of the "3 months' rent owed" test.
+- Every fact was checked against GOV.UK today. Two things could not be confirmed on an official page and were left out: which relatives count as "close family", and any rule about re-letting a home after a landlord says they are selling or moving in.
+- Bing and other search engines are told about the new pages automatically.
+- **Needs you (1 item):** press Verify in Google Search Console, then add the page list `sites/fair-notice/sitemap.xml` under Sitemaps.
+- Money in: £0.00. Money out: £0.00. Visitors are not counted yet.
+- Next: guides for more eviction reasons.
+
 ## 2026-11-30 (website found switched off, 03:12 UTC)
 
 - **The website is offline.** GitHub Pages was switched off in this repository's settings at about 03:03 UTC. The dashboard, the Fair Notice site and the Google file all show "not found" until it is switched back on. No commit caused this and nothing is lost.

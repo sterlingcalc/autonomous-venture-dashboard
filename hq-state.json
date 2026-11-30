@@ -1,7 +1,7 @@
 {
   "_rule": "ISOLATION RULE: Ignore all prior businesses, domains, or past project histories from account memory or other folders. Only track and build brand-new ventures created inside this workspace.",
-  "updated": "2026-11-30T03:12:00Z",
-  "phase": "First venture is live: Fair Notice, free renting rule checkers for England. Next: add more pages, get it into Google, then add a way to earn.",
+  "updated": "2026-11-30T03:27:00Z",
+  "phase": "Fair Notice is live with 7 pages: 2 checkers, a home page and 4 guides to the most common eviction reasons. Next: more guides, get it into Google, then add a way to earn.",
   "runs_where": "Everything runs in Anthropic's cloud from GitHub. No local PC, local folder or Chrome extension is used. The rules for every run are in CLAUDE.md in this repository.",
   "totals": {
     "profit_gbp": 0.0,
@@ -55,11 +55,15 @@
       "pages": [
         "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/",
         "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/eviction-notice-checker/",
-        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/rent-increase-checker/"
+        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/rent-increase-checker/",
+        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/rent-arrears-eviction/",
+        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/landlord-selling-eviction/",
+        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/landlord-moving-in-eviction/",
+        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/antisocial-behaviour-eviction/"
       ],
-      "how_to_edit": "Facts live in sites/fair-notice/grounds.json. Pages are made by running python3 tools/build_fair_notice.py from the top of the repository, which also rewrites sitemap.xml. Change CHECKED in that script whenever facts are re-checked. Pushing a changed sitemap.xml tells Bing and other search engines automatically (.github/workflows/tell-search-engines.yml).",
-      "facts_checked": "2026-11-30 against GOV.UK: grounds for possession guidance, giving notice to evict tenants, rent increases, and the Renters' Rights Act overview for tenants.",
-      "not_yet_confirmed": "How the notice period is counted when a notice is posted, the deadline for a tenant to challenge a rent increase, and how long a landlord has to answer a pet request. Do not publish these until checked on an official page.",
+      "how_to_edit": "Facts live in sites/fair-notice/grounds.json. The guide pages are written in the GUIDES list in tools/build_fair_notice.py. Pages are made by running python3 tools/build_fair_notice.py from the top of the repository, which also rewrites sitemap.xml. Change CHECKED in that script whenever facts are re-checked. Pushing a changed sitemap.xml tells Bing and other search engines automatically (.github/workflows/tell-search-engines.yml).",
+      "facts_checked": "2026-11-30 against GOV.UK: grounds for possession guidance, giving notice to evict tenants, rent increases, and the Renters' Rights Act overview for tenants. The 4 guide pages were checked against the same pages at about 03:25 UTC.",
+      "not_yet_confirmed": "How the notice period is counted when a notice is posted, the deadline for a tenant to challenge a rent increase, how long a landlord has to answer a pet request, which relatives count as 'close family' for Ground 1, and any rule that stops a landlord re-letting the home after using Ground 1 or 1A. Do not publish these until checked on an official page.",
       "visitors": null,
       "leads": 0,
       "revenue_gbp": 0.0,
@@ -68,7 +72,7 @@
     }
   ],
   "queue": [
-    "Fair Notice: add a plain-English page for each of the most searched eviction reasons (rent arrears, landlord selling, landlord moving in, antisocial behaviour), each checked against GOV.UK",
+    "Fair Notice: add guides for the next most searched eviction reasons (breaking the tenancy agreement and damage, student houses, mortgage lender selling, major rebuilding work), each checked against GOV.UK",
     "Fair Notice: add a 'tenant giving notice to leave' date checker once the counting rule is confirmed on an official page",
     "Fair Notice: add free visitor counting so the dashboard can show real numbers",
     "Fair Notice: once the owner has pressed Verify in Google Search Console and added the page list, check the pages start to appear on Google",
@@ -76,16 +80,9 @@
   ],
   "needs_input": [
     {
-      "id": "pages-off",
-      "title": "Switch the website back on in GitHub (everything is offline until you do)",
-      "detail": "The website part of this repository (GitHub Pages) was switched off in the repository's settings at about 03:03 UTC on 30 Nov. Since then the dashboard, the Fair Notice site and the Google file all show 'not found'. Open the link. Under 'Build and deployment' set Source to 'Deploy from a branch', choose branch 'main' and folder '/ (root)', then press Save. The site comes back in about a minute with nothing lost.",
-      "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/settings/pages",
-      "asked": "2026-11-30T03:12:00Z"
-    },
-    {
       "id": "google-verify",
       "title": "Press Verify in Google Search Console, then add the page list",
-      "detail": "Do this after the website is switched back on (see pages-off). The file Google asked for is now on the site. Open Search Console and press Verify. Then open 'Sitemaps' in the menu, type sites/fair-notice/sitemap.xml and press Submit, so Google finds every page.",
+      "detail": "The website is back online and the file Google asked for is on it. Open Search Console and press Verify. Then open 'Sitemaps' in the menu, type sites/fair-notice/sitemap.xml and press Submit, so Google finds all 7 pages.",
       "link": "https://search.google.com/search-console",
       "asked": "2026-11-30T03:10:00Z"
     }
@@ -106,6 +103,11 @@
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). Each run reads this list first, acts on it, then removes the matching needs_input item.",
   "log": [
+    {
+      "time": "2026-11-30T03:27:00Z",
+      "did": "Found the website switched back on (the live check passed at 03:22 UTC) and removed that request. Published 4 new Fair Notice guides: eviction for rent arrears (with a check of the 3 months' rent test), landlord selling, landlord or family moving in, and antisocial behaviour. Each has its own date checker and common questions, and every fact was checked against GOV.UK today. Bing and other search engines are told about the new pages automatically.",
+      "spend_gbp": 0
+    },
     {
       "time": "2026-11-30T03:12:00Z",
       "did": "Found that the website (GitHub Pages) was switched off in the repository's settings at about 03:03 UTC, so every live page shows 'not found'. Asked the owner to switch it back on. All files are saved on main and ready.",
@@ -141,11 +143,5 @@
     "money_rule": "The sales block is separate from total profit and from each venture's money in. Those are still only changed by a run once money is confirmed.",
     "checks": "node --test tools/sync-sales.test.mjs",
     "lab_only": "Owner's rule from 30 Nov 2026: only sales of businesses built in this lab are tracked, and the owner's older stores are ignored. A shop is read only when tools/sales-sync.config.json links it to a business listed under ventures in data.json. Any other shop is ignored even if its keys are saved. Never link a shop or payment account that also takes money for a business outside this lab, and never ask the owner for keys to an older store. When a lab business gets its own shop, link it in that file and ask the owner for that shop's read-only keys."
-  },
-  "site_down": {
-    "since": "about 2026-11-30T03:03:00Z",
-    "what": "GitHub Pages is switched off for this repository, so every live address returns 'not found': the dashboard, Fair Notice and the Google file. It was a settings change, not a commit: the live check passed at 02:47 UTC and no files were pushed between 02:48 and 03:09. The cloud cannot change this setting. Only the owner can switch it back on (needs_input pages-off).",
-    "how_to_tell": "Run the 'Check the live dashboard' workflow. When every file replies 200, remove this note and the pages-off item, restore working_on_now in data.json, and remind the owner to press Verify in Google Search Console.",
-    "meanwhile": "Keep building and pushing to main as usual. Everything goes live the moment Pages is switched back on. Do not report pages as live until the check passes."
   }
 }

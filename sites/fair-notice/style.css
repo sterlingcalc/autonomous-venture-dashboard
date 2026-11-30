@@ -40,3 +40,8 @@ td.n{white-space:nowrap;font-weight:700}
 .pill.c{background:var(--warn-bg)}
 footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 40px;color:var(--soft);font-size:14.5px}
 .hidden{display:none}
+.facts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:16px 0}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.facts dt{font-size:14px;color:var(--soft);font-weight:600}
+.facts dd{margin:2px 0 0;font-weight:650}
+input[type=number]{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:46px}

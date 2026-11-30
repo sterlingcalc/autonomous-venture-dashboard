@@ -22,7 +22,7 @@ grounds = json.load(open(os.path.join(OUT, "grounds.json"), encoding="utf-8"))
 e = html.escape
 
 
-def page(path, title, desc, body, depth, script=""):
+def page(path, title, desc, body, depth, script="", head=""):
     up = "../" * depth
     url = BASE + path
     doc = f"""<!doctype html>
@@ -39,11 +39,11 @@ def page(path, title, desc, body, depth, script=""):
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="en_GB">
 <link rel="stylesheet" href="{up}style.css">
-</head>
+{head}</head>
 <body>
 <header class="site"><div class="wrap">
 <a class="logo" href="{up or './'}">Fair <span>Notice</span></a>
-<nav><a href="{up}eviction-notice-checker/">Eviction notice</a><a href="{up}rent-increase-checker/">Rent increase</a></nav>
+<nav><a href="{up}eviction-notice-checker/">Eviction notice</a><a href="{up}rent-increase-checker/">Rent increase</a><a href="{up or "./"}#guides">Guides</a></nav>
 </div></header>
 <main class="wrap">
 {body}
@@ -71,6 +71,275 @@ function later(a,b){return a>b?a:b;}
 function today(){var t=new Date();var m=('0'+(t.getMonth()+1)).slice(-2),d=('0'+t.getDate()).slice(-2);return t.getFullYear()+'-'+m+'-'+d;}
 """
 
+
+# ---------- Guides: one page for each of the most common eviction reasons ----------
+# Every fact below was read on GOV.UK on the CHECKED date. Leave out anything that is not on an official page.
+ADVICE = ('<a href="https://england.shelter.org.uk/" rel="noopener">Shelter</a> or '
+          '<a href="https://www.citizensadvice.org.uk/housing/" rel="noopener">Citizens Advice</a>')
+AFTER = f"""
+<h2>What happens when the notice runs out</h2>
+<ul>
+<li><b>The tenant does not have to leave</b> during the notice period or on the day it ends.</li>
+<li>If the tenant stays, the landlord has to <b>apply to a court for a possession order</b>. Only a court can order a tenant to leave.</li>
+<li>A landlord usually has <b>up to 12 months</b> from giving the notice to apply to the court.</li>
+<li>The notice must be on <b>Form 3A</b>, give the right notice period and say which numbered reason ("ground") is being used.</li>
+</ul>
+"""
+DEPOSIT = """<li><b>The deposit must be in order.</b> If a deposit was taken, a court only makes a possession order if it has been returned, a dispute about it has been settled, or it is still protected in a government-approved scheme with the scheme's rules followed and the required information given to the tenant.</li>"""
+
+GUIDES = [
+    {
+        "path": "rent-arrears-eviction/",
+        "grounds": ["8", "10", "11"],
+        "short": "Rent arrears",
+        "card": "How much rent must be owed before a landlord can evict, the 4 weeks' notice rule, and a quick check of the 3 months' rent test.",
+        "title": "Eviction for rent arrears in England: how much rent must be owed? (Grounds 8, 10 and 11)",
+        "desc": "Plain-English guide to eviction for rent arrears in England after 1 May 2026. The 3 months' rent test, 4 weeks' notice, Universal Credit delays, and a free date checker.",
+        "h1": "Eviction for rent arrears in England",
+        "lead": "Since 1 May 2026 a landlord in England can use three different reasons when rent is owed. Each needs at least 4 weeks' notice. Only one of them means the court must order the tenant to leave, and that one needs at least 3 months' rent to be owed.",
+        "facts": [("Minimum notice", "4 weeks, for all three reasons"),
+                  ("Form", "Form 3A"),
+                  ("Ground 8", "At least 3 months' rent owed. The court must order the tenant to leave if the landlord proves it"),
+                  ("Grounds 10 and 11", "Some rent owed, or rent often paid late. The court decides if it is reasonable")],
+        "body": f"""
+<h2>The three rent arrears reasons</h2>
+<h3>Ground 8: serious rent arrears</h3>
+<ul>
+<li>The tenant must owe <b>at least 3 months' rent</b> if rent is paid monthly, or <b>at least 13 weeks' rent</b> if it is paid weekly or fortnightly.</li>
+<li>That much must be owed on <b>two days</b>: the day the notice is given and the day of the court hearing.</li>
+<li>If the tenant pays the arrears off, or brings them below that level, before the hearing, the landlord <b>cannot use this reason</b>.</li>
+<li>Rent that is owed only because a <b>Universal Credit payment has not arrived</b> does not count. A landlord cannot evict under this reason for that.</li>
+<li>It is a <b>"must-grant"</b> reason: if the landlord proves it, the court must order the tenant to leave.</li>
+</ul>
+<h3>Ground 10: some rent is owed</h3>
+<ul>
+<li>This covers rent that is owed but is <b>less than 3 months' worth</b>.</li>
+<li>The court only orders the tenant to leave if it thinks that is <b>reasonable</b>.</li>
+</ul>
+<h3>Ground 11: rent is often paid late</h3>
+<ul>
+<li>This covers a tenant who has <b>repeatedly paid the rent late</b>, even if nothing is owed right now.</li>
+<li>Again, the court only orders the tenant to leave if it thinks that is <b>reasonable</b>.</li>
+</ul>
+
+<h2>Check the 3 months' rent test</h2>
+<div class="card">
+<label for="freq">How often is the rent paid?</label>
+<select id="freq"><option value="m">Every month</option><option value="w">Every week</option><option value="f">Every 2 weeks</option></select>
+<label for="rentamt">Rent for each payment (£)</label>
+<input type="number" id="rentamt" min="0" step="0.01" inputmode="decimal">
+<label for="owed">Rent owed today (£)
+<span class="hint">Leave out any rent that is owed only because a Universal Credit payment has not arrived.</span></label>
+<input type="number" id="owed" min="0" step="0.01" inputmode="decimal">
+<button id="testgo" type="button">Check the amount</button>
+</div>
+<div id="testout" aria-live="polite"></div>
+
+{AFTER}
+
+<h2>If you are a tenant</h2>
+<ul>
+<li><b>Paying some of it off can change things.</b> Ground 8 only works if at least 3 months' rent (or 13 weeks') is still owed on the day of the hearing.</li>
+<li><b>Tell the landlord if Universal Credit is late.</b> Rent owed for that reason does not count towards Ground 8.</li>
+<li><b>Ask about a repayment plan.</b> Citizens Advice can help you work one out.</li>
+<li><b>Get free advice early</b> from {ADVICE}. The government's Housing Loss Prevention Advice Service also gives free advice to tenants who are at risk of losing their home.</li>
+</ul>
+
+<h2>If you are a landlord</h2>
+<ul>
+<li><b>Try a managed payment first.</b> If the tenant gets Universal Credit you can ask the Department for Work and Pensions to pay the rent part straight to you. For Housing Benefit, ask the local council.</li>
+<li><b>Use Form 3A</b> and name every reason you are relying on. A notice can list more than one. Remember that Ground 8 falls away if the arrears drop below the level before the hearing.</li>
+<li><b>Keep proof</b> of the rent owed, such as bank statements, and proof of how and when you gave the notice.</li>
+{DEPOSIT}
+</ul>
+""",
+        "faq": [("How much rent do you have to owe to be evicted in England?",
+                 "For the strongest reason, Ground 8, the tenant must owe at least 3 months' rent if rent is paid monthly, or at least 13 weeks' rent if it is paid weekly or fortnightly. That much must be owed both when the notice is given and on the day of the court hearing. A landlord can also use Ground 10 for smaller arrears, but then the court decides whether eviction is reasonable."),
+                ("How much notice does a landlord have to give for rent arrears?",
+                 "At least 4 weeks, on Form 3A. After that the landlord can apply to a court. The tenant does not have to leave until a court orders it."),
+                ("Can I be evicted if my Universal Credit is late?",
+                 "Not under Ground 8. Rent that is owed only because a Universal Credit payment has not arrived does not count towards the 3 months' rent test."),
+                ("What if I pay the arrears before the court hearing?",
+                 "If what you owe is below 3 months' rent (or 13 weeks' rent) on the day of the hearing, the landlord cannot use Ground 8. The court could still look at Grounds 10 or 11 if they are on the notice, but only orders the tenant to leave under those if it thinks that is reasonable.")],
+    },
+    {
+        "path": "landlord-selling-eviction/",
+        "grounds": ["1A"],
+        "short": "Landlord selling",
+        "card": "The 4 months' notice a landlord must give to sell, and why it cannot be used in the first year of a tenancy.",
+        "title": "Landlord selling the house: notice period and tenant rights in England (Ground 1A)",
+        "desc": "Plain-English guide to eviction when a landlord wants to sell in England after 1 May 2026. 4 months' notice, the first 12 months rule, and a free date checker.",
+        "h1": "Landlord selling the home: the notice rules in England",
+        "lead": "Since 1 May 2026 a landlord in England who wants to sell must give at least 4 months' notice, and cannot use this reason in the first 12 months of a new tenancy. The tenant does not have to leave until a court orders it.",
+        "facts": [("Minimum notice", "4 months"),
+                  ("First year of the tenancy", "Cannot be used. A notice can be given in that time but must not run out before the 12 months are up"),
+                  ("Form", "Form 3A, naming Ground 1A"),
+                  ("Type", "Must-grant: the court must order the tenant to leave if the landlord proves it")],
+        "body": f"""
+<h2>When a landlord can use this reason</h2>
+<ul>
+<li>The landlord must <b>intend to sell</b> the home.</li>
+<li>It <b>cannot be used in the first 12 months</b> of a new tenancy. The landlord can give the notice during those 12 months, but it must not run out before they end.</li>
+<li>The notice must be for <b>at least 4 months</b>.</li>
+<li><b>Most social landlords cannot use it.</b></li>
+<li>It cannot be used for older "lifetime" tenancies: assured tenancies that began before 1 May 2026 and were not assured shorthold tenancies.</li>
+<li>It is a <b>"must-grant"</b> reason. If the landlord proves it, the court must order the tenant to leave.</li>
+</ul>
+
+<h2>A worked example</h2>
+<div class="card">
+<p style="margin:0">A tenancy begins on <b>1 September 2026</b>. On <b>1 March 2027</b> the landlord gives a Form 3A notice to sell. Four months later is 1 July 2027, but that is still inside the first 12 months. So the notice cannot run out before <b>1 September 2027</b>, and the landlord cannot apply to court before then.</p>
+</div>
+
+{AFTER}
+
+<h2>If you are a tenant</h2>
+<ul>
+<li><b>Check the dates</b> with the checker above. A notice that is too short, or that runs out inside the first 12 months, may not be valid.</li>
+<li><b>You do not have to move out when the notice ends.</b> The landlord needs a court order.</li>
+<li><b>Keep paying the rent</b> and keep the notice and any messages about the sale.</li>
+<li><b>Get free advice</b> from {ADVICE} before you agree to leave or sign anything.</li>
+</ul>
+
+<h2>If you are a landlord</h2>
+<ul>
+<li><b>Use Form 3A</b>, name Ground 1A, and give at least 4 months.</li>
+<li><b>Count the first 12 months.</b> If the tenancy is less than a year old, the notice must end on or after its first anniversary.</li>
+<li><b>Keep proof</b> of how and when you gave the notice.</li>
+{DEPOSIT}
+</ul>
+""",
+        "faq": [("How much notice does a landlord have to give if they are selling?",
+                 "At least 4 months, on Form 3A, using Ground 1A. This applies to notices given in England on or after 1 May 2026."),
+                ("Can my landlord sell in the first year of my tenancy?",
+                 "A landlord cannot evict a tenant to sell in the first 12 months of a new tenancy. They can give the notice during that time, but it must not run out before the 12 months are up."),
+                ("Do I have to leave when the notice ends?",
+                 "No. If you stay, the landlord has to apply to a court for a possession order. Only a court can order you to leave."),
+                ("Can a landlord still use a section 21 notice to sell?",
+                 "No. Since 1 May 2026 a landlord in England cannot give a new 'no-fault' section 21 notice. A landlord who wants to sell has to use Ground 1A instead.")],
+    },
+    {
+        "path": "landlord-moving-in-eviction/",
+        "grounds": ["1"],
+        "short": "Landlord or family moving in",
+        "card": "The 4 months' notice a landlord must give to move in themselves or move close family in, and the first year rule.",
+        "title": "Landlord moving back in: notice period and tenant rights in England (Ground 1)",
+        "desc": "Plain-English guide to eviction when a landlord or their close family wants to move in, in England after 1 May 2026. 4 months' notice, the first 12 months rule, and a free date checker.",
+        "h1": "Landlord or family moving in: the notice rules in England",
+        "lead": "Since 1 May 2026 a landlord in England who needs the home for themselves or a close family member must give at least 4 months' notice, and cannot use this reason in the first 12 months of a new tenancy.",
+        "facts": [("Minimum notice", "4 months"),
+                  ("First year of the tenancy", "Cannot be used. A notice can be given in that time but must not run out before the 12 months are up"),
+                  ("Form", "Form 3A, naming Ground 1"),
+                  ("Type", "Must-grant: the court must order the tenant to leave if the landlord proves it")],
+        "body": f"""
+<h2>When a landlord can use this reason</h2>
+<ul>
+<li>The landlord, or a <b>close family member</b>, must <b>need to move into</b> the home.</li>
+<li>It <b>cannot be used in the first 12 months</b> of a new tenancy. The landlord can give the notice during those 12 months, but it must not run out before they end.</li>
+<li>The notice must be for <b>at least 4 months</b>.</li>
+<li>The landlord or family member can only move in <b>after the tenant has left or been evicted</b>.</li>
+<li>It is a <b>"must-grant"</b> reason. If the landlord proves it, the court must order the tenant to leave.</li>
+</ul>
+<div class="note"><b>Who counts as close family?</b> The government's guide for landlords says "close family member" but does not list which relatives count. If the notice names a relative and you are not sure, ask an adviser to check.</div>
+
+<h2>A worked example</h2>
+<div class="card">
+<p style="margin:0">A tenancy begins on <b>1 September 2026</b>. On <b>1 March 2027</b> the landlord gives a Form 3A notice because a close family member needs to move in. Four months later is 1 July 2027, but that is still inside the first 12 months. So the notice cannot run out before <b>1 September 2027</b>, and the landlord cannot apply to court before then.</p>
+</div>
+
+{AFTER}
+
+<h2>If you are a tenant</h2>
+<ul>
+<li><b>Check the dates</b> with the checker above. A notice that is too short, or that runs out inside the first 12 months, may not be valid.</li>
+<li><b>You do not have to move out when the notice ends.</b> The landlord needs a court order.</li>
+<li><b>Keep paying the rent</b> and keep the notice and any messages about it.</li>
+<li><b>Get free advice</b> from {ADVICE} before you agree to leave or sign anything.</li>
+</ul>
+
+<h2>If you are a landlord</h2>
+<ul>
+<li><b>Use Form 3A</b>, name Ground 1, and give at least 4 months.</li>
+<li><b>Count the first 12 months.</b> If the tenancy is less than a year old, the notice must end on or after its first anniversary.</li>
+<li><b>Keep proof</b> of how and when you gave the notice.</li>
+{DEPOSIT}
+</ul>
+""",
+        "faq": [("How much notice does a landlord have to give to move back in?",
+                 "At least 4 months, on Form 3A, using Ground 1. This applies to notices given in England on or after 1 May 2026."),
+                ("Can my landlord move back in during the first year?",
+                 "A landlord cannot evict a tenant for this reason in the first 12 months of a new tenancy. They can give the notice during that time, but it must not run out before the 12 months are up."),
+                ("Can a landlord evict me so a relative can move in?",
+                 "Yes, if a close family member needs to live in the home. The same 4 months' notice and first 12 months rule apply."),
+                ("Do I have to leave when the notice ends?",
+                 "No. If you stay, the landlord has to apply to a court for a possession order. Only a court can order you to leave.")],
+    },
+    {
+        "path": "antisocial-behaviour-eviction/",
+        "grounds": ["7A", "14"],
+        "short": "Antisocial behaviour",
+        "card": "Why there is no waiting time for antisocial behaviour, the 14 day rule, and the difference between Grounds 7A and 14.",
+        "title": "Eviction for antisocial behaviour in England: notice and court rules (Grounds 7A and 14)",
+        "desc": "Plain-English guide to eviction for antisocial behaviour in England after 1 May 2026. No notice period, the 14 day court rule, and the difference between Grounds 7A and 14.",
+        "h1": "Eviction for antisocial behaviour in England",
+        "lead": "Antisocial behaviour is the one area where a landlord in England does not have to wait. After giving a notice the landlord can apply to court straight away, but the court cannot order the tenant to leave for at least 14 days.",
+        "facts": [("Minimum notice", "None. The landlord can apply to court straight after giving the notice"),
+                  ("Earliest court order", "14 days after the notice was given"),
+                  ("Ground 7A", "Serious cases, such as a conviction. The court must order the tenant to leave if the landlord proves it"),
+                  ("Ground 14", "Other antisocial behaviour. The court decides if it is reasonable")],
+        "body": f"""
+<h2>The two antisocial behaviour reasons</h2>
+<h3>Ground 7A: serious antisocial or criminal behaviour</h3>
+<ul>
+<li>It applies when the tenant, someone living with them or a visitor has been <b>convicted of a serious offence</b> or has <b>broken a court order</b> made to stop antisocial behaviour.</li>
+<li>It also applies when the council or police have applied for a <b>closure order</b> and the tenant has been kept out of the home for more than 48 hours.</li>
+<li>It is a <b>"must-grant"</b> reason. If the landlord proves it, the court must order the tenant to leave.</li>
+</ul>
+<h3>Ground 14: antisocial behaviour</h3>
+<ul>
+<li>It applies when the tenant, someone living with them or a visitor <b>behaves antisocially</b>, or has committed a serious offence near the home.</li>
+<li>The behaviour <b>does not have to happen inside the home</b>. It can be nearby.</li>
+<li>The court only orders the tenant to leave if it thinks that is <b>reasonable</b>.</li>
+</ul>
+
+<h2>How the timing works</h2>
+<ul>
+<li>There is <b>no notice period</b>. The landlord can apply to court as soon as the notice has been given.</li>
+<li>The court <b>cannot make a possession order for 14 days</b> from the day the notice was given.</li>
+<li>The notice must still be on <b>Form 3A</b> and say which reason is being used.</li>
+<li>The tenant <b>does not have to leave</b> unless a court orders it.</li>
+<li>The usual <b>deposit rules do not apply</b> to these two reasons. For other reasons a court will not make an order if the deposit has not been dealt with properly.</li>
+</ul>
+
+<h2>If you are a tenant</h2>
+<ul>
+<li><b>Act quickly.</b> Because there is no waiting time, a court date can come sooner than with any other reason.</li>
+<li><b>Check which reason is on the notice.</b> With Ground 14 the court has to think eviction is reasonable, so your side of the story matters.</li>
+<li><b>You are answerable for visitors too.</b> Both reasons cover people who live with you or visit you.</li>
+<li><b>Get free advice straight away</b> from {ADVICE}. The government's Housing Loss Prevention Advice Service also gives free advice to tenants who are at risk of losing their home.</li>
+</ul>
+
+<h2>If you are a landlord</h2>
+<ul>
+<li><b>Use Form 3A</b> and name the reason. Ground 7A needs one of the set events, such as a conviction. Ground 14 covers wider antisocial behaviour but leaves the decision to the court.</li>
+<li><b>Keep a clear record</b> of what happened and when, and proof of how and when you gave the notice.</li>
+<li>You usually have <b>up to 12 months</b> from giving the notice to apply to court.</li>
+</ul>
+""",
+        "faq": [("How much notice does a landlord have to give for antisocial behaviour?",
+                 "None. For Grounds 7A and 14 the landlord can apply to court straight after giving the notice. The court cannot make a possession order until at least 14 days after the notice was given."),
+                ("What is the difference between Ground 7A and Ground 14?",
+                 "Ground 7A is for serious cases, such as a conviction for a serious offence, breaking a court order about antisocial behaviour, or a closure order. If the landlord proves it, the court must order the tenant to leave. Ground 14 covers other antisocial behaviour, and the court only orders the tenant to leave if it thinks that is reasonable."),
+                ("Can I be evicted for something my visitor did?",
+                 "Yes. Both reasons cover the tenant, anyone living with them and anyone visiting them."),
+                ("Does the behaviour have to happen inside the home?",
+                 "No. For Ground 14 the behaviour can happen in the home or nearby.")],
+    },
+]
+
+GUIDE_CARDS = "\n".join(f'<a href="{g["path"]}"><b>{e(g["short"])}</b>{e(g["card"])}</a>' for g in GUIDES)
+GUIDE_LINKS = "\n".join(f'<li><a href="../{g["path"]}">{e(g["short"])}</a>: {e(g["card"])}</li>' for g in GUIDES)
+
 # ---------- Home ----------
 home = f"""
 <h1>Check a renting notice in England, free</h1>
@@ -95,6 +364,11 @@ home = f"""
 </ul>
 </div>
 <p>Sources: GOV.UK guides for <a href="{SRC_TENANTS}" rel="noopener">tenants</a>, on <a href="{SRC_NOTICE}" rel="noopener">giving notice</a>, on <a href="{SRC_GROUNDS}" rel="noopener">reasons for eviction</a> and on <a href="{SRC_RENT}" rel="noopener">rent increases</a>.</p>
+
+<h2 id="guides">Guides to the most common eviction reasons</h2>
+<div class="tools">
+{GUIDE_CARDS}
+</div>
 
 <h2>Who is this for?</h2>
 <p>Private tenants who have had a notice and want to know where they stand, and landlords who want to get their dates right before sending one. It covers private renting in England only.</p>
@@ -146,6 +420,11 @@ evict = f"""
 <div id="out" aria-live="polite"></div>
 
 <div class="note"><b>Important:</b> this is a guide to the dates only. A notice can be wrong for other reasons, and a court makes the final decision. If you have been given a notice, get free advice from <a href="https://england.shelter.org.uk/" rel="noopener">Shelter</a> or <a href="https://www.citizensadvice.org.uk/housing/" rel="noopener">Citizens Advice</a> as soon as you can.</div>
+
+<h2>Guides to the most common reasons</h2>
+<ul>
+{GUIDE_LINKS}
+</ul>
 
 <h2>How eviction works now</h2>
 <ul>
@@ -274,8 +553,104 @@ page("rent-increase-checker/",
      "Free checker for rent increases in England after 1 May 2026. Enter your dates to see the earliest day a new rent can start under the once-a-year and 2 months' notice rules.",
      rent, 1, rent_js)
 
+
+# ---------- Guide pages ----------
+BYKEY = {g["g"]: g for g in grounds}
+GUIDE_JS = DATE_JS + """
+(function(){
+var $=function(i){return document.getElementById(i);};
+$('given').value=today();
+function cur(){return $('ground')?$('ground').value:KEYS[0];}
+function toggle(){var b=$('startbox');if(b)b.classList.toggle('hidden',!G[cur()].min12);}
+if($('ground'))$('ground').addEventListener('change',toggle);toggle();
+$('go').addEventListener('click',function(){
+  var key=cur(),g=G[key],given=parseDay($('given').value),out=$('out');
+  if(!given){out.innerHTML='<div class="result warn"><div class="big">Please enter the date the notice was given.</div></div>';return;}
+  if(given<parseDay('2026-05-01')){out.innerHTML='<div class="result warn"><div class="big">This notice was given before 1 May 2026</div>Different rules applied then. This checker covers notices given on or after 1 May 2026.</div>';return;}
+  var h,items=[];
+  if(g.immediate){
+    h='<div class="big">No waiting time for Ground '+key+'</div>The landlord can apply to court straight away. The court cannot make an order until at least 14 days after the notice date, which is <b>'+nice(addDays(given,14))+'</b>.';
+  }else{
+    var end=g.m?addMonths(given,g.m):addDays(given,g.d);
+    var start=g.min12&&$('start')?parseDay($('start').value):null,pushed=false;
+    if(start){var yr=addMonths(start,12);if(yr>end){end=yr;pushed=true;}}
+    h='<div class="big">Earliest court date: '+nice(end)+'</div>Ground '+key+' needs at least <b>'+g.notice+'</b> of notice. Counting from '+nice(given)+', the landlord cannot apply to court before <b>'+nice(end)+'</b>.';
+    if(pushed)items.push('The date is later than '+g.notice+' because this reason cannot be used in the first 12 months of the tenancy.');
+    else if(g.min12)items.push('Add the tenancy start date to check the first 12 months rule too.');
+    items.push('If the date written on the notice is earlier than this, the notice may be too short. Get advice before doing anything.');
+  }
+  items.push(g.immediate?'The tenant does not have to leave unless a court orders it.':'The tenant does not have to leave when the notice period ends. The landlord must get a court order first.');
+  out.innerHTML='<div class="result">'+h+'<ul><li>'+items.join('</li><li>')+'</li></ul></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+if($('testgo'))$('testgo').addEventListener('click',function(){
+  var f=$('freq').value,r=parseFloat($('rentamt').value),o=parseFloat($('owed').value),out=$('testout');
+  if(!(r>0)||!(o>=0)){out.innerHTML='<div class="result warn"><div class="big">Please enter the rent and the amount owed.</div></div>';return;}
+  var need=f==='m'?r*3:(f==='w'?r*13:r*6.5);
+  var rule=f==='m'?"3 months' rent":"13 weeks' rent";
+  function money(n){return '£'+n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});}
+  var h;
+  if(o>=need)h='<div class="result bad"><div class="big">This meets the Ground 8 level</div>'+rule+' is <b>'+money(need)+'</b> and <b>'+money(o)+'</b> is owed. Ground 8 can be used if this much is still owed on the day of the court hearing. Paying <b>more than '+money(o-need)+'</b> before the hearing would bring it below the level.</div>';
+  else h='<div class="result"><div class="big">This is below the Ground 8 level</div>'+rule+' is <b>'+money(need)+'</b> and <b>'+money(o)+'</b> is owed, which is '+money(need-o)+' short. Ground 8 cannot be used at this level. A landlord could still use Ground 10 or 11, where the court decides if eviction is reasonable.</div>';
+  out.innerHTML=h;out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+"""
+
+for gd in GUIDES:
+    gs = [BYKEY[k] for k in gd["grounds"]]
+    facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in gd["facts"])
+    if len(gs) > 1:
+        pick = ('<label for="ground">Reason on the notice</label>\n<select id="ground">\n'
+                + "\n".join(opt(g) for g in gs) + "\n</select>")
+    else:
+        pick = ""
+    startbox = ""
+    if any(g.get("min12") for g in gs):
+        startbox = ('<div id="startbox">\n<label for="start">Date the tenancy began\n'
+                    '<span class="hint">This reason cannot be used in the first 12 months of a new tenancy.</span></label>\n'
+                    '<input type="date" id="start">\n</div>')
+    faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in gd["faq"])
+    others = "\n".join(f'<li><a href="../{o["path"]}">{e(o["short"])}</a></li>' for o in GUIDES if o is not gd)
+    body = f"""
+<h1>{e(gd["h1"])}</h1>
+<p class="lead">{e(gd["lead"])}</p>
+<dl class="facts">
+{facts}
+</dl>
+
+<h2>Check the dates on a notice</h2>
+<div class="card">
+{pick}
+<label for="given">Date the notice was given
+<span class="hint">The day the tenant received it. If it came by post, allow a few extra days.</span></label>
+<input type="date" id="given">
+{startbox}
+<button id="go" type="button">Check the notice</button>
+</div>
+<div id="out" aria-live="polite"></div>
+<div class="note"><b>Important:</b> this is general information, not legal advice. A notice can be wrong for other reasons, and a court makes the final decision. If you have been given a notice, get free advice from {ADVICE} as soon as you can.</div>
+{gd["body"]}
+<h2>Common questions</h2>
+{faq_html}
+
+<h2>More guides</h2>
+<ul>
+{others}
+<li><a href="../eviction-notice-checker/">Eviction notice checker for all {len(grounds)} reasons</a></li>
+<li><a href="../rent-increase-checker/">Rent increase checker</a></li>
+</ul>
+<p>Sources: GOV.UK, <a href="{SRC_GROUNDS}" rel="noopener">Grounds for possession: guidance for landlords and letting agents</a>, <a href="{SRC_NOTICE}" rel="noopener">Giving notice to evict tenants</a> and <a href="{SRC_TENANTS}" rel="noopener">Renters' Rights Act: overview for tenants</a>. Checked on {CHECKED}.</p>
+"""
+    sub = {g["g"]: {k: g[k] for k in ("name", "notice", "m", "d") + tuple(x for x in ("min12", "immediate") if g.get(x))} for g in gs}
+    js = ("<script>\nvar G=" + json.dumps(sub, separators=(",", ":")) + ",KEYS=" + json.dumps(gd["grounds"]) + ";\n" + GUIDE_JS + "</script>")
+    ld = {"@context": "https://schema.org", "@type": "FAQPage",
+          "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in gd["faq"]]}
+    head = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+    page(gd["path"], gd["title"], gd["desc"], body, 1, js, head)
+
 # ---------- Sitemap ----------
-urls = ["", "eviction-notice-checker/", "rent-increase-checker/"]
+urls = ["", "eviction-notice-checker/", "rent-increase-checker/"] + [g["path"] for g in GUIDES]
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in urls:

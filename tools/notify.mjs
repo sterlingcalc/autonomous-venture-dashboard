@@ -286,11 +286,15 @@ async function main(argv) {
     const topic = "vt-selftest-" + MB.randomHex(10);
     const user = { id: "admin", role: "admin", enabled: true, name: "Test", ...MB.newPin("4821") };
     const note = MB.makeCommand("admin", MB.signKey(user.salt, "4821"), "set_alerts", { topic: "", types: { sales_up: false } });
-    const posted = await fetch(`${NTFY}/${topic}`, { method: "POST", body: note });
+    // The app posts and reads from a web page, which only works if ntfy.sh says other sites may call it.
+    const fromPage = { Origin: DASHBOARD.replace(/\/[^/]*\/$/, "") };
+    const posted = await fetch(`${NTFY}/${topic}`, { method: "POST", body: note, headers: fromPage });
     console.log(`Posting a signed note: reply code ${posted.status}`);
     const sent = await sendAlerts([{ type: "needs_you", title: "Test alert: £1.50 “quoted”", message: "Sent by the self-test.", tags: ["warning"] }], { env: { NTFY_TOPIC: topic }, settings: {} });
     await sleep(2000);
-    const res = await fetch(`${NTFY}/${topic}/json?poll=1&since=10m`);
+    const res = await fetch(`${NTFY}/${topic}/json?poll=1&since=10m`, { headers: fromPage });
+    const open = (r) => r.headers.get("access-control-allow-origin") === "*";
+    console.log(`Web pages are allowed to post: ${open(posted) ? "yes" : "NO"}; and to read: ${open(res) ? "yes" : "NO"}`);
     const lines = (await res.text()).split("\n").filter(Boolean).map((l) => JSON.parse(l)).filter((m) => m.event === "message");
     const gotNote = lines.some((m) => m.message === note);
     const alert = lines.find((m) => m.title && m.title.startsWith("Test alert"));
@@ -298,7 +302,7 @@ async function main(argv) {
     console.log(`Reading them back: reply code ${res.status}, ${lines.length} messages`);
     console.log(`Signed note came back unchanged: ${gotNote ? "yes" : "NO"}; passes the signature check: ${applied === 1 ? "yes" : "NO"}`);
     console.log(`Alert came back: ${alert ? "yes" : "NO"}; title "${alert && alert.title}", priority ${alert && alert.priority}, opens ${alert && alert.click}`);
-    if (!posted.ok || sent !== 1 || !gotNote || applied !== 1 || !alert || alert.priority !== 5) {
+    if (!posted.ok || sent !== 1 || !gotNote || applied !== 1 || !alert || alert.priority !== 5 || !open(posted) || !open(res)) {
       console.log("::error::ntfy.sh did not behave as expected.");
       process.exitCode = 1;
     }

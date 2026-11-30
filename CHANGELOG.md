@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 ("Open in Claude" and "Copy Status Summary" buttons, 21:29 UTC)
+
+- **Two new buttons at the top of the dashboard**, asked for by the owner in the project chat. They show on every screen, for the admin only.
+- **"Open in Claude"** opens the project chat in the Claude app or in a new browser tab. The dashboard stays where it was.
+- **"Copy Status Summary"** copies the current figures as plain text, ready to paste into a new chat: total profit, money in and out, the tax pot (marked as an estimate), the investment pot, the growth budget, the lab capital and each of its pots, the live sites with their addresses, page views, what is waiting on the owner, the next 5 jobs in the queue and what is being worked on now.
+- The summary is put together only from figures the dashboard already shows. It holds no emails or other private details.
+- If a phone will not let the page copy by itself, the text is shown in a pop-up to copy by hand.
+- On a phone the two buttons sit side by side under the app's name. On a PC they sit in the top bar beside the bell. On a very narrow phone (under 340 pixels wide) they stack one above the other.
+- Checked in phone-sized and PC-sized test browsers, light and dark: 59 test-browser checks and the 22 automatic tests all pass. Not yet tried on a real phone. The app is now version 18.
+- Nothing was bought. No money moved.
+
 ## 2026-11-30 (the two website addresses: first money spent from the lab capital, 21:28 UTC)
 
 - **The owner marked three items as done in the app.** They were saved first, then each one was checked before anything was done with it.

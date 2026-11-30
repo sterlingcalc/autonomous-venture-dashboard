@@ -106,6 +106,8 @@
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',
     trend: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
     grow: '<path d="M12 21v-9"/><path d="M12 14c0-4-3-6.5-7.5-6.5C4.5 11.5 7.5 14 12 14z"/><path d="M12 11.5c0-3.5 2.5-5.5 6.5-5.5 0 3.5-2.5 5.5-6.5 5.5z"/>',
+    chat: '<path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"/>',
+    copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>',
     out: '<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'
   };
   function icon(name) {
@@ -117,6 +119,8 @@
   $("refresh").insertAdjacentHTML("afterbegin", icon("refresh"));
   $("open-alerts").insertAdjacentHTML("afterbegin", icon("bell"));
   $("open-menu").insertAdjacentHTML("afterbegin", icon("menu"));
+  $("open-claude").insertAdjacentHTML("afterbegin", icon("chat"));
+  $("copy-summary").insertAdjacentHTML("afterbegin", icon("copy"));
 
   // ---------- light or dark ----------
 
@@ -1051,6 +1055,162 @@
     catch (e) { done(false); }
   });
   paintInstall();
+
+  // ---------- "Copy Status Summary" in the top bar ----------
+
+  // "Open in Claude" beside it is a plain link in index.html: it opens the project chat in the Claude app
+  // or a new tab, and the dashboard stays where it was.
+  // The summary is a plain-text snapshot of the figures on screen, for pasting into a new chat. It is put
+  // together only from what the dashboard already shows (data.json, plus the website checks and the count
+  // of change requests), so nothing private can end up in it. Tax figures keep their "estimate" label.
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function utcStamp(when) {
+    var t = when ? new Date(when) : new Date();
+    if (isNaN(t)) return "";
+    return t.getUTCDate() + " " + MONTHS[t.getUTCMonth()] + " " + t.getUTCFullYear() + ", " + two(t.getUTCHours()) + ":" + two(t.getUTCMinutes()) + " UTC";
+  }
+  var oneLine = function (s) { return String(s == null ? "" : s).replace(/\s+/g, " ").trim(); };
+  function statusSummary(d) {
+    var L = [];
+    var m = d.money && typeof d.money === "object" ? d.money : null;
+    var updated = utcStamp(newestChange(d));
+    L.push("VENTURE LAB STATUS SUMMARY");
+    if (updated) L.push("Figures last updated: " + updated);
+    L.push("Copied from the dashboard: " + utcStamp() + (syncState === "offline" ? " (offline, so this is the copy saved on this device)" : ""));
+
+    L.push("", "MONEY (confirmed money only)");
+    L.push("- Total profit: " + signed(d.total_profit_gbp));
+    if (m) {
+      L.push("- Money in: " + money(m.money_in_gbp) + " | Money out: " + money(m.money_out_gbp));
+      L.push("- Safe-to-spend profit: " + money(m.safe_to_spend_gbp));
+      L.push("- Tax pot to set aside (estimate): " + money(m.tax_pot_gbp));
+      L.push("- Investment pot to put in: " + money(m.investment_pot_gbp));
+      var g = m.growth && typeof m.growth === "object" ? m.growth : null;
+      if (g) L.push("- Growth budget left to spend: " + money(g.left_gbp) + " (unlocked " + money(g.unlocked_gbp) + ", spent " + money(g.spent_gbp) + ")");
+    }
+    var sales = d.sales && typeof d.sales === "object" ? d.sales : null;
+    if (sales && sales.last_30_days) {
+      L.push("- Shop sales, last 30 days: " + cash(sales.last_30_days.total, sales.currency) + " from " + orders(sales.last_30_days.orders) + " (sales are not profit)");
+    }
+    L.push("- Income streams earning: " + (Number(d.active_streams) || 0));
+
+    var c = m && m.capital && typeof m.capital === "object" ? m.capital : null;
+    if (c) {
+      L.push("", "LAB CAPITAL (the owner's own money, not profit and not taxed)");
+      L.push("- Left to spend: " + money(c.left_gbp) + " of " + money(c.put_in_gbp) + " put in (spent " + money(c.spent_gbp) + ")");
+      L.push("- Kept in reserve: " + money(c.reserve_gbp) + " | Planned for use: " + money(c.to_use_gbp));
+      (Array.isArray(c.pots) ? c.pots : []).forEach(function (p) {
+        if (!p || !p.name) return;
+        L.push("- Pot: " + oneLine(p.name) + ": " + money(p.left_gbp) + " left of " + money(p.planned_gbp));
+      });
+    }
+
+    var v = Array.isArray(d.ventures) ? d.ventures : [];
+    var live = v.filter(function (x) { return /live|earning/i.test(x.status); }).length;
+    var h = Profiles ? Profiles.health() : null;
+    var offline = [];
+    L.push("", "LIVE SITES (" + live + " of " + v.length + " live)");
+    if (!v.length) L.push("- No businesses launched yet.");
+    v.forEach(function (x) {
+      var check = h && h.sites && Guide ? h.sites[Guide.idOf(x)] : null;
+      if (check && check.status === "offline") offline.push(x.name);
+      L.push("- " + oneLine(x.name) + ": " + oneLine(x.status || "No status") +
+        (check ? ", website " + (check.status === "offline" ? "OFFLINE" : "online") : "") +
+        ", money in " + money(x.revenue_gbp) + ", sales or sign-ups " + oneLine(x.leads == null ? 0 : x.leads));
+      var site = x.playbook && safeLink(x.playbook.site);
+      if (site) L.push("  " + site);
+    });
+
+    var counted = v.filter(function (x) { return x.page_views && typeof x.page_views === "object" && typeof x.page_views.total === "number"; });
+    L.push("", "PAGE VIEWS (pages opened, not people)");
+    if (!counted.length) L.push("- Not counted yet.");
+    var views = 0;
+    counted.forEach(function (x) {
+      var pv = x.page_views;
+      views += pv.total;
+      var top = (Array.isArray(pv.top) ? pv.top : []).slice(0, 3).filter(function (t) { return t && t.page; }).map(function (t) {
+        return oneLine(t.page) + " " + (Number(t.views) || 0);
+      }).join(", ");
+      L.push("- " + oneLine(x.name) + ": " + pv.total + (top ? " (most read: " + top + ")" : "") +
+        (pv.updated && utcStamp(pv.updated) ? ", counted " + utcStamp(pv.updated) : ""));
+    });
+    if (counted.length > 1) L.push("- All sites together: " + views);
+
+    var needs = ((d.needs_input) || []).filter(function (n) {
+      return n && n.title && !(Profiles && Profiles.doneMark && Profiles.doneMark(n));
+    });
+    var waiting = Profiles && Profiles.isAdmin() && Profiles.waiting ? Profiles.waiting() : 0;
+    L.push("", "WAITING ON ME (" + (needs.length + (waiting ? 1 : 0) + offline.length) + ")");
+    needs.forEach(function (n) {
+      L.push("- " + oneLine(n.title) + (n.detail ? ": " + oneLine(n.detail) : ""));
+      if (safeLink(n.link)) L.push("  " + n.link);
+    });
+    if (waiting) L.push("- " + waiting + (waiting === 1 ? " change request" : " change requests") + " waiting in Admin & Users");
+    offline.forEach(function (name) { L.push("- " + oneLine(name) + " website is offline"); });
+    if (!needs.length && !waiting && !offline.length) L.push("- Nothing right now.");
+
+    var q = Array.isArray(d.queue) ? d.queue : [];
+    var first = q.slice(0, 5);
+    L.push("", "NEXT JOBS IN THE QUEUE (" + (q.length > first.length ? "first " + first.length + " of " + q.length : String(q.length)) + ")");
+    if (!q.length) L.push("- Nothing queued.");
+    first.forEach(function (x, i) { L.push((i + 1) + ". " + oneLine(typeof x === "string" ? x : x && x.text)); });
+
+    if (d.working_on_now) L.push("", "WORKING ON NOW", oneLine(d.working_on_now));
+    L.push("", "Tax figures are estimates for budgeting only. Check them before filing with HMRC.");
+    return L.join("\n");
+  }
+
+  // Copies text with the modern way first, then the older way for phones and app shells that refuse it.
+  function copyText(text) {
+    var oldWay = function () {
+      var box = document.createElement("textarea");
+      box.value = text;
+      box.setAttribute("readonly", "");
+      box.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0";
+      document.body.appendChild(box);
+      var ok = false;
+      try { box.select(); box.setSelectionRange(0, text.length); ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(box);
+      return ok;
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return oldWay(); });
+      }
+    } catch (e) { /* fall through to the older way */ }
+    return Promise.resolve(oldWay());
+  }
+
+  var copiedTimer = null;
+  $("copy-summary").addEventListener("click", function () {
+    if (!current) {
+      if (Profiles) Profiles.toast("The figures have not loaded yet. Try again in a moment.");
+      return;
+    }
+    var text = statusSummary(current);
+    copyText(text).then(function (ok) {
+      if (!ok) {
+        // Could not reach the clipboard: show the text so it can be copied by hand.
+        $("summary-text").value = text;
+        openBox($("summary-box"));
+        return;
+      }
+      var btn = $("copy-summary");
+      // Hold the button at its size while it says "Copied", so the two buttons do not jump about.
+      if (!btn.classList.contains("copied")) btn.style.width = btn.offsetWidth + "px";
+      btn.classList.add("copied");
+      $("copy-summary-text").textContent = "Copied";
+      clearTimeout(copiedTimer);
+      copiedTimer = setTimeout(function () {
+        btn.classList.remove("copied");
+        btn.style.width = "";
+        $("copy-summary-text").textContent = "Copy Status Summary";
+      }, 2500);
+      if (Profiles) Profiles.toast("Status summary copied. Paste it into your chat.");
+    });
+  });
+  $("close-summary").addEventListener("click", function () { closeBox($("summary-box")); });
+  $("summary-text").addEventListener("focus", function () { this.select(); });
 
   // ---------- refreshing ----------
 

@@ -1,4 +1,4 @@
-// Checks the PIN lock, "Admin & Users" and "Mark as done" in a phone-sized test browser, with the
+// Checks the PIN lock, "Admin & Users", "Mark as done" and the two top-bar buttons in a phone-sized test browser, with the
 // live site and the mailbox faked, so nothing real is changed and no note is posted. The profiles
 // and the "needs you" items are made up here too, so the check does not depend on the real ones. It needs Playwright, which
 // the cloud workspace has:   NODE_PATH=$(npm root -g) node tools/profiles.browser-check.cjs
@@ -233,6 +233,30 @@ async function world(browser, { ntfy = 'up', storage } = {}) {
   check('still done after a reload with no signal', await waiting(w) === 1);
   w.ntfy = 'up'; await w.sync(); await w.sync();
   check('sent once the signal is back, only once', w.mailbox.length === 1 && (await w.workflow()) === 1 && JSON.parse(w.data).needs_input.length === 1);
+  await w.ctx.close();
+
+  // 9. "Open in Claude" and "Copy Status Summary" in the top bar (admin only).
+  w = await world(browser); await w.ctx.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await w.open(); await w.tryPin('0000'); await w.page.waitForSelector('#needs-list [data-done]');
+  const claude = await w.page.evaluate(() => { const a = document.getElementById('open-claude'); return { href: a.href, target: a.target, rel: a.rel }; });
+  check('"Open in Claude" opens the project chat in a new tab', await w.page.isVisible('#open-claude') && /^https:\/\/claude\.ai\/code\/project\/chan_[A-Za-z0-9]+$/.test(claude.href) && claude.target === '_blank' && claude.rel === 'noopener noreferrer');
+  const row = await w.page.evaluate(() => { const r = (id) => document.getElementById(id).getBoundingClientRect(); return { a: r('open-claude'), b: r('copy-summary'), wide: document.documentElement.scrollWidth, screen: window.innerWidth }; });
+  check('both buttons fit side by side on a phone', Math.abs(row.a.top - row.b.top) < 2 && row.b.right <= row.screen && row.wide <= row.screen);
+  await w.page.click('#copy-summary'); await w.page.waitForTimeout(300);
+  const summary = await w.page.evaluate(() => navigator.clipboard.readText());
+  check('"Copy Status Summary" copies the money, sites, page views and waiting items',
+    /^VENTURE LAB STATUS SUMMARY/.test(summary) && /Total profit: /.test(summary) && /LAB CAPITAL/.test(summary) && /LIVE SITES \(/.test(summary) &&
+    /PAGE VIEWS \(pages opened, not people\)/.test(summary) && /WAITING ON ME \(2\)\n- Buy the test address: Made up for the check\./.test(summary) && /estimates for budgeting only/.test(summary));
+  check('the summary holds no email address', !/@/.test(summary));
+  check('the button says it worked: ' + await w.page.textContent('#toast'), /Copied/.test(await w.page.textContent('#copy-summary')) && /Status summary copied/.test(await w.page.textContent('#toast')));
+  await w.page.evaluate(() => { navigator.clipboard.writeText = () => Promise.reject(new Error('refused')); document.execCommand = () => false; });
+  await w.page.click('#copy-summary'); await w.page.waitForTimeout(300);
+  check('if the phone refuses to copy, the text is shown to copy by hand', await w.page.evaluate(() => document.getElementById('summary-box').hasAttribute('open') && /^VENTURE LAB STATUS SUMMARY/.test(document.getElementById('summary-text').value)));
+  await w.ctx.close();
+  w = await world(browser);
+  w.users = JSON.stringify({ updated: '2026-01-01T00:00:00Z', mailbox: 'vt-mail-check0000', users: [ADMIN_0000, { id: 'user1', name: 'Sam', role: 'standard', ...MB.newPin('1111') }] });
+  await w.open(); await w.page.click('#lock-tiles [data-user="user1"]'); await w.enter('1111');
+  check('a standard user does not see either button', !(await w.locked()) && !(await w.page.isVisible('#open-claude')) && !(await w.page.isVisible('#copy-summary')));
   await w.ctx.close();
 
   await browser.close();

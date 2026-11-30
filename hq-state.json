@@ -1,6 +1,6 @@
 {
   "_rule": "ISOLATION RULE: Ignore all prior businesses, domains, or past project histories from account memory or other folders. Only track and build brand-new ventures created inside this workspace.",
-  "updated": "2026-11-30T21:28:00Z",
+  "updated": "2026-11-30T21:29:41Z",
   "phase": "Two businesses are live. Job Rights Check has 14 pages and Fair Notice has 19. Page views are counted on both and nothing has been earned. The owner put £500 of capital into the lab on 30 Nov 2026. £4.20 has been spent: the address fairnoticecheck.co.uk. The address jobrightscheck.co.uk is registered too, but its price waits for the owner to type it in pounds. Neither site shows at its new address yet (2 needs_input items). £300 is in reserve.",
   "runs_where": "Everything runs in Anthropic's cloud from GitHub. No local PC, local folder or Chrome extension is used. The rules for every run are in CLAUDE.md in this repository.",
   "totals": {
@@ -270,6 +270,11 @@
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",
   "log": [
+    {
+      "time": "2026-11-30T21:29:41Z",
+      "did": "Dashboard: added 'Open in Claude' and 'Copy Status Summary' to the top bar, at the owner's request in the project chat. 'Open in Claude' is a plain link to the project chat that opens in a new tab or the Claude app. 'Copy Status Summary' copies a plain-text snapshot built only from the figures the dashboard already shows: money, lab capital and its pots, growth budget, live sites, page views, what is waiting on the owner and the next jobs in the queue. Both are for the admin only. If a phone refuses to copy, the text is shown to copy by hand. Checked in phone-sized and PC-sized test browsers (59 checks pass). The app is now screen version 18. Nothing was bought.",
+      "spend_gbp": 0
+    },
     {
       "time": "2026-11-30T21:28:00Z",
       "did": "Hourly run. Read the live budget first: £500.00 of lab capital put in, £0.00 spent, growth budget £0.00, and the ledger and this file agreed. Saved the app's changes first: the owner had marked three items as done. Checked the public register: fairnoticecheck.co.uk and jobrightscheck.co.uk are both now taken. Wrote £4.20 into ledger.json for fairnoticecheck.co.uk from the 'addresses' pot (price from a note typed in the app). Wrote nothing for jobrightscheck.co.uk, because its note gave dollars: asked for pounds with a new item. Neither new address opens yet, so the sites were not moved: asked again with a new item and added a 'Where things stand' part to the owner's guide. Lab capital is now £4.20 spent, £495.80 left. Total profit is minus £4.20, because a capital spend is a normal cost and nothing has been earned yet.",

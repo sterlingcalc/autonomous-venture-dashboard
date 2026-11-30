@@ -797,7 +797,7 @@ $('crgo').addEventListener('click',function(){
 
 <h2>If you are a landlord</h2>
 <ul>
-<li><b>Use Form 4A and give at least 2 months.</b> A notice that breaks the timing rules can be challenged for that alone. Check your dates with the <a href="../rent-increase-checker/">rent increase checker</a>.</li>
+<li><b>Use Form 4A and give at least 2 months.</b> A notice that breaks the timing rules can be challenged for that alone. See <a href="../how-to-increase-rent-form-4a/">how to put the rent up with Form 4A, step by step</a>.</li>
 <li><b>You have 28 days to reply</b> to a tenant's application, on form MR2. You must copy in the tenant and the tribunal.</li>
 <li><b>Bring evidence of rents for similar homes nearby.</b> Lettings that were actually agreed carry more weight.</li>
 <li><b>The tenant will not be made to pay more than you first proposed</b>, even if the tribunal puts the market rent higher.</li>
@@ -826,6 +826,204 @@ $('crgo').addEventListener('click',function(){
                     (SRC_FORMS, "Form 4A: Landlord's notice proposing a new rent"),
                     (SRC_T_RENT, "Rent increases: a guide for tenants"),
                     (SRC_L_RENT, "Rent increases: a guide for landlords")],
+    },
+    {
+        "path": "how-to-increase-rent-form-4a/",
+        "short": "Putting the rent up (for landlords)",
+        "card": "Step by step for landlords: the timing rules, how to fill in Form 4A question by question, how to give it, and a tool that finds the earliest start date.",
+        "title": "How to increase rent in England with Form 4A: step by step for landlords",
+        "desc": "A plain-English guide for private landlords in England to putting the rent up with Form 4A (section 13). Find the earliest start date, fill in each question and give the notice the right way.",
+        "h1": "How to put the rent up with Form 4A: a step-by-step guide for landlords",
+        "lead": "Since 1 May 2026 a private landlord in England has to follow one process every time the rent goes up: fill in Form 4A and give it to the tenant at least 2 months before the new rent starts. This guide goes through it step by step, and the tool finds the earliest date you can put on the form.",
+        "facts": [("The form", "Form 4A, Landlord's notice proposing a new rent"),
+                  ("Notice", "At least 2 months before the new rent starts"),
+                  ("How often", "Once a year, and not in the first year"),
+                  ("Start date", "The beginning of a rent period")],
+        "tool": """
+<h2>Find the earliest start date for the new rent</h2>
+<div class="card">
+<label for="hrstart">Date the tenancy began
+<span class="hint">Question 4.2 on the form.</span></label>
+<input type="date" id="hrstart">
+<label for="hrlast">Date the rent last went up (optional)
+<span class="hint">Question 4.3 on the form. The day the last increase started, even if that was before 1 May 2026. Leave empty if it has never gone up.</span></label>
+<input type="date" id="hrlast">
+<label for="hrnotice">Date the tenant will get the notice
+<span class="hint">Today's date is filled in for you. If you post it, allow extra days for it to arrive.</span></label>
+<input type="date" id="hrnotice">
+<label for="hrfreq">How often rent is due</label>
+<select id="hrfreq">
+<option value="m">Every month</option>
+<option value="7">Every week</option>
+<option value="14">Every 2 weeks</option>
+<option value="28">Every 4 weeks</option>
+</select>
+<label for="hrday">A day a rent period begins (optional)
+<span class="hint">Usually a day rent is due, for example the last one. If you leave this empty, the tool counts rent periods from the day the tenancy began.</span></label>
+<input type="date" id="hrday">
+<button id="hrgo" type="button">Find the earliest date</button>
+</div>
+<div id="hrout" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+$('hrnotice').value=today();
+function warn(t,x){$('hrout').innerHTML='<div class="result warn"><div class="big">'+t+'</div>'+(x||'')+'</div>';}
+function periodStart(anchor,freq,min){
+  if(freq==='m'){
+    var k=(min.getUTCFullYear()-anchor.getUTCFullYear())*12+(min.getUTCMonth()-anchor.getUTCMonth());
+    var c=addMonths(anchor,k);if(c<min)c=addMonths(anchor,k+1);return c;
+  }
+  var n=+freq,diff=Math.round((min-anchor)/86400000);
+  return addDays(anchor,Math.ceil(diff/n)*n);
+}
+$('hrgo').addEventListener('click',function(){
+  var out=$('hrout'),ts=parseDay($('hrstart').value),last=parseDay($('hrlast').value),n=parseDay($('hrnotice').value),day=parseDay($('hrday').value),freq=$('hrfreq').value;
+  if(!ts||!n){warn('Please enter the date the tenancy began and the date the tenant will get the notice.');return;}
+  if(n<ts){warn('The notice date is before the tenancy began.','Please check the two dates.');return;}
+  if(last&&last<ts){warn('The last increase is before the tenancy began.','Please check the two dates.');return;}
+  if(n<parseDay('2026-05-01')){warn('That notice date is before 1 May 2026','Different rules applied then. GOV.UK says a notice given on the old Form 4 before 1 May 2026 still applies as it was written. This tool covers notices given on or after 1 May 2026.');return;}
+  var a=addMonths(n,2),b=addMonths(ts,12),c=last?addMonths(last,12):null;
+  var earliest=later(a,b);if(c)earliest=later(earliest,c);
+  var start=periodStart(day||ts,freq,earliest);
+  var why=[];
+  why.push('2 months after the tenant gets the notice: <b>'+nice(a)+'</b>');
+  why.push('1 year after the tenancy began: <b>'+nice(b)+'</b>');
+  if(c)why.push('1 year after the last increase started: <b>'+nice(c)+'</b>');
+  var h='<div class="big">Earliest start date: '+nice(start)+'</div>By our count, this is the earliest date to put in <b>question 4.6</b> of Form 4A if the tenant gets the notice on '+nice(n)+'.';
+  var li=[];
+  if(start>earliest)li.push('The latest of those three is '+nice(earliest)+'. The new rent must start at the beginning of a rent period, so the date moves on to the next one: <b>'+nice(start)+'</b>.');
+  else li.push('That day is also the beginning of a rent period.');
+  if(!day)li.push('Rent periods were counted from the day the tenancy began. If your rent periods begin on a different day, add one in the last box.');
+  li.push('A later date is fine, as long as it is also the first day of a rent period.');
+  li.push('The official pages do not say how the 2 months is counted to the day. Leave a few days spare, and more if you post the notice.');
+  if(c)li.push('The rent has gone up before, so read the note on <b>question 4.4</b> of the form as well. This tool does not check that rule.');
+  li.push('If the tenant wants to challenge the rent, the tribunal must get their application before '+nice(start)+'.');
+  out.innerHTML='<div class="result">'+h+'<p style="margin:10px 0 4px">The new rent cannot start until the latest of these:</p><ul><li>'+why.join('</li><li>')+'</li></ul><ul><li>'+li.join('</li><li>')+'</li></ul><p style="margin:10px 0 0">This counts a full year where the notes on Form 4A say 52 weeks. A full year is never the shorter of the two, so it is the careful date. It checks dates only.</p></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>The rules in short</h2>
+<ul>
+<li><b>Once a year at most.</b> GOV.UK says you can only increase the rent once a year.</li>
+<li><b>Not in the first year.</b> The notes on Form 4A say the first increase cannot start until 52 weeks after the tenancy began.</li>
+<li><b>Always on Form 4A.</b> GOV.UK says you need to follow this process (it is called the section 13 process) <b>every time</b> you increase the rent, even if you have already agreed the increase with your tenants.</li>
+<li><b>At least 2 months' notice.</b> The tenant must have the completed form at least 2 months before the new rent starts.</li>
+<li><b>From the beginning of a rent period.</b> The form's own examples: the 20th of the month for a monthly tenancy that began on the 20th, or a Monday for a weekly tenancy that began on a Monday.</li>
+</ul>
+<p>Form 4A is for <b>private renting in England</b> only. The form says that for tenancies in the social rented sector you use Form 4 instead.</p>
+
+<h2>Step 1: talk to your tenant first</h2>
+<p>GOV.UK says you should first discuss any rent increase with your tenant, to make sure it is suitable for both of you. You still have to send Form 4A afterwards, even if you both agree.</p>
+
+<h2>Step 2: choose a rent you can back up</h2>
+<ul>
+<li>A tenant who thinks the new rent is too high can ask the First-tier Tribunal to decide. The test it uses is the <b>open market rent</b>: GOV.UK describes this as the rent you would expect to get if you let the home again on the open market.</li>
+<li>Keep a note of <b>rents for similar homes nearby</b>. The tribunal's guidance says evidence from lettings that were actually agreed is stronger.</li>
+<li>Form 4A tells the tenant that the tribunal's figure might be higher or lower than yours, but that they <b>will not have to pay more than the rent you first proposed</b>.</li>
+</ul>
+
+<h2>Step 3: work out the start date</h2>
+<p>Use the tool at the top of this page. The date you put on the form has to pass every one of these tests:</p>
+<ul>
+<li>at least <b>2 months</b> after the tenant gets the notice</li>
+<li>at least <b>52 weeks</b> after the tenancy began</li>
+<li>in most cases, at least <b>52 weeks</b> after the last increase. GOV.UK says this counts even if the last increase took effect before 1 May 2026</li>
+<li>the <b>beginning of a rent period</b></li>
+</ul>
+<p>There is one more rule for landlords who have put the rent up before. The notes on the form say the new rent date cannot be more than 6 days before the anniversary of the date you give in question 4.4. If it would be, you must wait an extra week, which makes 53 weeks in all. The form says this is to stop the date of the increase moving earlier each year.</p>
+
+<h2>Step 4: fill in Form 4A, question by question</h2>
+<p>Get the form from <a href="{SRC_FORMS}" rel="noopener">the assured tenancy forms page on GOV.UK</a>. The version we read is marked 05.26. <b>Do not change the wording:</b> GOV.UK says that if you do, the form may not be valid.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Question</th><th>What to put</th></tr></thead>
+<tbody>
+<tr><td class="n">1.1</td><td>The tenant's name. For a joint tenancy, the name of each tenant.</td></tr>
+<tr><td class="n">1.2</td><td>The address of the rented home.</td></tr>
+<tr><td class="n">2.1 to 2.3</td><td>Your name and an address where you can be contacted. A phone number or email is optional, but the form recommends one so the tenant can contact someone about the increase.</td></tr>
+<tr><td class="n">3.1 to 3.3</td><td>Your agent's name, address and contact details, if you use one.</td></tr>
+<tr><td class="n">4.1</td><td>The rent now and how often it is paid, for example each week or each month. The note says this must be a month or less.</td></tr>
+<tr><td class="n">4.2</td><td>The date the tenancy started.</td></tr>
+<tr><td class="n">4.3</td><td>The date of the most recent rent increase, if there has been one.</td></tr>
+<tr><td class="n">4.4</td><td>The date of the first rent increase after 11 February 2003.</td></tr>
+<tr><td class="n">4.5</td><td>The new rent you are proposing, and how often it is paid.</td></tr>
+<tr><td class="n">4.6</td><td>The date the new rent will start.</td></tr>
+<tr><td class="n">4.7</td><td>Charges that are part of the rent, as they are now and as proposed: council tax, water, electricity, gas or other fuel, phone or internet, and fixed service charges.</td></tr>
+</tbody></table></div>
+<p>Two notes on question 4.7:</p>
+<ul>
+<li>Only list charges that are <b>included in the rent</b>. Leave out anything the tenant pays straight to a supplier, or pays to you on top of the rent.</li>
+<li>Do <b>not</b> include service charges that go up and down with costs. The form calls these variable service charges.</li>
+</ul>
+
+<h2>Step 5: sign it</h2>
+<ul>
+<li>The landlord or the landlord's agent signs.</li>
+<li><b>Joint landlords</b> can each sign, or agree for one of them to sign for all.</li>
+<li>The form says you can complete and sign it <b>electronically or by hand</b>.</li>
+<li>If you need more room and carry on on a separate sheet, sign and date that as well.</li>
+</ul>
+
+<h2>Step 6: give it to the tenant</h2>
+<ul>
+<li>The form says: if your written tenancy agreement names agreed ways to serve a notice, <b>use one of those</b>.</li>
+<li>If it does not, the form says you can <b>hand it to your tenant in person</b>, <b>leave it at the tenant's address</b> or send it by <b>registered post</b>.</li>
+<li>The GOV.UK guide for landlords lists in person, by post, and <b>by email if that is allowed in the tenancy agreement</b>.</li>
+<li><b>Keep proof.</b> The form says you need to be able to show that you served the notice on your tenant.</li>
+</ul>
+
+<h2>Step 7: what happens next</h2>
+<ul>
+<li><b>If the tenant does nothing</b>, the new rent starts on the date in question 4.6.</li>
+<li><b>You can still agree something different.</b> The form tells the tenant they can agree with you, in writing, to change or delay the increase.</li>
+<li><b>The tenant can ask the tribunal to decide</b>, if they think the rent is above the market rate or that there is another problem with the notice. The tribunal must get their application before the start date in question 4.6.</li>
+<li>If they apply, the form says they <b>do not have to pay the new amount until the tribunal has decided</b>. The rent they pay now is still due.</li>
+<li>You then have <b>28 days</b> to reply if you want to, on a form called MR2.</li>
+<li>If the tribunal decides the notice is <b>not valid</b>, it does not set a rent.</li>
+</ul>
+<p>For the tenant's side of this, see <a href="../challenge-rent-increase/">how to challenge a rent increase</a>.</p>
+
+<h2>Rent review clauses and increases agreed before 1 May 2026</h2>
+<ul>
+<li>GOV.UK says that if an increase under a rent review clause was agreed before 1 May 2026 but takes effect after 1 May 2026, <b>the increase will not apply</b>. Use Form 4A instead.</li>
+<li>If you gave notice on the old <b>Form 4</b> before 1 May 2026, GOV.UK says the notice period and the increase stated in that form still apply.</li>
+</ul>
+
+<h2>Checks before you send it</h2>
+<ul>
+<li>It is <b>Form 4A</b>, with the wording unchanged.</li>
+<li>Every tenant is named.</li>
+<li>The start date in question 4.6 is at least 2 months after the tenant will get the form, is the first day of a rent period, and is at least a year after the tenancy began and after the last increase.</li>
+<li>It is signed.</li>
+<li>You have a way to prove when and how the tenant got it.</li>
+</ul>
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>How to work out the market rent.</b> They only say what it means.</li>
+<li><b>How the 2 months is counted to the day</b>, or the day a posted notice counts as given. Leave spare days.</li>
+<li><b>Whether email is enough when the tenancy agreement says nothing about it.</b> The GOV.UK guide allows email only if the agreement allows it, and the form does not list email at all.</li>
+<li><b>Any fine for raising the rent another way.</b> What they do say is that the process must be followed every time, and that a tenant can take a problem with the notice to the tribunal.</li>
+</ul>
+""",
+        "faq": [("How much notice does a landlord have to give for a rent increase?",
+                 "At least 2 months. GOV.UK says the landlord must give the tenant the completed Form 4A at least 2 months before the rent increase is due to start. The new rent must also start at the beginning of a rent period."),
+                ("How often can a landlord put the rent up in England?",
+                 "Once a year, and not in the first year of the tenancy. GOV.UK says the rent cannot go up until at least a year after the last increase took effect, even if the last increase took effect before 1 May 2026."),
+                ("Which form does a private landlord use to increase the rent?",
+                 "Form 4A, 'Landlord's notice proposing a new rent'. It is for private renting in England. The form says that for tenancies in the social rented sector, Form 4 is used instead."),
+                ("Can I put the rent up if my tenant and I have already agreed it?",
+                 "You still need Form 4A. GOV.UK says a landlord needs to follow the section 13 process every time the rent goes up, even if the increase has already been agreed with the tenants."),
+                ("Can I send Form 4A by email?",
+                 "The GOV.UK guide for landlords lists email as a way to give notice only if that is allowed in the tenancy agreement. The form itself says to use a method the written tenancy agreement names, and otherwise to hand it over in person, leave it at the tenant's address or use registered post."),
+                ("Does a rent review clause in the tenancy agreement still work?",
+                 "GOV.UK says that if an increase under a rent review clause was agreed before 1 May 2026 but takes effect after 1 May 2026, the increase will not apply. A landlord has to use Form 4A.")],
+        "sources": [(SRC_FORMS, "Form 4A: Landlord's notice proposing a new rent"),
+                    (SRC_L_RENT, "Rent increases: a guide for landlords"),
+                    (SRC_MR, "Apply for an open market rent determination")],
     },
     {
         "path": "tenant-notice-to-leave/",
@@ -1567,7 +1765,7 @@ home = f"""
 <li><b>Evictions need a reason.</b> A landlord must give a written notice on Form 3A that says which legal reason they are using. Each reason has its own minimum notice period, from none at all up to 4 months.</li>
 <li><b>You do not have to leave when the notice runs out.</b> The landlord has to ask a court for a possession order first.</li>
 <li><b>"No-fault" section 21 notices are on the way out.</b> One given before 1 May 2026 usually cannot be used to start an eviction after 31 July 2026.</li>
-<li><b>Rent can go up once a year at most</b>, and not in the first 12 months of a new tenancy. The landlord must use Form 4A and give at least 2 months' notice.</li>
+<li><b>Rent can go up once a year at most</b>, and not in the first 12 months of a new tenancy. The landlord must use Form 4A and give at least 2 months' notice. Landlords: see <a href="how-to-increase-rent-form-4a/">how to put the rent up with Form 4A</a>.</li>
 <li><b>Tenants can <a href="challenge-rent-increase/">challenge a rent increase</a></b> that is above the market rent by asking the First-tier Tribunal to decide.</li>
 <li><b>Rent in advance is capped.</b> After you sign, a landlord can ask for no more than 1 month's rent in advance, and nothing before you sign.</li>
 <li><b>No bidding wars.</b> The advert must show a price and the landlord cannot accept or encourage offers above it.</li>
@@ -1737,6 +1935,7 @@ rent = f"""
 <li>This process must be followed <b>every time</b>, even if the landlord and tenant have already agreed the increase between themselves.</li>
 <li>The next increase cannot start until <b>at least a year after the last one took effect</b>. That includes increases made before 1 May 2026.</li>
 <li>The form can be handed over in person, sent by post, or sent by email if the tenancy agreement allows email.</li>
+<li>Landlords: see <a href="../how-to-increase-rent-form-4a/">how to fill in and give Form 4A, step by step</a>.</li>
 <li>A tenant who thinks the new rent is higher than the open market rent can ask the <b>First-tier Tribunal</b> to decide what the rent should be. The tribunal must get the application before the new rent starts: see <a href="../challenge-rent-increase/">how to challenge a rent increase</a>.</li>
 </ul>
 <p>Sources: GOV.UK, <a href="{SRC_RENT}" rel="noopener">Rent increases: a guide for landlords</a> and <a href="{SRC_TENANTS}" rel="noopener">Renters' Rights Act: overview for tenants</a>. Checked on {CHECKED}.</p>

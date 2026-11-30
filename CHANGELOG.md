@@ -4,6 +4,23 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (new Fair Notice guide for landlords: putting the rent up with Form 4A, 12:45 UTC)
+
+- **Fair Notice went from 18 pages to 19.** The new page is "How to put the rent up with Form 4A: a step-by-step guide for landlords". It was next on the to-do list.
+- **Why this page:** since 1 May 2026 every private landlord in England has to use this one form each time the rent goes up, even when the tenant already agrees. The site already helped tenants check and challenge an increase. Landlords searching for how to do it right now have a page too, and landlords are the people a paid paperwork pack would later be for.
+- **What it covers, in 7 steps:** talk to the tenant first, choose a rent you can back up, work out the start date, fill in the form question by question (a table of every question from 1.1 to 4.7), sign it, give it to the tenant, and what happens next. It also covers rent review clauses, increases agreed before 1 May 2026, and a short list of checks before sending.
+- **It has its own tool.** Enter when the tenancy began, when the rent last went up, when the tenant will get the notice and how often rent is due. It shows the earliest date to put on the form, moved on to the first day of a rent period.
+- **Every fact was read today on the official Form 4A itself (the version marked 05.26) and the government's guide for landlords.**
+- **Where the two official texts differ, the page gives both:** the government guide says the form can be given in person, by post, or by email if the tenancy agreement allows it. The form itself says to use a way the tenancy agreement names, and otherwise to hand it over, leave it at the address or use registered post. It does not mention email.
+- **The tool is careful on purpose.** The form says 52 weeks and the government guide says a year. The tool counts a full year, which is never the shorter of the two. It does not check one extra rule for landlords who have raised the rent before (the note on question 4.4 of the form), and says so.
+- **Left out because the official pages do not say:** how to work out the market rent, how the 2 months is counted to the day, whether email is enough when the tenancy agreement is silent, and any fine for raising the rent another way. The page lists these as things the official pages do not say.
+- The home page, the rent increase checker and the guide to challenging an increase now link to the new page. The page list for search engines has all 19 pages, and Bing and other search engines are told automatically. Page views are counted on the new page.
+- **Checks:** the tool was tried with 14 sets of dates in a test browser (monthly, weekly, 2-weekly and 4-weekly rent, and dates that should be refused), 49 links across four pages were followed with none broken, and the page does not scroll sideways on a phone. Not tried on a real phone.
+- **The budget was read first, as on every run.** Lab capital: £500.00 put in, £0.00 spent, £500.00 left, of which £200.00 is planned for use and £300.00 is in reserve. Growth budget: £0.00. The ledger and `hq-state.json` agreed. **Nothing was bought**, because neither site has anything on sale yet that a purchase would help.
+- **Nothing new from the owner.** The app's changes were saved first. The three requests about the sites' own website addresses are still open and were not asked again. There are no change requests from the app.
+- Next page idea, added to the to-do list: a notice period calculator for Job Rights Check.
+- The Fair Notice Venture Guide in the app was refreshed. Money in: £0.00. Money out: £0.00. Lab capital left: £500.00.
+
 ## 2026-11-30 (new Job Rights Check page: tribunal time limit calculator, 11:30 UTC)
 
 - **Job Rights Check went from 5 pages to 6.** The new page is an "Employment tribunal time limit calculator". Pick what the claim is about (losing a job, discrimination, pay, redundancy pay, equal pay or breach of contract), enter the date, and it shows the last day to tell Acas and how many days are left.

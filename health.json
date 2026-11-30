@@ -1,5 +1,11 @@
 {
   "_note": "Whether each venture's website is online. Written by tools/notify.mjs every 10 minutes, and only when something changes.",
-  "last_changed": "",
-  "sites": {}
+  "last_changed": "2026-11-30T04:12:54Z",
+  "sites": {
+    "fair-notice": {
+      "name": "Fair Notice",
+      "status": "online",
+      "since": "2026-11-30T04:12:54Z"
+    }
+  }
 }

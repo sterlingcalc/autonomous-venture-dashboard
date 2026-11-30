@@ -18,6 +18,15 @@ All money figures in GBP. Newest first.
 - Money in: £0.00. Money out: £0.00. Visitors are not counted yet.
 - Next: guides on other renting questions people search for.
 
+## 2026-11-30 (add and remove users yourself, 04:33 UTC)
+
+- **The owner can now add users himself.** "Admin & Users" has an "Add a user" box: type a name and a 4-digit PIN and press "Add user". Each user has a "Remove" button, which needs a second tap so nobody is removed by mistake. Up to 8 users can be added.
+- **The two placeholder profiles are gone.** Only "Tom (Admin)" exists until the owner adds someone.
+- **Removed the safety note and the "public page" wording from the app**, as the owner asked. He knows it is an open web page.
+- A removed user is locked out on their own phone within about a minute.
+- Nothing is waiting on the owner.
+- Money in: £0.00. Money out: £0.00.
+
 ## 2026-11-30 (extra profiles hidden, 04:23 UTC)
 
 - **The two extra profiles are now hidden**, as the owner asked. The "Who's viewing?" screen shows only "Tom (Admin)".

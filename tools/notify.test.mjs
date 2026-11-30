@@ -13,9 +13,8 @@ function startingState() {
     users: {
       _note: "kept", updated: at(-600), mailbox: "vt-mail-test1234",
       users: [
-        { id: "admin", name: "Tom", role: "admin", enabled: true, ...MB.newPin("0000") },
-        { id: "user1", name: "User 1", role: "standard", enabled: true, ...MB.newPin("1111") },
-        { id: "user2", name: "User 2", role: "standard", enabled: false, ...MB.newPin("1111") },
+        { id: "admin", name: "Tom", role: "admin", ...MB.newPin("0000") },
+        { id: "user1", name: "User 1", role: "standard", ...MB.newPin("1111") },
       ],
     },
     alerts: { _note: "kept", updated: at(-600), topic: "", types: {} },
@@ -47,7 +46,7 @@ test("no second alert when the phone already sent one", () => {
   assert.equal(run(s, [note]).alerts.length, 0);
 });
 
-test("notes that are unsigned, wrongly signed, too old or from a hidden profile are ignored", () => {
+test("notes that are unsigned, wrongly signed, too old or from an unknown profile are ignored", () => {
   const s = startingState();
   const good = { rid: "r_aabbccddee", text: "Hi" };
   const notes = [
@@ -56,7 +55,7 @@ test("notes that are unsigned, wrongly signed, too old or from a hidden profile 
     MB.makeCommand("user1", MB.signKey(s.users.users[1].salt, "2222"), "request", good, at(-1)),          // wrong PIN
     MB.makeCommand("user1", keyOf(s, "user1", "1111"), "request", good, at(-14 * 60)),                     // too old
     MB.makeCommand("user1", keyOf(s, "user1", "1111"), "request", good, at(60)),                           // from the future
-    MB.makeCommand("user2", keyOf(s, "user2", "1111"), "request", good, at(-1)),                           // profile switched off
+    MB.makeCommand("u_0badc0de", MB.signKey("aabbccddeeff0011", "1111"), "request", good, at(-1)),          // nobody with that profile
     MB.makeCommand("user1", keyOf(s, "user1", "1111"), "set_alerts", { topic: "stolen" }, at(-1)),         // standard user, admin job
     MB.makeCommand("user1", keyOf(s, "user1", "1111"), "decide", { rid: "r_x", status: "approved" }, at(-1)),
     MB.makeCommand("user1", keyOf(s, "user1", "1111"), "constructor", {}, at(-1)),
@@ -66,9 +65,11 @@ test("notes that are unsigned, wrongly signed, too old or from a hidden profile 
   assert.equal(r.applied.length, 0);
 });
 
+const asList = (state) => state.users.users.map((u) => ({ id: u.id, name: u.name, salt: u.salt, pin_hash: u.pin_hash }));
+
 test("admin can rename profiles, change PINs and then sign with the new PIN", () => {
   const s = startingState();
-  const users = s.users.users.map((u) => ({ id: u.id, name: u.name, enabled: true, salt: u.salt, pin_hash: u.pin_hash }));
+  const users = asList(s);
   const fresh = MB.newPin("4821");
   users[0] = { ...users[0], ...fresh };
   users[1].name = "  Sam \u0007 ";
@@ -78,8 +79,8 @@ test("admin can rename profiles, change PINs and then sign with the new PIN", ()
   const r = run(s, [second, stale, first]); // order in the mailbox does not matter
   const saved = JSON.parse(r.files["users.json"]);
   assert.equal(saved.users[1].name, "Sam");
-  assert.equal(saved.users[2].enabled, true);
   assert.equal(saved.users[0].role, "admin");
+  assert.equal(saved.users[1].role, "standard");
   assert.equal(saved.mailbox, "vt-mail-test1234");
   assert.ok(MB.checkPin(saved.users[0], "4821"));
   assert.ok(!MB.checkPin(saved.users[0], "0000"));
@@ -92,14 +93,52 @@ test("admin can rename profiles, change PINs and then sign with the new PIN", ()
   assert.deepEqual(again.files, {});
 });
 
+test("admin can add a user, who can then send a request, and remove them again", () => {
+  const s = startingState();
+  const key = keyOf(s, "admin", "0000");
+  const pin = MB.newPin("2580");
+  const added = [...asList(s), { id: "u_1a2b3c4d", name: "Priya", ...pin }];
+  const add = MB.makeCommand("admin", key, "set_users", { users: added }, at(-10));
+  const ask = MB.makeCommand("u_1a2b3c4d", MB.signKey(pin.salt, "2580"), "request", { rid: "r_0011223344", text: "Hello" }, at(-9));
+  let r = run(s, [ask, add]);
+  let saved = JSON.parse(r.files["users.json"]);
+  assert.deepEqual(saved.users.map((u) => [u.id, u.name, u.role]), [["admin", "Tom", "admin"], ["user1", "User 1", "standard"], ["u_1a2b3c4d", "Priya", "standard"]]);
+  assert.equal(JSON.parse(r.files["requests.json"]).requests[0].name, "Priya");
+
+  // Remove everyone but the admin. A note from a removed user no longer counts.
+  const remove = MB.makeCommand("admin", key, "set_users", { users: asList(s).slice(0, 1) }, at(-8));
+  const late = MB.makeCommand("u_1a2b3c4d", MB.signKey(pin.salt, "2580"), "request", { rid: "r_5566778899", text: "Still here?" }, at(-7));
+  r = run(s, [ask, add, remove, late]);
+  saved = JSON.parse(r.files["users.json"]);
+  assert.deepEqual(saved.users.map((u) => u.id), ["admin"]);
+  assert.equal(JSON.parse(r.files["requests.json"]).requests.length, 1);
+});
+
+test("a hidden slot from the first version is dropped, and its PIN change is kept", () => {
+  const s = startingState();
+  const fresh = MB.newPin("4821");
+  const old = [{ ...asList(s)[0], ...fresh, enabled: true }, { ...asList(s)[1], enabled: false }, { id: "user2", name: "User 2", enabled: false, ...MB.newPin("1111") }];
+  const r = run(s, [MB.makeCommand("admin", keyOf(s, "admin", "0000"), "set_users", { users: old }, at(-5))]);
+  const saved = JSON.parse(r.files["users.json"]);
+  assert.deepEqual(saved.users.map((u) => u.id), ["admin"]);
+  assert.ok(MB.checkPin(saved.users[0], "4821"));
+  assert.ok(!("enabled" in saved.users[0]));
+});
+
 test("a bad profile list or topic from the admin is refused", () => {
   const s = startingState();
   const key = keyOf(s, "admin", "0000");
-  const users = s.users.users.map((u) => ({ id: u.id, name: u.name, enabled: true, salt: u.salt, pin_hash: u.pin_hash }));
+  const users = asList(s);
+  const many = Array.from({ length: 9 }, (_, i) => ({ id: "u_00000" + (10 + i), name: "N" + i, ...MB.newPin("1234") }));
   const r = run(s, [
-    MB.makeCommand("admin", key, "set_users", { users: users.slice(0, 2) }, at(-5)),
-    MB.makeCommand("admin", key, "set_users", { users: [{ ...users[0], pin_hash: "1234" }, users[1], users[2]] }, at(-4)),
-    MB.makeCommand("admin", key, "set_users", { users: [{ ...users[0], name: "   " }, users[1], users[2]] }, at(-3)),
+    MB.makeCommand("admin", key, "set_users", { users: [] }, at(-9)),
+    MB.makeCommand("admin", key, "set_users", { users: users.slice(1) }, at(-8)),                                   // no admin
+    MB.makeCommand("admin", key, "set_users", { users: [users[0], { ...users[1], id: "admin" }] }, at(-7)),         // a second admin
+    MB.makeCommand("admin", key, "set_users", { users: [users[0], { ...users[1], id: "__proto__" }] }, at(-6)),     // a made-up id
+    MB.makeCommand("admin", key, "set_users", { users: [users[0], users[1], users[1]] }, at(-5)),                   // the same user twice
+    MB.makeCommand("admin", key, "set_users", { users: [{ ...users[0], pin_hash: "1234" }, users[1]] }, at(-4)),
+    MB.makeCommand("admin", key, "set_users", { users: [{ ...users[0], name: "   " }, users[1]] }, at(-3)),
+    MB.makeCommand("admin", key, "set_users", { users: [users[0], ...many] }, at(-2.5)),                            // too many users
     MB.makeCommand("admin", key, "set_alerts", { topic: "has spaces/and?bits" }, at(-2)),
   ]);
   assert.deepEqual(r.files, {});

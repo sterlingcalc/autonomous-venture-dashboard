@@ -158,7 +158,9 @@
   .row-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .row-head .check { margin: 0 0 0 auto; font-weight: 500; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
   .warnline { color: var(--warn) !important; font-weight: 600; }
-  .userrow .hint { margin: 8px 0 0; }
+  .row-head .sub { font-size: 13px; }
+  .row-head .remove { margin-left: auto; padding: 6px 12px; font-size: 13px; min-height: 36px; color: var(--warn); }
+  .remove[data-armed="yes"] { background: var(--warn); border-color: var(--warn); color: var(--card); font-weight: 600; }
   .switchrow { display: flex !important; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-weight: 500 !important; margin: 0 !important; }
   .switchrow:first-child { border-top: 0; }
   .switch { appearance: none; -webkit-appearance: none; flex: none; width: 46px !important; height: 28px; border-radius: 999px !important; background: var(--line) !important; border: 0 !important; padding: 0 !important; position: relative; transition: background .15s; }
@@ -265,7 +267,6 @@
 
   <dialog id="settings" aria-labelledby="settings-title">
     <h2 id="settings-title">Settings</h2>
-    <p>The figures come straight from the public dashboard page. There is nothing to sign in to and no key to paste.</p>
     <div class="setrow"><span>Light or dark</span><button class="iconbtn" id="theme" aria-label="Switch light or dark">◐</button></div>
     <div class="setrow"><span></span><button class="iconbtn primary" id="close-settings">Done</button></div>
   </dialog>
@@ -279,13 +280,22 @@
 
     <h3>Users and PINs</h3>
     <div id="user-rows"></div>
+    <div class="btnrow"><button class="iconbtn" id="users-save" type="button">Save name and PIN changes</button></div>
+    <div class="userrow" id="add-user">
+      <div class="row-head"><b>Add a user</b><span class="sub">They can look, and send you change requests</span></div>
+      <label for="new-name">Name</label>
+      <input id="new-name" maxlength="24" autocomplete="off" placeholder="Their name">
+      <label for="new-pin">Their 4-digit PIN</label>
+      <input id="new-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password" placeholder="••••">
+      <div class="btnrow" style="margin-bottom:0"><button class="iconbtn primary" id="user-add" type="button">Add user</button></div>
+    </div>
+    <p class="hidden" id="add-full">You have the most users the app can hold. Remove one to add another.</p>
     <p class="msg" id="users-msg" role="status"></p>
-    <div class="btnrow"><button class="iconbtn primary" id="users-save" type="button">Save users</button></div>
 
     <h3>Phone alerts</h3>
     <label for="ntfy-topic">Your ntfy.sh topic name</label>
     <input id="ntfy-topic" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="80" placeholder="Paste your topic name here">
-    <p>Install the free <a href="https://ntfy.sh/" target="_blank" rel="noopener">ntfy app</a> on your phone, follow a topic name of your choice there, then paste the same name here. Pick a long name nobody would guess.</p>
+    <p>Install the free <a href="https://ntfy.sh/" target="_blank" rel="noopener">ntfy app</a> on your phone, follow a topic name of your choice there, then paste the same name here.</p>
     <div class="btnrow"><button class="iconbtn" id="topic-suggest" type="button">Make a random name for me</button></div>
     <div id="alert-switches"></div>
     <p class="msg" id="alerts-msg" role="status"></p>
@@ -294,14 +304,6 @@
       <button class="iconbtn" id="alerts-test" type="button">Send a test alert</button>
     </div>
 
-    <h3>Good to know</h3>
-    <details>
-      <summary>How safe is the PIN lock?</summary>
-      <p>The PIN keeps the right screen in front of the right person. It is not real security.</p>
-      <p>This dashboard is a public web page, and the figures on it can be read by anyone who has the address, with or without a PIN. A 4-digit PIN can also be worked out by someone determined, because the file that holds the scrambled PINs is public too.</p>
-      <p>The alert topic name is saved in a public file as well, so that the automatic alerts can use it. Someone who found it could send alerts to your phone. If you ever get an alert that looks odd, choose a new topic name here.</p>
-      <p>So: never put anything private here, and treat the PIN like a "please knock" sign rather than a lock.</p>
-    </details>
     <div class="setrow"><span></span><button class="iconbtn primary" id="close-admin" type="button">Done</button></div>
   </dialog>
 
@@ -311,7 +313,7 @@
     <select id="req-venture"></select>
     <label for="req-text" style="margin-top:12px">What would you like changed?</label>
     <textarea id="req-text" maxlength="600" rows="4" placeholder="For example: please add a guide about lodgers"></textarea>
-    <p>Your request goes to <span id="req-who">the admin</span> to approve or reject. Requests are kept in a public place, so do not put private details in one.</p>
+    <p>Your request goes to <span id="req-who">the admin</span> to approve or reject.</p>
     <p class="msg" id="req-msg" role="status"></p>
     <div class="btnrow">
       <button class="iconbtn primary" id="req-send" type="button">Send request</button>
@@ -322,9 +324,9 @@
   </dialog>
   </div>
 
-  <script src="guide.js?v=6"></script>
-  <script src="mailbox.js?v=6"></script>
-  <script src="profiles.js?v=6"></script>
-  <script src="app.js?v=6"></script>
+  <script src="guide.js?v=7"></script>
+  <script src="mailbox.js?v=7"></script>
+  <script src="profiles.js?v=7"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

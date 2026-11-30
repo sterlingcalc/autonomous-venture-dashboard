@@ -76,6 +76,7 @@
   var PIN_RE = /^[0-9]{4}$/;
   // What is saved in users.json for a PIN: SHA-256 of the user's own random "salt" and the PIN.
   function pinHash(salt, pin) { return sha256(salt + ":" + pin); }
+  function newUserId() { return "u_" + randomHex(4); }
   // The key a user's changes are signed with. It can only be made by someone who knows the PIN.
   function signKey(salt, pin) { return sha256("key:" + salt + ":" + pin); }
   function checkPin(user, pin) {
@@ -106,11 +107,11 @@
 
   // ---------- the pieces of saved state ----------
 
-  var SLOTS = [
-    { id: "admin", role: "admin", name: "Tom" },
-    { id: "user1", role: "standard", name: "User 1" },
-    { id: "user2", role: "standard", name: "User 2" }
-  ];
+  // There is always one admin. The admin adds and removes standard users in "Admin & Users".
+  var ADMIN = { id: "admin", role: "admin", name: "Tom" };
+  var MAX_USERS = 8;                                    // standard users, on top of the admin
+  var USER_ID_RE = /^(u_[0-9a-f]{6,16}|user[12])$/;     // "user1" and "user2" are ids from the first version
+  var SALT_RE = /^[0-9a-f]{8,64}$/, HASH_RE = /^[0-9a-f]{64}$/;
   var ALERT_TYPES = [
     { id: "venture_launched", label: "New venture launched", urgent: false },
     { id: "sales_up", label: "Sales or revenue increase", urgent: false },
@@ -142,20 +143,22 @@
     return /^[A-Za-z0-9_-]{1,64}$/.test(t) ? t : null;
   }
 
-  // Makes whatever is in users.json safe to use: always the same three slots, in the same order.
+  // Makes whatever is in users.json safe to use: the admin first, then the users the admin added.
   function normaliseUsers(doc) {
     doc = doc && typeof doc === "object" ? doc : {};
     var list = Array.isArray(doc.users) ? doc.users : [];
-    var users = SLOTS.map(function (slot) {
-      var u = list.filter(function (x) { return x && x.id === slot.id; })[0] || {};
-      return {
-        id: slot.id,
-        name: tidy(u.name, MAX_NAME) || slot.name,
-        role: slot.role,
-        enabled: slot.role === "admin" ? true : u.enabled !== false,
-        salt: /^[0-9a-f]{8,64}$/.test(u.salt || "") ? u.salt : "",
-        pin_hash: /^[0-9a-f]{64}$/.test(u.pin_hash || "") ? u.pin_hash : ""
-      };
+    var a = list.filter(function (x) { return x && x.id === ADMIN.id; })[0] || {};
+    var users = [{
+      id: ADMIN.id, name: tidy(a.name, MAX_NAME) || ADMIN.name, role: "admin",
+      salt: SALT_RE.test(a.salt || "") ? a.salt : "", pin_hash: HASH_RE.test(a.pin_hash || "") ? a.pin_hash : ""
+    }];
+    var seen = {};
+    list.forEach(function (u) {
+      if (!u || !USER_ID_RE.test(u.id || "") || seen[u.id] || u.enabled === false || users.length > MAX_USERS) return;
+      var name = tidy(u.name, MAX_NAME);
+      if (!name || !SALT_RE.test(u.salt || "") || !HASH_RE.test(u.pin_hash || "")) return;
+      seen[u.id] = true;
+      users.push({ id: u.id, name: name, role: "standard", salt: u.salt, pin_hash: u.pin_hash });
     });
     return {
       updated: typeof doc.updated === "string" ? doc.updated : "",
@@ -221,19 +224,23 @@
   // ---------- what each kind of note is allowed to do ----------
 
   var handlers = {
-    // Admin saves the three profiles: names, whether a slot is shown, and new PIN hashes.
+    // Admin saves the whole list of profiles: the admin's own name and PIN, plus every standard
+    // user that should exist. A user left out of the list is removed.
     set_users: function (state, c, signer) {
       if (signer.role !== "admin" || ms(c.at) <= ms(state.users.updated)) return null;
       var list = Array.isArray(c.data.users) ? c.data.users : [];
-      if (list.length !== SLOTS.length) return null;
-      var next = [];
-      for (var i = 0; i < SLOTS.length; i++) {
+      if (!list.length || list.length > 12 || !list[0] || list[0].id !== ADMIN.id) return null;
+      var next = [], seen = {};
+      for (var i = 0; i < list.length; i++) {
         var u = list[i] || {};
+        if (i > 0 && u.enabled === false) continue; // a hidden slot from the first version: drop it
         var name = tidy(u.name, MAX_NAME);
-        if (u.id !== SLOTS[i].id || !name) return null;
-        if (!/^[0-9a-f]{8,64}$/.test(u.salt || "") || !/^[0-9a-f]{64}$/.test(u.pin_hash || "")) return null;
-        next.push({ id: u.id, name: name, role: SLOTS[i].role, enabled: SLOTS[i].role === "admin" ? true : u.enabled !== false, salt: u.salt, pin_hash: u.pin_hash });
+        if (!name || !SALT_RE.test(u.salt || "") || !HASH_RE.test(u.pin_hash || "")) return null;
+        if (i > 0 && (!USER_ID_RE.test(u.id || "") || seen[u.id])) return null;
+        seen[u.id] = true;
+        next.push({ id: u.id, name: name, role: i === 0 ? "admin" : "standard", salt: u.salt, pin_hash: u.pin_hash });
       }
+      if (next.length > MAX_USERS + 1) return null;
       state.users.users = next;
       state.users.updated = c.at;
       return { kind: "users" };
@@ -298,7 +305,7 @@
       if (seen[c.id]) return;
       var t = ms(c.at);
       if (t > now + TOO_NEW_MS || t < now - TOO_OLD_MS) return;
-      var signer = state.users.users.filter(function (u) { return u.id === c.by && u.enabled; })[0];
+      var signer = state.users.users.filter(function (u) { return u.id === c.by; })[0];
       var handler = Object.prototype.hasOwnProperty.call(handlers, c.do) ? handlers[c.do] : null;
       if (!signer || !handler) return;
       var key = keyFor(signer);
@@ -313,8 +320,8 @@
   }
 
   var api = {
-    SLOTS: SLOTS, ALERT_TYPES: ALERT_TYPES, PIN_RE: PIN_RE, MAX_NAME: MAX_NAME, MAX_TEXT: MAX_TEXT, MAX_NOTE: MAX_NOTE,
-    sha256: sha256, randomHex: randomHex, pinHash: pinHash, signKey: signKey, checkPin: checkPin, newPin: newPin, keyFor: keyFor,
+    ADMIN: ADMIN, MAX_USERS: MAX_USERS, ALERT_TYPES: ALERT_TYPES, PIN_RE: PIN_RE, MAX_NAME: MAX_NAME, MAX_TEXT: MAX_TEXT, MAX_NOTE: MAX_NOTE,
+    sha256: sha256, randomHex: randomHex, pinHash: pinHash, signKey: signKey, checkPin: checkPin, newPin: newPin, newUserId: newUserId, keyFor: keyFor,
     cleanTopic: cleanTopic, tidy: tidy, tidyBlock: tidyBlock,
     normalise: normalise, normaliseUsers: normaliseUsers, normaliseAlerts: normaliseAlerts, normaliseRequests: normaliseRequests,
     makeCommand: makeCommand, parseCommand: parseCommand, applyCommands: applyCommands

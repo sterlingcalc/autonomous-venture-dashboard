@@ -19,7 +19,7 @@
   var IDLE_LOCK_MS = 5 * 60 * 1000;          // lock again after 5 minutes in the background
   var OUTBOX_KEEP_MS = 13 * 60 * 60 * 1000;  // the mailbox keeps notes for 12 hours
   var MAX_TRIES = 5, WAIT_MS = 30 * 1000;
-  var STARTING_PINS = { admin: "0000", user1: "1111", user2: "1111" };
+  var STARTING_ADMIN_PIN = "0000";
 
   var base = null;     // users, alerts and requests exactly as saved on the site
   var health = null;   // health.json: which venture websites are online
@@ -229,7 +229,7 @@
   function checkSession() {
     if (!session || !state) return;
     var u = userById(session.id);
-    if (!u || !u.enabled || MB.keyFor(u) !== session.key) lock();
+    if (!u || MB.keyFor(u) !== session.key) lock();
   }
 
   // ---------- the lock screen ----------
@@ -252,7 +252,7 @@
     }
     $("lock-retry").classList.add("hidden");
     msg.textContent = "Tap your name, then enter your PIN.";
-    tiles.innerHTML = state.users.users.filter(function (u) { return u.enabled && u.pin_hash; }).map(function (u) {
+    tiles.innerHTML = state.users.users.filter(function (u) { return u.pin_hash; }).map(function (u) {
       return '<button class="tile" type="button" data-user="' + esc(u.id) + '"><span class="avatar">' + initial(u) + "</span>" +
         "<b>" + esc(u.name) + (u.role === "admin" ? " (Admin)" : "") + '</b><span class="sub">' + roleLabel(u) + "</span></button>";
     }).join("");
@@ -274,7 +274,7 @@
 
   function pickUser(id) {
     var u = userById(id);
-    if (!u || !u.enabled) return;
+    if (!u) return;
     picked = id; typed = "";
     $("lock-pick").classList.add("hidden");
     $("lock-pin").classList.remove("hidden");
@@ -295,7 +295,7 @@
     // A short pause so the fourth dot is seen filling in before the screen changes.
     setTimeout(function () {
       typed = "";
-      if (u && u.enabled && MB.checkPin(u, pin)) {
+      if (u && MB.checkPin(u, pin)) {
         local.set(TRIES_KEY, {});
         picked = null;
         unlock(u, MB.signKey(u.salt, pin));
@@ -408,45 +408,58 @@
   // ---------- the Admin & Users panel ----------
 
   function paintUserRows() {
-    $("user-rows").innerHTML = state.users.users.map(function (u, i) {
-      var starting = MB.checkPin(u, STARTING_PINS[u.id]);
+    var users = state.users.users;
+    $("user-rows").innerHTML = users.map(function (u) {
+      var admin = u.role === "admin";
       var n = "u-" + u.id;
       return '<div class="userrow" data-id="' + esc(u.id) + '">' +
-        '<div class="row-head"><span class="avatar small">' + initial(u) + "</span><b>" +
-        (u.role === "admin" ? "Admin" : "Standard user " + i) + "</b>" +
-        (u.role === "admin" || u.enabled ? "" : ' <span class="pill paused">Hidden</span>') +
-        (u.role === "admin" ? "" : '<label class="check"><input type="checkbox" data-f="enabled"' + (u.enabled ? " checked" : "") + "> Show on the lock screen</label>") + "</div>" +
-        (u.role === "admin" || u.enabled ? "" : '<p class="hint">Nobody can see or use this profile yet. To add this person, tick "Show on the lock screen", type their name, choose a PIN for them, then press Save users.</p>') +
+        '<div class="row-head"><span class="avatar small">' + initial(u) + "</span><b>" + esc(u.name) + "</b>" +
+        '<span class="sub">' + (admin ? "Admin" : "Standard user") + "</span>" +
+        (admin ? "" : '<button class="iconbtn remove" type="button" data-remove="' + esc(u.id) + '">Remove</button>') + "</div>" +
         '<label for="' + n + '-name">Name</label><input id="' + n + '-name" data-f="name" maxlength="' + MB.MAX_NAME + '" value="' + esc(u.name) + '" autocomplete="off">' +
         '<label for="' + n + '-pin">New 4-digit PIN (leave empty to keep the current one)</label>' +
         '<input id="' + n + '-pin" data-f="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password" placeholder="••••">' +
-        (starting && u.enabled ? '<p class="warnline">Still using the starting PIN (' + STARTING_PINS[u.id] + "). Choose a new one.</p>" : "") +
-        (starting && !u.enabled ? '<p class="hint">If you leave the PIN empty, their PIN will be ' + STARTING_PINS[u.id] + ".</p>" : "") +
+        (admin && MB.checkPin(u, STARTING_ADMIN_PIN) ? '<p class="warnline">Still using the starting PIN (' + STARTING_ADMIN_PIN + "). Choose a new one.</p>" : "") +
         "</div>";
     }).join("");
+    var full = users.length > MB.MAX_USERS;
+    $("add-user").classList.toggle("hidden", full);
+    $("add-full").classList.toggle("hidden", !full);
+    $("new-name").value = "";
+    $("new-pin").value = "";
     $("users-msg").textContent = "";
   }
 
-  function saveUsers() {
-    var msg = $("users-msg");
-    var rows = $("user-rows").querySelectorAll(".userrow");
-    var list = [], problem = "", ownPin = "";
-    Array.prototype.forEach.call(rows, function (row) {
+  // Reads the profile rows as they stand on screen. Returns the list to save, or a problem to show.
+  function readUserRows() {
+    var out = { list: [], problem: "", ownPin: "" };
+    Array.prototype.forEach.call($("user-rows").querySelectorAll(".userrow"), function (row) {
       var u = userById(row.getAttribute("data-id"));
+      if (!u) return;
       var name = MB.tidy(row.querySelector('[data-f="name"]').value, MB.MAX_NAME);
       var pin = row.querySelector('[data-f="pin"]').value.trim();
-      var box = row.querySelector('[data-f="enabled"]');
-      if (!name) problem = "Every profile needs a name.";
-      if (pin && !MB.PIN_RE.test(pin)) problem = "A PIN must be exactly 4 digits.";
-      var next = { id: u.id, name: name, enabled: box ? box.checked : true, salt: u.salt, pin_hash: u.pin_hash };
-      if (pin && !problem) {
+      if (!name) out.problem = "Every profile needs a name.";
+      if (pin && !MB.PIN_RE.test(pin)) out.problem = "A PIN must be exactly 4 digits.";
+      var next = { id: u.id, name: name, salt: u.salt, pin_hash: u.pin_hash };
+      if (pin && !out.problem) {
         var fresh = MB.newPin(pin);
         next.salt = fresh.salt; next.pin_hash = fresh.pin_hash;
-        if (u.id === session.id) ownPin = pin;
+        if (u.id === session.id) out.ownPin = pin;
       }
-      list.push(next);
+      out.list.push(next);
     });
-    if (problem) { msg.textContent = problem; return; }
+    var names = {};
+    out.list.forEach(function (x) {
+      var key = x.name.toLowerCase();
+      if (names[key] && !out.problem) out.problem = "Two profiles cannot have the same name.";
+      names[key] = true;
+    });
+    return out;
+  }
+
+  // Saves a new list of profiles and tells the admin how it went.
+  function commitUsers(list, ownPin, doneText) {
+    var msg = $("users-msg");
     var r = send("set_users", { users: list });
     if (!r.applied) { msg.textContent = "These changes could not be saved. Check that this phone's clock is right, then try again."; return; }
     if (ownPin) {
@@ -459,9 +472,46 @@
     paintUserBar();
     msg.textContent = "Saving…";
     r.sent.then(function (ok) {
-      msg.textContent = ok ? "Saved. Other phones pick this up within about a minute."
-        : "Saved on this phone. It will be sent to other phones when this one is back online.";
+      msg.textContent = ok ? doneText + " Other phones pick this up within about a minute."
+        : doneText + " This phone has no signal, so other phones will get it when it is back online.";
     });
+  }
+
+  function saveUsers() {
+    var rows = readUserRows();
+    if (rows.problem) { $("users-msg").textContent = rows.problem; return; }
+    commitUsers(rows.list, rows.ownPin, "Saved.");
+  }
+
+  function addUser() {
+    var msg = $("users-msg");
+    var rows = readUserRows();
+    var name = MB.tidy($("new-name").value, MB.MAX_NAME);
+    var pin = $("new-pin").value.trim();
+    if (rows.problem) { msg.textContent = rows.problem; return; }
+    if (!name) { msg.textContent = "Type the new person's name first."; return; }
+    if (!MB.PIN_RE.test(pin)) { msg.textContent = "Choose a 4-digit PIN for " + name + "."; return; }
+    if (rows.list.some(function (x) { return x.name.toLowerCase() === name.toLowerCase(); })) { msg.textContent = "There is already a profile called " + name + "."; return; }
+    if (rows.list.length > MB.MAX_USERS) { msg.textContent = "That is the most profiles the app can hold. Remove one first."; return; }
+    var fresh = MB.newPin(pin);
+    rows.list.push({ id: MB.newUserId(), name: name, salt: fresh.salt, pin_hash: fresh.pin_hash });
+    commitUsers(rows.list, rows.ownPin, name + " has been added.");
+  }
+
+  // "Remove" needs a second tap, so a slip of the thumb does not delete someone.
+  function removeUser(button) {
+    var id = button.getAttribute("data-remove");
+    var u = userById(id);
+    if (!u || u.role === "admin") return;
+    if (button.getAttribute("data-armed") !== "yes") {
+      button.setAttribute("data-armed", "yes");
+      button.textContent = "Tap again to remove";
+      setTimeout(function () { button.removeAttribute("data-armed"); button.textContent = "Remove"; }, 4000);
+      return;
+    }
+    var rows = readUserRows();
+    if (rows.problem) { $("users-msg").textContent = rows.problem; return; }
+    commitUsers(rows.list.filter(function (x) { return x.id !== id; }), rows.ownPin, u.name + " has been removed.");
   }
 
   function paintAlertForm() {
@@ -553,7 +603,7 @@
     var s = tab.get(SESSION_KEY);
     if (s && state) {
       var u = userById(s.id);
-      if (u && u.enabled && MB.keyFor(u) === s.key) unlock(u, s.key);
+      if (u && MB.keyFor(u) === s.key) unlock(u, s.key);
     }
     if (!session) showPicker();
 
@@ -581,6 +631,11 @@
       if (t) decide(t.getAttribute("data-rid"), t.getAttribute("data-decide"));
     });
     $("users-save").addEventListener("click", saveUsers);
+    $("user-add").addEventListener("click", addUser);
+    $("user-rows").addEventListener("click", function (e) {
+      var t = e.target.closest ? e.target.closest("[data-remove]") : null;
+      if (t) removeUser(t);
+    });
     $("alerts-save").addEventListener("click", saveAlerts);
     $("alerts-test").addEventListener("click", testAlert);
     $("topic-suggest").addEventListener("click", suggestTopic);

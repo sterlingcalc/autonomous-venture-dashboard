@@ -662,6 +662,10 @@
   window.VentureProfiles = {
     start: start, sync: sync, lock: lock, openRequest: openRequest,
     user: currentUser, isAdmin: isAdmin,
+    // How many change requests are waiting for the admin (0 for everyone else). Used for the bell and the menu.
+    waiting: function () {
+      return state && isAdmin() ? state.requests.requests.filter(function (r) { return r.status === "waiting"; }).length : 0;
+    },
     locked: function () { return !session; },
     health: function () { return health; }
   };

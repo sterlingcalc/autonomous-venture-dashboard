@@ -41,6 +41,17 @@ Owner's request, 30 Nov 2026: the dashboard can be added to an iPhone or iPad ho
 - `sw.js` keeps the screen files so the app opens with no signal. It always asks the internet first, and it must never keep `data.json`, `users.json`, `alerts.json`, `requests.json`, `health.json` or anything under `sites/`. If a new screen file is added, add it to the `FILES` list there and to the list in `check-live-site.yml`.
 - An installed copy is the same live page, so it updates by itself. There is nothing to rebuild or re-install.
 
+## How the dashboard looks
+
+Owner's request, 30 Nov 2026: the dashboard follows the two designs he sent. Light grey page, white rounded cards, a dark navy profit card with a green line chart, navy buttons, and green for anything good. Keep this look when changing the app. Light is the usual look; dark is a choice in Settings.
+
+- **Five screens:** Home, Businesses, Schedule, Tasks and Settings. A phone shows them as tabs along the bottom. A wide screen (900 pixels or more, such as the Windows app) shows a menu down the left, with a bell and the profile picture top right. It is one page, `index.html`, for the Android app, the iPhone home screen app and the Windows app.
+- **The profit chart is real figures only.** It shows total confirmed profit for the last 7 days from `profit_history` in `data.json`: a list of `{ "date": "2026-11-30", "profit_gbp": 0 }`, one entry per day. Today's point is always `total_profit_gbp`. A day with no entry carries the last entry forward. Never add a made-up entry to make the chart look better.
+- **The Schedule screen is drawn from `schedule` in `data.json`**, one card per task that runs by itself. The app works out each next run time and the countdown ring from the timetable fields: `repeats` is `hour` (with `minute`), `day` (with `hour`, `minute`, `timezone`), `week` (also `weekday`, 0 is Sunday) or `minutes` (with `every` and `offset`). `on: false` shows the card as paused. `opens` is the screen its button goes to, for example `tasks#queue-card`. If a scheduled task or a workflow timetable is added, removed, switched off or re-timed, change `schedule` in the same run so the cards stay true.
+- **The bell** lists `needs_input` items, change requests waiting for the admin, and any business website that is offline. It shows a red dot when there is something in the list.
+- **No store badges.** There is no App Store or Google Play listing, so the green card on Home opens the "Install this app" steps instead.
+- Keep `profit_history`, `schedule` and `appUpgrades` in place when you change the rest of `data.json`.
+
 ## Profiles, PINs and saving from the app
 
 Owner's rules, 30 Nov 2026: the dashboard opens on a "Who's viewing?" screen with a 4-digit PIN, and **the app must never ask for a GitHub token, key or sign-in.** Anyone the owner shares the app with picks a profile, enters a PIN and uses it straight away. Everything the app reads comes from the public site.
@@ -125,5 +136,6 @@ Each business under `ventures` in `data.json` has a short `id` (the same as its 
 
 1. Update `hq-state.json` (state, queue, log) and `data.json` (the phone dashboard) in plain English.
 2. If a business was launched or changed in this run, write or refresh its `playbook` in `data.json` (see "Venture Guide").
-3. Add a dated entry at the top of `CHANGELOG.md`.
-4. Commit and push to `main`, then confirm the live dashboard address shows the new `last_updated` time.
+3. Make sure `profit_history` in `data.json` has an entry for today with the confirmed `total_profit_gbp` (add it, or update today's entry). Keep the last 60 days.
+4. Add a dated entry at the top of `CHANGELOG.md`.
+5. Commit and push to `main`, then confirm the live dashboard address shows the new `last_updated` time.

@@ -1,10 +1,26 @@
 {
-  "ui_version": 8,
-  "last_updated": "2026-11-30T04:42:00Z",
+  "ui_version": 9,
+  "last_updated": "2026-11-30T05:26:00Z",
   "total_profit_gbp": 0,
   "active_streams": 0,
   "working_on_now": "Growing Fair Notice. It now has 11 pages: 2 checkers, a home page and 8 guides. Next up: guides on other renting questions people search for, and watching for the pages to appear on Google.",
   "completed_today": [
+    {
+      "text": "The app has a new look, as you asked: light cards, a dark blue profit card with a 7-day chart, and green for anything good",
+      "time": "2026-11-30T05:26:00Z"
+    },
+    {
+      "text": "On a phone there are 5 tabs along the bottom: Home, Businesses, Schedule, Tasks and Settings. On a Windows PC the menu sits down the left",
+      "time": "2026-11-30T05:26:00Z"
+    },
+    {
+      "text": "New Schedule screen: a card for each task that runs by itself, with its next run time and a ring that counts down to it",
+      "time": "2026-11-30T05:26:00Z"
+    },
+    {
+      "text": "New bell at the top: it shows a red dot and a list when something needs you",
+      "time": "2026-11-30T05:26:00Z"
+    },
     {
       "text": "The dashboard can now be installed on an iPhone or iPad home screen and on a Windows PC. Tap 'Install this app' on the 'Who's viewing?' screen, or 'Install' in Settings, for the steps",
       "time": "2026-11-30T04:42:00Z"
@@ -224,7 +240,91 @@
       "note": "in the cloud"
     }
   ],
+  "profit_history": [
+    {
+      "date": "2026-11-30",
+      "profit_gbp": 0
+    }
+  ],
+  "schedule": [
+    {
+      "id": "hourly-builder",
+      "name": "Hourly builder",
+      "icon": "sync",
+      "when": "Every hour, at 22 minutes past",
+      "what": "Picks the most useful free job and does it, such as writing and publishing a new guide.",
+      "where": "Runs in the cloud",
+      "repeats": "hour",
+      "minute": 22,
+      "on": true,
+      "button": "See today's work",
+      "opens": "tasks#done-card"
+    },
+    {
+      "id": "daily-review",
+      "name": "Daily strategy review",
+      "icon": "chart",
+      "when": "Every morning at 6am UK time",
+      "what": "Looks at what is working, looks for new ideas and sets the to-do list for the day.",
+      "where": "Runs in the cloud",
+      "repeats": "day",
+      "hour": 6,
+      "minute": 0,
+      "timezone": "Europe/London",
+      "on": true,
+      "button": "See the to-do list",
+      "opens": "tasks#queue-card"
+    },
+    {
+      "id": "sunday-upgrade",
+      "name": "Sunday app upgrade",
+      "icon": "phone",
+      "when": "Every Sunday at 11pm UK time",
+      "what": "Makes one small improvement to this app.",
+      "where": "Runs in the cloud",
+      "repeats": "week",
+      "weekday": 0,
+      "hour": 23,
+      "minute": 0,
+      "timezone": "Europe/London",
+      "on": true,
+      "button": "See app upgrades",
+      "opens": "tasks#upgrades-card"
+    },
+    {
+      "id": "sales-check",
+      "name": "Shop sales check",
+      "icon": "pound",
+      "when": "Every 15 minutes",
+      "what": "Reads paid sales from shops that belong to these businesses. No shop is linked yet, so there is nothing to count.",
+      "where": "Runs on GitHub",
+      "repeats": "minutes",
+      "every": 15,
+      "offset": 0,
+      "on": true,
+      "button": "See shop sales",
+      "opens": "businesses#sales"
+    },
+    {
+      "id": "site-check",
+      "name": "Website check and phone alerts",
+      "icon": "globe",
+      "when": "Every 10 minutes",
+      "what": "Opens each business website to make sure it is online, saves changes made in this app, and sends your phone alerts.",
+      "where": "Runs on GitHub",
+      "repeats": "minutes",
+      "every": 10,
+      "offset": 3,
+      "on": true,
+      "button": "See the businesses",
+      "opens": "businesses"
+    }
+  ],
   "appUpgrades": [
+    {
+      "date": "2026-11-30",
+      "note": "New look to match the two designs you sent: light cards, a dark blue profit card with a 7-day chart, tabs along the bottom on a phone and a menu down the left on a Windows PC. There is a new Schedule screen showing when each automatic task runs next, and a bell that lists anything waiting on you."
+    },
     {
       "date": "2026-11-30",
       "note": "The app now starts with a 'Who's viewing?' screen and a 4-digit PIN. Tom gets an 'Admin & Users' screen for profiles, PINs, change requests and phone alerts. No sign-in or key is needed anywhere."

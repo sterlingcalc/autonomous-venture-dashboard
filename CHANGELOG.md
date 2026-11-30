@@ -4,6 +4,21 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (new look for the phone and Windows app, 05:26 UTC)
+
+- **The dashboard has a new look, matching the two designs the owner sent.** Light grey page, white rounded cards, a dark blue profit card and green for anything good.
+- **Home:** total profit sits on a dark blue card with a chart of the last 7 days. The chart shows confirmed money only, so today it is a flat line at £0.00. Under it are small cards for businesses live, income streams and shop sales, and a green "Get the app" card that opens the install steps.
+- **On a phone** there are 5 tabs along the bottom: Home, Businesses, Schedule, Tasks and Settings.
+- **On a Windows PC** (or any wide screen) the same 5 screens are in a menu down the left, with a bell and the profile picture at the top right.
+- **New Schedule screen.** One card for each task that runs by itself: the hourly builder, the daily strategy review, the Sunday app upgrade, the shop sales check, and the website check and phone alerts. Each card shows that it is active, when it runs next, and a ring that counts down to that time.
+- **New bell.** It shows a red dot and a list when something is waiting: a step for the owner, a change request, or a website that has gone offline.
+- **Businesses** keeps each business card with its Venture Guide and the "Download Printable Guide" button. The printable page has the new colours too.
+- **Settings** holds the profile, "Lock / Switch User", "Admin & Users", light or dark, and "Install". Light is now the usual look.
+- No "App Store" or "Google Play" badges were copied, because the app is not in either store.
+- Everything from before still works: the PIN lock, live figures every minute, the "Last synced" badge, saving and alerts with no sign-in, change requests, and the printable guide. 33 checks were run in a phone-sized and a PC-sized Chrome. Not yet tried on a real iPhone or Windows PC.
+- Nothing is waiting on the owner.
+- Money in: £0.00. Money out: £0.00.
+
 ## 2026-11-30 (install on iPhone and Windows, 04:42 UTC)
 
 - **The dashboard can now be installed on an iPhone, an iPad and a Windows PC.** It sits on the home screen or desktop with its own icon and opens full screen like an app. There is no app store and nothing to pay.

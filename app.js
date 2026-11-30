@@ -3,6 +3,8 @@
 // The saved copy on the phone is only shown when the internet cannot be reached.
 // Nothing is shown until someone picks a profile and enters their PIN (see profiles.js).
 // Everything is read from the public site, so there is nothing to sign in to and no key to paste.
+// The same page is the Android app, the iPhone home screen app and the Windows app:
+// phones get tabs along the bottom, wide screens get a menu down the left.
 (function () {
   "use strict";
 
@@ -67,24 +69,128 @@
     var days = Math.round(h / 24);
     return days + (days === 1 ? " day ago" : " days ago");
   };
+  var two = function (n) { return (n < 10 ? "0" : "") + n; };
+  // "2026-11-30" for a day on this device's own clock.
+  var dayKey = function (d) { return d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate()); };
+  var openBox = function (d) { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); };
+  var closeBox = function (d) { if (d.close) d.close(); else d.removeAttribute("open"); };
   // An earlier version let a GitHub token be saved on the phone. It is no longer used, so clear it out.
   store.remove("vt-github-token");
 
-  // Theme: follows the phone by default; the button in Settings cycles auto → light → dark.
-  var themes = ["auto", "light", "dark"];
-  function applyTheme(t) {
-    if (t === "auto") document.documentElement.removeAttribute("data-theme");
-    else document.documentElement.setAttribute("data-theme", t);
-    $("theme").textContent = t === "auto" ? "◐ Auto" : t === "light" ? "☀ Light" : "☾ Dark";
+  // ---------- the small pictures on buttons and cards ----------
+
+  var ICONS = {
+    home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    store: '<path d="M4 9.5V20a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9.5"/><path d="M3 9l1.5-5h15L21 9a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M10 21v-6h4v6"/>',
+    calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    tasks: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/>',
+    settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
+    refresh: '<path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/>',
+    menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    pause: '<path d="M9 6v12M15 6v12"/>',
+    chart: '<path d="M5 20v-6M12 20V5M19 20v-10"/>',
+    sync: '<path d="M4 9h15l-3.5-3.5M20 15H5l3.5 3.5"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+    phone: '<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>',
+    pound: '<path d="M17 20H7c1.6-1.5 2.2-3.2 2.2-5.2V8.5a3.8 3.8 0 0 1 7.3-1.5M6 13h8"/>',
+    layers: '<path d="M12 3 3 8l9 5 9-5z"/><path d="M3 13l9 5 9-5"/>'
+  };
+  function icon(name) {
+    return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[name] || ICONS.clock) + "</svg>";
   }
-  var theme = store.get("vt-theme") || "auto";
-  if (themes.indexOf(theme) === -1) theme = "auto";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-icon]"), function (el) {
+    el.innerHTML = icon(el.getAttribute("data-icon"));
+  });
+  $("refresh").insertAdjacentHTML("afterbegin", icon("refresh"));
+  $("open-alerts").insertAdjacentHTML("afterbegin", icon("bell"));
+  $("open-menu").insertAdjacentHTML("afterbegin", icon("menu"));
+
+  // ---------- light or dark ----------
+
+  // Light is the usual look. The button in Settings goes light → dark → follow this device.
+  var themes = ["light", "dark", "auto"];
+  function applyTheme(t) {
+    document.documentElement.setAttribute("data-theme", t);
+    $("theme").textContent = t === "auto" ? "Follows this device" : t === "light" ? "Light" : "Dark";
+    // Colour the phone's status bar to match the page.
+    try {
+      var bg = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (bg && meta) meta.setAttribute("content", bg);
+    } catch (e) { /* the page still works without it */ }
+  }
+  var theme = store.get("vt-theme") || "light";
+  if (themes.indexOf(theme) === -1) theme = "light";
   applyTheme(theme);
   $("theme").addEventListener("click", function () {
     theme = themes[(themes.indexOf(theme) + 1) % themes.length];
     store.set("vt-theme", theme);
     applyTheme(theme);
+    drawChart();
   });
+
+  // ---------- moving between the five screens ----------
+
+  // [screen, name on the phone tabs, name in the left menu, picture]
+  var NAV = [
+    ["home", "Home", "Dashboard", "home"],
+    ["businesses", "Businesses", "Businesses", "store"],
+    ["schedule", "Schedule", "Schedule", "calendar"],
+    ["tasks", "Tasks", "Tasks", "tasks"],
+    ["settings", "Settings", "Settings", "settings"]
+  ];
+  var VIEWS = NAV.map(function (n) { return n[0]; });
+  var view = "home";
+  $("nav-tabs").innerHTML = NAV.map(function (n) {
+    return '<button type="button" data-go="' + n[0] + '">' + icon(n[3]) + "<span>" + n[1] + "</span></button>";
+  }).join("");
+  $("nav-side").innerHTML = NAV.map(function (n) {
+    return (n[0] === "settings" ? "<hr>" : "") + '<button type="button" data-go="' + n[0] + '">' + icon(n[3]) + "<span>" + n[2] + "</span></button>";
+  }).join("");
+
+  function viewFromAddress() {
+    var h = (location.hash || "").replace(/^#/, "");
+    return VIEWS.indexOf(h) === -1 ? "home" : h;
+  }
+  function go(to, opts) {
+    opts = opts || {};
+    view = VIEWS.indexOf(to) === -1 ? "home" : to;
+    document.body.setAttribute("data-view", view);
+    Array.prototype.forEach.call(document.querySelectorAll("#nav-tabs button, #nav-side button"), function (b) {
+      if (b.getAttribute("data-go") === view) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+    });
+    // Keep the screen name in the address, so the phone's Back button steps back through the screens.
+    if (!opts.fromAddress && viewFromAddress() !== view) {
+      try { location.hash = view; } catch (e) { /* the screen has still changed */ }
+    }
+    if (view === "home") drawChart();
+    if (view === "schedule") paintSchedule();
+    var target = opts.scroll ? $(opts.scroll) : null;
+    if (target && target.scrollIntoView) target.scrollIntoView({ block: "start" });
+    else window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", function () {
+    if (viewFromAddress() !== view) go(viewFromAddress(), { fromAddress: true });
+  });
+
+  // One listener for every button that opens a screen, a pop-up, or presses another button for you.
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest ? e.target.closest("[data-go],[data-press],[data-open]") : null;
+    if (!t) return;
+    // A choice made inside the menu or the alerts list closes that pop-up first.
+    var box = t.closest("dialog");
+    if (box && (box.id === "menu" || box.id === "alerts-box")) closeBox(box);
+    if (t.hasAttribute("data-go")) go(t.getAttribute("data-go"), { scroll: t.getAttribute("data-scroll") });
+    else if (t.hasAttribute("data-press")) { var b = $(t.getAttribute("data-press")); if (b) b.click(); }
+    else { var d = $(t.getAttribute("data-open")); if (d) openBox(d); }
+  });
+  $("close-menu").addEventListener("click", function () { closeBox($("menu")); });
+  $("open-alerts").addEventListener("click", function () { paintAlerts(); openBox($("alerts-box")); });
+  $("close-alerts").addEventListener("click", function () { closeBox($("alerts-box")); });
 
   // ---------- drawing ----------
 
@@ -110,10 +216,174 @@
     var when = newestChange(current);
     if (current) {
       $("updated").textContent = (when ? "Last updated " + ago(when) : "") +
-        (syncState === "offline" ? " · showing the copy saved on this phone" : "");
+        (syncState === "offline" ? " · showing the copy saved on this device" : "");
     } else if (syncState === "offline") {
       $("updated").textContent = "Can't reach the internet right now.";
     }
+  }
+
+  // A ring that fills up. "part" is from 0 (empty) to 1 (full).
+  function ringSvg(part, colour) {
+    var r = 52, round = 2 * Math.PI * r;
+    part = Math.max(0, Math.min(1, Number(part) || 0));
+    return '<svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="' + r + '" fill="none" stroke="var(--line)" stroke-width="10"/>' +
+      '<circle class="bar" cx="60" cy="60" r="' + r + '" fill="none" stroke="' + (colour || "var(--brand)") + '" stroke-width="10" stroke-linecap="round" ' +
+      'stroke-dasharray="' + round.toFixed(1) + '" stroke-dashoffset="' + (round * (1 - part)).toFixed(1) + '"/></svg>';
+  }
+
+  // Total profit for each of the last few days, oldest first. It only uses confirmed figures:
+  // "profit_history" in data.json holds the total at the end of each day, and today is the live total.
+  // A day with no entry carries the last known total forward. Before the first entry the total was £0.
+  function profitSeries(d, days) {
+    var history = (Array.isArray(d.profit_history) ? d.profit_history : []).filter(function (h) {
+      return h && /^\d{4}-\d{2}-\d{2}$/.test(h.date) && isFinite(Number(h.profit_gbp));
+    }).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+    var out = [], now = new Date();
+    for (var i = days - 1; i >= 0; i--) {
+      var day = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+      var key = dayKey(day), value = 0;
+      history.forEach(function (h) { if (h.date <= key) value = Number(h.profit_gbp); });
+      if (i === 0) value = Number(d.total_profit_gbp) || 0;
+      out.push({ day: day, value: value });
+    }
+    return out;
+  }
+
+  // The green line chart on the navy card. Drawn to fit the card, so it is redrawn when the window changes size.
+  function drawChart() {
+    var box = $("chart");
+    if (!current || !box) return;
+    var points = profitSeries(current, 7);
+    var W = Math.max(260, Math.round(box.clientWidth || 320));
+    var H = W > 520 ? 200 : 150;
+    var left = 12, right = 12, top = 16, bottom = 26;
+    var values = points.map(function (p) { return p.value; });
+    var low = Math.min(0, Math.min.apply(null, values)), high = Math.max.apply(null, values);
+    var span = (high - low) || 1;
+    var x = function (i) { return left + (W - left - right) * i / (points.length - 1); };
+    var y = function (v) { return top + (H - top - bottom) * (1 - (v - low) / span); };
+    var floor = H - bottom;
+    var svg = '<svg viewBox="0 0 ' + W + " " + H + '" width="' + W + '" height="' + H + '">' +
+      '<defs><linearGradient id="chart-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fc98e" stop-opacity=".55"/>' +
+      '<stop offset="1" stop-color="#2fc98e" stop-opacity="0"/></linearGradient></defs>';
+    for (var g = 0; g <= 3; g++) {
+      var gy = top + (H - top - bottom) * g / 3;
+      svg += '<line x1="' + left + '" x2="' + (W - right) + '" y1="' + gy.toFixed(1) + '" y2="' + gy.toFixed(1) + '" stroke="#fff" stroke-opacity=".13"/>';
+    }
+    points.forEach(function (p, i) {
+      svg += '<line x1="' + x(i).toFixed(1) + '" x2="' + x(i).toFixed(1) + '" y1="' + top + '" y2="' + floor + '" stroke="#fff" stroke-opacity=".13"/>';
+    });
+    var line = points.map(function (p, i) { return (i ? "L" : "M") + x(i).toFixed(1) + " " + y(p.value).toFixed(1); }).join(" ");
+    svg += '<path d="' + line + " L" + x(points.length - 1).toFixed(1) + " " + floor + " L" + x(0).toFixed(1) + " " + floor + ' Z" fill="url(#chart-fill)"/>' +
+      '<path d="' + line + '" fill="none" stroke="#2fc98e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>';
+    points.forEach(function (p, i) {
+      var label = i === points.length - 1 ? "Today" : p.day.toLocaleDateString("en-GB", { weekday: "short" });
+      var full = p.day.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+      svg += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(p.value).toFixed(1) + '" r="5" fill="#232b4f" stroke="#fff" stroke-width="2.5"><title>' +
+        esc(full + ": " + money(p.value)) + "</title></circle>" +
+        '<text x="' + x(i).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="' + (i === 0 ? "start" : i === points.length - 1 ? "end" : "middle") + '"' +
+        (i === 0 ? ' dx="-6"' : i === points.length - 1 ? ' dx="6"' : "") + ">" + esc(label) + "</text>";
+    });
+    box.innerHTML = svg + "</svg>";
+
+    var first = values[0], last = values[values.length - 1], change = last - first;
+    var sign = change < 0 ? "−" : "+";
+    $("growth").innerHTML = first > 0 && change !== 0
+      ? "Growth <b>" + sign + Math.abs(change / first * 100).toFixed(1) + "%</b>"
+      : "Last 7 days <b>" + sign + esc(money(Math.abs(change))) + "</b>";
+    $("hero-note").textContent = last > 0
+      ? "Confirmed money only. Shop sales are shown separately until the money is confirmed."
+      : "Confirmed money only. Nothing has been earned yet.";
+  }
+  var resizeTimer = null;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { if (view === "home") drawChart(); }, 150);
+  });
+
+  // ---------- the scheduled tasks ----------
+
+  // How far the clocks in a place (for example "Europe/London") are ahead of world time at a given moment.
+  function zoneAhead(date, zone) {
+    try {
+      var p = {};
+      new Intl.DateTimeFormat("en-GB", { timeZone: zone, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric",
+        hour: "numeric", minute: "numeric", second: "numeric" }).formatToParts(date).forEach(function (x) { p[x.type] = Number(x.value); });
+      return Date.UTC(p.year, p.month - 1, p.day, p.hour % 24, p.minute, p.second) - Math.floor(date.getTime() / 1000) * 1000;
+    } catch (e) { return 0; }
+  }
+  function taskLength(t) {
+    if (t.repeats === "minutes") return (Number(t.every) || 60) * 60000;
+    if (t.repeats === "hour") return 3600000;
+    if (t.repeats === "week") return 7 * 86400000;
+    return 86400000;
+  }
+  // When a task from "schedule" in data.json will next start, worked out from its real timetable.
+  function nextRun(t, now) {
+    var ms = now.getTime(), minute = (Number(t.minute) || 0) * 60000;
+    if (t.repeats === "minutes") {
+      var step = taskLength(t), shift = (Number(t.offset) || 0) * 60000;
+      return (Math.floor((ms - shift) / step) + 1) * step + shift;
+    }
+    if (t.repeats === "hour") {
+      var slot = Math.floor(ms / 3600000) * 3600000 + minute;
+      return slot > ms ? slot : slot + 3600000;
+    }
+    // Once a day or once a week, at a clock time in one place.
+    var zone = t.timezone || "Europe/London";
+    var there = new Date(ms + zoneAhead(now, zone));
+    for (var i = 0; i < 9; i++) {
+      var wall = Date.UTC(there.getUTCFullYear(), there.getUTCMonth(), there.getUTCDate() + i, Number(t.hour) || 0, Number(t.minute) || 0);
+      if (t.repeats === "week" && new Date(wall).getUTCDay() !== Number(t.weekday)) continue;
+      var guess = wall - zoneAhead(new Date(wall - zoneAhead(now, zone)), zone);
+      if (guess > ms) return guess;
+    }
+    return null;
+  }
+  function whenLabel(ms) {
+    var d = new Date(ms), now = new Date();
+    var tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    var day = dayKey(d) === dayKey(now) ? "Today" : dayKey(d) === dayKey(tomorrow) ? "Tomorrow" : d.toLocaleDateString("en-GB", { weekday: "long" });
+    return day + ", " + timeOf(ms);
+  }
+  function waitText(ms) {
+    var mins = Math.max(1, Math.ceil(ms / 60000));
+    if (mins < 60) return mins + " min";
+    if (mins < 1440) {
+      var h = Math.floor(mins / 60), m = mins % 60;
+      return m ? h + "h " + two(m) + "m" : h + (h === 1 ? " hour" : " hours");
+    }
+    var days = Math.round(mins / 1440);
+    return days + (days === 1 ? " day" : " days");
+  }
+
+  function paintSchedule() {
+    var grid = $("schedule-grid");
+    if (!current || !grid) return;
+    var tasks = Array.isArray(current.schedule) ? current.schedule : [];
+    if (!tasks.length) {
+      grid.innerHTML = '<section class="card"><p class="empty">No scheduled tasks are listed yet.</p></section>';
+      return;
+    }
+    var now = new Date();
+    grid.innerHTML = tasks.map(function (t) {
+      var on = t.on !== false;
+      var next = on ? nextRun(t, now) : null;
+      var left = next ? next - now.getTime() : 0;
+      var part = next ? 1 - left / taskLength(t) : 0;
+      var opens = String(t.opens || "tasks").split("#");
+      return '<article class="card task"><div class="task-top"><span class="ico square">' + icon(t.icon) + "</span><h3>" + esc(t.name) + "</h3>" +
+        '<span class="okdot' + (on ? "" : " off") + '" title="' + (on ? "Switched on" : "Switched off") + '">' + icon(on ? "check" : "pause") + "</span></div>" +
+        '<p class="task-when">' + esc(t.when || "") + "</p>" +
+        '<span class="pill ' + (on ? "live" : "paused") + '">' + (on ? "Active" : "Paused") + "</span>" +
+        '<p class="task-next">' + (next ? "Next run: " + esc(whenLabel(next)) : "Not due to run") + "</p>" +
+        '<div class="ring">' + ringSvg(part) + '<div class="mid">' +
+        (next ? "<b>" + esc(waitText(left)) + "</b><span>until next run</span>" : "<b>Paused</b><span>switched off</span>") + "</div></div>" +
+        '<p class="task-what">' + esc(t.what || "") + "</p>" +
+        '<div class="task-foot"><span>' + icon("clock") + (next ? esc(timeOf(next)) : "–") + "</span><span>" + esc(t.where || "") + "</span></div>" +
+        '<button class="navbtn" type="button" data-go="' + esc(opens[0]) + '"' + (opens[1] ? ' data-scroll="' + esc(opens[1]) + '"' : "") + ">" +
+        esc(t.button || "See today's work") + "</button></article>";
+    }).join("");
   }
 
   function salesHtml(s) {
@@ -164,8 +434,8 @@
     // In a browser the printable page opens in a new tab and goes straight to the print screen.
     // The Android app cannot print, so there the button hands the page to the phone's browser.
     var link = guideInApp
-      ? '<a class="iconbtn primary guide-dl" href="' + esc(Guide.pageUrl(id, { browser: true, print: true })) + '">'
-      : '<a class="iconbtn primary guide-dl" href="' + esc(Guide.pageUrl(id, { print: true })) + '" target="_blank" rel="noopener">';
+      ? '<a class="navbtn guide-dl" href="' + esc(Guide.pageUrl(id, { browser: true, print: true })) + '">'
+      : '<a class="navbtn guide-dl" href="' + esc(Guide.pageUrl(id, { print: true })) + '" target="_blank" rel="noopener">';
     return '<details class="guide" data-guide="' + esc(id) + '"' + (openGuides[id] ? " open" : "") + ">" +
       "<summary><span>Venture Guide</span></summary>" +
       '<div class="guide-body">' + Guide.sectionsHtml(x.playbook, false) +
@@ -187,6 +457,15 @@
     return '<div class="site-line">● Website online</div>';
   }
 
+  function doneHtml(list) {
+    return list.map(function (c) {
+      var text = typeof c === "string" ? c : c.text;
+      var t = typeof c === "string" ? "" : timeOf(c.time);
+      return '<li><span class="tick">' + icon("check") + "</span><span>" + esc(text) + "</span>" +
+        (t ? '<span class="time">' + t + "</span>" : "") + "</li>";
+    }).join("");
+  }
+
   function render(d) {
     current = d;
     $("profit").textContent = money(d.total_profit_gbp);
@@ -204,18 +483,21 @@
     var sales = d.sales && typeof d.sales === "object" ? d.sales : null;
     $("sales").classList.toggle("hidden", !sales);
     $("sales-body").innerHTML = sales ? salesHtml(sales) : "";
+    var month = (sales && sales.last_30_days) || {};
+    $("sales-30").textContent = cash(month.total, sales && sales.currency);
+    $("sales-30-orders").textContent = orders(month.orders);
 
     var done = d.completed_today || [];
-    $("done").innerHTML = done.length ? done.map(function (c) {
-      var text = typeof c === "string" ? c : c.text;
-      var t = typeof c === "string" ? "" : timeOf(c.time);
-      return '<li><span class="tick">✓</span><span>' + esc(text) + "</span>" +
-        (t ? '<span class="time">' + t + "</span>" : "") + "</li>";
-    }).join("") : '<li class="empty">Nothing finished yet today.</li>';
+    $("done").innerHTML = done.length ? doneHtml(done) : '<li class="empty">Nothing finished yet today.</li>';
+    $("done-top").innerHTML = done.length ? doneHtml(done.slice(0, 3)) : '<li class="empty">Nothing finished yet today.</li>';
 
     var v = d.ventures || [];
+    var live = v.filter(function (x) { return /live|earning/i.test(x.status); }).length;
+    $("live-count").textContent = live + (v.length > live ? " of " + v.length : "");
+    $("live-ring").innerHTML = ringSvg(v.length ? live / v.length : 0);
+
     $("ventures").innerHTML = v.length ? v.map(function (x) {
-      var cls = /live|earning/i.test(x.status) ? "live" : /pause|stuck/i.test(x.status) ? "paused" : "";
+      var cls = /live|earning/i.test(x.status) ? "live" : /pause|stuck|offline|error/i.test(x.status) ? "paused" : "";
       // Shops linked to this business by name show their own sales line.
       var shopLines = ((sales && sales.platforms) || []).filter(function (p) {
         return p.status === "connected" && p.venture && p.venture === x.name;
@@ -224,21 +506,29 @@
         return '<div class="shop-sales"><b>' + esc(cash(m.total, sales.currency)) + "</b> from " + esc(orders(m.orders)) +
           " in the last 30 days (" + esc(p.name) + ")</div>";
       }).join("");
-      return '<article class="card venture"><div class="top"><h3>' + esc(x.name) + '</h3><span class="pill ' + cls + '">' +
-        esc(x.status) + "</span></div>" +
-        (x.what ? '<div class="next" style="margin-top:4px">' + esc(x.what) + "</div>" : "") + siteLine(x) +
+      return '<article class="card venture"><div class="top-row"><span class="ico square">' + icon("store") + "</span><h3>" + esc(x.name) +
+        '</h3><span class="pill ' + cls + '">' + esc(x.status) + "</span></div>" +
+        (x.what ? '<div class="next" style="margin-top:10px">' + esc(x.what) + "</div>" : "") + siteLine(x) +
         '<div class="row3"><div><b>' + esc(x.visitors == null ? "0" : x.visitors) + "</b>Visitors</div>" +
         "<div><b>" + esc(x.leads == null ? "0" : x.leads) + "</b>Sales / sign-ups</div>" +
         "<div><b>" + money(x.revenue_gbp) + "</b>Money in</div></div>" + shopLines +
         '<div class="next"><b>Next step:</b> ' + esc(x.next_step || "Deciding") + "</div>" + guideHtml(x) +
         (Guide ? '<button class="iconbtn req-btn standard-only" type="button" data-request="' + esc(Guide.idOf(x)) + '">Request Change</button>' : "") +
         "</article>";
-    }).join("") : '<section class="card"><h2>My businesses</h2><p class="empty">No businesses launched yet. The first ones are being researched now.</p></section>';
+    }).join("") : '<section class="card"><p class="empty">No businesses launched yet. The first ones are being researched now.</p></section>';
 
     var q = d.queue || [];
     $("queue").innerHTML = q.length ? q.map(function (x, i) {
-      return "<li><span>" + (i + 1) + ".</span><span>" + esc(typeof x === "string" ? x : x.text) + "</span></li>";
+      return '<li><span class="num-chip">' + (i + 1) + "</span><span>" + esc(typeof x === "string" ? x : x.text) + "</span></li>";
     }).join("") : '<li class="empty">Nothing queued.</li>';
+
+    var ups = Array.isArray(d.appUpgrades) ? d.appUpgrades : [];
+    $("upgrades-card").classList.toggle("hidden", !ups.length);
+    $("upgrades").innerHTML = ups.map(function (u) {
+      var when = new Date(u.date);
+      return '<li><span class="tick">' + icon("check") + "</span><span>" + esc(u.note) + "</span>" +
+        (isNaN(when) ? "" : '<span class="time">' + esc(when.toLocaleDateString("en-GB", { day: "numeric", month: "short" })) + "</span>") + "</li>";
+    }).join("");
 
     $("accounts").innerHTML = (d.accounts || []).map(function (a) {
       var ok = /signed in|connected/i.test(a.status);
@@ -247,6 +537,9 @@
     }).join("");
 
     $("ver").textContent = "Screen version " + (d.ui_version || 1);
+    drawChart();
+    paintSchedule();
+    paintAlerts();
   }
 
   // Remember which guides are unfolded ("toggle" does not bubble, so listen on the way down).
@@ -260,6 +553,49 @@
     var t = e.target.closest ? e.target.closest("[data-request]") : null;
     if (t && Profiles) Profiles.openRequest(t.getAttribute("data-request"));
   });
+
+  // ---------- who is signed in, and the bell ----------
+
+  // The name and first letter shown in the left menu, the top corner and the pop-up menu.
+  function paintWho() {
+    var u = Profiles ? Profiles.user() : null;
+    if (!u) return;
+    var letter = (String(u.name || "?").trim().charAt(0) || "?").toUpperCase();
+    ["top-avatar", "side-avatar", "menu-avatar"].forEach(function (id) { $(id).textContent = letter; });
+    $("side-who").textContent = u.name;
+    $("menu-name").textContent = u.name;
+    $("menu-role").textContent = u.role === "admin" ? "Admin" : "Standard user";
+    paintAlerts();
+  }
+
+  // The bell lists anything waiting on the person looking: owner's steps, change requests, a website that is down.
+  function paintAlerts() {
+    var admin = Profiles ? Profiles.isAdmin() : false;
+    var waiting = admin && Profiles.waiting ? Profiles.waiting() : 0;
+    var items = [];
+    if (admin) {
+      ((current && current.needs_input) || []).forEach(function (n) {
+        items.push('<div class="alert-item warn"><b>' + esc(n.title) + "</b>" + esc(n.detail || "") +
+          (n.link ? ' <a href="' + esc(n.link) + '" target="_blank" rel="noopener">Open</a>' : "") + "</div>");
+      });
+      if (waiting) {
+        items.push('<div class="alert-item"><b>' + waiting + (waiting === 1 ? " change request is" : " change requests are") + " waiting for you</b>" +
+          'Approve or reject in Admin &amp; Users.<br><button class="iconbtn primary" type="button" data-press="open-admin">Open Admin &amp; Users</button></div>');
+      }
+    }
+    var h = Profiles ? Profiles.health() : null;
+    Object.keys((h && h.sites) || {}).forEach(function (id) {
+      var site = h.sites[id];
+      if (site && site.status === "offline") {
+        items.push('<div class="alert-item warn"><b>' + esc(site.name || id) + " website is offline</b>" +
+          (site.since ? "Since " + esc(dayAndTime(site.since)) + ". " : "") + "It is checked every 10 minutes.</div>");
+      }
+    });
+    $("bell-dot").classList.toggle("hidden", !items.length);
+    $("menu-count").textContent = waiting ? String(waiting) : "";
+    $("menu-count").classList.toggle("hidden", !waiting);
+    $("alerts-list").innerHTML = items.length ? items.join("") : '<p class="empty" style="margin-bottom:12px">Nothing needs you right now.</p>';
+  }
 
   // ---------- fetching ----------
 
@@ -312,21 +648,11 @@
     return inFlight;
   }
 
-  // ---------- settings ----------
-
-  var dialog = $("settings");
-  var dialogOpen = function () { return !!document.querySelector("dialog[open]"); };
-  $("open-settings").addEventListener("click", function () {
-    if (dialog.showModal) dialog.showModal(); else dialog.setAttribute("open", "");
-  });
-  $("close-settings").addEventListener("click", function () {
-    if (dialog.close) dialog.close(); else dialog.removeAttribute("open");
-  });
-
   // ---------- installing on a home screen or desktop ----------
 
   // The dashboard can be added to an iPhone home screen or installed on a Windows PC, where it opens
   // like an app. There is no app store and nothing to pay. This pop-up shows the steps for each device.
+  var dialogOpen = function () { return !!document.querySelector("dialog[open]"); };
   var installBox = $("install");
   var installOffer = null;   // Chrome and Edge hand over their own "Install" box when the page can be installed
   var justInstalled = false;
@@ -350,6 +676,10 @@
     $("lock-install").classList.toggle("hidden", asApp);
     $("install-row").textContent = asApp ? "Put this app on another device" : "Put this app on your home screen or desktop";
     $("open-install").textContent = asApp ? "Show me how" : "Install";
+    $("menu-install").textContent = asApp ? "Install on another device" : "Install this app";
+    // The green card on the Home screen.
+    $("install-card-title").textContent = asApp ? "Add a device" : "Get the app";
+    $("install-card-sub").textContent = asApp ? "Same app, same PIN" : "Free, no app store";
     $("install-title").textContent = asApp ? "Install on another device" : "Install this app";
     $("install-lead").textContent = justInstalled
       ? "Installed. Look for Venture Tracker on your home screen, desktop or Start menu."
@@ -382,16 +712,12 @@
   function openInstall() {
     $("install-msg").textContent = "";
     paintInstall();
-    if (installBox.showModal) installBox.showModal(); else installBox.setAttribute("open", "");
+    openBox(installBox);
   }
   $("lock-install").addEventListener("click", openInstall);
-  $("open-install").addEventListener("click", function () {
-    if (dialog.close) dialog.close(); else dialog.removeAttribute("open");
-    openInstall();
-  });
-  $("close-install").addEventListener("click", function () {
-    if (installBox.close) installBox.close(); else installBox.removeAttribute("open");
-  });
+  $("open-install").addEventListener("click", openInstall);
+  $("install-card").addEventListener("click", openInstall);
+  $("close-install").addEventListener("click", function () { closeBox(installBox); });
   $("install-now").addEventListener("click", function () {
     var offer = installOffer;
     if (!offer) return;
@@ -453,8 +779,12 @@
   // Runs once, the first time someone unlocks. From then on the timers keep the figures fresh,
   // and load() does nothing by itself whenever the lock screen is up.
   function startDashboard() {
+    paintWho();
+    go(viewFromAddress(), { fromAddress: true });
     if (started) { load(true); return; }
     started = true;
+    // Show the copy saved on this device straight away, then fetch the live figures.
+    try { var saved = JSON.parse(store.get(CACHE_KEY)); if (saved && typeof saved === "object") render(saved); } catch (e) { /* no saved copy */ }
     load(true);
     // Every minute while the app is open and on screen.
     setInterval(function () { if (!document.hidden) load(); }, REFRESH_MS);
@@ -462,8 +792,9 @@
     document.addEventListener("visibilitychange", function () { if (!document.hidden) load(); });
     window.addEventListener("focus", function () { load(); });
     window.addEventListener("online", function () { load(); });
-    // Keep the "x min ago" wording fresh between checks.
+    // Keep the "x min ago" wording and the countdowns on the task cards fresh between checks.
     setInterval(paintStatus, 15000);
+    setInterval(function () { if (!document.hidden && view === "schedule") paintSchedule(); }, 30000);
   }
 
   if (Profiles) {
@@ -475,9 +806,10 @@
         });
       },
       onUnlock: startDashboard,
-      onLock: function () { /* the lock screen covers everything; the figures stay in memory for next time */ },
+      // The lock screen covers everything; the figures stay in memory for next time. The next person starts on Home.
+      onLock: function () { if (viewFromAddress() !== "home") { try { location.hash = "home"; } catch (e) { /* ignore */ } } },
       // Profiles, requests or website checks changed: redraw so the cards stay in step.
-      onChange: function () { if (current && !Profiles.locked()) render(current); }
+      onChange: function () { if (!Profiles.locked()) { paintWho(); if (current) render(current); } }
     });
   } else {
     $("lock-msg").textContent = "This screen could not start. Check your connection, then close the app and open it again.";

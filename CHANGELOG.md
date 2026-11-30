@@ -4,6 +4,19 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (tenant notice checker on Fair Notice, 07:32 UTC)
+
+- **Published a checker for renters who want to leave.** A tenant enters the day they will give notice and when their rent is due. It shows the earliest day the tenancy can end, and two later dates that also work.
+- **The rule it checks:** since 1 May 2026 a private tenant in England can end a tenancy with 2 months' notice in writing (a letter, email or text). The notice must end on a day rent is due, or the day before.
+- The page also covers giving less than 2 months, tenancies that began before 1 May 2026, shared tenancies, changing your mind, how to give the notice, and a short part for landlords.
+- **Every fact was checked against 4 GOV.UK pages today.** Three things GOV.UK does not say are listed on the page instead of guessed: how the 2 months is counted to the day, what happens to rent already paid, and what happens if the tenant stays past their own date. The checker counts the careful way.
+- The checker was tried with 10 sets of dates in a phone-sized test browser: monthly, weekly, 2-weekly and 4-weekly rent, month ends, and shorter notice.
+- Fair Notice now has 17 pages. The new page is linked from the home page and from every guide, and Bing and other search engines were told about it automatically.
+- The Venture Guide for Fair Notice was refreshed.
+- No owner replies or change requests were waiting. Nothing is waiting on the owner.
+- Next: the launch of the second business, Job Rights Check.
+- Money in: £0.00. Money out: £0.00. Tax pot: £0.00. Investment pot: £0.00. Safe to spend: £0.00.
+
 ## 2026-11-30 ("Open Lightyear" button in Tax & Profit, 06:32 UTC)
 
 - **The Investment pot card on the Tax & Profit screen now has an "Open Lightyear" button**, as the owner asked.

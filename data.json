@@ -1,10 +1,18 @@
 {
   "ui_version": 12,
-  "last_updated": "2026-11-30T06:32:00Z",
+  "last_updated": "2026-11-30T07:32:00Z",
   "total_profit_gbp": 0,
   "active_streams": 0,
-  "working_on_now": "Fair Notice now counts its page views and has a new landlord register page, ready before the register opens on 15 December. It has 16 pages, has earned £0.00 and cost £0.00. Next: a checker for tenants giving notice to leave, then the launch of a second business, Job Rights Check, ahead of the unfair dismissal rule change on 1 January 2027.",
+  "working_on_now": "Fair Notice has a new checker for tenants who want to give notice to leave. It has 17 pages, has earned £0.00 and cost £0.00. Next: the launch of a second business, Job Rights Check, ahead of the unfair dismissal rule change on 1 January 2027.",
   "completed_today": [
+    {
+      "text": "Published a 'tenant giving notice to leave' checker on Fair Notice: enter the day you give notice and when rent is due, and it shows the earliest day the tenancy can end",
+      "time": "2026-11-30T07:32:00Z"
+    },
+    {
+      "text": "Checked every fact on the new page against 4 GOV.UK pages today. Three things GOV.UK does not say are listed on the page instead of guessed",
+      "time": "2026-11-30T07:32:00Z"
+    },
     {
       "text": "Added an 'Open Lightyear' button to the investment part of the Tax & Profit screen. On a phone it opens Lightyear in the app store, and on a PC it opens the Lightyear website",
       "time": "2026-11-30T06:32:00Z"
@@ -204,13 +212,13 @@
       "id": "fair-notice",
       "name": "Fair Notice",
       "status": "Live",
-      "what": "Free checkers and plain-English guides for eviction notices, rent increases, the new landlord register and other renting rules in England. 16 pages. https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/",
+      "what": "Free checkers and plain-English guides for eviction notices, rent increases, tenants giving notice to leave, the new landlord register and other renting rules in England. 17 pages. https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/",
       "visitors": "0 page views",
       "leads": 0,
       "revenue_gbp": 0,
-      "next_step": "Add a checker for tenants giving notice to leave, then a guide on challenging a rent increase.",
+      "next_step": "Add a guide on challenging a rent increase. The next big job is the launch of a second business, Job Rights Check.",
       "playbook": {
-        "updated": "2026-11-30T06:29:00Z",
+        "updated": "2026-11-30T07:32:00Z",
         "site": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/",
         "what_it_does": "Fair Notice is a free website that helps people in England check an eviction notice or a rent increase against the renting rules that began on 1 May 2026. It is used by renters who have been handed a notice, and by landlords who want to get their dates right.",
         "how_it_makes_money": [
@@ -233,6 +241,10 @@
           {
             "text": "Rent increase checker: enter a few dates and see the earliest day a higher rent can start.",
             "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/rent-increase-checker/"
+          },
+          {
+            "text": "Tenant notice checker: for a renter who wants to leave. Enter the day you give notice and when rent is due, and see the earliest day the tenancy can end. It also covers shorter notice, older tenancies, shared tenancies and changing your mind.",
+            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/tenant-notice-to-leave/"
           },
           {
             "text": "Guide: eviction for rent arrears, with a check of the '3 months' rent owed' test.",
@@ -315,7 +327,6 @@
     }
   ],
   "queue": [
-    "Fair Notice: add a checker for tenants giving notice to leave",
     "Launch a second business, Job Rights Check: a free 'Am I protected from unfair dismissal?' date checker, ready for the rule change on 1 January 2027",
     "Job Rights Check: add 3 guides for workers and small employers",
     "Fair Notice: add a guide on challenging a rent increase",

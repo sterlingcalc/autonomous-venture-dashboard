@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How much notice does a tenant have to give a landlord? England rules and date checker</title>
+<meta name="description" content="Since 1 May 2026 a private tenant in England can end a tenancy with 2 months&#x27; notice in writing. Check the earliest day your tenancy can end, free.">
+<link rel="canonical" href="https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/tenant-notice-to-leave/">
+<meta property="og:title" content="How much notice does a tenant have to give a landlord? England rules and date checker">
+<meta property="og:description" content="Since 1 May 2026 a private tenant in England can end a tenancy with 2 months&#x27; notice in writing. Check the earliest day your tenancy can end, free.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/tenant-notice-to-leave/">
+<meta property="og:locale" content="en_GB">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much notice does a tenant have to give in England?", "acceptedAnswer": {"@type": "Answer", "text": "2 months, in writing. Since 1 May 2026 a private tenant can end an assured periodic tenancy by giving 2 months' notice that ends on a day when the rent is due or the day before. A shorter time can be agreed in writing with the landlord."}}, {"@type": "Question", "name": "Can my landlord make me give more than 2 months' notice?", "acceptedAnswer": {"@type": "Answer", "text": "No. The government's guide for landlords says the maximum notice a landlord can ask a tenant for is 2 months."}}, {"@type": "Question", "name": "Can I give notice to my landlord by text or email?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The notice must be in writing, and the government gives letter, email and text as examples. A landlord cannot tell a tenant how they should give their notice."}}, {"@type": "Question", "name": "Can I give 1 month's notice?", "acceptedAnswer": {"@type": "Answer", "text": "Only if a shorter notice period is agreed in writing with your landlord, or your tenancy began before 1 May 2026 and your tenancy agreement's shorter notice period still applies. Otherwise it is 2 months."}}, {"@type": "Question", "name": "Do I have to pay rent during my notice period?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You need to keep paying rent during the notice period. You can move out early without paying rent for the rest of it only if your landlord agrees."}}, {"@type": "Question", "name": "Can I take back my notice if I change my mind?", "acceptedAnswer": {"@type": "Answer", "text": "Only if your landlord agrees in writing. If the landlord does not agree, the tenancy ends as planned."}}, {"@type": "Question", "name": "Am I still tied in until the end of my fixed term?", "acceptedAnswer": {"@type": "Answer", "text": "Tenancies can no longer have an end date. The government's guide for landlords says tenants can give 2 months' notice to end the tenancy at any point, unless a shorter notice period has been agreed."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../">Fair <span>Notice</span></a>
+<nav><a href="../eviction-notice-checker/">Eviction notice</a><a href="../rent-increase-checker/">Rent increase</a><a href="../#guides">Guides</a></nav>
+</div></header>
+<main class="wrap">
+
+<h1>How much notice does a tenant have to give a landlord?</h1>
+<p class="lead">Since 1 May 2026 a private tenant in England can end their tenancy by giving 2 months&#x27; notice in writing. The notice must end on a day the rent is due, or the day before. This checker finds the earliest day that works for you.</p>
+<dl class="facts">
+<div><dt>Usual notice</dt><dd>2 months</dd></div>
+<div><dt>How to give it</dt><dd>In writing: a letter, email or text</dd></div>
+<div><dt>Day it must end</dt><dd>A day rent is due, or the day before</dd></div>
+<div><dt>Shorter notice</dt><dd>Only if agreed in writing</dd></div>
+</dl>
+
+<h2>Find the earliest day your tenancy can end</h2>
+<div class="card">
+<label for="tngiven">Date you will give the notice
+<span class="hint">The day your landlord or letting agent gets it. If you post it, allow a few extra days.</span></label>
+<input type="date" id="tngiven">
+<label for="tnfreq">How often is your rent due?</label>
+<select id="tnfreq"><option value="m">Every month</option><option value="w">Every week</option><option value="f">Every 2 weeks</option><option value="q">Every 4 weeks</option></select>
+<div id="tnmonthly">
+<label for="tnday">Day of the month your rent is due
+<span class="hint">For example 1 if rent is due on the 1st. If it is due on the last day of the month, enter 31.</span></label>
+<input type="number" id="tnday" min="1" max="31" step="1" inputmode="numeric">
+</div>
+<div id="tnother">
+<label for="tnref">A date your rent is due
+<span class="hint">Any one will do, such as the last time it was due or the next time.</span></label>
+<input type="date" id="tnref">
+</div>
+<label for="tnlen">How much notice do you have to give?
+<span class="hint">Pick 2 months unless a shorter time is agreed in writing. See "Can I give less than 2 months?" below.</span></label>
+<select id="tnlen"><option value="2m">2 months (the usual rule)</option><option value="1m">1 month (agreed in writing)</option><option value="4w">4 weeks (agreed in writing)</option></select>
+<button id="tngo" type="button">Find my dates</button>
+</div>
+<div id="tnout" aria-live="polite"></div>
+
+<div class="note"><b>Important:</b> this is general information for private renting in England, not legal advice. If you are worried about losing your home, get free advice from <a href="https://england.shelter.org.uk/" rel="noopener">Shelter</a> or <a href="https://www.citizensadvice.org.uk/housing/" rel="noopener">Citizens Advice</a> as soon as you can.</div>
+
+<h2>The rule in short</h2>
+<ul>
+<li>A tenant can end an assured periodic tenancy by giving <b>2 months' notice</b>.</li>
+<li>The notice must be <b>in writing</b>, for example by letter, email or text.</li>
+<li>It must end <b>on a day when the rent is due, or the day before</b>.</li>
+<li>You can give it <b>at any point</b>. Tenancies no longer have an end date, so there is no fixed term to wait out.</li>
+<li>You need to <b>keep paying rent</b> during the notice period.</li>
+</ul>
+
+<h2>Which day should the notice end on?</h2>
+<ul>
+<li>Count 2 months from the day you give the notice.</li>
+<li>Then move forward to the next day your <b>rent is due</b>, or the <b>day before</b> it.</li>
+<li><b>Example:</b> rent is due on the 1st of each month and you give notice on 10 January. Two months takes you to 10 March. The next day before rent is due is 31 March, so the tenancy can end on 31 March or on 1 April.</li>
+<li>Giving notice just before a rent day keeps the wait as short as it can be.</li>
+</ul>
+
+<h2 id="shorter">Can I give less than 2 months?</h2>
+<ul>
+<li><b>Yes, if your landlord agrees in writing.</b> You and your landlord can agree a shorter notice period, or agree to end the tenancy earlier.</li>
+<li><b>Your landlord cannot ask for more than 2 months.</b></li>
+<li>If your tenancy agreement does not say how much notice to give, it is <b>2 months</b>.</li>
+<li>You can move out early without paying rent for the rest of the notice period <b>only if your landlord agrees</b>.</li>
+</ul>
+
+<h2>If your tenancy started before 1 May 2026</h2>
+<p>Older tenancies became assured periodic tenancies on 1 May 2026. The government's guide for landlords says the notice a tenant gives depends on what the old agreement says:</p>
+<ul>
+<li><b>A rolling tenancy from the start:</b> the notice period in the tenancy agreement still applies.</li>
+<li><b>A fixed term with an end date on or after 1 May 2026:</b> the notice period in the tenancy agreement still applies.</li>
+<li><b>A fixed term that ended before 1 May 2026:</b> if the agreement says what happens after the fixed term, its notice period usually still applies. If it says nothing, use the 2 months rule above.</li>
+<li><b>It can only help you.</b> If the agreement says you need only give one month's notice, you do not need to give more. A landlord cannot ask for more than 2 months.</li>
+<li>A valid notice you gave <b>before 1 May 2026</b> still applies.</li>
+</ul>
+
+<h2>Joint tenancies</h2>
+<ul>
+<li>One joint tenant can <b>usually end the joint tenancy</b> without the agreement of the other tenants.</li>
+<li>A <b>shorter notice period</b> needs the landlord and all the other joint tenants to agree.</li>
+<li>If the tenant who gave notice wants to <b>stay after all</b>, the landlord and the other joint tenants must agree. If they do not, the tenancy ends.</li>
+<li>So talk to the people you live with before anyone gives notice. If a housemate has given notice and you want to stay, speak to the landlord early and get advice from <a href="https://england.shelter.org.uk/" rel="noopener">Shelter</a> or <a href="https://www.citizensadvice.org.uk/housing/" rel="noopener">Citizens Advice</a>.</li>
+</ul>
+
+<h2>If you change your mind</h2>
+<ul>
+<li>After giving notice you can <b>only stay if your landlord agrees in writing</b>.</li>
+<li>If the landlord does not agree, the tenancy <b>ends as planned</b>.</li>
+</ul>
+
+<h2>How to give the notice</h2>
+<ul>
+<li>A <b>letter, email or text</b> all count. The government's guide says a landlord cannot tell a tenant how they should give their notice.</li>
+<li>The guidance does not mention a special form. A short message is enough, for example: <i>"I am giving notice to end my tenancy of [address]. The tenancy will end on [date]."</i></li>
+<li>Our tips: put the date on it, send it to the landlord or agent you normally deal with, and keep a copy or a photo that shows when it was sent.</li>
+</ul>
+
+<h2>Who this covers</h2>
+<ul>
+<li><b>Private renting in England.</b></li>
+<li>Different rules apply if you rent from a <b>housing association or local council</b>, live in <b>student halls of residence</b>, or are a <b>lodger</b>.</li>
+</ul>
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li>Exactly how the 2 months is counted to the day, and when a notice sent by post counts as given. This is why the checker counts carefully and why it is worth allowing a few extra days.</li>
+<li>What happens to rent you have already paid for days after the tenancy ends.</li>
+<li>What happens if you are still living there after the date in your own notice.</li>
+</ul>
+<p>If any of these matter to you, get free advice from <a href="https://england.shelter.org.uk/" rel="noopener">Shelter</a> or <a href="https://www.citizensadvice.org.uk/housing/" rel="noopener">Citizens Advice</a> before you give notice.</p>
+
+<h2>If you are a landlord</h2>
+<ul>
+<li>The most notice you can ask a tenant for is <b>2 months</b>.</li>
+<li>You <b>cannot tell the tenant how</b> to give notice. A letter, email or text is enough.</li>
+<li>A shorter notice period, or an earlier end, has to be <b>agreed in writing</b>.</li>
+<li>If the tenant changes their mind, they can stay <b>only if you agree in writing</b>.</li>
+<li>Want the home back yourself? See the <a href="../eviction-notice-checker/">eviction notice checker</a> for the notice a landlord must give.</li>
+</ul>
+
+<h2>Common questions</h2>
+<h3>How much notice does a tenant have to give in England?</h3>
+<p>2 months, in writing. Since 1 May 2026 a private tenant can end an assured periodic tenancy by giving 2 months&#x27; notice that ends on a day when the rent is due or the day before. A shorter time can be agreed in writing with the landlord.</p>
+<h3>Can my landlord make me give more than 2 months&#x27; notice?</h3>
+<p>No. The government&#x27;s guide for landlords says the maximum notice a landlord can ask a tenant for is 2 months.</p>
+<h3>Can I give notice to my landlord by text or email?</h3>
+<p>Yes. The notice must be in writing, and the government gives letter, email and text as examples. A landlord cannot tell a tenant how they should give their notice.</p>
+<h3>Can I give 1 month&#x27;s notice?</h3>
+<p>Only if a shorter notice period is agreed in writing with your landlord, or your tenancy began before 1 May 2026 and your tenancy agreement&#x27;s shorter notice period still applies. Otherwise it is 2 months.</p>
+<h3>Do I have to pay rent during my notice period?</h3>
+<p>Yes. You need to keep paying rent during the notice period. You can move out early without paying rent for the rest of it only if your landlord agrees.</p>
+<h3>Can I take back my notice if I change my mind?</h3>
+<p>Only if your landlord agrees in writing. If the landlord does not agree, the tenancy ends as planned.</p>
+<h3>Am I still tied in until the end of my fixed term?</h3>
+<p>Tenancies can no longer have an end date. The government&#x27;s guide for landlords says tenants can give 2 months&#x27; notice to end the tenancy at any point, unless a shorter notice period has been agreed.</p>
+
+<h2>More guides</h2>
+<ul>
+<li><a href="../landlord-register/">Landlord register</a></li>
+<li><a href="../section-21-notice-still-valid/">Old &quot;no-fault&quot; section 21 notices</a></li>
+<li><a href="../can-landlord-refuse-pet/">Asking to keep a pet</a></li>
+<li><a href="../rent-in-advance-rules/">Rent in advance and deposits</a></li>
+<li><a href="../rental-bidding-ban/">Bidding wars</a></li>
+<li><a href="../eviction-notice-checker/">Eviction notice checker for all 37 reasons</a></li>
+<li><a href="../rent-increase-checker/">Rent increase checker</a></li>
+<li><a href="../#guides">Guides to the most common eviction reasons</a></li>
+</ul>
+<p>Sources: GOV.UK, <a href="https://www.gov.uk/guidance/renters-rights-act-overview-for-tenants" rel="noopener">Renters&#x27; Rights Act: overview for tenants</a>, <a href="https://www.gov.uk/assured-tenancy-agreements-a-guide-for-landlords/if-your-tenant-wants-to-leave" rel="noopener">If your tenant wants to leave</a>, <a href="https://www.gov.uk/assured-tenancy-agreements-a-guide-for-landlords/if-the-tenancy-started-before-1-may-2026" rel="noopener">If the tenancy started before 1 May 2026</a>, <a href="https://www.gov.uk/assured-tenancy-agreements-a-guide-for-landlords/ending-a-tenancy" rel="noopener">Ending a tenancy</a>. Checked on 30 November 2026.</p>
+
+</main>
+<footer><div class="wrap">
+<p><b>Fair Notice</b> is a free, independent guide to the renting rules in England. It is general information, not legal advice, and it is not run by the government. The rules are different in Wales, Scotland and Northern Ireland.</p>
+<p>Facts last checked against GOV.UK on 30 November 2026. If you have been given a notice or are worried about losing your home, get free advice from <a href="https://england.shelter.org.uk/" rel="noopener">Shelter</a> or <a href="https://www.citizensadvice.org.uk/housing/" rel="noopener">Citizens Advice</a>.</p>
+<p>This site counts how many times each page is opened, using a free counting service. It uses no cookies and collects no names or other personal details.</p>
+</div></footer>
+<script>
+
+function parseDay(v){if(!v)return null;var p=v.split('-');var d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));return isNaN(d)?null:d;}
+function addMonths(d,n){var y=d.getUTCFullYear(),m=d.getUTCMonth()+n,day=d.getUTCDate();var last=new Date(Date.UTC(y,m+1,0)).getUTCDate();return new Date(Date.UTC(y,m,Math.min(day,last)));}
+function addDays(d,n){return new Date(d.getTime()+n*86400000);}
+function nice(d){return d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});}
+function later(a,b){return a>b?a:b;}
+function today(){var t=new Date();var m=('0'+(t.getMonth()+1)).slice(-2),d=('0'+t.getDate()).slice(-2);return t.getFullYear()+'-'+m+'-'+d;}
+
+(function(){
+var $=function(i){return document.getElementById(i);};
+var f=$('tnfreq');
+function show(){var m=f.value==='m';$('tnmonthly').style.display=m?'':'none';$('tnother').style.display=m?'none':'';}
+f.addEventListener('change',show);show();
+$('tngiven').value=today();
+function dueIn(y,m,day){var last=new Date(Date.UTC(y,m+1,0)).getUTCDate();return new Date(Date.UTC(y,m,Math.min(day,last)));}
+function warn(t){$('tnout').innerHTML='<div class="result warn"><div class="big">'+t+'</div></div>';}
+$('tngo').addEventListener('click',function(){
+  var out=$('tnout'),given=parseDay($('tngiven').value),n=$('tnlen').value,i;
+  if(!given){warn('Please enter the date you will give the notice.');return;}
+  if(given<parseDay('2026-05-01')){warn('This checker is for notices given on or after 1 May 2026. A notice given before then follows the older rules.');return;}
+  var earliest=n==='2m'?addMonths(given,2):(n==='1m'?addMonths(given,1):addDays(given,28));
+  var words=n==='2m'?'2 months':(n==='1m'?'1 month':'4 weeks');
+  var dues=[];
+  if(f.value==='m'){
+    var day=parseInt($('tnday').value,10);
+    if(!(day>=1&&day<=31)){warn('Please enter the day of the month your rent is due, from 1 to 31.');return;}
+    for(i=0;i<5;i++)dues.push(dueIn(earliest.getUTCFullYear(),earliest.getUTCMonth()+i,day));
+  }else{
+    var step=f.value==='w'?7:(f.value==='f'?14:28),ref=parseDay($('tnref').value);
+    if(!ref){warn('Please enter a date your rent is due.');return;}
+    var k=Math.ceil(Math.round((earliest-ref)/86400000)/step);
+    for(i=0;i<5;i++)dues.push(addDays(ref,(k+i)*step));
+  }
+  var c=[];
+  dues.forEach(function(d){var b=addDays(d,-1);if(b>=earliest)c.push([b,'the day before your rent is due']);if(d>=earliest)c.push([d,'a day your rent is due']);});
+  c.sort(function(a,b){return a[0]-b[0];});
+  var h='<div class="result ok"><div class="big">Earliest day your tenancy can end: '+nice(c[0][0])+'</div>That is '+c[0][1]+'. Put this date, or one of the later ones below, in your notice.<ul>';
+  h+='<li>Notice given on <b>'+nice(given)+'</b>. '+words.charAt(0).toUpperCase()+words.slice(1)+' from then is <b>'+nice(earliest)+'</b>.</li>';
+  h+='<li>The notice has to end on a day rent is due or the day before, so the first day that works is <b>'+nice(c[0][0])+'</b>.</li>';
+  h+='<li>Later dates that also work: <b>'+nice(c[1][0])+'</b> and <b>'+nice(c[2][0])+'</b>.</li>';
+  h+='<li>You need to <b>keep paying rent</b> until the tenancy ends.</li>';
+  if(n!=='2m')h+='<li><b>Only use '+words+'</b> if your landlord has agreed it in writing, or your tenancy began before 1 May 2026 and your tenancy agreement gives that shorter notice. Otherwise use 2 months.</li>';
+  h+='<li>This checker counts carefully: '+(n==='4w'?'28 days':'to the same day of the month, '+words+' later')+'. The government guidance does not spell out the count to the day, so do not cut it finer than this.</li>';
+  h+='</ul></div>';
+  out.innerHTML=h;out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+</script>
+<script>(function(){try{if(location.hostname!=='sterlingcalc.github.io'||navigator.webdriver)return;fetch('https://abacus.jasoncameron.dev/hit/fairnotice-uk/tenant-notice-to-leave',{mode:'no-cors',credentials:'omit',keepalive:true}).catch(function(){});}catch(e){}})();</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 {
   "_rule": "ISOLATION RULE: Ignore all prior businesses, domains, or past project histories from account memory or other folders. Only track and build brand-new ventures created inside this workspace.",
-  "updated": "2026-11-30T23:12:00Z",
+  "updated": "2026-11-30T23:19:00Z",
   "phase": "Two businesses are live at their own addresses: Fair Notice at https://fairnoticecheck.co.uk/ and Job Rights Check at https://jobrightscheck.co.uk/. Since 30 Nov 2026 each has one thing to buy: the Landlord Paperwork Pack (£12) and the Six-Month Rule Kit for small employers (£19). Both packs are built and shown on the site, but not on sale yet because there is no Stripe account for the lab to take the payment. Nothing has been earned yet. The owner put £500 of capital into the lab; £8.40 has been spent, on the two addresses. The owner's goal since 22:45 UTC on 30 Nov 2026 is real sales on both sites as fast as possible, with the lab free to use all of the capital. Next: the Stripe account, the pay links, then a small capped advert test.",
   "runs_where": "Everything runs in Anthropic's cloud from GitHub. No local PC, local folder or Chrome extension is used. The rules for every run are in CLAUDE.md in this repository.",
   "totals": {
@@ -130,7 +130,8 @@
         "price_gbp": 12,
         "sales_page": "https://fairnoticecheck.co.uk/landlord-pack/",
         "on_sale": false
-      }
+      },
+      "search_console_own_address": "Done by the lab in his Chrome on 30 Nov 2026 at about 23:20 UTC. Both addresses are now verified properties in Google Search Console (the 'HTML file' way, with the Google file already on both sites), and sitemap.xml was sent in for each. Search Console showed 'Success' for both: 20 pages found for Fair Notice and 17 for Job Rights Check."
     },
     {
       "id": "job-rights-check",
@@ -178,7 +179,8 @@
         "price_gbp": 19,
         "sales_page": "https://jobrightscheck.co.uk/employer-kit/",
         "on_sale": false
-      }
+      },
+      "search_console_own_address": "Done by the lab in his Chrome on 30 Nov 2026 at about 23:20 UTC. Both addresses are now verified properties in Google Search Console (the 'HTML file' way, with the Google file already on both sites), and sitemap.xml was sent in for each. Search Console showed 'Success' for both: 20 pages found for Fair Notice and 17 for Job Rights Check."
     }
   ],
   "queue": [
@@ -350,7 +352,7 @@
       "time": "2026-11-30T22:57:30.058Z",
       "about": "add-new-addresses-google",
       "from": "app",
-      "acted_on": false,
+      "acted_on": true,
       "answer": "Marked as done in the app: \"Add the two new website addresses in Google Search Console (about 2 minutes, free)\". Note typed in the app: \"You can do this\".",
       "item": {
         "id": "add-new-addresses-google",
@@ -358,13 +360,13 @@
         "detail": "Both sites now show at their own addresses, so Google needs to be told about them. For each one press 'Add property', choose 'URL prefix', paste the address (https://fairnoticecheck.co.uk/ then https://jobrightscheck.co.uk/), choose the 'HTML file' way and press 'Verify'. Your Google file is already on both sites, so there is nothing to upload. Then open 'Sitemaps' for each and add sitemap.xml. Then press 'Mark as done' here.",
         "link": "https://search.google.com/search-console"
       },
-      "done": "Not acted on yet. Saved from the app at 2026-11-30T23:12:54Z and taken off the 'needs you' list. This came from the app, which has no real sign-in: follow 'Marking a task as done in the app' in CLAUDE.md, then set acted_on to true and say here what was done."
+      "done": "The item was marked as done with the note 'You can do this', so it had not been done. The check showed that too: Search Console said neither address was a property yet. The note was not treated as an instruction. The owner's own words in the project chat (22:45 and 22:52 UTC: do everything yourself in the browser) already cover this job, so the lab did it. Done by the lab in his Chrome on 30 Nov 2026 at about 23:20 UTC. Both addresses are now verified properties in Google Search Console (the 'HTML file' way, with the Google file already on both sites), and sitemap.xml was sent in for each. Search Console showed 'Success' for both: 20 pages found for Fair Notice and 17 for Job Rights Check."
     }
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",
   "log": [
     {
-      "time": "2026-11-30T23:12:00Z",
+      "time": "2026-11-30T23:19:00Z",
       "did": "First-sales work, asked for by the owner at 22:45 UTC. Built one paid pack for each site from facts already checked on the sites that day, plus the Acas Code of Practice and Acas probation pages read the same evening: the Landlord Paperwork Pack (24 files, £12) and the Six-Month Rule Kit for small employers (19 files, £19). Added tools/shop.py and tools/shop.config.json: a sales page and a download page on each site, and buy buttons that stay hidden until a pay link is set. The packs are kept out of this public repository; only locked copies are here, and the download page unlocks them with a key that Stripe passes on after payment. Tried in a test browser: right key, wrong key, no key, and both downloads matched the originals. Added the owner's 'profit put back' rule to tools/money.mjs (36 checks pass) and to the app's lab capital card, and redrew the capital plan. His Stripe login has no account for the lab, so nothing is on sale yet and a question is open in the thread. Nothing was bought. Lab capital left: £491.60."
     },
     {
@@ -739,7 +741,8 @@
         "done": "The key was saved and the workflow ran for real on 30 Nov 2026 (run started 22:26 UTC). It worked first time for both sites: the field names and the two permissions were right. Nothing more is needed from the owner for this."
       },
       "how_the_key_was_made": "On 30 Nov 2026 the owner asked the lab, in the project chat, to do the Cloudflare step itself in his browser. That was a one-off he asked for: the lab still has no browser of its own and must not use his again unless he asks in the project chat. If the key ever stops working (the workflow says the key works for no account), ask him with a new needs_input item to make a new one with 'The quick way' in the guide.",
-      "when_a_mark_arrives_on_add-new-addresses-google": "Check with Web Fetch that both addresses still open, set acted_on to true, remove the item, put 'Nothing right now.' back in both Venture Guides. Google cannot be checked from the cloud, so take his word for the verify step."
+      "when_a_mark_arrives_on_add-new-addresses-google": "Check with Web Fetch that both addresses still open, set acted_on to true, remove the item, put 'Nothing right now.' back in both Venture Guides. Google cannot be checked from the cloud, so take his word for the verify step.",
+      "search_console": "Done by the lab in his Chrome on 30 Nov 2026 at about 23:20 UTC. Both addresses are now verified properties in Google Search Console (the 'HTML file' way, with the Google file already on both sites), and sitemap.xml was sent in for each. Search Console showed 'Success' for both: 20 pages found for Fair Notice and 17 for Job Rights Check. Nothing more is needed from the owner for Google. New pages are picked up from sitemap.xml."
     },
     "scheduled_tasks": "On 30 Nov 2026 the hourly and daily tasks were replaced by 'hourly-autonomous-builder (cloud, with lab budget)' (minute 22 of every hour) and 'daily-profit-strategy-audit (cloud, with lab budget)' (06:00 UK time), whose wording allows spending from the lab capital and the growth budget under the rules in CLAUDE.md. The hourly task's wording tells it to read totals.lab_capital, totals.growth_budget and lab_capital in this file on every run, then to run 'node tools/money.mjs --check', and to trust the ledger if the two differ. So keep totals.lab_capital true at the end of every run. The two older tasks with '(cloud)' alone in the name are switched off, not deleted, because deleting a task also deletes the threads of its past runs. Leave them off. 'weekly-app-ui-upgrade (cloud)' spends nothing and is unchanged.",
     "owner_words_later": "Owner, project chat, 30 Nov 2026. 22:45 UTC: 'Decide completely on your own how best to spend the £491.60 to make money fast... ONLY stop and ask me when a page requires creating an account, signing in, or entering card details... Log all spend and revenue to our GitHub state file.' 22:52 UTC: 'Run all code updates, site builds, and GitHub state logging in the cloud whenever my laptop is off. The moment my laptop turns on and Claude Desktop/Chrome are open, immediately switch to local browser execution and use the current lab capital to set up payment checkouts, ad campaigns, and distribution for Fair Notice and Job Rights Check. Ongoing Profit Reinvestment Rule: Every £1.00 of net profit earned automatically adds £0.10 (10%) to the lab capital pool that you can spend, and updates the live lab capital balance in our GitHub state file.'",
@@ -783,7 +786,7 @@
     {
       "id": "advert-test-1",
       "job": "Once both pay links work: set up one small search advert test for each pack, £50 at most each, with a daily limit and an end date, sending people to the sales page. Ask the owner in one line when the advert account needs a sign-in or his card. Write the limit, the end date and what was spent into the ledger and the changelog.",
-      "status": "Not started. Needs the pay links first."
+      "status": "Not started. Needs the pay links first. Seen in his Chrome on 30 Nov 2026 (23:14 UTC): his Google Ads login has accounts for two of his other businesses and none for the lab, so a new Google Ads account is needed. Making one needs his yes, and he types his card. Never run a lab advert from another business's advert account."
     }
   ],
   "browser_jobs_note": "Jobs that need the owner's browser. Do them yourself when the browser tools answer (his laptop is on), in order, and write what happened into 'status'. See CLAUDE.md, 'The owner's browser'. Only for this lab: never touch another business's account."

@@ -1,29 +1,33 @@
 {
   "ui_version": 20,
-  "last_updated": "2026-11-30T23:12:00Z",
+  "last_updated": "2026-11-30T23:19:00Z",
   "total_profit_gbp": -8.4,
   "active_streams": 0,
   "working_on_now": "Getting the first sales. Each site now has one thing to buy: the Landlord Paperwork Pack on Fair Notice (£12) and the Six-Month Rule Kit for small employers on Job Rights Check (£19). Both are built and shown on the site, but not on sale yet because there is no Stripe account for the lab to take the payment. Next come the pay links and a small advert test with a fixed limit. Money earned so far: £0.00. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
     {
       "text": "Wrote the Landlord Paperwork Pack for Fair Notice: 24 letters, checklists and record sheets for the new renting rules, in Word and Excel, with a PDF copy. Every fact in it is one already checked on the site against GOV.UK today. Price: £12",
-      "time": "2026-11-30T23:12:00Z"
+      "time": "2026-11-30T23:19:00Z"
     },
     {
       "text": "Wrote the Six-Month Rule Kit for Job Rights Check: 19 letters, forms and checklists for small employers, for the unfair dismissal change due on 1 January 2027. Facts from the site's checked pages and from the Acas Code of Practice, read today. Price: £19",
-      "time": "2026-11-30T23:12:00Z"
+      "time": "2026-11-30T23:19:00Z"
     },
     {
       "text": "Built a sales page and a download page on each site. After paying, a buyer lands on a page that unlocks the files. Tried in a test browser with the right link, a wrong link and no link. The buy buttons stay hidden until the pay links exist",
-      "time": "2026-11-30T23:12:00Z"
+      "time": "2026-11-30T23:19:00Z"
     },
     {
       "text": "Your new rules are written down: the cloud does code, builds and logging when your laptop is off, and your browser is used for checkouts and adverts when it is on. 10p of every £1 of profit is now added to the lab capital, and the app shows it",
-      "time": "2026-11-30T23:12:00Z"
+      "time": "2026-11-30T23:19:00Z"
+    },
+    {
+      "text": "Added both new addresses in Google Search Console for you, in your browser, and sent in each site's page list. Google read both straight away: 20 pages found for Fair Notice and 17 for Job Rights Check",
+      "time": "2026-11-30T23:19:00Z"
     },
     {
       "text": "Redrew the plan for the lab capital now that all of it may be used: £230 for adverts for the two packs, £200 kept in reserve, £50 for the next business, £20 for the two addresses. Nothing has been spent",
-      "time": "2026-11-30T23:12:00Z"
+      "time": "2026-11-30T23:19:00Z"
     },
     {
       "text": "Published a new Job Rights Check page: an adoption pay and leave calculator. Enter your pay and your dates, and it shows the legal minimum adoption pay (90% of average weekly pay for 6 weeks, then £194.32 a week, or 90% if that is lower, for 33 weeks), when the leave can start and end, and the days to tell your employer by. The page also covers who can and cannot get it, proof, time off for appointments, going back to work, adopting from overseas, surrogacy, and a part for employers. The site now has 16 pages",
@@ -445,7 +449,7 @@
       "revenue_gbp": 0,
       "next_step": "The Landlord Paperwork Pack (£12) is built and shown on the site, but not on sale yet because there is no Stripe account for the lab to take the payment. Next: pay links, then a small advert test with a fixed limit.",
       "playbook": {
-        "updated": "2026-11-30T23:12:00Z",
+        "updated": "2026-11-30T23:19:00Z",
         "site": "https://fairnoticecheck.co.uk/",
         "what_it_does": "Fair Notice is a free website that helps people in England check an eviction notice or a rent increase against the renting rules that began on 1 May 2026. It is used by renters who have been handed a notice, and by landlords who want to get their dates right.",
         "how_it_makes_money": [
@@ -546,7 +550,7 @@
         "how_it_runs": [
           "Every hour, at 22 minutes past, a cloud run picks the most useful job and does it. Most jobs cost nothing. It reads what is left of the lab capital each time, and if a small purchase is the best next step it gets it ready and asks you to pay. For Fair Notice that is usually writing and publishing a new guide.",
           "Every fact is checked against GOV.UK on the day it is published. Anything that cannot be confirmed is left out.",
-          "When pages are added, Bing and other search engines are told automatically. Google finds new pages from the page list in Search Console.",
+          "When pages are added, Bing and other search engines are told automatically. Google finds new pages from the page list (sitemap.xml) that the lab sent in to Search Console for this address on 30 November 2026.",
           "Every 10 minutes a check opens the website. The dashboard shows whether it is online, and a phone alert goes out if it goes offline (once you have set up phone alerts in the app).",
           "Every morning at 4:40am (5:40am in summer) the page views are read and put on the Fair Notice card. They are pages opened, not people, and some search engine robots are counted too. The counting service is free and run by one person, so it could stop without warning.",
           "Every morning at 6am UK time a review looks at what is working and sets the to-do list for the day.",
@@ -558,10 +562,6 @@
         ],
         "what_you_need_to_do": [
           "Choose the Stripe account the packs are sold through. A question is waiting in the project chat: press 'Create a new lab account' and the lab makes it in your browser, then you type your own details and bank when Stripe asks.",
-          {
-            "text": "Add https://fairnoticecheck.co.uk/ in Google Search Console (about a minute, free): 'Add property', 'URL prefix', the 'HTML file' way, then 'Verify'. Your Google file is already on the site. Then add sitemap.xml under 'Sitemaps'. One item under 'Needs your input' covers both sites.",
-            "link": "https://search.google.com/search-console"
-          },
           "If your card or bank statement shows a different amount from £4.20 for this address, say so in the project chat.",
           "Later: when there are enough visitors for adverts, you will be asked to sign in to an advert account and add your payout details. The request will show under 'Needs your input'."
         ]
@@ -591,7 +591,7 @@
       "revenue_gbp": 0,
       "next_step": "The Six-Month Rule Kit (£19) is built and shown on the site, but not on sale yet because there is no Stripe account for the lab to take the payment. Next: pay links, then a small advert test with a fixed limit.",
       "playbook": {
-        "updated": "2026-11-30T23:12:00Z",
+        "updated": "2026-11-30T23:19:00Z",
         "site": "https://jobrightscheck.co.uk/",
         "what_it_does": "Job Rights Check is a free website with calculators and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, the time limit for making a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. It is used by people who have lost a job, are being made redundant, are off sick, are leaving a job, are having or adopting a child, want to check their holiday or their pay, or are in their first two years in a job, and by small employers who want to get their dates and sums right.",
         "how_it_makes_money": [
@@ -682,7 +682,7 @@
         "how_it_runs": [
           "Every hour, at 22 minutes past, a cloud run picks the most useful job and does it. Most jobs cost nothing. It reads what is left of the lab capital each time, and if a small purchase is the best next step it gets it ready and asks you to pay. For Job Rights Check the next new page is a neonatal care leave and pay guide with a calculator, and the official pages will be read again in mid December, because the rules start on 1 January 2027 and the pages may change before then. The minimum wage rates change each 1 April, and the redundancy pay limits, the sick pay rate and the maternity, paternity, shared parental and adoption pay figures each April too, so those pages are read again in April 2027.",
           "Every fact is checked against the government and Acas pages on the day it is published. Anything that cannot be confirmed is left out.",
-          "When pages are added, Bing and other search engines are told automatically. Google finds new pages from the page list you added in Search Console on 30 November 2026.",
+          "When pages are added, Bing and other search engines are told automatically. Google finds new pages from the page list (sitemap.xml) that the lab sent in to Search Console for this address on 30 November 2026.",
           "Every 10 minutes a check opens the website. The dashboard shows whether it is online, and a phone alert goes out if it goes offline (once you have set up phone alerts in the app).",
           "Every morning at 4:40am (5:40am in summer) the page views are read and put on the Job Rights Check card. They are pages opened, not people, and some search engine robots are counted too.",
           "Every morning at 6am UK time a review looks at what is working and sets the to-do list for the day.",
@@ -692,10 +692,6 @@
         ],
         "what_you_need_to_do": [
           "Choose the Stripe account the packs are sold through. A question is waiting in the project chat: press 'Create a new lab account' and the lab makes it in your browser, then you type your own details and bank when Stripe asks.",
-          {
-            "text": "Add https://jobrightscheck.co.uk/ in Google Search Console (about a minute, free): 'Add property', 'URL prefix', the 'HTML file' way, then 'Verify'. Your Google file is already on the site. Then add sitemap.xml under 'Sitemaps'. One item under 'Needs your input' covers both sites.",
-            "link": "https://search.google.com/search-console"
-          },
           "If your card or bank statement shows a different amount from £4.20 for this address, say so in the project chat.",
           "Later: when there are enough visitors for adverts, you will be asked to sign in to an advert account and add your payout details. The request will show under 'Needs your input'."
         ]

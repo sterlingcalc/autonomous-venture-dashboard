@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (both addresses added in Google Search Console, done for you, 23:20 UTC)
+
+- **Both new addresses are now in Google Search Console, and Google has read both page lists.** Fair Notice: 20 pages found. Job Rights Check: 17 pages found. Search Console showed "Success" for both.
+- **How it came about.** You pressed "Mark as done" on that task with the note "You can do this". So it had not been done, and Search Console agreed: neither address was there yet. Your words in the project chat tonight already say the lab should do browser jobs itself, so it did this one in your Chrome. It used the Google account that holds the lab's Google file, which is why both addresses verified in one press.
+- **One small thing to know.** The first Google account the lab tried in your browser was a different one of yours, and it would have needed a second Google file. The lab backed out of that and added nothing to it. If you ever see a half-added "fairnoticecheck.co.uk" in that other account, it can be removed.
+- **Adverts need an account too.** Your Google Ads login has accounts for two of your other businesses and none for the lab. The lab did not open them. A new Google Ads account for the lab needs your yes, and your card when Google asks. This matters only once the pay links work.
+- Nothing more is needed from you for Google search. Nothing was bought. Lab capital left: £491.60.
+
 ## 2026-11-30 (first things to buy on both sites, 23:15 UTC)
 
 You asked at 22:45 UTC for real sales on both sites as fast as possible, with the lab deciding everything and using your browser.

@@ -4,6 +4,23 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (second business launched: Job Rights Check, 08:32 UTC)
+
+- **A second business is live: Job Rights Check.** It is a free website about the unfair dismissal rule that changes on 1 January 2027 in England, Scotland and Wales. https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/job-rights-check/
+- **Why now:** from 1 January 2027 most employees can claim unfair dismissal after 6 months in a job, down from 2 years. The government says about 6.3 million employees have been in their job for between 6 months and 2 years.
+- **It has a date checker.** Someone enters the day they started and, if the job is ending, their last day. It shows whether the 2-year or the 6-month rule applies and the day their protection is due to begin. When the dates are within a few days of the line it says "too close to call, get advice" instead of guessing.
+- The checker page also covers rights that need no minimum time, who cannot claim, the end of the limit on compensation, what to do after a dismissal, a part for small employers and 8 common questions.
+- **Every fact was checked against 8 official pages today:** 2 on business.gov.uk, the government's factsheet, 3 on GOV.UK and 2 from Acas.
+- **Four things the official pages do not say are listed on the site instead of guessed:** how the 6 months is counted to the day, how pay in place of notice changes the end date, whether unpaid minimum notice can carry a late December end date into January, and from which day the time limit for a claim runs.
+- **One place where the official pages disagree:** the government pages say the time limit for a claim is now usually 6 months, while the Acas unfair dismissal page still says it might be 3 months. The site reports both and tells people to act quickly and check with Acas.
+- The checker was tried with 20 sets of dates in a phone-sized test browser.
+- Page views are counted on the new site the same way as Fair Notice, with no cookies. Bing and other search engines are told about it automatically. Fair Notice and Job Rights Check now link to each other.
+- The new business has its own card on the dashboard with a full Venture Guide. It has earned £0.00 and there are no adverts yet.
+- **One thing for the owner (about a minute):** add the new page list in Google Search Console. Open Sitemaps, type `sites/job-rights-check/sitemap.xml` and press Submit. It is under "Needs your input" in the app.
+- No owner replies or change requests were waiting.
+- Next: 3 guides for Job Rights Check.
+- Money in: £0.00. Money out: £0.00. Tax pot: £0.00. Investment pot: £0.00. Safe to spend: £0.00.
+
 ## 2026-11-30 (tenant notice checker on Fair Notice, 07:32 UTC)
 
 - **Published a checker for renters who want to leave.** A tenant enters the day they will give notice and when their rent is due. It shows the earliest day the tenancy can end, and two later dates that also work.

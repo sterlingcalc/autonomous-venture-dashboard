@@ -1415,6 +1415,7 @@ home = f"""
 
 <h2>Who is this for?</h2>
 <p>Private tenants who have had a notice and want to know where they stand, and landlords who want to get their dates right before sending one. It covers private renting in England only.</p>
+<p>Worried about your job? Our sister site <a href="../job-rights-check/">Job Rights Check</a> has a free checker for the unfair dismissal rule that changes on 1 January 2027.</p>
 """
 page("", "Fair Notice: free eviction notice and rent increase checkers for England",
      "Free plain-English checkers for the renting rules that began in England on 1 May 2026. Check eviction notice periods and rent increase dates in seconds.",

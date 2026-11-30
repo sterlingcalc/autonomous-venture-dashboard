@@ -1,0 +1,57 @@
+{
+  "_note": "The facts behind Job Rights Check. Every line was read on an official page on the 'checked' date. Leave out anything that is not on an official page. Pages are made by 'python3 tools/build_job_rights_check.py'.",
+  "checked": "2026-11-30",
+  "sources": {
+    "employee": { "url": "https://www.business.gov.uk/campaign/employment-changes/employee/unfair-dismissal-rights", "name": "business.gov.uk: unfair dismissal rights, for employees", "page_date": "Last updated: 1 October 2026" },
+    "employer": { "url": "https://www.business.gov.uk/campaign/employment-changes/employers/unfair-dismissal-rights", "name": "business.gov.uk: unfair dismissal rights, for employers", "page_date": "Last updated: 30 July 2026" },
+    "factsheet": { "url": "https://assets.publishing.service.gov.uk/media/6a049a3d22977ebc82cb3f1a/unfair-dismissal-factsheet.pdf", "name": "Government factsheet: Unfair Dismissal", "page_date": "no date shown" },
+    "govuk_eligibility": { "url": "https://www.gov.uk/dismiss-staff/eligibility-to-claim-unfair-dismissal", "name": "GOV.UK: eligibility to claim unfair dismissal", "page_date": "changed 18 November 2026" },
+    "govuk_what_to_do": { "url": "https://www.gov.uk/dismissal/what-to-do-if-youre-dismissed", "name": "GOV.UK: what to do if you're dismissed", "page_date": "changed 18 November 2026" },
+    "govuk_unfair": { "url": "https://www.gov.uk/dismissal/unfair-and-constructive-dismissal", "name": "GOV.UK: unfair and constructive dismissal", "page_date": "changed 5 November 2026" },
+    "acas": { "url": "https://www.acas.org.uk/dismissals/unfair-dismissal", "name": "Acas: unfair dismissal", "page_date": "Last updated 27 October 2026" },
+    "acas_probation": { "url": "https://www.acas.org.uk/probation-periods", "name": "Acas: probation periods", "page_date": "Last updated 07 October 2026" }
+  },
+  "unfair_dismissal": {
+    "starts": "2027-01-01",
+    "old_qualifying_period": "2 years",
+    "new_qualifying_period": "6 months",
+    "which_rule": "For dismissals with an effective date of termination before 1 January 2027, the 2-year qualifying period is still in force (business.gov.uk, both pages).",
+    "already_employed": "Someone will be protected if they already have at least 6 months' service on 1 January 2027 (Acas, probation periods). The factsheet says protection is extended immediately to employees who already have six months' service or more.",
+    "when_employment_ends": "In almost all cases, the last day of the notice period, or the day of dismissal if the employer did not give notice (Acas, unfair dismissal).",
+    "notice_counts": "Statutory notice periods are regarded as service when working out whether a dismissal falls within the qualifying period, whether or not they are complied with. For 1 month to 2 years of work the statutory notice period is 1 week. There are no changes to notice periods (business.gov.uk, employers).",
+    "where": "England, Scotland and Wales. Not Northern Ireland, where the qualifying period is still usually 1 year (business.gov.uk and GOV.UK).",
+    "compensation_cap": "The cap on the compensatory award is removed from 1 January 2027 (business.gov.uk). As of 6 April 2026 the cap is the lower of £123,543 or 52 weeks' gross pay; in 2023/24 the median award was £6,746 (factsheet).",
+    "written_reasons": "The qualifying period for the right to request written reasons for dismissal falls from 2 years to 6 months (business.gov.uk, factsheet).",
+    "spent_convictions": "The qualifying period for protection against unfair dismissal for reason of spent convictions is removed (business.gov.uk, factsheet).",
+    "people_affected": "Around 6.3 million employees have been with their current employer for between six months and two years (business.gov.uk, factsheet).",
+    "time_limit": "business.gov.uk (employees): you must notify Acas within the time limit, which is usually 6 months minus 1 day; extended from 3 months on 1 October 2026. GOV.UK: usually within 6 months of being dismissed; if dismissed before 1 October 2026 you may need to claim within 3 months. Acas unfair dismissal page (27 October 2026) still says someone might only have 3 months minus 1 day. The pages disagree, so the site tells people to act quickly and check with Acas.",
+    "automatically_unfair_examples": [
+      "making a flexible working request",
+      "being pregnant or on maternity leave",
+      "wanting to take family leave, for example parental, paternity or adoption leave",
+      "taking time off for dependants",
+      "being a trade union member or representative",
+      "taking part in official industrial action, for example going on strike",
+      "asking for a legal right, for example to be paid the National Minimum Wage",
+      "doing jury service",
+      "being involved in whistleblowing",
+      "taking action, or proposing to take action, over a health and safety issue"
+    ],
+    "cannot_claim": [
+      "self-employed people and independent contractors",
+      "members of the armed forces",
+      "police officers, unless the dismissal relates to health and safety or reporting certain types of wrongdoing",
+      "people who work on a fishing vessel and are paid by a share of its profits or earnings",
+      "employees who have already settled with their employer through Acas or a settlement agreement",
+      "employees taking part in unofficial industrial action, unless the dismissal is for an automatically unfair reason",
+      "employees employed under an illegal contract"
+    ],
+    "official_pages_do_not_say": [
+      "exactly how the 6 months is counted to the day",
+      "how pay in place of notice affects the day the job ends",
+      "whether unpaid legal minimum notice can move an end date in late December 2026 to 1 January 2027 or later",
+      "from which day the time limit for a tribunal claim is counted, on the government pages. Acas says it runs from the date employment ended"
+    ]
+  },
+  "kept_for_later": "Acas says 'fire and rehire' will become an automatically unfair dismissal in most cases in March 2027, and also that the government has not given an exact date. Check the government page before writing about it."
+}

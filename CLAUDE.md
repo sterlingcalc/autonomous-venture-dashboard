@@ -101,6 +101,14 @@ Owner's rules, 30 Nov 2026: the dashboard opens on a "Who's viewing?" screen wit
 - The owner pastes the ntfy topic name and switches each kind on or off in "Admin & Users". These are saved in `alerts.json`, which is public, so anyone who reads it could send alerts to that topic. If a repository secret called `NTFY_TOPIC` exists, the workflow uses it instead and never prints it. Never write a topic name into any other file, a log or the changelog.
 - The website check uses the `site` address in each business's `playbook`, so a business with no `playbook.site` is not checked. The result is kept in `health.json` and shown on the business card.
 
+## Page view counts
+
+- Every page of a lab website adds one to its own free counter each time it is opened (`count_js` in the site's build script). The counters are on Abacus (abacus.jasoncameron.dev), which needs no account. No cookies are used, and every page says at the bottom that page views are counted.
+- `.github/workflows/count-page-views.yml` runs `tools/page-views.mjs` at 04:40 UTC each day. It reads the counters listed through `tools/page-views.config.json` and each site's `sitemap.xml`, and writes the `visitors` line and the `page_views` block of that business in `data.json`. Those two belong to that script: never type them by hand, and keep them in place when you change the rest of a business card.
+- **They are page views, not people.** One person reading 3 pages counts as 3, and some search engine robots are counted. The counter names are public, so the totals are a rough guide. Never report them as visitors, customers or leads.
+- If the service cannot be read, the script saves nothing. Never fill in a guess. The service is free and run by one person, so it could stop: if the workflow keeps failing, say so in the changelog and look for another free counter.
+- A new website needs its own `COUNT_SPACE` and `count_js` in its build script, and a line under `sites` in `tools/page-views.config.json`. After changing `tools/page-views.mjs`, run `node --test tools/page-views.test.mjs`.
+
 ## Venture Guide (a "playbook" on every business)
 
 Owner's rule, 30 Nov 2026: **every time a business is launched or updated, write or refresh its plain-English `playbook` in `data.json` in the same run.** The dashboard shows it as a fold-out "Venture Guide" on the business card, with a "Download Printable Guide" button that saves it as a PDF. A business with no `playbook` shows no guide, so never launch one without it.

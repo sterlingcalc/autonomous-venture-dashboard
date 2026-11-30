@@ -1,17 +1,17 @@
 {
   "ui_version": 16,
-  "last_updated": "2026-11-30T12:45:00Z",
+  "last_updated": "2026-11-30T12:30:00Z",
   "total_profit_gbp": 0,
   "active_streams": 0,
   "working_on_now": "Fair Notice now has 19 pages: a step-by-step guide for landlords on putting the rent up with Form 4A went live today, with a tool that finds the earliest start date. Job Rights Check has 6 pages. Both have earned £0.00 and cost £0.00. You put £500 of capital into the lab today. Nothing has been spent. About £10 of it is ready to spend on an address of its own for each site, which is waiting for you to pay, and £300 is kept in reserve.",
   "completed_today": [
     {
       "text": "Published a new Fair Notice guide for landlords: how to put the rent up with Form 4A, step by step. It goes through every question on the form, how to sign it and how to give it to the tenant, and has a tool that finds the earliest date the new rent can start",
-      "time": "2026-11-30T12:45:00Z"
+      "time": "2026-11-30T12:30:00Z"
     },
     {
       "text": "Checked every fact on the new page today against the official Form 4A and the government's guide for landlords. Tried the tool with 14 sets of dates and followed 49 links on the site with none broken",
-      "time": "2026-11-30T12:45:00Z"
+      "time": "2026-11-30T12:30:00Z"
     },
     {
       "text": "Published a new Job Rights Check page: an employment tribunal time limit calculator. Pick what the claim is about, enter the date, and it shows the last day to tell Acas. The limit for most claims went from 3 months to 6 months on 1 October 2026",
@@ -319,7 +319,7 @@
       "revenue_gbp": 0,
       "next_step": "Wait for the page view counts to show which pages get read. The site now covers rent increases from both sides: checking one, challenging one and, for landlords, sending one.",
       "playbook": {
-        "updated": "2026-11-30T12:45:00Z",
+        "updated": "2026-11-30T12:30:00Z",
         "site": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/",
         "what_it_does": "Fair Notice is a free website that helps people in England check an eviction notice or a rent increase against the renting rules that began on 1 May 2026. It is used by renters who have been handed a notice, and by landlords who want to get their dates right.",
         "how_it_makes_money": [

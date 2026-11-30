@@ -4,7 +4,7 @@
 
 All money figures in GBP. Newest first.
 
-## 2026-11-30 (new Fair Notice guide for landlords: putting the rent up with Form 4A, 12:45 UTC)
+## 2026-11-30 (new Fair Notice guide for landlords: putting the rent up with Form 4A, 12:30 UTC)
 
 - **Fair Notice went from 18 pages to 19.** The new page is "How to put the rent up with Form 4A: a step-by-step guide for landlords". It was next on the to-do list.
 - **Why this page:** since 1 May 2026 every private landlord in England has to use this one form each time the rent goes up, even when the tenant already agrees. The site already helped tenants check and challenge an increase. Landlords searching for how to do it right now have a page too, and landlords are the people a paid paperwork pack would later be for.

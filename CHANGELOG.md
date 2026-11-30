@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 ("Copy Status Summary" button taken out, 21:33 UTC)
+
+- **The "Copy Status Summary" button is gone.** The owner said in the project chat that it is pointless, a few minutes after it went live. The button, its pop-up and the code behind it were all removed.
+- **"Open in Claude" stays.** On a phone it has its own row under the app's name. On a PC it sits in the top bar beside the bell. Only the admin sees it.
+- Checked in phone-sized and PC-sized test browsers, light and dark. The app is now version 19.
+- Nothing was bought. No money moved.
+
 ## 2026-11-30 ("Open in Claude" and "Copy Status Summary" buttons, 21:29 UTC)
 
 - **Two new buttons at the top of the dashboard**, asked for by the owner in the project chat. They show on every screen, for the admin only.

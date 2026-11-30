@@ -63,18 +63,12 @@
   .brand-name { font-size: 17px; font-weight: 800; line-height: 1.15; letter-spacing: .02em; text-transform: uppercase; }
   .top-btns { grid-area: btns; display: flex; gap: 8px; align-items: center; }
   .status { grid-area: status; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-width: 0; }
-  /* "Open in Claude" and "Copy Status Summary" (admin only). On a phone they share a row under the name;
-     on a wide screen they sit in the top bar beside the bell. On a very narrow phone they stack. */
-  .quick { grid-area: quick; display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
-  .quick .iconbtn { flex: 1 1 auto; min-height: 42px; padding: 8px 12px; font-size: 13.5px; font-weight: 700; border-radius: 999px; box-shadow: var(--shadow); }
-  .quick .iconbtn:not(.primary) { border-color: var(--card); }
+  /* "Open in Claude" (admin only). On a phone it sits in its own row under the name;
+     on a wide screen it sits in the top bar beside the bell. */
+  .quick { grid-area: quick; display: flex; gap: 8px; min-width: 0; }
+  .quick .iconbtn { flex: 1 1 auto; min-height: 42px; padding: 8px 16px; font-size: 14px; font-weight: 700; border-radius: 999px; box-shadow: var(--shadow); }
   .quick .iconbtn:active { opacity: .7; }
-  .quick .iconbtn.copied { background: var(--good-bg); border-color: var(--good-bg); color: var(--good); }
   .quick svg.i { width: 18px; height: 18px; }
-  @media (max-width: 379px) {
-    .quick .iconbtn { font-size: 12.5px; padding: 8px 8px; gap: 5px; }
-    .quick svg.i { width: 16px; height: 16px; }
-  }
   .roundbtn { position: relative; flex: none; width: 42px; height: 42px; border-radius: 50%; border: 0; background: var(--card); color: var(--text); box-shadow: var(--shadow);
     display: inline-flex; align-items: center; justify-content: center; padding: 0; }
   .roundbtn:active, .statc:active, .tabs button:active { opacity: .7; }
@@ -347,7 +341,6 @@
   dialog h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; margin: 20px 0 10px; padding-top: 16px; border-top: 1px solid var(--line); }
   dialog select, dialog textarea { width: 100%; font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
   dialog textarea { resize: vertical; min-height: 96px; }
-  #summary-text { font-size: 13px; line-height: 1.4; }
   dialog input[type="checkbox"] { width: auto; }
   dialog .msg { color: var(--text); font-weight: 600; min-height: 1.2em; }
   .menu-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
@@ -439,10 +432,8 @@
     .main-in { max-width: 1240px; margin: 0 auto; }
     .top { grid-template-columns: 1fr auto auto; grid-template-areas: "status quick btns"; margin: 0 -40px 26px; padding: 0 40px 20px; border-bottom: 1px solid var(--line); }
     .top .brand { display: none; }
-    .quick { flex-wrap: nowrap; margin-right: 6px; }
-    .quick .iconbtn { flex: none; box-shadow: none; padding: 8px 16px; }
-    .quick .iconbtn:not(.primary) { border-color: var(--line); }
-    .quick .iconbtn:not(.primary):not(.copied):hover { background: var(--accent-bg); }
+    .quick { margin-right: 6px; }
+    .quick .iconbtn { flex: none; box-shadow: none; font-size: 13.5px; }
     .roundbtn { box-shadow: none; background: none; }
     .roundbtn:hover { background: var(--accent-bg); }
     #open-menu svg { display: none; }
@@ -476,8 +467,6 @@
   }
   /* A smaller PC window: the profit card goes full width with the four small cards in a row under it. */
   @media (min-width: 900px) and (max-width: 1199px) {
-    .top { grid-template-columns: 1fr auto; grid-template-areas: "status btns" "quick quick"; }
-    .quick { margin-right: 0; }
     .home-grid { display: block; }
     .home-grid .hero { margin-bottom: 20px; }
     .home-grid .stat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 20px; }
@@ -590,7 +579,6 @@
     </div>
     <div class="quick admin-only" id="quick">
       <a class="iconbtn primary" id="open-claude" href="https://claude.ai/code/project/chan_019pdrgzt1rr1PCqrTiWBUZH" target="_blank" rel="noopener noreferrer" title="Open the project chat in Claude">Open in Claude</a>
-      <button class="iconbtn" id="copy-summary" type="button" title="Copy the current dashboard figures as plain text"><span id="copy-summary-text">Copy Status Summary</span></button>
     </div>
     <div class="status">
       <div class="badge checking" id="sync" role="status">Checking for new figures…</div>
@@ -838,13 +826,6 @@
     <div class="btnrow"><button class="iconbtn primary" id="close-alerts" type="button">Done</button></div>
   </dialog>
 
-  <dialog id="summary-box" aria-labelledby="summary-title">
-    <h2 id="summary-title" tabindex="-1" autofocus>Status summary</h2>
-    <p>This device would not copy it by itself. Press and hold the text, choose <b>Select all</b>, then <b>Copy</b>.</p>
-    <textarea id="summary-text" readonly rows="12" aria-label="Status summary"></textarea>
-    <div class="btnrow"><button class="iconbtn primary" id="close-summary" type="button">Done</button></div>
-  </dialog>
-
   <dialog id="done-box" aria-labelledby="done-box-title">
     <h2 id="done-box-title" tabindex="-1" autofocus>Mark this as done?</h2>
     <p class="done-what" id="done-what"></p>
@@ -914,9 +895,9 @@
   </dialog>
   </div>
 
-  <script src="guide.js?v=18"></script>
-  <script src="mailbox.js?v=18"></script>
-  <script src="profiles.js?v=18"></script>
-  <script src="app.js?v=18"></script>
+  <script src="guide.js?v=19"></script>
+  <script src="mailbox.js?v=19"></script>
+  <script src="profiles.js?v=19"></script>
+  <script src="app.js?v=19"></script>
 </body>
 </html>

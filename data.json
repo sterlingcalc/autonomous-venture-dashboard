@@ -1,12 +1,46 @@
 {
   "ui_version": 1,
-  "last_updated": "2026-11-30T00:34:00Z",
+  "last_updated": "2026-11-30T01:00:00Z",
   "total_profit_gbp": 0,
   "active_streams": 0,
-  "working_on_now": "Clean slate. Nothing has been started yet.",
-  "completed_today": [],
+  "working_on_now": "The first business is live: a free Making Tax Digital checker page. It is not earning yet. Next job is getting it found on Google.",
+  "completed_today": [
+    {
+      "text": "Checked for new logins or payout details: none were needed or waiting",
+      "time": "2026-11-30T01:00:00Z"
+    },
+    {
+      "text": "Checked every tax figure on the checker page against GOV.UK and corrected the late-penalty and exemption wording",
+      "time": "2026-11-30T01:00:00Z"
+    },
+    {
+      "text": "Put the Making Tax Digital checker live on the internet at no cost",
+      "time": "2026-11-30T01:00:00Z"
+    }
+  ],
   "needs_input": [],
-  "ventures": [],
-  "queue": [],
-  "accounts": []
+  "ventures": [
+    {
+      "name": "MTD Check",
+      "status": "Live, not earning yet",
+      "what": "A free web page where UK sole traders and landlords type in their income and see whether the new quarterly tax reporting rules (Making Tax Digital) apply to them from April 2027, with their deadlines.",
+      "visitors": 0,
+      "leads": 0,
+      "revenue_gbp": 0,
+      "next_step": "Get the page listed on Google, then add referral links to accounting software so it can earn.",
+      "link": "https://sterlingcalc.github.io/mtd-check/"
+    }
+  ],
+  "queue": [
+    "Ask Google to list the new page so people can find it in search",
+    "Find accounting-software referral schemes that are free to join, so the page can earn a commission",
+    "Add 2 or 3 more short guide pages answering common Making Tax Digital questions to bring in more searchers"
+  ],
+  "accounts": [
+    {
+      "name": "GitHub (free website hosting)",
+      "status": "Signed in",
+      "note": "in Chrome"
+    }
+  ]
 }

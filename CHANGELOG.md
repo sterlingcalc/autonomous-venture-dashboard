@@ -4,6 +4,20 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (the two website addresses: first money spent from the lab capital, 21:28 UTC)
+
+- **The owner marked three items as done in the app.** They were saved first, then each one was checked before anything was done with it.
+- **Both addresses are now registered.** The public register showed `fairnoticecheck.co.uk` and `jobrightscheck.co.uk` as taken at 21:24 UTC. Both were free at 09:32 UTC.
+- **First spend from the lab capital: £4.20 for `fairnoticecheck.co.uk`, for one year.** Why: an address of its own lets Fair Notice apply for adverts later, which it cannot do on the free shared address. The price came from the note typed in the app, and it is under the £8 top price the request named. It is in `ledger.json`, from the "addresses" pot. That pot now has £35.80 left of £40.00. The lab capital has £495.80 left of £500.00, of which £300.00 is still in reserve. The address renews in November 2027.
+- **One thing to be straight about:** £4.20 is also the example figure the note box showed. If the owner's statement shows a different amount, he should say so in the project chat and a correcting line will be added.
+- **Nothing was written down for `jobrightscheck.co.uk` yet.** The note with it gave the price in dollars ("$5.30"). The money record is kept in pounds, so the rules say to write nothing and ask again. There is a new request asking for the amount in pounds from his card or bank statement.
+- **The sites have not moved to the new addresses.** The third item, connecting them, was marked as done with a note saying GitHub was linked and then the app kept crashing, and asking the lab to do the rest. The lab tried both new addresses at 21:25 UTC and neither opened. The repository shows no Cloudflare build. The lab cannot do the remaining steps, because they need the owner's Cloudflare sign-in. So nothing on either site was changed, and there is a new request to finish the steps.
+- **The owner's guide has a new "Where things stand" part** at the top of `owner-steps/own-website-addresses.md`: what is done, what is left, a link that opens the right Cloudflare screen, and a tip to use a web browser on a PC instead of a phone app. Cloudflare's own help page was read again today and the button names in the guide still match it.
+- **Total profit now shows minus £4.20.** A spend from the lab capital is a normal business cost, and nothing has been earned yet, so this is the honest figure. The capital itself is the owner's own money and is not counted as money in or profit. Tax pot £0.00, investment pot £0.00, growth budget £0.00.
+- **The budget was read first, as on every run.** Before this run: £500.00 put in, £0.00 spent. The ledger and `hq-state.json` agreed. Nothing else was bought.
+- Both Venture Guides, the plan for the lab capital and the to-do list were brought up to date. No change requests from the app.
+- **The owner needs to do two things:** type the price in pounds for `jobrightscheck.co.uk`, and finish the Cloudflare steps so both sites open at their new addresses. Both are under "Needs your input" in the app.
+
 ## 2026-11-30 (phone alerts fixed, 21:20 UTC)
 
 - **Why no alerts were arriving.** The owner said the ntfy app had shown nothing since 5:57 in the morning. The alert name saved from the app at 05:57 UTC was the same name twice over, end to end, most likely because it was pasted into a box that already held it. The test alert sent from the phone at 5:57 used the single name, so that one arrived.

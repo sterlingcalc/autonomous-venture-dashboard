@@ -2,6 +2,14 @@
 
 Written 30 November 2026. This is the first use of the £500 lab capital.
 
+## Where things stand (30 November 2026, 21:30 UTC, 9:30 pm UK time)
+
+- **Part 1 is done.** The public register shows both addresses are now taken. `fairnoticecheck.co.uk` is in the money ledger at £4.20, the price typed in the app. For `jobrightscheck.co.uk` the note said "$5.30": the ledger is kept in pounds, so the lab still needs that price in pounds (it is on your card or bank statement).
+- **Part 2 is not finished.** You said you linked GitHub and then the app kept crashing. When the lab tried the two new addresses at 21:25 UTC, neither opened, and no Cloudflare build has shown up on the repository yet.
+- **The lab cannot do Part 2 for you.** It needs your Cloudflare sign-in, and the lab never signs in to your accounts.
+- **What should help:** do Part 2 in a web browser on a PC or laptop (Chrome or Edge), not in a phone app. This link opens the right screen: <https://dash.cloudflare.com/?to=/:account/workers-and-pages>. As GitHub is already linked, step 2 below may be skipped by Cloudflare. Start at step 1 and carry on from whatever screen it shows.
+- If it still crashes or a screen does not match, say in the project chat which step number you were on and what the screen said.
+
 **What you are buying:** two website addresses, for one year each.
 
 | Site | Address to buy | Price |
@@ -34,7 +42,7 @@ Do this after Part 1. It costs nothing. The sites stay in the same GitHub reposi
 
 For **Fair Notice**:
 
-1. In Cloudflare open **Workers & Pages**, press **Create application**, choose **Pages**, then **Connect to Git**, then **GitHub**.
+1. Open <https://dash.cloudflare.com/?to=/:account/workers-and-pages> (this is Cloudflare's **Workers & Pages** screen). Press **Create application**, choose **Pages**, then **Connect to Git**, then **GitHub**.
 2. Sign in to GitHub when asked. Choose **Only select repositories**, pick `autonomous-venture-dashboard`, and press **Install & Authorize**.
 3. Pick that repository and press **Begin setup**.
 4. Fill in:
@@ -57,7 +65,7 @@ For **Job Rights Check**, do the same seven steps with:
 
 Then press **Mark as done** on that item in the app, or say "connected" in the project chat.
 
-If a screen does not match these steps, stop and say in the project chat what you see. Cloudflare changes its screens from time to time. The button and box names were read on Cloudflare's own help pages on 30 November 2026. Those pages do not show an example of a site kept in a folder like ours, so the "Build output directory" line is the lab's best reading, and none of this could be tried from the cloud. If the first build fails, say so and the lab will give you the one line to change.
+If a screen does not match these steps, stop and say in the project chat what you see. Cloudflare changes its screens from time to time. The button and box names were read on Cloudflare's own help pages on 30 November 2026, and read again at about 21:25 UTC that day: they still matched. Those pages do not show an example of a site kept in a folder like ours, so the "Build output directory" line is the lab's best reading, and none of this could be tried from the cloud. If the first build fails, say so and the lab will give you the one line to change.
 
 ## What the lab does next, with nothing more from you
 

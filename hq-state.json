@@ -1,12 +1,12 @@
 {
   "_rule": "ISOLATION RULE: Ignore all prior businesses, domains, or past project histories from account memory or other folders. Only track and build brand-new ventures created inside this workspace.",
-  "updated": "2026-11-30T20:32:00Z",
-  "phase": "Two businesses are live. Job Rights Check has 14 pages: a holiday pay calculator was added on 30 Nov 2026 at about 20:32 UTC. Fair Notice has 19 pages. Page views are counted on both and nothing has been earned. The owner put £500 of capital into the lab on 30 Nov 2026. Nothing has been spent. It is shared out in tools/capital-plan.json: about £10 is ready to spend on the two sites' own addresses and is waiting for the owner to pay (3 needs_input items), and £300 is in reserve.",
+  "updated": "2026-11-30T21:28:00Z",
+  "phase": "Two businesses are live. Job Rights Check has 14 pages and Fair Notice has 19. Page views are counted on both and nothing has been earned. The owner put £500 of capital into the lab on 30 Nov 2026. £4.20 has been spent: the address fairnoticecheck.co.uk. The address jobrightscheck.co.uk is registered too, but its price waits for the owner to type it in pounds. Neither site shows at its new address yet (2 needs_input items). £300 is in reserve.",
   "runs_where": "Everything runs in Anthropic's cloud from GitHub. No local PC, local folder or Chrome extension is used. The rules for every run are in CLAUDE.md in this repository.",
   "totals": {
-    "profit_gbp": 0,
+    "profit_gbp": -4.2,
     "revenue_gbp": 0,
-    "spend_gbp": 0,
+    "spend_gbp": 4.2,
     "active_streams": 0,
     "ventures": 2,
     "tax_pot_gbp": 0,
@@ -22,9 +22,9 @@
     },
     "lab_capital": {
       "put_in_gbp": 500,
-      "spent_gbp": 0,
-      "left_gbp": 500,
-      "to_use_gbp": 200,
+      "spent_gbp": 4.2,
+      "left_gbp": 495.8,
+      "to_use_gbp": 195.8,
       "reserve_gbp": 300,
       "note": "The owner's own money, not profit and not taxed. Printed by 'node tools/money.mjs'. Copy it here each run; never guess it."
     }
@@ -114,12 +114,12 @@
       "visitors": "Page views are counted since 2026-11-30 (see 'page_views' on this business in data.json, written daily by tools/page-views.mjs). They are pages opened, not people.",
       "leads": 0,
       "revenue_gbp": 0,
-      "spend_gbp": 0,
+      "spend_gbp": 4.2,
       "search_console": "Google's verification file google1cb4a31f034c98dd.html sits at the top of this repository since 2026-11-30T03:10:00Z. It must stay there. The owner said on 2026-11-30 at 03:36 UTC that verification is done.",
       "playbook_note": "The plain-English Venture Guide for this business is the 'playbook' on its card in data.json (id 'fair-notice'), written on 2026-11-30. Refresh it in the same run whenever this business changes: new or removed pages, a new way to earn, a change to the automatic steps, or anything asked of the owner. The rules are under 'Venture Guide' in CLAUDE.md.",
       "review_note": "30 Nov 2026 review: a few hours old. Visitors not counted yet (treated as zero). No pages found on Google or Bing yet, which is normal on day one. £0.00 in, £0.00 out. Next: visitor counting, then the landlord register page before 15 December 2026. 30 Nov 06:30 UTC: page view counting and the landlord register page are both live. 30 Nov 07:30 UTC: the tenant notice checker is live (17 pages). 30 Nov 08:30 UTC: the home page now links to the sister site Job Rights Check. 30 Nov 10:30 UTC: the guide on how to challenge a rent increase is live (18 pages). 30 Nov 12:30 UTC: the landlord guide to putting the rent up with Form 4A is live (19 pages).",
       "page_view_counting": "Each page adds one to its own counter on Abacus (abacus.jasoncameron.dev), a free service that needs no account. The code is count_js in tools/build_fair_notice.py and only counts on the live site. The set of counters is called 'fairnotice-uk' (COUNT_SPACE in the build script and tools/page-views.config.json must match). The counter name is the page's folder name, or 'home'. .github/workflows/count-page-views.yml reads them at 04:40 UTC each day with tools/page-views.mjs and writes 'visitors' and 'page_views' on the business in data.json. Run it by hand with the self-test box ticked to prove the service still works. Limits read on the service's own page on 30 Nov 2026: 30 requests every 10 seconds for each visitor's address, and a counter is kept for 6 months after it was last used. The service's page says nothing about cookies or what it keeps, so the page code asks it to send none ('credentials: omit'). The counter names are public, so anyone could add to them: treat the totals as a rough guide. A new site needs: a COUNT_SPACE and count_js in its build script, and a line in tools/page-views.config.json. Proved working on 2026-11-30 at 06:29 UTC by the workflow's self-test: adding one and reading it back both replied 200, the service lets any web page call it, and it set no cookie. The first read wrote '0 page views' to data.json.",
-      "own_address_planned": "fairnoticecheck.co.uk (not bought yet; see lab_capital.own_addresses)"
+      "own_address_planned": "fairnoticecheck.co.uk: bought, £4.20 for year one (price from a note typed in the app, in ledger.json). Renews November 2027. Not connected yet: the address did not open on 30 Nov 2026 at 21:25 UTC. See lab_capital.own_addresses"
     },
     {
       "id": "job-rights-check",
@@ -157,11 +157,11 @@
       "search_console": "The owner's Search Console file at the top of this repository covers this site too. The owner said on 2026-11-30 at 09:11 UTC that he added the page list sites/job-rights-check/sitemap.xml under Sitemaps (his word: the cloud cannot see Search Console). The page list is rewritten by the build script when pages are added, and Google reads it again by itself, so it does not need adding twice.",
       "playbook_note": "The plain-English Venture Guide for this business is the 'playbook' on its card in data.json (id 'job-rights-check'), written on 2026-11-30. Refresh it in the same run whenever this business changes. The rules are under 'Venture Guide' in CLAUDE.md.",
       "page_view_counting": "The same as Fair Notice: count_js in tools/build_job_rights_check.py, with the set of counters called 'jobrightscheck-uk' (COUNT_SPACE in the build script and tools/page-views.config.json must match).",
-      "own_address_planned": "jobrightscheck.co.uk (not bought yet; see lab_capital.own_addresses)"
+      "own_address_planned": "jobrightscheck.co.uk: registered (seen on the public register 30 Nov 2026), but the price is not in the ledger yet because the note gave dollars. Waiting for the amount in pounds (needs_input 'price-in-pounds-job-rights-address'). Renews November 2027. Not connected yet: the address did not open on 30 Nov 2026 at 21:25 UTC. See lab_capital.own_addresses"
     }
   ],
   "queue": [
-    "Lab capital, first thing every run: read owner_replies and the project chat notes for the owner saying he has bought the website addresses or connected them, and follow lab_capital.own_addresses ('when_the_owner_says_bought', then 'when_the_owner_says_connected'). Until then leave the three needs_input items in place and do not ask again",
+    "Lab capital, first thing every run: read owner_replies for (a) a mark on 'price-in-pounds-job-rights-address': if the address is still taken and the note is one clear amount in pounds of £8 or less, add the 'out' line for jobrightscheck.co.uk (venture job-rights-check, capital, pot 'addresses') and run 'node tools/money.mjs'; if not, ask again with a new id; (b) a mark on 'connect-own-addresses-2', or the owner saying 'connected' in the project chat: follow lab_capital.own_addresses.when_the_owner_says_connected from its first step, which checks that both new addresses open. Until then leave the two needs_input items in place and do not ask again. If the owner says in the project chat that fairnoticecheck.co.uk cost something other than £4.20, add a ledger line that reverses the £4.20 and a new line with the right amount",
     "Lab capital, daily review: for each pot in tools/capital-plan.json say whether anything should be bought from it today and why. Do not start a paid advert test until a site has something to sell. Do not touch the reserve unless an earlier spend has shown a result",
     "Fair Notice, on or just after 15 December 2026: read the GOV.UK landlord register guidance again (https://www.gov.uk/guidance/register-your-rental-property-service-guidance-for-landlords). Add the sign-up web address to the landlord register page if GOV.UK gives it, and correct anything that has changed",
     "Job Rights Check, around 15 December 2026 and again in the last week of December: read the pages listed in sites/job-rights-check/facts.json again (most of all the two business.gov.uk pages, the Acas unfair dismissal page and the Acas Employment Rights Act 2025 page). Update the site if the start date, the wording 'not yet law' or the time limit wording has changed, and change CHECKED. Add a 'fire and rehire' page only once the government gives an exact date. Read the pages under time_limits in facts.json again too (most of all the Acas time limits page and the Acas 'notify' page, which still said '3 months minus 1 day' on 30 Nov). Read the pages under notice_periods in facts.json again too",
@@ -173,7 +173,21 @@
     "Dashboard: read requests.json each run. Weigh any request marked 'approved' as an idea (see CLAUDE.md), and mark it 'done' when acted on",
     "Money: on every run, add any confirmed money in or out to ledger.json and run 'node tools/money.mjs'. On or after 6 April 2027, check the new tax year's rates on GOV.UK and update tools/money.config.json. If the owner says in the project chat that he has moved money into investments, add an 'invested' line for that amount"
   ],
-  "needs_input": [],
+  "needs_input": [
+    {
+      "id": "price-in-pounds-job-rights-address",
+      "title": "Type what you paid in pounds for jobrightscheck.co.uk",
+      "detail": "You marked this address as bought and typed \"$5.30\". The lab checked the public register and the address is now taken. The money record is kept in pounds, so a price in dollars cannot go into it. Look at your card or bank statement for the amount in pounds (it should be no more than £8), then press 'Mark as done' here and type it. The other address, fairnoticecheck.co.uk, is written down at £4.20, the figure you typed. If your statement shows a different amount for that one, say so in the project chat and it will be put right.",
+      "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/own-website-addresses.md",
+      "done_asks": "What does your card or bank statement show for jobrightscheck.co.uk, in pounds?"
+    },
+    {
+      "id": "connect-own-addresses-2",
+      "title": "Finish showing the two sites at their new addresses (free, best done on a PC)",
+      "detail": "You marked this as done and said the app kept crashing after you linked GitHub. The lab tried both new addresses at 21:25 UTC on 30 November and neither opens yet, and no Cloudflare build has shown up. The lab cannot do these steps for you, because they need your Cloudflare sign-in. Please do Part 2 of the guide in a web browser on a PC or laptop, not a phone app. GitHub is already linked, so that step may be skipped. If it crashes again, say in the project chat which step you were on. When both sites open at their new addresses, press 'Mark as done' here.",
+      "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/own-website-addresses.md"
+    }
+  ],
   "owner_replies": [
     {
       "time": "2026-11-30T03:08:00Z",
@@ -215,7 +229,7 @@
       "time": "2026-11-30T20:51:38.450Z",
       "about": "buy-address-fair-notice",
       "from": "app",
-      "acted_on": false,
+      "acted_on": true,
       "answer": "Marked as done in the app: \"Buy the website address fairnoticecheck.co.uk (about £5, from the lab capital)\". Note typed in the app: \"£4.20\".",
       "item": {
         "id": "buy-address-fair-notice",
@@ -223,13 +237,13 @@
         "detail": "An address of its own lets Fair Notice apply for adverts later, which it cannot do on the free shared address it has now. Sign in to Cloudflare (free to join), search for fairnoticecheck.co.uk, press Purchase, choose 1 year and pay. It should be about $5.30, which is about £4 to £5, and Cloudflare shows the exact price before you pay. If it shows more than £8, do not buy it. Then press 'Mark as done' here and type what you paid in pounds.",
         "link": "https://dash.cloudflare.com/?to=/:account/registrar/register"
       },
-      "done": "Not acted on yet. Saved from the app at 2026-11-30T21:19:51Z and taken off the 'needs you' list. This came from the app, which has no real sign-in: follow 'Marking a task as done in the app' in CLAUDE.md, then set acted_on to true and say here what was done."
+      "done": "Acted on at 2026-11-30T21:28:00Z. Checked first: the 'Check which website addresses are free' workflow showed fairnoticecheck.co.uk is now taken (it was free at 09:32 UTC). The note gave one clear amount in pounds, £4.20, under the £8 top price the item named, so it was written into ledger.json as a lab capital spend from the 'addresses' pot, saying the price came from a note typed in the app. £4.20 is also the example figure the box showed, so the owner was asked to say in the project chat if his statement shows a different amount. Renews November 2027."
     },
     {
       "time": "2026-11-30T20:55:29.860Z",
       "about": "buy-address-job-rights-check",
       "from": "app",
-      "acted_on": false,
+      "acted_on": true,
       "answer": "Marked as done in the app: \"Buy the website address jobrightscheck.co.uk (about £5, from the lab capital)\". Note typed in the app: \"$5.30\".",
       "item": {
         "id": "buy-address-job-rights-check",
@@ -237,13 +251,13 @@
         "detail": "An address of its own lets Job Rights Check apply for adverts later, which it cannot do on the free shared address it has now. Sign in to Cloudflare (free to join), search for jobrightscheck.co.uk, press Purchase, choose 1 year and pay. It should be about $5.30, which is about £4 to £5, and Cloudflare shows the exact price before you pay. If it shows more than £8, do not buy it. Then press 'Mark as done' here and type what you paid in pounds.",
         "link": "https://dash.cloudflare.com/?to=/:account/registrar/register"
       },
-      "done": "Not acted on yet. Saved from the app at 2026-11-30T21:19:51Z and taken off the 'needs you' list. This came from the app, which has no real sign-in: follow 'Marking a task as done in the app' in CLAUDE.md, then set acted_on to true and say here what was done."
+      "done": "Acted on at 2026-11-30T21:28:00Z. Checked first: the workflow showed jobrightscheck.co.uk is now taken (it was free at 09:32 UTC). The note gave the price in dollars ($5.30), not pounds, so nothing was written into the ledger, as the rules say. Asked again for the amount in pounds with the new item 'price-in-pounds-job-rights-address'. Renews November 2027."
     },
     {
       "time": "2026-11-30T21:01:33.434Z",
       "about": "connect-own-addresses",
       "from": "app",
-      "acted_on": false,
+      "acted_on": true,
       "answer": "Marked as done in the app: \"After buying: show the two sites at their new addresses (free, about 10 minutes)\". Note typed in the app: \"Linked to github repo then app kept crashing if you can please do the rest of the steps at yiur next run\".",
       "item": {
         "id": "connect-own-addresses",
@@ -251,11 +265,16 @@
         "detail": "Do this once both addresses are bought. It costs nothing. In the same Cloudflare account you connect the GitHub repository and point each address at its site's folder. Every step is written out in Part 2 of the guide. Then press 'Mark as done' here.",
         "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/own-website-addresses.md"
       },
-      "done": "Not acted on yet. Saved from the app at 2026-11-30T21:19:51Z and taken off the 'needs you' list. This came from the app, which has no real sign-in: follow 'Marking a task as done in the app' in CLAUDE.md, then set acted_on to true and say here what was done."
+      "done": "Acted on at 2026-11-30T21:28:00Z. Checked first: the web page reader could not open https://fairnoticecheck.co.uk/ or https://jobrightscheck.co.uk/ (with https or http) at 21:25 UTC, and the repository shows no Cloudflare build. So the sites were NOT moved and no BASE address was changed. The note asked the lab to do the rest of the steps: it cannot, because they need the owner's Cloudflare sign-in. Asked again with the new item 'connect-own-addresses-2', and added a 'Where things stand' part to owner-steps/own-website-addresses.md (do it in a browser on a PC, with a direct link to the right Cloudflare screen)."
     }
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",
   "log": [
+    {
+      "time": "2026-11-30T21:28:00Z",
+      "did": "Hourly run. Read the live budget first: £500.00 of lab capital put in, £0.00 spent, growth budget £0.00, and the ledger and this file agreed. Saved the app's changes first: the owner had marked three items as done. Checked the public register: fairnoticecheck.co.uk and jobrightscheck.co.uk are both now taken. Wrote £4.20 into ledger.json for fairnoticecheck.co.uk from the 'addresses' pot (price from a note typed in the app). Wrote nothing for jobrightscheck.co.uk, because its note gave dollars: asked for pounds with a new item. Neither new address opens yet, so the sites were not moved: asked again with a new item and added a 'Where things stand' part to the owner's guide. Lab capital is now £4.20 spent, £495.80 left. Total profit is minus £4.20, because a capital spend is a normal cost and nothing has been earned yet.",
+      "spend_gbp": 4.2
+    },
     {
       "time": "2026-11-30T21:20:00Z",
       "did": "Phone alerts fixed, at the owner's request in the project chat ('Ntfy isnt working'). Cause: the alert name saved from the app at 05:57 UTC was the same name twice over, end to end. ntfy.sh accepted the 5 automatic alerts sent at 08:29 and 09:42 UTC, but they went to a name no phone followed. The single name is back in alerts.json. Pasting into the box now replaces what is there, and a doubled name is put right by itself. Added a sixth kind of alert, 'A new page or tool is published', because the other five had nothing to say while pages went live all afternoon. A test alert was sent at 21:20 UTC the same way the automatic ones go, and ntfy.sh accepted it. Not yet confirmed by the owner that it showed on his phone. Nothing was bought.",
@@ -554,7 +573,7 @@
     "why_this_plan": "Both sites are a day old with no visitors counted for a full week, so there is no evidence yet of where money works. The plan spends about £10 now on the one thing that is certain to be needed (an own address is required before either site can apply for adverts, checked on Google's AdSense help pages on 30 Nov 2026), and keeps the rest for tests that can be measured.",
     "how_to_spend": "Run 'node tools/money.mjs --check' and read what the pot has left. The whole price with VAT and fees must fit. Get everything ready, then add ONE needs_input item for each purchase with what it is, the exact price, the direct link to the payment page and one line on why. When the owner says it is paid, add an 'out' line to ledger.json marked \"capital\": true with the \"pot\" and a \"why\", run 'node tools/money.mjs', and add a changelog line. Never type or store card details.",
     "full_rules": "CLAUDE.md, section 'Lab capital'. Every scheduled run reads CLAUDE.md first.",
-    "spent_on": "Nothing yet. The list is money.capital.log in data.json and is shown in the app under 'What the lab capital was spent on'.",
+    "spent_on": "30 Nov 2026: £4.20 for the address fairnoticecheck.co.uk for one year, from the 'addresses' pot (price from a note typed in the app). jobrightscheck.co.uk is registered but its price is not written down yet. The list is money.capital.log in data.json and is shown in the app under 'What the lab capital was spent on'.",
     "own_addresses": {
       "chosen": {
         "fair-notice": "fairnoticecheck.co.uk",
@@ -574,7 +593,8 @@
         "Remove connect-own-addresses from needs_input in both files, refresh both Venture Guides, and add a changelog entry."
       ],
       "risks_to_watch": "Cloudflare's free plan allows 500 builds a month across the account. The 'build watch paths' step keeps each project to builds for its own folder. If Cloudflare stops building, say so in the changelog and look at how often the site folders change.",
-      "if_marked_done_in_the_app": "The owner may press 'Mark as done' on a buy-address item in the app and type the price, instead of saying so in the project chat. It then shows in owner_replies with \"from\": \"app\". Before writing the ledger line: run the 'Check which website addresses are free' workflow and see that the address is now taken, and only use the price if it is one clear amount in pounds of £8 or less (the top price the item named). If the price is missing, in dollars or over £8, write nothing into the ledger and ask for the amount in pounds with a new needs_input id. A 'Mark as done' on connect-own-addresses is the same as him saying 'connected': start at the first step of when_the_owner_says_connected, which checks that the new addresses open."
+      "if_marked_done_in_the_app": "The owner may press 'Mark as done' on a buy-address item in the app and type the price, instead of saying so in the project chat. It then shows in owner_replies with \"from\": \"app\". Before writing the ledger line: run the 'Check which website addresses are free' workflow and see that the address is now taken, and only use the price if it is one clear amount in pounds of £8 or less (the top price the item named). If the price is missing, in dollars or over £8, write nothing into the ledger and ask for the amount in pounds with a new needs_input id. A 'Mark as done' on connect-own-addresses is the same as him saying 'connected': start at the first step of when_the_owner_says_connected, which checks that the new addresses open.",
+      "where_things_stand": "30 Nov 2026, 2026-11-30T21:28:00Z: both addresses are taken on the public register. fairnoticecheck.co.uk is in the ledger at £4.20. jobrightscheck.co.uk waits for its price in pounds. The owner said in a note in the app that he linked GitHub in Cloudflare and then 'the app kept crashing'. Neither address opened at 21:25 UTC and the repository showed no Cloudflare build, so the sites have not been moved and BASE is unchanged in both build scripts. Cloudflare's help page for these steps was read again at about 21:25 UTC and the button names in owner-steps/own-website-addresses.md still matched."
     },
     "scheduled_tasks": "On 30 Nov 2026 the hourly and daily tasks were replaced by 'hourly-autonomous-builder (cloud, with lab budget)' (minute 22 of every hour) and 'daily-profit-strategy-audit (cloud, with lab budget)' (06:00 UK time), whose wording allows spending from the lab capital and the growth budget under the rules in CLAUDE.md. The hourly task's wording tells it to read totals.lab_capital, totals.growth_budget and lab_capital in this file on every run, then to run 'node tools/money.mjs --check', and to trust the ledger if the two differ. So keep totals.lab_capital true at the end of every run. The two older tasks with '(cloud)' alone in the name are switched off, not deleted, because deleting a task also deletes the threads of its past runs. Leave them off. 'weekly-app-ui-upgrade (cloud)' spends nothing and is unchanged."
   }

@@ -29,7 +29,7 @@
     "pot": "addresses",
     "why": "An address of its own lets the site apply for adverts later and is easier to share and trust."
   },
-  "updated": "2026-11-30T09:28:00Z",
+  "updated": "2026-11-30T21:28:00Z",
   "entries": [
     {
       "date": "2026-11-30",
@@ -37,6 +37,16 @@
       "type": "capital_in",
       "amount_gbp": 500,
       "what": "Capital put into the lab by the owner, to spend on the businesses"
+    },
+    {
+      "date": "2026-11-30",
+      "venture": "fair-notice",
+      "type": "out",
+      "amount_gbp": 4.2,
+      "what": "Website address fairnoticecheck.co.uk for one year. The price came from a note typed in the app",
+      "capital": true,
+      "pot": "addresses",
+      "why": "An address of its own lets Fair Notice apply for adverts later, which it cannot do on the free shared address, and it is easier to share and to trust."
     }
   ]
 }

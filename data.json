@@ -1,10 +1,18 @@
 {
   "ui_version": 17,
-  "last_updated": "2026-11-30T20:32:00Z",
-  "total_profit_gbp": 0,
+  "last_updated": "2026-11-30T21:28:00Z",
+  "total_profit_gbp": -4.2,
   "active_streams": 0,
-  "working_on_now": "Job Rights Check now has 14 pages: a holiday pay calculator went live today. Enter your pay and the holiday you are taking, and it shows the legal minimum holiday pay: a week's pay for each week of holiday, the average of the last 52 paid weeks if your pay or hours change, 12.07% for rolled-up holiday pay, and the pay for holiday not taken when a job ends. Fair Notice has 19 pages. Both have earned £0.00 and cost £0.00. You put £500 of capital into the lab today. Nothing has been spent. About £10 of it is ready to spend on an address of its own for each site, which is waiting for you to pay, and £300 is kept in reserve.",
+  "working_on_now": "Both website addresses are now registered. fairnoticecheck.co.uk is written down at £4.20 from the lab capital. jobrightscheck.co.uk is waiting for its price in pounds. Neither site shows at its new address yet: that needs the last Cloudflare steps from you, best done on a PC. Job Rights Check has 14 pages and Fair Notice has 19. Money earned so far: £0.00. Lab capital: £500.00 put in, £4.20 spent, £495.80 left, of which £300.00 is kept in reserve.",
   "completed_today": [
+    {
+      "text": "Acted on the three items you marked as done in the app. Checked the public register first: fairnoticecheck.co.uk and jobrightscheck.co.uk are both now taken. Wrote £4.20 into the money record for fairnoticecheck.co.uk, paid from the lab capital. Wrote nothing for jobrightscheck.co.uk, because its note gave the price in dollars: please type it in pounds",
+      "time": "2026-11-30T21:28:00Z"
+    },
+    {
+      "text": "Tried both new addresses and neither opens yet, so the sites have not been moved. The lab cannot finish the Cloudflare steps for you, because they need your sign-in. Added a 'Where things stand' part to the guide, with a link straight to the right Cloudflare screen and a tip to use a browser on a PC",
+      "time": "2026-11-30T21:28:00Z"
+    },
     {
       "text": "Published a new Job Rights Check page: a holiday pay calculator. Enter your pay and the holiday you are taking, and it shows the legal minimum holiday pay line by line. It works for pay that is the same every week, for pay or hours that change (the average of the last 52 paid weeks), for rolled-up holiday pay (12.07% on top of pay), and for holiday not taken when a job ends",
       "time": "2026-11-30T20:32:00Z"
@@ -350,7 +358,21 @@
       "time": "2026-11-30T01:50:00Z"
     }
   ],
-  "needs_input": [],
+  "needs_input": [
+    {
+      "id": "price-in-pounds-job-rights-address",
+      "title": "Type what you paid in pounds for jobrightscheck.co.uk",
+      "detail": "You marked this address as bought and typed \"$5.30\". The lab checked the public register and the address is now taken. The money record is kept in pounds, so a price in dollars cannot go into it. Look at your card or bank statement for the amount in pounds (it should be no more than £8), then press 'Mark as done' here and type it. The other address, fairnoticecheck.co.uk, is written down at £4.20, the figure you typed. If your statement shows a different amount for that one, say so in the project chat and it will be put right.",
+      "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/own-website-addresses.md",
+      "done_asks": "What does your card or bank statement show for jobrightscheck.co.uk, in pounds?"
+    },
+    {
+      "id": "connect-own-addresses-2",
+      "title": "Finish showing the two sites at their new addresses (free, best done on a PC)",
+      "detail": "You marked this as done and said the app kept crashing after you linked GitHub. The lab tried both new addresses at 21:25 UTC on 30 November and neither opens yet, and no Cloudflare build has shown up. The lab cannot do these steps for you, because they need your Cloudflare sign-in. Please do Part 2 of the guide in a web browser on a PC or laptop, not a phone app. GitHub is already linked, so that step may be skipped. If it crashes again, say in the project chat which step you were on. When both sites open at their new addresses, press 'Mark as done' here.",
+      "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/own-website-addresses.md"
+    }
+  ],
   "ventures": [
     {
       "id": "fair-notice",
@@ -362,12 +384,12 @@
       "revenue_gbp": 0,
       "next_step": "Wait for the page view counts to show which pages get read. The site now covers rent increases from both sides: checking one, challenging one and, for landlords, sending one.",
       "playbook": {
-        "updated": "2026-11-30T12:30:00Z",
+        "updated": "2026-11-30T21:28:00Z",
         "site": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/fair-notice/",
         "what_it_does": "Fair Notice is a free website that helps people in England check an eviction notice or a rent increase against the renting rules that began on 1 May 2026. It is used by renters who have been handed a notice, and by landlords who want to get their dates right.",
         "how_it_makes_money": [
           "Right now it earns nothing. Money in so far: £0.00.",
-          "Costs: £0.00 so far. An address of its own, fairnoticecheck.co.uk, is ready to buy for about £5 a year from the lab capital. Google's advert scheme does not take a site on a shared free address, so this is what makes adverts possible later. It is not bought yet.",
+          "Costs: £4.20 so far. That is the address fairnoticecheck.co.uk for one year, paid from the lab capital on 30 November 2026 (the price typed in the app). It renews in November 2027. Google's advert scheme does not take a site on a shared free address, so this is what makes adverts possible later. The site does not show at the new address yet.",
           "Everything on the site is free to use. There are no adverts, nothing to buy and no paid links.",
           "Plan, step 1: adverts on the pages once there are steady visitors. This needs an advert account in your name, so you will only be asked when the visitor numbers make it worth doing.",
           "Plan, step 2: a paid paperwork pack for landlords. This is only an idea. No price has been set and nothing has been built.",
@@ -468,13 +490,10 @@
         ],
         "what_you_need_to_do": [
           {
-            "text": "Buy the website address fairnoticecheck.co.uk (about £5, paid from the lab capital). The steps are in this guide.",
+            "text": "Finish showing the site at its new address, fairnoticecheck.co.uk, in your Cloudflare account (free). It did not open when the lab tried it on 30 November. Best done in a web browser on a PC. Part 2 of this guide.",
             "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/own-website-addresses.md"
           },
-          {
-            "text": "After buying: show the site at its new address in the same Cloudflare account (free, about 10 minutes). Part 2 of the same guide.",
-            "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/own-website-addresses.md"
-          },
+          "If your card or bank statement shows a different amount from £4.20 for this address, say so in the project chat.",
           "Later: when there are enough visitors for adverts, you will be asked to sign in to an advert account and add your payout details. The request will show under 'Needs your input'."
         ]
       },
@@ -503,12 +522,12 @@
       "revenue_gbp": 0,
       "next_step": "Next new page: a shared parental leave and pay guide with a calculator. Read the official pages again in mid December and update anything that has changed. Watch the page view counts to see which page people read.",
       "playbook": {
-        "updated": "2026-11-30T20:32:00Z",
+        "updated": "2026-11-30T21:28:00Z",
         "site": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/job-rights-check/",
         "what_it_does": "Job Rights Check is a free website with calculators and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, the time limit for making a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, and how much paternity pay. It is used by people who have lost a job, are being made redundant, are off sick, are leaving a job, are having a baby, want to check their holiday or their pay, or are in their first two years in a job, and by small employers who want to get their dates and sums right.",
         "how_it_makes_money": [
           "Right now it earns nothing. Money in so far: £0.00.",
-          "Costs: £0.00 so far. An address of its own, jobrightscheck.co.uk, is ready to buy for about £5 a year from the lab capital. Google's advert scheme does not take a site on a shared free address, so this is what makes adverts possible later. It is not bought yet.",
+          "Costs: £0.00 written down so far. The address jobrightscheck.co.uk is registered (seen on the public register on 30 November 2026), but its price is not in the money record yet: the lab needs the amount in pounds. It renews in November 2027. Google's advert scheme does not take a site on a shared free address, so this is what makes adverts possible later. The site does not show at the new address yet.",
           "Everything on the site is free to use. There are no adverts, nothing to buy and no paid links.",
           "Plan: adverts on the pages once there are steady visitors. This needs an advert account in your name, so you will only be asked when the page view counts make it worth doing.",
           "Honest goals (these are goals, not money earned): the first goal is 1,000 page views a month. Adverts tend to pay only a few pounds for every 1,000 page views, so that would be pocket money. These are rough guesses until the site has real numbers.",
@@ -587,12 +606,9 @@
           "It all runs in the cloud, so it keeps going when your PC and phone are switched off."
         ],
         "what_you_need_to_do": [
+          "Type what you paid in pounds for jobrightscheck.co.uk: press 'Mark as done' on that item under 'Needs your input'. The note said $5.30, and the money record is kept in pounds.",
           {
-            "text": "Buy the website address jobrightscheck.co.uk (about £5, paid from the lab capital). The steps are in this guide.",
-            "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/own-website-addresses.md"
-          },
-          {
-            "text": "After buying: show the site at its new address in the same Cloudflare account (free, about 10 minutes). Part 2 of the same guide.",
+            "text": "Finish showing the site at its new address, jobrightscheck.co.uk, in your Cloudflare account (free). It did not open when the lab tried it on 30 November. Best done in a web browser on a PC. Part 2 of this guide.",
             "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/own-website-addresses.md"
           },
           "Later: when there are enough visitors for adverts, you will be asked to sign in to an advert account and add your payout details. The request will show under 'Needs your input'."
@@ -608,7 +624,7 @@
     }
   ],
   "queue": [
-    "When you have bought the two website addresses and connected them: move Fair Notice and Job Rights Check to their new addresses and tell the search engines",
+    "When the two sites open at their new addresses: move Fair Notice and Job Rights Check to them and tell the search engines. When you type the price in pounds for jobrightscheck.co.uk: write it into the money record",
     "Job Rights Check: a shared parental leave and pay guide with a calculator (how the leave and pay can be shared between parents, and how much the pay is), checked against the government and Acas pages",
     "Job Rights Check: read the Acas and government pages again in mid December (the time limit pages too), and add a 'fire and rehire' page once the government gives a date",
     "April 2027: read the official redundancy pay, sick pay, maternity pay and paternity pay pages again and put the new yearly figures into the Job Rights Check calculators",
@@ -628,7 +644,7 @@
   "profit_history": [
     {
       "date": "2026-11-30",
-      "profit_gbp": 0
+      "profit_gbp": -4.2
     }
   ],
   "schedule": [
@@ -847,12 +863,12 @@
     "recent": []
   },
   "money": {
-    "updated": "2026-11-30T09:39:29Z",
+    "updated": "2026-11-30T21:28:09Z",
     "last_entry": "2026-11-30",
-    "entries": 1,
+    "entries": 2,
     "money_in_gbp": 0,
-    "money_out_gbp": 0,
-    "profit_gbp": 0,
+    "money_out_gbp": 4.2,
+    "profit_gbp": -4.2,
     "tax_paid_gbp": 0,
     "tax_pot_gbp": 0,
     "investment_percent": 10,
@@ -876,10 +892,10 @@
     },
     "capital": {
       "put_in_gbp": 500,
-      "spent_gbp": 0,
-      "left_gbp": 500,
+      "spent_gbp": 4.2,
+      "left_gbp": 495.8,
       "reserve_gbp": 300,
-      "to_use_gbp": 200,
+      "to_use_gbp": 195.8,
       "not_planned_gbp": 0,
       "plan_updated": "2026-11-30",
       "pots": [
@@ -887,10 +903,10 @@
           "id": "addresses",
           "name": "Own website addresses for both sites",
           "planned_gbp": 40,
-          "spent_gbp": 0,
-          "left_gbp": 40,
+          "spent_gbp": 4.2,
+          "left_gbp": 35.8,
           "why": "Google's advert scheme does not take a site that sits on a path of someone else's free address, which is where both sites are now. An address of their own is what lets them apply for adverts later, and it is easier to share and to trust. Both sites are a day old, so moving now loses nothing.",
-          "status": "Ready to buy now: about £10 for year one of both addresses. Waiting for the owner to pay. The rest is kept for the renewals in November 2027.",
+          "status": "fairnoticecheck.co.uk is bought: £4.20 for year one, the price typed in the app. jobrightscheck.co.uk is registered too, but its price is not written down yet: the lab is waiting for the amount in pounds. Neither site shows at its new address yet. Both addresses renew in November 2027, and the rest of this pot is kept for that.",
           "measure": "By 28 December 2026: pages listed on Google and Bing under the new addresses, and page views no lower than before the move. Paid off in full if either site is later accepted for adverts."
         },
         {
@@ -925,7 +941,7 @@
           "measure": "Only the daily review moves money out of the reserve, £50 at most at a time, and only into a pot that has shown a result."
         }
       ],
-      "items": 0,
+      "items": 1,
       "put_in": [
         {
           "date": "2026-11-30",
@@ -933,7 +949,17 @@
           "what": "Capital put into the lab by the owner, to spend on the businesses"
         }
       ],
-      "log": []
+      "log": [
+        {
+          "date": "2026-11-30",
+          "venture": "fair-notice",
+          "name": "Fair Notice",
+          "amount_gbp": 4.2,
+          "what": "Website address fairnoticecheck.co.uk for one year. The price came from a note typed in the app",
+          "why": "An address of its own lets Fair Notice apply for adverts later, which it cannot do on the free shared address, and it is easier to share and to trust.",
+          "pot": "addresses"
+        }
+      ]
     },
     "safe_to_spend_gbp": 0,
     "pot_percent": 30,
@@ -949,8 +975,8 @@
       "tell_hmrc_by": "2027-10-05",
       "pay_by": "2028-01-31",
       "money_in_gbp": 0,
-      "money_out_gbp": 0,
-      "profit_gbp": 0,
+      "money_out_gbp": 4.2,
+      "profit_gbp": -4.2,
       "tax_estimate_gbp": 0,
       "tax_paid_gbp": 0,
       "tax_pot_gbp": 0,
@@ -962,8 +988,8 @@
         "id": "fair-notice",
         "name": "Fair Notice",
         "money_in_gbp": 0,
-        "money_out_gbp": 0,
-        "profit_gbp": 0
+        "money_out_gbp": 4.2,
+        "profit_gbp": -4.2
       },
       {
         "id": "job-rights-check",
@@ -974,6 +1000,15 @@
       }
     ],
     "recent": [
+      {
+        "date": "2026-11-30",
+        "venture": "fair-notice",
+        "name": "Fair Notice",
+        "type": "out",
+        "amount_gbp": 4.2,
+        "what": "Website address fairnoticecheck.co.uk for one year. The price came from a note typed in the app",
+        "capital": true
+      },
       {
         "date": "2026-11-30",
         "venture": "lab",

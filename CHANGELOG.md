@@ -4,6 +4,21 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (Job Rights Check: adoption pay and leave calculator, 22:37 UTC)
+
+- **Published a new Job Rights Check page: an adoption pay and leave calculator.** It was next on the to-do list. Enter your pay and your dates, and it shows the legal minimum adoption pay (90% of average weekly pay for 6 weeks, then £194.32 a week, or 90% if that is lower, for 33 weeks), when the leave can start and end, the day to tell your employer by, the notice for the pay, and whether you have been in the job long enough. The site now has 16 pages.
+- **The page also covers** who can and cannot get the leave and the pay, proof, paid time off for appointments, keeping in touch days, going back to work, adopting from overseas, surrogacy, fostering for adoption, and a part for employers.
+- **Every fact was read today on 18 official pages:** 12 on GOV.UK (the guides for employees and for employers) and 6 on Acas.
+- **Where the official pages do not agree, the page shows each wording.** The three guides word the pay test, the 26 weeks in the job and the notice for the pay differently.
+- **What the official pages do not say is listed, not guessed.** Most of all: none of them says how "the week you were matched" is counted. So when someone's 26 weeks in the job fall within a few days of the match, the calculator says "too close to call" and points them to their employer.
+- **To be straight about it:** the official pages give no worked example, so the two examples on the page are the lab's own sums and the page says so. No proposed adoption pay figure for April 2027 was read, so the calculator uses £194.32 for every week and says that too. The calculator is for adoptions through a UK agency only.
+- **Checks:** 73 checks over 26 sets of figures in a test browser (penny rounding, pay just under and just over the limits, dates either side of each rule, and figures that should be refused), 337 links across the 16 pages followed with none broken, the page does not scroll sideways on a phone, and the whole page was read through as plain text before publishing. Not tried on a real phone.
+- The maternity, paternity and shared parental pages now link to the new page.
+- **It is at the new address:** https://jobrightscheck.co.uk/adoption-pay-leave-calculator/ . While this run was writing the page, the two sites were moved to their own addresses (the entry below), so the page was built on top of that move. This run changed nothing about the addresses and asked you for nothing.
+- **Budget, read from the money record at the start of the run:** lab capital £500.00 put in, £8.40 spent, £491.60 left (£191.60 to use, £300.00 in reserve). Growth budget £0.00. The state file agreed with the record. Nothing was bought and nothing new was asked for from the budget.
+- **Money earned so far: £0.00.** Total profit shows as minus £8.40, the cost of the two addresses.
+- **Next page:** a neonatal care leave and pay guide with a calculator.
+
 ## 2026-11-30 (both sites now show at their own addresses, 22:36 UTC)
 
 - **Both new addresses are live.** Fair Notice is at https://fairnoticecheck.co.uk/ and Job Rights Check is at https://jobrightscheck.co.uk/.

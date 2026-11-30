@@ -681,6 +681,96 @@
       "url": "https://www.acas.org.uk/shared-parental-leave-and-pay/taking-shared-parental-leave",
       "name": "Acas: shared parental leave and pay, planning leave",
       "page_date": "Last updated 25 June 2026"
+    },
+    "govuk_adoption": {
+      "url": "https://www.gov.uk/adoption-pay-leave",
+      "name": "GOV.UK: Adoption pay and leave, overview",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_adoption_leave": {
+      "url": "https://www.gov.uk/adoption-pay-leave/leave",
+      "name": "GOV.UK: Adoption pay and leave, leave",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_adoption_pay": {
+      "url": "https://www.gov.uk/adoption-pay-leave/pay",
+      "name": "GOV.UK: Adoption pay and leave, pay",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_adoption_eligibility": {
+      "url": "https://www.gov.uk/adoption-pay-leave/eligibility",
+      "name": "GOV.UK: Adoption pay and leave, eligibility",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_adoption_claim": {
+      "url": "https://www.gov.uk/adoption-pay-leave/how-to-claim",
+      "name": "GOV.UK: Adoption pay and leave, how to claim",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_employers_adoption": {
+      "url": "https://www.gov.uk/employers-adoption-pay-leave",
+      "name": "GOV.UK: Statutory Adoption Pay and Leave, employer guide, entitlement",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_employers_adoption_eligibility": {
+      "url": "https://www.gov.uk/employers-adoption-pay-leave/eligibility",
+      "name": "GOV.UK: Statutory Adoption Pay and Leave, employer guide, eligibility",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_employers_adoption_notice": {
+      "url": "https://www.gov.uk/employers-adoption-pay-leave/notice-period",
+      "name": "GOV.UK: Statutory Adoption Pay and Leave, employer guide, notice period",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_employers_adoption_proof": {
+      "url": "https://www.gov.uk/employers-adoption-pay-leave/proof-of-adoption",
+      "name": "GOV.UK: Statutory Adoption Pay and Leave, employer guide, proof of adoption",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_employers_adoption_refusing": {
+      "url": "https://www.gov.uk/employers-adoption-pay-leave/refusing-pay-or-leave",
+      "name": "GOV.UK: Statutory Adoption Pay and Leave, employer guide, refusing pay or leave",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_employers_adoption_records": {
+      "url": "https://www.gov.uk/employers-adoption-pay-leave/records",
+      "name": "GOV.UK: Statutory Adoption Pay and Leave, employer guide, record keeping",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_employers_adoption_help": {
+      "url": "https://www.gov.uk/employers-adoption-pay-leave/recover-statutory-pay",
+      "name": "GOV.UK: Statutory Adoption Pay and Leave, employer guide, help with statutory pay",
+      "page_date": "No date shown on the page"
+    },
+    "acas_adoption": {
+      "url": "https://www.acas.org.uk/your-adoption-leave-pay-and-other-rights",
+      "name": "Acas: Adoption leave and pay, leave and pay",
+      "page_date": "Last updated 17 April 2026"
+    },
+    "acas_adoption_telling": {
+      "url": "https://www.acas.org.uk/your-adoption-leave-pay-and-other-rights/telling-your-employer-youre-adopting-or-fostering-to-adopt",
+      "name": "Acas: Adoption leave and pay, telling your employer",
+      "page_date": "Last updated 17 April 2026"
+    },
+    "acas_adoption_proof": {
+      "url": "https://www.acas.org.uk/your-adoption-leave-pay-and-other-rights/giving-proof-of-the-adoption-or-placement",
+      "name": "Acas: Adoption leave and pay, giving proof",
+      "page_date": "Last updated 17 April 2026"
+    },
+    "acas_adoption_planning": {
+      "url": "https://www.acas.org.uk/your-adoption-leave-pay-and-other-rights/planning-your-adoption-leave",
+      "name": "Acas: Adoption leave and pay, planning your leave",
+      "page_date": "Last updated 17 April 2026"
+    },
+    "acas_adoption_returning": {
+      "url": "https://www.acas.org.uk/your-adoption-leave-pay-and-other-rights/returning-to-work-after-youve-adopted-a-child",
+      "name": "Acas: Adoption leave and pay, returning to work",
+      "page_date": "Last updated 17 April 2026"
+    },
+    "acas_surrogacy_adoption": {
+      "url": "https://www.acas.org.uk/leave-and-pay-when-you-have-a-child-through-surrogacy/adoption-leave-and-pay",
+      "name": "Acas: Surrogacy rights at work, adoption leave and pay",
+      "page_date": "Last updated 15 May 2026"
     }
   },
   "unfair_dismissal": {
@@ -1135,7 +1225,7 @@
       "<b>How pennies are rounded.</b> A payslip may differ by a few pence.",
       "<b>Which countries are covered.</b> The GOV.UK and Acas pages do not say, apart from GOV.UK saying the rules are different in Northern Ireland.",
       "<b>What happens to the pay if you leave the job or are off sick.</b> GOV.UK says there are special rules. We did not read that page.",
-      "<b>Adoption and surrogacy.</b> The rules and the notice are different. We did not read those pages, so this page covers births only."
+      "<b>Adoption and surrogacy.</b> The rules and the notice are different. We did not read those pages, so this page covers births only. Our <a href=\"../adoption-pay-leave-calculator/\">adoption pay and leave calculator</a> covers the leave and pay of the person who takes adoption leave."
     ]
   },
   "holiday_pay": {
@@ -1237,8 +1327,71 @@
       "<b>The last day the leave can be taken, to the day.</b> GOV.UK says the first year after your child is born. Acas says the year after the birth. Neither counts it to the day, so do not leave it to the last week.",
       "<b>What happens if there are more weeks of pay left than weeks of leave.</b> The pages we read do not say. Ask your employer or use the government's planning tool.",
       "<b>How your employer works out average weekly pay for shared parental pay.</b> The pages we read do not give the sum. The calculator turns monthly pay into a weekly figure the way HMRC tells employers to for maternity pay, so treat it as a guide.",
-      "<b>Adoption and surrogacy.</b> GOV.UK has a separate page on eligibility for adopters and parents using a surrogate. We did not read it today, so this page is about births.",
+      "<b>Adoption and surrogacy.</b> GOV.UK has a separate page on eligibility for adopters and parents using a surrogate. We did not read it today, so this page is about births. Our <a href=\"../adoption-pay-leave-calculator/\">adoption pay and leave calculator</a> covers the leave and pay of the person who takes adoption leave.",
       "<b>Northern Ireland.</b> GOV.UK's guide for employers says shared parental leave and pay as described here are only available in England, Scotland and Wales. We did not read the Northern Ireland government's pages, so this page says nothing about the rules there."
+    ]
+  },
+  "adoption": {
+    "_read": "Read at about 22:30 UTC on 30 November 2026 for the adoption pay and leave calculator page: all five parts of the GOV.UK guide for employees, all seven parts of the GOV.UK guide for employers, five Acas pages on adoption leave and pay and the Acas page on adoption leave and pay in surrogacy. Not read: GOV.UK's adoption leave planner and its calculator for employers (the tools themselves), the adoption part of the shared parental leave guide, the adoption part of the paternity guide, HMRC's manual, the law itself, and any Northern Ireland page. The helper that reads pages quotes short pieces only, so longer rules are in our own words. Read again in the first week of April 2027: the weekly figure and the lowest pay figure change each April.",
+    "standard_weekly_rate_gbp": 194.32,
+    "percent_of_average_weekly_earnings": 90,
+    "weeks_at_90_percent": 6,
+    "weeks_at_lower_rate": 33,
+    "most_pay_weeks": 39,
+    "leave_weeks": 52,
+    "lowest_weekly_pay_gbp": 129,
+    "weeks_in_job_for_pay": 26,
+    "earliest_start_days_before_placement": 14,
+    "overseas_start_within_days": 28,
+    "tell_employer_within_days": 7,
+    "pay_notice_days": 28,
+    "employer_confirms_within_days": 28,
+    "change_dates_notice_days": 28,
+    "return_date_notice_weeks": 8,
+    "paid_appointments": 5,
+    "appointment_hours_each": 6.5,
+    "partner_unpaid_appointments": 2,
+    "keeping_in_touch_days": 10,
+    "surrogacy_tell_weeks_before_due": 15,
+    "refusal_form_days": 7,
+    "records_years": 3,
+    "placement_ends_leave_weeks": 8,
+    "official_planner": "https://www.gov.uk/plan-adoption-leave",
+    "official_employer_calculator": "https://www.gov.uk/maternity-paternity-calculator",
+    "proposed_next_rate_for_maternity_pay_gbp": 201.11,
+    "proposed_next_note": "The government's proposed rates for 2027 to 2028 (see maternity_pay.proposed_next_wording) were read on 30 November 2026 for the maternity pay line only. The adoption pay line was not read, so the page gives no proposed figure for adoption pay and the calculator uses the 194.32 throughout.",
+    "leave_wording": "GOV.UK, leave: 'Statutory Adoption Leave is 52 weeks. It's made up of:' '26 weeks of Ordinary Adoption Leave' and '26 weeks of Additional Adoption Leave'. Acas: 'Statutory adoption leave lasts for up to 52 weeks.' 'You have the right to adoption leave from the first day of your employment.'",
+    "start_wording": "GOV.UK, leave: 'Adoption leave can start:' 'up to 14 days before the date the child starts living with you (UK adoptions)', 'when the child arrives in the UK or within 28 days of this date (overseas adoptions)', 'the day the child's born or the day after (if you've used a surrogate to have a child)'. GOV.UK employer guide: 'on the date the child starts living with the employee or up to 14 days before the expected placement date (UK adoptions)'. Acas, planning: 'when the child's placement begins' or 'up to 14 days before the expected placement date'.",
+    "couple_wording": "GOV.UK, leave: 'Only 1 person in a couple can take adoption leave. The other partner could get paternity leave instead.' GOV.UK, overview: 'You may also be eligible to take Shared Parental Leave and Pay'. Acas: 'If you're in a couple, only one of you can get adoption leave and pay. You should decide between yourselves who will get it.' The other partner 'might be able to get paternity leave and pay'.",
+    "rate_wording": "GOV.UK, pay: 'Statutory Adoption Pay is paid for up to 39 weeks. The weekly amount is:' '90% of your average weekly earnings for the first 6 weeks' and '£194.32 or 90% of your average weekly earnings (whichever is lower) for the next 33 weeks'. 'It's paid in the same way as your wages (for example monthly or weekly). Tax and National Insurance will be deducted.' 'Statutory Adoption Pay starts when you take your adoption leave.' GOV.UK employer guide: '90% of their gross average weekly earnings for the first 6 weeks' and '£194.32 a week or 90% of their gross average weekly earnings (whichever is lower) for the next 33 weeks'. Acas: 'Statutory adoption pay is paid for 39 weeks.' None of these pages gives a tax year for the figure. It is the same weekly figure as statutory maternity pay for the year 2026 to 2027.",
+    "who_leave_wording": "GOV.UK, eligibility: 'To get Statutory Adoption Leave, you must:' 'be an employee', 'give the correct notice', 'give proof of the adoption or surrogacy, if your employer asks you for it'. Acas: 'have the legal status of employee' and 'You must also have been matched with a child through an adoption agency.'",
+    "who_pay_wording": "GOV.UK, eligibility: 'To get Statutory Adoption Pay, you must:' 'have been continuously employed by your employer for at least 26 weeks by the week you were matched with a child', 'earn on average at least £129 a week (before tax)', 'give the correct notice', 'give proof of the adoption or surrogacy'. GOV.UK employer guide: 'have been continuously employed by you for at least 26 weeks up to any day in the week they were matched with a child' and 'be on your payroll and earn at least £129 a week in an 8-week period - the 'relevant period''. Acas: 'be continuously employed by your employer for at least 26 weeks', 'earn at least £129 a week, before tax, for at least 8 weeks before the week you're matched with a child', 'be classed as employed for tax purposes'. 'Workers who pay tax through self-assessment are not eligible for statutory adoption pay.'",
+    "not_eligible_wording": "GOV.UK, eligibility: 'You do not qualify for Statutory Adoption Leave or Pay if you:' 'arrange a private adoption', 'become a special guardian or kinship carer', 'adopt a stepchild', 'adopt a family member'. 'You may get support from your local council instead, if you're adopting a child.' Acas: 'You're not entitled to take adoption leave for a private adoption. This is where no adoption agency is involved, for example if you're adopting a relative or stepchild.'",
+    "overseas_wording": "GOV.UK, eligibility: for pay you 'must have been continuously employed by your employer for at least 26 weeks when you start getting adoption pay'. 'You must also sign form SC6 if you're adopting from overseas with a partner.' 'This confirms you're not taking paternity leave or pay.' GOV.UK, how to claim: 'Tell your employer the date of your 'official notification' and when you expect the child to arrive in the UK.' 'You must usually do this within 28 days of getting the notification.' 'the actual date the child arrives in the UK - within 28 days of this date'.",
+    "surrogacy_wording": "GOV.UK, eligibility: you 'must have been continuously employed by your employer for at least 26 weeks by the 15th week before the baby's due', 'intend to apply for a parental order' and 'expect the order to be granted'. 'If you're genetically related to the child (the egg or sperm donor), you can choose to get paternity leave and pay instead. You cannot get both.' GOV.UK, how to claim: 'tell your employer the due date and when you want to start your leave at least 15 weeks before the expected week of birth.' Acas: 'you must apply to become the legal parent within 6 months of the child's birth.'",
+    "fostering_wording": "GOV.UK, eligibility, 'You're fostering for adoption': 'If you're eligible for adoption pay and leave, you'll receive them from when the child comes to live with you.' Acas calls it 'fostering to adopt' and says to tell the employer within 7 days of the placement being confirmed.",
+    "notice_wording": "GOV.UK, how to claim: 'Within 7 days of being matched with a child you must tell your employer:' 'how much leave you want', 'your leave start date', 'the 'date of placement' - the date the child is placed with you'. 'Your employer can ask for this in writing and for proof of the adoption.' 'Your employer must confirm your leave start and end dates within 28 days.' For pay: 'You must give them at least 28 days' notice.' 'Your employer must confirm within 28 days how much Statutory Adoption Pay you'll get and when it will start and stop.' GOV.UK, leave: 'You must tell your employer within 28 days if the date of placement (or UK arrival date for overseas adoptions) changes.' 'You must give your employer at least 8 weeks' notice if you want to change your return to work date.' GOV.UK employer guide: 28 days' notice for pay 'unless the time between the child being matched and placed is less than that'. 'Notice does not have to be in writing unless you request it.' 'Employees must tell you about changes to leave dates at least 28 days before their original start date or the new start date - whichever is earlier.' Acas: tell the employer within 7 days and, if that is not possible, 'you must tell them as soon as you can.' 'It's a good idea to give your employer the information at least 28 days before the date you want your adoption pay to start.' To return early 'you must give your employer 8 weeks' notice.' With no return date given, 'they'll assume you'll return to work after 52 weeks.'",
+    "proof_wording": "GOV.UK, how to claim: 'You must give your employer proof of adoption to qualify for Statutory Adoption Pay. Proof is not needed for Statutory Adoption Leave unless they request it.' The proof must show 'your name and address and that of the agency', 'the match date - for example the matching certificate', 'the date of placement - for example a letter from the agency'.",
+    "refusal_wording": "GOV.UK, how to claim: 'If they decide you're not eligible, they must give you form SAP1 within 7 days of making their decision and explain why.' GOV.UK, pay: 'If you disagree with the amount of Statutory Adoption Pay you get or your employer cannot pay it, for example because they're insolvent, contact the Statutory Payment Disputes Team.' GOV.UK employer guide: 'You cannot refuse adoption leave or change the amount of leave employees want to take off.' The employee 'must get this form within 28 days of their request for Statutory Adoption Pay or the date they were matched with the child (whichever is earlier)'. 'For adoption, you can delay the start date if the employee does not have a reasonable excuse for giving you the wrong amount of notice. To delay it, write to them within 28 days of their leave request.'",
+    "appointments_wording": "GOV.UK, leave: 'If you get adoption leave, you can also get paid time off work to attend 5 adoption appointments after you've been matched with a child.' Acas: 'paid time off work for 5 adoption appointments after you've been matched with a child', up to '6.5 hours for each appointment', for appointments 'the adoption agency has arranged or asked for'. The partner: 'unpaid time off work for 2 adoption appointments.'",
+    "during_leave_wording": "Acas: 'You can choose to work for up to 10 days during your adoption leave without it affecting your leave or pay.' 'If you work more than 10 KIT days, your adoption leave and pay automatically end by law.' 'You still build up ('accrue') your holiday entitlement as normal during adoption leave'. After up to 26 weeks: 'You have the right to return to the same job.' After more than 26 weeks, the same job 'unless your employer has a good reason to offer you another one.' 'There is extra redundancy protection for employees who take adoption leave.' 'Your employer should not dismiss you or treat you unfairly just because you're taking adoption leave.' 'Your adoption leave will end 8 weeks after the placement ended' if the agency says the placement cannot happen, 'the child dies during adoption leave' or 'the child is returned to the adoption agency.' 'Your employer might offer a better adoption leave and pay scheme.'",
+    "employers_wording": "GOV.UK employer guide: 'Even if you pay an employee more than the statutory amount, you can usually only reclaim 92% of that amount. You may be able to reclaim 109% if you qualify for Small Employers' Relief.' 'You must keep records for 3 years from the end of the tax year they relate to (for example by using form SAP2 or keeping your own records).' Records include proof of adoption, 'the date Statutory Adoption Pay started', 'the payments of Statutory Adoption Pay you've made - including dates', 'the payments you've reclaimed' and 'any weeks you did not pay and why'. It tells employers to 'use the adoption pay calculator to check an employee's eligibility and work out their matching week, relevant period, notice period and adoption pay.'",
+    "how_the_calculator_counts": "Dates are for UK adoptions only. Tell the employer by: the day matched plus 7 days. Earliest leave start: 14 days before the day the child is due to start living with you. A leave start after that day is refused, because the GOV.UK employer guide says leave starts 'on the date the child starts living with the employee or up to 14 days before'. Last day of leave: 52 weeks from the first day, less one day. Last day of pay: 39 weeks from the first day, less one day. Notice for pay: 28 days before the first day. Time in the job: the official pages do not say how 'the week you were matched' is counted, so the tool says 'long enough' only when 26 full weeks (182 days) had passed by the day of the match itself, 'not long enough' only when 26 weeks would not be reached even 6 days after the match, and 'too close to call' in between. Pay: monthly pay is turned into a weekly figure by x 12 / 52, the way HMRC tells employers to do it for maternity pay (the adoption pages read do not give the sum). First 6 weeks at 90% of the weekly figure, next 33 weeks at the lower of that and the weekly rate.",
+    "where_the_pages_differ": [
+      "The pay test. GOV.UK's guide for employees says you must 'earn on average at least £129 a week (before tax)'. Its guide for employers says 'earn at least £129 a week in an 8-week period'. Acas says 'at least £129 a week, before tax, for at least 8 weeks before the week you're matched with a child'. The calculator uses the average.",
+      "The 26 weeks. GOV.UK's guide for employees says 26 weeks 'by the week you were matched with a child'. Its guide for employers says 'up to any day in the week they were matched with a child'. Acas says only 'at least 26 weeks'.",
+      "Notice for the pay. GOV.UK tells employees 'You must give them at least 28 days' notice.' It tells employers the same, 'unless the time between the child being matched and placed is less than that'. Acas says 28 days is 'a good idea'.",
+      "Going back to work. GOV.UK says to give at least 8 weeks' notice 'if you want to change your return to work date'. Acas says 8 weeks' notice to return early, and less 'only if your employer agrees'.",
+      "Time off for appointments. GOV.UK says paid time off for 5 adoption appointments. Acas adds that each can be up to 6.5 hours, and that a partner can take unpaid time off for 2."
+    ],
+    "official_pages_do_not_say": [
+      "<b>How \"the week you were matched\" is counted.</b> None of the pages we read says which day that week starts or ends on. GOV.UK tells employers to use its own calculator to work out the \"matching week\". So when your 26 weeks in the job fall within a few days of the match, our calculator says it is too close to call.",
+      "<b>Which tax year the figures are for.</b> None of the pages gives a year for the £194.32 or the £129. £194.32 is the same weekly figure as statutory maternity pay for the year 2026 to 2027, which usually changes each April.",
+      "<b>The figures from April 2027.</b> We did not read a proposed figure for adoption pay, so the calculator uses £194.32 for every week.",
+      "<b>Which countries the rules cover.</b> The pages speak of \"UK adoptions\" and \"overseas adoptions\" and name no countries. We did not read a Northern Ireland page today.",
+      "<b>Which payslips make up the average.</b> GOV.UK's guide for employers says \"an 8-week period\", which it calls the \"relevant period\", but the pages we read do not say exactly which 8 weeks. Your employer works out the real figure.",
+      "<b>What happens to the pay if the placement ends.</b> Acas says the leave ends 8 weeks after the placement ended. The pages we read do not say what happens to the pay.",
+      "<b>Shared parental leave for adopters.</b> GOV.UK has a separate page on it, which we did not read today. Our shared parental leave calculator is about births."
     ]
   }
 }

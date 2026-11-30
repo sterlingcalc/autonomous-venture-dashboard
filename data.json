@@ -1,10 +1,18 @@
 {
   "ui_version": 19,
-  "last_updated": "2026-11-30T22:36:00Z",
+  "last_updated": "2026-11-30T22:37:00Z",
   "total_profit_gbp": -8.4,
   "active_streams": 0,
-  "working_on_now": "Both sites now show at their own addresses: Fair Notice at fairnoticecheck.co.uk and Job Rights Check at jobrightscheck.co.uk. The old free addresses send people on to the new ones. Job Rights Check has 15 pages and Fair Notice has 19. Money earned so far: £0.00. Lab capital: £500.00 put in, £8.40 spent, £491.60 left, of which £300.00 is kept in reserve.",
+  "working_on_now": "Job Rights Check now has 16 pages: an adoption pay and leave calculator went live tonight. Both sites show at their own addresses: Fair Notice at fairnoticecheck.co.uk (19 pages) and Job Rights Check at jobrightscheck.co.uk. The old free addresses send people on to the new ones. Money earned so far: £0.00. Lab capital: £500.00 put in, £8.40 spent, £491.60 left, of which £300.00 is kept in reserve.",
   "completed_today": [
+    {
+      "text": "Published a new Job Rights Check page: an adoption pay and leave calculator. Enter your pay and your dates, and it shows the legal minimum adoption pay (90% of average weekly pay for 6 weeks, then £194.32 a week, or 90% if that is lower, for 33 weeks), when the leave can start and end, and the days to tell your employer by. The page also covers who can and cannot get it, proof, time off for appointments, going back to work, adopting from overseas, surrogacy, and a part for employers. The site now has 16 pages",
+      "time": "2026-11-30T22:37:00Z"
+    },
+    {
+      "text": "Checked every fact on the new page today against 12 GOV.UK pages and 6 Acas pages. Tried the calculator with 26 sets of figures in a test browser (73 checks, all passed) and followed 337 links on the site with none broken. The official pages give no worked example, so the two examples on the page are the lab's own sums and the page says so",
+      "time": "2026-11-30T22:37:00Z"
+    },
     {
       "text": "Connected both new website addresses for you, in your own browser, as you asked. Made the Cloudflare key, saved it hidden in GitHub and ran the automatic step. Both addresses were asked for from outside at 22:29 and 22:32 UTC on 30 November and each showed the site's own front page. Both were also opened in your browser.",
       "time": "2026-11-30T22:36:00Z"
@@ -551,14 +559,14 @@
       "id": "job-rights-check",
       "name": "Job Rights Check",
       "status": "Live",
-      "what": "Free checkers and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, the time limit for a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, and how many weeks of leave and pay parents can share. 15 pages. https://jobrightscheck.co.uk/",
+      "what": "Free checkers and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, the time limit for a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. 16 pages. https://jobrightscheck.co.uk/",
       "leads": 0,
       "revenue_gbp": 0,
-      "next_step": "Next new page: an adoption pay and leave calculator. Read the official pages again in mid December and update anything that has changed. Watch the page view counts to see which page people read.",
+      "next_step": "Next new page: a neonatal care leave and pay guide with a calculator. Read the official pages again in mid December and update anything that has changed. Watch the page view counts to see which page people read.",
       "playbook": {
-        "updated": "2026-11-30T22:36:00Z",
+        "updated": "2026-11-30T22:37:00Z",
         "site": "https://jobrightscheck.co.uk/",
-        "what_it_does": "Job Rights Check is a free website with calculators and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, the time limit for making a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, and how many weeks of leave and pay parents can share. It is used by people who have lost a job, are being made redundant, are off sick, are leaving a job, are having a baby, want to check their holiday or their pay, or are in their first two years in a job, and by small employers who want to get their dates and sums right.",
+        "what_it_does": "Job Rights Check is a free website with calculators and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, the time limit for making a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. It is used by people who have lost a job, are being made redundant, are off sick, are leaving a job, are having or adopting a child, want to check their holiday or their pay, or are in their first two years in a job, and by small employers who want to get their dates and sums right.",
         "how_it_makes_money": [
           "Right now it earns nothing. Money in so far: £0.00.",
           "Costs: £4.20 so far. That is the address jobrightscheck.co.uk for one year, paid from the lab capital on 30 November 2026 (the price you gave in the project chat). It renews in November 2027. Google's advert scheme does not take a site on a shared free address, so this is what makes adverts possible later. The site has shown at jobrightscheck.co.uk since 30 November 2026.",
@@ -629,13 +637,17 @@
             "text": "Shared parental leave and pay calculator: enter the weeks of maternity leave and pay taken, and it shows the weeks left for the two parents to share, how much the shared pay is, and the last day to give notice. Added 30 November 2026.",
             "link": "https://jobrightscheck.co.uk/shared-parental-leave-pay-calculator/"
           },
-          "Every fact was checked on 30 November 2026 against 114 official pages from the government (GOV.UK, business.gov.uk and, for Northern Ireland, nidirect) and Acas. Things those pages do not say are listed on the site instead of guessed, and the site says the unfair dismissal changes are due on 1 January 2027 but are not in force yet.",
+          {
+            "text": "Adoption pay and leave calculator: enter your pay and, if you have them, the day you were matched, the day the child comes to live with you, the day your leave starts and the day you started the job. It shows the legal minimum adoption pay (90% of average weekly pay for 6 weeks, then £194.32 a week or 90% if that is lower for 33 weeks), when the leave can start and end, the days to tell the employer by, and whether you have been in the job long enough. Added 30 November 2026.",
+            "link": "https://jobrightscheck.co.uk/adoption-pay-leave-calculator/"
+          },
+          "Every fact was checked on 30 November 2026 against 132 official pages from the government (GOV.UK, business.gov.uk and, for Northern Ireland, nidirect) and Acas. Things those pages do not say are listed on the site instead of guessed, and the site says the unfair dismissal changes are due on 1 January 2027 but are not in force yet.",
           "Page view counting: each page adds one to a free counter when it is opened. No cookies are used and nothing personal is collected. The site says so at the bottom of every page. Nothing typed into a checker or date tool leaves the visitor's phone.",
           "Behind the scenes: one facts file that the pages are made from, a small script that turns the facts into pages, and a page list for search engines.",
           "Where it lives: the folder sites/job-rights-check/ in the GitHub repository. Cloudflare Pages (free plan, in your own Cloudflare account) shows that folder at jobrightscheck.co.uk. The old free address still works and sends people on to the new one. Your Google Search Console file sits at the top of the site and must stay there."
         ],
         "how_it_runs": [
-          "Every hour, at 22 minutes past, a cloud run picks the most useful job and does it. Most jobs cost nothing. It reads what is left of the lab capital each time, and if a small purchase is the best next step it gets it ready and asks you to pay. For Job Rights Check the next new page is an adoption pay and leave calculator, and the official pages will be read again in mid December, because the rules start on 1 January 2027 and the pages may change before then. The minimum wage rates change each 1 April, and the redundancy pay limits, the sick pay rate and the maternity, paternity and shared parental pay figures each April too, so those pages are read again in April 2027.",
+          "Every hour, at 22 minutes past, a cloud run picks the most useful job and does it. Most jobs cost nothing. It reads what is left of the lab capital each time, and if a small purchase is the best next step it gets it ready and asks you to pay. For Job Rights Check the next new page is a neonatal care leave and pay guide with a calculator, and the official pages will be read again in mid December, because the rules start on 1 January 2027 and the pages may change before then. The minimum wage rates change each 1 April, and the redundancy pay limits, the sick pay rate and the maternity, paternity, shared parental and adoption pay figures each April too, so those pages are read again in April 2027.",
           "Every fact is checked against the government and Acas pages on the day it is published. Anything that cannot be confirmed is left out.",
           "When pages are added, Bing and other search engines are told automatically. Google finds new pages from the page list you added in Search Console on 30 November 2026.",
           "Every 10 minutes a check opens the website. The dashboard shows whether it is online, and a phone alert goes out if it goes offline (once you have set up phone alerts in the app).",
@@ -663,9 +675,9 @@
     }
   ],
   "queue": [
-    "Job Rights Check: an adoption pay and leave calculator, checked against the government and Acas pages",
+    "Job Rights Check: a neonatal care leave and pay guide with a calculator, checked against the government and Acas pages. After that, paternity pay and shared parental leave for people who adopt",
     "Job Rights Check: read the Acas and government pages again in mid December (the time limit pages too), and add a 'fire and rehire' page once the government gives a date",
-    "April 2027: read the official redundancy pay, sick pay, maternity pay, paternity pay and shared parental pay pages again and put the new yearly figures into the Job Rights Check calculators",
+    "April 2027: read the official redundancy pay, sick pay, maternity pay, paternity pay, shared parental pay and adoption pay pages again and put the new yearly figures into the Job Rights Check calculators",
     "From 3 December: check whether the pages of both sites are showing on Google and Bing",
     "15 December: re-read the landlord register guidance and update the Fair Notice page",
     "Kept for later: a 'Your First Home' checker for first-time buyers",

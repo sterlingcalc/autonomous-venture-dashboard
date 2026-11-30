@@ -455,6 +455,17 @@ def src_line(keys):
         "govuk_employers_spl_help": "its page on help with statutory pay",
         "acas_spl": "Acas on how shared parental leave works", "acas_spl_eligibility": "Acas on checking eligibility",
         "acas_spl_pay": "Acas on shared parental pay", "acas_spl_planning": "Acas on planning leave",
+        "govuk_adoption": "GOV.UK on adoption pay and leave", "govuk_adoption_leave": "GOV.UK on adoption leave",
+        "govuk_adoption_pay": "GOV.UK on adoption pay", "govuk_adoption_eligibility": "GOV.UK on who can get it",
+        "govuk_adoption_claim": "GOV.UK on how to claim",
+        "govuk_employers_adoption": "the GOV.UK Statutory Adoption Pay and Leave guide for employers",
+        "govuk_employers_adoption_eligibility": "its page on eligibility", "govuk_employers_adoption_notice": "its page on notice",
+        "govuk_employers_adoption_proof": "its page on proof of adoption",
+        "govuk_employers_adoption_refusing": "its page on refusing pay or leave",
+        "govuk_employers_adoption_records": "its page on records", "govuk_employers_adoption_help": "its page on help with statutory pay",
+        "acas_adoption": "Acas on adoption leave and pay", "acas_adoption_telling": "Acas on telling your employer",
+        "acas_adoption_proof": "Acas on giving proof", "acas_adoption_planning": "Acas on planning your adoption leave",
+        "acas_adoption_returning": "Acas on returning to work", "acas_surrogacy_adoption": "Acas on adoption leave and pay in surrogacy",
     }
     links = [f'<a href="{SRC[k]}" rel="noopener">{names[k]}</a>' for k in keys]
     return "<p>Sources: " + ", ".join(links[:-1]) + " and " + links[-1] + f". Checked on {CHECKED}.</p>"
@@ -488,6 +499,7 @@ ALL_PAGES = [
     ("maternity-pay-calculator/", "Maternity pay calculator: how much statutory maternity pay will I get?"),
     ("paternity-pay-calculator/", "Paternity pay calculator: how much statutory paternity pay will I get?"),
     ("shared-parental-leave-pay-calculator/", "Shared parental leave and pay calculator: how many weeks can we share?"),
+    ("adoption-pay-leave-calculator/", "Adoption pay and leave calculator: how much statutory adoption pay will I get?"),
 ]
 
 DAY_ONE = "\n".join(f"<li>{e(x)}</li>" for x in facts["first_months"]["day_one_rights"])
@@ -2513,6 +2525,7 @@ g10 = f"""
 <li>GOV.UK also says you could get a £500 Sure Start Maternity Grant, usually if it is your first child.</li>
 <li><b>Your partner</b> may be able to get paternity pay and leave. Our <a href="../paternity-pay-calculator/">paternity pay calculator</a> shows how much and who qualifies.</li>
 <li><b>Sharing the leave:</b> if you end your maternity leave or pay early, the weeks left over may be shared with your partner. Our <a href="../shared-parental-leave-pay-calculator/">shared parental leave and pay calculator</a> shows how many weeks.</li>
+<li><b>Adopting a child?</b> The weekly figures are the same, but the dates and the tests are different. See our <a href="../adoption-pay-leave-calculator/">adoption pay and leave calculator</a>.</li>
 </ul>
 
 <h2>Extra pay from your employer</h2>
@@ -3432,6 +3445,353 @@ guide("shared-parental-leave-pay-calculator/",
        "govuk_employers_spl_help", "acas_spl", "acas_spl_eligibility", "acas_spl_pay", "acas_spl_planning"],
       SHARED_JS)
 
+# ---------- Guide 14: adoption pay and leave calculator ----------
+# Facts: facts.json "adoption". Read on GOV.UK (employee and employer guides) and Acas on the CHECKED date.
+# How the calculator counts (see "how_the_calculator_counts" there). It is for UK adoptions only.
+#  - Tell the employer by: the day matched plus 7 days. Earliest leave start: 14 days before the placement day.
+#  - Leave: 52 weeks from its first day. Pay: 39 weeks from the same day. Notice for pay: 28 days before.
+#  - Time in the job: the official pages do not say how "the week you were matched" is counted. So "long enough"
+#    is only given when 26 full weeks had passed by the day of the match, "not long enough" only when 26 weeks
+#    would not be reached even 6 days after it, and "too close to call" in between.
+#  - Pay: 90% of the average weekly figure for 6 weeks, then the lower of that and the weekly rate for 33 weeks.
+#    Each weekly figure is rounded to the penny before it is multiplied, so the sum shown adds up.
+# To change a figure, change facts.json and run this script.
+AD = facts["adoption"]
+AD_RATE = f'£{AD["standard_weekly_rate_gbp"]:,.2f}'
+AD_LEL = f'£{AD["lowest_weekly_pay_gbp"]}'
+AD_W1 = AD["weeks_at_90_percent"]
+AD_W2 = AD["weeks_at_lower_rate"]
+AD_NOT = "\n".join(f"<li>{x}</li>" for x in AD["official_pages_do_not_say"])
+AD_DIFFER = "\n".join(f"<li>{e(x)}</li>" for x in AD["where_the_pages_differ"])
+AD_PLANNER = AD["official_planner"]
+AD_EMP_CALC = AD["official_employer_calculator"]
+AD_NEXT_SMP = AD.get("proposed_next_rate_for_maternity_pay_gbp")
+AD_EX_HI = 400
+AD_EX_HI_90 = AD_EX_HI * AD["percent_of_average_weekly_earnings"] / 100
+AD_EX_HI_FIRST = AD_EX_HI_90 * AD_W1
+AD_EX_HI_REST = AD["standard_weekly_rate_gbp"] * AD_W2
+AD_EX_LO = 200
+AD_EX_LO_90 = AD_EX_LO * AD["percent_of_average_weekly_earnings"] / 100
+assert AD_EX_HI_90 > AD["standard_weekly_rate_gbp"] > AD_EX_LO_90, "the worked examples no longer sit either side of the weekly rate"
+AD_NEXT_LI = (f'<li><b>From April 2027:</b> the figure usually changes each April. The government\'s <a href="{SRC["dwp_rates_2027"]}" rel="noopener">proposed rates for 2027 to 2028</a> '
+              f'give £{AD_NEXT_SMP:,.2f} a week for maternity pay. We did not read the adoption pay line of that paper, so we give no proposed figure for adoption pay and the calculator uses {AD_RATE} for every week.</li>') if AD_NEXT_SMP else ""
+
+ADOPT_JS = DATE_JS + """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var RATE=__RATE__,PCT=__PCT__,LEL=__LEL__,W1=__W1__,W2=__W2__,LEAVE=__LEAVE__,EARLY=__EARLY__,TELL=__TELL__,PAYN=__PAYN__,JOBW=__JOBW__;
+var APRIL=parseDay('2027-04-01');
+var PLANNER='<a href="__PLANNER__" rel="noopener">GOV.UK\\'s adoption leave planner</a>';
+function r2(n){return Math.round((n+1e-9)*100)/100;}
+function gbp(n){return '£'+r2(n).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function box(cls,big,items){
+  var h='<div class="result '+cls+'"><div class="big">'+big+'</div>';
+  if(items&&items.length)h+='<ul>'+items.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>';
+  $('aout').innerHTML=h+'</div>';$('aout').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function hint(){
+  var m=$('afreq').value==='month';
+  $('apayhint').textContent=m?'Your usual monthly pay before tax. Your employer works out the real average from your payslips.':'Your usual weekly pay before tax. Your employer works out the real average from your payslips.';
+  $('apay').placeholder=m?'e.g. 2000':'e.g. 450';
+}
+$('afreq').addEventListener('change',hint);hint();
+var OTHER='<b>This is for UK adoptions through an adoption agency.</b> Adopting from overseas, using a surrogate or fostering for adoption? The dates are different. See those parts of this page.';
+$('ago').addEventListener('click',function(){
+  var match=parseDay($('amatch').value),place=parseDay($('aplace').value),leave=parseDay($('aleave').value),start=parseDay($('astart').value);
+  var av=$('apay').value.trim(),month=$('afreq').value==='month',pay=av===''?null:parseFloat(av);
+  if(!match&&!place&&!leave&&pay===null){box('warn','Please enter at least one date, or your pay',['Every box can be left empty, but the calculator needs something to work with.']);return;}
+  if(pay!==null&&(isNaN(pay)||pay<=0)){box('warn','Please check your average pay, or leave it empty.');return;}
+  if(match&&place&&place<match){box('warn','The day the child comes to live with you is before the day you were matched',['Please check the two dates.']);return;}
+  var first=place?addDays(place,-EARLY):null;
+  if(leave&&place&&leave<first){box('warn','That is too early for the leave to start',['GOV.UK says adoption leave can start up to 14 days before the date the child starts living with you. For '+nice(place)+' that is '+nice(first)+' at the earliest, by our count.',OTHER]);return;}
+  if(leave&&place&&leave>place){box('warn','That is after the day the child comes to live with you',['GOV.UK tells employers that adoption leave starts on the date the child starts living with the employee, or up to 14 days before. Please pick a day from '+nice(first)+' to '+nice(place)+'.',OTHER]);return;}
+  var job=null,jobLine='';
+  if(start&&match){
+    var done=addDays(start,JOBW*7-1);
+    if(addDays(start,JOBW*7)<=match){job='long';jobLine='<b>Time in the job: long enough for the pay, by our count.</b> You started on '+nice(start)+' and had done 26 full weeks before you were matched on '+nice(match)+'. GOV.UK says you must have been continuously employed for at least 26 weeks by the week you were matched.';}
+    else if(done<=addDays(match,6)){job='close';jobLine='<b>Time in the job: too close to call.</b> You started on '+nice(start)+' and finish 26 weeks in the job on '+nice(done)+', within a few days of the match on '+nice(match)+'. GOV.UK says you need 26 weeks "by the week you were matched", and the official pages do not say how that week is counted. Ask your employer, who can use GOV.UK\\'s calculator for employers.';}
+    else{job='short';jobLine='<b>Time in the job: not long enough for the pay, by our count.</b> You started on '+nice(start)+' and would finish 26 weeks in the job on '+nice(done)+'. That is more than 6 days after the match on '+nice(match)+'. GOV.UK says you must have been continuously employed for at least 26 weeks by the week you were matched.';}
+  }else if(start){jobLine='<b>Time in the job:</b> enter the day you were matched as well, to check the 26 weeks needed for the pay.';}
+  else{jobLine='<b>Time in the job:</b> for the pay, GOV.UK says you must have been continuously employed by your employer for at least 26 weeks by the week you were matched with a child. The leave needs no time in the job.';}
+  var payLines=[],payOk=null,total=0,awe=0;
+  if(pay!==null){
+    awe=month?pay*12/52:pay;
+    if(month)payLines.push('<b>Your pay as a weekly figure: '+gbp(awe)+'.</b> That is '+gbp(pay)+' a month × 12 ÷ 52, the way HMRC tells employers to do it for maternity pay. The adoption pages we read do not give the sum, so treat it as a guide.');
+    if(r2(awe)<LEL){
+      payOk=false;
+      payLines.push('<b>Average pay: too low for the pay, by our count.</b> GOV.UK says you must earn on average at least '+gbp(LEL)+' a week before tax. Yours is '+gbp(awe)+'.');
+    }else{
+      payOk=true;
+      var ninety=r2(awe*PCT/100),flat=ninety>=RATE,lower=flat?RATE:ninety,firstSix=r2(ninety*W1),rest=r2(lower*W2);
+      total=firstSix+rest;
+      payLines.push('<b>First '+W1+' weeks: '+gbp(ninety)+' a week.</b> That is 90% of your average weekly pay of '+gbp(awe)+'. '+W1+' weeks is '+gbp(firstSix)+'.');
+      if(flat)payLines.push('<b>Next '+W2+' weeks: '+gbp(RATE)+' a week.</b> 90% of your average weekly pay is '+gbp(ninety)+', which is not lower than '+gbp(RATE)+', and the law pays whichever is lower. '+W2+' weeks is '+gbp(rest)+'.');
+      else payLines.push('<b>Next '+W2+' weeks: '+gbp(ninety)+' a week.</b> 90% of your average weekly pay is lower than '+gbp(RATE)+', and the law pays whichever is lower. '+W2+' weeks is '+gbp(rest)+'.');
+      payLines.push('<b>Average pay: high enough.</b> GOV.UK says you must earn on average at least '+gbp(LEL)+' a week before tax.');
+    }
+  }
+  var dates=[];
+  if(match)dates.push('<b>Tell your employer by '+nice(addDays(match,TELL))+'.</b> GOV.UK says that within 7 days of being matched you must tell them how much leave you want, your leave start date and the date of placement. Acas says that if that is not possible, you must tell them as soon as you can.');
+  if(place&&!leave)dates.push('<b>Your leave can start on any day from '+nice(first)+' to '+nice(place)+'.</b> GOV.UK says up to 14 days before the date the child starts living with you.');
+  if(leave){
+    var leaveEnd=addDays(leave,LEAVE*7-1),payEnd=addDays(leave,(W1+W2)*7-1),notice=addDays(leave,-PAYN);
+    dates.push('<b>A full 52 weeks of leave would run to '+nice(leaveEnd)+'.</b> Counted from '+nice(leave)+'. You tell your employer how much leave you want. Acas says that if you give no return date, they will assume you return after 52 weeks.');
+    dates.push('<b>39 weeks of pay would run to '+nice(payEnd)+'.</b> GOV.UK says the pay starts when you take your adoption leave. The leave is up to 52 weeks and the pay is for up to 39, so the last 13 weeks of a full year off have no statutory pay.');
+    if(match&&notice<match)dates.push('<b>Notice for the pay: as soon as you can.</b> GOV.UK asks for at least 28 days\\' notice of when you want the pay to start. It tells employers this does not apply when the time between the match and the placement is less than that, which is the case here.');
+    else dates.push('<b>Give notice for the pay by '+nice(notice)+'.</b> GOV.UK says you must give at least 28 days\\' notice of when you want the pay to start. It tells employers this does not apply when the time between the match and the placement is less than that.');
+    if(payOk&&job!=='short'&&addDays(leave,(W1+W2)*7)>=APRIL)dates.push('<b>Weeks paid from April 2027 may be a little different.</b> The weekly figure usually changes each April. We did not read a proposed figure for adoption pay, so this sum uses '+gbp(RATE)+' for every week.');
+  }else if(payOk&&job!=='short'){
+    dates.push('<b>Weeks paid from April 2027 may be a little different.</b> The weekly figure usually changes each April. We did not read a proposed figure for adoption pay, so this sum uses '+gbp(RATE)+' for every week.');
+  }
+  var couple='<b>Only one of you can take it.</b> GOV.UK says only 1 person in a couple can take adoption leave. The other partner could get paternity leave instead.';
+  var items=[];
+  if(payOk===false||job==='short'){
+    items=payLines.filter(function(t){return t.indexOf('First ')<0&&t.indexOf('Next ')<0&&t.indexOf('high enough')<0;});
+    items.push(jobLine);
+    items.push('<b>Your employer decides, not this page.</b> If they say no, GOV.UK says they must give you form SAP1 within 7 days of making their decision and explain why.');
+    items.push('<b>You can still take adoption leave</b> if you are an employee and give the right notice. Acas says it is a right from the first day of your employment.');
+    items.push('GOV.UK says you may get support from your local council instead, if you are adopting a child.');
+    items=items.concat(dates);items.push(couple);items.push(OTHER);
+    box('warn','It looks like you may not get statutory adoption pay from this employer',items);return;
+  }
+  if(payOk){
+    items=payLines.concat([jobLine]).concat(dates);
+    items.push('<b>Tax and National Insurance</b> will be deducted, GOV.UK says. These figures are before tax.');
+    items.push('<b>This is the legal minimum.</b> Acas says your employer might offer a better adoption leave and pay scheme. Check your contract.');
+    items.push('<b>Your employer works out the real figure</b> from your actual payslips. GOV.UK says they must confirm within 28 days how much you will get and when it will start and stop.');
+    items.push(couple);items.push(OTHER);
+    box(job==='close'?'warn':'','Statutory adoption pay: '+gbp(total)+'<br><span style="font-size:17px;font-weight:600">over '+(W1+W2)+' weeks, before tax'+(job==='close'?', if you have been in the job long enough':'')+'</span>',items);return;
+  }
+  items=dates.concat([jobLine]);
+  items.push('<b>Add your pay</b> above to see how much statutory adoption pay the law sets.');
+  items.push(couple);items.push(OTHER);
+  box('','Your adoption leave dates',items);
+});
+})();
+"""
+ADOPT_JS = (ADOPT_JS.replace("__RATE__", str(AD["standard_weekly_rate_gbp"]))
+            .replace("__PCT__", str(AD["percent_of_average_weekly_earnings"]))
+            .replace("__LEL__", str(AD["lowest_weekly_pay_gbp"]))
+            .replace("__W1__", str(AD_W1)).replace("__W2__", str(AD_W2))
+            .replace("__LEAVE__", str(AD["leave_weeks"]))
+            .replace("__EARLY__", str(AD["earliest_start_days_before_placement"]))
+            .replace("__TELL__", str(AD["tell_employer_within_days"]))
+            .replace("__PAYN__", str(AD["pay_notice_days"]))
+            .replace("__JOBW__", str(AD["weeks_in_job_for_pay"]))
+            .replace("__PLANNER__", AD_PLANNER))
+
+g14 = f"""
+<h1>Adoption pay and leave calculator: how much statutory adoption pay will I get?</h1>
+<p class="lead">Enter your pay and your dates. See the legal minimum adoption pay, when your leave can start and end, and the days to tell your employer by. Free, in plain English, for people adopting a child through a UK adoption agency, and for small employers.</p>
+<dl class="facts">
+<div><dt>Leave</dt><dd>Up to {AD["leave_weeks"]} weeks, from your first day in a job</dd></div>
+<div><dt>Pay</dt><dd>Up to {AD["most_pay_weeks"]} weeks</dd></div>
+<div><dt>First {AD_W1} weeks</dt><dd>90% of your average weekly pay</dd></div>
+<div><dt>Next {AD_W2} weeks</dt><dd>{AD_RATE} a week, or 90% of your average weekly pay if that is lower</dd></div>
+</dl>
+
+<div class="card" id="adoption-tool">
+<h2 style="margin-top:0">Work out your adoption pay and dates</h2>
+<label for="afreq">How are you paid?</label>
+<select id="afreq">
+<option value="week">Every week</option>
+<option value="month">Every month</option>
+</select>
+<label for="apay">Your average pay before tax, in pounds (you can leave this empty)<span class="hint" id="apayhint">Your usual weekly pay before tax. Your employer works out the real average from your payslips.</span></label>
+<input type="number" id="apay" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 450">
+<label for="amatch">The day you were matched with a child (you can leave this empty)<span class="hint">The day the adoption agency told you that you had been matched.</span></label>
+<input type="date" id="amatch">
+<label for="aplace">The day the child is expected to start living with you (you can leave this empty)<span class="hint">The agency calls this the date of placement.</span></label>
+<input type="date" id="aplace">
+<label for="aleave">The day you want your leave to start (you can leave this empty)<span class="hint">Up to 14 days before the child starts living with you.</span></label>
+<input type="date" id="aleave">
+<label for="astart">The day you started this job (you can leave this empty)<span class="hint">Used to check the 26 weeks in the job that the pay needs.</span></label>
+<input type="date" id="astart">
+<button id="ago" type="button">Show my adoption pay and dates</button>
+<div id="aout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h2>How much the pay is</h2>
+<ul>
+<li>GOV.UK says Statutory Adoption Pay is paid for <b>up to {AD["most_pay_weeks"]} weeks</b>.</li>
+<li><b>First {AD_W1} weeks:</b> 90% of your average weekly earnings.</li>
+<li><b>Next {AD_W2} weeks:</b> {AD_RATE} or 90% of your average weekly earnings, whichever is lower.</li>
+<li><b>An example:</b> average weekly pay of £{AD_EX_HI}. 90% is {gbp(AD_EX_HI_90)}, so the first {AD_W1} weeks come to £{AD_EX_HI_FIRST:,.2f}. {gbp(AD_EX_HI_90)} is more than {AD_RATE}, so the next {AD_W2} weeks are {AD_RATE} each, which is £{AD_EX_HI_REST:,.2f}. In all £{AD_EX_HI_FIRST + AD_EX_HI_REST:,.2f} before tax.</li>
+<li><b>An example on lower pay:</b> average weekly pay of £{AD_EX_LO}. 90% is {gbp(AD_EX_LO_90)}, which is lower than {AD_RATE}, so all {AD["most_pay_weeks"]} weeks are {gbp(AD_EX_LO_90)} each. In all £{AD_EX_LO_90 * AD["most_pay_weeks"]:,.2f} before tax.</li>
+<li>These two examples are our own sums. The official pages we read give the rule but no worked example.</li>
+<li>GOV.UK says the pay is paid in the same way as your wages, for example monthly or weekly, and that tax and National Insurance will be deducted.</li>
+<li>The pay starts when you take your adoption leave.</li>
+{AD_NEXT_LI}
+</ul>
+
+<h2>How much leave you get</h2>
+<ul>
+<li>GOV.UK says Statutory Adoption Leave is <b>{AD["leave_weeks"]} weeks</b>: 26 weeks of "Ordinary Adoption Leave" and 26 weeks of "Additional Adoption Leave".</li>
+<li>Acas says you have the right to adoption leave <b>from the first day of your employment</b>.</li>
+<li>The leave is up to 52 weeks and the pay is for up to 39. So the last 13 weeks of a full year off have no statutory pay.</li>
+<li><b>Only one of you can take it.</b> GOV.UK says only 1 person in a couple can take adoption leave. Acas says you should decide between yourselves who will get it.</li>
+</ul>
+
+<h2>When the leave can start</h2>
+<ul>
+<li><b>UK adoptions:</b> GOV.UK says up to {AD["earliest_start_days_before_placement"]} days before the date the child starts living with you. It tells employers the leave starts on the date the child starts living with the employee, or up to 14 days before the expected placement date.</li>
+<li><b>Overseas adoptions:</b> when the child arrives in the UK, or within {AD["overseas_start_within_days"]} days of that date.</li>
+<li><b>If you have used a surrogate:</b> the day the child is born, or the day after.</li>
+<li>GOV.UK has <a href="{AD_PLANNER}" rel="noopener">its own planner</a> for working out the dates of your adoption leave.</li>
+</ul>
+
+<h2>Who can get the leave</h2>
+<ul>
+<li>GOV.UK says you must be an employee, give the correct notice, and give proof of the adoption or surrogacy if your employer asks for it.</li>
+<li>Acas says you must also have been matched with a child through an adoption agency.</li>
+<li>No length of time in the job is needed for the leave.</li>
+</ul>
+
+<h2>Who can get the pay</h2>
+<ul>
+<li>GOV.UK says you must have been <b>continuously employed by your employer for at least {AD["weeks_in_job_for_pay"]} weeks</b> by the week you were matched with a child.</li>
+<li>You must <b>earn on average at least {AD_LEL} a week</b> before tax.</li>
+<li>You must give the correct notice, and give proof of the adoption or surrogacy.</li>
+<li>Acas says you must be classed as employed for tax purposes. It says that includes anyone who has their tax paid automatically through PAYE, for example employees and agency workers.</li>
+<li>Acas says workers who pay tax through self-assessment are not eligible for statutory adoption pay.</li>
+<li>If your employer decides you are not eligible, GOV.UK says they must give you form SAP1 within {AD["refusal_form_days"]} days of making their decision and explain why.</li>
+<li>If you disagree with the amount, or your employer cannot pay it, GOV.UK says to contact the Statutory Payment Disputes Team.</li>
+</ul>
+
+<h2>Who cannot get it</h2>
+<p>GOV.UK says you do not qualify for Statutory Adoption Leave or Pay if you:</p>
+<ul>
+<li>arrange a private adoption</li>
+<li>become a special guardian or kinship carer</li>
+<li>adopt a stepchild</li>
+<li>adopt a family member</li>
+</ul>
+<p>GOV.UK says you may get support from your local council instead, if you are adopting a child.</p>
+
+<h2>Telling your employer</h2>
+<ul>
+<li><b>Within {AD["tell_employer_within_days"]} days of being matched</b> with a child, GOV.UK says you must tell your employer how much leave you want, your leave start date and the "date of placement", which is the date the child is placed with you.</li>
+<li>Acas says that if that is not possible, you must tell them as soon as you can.</li>
+<li>Your employer can ask for this in writing, and for proof of the adoption.</li>
+<li>Your employer must confirm your leave start and end dates <b>within {AD["employer_confirms_within_days"]} days</b>.</li>
+<li><b>For the pay,</b> GOV.UK says you must give at least {AD["pay_notice_days"]} days' notice of when you want it to start. It tells employers this does not apply if the time between the child being matched and placed is less than that.</li>
+<li>Your employer must confirm within 28 days how much Statutory Adoption Pay you will get and when it will start and stop.</li>
+<li><b>If the date of placement changes,</b> GOV.UK says you must tell your employer within 28 days.</li>
+<li><b>Proof:</b> GOV.UK says you must give proof of adoption to get the pay. For the leave, proof is only needed if your employer asks. The proof must show your name and address and that of the agency, the match date (for example the matching certificate) and the date of placement (for example a letter from the agency).</li>
+</ul>
+
+<h2>Time off for adoption appointments</h2>
+<ul>
+<li>GOV.UK says that if you get adoption leave, you can also get <b>paid time off work to attend {AD["paid_appointments"]} adoption appointments</b> after you have been matched with a child.</li>
+<li>Acas says each appointment can be up to {AD["appointment_hours_each"]} hours, including travel, and that this is for appointments the adoption agency has arranged or asked for.</li>
+<li>Acas says a partner can take unpaid time off work for {AD["partner_unpaid_appointments"]} adoption appointments.</li>
+</ul>
+
+<h2>During the leave, and going back to work</h2>
+<ul>
+<li><b>Keeping in touch days:</b> Acas says you can choose to work for up to {AD["keeping_in_touch_days"]} days during your adoption leave without it affecting your leave or pay. It says that if you work more than 10, your adoption leave and pay automatically end by law.</li>
+<li><b>Holiday:</b> Acas says you still build up your holiday entitlement as normal during adoption leave. Our <a href="../holiday-entitlement-calculator/">holiday entitlement calculator</a> shows the legal minimum.</li>
+<li><b>Your job:</b> Acas says that after up to 26 weeks of leave you have the right to return to the same job. After more than 26 weeks you return to the same job unless your employer has a good reason to offer you another one.</li>
+<li><b>Changing your return date:</b> GOV.UK says you must give your employer at least {AD["return_date_notice_weeks"]} weeks' notice. Acas says shorter notice is possible only if your employer agrees.</li>
+<li>Acas says there is extra redundancy protection for employees who take adoption leave, and that your employer should not dismiss you or treat you unfairly just because you are taking it.</li>
+</ul>
+
+<h2>Your partner</h2>
+<ul>
+<li>GOV.UK says the other partner could get paternity leave instead. Acas says they might be able to get paternity leave and pay.</li>
+<li>Our <a href="../paternity-pay-calculator/">paternity pay calculator</a> is written for births. We have not yet read the rules for paternity pay in an adoption.</li>
+<li>GOV.UK says you may also be eligible to take Shared Parental Leave and Pay. Our <a href="../shared-parental-leave-pay-calculator/">shared parental leave and pay calculator</a> is written for births too.</li>
+<li>Having a baby instead? See our <a href="../maternity-pay-calculator/">maternity pay calculator</a>. The weekly figures are the same.</li>
+</ul>
+
+<h2>Adopting from overseas</h2>
+<ul>
+<li>GOV.UK says the requirements for the pay are the same, except that you must have been continuously employed by your employer for at least 26 weeks when you start getting adoption pay.</li>
+<li>If you are adopting from overseas with a partner you must also sign form SC6. GOV.UK says this confirms you are not taking paternity leave or pay.</li>
+<li>Tell your employer the date of your "official notification" and when you expect the child to arrive in the UK. GOV.UK says you must usually do this within 28 days of getting the notification.</li>
+<li>Tell them the actual date the child arrives in the UK within 28 days of that date.</li>
+<li>Tell them how much leave you want and your start date, giving 28 days' notice.</li>
+<li>The calculator above is not for overseas adoptions.</li>
+</ul>
+
+<h2>Surrogacy</h2>
+<ul>
+<li>GOV.UK says the requirements for the pay are the same if you are in a surrogacy arrangement, except that you must have been continuously employed by your employer for at least 26 weeks by the 15th week before the baby is due.</li>
+<li>You must also intend to apply for a parental order, and expect the order to be granted.</li>
+<li>Tell your employer the due date and when you want to start your leave at least {AD["surrogacy_tell_weeks_before_due"]} weeks before the expected week of birth.</li>
+<li>Acas says you must apply to become the legal parent within 6 months of the child's birth.</li>
+<li>GOV.UK says that if you are genetically related to the child (the egg or sperm donor), you can choose to get paternity leave and pay instead. You cannot get both.</li>
+<li>The calculator above is not for surrogacy.</li>
+</ul>
+
+<h2>Fostering for adoption</h2>
+<ul>
+<li>GOV.UK says that if you are eligible for adoption pay and leave, you will receive them from when the child comes to live with you.</li>
+<li>Acas says to tell your employer within 7 days of the placement being confirmed, and that the proof can be a letter from the adoption agency.</li>
+</ul>
+
+<h2>If the placement ends</h2>
+<ul>
+<li>Acas says your adoption leave will end {AD["placement_ends_leave_weeks"]} weeks after the placement ended if the agency says the placement cannot happen, if the child dies during adoption leave, or if the child is returned to the adoption agency.</li>
+<li>The pages we read do not say what happens to the pay.</li>
+</ul>
+
+<h2>For employers</h2>
+<ul>
+<li>GOV.UK says you cannot refuse adoption leave or change the amount of leave employees want to take off.</li>
+<li>You can refuse Statutory Adoption Pay if the employee does not qualify. Give them form SAP1 within 7 days of your decision. They must get it within 28 days of their request for the pay or the date they were matched with the child, whichever is earlier.</li>
+<li>GOV.UK says you can delay the start of the leave if the employee has no reasonable excuse for giving the wrong amount of notice. To delay it, write to them within 28 days of their leave request.</li>
+<li>You have 28 days to write to the employee confirming their leave start and end date.</li>
+<li>Notice does not have to be in writing unless you ask for it.</li>
+<li><b>Getting the money back:</b> GOV.UK says you can usually reclaim 92% of the pay, and may be able to reclaim 109% if you qualify for Small Employers' Relief.</li>
+<li><b>Records:</b> keep them for {AD["records_years"]} years from the end of the tax year they relate to. They include the proof of adoption, the date the pay started, the payments you made and reclaimed, and any weeks you did not pay and why.</li>
+<li>GOV.UK has <a href="{AD_EMP_CALC}" rel="noopener">its own calculator for employers</a>, which it says works out the matching week, the relevant period, the notice period and the adoption pay.</li>
+</ul>
+
+<h2>Where the official pages differ</h2>
+<ul>
+{AD_DIFFER}
+</ul>
+
+<h2>What the official pages do not say</h2>
+<ul>
+{AD_NOT}
+</ul>
+"""
+faq14 = [
+    ("How much is statutory adoption pay?",
+     f"GOV.UK says it is 90% of your average weekly earnings for the first {AD_W1} weeks, then {AD_RATE} or 90% of your average weekly earnings, whichever is lower, for the next {AD_W2} weeks."),
+    ("How long is adoption leave?",
+     "GOV.UK says Statutory Adoption Leave is 52 weeks: 26 weeks of Ordinary Adoption Leave and 26 weeks of Additional Adoption Leave. Statutory Adoption Pay is paid for up to 39 weeks."),
+    ("How long do I need to be in my job to get adoption pay?",
+     "GOV.UK says you must have been continuously employed by your employer for at least 26 weeks by the week you were matched with a child. Acas says the leave is a right from the first day of your employment."),
+    ("How much do I need to earn to get adoption pay?",
+     f"GOV.UK says you must earn on average at least {AD_LEL} a week before tax."),
+    ("When can adoption leave start?",
+     "For UK adoptions, GOV.UK says up to 14 days before the date the child starts living with you. For overseas adoptions, when the child arrives in the UK or within 28 days of that date. If you have used a surrogate, the day the child is born or the day after."),
+    ("When do I have to tell my employer I am adopting?",
+     "GOV.UK says that within 7 days of being matched with a child you must tell your employer how much leave you want, your leave start date and the date of placement. For the pay you must give at least 28 days' notice."),
+    ("Can both adoptive parents take adoption leave?",
+     "No. GOV.UK says only 1 person in a couple can take adoption leave. The other partner could get paternity leave instead, and you may also be eligible for Shared Parental Leave and Pay."),
+    ("Can I get adoption leave if I adopt my stepchild?",
+     "GOV.UK says you do not qualify for Statutory Adoption Leave or Pay if you adopt a stepchild, adopt a family member, arrange a private adoption, or become a special guardian or kinship carer."),
+    ("Do I get paid time off for adoption appointments?",
+     "GOV.UK says that if you get adoption leave, you can also get paid time off work to attend 5 adoption appointments after you have been matched with a child. Acas says a partner can take unpaid time off for 2."),
+]
+guide("adoption-pay-leave-calculator/",
+      "Adoption pay and leave calculator UK: how much statutory adoption pay will I get?",
+      f"Free UK statutory adoption pay (SAP) calculator. Enter your pay and dates to see your adoption pay: 90% of average pay for 6 weeks, then {AD_RATE} a week for 33 weeks. With leave dates and the notice to give.",
+      g14, faq14,
+      ["govuk_adoption", "govuk_adoption_leave", "govuk_adoption_pay", "govuk_adoption_eligibility", "govuk_adoption_claim",
+       "govuk_employers_adoption", "govuk_employers_adoption_eligibility", "govuk_employers_adoption_notice",
+       "govuk_employers_adoption_proof", "govuk_employers_adoption_refusing", "govuk_employers_adoption_records",
+       "govuk_employers_adoption_help"]
+      + (["dwp_rates_2027"] if AD_NEXT_SMP else []) +
+      ["acas_adoption", "acas_adoption_telling", "acas_adoption_proof", "acas_adoption_planning",
+       "acas_adoption_returning", "acas_surrogacy_adoption"],
+      ADOPT_JS)
+
 # ---------- Home ----------
 home = f"""
 <h1>Check your job rights, free</h1>
@@ -3454,6 +3814,7 @@ home = f"""
 <a href="maternity-pay-calculator/"><b>Maternity pay calculator</b>The legal minimum maternity pay from your due date and pay: 90% of average pay for 6 weeks, then a set weekly figure for 33 weeks. With your qualifying week and the dates to tell your employer.</a>
 <a href="paternity-pay-calculator/"><b>Paternity pay calculator</b>The legal minimum paternity pay for 1 or 2 weeks from the due date and your pay, whether you have been in the job long enough, and the leave you can take from your first day in a job.</a>
 <a href="shared-parental-leave-pay-calculator/"><b>Shared parental leave and pay calculator</b>How many weeks of leave and pay are left to share after maternity leave, how much the shared pay is, who qualifies and the notice to give your employer.</a>
+<a href="adoption-pay-leave-calculator/"><b>Adoption pay and leave calculator</b>The legal minimum adoption pay from your pay: 90% of average pay for 6 weeks, then a set weekly figure for 33 weeks. With when your leave can start and the days to tell your employer by.</a>
 <a href="unfair-dismissal-changes-2027/"><b>The other changes</b>The limit on compensation goes, written reasons after 6 months, spent convictions, and 6 months to claim. With a tool for your own date.</a>
 </div>
 

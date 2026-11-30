@@ -1,0 +1,35 @@
+name: Check the live dashboard
+
+# Run by hand to confirm what the public dashboard address is really serving.
+# It compares each dashboard file on the live site with the copy on main and prints the key dates.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare the live site with main
+        run: |
+          set -u
+          BASE="https://sterlingcalc.github.io/autonomous-venture-dashboard"
+          bad=0
+          for f in index.html app.js sw.js icon.svg manifest.webmanifest data.json; do
+            code=$(curl -s -o live.tmp -w '%{http_code}' "$BASE/$f?t=$(date +%s%N)")
+            if cmp -s live.tmp "$f"; then same="same as main"; else same="not the same as main"; fi
+            echo "$f: reply $code, $same"
+            if [ "$code" != "200" ]; then bad=1; fi
+          done
+          curl -s "$BASE/data.json?t=$(date +%s%N)" | node -e '
+            let s = ""; process.stdin.on("data", (c) => (s += c)).on("end", () => {
+              const d = JSON.parse(s);
+              console.log("Live data.json: screen version " + d.ui_version + ", last updated " + d.last_updated +
+                ", sales last changed " + (d.sales ? d.sales.last_updated : "(no sales block)"));
+            });'
+          rm -f live.tmp
+          exit $bad

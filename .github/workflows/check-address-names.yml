@@ -1,0 +1,36 @@
+name: Check which website addresses are free
+
+# Looks up whether website addresses (such as example.co.uk) are already taken, so the lab can
+# suggest one to buy. Free, needs no sign-in, and buys nothing. Started by hand only.
+# It asks the public register (RDAP, with whois as a second opinion). "free" means no one holds it
+# at the moment of the check. Someone else could still buy it before the owner does.
+on:
+  workflow_dispatch:
+    inputs:
+      names:
+        description: "Addresses to check, with spaces between them"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Look up each address
+        env:
+          NAMES: ${{ inputs.names }}
+        run: |
+          set -u
+          sudo apt-get install -y -q whois >/dev/null 2>&1 || true
+          for name in $NAMES; do
+            case "$name" in *[!a-z0-9.-]*) echo "$name: skipped, not a plain address"; continue;; esac
+            code=$(curl -s -L -o /tmp/rdap.json -w '%{http_code}' "https://rdap.org/domain/$name" || echo "000")
+            who=$(whois "$name" 2>/dev/null | grep -i -m1 -E 'no match|not found|no entries|available|Registered on|Creation Date|Registrar:' || true)
+            if [ "$code" = "404" ]; then verdict="free"; elif [ "$code" = "200" ]; then verdict="taken"; else verdict="could not tell"; fi
+            echo "$name: $verdict (register reply $code; whois says: ${who:-nothing})"
+            echo "- $name: $verdict (register reply $code; whois: ${who:-nothing})" >> "$GITHUB_STEP_SUMMARY"
+            sleep 2
+          done

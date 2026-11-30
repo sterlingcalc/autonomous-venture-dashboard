@@ -2,6 +2,7 @@ name: Check the live dashboard
 
 # Run by hand to confirm what the public dashboard address is really serving.
 # It compares each dashboard file on the live site with the copy on main and prints the key dates.
+# It also checks the Google Search Console file (google*.html), which must stay at the top of the repository.
 on:
   workflow_dispatch:
 
@@ -19,7 +20,7 @@ jobs:
           set -u
           BASE="https://sterlingcalc.github.io/autonomous-venture-dashboard"
           bad=0
-          for f in index.html app.js sw.js icon.svg manifest.webmanifest data.json; do
+          for f in index.html app.js sw.js icon.svg manifest.webmanifest data.json google*.html; do
             code=$(curl -s -o live.tmp -w '%{http_code}' "$BASE/$f?t=$(date +%s%N)")
             if cmp -s live.tmp "$f"; then same="same as main"; else same="not the same as main"; fi
             echo "$f: reply $code, $same"

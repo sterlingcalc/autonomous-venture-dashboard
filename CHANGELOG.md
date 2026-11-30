@@ -4,6 +4,16 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (owner added the Job Rights Check page list in Google, 09:14 UTC)
+
+- **The owner said he has added the new page list in Google Search Console.** This is taken to mean the Job Rights Check page list, `sites/job-rights-check/sitemap.xml`, which was the only request open.
+- **The request has been removed**, so the app no longer shows it under "Needs your input" or in the bell. His answer is saved under `owner_replies` in `hq-state.json`.
+- **Checked on the live site:** the page list opens and names both live pages (the home page and the unfair dismissal checker), and both pages open.
+- **Not checked:** the cloud cannot see Google Search Console, so that the page list was accepted there is the owner's word. A new site usually takes days or weeks to show up on Google.
+- The Job Rights Check Venture Guide now says "Nothing right now." under "What I need to do".
+- When more pages are added, the page list is rewritten by itself and Google reads it again, so it does not need adding twice.
+- Nothing is waiting on the owner. Money in: £0.00. Money out: £0.00.
+
 ## 2026-11-30 (fixed: a new PIN did not stick, 08:59 UTC)
 
 - **The owner reported that after changing his PIN, the lock screen still only took the starting PIN.**

@@ -4,6 +4,37 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (new Job Rights Check page: paternity pay calculator, 19:32 UTC)
+
+- **Job Rights Check went from 12 pages to 13.** The new page is a "Paternity pay calculator". Enter the date the baby is due, how you are paid and your average pay before tax. It shows the legal minimum paternity pay and how the sum is done, with the dates that matter. It was next on the to-do list.
+- **Why this page:** "how much paternity pay will I get" is asked all year round, and it sits beside the maternity pay calculator that went live an hour earlier. The rules also changed this year: since 6 April 2026 the leave is a right from the first day in a job, but the pay still needs 26 weeks. Many people will not know the two now differ, and the page makes that plain.
+- **The figures on the page:** £194.32 a week, or 90% of average weekly pay if that is lower, for up to 2 weeks. You need to earn at least £129 a week on average, and to have been in the job for 26 weeks by the "qualifying week".
+- **What the calculator does:**
+  - turns monthly pay into a weekly figure
+  - shows the pay for 1 week and for 2 weeks, before tax
+  - works out the week the baby is due, the qualifying week and the latest day the job could have started
+  - gives the day to tell the employer the due date by, and roughly when the leave must be taken by
+  - if you add the day you started the job, says whether that is long enough for the pay
+  - if the pay or the time in the job looks too low, says so, and explains that the leave can still be taken
+- **What the page covers:** how much it is, who gets the pay, who gets the leave, the qualifying week, how much leave and when it can be taken, when to tell your employer, what happens if you do not qualify, time off for antenatal appointments, your rights while on leave, what happens if the baby is stillborn or dies, extra pay from an employer, a part for employers, and how Northern Ireland differs. It is for births, not adoption.
+- **Every fact was read today on 23 official pages:** 14 from GOV.UK (the five parts of its guide for employees, six parts of its guide for employers, HMRC's paternity pay table of dates for 2026, HMRC's rates for employers for 2026 to 2027, and the government's factsheet on paternity leave), 7 from Acas and 2 from the Northern Ireland government.
+- **The calculator's dates match HMRC's own table.** It was checked against 6 rows of that table, for babies due from July 2026 to June 2027, on three different days of the week each, and gives the same qualifying week and latest start date as each one. Its way of counting also matches the 3 earlier rows that were read. For example, a baby due in the week of 3 January 2027 has a qualifying week of 20 to 26 September 2026 and the job must have started by 4 April 2026.
+- **Where the official pages differ or are silent, the page says so and stays careful:**
+  - The paternity pages do not say which date decides the lowest average pay when the figure changes each April. So the calculator only gives figures for babies due from 19 July 2026 to 17 July 2027, where the answer is £129 either way. For other dates it gives no figure and says why.
+  - A 24th page, the government's proposed rates for 2027 to 2028, came back only in part, and its paternity pay line could not be read word for word. So the page gives no proposed paternity figure for next year. It uses £194.32 and tells people that weeks taken after 5 April 2027 may be paid a little differently.
+  - The paternity pages do not give the sum for turning monthly pay into a weekly figure. The calculator uses HMRC's way for maternity pay and says it is a guide.
+  - GOV.UK says to tell the employer the due date at least 15 weeks before the baby is expected. Acas says before the end of the qualifying week. The calculator shows the earlier day.
+  - The pages do not say how the 52 weeks for taking the leave are counted to the day, so the last day shown is labelled as a guide.
+  - GOV.UK's page on how to claim still shows a part about babies due before 25 July 2026, which has passed. The page explains that the usual notice now applies.
+- **Three things that were not read:** the pages on adoption and surrogacy, GOV.UK's page of special rules for people who leave the job or are off sick, and Acas's page on leave for a partner when the mother dies. The page says it does not cover them and points to the official pages.
+- **One date to remember:** the figures change each April. The April 2027 job on the to-do list now covers this page too.
+- The home page and the other guides now link to the new page, and the maternity pay page links to it. The page list for search engines has all 13 pages, and Bing and other search engines are told automatically. Page views are counted on the new page.
+- **Checks:** the calculator was tried with 44 sets of figures in a test browser (6 rows of HMRC's table on three different days of the week each, pay exactly on the line and a penny under, monthly pay, a start date a day too late, the first and last due dates it accepts and the days just outside them, and figures that should be refused), 207 links across the 13 pages were followed with none broken, and no page scrolls sideways on a phone. Not tried on a real phone.
+- **The budget was read first, as on every run.** Lab capital: £500.00 put in, £0.00 spent, £500.00 left, of which £200.00 is planned for use and £300.00 is in reserve. Growth budget: £0.00. The ledger and `hq-state.json` agreed. **Nothing was bought**, because neither site has anything on sale yet that a purchase would help.
+- **Nothing new from the owner.** The app's changes were saved first: no task was marked as done and there were no change requests. The 3 requests about the two website addresses are still open and were not asked again.
+- **Next on the to-do list:** a holiday pay calculator for Job Rights Check (what a week of holiday pay is, and the pay for holiday not taken when a job ends).
+- Money in £0.00, money out £0.00, profit £0.00. Tax pot £0.00, investment pot £0.00.
+
 ## 2026-11-30 (new Job Rights Check page: maternity pay calculator, 18:33 UTC)
 
 - **Job Rights Check went from 11 pages to 12.** The new page is a "Maternity pay calculator". Enter the date the baby is due, how you are paid and your average pay before tax. It shows the legal minimum maternity pay and how the sum is done, with the dates that matter. It was next on the to-do list.

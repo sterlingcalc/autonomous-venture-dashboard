@@ -461,6 +461,111 @@
       "url": "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028",
       "name": "GOV.UK (Department for Work and Pensions): proposed benefit and pension rates 2027 to 2028",
       "page_date": "Published 11 November 2026"
+    },
+    "govuk_spp": {
+      "url": "https://www.gov.uk/paternity-pay-leave",
+      "name": "GOV.UK: Paternity pay and leave, overview",
+      "page_date": "no date shown on the page (the page's own hidden date says it was changed on 18 November 2026)"
+    },
+    "govuk_spp_leave": {
+      "url": "https://www.gov.uk/paternity-pay-leave/leave",
+      "name": "GOV.UK: Paternity pay and leave, leave",
+      "page_date": "no date shown on the page (the page's own hidden date says it was changed on 18 November 2026)"
+    },
+    "govuk_spp_pay": {
+      "url": "https://www.gov.uk/paternity-pay-leave/pay",
+      "name": "GOV.UK: Paternity pay and leave, pay",
+      "page_date": "no date shown on the page (the page's own hidden date says it was changed on 18 November 2026)"
+    },
+    "govuk_spp_eligibility": {
+      "url": "https://www.gov.uk/paternity-pay-leave/eligibility",
+      "name": "GOV.UK: Paternity pay and leave, eligibility",
+      "page_date": "no date shown on the page (the page's own hidden date says it was changed on 18 November 2026)"
+    },
+    "govuk_spp_claim": {
+      "url": "https://www.gov.uk/paternity-pay-leave/how-to-claim",
+      "name": "GOV.UK: Paternity pay and leave, how to claim",
+      "page_date": "no date shown on the page (the page's own hidden date says it was changed on 18 November 2026)"
+    },
+    "govuk_employers_spp": {
+      "url": "https://www.gov.uk/employers-paternity-pay-leave",
+      "name": "GOV.UK: Statutory Paternity Pay and Leave, employer guide, entitlement",
+      "page_date": "no date shown on the page (the page's own hidden date says it was changed on 18 November 2026)"
+    },
+    "govuk_employers_spp_eligibility": {
+      "url": "https://www.gov.uk/employers-paternity-pay-leave/eligibility",
+      "name": "GOV.UK: employer guide to paternity pay, eligibility",
+      "page_date": "no date shown on the page (the page's own hidden date says it was changed on 18 November 2026)"
+    },
+    "govuk_employers_spp_notice": {
+      "url": "https://www.gov.uk/employers-paternity-pay-leave/notice-period",
+      "name": "GOV.UK: employer guide to paternity pay, notice period",
+      "page_date": "no date shown on the page (the page's own hidden date says it was changed on 18 November 2026)"
+    },
+    "govuk_employers_spp_refuse": {
+      "url": "https://www.gov.uk/employers-paternity-pay-leave/refuse-pay-form-spp1",
+      "name": "GOV.UK: employer guide to paternity pay, refuse pay form SPP1",
+      "page_date": "no date shown on the page (the page's own hidden date says it was changed on 18 November 2026)"
+    },
+    "govuk_employers_spp_records": {
+      "url": "https://www.gov.uk/employers-paternity-pay-leave/records",
+      "name": "GOV.UK: employer guide to paternity pay, record keeping",
+      "page_date": "no date shown on the page"
+    },
+    "govuk_employers_spp_help": {
+      "url": "https://www.gov.uk/employers-paternity-pay-leave/help-with-statutory-pay",
+      "name": "GOV.UK: employer guide to paternity pay, help with statutory pay",
+      "page_date": "no date shown on the page"
+    },
+    "govuk_spp_tables": {
+      "url": "https://www.gov.uk/government/publications/statutory-paternity-pay-table-of-dates-for-employee-entitlement-birth/statutory-paternity-pay-birth-tables-2026",
+      "name": "GOV.UK (HMRC): Statutory Paternity Pay (birth) tables 2026",
+      "page_date": "Updated 6 April 2026"
+    },
+    "govuk_paternity_factsheet": {
+      "url": "https://www.gov.uk/government/publications/employment-rights-bill-factsheets/bereavement-paternity-and-unpaid-parental-leave",
+      "name": "GOV.UK: factsheet on bereavement, paternity and unpaid parental leave",
+      "page_date": "Updated 23 November 2026"
+    },
+    "acas_paternity": {
+      "url": "https://www.acas.org.uk/paternity-rights-leave-and-pay",
+      "name": "Acas: paternity leave and pay, paternity leave rights",
+      "page_date": "Last updated 4 September 2026"
+    },
+    "acas_paternity_taking": {
+      "url": "https://www.acas.org.uk/paternity-rights-leave-and-pay/taking-paternity-leave",
+      "name": "Acas: paternity leave and pay, taking paternity leave",
+      "page_date": "Last updated 4 September 2026"
+    },
+    "acas_paternity_pay": {
+      "url": "https://www.acas.org.uk/paternity-rights-leave-and-pay/paternity-pay",
+      "name": "Acas: paternity leave and pay, statutory paternity pay",
+      "page_date": "Last updated 4 September 2026"
+    },
+    "acas_paternity_appointments": {
+      "url": "https://www.acas.org.uk/paternity-rights-leave-and-pay/pregnancy-appointments",
+      "name": "Acas: paternity leave and pay, attending appointments",
+      "page_date": "Last updated 4 September 2026"
+    },
+    "acas_paternity_return": {
+      "url": "https://www.acas.org.uk/paternity-rights-leave-and-pay/returning-from-paternity-leave",
+      "name": "Acas: paternity leave and pay, keeping in touch and returning to work",
+      "page_date": "Last updated 4 September 2026"
+    },
+    "acas_paternity_news": {
+      "url": "https://www.acas.org.uk/acas-calls-on-employers-not-to-get-left-behind-on-changes-to-paternity-leave",
+      "name": "Acas news: changes to paternity leave",
+      "page_date": "Dated 2 April 2026"
+    },
+    "nidirect_spp": {
+      "url": "https://www.nidirect.gov.uk/articles/statutory-paternity-pay",
+      "name": "nidirect (Northern Ireland): Statutory Paternity Pay",
+      "page_date": "no date shown on the page"
+    },
+    "nidirect_paternity_leave": {
+      "url": "https://www.nidirect.gov.uk/articles/paternity-leave",
+      "name": "nidirect (Northern Ireland): Paternity leave",
+      "page_date": "no date shown on the page"
     }
   },
   "unfair_dismissal": {
@@ -854,6 +959,68 @@
       "<b>Which countries are covered.</b> The GOV.UK and Acas pages do not say. The Northern Ireland government's page gives the same figures.",
       "<b>Agency workers, directors and people who work in education.</b> GOV.UK says some employment types have different rules. We did not read that page, so the calculator does not cover them.",
       "<b>What happens to pay if you work during maternity leave.</b> The pages we read do not cover \"keeping in touch\" days."
+    ]
+  },
+  "paternity_pay": {
+    "_read": "Read at about 19:30 UTC on 30 November 2026 for the paternity pay calculator page: the five parts of the GOV.UK guide for employees, six parts of the GOV.UK guide for employers (not the adoption part), HMRC's Statutory Paternity Pay (birth) tables 2026, HMRC's rates and thresholds for employers 2026 to 2027, the government's factsheet on paternity leave, seven Acas pages and two nidirect pages. The proposed rates paper for 2027 to 2028 came back only in part and its paternity line was not read word for word. Read again in the first week of April 2027: the weekly figure and the lowest average pay both change each April.",
+    "standard_weekly_rate_gbp": 194.32,
+    "percent_of_average_weekly_earnings": 90,
+    "most_weeks": 2,
+    "rate_year": "2026 to 2027",
+    "rate_applies_from": "2026-04-06",
+    "rate_applies_to": "2027-04-05",
+    "lowest_average_weekly_pay_gbp": 129,
+    "lowest_average_weekly_pay_year": "2026 to 2027",
+    "no_figures_for_babies_due_before": "2026-07-19",
+    "no_figures_for_babies_due_after": "2027-07-17",
+    "why_those_dates": "A baby due from 19 July 2026 to 17 July 2027 has a qualifying week that ends from 11 April 2026 to 3 April 2027, inside the tax year 2026 to 2027, when the lowest average pay is £129. HMRC's table of dates for 2026 has the row 'baby due 19 July 2026 to 25 July 2026, qualifying week 5 April 2026 to 11 April 2026'. Outside those dates a different figure, or one that is not final yet, may apply.",
+    "proposed_next_rate_for_maternity_pay_gbp": 201.11,
+    "proposed_next_wording": "The government's 'Proposed benefit and pension rates 2027 to 2028' (published 11 November 2026) was read word for word for the maternity pay page on the same day: Statutory Maternity Pay standard rate 194.32 and 201.11, earnings threshold 129.00 and 133.00. For this page the web copy came back only in part and stopped before the Statutory Paternity Pay line, so no proposed paternity figure is published.",
+    "rate": "'The statutory weekly rate of Paternity Pay is £194.32, or 90% of your average weekly earnings (whichever is lower).' (GOV.UK, employee guide, pay.) Employer guide: 'either £194.32 a week or 90% of their average weekly earnings (whichever is lower)'. Acas: 'either of the following, whichever is lowest', '£194.32 a week', '90% of their average weekly earnings'. HMRC rates for 2026 to 2027: '£194.32 or 90% of the employee's average weekly earnings, whichever is lower', 'All other rates apply from 6 April 2026', and 'the following figures apply from 6 April 2026 to 5 April 2027'. nidirect: '£194.32 or 90 per cent of your average weekly earnings if this is less'.",
+    "how_long": "'You can take up to 2 weeks' leave.' 'You can take both weeks together or take them separately in one-week blocks.' 'A week of Paternity Leave is the same number of days that you normally work in a week.' 'You get the same amount of leave even if you have more than one child (for example, twins).' (GOV.UK, leave.) Acas: 'Statutory paternity pay is for up to 2 weeks.'",
+    "tax": "'Any money you get is paid in the same way as your wages, for example monthly or weekly.' 'Tax and National Insurance will be deducted.' 'The money is usually paid while you're on leave.' (GOV.UK, pay.)",
+    "who_leave": "GOV.UK, eligibility: 'You must be taking time off to look after the child and be one of the following': 'the father', 'the husband or partner of the mother (or adopter) - this includes same-sex partners', 'the child's adopter', 'the intended parent (if you're having a baby through a surrogacy arrangement)'. 'You must': 'be an employee', 'give the correct notice'. 'You're eligible for Paternity Leave from the first day of employment.' Acas: 'From 6 April 2026, entitlement to paternity leave starts from the first day of employment. Previously, employees had to work for their employer for 26 weeks before they were eligible.' 'Anyone with the legal status of worker is not entitled to statutory paternity leave.' Government factsheet: 'Previously, an employee must have worked for their employer for 26 weeks before they were eligible for paternity leave'.",
+    "who_pay": "GOV.UK, eligibility: 'be employed by your employer up to the date of birth', 'earn an average of at least £129 a week (before tax)', 'give the correct notice', 'have been continuously employed by your employer for at least 26 weeks up to the end of any day in the 'qualifying week''. 'The 'qualifying week' is the 15th week before the baby is due.' Employer guide: 'be on your payroll and earn at least £129 a week (gross) in an 8 week 'relevant period' (Paternity Pay only)' and 'have been continuously employed by you for at least 26 weeks up to any day in the 'qualifying week' (Paternity Pay only)'. Acas: 'earn on average at least £129 a week over the 8-week period ending with any day in the qualifying week'. Government factsheet: 'The 26-week qualifying period for Paternity Pay is unchanged.' HMRC rates for 2026 to 2027: lower earnings limit '£129 per week'.",
+    "born_early": "'the employee is still eligible for Paternity Pay if they would have worked for you continuously for at least 26 weeks by the qualifying week' (GOV.UK, employer guide, eligibility).",
+    "table_rows_the_tool_matches": [
+      "Baby due 29 March 2026 to 4 April 2026 (the first row): qualifying week 14 December 2025 to 20 December 2025, latest start 28 June 2025",
+      "Baby due 5 April 2026 to 11 April 2026: qualifying week 21 December 2025 to 27 December 2025, latest start 5 July 2025",
+      "Baby due 12 July 2026 to 18 July 2026: qualifying week 29 March 2026 to 4 April 2026, latest start 11 October 2025",
+      "Baby due 19 July 2026 to 25 July 2026: qualifying week 5 April 2026 to 11 April 2026, latest start 18 October 2025",
+      "Baby due 6 December 2026 to 12 December 2026: qualifying week 23 August 2026 to 29 August 2026, latest start 7 March 2026",
+      "Baby due 27 December 2026 to 2 January 2027: qualifying week 13 September 2026 to 19 September 2026, latest start 28 March 2026",
+      "Baby due 3 January 2027 to 9 January 2027: qualifying week 20 September 2026 to 26 September 2026, latest start 4 April 2026",
+      "Baby due 4 April 2027 to 10 April 2027: qualifying week 20 December 2026 to 26 December 2026, latest start 4 July 2026",
+      "Baby due 6 June 2027 to 12 June 2027 (the last row): qualifying week 21 February 2027 to 27 February 2027, latest start 5 September 2026"
+    ],
+    "table_headings": "'Week baby due (Sunday to Saturday)', 'Qualifying week (Sunday to Saturday)', 'Latest start date for employment with you (Saturday)'. The page has no words above the table.",
+    "when_leave_can_be_taken": "'Your leave cannot start before the birth.' 'It must end within 52 weeks of the baby's birth (or the due date if the baby is early).' 'You do not have to give a precise date for your leave', 'you can give a general time, such as the day of the birth or one week after'. 'You can take Paternity Leave and Shared Parental Leave in any order.' (GOV.UK, leave.) Employer guide: the start date must be 'the actual date of birth', 'a specified number of days after the birth' or 'a set date which is after the date of birth'. Acas: 'An employee can take their statutory paternity leave at any time in the first 52 weeks after the birth.' Acas on the Employment Rights Act 2025, under 'From 6 April 2026': 'the restriction on taking paternity leave after shared parental leave was removed'.",
+    "notice": "GOV.UK, how to claim: 'You must tell your employer the baby's due date at least 15 weeks before the baby is expected.' 'You can do this by filling in the online form (previously called form SC3).' 'Check if your employer has their own form. If they do, use that instead.' 'At least 28 days before you want to take Paternity Leave you must tell your employer': 'when you want your leave to start, for example, the day of the birth or the week after the birth' and 'if you want 1 or 2 weeks' leave'. 'And you must give your employer 28 days' notice if you want to change the date your Paternity Leave starts.' (leave.) Employer guide: 'Employees must claim Paternity Pay at least 15 weeks before the week the baby is expected.' 'Notice does not have to be in writing unless you request it.' Acas: 'The employee must give this information to their employer before the end of the 'qualifying week'', 'They must do this at least 28 days before each period of leave', and 'If the baby is born late, the employee must tell their employer the new paternity leave start date as soon as they can.'",
+    "notice_exception_2026": "GOV.UK, how to claim, still shows a part headed 'If your baby is due before 25 July 2026': no 15 weeks' notice needed if 'you'll have been employed for less than 26 weeks up to any day in the 'qualifying week''. 'If your baby is due on or after 26 July 2026, both the usual notice periods will apply.' The employer guide gives the dates as 'from 18 February 2026 until 25 July 2026' for a baby 'due between 5 April 2026 and 25 July 2026'.",
+    "not_eligible": "'Your employer must tell you within 28 days if you do not qualify and why using form SPP1.' (GOV.UK, eligibility.) Employer guide: 'send them form SPP1 within 28 days of their pay request. You must keep a copy.' 'The employee can ask you for a written statement explaining your decision. You have to give this to them within a reasonable time, for example 7 working days.'",
+    "loss": "'You can still get Paternity Pay and Leave if your baby is': 'stillborn from 24 weeks of pregnancy', 'born alive at any point during the pregnancy'. 'You can take any leave you booked before losing the baby.' Leave still left to book: 'You must do this within 8 weeks of the death.' 'You may also be eligible for Statutory Parental Bereavement Pay and Leave.' (GOV.UK, eligibility.) Acas: 'Employees are not entitled to statutory paternity leave after a miscarriage.' Acas: 'Bereaved partner's paternity leave is for the partner of someone who's died. It gives eligible fathers and partners up to 52 weeks' unpaid leave if the mother or primary adopter dies.'",
+    "antenatal": "'You can take unpaid leave to accompany a pregnant woman to 2 antenatal appointments', 'You can take up to 6 and a half hours per appointment. Your employer can choose to give you longer.' 'You can apply for leave immediately if you're a permanent employee.' 'You'll need to have been doing a job for 12 weeks before you qualify if you're an agency worker.' (GOV.UK, leave.) Acas: 'This time includes travel to and from the appointment.' 'There's no legal entitlement to pay for this time off.'",
+    "rights": "'Your employment rights are protected while on paternity leave' (GOV.UK, overview: pay rises, building up holiday, returning to work). Acas: 'Anyone taking paternity leave is protected by law against: detriment; unfair dismissal', 'If an employee is dismissed because they are on paternity leave it is 'automatically unfair'', 'An employee can make a claim for automatically unfair dismissal regardless of how long they've worked for their employer', 'Employees still 'accrue' (build up) their usual holiday entitlement during statutory paternity leave', 'When an employee returns to work after statutory paternity leave, by law their job and its terms must remain the same.'",
+    "extra_from_employer": "GOV.UK, pay: 'You could get more pay if your employer has a company paternity scheme', 'they cannot offer you less than the statutory amounts'. Acas: 'This can be called 'enhanced' or 'contractual' paternity pay.' 'If they received enhanced or contractual paternity pay, their contract might say they must pay it back.'",
+    "employers": "GOV.UK employer guide: 'You still have to pay Statutory Paternity Pay even if you stop trading.' 'Even if you pay an employee more than the statutory amount, you can usually only reclaim 92% of that amount. You may be able to reclaim 109% if you qualify for Small Employers' Relief.' 'apply for an advance if you cannot afford payments'. 'You can delay the leave or pay start date if the employee does not have a reasonable excuse for giving you the wrong amount of notice. To delay it, write to them within 28 days of their leave request.' Records: 'the date Statutory Paternity Pay started', 'the paternity payments you've made (including dates)', 'the payments you've reclaimed', 'any weeks you did not pay and why'; 'You must keep records for 3 years from the end of the tax year they relate to (for example by using form SPP2 or keeping your own records).' HMRC rates for 2026 to 2027: 92% if total Class 1 National Insurance is above £45,000 for the previous tax year, 109% if £45,000 or lower.",
+    "northern_ireland": "GOV.UK, leave: 'There are different rules if you live in Northern Ireland'. nidirect: 'you must be working with your employer for at least 26 weeks by' 'the end of the 15th week before the start of the week when the baby is due'; 'you can take either one or two weeks' Paternity Leave. You can't take odd days off. If you take two weeks, you must take consecutive weeks.'; 'It has to finish within 56 days of the baby's birth.' The pay figures on nidirect are the same: £194.32 and £129.",
+    "where_the_pages_differ": [
+      "GOV.UK says to tell your employer the due date 'at least 15 weeks before the baby is expected'. Acas says 'before the end of the qualifying week'. The two can be a few days apart. The calculator shows the earlier day, counted back 15 weeks from the due date.",
+      "GOV.UK says the leave 'must end within 52 weeks of the baby's birth (or the due date if the baby is early)'. Acas says an employee 'can take' it 'at any time in the first 52 weeks after the birth'.",
+      "GOV.UK says the pay is for someone 'continuously employed' who is 'on your payroll'. Acas's page on the pay says 'worker' throughout, and its page on the leave says the leave is for employees only.",
+      "GOV.UK says a baby 'stillborn from 24 weeks of pregnancy'. Acas says 'stillborn after 24 weeks of pregnancy'.",
+      "GOV.UK's page on how to claim still shows a part for babies 'due before 25 July 2026', when some new starters did not have to give 15 weeks' notice. It says that for a baby due on or after 26 July 2026 both of the usual notice periods apply."
+    ],
+    "how_the_calculator_counts": "The week the baby is due runs Sunday to Saturday. The qualifying week starts 15 weeks before that Sunday. The latest day the job could have started for the pay is 25 weeks before the Saturday of the qualifying week. Both match every row read from HMRC's table of dates (see table_rows_the_tool_matches). Average weekly pay: weekly figure as entered, monthly figure times 12 divided by 52 (HMRC's method for maternity pay; the paternity pages read do not give one). Each week is £194.32 or 90% of the average, whichever is lower. The lowest average pay is £129. The day to tell the employer by is 15 weeks (105 days) before the due date. The 'about 52 weeks after' day is the due date plus 364 days, shown as a guide only. Figures only for babies due from 19 July 2026 to 17 July 2027.",
+    "official_pages_do_not_say": [
+      "<b>The weekly figure from April 2027.</b> £194.32 is the figure for 6 April 2026 to 5 April 2027. The government's proposed rates paper for 2027 to 2028 gives £201.11 a week for maternity pay. We could not read its paternity pay line word for word today, so we give no proposed figure here, and the calculator uses £194.32.",
+      "<b>Which date decides the lowest average pay when it changes in April.</b> The paternity pages we read do not say. So the calculator only gives figures for babies due from 19 July 2026 to 17 July 2027, where the qualifying week ends in the tax year 2026 to 2027 and the figure is £129.",
+      "<b>How monthly pay is turned into a weekly figure for paternity pay.</b> The paternity pages we read do not give the sum. The calculator uses the way HMRC tells employers to do it for maternity pay: times 12, divided by 52.",
+      "<b>How the 52 weeks are counted to the day.</b> The pages do not say, so the last day the calculator shows is a guide. Do not leave your leave to the last week.",
+      "<b>How pennies are rounded.</b> A payslip may differ by a few pence.",
+      "<b>Which countries are covered.</b> The GOV.UK and Acas pages do not say, apart from GOV.UK saying the rules are different in Northern Ireland.",
+      "<b>What happens to the pay if you leave the job or are off sick.</b> GOV.UK says there are special rules. We did not read that page.",
+      "<b>Adoption and surrogacy.</b> The rules and the notice are different. We did not read those pages, so this page covers births only."
     ]
   }
 }

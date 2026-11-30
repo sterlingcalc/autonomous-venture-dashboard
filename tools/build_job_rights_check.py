@@ -416,6 +416,20 @@ def src_line(keys):
         "govuk_ma_get": "GOV.UK on Maternity Allowance", "govuk_ma_eligibility": "GOV.UK on who can get Maternity Allowance",
         "acas_maternity_pay": "Acas on maternity pay", "acas_maternity_leave": "Acas on maternity leave",
         "nidirect_smp": "nidirect on maternity pay in Northern Ireland",
+        "govuk_spp": "GOV.UK on paternity pay and leave", "govuk_spp_leave": "GOV.UK on paternity leave",
+        "govuk_spp_pay": "GOV.UK on paternity pay", "govuk_spp_eligibility": "GOV.UK on who is eligible",
+        "govuk_spp_claim": "GOV.UK on how to claim", "govuk_employers_spp": "the GOV.UK paternity pay guide for employers",
+        "govuk_employers_spp_eligibility": "its page on eligibility", "govuk_employers_spp_notice": "its page on notice",
+        "govuk_employers_spp_refuse": "its page on form SPP1", "govuk_employers_spp_records": "its page on records",
+        "govuk_employers_spp_help": "its page on help with statutory pay",
+        "govuk_spp_tables": "HMRC's paternity pay table of dates for 2026",
+        "govuk_paternity_factsheet": "the government's factsheet on paternity leave",
+        "acas_paternity": "Acas on paternity leave rights", "acas_paternity_taking": "Acas on taking paternity leave",
+        "acas_paternity_pay": "Acas on statutory paternity pay", "acas_paternity_appointments": "Acas on attending appointments",
+        "acas_paternity_return": "Acas on returning from paternity leave",
+        "acas_paternity_news": "Acas's news item on the changes to paternity leave",
+        "nidirect_spp": "nidirect on paternity pay in Northern Ireland",
+        "nidirect_paternity_leave": "nidirect on paternity leave in Northern Ireland",
     }
     links = [f'<a href="{SRC[k]}" rel="noopener">{names[k]}</a>' for k in keys]
     return "<p>Sources: " + ", ".join(links[:-1]) + " and " + links[-1] + f". Checked on {CHECKED}.</p>"
@@ -446,6 +460,7 @@ ALL_PAGES = [
     ("holiday-entitlement-calculator/", "Holiday entitlement calculator: how much paid holiday do I get?"),
     ("minimum-wage-checker/", "Minimum wage checker: am I being paid the minimum wage?"),
     ("maternity-pay-calculator/", "Maternity pay calculator: how much statutory maternity pay will I get?"),
+    ("paternity-pay-calculator/", "Paternity pay calculator: how much statutory paternity pay will I get?"),
 ]
 
 DAY_ONE = "\n".join(f"<li>{e(x)}</li>" for x in facts["first_months"]["day_one_rights"])
@@ -2468,6 +2483,7 @@ g10 = f"""
 <li><b>When:</b> you can apply once you have been pregnant for 26 weeks. Payments can start any time between the 11th week before your baby is due and the day after the baby is born.</li>
 <li><b>How:</b> with a Maternity Allowance (MA1) claim form. GOV.UK says to claim within 3 months of the start date.</li>
 <li>GOV.UK also says you could get a £500 Sure Start Maternity Grant, usually if it is your first child.</li>
+<li><b>Your partner</b> may be able to get paternity pay and leave. Our <a href="../paternity-pay-calculator/">paternity pay calculator</a> shows how much and who qualifies.</li>
 </ul>
 
 <h2>Extra pay from your employer</h2>
@@ -2533,6 +2549,320 @@ guide("maternity-pay-calculator/",
       ["govuk_ma_get", "govuk_ma_eligibility", "acas_maternity_pay", "acas_maternity_leave", "nidirect_smp"],
       MATERNITY_JS)
 
+# ---------- Guide 11: paternity pay calculator ----------
+# How the calculator counts (every rule is on an official page, see "paternity_pay" in facts.json):
+#  - The week the baby is due runs Sunday to Saturday. The qualifying week starts 15 weeks before that Sunday.
+#  - The latest day the job could have started, for the pay, is 25 weeks before the Saturday of the qualifying week.
+#    Both match every row read from HMRC's paternity pay table of dates for 2026 (table_rows_the_tool_matches).
+#  - Average weekly pay: a weekly figure as entered, a monthly figure times 12 divided by 52. That is HMRC's method
+#    for maternity pay; the paternity pages read do not give one, and the page says so.
+#  - Each week is the standard weekly rate or 90% of the average, whichever is lower. Up to 2 weeks.
+#  - The leave needs no time in the job (from 6 April 2026), so a "no" on the pay still shows the leave.
+#  - Figures only for babies due from 19 July 2026 to 17 July 2027, where the qualifying week ends in the tax year
+#    2026 to 2027 and the lowest average pay is the one read. The paternity pages do not say which date decides it.
+#  - The day to tell the employer by is 15 weeks before the due date (GOV.UK), which is never later than Acas's
+#    "before the end of the qualifying week". The "52 weeks after" day is a guide: the pages do not count it to the day.
+PP = facts["paternity_pay"]
+PP_RATE = f'£{PP["standard_weekly_rate_gbp"]:,.2f}'
+PP_LEL = f'£{PP["lowest_average_weekly_pay_gbp"]}'
+PP_TWO = f'£{PP["standard_weekly_rate_gbp"] * 2:,.2f}'
+PP_NEXT_SMP = PP.get("proposed_next_rate_for_maternity_pay_gbp")
+PP_NOT = "\n".join(f"<li>{x}</li>" for x in PP["official_pages_do_not_say"])
+PP_DIFFER = "\n".join(f"<li>{e(x)}</li>" for x in PP["where_the_pages_differ"])
+
+PATERNITY_JS = DATE_JS + """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var RATE=__RATE__,PCT=__PCT__,LEL=__LEL__;
+var MINDUE=parseDay('__MINDUE__'),MAXDUE=parseDay('__MAXDUE__'),RATEEND=parseDay('__RATEEND__');
+var GOVUK='<a href="__GOVUK__" rel="noopener">GOV.UK</a>';
+function r2(n){return Math.round((n+1e-9)*100)/100;}
+function gbp(n){return '£'+r2(n).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function box(cls,big,items){
+  var h='<div class="result '+cls+'"><div class="big">'+big+'</div>';
+  if(items&&items.length)h+='<ul>'+items.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>';
+  $('pout').innerHTML=h+'</div>';$('pout').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function hint(){
+  var m=$('pfreq').value==='month';
+  $('ppayhint').textContent=m?'Your usual monthly pay before tax. Your employer uses the pay in about the 8 weeks up to the qualifying week.':'Your usual weekly pay before tax. Your employer uses the pay in about the 8 weeks up to the qualifying week.';
+  $('ppay').placeholder=m?'e.g. 2000':'e.g. 450';
+}
+$('pfreq').addEventListener('change',hint);hint();
+$('pgo').addEventListener('click',function(){
+  var due=parseDay($('pdue').value),month=$('pfreq').value==='month',pay=parseFloat($('ppay').value),start=parseDay($('pstart').value);
+  var leave='<b>The leave is a separate right.</b> GOV.UK says an employee is eligible for Paternity Leave from the first day of employment: 1 or 2 weeks, after the birth. See "Who gets the leave" below.';
+  if(!due){box('warn','Please enter the date the baby is due.');return;}
+  if(due<MINDUE){box('warn','This calculator gives figures for babies due from 19 July 2026',['For a baby due earlier, the lowest average pay you need may be an older figure. Ask your employer how they worked your pay out, or see '+GOVUK+'.',leave]);return;}
+  if(due>MAXDUE){box('warn','This calculator gives figures for babies due up to 17 July 2027',['For a baby due later, the lowest average pay you need is not final yet. The figures change each April. Please also check the date.',leave]);return;}
+  if(isNaN(pay)||pay<=0){box('warn','Please enter your average pay before tax.');return;}
+  if($('pstart').value&&!start){box('warn','Please check the day you started the job, or leave it empty.');return;}
+  var ewc=addDays(due,-due.getUTCDay()),ewcEnd=addDays(ewc,6),qw=addDays(ewc,-105),qwEnd=addDays(qw,6);
+  var latest=addDays(qwEnd,-175),tell=addDays(due,-105),last=addDays(due,364);
+  var awe=month?pay*12/52:pay;
+  var dates=[];
+  dates.push('<b>The week the baby is due:</b> '+nice(ewc)+' to '+nice(ewcEnd)+'. HMRC counts in weeks that run Sunday to Saturday.');
+  dates.push('<b>The "qualifying week":</b> '+nice(qw)+' to '+nice(qwEnd)+'. It is the 15th week before the week the baby is due.');
+  var jobLine;
+  if(!start)jobLine='<b>Time in the job, for the pay:</b> you must have been employed continuously for at least 26 weeks up to the end of any day in the qualifying week. Counted the way HMRC\\'s table of dates counts, the job must have started on or before <b>'+nice(latest)+'</b>.';
+  else if(start<=latest)jobLine='<b>Time in the job, for the pay: long enough, by our count.</b> You started on '+nice(start)+'. Counted the way HMRC\\'s table of dates counts, the job had to start on or before '+nice(latest)+'.';
+  else jobLine='<b>Time in the job, for the pay: not long enough, by our count.</b> You started on '+nice(start)+'. Counted the way HMRC\\'s table of dates counts, the job had to start on or before '+nice(latest)+'.';
+  var tooNew=start&&start>latest;
+  var aweLine=month?'<b>Your pay as a weekly figure: '+gbp(awe)+'.</b> That is '+gbp(pay)+' a month × 12 ÷ 52, the way HMRC tells employers to do it for maternity pay. The paternity pages we read do not give the sum, so treat it as a guide.':'';
+  var tellLine='<b>Tell your employer the due date by '+nice(tell)+'.</b> GOV.UK says at least 15 weeks before the baby is expected. Acas says before the end of the qualifying week.';
+  var noticeLine='<b>Give at least 28 days\\' notice</b> of when you want each week of leave to start and whether you want 1 or 2 weeks. You can give a general time, such as the day of the birth or one week after.';
+  var lastLine='<b>Take the leave within 52 weeks of the birth.</b> If the baby is born on the due date, that is up to about '+nice(last)+'. The official pages do not count it to the day, so do not leave it to the last week. The leave cannot start before the birth.';
+  if(awe<LEL||tooNew){
+    var why=[];
+    if(aweLine)why.push(aweLine);
+    if(awe<LEL)why.push('<b>Average pay: too low, by our count.</b> GOV.UK says you must earn an average of at least '+gbp(LEL)+' a week before tax. Yours is '+gbp(awe)+'.');
+    why=why.concat(dates);why.push(jobLine);
+    why.push('<b>You can still take paternity leave, if you are an employee.</b> GOV.UK says you are eligible for Paternity Leave from the first day of employment. Since 6 April 2026 there is no minimum time in the job for the leave. It is unpaid by law if you do not qualify for the pay, so check your contract for "enhanced" or "contractual" paternity pay.');
+    why.push('<b>Your employer decides, not this page.</b> GOV.UK says your employer must tell you within 28 days if you do not qualify and why, using form SPP1.');
+    why.push(tellLine);why.push(noticeLine);why.push(lastLine);
+    box('warn','It looks like you may not get statutory paternity pay from this employer',why);return;
+  }
+  var ninety=awe*PCT/100,flat=r2(ninety)>=RATE,week=flat?RATE:ninety,items=[];
+  if(aweLine)items.push(aweLine);
+  if(flat)items.push('<b>Each week: '+gbp(RATE)+'.</b> 90% of your average weekly pay is '+gbp(ninety)+', which is more than '+gbp(RATE)+', and the law pays whichever is lower.');
+  else items.push('<b>Each week: '+gbp(ninety)+'.</b> That is 90% of your average weekly pay of '+gbp(awe)+'. It is lower than '+gbp(RATE)+', and the law pays whichever is lower.');
+  items.push('<b>1 week is '+gbp(week)+'. 2 weeks is '+gbp(week*2)+'.</b> You can take 1 or 2 weeks, together or as 2 separate weeks.');
+  items.push('<b>Average pay: high enough.</b> GOV.UK says you must earn an average of at least '+gbp(LEL)+' a week before tax.');
+  items=items.concat(dates);items.push(jobLine);
+  items.push('<b>You must still be employed by this employer on the day the baby is born</b> to get the pay, GOV.UK says.');
+  items.push(tellLine);items.push(noticeLine);items.push(lastLine);
+  if(due>RATEEND)items.push('<b>Your weeks will fall after 5 April 2027, so the weekly figure may be a little different.</b> '+gbp(RATE)+' is the figure for 6 April 2026 to 5 April 2027. The figure for the next year is not final, so this sum uses '+gbp(RATE)+'.');
+  else items.push('<b>Weeks taken after 5 April 2027 may be paid at a slightly different figure.</b> '+gbp(RATE)+' is the figure for 6 April 2026 to 5 April 2027, and the figure for the next year is not final.');
+  items.push('<b>Tax and National Insurance</b> will be deducted, GOV.UK says. These figures are before tax.');
+  items.push('<b>This is the legal minimum.</b> Your contract may give more. Check it for "enhanced" or "contractual" paternity pay.');
+  items.push('<b>Your employer works out the real figure</b> from your actual payslips, and must confirm the start and end dates of the pay when you claim it. If it is very different, ask how they worked it out.');
+  box('','Statutory paternity pay: '+gbp(week)+' a week<br><span style="font-size:17px;font-weight:600">'+gbp(week*2)+' for 2 weeks, before tax</span>',items);
+});
+})();
+"""
+PATERNITY_JS = (PATERNITY_JS.replace("__RATE__", str(PP["standard_weekly_rate_gbp"]))
+                .replace("__PCT__", str(PP["percent_of_average_weekly_earnings"]))
+                .replace("__LEL__", str(PP["lowest_average_weekly_pay_gbp"]))
+                .replace("__MINDUE__", PP["no_figures_for_babies_due_before"])
+                .replace("__MAXDUE__", PP["no_figures_for_babies_due_after"])
+                .replace("__RATEEND__", PP["rate_applies_to"])
+                .replace("__GOVUK__", SRC["govuk_spp_eligibility"]))
+
+PP_NEXT_LI = (f'<li><b>From April 2027:</b> the figure changes each April. The government\'s <a href="{SRC["dwp_rates_2027"]}" rel="noopener">proposed rates for 2027 to 2028</a> '
+              f'give £{PP_NEXT_SMP:,.2f} a week for maternity pay. We could not read the paternity pay line of that paper word for word today, so we give no proposed figure for paternity pay.</li>') if PP_NEXT_SMP else ""
+
+g11 = f"""
+<h1>Paternity pay calculator: how much statutory paternity pay will I get?</h1>
+<p class="lead">Enter the date the baby is due and your average pay. See the legal minimum paternity pay for 1 or 2 weeks, whether you have been in the job long enough, and the dates that matter. Free, in plain English, for fathers, partners and small employers. Uses the figures for 2026 to 2027. For births, not adoption.</p>
+<dl class="facts">
+<div><dt>Each week</dt><dd>{PP_RATE}, or 90% of your average weekly pay if that is lower</dd></div>
+<div><dt>Paid for</dt><dd>Up to 2 weeks</dd></div>
+<div><dt>Lowest average pay you need</dt><dd>{PP_LEL} a week</dd></div>
+<div><dt>Time in the job</dt><dd>26 weeks for the pay. None for the leave, since 6 April 2026</dd></div>
+</dl>
+
+<div class="card" id="paternity-pay-tool">
+<h2 style="margin-top:0">Work out the paternity pay</h2>
+<label for="pdue">The date the baby is due<span class="hint">The date the midwife or doctor gave. Use the due date even if the baby has already been born.</span></label>
+<input type="date" id="pdue">
+<label for="pfreq">How are you paid?</label>
+<select id="pfreq">
+<option value="week">Every week</option>
+<option value="month">Every month</option>
+</select>
+<label for="ppay">Average pay before tax, in pounds<span class="hint" id="ppayhint">Your usual weekly pay before tax.</span></label>
+<input type="number" id="ppay" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 450">
+<label for="pstart">The day you started this job (you can leave this empty)<span class="hint">Used to check you have been with your employer long enough for the pay.</span></label>
+<input type="date" id="pstart">
+<button id="pgo" type="button">Show the paternity pay</button>
+<div id="pout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h2>How much it is</h2>
+<ul>
+<li>GOV.UK says the statutory weekly rate of Paternity Pay is <b>{PP_RATE}, or 90% of your average weekly earnings, whichever is lower</b>.</li>
+<li>Acas says statutory paternity pay is for <b>up to 2 weeks</b>.</li>
+<li>HMRC's rates for employers give {PP_RATE} for the year 6 April 2026 to 5 April 2027.</li>
+{PP_NEXT_LI}
+<li>GOV.UK says the money is paid in the same way as your wages, for example monthly or weekly, usually while you are on leave. Tax and National Insurance will be deducted.</li>
+<li><b>An example:</b> average weekly pay of £400. 90% is £360, which is more than {PP_RATE}, so each week is {PP_RATE}. Two weeks is {PP_TWO} before tax.</li>
+<li><b>An example on lower pay:</b> average weekly pay of £200. 90% is £180, which is lower than {PP_RATE}, so each week is £180. Two weeks is £360 before tax.</li>
+</ul>
+
+<h2>Who gets the pay</h2>
+<p>GOV.UK says that to get Paternity Pay you must:</p>
+<ul>
+<li>be employed by your employer up to the date of birth</li>
+<li>earn an average of at least <b>{PP_LEL} a week</b> before tax</li>
+<li>give the correct notice</li>
+<li>have been continuously employed by your employer for <b>at least 26 weeks</b> up to the end of any day in the "qualifying week", which is the 15th week before the baby is due</li>
+</ul>
+<p>You must also be taking the time off to look after the child, and be one of these:</p>
+<ul>
+<li>the father</li>
+<li>the husband or partner of the mother, which includes same-sex partners</li>
+<li>the intended parent, if you are having a baby through a surrogacy arrangement</li>
+</ul>
+<ul>
+<li>GOV.UK tells employers the person must be on the payroll, and earn at least {PP_LEL} a week before tax in an 8-week "relevant period".</li>
+<li>Acas puts it as earning on average at least {PP_LEL} a week over the 8-week period ending with any day in the qualifying week.</li>
+<li><b>Born early?</b> GOV.UK tells employers the employee is still eligible for the pay if they would have worked continuously for at least 26 weeks by the qualifying week.</li>
+<li>GOV.UK says "you may not get both leave and pay". The two have different conditions.</li>
+</ul>
+
+<h2>Who gets the leave: a right from your first day</h2>
+<ul>
+<li>GOV.UK says: "You're eligible for Paternity Leave from the first day of employment."</li>
+<li><b>This changed on 6 April 2026.</b> Acas says that before then, employees had to work for their employer for 26 weeks before they were eligible.</li>
+<li><b>The pay did not change.</b> The government's factsheet says the 26-week qualifying period for Paternity Pay is unchanged.</li>
+<li>So someone who is new in a job can take the leave, but it is unpaid by law unless they meet the conditions for the pay or their contract gives more.</li>
+<li>You must be an employee and give the correct notice. Acas says anyone with the legal status of "worker" is not entitled to statutory paternity leave.</li>
+<li>Acas says someone who works through an agency might have the legal status of either an employee or a worker.</li>
+<li>Just started a job? Our guide to <a href="../first-six-months-in-a-job/">your rights in the first 6 months of a job</a> covers what else you have from day one.</li>
+</ul>
+
+<h2>The qualifying week, and how long you need in the job for the pay</h2>
+<ul>
+<li>GOV.UK says the qualifying week is the 15th week before the baby is due.</li>
+<li>HMRC publishes a <a href="{SRC["govuk_spp_tables"]}" rel="noopener">table of dates</a>. For each week a baby is due, Sunday to Saturday, it gives the qualifying week and the "latest start date for employment".</li>
+<li><b>From HMRC's table:</b> a baby due in the week of Sunday 3 January 2027 has a qualifying week of 20 to 26 September 2026, and the job must have started by 4 April 2026.</li>
+<li><b>Another row:</b> a baby due in the week of Sunday 4 April 2027 has a qualifying week of 20 to 26 December 2026, and the job must have started by 4 July 2026.</li>
+<li>The calculator above gives the same dates as the 6 rows of the table we checked it against, for babies due from July 2026 to June 2027. Its way of counting also matches the 3 earlier rows we read. It counts the same way for the few weeks after the table ends.</li>
+</ul>
+
+<h2>How much leave, and when you can take it</h2>
+<ul>
+<li>GOV.UK says you can take <b>up to 2 weeks'</b> leave. You can take both weeks together, or take them separately in one-week blocks.</li>
+<li>A week of Paternity Leave is the same number of days that you normally work in a week.</li>
+<li>You get the same amount of leave even if you have more than one child, for example twins.</li>
+<li><b>The leave cannot start before the birth.</b></li>
+<li><b>It must end within 52 weeks of the baby's birth,</b> or of the due date if the baby is early.</li>
+<li>GOV.UK tells employers the start must be the actual date of birth, a set number of days after the birth, or a set date which is after the date of birth.</li>
+<li>GOV.UK says you can take Paternity Leave and Shared Parental Leave in any order. Acas says the rule against taking paternity leave after shared parental leave was removed from 6 April 2026.</li>
+<li>GOV.UK also describes unpaid parental leave, which is a separate right. This page does not cover it.</li>
+</ul>
+
+<h2>When to tell your employer</h2>
+<ul>
+<li><b>The due date:</b> GOV.UK says you must tell your employer the baby's due date at least 15 weeks before the baby is expected.</li>
+<li>You can do this with the online form on GOV.UK, which used to be called form SC3. You fill it in, then download or print it and send it to your employer. If your employer has their own form, use that instead.</li>
+<li><b>The dates of your leave:</b> at least 28 days before you want to take the leave, you must tell your employer when you want it to start and whether you want 1 or 2 weeks.</li>
+<li>You do not have to give a precise date. GOV.UK says you can give a general time, such as the day of the birth or one week after.</li>
+<li>Acas says the 28 days' notice is needed before each period of leave.</li>
+<li><b>To change the date,</b> you must give your employer 28 days' notice.</li>
+<li>Acas says that if the baby is born late, you must tell your employer the new start date as soon as you can.</li>
+<li>GOV.UK tells employers that notice does not have to be in writing unless they ask for it.</li>
+<li>Acas says you must also confirm in writing that you are the father or the partner, and that you will use the leave to care for the child or the child's mother.</li>
+<li><b>Told them late?</b> GOV.UK tells employers they can delay the start of the leave or pay if the employee has no reasonable excuse for giving the wrong amount of notice. To do that they must write within 28 days of the leave request.</li>
+</ul>
+
+<h2>If you do not qualify for the pay</h2>
+<ul>
+<li>GOV.UK says your employer must tell you within 28 days if you do not qualify and why, using <b>form SPP1</b>.</li>
+<li>You can ask for a written statement explaining the decision. GOV.UK tells employers to give it within a reasonable time, for example 7 working days.</li>
+<li>If you are an employee you can still take the leave. It is unpaid by law unless your contract gives more.</li>
+<li>The pages we read do not name another payment for partners who do not qualify. For the mother's side, see our <a href="../maternity-pay-calculator/">maternity pay calculator</a>, which covers Maternity Allowance.</li>
+</ul>
+
+<h2>Time off for antenatal appointments</h2>
+<ul>
+<li>GOV.UK says you can take unpaid leave to go with a pregnant woman to <b>2 antenatal appointments</b>. It lists who can. Acas says it is for an employee who will be taking statutory paternity leave, and its list includes the partner of someone who is pregnant.</li>
+<li>You can take up to 6 and a half hours for each appointment. Your employer can choose to give you longer.</li>
+<li>Acas says this time includes travel to and from the appointment, and that there is no legal right to be paid for it.</li>
+<li>GOV.UK says a permanent employee can apply straight away. An agency worker needs to have been doing a job for 12 weeks first.</li>
+</ul>
+
+<h2>Your rights while you are on leave</h2>
+<ul>
+<li>GOV.UK says your employment rights are protected while on paternity leave. That includes your right to pay rises, to build up holiday and to return to work.</li>
+<li>Acas says employees still build up their usual holiday during statutory paternity leave. Our <a href="../holiday-entitlement-calculator/">holiday entitlement calculator</a> shows the legal minimum.</li>
+<li>Acas says that when an employee returns, by law their job and its terms must remain the same.</li>
+<li>Acas says anyone taking paternity leave is protected by law against "detriment" and unfair dismissal.</li>
+<li>If an employee is dismissed because they are on paternity leave, Acas says it is "automatically unfair", and they can claim regardless of how long they have worked for their employer.</li>
+<li>If that has happened to you, time limits apply. See our <a href="../employment-tribunal-time-limit-calculator/">tribunal time limit calculator</a>.</li>
+</ul>
+
+<h2>If the baby is stillborn or dies</h2>
+<p>GOV.UK says you can still get Paternity Pay and Leave if your baby is:</p>
+<ul>
+<li>stillborn from 24 weeks of pregnancy</li>
+<li>born alive at any point during the pregnancy</li>
+</ul>
+<ul>
+<li>You can take any leave you booked before losing the baby. If you still have leave left to book, you must do this within 8 weeks of the death.</li>
+<li>GOV.UK says you may also be eligible for Statutory Parental Bereavement Pay and Leave.</li>
+<li>Acas says employees are not entitled to statutory paternity leave after a miscarriage.</li>
+<li><b>If the mother dies:</b> Acas describes "bereaved partner's paternity leave", which gives eligible fathers and partners up to 52 weeks' unpaid leave. We did not read its own page, so this page does not cover it. See <a href="{SRC["acas_paternity"]}" rel="noopener">Acas</a>.</li>
+</ul>
+
+<h2>Extra pay from your employer</h2>
+<ul>
+<li>GOV.UK says you could get more pay if your employer has a company paternity scheme. They cannot offer you less than the statutory amounts.</li>
+<li>Acas says this can be called "enhanced" or "contractual" paternity pay.</li>
+<li>Acas says that if you received enhanced or contractual paternity pay, your contract might say you must pay it back.</li>
+</ul>
+
+<h2>For employers</h2>
+<ul>
+<li>GOV.UK says employees are eligible for Paternity Leave from their first day of employment. The 26 weeks and the {PP_LEL} a week apply to Paternity Pay only.</li>
+<li><b>Refusing pay:</b> send the employee form SPP1 within 28 days of their pay request, and keep a copy.</li>
+<li><b>Getting the money back:</b> GOV.UK says you can usually reclaim 92% of the statutory amount, and may be able to reclaim 109% if you qualify for Small Employers' Relief. HMRC's rates for 2026 to 2027 put the line at £45,000 of Class 1 National Insurance in the previous tax year: above it 92%, at or below it 109%.</li>
+<li>GOV.UK says you can apply for an advance if you cannot afford the payments, and that you still have to pay Statutory Paternity Pay even if you stop trading.</li>
+<li><b>Records:</b> keep the date the pay started, the payments and their dates, what you reclaimed, and any weeks you did not pay and why. Keep them for 3 years from the end of the tax year they relate to.</li>
+<li>GOV.UK has <a href="https://www.gov.uk/maternity-paternity-calculator" rel="noopener">its own calculator for employers</a>.</li>
+</ul>
+
+<h2>Northern Ireland is different</h2>
+<ul>
+<li>GOV.UK says there are different rules if you live in Northern Ireland.</li>
+<li>The Northern Ireland government's page gives the same pay figures: {PP_RATE} or 90% of average weekly earnings if that is less, and average pay of at least {PP_LEL} a week.</li>
+<li>But it says that to qualify for paternity <b>leave</b> there you must have been working with your employer for at least 26 weeks by the end of the 15th week before the week the baby is due.</li>
+<li>It says that if you take two weeks, you must take consecutive weeks, and the leave has to finish within 56 days of the baby's birth.</li>
+<li>If you work in Northern Ireland, use <a href="{SRC["nidirect_paternity_leave"]}" rel="noopener">its page</a>, not this one.</li>
+</ul>
+
+<h2>Where the official pages differ</h2>
+<ul>
+{PP_DIFFER}
+</ul>
+
+<h2>What the official pages do not say</h2>
+<ul>
+{PP_NOT}
+</ul>
+"""
+faq11 = [
+    ("How much is statutory paternity pay in 2026 and 2027?",
+     f"GOV.UK says the statutory weekly rate of Paternity Pay is {PP_RATE}, or 90% of your average weekly earnings, whichever is lower. It is paid for up to 2 weeks. HMRC gives {PP_RATE} as the figure for 6 April 2026 to 5 April 2027."),
+    ("How long is paternity leave?",
+     "GOV.UK says you can take up to 2 weeks' leave. You can take both weeks together or take them separately in one-week blocks. The amount is the same even if you have more than one child, for example twins."),
+    ("Do I need to have worked for 26 weeks to take paternity leave?",
+     "Not for the leave. GOV.UK says you are eligible for Paternity Leave from the first day of employment. Acas says this started on 6 April 2026, and that before then employees had to work for their employer for 26 weeks. The 26 weeks still applies to Paternity Pay."),
+    ("How long do I need to have worked to get paternity pay?",
+     "GOV.UK says you must have been continuously employed by your employer for at least 26 weeks up to the end of any day in the qualifying week, which is the 15th week before the baby is due. HMRC's table of dates gives the latest start date for each week. For example, for a baby due in the week of 3 January 2027 the job must have started by 4 April 2026."),
+    ("How much do I need to earn to get statutory paternity pay?",
+     f"An average of at least {PP_LEL} a week before tax, GOV.UK says. Acas says this is counted over the 8-week period ending with any day in the qualifying week."),
+    ("When can I take paternity leave?",
+     "GOV.UK says the leave cannot start before the birth, and must end within 52 weeks of the baby's birth, or of the due date if the baby is early."),
+    ("When do I have to tell my employer about paternity leave?",
+     "GOV.UK says you must tell your employer the baby's due date at least 15 weeks before the baby is expected. At least 28 days before you want to take the leave, you must tell them when you want it to start and whether you want 1 or 2 weeks."),
+    ("Is tax taken off paternity pay?",
+     "Yes. GOV.UK says the money is paid in the same way as your wages, and that tax and National Insurance will be deducted."),
+]
+guide("paternity-pay-calculator/",
+      "Paternity pay calculator UK 2026 to 2027: how much SPP will I get?",
+      f"Free UK statutory paternity pay (SPP) calculator. Enter the due date and your pay to see your paternity pay: {PP_RATE} a week or 90% of average pay, for up to 2 weeks. With the 26-week test and key dates.",
+      g11, faq11,
+      ["govuk_spp", "govuk_spp_leave", "govuk_spp_pay", "govuk_spp_eligibility", "govuk_spp_claim", "govuk_employers_spp",
+       "govuk_employers_spp_eligibility", "govuk_employers_spp_notice", "govuk_employers_spp_refuse",
+       "govuk_employers_spp_records", "govuk_employers_spp_help", "govuk_spp_tables", "govuk_employer_rates",
+       "govuk_paternity_factsheet"]
+      + (["dwp_rates_2027"] if PP_NEXT_SMP else []) +
+      ["acas_paternity", "acas_paternity_taking", "acas_paternity_pay", "acas_paternity_appointments",
+       "acas_paternity_return", "acas_paternity_news", "acas_era", "nidirect_spp", "nidirect_paternity_leave"],
+      PATERNITY_JS)
+
 # ---------- Home ----------
 home = f"""
 <h1>Check your job rights, free</h1>
@@ -2552,6 +2882,7 @@ home = f"""
 <a href="holiday-entitlement-calculator/"><b>Holiday entitlement calculator</b>The legal minimum paid holiday from the days you work each week, for a full year or part of one, and for hours that change from week to week.</a>
 <a href="minimum-wage-checker/"><b>Minimum wage checker</b>See whether your pay is at least the legal minimum for your age, from your pay and hours. With the rates from 1 April 2026 and the higher rates from 1 April 2027.</a>
 <a href="maternity-pay-calculator/"><b>Maternity pay calculator</b>The legal minimum maternity pay from your due date and pay: 90% of average pay for 6 weeks, then a set weekly figure for 33 weeks. With your qualifying week and the dates to tell your employer.</a>
+<a href="paternity-pay-calculator/"><b>Paternity pay calculator</b>The legal minimum paternity pay for 1 or 2 weeks from the due date and your pay, whether you have been in the job long enough, and the leave you can take from your first day in a job.</a>
 <a href="unfair-dismissal-changes-2027/"><b>The other changes</b>The limit on compensation goes, written reasons after 6 months, spent convictions, and 6 months to claim. With a tool for your own date.</a>
 </div>
 

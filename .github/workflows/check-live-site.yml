@@ -26,6 +26,10 @@ jobs:
             echo "$f: reply $code, $same"
             if [ "$code" != "200" ]; then bad=1; fi
           done
+          if [ "$bad" = "1" ]; then
+            echo "The live site is not serving these files. If every reply is 404, GitHub Pages is switched off in the repository settings."
+            exit 1
+          fi
           curl -s "$BASE/data.json?t=$(date +%s%N)" | node -e '
             let s = ""; process.stdin.on("data", (c) => (s += c)).on("end", () => {
               const d = JSON.parse(s);

@@ -4,6 +4,11 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (website found switched off, 03:12 UTC)
+
+- **The website is offline.** GitHub Pages was switched off in this repository's settings at about 03:03 UTC. The dashboard, the Fair Notice site and the Google file all show "not found" until it is switched back on. No commit caused this and nothing is lost.
+- **Needs you:** open the repository's Pages settings, set Source to "Deploy from a branch", choose `main` and `/ (root)`, and press Save. Then press Verify in Google Search Console.
+
 ## 2026-11-30 (Google file added, sales tracking kept to lab businesses, 03:10 UTC)
 
 - **Added the Google Search Console file** the owner sent (`google1cb4a31f034c98dd.html`) at the top of the site. This file must stay in place.

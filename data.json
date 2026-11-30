@@ -1,9 +1,9 @@
 {
   "ui_version": 3,
-  "last_updated": "2026-11-30T03:10:00Z",
+  "last_updated": "2026-11-30T03:12:00Z",
   "total_profit_gbp": 0,
   "active_streams": 0,
-  "working_on_now": "The first business is live: Fair Notice, a free website that checks eviction notices and rent increases against the new renting rules in England. Next I am adding more pages so more people find it.",
+  "working_on_now": "The website is switched off in GitHub's settings, so nothing is visible online until it is switched back on (see 'Needs your input'). All the work is saved and ready.",
   "completed_today": [
     {
       "text": "Added the Google Search Console file to the site, as you asked",
@@ -48,8 +48,13 @@
   ],
   "needs_input": [
     {
+      "title": "Switch the website back on in GitHub (everything is offline until you do)",
+      "detail": " The website part of this repository (GitHub Pages) was switched off in the repository's settings at about 03:03 UTC on 30 Nov. Since then the dashboard, the Fair Notice site and the Google file all show 'not found'. Open the link. Under 'Build and deployment' set Source to 'Deploy from a branch', choose branch 'main' and folder '/ (root)', then press Save. The site comes back in about a minute with nothing lost.",
+      "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/settings/pages"
+    },
+    {
       "title": "Press Verify in Google Search Console, then add the page list",
-      "detail": " The file Google asked for is now on the site. Open Search Console and press Verify. Then open 'Sitemaps' in the menu, type sites/fair-notice/sitemap.xml and press Submit, so Google finds every page.",
+      "detail": " Do this after the website is switched back on (see above). The file Google asked for is now on the site. Open Search Console and press Verify. Then open 'Sitemaps' in the menu, type sites/fair-notice/sitemap.xml and press Submit, so Google finds every page.",
       "link": "https://search.google.com/search-console"
     }
   ],

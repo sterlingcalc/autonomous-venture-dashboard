@@ -471,6 +471,7 @@
         "Remove connect-own-addresses from needs_input in both files, refresh both Venture Guides, and add a changelog entry."
       ],
       "risks_to_watch": "Cloudflare's free plan allows 500 builds a month across the account. The 'build watch paths' step keeps each project to builds for its own folder. If Cloudflare stops building, say so in the changelog and look at how often the site folders change."
-    }
+    },
+    "scheduled_tasks": "On 30 Nov 2026 the hourly and daily tasks were replaced by 'hourly-autonomous-builder (cloud, with lab budget)' (minute 22 of every hour) and 'daily-profit-strategy-audit (cloud, with lab budget)' (06:00 UK time), whose wording allows spending from the lab capital and the growth budget under the rules in CLAUDE.md. The two older tasks with '(cloud)' in the name are switched off, not deleted, because deleting a task also deletes the threads of its past runs. Leave them off. 'weekly-app-ui-upgrade (cloud)' spends nothing and is unchanged."
   }
 }

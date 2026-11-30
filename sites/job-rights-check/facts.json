@@ -161,6 +161,56 @@
       "url": "https://www.acas.org.uk/manage-staff-redundancies/work-out-redundancy-pay",
       "name": "Acas: managing a redundancy process, step 6, work out redundancy pay",
       "page_date": "Last updated 7 April 2026"
+    },
+    "govuk_ssp": {
+      "url": "https://www.gov.uk/statutory-sick-pay",
+      "name": "GOV.UK: Statutory Sick Pay (SSP), overview",
+      "page_date": "no date shown on the page"
+    },
+    "govuk_ssp_get": {
+      "url": "https://www.gov.uk/statutory-sick-pay/what-youll-get",
+      "name": "GOV.UK: Statutory Sick Pay (SSP), what you'll get",
+      "page_date": "no date shown on the page"
+    },
+    "govuk_ssp_eligibility": {
+      "url": "https://www.gov.uk/statutory-sick-pay/eligibility",
+      "name": "GOV.UK: Statutory Sick Pay (SSP), eligibility",
+      "page_date": "no date shown on the page"
+    },
+    "govuk_employers_ssp": {
+      "url": "https://www.gov.uk/employers-sick-pay",
+      "name": "GOV.UK: Statutory Sick Pay (SSP), employer guide, overview",
+      "page_date": "no date shown on the page"
+    },
+    "govuk_employers_ssp_entitlement": {
+      "url": "https://www.gov.uk/employers-sick-pay/entitlement",
+      "name": "GOV.UK: Statutory Sick Pay (SSP), employer guide, entitlement",
+      "page_date": "no date shown on the page"
+    },
+    "govuk_employers_ssp_eligibility": {
+      "url": "https://www.gov.uk/employers-sick-pay/eligibility-and-form-ssp1",
+      "name": "GOV.UK: Statutory Sick Pay (SSP), employer guide, eligibility and form SSP1",
+      "page_date": "no date shown on the page"
+    },
+    "govuk_ssp_manual": {
+      "url": "https://www.gov.uk/guidance/statutory-sick-pay-manually-calculate-your-employees-payments",
+      "name": "GOV.UK: work out your employee's Statutory Sick Pay manually",
+      "page_date": "Last updated: 6 April 2026"
+    },
+    "govuk_ssp_transition": {
+      "url": "https://www.gov.uk/guidance/sickness-absences-that-start-before-and-end-on-or-after-6-april-2026",
+      "name": "GOV.UK: sickness absences that start before and end on or after 6 April 2026",
+      "page_date": "Published: 18 March 2026"
+    },
+    "acas_ssp": {
+      "url": "https://www.acas.org.uk/checking-sick-pay/statutory-sick-pay-ssp",
+      "name": "Acas: statutory sick pay",
+      "page_date": "Last updated 6 November 2026"
+    },
+    "bizgov_ssp": {
+      "url": "https://www.business.gov.uk/campaign/employment-changes/employers/statutory-sick-pay/",
+      "name": "business.gov.uk: Statutory Sick Pay changes, guidance for employers",
+      "page_date": "Last updated: 15 November 2026"
     }
   },
   "unfair_dismissal": {
@@ -317,6 +367,41 @@
       "<b>What makes other work \"suitable\".</b> The pages we read do not explain it. Get advice before turning a job down.",
       "<b>One difference in wording.</b> Where pay varies, GOV.UK and the Acas page for employers talk about average weekly pay over 12 weeks. The Acas page for employees says an average hourly rate over a 12-week period.",
       "<b>Which countries the pages cover.</b> They do not say, apart from the line that rates may be different in Northern Ireland."
+    ]
+  },
+  "sick_pay": {
+    "_read": "Read at about 15:30 UTC on 30 November 2026 for the statutory sick pay calculator page. Read again on or after 6 April 2027: GOV.UK gives the weekly rate for '6 April 2026 to 5 April 2027' only.",
+    "weekly_flat_rate_gbp": 123.25,
+    "percent_of_average_weekly_earnings": 80,
+    "most_weeks": 28,
+    "rate_applies_from": "2026-04-06",
+    "rate_applies_to": "2027-04-05",
+    "rate": "'If you're eligible, you can get £123.25 a week Statutory Sick Pay or 80% of your normal weekly earnings - whichever is lower' (GOV.UK, what you'll get). 'From 6 April 2026 to 5 April 2027, the weekly SSP rate is either: 80% of the employees average weekly earnings / £123.25. You must pay whichever amount is lower' (GOV.UK, working it out manually). Same on the GOV.UK employer guide and on Acas.",
+    "how_long": "Paid by the employer for up to 28 weeks (GOV.UK, both guides; Acas).",
+    "from_which_day": "'SSP is paid from the first full working day' of the time off sick (GOV.UK, working it out manually). 'You'll be paid SSP for all the full days you're off sick that you normally would have worked' (GOV.UK, what you'll get). 'You cannot count a day as a sick day if an employee has worked for a minute or more before they go home sick' (GOV.UK, employer guide, entitlement). 'It is paid from the first full day of sickness absence, for up to 28 weeks' (Acas).",
+    "changed_6_april_2026": "'Statutory Sick Pay is payable from the first full day of sickness absence', 'The 3-day waiting period has been removed', 'the Lower Earnings Limit has been removed', and it is 'calculated at 80% of their average weekly earnings or the flat weekly rate, whichever is lower'. 'This change was introduced on 6 April 2026' (business.gov.uk). Acas says workers no longer need to be off sick for at least 4 days in a row, known as 'waiting days', or to earn a minimum amount, known as the lower earnings limit.",
+    "who": "Must 'be classed as an employee', 'have done some work for your employer' and 'have been ill for at least one full working day'. 'Agency workers may be entitled to Statutory Sick Pay'. 'If you have more than one job, you may get SSP from each employer' (GOV.UK). Acas: have done some work for the employer, have told the employer within any deadline it has set or within 7 days, and are classed as employed for tax purposes, which includes anyone who has tax paid automatically through PAYE, 'for example, employees and agency workers'. 'Workers who pay their own tax through self assessment are not eligible' (Acas). No minimum earnings figure appears on any of the pages.",
+    "not_eligible": "Do not qualify if they: have received the maximum amount of SSP (28 weeks in total); are getting Statutory Maternity Pay or Maternity Allowance; are off work for a pregnancy-related illness in the 4 weeks before the week (Sunday to Saturday) that their baby is due; were in custody or on strike on the first day of sickness (including any linked periods); are working outside the EU and the employer is not liable for their National Insurance contributions; received Employment and Support Allowance within 12 weeks of starting or returning to work for the employer (GOV.UK, employer guide, eligibility).",
+    "daily_rate": "'1. Divide the weekly SSP rate by the number of qualifying days in that week. 2. Multiply the result by the number of qualifying days the employee is sick.' Qualifying days 'are the days that your employee normally works' (GOV.UK, working it out manually). Acas: the days the worker would have worked are called qualifying days; with no regular pattern the employer should agree them with the worker, and without agreement they are any days the worker is required to work.",
+    "govuk_examples": "Average earnings £185, rate £123.25, 5 qualifying days: daily rate £24.65, sick 3 days, pay £73.95. Same with 6 qualifying days: daily rate £20.54, sick 4 days, pay £82.16. Average earnings £145 (80% is £116), 4 qualifying days: daily rate £29, sick 2 days, pay £58. Same with 5 qualifying days: daily rate £23.20, sick 3 days, pay £69.60 (GOV.UK, working it out manually). The calculator gives the same four answers.",
+    "average_weekly_earnings": "'Your employer will use your average weekly earnings over an 8-week period'; 'You still qualify if you started your job recently and have not yet received 8 weeks' pay' (GOV.UK, what you'll get). Must include all earnings on which Class 1 National Insurance contributions are due, or would be due if earnings were high enough. The period ends on the last normal payday before the first complete day of sickness and must be at least 8 weeks. Paid weekly: divide the total by 8. Paid monthly: divide the total by 2 (the number of months), multiply by 12, divide by 52. 'Do not round the figure up or down to whole pence.' New employees: all the earnings paid under the contract before the first day off sick; if no pay yet, the contractual earnings (GOV.UK, working it out manually). 'Payments are rounded up to the nearest penny' (Acas).",
+    "linked": "Periods off sick may count as linked if each lasts at least one full working day and they are 8 weeks or less apart. No longer eligible after a continuous series of linked periods that lasts more than 3 years (GOV.UK). 'If the gap ... is 8 weeks (56 days) or less, you should link them'; 'The rate stays the same during a linked period, even if their earnings change' (GOV.UK, working it out manually). Acas: in a linked period the first period's average weekly earnings are used.",
+    "notice_and_proof": "'You must usually tell your employer you're unable to work before the deadline they set (or within 7 days if they have not set one)'; 'You could lose some of your SSP if you do not tell your employer in time'. 'You must give your employer a fit note if you're off work for more than 7 days in a row (including non-working days)'; the note can be printed or digital; if the employer agrees, another appropriate form of evidence can be given instead (GOV.UK, eligibility). Acas: a fit note is needed after more than 7 calendar days, or if the employer requests one; an employer should be understanding if there is a delay getting one.",
+    "how_paid": "'SSP is paid by your employer in the same way as your normal wages, for example weekly or monthly'; 'Tax and National Insurance will be deducted' (GOV.UK, what you'll get).",
+    "company_sick_pay": "'You cannot get less than the statutory amount. You can get more if your company has a sick pay scheme (or occupational scheme) - check your employment contract' (GOV.UK). Employers 'can offer more ... but you cannot offer less'; company schemes 'must be included in an employment contract' (GOV.UK, employer guide). Acas: paying more must be written in the contract or workplace policy.",
+    "not_eligible_or_ends": "'If you do not qualify for SSP, your employer must send you form SSP1 within 7 days of your first day off sick.' The form is also due within 7 days of SSP ending if it ends unexpectedly, and on or before the beginning of the 23rd week if it is expected to end before the sickness does. 'You may be able to apply for Universal Credit or Employment and Support Allowance'; form SSP1 can support the application (GOV.UK, eligibility). Acas: the employer must say why in writing (an SSP1 form, letter or email).",
+    "problems": "'If you think you're not getting the right amount of SSP, talk to your employer. If you're still not happy, contact the HMRC enquiry line' (GOV.UK, what you'll get). An employee who thinks a refusal is unfair can appeal to HMRC; the form says how (GOV.UK, employer guide). Acas: contact the HMRC statutory payment dispute team.",
+    "started_before_6_april_2026": "GOV.UK has a separate page. Someone already getting SSP before 6 April 2026 'should be paid the new rate from 6 April 2026'. Absences that started on or after 22 September 2025: entitled from 6 April 2026, for up to 28 weeks. Started on or before 21 September 2025 and continued without a break until 5 April 2026: not entitled from 6 April 2026 until back at work for at least 8 weeks. There is a special rule for employees earning between £125 and £154.05 a week who were on SSP on 6 April 2026. The calculator gives no figure for these.",
+    "employers": "Review sickness absence policies and any references to waiting periods or earnings thresholds; check with the payroll provider; tell managers and staff (business.gov.uk). Employers can choose how to keep records of sickness absence; HMRC may need to see them if there is a dispute over payment (GOV.UK, employer guide, entitlement). 'An employee's period of incapacity for work is not interrupted if they take annual leave during that time' (GOV.UK, employer guide, eligibility).",
+    "countries": "'The changes to Statutory Sick Pay apply across the whole of the United Kingdom' (business.gov.uk). 'There are different sick pay rules for agricultural workers' (GOV.UK overview).",
+    "how_the_calculator_counts": "It asks how you are paid (weekly or monthly), average pay before tax, the days normally worked each week and the full working days off sick. Monthly pay is turned into a weekly figure by multiplying by 12 and dividing by 52 (GOV.UK's method). The weekly rate is the lower of the flat rate and 80% of that figure. The daily rate is the weekly rate divided by the days normally worked, rounded to the nearest penny as in GOV.UK's four examples, then multiplied by the days off sick. A whole week off is paid at the weekly rate. Days beyond 28 weeks are not counted. For time off that started before 6 April 2026 it gives no figure.",
+    "official_pages_do_not_say": [
+      "<b>The rate from 6 April 2027.</b> GOV.UK gives £123.25 for 6 April 2026 to 5 April 2027 only. We will read the pages again then.",
+      "<b>Exactly how the pennies are rounded.</b> GOV.UK's examples round the daily rate to the nearest penny. Acas says payments are rounded up to the nearest penny, and GOV.UK has a separate table of daily rates that we did not read. Your payslip may differ from this calculator by a few pence.",
+      "<b>Zero-hours and casual workers.</b> The pages we read do not name them. GOV.UK says agency workers may be entitled, and Acas says anyone whose tax is paid automatically through PAYE counts as employed for tax purposes.",
+      "<b>What happens when your working days change from week to week.</b> The daily rate depends on the days you would have worked in that week. Acas says to agree the days with your employer.",
+      "<b>Whether an employer can claim sick pay back from the government.</b> The pages we read do not say.",
+      "<b>One difference in wording.</b> GOV.UK tells employees it is 80% of \"normal weekly earnings\" and tells employers it is 80% of \"average weekly earnings\". The employer pages explain how the average is worked out."
     ]
   }
 }

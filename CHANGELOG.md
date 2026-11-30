@@ -4,6 +4,26 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (new Job Rights Check page: statutory sick pay calculator, 15:30 UTC)
+
+- **Job Rights Check went from 8 pages to 9.** The new page is a "Statutory sick pay calculator". Enter how you are paid, your average pay before tax, the days you normally work each week and the full working days off sick. It shows the legal minimum sick pay and how each part of it is worked out. It was next on the to-do list.
+- **Why this page:** the sick pay rules changed on 6 April 2026. It is now paid from the first full day off, there is no lowest amount of pay needed, and lower-paid workers get 80% of their average weekly pay. Many older pages on the web still describe the old rules, so a simple, up-to-date calculator has a fair chance of being found. People ask "how much sick pay do I get" all year round.
+- **What it covers:** what changed on 6 April 2026, how much it is (£123.25 a week or 80% of average weekly pay, whichever is lower, for up to 28 weeks), how a part week is worked out, how average weekly pay is worked out for weekly and monthly pay, who gets it, which days are paid, telling the employer and fit notes, being off more than once, who does not get it, what to do if the employer says no or the sick pay ends, a part for employers, and where it applies.
+- **Every fact was read today on 10 official pages:** 8 from GOV.UK (the three Statutory Sick Pay pages for employees, three pages of the guide for employers, the page on working sick pay out by hand, and the page on time off that began before 6 April 2026), 1 from Acas and 1 from business.gov.uk.
+- **The calculator gives the same answers as GOV.UK's own four examples:** £73.95, £82.16, £58 and £69.60.
+- **Where the official pages are silent, the page says so and stays careful:**
+  - GOV.UK gives the £123.25 rate for 6 April 2026 to 5 April 2027 only. The page says so.
+  - They do not say exactly how the pennies are rounded. GOV.UK's examples round the daily rate to the nearest penny, and the calculator does the same. The result tells people their payslip may differ by a few pence.
+  - For time off that began before 6 April 2026 the rules depend on the day it began. The calculator gives no figure and points to the GOV.UK page.
+  - They do not name zero-hours or casual workers, or say whether an employer can claim sick pay back.
+- **One date to remember:** the rate is for this tax year only. The April 2027 job on the to-do list now covers the sick pay pages as well as the redundancy pay pages.
+- The home page and the other guides now link to the new page, and so does the line about sick pay in the "first 6 months" guide. The page list for search engines has all 9 pages, and Bing and other search engines are told automatically. Page views are counted on the new page.
+- **Checks:** the calculator was tried with 29 sets of figures in a test browser (weekly and monthly pay, pay either side of the point where 80% meets the flat rate, 1 to 7 working days, whole weeks and part weeks, more than 28 weeks, and figures that should be refused), 103 links across the 9 pages were followed with none broken, and no page scrolls sideways on a phone. Not tried on a real phone.
+- **The budget was read first, as on every run.** Lab capital: £500.00 put in, £0.00 spent, £500.00 left, of which £200.00 is planned for use and £300.00 is in reserve. Growth budget: £0.00. The ledger and `hq-state.json` agreed. **Nothing was bought**, because neither site has anything on sale yet that a purchase would help.
+- **Nothing new from the owner.** The app's changes were saved first. The three requests about the sites' own website addresses are still open and were not asked again. There are no change requests from the app.
+- Next page idea, added to the to-do list: a holiday entitlement calculator for Job Rights Check.
+- The Job Rights Check Venture Guide in the app was refreshed. Money in: £0.00. Money out: £0.00. Lab capital left: £500.00.
+
 ## 2026-11-30 (new Job Rights Check page: redundancy pay calculator, 14:30 UTC)
 
 - **Job Rights Check went from 7 pages to 8.** The new page is a "Redundancy pay calculator". Enter your age on the day the job ends, the full years worked for the employer and weekly pay before tax. It shows the legal minimum redundancy pay and how each part of it is worked out. It was next on the to-do list.

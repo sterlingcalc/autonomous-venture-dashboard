@@ -378,6 +378,13 @@ def src_line(keys):
         "govuk_redundancy_pay": "GOV.UK on statutory redundancy pay",
         "govuk_staff_redundancy_pay": "GOV.UK on redundancy pay, for employers",
         "acas_work_out_redundancy_pay": "Acas on working out redundancy pay, for employers",
+        "govuk_ssp": "GOV.UK on Statutory Sick Pay", "govuk_ssp_get": "GOV.UK on what you get",
+        "govuk_ssp_eligibility": "GOV.UK on who is eligible", "govuk_employers_ssp": "the GOV.UK sick pay guide for employers",
+        "govuk_employers_ssp_entitlement": "its page on entitlement",
+        "govuk_employers_ssp_eligibility": "its page on eligibility and form SSP1",
+        "govuk_ssp_manual": "GOV.UK on working out sick pay by hand",
+        "govuk_ssp_transition": "GOV.UK on time off that started before 6 April 2026",
+        "acas_ssp": "Acas on statutory sick pay", "bizgov_ssp": "business.gov.uk on the sick pay changes",
     }
     links = [f'<a href="{SRC[k]}" rel="noopener">{names[k]}</a>' for k in keys]
     return "<p>Sources: " + ", ".join(links[:-1]) + " and " + links[-1] + f". Checked on {CHECKED}.</p>"
@@ -404,6 +411,7 @@ ALL_PAGES = [
     ("employment-tribunal-time-limit-calculator/", "Employment tribunal time limit calculator"),
     ("notice-period-calculator/", "Notice period calculator: how much notice must an employer give?"),
     ("redundancy-pay-calculator/", "Redundancy pay calculator: how much statutory redundancy pay?"),
+    ("statutory-sick-pay-calculator/", "Statutory sick pay calculator: how much SSP will I get?"),
 ]
 
 DAY_ONE = "\n".join(f"<li>{e(x)}</li>" for x in facts["first_months"]["day_one_rights"])
@@ -427,7 +435,7 @@ g1 = f"""
 {DAY_ONE}
 </ul>
 <ul>
-<li><b>Sick leave and sick pay.</b> Acas says employees can take time off sick during probation and are entitled to sick pay.</li>
+<li><b>Sick leave and sick pay.</b> Acas says employees can take time off sick during probation and are entitled to sick pay. Our <a href="../statutory-sick-pay-calculator/">statutory sick pay calculator</a> shows the legal minimum.</li>
 <li><b>Pension.</b> Acas says an employer can delay putting you into the workplace pension for up to 3 months, but must enrol you if you ask.</li>
 </ul>
 
@@ -1312,6 +1320,239 @@ guide("redundancy-pay-calculator/",
       ["govuk_redundancy_pay", "govuk_staff_redundancy_pay", "acas_redundancy_pay", "acas_work_out_redundancy_pay"],
       REDUNDANCY_JS)
 
+# ---------- Statutory sick pay calculator ----------
+# Every rule is on an official page listed in facts.json under "sick_pay" (read on CHECKED).
+#  - The weekly rate is the flat rate or 80% of average weekly earnings, whichever is lower (GOV.UK and Acas).
+#  - Monthly pay is turned into a weekly figure the way GOV.UK tells employers to: times 12, divided by 52.
+#  - The daily rate is the weekly rate divided by the days normally worked in the week, rounded to the nearest
+#    penny as in GOV.UK's four worked examples, which the tool matches. Whole weeks are paid at the weekly rate.
+#  - Nothing is counted beyond 28 weeks. For time off that started before 6 April 2026 the tool gives no figure.
+SICK_JS = """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var RATE=__RATE__,PCT=__PCT__,MAXW=__MAXW__;
+function r2(n){return Math.round((n+1e-9)*100)/100;}
+function gbp(n){return '£'+r2(n).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function days(n){return n===1?'1 day':n+' days';}
+function wks(n){return n===1?'1 full week':n+' full weeks';}
+function box(cls,big,items){
+  var h='<div class="result '+cls+'"><div class="big">'+big+'</div>';
+  if(items&&items.length)h+='<ul>'+items.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>';
+  $('sout').innerHTML=h+'</div>';$('sout').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function hint(){
+  var m=$('sfreq').value==='month';
+  $('spayhint').textContent=m?'Add up your last 2 monthly payslips before you went off sick and divide by 2.':'Add up your last 8 weekly payslips before you went off sick and divide by 8.';
+  $('spay').placeholder=m?'e.g. 1300':'e.g. 300';
+}
+$('sfreq').addEventListener('change',hint);hint();
+var OLD='<a href="__OLDURL__" rel="noopener">GOV.UK page on time off that started before 6 April 2026</a>';
+$('sgo').addEventListener('click',function(){
+  var when=$('swhen').value,month=$('sfreq').value==='month',pay=parseFloat($('spay').value),qd=parseFloat($('sdays').value),sick=parseFloat($('ssick').value);
+  if(when==='before'){box('warn','The rules were different before 6 April 2026',['Sick pay from the first full day, with no lowest amount of pay needed, began on 6 April 2026. Before that there was a 3-day waiting period and a Lower Earnings Limit, business.gov.uk says.','<b>Still off sick on 6 April 2026?</b> GOV.UK says someone already getting statutory sick pay before that day should be paid the new rate from 6 April 2026. There are extra rules that depend on the day the time off began.','This calculator gives no figure for time off that began before 6 April 2026. Read the '+OLD+', or ask your employer how they worked it out.']);return;}
+  if(isNaN(pay)||pay<=0){box('warn','Please enter your average pay before tax.');return;}
+  if(isNaN(qd)||qd<1||qd>7||qd%1){box('warn','Please enter how many days you normally work each week, from 1 to 7.');return;}
+  if(isNaN(sick)||sick<1||sick%1){box('warn','Please enter how many full working days you were off sick, as a whole number.');return;}
+  var awe=month?pay*12/52:pay,eighty=awe*PCT/100,flat=r2(eighty)>=RATE,weekly=flat?RATE:eighty;
+  var daily=r2(weekly/qd),most=MAXW*qd,used=Math.min(sick,most),full=Math.floor(used/qd),rest=used%qd;
+  var total=r2(weekly*full+daily*rest),items=[];
+  if(month)items.push('<b>Your pay as a weekly figure: '+gbp(awe)+'.</b> That is '+gbp(pay)+' a month × 12 ÷ 52, the way GOV.UK tells employers to do it.');
+  if(flat)items.push('<b>Your weekly rate is '+gbp(RATE)+'.</b> 80% of your average weekly pay is '+gbp(eighty)+', which is more than the flat rate of '+gbp(RATE)+', and the law pays whichever is lower.');
+  else items.push('<b>Your weekly rate is '+gbp(eighty)+'.</b> That is 80% of your average weekly pay of '+gbp(awe)+'. It is lower than the flat rate of '+gbp(RATE)+', and the law pays whichever is lower.');
+  items.push('<b>Your daily rate is '+gbp(daily)+'.</b> That is '+gbp(weekly)+' ÷ the '+days(qd)+' you normally work each week.');
+  if(full&&rest)items.push('<b>'+wks(full)+' at '+gbp(weekly)+' is '+gbp(weekly*full)+', plus '+days(rest)+' at '+gbp(daily)+' is '+gbp(daily*rest)+'.</b>');
+  else if(full)items.push('<b>'+wks(full)+' at '+gbp(weekly)+' a week is '+gbp(total)+'.</b>');
+  else items.push('<b>'+gbp(daily)+' × '+days(rest)+' off sick = '+gbp(total)+'.</b>');
+  if(sick>most)items.push('<b>Only '+MAXW+' weeks are paid.</b> You entered '+days(sick)+', which is more than '+MAXW+' weeks of your working days. GOV.UK says statutory sick pay is paid for up to '+MAXW+' weeks.');
+  if(!flat)items.push('<b>There is no lowest amount you need to earn.</b> business.gov.uk says the Lower Earnings Limit was removed on 6 April 2026.');
+  items.push('<b>Paid from the first full day.</b> Only full days you would normally have worked count. GOV.UK tells employers a day does not count if you worked for a minute or more before going home sick.');
+  items.push('<b>Off for more than 7 days in a row,</b> counting days you do not work? GOV.UK says you must give your employer a fit note.');
+  items.push('<b>Tax and National Insurance</b> will be deducted, GOV.UK says. It is paid the same way as your normal wages.');
+  items.push('<b>This is the legal minimum.</b> Your contract may give more. Check it for a company sick pay scheme.');
+  items.push('<b>Your payslip may differ by a few pence,</b> because of how the pennies are rounded. If it is very different, ask your employer how they worked it out.');
+  box('','Statutory sick pay: '+gbp(total)+'<br><span style="font-size:17px;font-weight:600">for '+days(used)+' off sick</span>',items);
+});
+})();
+"""
+SP = facts["sick_pay"]
+SP_RATE = f'£{SP["weekly_flat_rate_gbp"]:,.2f}'
+SP_WEEKS = SP["most_weeks"]
+SICK_JS = (SICK_JS.replace("__RATE__", str(SP["weekly_flat_rate_gbp"]))
+           .replace("__PCT__", str(SP["percent_of_average_weekly_earnings"]))
+           .replace("__MAXW__", str(SP_WEEKS))
+           .replace("__OLDURL__", SRC["govuk_ssp_transition"]))
+SP_NOT = "\n".join(f"<li>{x}</li>" for x in SP["official_pages_do_not_say"])
+
+g7 = f"""
+<h1>Statutory sick pay calculator: how much SSP will I get?</h1>
+<p class="lead">Enter your pay, the days you normally work and the days you were off sick. See the legal minimum sick pay and how it is worked out, line by line. Free, in plain English, for employees and small employers. Uses the rules that began on 6 April 2026.</p>
+<dl class="facts">
+<div><dt>How much a week</dt><dd>{SP_RATE}, or 80% of your average weekly pay if that is lower</dd></div>
+<div><dt>Paid from</dt><dd>The first full day off sick</dd></div>
+<div><dt>Paid for</dt><dd>Up to {SP_WEEKS} weeks</dd></div>
+<div><dt>Lowest pay you need to earn</dt><dd>None since 6 April 2026</dd></div>
+</dl>
+
+<div class="card" id="sick-pay-tool">
+<h2 style="margin-top:0">Work out the sick pay</h2>
+<label for="swhen">When did the time off sick begin?</label>
+<select id="swhen">
+<option value="now">On or after 6 April 2026</option>
+<option value="before">Before 6 April 2026</option>
+</select>
+<label for="sfreq">How are you paid?</label>
+<select id="sfreq">
+<option value="week">Every week</option>
+<option value="month">Every month</option>
+</select>
+<label for="spay">Average pay before tax, in pounds<span class="hint" id="spayhint">Add up your last 8 weekly payslips before you went off sick and divide by 8.</span></label>
+<input type="number" id="spay" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 300">
+<label for="sdays">Days you normally work each week<span class="hint">From 1 to 7. These are the days sick pay can be paid for.</span></label>
+<input type="number" id="sdays" min="1" max="7" step="1" inputmode="numeric" placeholder="e.g. 5">
+<label for="ssick">Full working days off sick<span class="hint">Count only days you would normally have worked. Leave out weekends and other days off.</span></label>
+<input type="number" id="ssick" min="1" step="1" inputmode="numeric" placeholder="e.g. 3">
+<button id="sgo" type="button">Show the sick pay</button>
+<div id="sout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h2>What changed on 6 April 2026</h2>
+<ul>
+<li><b>Paid from the first day.</b> business.gov.uk says statutory sick pay is payable from the first full day of sickness absence, and that the 3-day waiting period has been removed.</li>
+<li><b>No lowest amount of pay.</b> It says the Lower Earnings Limit has been removed. Acas says workers no longer need to earn a minimum amount to be eligible.</li>
+<li><b>A new way to work it out.</b> It is now 80% of average weekly earnings or the flat weekly rate, whichever is lower.</li>
+<li>Many older web pages still describe the old rules. If a page talks about "waiting days" or a lowest amount of weekly pay, it may be out of date.</li>
+</ul>
+
+<h2>How much it is</h2>
+<ul>
+<li>GOV.UK says that if you are eligible you can get <b>{SP_RATE} a week</b>, or <b>80% of your normal weekly earnings</b>, whichever is lower.</li>
+<li>GOV.UK gives {SP_RATE} as the rate from 6 April 2026 to 5 April 2027.</li>
+<li>So if 80% of your average weekly pay is more than {SP_RATE}, you get {SP_RATE} a week. If it is less, you get the 80%.</li>
+<li>It is paid for up to <b>{SP_WEEKS} weeks</b>.</li>
+<li>It is the legal minimum. GOV.UK says you cannot get less than the statutory amount, and you can get more if your company has a sick pay scheme.</li>
+</ul>
+
+<h2>How a part week is worked out</h2>
+<ul>
+<li>GOV.UK tells employers: divide the weekly rate by the number of "qualifying days" in that week, then multiply by the number of qualifying days the employee is sick.</li>
+<li><b>Qualifying days</b> are the days you normally work. Acas says that if you do not have a regular pattern of work, your employer should agree with you which days count.</li>
+<li><b>GOV.UK's first example:</b> average weekly earnings of £185, so the rate is {SP_RATE}. With 5 working days a week the daily rate is £24.65. Off sick for 3 of them: £73.95.</li>
+<li><b>The same person with 6 working days a week:</b> the daily rate is £20.54. Off sick for 4 of them: £82.16.</li>
+<li><b>GOV.UK's lower pay example:</b> average weekly earnings of £145. 80% is £116, which is lower than {SP_RATE}, so £116 is the weekly rate. With 4 working days a week the daily rate is £29. Off sick for 2 of them: £58.</li>
+<li><b>The same person with 5 working days a week:</b> the daily rate is £23.20. Off sick for 3 of them: £69.60.</li>
+<li>The calculator above gives the same four answers.</li>
+</ul>
+
+<h2>How average weekly pay is worked out</h2>
+<ul>
+<li>GOV.UK says your employer will use your average weekly earnings over an 8-week period.</li>
+<li>That period ends on the last normal payday before your first complete day off sick, GOV.UK tells employers.</li>
+<li><b>Paid weekly:</b> add up the 8 weeks of pay and divide by 8.</li>
+<li><b>Paid monthly:</b> add up the 2 months of pay and divide by 2, multiply by 12, then divide by 52.</li>
+<li>It must include all earnings on which Class 1 National Insurance is due, or would be due if the earnings were high enough.</li>
+<li><b>New in the job?</b> GOV.UK says you still qualify if you started recently and have not yet had 8 weeks of pay. Your employer uses the pay you have had so far, or your contract pay if you have not been paid yet.</li>
+</ul>
+
+<h2>Who gets it</h2>
+<ul>
+<li>GOV.UK says that to qualify you must be classed as an <b>employee</b>, have <b>done some work</b> for your employer, and have been ill for <b>at least one full working day</b>.</li>
+<li>Acas says you must be classed as employed for tax purposes. That includes anyone who has their tax paid automatically through PAYE, for example employees and agency workers.</li>
+<li>Acas says workers who pay their own tax through self assessment are not eligible.</li>
+<li><b>Agency workers:</b> GOV.UK says they may be entitled.</li>
+<li><b>More than one job?</b> GOV.UK says you may get statutory sick pay from each employer.</li>
+<li><b>In your first weeks or on probation?</b> There is no minimum time in the job on the pages we read, only that you have done some work for your employer.</li>
+</ul>
+
+<h2>Which days are paid</h2>
+<ul>
+<li>GOV.UK says you will be paid for all the full days you are off sick that you normally would have worked.</li>
+<li>It is paid from the first full working day you are off.</li>
+<li><b>Went home sick part-way through a day?</b> GOV.UK tells employers a day cannot count as a sick day if the employee worked for a minute or more before going home.</li>
+<li>Days you would not have worked anyway, such as a weekend for someone who works Monday to Friday, are not paid.</li>
+<li><b>Acas's example:</b> someone who works Monday to Friday is sick before work on Thursday and returns on Tuesday. The employer must pay statutory sick pay for Thursday, Friday and Monday.</li>
+</ul>
+
+<h2>Telling your employer and fit notes</h2>
+<ul>
+<li>GOV.UK says you must usually tell your employer you are unable to work before the deadline they set, or within 7 days if they have not set one.</li>
+<li>You could lose some of your sick pay if you do not tell them in time.</li>
+<li><b>Fit note:</b> GOV.UK says you must give your employer a fit note if you are off work for more than 7 days in a row, including non-working days. It can be printed or digital.</li>
+<li>If your employer agrees, you can give another appropriate form of evidence instead.</li>
+<li>Acas says an employer should be understanding if there is a delay getting a fit note.</li>
+</ul>
+
+<h2>How long it lasts, and being off more than once</h2>
+<ul>
+<li>It is paid for up to {SP_WEEKS} weeks.</li>
+<li><b>Linked periods:</b> GOV.UK says periods off sick may count as "linked" if each lasts at least one full working day and they are 8 weeks or less apart.</li>
+<li>GOV.UK tells employers to link them and treat them as one period of sickness, and says the rate stays the same during a linked period, even if earnings change.</li>
+<li>You are no longer eligible if you have a continuous series of linked periods that lasts more than 3 years.</li>
+</ul>
+
+<h2>Who does not get it</h2>
+<p>GOV.UK tells employers that an employee does not qualify if they:</p>
+<ul>
+<li>have received the maximum amount of statutory sick pay ({SP_WEEKS} weeks in total)</li>
+<li>are getting Statutory Maternity Pay or Maternity Allowance</li>
+<li>are off work for a pregnancy-related illness in the 4 weeks before the week their baby is due</li>
+<li>were in custody or on strike on the first day of sickness, including any linked periods</li>
+<li>are working outside the EU and the employer is not liable for their National Insurance contributions</li>
+<li>received Employment and Support Allowance within 12 weeks of starting or returning to work for the employer</li>
+</ul>
+
+<h2>If your employer says no, or the sick pay ends</h2>
+<ul>
+<li>GOV.UK says that if you do not qualify, your employer must send you <b>form SSP1</b> within 7 days of your first day off sick.</li>
+<li>You may be able to apply for Universal Credit or Employment and Support Allowance, and can use form SSP1 to support your application.</li>
+<li>If your sick pay is due to end before you are well, your employer must send the form on or before the beginning of the 23rd week.</li>
+<li><b>Think the amount is wrong?</b> GOV.UK says to talk to your employer and, if you are still not happy, to contact the HMRC enquiry line, which <a href="{SRC["govuk_ssp_get"]}" rel="noopener">GOV.UK links to</a>. Acas says to contact HMRC's statutory payment dispute team.</li>
+</ul>
+
+<h2>For employers</h2>
+<ul>
+<li>GOV.UK says you can offer more if you have a company sick pay scheme, but you cannot offer less. A company scheme must be included in the employment contract.</li>
+<li>business.gov.uk says to review your sickness absence policies for any mention of waiting periods or earnings thresholds, check with your payroll provider, and tell managers and staff about the changes.</li>
+<li>If an employee does not qualify, you must send them form SSP1 within 7 days of their first day off sick. If they think that is unfair, they can appeal to HMRC.</li>
+<li>You can choose how you keep records of sickness absence. GOV.UK says HMRC may need to see them if there is a dispute over payment.</li>
+<li>An employee's time off sick is not interrupted if they take annual leave during it, GOV.UK says.</li>
+<li>GOV.UK has <a href="https://www.gov.uk/calculate-statutory-sick-pay" rel="noopener">its own calculator for employers</a>, and a <a href="{SRC["govuk_ssp_transition"]}" rel="noopener">page on time off that started before 6 April 2026</a>.</li>
+</ul>
+
+<h2>Where it applies</h2>
+<p>business.gov.uk says the changes to statutory sick pay apply across the whole of the United Kingdom. GOV.UK says there are different sick pay rules for agricultural workers.</p>
+
+<h2>What the official pages do not say</h2>
+<ul>
+{SP_NOT}
+</ul>
+"""
+faq7 = [
+    ("How much is statutory sick pay in 2026?",
+     f"GOV.UK says that if you are eligible you can get {SP_RATE} a week or 80% of your normal weekly earnings, whichever is lower. It gives {SP_RATE} as the rate from 6 April 2026 to 5 April 2027. It is paid for up to {SP_WEEKS} weeks."),
+    ("Is statutory sick pay paid from the first day off sick?",
+     "Yes, since 6 April 2026. business.gov.uk says statutory sick pay is payable from the first full day of sickness absence and that the 3-day waiting period has been removed. GOV.UK tells employers a day does not count if the employee worked for a minute or more before going home sick."),
+    ("Do I have to earn a minimum amount to get statutory sick pay?",
+     "No. business.gov.uk says the Lower Earnings Limit was removed on 6 April 2026. If 80% of your average weekly earnings is lower than the flat weekly rate, you get the 80%."),
+    ("How long is statutory sick pay paid for?",
+     f"Up to {SP_WEEKS} weeks. GOV.UK says periods off sick that are 8 weeks or less apart may count as linked, and you are no longer eligible after a continuous series of linked periods that lasts more than 3 years."),
+    ("How is statutory sick pay worked out for part of a week?",
+     f"GOV.UK tells employers to divide the weekly rate by the number of qualifying days in that week, then multiply by the number of qualifying days the employee is sick. Qualifying days are the days the employee normally works. For example, {SP_RATE} divided by 5 working days is £24.65 a day, so 3 days off sick is £73.95."),
+    ("Do I need a fit note to get statutory sick pay?",
+     "GOV.UK says you must give your employer a fit note if you are off work for more than 7 days in a row, including non-working days. You must also usually tell your employer you are unable to work before the deadline they set, or within 7 days if they have not set one."),
+    ("Is tax taken off statutory sick pay?",
+     "GOV.UK says statutory sick pay is paid by your employer in the same way as your normal wages, and that tax and National Insurance will be deducted."),
+    ("Can my employer pay less than statutory sick pay?",
+     "No. GOV.UK says you cannot get less than the statutory amount. You can get more if your employer has a company sick pay scheme, so check your employment contract."),
+]
+guide("statutory-sick-pay-calculator/",
+      "Statutory sick pay calculator UK 2026: how much SSP will I get?",
+      f"Free UK statutory sick pay (SSP) calculator. Enter your pay and days off sick to see your SSP under the rules from 6 April 2026: {SP_RATE} a week or 80% of average weekly pay, from the first full day.",
+      g7, faq7,
+      ["govuk_ssp", "govuk_ssp_get", "govuk_ssp_eligibility", "govuk_employers_ssp", "govuk_employers_ssp_entitlement",
+       "govuk_employers_ssp_eligibility", "govuk_ssp_manual", "govuk_ssp_transition", "acas_ssp", "bizgov_ssp"],
+      SICK_JS)
+
 # ---------- Home ----------
 home = f"""
 <h1>Check your job rights, free</h1>
@@ -1327,6 +1568,7 @@ home = f"""
 <a href="employment-tribunal-time-limit-calculator/"><b>Tribunal time limit calculator</b>The limit for most claims went from 3 months to 6 months on 1 October 2026. Pick the kind of claim, enter the date and see the last day to tell Acas.</a>
 <a href="notice-period-calculator/"><b>Notice period calculator</b>The legal minimum notice from an employer, from 1 week up to 12 weeks by years worked, the notice when you resign, and the last day of the job by our count.</a>
 <a href="redundancy-pay-calculator/"><b>Redundancy pay calculator</b>The legal minimum redundancy pay from your age, years worked and weekly pay, shown line by line, with the weekly limit and the most you can get.</a>
+<a href="statutory-sick-pay-calculator/"><b>Statutory sick pay calculator</b>The legal minimum sick pay from your pay and days off sick, under the rules from 6 April 2026: paid from the first full day, with no lowest amount of pay needed.</a>
 <a href="unfair-dismissal-changes-2027/"><b>The other changes</b>The limit on compensation goes, written reasons after 6 months, spent convictions, and 6 months to claim. With a tool for your own date.</a>
 </div>
 

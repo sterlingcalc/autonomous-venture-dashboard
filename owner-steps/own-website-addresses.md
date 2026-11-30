@@ -2,14 +2,43 @@
 
 Written 30 November 2026. This is the first use of the £500 lab capital.
 
-## Where things stand (30 November 2026, 21:45 UTC, 9:45 pm UK time)
+## Where things stand (30 November 2026, 21:50 UTC, 9:50 pm UK time)
 
 - **Part 1 is done, and both prices are written down.** `fairnoticecheck.co.uk` and `jobrightscheck.co.uk` are each in the money ledger at £4.20, so £8.40 of the lab capital has been spent. If your card or bank statement shows a different amount for either one, say so in the project chat.
-- **Part 2 is not finished.** You said you linked GitHub and then the app kept crashing. The lab tried both addresses from outside at 21:41 UTC. Both names are looked after by Cloudflare, which is right. But neither one points at a site yet, so neither opens.
-- **What that tells us:** the last step of Part 2, "Custom domains" (step 7), has not been done for either site. The two Pages projects (steps 1 to 5) may not have been made either, if the crash came straight after linking GitHub.
-- **The lab cannot do Part 2 for you.** It needs your Cloudflare sign-in, and the lab never signs in to your accounts.
-- **What should help:** do Part 2 in a web browser on a PC or laptop (Chrome or Edge), not in a phone app. This link opens the right screen: <https://dash.cloudflare.com/?to=/:account/workers-and-pages>. If that screen already lists `fair-notice` or `job-rights-check`, open it and go straight to step 7 (and do step 6 if you have not). If it lists nothing, start at step 1. As GitHub is already linked, step 2 may be skipped by Cloudflare.
-- If it still crashes or a screen does not match, say in the project chat which step number you were on and what the screen said.
+- **Neither site shows at its new address yet.** The lab tried both from outside at 21:41 and 21:46 UTC. Both names are looked after by Cloudflare, which is right. But neither one points at a site yet, so neither opens.
+- **You asked the lab to do the rest in a browser while you sign in.** The lab runs in the cloud and has no browser you can sign in to. So it has built a shorter way, just below, where it does the Cloudflare steps by itself. Your part is one key.
+- You do **not** need to do Part 2 any more. It is kept further down in case you would rather click through it yourself.
+
+## The quick way: one key, then the lab does the rest (about 3 minutes, free)
+
+You make a key in Cloudflare and save it in GitHub. The lab then makes the two projects, uploads both sites, and points both addresses at them, with nothing more from you. After that it keeps both sites up to date by itself each time a page changes.
+
+**About the key.** It lets the lab change two things in your Cloudflare account: Pages projects and the records of your website addresses. It cannot buy anything and cannot see your card. GitHub hides it once saved: nobody can read it back, not even the lab. You can delete it in Cloudflare at any time, and the sites stay up.
+
+**Never type the key into the Venture Tracker app or the project chat.** Paste it only into the GitHub box in step 8.
+
+Best done in a web browser (Chrome, Edge or Safari), not inside a phone app.
+
+**In Cloudflare**
+
+1. Open <https://dash.cloudflare.com/?to=/:account/api-tokens> and sign in.
+2. Press **Create Token**.
+3. Next to **Custom Token**, press **Get started**.
+4. In **Token name** type `venture-lab`.
+5. Under **Permissions**, fill in two rows (press **Add more** for the second row):
+   - `Account`, then `Cloudflare Pages`, then `Edit`
+   - `Zone`, then `DNS`, then `Edit`
+6. If it asks which zones or which account, choose all zones in your account. Leave everything else as it is.
+7. Press **Continue to summary**, then **Create Token**. Cloudflare shows the key once. Press **Copy**.
+
+**In GitHub**
+
+8. Open <https://github.com/sterlingcalc/autonomous-venture-dashboard/settings/secrets/actions/new> and sign in. In **Name** type `CLOUDFLARE_API_TOKEN` exactly. In **Secret** paste the key. Press **Add secret**.
+9. In the app press **Mark as done** on "Save a Cloudflare key", or say "key saved" in the project chat.
+
+**What happens next.** At its next run the lab starts the automatic step and reads what Cloudflare says back. Cloudflare can take a few minutes to switch a new address on. The lab then checks both addresses open and carries on with "What the lab does next" at the bottom of this page.
+
+**To be straight about it:** the button names in steps 2 to 4 and 7, and the first row in step 5, were read on Cloudflare's own help page on 30 November 2026. The second row and step 6 are the lab's best reading, so that screen may look a little different. The automatic step has been tried against a pretend Cloudflare, not the real one, so the first real run may need a fix by the lab. If a screen does not match, say in the project chat what you see.
 
 **What you are buying:** two website addresses, for one year each.
 
@@ -37,7 +66,7 @@ Both were free to buy when checked at 09:32 UTC on 30 November 2026. `fairnotice
 7. Do steps 2 to 6 again for `jobrightscheck.co.uk`.
 8. In the app, press **Mark as done** on each address under "Needs your input" and type what you paid in pounds, for example "£4.20". (Or say it in the project chat, for example: "bought both addresses, £4.90 and £4.90".) Only then is it written into the money ledger.
 
-## Part 2: show each site at its new address (about 10 minutes, free)
+## Part 2, by hand: only if you would rather not use the quick way (about 10 minutes, free)
 
 Do this after Part 1. It costs nothing. The sites stay in the same GitHub repository and are still built by the lab. Cloudflare just shows each site's folder at its new address, and updates by itself whenever the lab changes a page.
 

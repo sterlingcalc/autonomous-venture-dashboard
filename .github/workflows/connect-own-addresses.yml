@@ -1,0 +1,207 @@
+name: Show the sites at their own addresses
+
+# Shows each site folder under sites/ at its own website address, using Cloudflare Pages on the
+# free plan in the owner's Cloudflare account. It does by itself what the owner would otherwise
+# click through: makes the Pages project, uploads the site folder, attaches the address and
+# points the address at the site.
+#
+# It needs one repository secret, CLOUDFLARE_API_TOKEN, which only the owner can make (steps in
+# owner-steps/own-website-addresses.md). Until that secret exists this workflow does nothing and
+# passes. The secret is never printed. Cloudflare account and zone numbers are hidden in the log.
+#
+# Runs by hand, and whenever a page of one of the sites changes on main (only the site that
+# changed is uploaded again). Never started by a pull request, so a copy of this repository
+# made by a stranger cannot use the secret.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "sites/fair-notice/**"
+      - "sites/job-rights-check/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: connect-own-addresses
+  cancel-in-progress: false
+
+jobs:
+  connect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - project: fair-notice
+            folder: sites/fair-notice
+            address: fairnoticecheck.co.uk
+          - project: job-rights-check
+            folder: sites/job-rights-check
+            address: jobrightscheck.co.uk
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      ACCOUNT_SECRET: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      PROJECT: ${{ matrix.project }}
+      FOLDER: ${{ matrix.folder }}
+      ADDRESS: ${{ matrix.address }}
+      EVENT: ${{ github.event_name }}
+      BEFORE: ${{ github.event.before }}
+    steps:
+      - name: Is there a Cloudflare key yet?
+        id: key
+        run: |
+          if [ -z "${CLOUDFLARE_API_TOKEN:-}" ]; then
+            echo "No Cloudflare key is saved yet (repository secret CLOUDFLARE_API_TOKEN). Nothing to do."
+            echo "have=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "have=yes" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.key.outputs.have == 'yes'
+        with:
+          fetch-depth: 0
+
+      - name: Did this site change?
+        id: changed
+        if: steps.key.outputs.have == 'yes'
+        run: |
+          set -u
+          upload=yes
+          if [ "$EVENT" = "push" ] && [ -n "${BEFORE:-}" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            if git diff --quiet "$BEFORE" HEAD -- "$FOLDER"; then upload=no; fi
+          fi
+          echo "upload=$upload" >> "$GITHUB_OUTPUT"
+          echo "$PROJECT: upload this time: $upload"
+
+      - uses: actions/setup-node@v4
+        if: steps.key.outputs.have == 'yes' && steps.changed.outputs.upload == 'yes'
+        with:
+          node-version: 22
+
+      - name: Make the project, upload the site, attach the address
+        if: steps.key.outputs.have == 'yes' && steps.changed.outputs.upload == 'yes'
+        run: |
+          set -u
+          API="https://api.cloudflare.com/client/v4"
+          # Calls Cloudflare and saves the reply in /tmp/reply.json. Never prints the reply itself,
+          # because replies hold account numbers. Prints only whether it worked and any message.
+          cf() {
+            method=$1; path=$2; body=${3:-}
+            if [ -n "$body" ]; then
+              curl -s -m 60 -X "$method" "$API$path" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" --data "$body" -o /tmp/reply.json || echo '{}' > /tmp/reply.json
+            else
+              curl -s -m 60 -X "$method" "$API$path" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -o /tmp/reply.json || echo '{}' > /tmp/reply.json
+            fi
+            jq -e . /tmp/reply.json >/dev/null 2>&1 || echo '{}' > /tmp/reply.json
+          }
+          ok() { [ "$(jq -r '.success // false' /tmp/reply.json)" = "true" ]; }
+          why() { jq -r '[.errors[]? | "\(.code): \(.message)"] | join("; ")' /tmp/reply.json | cut -c1-300; }
+
+          # 1. Which Cloudflare account. Use the secret if there is one, otherwise ask Cloudflare.
+          ACCOUNT="${ACCOUNT_SECRET:-}"
+          if [ -z "$ACCOUNT" ]; then
+            cf GET "/accounts?per_page=5"
+            ACCOUNT=$(jq -r '.result[0].id // empty' /tmp/reply.json)
+          fi
+          if [ -z "$ACCOUNT" ]; then
+            cf GET "/zones?name=$ADDRESS"
+            ACCOUNT=$(jq -r '.result[0].account.id // empty' /tmp/reply.json)
+          fi
+          if [ -z "$ACCOUNT" ]; then
+            echo "STOPPED: the key works for no Cloudflare account that could be found. Message from Cloudflare: $(why)"
+            echo "The key may have been pasted wrongly, or it lacks the permissions in the guide."
+            exit 1
+          fi
+          echo "::add-mask::$ACCOUNT"
+          echo "Step 1 done: found the Cloudflare account."
+
+          # 2. The Pages project. Make it if it is not there.
+          cf GET "/accounts/$ACCOUNT/pages/projects/$PROJECT"
+          if ok; then
+            echo "Step 2: the Pages project '$PROJECT' is already there."
+          else
+            cf POST "/accounts/$ACCOUNT/pages/projects" "{\"name\":\"$PROJECT\",\"production_branch\":\"main\"}"
+            if ! ok; then echo "STOPPED at step 2: could not make the Pages project '$PROJECT'. Cloudflare said: $(why)"; exit 1; fi
+            echo "Step 2 done: made the Pages project '$PROJECT'."
+            cf GET "/accounts/$ACCOUNT/pages/projects/$PROJECT"
+          fi
+          SUB=$(jq -r '.result.subdomain // empty' /tmp/reply.json)
+          [ -n "$SUB" ] || SUB="$PROJECT.pages.dev"
+          LINKED=$(jq -r 'if (.result.source // null) != null then "yes" else "no" end' /tmp/reply.json)
+          echo "The project's own Cloudflare address is $SUB"
+
+          # 3. Upload the site folder. A project the owner linked to GitHub by hand builds itself,
+          #    and Cloudflare does not take uploads for it, so that case is skipped.
+          if [ "$LINKED" = "yes" ]; then
+            echo "Step 3 skipped: this project was linked to GitHub in Cloudflare, so Cloudflare builds it by itself."
+          else
+            export CLOUDFLARE_ACCOUNT_ID="$ACCOUNT"
+            if npx --yes wrangler@4 pages deploy "$FOLDER" --project-name="$PROJECT" --branch=main --commit-dirty=true; then
+              echo "Step 3 done: uploaded $FOLDER."
+            else
+              echo "STOPPED at step 3: the upload of $FOLDER did not work. Read the lines above."
+              exit 1
+            fi
+          fi
+
+          # 4. Attach the address to the project.
+          cf GET "/accounts/$ACCOUNT/pages/projects/$PROJECT/domains/$ADDRESS"
+          if ok; then
+            echo "Step 4: $ADDRESS is already attached to the project."
+          else
+            cf POST "/accounts/$ACCOUNT/pages/projects/$PROJECT/domains" "{\"name\":\"$ADDRESS\"}"
+            if ! ok; then echo "STOPPED at step 4: could not attach $ADDRESS. Cloudflare said: $(why)"; exit 1; fi
+            echo "Step 4 done: attached $ADDRESS to the project."
+          fi
+          ZONE=$(jq -r '.result.zone_tag // empty' /tmp/reply.json)
+          if [ -z "$ZONE" ]; then
+            cf GET "/zones?name=$ADDRESS"
+            ZONE=$(jq -r '.result[0].id // empty' /tmp/reply.json)
+          fi
+          if [ -z "$ZONE" ]; then
+            echo "STOPPED at step 5: could not find $ADDRESS among the addresses in the Cloudflare account. Cloudflare said: $(why)"
+            exit 1
+          fi
+          echo "::add-mask::$ZONE"
+
+          # 5. Point the address at the project (one record). Leave it alone if it is already right.
+          cf GET "/zones/$ZONE/dns_records?name=$ADDRESS"
+          if ! ok; then echo "STOPPED at step 5: the key may not read the records of $ADDRESS. Cloudflare said: $(why)"; exit 1; fi
+          HAVE=$(jq -r --arg sub "$SUB" '[.result[]? | select(.type=="CNAME" and .content==$sub)] | length' /tmp/reply.json)
+          OTHER=$(jq -r '[.result[]? | select(.type=="A" or .type=="AAAA" or .type=="CNAME")] | length' /tmp/reply.json)
+          if [ "$HAVE" != "0" ]; then
+            echo "Step 5: $ADDRESS already points at $SUB."
+          elif [ "$OTHER" != "0" ]; then
+            echo "STOPPED at step 5: $ADDRESS already points somewhere else. Nothing was changed. The lab should look at this before going on."
+            exit 1
+          else
+            cf POST "/zones/$ZONE/dns_records" "{\"type\":\"CNAME\",\"name\":\"$ADDRESS\",\"content\":\"$SUB\",\"proxied\":true,\"ttl\":1}"
+            if ! ok; then echo "STOPPED at step 5: could not point $ADDRESS at $SUB. Cloudflare said: $(why)"; exit 1; fi
+            echo "Step 5 done: $ADDRESS now points at $SUB."
+          fi
+
+          # 6. Wait for Cloudflare to switch the address on (it has to make a security certificate).
+          state=unknown
+          for i in $(seq 1 30); do
+            cf GET "/accounts/$ACCOUNT/pages/projects/$PROJECT/domains/$ADDRESS"
+            state=$(jq -r '.result.status // "unknown"' /tmp/reply.json)
+            [ "$state" = "active" ] && break
+            sleep 15
+          done
+          echo "Step 6: Cloudflare says the address is: $state"
+          if [ "$state" != "active" ]; then
+            echo "Checks so far: $(jq -r '"proof of ownership \(.result.validation_data.status // "?"), record check \(.result.verification_data.status // "?")"' /tmp/reply.json)"
+            echo "This can take longer than this run waits. Run 'Check whether a website address opens' in a while."
+          fi
+
+          # 7. Ask for the page from outside.
+          out=$(curl -s -L -o /tmp/page.html -m 30 -w '%{http_code}' "https://$ADDRESS/" || true)
+          title=$(grep -o -i -m1 '<title>[^<]*' /tmp/page.html 2>/dev/null | sed 's/<title>//I' | cut -c1-80 || true)
+          echo "Step 7: https://$ADDRESS/ gave reply ${out:-none}, page title: ${title:-none}"
+          echo "- $ADDRESS: Cloudflare says $state; reply ${out:-none}; title ${title:-none}" >> "$GITHUB_STEP_SUMMARY"
+          rm -f /tmp/reply.json /tmp/page.html

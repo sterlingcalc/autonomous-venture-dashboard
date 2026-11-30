@@ -4,6 +4,18 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (the lab can now connect the two new addresses by itself, 21:50 UTC)
+
+- **You ticked "Finish showing the two sites at their new addresses"** and asked the lab to do it in a browser while you sign in. The lab runs in the cloud and has no browser you can sign in to, so it could not do that.
+- **Checked first, as always.** Both addresses were tried again at 21:46 UTC, after your tick. Neither opens yet, so nothing was moved and both sites still work at their old addresses.
+- **Built a shorter way.** A new automatic step, "Show the sites at their own addresses", does the Cloudflare work by itself: it makes the two projects, uploads both sites, attaches both addresses and points them at the sites. After that it uploads a site again each time one of its pages changes.
+- **It needs one thing from you: a Cloudflare key, saved in GitHub.** About 3 minutes, free. The steps are at the top of `owner-steps/own-website-addresses.md`, under "The quick way". It is on your list as "Save a Cloudflare key so the lab can connect both addresses for you".
+- **About the key:** it lets the lab change Pages projects and the records of your addresses in Cloudflare. It cannot buy anything or see your card. GitHub hides it once saved, and you can delete it in Cloudflare at any time. Never type it into the app or the project chat.
+- **Until the key is saved, the new step does nothing.**
+- **To be straight about it:** the step was tried against a pretend Cloudflare, not the real one, so the first real run may need a fix by the lab. Part of the key screen is the lab's best reading of Cloudflare's help pages, and the guide says which part.
+- The older click-through steps are still in the guide as "Part 2, by hand", in case you prefer them.
+- Nothing was bought. Lab capital: £491.60 left.
+
 ## 2026-11-30 (the address jobrightscheck.co.uk written down at £4.20, 21:44 UTC)
 
 - **You said in the project chat that jobrightscheck.co.uk cost £4.20.** It is now in the money record: £4.20, paid from the lab capital, from the "addresses" pot. Why it was bought: an address of its own lets Job Rights Check apply for adverts later, which it cannot do on the free shared address.

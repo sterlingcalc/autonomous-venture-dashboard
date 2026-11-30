@@ -593,8 +593,411 @@ GUIDES = [
     },
 ]
 
+# ---------- Topic guides: renting questions that are not about one eviction reason ----------
+# Same rule as above: every fact was read on GOV.UK on the CHECKED date. Leave out anything GOV.UK does not say.
+SRC_OLD_T = "https://www.gov.uk/guidance/notices-of-possession-served-before-1-may-2026-a-guide-for-tenants-who-are-renting-from-a-private-landlord"
+SRC_OLD_L = "https://www.gov.uk/guidance/giving-notice-of-possession-to-tenants-before-1-may-2026"
+SRC_PETS = "https://www.gov.uk/assured-tenancy-agreements-a-guide-for-landlords/if-a-tenant-wants-a-pet-to-live-with-them"
+SRC_ADVANCE = "https://www.gov.uk/assured-tenancy-agreements-a-guide-for-landlords/rent-in-advance-and-deposits"
+SRC_BIDDING = "https://www.gov.uk/assured-tenancy-agreements-a-guide-for-landlords/rental-bidding"
+
+TOPICS = [
+    {
+        "path": "section-21-notice-still-valid/",
+        "short": "Old \"no-fault\" section 21 notices",
+        "card": "Whether a section 21 notice given before 1 May 2026 can still be used, and the 31 July 2026 court deadline.",
+        "title": "Is my section 21 notice still valid? No-fault eviction notices after 1 May 2026 (England)",
+        "desc": "Plain-English guide to old section 21 no-fault notices in England. The 31 July 2026 court deadline, what happens if the landlord applied in time, and a free quick check.",
+        "h1": "Is my section 21 notice still valid?",
+        "lead": "\"No-fault\" section 21 evictions ended in England on 1 May 2026. A landlord who gave a section 21 notice before that day had until 31 July 2026 at the latest to apply to court. If they did not, it is too late to use that notice.",
+        "facts": [("New section 21 notices", "Cannot be given on or after 1 May 2026"),
+                  ("Last day to apply to court", "31 July 2026, or the day the notice ran out if that was earlier"),
+                  ("Applied in time", "The court case carries on until it is finished"),
+                  ("Did not apply in time", "Too late to use that notice. The landlord has to start again under the new rules")],
+        "tool": """
+<h2>Quick check for an old notice</h2>
+<div class="card">
+<label for="s21given">Date the section 21 notice was given
+<span class="hint">The day the tenant received it.</span></label>
+<input type="date" id="s21given">
+<label for="s21court">Did the landlord apply to court on or before 31 July 2026?
+<span class="hint">If they did, the court will have sent you papers about the claim.</span></label>
+<select id="s21court"><option value="no">No</option><option value="yes">Yes</option><option value="unsure">I am not sure</option></select>
+<button id="s21go" type="button">Check the notice</button>
+</div>
+<div id="s21out" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+$('s21go').addEventListener('click',function(){
+  var given=parseDay($('s21given').value),c=$('s21court').value,out=$('s21out'),h;
+  if(!given){out.innerHTML='<div class="result warn"><div class="big">Please enter the date the notice was given.</div></div>';return;}
+  if(given>=parseDay('2026-05-01')){
+    h='<div class="result bad"><div class="big">A section 21 notice could not be given on that date</div>Landlords have not been able to give section 21 notices since 1 May 2026. A landlord who wants the home back now has to give a notice on Form 3A that names a legal reason.<ul><li>Get free advice before you do anything.</li><li><a href="../eviction-notice-checker/">Check a Form 3A notice with the eviction notice checker</a>.</li></ul></div>';
+  }else if(c==='yes'){
+    h='<div class="result warn"><div class="big">The court case can carry on</div>The notice was given before 1 May 2026 and the landlord applied to court in time, so the case continues until it is finished.<ul><li>You can still check whether the notice was valid, and say so on the defence form if it was not.</li><li>The defence form has to go back within 14 days of the claim form being served.</li><li>Get free legal advice straight away. The Housing Loss Prevention Advice Service is free.</li></ul></div>';
+  }else if(c==='no'){
+    h='<div class="result"><div class="big">It is too late for the landlord to use this notice</div>The last day to apply to court with a section 21 notice was 31 July 2026, or the day the notice ran out if that was earlier.<ul><li>The landlord cannot use this notice to get a possession order now.</li><li>To ask you to leave, they would have to start again with a Form 3A notice that names a legal reason.</li><li>You do not have to leave because of the old notice.</li></ul></div>';
+  }else{
+    h='<div class="result warn"><div class="big">Find out whether a court claim was started</div>Everything turns on whether the landlord applied to court on or before 31 July 2026.<ul><li>If they did, the case carries on. You should have had court papers, with a defence form to send back.</li><li>If they did not, it is too late to use the notice.</li><li>If you are unsure, ask Shelter, Citizens Advice or your council\\'s housing team to help you check.</li></ul></div>';
+  }
+  out.innerHTML=h;out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>The short answer</h2>
+<ul>
+<li><b>No new section 21 notices.</b> Since 1 May 2026 a landlord cannot give a section 21 notice, for old tenancies or new ones.</li>
+<li><b>Old notices had a deadline.</b> A landlord who gave a section 21 notice before 1 May 2026 had to apply to court by <b>31 July 2026</b>, or by the day the notice ran out if that came first.</li>
+<li><b>Missed the deadline?</b> It is too late to use the notice. The government's guide says landlords can no longer apply to court for a possession order using a section 21 notice.</li>
+<li><b>Applied in time?</b> If the landlord asked the court to issue a claim on or before 31 July 2026, the case continues until it is finished.</li>
+</ul>
+
+<h2>If the landlord did apply to court in time</h2>
+<ul>
+<li><b>You can still check the notice was valid.</b> The government's guide for tenants lists things to check. They include: the notice was on <b>Form 6A</b>, it gave <b>at least 2 months</b>, and it was given <b>more than 4 months after you moved in</b>.</li>
+<li>The guide also lists the <b>deposit</b> being protected, a <b>gas safety certificate</b>, an <b>energy performance certificate</b>, the <b>"How to rent" guide</b> and any <b>licence</b> the home needs.</li>
+<li><b>Send back the defence form.</b> It has to be returned within <b>14 days</b> of the claim form being served. You can say on it if you think the notice was not valid.</li>
+<li><b>You can ask for more time.</b> In a section 21 case the court can delay the date you have to leave by <b>up to 6 weeks</b> if leaving would cause exceptional hardship.</li>
+<li><b>A possession order means you legally have to leave.</b> If you do not, the landlord can ask bailiffs to evict you. You usually get at least 14 days' warning of the date.</li>
+</ul>
+
+<h2>If the landlord did not apply in time</h2>
+<ul>
+<li>The old notice <b>cannot be used</b> to get a possession order.</li>
+<li>A landlord who still wants the home back has to <b>start again under the new rules</b>. That means a notice on <b>Form 3A</b> that names one of the legal reasons, each with its own notice period.</li>
+<li>It is <b>against the law</b> for a landlord to harass a tenant or force them out without following the legal process.</li>
+</ul>
+
+<h2>What about an old section 8 notice?</h2>
+<ul>
+<li>A section 8 notice given before 1 May 2026 also had a cut-off. The landlord had to apply to court within <b>12 months of giving the notice, or by 31 July 2026</b>, whichever came first.</li>
+<li>Different timing can apply if the tenant is in a debt "breathing space". Get advice if that is you.</li>
+</ul>
+
+<h2>If you are a tenant</h2>
+<ul>
+<li><b>Do not leave just because an old notice says so.</b> Check first whether a court claim was started in time.</li>
+<li><b>Open any court papers straight away</b> and note the date they arrived.</li>
+<li><b>Get free advice.</b> The government's guide names the Housing Loss Prevention Advice Service, {ADVICE}.</li>
+<li><b>Worried about becoming homeless?</b> Contact your local council's housing team before you agree to leave.</li>
+</ul>
+
+<h2>If you are a landlord</h2>
+<ul>
+<li><b>A section 21 notice can no longer start a court claim.</b> The last day to apply was 31 July 2026.</li>
+<li><b>To get the home back now</b>, use Form 3A and one of the legal reasons. The <a href="../eviction-notice-checker/">eviction notice checker</a> shows the notice period for each one.</li>
+<li><b>If your claim went in on time</b>, it carries on under the old process until it is finished.</li>
+</ul>
+""",
+        "faq": [("Is a section 21 notice still valid in England?",
+                 "Only if the landlord applied to court in time. A section 21 notice given before 1 May 2026 could be used to apply to court up to 31 July 2026, or until the notice ran out if that was earlier. After that it is too late to use it. No new section 21 notices can be given from 1 May 2026."),
+                ("Can my landlord still give me a section 21 notice?",
+                 "No. Since 1 May 2026 landlords in England cannot give section 21 notices, for existing tenancies or new ones. They have to use a notice that names a legal reason for eviction."),
+                ("My landlord gave me a section 21 notice in April 2026 and never went to court. Do I have to leave?",
+                 "The landlord had until 31 July 2026 at the latest to apply to court. If they did not, it is too late to use that notice. To ask you to leave they would have to start again with a new notice that names a legal reason."),
+                ("What if my landlord applied to court before the deadline?",
+                 "The case continues until it is finished. You can still check whether the notice was valid and say so on the defence form, which has to be returned within 14 days of the claim form being served. Get free legal advice as soon as you can."),
+                ("What replaced section 21?",
+                 "A landlord now has to give a notice on Form 3A that names one of the legal reasons for eviction, such as selling the home or rent arrears. Each reason has its own minimum notice period, and the tenant only has to leave if a court orders it.")],
+        "sources": [(SRC_OLD_T, "Notices of possession served before 1 May 2026: a guide for tenants"),
+                    (SRC_OLD_L, "Giving notice of possession to tenants before 1 May 2026"),
+                    (SRC_TENANTS, "Renters' Rights Act: overview for tenants")],
+    },
+    {
+        "path": "can-landlord-refuse-pet/",
+        "short": "Asking to keep a pet",
+        "card": "How to ask, the 28 days a landlord has to answer, and the reasons a landlord can and cannot give for saying no.",
+        "title": "Can my landlord refuse a pet? The 28-day rule for pet requests in England",
+        "desc": "Plain-English guide to keeping a pet in a rented home in England after 1 May 2026. How to ask in writing, the landlord's 28 days to reply, fair and unfair reasons to refuse, and a free date check.",
+        "h1": "Can my landlord refuse a pet?",
+        "lead": "Since 1 May 2026 a tenant in England can ask to keep a pet, and the landlord cannot say no without a fair reason. The tenant has to ask in writing, and the landlord has 28 days to answer in writing.",
+        "facts": [("How to ask", "In writing, with a description of the pet"),
+                  ("Landlord's time to answer", "28 days, in writing"),
+                  ("If the landlord asks for more details", "The rest of the 28 days, or 7 more days, whichever is later"),
+                  ("If the answer is no", "The landlord should explain why, and the tenant can challenge it")],
+        "tool": """
+<h2>When should the landlord answer?</h2>
+<div class="card">
+<label for="petasked">Date you asked in writing</label>
+<input type="date" id="petasked">
+<label for="petinfo">Date you answered the landlord's questions (optional)
+<span class="hint">Only fill this in if the landlord asked for more details about the pet.</span></label>
+<input type="date" id="petinfo">
+<button id="petgo" type="button">Work out the date</button>
+</div>
+<div id="petout" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+$('petasked').value=today();
+$('petgo').addEventListener('click',function(){
+  var a=parseDay($('petasked').value),i=parseDay($('petinfo').value),out=$('petout');
+  if(!a){out.innerHTML='<div class="result warn"><div class="big">Please enter the date you asked.</div></div>';return;}
+  if(i&&i<a){out.innerHTML='<div class="result warn"><div class="big">The second date is before the first.</div>Please check the two dates.</div>';return;}
+  var d28=addDays(a,28),due=d28,items=['28 days after you asked: <b>'+nice(d28)+'</b>'];
+  if(i){var d7=addDays(i,7);items.push('7 days after you sent the extra details: <b>'+nice(d7)+'</b>');due=later(d28,d7);}
+  var h='<div class="result"><div class="big">Answer due by about '+nice(due)+'</div>'+(i?'The landlord has the rest of the 28 days or 7 more days, whichever is later.':'The landlord has 28 days to answer in writing.')+'<ul><li>'+items.join('</li><li>')+'</li><li>This is a rough date. The government\\'s guide does not say exactly how the days are counted.</li><li>If the landlord asks for more details and you do not reply, they do not have to consider the request.</li></ul></div>';
+  out.innerHTML=h;out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>How to ask</h2>
+<ul>
+<li><b>Ask in writing.</b></li>
+<li><b>Describe the pet.</b> The government's guide gives examples: what type of animal it is, how big it is, and how much room it will need, for example if it lives in an enclosure.</li>
+<li><b>Ask before the pet moves in.</b> A tenant who keeps a pet without permission may be breaking the tenancy agreement.</li>
+<li><b>One request for each pet.</b> If you want another pet later, you have to ask again.</li>
+</ul>
+
+<h2>What the landlord has to do</h2>
+<ul>
+<li><b>Answer in writing within 28 days.</b></li>
+<li><b>They can ask for more details</b> about the pet, as long as they ask within the 28 days.</li>
+<li>Once the tenant has sent those details, the landlord has <b>the rest of the 28 days or an extra 7 days</b> to give a final answer, whichever is later.</li>
+<li>If the tenant <b>does not reply</b> to a request for more details, the landlord does not have to consider the request.</li>
+<li><b>If the answer is no, the landlord should explain why.</b></li>
+<li><b>A yes cannot be taken back.</b> Once the landlord has agreed, they cannot change their mind or change the tenancy agreement.</li>
+</ul>
+
+<h2>Reasons that may be fair</h2>
+<p>The government's guide says it may be reasonable to refuse when:</p>
+<ul>
+<li>another tenant has an <b>allergy</b></li>
+<li>the home is <b>too small</b> for a large pet or for several pets</li>
+<li>the pet is <b>illegal to own</b></li>
+<li>the landlord is a leaseholder and <b>the freeholder does not allow pets</b></li>
+</ul>
+
+<h2>Reasons that are usually not fair</h2>
+<p>The guide says it would usually be unreasonable for a landlord to refuse because they:</p>
+<ul>
+<li>do not like pets</li>
+<li>have had problems with tenants' pets before, or had a past tenant whose pet damaged the home</li>
+<li>have general worries about damage in the future</li>
+<li>think a pet might put off future tenants</li>
+<li>know the tenant needs an <b>assistance animal</b>, such as a guide dog</li>
+</ul>
+
+<h2>If the landlord says no</h2>
+<ul>
+<li>A tenant who thinks the refusal is unreasonable can <b>complain to the landlord</b>.</li>
+<li>They can also <b>apply to a court</b>.</li>
+<li>Get free advice first from {ADVICE}.</li>
+</ul>
+
+<h2>Damage, deposits and insurance</h2>
+<ul>
+<li>If a pet causes damage, the tenant should <b>talk to the landlord about how it will be repaired</b>.</li>
+<li>The landlord can <b>keep money from the deposit</b> to cover repairs for pet damage.</li>
+<li>The landlord may be able to <b>claim on insurance</b> if they or the tenant have a policy that covers it.</li>
+<li>The landlord <b>cannot claim twice</b> for the same damage, for example from insurance and from the deposit.</li>
+<li>The government's guide does not mention any extra deposit for a pet. See the <a href="../rent-in-advance-rules/">deposit limits</a>.</li>
+</ul>
+
+<h2>If you are a landlord</h2>
+<ul>
+<li><b>Reply in writing within 28 days</b>, even if the answer is no.</li>
+<li><b>Check your lease.</b> If you are a leaseholder you may need the freeholder's permission.</li>
+<li><b>Give your reason</b> if you refuse, and make sure it is about this pet and this home.</li>
+<li><b>Problems later?</b> The guide says to speak to the tenant first to try to sort out any issue with the pet.</li>
+</ul>
+""",
+        "faq": [("Can a landlord refuse a pet in England?",
+                 "Only with a fair reason. Since 1 May 2026 a tenant can ask in writing to keep a pet and the landlord cannot refuse without a fair reason. Examples of reasons that may be fair are another tenant's allergy, a home that is too small for the pet, a pet that is illegal to own, or a freeholder who does not allow pets."),
+                ("How long does a landlord have to reply to a pet request?",
+                 "28 days, in writing. If the landlord asks for more details within that time, they then have the rest of the 28 days or an extra 7 days after getting the details, whichever is later."),
+                ("What can I do if my landlord says no to a pet?",
+                 "The landlord should explain why. If you think the refusal is unreasonable you can complain to the landlord or apply to a court. Get free advice from Shelter or Citizens Advice first."),
+                ("Can my landlord change their mind after agreeing to a pet?",
+                 "No. The government's guide says that once a landlord has agreed, they cannot change their mind or change the tenancy agreement, and the tenant can keep the pet."),
+                ("Do I need to ask again for a second pet?",
+                 "Yes. Each new pet needs its own written request.")],
+        "sources": [(SRC_PETS, "If a tenant wants a pet to live with them"),
+                    (SRC_TENANTS, "Renters' Rights Act: overview for tenants")],
+    },
+    {
+        "path": "rent-in-advance-rules/",
+        "short": "Rent in advance and deposits",
+        "card": "The most a landlord can ask for before a tenancy starts: rent in advance, the holding deposit and the tenancy deposit, with a calculator.",
+        "title": "How much rent in advance can a landlord ask for? England rules and deposit limits",
+        "desc": "Plain-English guide to rent in advance in England after 1 May 2026. No rent before signing, 1 month's rent at most after, deposit limits, and a free calculator.",
+        "h1": "How much rent in advance can a landlord ask for?",
+        "lead": "Since 1 May 2026 a landlord or letting agent in England cannot take any rent before the tenancy agreement is signed. After it is signed, the most they can usually ask for before the tenancy starts is one month's rent.",
+        "facts": [("Before signing", "No rent at all"),
+                  ("After signing, before the start date", "Usually 1 month's rent, or 28 days' rent if rent is not paid monthly"),
+                  ("Holding deposit", "Up to 1 week's rent"),
+                  ("Tenancy deposit", "Up to 5 weeks' rent, or 6 weeks' if the yearly rent is £50,000 or more")],
+        "tool": """
+<h2>Work out the limits for your rent</h2>
+<div class="card">
+<label for="advfreq">How often will the rent be paid?</label>
+<select id="advfreq"><option value="m">Every month</option><option value="w">Every week</option><option value="f">Every 2 weeks</option><option value="q">Every 4 weeks</option></select>
+<label for="advrent">Rent for each payment (£)</label>
+<input type="number" id="advrent" min="0" step="0.01" inputmode="decimal">
+<button id="advgo" type="button">Show the limits</button>
+</div>
+<div id="advout" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+function money(n){return '£'+n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});}
+$('advgo').addEventListener('click',function(){
+  var f=$('advfreq').value,r=parseFloat($('advrent').value),out=$('advout');
+  if(!(r>0)){out.innerHTML='<div class="result warn"><div class="big">Please enter the rent.</div></div>';return;}
+  var week=f==='m'?r*12/52:(f==='w'?r:(f==='f'?r/2:r/4));
+  var year=week*52,adv=f==='m'?r:week*4,weeks=year>=50000?6:5;
+  var h='<div class="result"><div class="big">Most rent in advance: '+money(adv)+'</div>That is '+(f==='m'?"one month's rent":"28 days' rent")+', and it can only be asked for after the tenancy agreement is signed.<ul>'
+    +'<li>Rent before signing: <b>£0.00</b>. None can be asked for or taken.</li>'
+    +'<li>Holding deposit: up to about <b>'+money(week)+'</b> (1 week\\'s rent).</li>'
+    +'<li>Tenancy deposit: up to about <b>'+money(week*weeks)+'</b> ('+weeks+' weeks\\' rent, because the yearly rent is '+(weeks===6?'£50,000 or more':'under £50,000')+').</li>'
+    +'<li>The weekly figures are rounded. There are exceptions for some council-arranged, social and supported housing.</li></ul></div>';
+  out.innerHTML=h;out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>Before the tenancy agreement is signed</h2>
+<ul>
+<li>A landlord or letting agent <b>must not ask for, encourage or accept any rent</b> before both sides have signed the tenancy agreement.</li>
+<li>They <b>can</b> ask for a <b>holding deposit</b> of up to one week's rent, to reserve the home while checks are done.</li>
+<li>They <b>can</b> ask for a <b>tenancy deposit</b>: up to 5 weeks' rent if the rent for the year is under £50,000, or up to 6 weeks' rent if it is £50,000 or more.</li>
+</ul>
+
+<h2>After signing, before the tenancy starts</h2>
+<ul>
+<li>If rent will be paid <b>monthly</b>, the most a landlord can usually ask for is <b>one month's rent</b>.</li>
+<li>If rent will <b>not</b> be paid monthly, the most is usually <b>28 days' rent</b>.</li>
+</ul>
+
+<h2>When a landlord can ask for more</h2>
+<p>The government's guide gives two cases where more than one month's or 28 days' rent can be asked for:</p>
+<ul>
+<li>the tenancy was <b>arranged by the local council</b> because the tenant was legally homeless</li>
+<li>the home will be let as <b>social or supported housing</b></li>
+</ul>
+
+<h2>If a landlord or agent breaks the rule</h2>
+<ul>
+<li>They can be <b>reported to the local council</b>, which can investigate.</li>
+<li>The council <b>can ask them to pay the money back</b>.</li>
+</ul>
+
+<h2>The deposit must be protected</h2>
+<ul>
+<li>A landlord must keep a tenant's deposit safe in a <b>government-approved tenancy deposit protection scheme</b>.</li>
+<li>This matters later too. A court only makes a possession order if the deposit has been dealt with properly. See the <a href="../eviction-notice-checker/">eviction notice checker</a>.</li>
+</ul>
+
+<h2>If you are a tenant</h2>
+<ul>
+<li><b>Do not pay rent before you sign.</b> A landlord or agent is not allowed to ask.</li>
+<li><b>Asked for 6 or 12 months up front?</b> After signing, the usual limit is one month's rent.</li>
+<li><b>Keep the advert, messages and receipts.</b> They help if you report it to the council.</li>
+<li><b>Get free advice</b> from {ADVICE}.</li>
+</ul>
+
+<h2>If you are a landlord</h2>
+<ul>
+<li><b>Take no rent until the agreement is signed</b> by you and the tenant. This covers your letting agent too.</li>
+<li><b>Ask for no more than one month's rent</b> (or 28 days' rent) before the start date.</li>
+<li><b>Keep deposits within the limits</b> and protect the tenancy deposit in an approved scheme.</li>
+</ul>
+""",
+        "faq": [("How much rent in advance can a landlord ask for in England?",
+                 "Nothing before the tenancy agreement is signed. After it is signed and before the tenancy starts, the most a landlord can usually ask for is one month's rent if rent is paid monthly, or 28 days' rent if it is not."),
+                ("Can a landlord ask for 6 months' rent up front?",
+                 "Usually not. Since 1 May 2026 the usual limit is one month's rent (or 28 days' rent), and only after the agreement is signed. The government's guide gives exceptions for tenancies arranged by a council for someone who was legally homeless, and for social or supported housing."),
+                ("Can a letting agent take rent before I sign?",
+                 "No. A landlord or letting agent must not ask for, encourage or accept rent before both sides have signed the tenancy agreement. They can ask for a holding deposit of up to one week's rent and a tenancy deposit."),
+                ("How much deposit can a landlord take?",
+                 "Up to 5 weeks' rent if the rent for the year is under £50,000, or up to 6 weeks' rent if it is £50,000 or more. A holding deposit can be up to one week's rent. The tenancy deposit must be protected in a government-approved scheme."),
+                ("What can I do if I was asked for rent before signing?",
+                 "You can report the landlord or agent to your local council. The council can investigate and can ask them to pay the money back.")],
+        "sources": [(SRC_ADVANCE, "Rent in advance and deposits"),
+                    (SRC_TENANTS, "Renters' Rights Act: overview for tenants")],
+    },
+    {
+        "path": "rental-bidding-ban/",
+        "short": "Bidding wars",
+        "card": "Why a rental advert must show one price, what landlords and agents can no longer do, and the fine of up to £7,000.",
+        "title": "Rental bidding wars are banned in England: the rules and the £7,000 fine",
+        "desc": "Plain-English guide to the ban on rental bidding in England. Adverts must show one price, landlords and agents cannot ask for or accept more, and councils can fine up to £7,000.",
+        "h1": "Rental bidding wars are banned in England",
+        "lead": "A landlord or letting agent in England must put one price on a rental advert and cannot ask for, encourage or accept an offer above it. A local council can fine a landlord up to £7,000 for a first offence.",
+        "facts": [("The advert", "Must show one exact rent. A price range is not allowed"),
+                  ("Offers above the price", "Cannot be asked for, encouraged or accepted"),
+                  ("Who enforces it", "The local council"),
+                  ("Fine", "Up to £7,000 for a first offence")],
+        "tool": "",
+        "js": "",
+        "body": f"""
+<h2>What the advert must show</h2>
+<ul>
+<li>When a home is advertised or offered <b>in writing</b>, it must say <b>how much the rent is</b>.</li>
+<li>It must be <b>a specific amount</b>. A price range is not allowed.</li>
+<li>A written advert includes an <b>online listing</b>, a <b>printed advert</b>, a <b>social media post</b> and any other digital message.</li>
+<li>A <b>"to let" sign</b> outside a home does not count as a written advert.</li>
+</ul>
+
+<h2>What landlords and agents cannot do</h2>
+<p>Once a home has been advertised, a landlord or letting agent cannot:</p>
+<ul>
+<li><b>ask for or accept</b> an offer above the advertised rent</li>
+<li>publish a <b>price range</b> and ask people to bid within it, or higher</li>
+<li><b>encourage</b> someone to offer more, for example by telling them other offers have come in</li>
+<li>act in any way that makes a person <b>believe they need to offer more</b> than the advertised rent</li>
+</ul>
+
+<h2>What happens if they do</h2>
+<ul>
+<li>They can be <b>reported to the local council</b>, even after the tenancy agreement has been signed.</li>
+<li>The council may ask for evidence, such as the advertised rent and the tenancy agreement.</li>
+<li>If the council agrees that bidding happened, it may fine the landlord <b>up to £7,000 for a first offence</b>.</li>
+<li>Doing the same thing again <b>within 5 years</b> counts as a repeated breach and can bring a further fine.</li>
+</ul>
+
+<h2>If you are a tenant</h2>
+<ul>
+<li><b>Save the advert.</b> A screenshot with the date and the price is useful evidence.</li>
+<li><b>You do not need to offer more than the advertised rent</b>, and a landlord is not allowed to accept it if you do.</li>
+<li><b>Told there are "higher offers"?</b> That is one of the things landlords and agents are not allowed to do.</li>
+<li><b>Report it to your local council</b> if you think it has happened. You can do this even after you have signed.</li>
+<li><b>Other limits apply too.</b> See how much <a href="../rent-in-advance-rules/">rent in advance and deposit</a> you can be asked for.</li>
+</ul>
+
+<h2>If you are a landlord</h2>
+<ul>
+<li><b>Put one exact rent on every written advert</b>, including social media posts.</li>
+<li><b>Turn down any offer above it</b>, even if the person offers without being asked.</li>
+<li><b>Make sure your letting agent follows the rule.</b> It covers them too.</li>
+<li><b>Keep a copy of the advert</b> and the signed tenancy agreement, in case the council asks.</li>
+</ul>
+""",
+        "faq": [("Are rental bidding wars illegal in England?",
+                 "Yes. A landlord or letting agent must show one exact rent on any written advert and cannot ask for, encourage or accept an offer above it."),
+                ("Can I offer more than the asking rent to get a flat?",
+                 "A landlord or agent is not allowed to accept an offer that is higher than the advertised rent, even if they did not ask for it."),
+                ("What is the fine for rental bidding?",
+                 "A local council may fine a landlord up to £7,000 for a first offence. Doing the same thing again within 5 years counts as a repeated breach and can bring a further fine."),
+                ("Can a rental advert show a price range?",
+                 "No. The advert must give a specific amount of rent. A price range is not allowed."),
+                ("How do I report rental bidding?",
+                 "Report it to your local council. You can do this even after the tenancy agreement has been signed. The council may ask for evidence such as the advert and the tenancy agreement.")],
+        "sources": [(SRC_BIDDING, "Rental bidding"),
+                    (SRC_TENANTS, "Renters' Rights Act: overview for tenants")],
+    },
+]
+
+TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
+
 GUIDE_CARDS = "\n".join(f'<a href="{g["path"]}"><b>{e(g["short"])}</b>{e(g["card"])}</a>' for g in GUIDES)
-GUIDE_LINKS = "\n".join(f'<li><a href="../{g["path"]}">{e(g["short"])}</a>: {e(g["card"])}</li>' for g in GUIDES)
+GUIDE_LINKS ="\n".join(f'<li><a href="../{g["path"]}">{e(g["short"])}</a>: {e(g["card"])}</li>' for g in GUIDES)
 
 # ---------- Home ----------
 home = f"""
@@ -624,6 +1027,11 @@ home = f"""
 <h2 id="guides">Guides to the most common eviction reasons</h2>
 <div class="tools">
 {GUIDE_CARDS}
+</div>
+
+<h2 id="renting-questions">Guides to other renting questions</h2>
+<div class="tools">
+{TOPIC_CARDS}
 </div>
 
 <h2>Who is this for?</h2>
@@ -868,6 +1276,7 @@ for gd in GUIDES:
                     '<input type="date" id="start">\n</div>')
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in gd["faq"])
     others = "\n".join(f'<li><a href="../{o["path"]}">{e(o["short"])}</a></li>' for o in GUIDES if o is not gd)
+    topic_links = "\n".join(f'<li><a href="../{t["path"]}">{e(t["short"])}</a></li>' for t in TOPICS)
     body = f"""
 <h1>{e(gd["h1"])}</h1>
 <p class="lead">{e(gd["lead"])}</p>
@@ -893,6 +1302,7 @@ for gd in GUIDES:
 <h2>More guides</h2>
 <ul>
 {others}
+{topic_links}
 <li><a href="../eviction-notice-checker/">Eviction notice checker for all {len(grounds)} reasons</a></li>
 <li><a href="../rent-increase-checker/">Rent increase checker</a></li>
 </ul>
@@ -905,8 +1315,41 @@ for gd in GUIDES:
     head = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
     page(gd["path"], gd["title"], gd["desc"], body, 1, js, head)
 
+# ---------- Topic pages ----------
+for tp in TOPICS:
+    facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
+    faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])
+    more = "\n".join(f'<li><a href="../{o["path"]}">{e(o["short"])}</a></li>' for o in TOPICS if o is not tp)
+    srcs = ", ".join(f'<a href="{u}" rel="noopener">{e(n)}</a>' for u, n in tp["sources"])
+    body = f"""
+<h1>{e(tp["h1"])}</h1>
+<p class="lead">{e(tp["lead"])}</p>
+<dl class="facts">
+{facts}
+</dl>
+{tp["tool"]}
+<div class="note"><b>Important:</b> this is general information for private renting in England, not legal advice. If you are worried about losing your home, get free advice from {ADVICE} as soon as you can.</div>
+{tp["body"]}
+<h2>Common questions</h2>
+{faq_html}
+
+<h2>More guides</h2>
+<ul>
+{more}
+<li><a href="../eviction-notice-checker/">Eviction notice checker for all {len(grounds)} reasons</a></li>
+<li><a href="../rent-increase-checker/">Rent increase checker</a></li>
+<li><a href="../#guides">Guides to the most common eviction reasons</a></li>
+</ul>
+<p>Sources: GOV.UK, {srcs}. Checked on {CHECKED}.</p>
+"""
+    js = ("<script>\n" + DATE_JS + tp["js"] + "</script>") if tp["js"] else ""
+    ld = {"@context": "https://schema.org", "@type": "FAQPage",
+          "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in tp["faq"]]}
+    head = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+    page(tp["path"], tp["title"], tp["desc"], body, 1, js, head)
+
 # ---------- Sitemap ----------
-urls = ["", "eviction-notice-checker/", "rent-increase-checker/"] + [g["path"] for g in GUIDES]
+urls = ["", "eviction-notice-checker/", "rent-increase-checker/"] + [g["path"] for g in GUIDES] + [t["path"] for t in TOPICS]
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in urls:

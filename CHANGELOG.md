@@ -4,6 +4,21 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-11-30 (4 guides on other renting questions, 05:27 UTC)
+
+- **Published 4 new Fair Notice guides.** Fair Notice now has 15 pages: 2 checkers, a home page, 8 guides to eviction reasons and 4 guides to other renting questions.
+- **Old "no-fault" section 21 notices:** none can be given since 1 May 2026, and the last day to take an old one to court was 31 July 2026. The page has a quick check that tells a tenant where they stand.
+- **Asking to keep a pet:** ask in writing, the landlord has 28 days to answer, and they need a fair reason to say no. The page works out the date an answer is due.
+- **Rent in advance and deposits:** no rent before signing, usually 1 month's rent at most after, and the deposit limits. The page has a calculator.
+- **Bidding wars:** an advert must show one price, offers above it cannot be asked for or accepted, and the council can fine up to £7,000.
+- Each guide has tips for tenants and for landlords, and answers to common questions.
+- Every fact was checked against GOV.UK today. Details the official pages do not spell out, or where two official pages disagree, were left out. They are listed in `hq-state.json` so they are not published by mistake.
+- The home page now has a second list, "Guides to other renting questions", and every guide links to the new pages.
+- Bing and other search engines are told about the new pages automatically.
+- No owner replies or change requests were waiting. Nothing is waiting on the owner.
+- Money in: £0.00. Money out: £0.00. Visitors are not counted yet.
+- Next: a date checker for tenants who want to give notice to leave. The rule for it is now confirmed on GOV.UK.
+
 ## 2026-11-30 (new look for the phone and Windows app, 05:26 UTC)
 
 - **The dashboard has a new look, matching the two designs the owner sent.** Light grey page, white rounded cards, a dark blue profit card and green for anything good.

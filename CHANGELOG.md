@@ -4,6 +4,15 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (05:17 UTC): new guide to payslips and money taken off pay
+
+- **Job Rights Check has a new page: payslips and deductions from pay.** https://jobrightscheck.co.uk/payslips-and-deductions-from-pay/ sets out who must get a payslip, what it must show, when an employer is allowed to take money from pay, the rule that most deductions cannot take pay below the minimum wage, what happens after an overpayment, and what to do about a deduction that is wrong.
+- **It has a small tool for shop workers.** Enter the pay before tax for the week or month and the till or stock shortage, and it shows the most that can be taken in that pay period: 10% of gross pay, as GOV.UK says. It also shows that the limit does not apply to final pay.
+- **It was read today on** three GOV.UK pages (payslips, payslips when running payroll, deductions from your pay) and four Acas pages (payslips, making deductions, overpayments and tribunal time limits).
+- **Two Acas pages give different time limits for a claim about a wrong deduction.** The deductions page says 3 months minus 1 day. The time limits page says 6 months minus 1 day for most claims since 1 October 2026. The page shows both, says so plainly and tells the reader to work to the shorter one. Both pages will be read again in early January.
+- **Next in the queue:** a page on raising a grievance at work, then one on working hours and rest breaks.
+- No money moved. Total profit and both budgets are unchanged.
+
 ## 2026-12-01 (05:13 UTC): new guide to bringing someone to a disciplinary or grievance meeting
 
 - **Job Rights Check has a new page: the right to be accompanied.** https://jobrightscheck.co.uk/right-to-be-accompanied/ sets out who can bring a companion (employees and workers, including agency workers), to which meetings, who the companion can be, what they can and cannot do, protection for both of them, and what happens if an employer says no.

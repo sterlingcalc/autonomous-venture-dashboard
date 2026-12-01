@@ -518,6 +518,7 @@ ALL_PAGES = [
     ("zero-hours-contracts/", "Zero-hours contracts: your rights now, and the guaranteed hours that are planned"),
     ("written-statement-of-employment/", "Written statement of employment particulars: what you must get in writing on day one"),
     ("right-to-be-accompanied/", "Right to be accompanied: bringing someone to a disciplinary or grievance meeting"),
+    ("payslips-and-deductions-from-pay/", "Payslips and deductions from pay: what must be shown, and what an employer can take"),
 ]
 
 # A short pointer to the neonatal care page, shown on the maternity, paternity, shared parental and adoption pages.
@@ -6473,6 +6474,217 @@ guide("right-to-be-accompanied/",
       "Plain-English guide to the right to be accompanied: which meetings it covers, who your companion can be, what they can do, moving the date by up to 5 working days, and what happens if an employer says no. With a tool that works out the last day.",
       g_ra, faq_ra, [], RA_JS, checked=RA_CHECKED, sources_html=RA_SOURCES)
 
+# ---------- Payslips and deductions from pay ----------
+# How the tool counts (GOV.UK and Acas, see payslips in facts.json):
+#  - For a till or stock shortage in shop work, an employer cannot take more than 10% of gross pay in one pay period.
+#    GOV.UK's example: a £50 shortfall and £250 gross a week means £25 a week at most.
+#  - The limit does not apply to final pay when someone leaves.
+#  - The 10% is rounded down to the penny, so the tool never shows more than the limit.
+PS = facts["payslips"]
+PS_CHECKED = "1 December 2026"
+PS_NOT = "\n".join(f"<li>{e(x)}</li>" for x in PS["official_pages_do_not_say"])
+PS_DIFFER = "\n".join(f"<li>{e(x)}</li>" for x in PS["where_the_pages_differ"])
+PS_JS = """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var PCT=__PCT__,MONTHS=__MONTHS__;
+function money(p){return '£'+(p/100).toFixed(2);}
+function box(cls,big,items){
+  var h='<div class="result '+cls+'"><div class="big">'+big+'</div>';
+  if(items&&items.length)h+='<ul>'+items.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>';
+  $('pout').innerHTML=h+'</div>';$('pout').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+$('pgo').addEventListener('click',function(){
+  var g=parseFloat($('pgross').value),s=parseFloat($('pshort').value),fin=$('pfinal').checked;
+  if(!(g>0)){box('warn','Enter your pay before tax for this pay period',['Use the gross pay figure on your payslip.']);return;}
+  if(!(s>0)){box('warn','Enter the shortage your employer says you owe',[]);return;}
+  var gp=Math.round(g*100),sp=Math.round(s*100),cap=Math.floor(gp*PCT/100),items=[];
+  var RULES='<b>Only if your contract allows it.</b> Acas says the employer must let you know in writing that you owe the money, and must claim it back within '+MONTHS+' months of finding the shortage.';
+  if(fin){
+    items.push('<b>The '+PCT+'% limit does not apply to final pay.</b> GOV.UK says that if you leave your job, the employer can take the full amount owed from your final pay.',RULES,'This is about shop work only. For other deductions, see the lists below.');
+    box('warn','Up to '+money(sp)+' can be taken from your final pay',items);return;
+  }
+  if(cap<1){box('warn','Check the pay figure',['Enter your pay before tax for the whole week or month, in pounds.']);return;}
+  var take=Math.min(cap,sp),periods=Math.ceil(sp/cap);
+  items.push('<b>'+PCT+'% of '+money(gp)+' is '+money(cap)+'.</b> GOV.UK says an employer cannot take more than '+PCT+'% from your gross pay each pay period to cover any shortfalls.');
+  if(sp>cap)items.push('<b>The rest has to wait.</b> At this rate of pay it would take '+periods+' pay periods to cover '+money(sp)+'. The limit is worked out again from your gross pay each time.');
+  else items.push('The whole '+money(sp)+' is within the limit, so it can be taken in one go.');
+  items.push(RULES,'This is about shop work only. For other deductions, see the lists below.');
+  box('','No more than '+money(take)+' this pay period',items);
+});
+})();
+"""
+PS_JS = PS_JS.replace("__PCT__", str(PS["retail_percent"])).replace("__MONTHS__", str(PS["retail_months"]))
+g_ps = f"""
+<h1>Payslips and deductions from pay: what must be shown, and what an employer can take</h1>
+<p class="lead">Employees and workers must get a payslip on or before payday, and it must show pay before and after deductions. An employer can only take money from pay in a short list of cases. This page sets out what a payslip must show, when money can be taken, the {PS["retail_percent"]}% limit in shop work and what to do about a deduction that is wrong, in plain English.</p>
+<dl class="facts">
+<div><dt>Who gets a payslip</dt><dd>Employees and workers</dd></div>
+<div><dt>When</dt><dd>On or before payday</dd></div>
+<div><dt>It must show</dt><dd>Pay before and after deductions</dd></div>
+<div><dt>Shop shortages</dt><dd>No more than {PS["retail_percent"]}% of gross pay each pay period</dd></div>
+</dl>
+
+<div class="card" id="shortage-tool">
+<h2 style="margin-top:0">Shop work: how much can be taken for a till or stock shortage?</h2>
+<label for="pgross">Your pay before tax for this pay period, in pounds<span class="hint">The gross pay on your payslip, for the week or the month.</span></label>
+<input type="number" id="pgross" min="0" step="0.01" inputmode="decimal">
+<label for="pshort">The shortage your employer says you owe, in pounds</label>
+<input type="number" id="pshort" min="0" step="0.01" inputmode="decimal">
+<label style="display:flex;gap:.5rem;align-items:center"><input type="checkbox" id="pfinal" style="width:auto"> This is my final pay, because I am leaving the job</label>
+<button id="pgo" type="button">Show the limit</button>
+<div id="pout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h2>Who must get a payslip</h2>
+<ul>
+<li>GOV.UK says: "Your employer must provide you with a payslip."</li>
+<li><b>Workers too, from the first payday.</b> Acas says employers must give all their employees and workers payslips from their first payday. That includes people on <a href="../zero-hours-contracts/">zero-hours contracts</a> and agency workers, who get payslips from their agency.</li>
+<li><b>When:</b> GOV.UK says: "Payslips must be provided on or before payday."</li>
+<li><b>Not by law:</b> GOV.UK says an employer does not have to give a payslip to someone who is not an employee or worker, such as a contractor or freelancer, or to someone in the police service, a merchant seaman, or a master or crew member working in share fishing. Acas adds the armed forces, and says these groups often get payslips through other arrangements.</li>
+</ul>
+
+<h2>What a payslip must show</h2>
+<p>GOV.UK says your payslip must show:</p>
+<ul>
+<li>your earnings before and after any deductions</li>
+<li>the amount of any deductions that may change each time you are paid, for example tax and National Insurance</li>
+<li>the number of hours you worked, if your pay varies depending on time worked</li>
+</ul>
+<p>Acas's list also has a breakdown of how the wages will be paid if more than one payment method is used, and the amounts of any fixed deductions.</p>
+<p><b>It may also show</b> your National Insurance number and tax code, your rate of pay, and the total pay and deductions so far in the tax year. GOV.UK's guide for employers says payslips "can" include these.</p>
+
+<h2>Hours on the payslip</h2>
+<ul>
+<li>Acas says: "An employer must record variable hours on the payslip." Those are hours that change from one pay period to the next, such as overtime.</li>
+<li><b>Hours that change every week:</b> Acas says all hours must be shown.</li>
+<li><b>A fixed salary plus some extra hours:</b> Acas says the payslip must show the extra hours and the pay for them, plus the total pay for the fixed hours.</li>
+<li><b>Different rates of pay:</b> Acas says the employer should break the hours down to show the number worked at each rate.</li>
+<li>Use the hours on your payslip with our <a href="../minimum-wage-checker/">minimum wage checker</a>.</li>
+</ul>
+
+<h2>Fixed deductions and the yearly statement</h2>
+<ul>
+<li>GOV.UK says: "Employers must also explain any deductions fixed in amount, for example repayment of a season ticket loan."</li>
+<li>This can be on the payslip, or in a separate written statement. GOV.UK says a separate statement must be sent out before the first payslip, and that employers must update it every year.</li>
+<li>Acas calls it a "standing statement of fixed deductions". It says the statement should say what each deduction is for, how much it is and how often it is paid, and that it must be reissued every year, or earlier if the fixed deductions change.</li>
+</ul>
+
+<h2>Paper or online</h2>
+<ul>
+<li>GOV.UK says: "Employers can choose whether they provide printed or electronic (online) payslips."</li>
+<li>Acas says that if an employee cannot get to their payslips online, the employer should provide them in a different format, for example paper copies.</li>
+</ul>
+
+<h2>When an employer can take money from your pay</h2>
+<p>GOV.UK says your employer is not allowed to make deductions unless:</p>
+<ul>
+<li>it is required or allowed by law, for example National Insurance, income tax or student loan repayments</li>
+<li>you agree in writing</li>
+<li>your contract says they can</li>
+<li>there is a statutory payment due to a public authority</li>
+<li>you have not worked because you took part in a strike or industrial action</li>
+<li>there has been an earlier overpayment of wages or expenses</li>
+<li>a court has told your employer to take debt payments</li>
+</ul>
+<p>Acas's list is much the same. It says an agreement in writing must be made beforehand, and adds a salary sacrifice arrangement that the worker and employer have agreed. Acas also says: "Deductions must be clearly stated in a worker's payslip."</p>
+
+<h2>Deductions and the minimum wage</h2>
+<p>GOV.UK says: "A deduction cannot normally reduce your pay below the National Minimum Wage even if you agree to it". It lists these exceptions:</p>
+<ul>
+<li>tax or National Insurance</li>
+<li>something you have done that your contract says you are liable for, for example a shortfall in your till if you work in a shop</li>
+<li>repayment of a loan or an advance of wages</li>
+<li>repayment of an accidental overpayment of wages</li>
+<li>buying shares or share options in the business</li>
+<li>accommodation provided by your employer</li>
+<li>your own use, for example union subscriptions or pension contributions</li>
+</ul>
+<p>Acas says a deduction for training that the employer requires must not take the worker's wages below the minimum wage. See our <a href="../minimum-wage-checker/">minimum wage checker</a> for the rates and for what else counts.</p>
+
+<h2 id="shop">Shop work: till and stock shortages</h2>
+<ul>
+<li><b>Only if the contract allows it.</b> Acas says an employer can make a deduction to cover till shortages or stock shortfalls only if it is allowed in the person's contract.</li>
+<li><b>The {PS["retail_percent"]}% limit.</b> GOV.UK says: "Your employer cannot take more than {PS["retail_percent"]}% from your gross pay (pay before tax and National Insurance) each pay period to cover any shortfalls."</li>
+<li><b>GOV.UK's example:</b> a shortfall of £50 and gross pay of £250 a week means no more than £25 a week.</li>
+<li><b>Final pay is different.</b> GOV.UK says: "If you leave your job, they can take the full amount owed from your final pay."</li>
+<li><b>In writing, and within {PS["retail_months"]} months.</b> Acas says the employer must let the worker know in writing that they owe money, explain how it will be claimed back before the next pay day, and reclaim it within {PS["retail_months"]} months of finding the shortage.</li>
+</ul>
+
+<h2>If you are overpaid</h2>
+<ul>
+<li>Acas says: "In most circumstances an employer has the right to claim back money if they've overpaid someone."</li>
+<li><b>They should tell you first.</b> Acas says: "An employer should not deduct money from someone's wages without letting them know."</li>
+<li><b>Agree how to pay it back.</b> Acas says the employer should talk to the worker first and agree how the money will be paid back, and that a repayment plan can help the worker manage their finances.</li>
+<li><b>If you spot it yourself:</b> Acas says to talk to your employer as soon as possible.</li>
+</ul>
+
+<h2>Training costs</h2>
+<ul>
+<li>Acas says an employer can deduct money for training costs from someone's wages if it is agreed in the contract, or agreed in writing beforehand.</li>
+</ul>
+
+<h2 id="wrong">If your payslip or a deduction is wrong</h2>
+<ul>
+<li><b>Talk to your employer or payroll first.</b> Acas says to speak to your manager, payroll team or employer as soon as possible, and that it is usually best to raise the problem informally.</li>
+<li><b>Then a grievance.</b> Acas says that if that does not work you can raise a grievance. If you are called to a meeting about it, you may have the <a href="../right-to-be-accompanied/">right to be accompanied</a>.</li>
+<li><b>No payslip at all:</b> Acas says that if you still do not get one, you can make a claim to an employment tribunal.</li>
+<li><b>A deduction that was not allowed:</b> GOV.UK says: "You have the right to go to an Employment Tribunal to get your money." Acas names the claim as "unlawful deduction from wages".</li>
+<li><b>How far back:</b> Acas says a worker can claim up to {PS["back_years"]} years back, as long as there is less than 3 months between deductions or the deductions are linked, for example caused by the same error.</li>
+<li><b>Do not wait.</b> The two Acas pages we read give different time limits for this claim. The page on deductions says a worker "might only have 3 months minus 1 day" from the date of the deduction, or of the most recent one. The page on tribunal time limits says that for a problem on or after 1 October 2026 there are 6 months minus 1 day for most claims. Work to the shorter one, and ask Acas which applies to you.</li>
+<li><b>Records:</b> Acas says an employer must keep a record of hours worked and payments made in the last {PS["records_years"]} years.</li>
+</ul>
+
+<h2>For employers</h2>
+<ul>
+<li><b>Give every employee and worker a payslip on or before payday,</b> from the first payday. Printed or electronic is your choice.</li>
+<li><b>Show the hours</b> where pay varies with the time worked.</li>
+<li><b>Fixed deductions:</b> show them on each payslip, or give a separate statement before the first payslip and renew it every year.</li>
+<li><b>Before any deduction, check you can make it:</b> the law requires it, the contract allows it, or the person agreed in writing beforehand.</li>
+<li><b>Check the minimum wage.</b> Most deductions must not take pay below it.</li>
+<li><b>Shop shortages:</b> no more than {PS["retail_percent"]}% of gross pay in a pay period, tell the worker in writing, and claim it within {PS["retail_months"]} months.</li>
+<li><b>Overpaid someone?</b> Tell them as soon as you know, and agree how it will be paid back before taking anything.</li>
+<li>Pay, and how often it is paid, must also be in the <a href="../written-statement-of-employment/">written statement</a> given on or before day one.</li>
+</ul>
+
+<h2>Where the official pages differ</h2>
+<ul>
+{PS_DIFFER}
+</ul>
+
+<h2>What the official pages do not say</h2>
+<ul>
+{PS_NOT}
+</ul>
+"""
+faq_ps = [
+    ("Does my employer have to give me a payslip?",
+     "GOV.UK says your employer must provide you with a payslip, on or before payday. Acas says employers must give all their employees and workers payslips from their first payday."),
+    ("What must a payslip show?",
+     "GOV.UK says it must show your earnings before and after any deductions, the amount of any deductions that may change each time you are paid, such as tax and National Insurance, and the number of hours you worked if your pay varies depending on time worked."),
+    ("Can my employer take money from my wages?",
+     "Only in certain cases. GOV.UK says an employer is not allowed to make deductions unless it is required or allowed by law, you agree in writing, your contract says they can, or one of a few other cases applies, such as an earlier overpayment."),
+    ("How much can be taken from my pay for a till shortage?",
+     "GOV.UK says an employer cannot take more than 10% from your gross pay each pay period to cover any shortfalls, but can take the full amount owed from your final pay if you leave. Acas says this is only if it is allowed in your contract."),
+    ("Can my employer take back an overpayment?",
+     "Acas says that in most circumstances an employer has the right to claim back money if they have overpaid someone, but should not deduct money from someone's wages without letting them know, and should agree how it will be paid back."),
+    ("Can a deduction take my pay below the minimum wage?",
+     "GOV.UK says a deduction cannot normally reduce your pay below the National Minimum Wage even if you agree to it. It lists exceptions, including tax and National Insurance, repayment of a loan or an accidental overpayment, and accommodation provided by the employer."),
+]
+PS_SOURCES = (
+    f'<p>Sources: GOV.UK on <a href="{SRC["govuk_payslips"]}" rel="noopener">payslips</a>, '
+    f'<a href="{SRC["govuk_payroll_payslips"]}" rel="noopener">payslips when running payroll</a> and '
+    f'<a href="{SRC["govuk_pay_deductions"]}" rel="noopener">deductions from your pay</a> (no date shown on these pages); '
+    f'Acas on <a href="{SRC["acas_payslips"]}" rel="noopener">payslips</a> (last updated 2 August 2024), '
+    f'<a href="{SRC["acas_deductions"]}" rel="noopener">making and checking deductions</a> and '
+    f'<a href="{SRC["acas_overpayments"]}" rel="noopener">handling overpayments</a> (each last updated 1 October 2026), and '
+    f'<a href="{SRC["acas_time_limits"]}" rel="noopener">employment tribunal time limits</a> (last updated 16 November 2026). Checked on {PS_CHECKED}.</p>')
+guide("payslips-and-deductions-from-pay/",
+      "Payslips and deductions from pay: what must be shown and what can be taken",
+      "Plain-English guide to payslips and deductions from wages: who must get a payslip, what it must show, when an employer can take money from pay, the 10% limit for till shortages in shop work, overpayments, and what to do if a deduction is wrong.",
+      g_ps, faq_ps, [], PS_JS, checked=PS_CHECKED, sources_html=PS_SOURCES)
+
 # ---------- Home ----------
 home = f"""
 <h1>Check your job rights, free</h1>
@@ -6508,6 +6720,7 @@ home = f"""
 <a href="zero-hours-contracts/"><b>Zero-hours contracts</b>The rights you have now, the ban on clauses that stop you working elsewhere, and the planned rights to guaranteed hours and to payment for cancelled shifts.</a>
 <a href="written-statement-of-employment/"><b>Written statement</b>What an employer must give you in writing on or before your first day, what can follow within 2 months, and a tool that works out the dates.</a>
 <a href="right-to-be-accompanied/"><b>Right to be accompanied</b>Who you can bring to a disciplinary or grievance meeting, what they can do, and how far you can move the date if they cannot come.</a>
+<a href="payslips-and-deductions-from-pay/"><b>Payslips and deductions</b>What a payslip must show, when an employer can take money from your pay, and the 10% limit for till shortages in shop work.</a>
 <a href="unfair-dismissal-changes-2027/"><b>The other changes</b>The limit on compensation goes, written reasons after 6 months, spent convictions, and 6 months to claim. With a tool for your own date.</a>
 </div>
 
@@ -6542,7 +6755,7 @@ urls = [""] + [p for p, _ in ALL_PAGES] + [SHOP_PATH]
 # Pages whose facts were read on a later day than CHECKED carry their own date.
 LASTMOD = {"how-to-dismiss-an-employee-fairly/": "2026-12-01", "neonatal-care-leave-pay-calculator/": "2026-12-01",
            "paternity-pay-calculator/": "2026-12-01", "shared-parental-leave-pay-calculator/": "2026-12-01", "adoption-pay-leave-calculator/": "2026-12-01",
-           "bereaved-partners-paternity-leave/": "2026-12-01", "unpaid-parental-leave/": "2026-12-01", "carers-leave/": "2026-12-01", "time-off-for-dependants/": "2026-12-01", "flexible-working-request/": "2026-12-01", "time-off-for-bereavement/": "2026-12-01", "zero-hours-contracts/": "2026-12-01", "written-statement-of-employment/": "2026-12-01", "right-to-be-accompanied/": "2026-12-01"}
+           "bereaved-partners-paternity-leave/": "2026-12-01", "unpaid-parental-leave/": "2026-12-01", "carers-leave/": "2026-12-01", "time-off-for-dependants/": "2026-12-01", "flexible-working-request/": "2026-12-01", "time-off-for-bereavement/": "2026-12-01", "zero-hours-contracts/": "2026-12-01", "written-statement-of-employment/": "2026-12-01", "right-to-be-accompanied/": "2026-12-01", "payslips-and-deductions-from-pay/": "2026-12-01"}
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in urls:

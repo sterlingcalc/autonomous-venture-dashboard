@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Payslips and deductions from pay: what must be shown and what can be taken</title>
+<meta name="description" content="Plain-English guide to payslips and deductions from wages: who must get a payslip, what it must show, when an employer can take money from pay, the 10% limit for till shortages in shop work, overpayments, and what to do if a deduction is wrong.">
+<link rel="canonical" href="https://jobrightscheck.co.uk/payslips-and-deductions-from-pay/">
+<script>(function(){try{var l=location;if(l.hostname==='sterlingcalc.github.io'&&l.pathname.indexOf('/autonomous-venture-dashboard/sites/job-rights-check/')===0)l.replace('https://jobrightscheck.co.uk/'+l.pathname.slice(53)+l.search+l.hash);}catch(e){}})();</script>
+<meta property="og:title" content="Payslips and deductions from pay: what must be shown and what can be taken">
+<meta property="og:description" content="Plain-English guide to payslips and deductions from wages: who must get a payslip, what it must show, when an employer can take money from pay, the 10% limit for till shortages in shop work, overpayments, and what to do if a deduction is wrong.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jobrightscheck.co.uk/payslips-and-deductions-from-pay/">
+<meta property="og:locale" content="en_GB">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does my employer have to give me a payslip?", "acceptedAnswer": {"@type": "Answer", "text": "GOV.UK says your employer must provide you with a payslip, on or before payday. Acas says employers must give all their employees and workers payslips from their first payday."}}, {"@type": "Question", "name": "What must a payslip show?", "acceptedAnswer": {"@type": "Answer", "text": "GOV.UK says it must show your earnings before and after any deductions, the amount of any deductions that may change each time you are paid, such as tax and National Insurance, and the number of hours you worked if your pay varies depending on time worked."}}, {"@type": "Question", "name": "Can my employer take money from my wages?", "acceptedAnswer": {"@type": "Answer", "text": "Only in certain cases. GOV.UK says an employer is not allowed to make deductions unless it is required or allowed by law, you agree in writing, your contract says they can, or one of a few other cases applies, such as an earlier overpayment."}}, {"@type": "Question", "name": "How much can be taken from my pay for a till shortage?", "acceptedAnswer": {"@type": "Answer", "text": "GOV.UK says an employer cannot take more than 10% from your gross pay each pay period to cover any shortfalls, but can take the full amount owed from your final pay if you leave. Acas says this is only if it is allowed in your contract."}}, {"@type": "Question", "name": "Can my employer take back an overpayment?", "acceptedAnswer": {"@type": "Answer", "text": "Acas says that in most circumstances an employer has the right to claim back money if they have overpaid someone, but should not deduct money from someone's wages without letting them know, and should agree how it will be paid back."}}, {"@type": "Question", "name": "Can a deduction take my pay below the minimum wage?", "acceptedAnswer": {"@type": "Answer", "text": "GOV.UK says a deduction cannot normally reduce your pay below the National Minimum Wage even if you agree to it. It lists exceptions, including tax and National Insurance, repayment of a loan or an accidental overpayment, and accommodation provided by the employer."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../">Job Rights <span>Check</span></a>
+<nav><a href="../unfair-dismissal-checker/">Checker</a><a href="../#guides">Guides</a><a href="../#changes">What is changing</a><a href="../employer-kit/">Employer kit</a></nav>
+</div></header>
+<main class="wrap">
+
+<h1>Payslips and deductions from pay: what must be shown, and what an employer can take</h1>
+<p class="lead">Employees and workers must get a payslip on or before payday, and it must show pay before and after deductions. An employer can only take money from pay in a short list of cases. This page sets out what a payslip must show, when money can be taken, the 10% limit in shop work and what to do about a deduction that is wrong, in plain English.</p>
+<dl class="facts">
+<div><dt>Who gets a payslip</dt><dd>Employees and workers</dd></div>
+<div><dt>When</dt><dd>On or before payday</dd></div>
+<div><dt>It must show</dt><dd>Pay before and after deductions</dd></div>
+<div><dt>Shop shortages</dt><dd>No more than 10% of gross pay each pay period</dd></div>
+</dl>
+
+<div class="card" id="shortage-tool">
+<h2 style="margin-top:0">Shop work: how much can be taken for a till or stock shortage?</h2>
+<label for="pgross">Your pay before tax for this pay period, in pounds<span class="hint">The gross pay on your payslip, for the week or the month.</span></label>
+<input type="number" id="pgross" min="0" step="0.01" inputmode="decimal">
+<label for="pshort">The shortage your employer says you owe, in pounds</label>
+<input type="number" id="pshort" min="0" step="0.01" inputmode="decimal">
+<label style="display:flex;gap:.5rem;align-items:center"><input type="checkbox" id="pfinal" style="width:auto"> This is my final pay, because I am leaving the job</label>
+<button id="pgo" type="button">Show the limit</button>
+<div id="pout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h2>Who must get a payslip</h2>
+<ul>
+<li>GOV.UK says: "Your employer must provide you with a payslip."</li>
+<li><b>Workers too, from the first payday.</b> Acas says employers must give all their employees and workers payslips from their first payday. That includes people on <a href="../zero-hours-contracts/">zero-hours contracts</a> and agency workers, who get payslips from their agency.</li>
+<li><b>When:</b> GOV.UK says: "Payslips must be provided on or before payday."</li>
+<li><b>Not by law:</b> GOV.UK says an employer does not have to give a payslip to someone who is not an employee or worker, such as a contractor or freelancer, or to someone in the police service, a merchant seaman, or a master or crew member working in share fishing. Acas adds the armed forces, and says these groups often get payslips through other arrangements.</li>
+</ul>
+
+<h2>What a payslip must show</h2>
+<p>GOV.UK says your payslip must show:</p>
+<ul>
+<li>your earnings before and after any deductions</li>
+<li>the amount of any deductions that may change each time you are paid, for example tax and National Insurance</li>
+<li>the number of hours you worked, if your pay varies depending on time worked</li>
+</ul>
+<p>Acas's list also has a breakdown of how the wages will be paid if more than one payment method is used, and the amounts of any fixed deductions.</p>
+<p><b>It may also show</b> your National Insurance number and tax code, your rate of pay, and the total pay and deductions so far in the tax year. GOV.UK's guide for employers says payslips "can" include these.</p>
+
+<h2>Hours on the payslip</h2>
+<ul>
+<li>Acas says: "An employer must record variable hours on the payslip." Those are hours that change from one pay period to the next, such as overtime.</li>
+<li><b>Hours that change every week:</b> Acas says all hours must be shown.</li>
+<li><b>A fixed salary plus some extra hours:</b> Acas says the payslip must show the extra hours and the pay for them, plus the total pay for the fixed hours.</li>
+<li><b>Different rates of pay:</b> Acas says the employer should break the hours down to show the number worked at each rate.</li>
+<li>Use the hours on your payslip with our <a href="../minimum-wage-checker/">minimum wage checker</a>.</li>
+</ul>
+
+<h2>Fixed deductions and the yearly statement</h2>
+<ul>
+<li>GOV.UK says: "Employers must also explain any deductions fixed in amount, for example repayment of a season ticket loan."</li>
+<li>This can be on the payslip, or in a separate written statement. GOV.UK says a separate statement must be sent out before the first payslip, and that employers must update it every year.</li>
+<li>Acas calls it a "standing statement of fixed deductions". It says the statement should say what each deduction is for, how much it is and how often it is paid, and that it must be reissued every year, or earlier if the fixed deductions change.</li>
+</ul>
+
+<h2>Paper or online</h2>
+<ul>
+<li>GOV.UK says: "Employers can choose whether they provide printed or electronic (online) payslips."</li>
+<li>Acas says that if an employee cannot get to their payslips online, the employer should provide them in a different format, for example paper copies.</li>
+</ul>
+
+<h2>When an employer can take money from your pay</h2>
+<p>GOV.UK says your employer is not allowed to make deductions unless:</p>
+<ul>
+<li>it is required or allowed by law, for example National Insurance, income tax or student loan repayments</li>
+<li>you agree in writing</li>
+<li>your contract says they can</li>
+<li>there is a statutory payment due to a public authority</li>
+<li>you have not worked because you took part in a strike or industrial action</li>
+<li>there has been an earlier overpayment of wages or expenses</li>
+<li>a court has told your employer to take debt payments</li>
+</ul>
+<p>Acas's list is much the same. It says an agreement in writing must be made beforehand, and adds a salary sacrifice arrangement that the worker and employer have agreed. Acas also says: "Deductions must be clearly stated in a worker's payslip."</p>
+
+<h2>Deductions and the minimum wage</h2>
+<p>GOV.UK says: "A deduction cannot normally reduce your pay below the National Minimum Wage even if you agree to it". It lists these exceptions:</p>
+<ul>
+<li>tax or National Insurance</li>
+<li>something you have done that your contract says you are liable for, for example a shortfall in your till if you work in a shop</li>
+<li>repayment of a loan or an advance of wages</li>
+<li>repayment of an accidental overpayment of wages</li>
+<li>buying shares or share options in the business</li>
+<li>accommodation provided by your employer</li>
+<li>your own use, for example union subscriptions or pension contributions</li>
+</ul>
+<p>Acas says a deduction for training that the employer requires must not take the worker's wages below the minimum wage. See our <a href="../minimum-wage-checker/">minimum wage checker</a> for the rates and for what else counts.</p>
+
+<h2 id="shop">Shop work: till and stock shortages</h2>
+<ul>
+<li><b>Only if the contract allows it.</b> Acas says an employer can make a deduction to cover till shortages or stock shortfalls only if it is allowed in the person's contract.</li>
+<li><b>The 10% limit.</b> GOV.UK says: "Your employer cannot take more than 10% from your gross pay (pay before tax and National Insurance) each pay period to cover any shortfalls."</li>
+<li><b>GOV.UK's example:</b> a shortfall of £50 and gross pay of £250 a week means no more than £25 a week.</li>
+<li><b>Final pay is different.</b> GOV.UK says: "If you leave your job, they can take the full amount owed from your final pay."</li>
+<li><b>In writing, and within 12 months.</b> Acas says the employer must let the worker know in writing that they owe money, explain how it will be claimed back before the next pay day, and reclaim it within 12 months of finding the shortage.</li>
+</ul>
+
+<h2>If you are overpaid</h2>
+<ul>
+<li>Acas says: "In most circumstances an employer has the right to claim back money if they've overpaid someone."</li>
+<li><b>They should tell you first.</b> Acas says: "An employer should not deduct money from someone's wages without letting them know."</li>
+<li><b>Agree how to pay it back.</b> Acas says the employer should talk to the worker first and agree how the money will be paid back, and that a repayment plan can help the worker manage their finances.</li>
+<li><b>If you spot it yourself:</b> Acas says to talk to your employer as soon as possible.</li>
+</ul>
+
+<h2>Training costs</h2>
+<ul>
+<li>Acas says an employer can deduct money for training costs from someone's wages if it is agreed in the contract, or agreed in writing beforehand.</li>
+</ul>
+
+<h2 id="wrong">If your payslip or a deduction is wrong</h2>
+<ul>
+<li><b>Talk to your employer or payroll first.</b> Acas says to speak to your manager, payroll team or employer as soon as possible, and that it is usually best to raise the problem informally.</li>
+<li><b>Then a grievance.</b> Acas says that if that does not work you can raise a grievance. If you are called to a meeting about it, you may have the <a href="../right-to-be-accompanied/">right to be accompanied</a>.</li>
+<li><b>No payslip at all:</b> Acas says that if you still do not get one, you can make a claim to an employment tribunal.</li>
+<li><b>A deduction that was not allowed:</b> GOV.UK says: "You have the right to go to an Employment Tribunal to get your money." Acas names the claim as "unlawful deduction from wages".</li>
+<li><b>How far back:</b> Acas says a worker can claim up to 2 years back, as long as there is less than 3 months between deductions or the deductions are linked, for example caused by the same error.</li>
+<li><b>Do not wait.</b> The two Acas pages we read give different time limits for this claim. The page on deductions says a worker "might only have 3 months minus 1 day" from the date of the deduction, or of the most recent one. The page on tribunal time limits says that for a problem on or after 1 October 2026 there are 6 months minus 1 day for most claims. Work to the shorter one, and ask Acas which applies to you.</li>
+<li><b>Records:</b> Acas says an employer must keep a record of hours worked and payments made in the last 6 years.</li>
+</ul>
+
+<h2>For employers</h2>
+<ul>
+<li><b>Give every employee and worker a payslip on or before payday,</b> from the first payday. Printed or electronic is your choice.</li>
+<li><b>Show the hours</b> where pay varies with the time worked.</li>
+<li><b>Fixed deductions:</b> show them on each payslip, or give a separate statement before the first payslip and renew it every year.</li>
+<li><b>Before any deduction, check you can make it:</b> the law requires it, the contract allows it, or the person agreed in writing beforehand.</li>
+<li><b>Check the minimum wage.</b> Most deductions must not take pay below it.</li>
+<li><b>Shop shortages:</b> no more than 10% of gross pay in a pay period, tell the worker in writing, and claim it within 12 months.</li>
+<li><b>Overpaid someone?</b> Tell them as soon as you know, and agree how it will be paid back before taking anything.</li>
+<li>Pay, and how often it is paid, must also be in the <a href="../written-statement-of-employment/">written statement</a> given on or before day one.</li>
+</ul>
+
+<h2>Where the official pages differ</h2>
+<ul>
+<li>The time limit for a tribunal claim about a deduction. The Acas page on deductions (last updated 1 October 2026) says &#x27;3 months minus 1 day&#x27;. The Acas page on tribunal time limits (last updated 16 November 2026) says that for a problem on or after 1 October 2026 &#x27;You have 6 months minus 1 day for most claims&#x27;, and does not say which group a deduction claim is in.</li>
+<li>What a payslip must show. GOV.UK lists three things. Acas adds a breakdown where pay comes by more than one method, and the amounts of any fixed deductions.</li>
+<li>The statement of fixed deductions. GOV.UK says a separate statement &#x27;must be sent out before the first payslip&#x27; and updated every year. Acas calls it a &#x27;standing statement of fixed deductions&#x27; and says it is &#x27;only valid for 12 months&#x27;.</li>
+<li>Who is left out. GOV.UK names the police service, merchant seamen and share fishing. Acas adds the armed forces.</li>
+<li>When money can be taken. Only GOV.UK lists a statutory payment due to a public authority. Only Acas lists a salary sacrifice arrangement and a court order to pay the employer.</li>
+<li>Pay below the minimum wage. Only GOV.UK lists deductions for &#x27;your own use&#x27;, such as union subscriptions or pension contributions. Only Acas lists voluntary training.</li>
+<li>Shortages in shop work. Only Acas says the employer must claim the money back within 12 months of finding the shortage.</li>
+</ul>
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li>What a tribunal can order when a payslip is missing or wrong, or the time limit for that claim. The pages read give neither.</li>
+<li>The date from which hours had to be shown on payslips.</li>
+<li>How far back an employer can go to claim an overpayment. Acas gives no limit.</li>
+<li>Deductions for uniforms, or for leaving without working your notice. GOV.UK says only to check your contract to see if your employer is allowed to withhold your pay.</li>
+<li>Which countries the rules cover. No page says. This site covers England, Scotland and Wales.</li>
+</ul>
+
+<h2>Common questions</h2>
+<h3>Does my employer have to give me a payslip?</h3>
+<p>GOV.UK says your employer must provide you with a payslip, on or before payday. Acas says employers must give all their employees and workers payslips from their first payday.</p>
+<h3>What must a payslip show?</h3>
+<p>GOV.UK says it must show your earnings before and after any deductions, the amount of any deductions that may change each time you are paid, such as tax and National Insurance, and the number of hours you worked if your pay varies depending on time worked.</p>
+<h3>Can my employer take money from my wages?</h3>
+<p>Only in certain cases. GOV.UK says an employer is not allowed to make deductions unless it is required or allowed by law, you agree in writing, your contract says they can, or one of a few other cases applies, such as an earlier overpayment.</p>
+<h3>How much can be taken from my pay for a till shortage?</h3>
+<p>GOV.UK says an employer cannot take more than 10% from your gross pay each pay period to cover any shortfalls, but can take the full amount owed from your final pay if you leave. Acas says this is only if it is allowed in your contract.</p>
+<h3>Can my employer take back an overpayment?</h3>
+<p>Acas says that in most circumstances an employer has the right to claim back money if they have overpaid someone, but should not deduct money from someone&#x27;s wages without letting them know, and should agree how it will be paid back.</p>
+<h3>Can a deduction take my pay below the minimum wage?</h3>
+<p>GOV.UK says a deduction cannot normally reduce your pay below the National Minimum Wage even if you agree to it. It lists exceptions, including tax and National Insurance, repayment of a loan or an accidental overpayment, and accommodation provided by the employer.</p>
+<h2>More from Job Rights Check</h2>
+<ul>
+<li><a href="../unfair-dismissal-checker/">Unfair dismissal checker: do I have long enough in the job?</a></li>
+<li><a href="../first-six-months-in-a-job/">Your rights in the first 6 months of a job</a></li>
+<li><a href="../employers-unfair-dismissal-2027/">Small employers: what to do before 1 January 2027</a></li>
+<li><a href="../probation-period-rules/">Probation periods: the rules, and how they fit the 6-month rule</a></li>
+<li><a href="../how-to-dismiss-an-employee-fairly/">How to dismiss an employee fairly: the steps in the Acas Code</a></li>
+<li><a href="../unfair-dismissal-changes-2027/">Compensation limit, written reasons and time limits: the other changes</a></li>
+<li><a href="../employment-tribunal-time-limit-calculator/">Employment tribunal time limit calculator</a></li>
+<li><a href="../notice-period-calculator/">Notice period calculator: how much notice must an employer give?</a></li>
+<li><a href="../redundancy-pay-calculator/">Redundancy pay calculator: how much statutory redundancy pay?</a></li>
+<li><a href="../statutory-sick-pay-calculator/">Statutory sick pay calculator: how much SSP will I get?</a></li>
+<li><a href="../holiday-entitlement-calculator/">Holiday entitlement calculator: how much paid holiday do I get?</a></li>
+<li><a href="../holiday-pay-calculator/">Holiday pay calculator: how much holiday pay should I get?</a></li>
+<li><a href="../minimum-wage-checker/">Minimum wage checker: am I being paid the minimum wage?</a></li>
+<li><a href="../maternity-pay-calculator/">Maternity pay calculator: how much statutory maternity pay will I get?</a></li>
+<li><a href="../paternity-pay-calculator/">Paternity pay calculator: how much statutory paternity pay will I get?</a></li>
+<li><a href="../shared-parental-leave-pay-calculator/">Shared parental leave and pay calculator: how many weeks can we share?</a></li>
+<li><a href="../adoption-pay-leave-calculator/">Adoption pay and leave calculator: how much statutory adoption pay will I get?</a></li>
+<li><a href="../neonatal-care-leave-pay-calculator/">Neonatal care leave and pay calculator: how many weeks can I take?</a></li>
+<li><a href="../bereaved-partners-paternity-leave/">Bereaved partner&#x27;s paternity leave: time off if your child&#x27;s other parent dies</a></li>
+<li><a href="../unpaid-parental-leave/">Unpaid parental leave: 18 weeks for each child, and how to ask for it</a></li>
+<li><a href="../carers-leave/">Carer&#x27;s leave: a week off a year to care for someone, and how to ask for it</a></li>
+<li><a href="../time-off-for-dependants/">Time off for dependants: emergency time off for family, and what counts</a></li>
+<li><a href="../flexible-working-request/">Flexible working requests: your right to ask, and what an employer must do</a></li>
+<li><a href="../time-off-for-bereavement/">Time off work when someone dies: what the law gives you, and what is changing</a></li>
+<li><a href="../zero-hours-contracts/">Zero-hours contracts: your rights now, and the guaranteed hours that are planned</a></li>
+<li><a href="../written-statement-of-employment/">Written statement of employment particulars: what you must get in writing on day one</a></li>
+<li><a href="../right-to-be-accompanied/">Right to be accompanied: bringing someone to a disciplinary or grievance meeting</a></li>
+</ul>
+<div class="note"><b>Important:</b> this is general information, not legal advice. If you have lost your job, or you are about to dismiss someone, get advice from <a href="https://www.acas.org.uk/dismissals/unfair-dismissal" rel="noopener">Acas</a> or <a href="https://www.citizensadvice.org.uk/work/" rel="noopener">Citizens Advice</a>.</div>
+<p>Sources: GOV.UK on <a href="https://www.gov.uk/payslips" rel="noopener">payslips</a>, <a href="https://www.gov.uk/running-payroll/payslips" rel="noopener">payslips when running payroll</a> and <a href="https://www.gov.uk/understanding-your-pay/deductions-from-your-pay" rel="noopener">deductions from your pay</a> (no date shown on these pages); Acas on <a href="https://www.acas.org.uk/payslips" rel="noopener">payslips</a> (last updated 2 August 2024), <a href="https://www.acas.org.uk/deductions-from-pay-and-wages" rel="noopener">making and checking deductions</a> and <a href="https://www.acas.org.uk/deductions-from-pay-and-wages/handling-overpayments" rel="noopener">handling overpayments</a> (each last updated 1 October 2026), and <a href="https://www.acas.org.uk/employment-tribunal-time-limits" rel="noopener">employment tribunal time limits</a> (last updated 16 November 2026). Checked on 1 December 2026.</p>
+<aside class="shop"><b class="who">For employers</b><p><b>Six-Month Rule Kit, £19.</b> 19 letters, forms and checklists for the 6-month unfair dismissal rule that is due to start on 1 January 2027. Probation plans and reviews, fair warnings, dismissal and appeal letters.</p><a class="buy" href="../employer-kit/">See what is inside</a></aside>
+</main>
+<footer><div class="wrap">
+<p><b>Job Rights Check</b> is a free, independent guide to job rights in England, Scotland and Wales. It is general information, not legal advice, and it is not run by the government or by Acas. The rules are different in Northern Ireland.</p>
+<p>The guides and calculators are free. We also sell a kit of letters and checklists for small employers.</p>
+<p>Facts last checked against GOV.UK, business.gov.uk and Acas on 1 December 2026. If you have lost your job or think you are about to, get free advice from <a href="https://www.acas.org.uk/dismissals/unfair-dismissal" rel="noopener">Acas</a> or <a href="https://www.citizensadvice.org.uk/work/" rel="noopener">Citizens Advice</a>.</p>
+<p>This site counts how many times each page is opened, using a free counting service. It uses no cookies and collects no names or other personal details. Nothing you type into a checker leaves your phone or computer.</p>
+</div></footer>
+<script>
+
+(function(){
+var $=function(i){return document.getElementById(i);};
+var PCT=10,MONTHS=12;
+function money(p){return '£'+(p/100).toFixed(2);}
+function box(cls,big,items){
+  var h='<div class="result '+cls+'"><div class="big">'+big+'</div>';
+  if(items&&items.length)h+='<ul>'+items.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>';
+  $('pout').innerHTML=h+'</div>';$('pout').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+$('pgo').addEventListener('click',function(){
+  var g=parseFloat($('pgross').value),s=parseFloat($('pshort').value),fin=$('pfinal').checked;
+  if(!(g>0)){box('warn','Enter your pay before tax for this pay period',['Use the gross pay figure on your payslip.']);return;}
+  if(!(s>0)){box('warn','Enter the shortage your employer says you owe',[]);return;}
+  var gp=Math.round(g*100),sp=Math.round(s*100),cap=Math.floor(gp*PCT/100),items=[];
+  var RULES='<b>Only if your contract allows it.</b> Acas says the employer must let you know in writing that you owe the money, and must claim it back within '+MONTHS+' months of finding the shortage.';
+  if(fin){
+    items.push('<b>The '+PCT+'% limit does not apply to final pay.</b> GOV.UK says that if you leave your job, the employer can take the full amount owed from your final pay.',RULES,'This is about shop work only. For other deductions, see the lists below.');
+    box('warn','Up to '+money(sp)+' can be taken from your final pay',items);return;
+  }
+  if(cap<1){box('warn','Check the pay figure',['Enter your pay before tax for the whole week or month, in pounds.']);return;}
+  var take=Math.min(cap,sp),periods=Math.ceil(sp/cap);
+  items.push('<b>'+PCT+'% of '+money(gp)+' is '+money(cap)+'.</b> GOV.UK says an employer cannot take more than '+PCT+'% from your gross pay each pay period to cover any shortfalls.');
+  if(sp>cap)items.push('<b>The rest has to wait.</b> At this rate of pay it would take '+periods+' pay periods to cover '+money(sp)+'. The limit is worked out again from your gross pay each time.');
+  else items.push('The whole '+money(sp)+' is within the limit, so it can be taken in one go.');
+  items.push(RULES,'This is about shop work only. For other deductions, see the lists below.');
+  box('','No more than '+money(take)+' this pay period',items);
+});
+})();
+</script>
+<script>(function(){try{if(location.hostname!=='jobrightscheck.co.uk'||navigator.webdriver)return;fetch('https://abacus.jasoncameron.dev/hit/jobrightscheck-uk/payslips-and-deductions-from-pay',{mode:'no-cors',credentials:'omit',keepalive:true}).catch(function(){});}catch(e){}})();</script>
+</body>
+</html>

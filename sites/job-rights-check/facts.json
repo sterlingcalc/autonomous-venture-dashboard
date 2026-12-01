@@ -1279,6 +1279,36 @@
       "url": "https://www.legislation.gov.uk/ukpga/1999/26/crossheading/disciplinary-and-grievance-hearings",
       "name": "legislation.gov.uk: Employment Relations Act 1999, sections 10 to 15, disciplinary and grievance hearings",
       "page_date": "Latest available (revised) version, read 1 December 2026"
+    },
+    "govuk_payslips": {
+      "url": "https://www.gov.uk/payslips",
+      "name": "GOV.UK: Payslips, employee rights",
+      "page_date": "No date shown on the page"
+    },
+    "acas_payslips": {
+      "url": "https://www.acas.org.uk/payslips",
+      "name": "Acas: Payslips",
+      "page_date": "Last updated 2 August 2024"
+    },
+    "govuk_payroll_payslips": {
+      "url": "https://www.gov.uk/running-payroll/payslips",
+      "name": "GOV.UK: Running payroll, payslips",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_pay_deductions": {
+      "url": "https://www.gov.uk/understanding-your-pay/deductions-from-your-pay",
+      "name": "GOV.UK: Understanding your pay, deductions from your pay",
+      "page_date": "No date shown on the page"
+    },
+    "acas_deductions": {
+      "url": "https://www.acas.org.uk/deductions-from-pay-and-wages",
+      "name": "Acas: Deductions from pay and wages, making and checking deductions",
+      "page_date": "Last updated 1 October 2026"
+    },
+    "acas_overpayments": {
+      "url": "https://www.acas.org.uk/deductions-from-pay-and-wages/handling-overpayments",
+      "name": "Acas: Deductions from pay and wages, handling overpayments",
+      "page_date": "Last updated 1 October 2026"
     }
   },
   "unfair_dismissal": {
@@ -2442,6 +2472,47 @@
       "The bank holidays to leave out when counting working days. The Act only says bank holidays do not count, so our tool counts Monday to Friday and leaves out Christmas Day.",
       "When the updated Acas Code will start. Acas consulted on an updated Code in 2026 and said it expected it to come into effect in 2027. This page uses the Code in force today.",
       "The rules in Northern Ireland. GOV.UK says Northern Ireland has different ways of solving workplace disputes."
+    ]
+  },
+  "payslips": {
+    "_read": "Read on 1 December 2026 through page-reading helpers: GOV.UK 'Payslips: employee rights', GOV.UK 'Running payroll: payslips' and GOV.UK 'Deductions from your pay' (no date shown on any of them); Acas 'Payslips' (last updated 2 August 2024); both parts of the Acas guide 'Deductions from pay and wages' (each last updated 1 October 2026); and the Acas page on employment tribunal time limits (last updated 16 November 2026), read a second time for what it says about pay claims.",
+    "retail_percent": 10,
+    "retail_months": 12,
+    "statement_months": 12,
+    "back_years": 2,
+    "records_years": 6,
+    "quotes": {
+      "who": "GOV.UK: 'Your employer must provide you with a payslip.' Not for someone who is not an employee or 'worker', for example 'a contractor or freelancer'; 'in the police service'; 'a merchant seaman'; 'a master or crew member working in share fishing'. Acas: 'employers must give all their employees and workers payslips from their first payday'. Workers include zero-hours and agency workers; agency workers get payslips from their agency; self-employed people do not get payslips. Not entitled by law: the armed forces, police, merchant seamen and women, and share fishing; these groups 'often receive payslips through other arrangements.' GOV.UK for employers: 'You must give your employees and your 'workers' a payslip on or before their payday.'",
+      "when": "GOV.UK: 'Payslips must be provided on or before payday.' Acas: 'Payslips are given on or before the day someone gets paid.'",
+      "must_show": "GOV.UK, 'Your payslip must show:' 'your earnings before and after any deductions'; 'the amount of any deductions that may change each time you're paid, for example tax and National Insurance'; 'the number of hours you worked, if your pay varies depending on time worked'. Acas, 'A payslip must include:' the gross amount, 'the total pay before deductions'; the net amount, 'the total pay after deductions'; 'any variable deductions'; 'a breakdown of how the wages will be paid if more than one payment method is used'; 'the amounts of any fixed deductions'.",
+      "optional": "GOV.UK for employers: 'Payslips can also include information like your employee's National Insurance number and tax code, their rate of pay, and the total amount of pay and deductions so far in the tax year.' Acas: 'The payslip might also have the:' time period the pay covers, and the tax code.",
+      "hours": "Acas: 'An employer must record variable hours on the payslip.' Hours that change week to week: all hours must be shown. Fixed salaried hours plus some variable hours: show the variable hours and the pay for them, plus the total pay for the fixed hours. Different rates: the employer 'should break the hours down to show the number worked at each different rate of pay.'",
+      "fixed": "GOV.UK: 'Employers must also explain any deductions fixed in amount, for example repayment of a season ticket loan.' On the payslip or in a separate written statement, which 'must be sent out before the first payslip'. 'Employers must update this every year.' Acas: a 'standing statement of fixed deductions' should include what the deduction is for, how much it is and how often it is paid; if separate from the payslip it is 'only valid for 12 months' and 'must be reissued every year, or earlier if the fixed deductions change.'",
+      "format": "GOV.UK: 'Employers can choose whether they provide printed or electronic (online) payslips.' Acas: 'The payslip can be: given as a paper document; sent as an email attachment; in an online system.' If an employee cannot access payslips online, 'their employer should provide them in a different format, for example paper copies.'",
+      "payslip_problems": "Acas: a wrong payslip: 'should speak to their manager, payroll team or employer as soon as possible.' 'It's usually best to raise the problem informally by talking to their employer.' Then 'raise a grievance'. No payslip: 'If the employee or worker still does not get a payslip, they can make a claim to an employment tribunal.' An employer 'must keep a record of any hours worked or payments made in the last 6 years'. GOV.UK: 'It's your responsibility to make sure you're paying the right amount of tax.'",
+      "allowed": "GOV.UK: 'Your employer is not allowed to make deductions unless:' 'it's required or allowed by law, for example National Insurance, income tax or student loan repayments'; 'you agree in writing'; 'your contract says they can'; 'there's a statutory payment due to a public authority'; 'you have not worked due to taking part in a strike or industrial action'; 'there's been an earlier overpayment of wages or expenses'; 'the court has told your employer to take debt payments'. Acas: 'By law (Employment Rights Act 1996), an employer can only make a deduction from someone's wages if:' 'it's required by law – for example tax'; 'the employment contract specifically allows the deduction'; 'they overpaid someone by mistake'; 'it's something the worker agreed to in writing beforehand – for example paying a trade union subscription'; the worker was on strike; a court order to make debt payments to a third party; a court order to pay the employer, where the worker agreed in writing; 'the worker and employer have agreed a salary sacrifice arrangement'. 'Deductions must be clearly stated in a worker's payslip.'",
+      "minimum_wage": "GOV.UK: 'A deduction cannot normally reduce your pay below the National Minimum Wage even if you agree to it, except if the deduction is for:' tax or National Insurance; something you've done and your contract says you're liable for it, for example a shortfall in your till; repayment of a loan or advance of wages; repayment of an accidental overpayment of wages; buying shares or share options in the business; accommodation provided by your employer; your own use, for example union subscriptions or pension contributions. Acas: the same first six, with 'damage to a vehicle through reckless driving' as its example, plus 'voluntary training – the worker must have agreed in writing beforehand to pay back the costs'. A mandatory-training deduction 'must not take the worker's wages below the National Minimum Wage'.",
+      "retail": "GOV.UK: 'Your employer cannot take more than 10% from your gross pay (pay before tax and National Insurance) each pay period to cover any shortfalls.' Example: £50 shortfall, £250 gross a week, £25 a week at most. 'If you leave your job, they can take the full amount owed from your final pay.' Acas: 'This is only if it is allowed in someone's contract.' 'An employer can take a maximum of 10% of someone's weekly or monthly 'gross pay' (pay before tax and National Insurance).' 'This limit does not apply to someone's final wages if they leave their job.' 'The employer must let the worker know in writing if they owe them money.' 'They must explain how they'll claim it back before the next pay day.' 'The employer must reclaim the money within 12 months of finding the shortage or shortfall.'",
+      "overpaid": "Acas: 'In most circumstances an employer has the right to claim back money if they've overpaid someone.' 'They should contact the worker as soon as they're aware of the mistake.' 'An employer should not deduct money from someone's wages without letting them know.' 'The employer should talk to the worker first and agree how the money will be paid back.' 'agree a repayment plan – this can help the worker manage their finances.' A worker who spots an overpayment: 'they should talk to their employer as soon as possible.'",
+      "training": "Acas: 'an employer can deduct money for training costs from someone's wages if:' 'it's agreed in the contract' or 'it's agreed in writing beforehand.'",
+      "wrong_deduction": "Acas: 'It's usually best to raise the problem informally first.' 'If they've already tried to resolve things informally, they can raise a grievance.' 'If they've not been able to resolve the issue, they might be able to make a claim to an employment tribunal.' Claims: 'unlawful deduction from wages' and 'breach of contract, if they're no longer employed.' GOV.UK: 'Speak to your employer first to try to sort out the problem informally.' 'You have the right to go to an Employment Tribunal to get your money.' 'Normally you're entitled to be paid everything you've earned up to the point you finish.' 'Check your contract to see if your employer is allowed to withhold your pay.'",
+      "time_limit": "Acas, deductions page (last updated 1 October 2026): 'There are strict time limits for making a claim to an employment tribunal.' 'If an employer made 1 wrong deduction, the worker might only have 3 months minus 1 day from the date of the deduction to make a claim to an employment tribunal.' 'If several deductions were made, the worker might only have 3 months minus 1 day from the date of the most recent deduction.' 'The worker can claim up to 2 years back as long as either of the following apply:' 'there's less than 3 months between deductions'; 'the deductions are linked – for example, they might be linked if they are caused by the same error'. Acas, time limits page (last updated 16 November 2026): 'The law on time limits changed on 1 October 2026.' 'You have 6 months minus 1 day for most claims.' 'pay and wages – the time limit starts from the date you were not paid correctly'. That page does not name deduction claims in either of its lists."
+    },
+    "where_the_pages_differ": [
+      "The time limit for a tribunal claim about a deduction. The Acas page on deductions (last updated 1 October 2026) says '3 months minus 1 day'. The Acas page on tribunal time limits (last updated 16 November 2026) says that for a problem on or after 1 October 2026 'You have 6 months minus 1 day for most claims', and does not say which group a deduction claim is in.",
+      "What a payslip must show. GOV.UK lists three things. Acas adds a breakdown where pay comes by more than one method, and the amounts of any fixed deductions.",
+      "The statement of fixed deductions. GOV.UK says a separate statement 'must be sent out before the first payslip' and updated every year. Acas calls it a 'standing statement of fixed deductions' and says it is 'only valid for 12 months'.",
+      "Who is left out. GOV.UK names the police service, merchant seamen and share fishing. Acas adds the armed forces.",
+      "When money can be taken. Only GOV.UK lists a statutory payment due to a public authority. Only Acas lists a salary sacrifice arrangement and a court order to pay the employer.",
+      "Pay below the minimum wage. Only GOV.UK lists deductions for 'your own use', such as union subscriptions or pension contributions. Only Acas lists voluntary training.",
+      "Shortages in shop work. Only Acas says the employer must claim the money back within 12 months of finding the shortage."
+    ],
+    "official_pages_do_not_say": [
+      "What a tribunal can order when a payslip is missing or wrong, or the time limit for that claim. The pages read give neither.",
+      "The date from which hours had to be shown on payslips.",
+      "How far back an employer can go to claim an overpayment. Acas gives no limit.",
+      "Deductions for uniforms, or for leaving without working your notice. GOV.UK says only to check your contract to see if your employer is allowed to withhold your pay.",
+      "Which countries the rules cover. No page says. This site covers England, Scotland and Wales."
     ]
   }
 }

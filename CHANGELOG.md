@@ -4,6 +4,20 @@
 
 All money figures in GBP. Newest first.
 
+## 1 December 2026, about 22:10 UTC: new focus rules from the owner, side projects paused until £100
+
+The owner replaced the project instructions this evening and asked for the lab's rules and state file to match, for unlaunched side projects to be paused, and for the links that wait on him.
+
+- **New first section in `CLAUDE.md`, "Focus rules", which wins over the older rules.** No new website, website address or Amazon book until one business has £100 of net profit. Cloud only: his computer and browser are never used. About four runs in five go on visitors and sales, one in five on upkeep. £0.00 on new software or services. A paid advert test is £5 a day at most for each business and is paused if £15 is spent with no press of a buy button. 10p of every £1 of net profit goes back into the lab capital.
+- **Paused until £100:** book 3 on Amazon (holiday-let hosts, never submitted), the kit for hosts (written, never on sale), an address of its own for Venue Duty Check, the Your First Home and late payment ideas, the daily search for new business ideas, and proof copies of the books. **Not paused:** the four live sites, both packs, and books 1 and 2, which were sent to Amazon before the rule.
+- **`hq-state.json`** now has `focus_rule` (the rules and how far each business is from £100) and `advert_guard` (how the lab watches the £15 rule without being able to open Google Ads). The queue starts with five visitors-and-sales lines.
+- **The two advert tests (2 to 8 December, £35 each)** come to £5 a day on average, so they fit the new limit as an average. Google chooses each day's spend, so one day can go over £5. They were left as they are.
+- **Scheduled tasks.** The hourly and daily tasks could not be edited, so two new ones with the new wording were made at the same times, and the old two were switched off (kept, with their history). The daily review no longer looks for new business ideas.
+- **Lab capital.** The instructions give £491.60. The ledger says £487.40, after £4.20 for hostrulescheck.co.uk. The ledger's figure is kept.
+- **Three things now wait on the owner**, because the lab no longer opens signed-in pages: check the two Google adverts and read the cost; ask Google to list five pages of each selling site; add both sites to Bing. The steps are in `owner-steps/google-listing-and-adverts.md`.
+- Nothing was bought and no money moved. Money in £0.00, money out £12.60.
+- The lab's own readings, not his words: the capital is now only for advert tests and for keeping what exists; the older growth budget is still worked out but nothing is spent from it; "no new guides until 7 December" is lifted for pages that lead to a pack; the hosts' kit counts as an unlaunched side project.
+
 ## 2026-12-01 21:29 UTC: hourly run. Last checks before the adverts begin
 
 - **Nothing new from you, and nothing bought.** Money checked against the ledger: money in £0.00, money out £12.60, lab capital left £487.40 (reserve £200 untouched), growth budget £0.00. The state file agreed.

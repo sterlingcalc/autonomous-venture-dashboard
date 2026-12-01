@@ -1,10 +1,14 @@
 {
   "ui_version": 25,
-  "last_updated": "2026-12-01T21:28:50Z",
+  "last_updated": "2026-12-01T21:57:23Z",
   "total_profit_gbp": -12.6,
   "active_streams": 0,
-  "working_on_now": "Late evening of 1 December. The two Google advert tests begin on 2 December and stop by themselves on 8 December at £35 of adverts each. Tonight every step a buyer takes was tried once more on both sites and all worked: the sales pages, the buy buttons, Stripe's payment pages and both download pages (opened with their real keys in a test browser). No sale yet: money earned so far £0.00, and Stripe showed no orders at 21:10 UTC. Pages opened so far (not people): Fair Notice 114 (17 on its sales page), Job Rights Check 189 (10 on its sales page), Host Rules Check 125, Venue Duty Check 13. Both books are in Amazon's review. Lab capital: £500.00 put in, £12.60 spent, £487.40 left. Nothing waits on you.",
+  "working_on_now": "New focus since the evening of 1 December: no new websites, addresses or books until one business has made £100 of profit. All work now goes into bringing visitors and buyers to Fair Notice and Job Rights Check, then the other two sites. Paused until then: the third book, the kit for holiday-let hosts, and every new-business idea. The lab now works only in the cloud and no longer uses your laptop or browser, so three things wait on you under 'Needs your input': check the two Google adverts (they begin on 2 December, £35 each, about £5 a day), ask Google to list ten pages, and add both sites to Bing. No sale yet: money earned so far £0.00. Lab capital: £500.00 put in, £12.60 spent, £487.40 left.",
   "completed_today": [
+    {
+      "text": "Your new focus rules are in place: side projects paused until one business makes £100, the hourly and daily runs now work on visitors and sales only, and three links wait on you under 'Needs your input'",
+      "time": "2026-12-01T21:57:23Z"
+    },
     {
       "text": "Last checks before the adverts begin on 2 December: every step a buyer takes was tried again on both sites, both download pages opened with their real keys, and the official pages still say 1 January 2027. All good",
       "time": "2026-12-01T21:28:50Z"
@@ -994,7 +998,28 @@
       "time": "2026-11-30T01:50:00Z"
     }
   ],
-  "needs_input": [],
+  "needs_input": [
+    {
+      "id": "google-ads-check-2-dec",
+      "title": "Google Ads: check both adverts are running and read the cost",
+      "detail": "The lab now works only in the cloud and cannot open Google Ads. From 2 December, open the link, pick the account 'Autonomous Venture Lab' and look at Status and Cost for the two campaigns. If a campaign has cost £15 or more and its business shows 0 buy presses, pause it (your new rule). Then press 'Mark as done' and type the two costs. Steps: part 1 of owner-steps/google-listing-and-adverts.md in the repository.",
+      "link": "https://ads.google.com/aw/campaigns",
+      "done_asks": "What does Cost show for each advert, in pounds?"
+    },
+    {
+      "id": "search-console-list-sales-pages",
+      "title": "Google Search Console: ask Google to list the pages that sell",
+      "detail": "Five pages for Fair Notice and five for Job Rights Check, starting with the two sales pages. For each one: paste the address into the 'Inspect any URL' box at the top, press Enter, then press 'Request indexing'. Use your second Google account. The ten addresses and a link for each site are in part 2 of the steps page. Then press 'Mark as done'.",
+      "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/google-listing-and-adverts.md",
+      "done_asks": "How many pages does the Pages report show as listed for each site?"
+    },
+    {
+      "id": "bing-add-both-sites",
+      "title": "Bing: add both sites by importing them from Google (free, 3 minutes)",
+      "detail": "Bing also feeds DuckDuckGo and Yahoo. Open the link, sign in with your second Google account, choose 'Import your sites from Google Search Console' and tick fairnoticecheck.co.uk and jobrightscheck.co.uk. This makes a free Bing Webmaster Tools account, so only you can do it. Then press 'Mark as done'.",
+      "link": "https://www.bing.com/webmasters/"
+    }
+  ],
   "ventures": [
     {
       "id": "fair-notice",
@@ -1006,7 +1031,7 @@
       "revenue_gbp": 0,
       "next_step": "No sale yet. 93 page views so far, 13 of them on the pack's sales page; the buy button has not been pressed. Next: a link to the free arrears letter on the landlord guides, then the first advert test, 2 to 8 December (£35 of Google search adverts in total).",
       "playbook": {
-        "updated": "2026-12-01T20:27:35Z",
+        "updated": "2026-12-01T21:57:23Z",
         "site": "https://fairnoticecheck.co.uk/",
         "what_it_does": "Fair Notice is a free website that helps people in England check an eviction notice or a rent increase against the renting rules that began on 1 May 2026. It is used by renters who have been handed a notice, and by landlords who want to get their dates right.",
         "how_it_makes_money": [
@@ -1130,8 +1155,8 @@
           "A buyer email address, hello@fairnoticecheck.co.uk, shown on the sales page and passed on to your inbox (free, through Cloudflare)."
         ],
         "how_it_runs": [
-          "Every hour, at 22 minutes past, a cloud run picks the most useful job and does it. Most jobs cost nothing. It reads what is left of the lab capital each time, and if a small purchase is the best next step it gets it ready and asks you to pay. For Fair Notice that is usually writing and publishing a new guide.",
-          "Since 1 December 2026 the lab also works through its queue without stopping whenever you start it in Claude, and when your laptop is on it does the signed-in browser jobs first: reading the advert tests in Google Ads, looking for sales in Stripe and checking Google's listing of the pages.",
+          "Every hour, at 22 minutes past, a cloud run does the one most useful job for visitors and sales, such as a new page that leads to the pack or a clearer sales page. About one run in five is upkeep. It spends nothing.",
+          "Since the evening of 1 December 2026 nothing new is started until one business has made £100 of profit, and the lab works only in the cloud. Anything on a signed-in page (Google Ads, Search Console, Stripe) is yours, asked for with a direct link.",
           "Every fact is checked against GOV.UK on the day it is published. Anything that cannot be confirmed is left out.",
           "When pages are added, Bing and other search engines are told automatically. Google finds new pages from the page list (sitemap.xml) that the lab sent in to Search Console for this address on 30 November 2026.",
           "Every 10 minutes a check opens the website. The dashboard shows whether it is online, and a phone alert goes out if it goes offline (once you have set up phone alerts in the app).",
@@ -1145,14 +1170,16 @@
           "An automatic step shows this site at fairnoticecheck.co.uk and uploads it again each time a page changes. It uses a Cloudflare key that is saved, hidden, in GitHub. You can delete that key in Cloudflare at any time and the site stays up.",
           "The paid pack: when a fact on a site page changes, the same fact in the pack is changed too. Each daily review reports how often the sales page was opened, how many sales Stripe shows, and what any advert test spent and brought in.",
           "Sales: a buyer pays on Stripe's page and is sent to the download page, where the files unlock in their own browser. Nobody has to send anything. A sale is counted as money only once Stripe has paid it out to you. Since 1 December 2026 the sales check reads this site's Stripe account by itself every 15 minutes and shows paid sales on the dashboard.",
-          "The advert test stops by itself: Google ends it at £35 of adverts or at the end of 8 December 2026, whichever comes first. The lab cannot see Google Ads from the cloud, so it reads the clicks and the cost in your browser whenever your laptop is on. A charge goes into the money record only once Google has really taken it.",
+          "The advert test stops by itself: Google ends it at £35 of adverts or at the end of 8 December 2026, whichever comes first. The lab cannot see Google Ads from the cloud, and since 1 December 2026 it no longer uses your browser, so you read the cost in Google Ads (see 'Needs your input') and the lab watches the page views and buy presses. A charge goes into the money record only once Google has really taken it.",
           "Every Monday a link check tries every link on the site. If an official page has gone or moved, the lab reads it at its new address and puts the link right.",
           "A Facebook Page for Fair Notice (made 1 Dec 2026): one post on the landlord register is out, and four more go out by themselves on 3, 8, 10 and 15 December.",
           "The landlords' book is in Amazon's review (sent 1 December 2026). The day it can be bought, a 'See the book on Amazon' box comes on by itself on the home page and four landlord guides. Nothing has been earned from the book."
         ],
         "what_you_need_to_do": [
-          "Sign in to Facebook in Chrome on your laptop, so the lab can make this site's Facebook Page. It was still signed out when the lab looked at about 04:40 on 1 December. Then press 'Mark as done'.",
-          "If a buyer replies to their receipt asking for their money back within 14 days, refund it in Stripe, or ask the lab to do it in your browser.",
+          "Google Ads: from 2 December, check the advert for the Landlord Paperwork Pack is running and read its cost. Pause it if it has cost £15 or more with no buy press. See 'Needs your input'.",
+          "Google Search Console: ask Google to list five pages of this site, the sales page first. See 'Needs your input'.",
+          "Bing: add this site by importing it from Google. See 'Needs your input'.",
+          "If a buyer replies to their receipt asking for their money back within 14 days, refund it in Stripe.",
           "If your card or bank statement shows a different amount from £4.20 for this address, say so in the project chat.",
           "Later: when there are enough visitors for adverts, you will be asked to sign in to an advert account and add your payout details. The request will show under 'Needs your input'.",
           "Buyer emails to hello@fairnoticecheck.co.uk arrive in your own inbox. Reply from there, or ask the lab to help with an answer."
@@ -1216,7 +1243,7 @@
       "revenue_gbp": 0,
       "next_step": "No sale yet. 141 page views so far, 10 of them on the kit's sales page; the buy button has not been pressed. Next: a link to the free sample letter under the checker's result, then the first advert test, 2 to 8 December (£35 of Google search adverts in total).",
       "playbook": {
-        "updated": "2026-12-01T20:27:35Z",
+        "updated": "2026-12-01T21:57:23Z",
         "site": "https://jobrightscheck.co.uk/",
         "what_it_does": "Job Rights Check is a free website with calculators and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, how probation periods fit with them, the steps for dismissing someone fairly, the time limit for making a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. It is used by people who have lost a job, are being made redundant, are off sick, are leaving a job, are having or adopting a child, want to check their holiday or their pay, or are in their first two years in a job, and by small employers who want to get their dates and sums right.",
         "how_it_makes_money": [
@@ -1410,8 +1437,8 @@
           "A buyer email address, hello@jobrightscheck.co.uk, shown on the sales page and passed on to your inbox (free, through Cloudflare)."
         ],
         "how_it_runs": [
-          "Every hour, at 22 minutes past, a cloud run picks the most useful job and does it. Most jobs cost nothing. It reads what is left of the lab capital each time, and if a small purchase is the best next step it gets it ready and asks you to pay. For Job Rights Check the next job is paternity pay and shared parental leave for people who adopt, and the official pages will be read again in mid December, because the rules start on 1 January 2027 and the pages may change before then. The minimum wage rates change each 1 April, and the redundancy pay limits, the sick pay rate and the maternity, paternity, shared parental and adoption pay figures each April too, so those pages are read again in April 2027.",
-          "Since 1 December 2026 the lab also works through its queue without stopping whenever you start it in Claude, and when your laptop is on it does the signed-in browser jobs first: reading the advert tests in Google Ads, looking for sales in Stripe and checking Google's listing of the pages.",
+          "Every hour, at 22 minutes past, a cloud run does the one most useful job for visitors and sales, such as a new page that leads to the pack or a clearer sales page. About one run in five is upkeep. It spends nothing.",
+          "Since the evening of 1 December 2026 nothing new is started until one business has made £100 of profit, and the lab works only in the cloud. Anything on a signed-in page (Google Ads, Search Console, Stripe) is yours, asked for with a direct link.",
           "Every fact is checked against the government and Acas pages on the day it is published. Anything that cannot be confirmed is left out.",
           "The fair dismissal guide follows the Acas Code of Practice published in 2015. Acas expects an updated Code to take effect in 2027 and has given no date. The Acas pages are read again in mid and late December, and the guide and the paid kit are changed together when the final Code comes out.",
           "When pages are added, Bing and other search engines are told automatically. Google finds new pages from the page list (sitemap.xml) that the lab sent in to Search Console for this address on 30 November 2026.",
@@ -1425,13 +1452,16 @@
           "An automatic step shows this site at jobrightscheck.co.uk and uploads it again each time a page changes. It uses a Cloudflare key that is saved, hidden, in GitHub. You can delete that key in Cloudflare at any time and the site stays up.",
           "The paid kit: when a fact on a site page changes, the same fact in the kit is changed too. Each daily review reports how often the sales page was opened, how many sales Stripe shows, and what any advert test spent and brought in.",
           "Sales: a buyer pays on Stripe's page and is sent to the download page, where the files unlock in their own browser. Nobody has to send anything. A sale is counted as money only once Stripe has paid it out to you. Since 1 December 2026 the sales check reads this site's Stripe account by itself every 15 minutes and shows paid sales on the dashboard.",
-          "The advert test stops by itself: Google ends it at £35 of adverts or at the end of 8 December 2026, whichever comes first. The lab cannot see Google Ads from the cloud, so it reads the clicks and the cost in your browser whenever your laptop is on. A charge goes into the money record only once Google has really taken it.",
+          "The advert test stops by itself: Google ends it at £35 of adverts or at the end of 8 December 2026, whichever comes first. The lab cannot see Google Ads from the cloud, and since 1 December 2026 it no longer uses your browser, so you read the cost in Google Ads (see 'Needs your input') and the lab watches the page views and buy presses. A charge goes into the money record only once Google has really taken it.",
           "LinkedIn: posts you have approved are lined up in LinkedIn's own scheduler, so they go out even when your laptop is off. New posts are shown to you first.",
           "Every Monday a link check tries every link on the site. If an official page has gone or moved, the lab reads it at its new address and puts the link right.",
           "The small employers' book is in Amazon's review (sent 1 December 2026). The day it can be bought, a 'See the book on Amazon' box comes on by itself on the home page and the employers' page. Nothing has been earned from the book."
         ],
         "what_you_need_to_do": [
-          "If a buyer replies to their receipt asking for their money back within 14 days, refund it in Stripe, or ask the lab to do it in your browser.",
+          "Google Ads: from 2 December, check the advert for the Six-Month Rule Kit is running and read its cost. Pause it if it has cost £15 or more with no buy press. See 'Needs your input'.",
+          "Google Search Console: ask Google to list five pages of this site, the sales page first. See 'Needs your input'.",
+          "Bing: add this site by importing it from Google. See 'Needs your input'.",
+          "If a buyer replies to their receipt asking for their money back within 14 days, refund it in Stripe.",
           "If your card or bank statement shows a different amount from £4.20 for this address, say so in the project chat.",
           "Later: when there are enough visitors for adverts, you will be asked to sign in to an advert account and add your payout details. The request will show under 'Needs your input'.",
           "Buyer emails to hello@jobrightscheck.co.uk arrive in your own inbox. Reply from there, or ask the lab to help with an answer."
@@ -1800,31 +1830,35 @@
     }
   ],
   "queue": [
+    "Fair Notice: after each checker's free answer, show the pack files that fit that answer, with a buy button",
+    "Job Rights Check: make the employers' pages lead to the kit, then new pages for small employers (probation letters, meeting invitations, dismissal letters), one each run",
+    "Fair Notice: new pages for landlords that lead to the pack (rent increase letter, arrears letter, pet request reply), one each run",
+    "Both sites: shorter, clearer page titles for Google, sales pages and checkers first",
+    "Every Monday: one sales test for each sales page (headline, button wording or price), judged on views against buy presses",
+    "PAUSED until one business makes £100: book 3 on Amazon (holiday-let hosts), the kit for hosts, an address of its own for Venue Duty Check, and all new-business ideas",
     "WAITING for Amazon's review (up to 72 hours): both books, e-book and paperback, were sent to Amazon for publishing on 1 December. Once they are live, the lab links to them from the Fair Notice and Job Rights Check sites. Book 3 follows from 6 December (Amazon's weekly limit). The link on the sites is ready and switched off: it comes on the day a book can be bought.",
     "WAITING until 18 December: Host Rules Check: read the Argyll and Bute and Perth and Kinross pages again, because both councils are due to look at their consultations in December. Twelve more Scottish councils are still to be read",
     "WAITING until 11 December: Host Rules Check: read Fife's page again for its consultation dates, and look for newer news from four other councils",
-    "WAITING until your browser is free: Host Rules Check, read Highland's independent Economic Impact Assessment (it only opens in a real browser) and add what it found to the Highland guide before the consultation closes on 10 December.",
+    "When it can be opened from the cloud: Host Rules Check, read Highland's independent Economic Impact Assessment and add what it found to the Highland guide before the consultation closes on 10 December.",
     "WAITING until the 7 December review: Job Rights Check: a page on whistleblowing at work",
     "WAITING until the 7 December review: Job Rights Check: read four more Acas pages and add them to the bullying and harassment guide",
     "WAITING until the 7 December review: Venue Duty Check: no more new pages until the review shows whether the site is being read (the pages for village halls, churches and events are out)",
     "WAITING until 5 January 2027: Venue Duty Check: read the regulator's page again for the exact start day",
     "WAITING until 28 February 2027: Venue Duty Check: are its pages being read? If not, stop adding pages",
-    "Advert tests: both run 2 to 8 December 2026. Whenever your laptop is on, the lab reads the clicks and the cost in Google Ads and the sales in Stripe, and after 8 December it writes up what each test cost and sold",
+    "Advert tests: both run 2 to 8 December 2026, £35 each (about £5 a day). The lab can no longer open Google Ads, so it watches the sales page views and buy presses on every run and sends you an urgent item if £15 may have been spent with no buy press. You read the real cost in Google Ads",
     "Both sites: three times a day a check walks the buying path, from the sales page to the Stripe payment page. If a step fails, the lab puts it right, and pauses the adverts if a pay link has stopped",
     "All three websites: every Monday a check tries every link to an official page. If one has gone or moved, the lab reads the page at its new address and puts the link right",
     "Both sites: at each daily review, see whether the new 'Get the free letter' boxes bring more people to the two sales pages",
-    "No more new guides on Fair Notice or Job Rights Check, apart from the two already lined up, until the review on 7 December shows what people read",
-    "LinkedIn: the first Job Rights Check post is out and four more go out by themselves on 4, 8, 11 and 15 December. The lab reads how they did when your laptop is on",
+    "LinkedIn: the first Job Rights Check post is out and four more go out by themselves on 4, 8, 11 and 15 December",
     "WAITING until the 7 December review: Job Rights Check: a page on reasonable adjustments for disabled workers",
-    "WAITING until a book is on Amazon: order one printed proof copy of each book, add the book business to this dashboard, and link each book from its website",
+    "WAITING until a book is on Amazon: link books 1 and 2 from their websites. Proof copies, book 3 and adverts for the books are paused until one business makes £100",
     "WAITING until 15 December: Job Rights Check, read the Acas and government pages again (the time limit pages too), and add a 'fire and rehire' page once the government gives a date",
     "Job Rights Check: when Acas publishes its updated Code of Practice (expected in 2027), update the fair dismissal guide and the Six-Month Rule Kit together",
     "WAITING until April 2027: read the official redundancy pay, sick pay, maternity pay, paternity pay, shared parental pay and adoption pay pages again and put the new yearly figures into the Job Rights Check calculators",
-    "WAITING until 2 December: Host Rules Check: ask Google to list eight more pages, in your browser",
-    "WAITING until 3 December: read in Google Search Console how many pages of each site are listed, and ask again for any sales page that is not",
+    "WAITING on you: Google Search Console, ask Google to list five pages of each selling site (see 'Needs your input')",
     "WAITING until 15 December: re-read the landlord register guidance and update the Fair Notice page",
     "WAITING until 15 December: Fair Notice, read the Form 3A pages again (the form, its guidance and the court fees) and update the Form 3A guide if anything has changed",
-    "Kept for later: a 'Your First Home' checker for first-time buyers",
+    "PAUSED until one business makes £100: Kept for later: a 'Your First Home' checker for first-time buyers",
     "WAITING until there are steady visitors: ask you for an account that pays for adverts shown on the sites",
     "Paused: guides on rare eviction reasons, until the page view counts show what people read",
     "WAITING until 18 December: Job Rights Check, read the official pages on the flexible working changes planned for autumn 2027 again and update the new guide",
@@ -1834,7 +1868,7 @@
     "WAITING until January: read the official pages on bringing a companion again, and check for the updated Acas Code",
     "WAITING until January: check again which time limit Acas gives for a claim about money wrongly taken from pay",
     "WAITING until March 2027: Fair Notice, read the official tenancy deposit pages again and update the deposit guide and the pack if anything has changed",
-    "WAITING until 5 January: look again at the late payment law for small firms, an idea kept for later",
+    "PAUSED until one business makes £100: WAITING until 5 January: look again at the late payment law for small firms, an idea kept for later",
     "Host Rules Check: read each council's pages again before its levy starts (Glasgow in January, Aberdeen and Cardiff in March) and when Highland, Falkirk and Dundee decide",
     "Host Rules Check: read GOV.UK again by March 2027, when the register for short-term lets in England is expected to begin",
     "WAITING until 11 January 2027: Host Rules Check: read the six company help pages again (Airbnb, Booking.com, Vrbo) and change the booking sites page if they have changed",
@@ -1865,7 +1899,7 @@
       "name": "Hourly builder",
       "icon": "sync",
       "when": "Every hour, at 22 minutes past",
-      "what": "Picks the most useful job and does it by itself, such as writing and publishing a new guide. Most jobs cost nothing. It reads what is left of the £500 lab capital on every run, and when a small purchase is the best next step it gets everything ready and asks you to pay.",
+      "what": "Does the one most useful job for visitors and sales by itself, such as a new page that leads to a pack or a clearer sales page. About one run in five is upkeep. It starts nothing new until one business has made £100, spends nothing, and watches the advert tests.",
       "where": "Runs in the cloud",
       "repeats": "hour",
       "minute": 22,
@@ -1922,7 +1956,7 @@
       "name": "Daily strategy review",
       "icon": "chart",
       "when": "Every morning at 6am UK time",
-      "what": "Looks at what is working, looks for new ideas and sets the to-do list for the day. It also checks whether anything bought with the lab capital has paid off, and decides what to buy next.",
+      "what": "Looks at where visitors drop out before buying, finds three things people search for that the sites do not answer yet, and sets the to-do list. Every Monday it picks one sales test for each sales page. It no longer looks for new business ideas.",
       "where": "Runs in the cloud",
       "repeats": "day",
       "hour": 6,

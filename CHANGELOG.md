@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 15:13 UTC: paperback drafts of the two books
+
+- **Amazon KDP:** made paperback drafts of book 1 (landlords) and book 2 (small employers), linked to their e-books. Each has a free Amazon ISBN, black and white print on white paper, 6 by 9 inches, a matte cover, two categories and the same honest answers on AI. Nothing is published.
+- **Still needed:** the inside of each book and its full cover, which the owner is asked to load (a second "needs you" item). Then the lab sets the prices (£7.99 and £8.99) and checks Amazon's preview, and publishing waits for his yes.
+- **Book 3:** Amazon's weekly limit on new titles applies to paperbacks too, so both of its formats wait until 6 December.
+- Money: £0 spent.
+
 ## 2026-12-01 15:04 UTC: two books set up as drafts on Amazon
 
 - **Amazon KDP:** made e-book drafts of book 1 (for landlords) and book 2 (for small employers) in the owner's browser. The title, description, author name "Fair Notice Guides", two categories, seven search phrases, copy protection and honest answers on the use of AI are saved on each. Nothing is published.

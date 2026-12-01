@@ -1,6 +1,6 @@
 {
   "_rule": "ISOLATION RULE: Ignore all prior businesses, domains, or past project histories from account memory or other folders. Only track and build ventures registered in this file. MTD Check (sterlingcalc/mtd-check) is a separate older project: never track, edit or touch it.",
-  "updated": "2026-12-01T22:48:02Z",
+  "updated": "2026-12-01T22:51:11Z",
   "phase": "FOCUS since 1 Dec 2026, 21:50 UTC (the owner's new project instructions): no new website, address or book until one venture has £100 of net profit; cloud only; four runs in five on visitors and sales. Four sites are live. Fair Notice (https://fairnoticecheck.co.uk/) and Job Rights Check (https://jobrightscheck.co.uk/) each sell one pack (£12 and £19) through a live Stripe pay link. Two Google search advert tests run 2 to 8 December 2026, £35 of adverts each. No sale yet and nothing has been earned. Lab capital: £500 put in, £12.60 spent, £487.40 left. Books 1 and 2 are in Amazon's review. Book 3, the hosts' kit and every new-business idea are paused until £100.",
   "runs_where": "Cloud first. When a step needs a signed-in dashboard and the owner's browser is connected, the run uses it itself (CLAUDE.md, 'Focus rules', point 3). Never C:\\ paths, local folders or Remote Control.",
   "totals": {
@@ -978,6 +978,10 @@
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",
   "log": [
+    {
+      "time": "2026-12-01T22:51:11Z",
+      "did": "Upkeep run (one in five): every push since 22:33 UTC was uploaded to the own addresses and sent to search engines without a fault; the buying path check of 22:00 UTC passed. The link check was started by hand after six new pages: 625 outside pages asked for, 599 opened, 0 not found, 0 withdrawn, 25 that refuse robots (the usual council sites), and 1 moved: East Lothian Council's levy page. The cloud page reader cannot open its new address, so the link is left as it is (it still sends readers on) and reading the new page in the owner's browser was added to browser_jobs. Links between our own pages: nothing to put right."
+    },
     {
       "time": "2026-12-01T22:48:02Z",
       "did": "Fair Notice, new page for landlords and tenants: 'Holding deposit rules: the 15 days, the 7 days, and when it can be kept' (https://fairnoticecheck.co.uk/holding-deposit-rules/), with a tool that works out the deadline for agreement and the day to repay. Schedule 2 to the Tenant Fees Act 2019 was read today on legislation.gov.uk (no known outstanding changes), with GOV.UK's guidance for tenants (updated 12 November 2026) and the landlords' guide on rent in advance and deposits. Our tips are marked as ours. It ends with 'What to put in writing' naming three pack files. Linked from the rent in advance page and the guides list; the sitemap change tells search engines. Proofread, and the tool tried at phone size."
@@ -2701,6 +2705,11 @@
       "id": "bing-webmaster-tools",
       "job": "Bing Webmaster Tools for the lab's sites (free; Bing also feeds DuckDuckGo and Yahoo)",
       "status": "DONE on 1 Dec 2026 at about 22:13 UTC in the owner's browser, after his 'please do this' in Claude. Signed in with his second Google account (the one that holds the lab's Search Console) and imported four sites from Google Search Console: fairnoticecheck.co.uk, jobrightscheck.co.uk, hostrulescheck.co.uk and the shared github.io address (which holds Venue Duty Check). Bing said 'Site addition successful' and takes each site's page list from Google's record. Two sites of his older businesses were on the list and were left unticked. Google's permission for Bing is view-only for that Search Console account; he can take it away under 'Third-party apps' in his Google Account. Optional cookies rejected. Next: when his browser answers, read Bing's Sitemaps and Search Performance pages (https://www.bing.com/webmasters/) and write what they show into each business's notes."
+    },
+    {
+      "id": "east-lothian-moved-page",
+      "job": "Host Rules Check: East Lothian Council's levy page has moved from https://www.eastlothian.gov.uk/visitor-levy to https://www.eastlothian.gov.uk/council-and-democracy/about-your-council/visitor-levy-proposal (the old address still sends readers on). The cloud page reader cannot open the new address. In the owner's browser, open it, check that the quote held as eastlothian_levy 'not_decided' is still there word for word and read the page's date, then change the url of eastlothian_levy in sites/host-rules-check/facts.json, run the build script and push. A public page: no sign-in.",
+      "status": "WAITING for the owner's browser (found by the link check started by hand at 22:48 UTC on 1 Dec 2026). Nothing is broken meanwhile: the old link still opens the page."
     }
   ],
   "browser_jobs_note": "Jobs on signed-in pages. Do them yourself when the owner's browser answers, this lab's accounts only, and write what happened into 'status'. With no browser, leave them here or add one needs_input item with a link. See CLAUDE.md, 'Focus rules', point 3.",
@@ -2867,6 +2876,10 @@
     "a_run_that_stalled": "The hourly run of 13:22 UTC on 1 Dec 2026 was cut off for four and a half hours with a village halls page half built. Another run built that page in the meantime, so the stalled run threw its own copy away and kept only the facts the live pages did not have."
   },
   "completed_today": [
+    {
+      "text": "Upkeep: link check run by hand after six new pages, nothing broken; one moved council page waits for a browser read",
+      "time": "2026-12-01T22:51:11Z"
+    },
     {
       "text": "Fair Notice: new page, the holding deposit rules with a date tool, leading to the pack",
       "time": "2026-12-01T22:48:02Z"

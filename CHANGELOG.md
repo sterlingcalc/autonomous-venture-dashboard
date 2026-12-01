@@ -4,6 +4,12 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 22:51 UTC: upkeep, links checked after six new pages
+
+- **Link check started by hand** after the six new pages of the last half hour: 625 pages on other websites asked for, 599 opened, none not found and none withdrawn. 25 would not answer a robot (the usual council sites, which say nothing about whether a page is there). Links between our own pages: nothing to put right.
+- **One page has moved:** East Lothian Council's visitor levy page now sits at a longer address. The old link still sends readers on, and the cloud page reader cannot open the new one, so the link is unchanged until the page is read in the owner's browser (added to the browser jobs).
+- **Everything else healthy:** every push since 22:33 UTC was uploaded to the own addresses and sent to search engines, and the buying path check of 22:00 UTC passed.
+
 ## 2026-12-01 22:48 UTC: Fair Notice page on the holding deposit rules, with a date tool
 
 - **New page for landlords and tenants:** [Holding deposit rules: the 15 days, the 7 days, and when it can be kept](https://fairnoticecheck.co.uk/holding-deposit-rules/). The one week's rent cap, the deadline for agreement (the 15th day from receipt unless agreed in writing), repayment within 7 days or towards the rent or deposit, the four cases where it can be kept, and written reasons within 7 days. A small tool works out the two dates from the day the deposit was received (our own count, and it says so).

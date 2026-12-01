@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 1 Dec 2026, 23:35 UTC: Job Rights Check page on a fair redundancy process
+
+- **New page for small employers:** [A fair redundancy process](https://jobrightscheck.co.uk/fair-redundancy-process/). Seven steps of the Acas redundancy guide and five GOV.UK pages were read today: a plan, consulting before deciding (even for fewer than 20), a private meeting with each person, fair pools and criteria, offering other work in writing, notice, redundancy pay and an appeal.
+- A free tool shows when the 4-week trial in a new role ends. Our checklist is marked as ours, and the kit box says plainly that the kit is written for probation and dismissal, not redundancy.
+- Linked from the home page and every page's list. Proofread and tried at phone size.
+- Next for Job Rights Check: settlement agreements and protected conversations for small employers.
+
 ## 1 Dec 2026, 23:35 UTC: the page view count saves again, ready for the advert tests
 
 - **Found:** the page view count that started at 22:16 UTC counted every page but could not save. Other runs saved to the repository during each of its three tries, and each try spent two minutes counting again first. The advert guard reads these figures, and the adverts' first day is 2 December.

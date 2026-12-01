@@ -1964,6 +1964,56 @@
       "url": "https://www.acas.org.uk/getting-a-doctors-report-about-an-employees-health",
       "name": "Acas: getting a doctor's report about an employee's health",
       "page_date": "Last updated 20 May 2025"
+    },
+    "acas_mr": {
+      "url": "https://www.acas.org.uk/manage-staff-redundancies",
+      "name": "Acas: managing a redundancy process, step 1",
+      "page_date": "Last updated 7 April 2026"
+    },
+    "acas_mr_process": {
+      "url": "https://www.acas.org.uk/manage-staff-redundancies/follow-the-right-process",
+      "name": "Acas: managing a redundancy process, follow the right process",
+      "page_date": "Last updated 7 April 2026"
+    },
+    "acas_mr_consult": {
+      "url": "https://www.acas.org.uk/manage-staff-redundancies/redundancy-consultations",
+      "name": "Acas: managing a redundancy process, consultations",
+      "page_date": "Last updated 7 April 2026"
+    },
+    "acas_mr_select": {
+      "url": "https://www.acas.org.uk/manage-staff-redundancies/select-employees-for-redundancy",
+      "name": "Acas: managing a redundancy process, selecting employees",
+      "page_date": "Last updated 7 April 2026"
+    },
+    "acas_mr_notice": {
+      "url": "https://www.acas.org.uk/manage-staff-redundancies/give-employees-notice-of-redundancy",
+      "name": "Acas: managing a redundancy process, giving notice",
+      "page_date": "Last updated 7 April 2026"
+    },
+    "acas_mr_alt": {
+      "url": "https://www.acas.org.uk/manage-staff-redundancies/offer-alternative-employment",
+      "name": "Acas: managing a redundancy process, offering alternative employment",
+      "page_date": "Last updated 7 April 2026"
+    },
+    "acas_mr_appeal": {
+      "url": "https://www.acas.org.uk/manage-staff-redundancies/offer-an-appeals-process",
+      "name": "Acas: managing a redundancy process, offering an appeal",
+      "page_date": "Last updated 7 April 2026"
+    },
+    "govuk_sr": {
+      "url": "https://www.gov.uk/staff-redundant",
+      "name": "GOV.UK: making staff redundant",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_sr_consult": {
+      "url": "https://www.gov.uk/staff-redundant/redundancy-consultations",
+      "name": "GOV.UK: making staff redundant, consultations",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_sr_compulsory": {
+      "url": "https://www.gov.uk/staff-redundant/compulsory-redundancy",
+      "name": "GOV.UK: making staff redundant, compulsory redundancy",
+      "page_date": "No date shown on the page"
     }
   },
   "unfair_dismissal": {

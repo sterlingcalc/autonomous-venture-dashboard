@@ -532,6 +532,7 @@ ALL_PAGES = [
     ("gross-misconduct/", "Gross misconduct: what it is and how to deal with it fairly"),
     ("how-long-does-a-warning-last/", "How long does a written warning last? What Acas says, with a date tool"),
     ("managing-long-term-sickness-absence/", "Managing long-term sickness absence: the steps for employers"),
+    ("fair-redundancy-process/", "A fair redundancy process: the steps for small employers"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -5382,6 +5383,130 @@ guide("managing-long-term-sickness-absence/",
                     f'<a href="{SRC["acas_return_meeting"]}" rel="noopener">returning to work after absence</a> (1 October 2026), '
                     f'<a href="{SRC["acas_doctor_report"]}" rel="noopener">getting a doctor\'s report</a> (20 May 2025) and '
                     f'<a href="{SRC["acas_perf_dismissal"]}" rel="noopener">dismissals for capability or conduct</a> (23 June 2026). Checked on {LS_CHECKED}.</p>'))
+
+
+# ----- Guide: a fair redundancy process for small employers -----
+# Facts: the Acas guide "Managing a redundancy process" (steps 1, 2, 4 to 9, each last updated 7 April 2026) and
+# GOV.UK "Making staff redundant" (overview, consultations, compulsory redundancy, notice, redundancy pay), read at
+# about 23:30 UTC on 1 December 2026. The tool adds 4 weeks (28 days) to the day a new role starts. Our list is ours.
+FR_CHECKED = "1 December 2026"
+FR_JS = DATE_JS + """
+(function(){
+var $=function(i){return document.getElementById(i);};
+$('frgo').addEventListener('click',function(){
+  var d=parseDay($('frdate').value),out=$('frout');
+  if(!d){out.innerHTML='<div class="result warn"><div class="big">Please enter the date.</div></div>';return;}
+  out.innerHTML='<div class="result"><div class="big">The 4 weeks end '+nice(addDays(d,27))+'</div><ul>'+
+   '<li>That is the last day of 4 weeks counted from the first day in the new role. Longer is possible if agreed in writing.</li>'+
+   '<li>Acas says that if the employee stays beyond the 4-week trial they lose the right to redundancy pay, and that if the role is unsuitable they can leave during the trial without extra notice.</li>'+
+   '<li>Our own count. The official pages we read do not say how to count the 4 weeks to the day.</li></ul></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+"""
+g_fr = f"""
+<h1>A fair redundancy process: the steps for small employers</h1>
+<p class="lead">Redundancy is a fair reason for dismissal only if the process is fair. For fewer than 20 redundancies GOV.UK says there are no set rules, but Acas says to consult first, choose fairly, look for other work and offer an appeal. This page sets out what Acas and GOV.UK say, with a tool for the 4-week trial in a new role. For employers in England, Scotland and Wales.</p>
+<dl class="facts">
+<div><dt>Consult</dt><dd>Before deciding, at least one private meeting each</dd></div>
+<div><dt>Select</dt><dd>Objective, measurable criteria, applied the same way</dd></div>
+<div><dt>Other work</dt><dd>Offer it in writing, with a 4-week trial</dd></div>
+<div><dt>Pay</dt><dd>Statutory redundancy pay after 2 years, up to £22,530</dd></div>
+</dl>
+{shop.try_line(SITE_ID, "../")}
+
+<h2>Plan and consult</h2>
+<ul>
+<li><b>A plan.</b> Acas says: "You should make a redundancy plan that you'll share with all employees and put into action." It says the plan should include an appeals process.</li>
+<li><b>Fewer than 20.</b> GOV.UK says: "There are no set rules to follow if there are fewer than 20 redundancies planned, but it's good practice to fully consult employees and their representatives."</li>
+<li><b>Before deciding.</b> Acas says: "You should consult with your employees before making a decision about any redundancies." It warns that without genuine and meaningful consultation, employees could claim unfair dismissal.</li>
+<li><b>What to talk about.</b> Acas lists the changes needed and why, the selection criteria, and ways to avoid or reduce redundancies.</li>
+<li><b>One to one.</b> Acas says to meet each affected employee in private at least once, and to consider allowing them to be accompanied.</li>
+<li><b>No set length.</b> It says there are no rules in law on how long individual consultation should last, and you do not need to reach agreement for it to end.</li>
+<li><b>20 or more</b> at one establishment means collective consultation: see <a href="../redundancy-rights/">redundancy rights</a>.</li>
+</ul>
+
+<h2>Choosing who</h2>
+<ul>
+<li><b>The pool.</b> Acas says to list the roles to be considered, in one or more "selection pools", and to include in each pool all roles that are the same or similar.</li>
+<li><b>Fair criteria.</b> Acas says criteria should be as objective and measurable as possible, and applied the same way for everyone in the pool. Its examples include standard of work, skills and qualifications, disciplinary record, and an accurate attendance record that leaves out absences relating to disability, pregnancy or maternity.</li>
+<li><b>Unfair reasons.</b> GOV.UK lists pregnancy and maternity, joining or not joining a trade union, being part-time or fixed-term, and the protected characteristics such as age, disability, race and sex.</li>
+<li><b>Length of service.</b> GOV.UK says "last in, first out" can be used only if you can justify it, and: "Do not rely on length of service as your only selection criteria - this is likely to be age discrimination."</li>
+</ul>
+
+<h2>Other work</h2>
+<ul>
+<li>GOV.UK says: "Employers must try to find suitable alternative employment within the organisation for employees they've made redundant." Acas says a suitable role should be offered instead of redundancy, in writing.</li>
+<li><b>Priority for new parents.</b> Acas says to offer a role first to anyone on maternity leave, shared parental leave or adoption leave, that pregnant employees and new parents must be offered suitable vacancies as a priority, and that they should not have to apply.</li>
+<li><b>A 4-week trial.</b> GOV.UK says employees can try a new role for 4 weeks, or more if agreed in writing, without giving up their redundancy pay.</li>
+<li><b>Turning it down.</b> Acas says that if an employee turns down a suitable role without a valid reason, you could refuse their redundancy pay, but you would need to prove the decision was unreasonable at a tribunal. Its examples of valid reasons include lower pay and health issues.</li>
+</ul>
+
+<div class="card" id="fr-tool">
+<h2 style="margin-top:0">When the 4-week trial ends</h2>
+<label for="frdate">First day in the new role</label>
+<input type="date" id="frdate">
+<button id="frgo" type="button">Show the date</button>
+<div id="frout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h2>Notice, pay and the letter</h2>
+<ul>
+<li><b>Notice.</b> Acas gives the statutory minimum: 1 week from 1 month to 2 years, 1 week for each full year from 2 to 12 years, and 12 weeks for 12 years or more. See the <a href="../notice-period-calculator/">notice period calculator</a>.</li>
+<li><b>Time off.</b> GOV.UK says employees under notice of redundancy have the right to reasonable time off to look for a new job or arrange training.</li>
+<li><b>Redundancy pay.</b> GOV.UK says employees need at least 2 years' continuous service, that weekly pay is capped at £751 and that the most is £22,530. Work it out with the <a href="../redundancy-pay-calculator/">redundancy pay calculator</a>.</li>
+<li><b>In writing.</b> GOV.UK says the employee has the right to a written statement of the payment and how it was worked out. Acas says the notice letter should include their selection scores and why, the notice and leaving date, and the redundancy pay and how it was calculated.</li>
+<li><b>No going back alone.</b> Acas says that once notice is given you cannot withdraw it unless the employee agrees.</li>
+</ul>
+
+<h2>Appeals</h2>
+<ul>
+<li>Acas says it is good practice to offer an appeal to employees who feel they were selected unfairly or that the process was not followed properly.</li>
+<li>It suggests a reasonable time to appeal, for example 5 days, and that where possible a senior manager not involved in the decision leads the appeal meeting.</li>
+</ul>
+
+<h2>Our own checklist</h2>
+<p>No official page gives these steps in this order. They are our own suggestions.</p>
+<ol>
+<li>Write down why the work has changed, and the plan.</li>
+<li>Set the pool and the criteria before you score anyone.</li>
+<li>Meet each person, take notes, and listen to ideas to avoid redundancy.</li>
+<li>Score fairly, check the scores with a second person, and look for other roles.</li>
+<li>Put the decision, scores, notice and pay in writing, with the right to appeal.</li>
+</ol>
+
+{shop.writing(SITE_ID, "../", "Acas says to keep a plan, meet each person, and put the scores, notice and pay in writing, with an appeal. The kit is written for probation and dismissal, not redundancy, but its meeting notes and appeal letters can be adapted, and its staff tracker shows who is protected and from when.", ["Formal meeting notes", "Letter: appeal meeting", "Letter: appeal outcome", "Staff start dates tracker in Excel: who is protected, and from when"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>Whether consultation is a legal must</b> for a single redundancy. Acas and GOV.UK treat it as expected, and a tribunal risk if missed.</li>
+<li><b>How long</b> individual consultation should last.</li>
+</ul>
+"""
+faq_fr = [
+    ("Do I have to consult for just one redundancy?",
+     "GOV.UK says there are no set rules for fewer than 20 redundancies, but it is good practice to fully consult. Acas says to consult before deciding, meet each affected employee in private at least once, and warns that without genuine consultation employees could claim unfair dismissal."),
+    ("What are fair redundancy selection criteria?",
+     "Acas says criteria should be objective and measurable and applied the same way to everyone in the pool, for example standard of work, skills, disciplinary record and an accurate attendance record that leaves out disability, pregnancy or maternity absences."),
+    ("Can I use last in, first out?",
+     "GOV.UK says only if you can justify it, and not as your only criterion, because that is likely to be age discrimination."),
+    ("What if the employee turns down another job?",
+     "Acas says that if they turn down a suitable role without a valid reason you could refuse their redundancy pay, but you would need to prove the decision was unreasonable at a tribunal."),
+    ("Should I offer an appeal against redundancy?",
+     "Acas says it is good practice, with a reasonable time to appeal, for example 5 days, and a senior manager not involved in the decision leading it where possible."),
+]
+guide("fair-redundancy-process/",
+      "A fair redundancy process: the steps for small employers",
+      "For small employers: what Acas and GOV.UK say about a fair redundancy process, consultation, selection pools and criteria, alternative work and the 4-week trial, notice, redundancy pay and appeals. With a trial period tool.",
+      g_fr, faq_fr, [], FR_JS, checked=FR_CHECKED,
+      sources_html=(f'<p>Sources: the Acas guide "Managing a redundancy process" (each step last updated 7 April 2026): <a href="{SRC["acas_mr"]}" rel="noopener">step 1</a>, '
+                    f'<a href="{SRC["acas_mr_process"]}" rel="noopener">the right process</a>, <a href="{SRC["acas_mr_consult"]}" rel="noopener">consultations</a>, '
+                    f'<a href="{SRC["acas_mr_select"]}" rel="noopener">selecting employees</a>, <a href="{SRC["acas_work_out_redundancy_pay"]}" rel="noopener">redundancy pay</a>, '
+                    f'<a href="{SRC["acas_mr_notice"]}" rel="noopener">notice</a>, <a href="{SRC["acas_mr_alt"]}" rel="noopener">alternative employment</a> and <a href="{SRC["acas_mr_appeal"]}" rel="noopener">appeals</a>; '
+                    f'and GOV.UK on <a href="{SRC["govuk_sr"]}" rel="noopener">making staff redundant</a>, <a href="{SRC["govuk_sr_consult"]}" rel="noopener">consultations</a>, '
+                    f'<a href="{SRC["govuk_sr_compulsory"]}" rel="noopener">compulsory redundancy</a>, <a href="{SRC["govuk_staff_notice"]}" rel="noopener">notice</a> and '
+                    f'<a href="{SRC["govuk_staff_redundancy_pay"]}" rel="noopener">redundancy pay</a>. Checked on {FR_CHECKED}.</p>'))
 
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
@@ -10815,6 +10940,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="fair-redundancy-process/"><b>A fair redundancy process</b>For small employers: consultation, selection pools and criteria, other work and the 4-week trial, notice, pay and appeals. With a tool.</a>
 <a href="managing-long-term-sickness-absence/"><b>Long-term sickness absence</b>For employers: keeping in touch, a doctor's report with consent, trigger points, disability, a phased return and dismissal only as a last resort.</a>
 <a href="how-long-does-a-warning-last/"><b>How long a warning lasts</b>Acas's examples of six and 12 months, setting periods in your procedure, and what happens when a warning expires. With a date tool.</a>
 <a href="gross-misconduct/"><b>Gross misconduct</b>For employers: what it is, the examples, dismissal without notice after a fair process, and the pay still owed. With a tick list.</a>

@@ -4,6 +4,12 @@
 
 All money figures in GBP. Newest first.
 
+## 1 December 2026, about 20:30 UTC
+
+- **Host Rules Check: the Highland guide now covers the independent economic report.** Highland Council's consultation page only shows its papers in a real browser, so the links were read in Tom's Chrome. The 79-page report by the Fraser of Allander Institute (November 2026) was then read in full. It estimates the proposed £5 and £2 levy would raise about £9.8 million in its first year, mostly from short-term lets and from April to September. It finds that cheaper places see the biggest percentage rise in price, and that a £1 change in the rate moves the total by about £2 million a year. It also says the council has not committed to a design. Every quoted line was checked against the report's text by a script. The "What has changed" page has a line for it. Three smaller papers on the same page are still unread.
+- **New by-hand workflow, "Read an official PDF as text"** (`read-official-pdf.yml`). Give it the address of a public PDF and it prints the text in its run log, which the cloud can read. This is for council papers that the cloud page reader cuts short. It changes no file and needs no sign-in.
+- **KDP:** Tom finished his tax and bank details. Amazon now asks him to verify his identity with a photo ID before anything can be published, and that has been asked of him. Nothing was spent.
+
 ## 1 December 2026, about 20:05 UTC
 
 - **Host Rules Check: East Lothian brought up to date.** Three newer council news pages that the cloud reader could not open were read in Tom's browser. They say the draft levy of 5% was put out for views from 26 June to 18 September 2026 (530 survey answers), and that on 27 October 2026 councillors agreed to more research, an assessment of every option including no levy, and an independent review before deciding. No date is given for the next report. The East Lothian answer in the home page lookup, the Scotland page and the "What has changed" page now say so, and every quoted line was checked by a second read. No new page was added. Nothing was spent.

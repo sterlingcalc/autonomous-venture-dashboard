@@ -1683,7 +1683,7 @@ hl_body = f"""<h1>Highland visitor levy: what is proposed, and how to have your 
 </ul>
 <p>Our own count, not the council's: if councillors agreed a scheme in January 2027, 18 months later is July 2028. That fits the draft's "by Summer 2028". It may also never come in at all.</p>
 <h2 id="impact">What the council's own impact paper says</h2>
-<p>The consultation papers include a 15-page council paper called {a("highland_impact_statement", "Impact Assessment and Evidence Statement for Statutory Consultation")}. Its cover is dated 2026, with no day or month. We read it twice on {CHECKED}. It is the council's own paper. It is <b>not</b> the independent Economic Impact Assessment the council published in November, which we have not been able to read.</p>
+<p>The consultation papers include a 15-page council paper called {a("highland_impact_statement", "Impact Assessment and Evidence Statement for Statutory Consultation")}. Its cover is dated 2026, with no day or month. We read it twice on {CHECKED}. It is the council's own paper. It is <b>not</b> the independent economic report the council published in November, which is <a href="#economic-report">set out below</a>.</p>
 <h3 id="impact-money">How much it would raise</h3>
 <p>The paper says the proposal, "{e(HLQ["impact_nine"])}", "{e(HLQ["impact_net"])}". Its table of total revenue gives £{HL["impact_statement"]["table_3_total_revenue_gbp"]:,} for each of the years {HL["impact_statement"]["table_3_years"][0]}, {HL["impact_statement"]["table_3_years"][1]} and {HL["impact_statement"]["table_3_years"][2]}.</p>
 <p>That is after an allowance. The paper says "{e(HLQ["impact_fifteen"])}" to cover the 5% hosts would keep, money paid back to people who are exempt, and levy that is not paid.</p>
@@ -1701,11 +1701,22 @@ hl_body = f"""<h1>Highland visitor levy: what is proposed, and how to have your 
 <h3 id="impact-missing">What is not in it</h3>
 {ul(HL["impact_statement"]["not_in_it"])}
 <p>The paper says some people had asked for a further independent Economic Impact Assessment, and says: "{e(HLQ["impact_commissioned"])}" The council's news page of 26 November 2026 says the consultation was extended after an extra Economic Impact Assessment, prepared independently, was published. We take that to be the same piece of work, though the pages we read do not say so in as many words.</p>
-<p>If you are answering the consultation, the ratings and the gaps above are things you can agree with, question or add to from your own bookings. That suggestion is ours, not the council's.</p>
+<h2 id="economic-report">What the independent economic report says</h2>
+<p>The council's consultation page also has a 79-page report by the Fraser of Allander Institute at the University of Strathclyde, {a("highland_economic_report", HLQ["eia_title"])}, dated November 2026 and prepared for Highland Council. We read it on {CHECKED}. Its figures are the report's own estimates, not a decision.</p>
+<ul>
+<li><b>How much it would raise.</b> The report says the £5 and £2 levy "{e(HLQ["eia_raise"])}". It adds: "{e(HLQ["eia_short_lets"])}"</li>
+<li><b>Visitors.</b> "{e(HLQ["eia_flat"])}"</li>
+<li><b>Prices.</b> "{e(HLQ["eia_cheaper"])}" For example, "{e(HLQ["eia_hotels"])}" Its table puts the rise for rooms in houses at {HL["economic_report"]["rooms_in_houses_high_season_rise_percent"]}% from April to September and {HL["economic_report"]["rooms_in_houses_low_season_rise_percent"]}% in the low season, and for short-term lets at {HL["economic_report"]["short_term_lets_high_season_rise_percent"]}% from April to September. Those figures assume hosts pass on three quarters of the levy in the first year, "{e(HLQ["eia_pass"])}".</li>
+<li><b>What changes the total most.</b> "{e(HLQ["eia_pound"])}" and "{e(HLQ["eia_exemption"])}" It says "{e(HLQ["eia_behaviour"])}"</li>
+<li><b>Fewer holiday lets.</b> It says "{e(HLQ["eia_supply"])}"</li>
+<li><b>Its own limits.</b> It says "{e(HLQ["eia_assumed"])}", and: "{e(HLQ["eia_not_committed"])}"</li>
+</ul>
+<p>The report is mostly about how much money the levy would raise. On what it costs a host to collect the levy, it points back to the institute's earlier report on a 5% levy: "{e(HLQ["eia_previous"])}". We have not read that earlier report.</p>
+<p>If you are answering the consultation, the ratings, the gaps and the report's figures above are things you can agree with, question or add to from your own bookings. That suggestion is ours, not the council's.</p>
 <h2 id="respond">How to have your say</h2>
 <p>"{e(HLQ["open_until"])}". It opened on Monday 7 September 2026 and was extended after the council published an extra Economic Impact Assessment.</p>
 <p>The council asks people to respond online through its <a href="{e(SOURCES["highland_engage"]["url"])}" rel="noopener">consultation page on Engage Highland</a>. That page gives the dates of the consultation as "{e(HLQ["phase_dates"])}", so it closes at one minute to midnight. It also says that people who cannot answer online can ask for a printed form at a Highland library or service point. When the consultation opened the council also said: "{e(HLQ["sessions"])}"</p>
-<p>The council's news page says of the assessment: "{e(HLQ["eia"])}". The news page does not say what it found, and we have not been able to read the assessment itself. What the council's own, earlier impact paper says is <a href="#impact">set out above</a>.</p>
+<p>The council's news page says of the assessment: "{e(HLQ["eia"])}". What the independent economic report found is <a href="#economic-report">set out above</a>.</p>
 <h2 id="money">What the money would be for</h2>
 <p>The council's convener is quoted as saying: "{e(HLQ["revenue"].rstrip(","))}". The council's news page says "{e(HLQ["spend"])}".</p>
 <p>It lists these as indicative priorities:</p>

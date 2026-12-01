@@ -1177,6 +1177,13 @@
       "page_date": "no date shown",
       "read": "2026-12-01",
       "how_read": "read in a real browser (the owner's Chrome); every quote checked a second time by a fresh read of the page"
+    },
+    "highland_economic_report": {
+      "url": "https://engage.highland.gov.uk/uploads/fb4258bf-5c34-403a-a7f2-bfe47de28e76/files/file/content/f7425dba-9911-4738-9b5b-80770206b3c6/Economic_Analysis_Report_2026.pdf",
+      "name": "Fraser of Allander Institute for Highland Council: Economic analysis of the impact of a Tiered Fixed Rate Visitor Levy in Highland (PDF, 79 pages, on the consultation page as 'Economic Analysis Report_2026')",
+      "page_date": "November 2026",
+      "read": "2026-12-01",
+      "how_read": "the whole PDF turned into text on GitHub's machines (the 'Read an official PDF as text' workflow) and read; every quoted line checked against that text by a script, and the executive summary checked a second time against a separate read of the PDF by the lab's page reader. The layout of its tables did not come through cleanly, so only figures given in its sentences and one row of Table 6 are used."
     }
   },
   "scotland_overall": {
@@ -2406,7 +2413,8 @@
         "highland_engage",
         "highland_draft_scheme",
         "highland_faq",
-        "highland_impact_statement"
+        "highland_impact_statement",
+        "highland_economic_report"
       ],
       "status": "consultation open until 10 December 2026; no decision",
       "quotes": {
@@ -2469,7 +2477,21 @@
         "impact_rating_admin": "Assessment: Positive mitigation measure.",
         "impact_rating_seasons": "Assessment: Low to Moderate Positive and Negative Impact",
         "impact_rating_residents": "Assessment: Moderate Negative Impact",
-        "impact_rating_benefits": "Assessment: High Positive Impact"
+        "impact_rating_benefits": "Assessment: High Positive Impact",
+        "eia_title": "Economic analysis of the impact of a Tiered Fixed Rate Visitor Levy in Highland",
+        "eia_raise": "would raise around £9.8 million in year 1 (assumed to be 2028/29), falling slightly to £9.7 million by year 3 (assumed to be 2030/31)",
+        "eia_short_lets": "Most of the revenue comes from short-term lets, and from the high season (April to September).",
+        "eia_flat": "These estimates do not rely on growth in visitor numbers, which are assumed to remain flat over the period other than a small fall in response to higher prices.",
+        "eia_pound": "Changing the charge by £1 per night, either up to £6/£3 or down to £4/£1, changes revenue by around £2 million a year.",
+        "eia_exemption": "Removing the low season exemption would raise around £2.2 million more a year, while extending it to include November would reduce revenue by around £0.7 million a year.",
+        "eia_supply": "a considerable drop (10%) in the supply of short-term lets and rooms in houses would reduce revenue by around £0.9 million a year.",
+        "eia_not_committed": "The Council has not committed to a particular design, and this report models a tiered fixed rate Levy as an alternative.",
+        "eia_cheaper": "The cheaper the accommodation is initially, the larger the percentage increase.",
+        "eia_hotels": "hotel prices rise by 2.1% in the high season but by 4.2% in the low season.",
+        "eia_pass": "rising to 100% from year 2 (2029/30) onwards",
+        "eia_behaviour": "the results are relatively robust to assumptions about visitor behaviour, with revenue driven mainly by the tax rate and the length of the low season exemption.",
+        "eia_assumed": "the shift of visits into exempt months is an assumed parameter rather than an empirical estimate",
+        "eia_previous": "Analysis that still applies, including the literature review, the data sources and the administrative cost of compliance, is not repeated here"
       },
       "proposed": "A fixed amount for each room or area for each night: £5 for hotels, guest houses, B&Bs, short-term lets and similar; £2 for hostels, campsites and caravan parks. Nine months of the year, leaving out December, January and February. Hosts would keep 5% of what they collect.",
       "where_the_pages_differ": [
@@ -2500,11 +2522,10 @@
         "A limit on the number of nights. Neither the draft nor the questions and answers gives one.",
         "Which bookings would count. The questions and answers say hosts would have to be told when bookings made before the start day begin to count, and give no day.",
         "Payment days, how long records would have to be kept, and penalties.",
-        "How a guest would claim the levy back, beyond showing evidence to the council.",
-        "What the independent Economic Impact Assessment found. The council's news page of 26 November 2026 names it but gives no figures, and we have not read the report itself. The council's own impact paper, which we have read, is set out above."
+        "How a guest would claim the levy back, beyond showing evidence to the council."
       ],
       "still_to_read": [
-        "The independent Economic Impact Assessment the council published in November 2026, and the other papers on the consultation page: the Integrated Impact Assessment, the Reinvestment Framework and the webinar slides. The consultation page does not open for our page reader, so these need a browser.",
+        "The other papers on the consultation page: the Integrated Impact Assessment, the Reinvestment Framework and the webinar slides. The independent economic report was read on 1 December 2026 and is set out on the page.",
         "The council's page on its earlier consultation on a percentage-based scheme (2024 to 2025)."
       ],
       "closes_at": "23:59",
@@ -2528,7 +2549,7 @@
         "Keep up to 5% of the levy on each booking towards the cost of collecting it."
       ],
       "impact_statement": {
-        "_read": "2026-12-01, twice, by the lab's page reader. It is the council's own paper. It is not the independent Economic Impact Assessment the council published in November 2026, which has not been read.",
+        "_read": "2026-12-01, twice, by the lab's page reader. It is the council's own paper. The independent economic report by the Fraser of Allander Institute (November 2026) was read separately the same day (economic_report).",
         "table_3_total_revenue_gbp": 9573622,
         "table_3_years": [
           "2028/29",
@@ -2567,6 +2588,14 @@
           "What collecting the levy would cost a host, or how many hosts in Highland would have to collect it. We found no figure for either.",
           "Anything on hosts below the VAT threshold. The word VAT did not appear in the text we were given."
         ]
+      },
+      "economic_report": {
+        "_read": "2026-12-01",
+        "pages": 79,
+        "rooms_in_houses_high_season_rise_percent": 6.2,
+        "rooms_in_houses_low_season_rise_percent": 7.6,
+        "short_term_lets_high_season_rise_percent": 2.0,
+        "note": "Table 6 of the report: the rise in the average price of a night in 2028/29, when it assumes hosts pass on 75% of the levy. These three figures are read from the table's rows; the rest of the table is not used."
       }
     },
     "falkirk": {
@@ -3425,6 +3454,14 @@
         "what": "The council's questions and answers for its consultation carry this date. They say a whole self-catering property let to one party would count as one unit, that hostels, campsites and caravan parks would be charged £2, and that a levy could not start until 18 months after the council announces that it will go ahead.",
         "source": "highland_faq",
         "page": "highland-visitor-levy/"
+      },
+      {
+        "when": "2026-11-00",
+        "when_text": "November 2026",
+        "place": "Highland",
+        "what": "An independent economic report for the council (Fraser of Allander Institute) estimates the proposed £5 and £2 levy would raise around £9.8 million in its first year, mostly from short-term lets and from April to September. It says the council has not committed to a particular design.",
+        "source": "highland_economic_report",
+        "page": "highland-visitor-levy/#economic-report"
       },
       {
         "when": "2026-10-27",

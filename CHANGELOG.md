@@ -4,6 +4,12 @@
 
 All money figures in GBP. Newest first.
 
+## 1 Dec 2026, 23:51 UTC: link check and two moved GOV.UK pages
+
+- Started the link check by hand after tonight's new pages: 686 outside pages asked for, none missing or withdrawn.
+- Two GOV.UK pages had moved (the EPC page and the HMO licence page). Both were read again at their new addresses, and Fair Notice now links to them. One quote now includes GOV.UK's words in brackets, as the page shows it.
+- The live dashboard matches the repository.
+
 ## 1 Dec 2026, 23:48 UTC: Job Rights Check page on lay-offs and short-time working
 
 - **New page for small employers:** [Lay-offs and short-time working](https://jobrightscheck.co.uk/lay-offs-and-short-time-working/). GOV.UK's and Acas's pages were read today: when an employer may lay staff off or cut hours, a last resort with other options first, statutory guarantee pay of up to £41 a day for 5 days in 3 months, and when staff can claim redundancy pay.

@@ -689,7 +689,7 @@ SRC_AWAAB_PRS = "https://www.gov.uk/government/consultations/extending-awaabs-la
 SRC_ELEC = "https://www.gov.uk/government/publications/electrical-safety-standards-in-the-private-and-social-rented-sectors-guidance/electrical-safety-standards-in-the-private-and-social-rented-sectors-guidance"  # updated 30 November 2026
 SRC_SAFETY = "https://www.gov.uk/private-renting/your-landlords-safety-responsibilities"  # changed 20 October 2026
 SRC_MEES = "https://www.gov.uk/guidance/domestic-private-rented-property-minimum-energy-efficiency-standard-landlord-guidance"  # last updated 5 May 2026
-SRC_EPC = "https://www.gov.uk/buy-sell-your-home/energy-performance-certificates"  # no date shown on the page, read 1 December 2026
+SRC_EPC = "https://www.gov.uk/selling-a-home/energy-performance-certificates"  # moved from /buy-sell-your-home/; read again at the new address 1 December 2026
 SRC_EPC_FIND = "https://www.gov.uk/find-energy-certificate"
 SRC_PRS_2030 = "https://www.gov.uk/government/consultations/improving-the-energy-performance-of-privately-rented-homes-2025-update"  # government response published 21 January 2026
 SRC_PRS_2030_PDF = "https://assets.publishing.service.gov.uk/media/69722b193f2908a349040547/prs-homes-energy-performance-government-response.pdf"  # DESNZ, 2026
@@ -708,7 +708,7 @@ SRC_UC_DRP = "https://directpayment.universal-credit.service.gov.uk/"  # the App
 SRC_DHS_POLICY = "https://www.gov.uk/government/consultations/consultation-on-a-reformed-decent-homes-standard-for-social-and-privately-rented-homes/outcome/the-new-decent-homes-standard-policy-statement"  # 28 January 2026, read 1 December 2026
 SRC_DHS_RESPONSE = "https://www.gov.uk/government/consultations/consultation-on-a-reformed-decent-homes-standard-for-social-and-privately-rented-homes/outcome/consultation-on-a-reformed-decent-homes-standard-for-social-and-privately-rented-homes-government-response"  # 28 January 2026
 SRC_ALARMS = "https://www.gov.uk/government/publications/smoke-and-carbon-monoxide-alarms-explanatory-booklet-for-landlords/the-smoke-and-carbon-monoxide-alarm-england-regulations-2015-qa-booklet-for-the-private-rented-sector-landlords-and-tenants"  # updated 29 July 2022, read 1 December 2026
-SRC_HMO = "https://www.gov.uk/house-in-multiple-occupation-licence"  # no date shown, read 1 December 2026
+SRC_HMO = "https://www.gov.uk/find-licences/house-in-multiple-occupation-licence"  # moved from /house-in-multiple-occupation-licence; read again at the new address 1 December 2026
 SRC_HMO_GUIDE = "https://www.gov.uk/government/publications/houses-in-multiple-occupation-and-residential-property-licensing-reform-guidance-for-local-housing-authorities"  # last updated 9 October 2019
 SRC_HMO_PDF = "https://assets.publishing.service.gov.uk/media/5f7f254ad3bf7f01936c0bb3/HMOs_and_residential_property_licensing_reforms_guidance.pdf"  # read in full through the read-official-pdf workflow, 1 December 2026
 
@@ -3553,7 +3553,7 @@ $('epcgo').addEventListener('click',function(){
         "body": f"""
 <h2>When you need a certificate</h2>
 <ul>
-<li><b>Before you advertise.</b> GOV.UK says: "You must order an EPC for potential buyers and tenants before you market your property to sell or rent."</li>
+<li><b>Before you advertise.</b> GOV.UK says: "You must order an EPC (Energy Performance Certificate) for potential buyers and tenants before you market your property to sell or rent."</li>
 <li><b>Show it to tenants.</b> It says the landlord or the letting agent must show the EPC to someone renting the home. GOV.UK's renting guide lists, among a tenant's rights, to "see an Energy Performance Certificate for the property."</li>
 <li><b>How long it lasts.</b> It says an EPC rates a home from A (best) to G (worst) and is valid for 10 years.</li>
 <li><b>A fine.</b> It says you can be fined if you do not get an EPC when you need one. The page gives no amount.</li>

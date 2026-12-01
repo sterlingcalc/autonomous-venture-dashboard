@@ -64,8 +64,10 @@ export async function readCounter(service, space, key, fetcher = fetch) {
   return Math.floor(n);
 }
 
-// Turns the counts for one site into the lines the dashboard shows.
-export function summarise(counts, now = new Date()) {
+// Turns the counts for one site into the lines the dashboard shows. `presses` are counters that are not
+// pages (the buy button and the free sample on a sales page): they are listed apart, as
+// { what, count }, and never added to the page views.
+export function summarise(counts, now = new Date(), presses = null) {
   const pages = Object.entries(counts).map(([page, views]) => ({ page, views }));
   const total = pages.reduce((sum, p) => sum + p.views, 0);
   const top = pages.filter((p) => p.views > 0).sort((a, b) => b.views - a.views || a.page.localeCompare(b.page)).slice(0, TOP_PAGES);
@@ -75,12 +77,16 @@ export function summarise(counts, now = new Date()) {
       updated: now.toISOString().replace(/\.\d+Z$/, "Z"),
       total,
       top,
-      note: "Page views since counting began on 30 November 2026. These are pages opened, not people, and some search engine robots are counted too."
+      note: "Page views since counting began on 30 November 2026. These are pages opened, not people, and some search engine robots are counted too.",
+      ...(presses && presses.length ? {
+        presses,
+        presses_note: "Button presses on the sales page since counting began on 1 December 2026. One press is counted for each page visit. A press of the buy button is not a sale: only Stripe shows sales."
+      } : {})
     }
   };
 }
 
-const figures = (pv) => JSON.stringify(pv ? { total: pv.total, top: pv.top } : null);
+const figures = (pv) => JSON.stringify(pv ? { total: pv.total, top: pv.top, presses: pv.presses || [] } : null);
 
 // Puts the summaries onto the matching businesses. Returns true when a figure really changed.
 export function applyToData(data, summaries) {
@@ -111,9 +117,15 @@ async function main() {
       counts[key] = await readCounter(service, site.space, key);
       await sleep(PAUSE_MS);
     }
-    summaries[id] = summarise(counts);
+    const presses = [];
+    for (const [key, what] of Object.entries(site.presses || {})) {
+      presses.push({ what: String(what), count: await readCounter(service, site.space, key) });
+      await sleep(PAUSE_MS);
+    }
+    summaries[id] = summarise(counts, new Date(), presses);
     console.log(`${id}: ${summaries[id].visitors} across ${Object.keys(counts).length} pages.`);
     for (const p of summaries[id].page_views.top) console.log(`  ${p.page}: ${p.views}`);
+    for (const p of presses) console.log(`  ${p.what}: ${p.count}`);
   }
   if (check) { console.log("Check only: nothing saved."); return; }
   if (!applyToData(data, summaries)) { console.log("No figure changed, so data.json was left alone."); return; }

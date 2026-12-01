@@ -1,5 +1,5 @@
 {
-  "_note": "What each lab website sells. tools/shop.py reads this and builds the sales page, the buy buttons and the download page. This file is public: never put a key, an account number or the download key here. 'pay_link' is the public Stripe pay link a buyer presses (it is safe to show). While 'pay_link' is empty the sales page says the pack is not on sale yet and no buy button is shown anywhere. 'file_count', 'pdf_pages' and 'downloads' are written by the pack build script, which is kept outside this repository with the packs themselves (see CLAUDE.md, 'Paid packs').",
+  "_note": "What each lab website sells. tools/shop.py reads this and builds the sales page, the buy buttons and the download page. This file is public: never put a key, an account number or the download key here. 'pay_link' is the public Stripe pay link a buyer presses (it is safe to show). While 'pay_link' is empty the sales page says the pack is not on sale yet and no buy button is shown anywhere. 'file_count', 'pdf_pages' and 'downloads' are written by the pack build script, which is kept outside this repository with the packs themselves (see CLAUDE.md, 'Paid packs'). 'sample' is the one file from the pack that is given away free on the sales page (in the pack's 'sample' folder); the pack build script copies it there again when the pack is rebuilt.",
   "fair-notice": {
     "folder": "landlord-pack",
     "name": "Landlord Paperwork Pack",
@@ -25,7 +25,20 @@
         "label": "Download the PDF copy",
         "hint": "The whole pack in one file, to read or print. Easier on a phone."
       }
-    ]
+    ],
+    "sample": {
+      "from_pack_file": "09 Arrears letter 1 - friendly reminder",
+      "title": "Rent arrears letter 1: a friendly reminder",
+      "what": "the first of the three rent arrears letters",
+      "docx": {
+        "file": "sample/Fair-Notice-sample-rent-arrears-letter.docx",
+        "bytes": 38286
+      },
+      "pdf": {
+        "file": "sample/Fair-Notice-sample-rent-arrears-letter.pdf",
+        "bytes": 28899
+      }
+    }
   },
   "job-rights-check": {
     "folder": "employer-kit",
@@ -52,6 +65,19 @@
         "label": "Download the PDF copy",
         "hint": "The whole pack in one file, to read or print. Easier on a phone."
       }
-    ]
+    ],
+    "sample": {
+      "from_pack_file": "05 Letter - probation review meeting",
+      "title": "Letter: probation review meeting",
+      "what": "the letter that invites a new starter to a probation review",
+      "docx": {
+        "file": "sample/Job-Rights-Check-sample-probation-review-letter.docx",
+        "bytes": 38408
+      },
+      "pdf": {
+        "file": "sample/Job-Rights-Check-sample-probation-review-letter.pdf",
+        "bytes": 29860
+      }
+    }
   }
 }

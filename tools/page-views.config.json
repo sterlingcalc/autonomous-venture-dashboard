@@ -1,8 +1,22 @@
 {
-  "_note": "Which businesses have their page views counted, and the name of each one's set of counters on Abacus (abacus.jasoncameron.dev), a free counting service that needs no account. The name must match COUNT_SPACE in that site's build script. 'address' is the site's own website address, as its sitemap.xml lists the pages (leave it out for a site still on the shared free address). The counter names are public (they are in the page code), so anyone could add to them: treat the totals as a rough guide.",
+  "_note": "Which businesses have their page views counted, and the name of each one's set of counters on Abacus (abacus.jasoncameron.dev), a free counting service that needs no account. The name must match COUNT_SPACE in that site's build script. 'address' is the site's own website address, as its sitemap.xml lists the pages (leave it out for a site still on the shared free address). The counter names are public (they are in the page code), so anyone could add to them: treat the totals as a rough guide. 'presses' lists extra counters that are not pages: the buy button and the free sample on a sales page (tools/shop.py adds to them). They are shown apart and never added to the page views.",
   "service": "https://abacus.jasoncameron.dev",
   "sites": {
-    "fair-notice": { "space": "fairnotice-uk", "address": "https://fairnoticecheck.co.uk/" },
-    "job-rights-check": { "space": "jobrightscheck-uk", "address": "https://jobrightscheck.co.uk/" }
+    "fair-notice": {
+      "space": "fairnotice-uk",
+      "address": "https://fairnoticecheck.co.uk/",
+      "presses": {
+        "landlord-pack-buy-press": "Buy button pressed on the sales page",
+        "landlord-pack-free-sample": "Free sample downloaded"
+      }
+    },
+    "job-rights-check": {
+      "space": "jobrightscheck-uk",
+      "address": "https://jobrightscheck.co.uk/",
+      "presses": {
+        "employer-kit-buy-press": "Buy button pressed on the sales page",
+        "employer-kit-free-sample": "Free sample downloaded"
+      }
+    }
   }
 }

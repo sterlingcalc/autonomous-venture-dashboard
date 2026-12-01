@@ -60,3 +60,7 @@ a.buy:hover{filter:brightness(1.08)}
 .previews img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff;display:block}
 .previews figcaption{font-size:14px;color:var(--soft);margin-top:6px}
 .dl a.buy{display:block;text-align:center;margin:14px 0 2px}
+.sample{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0}
+.sample p{margin:4px 0 10px}
+a.try{display:inline-block;font-weight:700;border:2px solid var(--brand);color:var(--brand);background:transparent;border-radius:10px;padding:10px 16px;margin:4px 8px 4px 0;text-decoration:none;min-height:46px}
+a.try:hover{background:var(--ok-bg)}

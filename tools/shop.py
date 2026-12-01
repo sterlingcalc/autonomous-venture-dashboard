@@ -12,6 +12,9 @@ import os
 
 e = html.escape
 CFG = json.load(open(os.path.join(os.path.dirname(__file__), "shop.config.json"), encoding="utf-8"))
+# The name of each site's set of free counters (see "Page view counts" in CLAUDE.md). The sales page uses it
+# to count presses of the buy button and of the free sample, so an advert test can be judged step by step.
+SPACES = {k: v["space"] for k, v in json.load(open(os.path.join(os.path.dirname(__file__), "page-views.config.json"), encoding="utf-8"))["sites"].items()}
 
 
 def price(site):
@@ -63,6 +66,7 @@ COPY = {
             ("Can I use the letters for more than one property?", "Yes. Use them for all your own lettings, as often as you like. Please do not sell them on or share them publicly."),
             ("Does it include Form 4A and Form 3A?", "No. Those are free on GOV.UK and must be used with the wording unchanged, so the pack links to them. It gives you the checklist, the cover letter and the record sheet that go with each."),
             ("Is this legal advice?", "No. It is general information and plain-English paperwork, checked against GOV.UK. A court or tribunal makes the final decision in any dispute."),
+            ("Can I see a file before I pay?", "Yes. One file is free to download on this page, with nothing to sign up for. Three more pages are shown as pictures."),
             ("What if it is not what I need?", "Reply to your payment receipt within 14 days and ask for your money back."),
             ("Does it cover Wales or Scotland?", "No. It is for private renting in England only."),
         ],
@@ -104,12 +108,15 @@ COPY = {
             ("Can I use it for all my staff?", "Yes. Use it across your own business, as often as you like. Please do not sell it on or share it publicly."),
             ("Does it help me dismiss people before they reach 6 months?", "It helps you run probation properly, with clear reviews and records, so that decisions are made on time and fairly. Acas says ending probation before protection begins does not avoid legal risks, because protection from discrimination and other rights apply from day one. The kit says so too."),
             ("Is this legal advice?", "No. It is general information and plain-English paperwork, checked against GOV.UK and Acas. An employment tribunal makes the final decision in any dispute."),
+            ("Can I see a file before I pay?", "Yes. One file is free to download on this page, with nothing to sign up for. Three more pages are shown as pictures."),
             ("What if it is not what I need?", "Reply to your payment receipt within 14 days and ask for your money back."),
             ("Does it cover Northern Ireland?", "No. The changes do not apply in Northern Ireland."),
         ],
     },
 }
 
+# These styles are kept by hand at the end of each site's style.css (the build scripts do not write that file).
+# When a line changes here, change it in sites/fair-notice/style.css and sites/job-rights-check/style.css too.
 CSS = """
 /* shop: the paid pack */
 a.buy{display:inline-block;font-weight:700;background:var(--brand);color:var(--brand-ink);border-radius:10px;padding:13px 22px;margin:6px 0;text-decoration:none;min-height:46px;font-size:18px}
@@ -124,6 +131,10 @@ a.buy:hover{filter:brightness(1.08)}
 .previews img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff;display:block}
 .previews figcaption{font-size:14px;color:var(--soft);margin-top:6px}
 .dl a.buy{display:block;text-align:center;margin:14px 0 2px}
+.sample{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0}
+.sample p{margin:4px 0 10px}
+a.try{display:inline-block;font-weight:700;border:2px solid var(--brand);color:var(--brand);background:transparent;border-radius:10px;padding:10px 16px;margin:4px 8px 4px 0;text-decoration:none;min-height:46px}
+a.try:hover{background:var(--ok-bg)}
 """
 
 
@@ -164,8 +175,47 @@ def _buy(site, label):
     c = CFG[site]
     if not on_sale(site):
         return '<p class="note"><b>Not on sale yet.</b> The pack is finished and will be on sale here very soon. The guides and tools on this site are free to use now.</p>'
-    return (f'<p><a class="buy" href="{e(c["pay_link"])}" rel="noopener">{e(label)}</a></p>'
+    return (f'<p><a class="buy" data-count="buy" href="{e(c["pay_link"])}" rel="noopener">{e(label)}</a></p>'
             '<p class="buynote">Secure card payment with Stripe. Instant download. Money back within 14 days if it is not useful to you.</p>')
+
+
+def press_keys(site):
+    """The names of the two counters on the sales page. tools/page-views.config.json lists the same names."""
+    f = CFG[site]["folder"]
+    return {"buy": f + "-buy-press", "sample": f + "-free-sample"}
+
+
+def _size(n):
+    return f"{n / 1048576:.1f} MB" if n > 1048576 else f"{round(n / 1024)} KB"
+
+
+def _sample(site):
+    """One file from the pack, given away free, so a visitor can judge the pack before paying."""
+    c = CFG[site]
+    sm = c.get("sample")
+    if not sm or not on_sale(site):
+        return ""
+    kind = "kit" if "Kit" in c["name"] else "pack"
+    return f"""
+<h2 id="sample">Try one file free</h2>
+<div class="sample">
+<p><b>{e(sm["title"])}.</b> This is {e(sm["what"])}, exactly as it comes in the {kind}. Download it, open it and change it. There is nothing to pay and nothing to sign up for.</p>
+<p><a class="try" data-count="sample" href="{e(sm["docx"]["file"])}" download>Word file, to edit ({_size(sm["docx"]["bytes"])})</a><a class="try" data-count="sample" href="{e(sm["pdf"]["file"])}" download>PDF copy, to read ({_size(sm["pdf"]["bytes"])})</a></p>
+<p class="buynote">The other {c["file_count"] - 1} files in the {kind} are written and laid out the same way.</p>
+</div>
+"""
+
+
+# Adds one to a free counter when the buy button or the free sample is pressed. Same service and same rules as
+# the page view count: live site only, no cookies, nothing about the person. The page says so at the bottom.
+PRESS_JS = r"""
+(function(){try{if(location.hostname!=='__HOST__'||navigator.webdriver)return;
+var K=__KEYS__,done={};
+document.addEventListener('click',function(ev){var a=ev.target&&ev.target.closest?ev.target.closest('a[data-count]'):null;if(!a)return;
+var k=K[a.getAttribute('data-count')];if(!k||done[k])return;done[k]=1;
+try{fetch('https://abacus.jasoncameron.dev/hit/__SPACE__/'+k,{mode:'no-cors',credentials:'omit',keepalive:true}).catch(function(){});}catch(x){}
+},true);}catch(e){}})();
+"""
 
 
 DOWNLOAD_JS = r"""
@@ -218,6 +268,7 @@ def build(site, page, base, checked):
 <h1>{e(t["h1"])}</h1>
 <p class="lead">{e(t["lead"].format(price=pr))}</p>
 {_buy(site, label)}
+{'<p class="buynote"><a href="#sample">Not sure yet? Try one file free first.</a></p>' if on_sale(site) and c.get("sample") else ""}
 <dl class="facts">
 <div><dt>Price</dt><dd>{pr}, one payment. No subscription</dd></div>
 <div><dt>What you get</dt><dd>{c["file_count"]} Word and Excel files, plus a {c["pdf_pages"]}-page PDF copy</dd></div>
@@ -233,6 +284,7 @@ def build(site, page, base, checked):
 <div class="previews">
 {previews}
 </div>
+{_sample(site)}{_buy(site, label) if on_sale(site) else ""}
 
 <h2>{e(t["why_h"])}</h2>
 <ul>
@@ -255,6 +307,7 @@ def build(site, page, base, checked):
 
 <h2>Common questions</h2>
 {faq}
+{'<p class="buynote">This page also counts how many times the buy button and the free sample are pressed, with the same free counting service. It uses no cookies and collects nothing about you.</p>' if on_sale(site) else ""}
 """
     ld = [{"@context": "https://schema.org", "@type": "FAQPage",
            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faq"]]}]
@@ -264,7 +317,11 @@ def build(site, page, base, checked):
                    "offers": {"@type": "Offer", "price": f'{c["price_gbp"]:.2f}', "priceCurrency": "GBP",
                               "availability": "https://schema.org/InStock", "url": base + folder}})
     head = "".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace("</", "<\\/") + "</script>\n" for x in ld)
-    page(folder, t["title"] + " (" + pr + ")", t["desc"], body, 1, "", head)
+    host = base.split("//", 1)[1].strip("/")
+    press = ""
+    if on_sale(site):
+        press = "<script>" + PRESS_JS.replace("__HOST__", host).replace("__SPACE__", SPACES[site]).replace("__KEYS__", json.dumps(press_keys(site))) + "</script>"
+    page(folder, t["title"] + " (" + pr + ")", t["desc"], body, 1, press, head)
 
     files = [{"file": "../" + d["file"], "name": d["name"], "type": d["type"], "bytes": d["bytes"], "label": d["label"], "hint": d["hint"]}
              for d in c["downloads"]]

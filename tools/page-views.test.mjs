@@ -69,3 +69,34 @@ test("only the page view lines of the matching business change, and only when a 
   assert.equal(applyToData(data, later), false);
   assert.equal(data.ventures[0].page_views.updated, "2026-12-01T04:40:00Z");
 });
+
+test("button presses are listed apart and never added to the page views", () => {
+  const presses = [{ what: "Buy button pressed on the sales page", count: 2 }, { what: "Free sample downloaded", count: 7 }];
+  const s = summarise({ home: 10, "landlord-pack": 4 }, NOW, presses);
+  assert.equal(s.visitors, "14 page views");
+  assert.equal(s.page_views.total, 14);
+  assert.deepEqual(s.page_views.presses, presses);
+  assert.match(s.page_views.presses_note, /not a sale/);
+  assert.equal("presses" in summarise({ home: 10 }, NOW).page_views, false);
+  const data = { ventures: [{ id: "fair-notice" }] };
+  assert.equal(applyToData(data, { "fair-notice": s }), true);
+  assert.equal(applyToData(data, { "fair-notice": summarise({ home: 10, "landlord-pack": 4 }, NOW, presses) }), false);
+  const more = [{ what: "Buy button pressed on the sales page", count: 3 }, { what: "Free sample downloaded", count: 7 }];
+  assert.equal(applyToData(data, { "fair-notice": summarise({ home: 10, "landlord-pack": 4 }, NOW, more) }), true);
+  assert.equal(data.ventures[0].page_views.presses[0].count, 3);
+});
+
+test("each sales page counts presses under the names the settings file lists", async () => {
+  const config = JSON.parse(await readFile(new URL("./page-views.config.json", import.meta.url), "utf8"));
+  const shop = JSON.parse(await readFile(new URL("./shop.config.json", import.meta.url), "utf8"));
+  for (const [id, site] of Object.entries(config.sites)) {
+    const html = await readFile(new URL(`../sites/${id}/${shop[id].folder}/index.html`, import.meta.url), "utf8");
+    const keys = Object.keys(site.presses || {});
+    assert.equal(keys.length, 2, id);
+    for (const key of keys) {
+      assert.match(key, /^[A-Za-z0-9_.-]{3,64}$/);
+      assert.ok(html.includes(`"${key}"`), `${id}: the sales page does not count "${key}"`);
+    }
+    assert.ok(html.includes(`/hit/${site.space}/`), id);
+  }
+});

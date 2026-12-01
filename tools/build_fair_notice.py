@@ -4601,6 +4601,106 @@ $('rrgo').addEventListener('click',function(){
         "sources": [(SRC_RRA_GUIDE, "Guide to the Renters' Rights Act (published 6 November 2025)"),
                     (SRC_RRA_ROADMAP, "Implementing the Renters' Rights Act 2025: our roadmap (published 13 November 2025)")],
     },
+    {
+        "path": "renting-to-tenants-with-children-or-on-benefits/",
+        "short": "Children and benefits",
+        "card": "For landlords and agents: the ban on refusing renters with children or on benefits, 'No DSS' adverts, what you can still check, mortgage and insurance terms, and fines of up to £7,000. With an advert checker.",
+        "title": "Renting to tenants with children or on benefits: the ban on discrimination (England)",
+        "desc": "For landlords and letting agents in England: what the government's guide to the Renters' Rights Act says about the ban on discriminating against renters with children or on benefits, 'No DSS' adverts, affordability checks, mortgage and insurance terms, and civil penalties of up to £7,000. With an advert wording checker.",
+        "h1": "Tenants with children or on benefits: what landlords and agents must not do",
+        "lead": "The Renters' Rights Act makes it illegal for landlords and agents in England to discriminate against people with children or who receive benefits. The government's roadmap puts this in the changes taking effect on 1 May 2026. This page sets out what the government's guide says, with a checker for advert wording.",
+        "checked": "1 December 2026",
+        "checked_iso": "2026-12-01",
+        "facts": [("Banned", "Refusing renters because they have children or get benefits"),
+                  ("Adverts", "'No DSS' is named as an example"),
+                  ("Still allowed", "Affordability and referencing checks"),
+                  ("The fine", "Up to £7,000, from the council")],
+        "tool": """
+<h2>Check your advert wording</h2>
+<div class="card">
+<label for="dwtext">Paste the text of your advert or listing</label>
+<textarea id="dwtext" rows="6" style="width:100%"></textarea>
+<button id="dwgo" type="button">Check the wording</button>
+</div>
+<div id="dwout" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var R=[[/no\\s*dss/i,'"No DSS"'],[/dss/i,'"DSS"'],[/no\\s+(housing\\s+)?benefit/i,'"no benefits" or "no housing benefit"'],[/no\\s+universal\\s+credit/i,'"no Universal Credit"'],[/no\\s+(children|kids|families)/i,'"no children" or "no families"'],[/(adults?|couples?)\\s+only/i,'"adults only" or "couples only"'],[/professionals?\\s+only/i,'"professionals only"'],[/working\\s+(people|tenants|professionals)\\s+only/i,'"working tenants only"'],[/must\\s+be\\s+(in\\s+)?(full[- ]time\\s+)?employ/i,'"must be employed"']];
+document.getElementById('dwgo').addEventListener('click',function(){
+  var t=document.getElementById('dwtext').value,out=document.getElementById('dwout'),hits=[];
+  if(!t.trim()){out.innerHTML='<div class="result warn"><div class="big">Please paste some text.</div></div>';return;}
+  R.forEach(function(r){if(r[0].test(t)&&hits.indexOf(r[1])<0)hits.push(r[1]);});
+  if(hits.indexOf('"No DSS"')>=0){hits=hits.filter(function(h){return h!=='"DSS"';});}
+  out.innerHTML=hits.length?'<div class="result warn"><div class="big">'+hits.length+' phrase'+(hits.length>1?'s':'')+' to look at</div><ul><li>Found: '+hits.join(', ')+'.</li><li>The guide names "No DSS" adverts as an example of what the ban covers, and says landlords can decide on affordability but not on the basis that someone has children or receives benefits.</li><li>Our own word list. It cannot catch everything, and a phrase it finds is not always a breach.</li></ul></div>'
+   :'<div class="result"><div class="big">No phrases from our list found</div><ul><li>Our own short word list. It cannot catch everything: the guide also covers indirect practices.</li></ul></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>What is banned</h2>
+<ul>
+<li>The government's guide to the Renters' Rights Act says the Act will "Make it illegal for landlords and agents to discriminate against prospective tenants in receipt of benefits or with children".</li>
+<li>It says this covers overt practices, "such as 'No DSS' adverts", and "indirect practices intentionally designed to prevent families with children or people who receive benefits from entering into a tenancy."</li>
+<li>It applies in England.</li>
+</ul>
+
+<h2>When it started</h2>
+<ul>
+<li>The government's roadmap lists in its first phase: "make it illegal to discriminate against renters who have children or receive benefits", and says: "These measures will all take effect on 1 May 2026."</li>
+<li>The guide, published in November 2025, said more information on putting these rules in place would follow.</li>
+</ul>
+
+<h2>What you can still do</h2>
+<ul>
+<li>The guide says landlords and agents "will continue to have the final say on who they let their property to", and can carry out referencing checks to make sure tenancies are sustainable.</li>
+<li>It says: "They will be able to do this based on affordability, but not on the basis the prospective tenant has children or is in receipt of benefits."</li>
+<li>It says: "Landlords and agents should consider applicants on their individual circumstances."</li>
+<li><b>Suitability.</b> It says it will be for those letting to consider whether excluding tenants with children "represents a proportionate means of achieving a legitimate aim".</li>
+<li>Rent in advance is limited separately: see <a href="../rent-in-advance-rules/">rent in advance rules</a>.</li>
+</ul>
+
+<h2>Mortgage, lease and insurance terms</h2>
+<ul>
+<li>The guide says terms in mortgages and superior agreements that restrict letting to renters without children or who do not receive benefits "are of no effect". A superior landlord may only restrict letting to families with children if it is a proportionate means of achieving a legitimate aim.</li>
+<li>It says insurance contracts that began before the rules came in are exempt until they end or are renewed, and that such terms in a new insurance contract have no effect.</li>
+</ul>
+
+<h2>The penalties</h2>
+<ul>
+<li>The guide says councils can impose civil penalties "up to £7,000 for breaches" on landlords and anyone acting for them, and that there can be multiple penalties for continued and repeat breaches. A penalty can be appealed to the First-tier Tribunal.</li>
+<li>It says prospective tenants can pursue a breach through their council or the courts, and seek redress through the new ombudsman and letting agent redress schemes.</li>
+</ul>
+
+<h2>Our own tips</h2>
+<ul>
+<li>Use the same affordability test for every applicant, whatever their income comes from, and write it down.</li>
+<li>Take "No DSS", "no children" and "professionals only" out of adverts and listings, including old ones.</li>
+<li>Check your mortgage and insurance papers, and tell your agent the rules.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "The guide says landlords keep the final say and can check affordability, but must consider applicants on their individual circumstances. The pack's advert and offers checklist and its money before move-in checklist help you run the same steps for every applicant.", ["Advert and offers checklist for the ban on bidding wars", "Money before move-in: what you can and cannot take"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>A list of words</b> that are banned in adverts. "No DSS" is the only example the guide gives.</li>
+<li><b>How affordability</b> should be judged. That is for each landlord, applied fairly.</li>
+</ul>
+""",
+        "faq": [("Is 'No DSS' illegal?",
+                 "The government's guide names 'No DSS' adverts as an example of the discrimination the Renters' Rights Act bans in England, and the roadmap says the ban takes effect on 1 May 2026."),
+                ("Can a landlord still refuse a tenant on benefits?",
+                 "The guide says landlords keep the final say and can decide on affordability, but not on the basis that someone receives benefits or has children."),
+                ("What is the fine for refusing tenants with children or on benefits?",
+                 "The guide says councils can impose civil penalties of up to £7,000 for breaches, with multiple penalties for continued and repeat breaches."),
+                ("What if my mortgage says no tenants on benefits?",
+                 "The guide says such terms in mortgages and superior agreements are of no effect. Insurance contracts that began before the rules are exempt until they end or are renewed."),
+                ("Does the ban apply in Wales and Scotland?",
+                 "The guide says these protections are being introduced in England. We have not checked the position in Wales or Scotland.")],
+        "sources": [(SRC_RRA_GUIDE, "Guide to the Renters' Rights Act (published 6 November 2025)"),
+                    (SRC_RRA_ROADMAP, "Implementing the Renters' Rights Act 2025: our roadmap (published 13 November 2025)")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -4937,7 +5037,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

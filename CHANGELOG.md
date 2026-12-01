@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 1 Dec 2026, 23:58 UTC: Fair Notice page on renting to tenants with children or on benefits
+
+- **New page for landlords and agents:** [Tenants with children or on benefits](https://fairnoticecheck.co.uk/renting-to-tenants-with-children-or-on-benefits/). The government's guide to the Renters' Rights Act and its roadmap were read today: the ban on discriminating against renters with children or on benefits in England, "No DSS" adverts, what landlords can still check, mortgage and insurance terms, fines of up to £7,000 and the 1 May 2026 start.
+- A free checker looks for wording in an advert that may need to come out. Its word list is marked as ours. Our tips are marked as ours.
+- Linked from the guides list. Proofread and tried at phone size.
+- Next for Fair Notice: improvement notices and council enforcement for landlords.
+
 ## 1 Dec 2026, 23:55 UTC: Job Rights Check page on TUPE for small employers
 
 - **New page for small employers:** [TUPE for small employers](https://jobrightscheck.co.uk/tupe-for-small-employers/). Acas's and GOV.UK's TUPE pages were read today: when TUPE applies, who transfers on the same terms, informing and consulting (directly, for small employers), the staff information due 28 days before, and why terms cannot be changed or staff dismissed because of the transfer.

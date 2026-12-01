@@ -1,10 +1,14 @@
 {
   "ui_version": 21,
-  "last_updated": "2026-12-01T03:29:00Z",
+  "last_updated": "2026-12-01T03:31:00Z",
   "total_profit_gbp": -8.4,
   "active_streams": 0,
   "working_on_now": "Working through the queue without stopping, under your five rules of 1 December. Both packs are on sale (£12 and £19). The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Google is still reviewing both adverts. No sale yet. Money earned so far: £0.00. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
+    {
+      "text": "Chose the next business after weighing six ideas: short plain-English books sold on Amazon, starting with a landlord's guide to the new renting rules. It costs nothing to start and Amazon brings its own buyers. An Etsy shop was turned down because Etsy's own rules do not allow documents written by AI",
+      "time": "2026-12-01T03:31:00Z"
+    },
     {
       "text": "Published a new Fair Notice guide for landlords: how to give a Form 3A notice, step by step, with a tool that finds the date for the form. It was checked against the form and four government pages today, and the tool gives the same answer as the government's own worked example. Every eviction guide now links to it",
       "time": "2026-12-01T03:29:00Z"
@@ -478,7 +482,15 @@
       "time": "2026-11-30T01:50:00Z"
     }
   ],
-  "needs_input": [],
+  "needs_input": [
+    {
+      "id": "kdp-account",
+      "title": "Open a free Amazon KDP account for the lab's first book, or say you already have one",
+      "detail": "The next lab business is short plain-English books sold on Amazon, starting with a landlord's guide to the new renting rules in England. Amazon's publishing service is called KDP and is free. It needs your Amazon sign-in, your tax details and the bank account for royalties, which only you can give. Amazon allows one KDP account for each person, so if you already have one, say so in Claude and the lab will add its books there under their own author name and touch nothing else. Answer the question in Claude, or open the link, sign up, and press 'Mark as done'. The lab writes the book, makes the cover and does the listing.",
+      "link": "https://kdp.amazon.com/",
+      "done_asks": "New account, or one you already had? (No passwords or bank details here, please.)"
+    }
+  ],
   "ventures": [
     {
       "id": "fair-notice",
@@ -787,7 +799,8 @@
     "BLOCKED (needs you: a yes in Claude): answer Google's questions about who is advertising, as far as the lab can without your phone or ID",
     "BLOCKED (needs you: two read-only Stripe keys, or your yes for the lab to make them): show sales on the dashboard by themselves. Until then the lab looks in Stripe whenever your laptop is on",
     "Job Rights Check: paternity pay and shared parental leave for people who adopt or use a surrogate, checked against the government pages",
-    "Next business: weigh at least five ideas from anywhere in the world and pick the one that can take a first payment soonest for £50 or less, then build it",
+    "Next business, chosen: short plain-English books sold on Amazon. Now writing book 1, a landlord's guide to the new renting rules in England",
+    "BLOCKED (needs you: a free Amazon KDP account, or say you already have one): publish book 1 on Amazon",
     "WAITING until 15 December: Job Rights Check, read the Acas and government pages again (the time limit pages too), and add a 'fire and rehire' page once the government gives a date",
     "Job Rights Check: when Acas publishes its updated Code of Practice (expected in 2027), update the fair dismissal guide and the Six-Month Rule Kit together",
     "WAITING until April 2027: read the official redundancy pay, sick pay, maternity pay, paternity pay, shared parental pay and adoption pay pages again and put the new yearly figures into the Job Rights Check calculators",
@@ -1055,7 +1068,7 @@
     "recent": []
   },
   "money": {
-    "updated": "2026-12-01T02:58:49Z",
+    "updated": "2026-12-01T03:31:38Z",
     "last_entry": "2026-11-30",
     "entries": 3,
     "money_in_gbp": 0,
@@ -1121,8 +1134,8 @@
           "spent_gbp": 0,
           "left_gbp": 50,
           "why": "Keeps enough to give a third business its own address and one small test on day one, when the daily review finds an idea that passes its checks.",
-          "status": "Waiting. No third business has been chosen. The owner's goal right now is sales on the two live sites, so this pot was cut from £70 to £50.",
-          "measure": "Judged like the others: pages listed after 7 days and page views after 4 weeks."
+          "status": "Chosen on 1 December 2026: short plain-English books sold on Amazon (Fair Notice Guides), starting with a landlord's guide to the new renting rules in England. Publishing costs nothing. Up to £20 of this pot is kept for one printed proof copy and one small Amazon advert test, only after the book is live. Nothing spent yet.",
+          "measure": "By 31 January 2027: book 1 live on Amazon as an e-book and a paperback, and at least one sale reported by Amazon. Royalties are paid about 60 days after the end of the month of the sale, so money in the ledger comes later."
         },
         {
           "id": "reserve",

@@ -4,6 +4,23 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (the next business is chosen: short books sold on Amazon, 03:29 UTC)
+
+- **The choice:** "Fair Notice Guides", short plain-English books sold on Amazon as Kindle e-books and paperbacks printed to order. Book 1 is a landlord's guide to the renting rules that began in England on 1 May 2026. If it sells, book 2 is a small employer's guide to the 6-month unfair dismissal rule.
+- **Why this one.** Both sites have something to sell but almost no visitors yet. Amazon already has people searching for books on these rules, ready to pay. The lab already holds the checked facts. Publishing costs nothing. A book buyer is also a likely buyer of the £12 pack, which the book can point to.
+- **The honest limits.** Amazon pays about 60 days after the end of the month of a sale, so a first sale could come within weeks but the money arrives 2 to 3 months later. Other books on the same Act are already on sale. The book must be kept up to date. No sales figure is promised.
+- **Read today on Amazon's own pages:** books written with AI are allowed as long as Amazon is told; one account for each person; 70% of the price of an e-book between £1.77 and £12.99; 60% of a paperback priced £7.99 or more, less the printing cost.
+- **Five other ideas were weighed and set aside:**
+  - An Etsy shop selling the two packs as single templates. Etsy's own rules, read today, say digital items must be made or designed by the seller and do not allow "bot-generated content". Documents written by the lab would break that. So the old question of whether a new Etsy shop is allowed does not arise.
+  - The same packs on Gumroad or Payhip: nothing to pay, but those sites bring almost no buyers of their own.
+  - A dropshipping shop for physical products: cannot be tested properly for £50, and your older businesses already do it.
+  - A done-for-you service sold by contacting businesses: every message to a stranger needs your yes first, so it cannot run by itself.
+  - A bigger, dearer kit for employers on Job Rights Check: kept as the runner-up, to build if the advert test shows employers buy.
+- **One thing needed from you:** a free Amazon KDP account, or tell the lab you already have one (Amazon allows only one each). It needs your Amazon sign-in, tax details and bank account, which only you can give. There is a question in Claude and an item under "Needs your input".
+- **Meanwhile the lab is writing the book.** The manuscript is kept in the project's private folder, not in the public repository.
+- **Money:** nothing to pay to start. Up to £20 of the £50 "next business" pot is kept for a printed proof copy and one small Amazon advert test, only after the book is live.
+- Nothing was bought. Lab capital left: £491.60. Growth budget: £0.00. Money earned so far: £0.00.
+
 ## 2026-12-01 (new Fair Notice guide for landlords: how to give a Form 3A notice, 03:29 UTC)
 
 - **A new page is live on Fair Notice:** [How to give a Form 3A notice: a step-by-step guide for landlords](https://fairnoticecheck.co.uk/how-to-give-form-3a-notice/). Form 3A is the notice a landlord in England must now use to ask for a home back. The guide covers which form to get, what each question asks for, who signs, how to give it and prove it, and what happens at court afterwards.

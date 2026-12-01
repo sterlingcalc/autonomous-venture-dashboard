@@ -519,6 +519,7 @@ ALL_PAGES = [
     ("written-statement-of-employment/", "Written statement of employment particulars: what you must get in writing on day one"),
     ("right-to-be-accompanied/", "Right to be accompanied: bringing someone to a disciplinary or grievance meeting"),
     ("payslips-and-deductions-from-pay/", "Payslips and deductions from pay: what must be shown, and what an employer can take"),
+    ("raise-a-grievance-at-work/", "Raising a grievance at work: the steps, and a letter you can use"),
 ]
 
 # A short pointer to the neonatal care page, shown on the maternity, paternity, shared parental and adoption pages.
@@ -958,7 +959,7 @@ g4 = f"""
 
 <h2>What does not stop the clock</h2>
 <ul>
-<li><b>A grievance, a disciplinary or an appeal.</b> Acas says going through these does not change your time limit. If they take a long time, you still need to tell Acas before the limit runs out.</li>
+<li><b>A grievance, a disciplinary or an appeal.</b> Acas says going through these does not change your time limit. If they take a long time, you still need to tell Acas before the limit runs out. See our page on <a href="../raise-a-grievance-at-work/">raising a grievance</a>.</li>
 <li><b>Raising the problem with your employer first.</b> Still worth doing, but the limit stays the same.</li>
 <li>GOV.UK warns that you may not be able to claim if you miss the deadline, even if that is because you were trying to sort it out directly.</li>
 </ul>
@@ -6369,6 +6370,7 @@ g_ra = f"""
 <li><b>A disciplinary hearing.</b> The Act defines this as a hearing that could result in a formal warning, in "some other action" by the employer, or in a warning or other action being confirmed.</li>
 <li><b>A grievance hearing.</b> The Act defines this as a hearing "which concerns the performance of a duty by an employer in relation to a worker". Acas says the right applies when the grievance is about an employer breaching a legal or contractual duty.</li>
 <li><b>Appeals.</b> Acas says an employee or worker can bring a companion "to both disciplinary and grievance appeal hearings".</li>
+<li>See also our page on <a href="../raise-a-grievance-at-work/">raising a grievance at work</a>.</li>
 <li><b>Not a disciplinary investigation meeting.</b> Acas says: "In a disciplinary investigation meeting, there is no legal right to be accompanied. But it's good practice for employers to allow it."</li>
 <li>The Acas Code says such a right "may be allowed under an employer's own procedure". Read your employer's procedure, and ask.</li>
 </ul>
@@ -6628,7 +6630,7 @@ g_ps = f"""
 <h2 id="wrong">If your payslip or a deduction is wrong</h2>
 <ul>
 <li><b>Talk to your employer or payroll first.</b> Acas says to speak to your manager, payroll team or employer as soon as possible, and that it is usually best to raise the problem informally.</li>
-<li><b>Then a grievance.</b> Acas says that if that does not work you can raise a grievance. If you are called to a meeting about it, you may have the <a href="../right-to-be-accompanied/">right to be accompanied</a>.</li>
+<li><b>Then a grievance.</b> Acas says that if that does not work you can raise a grievance. Our page on <a href="../raise-a-grievance-at-work/">raising a grievance</a> has the steps and a letter. If you are called to a meeting about it, you may have the <a href="../right-to-be-accompanied/">right to be accompanied</a>.</li>
 <li><b>No payslip at all:</b> Acas says that if you still do not get one, you can make a claim to an employment tribunal.</li>
 <li><b>A deduction that was not allowed:</b> GOV.UK says: "You have the right to go to an Employment Tribunal to get your money." Acas names the claim as "unlawful deduction from wages".</li>
 <li><b>How far back:</b> Acas says a worker can claim up to {PS["back_years"]} years back, as long as there is less than 3 months between deductions or the deductions are linked, for example caused by the same error.</li>
@@ -6685,6 +6687,207 @@ guide("payslips-and-deductions-from-pay/",
       "Plain-English guide to payslips and deductions from wages: who must get a payslip, what it must show, when an employer can take money from pay, the 10% limit for till shortages in shop work, overpayments, and what to do if a deduction is wrong.",
       g_ps, faq_ps, [], PS_JS, checked=PS_CHECKED, sources_html=PS_SOURCES)
 
+# ---------- Raising a grievance at work ----------
+# The tool writes a letter from what the reader types. Nothing is sent anywhere: the letter is put together in the
+# reader's own browser and shown in a box to copy. The parts follow the Acas letter template (see grievance in facts.json):
+# who it is to, that it is a formal grievance, what it is about, evidence, what would put it right, a meeting, a companion.
+GR = facts["grievance"]
+GR_CHECKED = "1 December 2026"
+GR_NOT = "\n".join(f"<li>{e(x)}</li>" for x in GR["official_pages_do_not_say"])
+GR_DIFFER = "\n".join(f"<li>{e(x)}</li>" for x in GR["where_the_pages_differ"])
+GR_FIELD = 'style="width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:46px;box-sizing:border-box"'
+GR_JS = """
+(function(){
+var $=function(i){return document.getElementById(i);};
+function v(i){return $(i).value.replace(/\\s+$/,'').replace(/^\\s+/,'');}
+function warn(t){$('gmsg').innerHTML='<div class="result warn"><div class="big">'+t+'</div></div>';$('gletterwrap').style.display='none';}
+$('ggo').addEventListener('click',function(){
+  var to=v('gto'),what=v('gwhat'),ev=v('gevidence'),want=v('gwant'),comp=v('gcomp'),name=v('gname');
+  if(!what){warn('Say what the grievance is about');return;}
+  var today=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  var L=[today,'','Dear '+(to||'[name of your manager, HR manager or employer]')+',','','I am writing to raise a formal grievance.','',what];
+  if(ev)L.push('','The evidence I have: '+ev);
+  if(want)L.push('','To put this right, I would like: '+want);
+  L.push('','Please let me know when we can meet to talk about this.'+(comp?' I would like to bring '+comp+' with me to the meeting.':''));
+  L.push('','Yours sincerely,','',name||'[your name]');
+  $('gletter').value=L.join('\\n');
+  $('gmsg').innerHTML='<div class="result"><div class="big">Your letter is below</div><ul><li>Read it through, change anything you like, then copy it into an email or a document.</li><li>Keep a copy, and note the day you sent it.</li><li>Check your employer\\'s grievance procedure for who to send it to.</li></ul></div>';
+  $('gletterwrap').style.display='block';$('gmsg').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+$('gcopy').addEventListener('click',function(){
+  var t=$('gletter');t.focus();t.select();
+  var done=function(){$('gcopy').textContent='Copied';setTimeout(function(){$('gcopy').textContent='Copy the letter';},2000);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(done,function(){try{document.execCommand('copy');done();}catch(x){}});}
+  else{try{document.execCommand('copy');done();}catch(x){}}
+});
+})();
+"""
+g_gr = f"""
+<h1>Raising a grievance at work: the steps, and a letter you can use</h1>
+<p class="lead">A grievance is a formal complaint to your employer about a problem at work. The usual order is: talk to your manager, put it in writing, go to a meeting, get a decision in writing, and appeal if you do not agree. This page sets out each step as GOV.UK and Acas describe it, in plain English, with a tool that writes the letter for you.</p>
+<dl class="facts">
+<div><dt>First</dt><dd>Talk to your manager informally</dd></div>
+<div><dt>Then</dt><dd>Put it in writing, without unreasonable delay</dd></div>
+<div><dt>The meeting</dt><dd>You can bring a companion</dd></div>
+<div><dt>Tribunal time limits</dt><dd>A grievance does not stop the clock</dd></div>
+</dl>
+
+<div class="card" id="grievance-tool">
+<h2 style="margin-top:0">Write your grievance letter</h2>
+<label for="gto">Who is the letter to?<span class="hint">Your manager, the HR manager or your employer. If the problem is about your manager, choose someone else.</span></label>
+<input type="text" id="gto" autocomplete="off" {GR_FIELD}>
+<label for="gwhat">What is the grievance about?<span class="hint">Say what happened, when, and who was involved. Stick to the facts.</span></label>
+<textarea id="gwhat" rows="5" {GR_FIELD}></textarea>
+<label for="gevidence">What evidence do you have?<span class="hint">Optional. For example a payslip, your contract, emails or notes.</span></label>
+<textarea id="gevidence" rows="2" {GR_FIELD}></textarea>
+<label for="gwant">What would put it right?<span class="hint">Optional. Acas says to be specific and realistic.</span></label>
+<textarea id="gwant" rows="2" {GR_FIELD}></textarea>
+<label for="gcomp">Who would you like to bring to the meeting?<span class="hint">Optional. Someone you work with, or a trade union representative.</span></label>
+<input type="text" id="gcomp" autocomplete="off" {GR_FIELD}>
+<label for="gname">Your name</label>
+<input type="text" id="gname" autocomplete="off" {GR_FIELD}>
+<button id="ggo" type="button">Write the letter</button>
+<div id="gmsg" aria-live="polite"></div>
+<div id="gletterwrap" style="display:none">
+<label for="gletter">Your letter</label>
+<textarea id="gletter" rows="16" {GR_FIELD}></textarea>
+<button id="gcopy" type="button">Copy the letter</button>
+</div>
+</div>
+<p>Nothing you type leaves your phone or computer. The letter is put together on this page and is not saved or sent anywhere. Acas also has a free <a href="{SRC["acas_grievance_template"]}" rel="noopener">grievance letter template</a> to download.</p>
+
+<h2>Start by talking</h2>
+<ul>
+<li>Acas says: "If an employee has a problem at work it's usually a good idea for them to raise it informally first."</li>
+<li>Acas says employers should respond even if the problem is raised informally.</li>
+<li>GOV.UK says that if you have tried solving a problem informally by talking to your manager but you are not satisfied, "you can make a formal grievance complaint in writing".</li>
+</ul>
+
+<h2>When to make it formal</h2>
+<p>Acas gives three reasons someone might raise a formal grievance:</p>
+<ul>
+<li>they feel raising it informally has not worked</li>
+<li>they do not want it dealt with informally</li>
+<li>it is a very serious issue. Acas's examples are sexual harassment and whistleblowing</li>
+</ul>
+
+<h2>How to raise a formal grievance</h2>
+<ul>
+<li><b>Check your employer's procedure first.</b> GOV.UK says the employer should put the grievance procedure in writing and share it with all staff, such as on the company intranet or in the HR manual. It should say who to send your letter to.</li>
+<li><b>Put it in writing.</b> Acas says the employee should put it in writing "to whoever is most appropriate. This could be their line manager, HR manager or employer."</li>
+<li><b>If it is about your manager,</b> the Acas Code says to raise it with a manager who is not the subject of the grievance.</li>
+<li><b>What to put in the letter.</b> Acas says: what the grievance is about, any evidence, for example a payslip or employment contract, and what you want your employer to do about it.</li>
+<li><b>Do not leave it.</b> The Acas Code says a grievance should be raised "without unreasonable delay".</li>
+</ul>
+
+<h2>What your employer should do</h2>
+<ul>
+<li><b>Hold a meeting.</b> The Acas Code says: "Employers should arrange for a formal meeting to be held without unreasonable delay after a grievance is received."</li>
+<li><b>Look into it.</b> Acas says the employer should investigate the grievance so that it can make a fair decision.</li>
+<li><b>Keep it private.</b> Acas says the employer should keep all personal information confidential.</li>
+<li><b>If you are also in a disciplinary process,</b> the Code says that process may be temporarily suspended to deal with the grievance, or the two may be dealt with together where they are related.</li>
+</ul>
+
+<h2>The meeting</h2>
+<ul>
+<li>GOV.UK says: "The aim of the meeting is to establish the facts and find a way to resolve the problem."</li>
+<li>GOV.UK says the employer runs the meeting, and will normally go through the grievance and give the worker the chance to comment. You can bring supporting documents.</li>
+<li><b>You can bring someone.</b> See our page on the <a href="../right-to-be-accompanied/">right to be accompanied</a> for who can come, what they can do and how to move the date if they cannot make it.</li>
+</ul>
+
+<h2>The decision</h2>
+<ul>
+<li>Acas says the employer should tell the employee the outcome "as soon as possible and in writing, for example in a letter or email".</li>
+<li>The Acas Code says the decision should set out, where appropriate, what action the employer intends to take to resolve the grievance.</li>
+<li>The Code says the employee should be told that they can appeal if they are not content with the action taken.</li>
+</ul>
+
+<h2>Appealing</h2>
+<ul>
+<li><b>In writing, with your reasons.</b> The Acas Code says the employee should let the employer know the grounds for the appeal "without unreasonable delay and in writing".</li>
+<li><b>Reasons to appeal.</b> Acas gives two: the outcome does not resolve the problem, or any stage of the grievance procedure was wrong or unfair.</li>
+<li><b>Check the deadline.</b> GOV.UK says the employer's procedure will set out who to send the appeal to and the time limit for making it.</li>
+<li><b>Someone new should hear it.</b> GOV.UK says: "If possible, a manager who has not been involved in the process should handle the appeal."</li>
+<li>You have the right to be accompanied at an appeal meeting too. Afterwards, GOV.UK says the employer should write to you setting out its final decision.</li>
+</ul>
+
+<h2>Mediation</h2>
+<ul>
+<li>GOV.UK says: "Mediation is voluntary and confidential." The mediator cannot force you or your employer to accept a solution.</li>
+<li>Acas says mediation can be used at any stage, that the mediator can be someone from inside or outside the organisation, and that both sides need to agree to it.</li>
+<li>GOV.UK says it should not be used for problems that have to be formally investigated, such as discrimination or harassment.</li>
+</ul>
+
+<h2 id="tribunal">A grievance and an employment tribunal</h2>
+<ul>
+<li><b>A grievance does not stop the clock.</b> Acas's page on tribunal time limits says going through a grievance, disciplinary or appeal procedure does not change your time limit. Work yours out with our <a href="../employment-tribunal-time-limit-calculator/">tribunal time limit calculator</a>.</li>
+<li><b>Following the Code matters on both sides.</b> GOV.UK says you and your employer should follow the Acas Code of Practice. Otherwise, if you take a claim to a tribunal, "any compensation you might get could be adjusted by up to {GR["code_percent"]}%".</li>
+<li>The Code says a tribunal can adjust an award by up to {GR["code_percent"]} per cent for an unreasonable failure to follow it, and can reduce an award by up to {GR["code_percent"]} per cent where an employee has unreasonably failed to follow it.</li>
+<li>Acas says a tribunal will take into account whether an employee has a genuine reason for not following a formal procedure.</li>
+<li>Acas says that if the problem is not resolved, the employee could in some cases make a claim to an employment tribunal.</li>
+</ul>
+
+<h2>If several people have the same grievance</h2>
+<ul>
+<li>The Acas Code says it does not apply to grievances raised on behalf of two or more employees by a representative of a recognised trade union or other appropriate workplace representative. Those should be handled under the organisation's collective grievance process.</li>
+</ul>
+
+<h2>For employers</h2>
+<ul>
+<li><b>Write your grievance procedure down and share it.</b> GOV.UK says it should cover how to set out a grievance in writing, who to send it to, who to write to if that person is involved, the meeting, how to appeal, and how long each stage should take.</li>
+<li><b>It must also be in the <a href="../written-statement-of-employment/">written statement</a>,</b> within 2 months of someone starting.</li>
+<li><b>Respond even to an informal complaint.</b></li>
+<li><b>Hold the meeting without unreasonable delay,</b> investigate, and let the person bring a companion.</li>
+<li><b>Give the decision in writing,</b> with what you will do and how to appeal.</li>
+<li><b>Have a different manager hear the appeal</b> wherever possible.</li>
+<li><b>Keep written records</b> of the grievance, your decisions and why, and keep them confidential.</li>
+<li>Our guide to <a href="../how-to-dismiss-an-employee-fairly/">dismissing an employee fairly</a> covers the disciplinary side of the same Code.</li>
+</ul>
+
+<h2>Where the official pages differ</h2>
+<ul>
+{GR_DIFFER}
+</ul>
+
+<h2>What the official pages do not say</h2>
+<ul>
+{GR_NOT}
+</ul>
+"""
+faq_gr = [
+    ("What is a grievance at work?",
+     "Acas describes a grievance procedure as a formal way for an employee to raise a problem or complaint to their employer. GOV.UK says you can make a formal grievance complaint in writing if talking to your manager informally has not solved the problem."),
+    ("How do I raise a formal grievance?",
+     "Acas says to put it in writing to whoever is most appropriate, which could be your line manager, HR manager or employer, and to say what the grievance is about, any evidence, and what you want your employer to do about it. Check your employer's grievance procedure for who to send it to."),
+    ("Who do I send a grievance to if it is about my manager?",
+     "The Acas Code says a grievance should be raised with a manager who is not the subject of the grievance. GOV.UK says the employer's procedure should say who to write to if the normal contact person is involved."),
+    ("How long does my employer have to deal with a grievance?",
+     "No page gives a number of days. The Acas Code says the meeting should be held without unreasonable delay and the decision given in writing without unreasonable delay. GOV.UK says the employer's own procedure should say how long each stage should take."),
+    ("Can I appeal a grievance decision?",
+     "Yes. The Acas Code says the employee should be told they can appeal, and should let the employer know the grounds for the appeal without unreasonable delay and in writing. GOV.UK says that if possible a manager who has not been involved should handle it."),
+    ("Does raising a grievance extend the time limit for an employment tribunal?",
+     "No. Acas's page on tribunal time limits says going through a grievance, disciplinary or appeal procedure does not change your time limit."),
+]
+GR_SOURCES = (
+    f'<p>Sources: GOV.UK, Raise a grievance at work: <a href="{SRC["govuk_grievance"]}" rel="noopener">overview</a>, '
+    f'<a href="{SRC["govuk_grievance_procedure"]}" rel="noopener">grievance procedure</a>, '
+    f'<a href="{SRC["govuk_grievance_mediation"]}" rel="noopener">mediation</a>, '
+    f'<a href="{SRC["govuk_grievance_meetings"]}" rel="noopener">grievance meetings</a> and '
+    f'<a href="{SRC["govuk_grievance_appeal"]}" rel="noopener">appealing a grievance decision</a> (no date shown); '
+    f'the Acas guide to the formal grievance procedure: <a href="{SRC["acas_grievance_step1"]}" rel="noopener">step 1</a>, '
+    f'<a href="{SRC["acas_grievance_step2"]}" rel="noopener">step 2</a>, '
+    f'<a href="{SRC["acas_grievance_step3"]}" rel="noopener">step 3</a>, '
+    f'<a href="{SRC["acas_grievance_meeting"]}" rel="noopener">step 4</a>, '
+    f'<a href="{SRC["acas_grievance_step5"]}" rel="noopener">step 5</a> and '
+    f'<a href="{SRC["acas_grievance_step6"]}" rel="noopener">step 6</a> (each last updated 21 May 2024); the '
+    f'<a href="{SRC["acas_code"]}" rel="noopener">Acas Code of Practice</a> (published 11 March 2015); the Acas '
+    f'<a href="{SRC["acas_grievance_template"]}" rel="noopener">grievance letter template</a> (last updated 6 February 2025); and Acas on '
+    f'<a href="{SRC["acas_time_limits"]}" rel="noopener">employment tribunal time limits</a>. Checked on {GR_CHECKED}.</p>')
+guide("raise-a-grievance-at-work/",
+      "Raising a grievance at work: the steps and a grievance letter you can use",
+      "Plain-English guide to raising a grievance at work: talking first, the formal letter, the meeting, the decision, the appeal and mediation, as GOV.UK and Acas set them out. With a tool that writes your grievance letter.",
+      g_gr, faq_gr, [], GR_JS, checked=GR_CHECKED, sources_html=GR_SOURCES)
+
 # ---------- Home ----------
 home = f"""
 <h1>Check your job rights, free</h1>
@@ -6721,6 +6924,7 @@ home = f"""
 <a href="written-statement-of-employment/"><b>Written statement</b>What an employer must give you in writing on or before your first day, what can follow within 2 months, and a tool that works out the dates.</a>
 <a href="right-to-be-accompanied/"><b>Right to be accompanied</b>Who you can bring to a disciplinary or grievance meeting, what they can do, and how far you can move the date if they cannot come.</a>
 <a href="payslips-and-deductions-from-pay/"><b>Payslips and deductions</b>What a payslip must show, when an employer can take money from your pay, and the 10% limit for till shortages in shop work.</a>
+<a href="raise-a-grievance-at-work/"><b>Raising a grievance</b>The steps from a quiet word to a formal complaint, the meeting and the appeal, with a tool that writes your grievance letter.</a>
 <a href="unfair-dismissal-changes-2027/"><b>The other changes</b>The limit on compensation goes, written reasons after 6 months, spent convictions, and 6 months to claim. With a tool for your own date.</a>
 </div>
 
@@ -6755,7 +6959,7 @@ urls = [""] + [p for p, _ in ALL_PAGES] + [SHOP_PATH]
 # Pages whose facts were read on a later day than CHECKED carry their own date.
 LASTMOD = {"how-to-dismiss-an-employee-fairly/": "2026-12-01", "neonatal-care-leave-pay-calculator/": "2026-12-01",
            "paternity-pay-calculator/": "2026-12-01", "shared-parental-leave-pay-calculator/": "2026-12-01", "adoption-pay-leave-calculator/": "2026-12-01",
-           "bereaved-partners-paternity-leave/": "2026-12-01", "unpaid-parental-leave/": "2026-12-01", "carers-leave/": "2026-12-01", "time-off-for-dependants/": "2026-12-01", "flexible-working-request/": "2026-12-01", "time-off-for-bereavement/": "2026-12-01", "zero-hours-contracts/": "2026-12-01", "written-statement-of-employment/": "2026-12-01", "right-to-be-accompanied/": "2026-12-01", "payslips-and-deductions-from-pay/": "2026-12-01"}
+           "bereaved-partners-paternity-leave/": "2026-12-01", "unpaid-parental-leave/": "2026-12-01", "carers-leave/": "2026-12-01", "time-off-for-dependants/": "2026-12-01", "flexible-working-request/": "2026-12-01", "time-off-for-bereavement/": "2026-12-01", "zero-hours-contracts/": "2026-12-01", "written-statement-of-employment/": "2026-12-01", "right-to-be-accompanied/": "2026-12-01", "payslips-and-deductions-from-pay/": "2026-12-01", "raise-a-grievance-at-work/": "2026-12-01"}
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in urls:

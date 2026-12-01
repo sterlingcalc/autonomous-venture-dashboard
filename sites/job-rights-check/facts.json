@@ -1309,6 +1309,61 @@
       "url": "https://www.acas.org.uk/deductions-from-pay-and-wages/handling-overpayments",
       "name": "Acas: Deductions from pay and wages, handling overpayments",
       "page_date": "Last updated 1 October 2026"
+    },
+    "govuk_grievance": {
+      "url": "https://www.gov.uk/raise-grievance-at-work",
+      "name": "GOV.UK: Raise a grievance at work, overview",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_grievance_procedure": {
+      "url": "https://www.gov.uk/raise-grievance-at-work/grievance-procedure",
+      "name": "GOV.UK: Raise a grievance at work, grievance procedure",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_grievance_mediation": {
+      "url": "https://www.gov.uk/raise-grievance-at-work/mediation",
+      "name": "GOV.UK: Raise a grievance at work, mediation",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_grievance_meetings": {
+      "url": "https://www.gov.uk/raise-grievance-at-work/grievance-meetings",
+      "name": "GOV.UK: Raise a grievance at work, grievance meetings",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_grievance_appeal": {
+      "url": "https://www.gov.uk/raise-grievance-at-work/appealing-a-grievance-decision",
+      "name": "GOV.UK: Raise a grievance at work, appealing a grievance decision",
+      "page_date": "No date shown on the page"
+    },
+    "acas_grievance_step1": {
+      "url": "https://www.acas.org.uk/grievance-procedure-step-by-step",
+      "name": "Acas: formal grievance procedure, step 1, understanding the options",
+      "page_date": "Last updated 21 May 2024"
+    },
+    "acas_grievance_step2": {
+      "url": "https://www.acas.org.uk/grievance-procedure-step-by-step/step-2-raising-a-formal-grievance",
+      "name": "Acas: formal grievance procedure, step 2, raising a grievance",
+      "page_date": "Last updated 21 May 2024"
+    },
+    "acas_grievance_step3": {
+      "url": "https://www.acas.org.uk/grievance-procedure-step-by-step/step-3-responding-to-a-formal-grievance",
+      "name": "Acas: formal grievance procedure, step 3, responding to a grievance",
+      "page_date": "Last updated 21 May 2024"
+    },
+    "acas_grievance_step5": {
+      "url": "https://www.acas.org.uk/grievance-procedure-step-by-step/step-5-deciding-the-outcome",
+      "name": "Acas: formal grievance procedure, step 5, deciding the outcome",
+      "page_date": "Last updated 21 May 2024"
+    },
+    "acas_grievance_step6": {
+      "url": "https://www.acas.org.uk/grievance-procedure-step-by-step/step-6-after-the-grievance-procedure",
+      "name": "Acas: formal grievance procedure, step 6, after the grievance",
+      "page_date": "Last updated 21 May 2024"
+    },
+    "acas_grievance_template": {
+      "url": "https://www.acas.org.uk/grievance-letter-template",
+      "name": "Acas: grievance letter template",
+      "page_date": "Last updated 6 February 2025"
     }
   },
   "unfair_dismissal": {
@@ -2513,6 +2568,39 @@
       "How far back an employer can go to claim an overpayment. Acas gives no limit.",
       "Deductions for uniforms, or for leaving without working your notice. GOV.UK says only to check your contract to see if your employer is allowed to withhold your pay.",
       "Which countries the rules cover. No page says. This site covers England, Scotland and Wales."
+    ]
+  },
+  "grievance": {
+    "_read": "Read on 1 December 2026 through page-reading helpers: all five parts of GOV.UK's guide 'Raise a grievance at work' (no date shown); steps 1, 2, 3, 5 and 6 of the Acas guide 'Formal grievance procedure' (each last updated 21 May 2024; step 4 was read earlier the same day for the right to be accompanied page); the grievance part of the Acas Code of Practice (published 11 March 2015); and the Acas grievance letter template page (last updated 6 February 2025). The line that a grievance does not change a tribunal time limit comes from the Acas page on tribunal time limits, read on 30 November 2026 (see the tribunal time limit page).",
+    "code_percent": 25,
+    "quotes": {
+      "what": "Acas, step 1: a grievance procedure is 'a formal way for an employee to raise a problem or complaint to their employer.' Code, paragraph 1: grievances are 'concerns, problems or complaints that employees raise with their employers.' GOV.UK: 'If you're a worker and you've tried solving a problem or concern informally by talking to your manager but you're not satisfied, you can make a formal grievance complaint in writing.'",
+      "informal": "Acas, step 1: 'If an employee has a problem at work it's usually a good idea for them to raise it informally first.' Employers 'should respond even if the problem's raised informally.' Reasons to go formal: they feel informal 'has not worked', they 'do not want it dealt with informally', or it is 'a very serious issue, for example sexual harassment or whistleblowing'.",
+      "raising": "Acas, step 2: the employee 'should put it in writing to whoever is most appropriate. This could be their line manager, HR manager or employer.' The letter should say 'what the grievance is about'; 'any evidence, for example a payslip or employment contract'; 'what they want their employer to do about it'. Check the organisation's policy for how to raise it and who to send it to. Code, paragraph 32: raise it 'without unreasonable delay' 'with a manager who is not the subject of the grievance', 'in writing', and the letter 'should set out the nature of the grievance.' Acas, step 1: 'raise the grievance as soon as they can'. Step 2: a tribunal 'will take into account whether an employee has a genuine reason for not following a formal procedure.'",
+      "procedure": "GOV.UK: 'Your employer should put their grievance procedure in writing and share it with all staff, such as on the company intranet or in the HR manual.' It should include information about 'how to set out the details of your grievance in writing'; 'who to send your letter to'; 'who to write to if the normal contact person is involved in the grievance'; 'a meeting with your employer to discuss the issue'; 'how to appeal your employer's decision'; 'how long each stage should take'.",
+      "employer": "Code, paragraph 33: 'Employers should arrange for a formal meeting to be held without unreasonable delay after a grievance is received.' Acas, step 3: 'The employer should investigate the grievance so that they can make a fair decision about the grievance.' 'The employer should keep all personal information confidential.' Keep written records of what the grievance is about, decisions and actions and why, and whether the employee appeals. Step 6: 'The grievance outcome and details must remain confidential.'",
+      "meeting": "GOV.UK: 'The aim of the meeting is to establish the facts and find a way to resolve the problem.' 'Your employer will run the meeting. They'll normally go through the grievance and give the worker the chance to comment.' 'You can bring supporting documents if you want.' Who can come: a colleague or a trade union representative. 'You may also be able to bring a family member or Citizens Advice Bureau worker, depending on the HR procedure where you work.'",
+      "decision": "Acas, step 5: the employer 'should tell the employee of the outcome as soon as possible and in writing, for example in a letter or email.' Code, paragraph 40: decisions should be communicated 'in writing, without unreasonable delay' and 'where appropriate, should set out what action the employer intends to take to resolve the grievance.' The employee 'should be informed that they can appeal if they are not content with the action taken.' GOV.UK: after the meeting the employer writes with its decision, 'details of any action they intend to take' and 'information about how to appeal'.",
+      "appeal": "Code, paragraph 41: the employee should let the employer 'know the grounds for their appeal without unreasonable delay and in writing.' Acas, step 5, grounds: 'the outcome does not resolve the problem' or 'any stage of the grievance procedure was wrong or unfair.' Code, paragraph 42: appeals 'should be heard without unreasonable delay and at a time and place which should be notified to the employee in advance.' Paragraph 43: 'dealt with impartially and wherever possible by a manager who has not previously been involved in the case.' GOV.UK: 'If possible, a manager who has not been involved in the process should handle the appeal.' 'your employer should write to you setting out their final decision.' The employer's procedure will set out 'the time limit within which an appeal must be made'.",
+      "mediation": "GOV.UK: 'Mediation is voluntary and confidential. The mediator cannot force you or your employer to accept a solution - both parties must agree on the way to solve the dispute.' 'It's often used after informal discussions have not solved the issue.' 'It should not be used for problems that have to be formally investigated' such as discrimination or harassment. Acas, step 1: 'You can use mediation at any stage.' The mediator 'can be someone from inside or outside your organisation.' 'Both sides will need to agree to mediation.'",
+      "code": "GOV.UK: 'You and your employer should follow the Acas code of practice on disciplinary and grievance procedures.' 'Otherwise, if you take your claim to an employment tribunal, any compensation you might get could be adjusted by up to 25%.' Code foreword: 'A failure to follow the Code does not, in itself, make a person or organisation liable to proceedings.' Tribunals can 'adjust any awards made in relevant cases by up to 25 per cent for unreasonable failure to comply with any provision of the Code'; if an employee 'unreasonably failed to follow the guidance' the tribunal 'can reduce any award they have made by up to 25 per cent.'",
+      "overlap": "Code, paragraph 46: where an employee raises a grievance during a disciplinary process, it 'may be temporarily suspended in order to deal with the grievance'; where related, 'it may be appropriate to deal with both issues concurrently.' Acas, step 3: the employer 'can pause the disciplinary procedure and deal with the grievance first.'",
+      "collective": "Code, paragraph 47: the Code's provisions 'do not apply to grievances raised on behalf of two or more employees by a representative of a recognised trade union or other appropriate workplace representative.' These 'should be handled in accordance with the organisation's collective grievance process.'",
+      "after": "Acas, step 6: if the problem is not resolved, the employee 'could in some cases make a claim to an employment tribunal.'",
+      "template": "Acas letter template (free; Word and Open Document downloads): the date; 'Dear [name of employer / HR manager / line manager]'; 'I am writing to raise a formal grievance.'; the problem or complaint with details; optional evidence; optional what you want the employer to do; a request to meet; the name of the person you would like to be accompanied by."
+    },
+    "where_the_pages_differ": [
+      "Who can raise a grievance. GOV.UK says 'If you're a worker'. The Acas guide and the Code speak of an 'employee' throughout.",
+      "Who can come to the meeting. GOV.UK says you may also be able to bring a family member or a Citizens Advice worker, depending on the procedure where you work. The Acas Code lists a fellow worker, a trade union representative or a trade union official.",
+      "How firm the rules are. The Acas guide says: 'You must follow a full and fair procedure in line with the Acas Code'. The Code itself says that failing to follow it 'does not, in itself, make a person or organisation liable to proceedings'.",
+      "How fast. The Code says 'without unreasonable delay' at each stage. The Acas guide says the outcome should be given 'as soon as possible'. GOV.UK says the employer's own procedure should say how long each stage takes."
+    ],
+    "official_pages_do_not_say": [
+      "A number of days for any stage. No page gives a deadline for raising a grievance, holding the meeting, giving the decision or appealing. Your employer's own procedure may.",
+      "Whether you can raise a grievance after you have left the job.",
+      "Whether the appeal decision is always final. GOV.UK calls it the employer's 'final decision'. The Code does not use the word.",
+      "When the updated Acas Code will start. Acas consulted on an updated Code in 2026 and said it expected it to come into effect in 2027. This page uses the Code in force today.",
+      "Which countries the guides cover. They do not say. This site covers England, Scotland and Wales."
     ]
   }
 }

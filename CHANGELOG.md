@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (05:22 UTC): new guide to raising a grievance at work, with a letter tool
+
+- **Job Rights Check has a new page: raising a grievance at work.** https://jobrightscheck.co.uk/raise-a-grievance-at-work/ sets out the steps as GOV.UK and Acas describe them: talk first, put it in writing, the meeting, the decision in writing, the appeal, and mediation. It also says that a grievance does not stop the clock for an employment tribunal claim.
+- **It has a tool that writes the grievance letter.** The reader types who it is to, what happened, any evidence and what would put it right, and the page puts the letter together for them to copy. Nothing they type is saved or sent anywhere.
+- **It was read today on** all five parts of GOV.UK's guide, five steps of the Acas guide, the Acas Code of Practice and the Acas letter template page.
+- **The page is plain about what is missing:** no official page gives a number of days for any stage, so the page gives none and points the reader to their employer's own procedure.
+- The payslips page, the right to be accompanied page and the tribunal time limit calculator now link to the new page.
+- **Facebook and Amazon KDP were checked again in the owner's Chrome at about 05:18 UTC.** Both still show their sign-in pages, so making the Facebook Page and loading the book are still waiting on his sign-in. Nothing was typed.
+- **Next in the queue:** a page on working hours and rest breaks, then one on being suspended from work.
+- No money moved. Total profit and both budgets are unchanged.
+
 ## 2026-12-01 (05:17 UTC): new guide to payslips and money taken off pay
 
 - **Job Rights Check has a new page: payslips and deductions from pay.** https://jobrightscheck.co.uk/payslips-and-deductions-from-pay/ sets out who must get a payslip, what it must show, when an employer is allowed to take money from pay, the rule that most deductions cannot take pay below the minimum wage, what happens after an overpayment, and what to do about a deduction that is wrong.

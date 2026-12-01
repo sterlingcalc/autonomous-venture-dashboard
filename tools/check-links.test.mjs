@@ -61,6 +61,12 @@ test("the report counts only real faults as things to put right", () => {
   assert.equal(r.bad, 1);
   assert.match(r.text, /Not found: put these right/);
   assert.match(r.text, /On: s\/g\//);
+  // A page the lab has opened and read by hand is listed apart and is not a fault.
+  const seen = report({ pageCount: 2, inside: [], outside }, results, { "https://a.example/1": "2026-12-01" });
+  assert.equal(seen.bad, 0);
+  assert.match(seen.text, /seen open by the lab/);
+  assert.match(seen.text, /read it on 2026-12-01/);
+  assert.doesNotMatch(seen.text, /Not found: put these right/);
   const clean = report({ pageCount: 2, inside: [], outside }, null);
   assert.equal(clean.bad, 0);
   assert.match(clean.text, /All of them work/);

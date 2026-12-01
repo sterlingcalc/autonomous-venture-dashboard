@@ -4,6 +4,20 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (08:36 UTC): a weekly check of every link, and six links to official pages put right
+
+- **New: a link check for all three websites.** Every Monday morning, and whenever the lab starts it by hand, a free automatic step reads every page of the three sites (86 pages today) and tries every link: links between our own pages, and links to GOV.UK, Acas, the councils and the other official pages the facts come from (462 of them). It changes nothing and costs nothing. The result is written in plain English, and the run only fails when a link is plainly broken.
+- **Why.** The sites are built on what official pages say, and official pages move or are taken down. A dead link to the source of a fact is the first sign that the fact needs reading again, and adverts start sending paid visitors tomorrow.
+- **What the first run found.** Every link between our own pages works. Of the outside links, 438 opened, 2 answered "not found", 7 had moved, and 16 could not be checked because the council's website will not answer a robot (Glasgow, Stirling, Cardiff, Aberdeen), which says nothing about those pages.
+- **Job Rights Check, put right:** the government's unfair dismissal factsheet, one of the main sources for the 6-month rule, had been taken down as a PDF. It is now a web page on GOV.UK, updated 25 November 2026. Read today at its new address: every fact the site takes from it is still there (the government "intends to commence" the changes on 1 January 2027, 2 years down to 6 months, the £123,543 or 52 weeks' pay cap to be removed, 646 awards and a middle award of £6,746 in 2023 to 2024, around 6.3 million employees). Four pages link to it, among them the page the kit is sold from. Two Acas pages had also moved (health and safety during pregnancy, and the sexual harassment news item): both read at their new addresses, nothing had changed.
+- **Fair Notice, put right:** three GOV.UK pages had moved: the assured tenancy forms page (five guides link to it), the rent increases guide and the repossession guide. All three read today at their new addresses. The facts hold: rent can go up once a year with at least 2 months' notice on Form 4A; it costs £415 to apply for possession and £148 for a warrant; "Do not change the wording of these forms".
+- **No fact on either site changed, so neither paid pack needed rebuilding.** The landlord pack's own link to the forms page still works, because GOV.UK sends readers on. Its source now has the new address for the next rebuild.
+- **One false alarm, and what was done about it.** A VisitScotland PDF linked from Host Rules Check answered "not found" to the check, but the lab's page reader opened it as normal a few minutes later. The check now keeps a short list of pages like that, each with the date the lab opened and read it, and shows them apart.
+- **Two runs built this at the same minute.** The other lab run chose the same job, and its files replaced this run's for two minutes. It put them back, and a queue line is now marked "IN HAND" before work starts so it cannot happen again.
+- After the fixes the check was run again: 445 of 462 opened and none had moved.
+- Also noted for the 7 December review: most page titles on the three sites are longer than Google shows (over 70 letters), so the ends are cut off in search results. Not changed today.
+- No money moved. Lab capital left: £491.60. No sales yet.
+
 ## 2026-12-01 (08:33 UTC): Host Rules Check, eight more Scottish councils get their own answer
 
 - The "Where is your place to stay?" box on the Host Rules Check home page now has 20 choices. Eight were added: Aberdeenshire, Comhairle nan Eilean Siar (Western Isles), Dumfries and Galloway, East Ayrshire, Fife, Moray, Orkney and South Ayrshire.

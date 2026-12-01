@@ -196,7 +196,9 @@ export async function askAll(urls, log = () => {}) {
 
 // ---------- the report ----------
 
-export function report({ pageCount, inside, outside }, results) {
+// 'seen' is opens_for_a_reader from tools/check-links.config.json: pages the robot is told are not found,
+// but which the lab opened and read on the date given. They are listed apart and are not counted as faults.
+export function report({ pageCount, inside, outside }, results, seen = {}) {
   const lines = [];
   const on = (set) => [...set].sort().map((p) => p.replace(/\/?index\.html$/, "/")).join(", ");
   lines.push("## Link check");
@@ -208,13 +210,16 @@ export function report({ pageCount, inside, outside }, results) {
   for (const f of inside) lines.push(`- **${f.page}**: the link \`${f.link}\` ${f.fault}.`);
   let bad = inside.length;
   if (results) {
-    const groups = { gone: [], withdrawn: [], moved: [], refused: [], ok: [] };
-    for (const [url, r] of results) groups[r.verdict].push([url, r]);
+    const groups = { gone: [], withdrawn: [], moved: [], reader: [], refused: [], ok: [] };
+    for (const [url, r] of results) {
+      if (r.verdict === "gone" && seen[url]) groups.reader.push([url, { ...r, why: `${r.why}, but the lab opened and read it on ${seen[url]}` }]);
+      else groups[r.verdict].push([url, r]);
+    }
     for (const g of Object.values(groups)) g.sort((a, b) => a[0].localeCompare(b[0]));
     bad += groups.gone.length + groups.withdrawn.length;
     lines.push("");
     lines.push("### Links to other websites");
-    lines.push(`${results.size} different pages asked for. ${groups.ok.length} opened. ${groups.moved.length} have moved. ${groups.gone.length} were not found. ${groups.withdrawn.length} are marked as withdrawn. ${groups.refused.length} could not be checked from here.`);
+    lines.push(`${results.size} different pages asked for. ${groups.ok.length} opened. ${groups.moved.length} have moved. ${groups.gone.length} were not found. ${groups.withdrawn.length} are marked as withdrawn. ${groups.refused.length + groups.reader.length} could not be checked from here.`);
     const section = (title, list, note) => {
       if (!list.length) return;
       lines.push("");
@@ -225,6 +230,7 @@ export function report({ pageCount, inside, outside }, results) {
     section("Not found: put these right", groups.gone, "The website says the page is not there. Find where it went on the official site, read it, and change the link in the site's build script or facts file.");
     section("Marked as withdrawn: read these again", groups.withdrawn, "GOV.UK still shows the page but says it was withdrawn. Read what replaced it before keeping any fact that came from it.");
     section("Moved: worth pointing at the new address", groups.moved, "These still open, because the website sends the reader on. Read the page at its new address before changing the link.");
+    section("Not found by this check, but seen open by the lab", groups.reader, "The website tells this check the page is not there, yet the lab has opened and read it. Open each one again by hand at the daily review after a weekly run, and take it off the list in tools/check-links.config.json once this check can open it.");
     section("Could not be checked from here", groups.refused, "The website would not answer a robot or was too busy. This says nothing about whether the page is there. Open one in a browser if in doubt.");
   }
   return { text: lines.join("\n") + "\n", bad };
@@ -242,7 +248,9 @@ async function main() {
     if (limit) urls = urls.slice(0, limit);
     results = await askAll(urls, (m) => console.log(m));
   }
-  const { text, bad } = report(found, results);
+  let seen = {};
+  try { seen = JSON.parse(fs.readFileSync(path.join(HERE, "check-links.config.json"), "utf8")).opens_for_a_reader || {}; } catch { /* no list: every "not found" counts */ }
+  const { text, bad } = report(found, results, seen);
   console.log(text);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, text);
   if (bad) { console.log(`${bad} link${bad === 1 ? "" : "s"} to put right.`); process.exit(1); }

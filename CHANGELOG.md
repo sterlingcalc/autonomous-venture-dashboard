@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (08:26 UTC): the three websites now point to each other
+
+- The Fair Notice and Job Rights Check home pages each have one new line pointing to Host Rules Check, and the Host Rules Check home page has one line pointing to both of them.
+- **Why.** Google already lists the Fair Notice home page. A link from a page Google knows is one of the ways it finds a new site, and being listed is half of what Host Rules Check is judged on by 31 January 2027.
+- Only the three home pages changed. No new guide page was added to Fair Notice or Job Rights Check, so the rule set at the daily review is kept.
+- **Next in the queue:** a weekly check that every link from the three sites to an official page still opens.
+- No money moved.
+
 ## 2026-12-01 (08:25 UTC): Host Rules Check gets a "What has changed" page
 
 - **New page: "What has changed: visitor levy news for hosts, newest first".** It lists what the councils' and governments' own pages have said and when, so a host who comes back can see at a glance whether anything is new.

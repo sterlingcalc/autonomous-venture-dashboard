@@ -9002,6 +9002,7 @@ home = f"""
 <h2>Who is this for?</h2>
 <p>People in their first two years in a job who want to know where they stand, and small employers who want to get their dates right before the rule changes. It covers England, Scotland and Wales.</p>
 <p>Renting a home in England? Our sister site <a href="https://fairnoticecheck.co.uk/">Fair Notice</a> has free checkers for eviction notices and rent increases.</p>
+<p>Let a holiday home or a room to visitors? Our sister site <a href="https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/">Host Rules Check</a> shows which places in the UK charge a visitor levy and what a host must do.</p>
 """
 page("", "Job Rights Check: free unfair dismissal checker for the 6-month rule",
      "Free plain-English checker for the unfair dismissal rule change on 1 January 2027 in England, Scotland and Wales. See if you have been in your job long enough to be protected.",

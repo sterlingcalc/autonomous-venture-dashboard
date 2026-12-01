@@ -1073,6 +1073,7 @@ home = f"""<h1>Does my place charge a visitor levy?</h1>
 <p><b>Wales.</b> Each council decides, and the levy is a fixed amount for each person for each night. Hosts in every part of Wales must join a national register by {day(WA["register_by"])}. The Welsh Government's guide says: "{e(WAQ["six_months"])}"</p>
 <h2>Who is this for?</h2>
 <p>People who let a holiday cottage, a flat, a spare room, a B&amp;B, a guest house, a glamping pod or a pitch, and want to know what a visitor levy means for their prices and paperwork. It is written for small hosts, not for hotel chains.</p>
+<p>Let a home to long-term tenants in England too? Our sister site <a href="https://fairnoticecheck.co.uk/">Fair Notice</a> has free checkers for eviction notices and rent increases. Employ staff? <a href="https://jobrightscheck.co.uk/">Job Rights Check</a> has a free checker for the unfair dismissal rule that changes on 1 January 2027.</p>
 <h2 id="sources">Official pages this page is based on</h2>
 <p>All read on {CHECKED}: {a("visitscotland", "VisitScotland's page on the visitor levy")}, the {a("govscot_policy", "Scottish Government's page")}, the {a("wales_steps", "Welsh Government's guide for accommodation providers")}, {a("highland_news_extended", "Highland Council")}, {a("falkirk_news", "Falkirk Council")}, {a("dundee_news", "Dundee City Council")} and the {a("eng_consultation", "UK government's page on a visitor levy in England")}. Each place's guide lists that council's own pages.</p>
 """

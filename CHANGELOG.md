@@ -4,6 +4,10 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 22:09 UTC: new Job Rights Check page, extending a probation period
+
+- **Job Rights Check: new page for small employers, "Extending a probation period: the rules, the timing and the letter"** (https://jobrightscheck.co.uk/extend-probation-period/). The Acas page on extensions was read again today. Its list of what to agree with the employee has five points: the fifth, the possible outcomes at the end, was missing on our probation page and is now there too. The page covers when an extension makes sense, confirming it before the first period ends, how long it can be, absence, family leave, and why it does not move the 6-month point. It ends with the four files from the Six-Month Rule Kit (£19) that fit. Nothing was spent.
+
 ## 2026-12-01 22:08 UTC: Job Rights Check titles for search results
 
 - **Job Rights Check: clearer titles and descriptions for search results.** The home page, the unfair dismissal checker, the sales page and the four pages for employers now have titles of 50 to 63 letters (they were up to 84) and short descriptions that say what the reader gets. On the sales page only the search title and description changed. Both sites' main pages are now done; the longer guide titles wait in the queue. Nothing was spent.

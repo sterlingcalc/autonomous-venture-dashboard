@@ -520,6 +520,7 @@ ALL_PAGES = [
     ("employers-unfair-dismissal-2027/", "Small employers: what to do before 1 January 2027"),
     ("probation-period-rules/", "Probation periods: the rules, and how they fit the 6-month rule"),
     ("probation-review-meeting-letter/", "Probation review meeting letter: what to say, and what Acas expects"),
+    ("extend-probation-period/", "Extending a probation period: the rules, the timing and the letter"),
     ("how-to-dismiss-an-employee-fairly/", "How to dismiss an employee fairly: the steps in the Acas Code"),
     ("unfair-dismissal-changes-2027/", "Compensation limit, written reasons and time limits: the other changes"),
     ("employment-tribunal-time-limit-calculator/", "Employment tribunal time limit calculator"),
@@ -4041,6 +4042,7 @@ g_pb = f"""
 <li><b>Before the first period ends.</b> Acas says to confirm an extension before the original probation period ends, and that "failing to do this could be a breach of contract".</li>
 <li><b>Update the written statement.</b> Acas says to update the employee's written statement of employment particulars within one month.</li>
 <li><b>Time off work.</b> Acas says an employee who has been off work can still pass without an extension, and the employer can use reasonable evidence of performance to decide. If absence means performance cannot be properly assessed, it might be appropriate to extend. Acas says employers must not discriminate in the way they handle extensions due to absence.</li>
+<li><b>The full rules, and what to agree:</b> see <a href="../extend-probation-period/">extending a probation period</a>.</li>
 <li><b>An extension does not move the 6-month point.</b> Protection from unfair dismissal depends on time in the job, not on the probation wording. The tool at the top shows both dates.</li>
 </ul>
 <p>Acas says the plan for an extension should cover:</p>
@@ -4195,6 +4197,87 @@ guide("probation-review-meeting-letter/",
       g_prm, faq_prm,
       ["acas_probation_reviews", "acas_probation_dismissal", "acas_probation_process", "acas_probation_extension", "employer"],
       "", checked=PRM_CHECKED)
+
+# ----- Guide: extending a probation period, for small employers -----
+# Facts: facts.json "probation" (Acas extension page read again on 1 December 2026, see extension_reread).
+EXT_CHECKED = "1 December 2026"
+g_ext = f"""
+<h1>Extending a probation period: the rules, the timing and the letter</h1>
+<p class="lead">If a new starter is not quite there at the end of their probation, Acas says an employer can extend it, but the timing matters: the extension must be confirmed before the original probation ends. This page sets out what Acas says, for small employers in England, Scotland and Wales.</p>
+<dl class="facts">
+<div><dt>Confirm it</dt><dd>Before the first period ends</dd></div>
+<div><dt>In writing</dt><dd>Should be; must be if probation is in the contract</dd></div>
+<div><dt>Written statement</dt><dd>Update it within one month</dd></div>
+<div><dt>Longest extension</dt><dd>No limit set: you decide</dd></div>
+</dl>
+
+<h2>When an extension makes sense</h2>
+<p>Acas says an employer might extend probation when the employee's performance is not satisfactory at the end of probation, and they are likely to improve with more support or training. It says an employer should have clear conditions for when they can extend, explained in the probation policy if there is one.</p>
+
+<h2>The timing: before the first period ends</h2>
+<ul>
+<li><b>Confirm it in time.</b> Acas says the employer must confirm an extension before the original probation period ends: "failing to do this could be a breach of contract".</li>
+<li><b>In writing.</b> Acas says the employer should tell the employee in writing, which could be a letter or email, and must do so if the terms of probation are part of the employee's contract.</li>
+<li><b>The written statement.</b> Acas says to update the employee's written statement of employment particulars within one month. See our page on the <a href="../written-statement-of-employment/">written statement</a>.</li>
+<li><b>Plan the final review early.</b> Holding the last review a week or two before the end date leaves time to write to the employee before it runs out. This is our suggestion, not a rule.</li>
+</ul>
+
+<h2>What to agree with the employee</h2>
+<p>Acas says employers should discuss and agree with the employee:</p>
+<ul>
+{PB_PLAN}
+</ul>
+
+<h2>How long the extension should be</h2>
+<p>Acas says employers can decide how long to extend a probation period for, depending on the circumstances. It gives no maximum, and no limit on how many times. It lists things to consider:</p>
+<ul>
+<li>how long it might take to do more training that's needed</li>
+<li>how much time is realistic for seeing improvement</li>
+<li>if someone needs time to recover and return to work after being off sick</li>
+</ul>
+
+<h2>Absence, family leave and disability</h2>
+<ul>
+<li><b>Time off does not mean an extension.</b> Acas says an employee who has been off work can still pass without an extension, and the employer can use reasonable evidence of performance to decide. Its example: a 6-month probation with 4 months of good performance and then 2 months off sick, where the employer can use the 4 good months to confirm a pass.</li>
+<li><b>When absence means you cannot judge,</b> Acas says it might be appropriate to extend, and that the conditions for extending because of absence should be clearly set out, for example in the written statement, the contract or a policy. It says employers must not discriminate in the way they handle extensions due to absence.</li>
+<li><b>Maternity, adoption or shared parental leave.</b> Acas says to consider first whether there is enough evidence of good performance before the leave, which might mean the employee can still pass. If not, discuss and agree an extension with them as early as possible, when they are planning their leave.</li>
+<li><b>Disabled employees.</b> Acas says employers must make reasonable adjustments.</li>
+</ul>
+
+<h2>The 6-month point does not move</h2>
+<ul>
+<li>From 1 January 2027 protection from unfair dismissal is due to begin after 6 months in a job. It depends on time in the job, not on the probation wording, so <b>an extension does not move that date</b>.</li>
+<li>So if a probation is extended past 6 months, and the rule starts on 1 January 2027 as planned, a dismissal at the end of it will need a fair reason and a fair process. See <a href="../how-to-dismiss-an-employee-fairly/">dismissing an employee fairly</a>.</li>
+<li>The tool on our <a href="../probation-period-rules/">probation page</a> shows the end of a probation, with any extension, beside the day protection begins.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "Acas says to tell the employee about an extension in writing, before the original probation ends, and to update their written statement within one month. It also says to agree the length, the review points, what needs to improve, the date of the final review and the possible outcomes. That is one letter and a plan, and a record of each review after it.", ["Letter: probation extended", "Probation review record", "Letter: concerns, with an improvement plan", "Letter: probation passed"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>A longest extension, or how many times</b> a probation can be extended.</li>
+<li><b>Whether the employee has to agree.</b> Acas says to "discuss and agree" the plan, but does not say an extension needs the employee's consent. Look at what the contract says.</li>
+<li><b>What happens if the end date passes and nothing is said.</b> Look at the contract, and ask Acas if it matters.</li>
+</ul>
+"""
+faq_ext = [
+    ("Can an employer extend a probation period?",
+     "Acas says an employer might extend probation when the employee's performance is not satisfactory at the end of it and they are likely to improve with more support or training. It says an employer should have clear conditions for when they can extend."),
+    ("When must a probation extension be confirmed?",
+     "Before the original probation period ends. Acas says failing to do this could be a breach of contract. It says to tell the employee in writing, and to update their written statement of employment particulars within one month."),
+    ("How long can a probation be extended for?",
+     "Acas says employers can decide, depending on the circumstances, such as how long more training will take, how much time is realistic for improvement, or time to recover after being off sick. It gives no maximum."),
+    ("Can probation be extended because someone was off sick?",
+     "Acas says an employee who has been off work can still pass without an extension, using reasonable evidence of their performance. If absence means performance cannot be properly assessed, it might be appropriate to extend. Employers must not discriminate in the way they handle extensions due to absence."),
+    ("Does extending probation delay unfair dismissal protection?",
+     "No. From 1 January 2027 protection is due to begin after 6 months in the job, whatever the probation wording says. An extension does not move that date."),
+]
+guide("extend-probation-period/",
+      "Extending a probation period: rules, timing and the letter",
+      "What Acas says about extending probation: when it makes sense, confirming it before the first period ends, what to agree, how long, absence and the 2027 change.",
+      g_ext, faq_ext,
+      ["acas_probation_extension", "acas_probation_process", "acas_probation_reviews", "employer", "factsheet"],
+      "", checked=EXT_CHECKED)
 
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
@@ -9057,6 +9140,7 @@ home = f"""
 <a href="first-six-months-in-a-job/"><b>Your first 6 months in a job</b>The rights you have from day one, the notice you must get, what probation does and does not change, and the day your protection begins.</a>
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
+<a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
 <a href="how-to-dismiss-an-employee-fairly/"><b>How to dismiss an employee fairly</b>The steps in the Acas Code of Practice: the facts, the letter, the meeting, the right to a companion, warnings and appeals. With a list to tick through.</a>
 <a href="employers-unfair-dismissal-2027/"><b>Small employers: before 1 January 2027</b>Which staff are covered on the day, December dismissals, probation, fair reasons and a short list to work through.</a>
 <a href="employment-tribunal-time-limit-calculator/"><b>Tribunal time limit calculator</b>The limit for most claims went from 3 months to 6 months on 1 October 2026. Pick the kind of claim, enter the date and see the last day to tell Acas.</a>

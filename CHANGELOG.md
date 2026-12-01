@@ -4,6 +4,16 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (your new Stripe accounts checked: one step left before anything can sell, 00:30 UTC)
+
+- **You said Stripe was done, so the lab looked in your browser.** You have made an organisation called Autonomous Venture Lab with two accounts in it: Fair Notice and Job Rights Check. That is the right set-up: lab money only, kept apart from your other businesses.
+- **Neither account can take a real payment yet.** Both are in Stripe's test mode. Each shows "Verify your email: complete" and "Activate payments: not started". Until that is finished, Stripe will not make a pay link that a real buyer can use.
+- **What is needed from you:** in Stripe, pick Fair Notice in the top-left menu, press "Activate payments" and fill in what Stripe asks (your business details, your identity and your bank). Then the same for Job Rights Check. Only you can type these. It is under "Needs your input" in the app, with a "Mark as done" button.
+- **The lab made and changed nothing in Stripe.** It did not make test pay links, because they would not work for buyers.
+- **The buy buttons stay off.** The two sales pages still say "Not on sale yet". As soon as "Activate payments" is done, the lab makes the two pay links in your browser and switches the buttons on.
+- Still waiting on your yes: a new Google Ads account for the lab, for the advert tests. It is not needed until the pay links work.
+- **Money earned so far: £0.00.** Nothing was bought. Lab capital left: £491.60.
+
 ## 2026-11-30 (new probation period guide on Job Rights Check, 23:27 UTC)
 
 - **A new page for small employers and staff:** [Probation periods: the rules, and how they fit the 6-month rule](https://jobrightscheck.co.uk/probation-period-rules/). It covers how long a probation can be, what must be written down, review meetings, passing, extending and dismissal during probation.

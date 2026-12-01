@@ -953,6 +953,62 @@
       "page_date": "Listed by the council as 14 Sep 2026",
       "read": "2026-12-01",
       "how_read": "a PDF, read by eye in a browser, both pages"
+    },
+    "manchester_abid_home": {
+      "url": "https://manchesterabid.com/",
+      "name": "Manchester Accommodation BID: home page",
+      "page_date": "no date on the page",
+      "read": "2026-12-01",
+      "how_read": "read word for word in the owner's browser"
+    },
+    "manchester_abid_who": {
+      "url": "https://manchesterabid.com/who-we-are/",
+      "name": "Manchester Accommodation BID: Who We Are",
+      "page_date": "no date on the page",
+      "read": "2026-12-01",
+      "how_read": "read word for word in the owner's browser"
+    },
+    "manchester_abid_contributors": {
+      "url": "https://manchesterabid.com/contributors/",
+      "name": "Manchester Accommodation BID: Contributors",
+      "page_date": "no date on the page; its count is given as of September 2026",
+      "read": "2026-12-01",
+      "how_read": "read word for word in the owner's browser"
+    },
+    "liverpool_abid_charge": {
+      "url": "https://liverpoolbidcompany.com/liverpool-abid-charge/",
+      "name": "Liverpool BID Company: Liverpool ABID Charge",
+      "page_date": "no date on the page",
+      "read": "2026-12-01",
+      "how_read": "read word for word in the owner's browser"
+    },
+    "liverpool_abid_statement": {
+      "url": "https://liverpoolbidcompany.com/liverpool-abid-charge-statement-4th-june-2025/",
+      "name": "Liverpool BID Company: Liverpool ABID Charge Statement",
+      "page_date": "4 June 2025",
+      "read": "2026-12-01",
+      "how_read": "read word for word in the owner's browser"
+    },
+    "liverpool_abid_decision": {
+      "url": "https://liverpoolbidcompany.com/uk-government-finds-in-favour-of-liverpools-overnight-levy/",
+      "name": "Liverpool BID Company: UK Government finds in favour of Liverpool's overnight visitor charge",
+      "page_date": "25 November 2025",
+      "read": "2026-12-01",
+      "how_read": "read word for word in the owner's browser"
+    },
+    "liverpool_council_ballot": {
+      "url": "https://liverpool.gov.uk/council/consultation-and-engagement/consultation-results/results-of-the-accommodation-bid-alteration-ballot-on-the-introduction-of-a-visitor-charge-in-liverpool",
+      "name": "Liverpool City Council: Results of the Accommodation BID alteration ballot on the introduction of a visitor charge in Liverpool",
+      "page_date": "no date on the page; the ballot closed on 24 April 2025",
+      "read": "2026-12-01",
+      "how_read": "read word for word in the owner's browser"
+    },
+    "liverpool_express_challenge": {
+      "url": "https://liverpoolexpress.co.uk/council-and-bid-company-respond-to-a-legal-challenge-to-accommodation-bid-visitor-levy/",
+      "name": "Liverpool Express (Liverpool City Council's news site): Council and BID company respond to legal challenge to accommodation bid visitor levy",
+      "page_date": "3 June 2025",
+      "read": "2026-12-01",
+      "how_read": "read word for word in the owner's browser"
     }
   },
   "scotland_overall": {
@@ -3887,6 +3943,68 @@
     "pages_do_not_say": [
       "West Dunbartonshire: any cap on the number of nights.",
       "Highland: a limit on the number of nights. Neither the draft scheme nor the questions and answers gives one."
+    ]
+  },
+  "england_city_charges": {
+    "_read": "2026-12-01",
+    "_about": "The city visitor charges in Manchester and Liverpool, which people often call a tourist tax. They are not the visitor levy: each is a levy on larger hotels and serviced apartments under Business Improvement District law, set up after a vote of those businesses. Read on 1 December 2026 on each BID's own pages and Liverpool City Council's pages, word for word in the owner's browser. Lines under 'quotes' are copied from those pages. The pages name people (board members, a councillor, a chief executive): no names are held here. 'our_sums' are the lab's own.",
+    "sources": [
+      "manchester_abid_home",
+      "manchester_abid_who",
+      "manchester_abid_contributors",
+      "liverpool_abid_charge",
+      "liverpool_abid_statement",
+      "liverpool_abid_decision",
+      "liverpool_council_ballot",
+      "liverpool_express_challenge",
+      "eng_response"
+    ],
+    "manchester": {
+      "charge_gbp": 1,
+      "since": "April 2023",
+      "rateable_value_from_gbp": 75000,
+      "establishments": 83,
+      "establishments_as_of": "September 2026",
+      "ballot": "autumn 2022",
+      "term_years": 5
+    },
+    "liverpool": {
+      "charge_gbp": 2,
+      "since": "2025-06-01",
+      "rateable_value_from_gbp": 45000,
+      "ballot_closed": "2025-04-24",
+      "votes_for": 26,
+      "votes_against": 18,
+      "appeal_rejected_reported": "2025-11-25"
+    },
+    "quotes": {
+      "m_charge": "The above activities are funded by the City Visitor Charge; a supplementary £1 (plus VAT, where applicable) Charge per room/unit per night for guests, added to accommodation costs.",
+      "m_since": "The Charge has been in place since April 2023 and applies to most paid accommodation establishments within the Manchester Accommodation BID zone.",
+      "m_levy": "The equivalent of the Charge is subsequently collected from establishments within the Manchester Accommodation BID zone by way of a statutory BID levy that is used to fund the activities described above.",
+      "m_who": "Any paid accommodation establishment that falls within the Zone and that has a rateable value of £75,000 or more currently collects the City Visitor Charge.",
+      "m_count": "As of September 2026, 83 accommodation establishments meet the above criteria; however, any new hotels opening within its geographical Zone whilst the Manchester Accommodation BID is in place will automatically participate and contribute.",
+      "m_ballot": "It was established following a successful ballot in autumn 2022",
+      "m_term": "A business plan has been developed to support the direction of the Manchester Accommodation BID over its five-year term",
+      "l_charge": "The Liverpool ABID (Accommodation BID) Charge, is a fee of £2 per room or unit per night added to the final bill for guests staying in paid accommodation within the Liverpool Accommodation BID area.",
+      "l_vat": "This Spring, Liverpool’s hotels voted in favour of an overnight visitor charge of £2 per night per room/unit (plus VAT where applicable) to help to support investment in the visitor economy.",
+      "l_not_tax": "This is not a tax. Local authorities raise taxes, central government raises taxes.",
+      "l_change": "The balloted proposal was for the levy to change from a fixed percentage of the hotel or serviced accommodation’s rateable value to an occupation-based levy such that a £2 per night levy would be payable per occupied room, based upon estimated average occupation figures for the sector in Liverpool published by Smith Travel Research (STR) each month.",
+      "l_threshold": "The levy would continue to only be payable in respect of hotel or serviced accommodation with a rateable value of £45,000 or more.",
+      "l_from": "As the proposed alteration was approved in the ballot, the revised BID levy will now take effect from 1st June 2025.",
+      "l_appeal": "Appeal to void the ballot is rejected by Secretary of State.",
+      "l_held": "Since June 2025, when the overnight levy was introduced, the collected levy has been held by the local authority. It will now be released to be invested in accordance with the agreed business plan, as published by the Accommodation BID during the successful ballot."
+    },
+    "pages_do_not_say": [
+      "Whether either charge stops after a number of nights.",
+      "Whether any guests are let off either charge.",
+      "The edges of each zone. Manchester's page has a map that only loads if marketing cookies are accepted, which we declined.",
+      "What a guest can do if they do not want to pay the charge."
+    ],
+    "still_to_read": [
+      "The Manchester Accommodation BID's business plan and annual review, which are files linked from its 'Who We Are' page.",
+      "The Liverpool Accommodation BID's alteration business plan, linked from its statement of 4 June 2025.",
+      "Bournemouth, Christchurch and Poole Council's page on a ballot for an accommodation BID there. It would not open when we tried on 1 December 2026, so nothing about that area is shown here.",
+      "Any other town or city in England with a charge of this kind. We have shown only the two we read on their own pages."
     ]
   }
 }

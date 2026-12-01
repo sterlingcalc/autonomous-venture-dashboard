@@ -195,6 +195,7 @@ ALL_PAGES = [
     ("wales-visitor-levy-council-by-council/", "Wales visitor levy, council by council: Anglesey, Conwy, Gwynedd, Pembrokeshire, Powys"),
     ("visitor-levy-calculator/", "Visitor levy calculator: work out the levy on one stay"),
     ("england-visitor-levy-and-register/", "England: the planned visitor levy and the short-term lets register"),
+    ("tourist-tax-england-manchester-liverpool/", "Tourist tax in England: Manchester's and Liverpool's visitor charges, and the levy that is planned"),
     ("highland-visitor-levy/", "Highland visitor levy: what is proposed, and how to have your say by 10 December 2026"),
     ("fife-visitor-levy/", "Fife visitor levy: what the draft scheme proposes for hosts"),
     ("falkirk-visitor-levy/", "Falkirk visitor levy: what the draft scheme proposes for hosts"),
@@ -1472,6 +1473,7 @@ home = f"""<h1>Does my place charge a visitor levy?</h1>
 <a href="fife-visitor-levy/"><b>Fife</b>Not decided. A draft scheme of £3, £4 or £5 a unit a night is going out to consultation.</a>
 <a href="wales-visitor-levy-council-by-council/"><b>Wales, council by council</b>Only Cardiff has agreed a levy. What Anglesey, Conwy, Gwynedd, Pembrokeshire and Powys have said, and how much warning a council must give.</a>
 <a href="england-visitor-levy-and-register/"><b>England</b>No levy yet. A levy and a register for short-term lets are both planned.</a>
+<a href="tourist-tax-england-manchester-liverpool/"><b>Manchester and Liverpool</b>The £1 and £2 a night charges some hotels add, which people call a tourist tax. Who collects them, and why most holiday lets do not.</a>
 </div>
 <h2 id="tools">Free tools</h2>
 <div class="tools">
@@ -1927,6 +1929,7 @@ en_body = f"""<h1>England: the planned visitor levy and the short-term lets regi
 <p>GOV.UK's pages did not give these on {CHECKED}. We have not guessed them.</p>
 {ul(ER["official_pages_do_not_say"])}
 <h2 id="levy">The visitor levy</h2>
+<p><b>Manchester and Liverpool already have a nightly charge on some hotel stays.</b> It is not this levy. It was set up by hotels themselves under a different law. See <a href="../tourist-tax-england-manchester-liverpool/">tourist tax in England: Manchester and Liverpool</a>.</p>
 {says("The UK government says", ENQ["power"])}
 {says("Its response to the consultation says", ENQ["intention"])}
 <p>The consultation ran from {e(EN["consultation"])}. The government's {a("eng_response", "response")} was added to GOV.UK on {day(EN["response_added"])}. It sets out what the government has decided so far.</p>
@@ -1992,6 +1995,79 @@ en_faq = [
 guide("england-visitor-levy-and-register/", "England: visitor levy plans and the short-term lets register, what is known so far",
       "Plain guide for holiday let hosts in England: the planned visitor levy (no law or start date yet) and the register for short-term lets, expected to begin in March 2027. What is decided and what is not.",
       en_body, en_faq, EN["sources"])
+
+# ---------- England: the city visitor charges in Manchester and Liverpool ----------
+CC = facts["england_city_charges"]
+CCQ = CC["quotes"]
+CCM = CC["manchester"]; CCL = CC["liverpool"]
+assert all(k in SOURCES for k in CC["sources"])
+cc_body = f"""<h1>Tourist tax in England: Manchester's and Liverpool's visitor charges, and the levy that is planned</h1>
+<p class="lead">England has no visitor levy in law. But a guest in a city centre hotel in Manchester or Liverpool already finds a small nightly charge on the bill, and the newspapers call it a tourist tax. It is a different thing from the levies in Scotland and Wales: hotels voted for it themselves, and it applies only to larger places to stay, such as big hotels and serviced apartments. This page sets out what the official pages said on {CHECKED}, and what it means for a small host.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Place</th><th>Charge</th><th>Since</th><th>Who collects it</th></tr></thead>
+<tbody>
+<tr><td class="n">Manchester (the Accommodation BID zone)</td><td>£{CCM["charge_gbp"]} a room or unit a night, plus VAT where it applies</td><td>{e(CCM["since"])}</td><td>Paid accommodation in the zone with a rateable value of £{CCM["rateable_value_from_gbp"]:,} or more</td></tr>
+<tr><td class="n">Liverpool (the Accommodation BID area)</td><td>£{CCL["charge_gbp"]} a room or unit a night, plus VAT where it applies</td><td>{day(CCL["since"])}</td><td>Hotels and serviced accommodation with a rateable value of £{CCL["rateable_value_from_gbp"]:,} or more</td></tr>
+<tr><td class="n">The rest of England</td><td colspan="3">No visitor levy. One is planned, with no law and no start date yet. See <a href="../england-visitor-levy-and-register/">our England page</a></td></tr>
+</tbody></table></div>
+<p>These are the two places we read on their own official pages. Other places may have a charge of this kind: see <a href="#not-said">what we have not read</a>.</p>
+<h2 id="what-it-is">What kind of charge this is</h2>
+<p>Each charge comes from a Business Improvement District, or BID: an area where businesses vote to pay a levy into a shared pot and decide together how it is spent. An accommodation BID is one for businesses that provide places to stay.</p>
+<p>The Manchester Accommodation BID explains how the money moves: "{e(CCQ["m_levy"])}" So the hotel owes the BID levy. The line on the guest's bill is how the hotel covers it.</p>
+<p>The Liverpool BID Company says of its charge: "{e(CCQ["l_not_tax"])}"</p>
+<p>That is the difference from Scotland and Wales, where a council brings in a levy under an Act and small hosts are covered as well as hotels. See <a href="../">the lookup</a> for those places.</p>
+<h2 id="manchester">Manchester: the City Visitor Charge</h2>
+<p>The Manchester Accommodation BID says: "{e(CCQ["m_charge"])}"</p>
+<p>And: "{e(CCQ["m_since"])}"</p>
+<ul>
+<li><b>Who collects it.</b> "{e(CCQ["m_who"])}"</li>
+<li><b>How many places.</b> "{e(CCQ["m_count"])}"</li>
+<li><b>How it began.</b> The BID says of itself: "{e(CCQ["m_ballot"])}". Its page speaks of a {CCM["term_years"]}-year term.</li>
+</ul>
+<p>By our own sum, where VAT applies at 20% the charge comes to £{CCM["charge_gbp"] * 1.2:.2f} a room a night.</p>
+<h2 id="liverpool">Liverpool: the ABID Charge</h2>
+<p>The Liverpool BID Company says: "{e(CCQ["l_charge"])}"</p>
+<p>Its statement of 4 June 2025 says: "{e(CCQ["l_vat"])}"</p>
+<p>Liverpool City Council ran the vote. Its {a("liverpool_council_ballot", "page on the result")} says:</p>
+<ul>
+<li><b>What changed.</b> "{e(CCQ["l_change"])}"</li>
+<li><b>Who pays the levy.</b> "{e(CCQ["l_threshold"])}"</li>
+<li><b>The vote.</b> {CCL["votes_for"]} in favour and {CCL["votes_against"]} against, in a ballot that closed on {day(CCL["ballot_closed"])}.</li>
+<li><b>From when.</b> "{e(CCQ["l_from"])}"</li>
+</ul>
+<p>As we read that, a hotel's bill from the BID in Liverpool is worked out from average occupancy figures for the city, not from a count of its own guests.</p>
+<p><b>The vote was challenged, and the challenge failed.</b> The council's news site said on 3 June 2025 that a request had been made to the Secretary of State for the ballot result to be voided, and that the levy stayed in force in the meantime. The Liverpool BID Company's {a("liverpool_abid_decision", "news page of 25 November 2025")} is headed: "{e(CCQ["l_appeal"])}" It adds: "{e(CCQ["l_held"])}"</p>
+<p>By our own sum, where VAT applies at 20% the charge comes to £{CCL["charge_gbp"] * 1.2:.2f} a room a night.</p>
+<h2 id="small-hosts">If you let a holiday home, a flat or rooms there</h2>
+<p>Going by the wording above, the places that collect these charges are the ones inside the zone with a rateable value at or over the line: £{CCM["rateable_value_from_gbp"]:,} in Manchester, £{CCL["rateable_value_from_gbp"]:,} in Liverpool. Liverpool's is worded for hotels and serviced accommodation. In our view a single holiday let will normally be well below those figures.</p>
+<p>If you are near the line, or you run serviced apartments, ask the BID. It will know whether your property is in.</p>
+<p>Do not add a "tourist tax" line to a guest's bill because the hotel down the road has one. These charges belong to the businesses in the BID.</p>
+<h2 id="planned">What the planned levy would change</h2>
+<p>The UK government has said it will give mayors' and other strategic authorities in England the power to bring in a visitor levy. That would be a levy in law, set by a public body, and it is not limited to big hotels. The government's {a("eng_response", "response to its consultation")} says: "{e(ENQ["covers"])}"</p>
+<p>And: "{e(ENQ["percentage"])}"</p>
+<p>So a small host in Greater Manchester or the Liverpool City Region who pays nothing today could be within a levy later, if the mayor there chooses to bring one in. The government says it plans a threshold that would leave out only occasional, informal hosts. There was no law and no start date on {CHECKED}. Our <a href="../england-visitor-levy-and-register/">England page</a> has what has been decided so far, and what has not.</p>
+<h2 id="guests">If you are a guest</h2>
+<ul>
+<li>In Manchester and Liverpool the charge is for each room or unit for each night, not for each person.</li>
+<li>It is added by the place you stay in, if that place is one of those in the BID.</li>
+<li>In Scotland and Wales the rules are different: see our <a href="../visitor-levy-explained-for-guests/">page for guests</a>.</li>
+</ul>
+<h2 id="not-said">What the pages we read do not say</h2>
+<p>The pages we read did not give these on {CHECKED}. We have not guessed them.</p>
+{ul(CC["pages_do_not_say"])}
+<p>Official pages and papers we have not been through:</p>
+{ul(CC["still_to_read"])}"""
+cc_faq = [
+    ("Is there a tourist tax in England?", "There is no visitor levy in law in England. The UK government has said it will give mayoral and other strategic authorities the power to bring one in, with no start date yet. Manchester and Liverpool have a nightly charge that some hotels and serviced apartments add to the bill, set up by the businesses themselves through an accommodation Business Improvement District."),
+    ("How much is the Manchester tourist tax?", "The Manchester Accommodation BID says its City Visitor Charge is a supplementary £1, plus VAT where applicable, per room or unit per night, added to accommodation costs. It has been in place since April 2023."),
+    ("How much is the Liverpool tourist tax?", "The Liverpool BID Company says the Liverpool ABID Charge is a fee of £2 per room or unit per night added to the final bill, plus VAT where applicable. Liverpool City Council says the revised levy took effect from 1 June 2025."),
+    ("Do holiday lets and Airbnb hosts in Manchester have to charge the City Visitor Charge?", "The Manchester Accommodation BID says any paid accommodation establishment within its zone that has a rateable value of £75,000 or more currently collects the charge. A place below that figure, or outside the zone, is not one of those. If you are near the line, ask the BID."),
+    ("Who has to pay Liverpool's £2 charge to the BID?", "Liverpool City Council says the levy is only payable in respect of hotel or serviced accommodation with a rateable value of £45,000 or more."),
+    ("Is the Manchester or Liverpool charge the same as the visitor levy in Scotland?", "No. In Scotland a council brings in a visitor levy under the Visitor Levy (Scotland) Act and it covers small hosts as well as hotels. The Manchester and Liverpool charges are levies on larger hotels and serviced apartments under Business Improvement District law, voted for by those businesses."),
+]
+guide("tourist-tax-england-manchester-liverpool/", "Tourist tax in England: Manchester's £1 and Liverpool's £2 visitor charges explained",
+      "Is there a tourist tax in England? What Manchester's £1 City Visitor Charge and Liverpool's £2 charge are, which hotels collect them, why most holiday lets do not, and what the planned visitor levy would change.",
+      cc_body, cc_faq, CC["sources"])
 
 # ---------- Showing the levy in prices, bookings and bills ----------
 # Every rule on this page is a quoted line from an official page. The "simple way to do it" list is marked as our own suggestions.

@@ -4,6 +4,15 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 11:39 UTC: Host Rules Check, new page on the "tourist tax" in England
+
+- **Published "Tourist tax in England: Manchester's and Liverpool's visitor charges, and the levy that is planned"** (page 31): https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/tourist-tax-england-manchester-liverpool/
+- **Read in the owner's browser, word for word:** the Manchester Accommodation BID's pages, the Liverpool BID Company's pages, Liverpool City Council's page on the ballot result and its news site.
+- **What the page says:** Manchester's City Visitor Charge is £1 a room a night plus VAT where it applies, since April 2023, collected by places in the zone with a rateable value of £75,000 or more. Liverpool's is £2, from 1 June 2025, for hotels and serviced accommodation with a rateable value of £45,000 or more. A challenge to Liverpool's vote was rejected. Neither is the visitor levy, and most holiday lets are below the line. The planned national levy would be different.
+- It is the site's first page built around the words "tourist tax", which is what most people type.
+- Not shown: Bournemouth, Christchurch and Poole (the council's page would not open) and any other place not read on its own page. A re-read is in the queue for 11 January 2027.
+- Linked from the home page and the England page. Tried at phone width in a test browser. Spend: £0.00.
+
 ## 2026-12-01 11:31 UTC: Host Rules Check, new page on long stays
 
 - **Published "Long stays and the visitor levy: limits on nights, place by place"** (page 30): https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/visitor-levy-long-stays-and-night-limits/

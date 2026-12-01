@@ -1719,6 +1719,11 @@
       "url": "https://www.acas.org.uk/pregnancy-at-work/ivf-treatment",
       "name": "Acas: Pregnancy at work, IVF treatment",
       "page_date": "Last updated 2 March 2026"
+    },
+    "acas_constructive": {
+      "url": "https://www.acas.org.uk/dismissals/constructive-dismissal",
+      "name": "Acas: dismissals, constructive dismissal",
+      "page_date": "Last updated 27 October 2026"
     }
   },
   "unfair_dismissal": {
@@ -3202,6 +3207,40 @@
       "The time limit for a claim about pregnancy discrimination. Our tribunal time limit calculator covers the usual one.",
       "What leave there is after a miscarriage. Acas has a separate page on it, which we have not read for this guide. Our page on time off when someone dies covers what we have read.",
       "Any planned change, and which countries the pages cover. Neither is mentioned on the pages read."
+    ]
+  },
+  "constructive_dismissal": {
+    "_read": "Read on 1 December 2026 through a page-reading helper: the Acas page 'Constructive dismissal' (last updated 27 October 2026), GOV.UK's pages 'Unfair and constructive dismissal' and 'What to do if you're dismissed' (no date shown on either), and the Acas page on notice when resigning (24 November 2025). Short phrases in quote marks are the pages' own words; the rest is what the helper reported the pages say. The 6-month qualifying period from 1 January 2027 and the Acas time limits page were read on 30 November 2026 (see unfair_dismissal and time_limits).",
+    "service_years": 2,
+    "short_limit_months": 3,
+    "long_limit_months": 6,
+    "long_limit_from": "2026-10-01",
+    "ni_years": 1,
+    "resign_notice_weeks": 1,
+    "resign_notice_after_months": 1,
+    "quotes": {
+      "what_it_is": "Acas: 'An employee can make a constructive dismissal claim if they resign because they think their employer has seriously breached their employment contract.' 'It could be because of one serious incident or a series of things.' GOV.UK: 'Constructive dismissal is when you're forced to leave your job against your will because of your employer's conduct.' 'Your employer's breach of contract may be one serious incident or a series of incidents' 'that are serious when taken together.'",
+      "examples": "Acas: 'regularly not being paid the agreed amount without a good reason'; 'being bullied or discriminated against'; 'raising a grievance that the employer refuses to look into'; 'making unreasonable changes to working patterns or place of work without agreement'. GOV.UK ('The reasons you leave your job must be serious, for example, they:'): 'do not pay you or suddenly demote you for no reason'; 'force you to accept unreasonable changes to how you work' 'for example, tell you to work night shifts when your contract is only for day work'; 'let other employees harass or bully you'.",
+      "before_resigning": "GOV.UK: 'You should try and sort any issues out by speaking to your employer to solve the dispute.' Acas: 'You can raise a problem informally by talking to your employer.' 'If you've already tried to resolve things informally you can raise a grievance.' 'If you're going to resign, you should get legal advice first.' 'In your resignation letter you should explain clearly your reasons for leaving.' 'If you sign a settlement agreement, you cannot make a constructive dismissal claim to an employment tribunal.'",
+      "when_to_leave": "GOV.UK: 'If you do have a case for constructive dismissal, you should leave your job immediately' 'your employer may argue that, by staying, you accepted the conduct or treatment.' Acas: 'If there's been a serious breach of contract you may want to leave your job straight away' 'instead of working your notice period.' 'Doing this could be a breach of your employment contract but it can be justified sometimes.' 'You should get legal advice.' Acas on resigning: 'If they have worked for at least 1 month, they must give a minimum of 1 weeks' notice.' 'If the employer has already seriously breached the contract in some way, the employee could be entitled to leave without working the contractual amount of notice.'",
+      "who_can_claim": "Acas: 'You usually have the right to make a constructive dismissal claim to an employment tribunal if you have:' 'the legal status of employee' 'worked for your employer for 2 years'. 'In some situations, you might be able to claim constructive dismissal with less than 2 years' service.' The reasons it lists: pregnancy, childbirth or maternity leave; health and safety; whistleblowing; asserting your rights under the Working Time Regulations; asserting your right to the National Minimum Wage. GOV.UK (what to do): the minimum period is 'normally 2 years'. 'In Northern Ireland, the qualifying period is normally 1 year.'",
+      "time_limit": "Acas: 'There are strict time limits for making a claim to an employment tribunal.' 'You might only have 3 months minus 1 day from either:' 'the last day of your notice period' or 'the day you resigned, if you did not give your employer notice'. GOV.UK (what to do): 'In unfair dismissal claims you usually have to make the claim to a tribunal within 6 months of being dismissed.' 'If you were dismissed before 1 October 2026, you may need to make a claim within 3 months.'",
+      "hard_to_win": "Acas: 'a constructive dismissal claim can be difficult to win at an employment tribunal.'"
+    },
+    "where_the_pages_differ": [
+      "The time limit. The Acas constructive dismissal page says you might only have 3 months minus 1 day. GOV.UK says unfair dismissal claims usually have to be made within 6 months, or 3 months if you were dismissed before 1 October 2026. The Acas page on time limits says 6 months minus 1 day for most claims where the problem happened on or after 1 October 2026. None of them says in so many words which limit covers a constructive dismissal after that date, so treat the earlier date as the safe one.",
+      "Time in the job. The Acas constructive dismissal page, last updated 27 October 2026, says you usually need to have worked for your employer for 2 years, and GOV.UK's page on what to do says normally 2 years. Neither mentions 1 January 2027, when the government says the qualifying period for unfair dismissal falls to 6 months.",
+      "When to leave. GOV.UK says that if you do have a case you should leave your job immediately. Acas says you may want to leave straight away instead of working your notice, that doing so could be a breach of your contract, and that you should get legal advice.",
+      "What it is. Acas describes it as resigning because you think your employer has seriously breached your contract. GOV.UK describes it as being forced to leave your job against your will because of your employer's conduct.",
+      "The examples. Acas lists an employer refusing to look into a grievance. GOV.UK lists being suddenly demoted for no reason. Each list has examples the other does not."
+    ],
+    "official_pages_do_not_say": [
+      "Whether the 6-month qualifying period that starts on 1 January 2027 covers a constructive dismissal claim. The pages read do not say so in so many words. Ask Acas.",
+      "How long is too long to stay before resigning. GOV.UK says only that your employer may argue that by staying you accepted the treatment.",
+      "How much compensation a tribunal might award for constructive dismissal.",
+      "What evidence to keep. The pages read do not list any.",
+      "Whether a resignation given in the heat of the moment can be taken back.",
+      "What 'the last straw' means. The pages read do not use the phrase."
     ]
   }
 }

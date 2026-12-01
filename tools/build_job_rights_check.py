@@ -274,6 +274,7 @@ checker = f"""
 <li><b>Telling Acas pauses the clock</b> until early conciliation ends, but only if you tell Acas inside your time limit.</li>
 <li>One Acas page, on unfair dismissal, still said "3 months minus 1 day" when we read it on {CHECKED}. Its newer page on time limits and the government pages all say 6 months. If in doubt, ask Acas. <a href="../unfair-dismissal-changes-2027/#rules-tool">Work out your own date</a>.</li>
 <li>Once you get your certificate from Acas, you have at least 1 month left to make the claim.</li>
+<li><b>Did you resign because of how you were treated?</b> See our page on <a href="../constructive-dismissal/">constructive dismissal</a>.</li>
 </ul>
 
 <h2 id="employers">If you employ people</h2>
@@ -526,6 +527,7 @@ ALL_PAGES = [
     ("changes-to-employment-contract/", "Changes to your employment contract: can my employer change my pay or hours?"),
     ("sick-leave-and-fit-notes/", "Sick leave and fit notes: when you need one and going back to work"),
     ("pregnancy-at-work/", "Pregnancy at work: your rights, antenatal appointments and telling your employer"),
+    ("constructive-dismissal/", "Constructive dismissal: what counts, what to do first and the time limit"),
 ]
 
 # A short pointer to the neonatal care page, shown on the maternity, paternity, shared parental and adoption pages.
@@ -6838,6 +6840,7 @@ g_gr = f"""
 <li>The Code says a tribunal can adjust an award by up to {GR["code_percent"]} per cent for an unreasonable failure to follow it, and can reduce an award by up to {GR["code_percent"]} per cent where an employee has unreasonably failed to follow it.</li>
 <li>Acas says a tribunal will take into account whether an employee has a genuine reason for not following a formal procedure.</li>
 <li>Acas says that if the problem is not resolved, the employee could in some cases make a claim to an employment tribunal.</li>
+<li><b>Thinking of resigning over it?</b> Read our page on <a href="../constructive-dismissal/">constructive dismissal</a> first.</li>
 </ul>
 
 <h2>If several people have the same grievance</h2>
@@ -7801,7 +7804,7 @@ g_ct = f"""
 <li><b>Unlawful deduction from wages,</b> if the change affects your pay. See our page on <a href="../payslips-and-deductions-from-pay/">payslips and deductions from pay</a>.</li>
 <li><b>Discrimination.</b> Acas lists this as a possible claim.</li>
 <li><b>Unfair dismissal while still in the job.</b> Acas says that if an imposed change makes your terms significantly worse than before, you might be able to claim unfair dismissal while continuing to work under the changed terms. It calls this "a very complex claim to make."</li>
-<li><b>Resigning.</b> Acas says that if you believe an imposed change seriously breaches your contract, you might be able to resign and claim constructive dismissal. It warns: "Before resigning, you should get legal advice." and "A constructive dismissal claim can be very difficult to win at a tribunal."</li>
+<li><b>Resigning.</b> Acas says that if you believe an imposed change seriously breaches your contract, you might be able to resign and claim constructive dismissal. It warns: "Before resigning, you should get legal advice." and "A constructive dismissal claim can be very difficult to win at a tribunal." Our page on <a href="../constructive-dismissal/">constructive dismissal</a> has more.</li>
 <li>Our <a href="../employment-tribunal-time-limit-calculator/">tribunal time limit calculator</a> shows the usual deadline, and the <a href="../unfair-dismissal-checker/">unfair dismissal checker</a> shows whether you have been in the job long enough.</li>
 </ul>
 
@@ -8254,6 +8257,189 @@ guide("pregnancy-at-work/",
       "Plain-English guide to your rights at work when pregnant: when to tell your employer, paid time off for antenatal appointments, the health and safety check, sickness, IVF, and protection from dismissal. With a tool for the dates.",
       g_pw, faq_pw, [], PW_JS, checked=PW_CHECKED, sources_html=PW_SOURCES)
 
+# ---------- Constructive dismissal ----------
+# How the tool counts (see constructive_dismissal in facts.json): the last day of the job is the last day of the notice period, or the
+# day of resigning if no notice was given (Acas). The shorter limit is 3 months minus 1 day from that day (Acas constructive dismissal
+# page). The longer one is 6 months minus 1 day, shown only for a job that ends on or after 1 October 2026 (GOV.UK and the Acas time
+# limits page). The count is Acas's own: add the calendar months, then take off 1 day. The pages do not say in so many words which
+# limit covers a constructive dismissal, so the tool leads with the earlier date. Time in the job is checked against the 2 years on
+# the Acas page, with the planned 6 months from 1 January 2027 shown as something to ask Acas about.
+CD = facts["constructive_dismissal"]
+CD_CHECKED = "1 December 2026"
+CD_NOT = "\n".join(f"<li>{e(x)}</li>" for x in CD["official_pages_do_not_say"])
+CD_DIFFER = "\n".join(f"<li>{e(x)}</li>" for x in CD["where_the_pages_differ"])
+CD_JS = DATE_JS + """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var YRS=__YRS__,SHORT=__SHORT__,LONG=__LONG__,OCT=parseDay('__OCT__'),CHANGE=parseDay('__CHANGE__'),NEAR=8;
+var CHECKER='Our <a href="../unfair-dismissal-checker/">unfair dismissal checker</a> has the detail.';
+function limitDay(d,m){return addDays(addMonths(d,m),-1);}
+function box(cls,big,items){
+  var h='<div class="result '+cls+'"><div class="big">'+big+'</div>';
+  if(items&&items.length)h+='<ul>'+items.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>';
+  $('cdout').innerHTML=h+'</div>';$('cdout').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+$('cdgo').addEventListener('click',function(){
+  var st=parseDay($('cdstart').value),en=parseDay($('cdend').value),t=todayDay(),items=[];
+  if(!en){box('warn','Enter the last day of the job',['Use the last day of your notice period. If you resigned with no notice, use the day you resigned. You can also try a date you are thinking about.']);return;}
+  if(st&&st>en){box('warn','Check the dates',['The job started after the day it ended.']);return;}
+  var sh=limitDay(en,SHORT),lo=limitDay(en,LONG),late=en>=OCT,cls='warn',big;
+  if(sh>=t)big='Work to '+nice(sh)+' as the last day to tell Acas';
+  else if(late&&lo>=t){cls='bad';big='The shorter time limit passed on '+nice(sh);}
+  else{cls='bad';big='The time limit looks to have passed';}
+  items.push('<b>The shorter limit:</b> the Acas page on constructive dismissal says you might only have '+SHORT+' months minus 1 day from the last day of your notice period, or from the day you resigned if you gave no notice. By our count that is <b>'+nice(sh)+'</b>.');
+  if(late)items.push('<b>The longer limit:</b> GOV.UK says unfair dismissal claims usually have to be made within '+LONG+' months if you were dismissed on or after 1 October 2026. Counted the way Acas counts, that is <b>'+nice(lo)+'</b>. The official pages do not say in so many words which limit covers a constructive dismissal, so work to the earlier date and ask Acas.');
+  else items.push('The job ended before 1 October 2026. GOV.UK says that for a dismissal before that day you may need to make a claim within '+SHORT+' months.');
+  if(cls==='bad'){
+    if(late&&lo>=t)items.push('<b>Contact Acas today.</b> The longer limit may still be open, but only Acas or a tribunal can tell you which one applies.');
+    else items.push('<b>Contact Acas today.</b> Acas says you can still make a claim after the limit has passed and it is up to the judge whether to accept it, but in most cases time limits are strictly enforced.');
+  }
+  items.push('<b>You must tell Acas before you can make a claim.</b> Our <a href="../employment-tribunal-time-limit-calculator/">tribunal time limit calculator</a> explains how telling Acas pauses the clock.');
+  if(st){
+    var two=addMonths(st,YRS*12),six=addMonths(st,6);
+    if(en>=two)items.push('<b>Time in the job:</b> '+YRS+' years or more on that day, which the Acas page says you usually need.');
+    else if(en>=CHANGE&&en>=six)items.push('<b>Time in the job:</b> less than '+YRS+' years on that day, but 6 months or more. The Acas constructive dismissal page still says you usually need '+YRS+' years. The government says the qualifying period for unfair dismissal falls to 6 months for jobs that end on or after 1 January 2027. The pages we read do not say in so many words that this covers constructive dismissal, so ask Acas. '+CHECKER);
+    else if(Math.round(((en>=CHANGE?six:two)-en)/86400000)<=NEAR)items.push('<b>Time in the job:</b> a few days short of '+(en>=CHANGE?'6 months':YRS+' years')+' on that day. A few days can decide it, so ask Acas whether you have long enough. '+CHECKER);
+    else items.push('<b>Time in the job:</b> less than '+(en>=CHANGE?'6 months':YRS+' years')+' on that day. Acas says you usually need '+YRS+' years, but that in some situations you might be able to claim with less. The reasons it lists are to do with pregnancy or maternity leave, health and safety, whistleblowing, working time rights and the minimum wage.'+(en<CHANGE?' The government says the qualifying period for unfair dismissal falls to 6 months for jobs that end on or after 1 January 2027. '+CHECKER:''));
+  }else items.push('<b>Time in the job:</b> enter the day the job started to see whether you would have the '+YRS+' years the Acas page says you usually need.');
+  items.push('<b>This tool only works out dates.</b> It cannot tell you whether you have a case. Acas says a constructive dismissal claim can be difficult to win, and to get legal advice before you resign.');
+  box(cls,big,items);
+});
+})();
+"""
+CD_JS = (CD_JS.replace("__YRS__", str(CD["service_years"])).replace("__SHORT__", str(CD["short_limit_months"])).replace("__LONG__", str(CD["long_limit_months"]))
+         .replace("__OCT__", CD["long_limit_from"]).replace("__CHANGE__", facts["unfair_dismissal"]["starts"]))
+g_cd = f"""
+<h1>Constructive dismissal: resigning because of how your employer treated you</h1>
+<p class="lead">Constructive dismissal is when you resign because your employer has seriously breached your contract. Acas says it can be a difficult claim to win, and the official advice is to try to sort the problem out and get legal advice before you resign. This page sets out what Acas and GOV.UK say counts, what to do first, when to leave, who can claim and the time limit, in plain English.</p>
+<dl class="facts">
+<div><dt>What it is</dt><dd>Resigning over a serious breach of your contract</dd></div>
+<div><dt>Before you resign</dt><dd>Talk to your employer, raise a grievance, get legal advice</dd></div>
+<div><dt>Time in the job</dt><dd>Usually {CD["service_years"]} years, Acas says</dd></div>
+<div><dt>Time limit</dt><dd>Acas says you might only have {CD["short_limit_months"]} months minus 1 day</dd></div>
+</dl>
+
+<div class="card" id="dates-tool">
+<h2 style="margin-top:0">The dates that matter if you resign</h2>
+<label for="cdstart">The day the job started<span class="hint">You can leave this empty and just see the time limit.</span></label>
+<input type="date" id="cdstart">
+<label for="cdend">The last day of the job<span class="hint">The last day of your notice period. If you resigned with no notice, the day you resigned. You can try a date you are thinking about.</span></label>
+<input type="date" id="cdend">
+<button id="cdgo" type="button">Show my dates</button>
+<div id="cdout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer. The tool is for England, Scotland and Wales.</p>
+
+<h2 id="what-it-is">What constructive dismissal is</h2>
+<ul>
+<li>Acas says: "An employee can make a constructive dismissal claim if they resign because they think their employer has seriously breached their employment contract."</li>
+<li>GOV.UK says: "Constructive dismissal is when you're forced to leave your job against your will because of your employer's conduct."</li>
+<li><b>It must be serious.</b> GOV.UK says the reasons you leave your job must be serious.</li>
+<li><b>One thing or several.</b> Acas says: "It could be because of one serious incident or a series of things." GOV.UK says the breach may be one serious incident or a series of incidents "that are serious when taken together."</li>
+</ul>
+
+<h2 id="examples">Examples the official pages give</h2>
+<p>Acas lists:</p>
+<ul>
+<li>"regularly not being paid the agreed amount without a good reason"</li>
+<li>"being bullied or discriminated against"</li>
+<li>"raising a grievance that the employer refuses to look into"</li>
+<li>"making unreasonable changes to working patterns or place of work without agreement"</li>
+</ul>
+<p>GOV.UK's examples are an employer who does any of these:</p>
+<ul>
+<li>"do not pay you or suddenly demote you for no reason"</li>
+<li>"force you to accept unreasonable changes to how you work", for example telling you to work night shifts when your contract is only for day work</li>
+<li>"let other employees harass or bully you"</li>
+</ul>
+<p>Our pages on <a href="../payslips-and-deductions-from-pay/">payslips and deductions from pay</a> and <a href="../changes-to-employment-contract/">changes to your employment contract</a> cover the first steps for pay that is short and for a change you did not agree to.</p>
+
+<h2 id="before-you-resign">What to do before you resign</h2>
+<ul>
+<li><b>Talk to your employer.</b> GOV.UK says: "You should try and sort any issues out by speaking to your employer to solve the dispute." Acas says: "You can raise a problem informally by talking to your employer."</li>
+<li><b>Then raise a grievance.</b> Acas says: "If you've already tried to resolve things informally you can raise a grievance." Our page on <a href="../raise-a-grievance-at-work/">raising a grievance</a> has the steps and a letter you can use.</li>
+<li><b>Get legal advice first.</b> Acas says: "If you're going to resign, you should get legal advice first."</li>
+<li><b>Say why in your resignation letter.</b> Acas says: "In your resignation letter you should explain clearly your reasons for leaving."</li>
+<li><b>A settlement agreement ends the claim.</b> Acas says: "If you sign a settlement agreement, you cannot make a constructive dismissal claim to an employment tribunal."</li>
+</ul>
+
+<h2 id="when-to-leave">When to leave, and notice</h2>
+<ul>
+<li><b>Staying can count against you.</b> GOV.UK says that if you do have a case for constructive dismissal, "you should leave your job immediately". Its reason: "your employer may argue that, by staying, you accepted the conduct or treatment."</li>
+<li><b>Leaving without working your notice.</b> Acas says: "If there's been a serious breach of contract you may want to leave your job straight away", instead of working your notice period.</li>
+<li><b>That has a risk.</b> Acas says: "Doing this could be a breach of your employment contract but it can be justified sometimes." It adds: "You should get legal advice."</li>
+<li><b>The usual rule on notice.</b> Acas says an employee who has worked for at least {CD["resign_notice_after_months"]} month must give at least {CD["resign_notice_weeks"]} week's notice. It lists a serious breach of contract by the employer among the exceptions. Our <a href="../notice-period-calculator/">notice period calculator</a> shows the notice when you resign.</li>
+</ul>
+
+<h2 id="who-can-claim">Who can claim</h2>
+<ul>
+<li>Acas says you usually have the right to make a constructive dismissal claim to an employment tribunal if you have "the legal status of employee" and have "worked for your employer for {CD["service_years"]} years".</li>
+<li><b>With less than {CD["service_years"]} years.</b> Acas says: "In some situations, you might be able to claim constructive dismissal with less than 2 years' service." The reasons it lists are pregnancy, childbirth or maternity leave; health and safety; whistleblowing; asserting your rights under the Working Time Regulations; and asserting your right to the National Minimum Wage.</li>
+<li><b>From 1 January 2027.</b> The government says the qualifying period for unfair dismissal falls from 2 years to 6 months for jobs that end on or after that day. The Acas constructive dismissal page does not mention this yet, so ask Acas whether it covers you. Our <a href="../unfair-dismissal-checker/">unfair dismissal checker</a> works out the dates.</li>
+<li><b>Northern Ireland.</b> GOV.UK says: "In Northern Ireland, the qualifying period is normally {CD["ni_years"]} year."</li>
+</ul>
+
+<h2 id="time-limit">The time limit</h2>
+<ul>
+<li>Acas says: "There are strict time limits for making a claim to an employment tribunal."</li>
+<li><b>The Acas constructive dismissal page</b> says you might only have {CD["short_limit_months"]} months minus 1 day from the last day of your notice period, or from the day you resigned if you did not give your employer notice.</li>
+<li><b>GOV.UK</b> says: "In unfair dismissal claims you usually have to make the claim to a tribunal within {CD["long_limit_months"]} months of being dismissed." It adds that if you were dismissed before 1 October 2026 you may need to claim within 3 months.</li>
+<li><b>Work to the earlier date.</b> The official pages do not say in so many words which limit covers a constructive dismissal. The tool at the top of this page shows both dates.</li>
+<li>For other kinds of claim, use our <a href="../employment-tribunal-time-limit-calculator/">tribunal time limit calculator</a>.</li>
+</ul>
+
+<h2 id="hard-to-win">How hard it is to win</h2>
+<ul>
+<li>Acas says "a constructive dismissal claim can be difficult to win at an employment tribunal."</li>
+<li>Both official sources say to try to sort the problem out with your employer first, and Acas says to get legal advice before you resign.</li>
+<li><b>If you were dismissed rather than resigned,</b> see our guide to <a href="../how-to-dismiss-an-employee-fairly/">what a fair dismissal looks like</a>.</li>
+</ul>
+
+<h2>For employers</h2>
+<ul>
+<li><b>Look into every grievance.</b> Refusing to look into one is among the examples Acas gives of a serious breach.</li>
+<li><b>Pay what was agreed.</b> Regularly not paying the agreed amount without a good reason is another.</li>
+<li><b>Do not change hours, shifts or place of work without agreement.</b> Our page on <a href="../changes-to-employment-contract/">changes to an employment contract</a> sets out how to do it properly.</li>
+<li><b>Deal with bullying and harassment.</b> GOV.UK's examples include an employer who lets other employees harass or bully someone.</li>
+<li><b>Read a resignation letter carefully.</b> Acas tells employees to explain clearly in it why they are leaving.</li>
+</ul>
+
+<h2>Where the official pages differ</h2>
+<ul>
+{CD_DIFFER}
+</ul>
+
+<h2>What the official pages do not say</h2>
+<ul>
+{CD_NOT}
+</ul>
+"""
+faq_cd = [
+    ("What is constructive dismissal?",
+     "Acas says an employee can make a constructive dismissal claim if they resign because they think their employer has seriously breached their employment contract. GOV.UK describes it as being forced to leave your job against your will because of your employer's conduct."),
+    ("What counts as constructive dismissal?",
+     "Acas's examples are regularly not being paid the agreed amount without a good reason, being bullied or discriminated against, raising a grievance that the employer refuses to look into, and unreasonable changes to working patterns or place of work without agreement. GOV.UK says the reasons must be serious."),
+    ("Should I resign straight away?",
+     "GOV.UK says that if you do have a case you should leave your job immediately, because your employer may argue that by staying you accepted the treatment. Acas says that if you are going to resign you should get legal advice first, and that leaving without working your notice could be a breach of your contract."),
+    ("How long do I need to have worked there to claim constructive dismissal?",
+     "Acas says you usually need the legal status of employee and to have worked for your employer for 2 years, with some exceptions. The government says the qualifying period for unfair dismissal falls to 6 months for jobs that end on or after 1 January 2027. The Acas constructive dismissal page does not mention this yet, so ask Acas."),
+    ("What is the time limit for a constructive dismissal claim?",
+     "The Acas constructive dismissal page says you might only have 3 months minus 1 day from the last day of your notice period, or from the day you resigned if you gave no notice. GOV.UK says unfair dismissal claims usually have to be made within 6 months. The pages differ, so work to the earlier date and ask Acas."),
+    ("Is constructive dismissal hard to prove?",
+     "Acas says a constructive dismissal claim can be difficult to win at an employment tribunal. It says to raise the problem with your employer, raise a grievance if that does not work, and get legal advice before you resign."),
+]
+CD_SOURCES = (
+    f'<p>Sources: Acas on <a href="{SRC["acas_constructive"]}" rel="noopener">constructive dismissal</a> (last updated 27 October 2026) and '
+    f'<a href="{SRC["acas_notice_resign"]}" rel="noopener">notice when resigning</a> (24 November 2025); GOV.UK on '
+    f'<a href="{SRC["govuk_unfair"]}" rel="noopener">unfair and constructive dismissal</a> and '
+    f'<a href="{SRC["govuk_what_to_do"]}" rel="noopener">what to do if you are dismissed</a> (no date shown on either page). Checked on {CD_CHECKED}. '
+    f'The change on 1 January 2027 is from the government\'s <a href="{SRC["employee"]}" rel="noopener">guide for employees</a>, and the way the time limit is counted is from the Acas page on '
+    f'<a href="{SRC["acas_time_limits"]}" rel="noopener">tribunal time limits</a>, both checked on 30 November 2026.</p>')
+guide("constructive-dismissal/",
+      "Constructive dismissal: what counts, what to do first and the time limit",
+      "Plain-English guide to constructive dismissal: what Acas and GOV.UK say counts as a serious breach, what to do before you resign, when to leave, who can claim and the time limit. With a tool for the dates.",
+      g_cd, faq_cd, [], CD_JS, checked=CD_CHECKED, sources_html=CD_SOURCES)
+
 # ---------- Home ----------
 home = f"""
 <h1>Check your job rights, free</h1>
@@ -8297,6 +8483,7 @@ home = f"""
 <a href="changes-to-employment-contract/"><b>Changes to your contract</b>When an employer can change your pay, hours or place of work, what to do if you do not agree, and fire and rehire, with a tool that writes a "working under protest" letter.</a>
 <a href="sick-leave-and-fit-notes/"><b>Sick leave and fit notes</b>Self-certifying for 7 days, when you need a fit note, what it says, going back to work and holiday while off sick, with a tool for the dates.</a>
 <a href="pregnancy-at-work/"><b>Pregnancy at work</b>When to tell your employer, paid time off for antenatal appointments, the safety check of your job, sickness and protection from dismissal, with a tool for the dates.</a>
+<a href="constructive-dismissal/"><b>Constructive dismissal</b>Resigning because of how your employer treated you: what counts, what to do before you resign, who can claim and the time limit, with a tool for the dates.</a>
 <a href="unfair-dismissal-changes-2027/"><b>The other changes</b>The limit on compensation goes, written reasons after 6 months, spent convictions, and 6 months to claim. With a tool for your own date.</a>
 </div>
 
@@ -8331,7 +8518,7 @@ urls = [""] + [p for p, _ in ALL_PAGES] + [SHOP_PATH]
 # Pages whose facts were read on a later day than CHECKED carry their own date.
 LASTMOD = {"how-to-dismiss-an-employee-fairly/": "2026-12-01", "neonatal-care-leave-pay-calculator/": "2026-12-01",
            "paternity-pay-calculator/": "2026-12-01", "shared-parental-leave-pay-calculator/": "2026-12-01", "adoption-pay-leave-calculator/": "2026-12-01",
-           "bereaved-partners-paternity-leave/": "2026-12-01", "unpaid-parental-leave/": "2026-12-01", "carers-leave/": "2026-12-01", "time-off-for-dependants/": "2026-12-01", "flexible-working-request/": "2026-12-01", "time-off-for-bereavement/": "2026-12-01", "zero-hours-contracts/": "2026-12-01", "written-statement-of-employment/": "2026-12-01", "right-to-be-accompanied/": "2026-12-01", "payslips-and-deductions-from-pay/": "2026-12-01", "raise-a-grievance-at-work/": "2026-12-01", "working-hours-and-rest-breaks/": "2026-12-01", "suspended-from-work/": "2026-12-01", "redundancy-rights/": "2026-12-01", "changes-to-employment-contract/": "2026-12-01", "sick-leave-and-fit-notes/": "2026-12-01", "pregnancy-at-work/": "2026-12-01"}
+           "bereaved-partners-paternity-leave/": "2026-12-01", "unpaid-parental-leave/": "2026-12-01", "carers-leave/": "2026-12-01", "time-off-for-dependants/": "2026-12-01", "flexible-working-request/": "2026-12-01", "time-off-for-bereavement/": "2026-12-01", "zero-hours-contracts/": "2026-12-01", "written-statement-of-employment/": "2026-12-01", "right-to-be-accompanied/": "2026-12-01", "payslips-and-deductions-from-pay/": "2026-12-01", "raise-a-grievance-at-work/": "2026-12-01", "working-hours-and-rest-breaks/": "2026-12-01", "suspended-from-work/": "2026-12-01", "redundancy-rights/": "2026-12-01", "changes-to-employment-contract/": "2026-12-01", "sick-leave-and-fit-notes/": "2026-12-01", "pregnancy-at-work/": "2026-12-01", "constructive-dismissal/": "2026-12-01"}
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in urls:

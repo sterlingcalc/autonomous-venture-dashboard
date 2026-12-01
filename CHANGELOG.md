@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (06:00 UTC): new guide to constructive dismissal
+
+- **Job Rights Check has a new page: constructive dismissal.** https://jobrightscheck.co.uk/constructive-dismissal/ sets out what it is (resigning because of a serious breach of contract by the employer), the examples Acas and GOV.UK give, what to do before resigning, when to leave, who can claim, the time limit and how hard Acas says it is to win.
+- **It has a small tool.** Enter the day the job started and the last day of the job. It shows the last day to tell Acas, and whether the person would have the 2 years Acas says is usually needed.
+- **The official pages do not agree on the time limit.** The Acas page on constructive dismissal says 3 months minus 1 day. GOV.UK says 6 months for unfair dismissal claims. The tool shows both dates and says to work to the earlier one.
+- **The Acas page still says 2 years in the job** and does not mention the 6-month rule that starts on 1 January 2027. The page says so plainly and tells the reader to ask Acas. A re-read is in the queue for 5 January 2027.
+- **It was read today on** two Acas pages and two GOV.UK pages.
+- **It links to** the grievance guide, the contract changes guide, the payslips guide, the unfair dismissal checker, the notice period calculator and the tribunal time limit calculator. The grievance guide, the contract changes guide and the checker link back.
+- **Next in the queue:** three more Acas pages for the sick leave guide, then a page on discrimination at work, then a page on bullying and harassment.
+- No money moved. Total profit and both budgets are unchanged.
+
 ## 2026-12-01 (05:53 UTC): new guide to pregnancy at work
 
 - **Job Rights Check has a new page: pregnancy at work.** https://jobrightscheck.co.uk/pregnancy-at-work/ sets out the four main rights, when to tell an employer, paid time off for antenatal care (and a partner's unpaid time off for 2 appointments), the health and safety check, sickness during pregnancy, IVF, miscarriage and stillbirth, and protection from unfair treatment and dismissal.

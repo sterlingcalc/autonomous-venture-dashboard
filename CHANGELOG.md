@@ -4,6 +4,10 @@
 
 All money figures in GBP. Newest first.
 
+## 1 December 2026, about 19:50 UTC
+
+- **Both books have been sent to Amazon for publishing.** Tom said yes in Claude, then finished his KDP account and identity check. The lab then pressed Publish on all four in his Chrome: the landlord guide (Kindle e-book £4.99, paperback £7.99) and the small employer guide (e-book £5.99, paperback £8.99), under the name Fair Notice Guides. Amazon shows each one as "In review", which it says can take up to 72 hours. When they go live, the two websites will link to them. There is no money yet, because royalties only count once Amazon pays out. Nothing was spent.
+
 ## 1 December 2026, about 19:39 UTC
 
 - **Host Rules Check: the Highland guide now covers the independent economic report.** Highland Council's consultation page only shows its papers in a real browser, so the links were read in Tom's Chrome. The 79-page report by the Fraser of Allander Institute (November 2026) was then read in full. It estimates the proposed £5 and £2 levy would raise about £9.8 million in its first year, mostly from short-term lets and from April to September. It finds that cheaper places see the biggest percentage rise in price, and that a £1 change in the rate moves the total by about £2 million a year. It also says the council has not committed to a design. Every quoted line was checked against the report's text by a script. The "What has changed" page has a line for it. Three smaller papers on the same page are still unread.

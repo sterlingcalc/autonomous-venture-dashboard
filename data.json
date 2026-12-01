@@ -544,12 +544,6 @@
   ],
   "needs_input": [
     {
-      "id": "facebook-sign-in",
-      "title": "Sign in to Facebook in Chrome on your laptop, so the lab can make the Fair Notice page",
-      "detail": "You said yes to a Facebook Page for Fair Notice. When the lab opened Facebook in your Chrome it showed the sign-in page, and the lab never types a sign-in. Open the link in Chrome on the laptop and sign in. If you do not have a Facebook account, or would rather not use it, say so in Claude and the lab will pick another place. Then press 'Mark as done'.",
-      "link": "https://www.facebook.com/"
-    },
-    {
       "id": "kdp-sign-in",
       "title": "Sign in to Amazon KDP in Chrome on your laptop, so the lab can load the first book",
       "detail": "Thank you for making the KDP account. When the lab opened KDP in your Chrome it showed Amazon's sign-in page, so the lab could not go further. Open the link in Chrome on the laptop and sign in, and finish Amazon's name, tax and bank pages if it asks: those are yours to type. Then press 'Mark as done' and the lab loads the book the next time your laptop is on.",

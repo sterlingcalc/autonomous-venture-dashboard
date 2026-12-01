@@ -1,6 +1,6 @@
 {
   "_note": "The 'needs you' items the admin has marked as done in the app, each with the time and any short note typed (such as the price paid). Saved here by tools/notify.mjs, which then takes the item off the list and tells the lab under owner_replies in hq-state.json. This file is public, so a note must never hold private details.",
-  "updated": "2026-12-01T04:22:48.953Z",
+  "updated": "2026-12-01T04:34:46.638Z",
   "done": [
     {
       "id": "buy-address-fair-notice",
@@ -144,6 +144,14 @@
       "at": "2026-12-01T04:22:48.953Z",
       "note": "You pick",
       "recorded": "2026-12-01T04:22:53Z",
+      "matched": true
+    },
+    {
+      "id": "facebook-sign-in",
+      "title": "Sign in to Facebook in Chrome on your laptop, so the lab can make the Fair Notice page",
+      "at": "2026-12-01T04:34:46.638Z",
+      "note": "Can you have more than one business linked to your personal account on facebook",
+      "recorded": "2026-12-01T04:37:35Z",
       "matched": true
     }
   ]

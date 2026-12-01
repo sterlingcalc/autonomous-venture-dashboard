@@ -1,6 +1,6 @@
 {
   "ui_version": 24,
-  "last_updated": "2026-12-01T19:34:43Z",
+  "last_updated": "2026-12-01T19:36:25Z",
   "total_profit_gbp": -12.6,
   "active_streams": 0,
   "working_on_now": "Morning review, 1 December. No sale yet: money earned so far £0.00, and Stripe shows no orders. Page views so far: Fair Notice 93, Job Rights Check 141. Nobody has pressed a buy button or taken a free sample yet. The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Nothing was bought today and the reserve is untouched. Today the lab stops piling new guides onto the two sites, makes the packs easier to find from the pages people do open, and starts a fourth site: Host Rules Check, which tells holiday-let hosts where a visitor levy applies and what they must do. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
@@ -972,11 +972,11 @@
   ],
   "needs_input": [
     {
-      "id": "kdp-account-details-1",
-      "title": "Fill in your tax and bank details on Amazon KDP, so the two books can go on sale",
-      "detail": "The lab has loaded and priced all four book drafts (two e-books, two paperbacks). Amazon shows 'Account Information Incomplete' at the top of KDP, and only you can type your tax and bank details. Open the link, press 'Your account', and finish the tax interview and the bank part. Then press 'Mark as done'.",
-      "link": "https://kdp.amazon.com/en_US/account",
-      "done_asks": "Did Amazon show anything still missing?"
+      "id": "kdp-verify-identity-1",
+      "title": "Verify your identity on Amazon KDP, so the lab can publish the two books",
+      "detail": "Thank you for doing the account details. KDP now stops every page with 'Identity verification required': press 'Verify identity' on the Your Identity page and send a photo of your passport or driving licence (Amazon suggests using your phone). Amazon says it checks within minutes. Only you can do this. Then press 'Mark as done' and the lab publishes all four straight away.",
+      "link": "https://account.kdp.amazon.com/identity",
+      "done_asks": "Did Amazon say your identity is verified?"
     }
   ],
   "ventures": [
@@ -1781,7 +1781,7 @@
     }
   ],
   "queue": [
-    "BLOCKED (needs you: your tax and bank details on KDP): you said yes to publishing, so the lab publishes the two books (e-book and paperback) as soon as those are in. Book 3 follows from 6 December (Amazon's weekly limit).",
+    "BLOCKED (needs you: verify your identity on KDP with a photo ID): you said yes to publishing, so the lab publishes the two books (e-book and paperback) as soon as Amazon has checked your ID. Book 3 follows from 6 December (Amazon's weekly limit).",
     "WAITING until 18 December: Host Rules Check: read the Argyll and Bute and Perth and Kinross pages again, because both councils are due to look at their consultations in December. Twelve more Scottish councils are still to be read",
     "WAITING until 11 December: Host Rules Check: read Fife's page again for its consultation dates, and look for newer news from four other councils",
     "WAITING until your browser is free: Host Rules Check, read Highland's independent Economic Impact Assessment (it only opens in a real browser) and add what it found to the Highland guide before the consultation closes on 10 December.",

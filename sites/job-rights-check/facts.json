@@ -1744,6 +1744,66 @@
       "url": "https://www.acas.org.uk/checking-sick-pay/sick-pay-and-holiday-pay",
       "name": "Acas: sick pay, sick pay and holiday pay",
       "page_date": "Last updated 6 November 2026"
+    },
+    "govuk_discrim": {
+      "url": "https://www.gov.uk/discrimination-your-rights",
+      "name": "GOV.UK: Discrimination: your rights, types of discrimination ('protected characteristics')",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_discrim_how": {
+      "url": "https://www.gov.uk/discrimination-your-rights/how-you-can-be-discriminated-against",
+      "name": "GOV.UK: Discrimination: your rights, how you can be discriminated against",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_discrim_work": {
+      "url": "https://www.gov.uk/discrimination-your-rights/discrimination-at-work",
+      "name": "GOV.UK: Discrimination: your rights, discrimination at work",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_discrim_do": {
+      "url": "https://www.gov.uk/discrimination-your-rights/what-you-can-do",
+      "name": "GOV.UK: Discrimination: your rights, what you can do",
+      "page_date": "No date shown on the page"
+    },
+    "acas_discrim": {
+      "url": "https://www.acas.org.uk/discrimination-and-the-law",
+      "name": "Acas: Discrimination at work, discrimination and the Equality Act 2010",
+      "page_date": "Last updated 30 October 2026"
+    },
+    "acas_discrim_how": {
+      "url": "https://www.acas.org.uk/discrimination-and-the-law/how-and-when-discrimination-can-happen",
+      "name": "Acas: Discrimination at work, how and when discrimination can happen",
+      "page_date": "Last updated 30 October 2026"
+    },
+    "acas_discrim_liability": {
+      "url": "https://www.acas.org.uk/discrimination-and-the-law/vicarious-liability",
+      "name": "Acas: Discrimination at work, vicarious liability",
+      "page_date": "Last updated 30 October 2026"
+    },
+    "acas_discrim_direct": {
+      "url": "https://www.acas.org.uk/discrimination-and-the-law/direct-discrimination",
+      "name": "Acas: Discrimination at work, direct discrimination",
+      "page_date": "Last updated 30 October 2026"
+    },
+    "acas_discrim_indirect": {
+      "url": "https://www.acas.org.uk/discrimination-and-the-law/indirect-discrimination",
+      "name": "Acas: Discrimination at work, indirect discrimination",
+      "page_date": "Last updated 30 October 2026"
+    },
+    "acas_discrim_harassment": {
+      "url": "https://www.acas.org.uk/discrimination-and-the-law/harassment",
+      "name": "Acas: Discrimination at work, harassment",
+      "page_date": "Last updated 30 October 2026"
+    },
+    "acas_discrim_victimisation": {
+      "url": "https://www.acas.org.uk/discrimination-and-the-law/victimisation",
+      "name": "Acas: Discrimination at work, victimisation",
+      "page_date": "Last updated 30 October 2026"
+    },
+    "acas_discrim_if": {
+      "url": "https://www.acas.org.uk/if-youve-been-discriminated-against-at-work",
+      "name": "Acas: If you've been discriminated against at work",
+      "page_date": "Last updated 1 October 2026"
     }
   },
   "unfair_dismissal": {
@@ -3266,6 +3326,54 @@
       "What evidence to keep. The pages read do not list any.",
       "Whether a resignation given in the heat of the moment can be taken back.",
       "What 'the last straw' means. The pages read do not use the phrase."
+    ]
+  },
+  "discrimination": {
+    "_read": "Read on 1 December 2026 through page-reading helpers: all four parts of GOV.UK's guide 'Discrimination: your rights' (no date shown on the pages), seven parts of the Acas guide 'Discrimination at work' (each last updated 30 October 2026) and the Acas page 'If you've been discriminated against at work' (1 October 2026). Short phrases in quote marks are the pages' own words; the rest is what the helpers reported the pages say. The Acas page on tribunal time limits was read on 30 November 2026 (see time_limits). Not read: the Acas guides on each single protected characteristic, the Acas guide to sexual harassment, and GOV.UK's page for employers on preventing discrimination.",
+    "characteristics": 9,
+    "short_limit_months": 3,
+    "long_limit_months": 6,
+    "long_limit_from": "2026-10-01",
+    "protected_characteristics": [
+      "age",
+      "disability",
+      "gender reassignment",
+      "marriage and civil partnership",
+      "pregnancy and maternity",
+      "race",
+      "religion or belief",
+      "sex",
+      "sexual orientation"
+    ],
+    "quotes": {
+      "characteristics": "GOV.UK: 'It is against the law to discriminate against anyone because of:' 'age'; 'gender reassignment'; 'being married or in a civil partnership'; 'being pregnant or on maternity leave'; 'disability'; 'race including colour, nationality, ethnic or national origin'; 'religion or belief'; 'sex'; 'sexual orientation'. 'These are called 'protected characteristics'.' 'You're legally protected from discrimination by the Equality Act 2010.' Acas: 'Discrimination means treating someone 'less favourably' than someone else, because of:' age; disability; gender reassignment; marriage and civil partnership; pregnancy and maternity; race; religion or belief; sex; sexual orientation.",
+      "who": "Acas: 'The Equality Act 2010 protects the following people against discrimination:' 'anyone who works for an employer'; 'contractors and self-employed people hired to personally do the work'; 'job applicants'; 'former workers'. 'You can make a discrimination claim regardless of your employment status or how long you've worked for your employer.' GOV.UK: 'You're also protected from discrimination if:' 'you're associated with someone who has a protected characteristic, for example a family member or friend'; 'you've complained about discrimination or supported someone else's claim'.",
+      "direct": "Acas: 'Direct discrimination is when someone is put at a disadvantage or treated less favourably because of a 'protected characteristic'.' 'There are 3 types of direct discrimination. These are when it happens to a person who:' 'has a protected characteristic – sometimes called 'ordinary' direct discrimination'; 'has a connection with someone with a protected characteristic – called 'discrimination by association''; 'is thought to have a protected characteristic when they do not – called 'discrimination by perception''. Example reported: a woman is rejected for a farm machinery sales job because the employer thinks men have better technical skills; 'This is direct discrimination because of sex.' 'Sometimes direct discrimination is allowed if there is 'objective justification'.' 'It only applies in some situations related to age and disability.' GOV.UK: 'direct discrimination - treating someone with a protected characteristic less favourably than others'.",
+      "indirect": "Acas: 'Indirect discrimination is when a working practice, policy or rule is the same for everyone but has a worse effect on someone because of a 'protected characteristic'.' Justified only where 'there's a 'legitimate aim'' and it is ''proportionate, appropriate and necessary''. 'Financial reasons alone are unlikely to justify discrimination.' Example reported: a head of sales job advertised internally only, where all the internal applicants are men; 'The business does not intend to discriminate. But it could still be indirect discrimination based on sex.' GOV.UK: 'indirect discrimination - putting rules or arrangements in place that apply to everyone,' 'but that put someone with a protected characteristic at an unfair disadvantage'. 'It can be lawful to have specific rules or arrangements in place, as long as they can be justified.'",
+      "harassment": "GOV.UK: 'harassment - unwanted behaviour linked to a protected characteristic that violates someone's dignity' 'or creates an offensive environment for them'. Acas: 'Harassment can happen when someone behaves in a way that is unwanted.' 'This law protects workers from harassment related to protected characteristics.' It also protects from 'sexual harassment' and 'less favourable treatment as a result of harassment'.",
+      "victimisation": "GOV.UK: 'victimisation - treating someone unfairly because they've complained about discrimination or harassment'. Acas: 'Victimisation is when someone is treated unfairly as a result of being involved with a discrimination or harassment complaint.' A protected act includes 'making a complaint of discrimination or harassment' and 'acting as a witness in a complaint'. The helper reported that the protection needs good faith and does not cover someone who deliberately makes a false allegation.",
+      "when": "GOV.UK: 'The law protects you against discrimination at work, including:' 'dismissal'; 'employment terms and conditions'; 'pay and benefits'; 'promotion and transfer opportunities'; 'training'; 'recruitment'; 'redundancy'. Acas's list also names dress codes, performance management, sickness and absence, working hours or rest breaks, workplace facilities and work-related events. Acas: it can be 'a regular pattern of behaviour or a one-off incident'. 'It can still be discrimination even if the less favourable treatment was not intended.'",
+      "disability": "GOV.UK: 'If you're disabled you have the same rights as other workers.' 'Employers should also make 'reasonable adjustments' to help disabled employees and job applicants with:' application forms, aptitude tests, dismissal or redundancy, discipline and grievances, interview arrangements, the right facilities and equipment, promotion, transfer and training opportunities, terms of employment including pay, and work-related benefits.",
+      "allowed": "GOV.UK: 'Some forms of discrimination are only allowed if they're needed for the way the organisation works, for example:' 'a Roman Catholic school restricting applications for admission of pupils to Catholics only'; 'employing only women in a health centre for Muslim women'. 'You can do something voluntarily to help people with a protected characteristic. This is called 'positive action'.' It is legal if people with a protected characteristic 'are at a disadvantage', 'have particular needs' or 'are under-represented in an activity or type of work'.",
+      "what_to_do": "Acas: 'It's best to make a complaint as soon as possible.' 'It's usually best to raise the problem informally first.' 'Raising a grievance is where you make a formal complaint to your employer.' 'If you make a formal complaint and this does not resolve the problem, you can consider making a claim to an employment tribunal.' 'It's a good idea to keep a diary or record of what's happened,' including 'any witnesses' and 'any evidence, for example emails or screenshots of social media posts'. Help: the Acas helpline, the 'Equality Advisory and Support Service (EASS)', 'talk to your trade union, if you have one'. GOV.UK: 'complain directly to the person or organisation'; 'use someone else to help you sort it out (called 'mediation' or 'alternative dispute resolution')'; 'make a claim in a court or tribunal'. 'Contact the Equality Advisory Support Service for help and advice.' 'Employees should talk to their employer first to try and sort out the problem informally.' Then Acas, 'Citizens Advice or a trade union representative.' 'You can get advice from Civil Legal Advice if you're eligible.'",
+      "time_limit": "Acas (if you've been discriminated against): 'There are strict time limits for making a claim. You might only have 3 months minus 1 day from the date the discrimination happened.' 'It's up to the judge to decide whether they will accept your claim.' The Acas time limits page (read 30 November 2026): 6 months minus 1 day for most claims where the problem happened on or after 1 October 2026; for discrimination the count starts from the most recent date of discrimination included in the claim.",
+      "employer": "Acas: ''Vicarious liability' is when an employer could be held responsible if one of their workers discriminates against someone.' It must happen 'in the course of employment'. The employer is responsible 'unless they'd already taken all reasonable steps to prevent discrimination happening'. 'Employers can be liable for third party harassment. This is unless they have taken all reasonable steps to prevent it.' 'Discrimination complaints and employment tribunal claims can be made against individuals as well as employers.' GOV.UK: 'Employers have to follow the law on preventing discrimination at work.'"
+    },
+    "where_the_pages_differ": [
+      "The time limit. The Acas page on what to do says you might only have 3 months minus 1 day from the date the discrimination happened. The Acas page on time limits says 6 months minus 1 day for most claims where the problem happened on or after 1 October 2026. GOV.UK's guide gives no time limit. Treat the earlier date as the safe one.",
+      "The names of the characteristics. Acas says 'marriage and civil partnership' and 'pregnancy and maternity'. GOV.UK says 'being married or in a civil partnership' and 'being pregnant or on maternity leave', and spells out race as 'including colour, nationality, ethnic or national origin'.",
+      "Being thought to have a characteristic. Acas lists 'discrimination by perception' as one of 3 types of direct discrimination. GOV.UK's guide mentions being associated with someone who has a protected characteristic, but not perception.",
+      "When different treatment is allowed. Acas says direct discrimination can only be objectively justified in some situations related to age and disability. GOV.UK says some forms of discrimination are only allowed if they are needed for the way the organisation works, and gives two examples.",
+      "Harassment. GOV.UK describes it as unwanted behaviour linked to a protected characteristic. Acas says the law also protects workers from sexual harassment and from less favourable treatment as a result of harassment.",
+      "Who can help. GOV.UK names mediation, Citizens Advice, a trade union representative and Civil Legal Advice. Acas names its helpline, the Equality Advisory and Support Service and your trade union."
+    ],
+    "official_pages_do_not_say": [
+      "How much compensation a tribunal can award for discrimination.",
+      "Which countries the pages cover. Neither guide mentions Northern Ireland.",
+      "What counts as a disability. GOV.UK links to a separate page on the definition, which we have not read.",
+      "Whether you must go through a grievance before you can make a claim. Acas says you can consider a claim if a formal complaint does not resolve the problem.",
+      "How to count the time limit when the discrimination happened more than once. The Acas time limits page says this can be complex and to ask Acas.",
+      "Any planned change to discrimination law. None is mentioned on the pages read."
     ]
   }
 }

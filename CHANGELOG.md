@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (06:07 UTC): new guide to discrimination at work
+
+- **Job Rights Check has a new page: discrimination at work.** https://jobrightscheck.co.uk/discrimination-at-work/ sets out the 9 protected characteristics, who is protected (job applicants and former workers too, with no minimum time in the job), direct and indirect discrimination, harassment, victimisation, when different treatment is allowed, what to do, the time limit and when the employer is responsible.
+- **It has a small tool.** Enter the date it happened and it shows the last day to tell Acas. Type what happened and it puts together a dated record to copy and keep, which is what Acas suggests. Nothing typed leaves the reader's phone or computer.
+- **Two Acas pages do not agree on the time limit.** One says 3 months minus 1 day and the other says 6 months minus 1 day from 1 October 2026. The tool shows both dates and says to work to the earlier one. A re-read is in the queue for 5 January 2027.
+- **It was read today on** four GOV.UK pages and eight Acas pages.
+- **Six places where the official pages differ are listed.**
+- **It links to** the pregnancy guide, the grievance guide, the right to be accompanied guide, the flexible working guide, the sick leave guide, the constructive dismissal guide and the tribunal time limit calculator. The pregnancy, grievance and constructive dismissal guides link back.
+- **Next in the queue:** a page on bullying and harassment at work, then a page on reasonable adjustments for disabled workers.
+- No money moved. Total profit and both budgets are unchanged.
+
 ## 2026-12-01 (06:02 UTC): sick leave guide filled out from four more Acas pages
 
 - **The sick leave guide has a new part on phased returns and pay.** https://jobrightscheck.co.uk/sick-leave-and-fit-notes/#phased-return says what a phased return is, who agrees how long it lasts, and how pay works: usual pay for the hours worked, and for the rest whatever the employer has agreed, company sick pay or statutory sick pay. Acas says statutory sick pay can only be paid for whole days not worked.

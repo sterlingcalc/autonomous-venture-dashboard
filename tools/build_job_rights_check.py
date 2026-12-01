@@ -528,6 +528,7 @@ ALL_PAGES = [
     ("sick-leave-and-fit-notes/", "Sick leave and fit notes: when you need one and going back to work"),
     ("pregnancy-at-work/", "Pregnancy at work: your rights, antenatal appointments and telling your employer"),
     ("constructive-dismissal/", "Constructive dismissal: what counts, what to do first and the time limit"),
+    ("discrimination-at-work/", "Discrimination at work: protected characteristics, the four kinds and what to do"),
 ]
 
 # A short pointer to the neonatal care page, shown on the maternity, paternity, shared parental and adoption pages.
@@ -6831,6 +6832,7 @@ g_gr = f"""
 <li>GOV.UK says: "Mediation is voluntary and confidential." The mediator cannot force you or your employer to accept a solution.</li>
 <li>Acas says mediation can be used at any stage, that the mediator can be someone from inside or outside the organisation, and that both sides need to agree to it.</li>
 <li>GOV.UK says it should not be used for problems that have to be formally investigated, such as discrimination or harassment.</li>
+<li>See our page on <a href="../discrimination-at-work/">discrimination at work</a>.</li>
 </ul>
 
 <h2 id="tribunal">A grievance and an employment tribunal</h2>
@@ -8229,6 +8231,7 @@ g_pw = f"""
 <li><b>Your contract.</b> GOV.UK says: "Employers cannot change a pregnant employee's contract terms and conditions without agreement". See our page on <a href="../changes-to-employment-contract/">changes to your employment contract</a>.</li>
 <li><b>Redundancy.</b> GOV.UK says pregnant employees have the right to be offered a suitable alternative job, if one is available, if they are selected for redundancy. Our page on <a href="../redundancy-rights/#protection">redundancy rights</a> shows how long that protection lasts.</li>
 <li><b>If you are not an employee.</b> Acas says agency, casual and zero-hours workers who are not employees can claim only for discrimination.</li>
+<li>Our page on <a href="../discrimination-at-work/">discrimination at work</a> covers the kinds of discrimination and what to do.</li>
 <li><b>If it happens to you:</b> our page on <a href="../raise-a-grievance-at-work/">raising a grievance</a> has a letter you can use, and the <a href="../employment-tribunal-time-limit-calculator/">tribunal time limit calculator</a> shows the usual deadline for a claim.</li>
 </ul>
 
@@ -8370,7 +8373,7 @@ g_cd = f"""
 <p>Acas lists:</p>
 <ul>
 <li>"regularly not being paid the agreed amount without a good reason"</li>
-<li>"being bullied or discriminated against"</li>
+<li>"being bullied or discriminated against" (see our page on <a href="../discrimination-at-work/">discrimination at work</a>)</li>
 <li>"raising a grievance that the employer refuses to look into"</li>
 <li>"making unreasonable changes to working patterns or place of work without agreement"</li>
 </ul>
@@ -8468,6 +8471,245 @@ guide("constructive-dismissal/",
       "Plain-English guide to constructive dismissal: what Acas and GOV.UK say counts as a serious breach, what to do before you resign, when to leave, who can claim and the time limit. With a tool for the dates.",
       g_cd, faq_cd, [], CD_JS, checked=CD_CHECKED, sources_html=CD_SOURCES)
 
+# ---------- Discrimination at work ----------
+# The tool does two things from what the reader types, and nothing is sent anywhere. It puts together a dated record of what happened
+# (Acas: keep a diary or record, with any witnesses and any evidence), and it shows the last day to tell Acas by our count from the
+# date entered: 3 months minus 1 day (the Acas page on what to do) and, for a date on or after 1 October 2026, 6 months minus 1 day
+# (the Acas time limits page). The pages differ, so the tool leads with the earlier date. See discrimination in facts.json.
+DW = facts["discrimination"]
+DW_CHECKED = "1 December 2026"
+DW_NOT = "\n".join(f"<li>{e(x)}</li>" for x in DW["official_pages_do_not_say"])
+DW_DIFFER = "\n".join(f"<li>{e(x)}</li>" for x in DW["where_the_pages_differ"])
+DW_LIST = "\n".join(f"<li>{e(x)}</li>" for x in DW["protected_characteristics"])
+DW_JS = DATE_JS + """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var SHORT=__SHORT__,LONG=__LONG__,OCT=parseDay('__OCT__');
+function v(i){return $(i).value.replace(/\\s+$/,'').replace(/^\\s+/,'');}
+function limitDay(d,m){return addDays(addMonths(d,m),-1);}
+function warn(t,sub){$('dwout').innerHTML='<div class="result warn"><div class="big">'+t+'</div>'+(sub?'<ul><li>'+sub+'</li></ul>':'')+'</div>';$('dwrecwrap').style.display='none';}
+$('dwgo').addEventListener('click',function(){
+  var d=parseDay($('dwdate').value),what=v('dwwhat'),who=v('dwwho'),ev=v('dwev'),t=todayDay(),items=[];
+  if(!d){warn('Enter the date it happened','If it happened more than once, use the most recent date.');return;}
+  if(d>t){warn('Check the date','The date is in the future.');return;}
+  var sh=limitDay(d,SHORT),lo=limitDay(d,LONG),late=d>=OCT,cls='warn',big;
+  if(sh>=t)big='Work to '+nice(sh)+' as the last day to tell Acas';
+  else if(late&&lo>=t){cls='bad';big='The shorter time limit passed on '+nice(sh);}
+  else{cls='bad';big='The time limit looks to have passed';}
+  items.push('<b>The shorter limit:</b> the Acas page on what to do says you might only have '+SHORT+' months minus 1 day from the date the discrimination happened. By our count that is <b>'+nice(sh)+'</b>.');
+  if(late)items.push('<b>The longer limit:</b> the Acas page on time limits says '+LONG+' months minus 1 day for most claims where the problem happened on or after 1 October 2026. By our count that is <b>'+nice(lo)+'</b>. The two pages differ, so work to the earlier date and ask Acas.');
+  if(cls==='bad'){
+    if(late&&lo>=t)items.push('<b>Contact Acas today.</b> The longer limit may still be open, but only Acas or a tribunal can tell you which one applies.');
+    else items.push('<b>Contact Acas today.</b> Acas says it is up to the judge to decide whether to accept a claim made after the time limit.');
+  }
+  items.push('<b>More than one incident, or still going on?</b> Acas says working out the limit can be complex. Ask Acas, and do not wait.');
+  items.push('<b>A complaint to your employer does not stop the clock.</b> Our <a href="../employment-tribunal-time-limit-calculator/">tribunal time limit calculator</a> explains how telling Acas pauses it.');
+  if(what){
+    var today=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+    var L=['Record written on '+today,'','Date it happened: '+nice(d),'','What happened:',what,'','Who was there or saw it:',who||'[no one named]','','Evidence I have (for example emails, messages, screenshots):',ev||'[none listed]'];
+    $('dwrec').value=L.join('\\n');$('dwrecwrap').style.display='block';
+    items.push('<b>Your record is below.</b> Copy it somewhere safe that is yours, not a work computer or work email. Add to it each time something happens.');
+  }else{
+    $('dwrecwrap').style.display='none';
+    items.push('<b>Want a record to keep?</b> Type what happened in the box above and press the button again.');
+  }
+  $('dwout').innerHTML='<div class="result '+cls+'"><div class="big">'+big+'</div><ul>'+items.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>';
+  $('dwout').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+$('dwcopy').addEventListener('click',function(){
+  var t=$('dwrec');t.focus();t.select();
+  var done=function(){$('dwcopy').textContent='Copied';setTimeout(function(){$('dwcopy').textContent='Copy the record';},2000);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(done,function(){try{document.execCommand('copy');done();}catch(x){}});}
+  else{try{document.execCommand('copy');done();}catch(x){}}
+});
+})();
+"""
+DW_JS = DW_JS.replace("__SHORT__", str(DW["short_limit_months"])).replace("__LONG__", str(DW["long_limit_months"])).replace("__OCT__", DW["long_limit_from"])
+g_dw = f"""
+<h1>Discrimination at work: the nine protected characteristics, the four kinds and what to do</h1>
+<p class="lead">It is against the law to discriminate against someone at work because of a "protected characteristic". The Equality Act 2010 names {DW["characteristics"]} "protected characteristics", and it covers job applicants and former workers as well as people in a job, with no minimum time in the job. This page sets out what GOV.UK and Acas say counts as discrimination, when different treatment is allowed, what to do and the time limit, in plain English.</p>
+<dl class="facts">
+<div><dt>Protected characteristics</dt><dd>{DW["characteristics"]}, listed below</dd></div>
+<div><dt>Time in the job</dt><dd>None needed, Acas says</dd></div>
+<div><dt>The four kinds</dt><dd>Direct, indirect, harassment, victimisation</dd></div>
+<div><dt>Time limit</dt><dd>Acas says you might only have {DW["short_limit_months"]} months minus 1 day</dd></div>
+</dl>
+
+<div class="card" id="record-tool">
+<h2 style="margin-top:0">Keep a record, and see the time limit</h2>
+<label for="dwdate">The date it happened<span class="hint">If it happened more than once, the most recent date.</span></label>
+<input type="date" id="dwdate">
+<label for="dwwhat">What happened<span class="hint">Optional. Who did or said what, and where. Stick to what you saw and heard.</span></label>
+<textarea id="dwwhat" rows="4" {GR_FIELD}></textarea>
+<label for="dwwho">Who was there or saw it<span class="hint">Optional.</span></label>
+<input type="text" id="dwwho" autocomplete="off" {GR_FIELD}>
+<label for="dwev">Evidence you have<span class="hint">Optional. For example emails, messages or screenshots.</span></label>
+<input type="text" id="dwev" autocomplete="off" {GR_FIELD}>
+<button id="dwgo" type="button">Show the time limit and my record</button>
+<div id="dwout" aria-live="polite"></div>
+<div id="dwrecwrap" style="display:none">
+<label for="dwrec">Your record</label>
+<textarea id="dwrec" rows="12" {GR_FIELD}></textarea>
+<button id="dwcopy" type="button">Copy the record</button>
+</div>
+</div>
+<p>Nothing you type leaves your phone or computer. The record is put together on this page and is not saved or sent anywhere.</p>
+
+<h2 id="protected">The {DW["characteristics"]} protected characteristics</h2>
+<p>GOV.UK says: "You're legally protected from discrimination by the Equality Act 2010." Acas lists the protected characteristics as:</p>
+<ul>
+{DW_LIST}
+</ul>
+<p>GOV.UK spells out race as "including colour, nationality, ethnic or national origin". Our page on <a href="../pregnancy-at-work/">pregnancy at work</a> covers pregnancy and maternity in more detail.</p>
+
+<h2 id="who">Who is protected</h2>
+<ul>
+<li>Acas says the Equality Act 2010 protects "anyone who works for an employer", "contractors and self-employed people hired to personally do the work", "job applicants" and "former workers".</li>
+<li><b>No minimum time in the job.</b> Acas says: "You can make a discrimination claim regardless of your employment status or how long you've worked for your employer."</li>
+<li><b>Because of someone you know.</b> GOV.UK says you are also protected if "you're associated with someone who has a protected characteristic, for example a family member or friend".</li>
+<li><b>Because you spoke up.</b> GOV.UK says you are also protected if "you've complained about discrimination or supported someone else's claim".</li>
+</ul>
+
+<h2 id="direct">Direct discrimination</h2>
+<ul>
+<li>Acas says: "Direct discrimination is when someone is put at a disadvantage or treated less favourably because of a 'protected characteristic'."</li>
+<li><b>Three types.</b> Acas says it can happen to a person who has a protected characteristic, who has a connection with someone who has one ("discrimination by association"), or who is thought to have one when they do not ("discrimination by perception").</li>
+<li><b>An example from Acas.</b> A woman is turned down for a job selling farm machinery because the employer thinks men have better technical skills. Acas says: "This is direct discrimination because of sex."</li>
+<li><b>It does not have to be meant.</b> Acas says: "It can still be discrimination even if the less favourable treatment was not intended."</li>
+</ul>
+
+<h2 id="indirect">Indirect discrimination</h2>
+<ul>
+<li>Acas says: "Indirect discrimination is when a working practice, policy or rule is the same for everyone but has a worse effect on someone because of a 'protected characteristic'."</li>
+<li>GOV.UK describes it as rules or arrangements that apply to everyone "but that put someone with a protected characteristic at an unfair disadvantage".</li>
+<li><b>An example from Acas.</b> A business advertises a head of sales job only to its own staff, and all the staff who could apply are men. Acas says: "The business does not intend to discriminate. But it could still be indirect discrimination based on sex."</li>
+<li><b>When a rule can be justified.</b> Acas says the employer needs a "legitimate aim", and that the rule must be "proportionate, appropriate and necessary". It adds: "Financial reasons alone are unlikely to justify discrimination."</li>
+<li>If a rule about hours or place of work is the problem, see our page on <a href="../flexible-working-request/">flexible working requests</a>.</li>
+</ul>
+
+<h2 id="harassment">Harassment</h2>
+<ul>
+<li>GOV.UK describes harassment as "unwanted behaviour linked to a protected characteristic that violates someone's dignity", or that creates an offensive environment for them.</li>
+<li>Acas says: "This law protects workers from harassment related to protected characteristics." It says the law also protects workers from sexual harassment, and from "less favourable treatment as a result of harassment".</li>
+<li><b>Once can be enough.</b> Acas says discrimination can be "a regular pattern of behaviour or a one-off incident".</li>
+</ul>
+
+<h2 id="victimisation">Victimisation</h2>
+<ul>
+<li>Acas says: "Victimisation is when someone is treated unfairly as a result of being involved with a discrimination or harassment complaint."</li>
+<li><b>What is protected.</b> Acas's examples include "making a complaint of discrimination or harassment" and "acting as a witness in a complaint".</li>
+<li><b>Not a false complaint.</b> Acas says the protection does not cover someone who deliberately makes a false allegation.</li>
+</ul>
+
+<h2 id="when">When it can happen</h2>
+<p>GOV.UK says: "The law protects you against discrimination at work, including:"</p>
+<ul>
+<li>dismissal</li>
+<li>employment terms and conditions</li>
+<li>pay and benefits</li>
+<li>promotion and transfer opportunities</li>
+<li>training</li>
+<li>recruitment</li>
+<li>redundancy</li>
+</ul>
+<p>Acas's list also names dress codes, performance management, sickness and absence, working hours or rest breaks, workplace facilities and work-related events.</p>
+
+<h2 id="disability">If you are disabled</h2>
+<ul>
+<li>GOV.UK says: "If you're disabled you have the same rights as other workers."</li>
+<li><b>Reasonable adjustments.</b> GOV.UK says employers should also make "reasonable adjustments" to help disabled employees and job applicants. Its list covers application forms, aptitude tests, interview arrangements, the right facilities and equipment, promotion, transfer and training opportunities, terms of employment including pay, discipline and grievances, and dismissal or redundancy.</li>
+<li>Our page on <a href="../sick-leave-and-fit-notes/">sick leave and fit notes</a> covers adjustments when you go back to work after being ill.</li>
+</ul>
+
+<h2 id="allowed">When different treatment is allowed</h2>
+<ul>
+<li><b>Needed for the way the organisation works.</b> GOV.UK says: "Some forms of discrimination are only allowed if they're needed for the way the organisation works". One of its examples is "employing only women in a health centre for Muslim women".</li>
+<li><b>Objective justification.</b> Acas says: "Sometimes direct discrimination is allowed if there is 'objective justification'." It adds: "It only applies in some situations related to age and disability."</li>
+<li><b>Positive action.</b> GOV.UK says: "You can do something voluntarily to help people with a protected characteristic. This is called 'positive action'." It says this is legal if people with a protected characteristic are at a disadvantage, have particular needs, or are under-represented in an activity or type of work.</li>
+</ul>
+
+<h2 id="what-to-do">What to do</h2>
+<ul>
+<li><b>Act soon.</b> Acas says: "It's best to make a complaint as soon as possible."</li>
+<li><b>Keep a record.</b> Acas says: "It's a good idea to keep a diary or record of what's happened," including any witnesses and "any evidence, for example emails or screenshots of social media posts". The tool at the top of this page makes one.</li>
+<li><b>Raise it informally first.</b> Acas says: "It's usually best to raise the problem informally first." GOV.UK says employees should talk to their employer first to try and sort out the problem informally.</li>
+<li><b>Then a grievance.</b> Acas says: "Raising a grievance is where you make a formal complaint to your employer." Our page on <a href="../raise-a-grievance-at-work/">raising a grievance</a> has the steps and a letter. You may have the <a href="../right-to-be-accompanied/">right to be accompanied</a> at the meeting.</li>
+<li><b>Mediation.</b> GOV.UK says you can use someone else to help you sort it out, which it calls "mediation" or "alternative dispute resolution".</li>
+<li><b>Then a tribunal.</b> Acas says: "If you make a formal complaint and this does not resolve the problem, you can consider making a claim to an employment tribunal."</li>
+<li><b>Who can help.</b> Acas names its helpline, the Equality Advisory and Support Service and your trade union, if you have one. GOV.UK also names Citizens Advice, and says: "You can get advice from Civil Legal Advice if you're eligible."</li>
+<li><b>If it gets so bad that you think of resigning,</b> read our page on <a href="../constructive-dismissal/">constructive dismissal</a> first.</li>
+</ul>
+
+<h2 id="time-limit">The time limit</h2>
+<ul>
+<li>The Acas page on what to do says: "There are strict time limits for making a claim. You might only have {DW["short_limit_months"]} months minus 1 day from the date the discrimination happened."</li>
+<li><b>The Acas page on time limits</b> says {DW["long_limit_months"]} months minus 1 day for most claims where the problem happened on or after 1 October 2026. For discrimination it counts from the most recent date of discrimination in your claim.</li>
+<li><b>Work to the earlier date.</b> The two Acas pages differ. The tool at the top of this page shows both dates.</li>
+<li><b>After the limit.</b> Acas says: "It's up to the judge to decide whether they will accept your claim."</li>
+<li>Our <a href="../employment-tribunal-time-limit-calculator/">tribunal time limit calculator</a> covers other kinds of claim, and how telling Acas pauses the clock.</li>
+</ul>
+
+<h2 id="employer">Who is responsible</h2>
+<ul>
+<li>Acas says: "'Vicarious liability' is when an employer could be held responsible if one of their workers discriminates against someone."</li>
+<li><b>The employer's defence.</b> Acas says the employer is responsible unless it had already taken "all reasonable steps to prevent discrimination happening". It says a judge decides whether it did.</li>
+<li><b>Customers and other outsiders.</b> Acas says: "Employers can be liable for third party harassment. This is unless they have taken all reasonable steps to prevent it."</li>
+<li><b>The person who did it.</b> Acas says: "Discrimination complaints and employment tribunal claims can be made against individuals as well as employers."</li>
+</ul>
+
+<h2>For employers</h2>
+<ul>
+<li><b>It starts before day one.</b> Job applicants are protected, and so are former workers. There is no minimum time in the job.</li>
+<li><b>You can be responsible for what your staff do,</b> unless you had already taken all reasonable steps to prevent it. Acas says the same about harassment by third parties.</li>
+<li><b>Check rules that apply to everyone.</b> A rule can be indirect discrimination even if you did not mean it. Acas says financial reasons alone are unlikely to justify it.</li>
+<li><b>Make reasonable adjustments</b> for disabled employees and job applicants.</li>
+<li><b>Do not treat someone worse for complaining or being a witness.</b> That is victimisation.</li>
+<li><b>Deal with complaints properly.</b> Our page on <a href="../raise-a-grievance-at-work/">raising a grievance</a> sets out the steps.</li>
+</ul>
+
+<h2>Where the official pages differ</h2>
+<ul>
+{DW_DIFFER}
+</ul>
+
+<h2>What the official pages do not say</h2>
+<ul>
+{DW_NOT}
+</ul>
+"""
+faq_dw = [
+    ("What are the 9 protected characteristics?",
+     "Acas lists them as age, disability, gender reassignment, marriage and civil partnership, pregnancy and maternity, race, religion or belief, sex and sexual orientation. GOV.UK says it is against the law to discriminate against anyone because of them."),
+    ("What are the types of discrimination at work?",
+     "GOV.UK lists four forms: direct discrimination, indirect discrimination, harassment and victimisation. Acas adds that direct discrimination includes discrimination by association and discrimination by perception."),
+    ("Do I need to have worked somewhere for 2 years to claim discrimination?",
+     "No. Acas says you can make a discrimination claim regardless of your employment status or how long you have worked for your employer. It says the Equality Act 2010 also protects job applicants and former workers."),
+    ("What is the time limit for a discrimination claim?",
+     "The Acas page on what to do if you have been discriminated against says you might only have 3 months minus 1 day from the date the discrimination happened. The Acas page on time limits says 6 months minus 1 day for most claims where the problem happened on or after 1 October 2026. The pages differ, so work to the earlier date and ask Acas."),
+    ("What should I do if I am being discriminated against at work?",
+     "Acas says it is best to make a complaint as soon as possible, to keep a diary or record of what has happened, to raise the problem informally first and then to raise a grievance. If a formal complaint does not resolve it, Acas says you can consider making a claim to an employment tribunal."),
+    ("Is my employer responsible if a colleague discriminates against me?",
+     "Acas says an employer could be held responsible if one of their workers discriminates against someone, unless the employer had already taken all reasonable steps to prevent it. It says claims can be made against individuals as well as employers."),
+]
+DW_SOURCES = (
+    f'<p>Sources: GOV.UK\'s guide "Discrimination: your rights": <a href="{SRC["govuk_discrim"]}" rel="noopener">types of discrimination</a>, '
+    f'<a href="{SRC["govuk_discrim_how"]}" rel="noopener">how you can be discriminated against</a>, '
+    f'<a href="{SRC["govuk_discrim_work"]}" rel="noopener">discrimination at work</a> and '
+    f'<a href="{SRC["govuk_discrim_do"]}" rel="noopener">what you can do</a> (no date shown on the pages); the Acas guide "Discrimination at work": '
+    f'<a href="{SRC["acas_discrim"]}" rel="noopener">discrimination and the Equality Act 2010</a>, '
+    f'<a href="{SRC["acas_discrim_how"]}" rel="noopener">how and when discrimination can happen</a>, '
+    f'<a href="{SRC["acas_discrim_liability"]}" rel="noopener">vicarious liability</a>, '
+    f'<a href="{SRC["acas_discrim_direct"]}" rel="noopener">direct discrimination</a>, '
+    f'<a href="{SRC["acas_discrim_indirect"]}" rel="noopener">indirect discrimination</a>, '
+    f'<a href="{SRC["acas_discrim_harassment"]}" rel="noopener">harassment</a> and '
+    f'<a href="{SRC["acas_discrim_victimisation"]}" rel="noopener">victimisation</a> (each last updated 30 October 2026); and Acas on '
+    f'<a href="{SRC["acas_discrim_if"]}" rel="noopener">what to do if you have been discriminated against at work</a> (1 October 2026). Checked on {DW_CHECKED}. '
+    f'The 6-month time limit is from the Acas page on <a href="{SRC["acas_time_limits"]}" rel="noopener">tribunal time limits</a>, checked on 30 November 2026.</p>')
+guide("discrimination-at-work/",
+      "Discrimination at work: protected characteristics, the four kinds and what to do",
+      "Plain-English guide to discrimination at work: the 9 protected characteristics, direct and indirect discrimination, harassment and victimisation, who is protected, what to do and the time limit. With a tool that keeps a record and shows the dates.",
+      g_dw, faq_dw, [], DW_JS, checked=DW_CHECKED, sources_html=DW_SOURCES)
+
 # ---------- Home ----------
 home = f"""
 <h1>Check your job rights, free</h1>
@@ -8512,6 +8754,7 @@ home = f"""
 <a href="sick-leave-and-fit-notes/"><b>Sick leave and fit notes</b>Self-certifying for 7 days, when you need a fit note, what it says, going back to work and holiday while off sick, with a tool for the dates.</a>
 <a href="pregnancy-at-work/"><b>Pregnancy at work</b>When to tell your employer, paid time off for antenatal appointments, the safety check of your job, sickness and protection from dismissal, with a tool for the dates.</a>
 <a href="constructive-dismissal/"><b>Constructive dismissal</b>Resigning because of how your employer treated you: what counts, what to do before you resign, who can claim and the time limit, with a tool for the dates.</a>
+<a href="discrimination-at-work/"><b>Discrimination at work</b>The 9 protected characteristics, direct and indirect discrimination, harassment and victimisation, what to do and the time limit, with a tool that keeps a record.</a>
 <a href="unfair-dismissal-changes-2027/"><b>The other changes</b>The limit on compensation goes, written reasons after 6 months, spent convictions, and 6 months to claim. With a tool for your own date.</a>
 </div>
 
@@ -8546,7 +8789,7 @@ urls = [""] + [p for p, _ in ALL_PAGES] + [SHOP_PATH]
 # Pages whose facts were read on a later day than CHECKED carry their own date.
 LASTMOD = {"how-to-dismiss-an-employee-fairly/": "2026-12-01", "neonatal-care-leave-pay-calculator/": "2026-12-01",
            "paternity-pay-calculator/": "2026-12-01", "shared-parental-leave-pay-calculator/": "2026-12-01", "adoption-pay-leave-calculator/": "2026-12-01",
-           "bereaved-partners-paternity-leave/": "2026-12-01", "unpaid-parental-leave/": "2026-12-01", "carers-leave/": "2026-12-01", "time-off-for-dependants/": "2026-12-01", "flexible-working-request/": "2026-12-01", "time-off-for-bereavement/": "2026-12-01", "zero-hours-contracts/": "2026-12-01", "written-statement-of-employment/": "2026-12-01", "right-to-be-accompanied/": "2026-12-01", "payslips-and-deductions-from-pay/": "2026-12-01", "raise-a-grievance-at-work/": "2026-12-01", "working-hours-and-rest-breaks/": "2026-12-01", "suspended-from-work/": "2026-12-01", "redundancy-rights/": "2026-12-01", "changes-to-employment-contract/": "2026-12-01", "sick-leave-and-fit-notes/": "2026-12-01", "pregnancy-at-work/": "2026-12-01", "constructive-dismissal/": "2026-12-01"}
+           "bereaved-partners-paternity-leave/": "2026-12-01", "unpaid-parental-leave/": "2026-12-01", "carers-leave/": "2026-12-01", "time-off-for-dependants/": "2026-12-01", "flexible-working-request/": "2026-12-01", "time-off-for-bereavement/": "2026-12-01", "zero-hours-contracts/": "2026-12-01", "written-statement-of-employment/": "2026-12-01", "right-to-be-accompanied/": "2026-12-01", "payslips-and-deductions-from-pay/": "2026-12-01", "raise-a-grievance-at-work/": "2026-12-01", "working-hours-and-rest-breaks/": "2026-12-01", "suspended-from-work/": "2026-12-01", "redundancy-rights/": "2026-12-01", "changes-to-employment-contract/": "2026-12-01", "sick-leave-and-fit-notes/": "2026-12-01", "pregnancy-at-work/": "2026-12-01", "constructive-dismissal/": "2026-12-01", "discrimination-at-work/": "2026-12-01"}
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in urls:

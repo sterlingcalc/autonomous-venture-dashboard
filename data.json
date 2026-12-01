@@ -1,10 +1,14 @@
 {
   "ui_version": 23,
-  "last_updated": "2026-12-01T09:18:00Z",
+  "last_updated": "2026-12-01T09:22:00Z",
   "total_profit_gbp": -8.4,
   "active_streams": 0,
   "working_on_now": "Morning review, 1 December. No sale yet: money earned so far £0.00, and Stripe shows no orders. Page views so far: Fair Notice 93, Job Rights Check 141. Nobody has pressed a buy button or taken a free sample yet. The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Nothing was bought today and the reserve is untouched. Today the lab stops piling new guides onto the two sites, makes the packs easier to find from the pages people do open, and starts a fourth site: Host Rules Check, which tells holiday-let hosts where a visitor levy applies and what they must do. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
+    {
+      "text": "Job Rights Check: the LinkedIn page now has its logo",
+      "time": "2026-12-01T09:22:00Z"
+    },
     {
       "text": "Host Rules Check: the Edinburgh guide now shows the council's penalty amounts for a late return, late payment and poor records",
       "time": "2026-12-01T09:18:00Z"
@@ -1396,7 +1400,6 @@
     "No more new guides on Fair Notice or Job Rights Check, apart from the two already lined up, until the review on 7 December shows what people read",
     "BLOCKED (needs you: sign in to Facebook in Chrome on your laptop): make the Facebook Page for Fair Notice and put out its five approved posts",
     "LinkedIn: the first Job Rights Check post is out and four more go out by themselves on 4, 8, 11 and 15 December. The lab reads how they did when your laptop is on",
-    "LinkedIn page for Job Rights Check: add a logo (the 'About' text is done)",
     "WAITING until the 7 December review: Job Rights Check: a page on reasonable adjustments for disabled workers",
     "WAITING until a book is on Amazon: order one printed proof copy of each book, add the book business to this dashboard, and link each book from its website",
     "BLOCKED (needs you: sign in to Amazon KDP in Chrome on your laptop): publish the three books on Amazon. All three are written and their files are ready",

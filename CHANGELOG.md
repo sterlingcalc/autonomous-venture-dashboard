@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 09:22 UTC: Job Rights Check, the LinkedIn page now has its logo
+
+- **What was done.** In the owner's browser, the square logo (the name in white on the site's blue) was added to the Job Rights Check page on LinkedIn. LinkedIn showed "Changes saved". The page and its posts now show the logo in place of LinkedIn's grey placeholder.
+- **Not done.** No new post was made. LinkedIn's paid Premium offer and its extra cookies were turned down. When LinkedIn asked whether pages may see that he visited them, "Don't allow" was chosen, the more private answer.
+- **Still waiting.** The Fair Notice Facebook Page, and its logo, wait for his Facebook sign-in.
+- **Spend:** £0.00.
+
 ## 2026-12-01 09:18 UTC: Host Rules Check, Edinburgh guide now shows the council's penalty amounts
 
 - **What was missing.** The Edinburgh guide said the council's penalty amounts could not be found. The council's guide for hosts says the agreed penalties are on its website, but they are not on its visitor levy pages.

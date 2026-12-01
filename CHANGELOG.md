@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 22:48 UTC: Fair Notice page on the holding deposit rules, with a date tool
+
+- **New page for landlords and tenants:** [Holding deposit rules: the 15 days, the 7 days, and when it can be kept](https://fairnoticecheck.co.uk/holding-deposit-rules/). The one week's rent cap, the deadline for agreement (the 15th day from receipt unless agreed in writing), repayment within 7 days or towards the rent or deposit, the four cases where it can be kept, and written reasons within 7 days. A small tool works out the two dates from the day the deposit was received (our own count, and it says so).
+- **Checked today:** Schedule 2 to the Tenant Fees Act 2019 on legislation.gov.uk (no known outstanding changes), GOV.UK's Tenant Fees Act guidance for tenants (updated 12 November 2026) and the landlords' guide on rent in advance and deposits.
+- **Leads to the pack:** "What to put in writing" names three Landlord Paperwork Pack files and links to the sales page. Linked from the rent in advance page. The sitemap changed, so search engines are told by the usual workflow.
+- **Next on this line:** a tenant asking for a repair, and the landlord's side of a rent tribunal challenge.
+
 ## 2026-12-01 22:46 UTC: Job Rights Check page on written reasons for dismissal
 
 - **New page for small employers:** [Written reasons for dismissal: the employer's letter and the 14 days](https://jobrightscheck.co.uk/written-reasons-for-dismissal-letter/). When an employee can ask, the 14-day deadline, the time in the job (2 years today, due to fall to 6 months from 1 January 2027), the rule for pregnancy, maternity and adoption leave, two weeks' pay from a tribunal if reasons are refused or untrue, and our own list for the letter (marked as ours).

@@ -681,6 +681,8 @@ SRC_TENANT_NOTICES = "https://www.gov.uk/guidance/notices-of-possession-served-f
 SRC_WRITTEN_INFO = "https://www.gov.uk/guidance/tenancy-agreements-written-information-for-your-tenant"  # published 1 May 2026
 SRC_WI_PDF = "https://assets.publishing.service.gov.uk/media/69f21946b0c3a4023e5d6e75/Written_information_that_must_be_given_to_tenants-_landlord_guidance.pdf"  # 10 pages, file dated 29 April 2026
 SRC_INFO_SHEET = "https://www.gov.uk/government/publications/the-renters-rights-act-information-sheet-2026"  # last updated 8 June 2026
+SRC_TFA_S2 = "https://www.legislation.gov.uk/ukpga/2019/4/schedule/2"  # no known outstanding effects, read 1 December 2026
+SRC_TFA_TENANTS = "https://www.gov.uk/guidance/tenant-fees-act-2019-guidance-for-tenants"  # last updated 12 November 2026
 
 # Landlord register: the 9 regions and their 3-month sign-up windows, read from the GOV.UK guidance
 # (table "region registration periods") on the CHECKED date. Each row: region, first day, last day.
@@ -1861,7 +1863,7 @@ $('advgo').addEventListener('click',function(){
 <h2>Before the tenancy agreement is signed</h2>
 <ul>
 <li>A landlord or letting agent <b>must not ask for, encourage or accept any rent</b> before both sides have signed the tenancy agreement.</li>
-<li>They <b>can</b> ask for a <b>holding deposit</b> of up to one week's rent, to reserve the home while checks are done.</li>
+<li>They <b>can</b> ask for a <b>holding deposit</b> of up to one week's rent, to reserve the home while checks are done. See <a href="../holding-deposit-rules/">the holding deposit rules</a>.</li>
 <li>They <b>can</b> ask for a <b>tenancy deposit</b>: up to 5 weeks' rent if the rent for the year is under £50,000, or up to 6 weeks' rent if it is £50,000 or more.</li>
 </ul>
 
@@ -3161,6 +3163,109 @@ $('depgo').addEventListener('click',function(){
                     (SRC_WI_PDF, "Written information that must be given to tenants: guidance for landlords and agents (PDF)"),
                     (SRC_INFO_SHEET, "The Renters' Rights Act Information Sheet 2026")],
     },
+    {
+        "path": "holding-deposit-rules/",
+        "short": "Holding deposit rules",
+        "card": "For landlords and tenants: the one week's rent cap, the 15-day deadline, when it must be paid back within 7 days, and when it can be kept. With a date tool.",
+        "title": "Holding deposit rules: 15 days, 7 days and when it can be kept (England)",
+        "desc": "The holding deposit rules for private renting in England: up to one week's rent, the 15-day deadline for agreement, repayment within 7 days, when a landlord can keep it and the written reasons. With a date tool.",
+        "h1": "Holding deposit rules: the 15 days, the 7 days, and when it can be kept",
+        "lead": "A holding deposit reserves a home while the landlord does checks. The law caps it, sets a deadline for the tenancy to be agreed, and says when it must be paid back and when it can be kept. This page sets out the rules from the Tenant Fees Act 2019 and GOV.UK, with a tool that works out the dates.",
+        "checked": "1 December 2026",
+        "checked_iso": "2026-12-01",
+        "facts": [("Most it can be", "1 week's rent"),
+                  ("Deadline for agreement", "15th day from receipt, unless agreed in writing"),
+                  ("Paying it back", "Within 7 days"),
+                  ("Keeping it", "Reasons in writing within 7 days")],
+        "tool": """
+<h2>Work out the dates</h2>
+<div class="card">
+<label for="hdrec">Day the holding deposit was received</label>
+<input type="date" id="hdrec">
+<button id="hdgo" type="button">Show the dates</button>
+</div>
+<div id="hdout" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+function add(d,n){var x=new Date(d.getTime());x.setUTCDate(x.getUTCDate()+n);return x;}
+function nice(d){return d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});}
+$('hdgo').addEventListener('click',function(){
+  var v=$('hdrec').value,out=$('hdout');
+  if(!v){out.innerHTML='<div class="result warn"><div class="big">Please pick the date.</div></div>';return;}
+  var r=new Date(v+'T00:00:00Z'),dl=add(r,14),pay=add(dl,6);
+  out.innerHTML='<div class="result"><div class="big">Deadline for agreement: '+nice(dl)+'</div><ul>'
+    +'<li>That is the 15th day, counting '+nice(r)+' as day 1, unless a different day was agreed in writing.</li>'
+    +'<li>If no tenancy is agreed by then, the deposit must be paid back by <b>'+nice(pay)+'</b> (7 days, counting the deadline as day 1), unless the landlord is keeping it for one of the reasons below and has said why in writing by that day.</li>'
+    +'<li>If the tenancy is agreed, or the landlord decides not to go ahead, the 7 days start on that day instead.</li>'
+    +'<li>Our own count of the days in the law. Check the dates yourself before relying on them.</li></ul></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>The cap</h2>
+<ul>
+<li><b>One week's rent at most.</b> GOV.UK's guidance for tenants says the maximum holding deposit is equal to 1 week's rent. The landlords' guide says it is to reserve the property while the landlord carries out checks. To work out a week's rent, see the calculator on <a href="../rent-in-advance-rules/">rent in advance and deposits</a>.</li>
+<li><b>No rent before signing.</b> Since 1 May 2026 a landlord cannot ask for or take rent before the tenancy agreement is signed. A holding deposit is allowed. See <a href="../rent-in-advance-rules/">rent in advance and deposits</a>.</li>
+</ul>
+
+<h2>The deadline for agreement: 15 days</h2>
+<ul>
+<li><b>The law.</b> Schedule 2 to the Tenant Fees Act 2019 sets the deadline as the fifteenth day of the period beginning with the day the landlord or agent receives the holding deposit.</li>
+<li><b>A different day.</b> It says the landlord or agent may agree with the tenant in writing that a different day is to be the deadline.</li>
+</ul>
+
+<h2>When it must be paid back: 7 days</h2>
+<ul>
+<li><b>Three cases.</b> The schedule says the deposit must be repaid if the tenancy agreement is entered into, if the landlord decides before the deadline not to go ahead, or if no agreement is made by the deadline.</li>
+<li><b>Within 7 days</b> beginning with the date of the tenancy agreement, the date the landlord decides not to go ahead, or the deadline, as the case may be.</li>
+<li><b>Towards the rent or deposit instead.</b> With the tenant's consent, it can be put towards the first rent payment or the tenancy deposit. GOV.UK says the same. Once the person becomes a tenant, GOV.UK says a holding deposit used this way becomes a deposit that must be protected: see <a href="../tenancy-deposit-protection-rules/">protecting a tenancy deposit</a>.</li>
+</ul>
+
+<h2>When a landlord can keep it</h2>
+<p>The schedule lists these cases (in our words):</p>
+<ul>
+<li><b>False or misleading information</b> from the tenant, where the landlord is reasonably entitled to take it into account.</li>
+<li><b>The tenant pulls out</b> before the deadline.</li>
+<li><b>The tenant fails to take all reasonable steps</b> to enter into the agreement by the deadline, where the landlord (and any agent) took all reasonable steps.</li>
+<li><b>A Right to Rent problem:</b> the landlord is barred by section 22 of the Immigration Act 2014 from letting to the person, and neither the landlord nor an agent knew or could reasonably have known before taking the deposit.</li>
+<li><b>Not if the landlord is at fault.</b> The schedule says the "pulled out" and "reasonable steps" cases do not apply if, before the deadline, the landlord or agent asked for a banned payment or behaved so that it would be unreasonable to expect the tenant to go ahead.</li>
+</ul>
+<ul>
+<li><b>Written reasons within 7 days.</b> The schedule says that if the landlord intends not to repay, it must give a notice in writing explaining why within the 7 days, or else repay it. GOV.UK's guidance for tenants says: "If your landlord keeps the holding deposit they must tell you why in writing within 7 days."</li>
+</ul>
+
+<h2>Our own tips for landlords</h2>
+<ul>
+<li>Write down the day you received the deposit and the deadline, and send the tenant a note of both.</li>
+<li>If you need longer for checks, agree a new deadline in writing before the 15th day.</li>
+<li>If you are keeping it, put the reason and the facts in writing in the 7 days, and keep a copy.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "The holding deposit runs to dates set in law: the 15th day for agreement and 7 days to repay or to give reasons in writing. So the writing that helps is a note of the day you received it and the deadline, and a clear list of what you can and cannot take before move-in.", ["Money before move-in: what you can and cannot take", "Advert and offers checklist for the ban on bidding wars", "Key dates tracker for all your tenancies, in Excel"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li>A set form for the written reasons.</li>
+<li>Whether a deadline can be moved after it has passed.</li>
+</ul>
+""",
+        "faq": [("How much can a holding deposit be?",
+                 "GOV.UK says the maximum holding deposit is equal to 1 week's rent."),
+                ("How long can a landlord keep a holding deposit before the tenancy is agreed?",
+                 "The Tenant Fees Act 2019 sets a deadline for agreement of the fifteenth day beginning with the day the deposit is received, unless a different day is agreed in writing. GOV.UK tells tenants the landlord can hold it for 15 days unless a longer or shorter period is agreed in writing."),
+                ("When must a holding deposit be paid back?",
+                 "Within 7 days of the tenancy agreement being made, of the landlord deciding not to go ahead, or of the deadline passing with no agreement. With the tenant's consent it can go towards the first rent or the tenancy deposit instead."),
+                ("When can a landlord keep a holding deposit?",
+                 "The Act lists false or misleading information, the tenant pulling out, the tenant failing to take all reasonable steps to agree the tenancy, and a Right to Rent bar the landlord could not have known about. The landlord must explain why in writing within 7 days, or repay it."),
+                ("Does a holding deposit have to be protected?",
+                 "Not while it is a holding deposit. GOV.UK says that once the person becomes a tenant, a holding deposit used towards the deposit must be protected.")],
+        "sources": [(SRC_TFA_S2, "Tenant Fees Act 2019, Schedule 2: treatment of holding deposit"),
+                    (SRC_TFA_TENANTS, "Tenant Fees Act 2019: guidance for tenants"),
+                    (SRC_ADVANCE, "Rent in advance and deposits: a guide for landlords")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -3497,7 +3602,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

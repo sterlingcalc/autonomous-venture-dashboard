@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 22:54 UTC: Fair Notice page on repair requests
+
+- **New page for landlords:** [When a tenant asks for a repair: your duties and your reply](https://fairnoticecheck.co.uk/tenant-repair-request/). The repairs GOV.UK says are always the landlord's, what tenants are told to expect (a date for the repair, rent still paid, at least 24 hours' notice of a visit), what the council can do, why section 21's end matters, where Awaab's Law stands for private renting (not in force; consultation open to 18 December 2026), and our own list for a reply (marked as ours).
+- **Checked today:** GOV.UK "Private renting: repairs" and "Your rights and responsibilities" (both changed 20 October 2026), the written information guidance for landlords, and the Awaab's Law consultation (published 9 October 2026).
+- **Honest about the pack:** it says the Landlord Paperwork Pack has no repair letters, and this page shows no free arrears letter. Linked from the written information page. The sitemap changed, so search engines are told by the usual workflow.
+- **Next on this line:** the landlord's gas and electrical safety duties, and the landlord's side of a rent tribunal challenge.
+
 ## 2026-12-01 22:53 UTC: Job Rights Check page on a letter of concern
 
 - **New page for small employers:** [Letter of concern: raising a problem informally first](https://jobrightscheck.co.uk/informal-warning-letter-of-concern/). What Acas says about talking informally first, support before anything formal and keeping a record; why an informal letter is not a formal warning; when the right to a companion applies; and our own list for the letter (marked as ours).

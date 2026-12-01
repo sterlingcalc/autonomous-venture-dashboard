@@ -683,6 +683,9 @@ SRC_WI_PDF = "https://assets.publishing.service.gov.uk/media/69f21946b0c3a4023e5
 SRC_INFO_SHEET = "https://www.gov.uk/government/publications/the-renters-rights-act-information-sheet-2026"  # last updated 8 June 2026
 SRC_TFA_S2 = "https://www.legislation.gov.uk/ukpga/2019/4/schedule/2"  # no known outstanding effects, read 1 December 2026
 SRC_TFA_TENANTS = "https://www.gov.uk/guidance/tenant-fees-act-2019-guidance-for-tenants"  # last updated 12 November 2026
+SRC_REPAIRS = "https://www.gov.uk/private-renting/repairs"  # changed 20 October 2026
+SRC_RIGHTS = "https://www.gov.uk/private-renting/your-rights-and-responsibilities"  # changed 20 October 2026
+SRC_AWAAB_PRS = "https://www.gov.uk/government/consultations/extending-awaabs-law-to-private-rented-tenancies-and-to-licences/extending-awaabs-law-to-private-rented-tenancies-and-to-licences"  # published 9 October 2026, open to 18 December 2026
 
 # Landlord register: the 9 regions and their 3-month sign-up windows, read from the GOV.UK guidance
 # (table "region registration periods") on the CHECKED date. Each row: region, first day, last day.
@@ -3117,7 +3120,7 @@ $('depgo').addEventListener('click',function(){
 <li><b>How you can end the tenancy:</b> that in most cases only with a court's possession order, usually after a possession notice on the correct form naming the ground or grounds, with notice that depends on the ground. See <a href="../how-to-give-form-3a-notice/">how to give a Form 3A notice</a>.</li>
 <li><b>Prior notice of certain grounds,</b> if you may use them: grounds 2ZA to 2ZD, 4, 4A, 5 to 5H or 18. The guidance says that without it you may be fined up to £7,000, and that ground 4A (student lets) cannot be used at all.</li>
 <li><b>Fitness for human habitation:</b> that section 9A of the Landlord and Tenant Act 1985 requires you to keep the home fit for human habitation.</li>
-<li><b>Repairs:</b> that section 11 of the same Act requires you to keep the structure and outside in repair, and the water, gas, electricity, sanitation and heating installations in repair and working.</li>
+<li><b>Repairs:</b> that section 11 of the same Act requires you to keep the structure and outside in repair, and the water, gas, electricity, sanitation and heating installations in repair and working. See <a href="../tenant-repair-request/">when a tenant asks for a repair</a>.</li>
 <li><b>Electrical safety:</b> that the 2020 regulations require you to meet the standards, have the electrics inspected and tested by a qualified person at least every five years, and give the tenant a copy of the report.</li>
 <li><b>Gas safety,</b> if there is a gas fitting: that the 1998 regulations require you to keep gas fittings and flues safe, have them checked, and give each tenant a copy of the report.</li>
 <li><b>Disability adaptations:</b> that section 190 of the Equality Act 2010 stops you unreasonably refusing a disabled tenant's request to make an improvement, where it applies, and where the definitions are.</li>
@@ -3265,6 +3268,102 @@ $('hdgo').addEventListener('click',function(){
         "sources": [(SRC_TFA_S2, "Tenant Fees Act 2019, Schedule 2: treatment of holding deposit"),
                     (SRC_TFA_TENANTS, "Tenant Fees Act 2019: guidance for tenants"),
                     (SRC_ADVANCE, "Rent in advance and deposits: a guide for landlords")],
+    },
+    {
+        "path": "tenant-repair-request/",
+        "short": "When a tenant asks for a repair",
+        "card": "For landlords: which repairs are yours by law, what to tell the tenant, visiting with 24 hours' notice, what the council can do, and Awaab's Law for private renting.",
+        "title": "Tenant repair request: a landlord's duties and reply (England)",
+        "desc": "For private landlords in England: which repairs the landlord is responsible for, what GOV.UK says to tell the tenant, 24 hours' notice to visit, the council's powers, and where Awaab's Law stands for private renting.",
+        "h1": "When a tenant asks for a repair: your duties and your reply",
+        "lead": "When a tenant reports a fault, GOV.UK says the landlord should tell them when to expect the repair. This page sets out which repairs are a landlord's by law, what GOV.UK tells tenants to expect, and our own suggestions for a reply that keeps a clear record.",
+        "checked": "1 December 2026",
+        "checked_iso": "2026-12-01",
+        "facts": [("Structure, heating, water, gas, wiring", "Always the landlord's"),
+                  ("Visiting", "At least 24 hours' notice, unless an emergency"),
+                  ("Rent while waiting", "The tenant should keep paying"),
+                  ("Awaab's Law, private renting", "Not in force: consultation to 18 December 2026")],
+        "tool": "",
+        "js": "",
+        "body": f"""
+<h2>Which repairs are yours</h2>
+<p>GOV.UK tells tenants their landlord is always responsible for repairs to:</p>
+<ul>
+<li>the property's structure and exterior</li>
+<li>fire safety issues</li>
+<li>basins, sinks, baths and other sanitary fittings including pipes and drains</li>
+<li>heating and hot water</li>
+<li>gas appliances, pipes, flues and ventilation</li>
+<li>electrical wiring</li>
+<li>any damage they cause by attempting repairs</li>
+</ul>
+<ul>
+<li><b>Common areas.</b> GOV.UK says the landlord is usually responsible for repairing common areas, for example staircases in blocks of flats.</li>
+<li><b>In the written information.</b> Since 1 May 2026 the key terms you give a new tenant must explain your duties on fitness for human habitation, repairs under section 11 of the Landlord and Tenant Act 1985, electrical safety and gas safety. See <a href="../written-information-for-new-tenants/">written information for a new tenant</a>.</li>
+<li><b>No contracting out.</b> The government's guidance on that written information says you cannot include clauses that contract out of the section 11 duties unless a county court allows it, and that such clauses will be void.</li>
+</ul>
+
+<h2>What GOV.UK tells tenants</h2>
+<ul>
+<li><b>Report repairs and mould.</b> GOV.UK tells tenants to contact the landlord if the home needs repairs or has mould, and to do it straight away for faults that could damage health, for example faulty electrical wiring.</li>
+<li><b>When it will be done.</b> GOV.UK says the landlord should tell the tenant when they can expect the repairs to be done, and that the tenant should carry on paying rent while waiting.</li>
+<li><b>Access.</b> GOV.UK says the tenant should give the landlord access to inspect or carry out repairs, and that the landlord has to give at least 24 hours' notice and visit at a reasonable time of day, unless it is an emergency and they need immediate access.</li>
+<li><b>The tenant's side.</b> GOV.UK says tenants should only carry out repairs if the tenancy agreement says they can, cannot be forced to do repairs that are the landlord's responsibility, and are responsible for damage caused by them, their family and friends.</li>
+</ul>
+
+<h2>If repairs are not done</h2>
+<ul>
+<li><b>The council.</b> GOV.UK tells tenants to contact the environmental health department at their local council, which must take action if it thinks the problems could harm them or cause a nuisance to others.</li>
+<li><b>Hazards.</b> It says the council can carry out a Housing Health and Safety Rating System (HHSRS) assessment and must take action if it thinks the home has serious health and safety hazards.</li>
+<li><b>No "no-fault" eviction.</b> The government says section 21 "no fault" evictions were abolished from 1 May 2026, giving tenants greater confidence in challenging poor housing conditions by removing the threat of retaliatory evictions. A landlord now needs a reason on Form 3A: see <a href="../how-to-give-form-3a-notice/">how to give a Form 3A notice</a>.</li>
+</ul>
+
+<h2>Awaab's Law and private renting</h2>
+<ul>
+<li><b>Not in force yet for private landlords.</b> The government says the Renters' Rights Act 2025 will extend Awaab's Law to private rented tenancies, and that regulations will need to be made setting the detail of what private landlords must do.</li>
+<li><b>A consultation is open</b> from 9 October 2026 to 18 December 2026. No start date for private tenancies was read on the page. We will update this page when the government says more.</li>
+</ul>
+
+<h2>A reply to a repair request: our own list</h2>
+<p>No official page gives wording. This order is our own suggestion.</p>
+<ol>
+<li><b>Thank them for reporting it,</b> with the date they reported it.</li>
+<li><b>What will happen:</b> who will inspect or repair it, and when you expect it to be done.</li>
+<li><b>The visit:</b> a proposed date and time, with at least 24 hours' notice, and how they can suggest another time.</li>
+<li><b>Anything they can do meanwhile</b> to keep safe, such as switching off an appliance, if that fits.</li>
+<li><b>How to reach you</b> if things get worse.</li>
+<li><b>A note that it is done,</b> sent when the repair is finished, with the date.</li>
+</ol>
+
+<h2>Our own tips</h2>
+<ul>
+<li>Keep a simple log: date reported, date you replied, visit dates, date fixed.</li>
+<li>Deal first with anything that could damage health or safety.</li>
+<li>Keep copies of gas and electrical safety reports with the log.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "GOV.UK says the landlord should tell the tenant when repairs will be done and give at least 24 hours' notice of a visit. The Landlord Paperwork Pack does not include repair letters. It has every key rule and date in short, and a tracker where you can keep each tenancy's dates.", ["The new rules at a glance: every key number and date on two pages", "Key dates tracker for all your tenancies, in Excel"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li>A set number of days for an ordinary repair. GOV.UK says the landlord should tell the tenant when to expect it.</li>
+<li>When Awaab's Law will start for private renting.</li>
+</ul>
+""",
+        "faq": [("What repairs is a landlord responsible for?",
+                 "GOV.UK says the landlord is always responsible for repairs to the structure and exterior, fire safety issues, basins, sinks, baths and other sanitary fittings including pipes and drains, heating and hot water, gas appliances, pipes, flues and ventilation, electrical wiring, and any damage caused by attempting repairs."),
+                ("How much notice must a landlord give to visit for a repair?",
+                 "GOV.UK says at least 24 hours' notice, at a reasonable time of day, unless it is an emergency and immediate access is needed."),
+                ("Can a tenant stop paying rent until a repair is done?",
+                 "GOV.UK tells tenants to carry on paying rent while they wait for repairs."),
+                ("Does Awaab's Law apply to private landlords?",
+                 "Not yet. The government says the Renters' Rights Act 2025 will extend it to private rented tenancies once regulations are made. A consultation is open until 18 December 2026."),
+                ("What can the council do about repairs?",
+                 "GOV.UK says the council's environmental health department must take action if it thinks the problems could harm the tenant or cause a nuisance to others, and can carry out a Housing Health and Safety Rating System assessment.")],
+        "sources": [(SRC_REPAIRS, "Private renting: repairs"),
+                    (SRC_RIGHTS, "Private renting: your rights and responsibilities"),
+                    (SRC_WI_PDF, "Written information that must be given to tenants: guidance for landlords and agents (PDF)"),
+                    (SRC_AWAAB_PRS, "Extending Awaab's Law to private rented tenancies and to licences (consultation)")],
     },
 ]
 

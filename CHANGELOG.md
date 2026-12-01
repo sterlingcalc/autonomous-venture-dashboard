@@ -4,6 +4,10 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 22:07 UTC: Fair Notice titles for search results
+
+- **Fair Notice: clearer titles and descriptions for search results.** The home page, both checkers, the sales page and the new arrears letter page now have titles of 50 to 65 letters (they were up to 76 and got cut off) and descriptions under 160 letters that say what the reader gets. On the sales page only the search title and description changed, not the headline, button or price. Job Rights Check is next. Nothing was spent.
+
 ## 2026-12-01 22:06 UTC: new Fair Notice page, the first rent arrears letter
 
 - **Fair Notice: new page for landlords, "Rent arrears letter to a tenant: what to say in the first letter"** (https://fairnoticecheck.co.uk/rent-arrears-letter-to-tenant/). It uses only facts already on the site, read on GOV.UK, DWP and the breathing space guidance on 30 November and 1 December. It covers the breathing space check before writing, our own list of what to put in a first letter (marked as ours), what a letter must never say, keeping a rent statement, and what comes next. The free arrears letter sits near the top and the page ends with the three arrears files from the Landlord Paperwork Pack (£12). Linked from the home page and the step-by-step arrears guide, and search engines are told through the page list. Nothing was spent.

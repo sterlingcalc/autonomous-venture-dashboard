@@ -2450,7 +2450,7 @@ $('depgo').addEventListener('click',function(){
         "path": "rent-arrears-letter-to-tenant/",
         "short": "First rent arrears letter",
         "card": "What to put in the first letter when rent is missed, what a letter must never say, and the one check to make before you write. With a free letter to edit.",
-        "title": "Rent arrears letter to a tenant: what to say in the first letter (England)",
+        "title": "Rent arrears letter to a tenant: what to say first (England)",
         "desc": "For private landlords in England: what to put in a first letter about unpaid rent, what it must not say, the breathing space check before you write, and what comes next. With a free Word letter.",
         "h1": "Rent arrears letter to a tenant: what to say first",
         "lead": "When a rent payment is missed, a calm letter is a sensible first step, long before any notice. No official page says what it has to contain, so this guide gives our suggestions, the rules that do apply to what a landlord may say, and a free letter you can edit.",
@@ -2581,8 +2581,8 @@ home = f"""
 <p>Worried about your job? Our sister site <a href="https://jobrightscheck.co.uk/">Job Rights Check</a> has a free checker for the unfair dismissal rule that changes on 1 January 2027.</p>
 <p>Let a holiday home or a room to visitors? Our sister site <a href="https://hostrulescheck.co.uk/">Host Rules Check</a> shows which places in the UK charge a visitor levy and what a host must do.</p>
 """
-page("", "Fair Notice: free eviction notice and rent increase checkers for England",
-     "Free plain-English checkers for the renting rules that began in England on 1 May 2026. Check eviction notice periods and rent increase dates in seconds.",
+page("", "Fair Notice: free renting notice checkers for England",
+     "Free checkers for England's renting rules since 1 May 2026: the notice period for every eviction ground and the earliest day a rent increase can start.",
      home, 0)
 
 # ---------- Eviction notice checker ----------
@@ -2693,8 +2693,8 @@ $('go').addEventListener('click',function(){
 </script>"""
 
 page("eviction-notice-checker/",
-     "Eviction notice checker (England): section 8 notice periods for every ground",
-     "Free checker for eviction notices in England after 1 May 2026. Pick the ground on the Form 3A notice, enter the date and see the notice period and earliest court date.",
+     "Eviction notice checker: notice period for every ground (England)",
+     "Pick the ground on the Form 3A notice and the date it was given to see the notice period and the earliest court date. Free, for England after 1 May 2026.",
      evict, 1, evict_js)
 
 # ---------- Rent increase checker ----------
@@ -2762,8 +2762,8 @@ $('go').addEventListener('click',function(){
 </script>"""
 
 page("rent-increase-checker/",
-     "Rent increase checker (England): when can my landlord put the rent up?",
-     "Free checker for rent increases in England after 1 May 2026. Enter your dates to see the earliest day a new rent can start under the once-a-year and 2 months' notice rules.",
+     "Rent increase checker: when can the rent go up? (England)",
+     "Enter a few dates to see the earliest day a new rent can start under the once-a-year and 2 months' notice rules in England. Free, with no sign-up.",
      rent, 1, rent_js)
 
 

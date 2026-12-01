@@ -191,6 +191,7 @@ ALL_PAGES = [
     ("west-dunbartonshire-visitor-levy/", "West Dunbartonshire visitor levy: what hosts must do before 1 July 2027"),
     ("cardiff-visitor-levy/", "Cardiff visitor levy: what hosts must do before 1 April 2027"),
     ("wales-visitor-levy-and-register/", "Wales: the visitor levy and the register every host must join by 31 March 2027"),
+    ("register-holiday-let-wales/", "Do I need to register my holiday let in Wales? A checker, and the form step by step"),
     ("visitor-levy-calculator/", "Visitor levy calculator: work out the levy on one stay"),
     ("england-visitor-levy-and-register/", "England: the planned visitor levy and the short-term lets register"),
     ("highland-visitor-levy/", "Highland visitor levy: what is proposed, and how to have your say by 10 December 2026"),
@@ -782,6 +783,7 @@ wa_body = f"""<h1>Wales: the visitor levy, and the register every host must join
 {ul(WA["must_register_if_all"])}
 <p>It says you do not have to register if:</p>
 {ul(WA["no_need_to_register"])}
+<p><b>Not sure where you stand?</b> Our <a href="../register-holiday-let-wales/">Wales register checker</a> asks four questions, lists what to have ready and goes through the form step by step.</p>
 <p><b>It is free.</b> The overview says registration is free. {e(WA["registering"])} The Welsh Government's {a("wales_register", "registration page")} is where to start.</p>
 <ul>
 <li><b>Opening after 1 April 2027?</b> "{e(WAQ["new_after_april"])}"</li>
@@ -927,6 +929,156 @@ wa_faq = [
 guide("wales-visitor-levy-and-register/", "Wales visitor levy and the accommodation register: what every host must do by 31 March 2027",
       "Plain guide for hosts in Wales: the free register every visitor accommodation provider must join by 31 March 2027, the penalties for not registering, the £1.30 and 75p levy rates, returns and records.",
       wa_body, wa_faq, WA["sources"])
+
+# ---------- Wales: the register checker ----------
+# Four questions on the Welsh Revenue Authority's own three tests, what to have ready, the form step by step and
+# what a late registration costs for each address. Every figure comes from facts.json (wales and wales_register_how).
+WH = facts["wales_register_how"]
+WHQ = WH["quotes"]
+WPEN = WA["register_penalty_gbp"]
+WREG_JS = r"""
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var DEADLINE=Date.UTC(__Y__,__M__,__D__),REGLINK='__LINK__';
+function daysLeft(){var n=new Date();return Math.round((DEADLINE-Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))/86400000);}
+function leftLine(){var d=daysLeft();if(d>1)return d+' days are left until __DEADLINE__.';if(d===1)return 'Tomorrow, __DEADLINE__, is the last day.';if(d===0)return 'Today, __DEADLINE__, is the last day.';return '__DEADLINE__ has passed. The official guidance says penalties for registration apply from __PENFROM__.';}
+function box(cls,big,lines,link){return '<div class="result'+(cls?' '+cls:'')+'"><div class="big">'+esc(big)+'</div><ul>'+lines.map(function(l){return '<li>'+l+'</li>';}).join('')+'</ul>'+(link||'')+'</div>';}
+function wcheck(){
+  var w=document.getElementById('w1').value,b=document.getElementById('w2').value,r=document.getElementById('w3').value,l=document.getElementById('w4').value,o=document.getElementById('wout');
+  var go='<p><a href="'+REGLINK+'" rel="noopener">Go to the official registration page</a></p>';
+  if(w==='no'){o.innerHTML=box('','The Welsh register does not cover this place',['The register is for visitor accommodation in Wales.','England has a register of its own planned, and Scotland has its own rules. <a href="../england-visitor-levy-and-register/">See our England page</a> or <a href="../">look up your area</a>.']);return;}
+  if(b==='free'){o.innerHTML=box('','On the published tests, you do not have to register',['The Welsh Revenue Authority says you do not have to register if you do not take bookings for the accommodation, such as friends or family staying for free.','If you start taking bookings, even for one night, the tests apply from then.']);return;}
+  if(b==='stopped'){o.innerHTML=box('warn','You do not have to register a place you no longer take bookings for',['The Welsh Revenue Authority says you do not have to register if you are no longer taking bookings for overnight stays.','If the place is already on the register, you must take it off within __UPD__ days after you stop taking bookings and have no more guests staying. There is a penalty of £__P1__ for each address for not doing so.']);return;}
+  if(l==='long'){o.innerHTML=box('warn','Probably not, on the published tests',['The third test is that your bookings are for 31 nights or less. You say every booking is for 32 nights or more.','One shorter booking changes the answer. The overview\'s example is a caravan owner who must register because some of her bookings are for 31 nights or less.','If you are not sure, ask the Welsh Revenue Authority before the deadline.']);return;}
+  if(r==='agent'){o.innerHTML=box('warn','The owner is the one who must register. You can do it for them',['The overview says: "Agents or management companies are not responsible for registering, but they can register on your behalf."','The same page gives "act for the owner" as an example of being responsible for the accommodation. If you are not sure which side of that line you are on, ask the Welsh Revenue Authority.','Either way, make sure one of you has done it. '+leftLine()],go);return;}
+  var lines=[];
+  if(b==='plan'){lines.push('If the place opens for bookings before __PENFROM__, register it by __DEADLINE__. If it opens on or after __PENFROM__, the Welsh Revenue Authority says: "You must register your accommodation before you open it for bookings."');lines.push('Its technical guidance says the form can be filled in up to 30 days before you start.');}
+  else{lines.push('You meet all three of the Welsh Revenue Authority\'s tests: you take bookings for overnight stays in Wales, you are responsible for the place, and bookings are for 31 nights or less.');lines.push(leftLine());}
+  lines.push('It is free. It applies whether or not your council charges a visitor levy.');
+  if(r==='shared')lines.push('You share the place, so the form\'s provider type for you is likely to be "shared responsibility or partnership", unless you run it through a company. The guide\'s example is a married couple who manage a place together.');
+  lines.push('If the same people are responsible for all your places, they all go in one registration.');
+  o.innerHTML=box('warn',b==='plan'?'Yes. Register before you open for bookings':'Yes. Register by __DEADLINE__',lines,go);
+}
+function wcost(){
+  var n=parseInt(document.getElementById('wn').value,10),o=document.getElementById('wcout');
+  if(!(n>=1)||n>500){o.innerHTML=box('warn','Put in the number of addresses',['Use a whole number, 1 or more.']);return;}
+  var a=__P1__*n,d=__P2__*n*30,c=__P3__*n;
+  function m(x){return '£'+x.toLocaleString('en-GB');}
+  o.innerHTML=box('bad','Up to '+m(a+d+c)+' if '+(n===1?'it is':'they are')+' never registered',[
+   'First penalty: £__P1__ for each address, '+m(a)+'.',
+   'Then £__P2__ a day for each address for up to 30 more days: up to '+m(d)+'.',
+   'Then a further £'+(__P3__).toLocaleString('en-GB')+' for each address if '+(n===1?'it is':'they are')+' still not registered after those 30 days: '+m(c)+'.',
+   'These are the amounts on the Welsh Revenue Authority\'s page. Its own example, three houses that are never registered, comes to £4,200.',
+   'Registering costs nothing. The guidance says penalties for registration apply from __PENFROM__.']);
+}
+document.getElementById('wgo').addEventListener('click',wcheck);
+document.getElementById('wcgo').addEventListener('click',wcost);
+document.getElementById('wprint').addEventListener('click',function(){window.print();});
+document.getElementById('wleft').textContent=leftLine();
+""".replace("__Y__", WA["register_by"][:4]).replace("__M__", str(int(WA["register_by"][5:7]) - 1)).replace("__D__", str(int(WA["register_by"][8:10]))) \
+   .replace("__LINK__", SOURCES["wales_register"]["url"]).replace("__DEADLINE__", day(WA["register_by"])).replace("__PENFROM__", day(WA["register_penalties_from"])) \
+   .replace("__UPD__", str(WA["update_within_days"])).replace("__P1__", str(WPEN["first"])).replace("__P2__", str(WPEN["each_day_up_to_30_days"])).replace("__P3__", str(WPEN["after_those_30_days"]))
+WMAX = WPEN["first"] + WPEN["each_day_up_to_30_days"] * 30 + WPEN["after_those_30_days"]
+wr_types = "\n".join(f"<tr><td><b>{e(n)}</b></td><td>{e(d)}</td></tr>" for n, d in WH["provider_types_in_our_words"])
+wr_ready = "\n".join(f'<label style="font-weight:400;margin:8px 0"><input type="checkbox"> {e(x)}</label>' for x in WH["have_ready_in_our_words"])
+wr_body = f"""<h1>Do I need to register my holiday let in Wales?</h1>
+<p class="lead">Almost everyone who takes bookings for overnight stays in Wales must join a free national register by {day(WA["register_by"])}, whether or not their council charges a visitor levy. Answer four questions to see where you stand. Then see what to have ready, the form step by step, and what being late costs.</p>
+{facts_dl([("Register by", day(WA["register_by"])), ("Cost", "Free"), ("Run by", "Welsh Revenue Authority"), ("Sign in with", "GOV.UK One Login"), ("If you are late", f"£{WPEN['first']} for each address, then more"), ("Most for one address", f"£{WMAX:,}")])}
+<p class="hint" id="wleft"></p>
+<div class="card" id="register-check">
+<h2 style="margin-top:0">Do I have to register?</h2>
+<p>This goes by the three tests on the Welsh Revenue Authority's {a("wales_register_overview", "overview of the register")}. Nothing you choose leaves your phone or computer.</p>
+<label for="w1">Where is the place?</label>
+<select id="w1"><option value="yes">In Wales</option><option value="no">Not in Wales</option></select>
+<label for="w2">Do you take bookings for overnight stays there?</label>
+<select id="w2"><option value="yes">Yes, even if only now and then</option><option value="plan">Not yet, but I plan to</option><option value="free">No. Friends or family only, free</option><option value="stopped">Not any more. I have stopped</option></select>
+<label for="w3">Who is responsible for the place?</label>
+<select id="w3"><option value="me">I am. I own it or rent it</option><option value="shared">I share it with someone else</option><option value="agent">I am an agent for the owner</option></select>
+<p class="hint">Sharing covers a husband, wife or partner who runs it with you. Agent covers a management company.</p>
+<label for="w4">How long are the bookings?</label>
+<select id="w4"><option value="short">31 nights or less, some or all</option><option value="long">Always 32 nights or more</option></select>
+<button type="button" id="wgo">Check</button>
+<div id="wout" aria-live="polite"></div>
+</div>
+<h2 id="who">The three tests</h2>
+<p>The overview says: "{e(WHQ["responsible"])}" It then says "{e(WHQ["all_apply"])}"</p>
+{ul(WA["must_register_if_all"])}
+<p>It lists these as types of accommodation that are included:</p>
+{ul(WH["types_of_accommodation"])}
+<p><b>Even once a year counts.</b> The overview gives the example of someone who advertises her main home on Airbnb once a year for a local event: "{e(WHQ["main_home_once"])}"</p>
+<p><b>Even if only some bookings are short.</b> Its other example is a static caravan let in the summer: "{e(WHQ["some_bookings"])}"</p>
+<p>And it says you do not have to register if:</p>
+{ul(WA["no_need_to_register"])}
+<h2 id="addresses">Count your addresses first</h2>
+<p>The register, and the penalties, go by what the official pages call "premises". The Welsh Revenue Authority's {a("wales_fail_register", "page on failing to register")} says: "{e(WAQ["premises"])}"</p>
+<ul>
+<li><b>Three houses at three addresses are three.</b> "{e(WHQ["three_houses"])}"</li>
+<li><b>Two places at one address are one.</b> "{e(WAQ["barn"])}"</li>
+<li><b>A site is entered by its address.</b> The guide to the form says: "{e(WHQ["premises_is"])}" Its example is the address of a holiday park with glamping pods and camping pitches.</li>
+</ul>
+<p><b>One registration or several?</b> "{e(WHQ["same_people"])}" "{e(WHQ["different_people"])}"</p>
+<div class="card" id="late-cost">
+<h2 style="margin-top:0">What would being late cost?</h2>
+<p>Put in the number of addresses you let. This shows the published penalties if they are never registered.</p>
+<label for="wn">Addresses you take bookings at</label>
+<input type="number" id="wn" min="1" max="500" inputmode="numeric" value="1">
+<p class="hint">Several places at one address count as one.</p>
+<button type="button" id="wcgo">Work it out</button>
+<div id="wcout" aria-live="polite"></div>
+</div>
+<p>The penalties come in three steps: £{WPEN["first"]} for each address, then £{WPEN["each_day_up_to_30_days"]} a day for each address for up to 30 more days, then a further £{WPEN["after_those_30_days"]:,} for each address. The page says: "{e(WHQ["per_each"])}" So registering some places and missing others still brings a penalty: "{e(WHQ["one_on_time"])}"</p>
+<p>The technical guidance says: "{e(WAQ["penalties_from"])}" A penalty can be reviewed, and the guidance says there is no penalty where the Welsh Revenue Authority accepts that there was a reasonable excuse. Our <a href="../wales-visitor-levy-and-register/#register-penalties">Wales guide</a> sets out the examples the guidance gives, and how to ask for a review.</p>
+<h2 id="ready">What to have ready</h2>
+<p>This list is ours. We put it together from the {a("wales_register", "registration page")} and the Welsh Revenue Authority's {a("wales_how_to_use", "guide to using the service")}. Tick each one off, or print the list.</p>
+<div class="card" id="ready-list">
+{wr_ready}
+<button type="button" id="wprint">Print this page</button>
+</div>
+<h2 id="provider-type">Which kind of provider are you?</h2>
+<p>The form asks this before anything about the place. The guide says: "{e(WHQ["six_types"])}" In our words:</p>
+<div class="tablewrap"><table>
+<tr><th>Type</th><th>Who it is for</th></tr>
+{wr_types}
+</table></div>
+<p><b>A couple who run a place together.</b> The guide's example is two married, self-employed people who manage the accommodation together. It says: "{e(WHQ["married"])}"</p>
+<h2 id="steps">The form, step by step</h2>
+<p>These are the steps in the Welsh Revenue Authority's own guide, in our words. The guide points to a video for each one.</p>
+<ol>
+<li><b>Sign in.</b> The registration page says: "{e(WHQ["one_login"])}" For a new account the {a("wales_how_sign_in", "guide")} says to make sure you use {e(WH["new_one_login_needs"][0])} and have {e(WH["new_one_login_needs"][1])}.</li>
+<li><b>Add your own details.</b> The first time you sign in you are asked for your {e(", ".join(WH["first_sign_in_asks"][:2]))} and {e(WH["first_sign_in_asks"][2])}. If you are doing this for a company or an organisation: "{e(WHQ["own_details"])}"</li>
+<li><b>Choose the type of provider.</b> See <a href="#provider-type">the six types</a> above. {a("wales_how_provider_type", "The guide")} says you must choose one before you can add the place.</li>
+<li><b>Add the provider's details.</b> {a("wales_how_provider_details", "What is asked")} depends on the type. An individual gives a date of birth and a contact address. A company gives its company number and the service fills in the rest. You can add a name you advertise under, and say whether you want updates by email or by post.</li>
+<li><b>Add each address.</b> Its address and its name, if it has one. You can add more than one.</li>
+<li><b>Add the accommodation at each address.</b> {a("wales_how_accommodation", "The guide")} says you choose the type, then give when in the year it is open, the number of units (its examples are {e(", ".join(WH["units_examples"]))}), their names if they have them, and the most people who can stay in total. {e(WH["hostel_example_in_our_words"])}</li>
+<li><b>Check, save and finish.</b> "{e(WHQ["confirmation"])}"</li>
+</ol>
+<p><b>If you cannot use the online service.</b> The registration page says: "{e(WHQ["helpdesk"])}"</p>
+<p><b>You can do it early.</b> The technical guidance says: "{e(WAQ["early_form"])}"</p>
+<h2 id="after">After you register</h2>
+<ul>
+<li><b>You get a number.</b> "{e(WAQ["number"])}" The overview says you can use it to {e(WH["number_can_be_used_to"][0])} and to {e(WH["number_can_be_used_to"][1])}.</li>
+<li><b>Some details go on a public register.</b> Our Wales guide lists <a href="../wales-visitor-levy-and-register/#public">what the public can and cannot see</a>.</li>
+<li><b>Tell them about changes within {WA["update_within_days"]} days.</b> "{e(WAQ["update_30"])}" In our words, the overview says that includes {e("; ".join(WH["changes_to_report_in_our_words"]))}.</li>
+<li><b>A new place goes on before you advertise it.</b> "{e(WHQ["new_cottage"])}"</li>
+<li><b>Changes cannot be made online yet.</b> The registration page says: "{e(WAQ["only_registration_now"])}" "{e(WHQ["update_by"])}" "{e(WAQ["updates_next_year"])}"</li>
+<li><b>If you stop.</b> Take the place off the register within {WA["update_within_days"]} days after you stop taking bookings and have no more guests staying. Stopping does not clear a penalty: "{e(WHQ["still_pay"])}"</li>
+</ul>
+<p>In Cardiff there is a levy as well as the register. See <a href="../cardiff-visitor-levy/">our Cardiff page</a>. For the levy rules across Wales, see <a href="../wales-visitor-levy-and-register/">the Wales guide</a>.</p>
+<h2 id="not-said">What the pages we read do not say</h2>
+<p>These were not on the pages when we read them on {CHECKED}. We have not guessed them.</p>
+{ul(WH["pages_do_not_say"])}"""
+wr_faq = [
+    ("Do I need to register my holiday let in Wales?", f"The Welsh Revenue Authority says you must register if all of these apply: you take bookings for overnight stays in visitor accommodation in Wales, you are responsible for the accommodation, and your bookings are for 31 nights or less. The deadline is {day(WA['register_by'])}, even if your local council does not charge a visitor levy."),
+    ("Do I have to register if I only let my home once a year?", "On the Welsh Revenue Authority's own example, yes. Its overview describes someone who advertises her main home on Airbnb once a year for a local event and says that, because this is a booking for 31 nights or less, she must register her main home as visitor accommodation."),
+    ("Does it cost anything to register visitor accommodation in Wales?", "No. The Welsh Revenue Authority's overview says registration is free."),
+    ("What do I need to register my visitor accommodation in Wales?", "The registration page says you will need contact details such as name, address, phone number, date of birth and email, a company or charity number and a trading name if you have them, the address and name of the accommodation, the types of accommodation you offer, when it is usually open for bookings, the number of rooms or bookable units, and how many people can stay. You sign in with GOV.UK One Login."),
+    ("I have several holiday lets. Is that one registration or several?", "The overview says that if the same people or organisations are responsible for each premises, you must include all premises in one registration. If different people or organisations are responsible for different premises, you must register them separately."),
+    ("What is the penalty for not registering a holiday let in Wales?", f"The Welsh Revenue Authority says the penalty is £{WPEN['first']} per premises, then £{WPEN['each_day_up_to_30_days']} per premises a day for up to the next 30 days, then a further £{WPEN['after_those_30_days']:,} per premises if you fail to register within those 30 days. That is up to £{WMAX:,} for one address. Its technical guidance says penalties for registration only come into force from {day(WA['register_penalties_from'])} onwards."),
+    ("Can my letting agent register for me?", "Yes. The overview says agents or management companies are not responsible for registering, but they can register on your behalf."),
+    ("My husband or wife and I run the let together. How do we register?", "The Welsh Revenue Authority's guide to the service gives the example of a married couple who are both self-employed and manage the accommodation together, and says they must register as a partnership. The form calls this provider type shared responsibility or partnership."),
+]
+guide("register-holiday-let-wales/", "Do I need to register my holiday let in Wales? Checker and steps",
+      "Free checker for hosts in Wales: whether you must join the visitor accommodation register by 31 March 2027, what the form asks for, and what being late costs.",
+      wr_body, wr_faq, WH["sources"], WREG_JS)
 
 # ---------- Levy calculator ----------
 # Works out the amount on one stay from each place's published rate. It does not decide whether a booking counts:
@@ -1140,7 +1292,7 @@ LOOK["Somewhere else in Scotland"] = {"cls": "", "big": "No approved levy on the
 LOOK["Somewhere else in Wales"] = {"cls": "warn", "big": "No levy, but you must register by 31 March 2027", "lines": [
     "On 1 December 2026 the Welsh Government listed Cardiff as the only council that will charge a levy, and no councils consulting.",
     "Every host in Wales must still register their visitor accommodation by 31 March 2027, even where no levy is charged."],
-    "link": "wales-visitor-levy-and-register/", "linkText": "Read the Wales guide"}
+    "link": "register-holiday-let-wales/", "linkText": "Check whether you must register"}
 LOOK["England"] = {"cls": "", "big": "No visitor levy law yet. One is planned", "lines": [
     "The UK government said in September 2026 that it intends to pass a law giving mayoral and foundation strategic authorities the power to charge an overnight visitor levy.",
     "It would be a percentage of the accommodation cost, and the host would be the one who owes it.",
@@ -1174,6 +1326,7 @@ home = f"""<h1>Does my place charge a visitor levy?</h1>
 <div class="tools">
 {cards}
 <a href="wales-visitor-levy-and-register/"><b>All of Wales</b>Every host must register by {day(WA["register_by"])}, levy or not.</a>
+<a href="register-holiday-let-wales/"><b>Wales register checker</b>Do you have to register? Four questions, the form step by step, and what being late costs.</a>
 <a href="highland-visitor-levy/"><b>Highland</b>Not decided. A levy of £5 or £2 a room a night is proposed. Have your say by 10 December 2026.</a>
 <a href="falkirk-visitor-levy/"><b>Falkirk</b>Not decided. A draft scheme of 5% has been consulted on. Councillors are due to decide early in 2027.</a>
 <a href="dundee-visitor-levy/"><b>Dundee</b>Not decided. The council consulted on 5% or £5 a room a night, for the first 7 nights.</a>

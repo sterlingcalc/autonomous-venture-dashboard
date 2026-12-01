@@ -645,6 +645,41 @@
       "page_date": "no date on the page",
       "how_read": "read word for word in the owner's browser",
       "read": "2026-12-01"
+    },
+    "wales_how_to_use": {
+      "url": "https://www.gov.wales/how-use-visitor-accommodation-registration-service",
+      "name": "Welsh Revenue Authority: How to use the visitor accommodation registration service",
+      "page_date": "First published and last updated 1 October 2026",
+      "read": "2026-12-01",
+      "how_read": "read word for word in the owner's browser"
+    },
+    "wales_how_sign_in": {
+      "url": "https://www.gov.wales/signing-accommodation-registration-service-html",
+      "name": "How to use the registration service: Signing in to the accommodation registration service",
+      "page_date": "First published and last updated 1 October 2026",
+      "read": "2026-12-01",
+      "how_read": "read word for word in the owner's browser"
+    },
+    "wales_how_provider_type": {
+      "url": "https://www.gov.wales/selecting-type-accommodation-provider-html",
+      "name": "How to use the registration service: Selecting the type of accommodation provider",
+      "page_date": "First published and last updated 1 October 2026",
+      "read": "2026-12-01",
+      "how_read": "read word for word in the owner's browser"
+    },
+    "wales_how_provider_details": {
+      "url": "https://www.gov.wales/adding-your-provider-details-html",
+      "name": "How to use the registration service: Adding your provider details",
+      "page_date": "First published and last updated 1 October 2026",
+      "read": "2026-12-01",
+      "how_read": "read word for word in the owner's browser"
+    },
+    "wales_how_accommodation": {
+      "url": "https://www.gov.wales/adding-your-accommodation-details-html",
+      "name": "How to use the registration service: Adding your accommodation details",
+      "page_date": "First published and last updated 1 October 2026",
+      "read": "2026-12-01",
+      "how_read": "read word for word in the owner's browser"
     }
   },
   "scotland_overall": {
@@ -2833,5 +2868,127 @@
         "If a council does agree a scheme, the Scottish Government says at least 18 months must pass between announcing it and it coming into force."
       ]
     }
+  },
+  "wales_register_how": {
+    "_read": "Read word for word in the owner's browser on 1 December 2026: the overview of the register, the registration page, the page on failing to register, and the four parts of 'How to use the visitor accommodation registration service'. Lines under 'quotes' are copied from those pages. Lists ending _in_our_words are the lab's own summary of them.",
+    "sources": [
+      "wales_register_overview",
+      "wales_register",
+      "wales_how_to_use",
+      "wales_how_sign_in",
+      "wales_how_provider_type",
+      "wales_how_provider_details",
+      "wales_how_accommodation",
+      "wales_fail_register",
+      "wales_reg_tech_when",
+      "wales_reg_tech_penalties",
+      "wales_public_register"
+    ],
+    "quotes": {
+      "responsible": "The visitor accommodation provider is responsible for registering.",
+      "all_apply": "You must register if all apply:",
+      "some_bookings": "Some of the bookings are for 31 nights or less. She must register her static caravan as visitor accommodation.",
+      "main_home_once": "Because this is a booking for 31 nights or less, she must register her main home as visitor accommodation.",
+      "same_people": "If the same people or organisations are responsible for each premises, you must include all premises in one registration.",
+      "different_people": "If different people or organisations are responsible for different premises, you must register them separately.",
+      "number_use": "You can use this number to:",
+      "update_by": "If your details change, you'll need to update them by 31 March 2027.",
+      "one_login": "You’ll need to sign in using GOV.UK One Login. If you do not have a One Login account, you’ll be asked to create one.",
+      "helpdesk": "If you cannot use our online service, call our helpdesk at 03000 254 000 on Mondays to Fridays from 10am to 3pm.",
+      "own_details": "You must give your own full name and details.",
+      "six_types": "There are 6 provider types you can select from.",
+      "individual": "You are an individual provider if you’re the only owner of your visitor accommodation business.",
+      "married": "Mary and Jordan must register as a partnership.",
+      "premises_is": "Your premises is the address of your accommodation.",
+      "confirmation": "We’ll send you a confirmation email or letter with your registration number.",
+      "per_each": "The penalties apply per each of your premises.",
+      "three_houses": "For example, if you have 3 houses at different addresses that are open for bookings, you have 3 premises.",
+      "one_on_time": "If you had one of those cottages registered on time, but failed to register the other 2, you’ll get a £200 penalty.",
+      "new_cottage": "If you buy a new cottage, you must add it to your registration before advertising it for bookings.",
+      "still_pay": "You must still pay off all your penalties."
+    },
+    "types_of_accommodation": [
+      "self-catering lets (such as cottages, houses, apartments or lodges)",
+      "your main home or spare rooms",
+      "hotels, bed and breakfasts or guesthouses",
+      "pitches for tents, touring caravans, motorhomes or campervans",
+      "glamping (such as shepherd’s huts, yurts, pods or similar)",
+      "static caravans",
+      "hostels or bunkhouses"
+    ],
+    "number_can_be_used_to": [
+      "show your accommodation is registered",
+      "contact the WRA to discuss your registration"
+    ],
+    "changes_to_report_in_our_words": [
+      "selling the place",
+      "no longer taking bookings for overnight stays",
+      "a change to your contact details",
+      "a change to the accommodation details, such as the number of bedrooms or beds",
+      "a change in who is responsible for the place"
+    ],
+    "new_one_login_needs": [
+      "an email address you check often",
+      "a mobile number or an authenticator app"
+    ],
+    "first_sign_in_asks": [
+      "full name",
+      "phone number",
+      "language choice (Welsh, English, or both)"
+    ],
+    "provider_types_in_our_words": [
+      [
+        "Individual",
+        "You are the only owner of the business. The guide's example is a self-employed Airbnb host."
+      ],
+      [
+        "Company or LLP",
+        "You have a company number. The service fills in the rest of the company's details from it."
+      ],
+      [
+        "Shared responsibility or partnership",
+        "You share the responsibility for the place with someone else, and the partnership is not registered with Companies House. The guide's example is a married couple who manage the place together."
+      ],
+      [
+        "Charity",
+        "A charity or charitable company of any kind. The guide says it does not need to be registered with the charities regulator."
+      ],
+      [
+        "Sports club, voluntary or community group",
+        "A sports club, voluntary group or community organisation. The guide says it does not need to be a company or a charity."
+      ],
+      [
+        "Other",
+        "Anything else. The guide gives trusts, community benefit societies and public bodies as examples."
+      ]
+    ],
+    "have_ready_in_our_words": [
+      "A GOV.UK One Login, or the two things you need to make one: an email address you check often, and a mobile number or an authenticator app",
+      "Your own full name and phone number, and whether you want to be written to in Welsh, English or both",
+      "Your date of birth and a contact address, if you are registering as an individual",
+      "Your company number or charity number, if you have one",
+      "Any name you advertise the place under. You can give more than one, for example a Welsh and an English name",
+      "Whether you want updates by email or by post",
+      "The address of each place, and its name if it has one",
+      "The type of accommodation at each address. You can add more than one type",
+      "When in the year it is open for bookings",
+      "The number of units, such as pitches, cottages, rooms or beds, and their names if they have them",
+      "The most people who can stay there in total"
+    ],
+    "units_examples": [
+      "50 pitches",
+      "3 cottages",
+      "20 rooms",
+      "30 beds"
+    ],
+    "hostel_example_in_our_words": "The guide's example is a hostel open only in summer with 10 shared rooms of 6 beds each. It is entered as type 'hostel or bunkhouse', open for bookings 4 to 6 months of the year, 60 beds, 60 people.",
+    "helpdesk_phone": "03000 254 000",
+    "helpdesk_hours": "Mondays to Fridays from 10am to 3pm",
+    "pages_do_not_say": [
+      "How long the form takes to fill in. None of the pages we read gives a time.",
+      "Whether the registration number must be shown in adverts or listings. The overview only says you can use the number to show your accommodation is registered, and to contact the Welsh Revenue Authority.",
+      "The day from which the 30 days of daily penalties are counted. The page on failing to register says 'for up to next 30 days' and gives no start day.",
+      "Whether an agent who acts for an owner counts as 'responsible for the accommodation'. The overview gives 'act for the owner' as an example of being responsible, and also says agents and management companies are not responsible for registering."
+    ]
   }
 }

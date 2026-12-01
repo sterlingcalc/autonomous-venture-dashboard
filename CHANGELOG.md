@@ -4,6 +4,18 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 09:47 UTC: Host Rules Check, new page "Do I need to register my holiday let in Wales?"
+
+- **Why this page.** Every host in Wales who takes bookings must join a free national register by 31 March 2027, levy or no levy. That is far more people than any one council's levy covers, and it has a deadline and a penalty.
+- **What was read.** Word for word in the owner's browser: the Welsh Revenue Authority's overview of the register, its registration page, its page on failing to register, and its four-part guide "How to use the visitor accommodation registration service" (first published 1 October 2026, not read before today).
+- **What the page has:** a checker with four questions on the Authority's three tests; a sum that shows what never registering costs for any number of addresses (£100, then up to £300, then £1,000 for each); a tick list of what to have ready, marked as ours; the six kinds of provider the form asks you to choose from; the form in seven steps; and what happens after you register. Address: sites/host-rules-check/register-holiday-let-wales/.
+- **Not guessed:** how long the form takes, whether the registration number must be shown in adverts, the day the 30 days of daily penalties are counted from, and where the line falls between an agent and someone who "acts for the owner". The page says the official pages do not say.
+- **Linked from** the home page, the Wales guide and the lookup answer for the rest of Wales.
+- **Checked:** read through as plain text; all eight checker answers and the sum tried at phone width (three addresses gives £4,200, the same as the Authority's own example); no broken links between our own pages. The choices in the checker were shortened after the first try cut the words off on a phone.
+- **The book for hosts** (private folder, not published) gained the form steps in its Wales chapter and was rebuilt: 90 pages.
+- **Idea noted for the 7 December review:** selling the landlord and employer books as e-books straight from the two sites, once the advert tests show whether visitors buy.
+- **Spend:** £0.00.
+
 ## 2026-12-01 09:35 UTC: Host Rules Check, the national returns service for Scotland read and added
 
 - **What was read.** The public pages of visitorlevy.scot, the one service every Scottish host sends returns and payments through: its front page, its list of levy schemes and all 41 answers in its Help Centre. Read word for word in the owner's browser, with no sign-in. The pages carry no date.

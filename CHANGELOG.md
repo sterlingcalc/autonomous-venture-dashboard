@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (the morning page view count was about to fail: fixed, 04:33 UTC)
+
+- **What was found:** the lab started the page view count by hand to try the new button counters, and it failed. The free counting service answers "too many requests" once more than about 30 counters are read in a row. The sites now have 45 pages, so every morning count from today would have failed and the cards would have gone on showing yesterday's figures.
+- **Fixed:** the count now reads a little slower and, when the service says it is busy, waits 12 seconds and asks again. It was started again and worked.
+- **First full count:** 86 page views on Fair Notice and 96 on Job Rights Check. Do not read much into these. They include the lab's own checks in your browser, Google's advert reviewers and search engine robots. They are the starting line for the advert tests: what matters is how far they rise from here, and above all sales.
+- **Buy button and free sample:** 0 presses on both sites, as expected. The counters began a few minutes before the count.
+- Nothing was bought. Lab capital left: £491.60. Money earned so far: £0.00.
+
 ## 2026-12-01 (the app shows buy button presses, 04:30 UTC)
 
 - **New on each business card in the app:** how many times the buy button and the free sample on its sales page were pressed. It sits under the sales line and says "Presses, not sales", so it is never mistaken for money.

@@ -527,6 +527,7 @@ ALL_PAGES = [
     ("written-reasons-for-dismissal-letter/", "Written reasons for dismissal: the employer's letter and the 14 days"),
     ("informal-warning-letter-of-concern/", "Letter of concern: raising a problem informally before a warning"),
     ("dismissal-letter-with-notice/", "Dismissal letter with notice: what Acas says it should include"),
+    ("responding-to-a-grievance/", "Responding to an employee's grievance: the steps for employers"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -4792,6 +4793,140 @@ guide("dismissal-letter-with-notice/",
                     f'<a href="{SRC["acas_notice_dismissal"]}" rel="noopener">notice when being dismissed</a>, <a href="{SRC["acas_notice_starts"]}" rel="noopener">when the notice period starts</a> and '
                     f'<a href="{SRC["acas_notice_pay"]}" rel="noopener">pay during the notice period</a>, and the <a href="{SRC["acas_code"]}" rel="noopener">Acas Code of Practice on disciplinary and grievance procedures</a> (paragraphs 22, 23, 26, 27 and 29). Checked on {DL_CHECKED}.</p>'))
 
+
+# ----- Guide: responding to an employee's grievance (the employer's side) -----
+# Facts: Acas "Step 3: responding to a formal grievance", "Step 4: the grievance meeting" and "Step 5: deciding the
+# outcome" (each last updated 21 May 2024), and the Acas Code (published 11 March 2015), paragraphs 33, 34, 35, 36, 40,
+# 42, 43, 44, 45 and 46, read at about 23:05 UTC on 1 December 2026. The date tool counts 5 working days (Monday to
+# Friday) from the day the grievance arrives: that starting day is the site's own reading of "after a grievance is
+# received" (Code paragraph 33), and the tool does not skip bank holidays. The lists marked as ours are the site's own.
+RG_CHECKED = "1 December 2026"
+RG_JS = DATE_JS + """
+(function(){
+var $=function(i){return document.getElementById(i);};
+function addWorkDays(d,n){var x=d;while(n>0){x=addDays(x,1);var w=x.getUTCDay();if(w!==0&&w!==6)n--;}return x;}
+$('rggo').addEventListener('click',function(){
+  var d=parseDay($('rgdate').value),out=$('rgout');
+  if(!d){out.innerHTML='<div class="result warn"><div class="big">Please enter the date.</div></div>';return;}
+  var meet=addWorkDays(d,5),left=Math.round((meet-todayDay())/86400000);
+  var when=left>0?'That is '+left+' day'+(left===1?'':'s')+' from today.':(left===0?'That is today.':'That day has passed. Acas says to explain any delay and why.');
+  out.innerHTML='<div class="result"><div class="big">Aim to meet by '+nice(meet)+'</div><ul>'+
+   '<li>That is 5 working days, Monday to Friday, after the day the grievance arrived. '+when+'</li>'+
+   '<li>This tool does not skip bank holidays. If one falls in between, add a day.</li>'+
+   '<li>Acas says to give the employee enough time to prepare, so send the invitation in good time.</li>'+
+   '<li>Tell them they can bring a companion. See the <a href="../right-to-be-accompanied/">right to be accompanied</a>.</li>'+
+   '<li>If you need longer, Acas says to explain how long the delay will be and why.</li></ul></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+"""
+g_rg = f"""
+<h1>Responding to an employee's grievance: the steps for employers</h1>
+<p class="lead">When an employee puts a complaint in writing, the Acas Code expects a meeting without unreasonable delay, a fair look into it, a decision in writing and a chance to appeal. This page sets out what Acas and the Code say, with a date tool for the meeting and our own checklist. For employers in England, Scotland and Wales.</p>
+<dl class="facts">
+<div><dt>The meeting</dt><dd>Without unreasonable delay, ideally within 5 working days</dd></div>
+<div><dt>A companion</dt><dd>A legal right at the meeting and any appeal</dd></div>
+<div><dt>The decision</dt><dd>In writing, with the right to appeal</dd></div>
+<div><dt>The appeal</dt><dd>A manager not involved before, where possible</dd></div>
+</dl>
+{shop.try_line(SITE_ID, "../")}
+
+<div class="card" id="rg-tool">
+<h2 style="margin-top:0">When to hold the meeting</h2>
+<label for="rgdate">The day the grievance arrived</label>
+<input type="date" id="rgdate">
+<button id="rggo" type="button">Show the date</button>
+<div id="rgout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h2>When the grievance arrives</h2>
+<ul>
+<li><b>Look into it.</b> Acas says: "The employer should investigate the grievance so that they can make a fair decision about the grievance."</li>
+<li><b>Keep it private.</b> Acas says: "The employer should keep all personal information confidential."</li>
+<li><b>Keep notes.</b> Acas says the employer should keep written records of what takes place during the grievance procedure.</li>
+<li><b>Who handles it.</b> Acas says: "Where possible, the person who handles the grievance procedure should have had training." If the complaint is about a manager, the Code says the employee should raise it with a manager who is not the subject of it, so pick someone outside it.</li>
+<li><b>No action against anyone yet.</b> Acas says an employer should not discipline anyone involved in a grievance before getting all the information and evidence they can.</li>
+<li><b>Mediation.</b> Acas says: "You can use mediation at any stage."</li>
+</ul>
+
+<h2>The meeting</h2>
+<ul>
+<li><b>Soon.</b> The Acas Code says: "Employers should arrange for a formal meeting to be held without unreasonable delay after a grievance is received." Acas says ideally within 5 working days, and that employees should have enough time to prepare.</li>
+<li><b>A companion.</b> Acas says: "By law, any employee or worker can bring a 'companion' (relevant person) to a grievance meeting." The companion can be a colleague, a certified trade union representative or a trade union official. If you are unsure whether the right applies, Acas says it is good practice to allow it. See the <a href="../right-to-be-accompanied/">right to be accompanied</a>.</li>
+<li><b>Stay neutral.</b> Acas says the employer should remain impartial, and that usually the employer will not need to make an immediate decision.</li>
+<li><b>Stop to find out more.</b> The Code says to consider adjourning the meeting for any investigation that may be necessary. Acas says another meeting can be set up once more is known.</li>
+<li><b>At the end.</b> Acas says to give the employee copies of the meeting record and notes, ask them to confirm the notes are accurate, and tell them when they will get a decision. If there will be delays, it says to explain how long and why.</li>
+</ul>
+
+<h2>The decision</h2>
+<ul>
+<li><b>In writing.</b> Acas says: "The employer should tell the employee of the outcome as soon as possible and in writing, for example in a letter or email."</li>
+<li><b>What action.</b> The Code says to decide what action, if any, to take, and to tell the employee in writing without unreasonable delay. It says the decision should set out, where appropriate, what action the employer intends to take to resolve the grievance.</li>
+<li><b>The right to appeal.</b> The Code says the employee should be told that they can appeal if they are not content with the action taken.</li>
+<li><b>If no action is needed,</b> Acas says the employer should talk privately with the employee, to make sure there is no bad feeling.</li>
+<li><b>If it is upheld</b> and other people were involved, Acas says the employer might need to start a disciplinary procedure. See <a href="../how-to-dismiss-an-employee-fairly/">a fair disciplinary process</a>.</li>
+</ul>
+
+<h2>The appeal</h2>
+<ul>
+<li>The Code says appeals should be heard without unreasonable delay, and dealt with impartially and, wherever possible, by a manager who has not previously been involved in the case.</li>
+<li>Workers have the legal right to be accompanied at an appeal hearing too.</li>
+<li>The Code says: "The outcome of the appeal should be communicated to the employee in writing without unreasonable delay."</li>
+<li>Acas gives two reasons an employee might appeal: the outcome does not resolve the problem, or any stage of the grievance procedure was wrong or unfair.</li>
+</ul>
+
+<h2>A grievance during a disciplinary case</h2>
+<ul>
+<li>The Code says the disciplinary process may be temporarily suspended in order to deal with the grievance, and that where the two are related it may be appropriate to deal with both together.</li>
+<li>Acas says: "The employer can pause the disciplinary procedure and deal with the grievance first."</li>
+</ul>
+
+<h2>Why it matters</h2>
+<ul>
+<li>The Code's foreword says a tribunal will take the Code into account, and can adjust an award by up to 25 per cent for an unreasonable failure to follow it.</li>
+<li>A grievance can also be the first step before an employee resigns and claims <a href="../constructive-dismissal/">constructive dismissal</a>, so take it seriously.</li>
+</ul>
+
+<h2>Our own checklist</h2>
+<p>No official page gives these steps in this order. They are our own suggestions.</p>
+<ol>
+<li><b>Write back to say you have it,</b> and who will handle it.</li>
+<li><b>Invite them to a meeting in writing,</b> with the date, time and place, and their right to bring a companion.</li>
+<li><b>Gather what you need:</b> documents, and short statements from anyone who saw what happened.</li>
+<li><b>Hold the meeting,</b> take notes, and adjourn if you need to look into something.</li>
+<li><b>Write the decision:</b> what you found, what you will do, and how to appeal and by when.</li>
+<li><b>Hear any appeal</b> with a manager who was not involved, and write the final answer.</li>
+</ol>
+
+{shop.writing(SITE_ID, "../", "Acas says the employer should keep written records of the grievance procedure, and that the outcome and any appeal result should be given in writing. The kit is written for probation and dismissal, not for grievances, but its meeting notes and appeal letters follow the same Acas steps and can be adapted.", ["Formal meeting notes", "Letter: appeal meeting", "Letter: appeal outcome"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>Set wording</b> for an invitation or an outcome letter.</li>
+<li><b>A deadline for the decision.</b> Acas says as soon as possible, and the Code says without unreasonable delay.</li>
+<li><b>A fixed number of days to appeal.</b> Set one in your procedure and say it in the decision letter.</li>
+</ul>
+<p>Are you the employee? See <a href="../raise-a-grievance-at-work/">raising a grievance at work</a>.</p>
+"""
+faq_rg = [
+    ("How quickly should an employer respond to a grievance?",
+     "The Acas Code says employers should arrange a formal meeting without unreasonable delay after a grievance is received. Acas says ideally within 5 working days, and that the employee should have enough time to prepare."),
+    ("Can the employee bring someone to a grievance meeting?",
+     "Yes. Acas says that by law any employee or worker can bring a companion to a grievance meeting: a colleague, a certified trade union representative or a trade union official. The right covers an appeal hearing too."),
+    ("Does the grievance outcome have to be in writing?",
+     "Acas says the employer should tell the employee the outcome as soon as possible and in writing, for example in a letter or email, and offer the right of appeal."),
+    ("What if an employee raises a grievance during a disciplinary?",
+     "The Acas Code says the disciplinary process may be temporarily suspended to deal with the grievance, and that where the two are related it may be appropriate to deal with both together."),
+]
+guide("responding-to-a-grievance/",
+      "Responding to an employee's grievance: the steps for employers",
+      "For employers: what Acas and the Acas Code say to do when an employee raises a grievance, the meeting within 5 working days, the right to a companion, the written decision and the appeal. With a date tool.",
+      g_rg, faq_rg, [], RG_JS, checked=RG_CHECKED,
+      sources_html=(f'<p>Sources: the Acas guide to the formal grievance procedure: <a href="{SRC["acas_grievance_step3"]}" rel="noopener">step 3, responding</a>, '
+                    f'<a href="{SRC["acas_grievance_meeting"]}" rel="noopener">step 4, the meeting</a> and <a href="{SRC["acas_grievance_step5"]}" rel="noopener">step 5, deciding the outcome</a> (each last updated 21 May 2024), '
+                    f'and the <a href="{SRC["acas_code"]}" rel="noopener">Acas Code of Practice on disciplinary and grievance procedures</a> (published 11 March 2015; its foreword and paragraphs 33 to 36, 40, 42 to 46). Checked on {RG_CHECKED}.</p>'))
+
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
 # procedures, three parts of the Acas step-by-step guide, the Acas pages about the updated Code, and four GOV.UK pages.
@@ -8081,6 +8216,7 @@ g_gr = f"""
 </ul>
 
 <h2>What your employer should do</h2>
+<p>Employers: our page on <a href="../responding-to-a-grievance/">responding to a grievance</a> sets out your side of the steps.</p>
 <ul>
 <li><b>Hold a meeting.</b> The Acas Code says: "Employers should arrange for a formal meeting to be held without unreasonable delay after a grievance is received."</li>
 <li><b>Look into it.</b> Acas says the employer should investigate the grievance so that it can make a fair decision.</li>
@@ -10224,6 +10360,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="responding-to-a-grievance/"><b>Responding to a grievance</b>For employers: the meeting within 5 working days, the right to a companion, the written decision and the appeal, with a date tool.</a>
 <a href="dismissal-letter-with-notice/"><b>Dismissal letter with notice</b>For employers: the reasons, end date, notice and right of appeal Acas says to give in writing, the legal minimum notice and pay in lieu. With the kit's letter.</a>
 <a href="informal-warning-letter-of-concern/"><b>Letter of concern</b>For employers: raising conduct or performance informally first, how it differs from a formal warning, and what to put in the letter. With the kit's letter.</a>
 <a href="written-reasons-for-dismissal-letter/"><b>Written reasons for dismissal</b>For employers: who can ask, the 14 days, the pregnancy and maternity rule, two weeks' pay if you fail, and what to put in the letter. With the kit's letter.</a>

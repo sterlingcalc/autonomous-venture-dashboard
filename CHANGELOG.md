@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 1 Dec 2026, 23:02 UTC: Job Rights Check page on responding to a grievance
+
+- **New page for small employers:** [Responding to an employee's grievance](https://jobrightscheck.co.uk/responding-to-a-grievance/). Acas's grievance steps 3 to 5 and the Acas Code were read today: look into it, keep it private, meet without unreasonable delay (Acas says ideally within 5 working days), the right to a companion, the decision and any appeal in writing, and what to do if a grievance comes in during a disciplinary.
+- A free date tool shows the day 5 working days after the grievance arrived. It says plainly that it does not skip bank holidays.
+- Our own checklist is marked as ours. The kit box says honestly that the kit is written for probation and dismissal, and that its meeting notes and appeal letters can be adapted.
+- Linked from the home page, every page's list and the employee's page on raising a grievance. Proofread and tried at phone size.
+- Next for Job Rights Check: investigating before a disciplinary, checked on Acas.
+
 ## 2026-12-01 22:58 UTC: Fair Notice page on gas and electrical safety, with a date tool
 
 - **New page for landlords:** [Gas and electrical safety: the checks, the copies and the deadlines](https://fairnoticecheck.co.uk/landlord-gas-and-electrical-safety/). The yearly gas safety check and its record (before move-in or within 28 days), the 10 to 12 month window, the electrical inspection at least every 5 years, who gets a copy of the report and by when (28 days for tenants, 7 days for the council), remedial work within 28 days, the £40,000 penalty, access, and alarms. A small tool works out the next dates (our own count, and it says so).

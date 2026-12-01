@@ -4,6 +4,16 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (08:21 UTC): a kit for holiday-let hosts is written and put by
+
+- **Written, not on sale.** A "Visitor Levy Kit" of 15 Word and Excel files for hosts in Edinburgh, Glasgow, Aberdeen, Stirling, West Dunbartonshire and Cardiff: a booking record that works out the levy, a returns and payment tracker, which older bookings count, wording for listings, booking terms and bills, a note for guests, replies to a guest who says they are exempt, a receipt for a claim, what to do about cancellations, a start-day checklist, and questions to ask a booking site, the council and an accountant.
+- **Why now.** The plan of 1 December stands: Host Rules Check sells something only if its pages show readers by 31 January 2027. Glasgow's levy starts on 25 January, before that day, so the kit is ready to go on sale within a day if readers come. Nothing is asked of the owner for it now.
+- **Checked.** Every date, rate and amount in the kit was checked by a script against the site's own pages, and none was missing. The spreadsheet sums were tried with test bookings (Edinburgh's 5-night limit, VAT, the Welsh rates, a 32-night stay).
+- The kit is kept in the private project folder. Nothing from it is in this public repository or on the site.
+- The newest check of the buying path on the two paying sites passed. No sales yet.
+- **Next in the queue:** a "What has changed" page for Host Rules Check.
+- No money moved.
+
 ## 2026-12-01 (08:13 UTC): Host Rules Check gets a dates page and calendar files
 
 - **New page: "Visitor levy dates for hosts: every start day and return date, in order".** A host picks their place and sees only their own dates.

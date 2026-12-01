@@ -45,6 +45,8 @@
 <button id="go" type="button">Check the dates</button>
 </div>
 <div id="out" aria-live="polite"></div>
+<div id="fit" class="sample hidden"><p><b>Are you the landlord?</b> These files in the Landlord Paperwork Pack (£12) fit this answer:</p><ul class="hidden" data-fit="rent"><li>Checklist for Form 4A, question by question</li><li>Cover letter to send with Form 4A</li><li>Market rent evidence sheet, in case the tenant goes to the tribunal</li></ul><ul class="hidden" data-fit="arrears"><li>Three letters, from a friendly reminder to the last one before a notice</li><li>Arrears log in Excel that works out the 3 months&#x27; rent test for you</li><li>Repayment plan agreement</li></ul><ul class="hidden" data-fit="notice"><li>Checklist before you give Form 3A</li><li>Cover letter to send with Form 3A</li><li>A record of how and when you gave a notice</li></ul><p><a class="try" href="../landlord-pack/">See the Landlord Paperwork Pack</a></p><p class="buynote"><a href="../landlord-pack/#sample">Or get the first of the three rent arrears letters free</a>, with nothing to sign up for.</p></div>
+<script>function showFit(k){var b=document.getElementById('fit');if(!b)return;b.querySelectorAll('[data-fit]').forEach(function(u){u.classList.toggle('hidden',u.getAttribute('data-fit')!==k);});b.classList.remove('hidden');}</script>
 
 <div class="note"><b>Important:</b> this checks the timing rules only. It does not tell you whether the new rent is a fair amount. If you think an increase is above the market rent, you can ask the First-tier Tribunal to decide. See <a href="../challenge-rent-increase/">how to challenge a rent increase</a>.</div>
 
@@ -83,6 +85,7 @@ var $=function(i){return document.getElementById(i);};
 $('notice').value=today();
 $('go').addEventListener('click',function(){
   var ts=parseDay($('tstart').value),last=parseDay($('last').value),n=parseDay($('notice').value),p=parseDay($('proposed').value),out=$('out');
+  var fb=$('fit');if(fb)fb.classList.add('hidden');
   if(!ts||!n){out.innerHTML='<div class="result warn"><div class="big">Please enter the tenancy start date and the notice date.</div></div>';return;}
   if(last&&last<ts){out.innerHTML='<div class="result warn"><div class="big">The last increase is before the tenancy began.</div>Please check the two dates.</div>';return;}
   var a=addMonths(n,2),b=addMonths(ts,12),c=last?addMonths(last,12):null;
@@ -97,6 +100,7 @@ $('go').addEventListener('click',function(){
     else h='<div class="big">That date fits the timing rules</div>'+nice(p)+' is on or after the earliest allowed day, <b>'+nice(earliest)+'</b>.';
   }else h='<div class="big">Earliest start: '+nice(earliest)+'</div>A higher rent cannot start before this day.';
   out.innerHTML='<div class="'+cls+'">'+h+'<p style="margin:10px 0 4px">The new rent cannot start until the latest of these:</p><ul><li>'+why.join('</li><li>')+'</li></ul><p style="margin:10px 0 0">The landlord must also use Form 4A. Other rules can apply, so check the official guide before relying on a date.</p></div>';
+  if(window.showFit)showFit('rent');
   out.scrollIntoView({behavior:'smooth',block:'nearest'});
 });
 })();

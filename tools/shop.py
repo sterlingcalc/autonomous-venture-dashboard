@@ -174,6 +174,43 @@ def try_line(site, up):
             f'<p><a class="try" href="{up}{c["folder"]}/#sample">{e(t["try_button"])}</a></p></div>')
 
 
+# The files from the pack that fit each kind of answer a free checker gives (queue line of 1 Dec 2026: show them
+# straight under the free answer). The names are the ones listed under "inside" above, so they stay true to the pack.
+FIT = {
+    "fair-notice": {
+        "rent": ["Checklist for Form 4A, question by question", "Cover letter to send with Form 4A",
+                 "Market rent evidence sheet, in case the tenant goes to the tribunal"],
+        "arrears": ["Three letters, from a friendly reminder to the last one before a notice",
+                    "Arrears log in Excel that works out the 3 months' rent test for you", "Repayment plan agreement"],
+        "notice": ["Checklist before you give Form 3A", "Cover letter to send with Form 3A",
+                   "A record of how and when you gave a notice"],
+    },
+}
+
+
+def fit(site, up):
+    """A box under a free checker's answer, hidden until the checker has answered. The checker's script calls
+    showFit('<kind>') after its answer, and only the list for that kind is shown. It leads to the sales page, not
+    straight to Stripe: the sales page carries the seller's details, the steps of buying and the money-back promise
+    that the online selling rules ask for, and its buy presses stay the ones the advert tests are read by. The free
+    answer above it is always complete. Empty until the pack is on sale."""
+    c = CFG[site]
+    if not on_sale(site) or site not in FIT:
+        return ""
+    t = COPY[site]
+    lists = "".join(f'<ul class="hidden" data-fit="{k}">' + "".join(f"<li>{e(x)}</li>" for x in v) + "</ul>"
+                    for k, v in FIT[site].items())
+    sample = (f' <a href="{up}{c["folder"]}/#sample">Or get {e(c["sample"]["what"])} free</a>, with nothing to sign up for.'
+              if c.get("sample") else "")
+    return (f'<div id="fit" class="sample hidden"><p><b>{e(t["try_who"])}</b> These files in the {e(c["name"])} '
+            f'({price(site)}) fit this answer:</p>{lists}'
+            f'<p><a class="try" href="{up}{c["folder"]}/">See the {e(c["name"])}</a></p>'
+            f'<p class="buynote">{sample.strip()}</p></div>\n'
+            '<script>function showFit(k){var b=document.getElementById(\'fit\');if(!b)return;'
+            'b.querySelectorAll(\'[data-fit]\').forEach(function(u){u.classList.toggle(\'hidden\',u.getAttribute(\'data-fit\')!==k);});'
+            'b.classList.remove(\'hidden\');}</script>\n')
+
+
 def nav(site, up):
     c = CFG[site]
     return f'<a href="{up}{c["folder"]}/">{e(COPY[site]["nav"])}</a>' if on_sale(site) else ""

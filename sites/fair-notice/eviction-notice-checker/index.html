@@ -87,6 +87,8 @@
 <button id="go" type="button">Check the notice</button>
 </div>
 <div id="out" aria-live="polite"></div>
+<div id="fit" class="sample hidden"><p><b>Are you the landlord?</b> These files in the Landlord Paperwork Pack (£12) fit this answer:</p><ul class="hidden" data-fit="rent"><li>Checklist for Form 4A, question by question</li><li>Cover letter to send with Form 4A</li><li>Market rent evidence sheet, in case the tenant goes to the tribunal</li></ul><ul class="hidden" data-fit="arrears"><li>Three letters, from a friendly reminder to the last one before a notice</li><li>Arrears log in Excel that works out the 3 months&#x27; rent test for you</li><li>Repayment plan agreement</li></ul><ul class="hidden" data-fit="notice"><li>Checklist before you give Form 3A</li><li>Cover letter to send with Form 3A</li><li>A record of how and when you gave a notice</li></ul><p><a class="try" href="../landlord-pack/">See the Landlord Paperwork Pack</a></p><p class="buynote"><a href="../landlord-pack/#sample">Or get the first of the three rent arrears letters free</a>, with nothing to sign up for.</p></div>
+<script>function showFit(k){var b=document.getElementById('fit');if(!b)return;b.querySelectorAll('[data-fit]').forEach(function(u){u.classList.toggle('hidden',u.getAttribute('data-fit')!==k);});b.classList.remove('hidden');}</script>
 
 <div class="note"><b>Important:</b> this is a guide to the dates only. A notice can be wrong for other reasons, and a court makes the final decision. If you have been given a notice, get free advice from <a href="https://england.shelter.org.uk/" rel="noopener">Shelter</a> or <a href="https://www.citizensadvice.org.uk/housing/" rel="noopener">Citizens Advice</a> as soon as you can.</div>
 
@@ -183,6 +185,7 @@ function toggle(){var g=GROUNDS[$('ground').value];$('startbox').classList.toggl
 $('ground').addEventListener('change',toggle);toggle();
 $('go').addEventListener('click',function(){
   var key=$('ground').value,g=GROUNDS[key],given=parseDay($('given').value),out=$('out');
+  var fb=$('fit');if(fb)fb.classList.add('hidden');
   if(!given){out.innerHTML='<div class="result warn"><div class="big">Please enter the date the notice was given.</div></div>';return;}
   var h='',cls='result',items=[];
   if(given<parseDay('2026-05-01')){
@@ -203,6 +206,7 @@ $('go').addEventListener('click',function(){
   items.push(g.type==='Must-grant'?'This is a "must-grant" reason: if the landlord proves it, the court must order the tenant to leave.':'This is a "court decides" reason: the court only orders the tenant to leave if it thinks that is reasonable.');
   items.push('The landlord usually has up to 12 months from giving the notice to apply to court.');
   out.innerHTML='<div class="'+cls+'">'+h+'<ul><li>'+items.join('</li><li>')+'</li></ul><p style="margin:10px 0 0"><a href="#ground-'+key.toLowerCase()+'">Read when Ground '+key+' applies</a></p></div>';
+  if(window.showFit)showFit(['8','10','11'].indexOf(key)>=0?'arrears':'notice');
   out.scrollIntoView({behavior:'smooth',block:'nearest'});
 });
 })();

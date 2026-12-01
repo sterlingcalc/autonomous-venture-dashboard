@@ -4,6 +4,10 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 22:00 UTC: Fair Notice checkers point landlords at the files that fit
+
+- **Fair Notice: the two checkers now point landlords at the files that fit their answer.** Once the eviction notice checker or the rent increase checker has given its free answer, a box under it ("Are you the landlord?") lists the three files from the Landlord Paperwork Pack (£12) that fit: the Form 4A checklist, cover letter and market rent evidence sheet after a rent increase answer; the three arrears letters, the arrears log and the repayment plan after an arrears reason (Grounds 8, 10 and 11); the Form 3A checklist, cover letter and notice record after any other reason. One button goes to the sales page, with a link to the free arrears letter. It goes to the sales page rather than straight to Stripe, because that page shows who the seller is, how buying works and the money-back promise, and so the advert tests still read buy presses on the sales page alone. The free answer is unchanged. Tried at phone size. Nothing was spent.
+
 ## 2026-12-01 21:57 UTC: new focus rules from the owner, side projects paused until £100
 
 The owner replaced the project instructions this evening and asked for the lab's rules and state file to match, for unlaunched side projects to be paused, and for the links that wait on him.

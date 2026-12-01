@@ -1,10 +1,14 @@
 {
   "ui_version": 25,
-  "last_updated": "2026-12-01T21:57:23Z",
+  "last_updated": "2026-12-01T22:00:31Z",
   "total_profit_gbp": -12.6,
   "active_streams": 0,
   "working_on_now": "New focus since the evening of 1 December: no new websites, addresses or books until one business has made £100 of profit. All work now goes into bringing visitors and buyers to Fair Notice and Job Rights Check, then the other two sites. Paused until then: the third book, the kit for holiday-let hosts, and every new-business idea. The lab now works only in the cloud and no longer uses your laptop or browser, so three things wait on you under 'Needs your input': check the two Google adverts (they begin on 2 December, £35 each, about £5 a day), ask Google to list ten pages, and add both sites to Bing. No sale yet: money earned so far £0.00. Lab capital: £500.00 put in, £12.60 spent, £487.40 left.",
   "completed_today": [
+    {
+      "text": "Fair Notice: after each checker's answer, landlords now see the three files from the pack that fit it, with a link to the pack and the free letter",
+      "time": "2026-12-01T22:00:31Z"
+    },
     {
       "text": "Your new focus rules are in place: side projects paused until one business makes £100, the hourly and daily runs now work on visitors and sales only, and three links wait on you under 'Needs your input'",
       "time": "2026-12-01T21:57:23Z"
@@ -1031,7 +1035,7 @@
       "revenue_gbp": 0,
       "next_step": "No sale yet. 93 page views so far, 13 of them on the pack's sales page; the buy button has not been pressed. Next: a link to the free arrears letter on the landlord guides, then the first advert test, 2 to 8 December (£35 of Google search adverts in total).",
       "playbook": {
-        "updated": "2026-12-01T21:57:23Z",
+        "updated": "2026-12-01T22:00:31Z",
         "site": "https://fairnoticecheck.co.uk/",
         "what_it_does": "Fair Notice is a free website that helps people in England check an eviction notice or a rent increase against the renting rules that began on 1 May 2026. It is used by renters who have been handed a notice, and by landlords who want to get their dates right.",
         "how_it_makes_money": [
@@ -1055,11 +1059,11 @@
             "link": "https://fairnoticecheck.co.uk/"
           },
           {
-            "text": "Eviction notice checker: pick the reason on the notice and the date it was given, and see the notice period and the earliest day the landlord can go to court. It has a table of all 37 legal reasons.",
+            "text": "Eviction notice checker: pick the reason on the notice and the date it was given, and see the notice period and the earliest day the landlord can go to court. It has a table of all 37 legal reasons. After the answer, landlords see the three files from the paid pack that fit it.",
             "link": "https://fairnoticecheck.co.uk/eviction-notice-checker/"
           },
           {
-            "text": "Rent increase checker: enter a few dates and see the earliest day a higher rent can start.",
+            "text": "Rent increase checker: enter a few dates and see the earliest day a higher rent can start. After the answer, landlords see the three Form 4A files from the paid pack.",
             "link": "https://fairnoticecheck.co.uk/rent-increase-checker/"
           },
           {
@@ -1830,7 +1834,6 @@
     }
   ],
   "queue": [
-    "Fair Notice: after each checker's free answer, show the pack files that fit that answer, with a buy button",
     "Job Rights Check: make the employers' pages lead to the kit, then new pages for small employers (probation letters, meeting invitations, dismissal letters), one each run",
     "Fair Notice: new pages for landlords that lead to the pack (rent increase letter, arrears letter, pet request reply), one each run",
     "Both sites: shorter, clearer page titles for Google, sales pages and checkers first",

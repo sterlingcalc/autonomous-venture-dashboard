@@ -2541,7 +2541,7 @@ evict = f"""
 <button id="go" type="button">Check the notice</button>
 </div>
 <div id="out" aria-live="polite"></div>
-
+{shop.fit(SITE_ID, "../")}
 <div class="note"><b>Important:</b> this is a guide to the dates only. A notice can be wrong for other reasons, and a court makes the final decision. If you have been given a notice, get free advice from <a href="https://england.shelter.org.uk/" rel="noopener">Shelter</a> or <a href="https://www.citizensadvice.org.uk/housing/" rel="noopener">Citizens Advice</a> as soon as you can.</div>
 
 <h2>Guides to the most common reasons</h2>
@@ -2580,6 +2580,7 @@ function toggle(){var g=GROUNDS[$('ground').value];$('startbox').classList.toggl
 $('ground').addEventListener('change',toggle);toggle();
 $('go').addEventListener('click',function(){
   var key=$('ground').value,g=GROUNDS[key],given=parseDay($('given').value),out=$('out');
+  var fb=$('fit');if(fb)fb.classList.add('hidden');
   if(!given){out.innerHTML='<div class="result warn"><div class="big">Please enter the date the notice was given.</div></div>';return;}
   var h='',cls='result',items=[];
   if(given<parseDay('2026-05-01')){
@@ -2600,6 +2601,7 @@ $('go').addEventListener('click',function(){
   items.push(g.type==='Must-grant'?'This is a "must-grant" reason: if the landlord proves it, the court must order the tenant to leave.':'This is a "court decides" reason: the court only orders the tenant to leave if it thinks that is reasonable.');
   items.push('The landlord usually has up to 12 months from giving the notice to apply to court.');
   out.innerHTML='<div class="'+cls+'">'+h+'<ul><li>'+items.join('</li><li>')+'</li></ul><p style="margin:10px 0 0"><a href="#ground-'+key.toLowerCase()+'">Read when Ground '+key+' applies</a></p></div>';
+  if(window.showFit)showFit(['8','10','11'].indexOf(key)>=0?'arrears':'notice');
   out.scrollIntoView({behavior:'smooth',block:'nearest'});
 });
 })();
@@ -2630,7 +2632,7 @@ rent = f"""
 <button id="go" type="button">Check the dates</button>
 </div>
 <div id="out" aria-live="polite"></div>
-
+{shop.fit(SITE_ID, "../")}
 <div class="note"><b>Important:</b> this checks the timing rules only. It does not tell you whether the new rent is a fair amount. If you think an increase is above the market rent, you can ask the First-tier Tribunal to decide. See <a href="../challenge-rent-increase/">how to challenge a rent increase</a>.</div>
 
 <h2>The rent increase rules in England</h2>
@@ -2653,6 +2655,7 @@ var $=function(i){return document.getElementById(i);};
 $('notice').value=today();
 $('go').addEventListener('click',function(){
   var ts=parseDay($('tstart').value),last=parseDay($('last').value),n=parseDay($('notice').value),p=parseDay($('proposed').value),out=$('out');
+  var fb=$('fit');if(fb)fb.classList.add('hidden');
   if(!ts||!n){out.innerHTML='<div class="result warn"><div class="big">Please enter the tenancy start date and the notice date.</div></div>';return;}
   if(last&&last<ts){out.innerHTML='<div class="result warn"><div class="big">The last increase is before the tenancy began.</div>Please check the two dates.</div>';return;}
   var a=addMonths(n,2),b=addMonths(ts,12),c=last?addMonths(last,12):null;
@@ -2667,6 +2670,7 @@ $('go').addEventListener('click',function(){
     else h='<div class="big">That date fits the timing rules</div>'+nice(p)+' is on or after the earliest allowed day, <b>'+nice(earliest)+'</b>.';
   }else h='<div class="big">Earliest start: '+nice(earliest)+'</div>A higher rent cannot start before this day.';
   out.innerHTML='<div class="'+cls+'">'+h+'<p style="margin:10px 0 4px">The new rent cannot start until the latest of these:</p><ul><li>'+why.join('</li><li>')+'</li></ul><p style="margin:10px 0 0">The landlord must also use Form 4A. Other rules can apply, so check the official guide before relying on a date.</p></div>';
+  if(window.showFit)showFit('rent');
   out.scrollIntoView({behavior:'smooth',block:'nearest'});
 });
 })();

@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 1 Dec 2026, 23:17 UTC: Job Rights Check page on how long a written warning lasts
+
+- **New page:** [How long does a written warning last?](https://jobrightscheck.co.uk/how-long-does-a-warning-last/) Acas's guide "Discipline and grievances at work" (dated July 2020) was read in full as text today: the period is set in your procedure and stated in the warning, its examples are up to six months for a first written warning and 12 months for a final one, and an expired warning is kept on record but disregarded.
+- A free tool works out a warning's end date. It says the months are Acas's examples, not legal limits.
+- **Put right:** the written warning letter page said no official page gave a number of months. It now gives Acas's examples and links to the new page.
+- It ends with three kit files. Linked from the home page, every page's list and the written warning page. Proofread and tried at phone size.
+- Next for Job Rights Check: managing long-term sickness absence, for employers.
+
 ## 1 Dec 2026, 23:16 UTC: Fair Notice page on deposit deductions and disputes
 
 - **New page for landlords:** [Deposit deductions and disputes](https://fairnoticecheck.co.uk/deposit-deductions-and-disputes/). Read today on GOV.UK and in the Tenant Fees Act guidance (updated 12 November 2026): deductions only for real losses with evidence, no required professional clean but cleaning costs can be claimed allowing for normal wear and tear, the 10 days to repay once the amount is agreed, and the scheme's free dispute service with a final decision.

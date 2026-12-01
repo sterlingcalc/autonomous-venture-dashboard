@@ -530,6 +530,7 @@ ALL_PAGES = [
     ("responding-to-a-grievance/", "Responding to an employee's grievance: the steps for employers"),
     ("disciplinary-investigation/", "Investigating before a disciplinary: the steps for employers"),
     ("gross-misconduct/", "Gross misconduct: what it is and how to deal with it fairly"),
+    ("how-long-does-a-warning-last/", "How long does a written warning last? What Acas says, with a date tool"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -5160,6 +5161,105 @@ guide("gross-misconduct/",
                     f'GOV.UK on <a href="{SRC["govuk_holiday_leaving"]}" rel="noopener">holiday before leaving a job</a>; and the '
                     f'<a href="{SRC["acas_code"]}" rel="noopener">Acas Code of Practice on disciplinary and grievance procedures</a> (published 11 March 2015; its foreword and paragraphs 3, 8, 22, 23 and 24). Checked on {GM_CHECKED}.</p>'))
 
+
+# ----- Guide: how long a warning lasts -----
+# Facts: the Acas guide "Discipline and grievances at work" (dated July 2020), pages 28, 29 and 32, read in full as text
+# through the read-official-pdf workflow at about 23:20 UTC on 1 December 2026; Acas "Step 5: deciding on the
+# disciplinary outcome" (4 December 2025); the Acas Code paragraphs 19 and 20 as already quoted on the written warning
+# page. The tool's months are the guide's examples or the employer's own; it adds calendar months.
+WL_CHECKED = "1 December 2026"
+WL_JS = DATE_JS + """
+(function(){
+var $=function(i){return document.getElementById(i);};
+function sync(){var k=$('wltype').value;$('wlmonths').value=k==='first'?6:(k==='final'?12:$('wlmonths').value);}
+$('wltype').addEventListener('change',sync);sync();
+$('wlgo').addEventListener('click',function(){
+  var d=parseDay($('wldate').value),m=parseInt($('wlmonths').value,10),out=$('wlout');
+  if(!d||!(m>0)){out.innerHTML='<div class="result warn"><div class="big">Please enter the date and the number of months.</div></div>';return;}
+  var end=addMonths(d,m),live=end>todayDay();
+  out.innerHTML='<div class="result'+(live?'':' warn')+'"><div class="big">'+(live?'Current until about ':'Ended about ')+nice(end)+'</div><ul>'+
+   '<li>'+m+' calendar month'+(m>1?'s':'')+' from the day of the warning. Use the end date or period written in the warning letter if it says something different.</li>'+
+   (live?'<li>Acas\\'s guide says further misconduct or poor performance while a warning is current may warrant the next stage.</li>':'<li>Acas\\'s guide says a decision to dismiss should not be based on an expired warning.</li>')+
+   '<li>Our own count. The six and 12 months are examples from Acas\\'s guide, not legal limits.</li></ul></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+"""
+g_wl = f"""
+<h1>How long does a written warning last?</h1>
+<p class="lead">No law sets a number of months. The Acas Code says each warning should say how long it will stay current, and Acas's guide gives examples: up to six months for a first written warning and 12 months for a final one. This page sets out what Acas says, with a tool that works out the end date. For employers and staff in England, Scotland and Wales.</p>
+<dl class="facts">
+<div><dt>First written warning</dt><dd>Up to 6 months, in Acas's example</dd></div>
+<div><dt>Final written warning</dt><dd>12 months, or more in exceptional cases, in Acas's example</dd></div>
+<div><dt>Who sets it</dt><dd>Your disciplinary procedure, and the letter</dd></div>
+<div><dt>After it ends</dt><dd>Disregarded for disciplinary purposes</dd></div>
+</dl>
+{shop.try_line(SITE_ID, "../")}
+
+<div class="card" id="wl-tool">
+<h2 style="margin-top:0">Work out the end date</h2>
+<label for="wltype">Which warning?</label>
+<select id="wltype"><option value="first">First written warning (Acas example: 6 months)</option><option value="final">Final written warning (Acas example: 12 months)</option><option value="own">Another period, set by our procedure</option></select>
+<label for="wlmonths">How many months?</label>
+<input type="number" id="wlmonths" min="1" max="60" step="1" inputmode="numeric">
+<label for="wldate">The date of the warning</label>
+<input type="date" id="wldate">
+<button id="wlgo" type="button">Show the end date</button>
+<div id="wlout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h2>What Acas says</h2>
+<ul>
+<li><b>Say it in the warning.</b> Acas says a first or final written warning should include how long the warning will stay in place.</li>
+<li><b>Set the periods in advance.</b> Acas's guide says disciplinary action should be disregarded for disciplinary purposes after a specified period of satisfactory conduct or performance, and that this period should be set clearly when the disciplinary procedure is drawn up.</li>
+<li><b>The examples.</b> It says: "Normal practice is for different types of warnings to remain in force for different periods." Its example is a first written warning valid for up to six months, and a final written warning in force for 12 months, or more in exceptional circumstances.</li>
+<li><b>Final warnings.</b> It says a final written warning should normally remain current for a specified period, for example 12 months, and say that further misconduct or poor performance may lead to dismissal.</li>
+<li><b>Going straight to a final warning.</b> Acas says that in cases of serious misconduct or poor performance the employer can go straight to a final written warning.</li>
+</ul>
+
+<h2>When a warning has ended</h2>
+<ul>
+<li><b>Kept, but disregarded.</b> For misconduct, Acas's guide says a record of the warning should be kept, but it should be disregarded for disciplinary purposes after the set period.</li>
+<li><b>Not a reason to dismiss.</b> It says a decision to dismiss should not be based on an expired warning, but that an expired warning may explain why the employer does not choose a lesser sanction.</li>
+<li><b>A pattern.</b> It says that where someone's conduct is fine while a warning is current, only to lapse soon after, and a pattern emerges, the disciplinary record should be borne in mind in deciding how long any warning should last.</li>
+<li><b>Records.</b> It says records should be confidential and kept no longer than necessary.</li>
+</ul>
+
+<h2>Our own tips</h2>
+<ul>
+<li>Write the periods for each kind of warning into your disciplinary procedure, and stick to them.</li>
+<li>Put the end date, not just "6 months", in each warning letter.</li>
+<li>Keep a list of current warnings and their end dates, and check it before any new disciplinary step.</li>
+</ul>
+<p>Writing a warning? See the <a href="../written-warning-letter/">written warning letter</a> page. Received one? Acas says you should be offered the right to appeal: see <a href="../disciplinary-appeal/">disciplinary appeals</a>.</p>
+
+{shop.writing(SITE_ID, "../", "Acas says each written warning should include how long it will stay in place, and its guide says the period should be set in your procedure. So the writing is the warning letter itself, with its end date, and a record of the meeting it came from.", ["Letter: written warning", "Formal meeting notes", "Letter: appeal meeting"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>A legal maximum</b> or minimum number of months.</li>
+<li><b>How to count</b> the end date to the day. Our tool adds calendar months.</li>
+</ul>
+"""
+faq_wl = [
+    ("How long does a first written warning last?",
+     "No law sets it. Acas's guide gives an example of a first written warning valid for up to six months, and says the period should be set in the disciplinary procedure and stated in the warning."),
+    ("How long does a final written warning last?",
+     "Acas's guide says a final written warning should normally remain current for a specified period, for example 12 months, or more in exceptional circumstances."),
+    ("What happens when a warning expires?",
+     "Acas's guide says a record may be kept, but the warning should be disregarded for disciplinary purposes after the set period, and a decision to dismiss should not be based on an expired warning."),
+    ("Can an expired warning ever be taken into account?",
+     "Acas's guide says an expired warning may explain why an employer does not choose a lesser sanction, and that where a pattern emerges the record should be borne in mind in deciding how long a new warning should last."),
+]
+guide("how-long-does-a-warning-last/",
+      "How long does a written warning last? What Acas says, with a date tool",
+      "How long a first or final written warning stays current, according to Acas: examples of six and 12 months, setting periods in your procedure, and what happens once a warning expires. With a tool for the end date.",
+      g_wl, faq_wl, [], WL_JS, checked=WL_CHECKED,
+      sources_html=(f'<p>Sources: Acas, <a href="{SRC["acas_guide_discipline"]}" rel="noopener">Discipline and grievances at work: the Acas guide</a> (dated July 2020, pages 28, 29 and 32), '
+                    f'Acas on <a href="{SRC["acas_disc_outcome"]}" rel="noopener">deciding on the disciplinary outcome</a> (4 December 2025) and the '
+                    f'<a href="{SRC["acas_code"]}" rel="noopener">Acas Code of Practice on disciplinary and grievance procedures</a> (published 11 March 2015). Checked on {WL_CHECKED}.</p>'))
+
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
 # procedures, three parts of the Acas step-by-step guide, the Acas pages about the updated Code, and four GOV.UK pages.
@@ -5672,7 +5772,7 @@ g_wwl = f"""
 
 <h2>How long a warning lasts</h2>
 <ul>
-<li>Acas and the Code say the warning should state how long it will stay in place. Neither gives a number of months, so it is for your own disciplinary policy.</li>
+<li>Acas and the Code say the warning should state how long it will stay in place. Acas's longer guide, "Discipline and grievances at work", gives examples: a first written warning valid for up to six months, and a final written warning for 12 months. Your own policy sets the period. See <a href="../how-long-does-a-warning-last/">how long a warning lasts</a>, with a date tool.</li>
 <li>Write the end date in the letter, so there is no doubt later about whether it was still current.</li>
 </ul>
 
@@ -5698,14 +5798,13 @@ g_wwl = f"""
 <ul>
 <li><b>How long a warning should last.</b> Only that the warning must say.</li>
 <li><b>How many days the employee has to appeal.</b> No number is given.</li>
-<li><b>What happens when a warning ends.</b> The pages we read do not say.</li>
 </ul>
 """
 faq_wwl = [
     ("What should a written warning letter include?",
      "Acas says a first or final written warning should say what the misconduct or performance issue is, the changes needed with a timescale, what could happen if the changes are not made or there is further misconduct, how long the warning will stay in place, and any support or training for a performance issue."),
     ("How long does a written warning last?",
-     "Neither the Acas Code nor the Acas guide gives a number of months. Both say the warning should state how long it will remain current, so the letter must give it."),
+     "The Acas Code gives no number of months and says the warning should state how long it will remain current. Acas's longer guide gives examples: a first written warning valid for up to six months, and a final written warning for 12 months, or more in exceptional circumstances."),
     ("Can I give a final written warning straight away?",
      "The Acas Code says that if the first misconduct or performance is sufficiently serious, it may be appropriate to move directly to a final written warning."),
     ("Does an employee have the right to appeal a written warning?",
@@ -10593,6 +10692,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="how-long-does-a-warning-last/"><b>How long a warning lasts</b>Acas's examples of six and 12 months, setting periods in your procedure, and what happens when a warning expires. With a date tool.</a>
 <a href="gross-misconduct/"><b>Gross misconduct</b>For employers: what it is, the examples, dismissal without notice after a fair process, and the pay still owed. With a tick list.</a>
 <a href="disciplinary-investigation/"><b>Investigating before a disciplinary</b>For employers: who investigates, meetings, witnesses, the report and what comes next, from the Acas guide and Code.</a>
 <a href="responding-to-a-grievance/"><b>Responding to a grievance</b>For employers: the meeting within 5 working days, the right to a companion, the written decision and the appeal, with a date tool.</a>

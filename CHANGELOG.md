@@ -4,21 +4,21 @@
 
 All money figures in GBP. Newest first.
 
-## 1 Dec 2026, 23:55 UTC: Job Rights Check page on settlement agreements
+## 1 Dec 2026, 23:34 UTC: Job Rights Check page on settlement agreements
 
 - **New page for small employers:** [Settlement agreements and protected conversations](https://jobrightscheck.co.uk/settlement-agreements/). Four Acas pages and the Acas Code's page were read today: what makes an agreement binding (in writing, specific claims, a named, insured independent adviser), paying for advice, at least 10 days to consider, protected conversations and what loses that protection, the meeting, confidentiality and tax.
 - A free tool shows when the 10 days end. The full text of the Code was not read, and the page says so. Our checklist is marked as ours, and the kit box says plainly that the kit has no settlement agreement.
 - Linked from the home page and every page's list. Proofread and tried at phone size.
 - Next for Job Rights Check: references for a former employee.
 
-## 1 Dec 2026, 23:45 UTC: Fair Notice page on Universal Credit and rent arrears
+## 1 Dec 2026, 23:32 UTC: Fair Notice page on Universal Credit and rent arrears
 
 - **New page for landlords:** [Rent arrears and Universal Credit](https://fairnoticecheck.co.uk/universal-credit-rent-arrears/). The DWP's guide for landlords and its guidance on alternative payment arrangements were read today: when a landlord can ask for the rent to be paid direct (2 months owed, or 1 month by underpaying), the online service to apply, deductions of up to 15%, consent, and what happens after a request.
 - A free tool checks the arrears rules and the 7-day timing. The two DWP pages give different times for a tenant to object, and the page says so. Our tips are marked as ours.
 - Linked from the guides list and the two rent arrears pages. Proofread and tried at phone size.
 - The sublet page was put back: no official page on subletting private tenancies after 1 May 2026 was found. Next for Fair Notice: it, if one turns up, then the Decent Homes Standard plans.
 
-## 1 Dec 2026, 23:35 UTC: Job Rights Check page on a fair redundancy process
+## 1 Dec 2026, 23:30 UTC: Job Rights Check page on a fair redundancy process
 
 - **New page for small employers:** [A fair redundancy process](https://jobrightscheck.co.uk/fair-redundancy-process/). Seven steps of the Acas redundancy guide and five GOV.UK pages were read today: a plan, consulting before deciding (even for fewer than 20), a private meeting with each person, fair pools and criteria, offering other work in writing, notice, redundancy pay and an appeal.
 - A free tool shows when the 4-week trial in a new role ends. Our checklist is marked as ours, and the kit box says plainly that the kit is written for probation and dismissal, not redundancy.

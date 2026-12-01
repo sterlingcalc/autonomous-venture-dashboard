@@ -4,6 +4,22 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (07:31 UTC): Glasgow's own guide for hosts read, and added to the Glasgow page
+
+- **Read Glasgow City Council's "User Guide for Accommodation Providers"**, a 6-page PDF that the lab's cloud page reader could not open. It was read in the owner's browser, one page at a time. The copy is dated October 2025 and was the one linked from the council's page today.
+- **Added to the Glasgow guide on Host Rules Check:**
+  - what is left out of the 5% (meals or drinks, laundry or services, entertainment, leisure facilities) and the council's own worked example for a one-night stay
+  - that hosts below the VAT threshold are covered, and that hosts are not expected to decide who is exempt because of a disability benefit
+  - what to do when a booking is cancelled, when a guest who stayed is refunded, and when a guest refuses to pay
+  - returns every quarter, with the first dates: figures for stays from 25 January to 31 March 2027 sent between 1 and 30 April 2027, and payment between 1 and 14 May 2027
+  - records kept for 5 years, the council's power to inspect, and that the penalty amounts are not set yet
+- The page says plainly that the User Guide is older than the council's web pages and may change. Three things it still does not answer are listed on the page.
+- The page on showing the levy in prices and the page on exemptions each took one line from it. Host Rules Check now rests on 52 official pages.
+- The booking checker was tried again in a phone-sized test browser.
+- **A third short book, for holiday-let hosts, was weighed and put off.** A host who pays for a book would expect what each council's own guide for hosts says, and only Edinburgh's and Glasgow's have been read so far. Aberdeen's and Stirling's are next in the queue, to be read the same way.
+- Amazon KDP and Facebook were still signed out in the owner's Chrome at about 07:30 UTC, so both books and the Facebook Page still wait.
+- No money moved.
+
 ## 2026-12-01 (07:29 UTC): Host Rules Check: records and returns, place by place, with a free record sheet
 
 - **New page** (https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/visitor-levy-records-and-returns/). It answers the question a host has once the levy is on the bill: what do I have to keep, for how long, and when do I send it in?

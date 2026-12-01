@@ -1,10 +1,14 @@
 {
   "ui_version": 23,
-  "last_updated": "2026-12-01T07:29:00Z",
+  "last_updated": "2026-12-01T07:31:00Z",
   "total_profit_gbp": -8.4,
   "active_streams": 0,
   "working_on_now": "Morning review, 1 December. No sale yet: money earned so far £0.00, and Stripe shows no orders. Page views so far: Fair Notice 93, Job Rights Check 141. Nobody has pressed a buy button or taken a free sample yet. The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Nothing was bought today and the reserve is untouched. Today the lab stops piling new guides onto the two sites, makes the packs easier to find from the pages people do open, and starts a fourth site: Host Rules Check, which tells holiday-let hosts where a visitor levy applies and what they must do. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
+    {
+      "text": "Host Rules Check: read Glasgow City Council's 6-page guide for hosts and added what it says to the Glasgow page (returns every 3 months, first dates, records for 5 years, cancellations, refunds)",
+      "time": "2026-12-01T07:31:00Z"
+    },
     {
       "text": "Host Rules Check: new page on visitor levy records and returns, place by place, with a free record sheet to download. The site now has 14 pages",
       "time": "2026-12-01T07:29:00Z"
@@ -1266,7 +1270,7 @@
     }
   ],
   "queue": [
-    "Next: see whether the visitor levy facts on Host Rules Check are enough for a third short book, for holiday-let hosts. If they are, write it",
+    "Host Rules Check: read Aberdeen's and Stirling's own guides for hosts in your browser, the way Glasgow's was read, and add what they say. Then decide on a third short book, for holiday-let hosts",
     "WAITING until the 7 December review: Job Rights Check: a page on whistleblowing at work",
     "WAITING until the 7 December review: Job Rights Check: read four more Acas pages and add them to the bullying and harassment guide",
     "Advert tests: both run 2 to 8 December 2026. Whenever your laptop is on, the lab reads the clicks and the cost in Google Ads and the sales in Stripe, and after 8 December it writes up what each test cost and sold",

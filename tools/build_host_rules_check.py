@@ -306,31 +306,69 @@ GL_P = {
     "early": {"none": ["", "No levy on this booking, going by the council's wording", ["Glasgow City Council says advance bookings made on or after 1 April 2026 for 25 January 2027 onwards will be liable. This one was made before that day.", "The council's pages do not say more about earlier bookings."]]}}
 gl_body = f"""<h1>Glasgow visitor levy: what hosts must do before {day(GL["start"])}</h1>
 <p class="lead">Glasgow's visitor levy starts on {day(GL["start"])}. It is {GL["rate_percent"]}% of the price of the accommodation before VAT, for every night of the stay. Bookings made since {day(GL["bookings_from"])} for stays after the start day already count.</p>
-{facts_dl([("Rate", "5% of the accommodation price, before VAT"), ("Starts", day(GL["start"])), ("Bookings that count", "Made on or after " + day(GL["bookings_from"])), ("Limit on nights", "None: every night of the stay"), ("What you keep", "1.5% of the levy, towards your costs"), ("First return", "April 2027")])}
+{facts_dl([("Rate", "5% of the accommodation price, before VAT"), ("Starts", day(GL["start"])), ("Bookings that count", "Made on or after " + day(GL["bookings_from"])), ("Limit on nights", "None: every night of the stay"), ("What you keep", "1.5% of the levy, towards your costs"), ("Returns", "Every quarter. The first is due in April 2027"), ("Records", "Keep for 5 years")])}
 {booking_tool(GL_P)}
 <h2 id="when">When it starts and which bookings count</h2>
 {says(GL_C, GQ["start_rule"])}
 <p>So a guest who booked in, say, November 2026 for a stay in February 2027 is already inside the levy. If you take bookings for after {day(GL["start"])}, your prices should already allow for it.</p>
+{says("The council's User Guide adds", GQ["ug_before_april"])}
 {says("The council approved it in 2025", GQ["approved"])}
 <h2 id="charged-on">What the 5% is charged on</h2>
 {says(GL_C, GQ["rate"])}
 {says("There is no limit on nights", GQ["no_cap"])}
+<p>The council's {a("glasgow_user_guide", "User Guide for Accommodation Providers")} (a PDF dated October 2025) says: "{e(GQ["ug_calc"])}" It gives these as examples of what is not included:</p>
+{ul(GL["not_in_the_sum"])}
+<p>The User Guide's own example, for a hotel registered for VAT and a stay of one night:</p>
+<div class="tablewrap"><table style="min-width:0">
+<thead><tr><th>Item</th><th>Before VAT</th><th>VAT (20%)</th><th>Total</th></tr></thead>
+<tbody>
+{"".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in r) + "</tr>" for r in GL["council_example"]["rows"])}
+<tr><td><b>Total paid by the guest</b></td><td></td><td></td><td><b>{e(GL["council_example"]["total_paid_by_guest"])}</b></td></tr>
+<tr><td>Sent to Glasgow City Council</td><td></td><td></td><td>{e(GL["council_example"]["to_the_council"])}</td></tr>
+<tr><td>Sent to HMRC as VAT</td><td></td><td></td><td>{e(GL["council_example"]["to_hmrc_vat"])}</td></tr>
+</tbody></table></div>
+<p>So in the council's example the levy is worked out on the £100 for the room only, and VAT is then added to the levy. {SCOT_VAT_NOTE} Our <a href="../visitor-levy-calculator/">levy calculator</a> does the first sum for your own prices.</p>
 <h2 id="covered">Which places to stay are covered</h2>
 {says(GL_C, GQ["start"])}
 {says("On student halls", GQ["university"])}
 {says("Guests from the UK pay too", GQ["residents_too"])}
+{says("Small hosts are covered too. The User Guide says", GQ["ug_small"])}
 <h2 id="who-does-not-pay">Who does not pay, and how they get it back</h2>
 <p>The council says these people are not liable, because they are not visitors:</p>
 {ul(GL["not_liable"])}
 <p>People who get one of these benefits are exempt too:</p>
 {ul(GL["benefits_that_get_it_back"])}
 <p>As a host you still charge them the levy, and they claim it back. {GL_C}: "{e(GQ["refund_route"])}" "{e(GQ["refund_time"])}"</p>
+{says("You do not have to judge who is exempt. The User Guide says", GQ["ug_no_decision"])}
+<h2 id="cancellations">Cancellations, refunds and a guest who will not pay</h2>
+<p>These three points are from the council's {a("glasgow_user_guide", "User Guide for Accommodation Providers")}.</p>
+<ul>
+<li><b>A booking is cancelled.</b> "{e(GQ["ug_cancel"])}" "{e(GQ["ug_cancel_unpaid"])}"</li>
+<li><b>The guest stayed, and you refund them.</b> "{e(GQ["ug_refund_stay"])}"</li>
+<li><b>A guest refuses to pay the levy.</b> The User Guide says this may happen where someone tries to buy a stay at the door and not in advance. "{e(GQ["ug_refusal"])}"</li>
+</ul>
+<h2 id="returns">Returns and paying the council</h2>
+{says("The User Guide says", GQ["ug_quarterly"])}
+<p>It gives the timetable for the first quarter as "an indication of how the payment schedule will be managed":</p>
+{facts_dl([("Stays covered", GL["first_quarter"]["stays"]), ("Send your figures", GL["first_quarter"]["send_figures"]), ("Pay the council", GL["first_quarter"]["pay"])])}
+{says("It also says", GQ["ug_timetable"])}
+{says("On the 1.5% you keep", GQ["ug_keep_example"])}
+{says("On the cost of the online service", GQ["ug_no_cost"])}
+<h2 id="records">Records, inspections and penalties</h2>
+{says("The User Guide says", GQ["ug_records"])}
+<p>It lists the records to keep:</p>
+{ul(GL["records_to_keep"])}
+{says("On penalties", GQ["ug_penalties"])}
+{says("On inspections", GQ["ug_inspections"])}
+<p>The User Guide is dated October 2025, which is older than the council's web pages. It says of itself that "{e(GQ["ug_may_change"])}" Where it and the council's web pages differ, go by the web pages and ask the council.</p>
 <h2 id="what-to-do">What you must do as a host</h2>
 <ul>
 <li><b>Look for your registration code.</b> "{e(GQ["codes"])}" "{e(GQ["register"])}"</li>
 <li><b>Register on visitorlevy.scot.</b> "{e(GQ["account"])}" The council says to check the details it holds about your accommodation before the scheme goes live.</li>
 <li><b>No code?</b> The council says to check your junk or spam folder first, then contact its Visitor Levy Team. The contact details are on its {a("glasgow_providers", "page for accommodation providers")}.</li>
-<li><b>Send your first return in April 2027.</b> "{e(GQ["first_return"])}"</li>
+<li><b>Tell guests about the levy when they book.</b> "{e(GQ["ug_advise"])}" Our page on <a href="../showing-the-visitor-levy-in-your-prices/">showing the levy in your prices</a> has more.</li>
+<li><b>Send your first return in April 2027.</b> "{e(GQ["first_return"])}" See <a href="#returns">returns and paying the council</a>.</li>
+<li><b>Keep your records for 5 years.</b> See <a href="#records">records, inspections and penalties</a>.</li>
 <li><b>Keep your 1.5%.</b> "{e(GQ["keep"])}"</li>
 </ul>
 {not_said(GL)}"""
@@ -340,7 +378,10 @@ gl_faq = [
     ("Is there a limit on the number of nights in Glasgow?", "No. The council says the levy will apply for the entire duration of the stay."),
     ("How do I register as a host in Glasgow?", "The council says registration codes are being emailed to accommodation providers from October 2026, with instructions for registering on the visitorlevy.scot portal. If you have not had one, check your junk folder, then contact the council's Visitor Levy Team."),
     ("Can I keep any of the levy?", "Yes. The council says accommodation providers will keep 1.5% of the money raised to contribute to costs."),
-    ("When is the first return due?", "The council says accommodation providers will complete their first return in April 2027."),
+    ("When is the first return due?", "The council says accommodation providers will complete their first return in April 2027. Its User Guide gives 1 to 30 April 2027 for sending the figures for stays from 25 January to 31 March 2027, and 1 to 14 May 2027 for paying."),
+    ("How often are Glasgow visitor levy returns due?", "Every quarter. The council's User Guide says accommodation providers will be required to submit visitor levy returns every quarter, reporting the total revenue received from accommodation charges for each month in the period."),
+    ("How long must I keep visitor levy records in Glasgow?", "The council's User Guide says accommodation providers should retain records for 5 years from the date on which the submission is made."),
+    ("What happens to the levy if a booking is cancelled in Glasgow?", "The council's User Guide says that where a cancellation happens on a booking that is pre-paid in advance, the accommodation provider should refund the levy to the guest and not remit it to the council. If the guest had not paid the levy before the cancellation, no refund is required."),
 ]
 guide("glasgow-visitor-levy/", "Glasgow visitor levy for hosts: 5% from 25 January 2027, and bookings that already count",
       "Plain guide for Glasgow hosts and short-term let owners: the 5% visitor levy from 25 January 2027, why bookings made since 1 April 2026 count, registering and the first return. Free booking checker.",
@@ -1125,7 +1166,7 @@ sl_body = f"""<h1>Showing the visitor levy in your prices, on booking sites and 
 <thead><tr><th>Place</th><th>What its own pages say about showing the levy</th></tr></thead>
 <tbody>
 <tr><td><a href="../edinburgh-visitor-levy/">Edinburgh</a></td><td>The council's guide repeats the national wording: "{e(EQ["price_shown"])}". It also says: "{e(EQ["no_billing_rules"])}"</td></tr>
-<tr><td><a href="../glasgow-visitor-levy/">Glasgow</a></td><td>The council's page for accommodation providers does not say. It points to a User Guide, a PDF we have not read yet.</td></tr>
+<tr><td><a href="../glasgow-visitor-levy/">Glasgow</a></td><td>The council's User Guide (October 2025) says: "{e(GQ["ug_advise"])}" It gives no layout for a bill.</td></tr>
 <tr><td><a href="../aberdeen-visitor-levy/">Aberdeen</a></td><td>"{e(AQ["price_shown"])}"</td></tr>
 <tr><td><a href="../stirling-visitor-levy/">Stirling</a></td><td>"{e(SQ["price_shown"])}"</td></tr>
 <tr><td><a href="../west-dunbartonshire-visitor-levy/">West Dunbartonshire</a></td><td>The council's main page and its page for businesses do not say. The page for businesses points hosts to VisitScotland's FAQs.</td></tr>
@@ -1202,7 +1243,7 @@ guide("showing-the-visitor-levy-in-your-prices/", "Showing the visitor levy in y
 
 # ---------- Exemptions and refunds, side by side ----------
 # Built only from what each place's own section of facts.json already holds. No new facts live here.
-EX_SOURCES = ["edin_exemptions", "edin_guide", "glasgow_visitors", "aberdeen_main", "stirling_exemptions", "wdc_scheme", "wdc_visitors",
+EX_SOURCES = ["edin_exemptions", "edin_guide", "glasgow_visitors", "glasgow_user_guide", "aberdeen_main", "stirling_exemptions", "wdc_scheme", "wdc_visitors",
               "wales_who_pays", "wales_check", "cardiff_council"]
 five = ", ".join(GL["benefits_that_get_it_back"][:-1]) + " or " + GL["benefits_that_get_it_back"][-1]
 ex_body = f"""<h1>Visitor levy exemptions and refunds: who does not pay, place by place</h1>
@@ -1244,6 +1285,7 @@ ex_body = f"""<h1>Visitor levy exemptions and refunds: who does not pay, place b
 <p>People who get one of these benefits are exempt too, and claim the levy back after paying it:</p>
 {ul(GL["benefits_that_get_it_back"])}
 <p>{GL_C}: "{e(GQ["refund_time"])}"</p>
+{says("The council's User Guide says", GQ["ug_no_decision"])}
 {says("Guests from the UK pay too", GQ["residents_too"])}
 <h2 id="stirling">Stirling</h2>
 <p>The council's exemptions page says the levy is not charged at all for:</p>

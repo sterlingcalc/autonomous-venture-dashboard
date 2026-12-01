@@ -358,6 +358,13 @@
       "page_date": "Published 18 November 2025, last updated 7 January 2026",
       "read": "2026-12-01",
       "how_read": "read by the lab's page reader"
+    },
+    "glasgow_user_guide": {
+      "url": "https://www.glasgow.gov.uk/media/22017/The-User-Guide-for-Accommodation-Providers/pdf/Glasgow_Visitor_Levy_User_Guide.pdf",
+      "name": "Glasgow City Council: Glasgow Visitor Levy Scheme, User Guide for Accommodation Providers (PDF)",
+      "page_date": "October 2025, on its first page",
+      "read": "2026-12-01",
+      "how_read": "read in a browser, word for word"
     }
   },
   "scotland_overall": {
@@ -522,6 +529,7 @@
       "glasgow_providers",
       "glasgow_timeline",
       "glasgow_visitors",
+      "glasgow_user_guide",
       "visitscotland"
     ],
     "rate_percent": 5,
@@ -545,7 +553,24 @@
       "account": "Providers are required to register with either a mygovscot myaccount or a bisaccount.",
       "refund_route": "If you are in receipt of any of the above benefits you would pay the levy to the accommodation provider then, with proof of your overnight stay and benefit entitlement, you would apply to have the charge reimbursed by the council.",
       "refund_time": "You will need to apply for a reimbursement within a calendar month of your stay. Monies will be reimbursed within 28 days.",
-      "residents_too": "This charge will apply to everyone booking accommodation in Glasgow, including people from Scotland and the rest of the UK."
+      "residents_too": "This charge will apply to everyone booking accommodation in Glasgow, including people from Scotland and the rest of the UK.",
+      "ug_small": "This includes businesses with an annual turnover under the VAT threshold, within the Glasgow City Council boundary.",
+      "ug_advise": "Guests with advance bookings, paid for in part or in full, from 1 April 2026 for stays in the city from 25 January 2027 onwards, should be advised of the visitor levy in line with existing UK price transparency legislation.",
+      "ug_before_april": "This means that advance bookings made before the 1 April 2026 are out of scope and no levy will apply.",
+      "ug_no_decision": "Accommodation providers are not expected to make a decision in relation to disability exemption at the point of sale.",
+      "ug_calc": "The amount of the visitor levy that is to be collected and remitted to the Council is calculated on the accommodation cost of the overnight stay.",
+      "ug_cancel": "Where a cancellation happens on a booking that is pre-paid in advance, the accommodation provider should refund the levy to the guest and not remit it back to the Council as the guest has not resided in the accommodation.",
+      "ug_cancel_unpaid": "If no payment of the levy from the guest to the accommodation provider has taken place before the cancellation, no refund is required.",
+      "ug_refund_stay": "If a visitor has entered overnight accommodation for the period defined as a night in Section 3 of the Act but is provided with a refund by the accommodation provider for their stay, the visitor levy charge would still apply.",
+      "ug_refusal": "In this scenario, the accommodation provider would remain the liable person and could choose to cancel the booking or absorb the cost of the visitor levy.",
+      "ug_quarterly": "Accommodation Providers will be required to submit visitor levy returns every quarter, reporting the total revenue received from accommodation charges, for each month in the period.",
+      "ug_timetable": "There will be a defined timetable for the return of information and payments. More information will be provided once the system design is finalised.",
+      "ug_keep_example": "So, for example, if £5,000 of levy monies were being remitted at the end of the quarter, the system would calculate that £75 would be retained by the accommodation provider and £4925 would be due to the council.",
+      "ug_no_cost": "There is no cost for accommodation providers to use the platform.",
+      "ug_records": "As detailed in the Act, Accommodation Providers should retain records for 5 years from the date on which the submission is made.",
+      "ug_penalties": "As per Section 5 of the Act, Glasgow City Council can implement penalties for non-compliance or late payment of the levy. This document will be revised once the rate of penalties has been approved.",
+      "ug_inspections": "The council has the powers to conduct inspections with accommodation providers to ensure that they are compliant with the scheme.",
+      "ug_may_change": "the contents may be subject to change, including following further decisions of the Council or amendments to relevant legislation."
     },
     "not_liable": [
       "people who are homeless or at risk of homelessness",
@@ -562,14 +587,57 @@
       "Personal Independence Payment"
     ],
     "official_pages_do_not_say": [
-      "How often returns are due after the first one, and the deadlines.",
-      "How long records must be kept.",
-      "Penalties."
+      "The dates for returns and payments after the first quarter. The User Guide gives the first quarter only, and says more will follow once the system design is finalised.",
+      "How much the penalties are. The User Guide, dated October 2025, says it will be revised once the rate of penalties has been approved.",
+      "Whether the User Guide has been updated since October 2025. It is the copy linked from the council's page on 1 December 2026, and it says its contents may change."
     ],
-    "still_to_read": [
-      "The council's 'User Guide for Accommodation Providers', a PDF linked from its main visitor levy page."
+    "price_display": "The User Guide (October 2025) says guests with advance bookings 'should be advised of the visitor levy in line with existing UK price transparency legislation'. It gives no layout for a bill.",
+    "returns": "every quarter",
+    "return_window_days": 30,
+    "payment_window_days": 14,
+    "records_years": 5,
+    "not_in_the_sum": [
+      "Meals or drinks",
+      "Laundry or services",
+      "Entertainment",
+      "Leisure facilities"
     ],
-    "price_display": "not stated on the council's page for accommodation providers, read again in a browser on 2026-12-01 for this point; the page points to a User Guide (PDF) not yet read"
+    "council_example": {
+      "_note": "From the User Guide: 'a basic example for a VAT registered hotel for a one-night stay'. Figures copied from its table.",
+      "rows": [
+        [
+          "Accommodation",
+          "£100.00",
+          "£20.00",
+          "£120.00"
+        ],
+        [
+          "Breakfast",
+          "£15.00",
+          "£3.00",
+          "£18.00"
+        ],
+        [
+          "Visitor levy, 5% of the £100 for accommodation",
+          "£5.00",
+          "£1.00",
+          "£6.00"
+        ]
+      ],
+      "total_paid_by_guest": "£144.00",
+      "to_the_council": "£5.00",
+      "to_hmrc_vat": "£24.00"
+    },
+    "first_quarter": {
+      "stays": "25 January to 31 March 2027",
+      "send_figures": "1 to 30 April 2027 (within 30 days after the end of the period)",
+      "pay": "1 to 14 May 2027 (within 14 days of sending the figures)"
+    },
+    "records_to_keep": [
+      "Details of any chargeable transactions entered into during the period to which the levy return relates.",
+      "Records of payments, receipts and financial arrangements associated with those chargeable transactions.",
+      "Any other records specified by the local authority – there are none at this time."
+    ]
   },
   "aberdeen": {
     "_read": "2026-12-01",
@@ -1117,7 +1185,6 @@
   "not_read_yet": [
     "visitorlevy.scot itself (the national service for returns).",
     "Edinburgh's penalty framework page.",
-    "Glasgow's 'User Guide for Accommodation Providers' (PDF).",
     "Aberdeen's 'Guide to the Aberdeen Visitor Levy' (PDF), its questions-and-answers PDF and its information for visitors.",
     "Stirling's final scheme PDF and its information-for-providers PDF.",
     "England: the House of Commons debate of 13 April 2026 on registering short-term holiday lets (Hansard would not open for the lab's reader)."
@@ -1227,6 +1294,7 @@
       "visitscotland",
       "edin_guide",
       "glasgow_providers",
+      "glasgow_user_guide",
       "aberdeen_main",
       "stirling_details",
       "stirling_providers",
@@ -1268,13 +1336,12 @@
     },
     "official_pages_do_not_say": [
       "Whether the levy must be its own line on a bill or receipt in Wales. The Welsh Government page says what a booking should show.",
-      "What Glasgow City Council and West Dunbartonshire Council themselves ask for. Neither council's web page for businesses says how to show the levy in a price.",
+      "What West Dunbartonshire Council itself asks for. Its web page for businesses does not say how to show the levy in a price. Glasgow's User Guide says only that guests should be advised of the levy in line with price transparency law.",
       "Whether the CMA's guidance names visitor levies. The parts we read speak of local taxes and local charges, and do not use the words visitor levy.",
       "Any rule about a sign or notice at the property.",
       "How VAT works when an exempt guest gets the levy back. VisitScotland's FAQs say details will come in a later version."
     ],
     "still_to_read": [
-      "Glasgow City Council's User Guide for Accommodation Providers, a PDF linked from its page for accommodation providers.",
       "The chapter of the CMA's full guidance on local charges and taxes. It would not open for our page reader."
     ]
   },

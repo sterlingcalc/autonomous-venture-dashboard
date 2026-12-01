@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 22:56 UTC: Job Rights Check page on the dismissal letter
+
+- **New page for small employers:** [Dismissal letter with notice: what to put in it](https://jobrightscheck.co.uk/dismissal-letter-with-notice/). Who decides, the four things Acas says to tell the employee in writing (reasons, end date, notice, right of appeal), the legal minimum and contract notice, when notice starts, pay in lieu, gross misconduct, the appeal, and our own list for the letter (marked as ours).
+- **Checked today:** Acas "Deciding on the disciplinary outcome" (4 December 2025), its pages on notice when dismissed and when notice starts (24 November 2025), "Pay during the notice period" (19 May 2026) and the Acas Code (paragraphs 22, 23, 26, 27 and 29).
+- **Leads to the kit:** "What to put in writing" names four files in the Six-Month Rule Kit, led by its dismissal letter, and links to the sales page. Linked from the home page and the fair dismissal page. The sitemap changed, so search engines are told by the usual workflow.
+- **Next on this line:** replying to an employee's grievance.
+
 ## 2026-12-01 22:54 UTC: Fair Notice page on repair requests
 
 - **New page for landlords:** [When a tenant asks for a repair: your duties and your reply](https://fairnoticecheck.co.uk/tenant-repair-request/). The repairs GOV.UK says are always the landlord's, what tenants are told to expect (a date for the repair, rent still paid, at least 24 hours' notice of a visit), what the council can do, why section 21's end matters, where Awaab's Law stands for private renting (not in force; consultation open to 18 December 2026), and our own list for a reply (marked as ours).

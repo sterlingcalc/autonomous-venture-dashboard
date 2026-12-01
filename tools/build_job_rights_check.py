@@ -526,6 +526,7 @@ ALL_PAGES = [
     ("continuous-employment-six-months/", "When the 6 months starts: continuous employment explained"),
     ("written-reasons-for-dismissal-letter/", "Written reasons for dismissal: the employer's letter and the 14 days"),
     ("informal-warning-letter-of-concern/", "Letter of concern: raising a problem informally before a warning"),
+    ("dismissal-letter-with-notice/", "Dismissal letter with notice: what Acas says it should include"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -4700,6 +4701,97 @@ guide("informal-warning-letter-of-concern/",
       sources_html=(f'<p>Sources: the <a href="{SRC["acas_code"]}" rel="noopener">Acas Code of Practice on disciplinary and grievance procedures</a> (its foreword and paragraphs 13, 19 and 21), '
                     f'and Acas on <a href="{SRC["acas_perf_problems"]}" rel="noopener">problems with an employee\'s performance</a>. Checked on {LC_CHECKED}.</p>'))
 
+# ----- Guide: a dismissal letter with notice -----
+# Facts: Acas "Step 5: deciding on the disciplinary outcome" (4 December 2025), "Notice when being dismissed or made
+# redundant" and "When the notice period starts" (both 24 November 2025), "Pay during the notice period" (19 May 2026)
+# and the Acas Code (paragraphs 22, 23, 26, 27 and 29), read at about 22:55 UTC on 1 December 2026. The letter's order
+# and the tips are the site's own.
+DL_CHECKED = "1 December 2026"
+g_dl = f"""
+<h1>Dismissal letter with notice: what to put in it</h1>
+<p class="lead">When a fair process ends in dismissal, Acas says the employer should tell the employee the outcome as soon as possible and in writing. This page sets out what Acas and the Acas Code say the letter should cover, the notice to give, and our own suggestions for the letter. For employers in England, Scotland and Wales.</p>
+<dl class="facts">
+<div><dt>In writing</dt><dd>As soon as possible, says Acas</dd></div>
+<div><dt>Must cover</dt><dd>Reasons, end date, notice, right of appeal</dd></div>
+<div><dt>Legal minimum notice</dt><dd>1 week from 1 month to 2 years in the job</dd></div>
+<div><dt>Contract notice</dt><dd>Give it if it is longer</dd></div>
+</dl>
+{shop.try_line(SITE_ID, "../")}
+
+<h2>What Acas and the Code say</h2>
+<ul>
+<li><b>Who decides.</b> The Acas Code says a decision to dismiss should only be taken by a manager who has the authority to do so.</li>
+<li><b>Four things to tell them.</b> Acas says that as soon as possible the employer should tell the employee:
+<ul>
+<li>the reasons for the dismissal</li>
+<li>the date the employment contract will end</li>
+<li>the notice period</li>
+<li>their right of appeal</li>
+</ul></li>
+<li><b>In writing.</b> Acas says the employer should tell the employee of the outcome as soon as possible and in writing, for example in a letter or email.</li>
+<li><b>After a fair process.</b> The letter comes at the end of the steps: investigation, a letter inviting them to a meeting, the meeting, then the decision. See <a href="../how-to-dismiss-an-employee-fairly/">how to dismiss an employee fairly</a>.</li>
+</ul>
+
+<h2>The notice to give</h2>
+<ul>
+<li><b>The legal minimum.</b> Acas says the statutory notice period is the legal minimum if the employee has worked for at least a month: 1 week from 1 month to 2 years, 1 week for each full year from 2 to 12 years, and 12 weeks for 12 years or more. See the <a href="../notice-period-calculator/">notice period calculator</a>.</li>
+<li><b>The contract.</b> Acas says the employer may give more notice than the statutory minimum, but cannot give less. Give the contract's notice if it is longer.</li>
+<li><b>When it starts.</b> Acas says that if the contract does not say, notice starts the day after the employer tells the employee in person, and that notice given in writing starts when the employee has had a reasonable amount of time to read it.</li>
+<li><b>Pay.</b> Acas says an employee must be paid as normal for any time they work during notice. It says an employee could be entitled to payment in lieu of notice, meaning they stop work straight away but are still paid for the notice period, where the employer has written this into the contract or agreed it.</li>
+<li><b>Gross misconduct.</b> The Code says some acts, termed gross misconduct, may call for dismissal without notice for a first offence, but that a fair disciplinary process should always be followed first.</li>
+</ul>
+
+<h2>The appeal</h2>
+<ul>
+<li>The Code says employees should let employers know the grounds for their appeal in writing, that appeals should be heard without unreasonable delay, and that an appeal should be dealt with impartially and, wherever possible, by a manager not previously involved. See <a href="../disciplinary-appeal/">disciplinary and dismissal appeals</a>.</li>
+<li>It says the employee should be told the result of the appeal in writing as soon as possible.</li>
+</ul>
+
+<h2>What to put in the letter: our own list</h2>
+<p>No official page gives set wording. This order is our own suggestion.</p>
+<ol>
+<li><b>The meeting,</b> its date, who was there, and that this letter confirms the outcome.</li>
+<li><b>The decision to dismiss,</b> and the reasons, matching what was discussed at the meeting.</li>
+<li><b>The notice:</b> how long, when it starts, the last day of employment, and whether they will work it or be paid in lieu.</li>
+<li><b>Final pay:</b> what they will receive and when, including any holiday pay owed.</li>
+<li><b>The right of appeal:</b> who to write to, by when, and that they should give their grounds.</li>
+<li><b>Practical points:</b> returning property, and any reference policy.</li>
+<li><b>Your name and role,</b> as the manager with authority to dismiss, and the date.</li>
+</ol>
+
+<h2>Our own tips</h2>
+<ul>
+<li>Count the notice with the <a href="../notice-period-calculator/">notice period calculator</a> and check the contract before you write.</li>
+<li>From 1 January 2027 the time in the job for unfair dismissal is due to fall to 6 months, and statutory notice counts as time in the job: see <a href="../continuous-employment-six-months/">when the 6 months starts</a>.</li>
+<li>If they ask for written reasons later, they must match this letter: see <a href="../written-reasons-for-dismissal-letter/">written reasons for dismissal</a>.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "Acas says the outcome should be given as soon as possible and in writing, with the reasons, the end date, the notice period and the right of appeal. So the letter has four fixed parts, and it should match your notes of the meeting and anything you write later.", ["Letter: dismissal with notice", "Formal meeting notes", "Letter: appeal meeting", "Fair dismissal checklist to tick through before any decision"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>Set wording</b> for the letter.</li>
+<li><b>A fixed number of days</b> for the employee to appeal. Set one in your procedure and say it in the letter.</li>
+</ul>
+"""
+faq_dl = [
+    ("What should a dismissal letter include?",
+     "Acas says that as soon as possible the employer should tell the employee the reasons for the dismissal, the date the employment contract will end, the notice period and their right of appeal, and that the outcome should be given in writing."),
+    ("How much notice must I give when dismissing someone?",
+     "At least the legal minimum: Acas says 1 week if they have worked for you from 1 month to 2 years, 1 week for each full year from 2 to 12 years, and 12 weeks for 12 years or more. If the contract gives more, give that."),
+    ("Can I pay notice instead of letting them work it?",
+     "Acas says an employee could be entitled to payment in lieu of notice, meaning they stop work straight away but are still paid for the notice period, where the employer has written this into the contract or agreed it."),
+    ("Can I dismiss without notice?",
+     "The Acas Code says some acts, termed gross misconduct, may call for dismissal without notice for a first offence, but that a fair disciplinary process should always be followed first."),
+]
+guide("dismissal-letter-with-notice/",
+      "Dismissal letter with notice: what Acas says it should include",
+      "For employers: what a dismissal letter should cover according to Acas and the Acas Code, the reasons, end date, notice and right of appeal, the legal minimum notice, pay in lieu, and our own list.",
+      g_dl, faq_dl, [], "", checked=DL_CHECKED,
+      sources_html=(f'<p>Sources: Acas on <a href="{SRC["acas_disc_outcome"]}" rel="noopener">deciding on the disciplinary outcome</a>, '
+                    f'<a href="{SRC["acas_notice_dismissal"]}" rel="noopener">notice when being dismissed</a>, <a href="{SRC["acas_notice_starts"]}" rel="noopener">when the notice period starts</a> and '
+                    f'<a href="{SRC["acas_notice_pay"]}" rel="noopener">pay during the notice period</a>, and the <a href="{SRC["acas_code"]}" rel="noopener">Acas Code of Practice on disciplinary and grievance procedures</a> (paragraphs 22, 23, 26, 27 and 29). Checked on {DL_CHECKED}.</p>'))
+
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
 # procedures, three parts of the Acas step-by-step guide, the Acas pages about the updated Code, and four GOV.UK pages.
@@ -4896,7 +4988,7 @@ g_fd = f"""
 
 {shop.writing(SITE_ID, "../", "The Acas Code and Acas's own guide ask for writing at almost every step: rules and procedures set down in writing; a letter telling the employee what the problem is and what could happen, with copies of any written evidence; notes taken at the meeting; the decision in writing; and the result of any appeal in writing. The Code also says employers would be well advised to keep a written record of any disciplinary case.", ["Letter: invitation to a formal meeting, with the right to be accompanied", "Formal meeting notes", "Letter: written warning", "Letter: dismissal with notice"])}
 <h2>When you dismiss</h2>
-<p>For a new starter, see also the <a href="../probation-dismissal-letter/">probation dismissal letter</a>. The Code says the employee should be told as soon as possible:</p>
+<p>What to put in writing: the <a href="../dismissal-letter-with-notice/">dismissal letter with notice</a>. For a new starter, see also the <a href="../probation-dismissal-letter/">probation dismissal letter</a>. The Code says the employee should be told as soon as possible:</p>
 <ul>
 {FD_TELL}
 </ul>
@@ -10132,6 +10224,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="dismissal-letter-with-notice/"><b>Dismissal letter with notice</b>For employers: the reasons, end date, notice and right of appeal Acas says to give in writing, the legal minimum notice and pay in lieu. With the kit's letter.</a>
 <a href="informal-warning-letter-of-concern/"><b>Letter of concern</b>For employers: raising conduct or performance informally first, how it differs from a formal warning, and what to put in the letter. With the kit's letter.</a>
 <a href="written-reasons-for-dismissal-letter/"><b>Written reasons for dismissal</b>For employers: who can ask, the 14 days, the pregnancy and maternity rule, two weeks' pay if you fail, and what to put in the letter. With the kit's letter.</a>
 <a href="continuous-employment-six-months/"><b>When the 6 months starts</b>For employers: when continuous employment starts, which weeks count, and how statutory notice can move the end date. With the kit's start dates tracker.</a>

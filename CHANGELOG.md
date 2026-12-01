@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 10:05 UTC: Link check after the new pages, and one moved council page put right
+
+- **Link check, started by hand:** 511 different pages asked for, 490 opened, none broken, none withdrawn. 20 council and other sites would not answer a robot, which says nothing about the pages.
+- **One page had moved:** Orkney Islands Council's visitor levy page is now part of its "Tourism development" page. It was read at the new address in the owner's browser. The wording is the same (councillors decided in September 2025 not to bring in a levy for now), so only the link on the lookup page changed.
+- **Page views, counted by hand:** Host Rules Check shows its first 20 page views. Most are likely the lab's own checks of the live pages and Google's robot, so they say nothing yet about readers. Fair Notice 100, Job Rights Check 176. No buy button presses yet.
+- **Host kit (private folder, not on sale):** gained the Welsh rate cases and a list of what to have ready for the register. Rebuilt, 15 files.
+- **Spend:** £0.00.
+
 ## 2026-12-01 09:55 UTC: Host Rules Check, the Wales guide now covers caravans, campsites, hostels and booking sites
 
 - **What was read.** Nine more parts of the Welsh Revenue Authority's detailed guidance on the levy, word for word in the owner's browser: what visitor accommodation is, what a provider is, overnight stays, levy rates, keeping records, a site in more than one council area, booking sites and agents, partnerships, and stopping. Fourteen of its 19 parts are now read.

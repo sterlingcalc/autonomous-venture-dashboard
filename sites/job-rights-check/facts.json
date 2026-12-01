@@ -1194,6 +1194,21 @@
       "url": "https://www.acas.org.uk/time-off-for-bereavement/the-benefits-of-a-bereavement-policy",
       "name": "Acas: time off work for bereavement, having a bereavement policy",
       "page_date": "Last updated 28 April 2026"
+    },
+    "govuk_zh_guidance": {
+      "url": "https://www.gov.uk/guidance/zero-hours-contracts-guidance-for-employers",
+      "name": "GOV.UK: Zero hours contracts, guidance for employers",
+      "page_date": "Published 28 August 2026"
+    },
+    "acas_exclusivity": {
+      "url": "https://www.acas.org.uk/employment-contracts-and-the-law/exclusivity-clauses",
+      "name": "Acas: employment contracts and the law, terms restricting a worker's actions",
+      "page_date": "Last updated 1 July 2026"
+    },
+    "govuk_zh_factsheet": {
+      "url": "https://www.gov.uk/government/publications/employment-rights-bill-factsheets/zero-hours-and-similar-contracts",
+      "name": "GOV.UK: Employment Rights Act factsheet, zero hours and similar contracts",
+      "page_date": "Updated 23 November 2026"
     }
   },
   "unfair_dismissal": {
@@ -2249,6 +2264,37 @@
       "How much time off is 'reasonable' when a dependant dies. Neither Acas nor GOV.UK gives a number of days.",
       "Which tax year the £194.32 a week applies to. GOV.UK gives the figure without a date. Other GOV.UK pages give the same figure for the year from April 2026.",
       "How the 56 weeks is counted to the day. The tool on this page counts 56 times 7 days from the date of the death and says so."
+    ]
+  },
+  "zero_hours": {
+    "_read": "Read on 1 December 2026 through page-reading helpers: GOV.UK 'Zero hours contracts: guidance for employers' (published 28 August 2026), the Acas page on terms restricting a worker's actions (last updated 1 July 2026), the government's factsheet 'Zero hours and similar contracts' (updated 23 November 2026, read in full) and the zero-hours part of the Acas page on the Employment Rights Act 2025 (last updated 25 November 2026). Neither page read links to an Acas page only about zero-hours contracts, so none was read.",
+    "lel": 129,
+    "quotes": {
+      "what": "GOV.UK: 'A 'zero hours contract' is a term often used to describe a number of different types of casual agreements between employers and workers.' 'The employer does not guarantee any work to workers on zero hours contracts.' 'This guidance does not cover people who are genuinely self-employed.'",
+      "rights": "GOV.UK: 'Everyone on a zero hours contract should get statutory employment rights. There are no exceptions.' 'Someone working on a zero hours contract could be a 'worker' or an 'employee.' This could affect certain other rights the individual gets.' 'if the worker is an employee, how they will build up legal entitlements such as redundancy pay'. Acas: 'Someone is not likely to be an employee if they're:' 'an agency worker, a casual worker, on a zero-hours contract'.",
+      "exclusivity": "Acas: 'By law (Employment Rights Act 1996), employers must not use exclusivity clauses if a worker:' 'is on a zero-hours contract' or 'has an average weekly income below or equivalent to the lower earnings limit (LEL)'. 'The lower earnings limit is £129 per week.' An employer must not 'treat them less favourably for working for more than one employer' or 'dismiss them for working for more than one employer – this could be an unfair dismissal'. 'an employer cannot enforce a clause that is against the law.' 'it's a good idea to raise this informally first'. GOV.UK: 'This means that an employer cannot stop these workers from looking for or accepting additional work from another employer.'",
+      "offering_work": "GOV.UK, under 'Offering work: best practice': 'Employers should not cancel work at the last minute.' A contract should make clear 'how they will offer work and whether the worker can turn work down' and 'what compensation there might be if they cancel work'.",
+      "uses": "GOV.UK: 'Employers could use zero hours contracts at busy times of year.' 'Employers could use zero hours contracts to find cover when permanent staff are unexpectedly off sick.' 'Zero hours contracts may not be suitable where work is regular and predictable over a continuous period of time.' Alternatives: 'offering overtime to permanent staff', recruiting 'part time or on a fixed term contract', 'annualised hours contracts', 'using agency staff'.",
+      "not_in_force": "GOV.UK guidance: 'The law regarding the new zero hours measures is not yet in force, it will change once the Employment Rights Act 2025 is fully implemented.' Acas: 'The government has not announced when the zero-hours and low-hours contract changes will happen.' 'In most cases, how these changes will be implemented is subject to government consultations.'",
+      "planned_hours": "Factsheet: 'The Act will require employers to offer eligible workers guaranteed hours' 'reflecting the hours they regularly work over a reference period.' Workers must 'be on zero hours or else have only a certain number of hours guaranteed,' 'at or below an 'hours threshold' which will be set in regulations'. 'The length of reference periods will be set in regulations.' 'Individuals will be able to reject an offer of guaranteed hours' 'and remain on their current arrangement if they wish.' 'Workers will be able to enforce their right to guaranteed hours by making a claim to an employment tribunal.' Acas: 'guaranteed working hours, if they want them'.",
+      "planned_notice": "Factsheet: 'The Act will require employers to provide eligible workers with reasonable notice of shifts and of changes to shifts.' 'The government will use regulations to state how much notice should be presumed reasonable.' 'Depending on the circumstances, it is possible that even very short notice could count as 'reasonable'.' 'The right to reasonable notice applies to employer-initiated changes only.'",
+      "planned_payment": "Factsheet: 'The Act requires employers to make payments to workers if they cancel,' 'reschedule or cut short a shift at short notice.' 'The amount of the payment and what constitutes 'short notice' will be set in regulations.' 'Employers will not have to make a short notice payment where the change is initiated by the worker.' Acas: 'compensation if a shift is cancelled, shortened or moved to another time'.",
+      "planned_agency": "Factsheet: 'The Act extends the right to a guaranteed hours offer to qualifying agency workers.' 'Hirers will be responsible, by default, for making guaranteed hours offers to qualifying agency workers.' 'Agencies will be responsible for making short notice payments to agency workers' 'Agencies will be able to recoup short notice payments from hirers.'",
+      "planned_unions": "Factsheet: 'The Act allows collective agreements between trade unions and employers' 'to agree more tailored conditions than the law otherwise sets out.'"
+    },
+    "where_the_pages_differ": [
+      "Employee or worker. GOV.UK says someone on a zero hours contract 'could be a 'worker' or an 'employee''. Acas says someone on a zero-hours contract is 'not likely to be an employee'.",
+      "When the changes start. Acas lists them under its 2027 changes but says: 'The government has not announced when the zero-hours and low-hours contract changes will happen.' The government's factsheet gives no date.",
+      "What a cancelled shift will bring. The factsheet calls it a 'payment'. Acas calls it 'compensation'. Neither gives an amount.",
+      "Agency workers. The factsheet says the new rights extend to agency workers. The Acas page does not mention them in its zero-hours part."
+    ],
+    "official_pages_do_not_say": [
+      "When the new rights start. No date has been announced.",
+      "How few guaranteed hours count as 'low hours'. The factsheet says the hours threshold will be set in regulations.",
+      "How long the reference period is. The factsheet says its length will be set in regulations.",
+      "How much notice of a shift counts as reasonable, how short 'short notice' is, or how much the payment for a cancelled shift will be. All are to be set in regulations.",
+      "Which countries the changes cover. Neither page says. This site covers England, Scotland and Wales.",
+      "A list of each right a zero-hours worker has today. GOV.UK's guidance says only that everyone on a zero hours contract should get statutory employment rights, with no exceptions."
     ]
   }
 }

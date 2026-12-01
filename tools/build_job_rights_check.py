@@ -515,6 +515,7 @@ ALL_PAGES = [
     ("time-off-for-dependants/", "Time off for dependants: emergency time off for family, and what counts"),
     ("flexible-working-request/", "Flexible working requests: your right to ask, and what an employer must do"),
     ("time-off-for-bereavement/", "Time off work when someone dies: what the law gives you, and what is changing"),
+    ("zero-hours-contracts/", "Zero-hours contracts: your rights now, and the guaranteed hours that are planned"),
 ]
 
 # A short pointer to the neonatal care page, shown on the maternity, paternity, shared parental and adoption pages.
@@ -5945,6 +5946,128 @@ guide("time-off-for-bereavement/",
       "Plain-English guide to time off work when someone dies: time off for a dependant, 2 weeks of parental bereavement leave and pay, miscarriage and stillbirth, the new bereavement leave due in April 2027, and a tool for the dates.",
       g_bv, faq_bv, [], BEREAVE_JS, checked=BV_CHECKED, sources_html=BV_SOURCES)
 
+# ---------- Zero-hours contracts ----------
+# No tool on this page: nothing in the rules read can be worked out from a date or a figure yet.
+ZH = facts["zero_hours"]
+ZH_CHECKED = "1 December 2026"
+ZH_NOT = "\n".join(f"<li>{e(x)}</li>" for x in ZH["official_pages_do_not_say"])
+ZH_DIFFER = "\n".join(f"<li>{e(x)}</li>" for x in ZH["where_the_pages_differ"])
+g_zh = f"""
+<h1>Zero-hours contracts: your rights now, and the guaranteed hours that are planned</h1>
+<p class="lead">On a zero-hours contract the employer does not promise any work. You still have legal rights, and an employer cannot stop you working for someone else as well. New rights to guaranteed hours, to notice of shifts and to payment for cancelled shifts are in the Employment Rights Act 2025, but they are not in force and no start date has been announced. This page sets out both, in plain English.</p>
+<dl class="facts">
+<div><dt>Now</dt><dd>Statutory rights apply. "There are no exceptions"</dd></div>
+<div><dt>Other jobs</dt><dd>An employer cannot ban you from working elsewhere</dd></div>
+<div><dt>Planned</dt><dd>A right to be offered guaranteed hours</dd></div>
+<div><dt>When</dt><dd>Not in force. No date announced</dd></div>
+</dl>
+
+<h2>What a zero-hours contract is</h2>
+<ul>
+<li>GOV.UK says it is "a term often used to describe a number of different types of casual agreements between employers and workers".</li>
+<li>GOV.UK says: "The employer does not guarantee any work to workers on zero hours contracts."</li>
+<li>GOV.UK's guidance does not cover people who are genuinely self-employed.</li>
+</ul>
+
+<h2>Your rights now</h2>
+<ul>
+<li>GOV.UK says: "Everyone on a zero hours contract should get statutory employment rights. There are no exceptions."</li>
+<li><b>Worker or employee?</b> GOV.UK says someone on a zero hours contract could be a "worker" or an "employee", and that this could affect certain other rights. It gives redundancy pay as something an employee builds up.</li>
+<li>Our pages set out some of the main rights: the <a href="../minimum-wage-checker/">minimum wage</a>, <a href="../holiday-entitlement-calculator/">paid holiday</a> when hours change from week to week, <a href="../holiday-pay-calculator/">holiday pay</a> and <a href="../statutory-sick-pay-calculator/">statutory sick pay</a>.</li>
+<li>If you are an employee, see our <a href="../unfair-dismissal-checker/">unfair dismissal checker</a> for how long you need in the job.</li>
+</ul>
+
+<h2>Working for someone else as well</h2>
+<ul>
+<li><b>A ban on other work is against the law.</b> Acas says employers must not use exclusivity clauses if a worker is on a zero-hours contract.</li>
+<li>GOV.UK says this means "an employer cannot stop these workers from looking for or accepting additional work from another employer".</li>
+<li><b>Low-paid contracts too.</b> Acas says the same goes for a worker whose average weekly income is at or below the lower earnings limit, and that: "The lower earnings limit is £{ZH["lel"]} per week."</li>
+<li><b>You cannot be punished for it.</b> Acas says an employer must not treat a worker less favourably for working for more than one employer, or dismiss them for it, which "could be an unfair dismissal".</li>
+<li><b>If your contract has such a clause:</b> Acas says "an employer cannot enforce a clause that is against the law", and that it is a good idea to raise it informally with the employer first.</li>
+</ul>
+
+<h2>Being offered work, and cancelled shifts</h2>
+<ul>
+<li><b>GOV.UK treats this as good practice today.</b> Under the heading "Offering work: best practice", GOV.UK says: "Employers should not cancel work at the last minute."</li>
+<li>GOV.UK says a contract should make clear how work will be offered and whether the worker can turn work down, and what compensation there might be if the employer cancels work.</li>
+<li>Read your contract: it should say whether you can turn down a shift.</li>
+</ul>
+
+<h2 id="planned">What is planned: guaranteed hours, notice and payment</h2>
+<p>These rights are <b>not in force</b>. GOV.UK's guidance says: "The law regarding the new zero hours measures is not yet in force". Acas says: "The government has not announced when the zero-hours and low-hours contract changes will happen."</p>
+<h3>An offer of guaranteed hours</h3>
+<ul>
+<li>The government's factsheet (updated 23 November 2026) says the Act will require employers to offer eligible workers guaranteed hours "reflecting the hours they regularly work over a reference period".</li>
+<li><b>Who:</b> workers on zero hours, or with only a small number of guaranteed hours, "at or below an 'hours threshold' which will be set in regulations", who regularly work more than those hours.</li>
+<li><b>You can say no.</b> The factsheet says people will be able to reject an offer "and remain on their current arrangement if they wish".</li>
+<li><b>Enforcing it:</b> by a claim to an employment tribunal.</li>
+</ul>
+<h3>Reasonable notice of shifts</h3>
+<ul>
+<li>The factsheet says the Act will require employers to give eligible workers "reasonable notice of shifts and of changes to shifts".</li>
+<li>Regulations will say how much notice is presumed reasonable. The factsheet says even very short notice could count as reasonable, depending on the circumstances.</li>
+<li>It applies only to changes the employer makes, not ones the worker asks for.</li>
+</ul>
+<h3>Payment for cancelled shifts</h3>
+<ul>
+<li>The factsheet says the Act requires employers to make payments to workers if they cancel, reschedule or cut short a shift at short notice.</li>
+<li>It says: "The amount of the payment and what constitutes 'short notice' will be set in regulations."</li>
+<li>No payment is due where the worker asked for the change.</li>
+</ul>
+<h3>Agency workers and union agreements</h3>
+<ul>
+<li>The factsheet says the Act extends the right to a guaranteed hours offer to qualifying agency workers, and that by default the hirer will have to make the offer.</li>
+<li>Agencies will be responsible for making short notice payments to agency workers, and will be able to get the money back from hirers.</li>
+<li>Trade unions and employers will be able to agree "more tailored conditions than the law otherwise sets out" in a collective agreement.</li>
+</ul>
+<p>We will update this page when a start date and the figures are set.</p>
+
+<h2>For employers</h2>
+<ul>
+<li><b>Zero-hours staff have statutory rights, with no exceptions.</b> Check whether each person is a worker or an employee.</li>
+<li><b>Take out any clause that stops zero-hours staff working elsewhere.</b> It is against the law and cannot be enforced.</li>
+<li><b>When they suit:</b> GOV.UK's examples are busy times of year, cover when permanent staff are unexpectedly off sick, and special events.</li>
+<li><b>When they do not:</b> GOV.UK says zero hours contracts "may not be suitable where work is regular and predictable over a continuous period of time".</li>
+<li><b>Other ways to cover the work:</b> GOV.UK lists offering overtime to permanent staff, recruiting part time or on a fixed term contract, annualised hours contracts, and using agency staff.</li>
+<li><b>Do not cancel work at the last minute,</b> and say in the contract what happens if you do.</li>
+<li><b>Plan ahead.</b> When the new rights start, you will have to offer guaranteed hours to eligible workers who regularly work more than their contract says. Keeping a record of hours worked now will make that easier.</li>
+<li>Thinking about the changes to dismissal rules? See <a href="../employers-unfair-dismissal-2027/">what small employers should do before 1 January 2027</a>.</li>
+</ul>
+
+<h2>Where the official pages differ</h2>
+<ul>
+{ZH_DIFFER}
+</ul>
+
+<h2>What the official pages do not say</h2>
+<ul>
+{ZH_NOT}
+</ul>
+"""
+faq_zh = [
+    ("What is a zero-hours contract?",
+     "GOV.UK says it is a term often used to describe a number of different types of casual agreements between employers and workers, where the employer does not guarantee any work."),
+    ("Do I have rights on a zero-hours contract?",
+     "Yes. GOV.UK says everyone on a zero hours contract should get statutory employment rights, and that there are no exceptions. Whether you are a worker or an employee can affect some other rights."),
+    ("Can my employer stop me working for someone else on a zero-hours contract?",
+     "No. Acas says employers must not use exclusivity clauses if a worker is on a zero-hours contract, and must not treat them less favourably or dismiss them for working for more than one employer."),
+    ("Do I get paid if my shift is cancelled at the last minute?",
+     "GOV.UK's guidance treats this as best practice today: it says employers should not cancel work at the last minute, and that a contract should say what compensation there might be. The Employment Rights Act 2025 will require a payment for shifts cancelled at short notice, but that is not in force and the amount has not been set."),
+    ("When do I get the right to guaranteed hours?",
+     "Not yet. The government's factsheet says the Act will require employers to offer eligible workers guaranteed hours reflecting the hours they regularly work. Acas says the government has not announced when the changes will happen."),
+    ("Will I have to accept guaranteed hours?",
+     "No. The government's factsheet says people will be able to reject an offer of guaranteed hours and remain on their current arrangement if they wish."),
+]
+ZH_SOURCES = (
+    f'<p>Sources: GOV.UK, <a href="{SRC["govuk_zh_guidance"]}" rel="noopener">Zero hours contracts: guidance for employers</a> (published 28 August 2026); '
+    f'Acas on <a href="{SRC["acas_exclusivity"]}" rel="noopener">terms restricting a worker\'s actions</a> (last updated 1 July 2026); the government\'s '
+    f'<a href="{SRC["govuk_zh_factsheet"]}" rel="noopener">factsheet on zero hours and similar contracts</a> (updated 23 November 2026); and Acas on the '
+    f'<a href="{SRC["acas_era"]}" rel="noopener">Employment Rights Act 2025</a> (last updated 25 November 2026). Checked on {ZH_CHECKED}.</p>')
+guide("zero-hours-contracts/",
+      "Zero-hours contracts: your rights now and the planned right to guaranteed hours",
+      "Plain-English guide to zero-hours contracts: the rights you have now, the ban on clauses that stop you working elsewhere, and the planned rights to guaranteed hours, notice of shifts and payment for cancelled shifts, which are not in force yet.",
+      g_zh, faq_zh, [], "", checked=ZH_CHECKED, sources_html=ZH_SOURCES)
+
 # ---------- Home ----------
 home = f"""
 <h1>Check your job rights, free</h1>
@@ -5977,6 +6100,7 @@ home = f"""
 <a href="time-off-for-dependants/"><b>Time off for dependants</b>Emergency time off when someone who depends on you is ill, hurt or left without care. What counts, how much time is reasonable, whether it is paid, and what to tell your employer.</a>
 <a href="flexible-working-request/"><b>Flexible working requests</b>Your right to ask to change your hours, days or place of work from day one. What a request must include, the 2-month limit, the 8 reasons an employer can say no, and a tool for the dates.</a>
 <a href="time-off-for-bereavement/"><b>Time off for bereavement</b>What the law gives you when someone dies: time off for a dependant, 2 weeks of parental bereavement leave and pay, and the new bereavement leave due in April 2027. With a tool for the dates.</a>
+<a href="zero-hours-contracts/"><b>Zero-hours contracts</b>The rights you have now, the ban on clauses that stop you working elsewhere, and the planned rights to guaranteed hours and to payment for cancelled shifts.</a>
 <a href="unfair-dismissal-changes-2027/"><b>The other changes</b>The limit on compensation goes, written reasons after 6 months, spent convictions, and 6 months to claim. With a tool for your own date.</a>
 </div>
 
@@ -6011,7 +6135,7 @@ urls = [""] + [p for p, _ in ALL_PAGES] + [SHOP_PATH]
 # Pages whose facts were read on a later day than CHECKED carry their own date.
 LASTMOD = {"how-to-dismiss-an-employee-fairly/": "2026-12-01", "neonatal-care-leave-pay-calculator/": "2026-12-01",
            "paternity-pay-calculator/": "2026-12-01", "shared-parental-leave-pay-calculator/": "2026-12-01", "adoption-pay-leave-calculator/": "2026-12-01",
-           "bereaved-partners-paternity-leave/": "2026-12-01", "unpaid-parental-leave/": "2026-12-01", "carers-leave/": "2026-12-01", "time-off-for-dependants/": "2026-12-01", "flexible-working-request/": "2026-12-01", "time-off-for-bereavement/": "2026-12-01"}
+           "bereaved-partners-paternity-leave/": "2026-12-01", "unpaid-parental-leave/": "2026-12-01", "carers-leave/": "2026-12-01", "time-off-for-dependants/": "2026-12-01", "flexible-working-request/": "2026-12-01", "time-off-for-bereavement/": "2026-12-01", "zero-hours-contracts/": "2026-12-01"}
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in urls:

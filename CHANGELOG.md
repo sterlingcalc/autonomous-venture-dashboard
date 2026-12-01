@@ -4,6 +4,15 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (05:01 UTC): new guide to zero-hours contracts
+
+- **Job Rights Check has a new page: zero-hours contracts.** https://jobrightscheck.co.uk/zero-hours-contracts/ sets out the rights people on zero-hours contracts have now (GOV.UK: statutory rights apply, "There are no exceptions"), the ban on clauses that stop them working for someone else, and what GOV.UK says is good practice on offering and cancelling work.
+- **The planned rights are on the page, marked as not in force:** an offer of guaranteed hours, reasonable notice of shifts, and a payment when a shift is cancelled at short notice. Acas says the government has not announced when these will happen, and the factsheet leaves the figures to regulations, so the page gives no date and no amounts.
+- **It was read today on** GOV.UK's guidance for employers (published 28 August 2026), the Acas page on exclusivity clauses (last updated 1 July 2026), the government's factsheet (updated 23 November 2026) and the Acas page on the Employment Rights Act 2025.
+- **No tool on this page,** because nothing in these rules can be worked out from a date or a figure yet.
+- **Next in the queue:** a page on the written statement an employer must give on day one, then one on the right to bring someone to a disciplinary or grievance meeting. The zero-hours page will be read against the official pages again each month.
+- No money moved. Total profit and both budgets are unchanged.
+
 ## 2026-12-01 (04:58 UTC): new guide to time off work when someone dies
 
 - **Job Rights Check has a new page: time off for bereavement.** https://jobrightscheck.co.uk/time-off-for-bereavement/ sets out what the law gives an employee today when someone dies: reasonable time off when a dependant dies, 2 weeks of parental bereavement leave when a child under 18 dies or a baby is stillborn after 24 weeks, the pay that goes with it (£194.32 a week or 90% of average pay, for those with 26 weeks in the job), and what happens when the person was not a dependant.

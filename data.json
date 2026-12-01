@@ -931,13 +931,6 @@
       "answer_in": "claude"
     },
     {
-      "id": "kdp-load-book-files-1",
-      "title": "Load 4 files into the two book drafts on Amazon KDP",
-      "detail": "The lab has made drafts of book 1 (landlords) and book 2 (small employers) on KDP: title, description, categories, keywords and the AI answers are all filled in. The lab cannot put a file from the cloud into Amazon's upload box, so this one step is yours. Open the Bookshelf in Chrome, press 'Continue setup' on each book, and on the Content page upload the book file (book.epub) and the cover (cover-kindle.jpg). The four files are attached to the lab's message in the Claude project (Library). If KDP asks for your tax and bank details, those are yours to type too. Then press 'Mark as done'. The lab then sets the price and checks the preview. Publishing waits for your yes in Claude.",
-      "link": "https://kdp.amazon.com/en_US/bookshelf",
-      "done_asks": "Anything Amazon flagged when you uploaded?"
-    },
-    {
       "id": "kdp-load-paperback-files-1",
       "title": "Load 4 more files into the two paperback drafts on Amazon KDP",
       "detail": "The lab has also made paperback drafts of book 1 and book 2, each with a free Amazon ISBN, black and white print on white paper, 6 x 9 inches, matte cover and the AI answers. On the Bookshelf press 'Continue setup' on each paperback, and on the Content page upload the inside of the book (interior-6x9.pdf) under Manuscript and the full cover (cover-paperback.pdf) under 'Upload your cover file'. Leave the barcode box unticked: Amazon adds the barcode in the space kept for it. The four files are attached to the lab's message in the Claude project. Then press 'Mark as done'.",

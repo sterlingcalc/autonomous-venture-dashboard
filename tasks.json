@@ -1,6 +1,6 @@
 {
   "_note": "The 'needs you' items the admin has marked as done in the app, each with the time and any short note typed (such as the price paid). Saved here by tools/notify.mjs, which then takes the item off the list and tells the lab under owner_replies in hq-state.json. This file is public, so a note must never hold private details.",
-  "updated": "2026-12-01T14:49:21.311Z",
+  "updated": "2026-12-01T18:00:49.008Z",
   "done": [
     {
       "id": "buy-address-fair-notice",
@@ -176,6 +176,14 @@
       "at": "2026-12-01T14:49:21.311Z",
       "note": "done £4.20",
       "recorded": "2026-12-01T15:04:19Z",
+      "matched": true
+    },
+    {
+      "id": "kdp-load-book-files-1",
+      "title": "Load 4 files into the two book drafts on Amazon KDP",
+      "at": "2026-12-01T18:00:49.008Z",
+      "note": "Can you do this on my pc please",
+      "recorded": "2026-12-01T18:02:41Z",
       "matched": true
     }
   ]

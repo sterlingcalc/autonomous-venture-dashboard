@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (05:49 UTC): new guide to sick leave and fit notes
+
+- **Job Rights Check has a new page: sick leave and fit notes.** https://jobrightscheck.co.uk/sick-leave-and-fit-notes/ sets out self-certifying for the first 7 days, when a fit note is needed and who can give one, what "may be fit for work" means, how long a fit note lasts, going back early, keeping in touch, the return to work meeting, holiday while off sick, and long-term sickness.
+- **It has a small tool.** Enter the first day off sick and it shows the last day you can self-certify, the day a fit note is needed (weekends and days off count), and when you will have been off for more than 4 weeks.
+- **It was read today on** GOV.UK's page on taking sick leave and its fit note guidance, and six Acas pages.
+- **Five places where the official pages differ are listed,** for example that GOV.UK says to give a fit note after more than 7 days while Acas says to hand it over on the 7th day.
+- **The statutory sick pay calculator now links to it.**
+- **Not read yet:** three more Acas pages (keeping in touch, returning to work, and sick pay with holiday pay). Reading them is in the queue.
+- **Next in the queue:** a page on pregnancy at work, then constructive dismissal.
+- No money moved. Total profit and both budgets are unchanged.
+
 ## 2026-12-01 (05:46 UTC): new guide to changes to an employment contract
 
 - **Job Rights Check has a new page: changes to your employment contract.** https://jobrightscheck.co.uk/changes-to-employment-contract/ sets out that both sides usually have to agree, the clauses that let an employer make a change and their limits, what an employer should do first, what to do if you do not agree, the claims that may be open, and "fire and rehire".

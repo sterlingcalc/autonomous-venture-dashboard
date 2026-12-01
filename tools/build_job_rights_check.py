@@ -524,6 +524,7 @@ ALL_PAGES = [
     ("suspended-from-work/", "Suspended from work: pay, how long it can last and your rights"),
     ("redundancy-rights/", "Redundancy rights: consultation, fair selection, another job and time off"),
     ("changes-to-employment-contract/", "Changes to your employment contract: can my employer change my pay or hours?"),
+    ("sick-leave-and-fit-notes/", "Sick leave and fit notes: when you need one and going back to work"),
 ]
 
 # A short pointer to the neonatal care page, shown on the maternity, paternity, shared parental and adoption pages.
@@ -1604,6 +1605,7 @@ g7 = f"""
 <li><b>Fit note:</b> GOV.UK says you must give your employer a fit note if you are off work for more than 7 days in a row, including non-working days. It can be printed or digital.</li>
 <li>If your employer agrees, you can give another appropriate form of evidence instead.</li>
 <li>Acas says an employer should be understanding if there is a delay getting a fit note.</li>
+<li>For more on fit notes, going back to work and holiday while off sick, see our page on <a href="../sick-leave-and-fit-notes/">sick leave and fit notes</a>.</li>
 </ul>
 
 <h2>How long it lasts, and being off more than once</h2>
@@ -7879,6 +7881,188 @@ guide("changes-to-employment-contract/",
       "Plain-English guide to contract changes at work: when an employer can change pay, hours or place of work, flexibility clauses, what to do if you do not agree, working under protest, and fire and rehire. With a tool that writes the letter.",
       g_ct, faq_ct, [], CT_JS, checked=CT_CHECKED, sources_html=CT_SOURCES)
 
+# ---------- Sick leave and fit notes ----------
+# How the tool counts (see sick_leave in facts.json): the first day off sick is day 1 and every calendar day counts, weekends and
+# bank holidays too. Days 1 to 7 can be self-certified. A fit note is needed if the person is still off on day 8. GOV.UK says more
+# than 4 weeks off may be considered long-term sick, so the tool shows the first day after 28 days.
+SL = facts["sick_leave"]
+SL_CHECKED = "1 December 2026"
+SL_NOT = "\n".join(f"<li>{e(x)}</li>" for x in SL["official_pages_do_not_say"])
+SL_DIFFER = "\n".join(f"<li>{e(x)}</li>" for x in SL["where_the_pages_differ"])
+SL_JS = DATE_JS + """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var SELF=__SELF__,LONG=__LONG__;
+function box(cls,big,items){
+  var h='<div class="result '+cls+'"><div class="big">'+big+'</div>';
+  if(items&&items.length)h+='<ul>'+items.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>';
+  $('lout').innerHTML=h+'</div>';$('lout').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+$('lgo').addEventListener('click',function(){
+  var d=parseDay($('lstart').value),t=todayDay(),items=[];
+  if(!d){box('warn','Enter the first day you were off sick',[]);return;}
+  if(d>t){box('warn','Check the date',['The first day off sick is in the future.']);return;}
+  var n=Math.round((t-d)/86400000)+1,last=addDays(d,SELF-1),need=addDays(d,SELF),lt=addDays(d,LONG*7);
+  var cls='',big;
+  if(n<=SELF){big='Day '+n+' of '+SELF+': you can self-certify';}
+  else{cls='warn';big='Day '+n+': you need a fit note';}
+  items.push('<b>Self-certifying covers up to '+nice(last)+'.</b> That is '+SELF+' days in a row, counting weekends, bank holidays and other days you do not work.');
+  items.push('<b>Still off on '+nice(need)+'?</b> Then you have been ill for more than '+SELF+' days in a row and GOV.UK says you must give your employer a fit note. Acas says to hand it over on the 7th day, '+nice(last)+', or as soon as possible after.');
+  if(n>SELF)items.push('<b>No fit note yet?</b> Acas says to contact your employer to explain why, and when you will be able to give it.');
+  if(t>=lt)items.push('<b>You have been off for more than '+LONG+' weeks.</b> GOV.UK says an employee off sick for more than '+LONG+' weeks may be considered long-term sick. It says a long-term sick employee is still entitled to annual leave.');
+  else items.push('<b>From '+nice(lt)+'</b> you would have been off for more than '+LONG+' weeks, which GOV.UK says may be considered long-term sick.');
+  items.push('<b>Sick pay:</b> our <a href="../statutory-sick-pay-calculator/">statutory sick pay calculator</a> works out what you should get.');
+  box(cls,big,items);
+});
+})();
+"""
+SL_JS = SL_JS.replace("__SELF__", str(SL["self_cert_days"])).replace("__LONG__", str(SL["long_term_weeks"]))
+g_sl = f"""
+<h1>Sick leave and fit notes: when you need one, what it says and going back to work</h1>
+<p class="lead">For the first {SL["self_cert_days"]} days of an illness you can tell your employer yourself that you are not well enough to work. After that you need a fit note from a healthcare professional. This page sets out what GOV.UK and Acas say about self-certifying, fit notes, keeping in touch, going back to work, holiday while you are off and long-term sickness, in plain English.</p>
+<dl class="facts">
+<div><dt>First {SL["self_cert_days"]} days</dt><dd>You self-certify. No fit note needed</dd></div>
+<div><dt>After {SL["self_cert_days"]} days</dt><dd>A fit note, counting weekends and days off</dd></div>
+<div><dt>Going back</dt><dd>You do not need to be signed back to work</dd></div>
+<div><dt>Long-term sick</dt><dd>More than {SL["long_term_weeks"]} weeks off, GOV.UK says</dd></div>
+</dl>
+
+<div class="card" id="fit-note-tool">
+<h2 style="margin-top:0">When do I need a fit note?</h2>
+<label for="lstart">First day you were off sick<span class="hint">Count the first day you were ill and off work, even if it was a weekend or a day you do not usually work.</span></label>
+<input type="date" id="lstart">
+<button id="lgo" type="button">Show my dates</button>
+<div id="lout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h2 id="self-certify">The first {SL["self_cert_days"]} days: self-certifying</h2>
+<ul>
+<li>Acas says: "If someone is off sick for 7 calendar days or less (including weekends), they do not need a fit note."</li>
+<li>Acas says: "They can tell their employer they're not well enough to work. They do not need to provide medical evidence."</li>
+<li><b>Confirming it afterwards.</b> GOV.UK says that when you return to work, your employer can ask you to confirm you have been off sick. It says: "They might need to fill in a form or send details of their sick leave by email."</li>
+<li><b>Can an employer ask for a fit note sooner?</b> Acas says: "An employer should only ask their employee for a fit note from the 7th day of absence."</li>
+<li>GOV.UK's fit note guidance says that if your employer requires medical evidence for the first 7 days, the healthcare professional may charge a fee, "and this cost should be covered by the employer."</li>
+</ul>
+
+<h2 id="fit-note">After {SL["self_cert_days"]} days: the fit note</h2>
+<ul>
+<li>GOV.UK says employees must give their employer a fit note "if they have been ill for more than 7 days in a row and have taken sick leave."</li>
+<li><b>Every day counts.</b> GOV.UK says: "This includes non-working days, such as weekends and bank holidays."</li>
+<li><b>Who can give one.</b> GOV.UK lists a GP or hospital doctor, a registered nurse, an occupational therapist, a pharmacist or a physiotherapist.</li>
+<li><b>Cost.</b> GOV.UK says: "Fit notes are free if the employee has been ill for more than 7 days when they ask for one."</li>
+<li><b>Paper or digital.</b> Acas says a fit note can be given by email or as a printed copy.</li>
+<li><b>When to hand it over.</b> Acas says on the 7th day of the absence, or as soon as possible after. If there is a delay, tell your employer why and when you will have it.</li>
+<li><b>Who to give it to.</b> Acas says: "In most cases employees should give fit notes to their manager or supervisor." If you are not comfortable with that, it says a senior manager or HR. It says fit notes must be kept confidential.</li>
+<li><b>It is yours.</b> GOV.UK's guidance says: "The fit note belongs to you. Your employer can take a copy, if they want one, for their records."</li>
+</ul>
+
+<h2 id="what-it-says">What a fit note says</h2>
+<ul>
+<li>GOV.UK says: "The fit note will say the employee is either 'not fit for work' or 'may be fit for work'."</li>
+<li><b>Not fit for work.</b> Acas says the healthcare professional should say how long the fit note lasts. When it runs out you go back if you are well enough, or get another fit note if you need more time.</li>
+<li><b>May be fit for work.</b> GOV.UK says employers should discuss any changes that might help you return, "for example, different hours or tasks".</li>
+<li><b>The four kinds of change</b> in GOV.UK's guidance: a phased return to work, altered hours, amended duties, and workplace adaptations such as working from home.</li>
+<li>GOV.UK's guidance says: "These options are not binding on you, and you should feel free to discuss other options."</li>
+<li><b>If your employer cannot make the changes.</b> GOV.UK says: "The employee must be treated as 'not fit for work' if there's no agreement on these changes." Acas says you do not need to get another fit note to show this.</li>
+<li><b>If you are disabled.</b> Acas says the employer must put the recommendations in place if they are reasonable adjustments for a disabled employee.</li>
+<li><b>A doctor's report.</b> Acas says an employer can ask for one, but: "The employer must have the employee's permission to do this."</li>
+</ul>
+
+<h2 id="how-long">How long a fit note lasts, and going back early</h2>
+<ul>
+<li>GOV.UK's guidance says that in the first six months of a health condition, "a fit note can only be issued for a maximum of three months at a time."</li>
+<li><b>You can go back before it ends.</b> The guidance says you can go back to work at any time you feel able to, including before the end of the fit note, without going back to see your healthcare professional.</li>
+<li><b>You do not need to be signed back.</b> The guidance says: "If you are fit for work, you do not need a fit note." It says a healthcare professional cannot give you a fit note saying you are fit for work.</li>
+<li>Acas says the employer should talk with you to make sure you are not putting your health at risk by returning early.</li>
+</ul>
+
+<h2 id="in-touch">Keeping in touch while you are off</h2>
+<ul>
+<li>Acas says: "An employer can contact an employee who is off sick."</li>
+<li>Acas says: "The employer and employee should agree what is an appropriate level of contact."</li>
+<li>If you have been suspended rather than signed off, see our page on <a href="../suspended-from-work/">being suspended from work</a>.</li>
+</ul>
+
+<h2 id="return">Going back to work</h2>
+<ul>
+<li>Acas says: "When an employee returns to work after being off sick they should have a return to work meeting with their employer."</li>
+<li><b>A phased return.</b> Acas says this is when someone who has been absent gradually builds up to returning to work, for example a limited number of hours or days a week to start with.</li>
+<li><b>If you are disabled.</b> GOV.UK says: "Employers must make changes to an employee's working conditions if they're disabled." Its examples are working shorter hours or adapting equipment.</li>
+<li>For a lasting change to your hours or place of work, see our page on <a href="../flexible-working-request/">flexible working requests</a>.</li>
+</ul>
+
+<h2 id="holiday">Holiday and sickness</h2>
+<ul>
+<li><b>You keep building up holiday.</b> GOV.UK says statutory holiday entitlement is built up while an employee is off work sick, "no matter how long they're off".</li>
+<li><b>Carrying it over.</b> GOV.UK says: "Any statutory holiday entitlement that is not used because of illness can be carried over into the next leave year."</li>
+<li><b>Ill on holiday.</b> GOV.UK says: "If they're ill just before or during their holiday, they can take it as sick leave instead."</li>
+<li><b>Taking holiday while off sick.</b> GOV.UK says: "An employee can ask to take their paid holiday for the time they're off work sick."</li>
+<li><b>It is your choice.</b> GOV.UK says: "Employers cannot force employees to take annual leave when they're eligible for sick leave."</li>
+<li>Our <a href="../holiday-entitlement-calculator/">holiday entitlement calculator</a> works out how much holiday you get.</li>
+</ul>
+
+<h2 id="long-term">Long-term sickness and dismissal</h2>
+<ul>
+<li>GOV.UK says: "Employees who are off work sick for more than 4 weeks may be considered long-term sick."</li>
+<li><b>Dismissal is a last resort.</b> GOV.UK says employers can dismiss an employee who is long-term sick as a last resort, but must first consider whether the employee can return to work, for example by working flexibly or part-time, or doing different or less stressful work.</li>
+<li>GOV.UK says employers must also consult with employees about when they could return to work and whether their health will improve.</li>
+<li>Acas says: "An employer should take steps to avoid dismissing an employee on the grounds of capability."</li>
+<li>GOV.UK says: "An employee can take their case to an employment tribunal if they think they have been unfairly dismissed." Our <a href="../unfair-dismissal-checker/">unfair dismissal checker</a> shows whether you have been in the job long enough, and our guide to <a href="../how-to-dismiss-an-employee-fairly/">a fair dismissal</a> sets out the steps.</li>
+</ul>
+
+<h2 id="pay">Sick pay</h2>
+<p>Our <a href="../statutory-sick-pay-calculator/">statutory sick pay calculator</a> works out what you should get and for how long. Your contract may give more.</p>
+
+<h2>For employers</h2>
+<ul>
+<li><b>Do not ask for a fit note before the 7th day.</b> If you want medical evidence sooner, GOV.UK's guidance says you should cover any fee.</li>
+<li><b>Read a "may be fit for work" note carefully.</b> Acas says the employer should carefully consider any fit note recommendations. If you cannot make the changes, treat the person as not fit for work.</li>
+<li><b>Reasonable adjustments are a legal duty</b> for a disabled employee.</li>
+<li><b>Agree how you will keep in touch,</b> and hold a return to work meeting.</li>
+<li><b>Keep fit notes confidential.</b> You can take a copy, but the note belongs to the employee.</li>
+<li><b>Do not make someone use holiday</b> when they are eligible for sick leave.</li>
+<li><b>Before dismissing for long-term sickness,</b> consider other work or hours and consult the employee.</li>
+</ul>
+
+<h2>Where the official pages differ</h2>
+<ul>
+{SL_DIFFER}
+</ul>
+
+<h2>What the official pages do not say</h2>
+<ul>
+{SL_NOT}
+</ul>
+"""
+faq_sl = [
+    ("How many days can I be off sick without a fit note?",
+     "Acas says that if someone is off sick for 7 calendar days or less, including weekends, they do not need a fit note. GOV.UK says a fit note is needed if you have been ill for more than 7 days in a row, including non-working days such as weekends and bank holidays."),
+    ("Who can give me a fit note?",
+     "GOV.UK lists a GP or hospital doctor, a registered nurse, an occupational therapist, a pharmacist or a physiotherapist. It says fit notes are free if you have been ill for more than 7 days when you ask for one."),
+    ("Can my employer ask for a sick note before 7 days?",
+     "Acas says an employer should only ask for a fit note from the 7th day of absence. GOV.UK's fit note guidance says that if an employer requires medical evidence for the first 7 days, the healthcare professional may charge a fee and the cost should be covered by the employer."),
+    ("Do I need a fit note to go back to work?",
+     "No. GOV.UK's fit note guidance says that if you are fit for work you do not need a fit note, and that you can go back to work at any time you feel able to, including before the end of the fit note, without going back to see your healthcare professional."),
+    ("What does may be fit for work mean on a fit note?",
+     "GOV.UK says employers should discuss any changes that might help the employee return to work, for example different hours or tasks. It says the employee must be treated as not fit for work if there is no agreement on these changes."),
+    ("Can I be dismissed for being off sick long term?",
+     "GOV.UK says employers can dismiss an employee who is long-term sick as a last resort, but must first consider whether the employee can return to work, for example by working flexibly or part-time, and consult with them about when they could return and whether their health will improve."),
+]
+SL_SOURCES = (
+    f'<p>Sources: GOV.UK on <a href="{SRC["govuk_sick_leave"]}" rel="noopener">taking sick leave</a> (no date shown) and '
+    f'<a href="{SRC["govuk_fit_note_guide"]}" rel="noopener">the fit note: guidance for patients and employees</a> (updated 6 October 2023); the Acas guide to fit notes: '
+    f'<a href="{SRC["acas_fit"]}" rel="noopener">getting a fit note or self-certifying</a>, '
+    f'<a href="{SRC["acas_fit_not"]}" rel="noopener">not fit for work</a>, '
+    f'<a href="{SRC["acas_fit_might"]}" rel="noopener">might be fit for work</a> and '
+    f'<a href="{SRC["acas_fit_who"]}" rel="noopener">who to give a fit note to</a> (each last updated 6 January 2025); and Acas on '
+    f'<a href="{SRC["acas_sick_leave"]}" rel="noopener">when an employee is off sick</a> and '
+    f'<a href="{SRC["acas_sick_ending"]}" rel="noopener">sickness and ending employment</a> (21 November 2024). Checked on {SL_CHECKED}.</p>')
+guide("sick-leave-and-fit-notes/",
+      "Sick leave and fit notes: when you need one and going back to work",
+      "Plain-English guide to sick leave: self-certifying for 7 days, when you need a fit note and who can give one, what may be fit for work means, going back to work, holiday while off sick and long-term sickness. With a tool for the dates.",
+      g_sl, faq_sl, [], SL_JS, checked=SL_CHECKED, sources_html=SL_SOURCES)
+
 # ---------- Home ----------
 home = f"""
 <h1>Check your job rights, free</h1>
@@ -7920,6 +8104,7 @@ home = f"""
 <a href="suspended-from-work/"><b>Suspended from work</b>Whether you are paid, how long it can last, what you can do while suspended and what to do if it is unfair, with a tool that checks your pay.</a>
 <a href="redundancy-rights/"><b>Redundancy rights</b>Consultation, fair selection, another job with a 4-week trial and time off to look for work, with a tool for the consultation period and time off pay.</a>
 <a href="changes-to-employment-contract/"><b>Changes to your contract</b>When an employer can change your pay, hours or place of work, what to do if you do not agree, and fire and rehire, with a tool that writes a "working under protest" letter.</a>
+<a href="sick-leave-and-fit-notes/"><b>Sick leave and fit notes</b>Self-certifying for 7 days, when you need a fit note, what it says, going back to work and holiday while off sick, with a tool for the dates.</a>
 <a href="unfair-dismissal-changes-2027/"><b>The other changes</b>The limit on compensation goes, written reasons after 6 months, spent convictions, and 6 months to claim. With a tool for your own date.</a>
 </div>
 
@@ -7954,7 +8139,7 @@ urls = [""] + [p for p, _ in ALL_PAGES] + [SHOP_PATH]
 # Pages whose facts were read on a later day than CHECKED carry their own date.
 LASTMOD = {"how-to-dismiss-an-employee-fairly/": "2026-12-01", "neonatal-care-leave-pay-calculator/": "2026-12-01",
            "paternity-pay-calculator/": "2026-12-01", "shared-parental-leave-pay-calculator/": "2026-12-01", "adoption-pay-leave-calculator/": "2026-12-01",
-           "bereaved-partners-paternity-leave/": "2026-12-01", "unpaid-parental-leave/": "2026-12-01", "carers-leave/": "2026-12-01", "time-off-for-dependants/": "2026-12-01", "flexible-working-request/": "2026-12-01", "time-off-for-bereavement/": "2026-12-01", "zero-hours-contracts/": "2026-12-01", "written-statement-of-employment/": "2026-12-01", "right-to-be-accompanied/": "2026-12-01", "payslips-and-deductions-from-pay/": "2026-12-01", "raise-a-grievance-at-work/": "2026-12-01", "working-hours-and-rest-breaks/": "2026-12-01", "suspended-from-work/": "2026-12-01", "redundancy-rights/": "2026-12-01", "changes-to-employment-contract/": "2026-12-01"}
+           "bereaved-partners-paternity-leave/": "2026-12-01", "unpaid-parental-leave/": "2026-12-01", "carers-leave/": "2026-12-01", "time-off-for-dependants/": "2026-12-01", "flexible-working-request/": "2026-12-01", "time-off-for-bereavement/": "2026-12-01", "zero-hours-contracts/": "2026-12-01", "written-statement-of-employment/": "2026-12-01", "right-to-be-accompanied/": "2026-12-01", "payslips-and-deductions-from-pay/": "2026-12-01", "raise-a-grievance-at-work/": "2026-12-01", "working-hours-and-rest-breaks/": "2026-12-01", "suspended-from-work/": "2026-12-01", "redundancy-rights/": "2026-12-01", "changes-to-employment-contract/": "2026-12-01", "sick-leave-and-fit-notes/": "2026-12-01"}
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in urls:

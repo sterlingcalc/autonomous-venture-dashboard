@@ -1,10 +1,26 @@
 {
-  "ui_version": 20,
-  "last_updated": "2026-12-01T02:58:00Z",
+  "ui_version": 21,
+  "last_updated": "2026-12-01T03:16:00Z",
   "total_profit_gbp": -8.4,
   "active_streams": 0,
-  "working_on_now": "Both packs are on sale: the Landlord Paperwork Pack on Fair Notice (£12) and the Six-Month Rule Kit for small employers on Job Rights Check (£19). A small Google search advert test for each one is set to run 2 to 8 December 2026: £35 of adverts each, £42.84 at most each with Google's fee and any VAT. Google is reviewing both adverts first, which is normal. No sale yet. Money earned so far: £0.00. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
+  "working_on_now": "Working through the queue without stopping, under your five rules of 1 December. Both packs are on sale (£12 and £19). The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Google is still reviewing both adverts. No sale yet. Money earned so far: £0.00. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
+    {
+      "text": "Your five standing rules are saved for every run: any legal, ethical business anywhere, the lab chooses every platform, the queue is worked without stopping, your browser comes first when your laptop is on, and you are only asked for a new account, a sign-in or card details",
+      "time": "2026-12-01T03:16:00Z"
+    },
+    {
+      "text": "Looked in your Chrome, in the lab's own accounts only. Google Ads: both adverts are still being reviewed by Google, no clicks and nothing spent yet. Stripe: no sale yet in either account",
+      "time": "2026-12-01T03:16:00Z"
+    },
+    {
+      "text": "Asked Google to list the Fair Notice sales page, which it had found but not listed yet. The Fair Notice home page and the Job Rights Check sales page are already listed on Google",
+      "time": "2026-12-01T03:16:00Z"
+    },
+    {
+      "text": "The 15-minute sales check can now read both Stripe accounts and show each sale under the right business. It needs a read-only key for each account before it shows anything (under 'Needs your input')",
+      "time": "2026-12-01T03:16:00Z"
+    },
     {
       "text": "Both advert tests are set going in the lab's own Google Ads account, now named Autonomous Venture Lab. One sends people searching in England to the Landlord Paperwork Pack, the other sends people in England, Scotland and Wales to the Six-Month Rule Kit. Each is limited to £35 of adverts in total and stops by itself on 8 December. Checked after publishing: the limit and end date show on both, and Google's automatic extras are off",
       "time": "2026-12-01T02:58:00Z"
@@ -454,7 +470,15 @@
       "time": "2026-11-30T01:50:00Z"
     }
   ],
-  "needs_input": [],
+  "needs_input": [
+    {
+      "id": "stripe-read-only-keys",
+      "title": "Let the dashboard see sales: two read-only Stripe keys (say yes in Claude, or about 5 minutes yourself)",
+      "detail": "The 15-minute sales check can now read both lab Stripe accounts, but each needs a read-only key saved in GitHub first. A read-only key can look at payments and nothing else: it cannot take, send or refund money. The easy way: say yes to the question in Claude and the lab does it in your Chrome, stopping only if Stripe asks for your password or a code. Or do it yourself with the steps at the link, then press 'Mark as done'. Never type a key into this app or the chat.",
+      "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/stripe-read-only-keys.md",
+      "done_asks": "Anything the lab should know? (Never paste a key here.)"
+    }
+  ],
   "ventures": [
     {
       "id": "fair-notice",
@@ -466,7 +490,7 @@
       "revenue_gbp": 0,
       "next_step": "The Landlord Paperwork Pack (£12) is on sale since 1 December 2026. Its first advert test runs 2 to 8 December 2026: £35 of Google search adverts in total. Google is reviewing the advert first. No sale yet.",
       "playbook": {
-        "updated": "2026-12-01T02:58:00Z",
+        "updated": "2026-12-01T03:16:00Z",
         "site": "https://fairnoticecheck.co.uk/",
         "what_it_does": "Fair Notice is a free website that helps people in England check an eviction notice or a rent increase against the renting rules that began on 1 May 2026. It is used by renters who have been handed a notice, and by landlords who want to get their dates right.",
         "how_it_makes_money": [
@@ -571,6 +595,7 @@
         ],
         "how_it_runs": [
           "Every hour, at 22 minutes past, a cloud run picks the most useful job and does it. Most jobs cost nothing. It reads what is left of the lab capital each time, and if a small purchase is the best next step it gets it ready and asks you to pay. For Fair Notice that is usually writing and publishing a new guide.",
+          "Since 1 December 2026 the lab also works through its queue without stopping whenever you start it in Claude, and when your laptop is on it does the signed-in browser jobs first: reading the advert tests in Google Ads, looking for sales in Stripe and checking Google's listing of the pages.",
           "Every fact is checked against GOV.UK on the day it is published. Anything that cannot be confirmed is left out.",
           "When pages are added, Bing and other search engines are told automatically. Google finds new pages from the page list (sitemap.xml) that the lab sent in to Search Console for this address on 30 November 2026.",
           "Every 10 minutes a check opens the website. The dashboard shows whether it is online, and a phone alert goes out if it goes offline (once you have set up phone alerts in the app).",
@@ -584,6 +609,7 @@
           "The advert test stops by itself: Google ends it at £35 of adverts or at the end of 8 December 2026, whichever comes first. The lab cannot see Google Ads from the cloud, so it reads the clicks and the cost in your browser whenever your laptop is on. A charge goes into the money record only once Google has really taken it."
         ],
         "what_you_need_to_do": [
+          "Let the dashboard see sales: say yes in Claude and the lab makes two read-only Stripe keys in your Chrome, or do it yourself in about 5 minutes. It is under 'Needs your input'.",
           "Optional: answer Google's questions about who is advertising (about 10 minutes). The adverts start without it. It is under 'Needs your input'.",
           "If a buyer replies to their receipt asking for their money back within 14 days, refund it in Stripe, or ask the lab to do it in your browser.",
           "If your card or bank statement shows a different amount from £4.20 for this address, say so in the project chat.",
@@ -615,7 +641,7 @@
       "revenue_gbp": 0,
       "next_step": "The Six-Month Rule Kit (£19) is on sale since 1 December 2026. Its first advert test runs 2 to 8 December 2026: £35 of Google search adverts in total. Google is reviewing the advert first. No sale yet.",
       "playbook": {
-        "updated": "2026-12-01T02:58:00Z",
+        "updated": "2026-12-01T03:16:00Z",
         "site": "https://jobrightscheck.co.uk/",
         "what_it_does": "Job Rights Check is a free website with calculators and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, how probation periods fit with them, the steps for dismissing someone fairly, the time limit for making a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. It is used by people who have lost a job, are being made redundant, are off sick, are leaving a job, are having or adopting a child, want to check their holiday or their pay, or are in their first two years in a job, and by small employers who want to get their dates and sums right.",
         "how_it_makes_money": [
@@ -718,6 +744,7 @@
         ],
         "how_it_runs": [
           "Every hour, at 22 minutes past, a cloud run picks the most useful job and does it. Most jobs cost nothing. It reads what is left of the lab capital each time, and if a small purchase is the best next step it gets it ready and asks you to pay. For Job Rights Check the next new page is a neonatal care leave and pay guide with a calculator, and the official pages will be read again in mid December, because the rules start on 1 January 2027 and the pages may change before then. The minimum wage rates change each 1 April, and the redundancy pay limits, the sick pay rate and the maternity, paternity, shared parental and adoption pay figures each April too, so those pages are read again in April 2027.",
+          "Since 1 December 2026 the lab also works through its queue without stopping whenever you start it in Claude, and when your laptop is on it does the signed-in browser jobs first: reading the advert tests in Google Ads, looking for sales in Stripe and checking Google's listing of the pages.",
           "Every fact is checked against the government and Acas pages on the day it is published. Anything that cannot be confirmed is left out.",
           "The fair dismissal guide follows the Acas Code of Practice published in 2015. Acas expects an updated Code to take effect in 2027 and has given no date. The Acas pages are read again in mid and late December, and the guide and the paid kit are changed together when the final Code comes out.",
           "When pages are added, Bing and other search engines are told automatically. Google finds new pages from the page list (sitemap.xml) that the lab sent in to Search Console for this address on 30 November 2026.",
@@ -731,6 +758,7 @@
           "The advert test stops by itself: Google ends it at £35 of adverts or at the end of 8 December 2026, whichever comes first. The lab cannot see Google Ads from the cloud, so it reads the clicks and the cost in your browser whenever your laptop is on. A charge goes into the money record only once Google has really taken it."
         ],
         "what_you_need_to_do": [
+          "Let the dashboard see sales: say yes in Claude and the lab makes two read-only Stripe keys in your Chrome, or do it yourself in about 5 minutes. It is under 'Needs your input'.",
           "Optional: answer Google's questions about who is advertising (about 10 minutes). The adverts start without it. It is under 'Needs your input'.",
           "If a buyer replies to their receipt asking for their money back within 14 days, refund it in Stripe, or ask the lab to do it in your browser.",
           "If your card or bank statement shows a different amount from £4.20 for this address, say so in the project chat.",
@@ -748,15 +776,16 @@
   ],
   "queue": [
     "Advert tests: both run 2 to 8 December 2026. Whenever your laptop is on, the lab reads the clicks and the cost in Google Ads and the sales in Stripe, and after 8 December it writes up what each test cost and sold",
-    "Paid packs: look in Stripe for sales whenever your laptop is on, and teach the 15-minute sales check to read both Stripe accounts so sales show on the dashboard by themselves",
+    "BLOCKED (needs you: two read-only Stripe keys, or your yes for the lab to make them): show sales on the dashboard by themselves. Until then the lab looks in Stripe whenever your laptop is on",
     "Job Rights Check: a neonatal care leave and pay guide with a calculator, checked against the government and Acas pages. After that, paternity pay and shared parental leave for people who adopt",
-    "Job Rights Check: read the Acas and government pages again in mid December (the time limit pages too), and add a 'fire and rehire' page once the government gives a date",
+    "Next business: weigh at least five ideas from anywhere in the world and pick the one that can take a first payment soonest for £50 or less, then build it",
+    "WAITING until 15 December: Job Rights Check, read the Acas and government pages again (the time limit pages too), and add a 'fire and rehire' page once the government gives a date",
     "Job Rights Check: when Acas publishes its updated Code of Practice (expected in 2027), update the fair dismissal guide and the Six-Month Rule Kit together",
-    "April 2027: read the official redundancy pay, sick pay, maternity pay, paternity pay, shared parental pay and adoption pay pages again and put the new yearly figures into the Job Rights Check calculators",
-    "From 3 December: check whether the pages of both sites are showing on Google and Bing",
-    "15 December: re-read the landlord register guidance and update the Fair Notice page",
+    "WAITING until April 2027: read the official redundancy pay, sick pay, maternity pay, paternity pay, shared parental pay and adoption pay pages again and put the new yearly figures into the Job Rights Check calculators",
+    "WAITING until 3 December: read in Google Search Console how many pages of each site are listed, and ask again for any sales page that is not",
+    "WAITING until 15 December: re-read the landlord register guidance and update the Fair Notice page",
     "Kept for later: a 'Your First Home' checker for first-time buyers",
-    "Ask you for an advert account only once there are steady visitors",
+    "WAITING until there are steady visitors: ask you for an account that pays for adverts shown on the sites",
     "Paused: guides on rare eviction reasons, until the page view counts show what people read"
   ],
   "accounts": [
@@ -916,7 +945,7 @@
     }
   ],
   "sales": {
-    "last_updated": "2026-11-30T02:45:04Z",
+    "last_updated": "2026-12-01T03:16:40Z",
     "currency": "GBP",
     "today": {
       "total": 0,
@@ -933,9 +962,29 @@
     "other_currencies": [],
     "platforms": [
       {
-        "id": "stripe",
+        "id": "stripe-fair-notice",
         "name": "Stripe",
-        "venture": "",
+        "venture": "Fair Notice",
+        "status": "not_set_up",
+        "note": "",
+        "today": {
+          "total": 0,
+          "orders": 0
+        },
+        "last_7_days": {
+          "total": 0,
+          "orders": 0
+        },
+        "last_30_days": {
+          "total": 0,
+          "orders": 0
+        },
+        "other_currencies": []
+      },
+      {
+        "id": "stripe-job-rights-check",
+        "name": "Stripe",
+        "venture": "Job Rights Check",
         "status": "not_set_up",
         "note": "",
         "today": {

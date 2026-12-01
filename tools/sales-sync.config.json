@@ -1,10 +1,20 @@
 {
-  "_note": "Settings for the sales check (tools/sync-sales.mjs). Only shops that belong to a business built in this lab are tracked. A shop is read only when its line under 'ventures' holds the exact name of a business listed in data.json. Leave a line empty and that shop is ignored, even if its keys are saved. Never link a shop or payment account that also takes money for a business outside this lab. Never put keys or shop addresses here: this file is public. Set 'recent_sales_to_show' to 0 to stop listing single sales.",
+  "_note": "Settings for the sales check (tools/sync-sales.mjs). Only shops that belong to a business built in this lab are tracked. A shop is read only when its line under 'ventures' holds the exact name of a business listed in data.json. Leave a line empty and that shop is ignored, even if its keys are saved. Never link a shop or payment account that also takes money for a business outside this lab. Never put keys or shop addresses here: this file is public. Set 'recent_sales_to_show' to 0 to stop listing single sales. The lab has one Stripe account for each business, so they are listed under 'stripe_accounts': 'secret' is the NAME of the repository secret that holds that account's read-only key (it must start STRIPE_KEY_), never the key itself, and 'venture' is the exact name of the business in data.json. An account whose secret is not saved yet is skipped.",
   "currency": "GBP",
   "recent_sales_to_show": 10,
   "ventures": {
     "stripe": "",
     "shopify": "",
     "woocommerce": ""
-  }
+  },
+  "stripe_accounts": [
+    {
+      "secret": "STRIPE_KEY_FAIR_NOTICE",
+      "venture": "Fair Notice"
+    },
+    {
+      "secret": "STRIPE_KEY_JOB_RIGHTS_CHECK",
+      "venture": "Job Rights Check"
+    }
+  ]
 }

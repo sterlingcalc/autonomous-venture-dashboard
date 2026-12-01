@@ -4,6 +4,22 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (your five standing rules are saved, and the queue is being worked without stopping, 03:16 UTC)
+
+- **Your five rules are saved for every run,** word for word, in `CLAUDE.md` under "The owner's five standing rules": any legal, ethical business anywhere in the world (never weapons, gambling, alcohol or fossil fuels); the lab chooses every platform, tool and supplier; the queue is worked without stopping; your browser comes first when your laptop is on; and you are asked only for a new account, a sign-in or card details.
+- **The money limit has not moved.** The lab capital that is left (£491.60) and the growth budget (10% of sales, £0.00 so far) are still the only money the lab may plan with, and you still make each payment yourself.
+- **Two readings are the lab's own, so say if either is wrong.** First: "decide all platforms yourself" is read as lifting the old flat ban on a new Etsy store or a paid Shopify store, when the whole cost fits a budget. Second: the lab writes outreach without asking, but a message sent to another person, or a post made in public under your name, still waits for your yes. That limit is built into the lab and is not one it can switch off. It will put such messages in front of you in batches, to approve in one go.
+- **The queue now shows what is stuck and why.** A line that needs you starts with BLOCKED, a line tied to a date starts with WAITING, and everything else is ready to do. It is on the Tasks screen.
+- **Your laptop was on, so the browser jobs came first.** Only the lab's own accounts were opened.
+- **Google Ads:** both adverts are still being reviewed by Google and both tests start on 2 December. Shown 0 times, 0 clicks, £0.00 spent.
+- **Stripe:** no sale yet in either account.
+- **Google's listing of the sites.** The Fair Notice home page and the Job Rights Check sales page are already listed on Google. The [Fair Notice sales page](https://fairnoticecheck.co.uk/landlord-pack/) had been found but not listed, so the lab asked Google to list it. Google refused the first try with an error and accepted the second. Google's reports for the whole of each site still say "Processing data".
+- **The 15-minute sales check can now read both Stripe accounts** and show each sale under the right business. It was tried with made-up Stripe replies only (14 checks pass, 3 of them new). It has not read a real sale.
+- **One thing needed from you, for that:** a read-only key for each of the two Stripe accounts. Such a key can look at payments and nothing else. Say yes to the question in Claude and the lab makes both in your Chrome, or follow the [steps](owner-steps/stripe-read-only-keys.md) yourself (about 5 minutes). It is under "Needs your input". Until then the lab looks in Stripe by hand whenever your laptop is on.
+- **The dashboard says so plainly.** Where it said none of the businesses had a shop, it now says both have one and the sales check is waiting for the keys. Screen version 21. Not yet seen on a real phone.
+- **Next in the queue:** a neonatal care leave and pay guide for Job Rights Check, then choosing the next business from at least five ideas.
+- Nothing was bought. Lab capital left: £491.60. Growth budget: £0.00. Money earned so far: £0.00.
+
 ## 2026-12-01 (both advert tests are set going: 2 to 8 December, £35 each, 02:58 UTC)
 
 - **Both advert tests are published.** You said "done" in Claude at 02:37 UTC, so the lab looked in your Chrome: the lab's own Google Ads account had opened. It is now named Autonomous Venture Lab.

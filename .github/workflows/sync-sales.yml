@@ -4,7 +4,8 @@ name: Sync sales
 # into the "sales" block of data.json, which the phone dashboard shows.
 # A shop whose keys are not set is skipped, so this never fails on a shop that is not connected.
 # Keys live only in this repository's secrets (Settings > Secrets and variables > Actions):
-#   STRIPE_SECRET_KEY
+#   STRIPE_KEY_FAIR_NOTICE and STRIPE_KEY_JOB_RIGHTS_CHECK   (a read-only key for each of the lab's two Stripe accounts)
+#   STRIPE_SECRET_KEY   (the older single name, only used if tools/sales-sync.config.json lists no stripe_accounts)
 #   SHOPIFY_STORE_DOMAIN + SHOPIFY_ACCESS_TOKEN   (or SHOPIFY_CLIENT_ID + SHOPIFY_CLIENT_SECRET for newer Shopify apps)
 #   WOO_URL + WOO_CONSUMER_KEY + WOO_CONSUMER_SECRET
 on:
@@ -29,6 +30,8 @@ jobs:
       - name: Fetch sales and save them if anything changed
         env:
           STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+          STRIPE_KEY_FAIR_NOTICE: ${{ secrets.STRIPE_KEY_FAIR_NOTICE }}
+          STRIPE_KEY_JOB_RIGHTS_CHECK: ${{ secrets.STRIPE_KEY_JOB_RIGHTS_CHECK }}
           SHOPIFY_STORE_DOMAIN: ${{ secrets.SHOPIFY_STORE_DOMAIN }}
           SHOPIFY_ACCESS_TOKEN: ${{ secrets.SHOPIFY_ACCESS_TOKEN }}
           SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}

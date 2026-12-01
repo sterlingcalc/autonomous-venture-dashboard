@@ -632,6 +632,12 @@
     var shops = s.platforms || [];
     var active = shops.filter(function (p) { return p.status === "connected" || p.status === "problem"; });
     if (!active.length) {
+      var waiting = shops.filter(function (p) { return p.venture; }).map(function (p) { return p.venture; });
+      if (waiting.length) {
+        return '<p class="empty">' + esc(waiting.join(" and ")) + (waiting.length > 1 ? " each have" : " has") +
+          " a shop, but the 15-minute sales check cannot read " + (waiting.length > 1 ? "them" : "it") +
+          " yet. It needs a read-only key saved for each shop. Until then the lab looks in the shop by hand, and any sale is reported in the changelog.</p>";
+      }
       return '<p class="empty">None of the businesses built here has a shop yet, so there are no sales to show. Only shops that belong to these businesses are counted.</p>';
     }
     var cell = function (label, p) {

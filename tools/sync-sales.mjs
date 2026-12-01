@@ -10,6 +10,10 @@
 //    tools/sales-sync.config.json links it to a business listed under "ventures" in data.json.
 //    Any other shop is ignored, even if its keys have been saved. Older, outside shops stay out.
 //  - A shop whose keys are not set is skipped quietly. Nothing fails.
+//  - The lab can have more than one Stripe account (one for each business). Each is listed under
+//    "stripe_accounts" in the settings file with the NAME of the repository secret that holds its
+//    key (never the key itself) and the business it belongs to. Each is read with its own key and
+//    shown under its own business.
 //  - This repository is public, so only amounts, times and the shop name are written.
 //    No customer names, emails, order numbers, shop addresses or keys ever reach a file or the log.
 //  - Only the "sales" block is touched. Every other line of data.json is left exactly as it was.
@@ -109,8 +113,8 @@ const STRIPE_THREE_DECIMALS = new Set(["BHD", "JOD", "KWD", "OMR", "TND"]);
 
 // Each fetcher returns a list of paid sales: { time (ms), hundredths, currency }.
 
-async function fetchStripe(env, since, http) {
-  const key = env.STRIPE_SECRET_KEY.trim();
+async function fetchStripe(env, since, http, shop) {
+  const key = env[shop?.secret || "STRIPE_SECRET_KEY"].trim();
   if (/^(sk|rk)_test_/.test(key)) {
     throw new SyncProblem("That is a Stripe test key, so there are no real sales to count. Add the live key instead.");
   }
@@ -246,9 +250,10 @@ async function fetchWoo(env, since, http) {
 }
 
 // Says whether each shop has its keys. "partly" means some keys are there but not all.
-function setupState(id, env) {
+function setupState(shop, env) {
   const has = (k) => Boolean(env[k] && String(env[k]).trim());
-  if (id === "stripe") return has("STRIPE_SECRET_KEY") ? "ready" : "none";
+  const id = shop.kind;
+  if (id === "stripe") return has(shop.secret || "STRIPE_SECRET_KEY") ? "ready" : "none";
   if (id === "shopify") {
     const token = has("SHOPIFY_ACCESS_TOKEN") || (has("SHOPIFY_CLIENT_ID") && has("SHOPIFY_CLIENT_SECRET"));
     if (has("SHOPIFY_STORE_DOMAIN") && token) return "ready";
@@ -260,6 +265,35 @@ function setupState(id, env) {
 }
 
 const FETCHERS = { stripe: fetchStripe, shopify: fetchShopify, woocommerce: fetchWoo };
+
+// The name of a repository secret that may hold a Stripe key for one lab business.
+// Only names of this shape are ever read, so the settings file cannot point at any other secret.
+const STRIPE_SECRET_NAME = /^STRIPE_KEY_[A-Z0-9_]{1,60}$/;
+
+const slug = (name) => String(name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+
+// The list of shops to look at. Usually one line for each kind of shop. When the settings file
+// lists "stripe_accounts", there is one Stripe line for each account instead of the single one.
+export function shopList(config = {}) {
+  const accounts = (Array.isArray(config.stripe_accounts) ? config.stripe_accounts : [])
+    .map((a) => ({ secret: String(a?.secret || "").trim(), venture: String(a?.venture || "").trim() }))
+    .filter((a) => STRIPE_SECRET_NAME.test(a.secret) && a.venture);
+  const seen = new Set();
+  const list = [];
+  for (const { id, name } of PLATFORMS) {
+    if (id === "stripe" && accounts.length) {
+      for (const a of accounts) {
+        const shopId = `stripe-${slug(a.venture)}`;
+        if (seen.has(shopId) || seen.has(a.secret)) continue; // one line for each business and for each key
+        seen.add(shopId); seen.add(a.secret);
+        list.push({ id: shopId, kind: "stripe", name, wanted: a.venture, secret: a.secret });
+      }
+      continue;
+    }
+    list.push({ id, kind: id, name, wanted: String(config.ventures?.[id] || "").trim() });
+  }
+  return list;
+}
 
 // ---------- adding up ----------
 
@@ -381,40 +415,41 @@ export async function runSync({ env, dataText, config = {}, now = Date.now(), ht
   const platforms = [];
   let recent = [];
 
-  for (const { id, name } of PLATFORMS) {
-    const wanted = String(config.ventures?.[id] || "").trim();
+  for (const shop of shopList(config)) {
+    const { id, name, wanted } = shop;
     // Only a shop linked to a business that exists in this lab may be read.
     const venture = labVentures.has(wanted) ? wanted : "";
     const before = old?.platforms?.find((p) => p.id === id);
-    const state = venture ? setupState(id, env) : "unlinked";
+    const state = venture ? setupState(shop, env) : "unlinked";
+    const label = shop.secret && venture ? `${name} for ${venture}` : name; // for the log only
     const entry = {
       id, name, venture, status: "not_set_up", note: "",
       today: emptyPeriod(), last_7_days: emptyPeriod(), last_30_days: emptyPeriod(), other_currencies: [],
     };
 
     if (state === "unlinked") {
-      log(`${name}: not linked to a lab business, so it is not read.`);
+      log(`${label}: not linked to a lab business, so it is not read.`);
     } else if (state === "none") {
-      log(`${name}: no keys set, skipped.`);
+      log(`${label}: no keys set, skipped.`);
     } else if (state === "partly") {
       entry.note = `Some of the ${name} details are missing, so it was skipped.`;
-      log(`${name}: some details are missing, skipped.`);
+      log(`${label}: some details are missing, skipped.`);
     } else {
       try {
-        const sales = await FETCHERS[id](env, since, http);
+        const sales = await FETCHERS[shop.kind](env, since, http, shop);
         Object.assign(entry, summarise(sales, now, currency), { status: "connected" });
         for (const s of sales) {
           if (s.time >= since) recent.push({ time: isoMinute(s.time), platform: name, venture, amount: pounds(s.hundredths), currency: s.currency, _t: s.time });
         }
-        log(`${name}: ${entry.last_30_days.orders} paid orders in the last ${DAYS} days.`);
+        log(`${label}: ${entry.last_30_days.orders} paid orders in the last ${DAYS} days.`);
       } catch (err) {
         const note = err instanceof SyncProblem ? err.note : `${name} could not be read. It will be tried again at the next check.`;
         // Keep the last good figures on screen rather than showing zero.
         if (before) for (const k of ["today", "last_7_days", "last_30_days", "other_currencies"]) if (before[k]) entry[k] = before[k];
-        for (const r of old?.recent || []) if (r.platform === name) recent.push({ ...r, _t: Date.parse(r.time) });
+        for (const r of old?.recent || []) if (r.platform === name && (r.venture || "") === venture) recent.push({ ...r, _t: Date.parse(r.time) });
         Object.assign(entry, { status: "problem", note });
         warnings.push(note);
-        log(`${name}: ${note}`);
+        log(`${label}: ${note}`);
       }
     }
     platforms.push(entry);

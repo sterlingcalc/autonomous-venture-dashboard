@@ -1,7 +1,7 @@
 // Checks for the sales sync, using made-up shop replies. Run with:  node --test tools/sync-sales.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import { runSync, dayStart, putSalesBlock, findTopLevelValue } from "./sync-sales.mjs";
+import { runSync, dayStart, putSalesBlock, findTopLevelValue, shopList } from "./sync-sales.mjs";
 
 const NOW = Date.parse("2026-11-30T12:00:00Z");
 const DATA = '{\n  "ui_version": 1,\n  "last_updated": "2026-11-30T02:28:00Z",\n  "working_on_now": "Say \\"hi\\" {to} £ [it]",\n  "ventures": [\n    {\n      "name": "Fair Notice"\n    }\n  ],\n  "accounts": [\n    {\n      "name": "GitHub"\n    }\n  ]\n}';
@@ -192,4 +192,85 @@ test("shops not linked to a lab business are never read, even when their keys ar
   const r4 = await runSync({ env, dataText: DATA.replace('"Fair Notice"', '"Renamed"'), now: NOW, http: gone, config: LINKED });
   assert.equal(gone.calls.length, 0);
   assert.deepEqual(r4.sales.platforms.map((p) => p.venture), ["", "", ""]);
+});
+
+// ---------- two Stripe accounts, one for each business ----------
+
+const TWO_DATA = DATA.replace('{\n      "name": "Fair Notice"\n    }', '{\n      "name": "Fair Notice"\n    },\n    {\n      "name": "Job Rights Check"\n    }');
+const TWO = { ventures: { stripe: "", shopify: "", woocommerce: "" }, stripe_accounts: [
+  { secret: "STRIPE_KEY_FAIR_NOTICE", venture: "Fair Notice" },
+  { secret: "STRIPE_KEY_JOB_RIGHTS_CHECK", venture: "Job Rights Check" },
+] };
+const charge = (id, pence, iso) => ({ id, paid: true, status: "succeeded", captured: true, livemode: true, currency: "gbp", amount: pence, amount_refunded: 0, created: secs(iso) });
+// Answers each Stripe call from the key it was made with, so the test shows each account is read with its own key.
+const twoStripes = (byKey) => fakeShops([["api.stripe.com", (url, options) => {
+  const key = String(options.headers.Authorization).replace("Bearer ", "");
+  return byKey[key] ? byKey[key]() : reply({}, 401);
+}]]);
+
+test("two Stripe accounts: each is read with its own key and shown under its own business", async () => {
+  const http = twoStripes({
+    rk_live_fn: () => reply({ has_more: false, data: [charge("ch_a", 1200, "2026-11-30T09:00:00Z")] }),
+    rk_live_jrc: () => reply({ has_more: false, data: [charge("ch_b", 1900, "2026-11-30T10:00:00Z"), charge("ch_c", 1900, "2026-11-29T10:00:00Z")] }),
+  });
+  const env = { STRIPE_KEY_FAIR_NOTICE: "rk_live_fn", STRIPE_KEY_JOB_RIGHTS_CHECK: "rk_live_jrc" };
+  const r = await runSync({ env, dataText: TWO_DATA, now: NOW, http, config: TWO });
+  assert.equal(http.calls.length, 2);
+  assert.deepEqual(r.sales.platforms.map((p) => [p.id, p.name, p.venture, p.status]), [
+    ["stripe-fair-notice", "Stripe", "Fair Notice", "connected"],
+    ["stripe-job-rights-check", "Stripe", "Job Rights Check", "connected"],
+    ["shopify", "Shopify", "", "not_set_up"],
+    ["woocommerce", "WooCommerce", "", "not_set_up"],
+  ]);
+  assert.deepEqual(r.sales.platforms[0].last_30_days, { total: 12, orders: 1 });
+  assert.deepEqual(r.sales.platforms[1].last_30_days, { total: 38, orders: 2 });
+  assert.deepEqual(r.sales.today, { total: 31, orders: 2 });
+  assert.deepEqual(r.sales.last_30_days, { total: 50, orders: 3 });
+  assert.deepEqual(r.sales.recent.map((x) => [x.venture, x.amount]), [["Job Rights Check", 19], ["Fair Notice", 12], ["Job Rights Check", 19]]);
+  // Nothing private and no key reaches the file.
+  assert.ok(!/rk_live|ch_a|ch_b|STRIPE_KEY/.test(r.text));
+});
+
+test("two Stripe accounts: one key missing or one account down never hides the other", async () => {
+  const http = twoStripes({ rk_live_fn: () => reply({ has_more: false, data: [charge("ch_a", 1200, "2026-11-30T09:00:00Z")] }) });
+  // Only one key saved: the other account is skipped quietly.
+  const one = await runSync({ env: { STRIPE_KEY_FAIR_NOTICE: "rk_live_fn" }, dataText: TWO_DATA, now: NOW, http, config: TWO });
+  assert.equal(http.calls.length, 1);
+  assert.deepEqual(one.sales.platforms.slice(0, 2).map((p) => p.status), ["connected", "not_set_up"]);
+  assert.equal(one.warnings.length, 0);
+  // Both saved, then one account stops answering: its last good figures and its own latest sale stay.
+  const both = twoStripes({
+    rk_live_fn: () => reply({ has_more: false, data: [charge("ch_a", 1200, "2026-11-30T09:00:00Z")] }),
+    rk_live_jrc: () => reply({ has_more: false, data: [charge("ch_b", 1900, "2026-11-30T10:00:00Z")] }),
+  });
+  const env = { STRIPE_KEY_FAIR_NOTICE: "rk_live_fn", STRIPE_KEY_JOB_RIGHTS_CHECK: "rk_live_jrc" };
+  const first = await runSync({ env, dataText: TWO_DATA, now: NOW, http: both, config: TWO });
+  const half = twoStripes({ rk_live_fn: () => reply({ has_more: false, data: [charge("ch_a", 1200, "2026-11-30T09:00:00Z"), charge("ch_d", 1200, "2026-11-30T11:00:00Z")] }), rk_live_jrc: () => reply({}, 503) });
+  const second = await runSync({ env, dataText: first.text, now: NOW + 900000, http: half, config: TWO });
+  assert.deepEqual(second.sales.platforms.slice(0, 2).map((p) => p.status), ["connected", "problem"]);
+  assert.deepEqual(second.sales.platforms[0].today, { total: 24, orders: 2 });
+  assert.deepEqual(second.sales.platforms[1].today, { total: 19, orders: 1 });
+  assert.deepEqual(second.sales.recent.map((x) => [x.venture, x.amount]), [["Fair Notice", 12], ["Job Rights Check", 19], ["Fair Notice", 12]]);
+  assert.equal(second.warnings.length, 1);
+});
+
+test("two Stripe accounts: only lab businesses and only secrets named STRIPE_KEY_... are ever read", async () => {
+  const http = twoStripes({ sk_live_old: () => reply({ has_more: false, data: [charge("ch_x", 99900, "2026-11-30T09:00:00Z")] }) });
+  const env = { STRIPE_SECRET_KEY: "sk_live_old", STRIPE_KEY_OLD_SHOP: "sk_live_old", GITHUB_TOKEN: "sk_live_old", STRIPE_KEY_FAIR_NOTICE: "sk_live_old" };
+  const config = { ventures: { stripe: "Fair Notice" }, stripe_accounts: [
+    { secret: "GITHUB_TOKEN", venture: "Fair Notice" },          // not a Stripe secret name: dropped
+    { secret: "STRIPE_SECRET_KEY", venture: "Fair Notice" },     // the old single name: dropped
+    { secret: "STRIPE_KEY_OLD_SHOP", venture: "Some Older Shop" }, // not a lab business: listed but never read
+    { secret: "STRIPE_KEY_FAIR_NOTICE", venture: "Fair Notice" },
+    { secret: "STRIPE_KEY_OLD_SHOP", venture: "Fair Notice" },   // a second key for the same business: dropped
+  ] };
+  assert.deepEqual(shopList(config).map((s) => [s.id, s.secret || ""]), [
+    ["stripe-some-older-shop", "STRIPE_KEY_OLD_SHOP"], ["stripe-fair-notice", "STRIPE_KEY_FAIR_NOTICE"], ["shopify", ""], ["woocommerce", ""],
+  ]);
+  const r = await runSync({ env, dataText: TWO_DATA, now: NOW, http, config });
+  assert.equal(http.calls.length, 1);
+  assert.deepEqual(r.sales.platforms.slice(0, 2).map((p) => [p.venture, p.status]), [["", "not_set_up"], ["Fair Notice", "connected"]]);
+  // With no stripe_accounts the old single line is used, exactly as before.
+  assert.deepEqual(shopList({ ventures: { stripe: "Fair Notice" } }).map((s) => s.id), ["stripe", "shopify", "woocommerce"]);
+  assert.deepEqual(shopList({ stripe_accounts: [] }).map((s) => s.id), ["stripe", "shopify", "woocommerce"]);
 });

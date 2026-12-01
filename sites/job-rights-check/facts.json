@@ -1004,6 +1004,36 @@
       "url": "https://www.acas.org.uk/bereaved-partners-paternity-leave/returning-to-work",
       "name": "Acas: bereaved partner's paternity leave, returning to work",
       "page_date": "Last updated 7 April 2026"
+    },
+    "govuk_upl": {
+      "url": "https://www.gov.uk/parental-leave",
+      "name": "GOV.UK: Unpaid parental leave, overview",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_upl_entitlement": {
+      "url": "https://www.gov.uk/parental-leave/entitlement",
+      "name": "GOV.UK: Unpaid parental leave, entitlement",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_upl_eligibility": {
+      "url": "https://www.gov.uk/parental-leave/eligibility",
+      "name": "GOV.UK: Unpaid parental leave, eligibility",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_upl_notice": {
+      "url": "https://www.gov.uk/parental-leave/notice-period",
+      "name": "GOV.UK: Unpaid parental leave, notice period",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_upl_delay": {
+      "url": "https://www.gov.uk/parental-leave/delaying-leave",
+      "name": "GOV.UK: Unpaid parental leave, delaying leave",
+      "page_date": "No date shown on the page"
+    },
+    "acas_parental_leave": {
+      "url": "https://www.acas.org.uk/parental-leave",
+      "name": "Acas: ordinary parental leave",
+      "page_date": "Last updated 7 April 2026"
     }
   },
   "unfair_dismissal": {
@@ -1872,6 +1902,44 @@
       "What counts as having 'the main caring responsibility' for the child.",
       "How much an employer should pay if it chooses to pay. There is no statutory pay for this leave.",
       "Exactly how the first 8 weeks after the death are counted to the day. The tool on the page counts 56 days from the day after the death and says so."
+    ]
+  },
+  "parental_leave": {
+    "_read": "Read on 1 December 2026 through page-reading helpers: all 5 parts of the GOV.UK guide 'Unpaid parental leave', the Acas page 'Ordinary parental leave' (last updated 7 April 2026) and the unpaid parental leave part of the government's factsheet on bereavement, paternity and unpaid parental leave (updated 23 November 2026). Short quotes only. Read them again in the first week of April 2027.",
+    "weeks_per_child": 18,
+    "weeks_a_year": 4,
+    "until_age": 18,
+    "notice_days": 21,
+    "delay_months": 6,
+    "employer_reply_days": 7,
+    "day_one_from": "2026-04-06",
+    "quotes": {
+      "what": "Acas: 'This is called ordinary parental leave or unpaid parental leave.' 'Eligible parents have the right to unpaid time off work when they need to look after their children.' GOV.UK examples: 'spend more time with their children', 'look at new schools', 'settle children into new childcare arrangements', 'spend more time with family, such as visiting grandparents'.",
+      "unpaid": "GOV.UK: 'Parental leave is unpaid.' Acas: 'usually unpaid but some employers might offer pay. This should be written in the employment contract.'",
+      "how_much": "GOV.UK: 'You're entitled to 18 weeks' leave for each child and adopted child, up to their 18th birthday.' 'The limit on how much parental leave each parent can take in a year is 4 weeks for each child (unless the employer agrees otherwise).'",
+      "whole_weeks": "GOV.UK: 'You must take parental leave as whole weeks (for example 1 week or 2 weeks) rather than individual days, unless your employer agrees otherwise or if your child is disabled.' 'You do not have to take all the leave at once.' Acas: 'in blocks of days or hours if they are entitled to' Disability Living Allowance or Personal Independence Payment for the child.",
+      "a_week": "GOV.UK: 'A week equals the length of time an employee normally works over 7 days.' For irregular weeks 'the number of days in a week is the total number of days they work a year divided by 52'.",
+      "per_child_not_job": "GOV.UK: 'Parental leave applies to each child, not to an individual's job.' Its example: 18 weeks, 10 used with a previous employer, 'They can use up to 8 weeks with their new employer if they're eligible.'",
+      "day_one": "Acas: 'From 6 April 2026, employees are eligible for parental leave from the first day of employment.' 'Previously they needed to have worked for their employer for 1 year to be eligible.' Factsheet: day one rights 'for all employees, subject to them providing their employer with the correct notice, from 6 April 2026'.",
+      "who": "GOV.UK: employees qualify if 'they're named on the child's birth or adoption certificate or they have or expect to have parental responsibility', 'they're not self-employed or a worker, for example, an agency worker or contractor', 'they're not a foster parent (unless they've secured parental responsibility through the courts)', 'the child is under 18'. Acas: 'Step-parents can also have parental responsibility where it's agreed between all parents.' 'Someone who separated from their partner can still take this leave.'",
+      "proof": "GOV.UK: 'Employers can ask for proof (like a birth certificate) as long as it's reasonable to do so', 'they cannot ask for proof each time an employee requests leave'.",
+      "notice": "GOV.UK: 'Employees must give 21 days' notice before their intended start date.' 'If they or their partner are having a baby or adopting, it's 21 days before the week the baby or child is expected.' 'Employees must confirm the start and end dates in their notice.' 'Unless an employer requests it, this does not have to be in writing.'",
+      "delay": "GOV.UK: leave cannot be postponed if 'the employer does not have a significant reason, for example it would cause serious disruption to the business', 'it's being taken by the father or partner immediately after the birth or adoption of a child', or 'it means an employee would no longer qualify'. The employer 'must write explaining why within 7 days of the original request', 'must suggest a new start date - this must be within 6 months of the requested start date', 'cannot change the amount of leave being requested'. Acas: 'Employers cannot refuse or completely cancel parental leave.'",
+      "rights": "GOV.UK: 'Their employment rights (like holidays and returning to a job) are protected during Unpaid Parental Leave.' Acas: 'Employees still accrue (build up) their holiday entitlement as usual while on parental leave.' 'If someone takes up to 4 weeks of parental leave, they usually have the right to return to the same job.' More than 4 weeks: 'a right to return to work on the same terms as before'; a similar job 'cannot be on worse terms than before'. 'It's against the law for an employer to dismiss someone or cause them detriment because they take parental leave.'"
+    },
+    "where_the_pages_differ": [
+      "When an employer cannot postpone. GOV.UK says leave cannot be postponed when it is 'being taken by the father or partner immediately after the birth or adoption of a child'. Acas says an employer cannot postpone when the employee has asked to start the leave on the day of a child's birth or the date an adoption placement starts. Acas does not limit this to the father or partner.",
+      "Days instead of weeks. GOV.UK says you can take single days 'if your child is disabled'. Acas says days or hours are allowed if you are entitled to Disability Living Allowance or Personal Independence Payment for the child.",
+      "The first day in a job. Acas and the government's factsheet say the leave has been a right from the first day of employment since 6 April 2026. The GOV.UK guide lists who qualifies and does not mention length of service at all.",
+      "Who can take it. GOV.UK says being named on the birth or adoption certificate, or having or expecting to have parental responsibility. Acas says the employee must have parental responsibility, and lists the ways to have it."
+    ],
+    "official_pages_do_not_say": [
+      "What 'a year' means for the 4 weeks: a calendar year, a year from your start date, or something else. Ask your employer which it uses.",
+      "Which countries it covers. Neither GOV.UK's guide nor the Acas page says. This site covers England, Scotland and Wales.",
+      "How an employer is meant to check leave you took for the same child in an earlier job.",
+      "What counts as a 'significant reason' to postpone, beyond the one example of serious disruption to the business.",
+      "What happens to a workplace pension during the leave.",
+      "Whether an employee's notice has to take any set form. GOV.UK says it does not have to be in writing unless the employer asks."
     ]
   }
 }

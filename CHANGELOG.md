@@ -4,6 +4,15 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (New page on unpaid parental leave, 04:19 UTC)
+
+- **Published a new Job Rights Check page:** [Unpaid parental leave](https://jobrightscheck.co.uk/unpaid-parental-leave/). Parents who are employees can take up to 18 weeks off for each child before the child turns 18, and since 6 April 2026 it has been a right from the first day in a job.
+- **Read today** on the government's guide (all 5 parts), the Acas page and the government's factsheet. The page says where the two differ (4 points) and what neither of them says (6 points).
+- **It has a small tool:** enter the child's date of birth, the weeks already used and the first day wanted. It shows the weeks left, the day to tell the employer by, the last day, and the latest new start date if the employer postpones. Tried with 11 sets of entries in a test browser.
+- **The paternity pay page and the bereaved partner page now link to it.** The site has 22 pages.
+- **Next in the queue:** a Fair Notice guide for landlords on unpaid rent.
+- Nothing was bought. Lab capital left: £491.60. Money earned so far: £0.00.
+
 ## 2026-12-01 (Ten posts written for you to approve, 04:12 UTC)
 
 - **Wrote 10 short posts** that point people to the free tools: 5 for Fair Notice (the landlord checklist, putting the rent up, Form 3A, the new register, tenants with a notice) and 5 for Job Rights Check (the 6-month rule for employers and for staff, tribunal time limits, sick pay, bereaved partner's leave).

@@ -1,10 +1,14 @@
 {
   "ui_version": 22,
-  "last_updated": "2026-12-01T04:12:00Z",
+  "last_updated": "2026-12-01T04:19:00Z",
   "total_profit_gbp": -8.4,
   "active_streams": 0,
   "working_on_now": "Working through the queue without stopping, under your five rules of 1 December. Both packs are on sale (£12 and £19). The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Google is still reviewing both adverts. No sale yet. Money earned so far: £0.00. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
+    {
+      "text": "Job Rights Check: published a guide to unpaid parental leave (18 weeks for each child), read on the government's and Acas's pages today, with a tool for the weeks left",
+      "time": "2026-12-01T04:19:00Z"
+    },
     {
       "text": "Wrote 10 short posts that point to the free tools, 5 for each site, for you to approve. Nothing has been posted",
       "time": "2026-12-01T04:12:00Z"
@@ -702,7 +706,7 @@
       "revenue_gbp": 0,
       "next_step": "The Six-Month Rule Kit (£19) is on sale since 1 December 2026. Its first advert test runs 2 to 8 December 2026: £35 of Google search adverts in total. Google is reviewing the advert first. No sale yet.",
       "playbook": {
-        "updated": "2026-12-01T04:12:00Z",
+        "updated": "2026-12-01T04:19:00Z",
         "site": "https://jobrightscheck.co.uk/",
         "what_it_does": "Job Rights Check is a free website with calculators and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, how probation periods fit with them, the steps for dismissing someone fairly, the time limit for making a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. It is used by people who have lost a job, are being made redundant, are off sick, are leaving a job, are having or adopting a child, want to check their holiday or their pay, or are in their first two years in a job, and by small employers who want to get their dates and sums right.",
         "how_it_makes_money": [
@@ -800,6 +804,10 @@
             "text": "Guide: bereaved partner's paternity leave, up to 52 weeks off to care for a child if the child's mother or main adopter dies in the first year, with a tool for the dates.",
             "link": "https://jobrightscheck.co.uk/bereaved-partners-paternity-leave/"
           },
+          {
+            "text": "Guide: unpaid parental leave, up to 18 weeks off for each child before they turn 18, with a tool for the weeks left and the day to tell an employer by.",
+            "link": "https://jobrightscheck.co.uk/unpaid-parental-leave/"
+          },
           "Every fact was checked on 30 November 2026 against 132 official pages from the government (GOV.UK, business.gov.uk and, for Northern Ireland, nidirect) and Acas. Things those pages do not say are listed on the site instead of guessed, and the site says the unfair dismissal changes are due on 1 January 2027 but are not in force yet. The fair dismissal guide was checked on 1 December 2026 against 11 more official pages: the Acas Code of Practice, the Acas step-by-step guide and GOV.UK.",
           "Page view counting: each page adds one to a free counter when it is opened. No cookies are used and nothing personal is collected. The site says so at the bottom of every page. Nothing typed into a checker or date tool leaves the visitor's phone.",
           "Behind the scenes: one facts file that the pages are made from, a small script that turns the facts into pages, and a page list for search engines.",
@@ -849,7 +857,6 @@
     "BLOCKED (needs you, optional: your name and phone number on Google's own pages): the rest of Google's questions about who is advertising. The lab has answered the one it could",
     "BLOCKED (needs you: two read-only Stripe keys, about 5 minutes with the steps under 'Needs your input'): show sales on the dashboard by themselves. Until then the lab looks in Stripe whenever your laptop is on",
     "BLOCKED (needs you: a yes in Claude to two free pages, and your approval of the posts): 10 posts are written and wait in the document in the Claude thread",
-    "Job Rights Check: a page on unpaid parental leave (up to 18 weeks for each child), checked against the government's and Acas's pages",
     "Fair Notice: a free guide for landlords on the steps to take when rent is not paid, before any notice",
     "WAITING until book 1 is on Amazon: order one printed proof copy, add the book business to this dashboard, and decide on a second book only when the first has a sale",
     "BLOCKED (needs you: open your free Amazon KDP account, then say it is done): publish book 1 on Amazon. The book is written and its files are ready",

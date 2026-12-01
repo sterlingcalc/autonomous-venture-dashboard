@@ -510,6 +510,7 @@ ALL_PAGES = [
     ("adoption-pay-leave-calculator/", "Adoption pay and leave calculator: how much statutory adoption pay will I get?"),
     ("neonatal-care-leave-pay-calculator/", "Neonatal care leave and pay calculator: how many weeks can I take?"),
     ("bereaved-partners-paternity-leave/", "Bereaved partner's paternity leave: time off if your child's other parent dies"),
+    ("unpaid-parental-leave/", "Unpaid parental leave: 18 weeks for each child, and how to ask for it"),
 ]
 
 # A short pointer to the neonatal care page, shown on the maternity, paternity, shared parental and adoption pages.
@@ -2802,7 +2803,7 @@ g11 = f"""
 <li><b>It must end within 52 weeks of the baby's birth,</b> or of the due date if the baby is early.</li>
 <li>GOV.UK tells employers the start must be the actual date of birth, a set number of days after the birth, or a set date which is after the date of birth.</li>
 <li>GOV.UK says you can take Paternity Leave and Shared Parental Leave in any order. Acas says the rule against taking paternity leave after shared parental leave was removed from 6 April 2026. Our <a href="../shared-parental-leave-pay-calculator/">shared parental leave and pay calculator</a> shows how many weeks can be shared.</li>
-<li>GOV.UK also describes unpaid parental leave, which is a separate right. This page does not cover it.</li>
+<li>Unpaid parental leave is a separate right: up to 18 weeks for each child before the child turns 18. See our <a href="../unpaid-parental-leave/">guide to unpaid parental leave</a>.</li>
 </ul>
 
 <h2>When to tell your employer</h2>
@@ -4809,7 +4810,7 @@ g_bp = f"""
 <ul>
 <li>GOV.UK says you can take it before or after any other parental leave and pay you are eligible for. It names paternity leave, shared parental leave, neonatal care leave and unpaid parental leave.</li>
 <li>You can also take it between 2 blocks of another leave, for example between 2 blocks of shared parental leave.</li>
-<li>Each kind of leave has its own time limit. See our <a href="../shared-parental-leave-pay-calculator/">shared parental leave</a> and <a href="../neonatal-care-leave-pay-calculator/">neonatal care leave</a> pages.</li>
+<li>Each kind of leave has its own time limit. See our <a href="../shared-parental-leave-pay-calculator/">shared parental leave</a>, <a href="../neonatal-care-leave-pay-calculator/">neonatal care leave</a> and <a href="../unpaid-parental-leave/">unpaid parental leave</a> pages.</li>
 </ul>
 
 <h2>If the child also dies, or an adoption ends</h2>
@@ -4892,6 +4893,221 @@ guide("bereaved-partners-paternity-leave/",
       "Plain-English guide to bereaved partner's paternity leave in England, Scotland and Wales: who can take it, up to 52 weeks' unpaid leave from day one, how to tell your employer, and a tool for the dates.",
       g_bp, faq_bp, [], BEREAVED_JS, checked=BP_CHECKED, sources_html=BP_SOURCES)
 
+# ---------- Unpaid parental leave (ordinary parental leave) ----------
+# Read on 1 December 2026: all 5 parts of the GOV.UK guide, the Acas page and the government's factsheet.
+# How the tool decides (every rule is quoted in facts.json under "parental_leave"):
+#  - 18 weeks for each child, less the weeks already taken for that child in any job.
+#  - The 18th birthday is the same day of the month 18 years after the date of birth.
+#  - More than 4 weeks in one go is flagged: it needs the employer to agree.
+#  - Notice: the day 21 days before the first day of leave. If that has passed, the earliest first day is today plus 21 days.
+#  - A week is counted as 7 days in a row, so the last day is the first day plus (weeks x 7) less 1.
+#  - If the employer postpones, the new first day is shown as no later than 6 months after the first day asked for.
+#  - The official pages do not say how "a year" is counted for the 4 weeks, and the result says so.
+PL = facts["parental_leave"]
+PL_CHECKED = "1 December 2026"
+PL_NOT = "\n".join(f"<li>{e(x)}</li>" for x in PL["official_pages_do_not_say"])
+PL_DIFFER = "\n".join(f"<li>{e(x)}</li>" for x in PL["where_the_pages_differ"])
+PARENTAL_JS = DATE_JS + """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var ALL=__ALL__,YEAR=__YEAR__,AGE=__AGE__,NOTICE=__NOTICE__,DELAY=__DELAY__,REPLY=__REPLY__;
+function box(cls,big,items){
+  var h='<div class="result '+cls+'"><div class="big">'+big+'</div>';
+  if(items&&items.length)h+='<ul>'+items.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>';
+  $('pout').innerHTML=h+'</div>';$('pout').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function wk(n){n=Math.round(n*10)/10;return n+(n===1?' week':' weeks');}
+$('pgo').addEventListener('click',function(){
+  var born=parseDay($('pborn').value),start=parseDay($('pstart').value);
+  var used=parseFloat($('pused').value===''?'0':$('pused').value),want=parseFloat($('pwant').value===''?'1':$('pwant').value);
+  if(!born){box('warn','Enter the child\\'s date of birth',['The leave can be taken up to the child\\'s 18th birthday, so the tool needs the date of birth. Use the date of birth for an adopted child too.']);return;}
+  if(isNaN(used)||used<0||isNaN(want)||want<=0){box('warn','Check the number of weeks',['Weeks already taken must be 0 or more. Weeks you want to take must be more than 0.']);return;}
+  var today=todayDay(),eighteen=addMonths(born,AGE*12);
+  if(born>today){box('warn','That date of birth is in the future',['GOV.UK says that if you or your partner are having a baby or adopting, the notice is 21 days before the week the baby or child is expected. This tool cannot work that out. Ask your employer, or call the <a href="__ACAS__" rel="noopener">Acas</a> helpline.']);return;}
+  var ref=start||today;
+  if(ref>=eighteen){box('bad','This leave stops at the child\\'s 18th birthday',['GOV.UK says the leave can be taken up to the child\\'s 18th birthday. By our count that '+(eighteen<=today?'was ':'is ')+nice(eighteen)+', which is on or before '+(start?'the first day you entered':'today')+'.']);return;}
+  var left=ALL-used;
+  if(left<=0){box('bad','All '+ALL+' weeks have been used for this child',['GOV.UK says each parent gets '+ALL+' weeks for each child, and that the leave applies to the child, not to the job. Weeks taken in an earlier job count.','If you have another child, that child has '+ALL+' weeks of their own.']);return;}
+  var take=Math.min(want,left),items=[],cls='';
+  if(want>left)items.push('<b>You asked about '+wk(want)+', but only '+wk(left)+' are left.</b> The rest of this answer uses '+wk(take)+'.');
+  if(take>YEAR){cls='warn';items.push('<b>'+wk(take)+' is more than the '+YEAR+' weeks a year the law gives for one child.</b> GOV.UK says the limit is '+YEAR+' weeks for each child in a year, unless the employer agrees otherwise. You would need your employer to agree.');}
+  else items.push('<b>'+wk(take)+' is inside the '+YEAR+' weeks a year for one child,</b> as long as you have not already used some of this year\\'s '+YEAR+' weeks for this child. The official pages do not say how the year is counted. Ask your employer.');
+  if(take%1!==0)items.push('<b>Part of a week needs your employer to agree,</b> unless your child is disabled. Otherwise GOV.UK says the leave must be taken as whole weeks.');
+  if(start){
+    var by=addDays(start,-NOTICE);
+    if(by<today){cls=cls||'warn';items.push('<b>The day to give notice for that first day has passed.</b> GOV.UK says you must give '+NOTICE+' days\\' notice before the day you want to start. By our count that was '+nice(by)+'. If you tell your employer today, the earliest first day by our count is '+nice(addDays(today,NOTICE))+'.');}
+    else items.push('<b>Tell your employer by '+nice(by)+', by our count.</b> That is '+NOTICE+' days before the first day. Give the first day and the last day of the leave.');
+    var last=addDays(start,Math.round(take*7)-1);
+    items.push('<b>Last day of the leave, by our count: '+nice(last)+',</b> counting each week as 7 days in a row from '+nice(start)+'.');
+    if(last>=eighteen){cls=cls||'warn';items.push('<b>The child turns 18 on '+nice(eighteen)+', by our count.</b> GOV.UK says the leave can be taken up to the 18th birthday. Plan for the leave to end before that day.');}
+    items.push('<b>If your employer postpones the leave,</b> GOV.UK says it must write to you within '+REPLY+' days of your request to say why, and suggest a new first day within '+DELAY+' months of the one you asked for. By our count that is no later than '+nice(addMonths(start,DELAY))+'. It cannot change how many weeks you asked for.');
+  }else{
+    items.push('<b>You must give '+NOTICE+' days\\' notice.</b> Add the first day you want to take off, and the tool shows the day to tell your employer by.');
+  }
+  if(left-take>0)items.push('<b>After this leave you would have '+wk(left-take)+' left for this child,</b> to use before '+nice(eighteen)+', the 18th birthday by our count.');
+  else items.push('<b>After this leave you would have used all '+ALL+' weeks for this child.</b>');
+  items.push('<b>The leave is unpaid by law.</b> Acas says some employers offer pay, and that this should be written in the employment contract.');
+  items.push('<b>You must be an employee.</b> Acas says that since 6 April 2026 it does not matter how long you have been in the job.');
+  box(cls,wk(left)+' left for this child, out of '+ALL,items);
+});
+})();
+"""
+PARENTAL_JS = (PARENTAL_JS.replace("__ALL__", str(PL["weeks_per_child"])).replace("__YEAR__", str(PL["weeks_a_year"]))
+               .replace("__AGE__", str(PL["until_age"])).replace("__NOTICE__", str(PL["notice_days"]))
+               .replace("__DELAY__", str(PL["delay_months"])).replace("__REPLY__", str(PL["employer_reply_days"]))
+               .replace("__ACAS__", SRC["acas_parental_leave"]))
+g_pl = f"""
+<h1>Unpaid parental leave: 18 weeks for each child, and how to ask for it</h1>
+<p class="lead">Parents who are employees can take up to {PL["weeks_per_child"]} weeks off work for each child before the child turns {PL["until_age"]}. It is unpaid, it is taken in whole weeks, and since 6 April 2026 it has been a right from the first day in a job. This page sets out who can take it, how much, how to ask and what an employer can and cannot do, in plain English.</p>
+<dl class="facts">
+<div><dt>How much</dt><dd>{PL["weeks_per_child"]} weeks for each child</dd></div>
+<div><dt>In one year</dt><dd>{PL["weeks_a_year"]} weeks for each child, unless the employer agrees to more</dd></div>
+<div><dt>Pay</dt><dd>Unpaid by law. An employer can choose to pay</dd></div>
+<div><dt>Notice</dt><dd>{PL["notice_days"]} days before the first day</dd></div>
+</dl>
+
+<div class="card" id="parental-tool">
+<h2 style="margin-top:0">Work out the weeks left and the dates</h2>
+<label for="pborn">The child's date of birth</label>
+<input type="date" id="pborn">
+<label for="pused">Weeks of this leave already taken for this child<span class="hint">Count weeks taken in any job, not only this one. Do not count maternity, paternity, adoption or shared parental leave.</span></label>
+<input type="number" id="pused" min="0" max="18" step="0.5" value="0" inputmode="decimal">
+<label for="pwant">Weeks you want to take this time</label>
+<input type="number" id="pwant" min="0.5" max="18" step="0.5" value="1" inputmode="decimal">
+<label for="pstart">The first day you want to take off<span class="hint">Optional. Add it to see the day to tell your employer by.</span></label>
+<input type="date" id="pstart">
+<button id="pgo" type="button">Show the weeks and dates</button>
+<div id="pout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h2>What it is</h2>
+<ul>
+<li>Acas says: "Eligible parents have the right to unpaid time off work when they need to look after their children." It calls this "ordinary parental leave or unpaid parental leave".</li>
+<li>GOV.UK gives examples of what it can be used for: to spend more time with your children, to look at new schools, to settle children into new childcare, or to spend more time with family, such as visiting grandparents.</li>
+<li><b>It is unpaid.</b> GOV.UK says: "Parental leave is unpaid." Acas says some employers might offer pay, and that this should be written in the employment contract.</li>
+<li>It is separate from maternity, paternity, adoption and shared parental leave. See our <a href="../maternity-pay-calculator/">maternity</a>, <a href="../paternity-pay-calculator/">paternity</a>, <a href="../adoption-pay-leave-calculator/">adoption</a> and <a href="../shared-parental-leave-pay-calculator/">shared parental leave</a> pages for those.</li>
+</ul>
+
+<h2>Who can take it</h2>
+<p>GOV.UK says an employee qualifies if all of these are true:</p>
+<ul>
+<li>they are named on the child's birth or adoption certificate, or they have or expect to have <b>parental responsibility</b></li>
+<li>they are <b>an employee</b>, not self-employed and not a "worker", for example an agency worker or contractor</li>
+<li>they are not a foster parent, unless they have secured parental responsibility through the courts</li>
+<li>the child is <b>under {PL["until_age"]}</b></li>
+</ul>
+<ul>
+<li><b>No minimum time in the job.</b> Acas says: "From 6 April 2026, employees are eligible for parental leave from the first day of employment." Before that date, an employee needed 1 year with their employer.</li>
+<li><b>Step-parents:</b> Acas says step-parents can also have parental responsibility where it is agreed between all parents.</li>
+<li><b>Separated?</b> Acas says someone who separated from their partner can still take this leave.</li>
+<li><b>Proof:</b> GOV.UK says an employer can ask for proof, like a birth certificate, as long as it is reasonable to do so. It cannot ask for proof each time an employee asks for leave.</li>
+</ul>
+
+<h2>How much leave</h2>
+<ul>
+<li><b>{PL["weeks_per_child"]} weeks for each child.</b> GOV.UK says: "You're entitled to 18 weeks' leave for each child and adopted child, up to their 18th birthday."</li>
+<li><b>{PL["weeks_a_year"]} weeks a year for each child.</b> GOV.UK says each parent can take no more than 4 weeks for each child in a year, unless the employer agrees otherwise.</li>
+<li><b>The limits are for each parent.</b> GOV.UK describes the {PL["weeks_a_year"]} weeks a year as the limit on how much "each parent" can take.</li>
+<li><b>Two children?</b> GOV.UK says the {PL["weeks_per_child"]} weeks, and the {PL["weeks_a_year"]} weeks a year, are for each child.</li>
+<li><b>You do not have to take it all at once.</b></li>
+</ul>
+
+<h2>Whole weeks, and what "a week" means</h2>
+<ul>
+<li><b>Whole weeks, not single days.</b> GOV.UK says you must take the leave as whole weeks, for example 1 week or 2 weeks, unless your employer agrees otherwise or your child is disabled.</li>
+<li><b>If your child is disabled:</b> Acas says you can take the leave in blocks of days or hours if you are entitled to Disability Living Allowance or Personal Independence Payment for the child.</li>
+<li><b>A week is your own working week.</b> GOV.UK says: "A week equals the length of time an employee normally works over 7 days." So for someone who works 3 days a week, one week of this leave is those 3 days.</li>
+<li><b>If your weeks change:</b> GOV.UK says that for someone who works irregular weeks, the number of days in a week is the total number of days they work a year divided by 52.</li>
+</ul>
+
+<h2>If you change jobs</h2>
+<ul>
+<li>GOV.UK says: "Parental leave applies to each child, not to an individual's job."</li>
+<li><b>Weeks you have used stay used.</b> GOV.UK's example: an employee is entitled to 18 weeks and used 10 with a previous employer. They can use up to 8 weeks with their new employer, if they are eligible.</li>
+<li><b>No year to wait in the new job.</b> Acas says the leave has been a right from the first day of employment since 6 April 2026.</li>
+</ul>
+
+<h2>Telling your employer</h2>
+<ul>
+<li><b>Give {PL["notice_days"]} days' notice</b> before the day you want the leave to start.</li>
+<li><b>Give the first day and the last day.</b> GOV.UK says employees must confirm the start and end dates in their notice.</li>
+<li><b>It does not have to be in writing</b> unless your employer asks for that. We think it is worth putting in writing anyway and keeping a copy: that is our tip, not a rule.</li>
+<li><b>Having a baby or adopting?</b> GOV.UK says that if you or your partner are having a baby or adopting, the notice is 21 days before the week the baby or child is expected.</li>
+</ul>
+
+<h2>When an employer can postpone it</h2>
+<ul>
+<li><b>An employer cannot say no.</b> Acas says: "Employers cannot refuse or completely cancel parental leave."</li>
+<li><b>It can postpone the leave,</b> but only with what GOV.UK calls a "significant reason", for example that it would cause serious disruption to the business.</li>
+<li>To postpone, GOV.UK says the employer <b>must write to explain why within {PL["employer_reply_days"]} days</b> of the original request, <b>must suggest a new start date within {PL["delay_months"]} months</b> of the one asked for, and <b>cannot change the amount of leave</b> asked for.</li>
+<li><b>It cannot postpone the leave</b> when it is taken by the father or partner straight after the birth or adoption of a child, or when the delay would mean the employee no longer qualifies.</li>
+</ul>
+
+<h2>Your rights while you are on leave</h2>
+<ul>
+<li>GOV.UK says your employment rights, like holidays and returning to a job, are protected during unpaid parental leave.</li>
+<li><b>Holiday:</b> Acas says you still build up your holiday as usual. Our <a href="../holiday-entitlement-calculator/">holiday entitlement calculator</a> shows the legal minimum.</li>
+<li><b>Going back:</b> Acas says that after up to 4 weeks of parental leave you usually have the right to return to the same job. After more than 4 weeks you have the right to return on the same terms as before. If the employer offers a similar job, it cannot be on worse terms.</li>
+<li><b>Dismissal:</b> Acas says it is against the law for an employer to dismiss someone, or cause them "detriment", because they take parental leave.</li>
+<li>If you have been dismissed, time limits apply. See our <a href="../employment-tribunal-time-limit-calculator/">tribunal time limit calculator</a>.</li>
+</ul>
+
+<h2>For employers</h2>
+<ul>
+<li><b>It is a right from the first day of employment</b> since 6 April 2026. A rule in a handbook that says "after 1 year" is out of date.</li>
+<li><b>You cannot refuse it.</b> You can postpone it only for a significant reason, in writing, within {PL["employer_reply_days"]} days, with a new start date no more than {PL["delay_months"]} months later and the same number of weeks.</li>
+<li><b>Ask for proof once, if at all.</b> GOV.UK says you can ask for proof such as a birth certificate when it is reasonable, but not each time leave is asked for.</li>
+<li><b>Weeks follow the child.</b> A new starter may have used some of the {PL["weeks_per_child"]} weeks in an earlier job. The official pages do not say how you are meant to check.</li>
+<li><b>You can be more generous.</b> GOV.UK says the whole-weeks rule and the {PL["weeks_a_year"]} weeks a year apply unless the employer agrees otherwise, and Acas says some employers choose to pay.</li>
+<li>Thinking about the changes to dismissal rules? See <a href="../employers-unfair-dismissal-2027/">what small employers should do before 1 January 2027</a>.</li>
+</ul>
+
+<h2>If the child's other parent has died</h2>
+<ul>
+<li>A different right, bereaved partner's paternity leave, gives up to 52 weeks of leave in the child's first year. See our <a href="../bereaved-partners-paternity-leave/">guide to bereaved partner's paternity leave</a>.</li>
+</ul>
+
+<h2>Where the official pages differ</h2>
+<ul>
+{PL_DIFFER}
+</ul>
+
+<h2>What the official pages do not say</h2>
+<ul>
+{PL_NOT}
+</ul>
+"""
+faq_pl = [
+    ("What is unpaid parental leave?",
+     "It is unpaid time off work for parents who are employees, to look after their child. Acas calls it ordinary parental leave or unpaid parental leave. GOV.UK says it can be used, for example, to spend more time with your children, look at new schools or settle children into new childcare."),
+    ("How much unpaid parental leave can I take?",
+     "GOV.UK says 18 weeks for each child and adopted child, up to their 18th birthday. Each parent can take no more than 4 weeks for each child in a year, unless the employer agrees otherwise."),
+    ("Is parental leave paid?",
+     "Not by law. GOV.UK says parental leave is unpaid. Acas says some employers might offer pay, and that this should be written in the employment contract."),
+    ("Do I need to have worked for my employer for a year?",
+     "Not any more. Acas says that from 6 April 2026 employees are eligible for parental leave from the first day of employment. Before that they needed 1 year with their employer."),
+    ("How much notice do I have to give for parental leave?",
+     "GOV.UK says employees must give 21 days' notice before the day they want the leave to start, and must confirm the start and end dates. It does not have to be in writing unless the employer asks."),
+    ("Can my employer refuse parental leave?",
+     "Acas says employers cannot refuse or completely cancel parental leave. GOV.UK says an employer can postpone it for a significant reason, such as serious disruption to the business. It must write to explain why within 7 days, suggest a new start date within 6 months and keep the amount of leave the same."),
+    ("Can I take parental leave as single days?",
+     "GOV.UK says the leave must be taken as whole weeks, unless your employer agrees otherwise or your child is disabled. Acas says a parent entitled to Disability Living Allowance or Personal Independence Payment for the child can take it in blocks of days or hours."),
+    ("Does parental leave I took in an old job count?",
+     "Yes. GOV.UK says parental leave applies to each child, not to an individual's job. Its example is an employee who used 10 of their 18 weeks with a previous employer and can use up to 8 weeks with the new one."),
+]
+PL_SOURCES = (
+    f'<p>Sources: the GOV.UK guide to unpaid parental leave (<a href="{SRC["govuk_upl"]}" rel="noopener">overview</a>, '
+    f'<a href="{SRC["govuk_upl_entitlement"]}" rel="noopener">entitlement</a>, <a href="{SRC["govuk_upl_eligibility"]}" rel="noopener">eligibility</a>, '
+    f'<a href="{SRC["govuk_upl_notice"]}" rel="noopener">notice period</a>, <a href="{SRC["govuk_upl_delay"]}" rel="noopener">delaying leave</a>), '
+    f'Acas on <a href="{SRC["acas_parental_leave"]}" rel="noopener">ordinary parental leave</a>, and the government\'s '
+    f'<a href="{SRC["govuk_paternity_factsheet"]}" rel="noopener">factsheet on bereavement, paternity and unpaid parental leave</a>. '
+    f'Checked on {PL_CHECKED}.</p>')
+guide("unpaid-parental-leave/",
+      "Unpaid parental leave: 18 weeks for each child, 4 weeks a year and 21 days' notice",
+      "Plain-English guide to unpaid parental leave: who can take it, 18 weeks for each child up to age 18, the 4 weeks a year limit, the 21 days' notice, when an employer can postpone it, and a tool for the weeks left and the dates.",
+      g_pl, faq_pl, [], PARENTAL_JS, checked=PL_CHECKED, sources_html=PL_SOURCES)
+
 # ---------- Home ----------
 home = f"""
 <h1>Check your job rights, free</h1>
@@ -4919,6 +5135,7 @@ home = f"""
 <a href="adoption-pay-leave-calculator/"><b>Adoption pay and leave calculator</b>The legal minimum adoption pay from your pay: 90% of average pay for 6 weeks, then a set weekly figure for 33 weeks. With when your leave can start and the days to tell your employer by.</a>
 <a href="neonatal-care-leave-pay-calculator/"><b>Neonatal care leave and pay calculator</b>Extra leave when a baby spends 7 full days or more in neonatal care: how many weeks have built up, up to 12, how much the pay is and the last day to take it.</a>
 <a href="bereaved-partners-paternity-leave/"><b>Bereaved partner's paternity leave</b>Up to 52 weeks of leave to care for a child if the child's mother or main adopter dies in the first year. Who can take it, how to tell an employer, and a tool for the dates.</a>
+<a href="unpaid-parental-leave/"><b>Unpaid parental leave</b>Up to 18 weeks off for each child before they turn 18, a right from the first day in a job. Who can take it, the 4 weeks a year limit, the 21 days' notice, and a tool for the weeks left.</a>
 <a href="unfair-dismissal-changes-2027/"><b>The other changes</b>The limit on compensation goes, written reasons after 6 months, spent convictions, and 6 months to claim. With a tool for your own date.</a>
 </div>
 
@@ -4953,7 +5170,7 @@ urls = [""] + [p for p, _ in ALL_PAGES] + [SHOP_PATH]
 # Pages whose facts were read on a later day than CHECKED carry their own date.
 LASTMOD = {"how-to-dismiss-an-employee-fairly/": "2026-12-01", "neonatal-care-leave-pay-calculator/": "2026-12-01",
            "paternity-pay-calculator/": "2026-12-01", "shared-parental-leave-pay-calculator/": "2026-12-01", "adoption-pay-leave-calculator/": "2026-12-01",
-           "bereaved-partners-paternity-leave/": "2026-12-01"}
+           "bereaved-partners-paternity-leave/": "2026-12-01", "unpaid-parental-leave/": "2026-12-01"}
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in urls:

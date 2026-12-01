@@ -708,6 +708,9 @@ SRC_UC_DRP = "https://directpayment.universal-credit.service.gov.uk/"  # the App
 SRC_DHS_POLICY = "https://www.gov.uk/government/consultations/consultation-on-a-reformed-decent-homes-standard-for-social-and-privately-rented-homes/outcome/the-new-decent-homes-standard-policy-statement"  # 28 January 2026, read 1 December 2026
 SRC_DHS_RESPONSE = "https://www.gov.uk/government/consultations/consultation-on-a-reformed-decent-homes-standard-for-social-and-privately-rented-homes/outcome/consultation-on-a-reformed-decent-homes-standard-for-social-and-privately-rented-homes-government-response"  # 28 January 2026
 SRC_ALARMS = "https://www.gov.uk/government/publications/smoke-and-carbon-monoxide-alarms-explanatory-booklet-for-landlords/the-smoke-and-carbon-monoxide-alarm-england-regulations-2015-qa-booklet-for-the-private-rented-sector-landlords-and-tenants"  # updated 29 July 2022, read 1 December 2026
+SRC_HMO = "https://www.gov.uk/house-in-multiple-occupation-licence"  # no date shown, read 1 December 2026
+SRC_HMO_GUIDE = "https://www.gov.uk/government/publications/houses-in-multiple-occupation-and-residential-property-licensing-reform-guidance-for-local-housing-authorities"  # last updated 9 October 2019
+SRC_HMO_PDF = "https://assets.publishing.service.gov.uk/media/5f7f254ad3bf7f01936c0bb3/HMOs_and_residential_property_licensing_reforms_guidance.pdf"  # read in full through the read-official-pdf workflow, 1 December 2026
 
 # Landlord register: the 9 regions and their 3-month sign-up windows, read from the GOV.UK guidance
 # (table "region registration periods") on the CHECKED date. Each row: region, first day, last day.
@@ -4394,6 +4397,115 @@ $('algo').addEventListener('click',function(){
         "sources": [(SRC_ALARMS, "Smoke and carbon monoxide alarm regulations: guidance for landlords and tenants (updated 29 July 2022)"),
                     (SRC_SAFETY, "Private renting: your landlord's safety responsibilities")],
     },
+    {
+        "path": "hmo-licence-landlords/",
+        "short": "HMO licences",
+        "card": "For landlords: what counts as an HMO, when a licence is needed, how long it lasts, the conditions including minimum bedroom sizes, and the fines. With a bedroom size checker.",
+        "title": "HMO licence: when landlords need one, and the minimum bedroom sizes (England)",
+        "desc": "For landlords in England: what an HMO is, when a large HMO needs a licence, council licensing schemes, how long a licence lasts, the conditions, the minimum bedroom sizes of 6.51, 10.22 and 4.64 square metres, and the fines. With a bedroom size checker.",
+        "h1": "HMO licences: what a landlord needs to know",
+        "lead": "A house share let to 5 or more people from more than one household needs a licence from the council, and some councils license smaller ones too. This page sets out what GOV.UK and the government's licensing guidance say, with a checker for the minimum bedroom sizes.",
+        "checked": "1 December 2026",
+        "checked_iso": "2026-12-01",
+        "facts": [("An HMO", "At least 3 people, not from 1 household"),
+                  ("Licence needed", "5 or more people, more than 1 household, sharing facilities"),
+                  ("Lasts", "Up to 5 years, fee set by the council"),
+                  ("Bedrooms", "At least 6.51 m² for one person over 10")],
+        "tool": """
+<h2>Check a bedroom</h2>
+<div class="card">
+<label for="hmarea">Floor area of the room, in square metres (leave out parts where the ceiling is under 1.5 metres)</label>
+<input type="number" id="hmarea" min="0" step="0.01" inputmode="decimal">
+<label for="hmwho">Who will sleep in it?</label>
+<select id="hmwho"><option value="1">One person aged over 10</option><option value="2">Two people aged over 10</option><option value="c">One child under 10</option></select>
+<button id="hmgo" type="button">Check the size</button>
+</div>
+<div id="hmout" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var MIN={'1':6.51,'2':10.22,'c':4.64};
+$('hmgo').addEventListener('click',function(){
+  var a=parseFloat($('hmarea').value),w=$('hmwho').value,m=MIN[w],out=$('hmout');
+  if(!(a>0)){out.innerHTML='<div class="result warn"><div class="big">Please enter the floor area.</div></div>';return;}
+  var ok=a>=m,h='<li>The guidance gives a minimum of '+m+' m² for this use in a licensed HMO.</li>';
+  if(a<4.64)h+='<li>It says a room of less than 4.64 m² may not be used as sleeping accommodation at all, and the council must be told about it.</li>';
+  h+='<li>Our own check against the national minimums. The council can set other conditions in the licence.</li>';
+  out.innerHTML='<div class="result'+(ok?'':' warn')+'"><div class="big">'+(ok?'Meets the minimum size':'Too small for this use')+'</div><ul>'+h+'</ul></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>What an HMO is</h2>
+<ul>
+<li>GOV.UK says a house in multiple occupation "is a property rented out by at least 3 people who are not from 1 'household' (for example a family)", who share facilities such as the bathroom and kitchen.</li>
+</ul>
+
+<h2>When you need a licence</h2>
+<ul>
+<li><b>Large HMOs.</b> GOV.UK says you need a licence if the property is rented to 5 or more people who form more than 1 household, some or all tenants share toilet, bathroom or kitchen facilities, and at least 1 tenant pays rent.</li>
+<li><b>Smaller ones.</b> It says: "Even if your property is smaller and rented to fewer people, you may still need a licence depending on the area." Check with your council.</li>
+<li><b>Each property.</b> It says you need a separate licence for each HMO, and a managing agent can apply for you.</li>
+</ul>
+
+<h2>How long it lasts and the fee</h2>
+<ul>
+<li>GOV.UK says: "A licence is valid for a maximum of 5 years." It says you must renew before it runs out.</li>
+<li>It says the fee is set by the council.</li>
+</ul>
+
+<h2>What the council checks</h2>
+<ul>
+<li>GOV.UK says the council checks that the house is suitable for the number of occupants, and that the manager, you or an agent, is "fit and proper", for example with no criminal record or breach of landlord laws.</li>
+<li><b>Conditions.</b> It says licence conditions include sending the council an updated gas safety certificate every year, installing and maintaining smoke alarms, and providing safety certificates for electrical appliances when asked. The council can add others. See <a href="../smoke-and-carbon-monoxide-alarms/">smoke and carbon monoxide alarms</a> and <a href="../landlord-gas-and-electrical-safety/">gas and electrical safety</a>.</li>
+<li><b>Rubbish.</b> The government's licensing guidance says licensed HMOs must follow the council's scheme for storing and disposing of rubbish, if it has one.</li>
+</ul>
+
+<h2>Minimum bedroom sizes</h2>
+<ul>
+<li>The government's licensing guidance says licences must set these minimum floor areas for rooms used for sleeping:
+<ul><li>6.51 m² for one person over 10 years of age;</li><li>10.22 m² for two persons over 10 years;</li><li>4.64 m² for one child under the age of 10 years.</li></ul></li>
+<li>It says a room of less than 4.64 m² may not be used as sleeping accommodation, and the landlord must tell the council about any such room.</li>
+<li>It says the area is measured wall to wall, leaving out any part where the ceiling is less than 1.5m high, and that shared space elsewhere cannot make up for a small bedroom.</li>
+</ul>
+
+<h2>Fines</h2>
+<ul>
+<li>GOV.UK says: "You could get an unlimited fine for renting out an unlicensed HMO".</li>
+<li>For breaking a licence condition, such as letting a room that is too small for sleeping, the 2018 licensing guidance says the licence holder could get an unlimited fine, or a financial penalty of up to £30,000 instead of prosecution. That guidance is from before the Renters' Rights Act 2025, and we have not checked whether that figure has changed.</li>
+</ul>
+
+<h2>Our own tips</h2>
+<ul>
+<li>Measure every bedroom and keep the figures with the licence.</li>
+<li>Diary the licence end date and the yearly gas certificate for the council.</li>
+<li>Ask your council whether it runs a licensing scheme for smaller HMOs or all rented homes.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "GOV.UK says a licence lasts up to 5 years and the council wants an updated gas certificate every year. The pack has no licence form, because each council has its own. Its key dates tracker keeps the licence end date and the certificate dates for every property.", ["Key dates tracker for all your tenancies, in Excel"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>The fee.</b> Each council sets its own.</li>
+<li><b>Which areas</b> license smaller HMOs or all rented homes. Ask the council.</li>
+</ul>
+""",
+        "faq": [("When does a landlord need an HMO licence?",
+                 "GOV.UK says when the property is rented to 5 or more people forming more than 1 household, some or all share a toilet, bathroom or kitchen, and at least 1 pays rent. Some councils also license smaller HMOs."),
+                ("How long does an HMO licence last?",
+                 "GOV.UK says a maximum of 5 years, with a fee set by the council."),
+                ("What are the minimum bedroom sizes in an HMO?",
+                 "The government's licensing guidance says 6.51 m² for one person over 10, 10.22 m² for two people over 10 and 4.64 m² for a child under 10. A room under 4.64 m² may not be used for sleeping."),
+                ("What is the fine for an unlicensed HMO?",
+                 "GOV.UK says you could get an unlimited fine for renting out an unlicensed HMO."),
+                ("Do I need to send the council a gas safety certificate?",
+                 "GOV.UK says licence conditions include sending the council an updated gas safety certificate every year.")],
+        "sources": [(SRC_HMO, "House in multiple occupation licence"),
+                    (SRC_HMO_GUIDE, "Houses in multiple occupation and residential property licensing reform: guidance for local housing authorities (last updated 9 October 2019)"),
+                    (SRC_HMO_PDF, "The same guidance as a PDF")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -4730,7 +4842,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

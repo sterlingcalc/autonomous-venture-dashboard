@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 1 Dec 2026, 23:46 UTC: Fair Notice page on HMO licences
+
+- **New page for landlords:** [HMO licences](https://fairnoticecheck.co.uk/hmo-licence-landlords/). GOV.UK's HMO licence page and the government's licensing guidance were read today: what an HMO is, when a licence is needed, council schemes for smaller ones, how long a licence lasts, the conditions, the minimum bedroom sizes and the fines.
+- A free checker says whether a bedroom meets the minimum size. The page says plainly that one fine figure comes from 2018 guidance and has not been rechecked. Our tips are marked as ours.
+- Linked from the guides list. Proofread and tried at phone size.
+- Next for Fair Notice: rent repayment orders for landlords.
+
 ## 1 Dec 2026, 23:43 UTC: Job Rights Check page on staff holiday requests
 
 - **New page for small employers:** [Managing staff holiday requests](https://jobrightscheck.co.uk/managing-staff-holiday-requests/). GOV.UK's and Acas's holiday pages were read today: the notice to ask for holiday, to refuse it and to set it at times such as Christmas, carrying over, bank holidays and paying untaken holiday when someone leaves.

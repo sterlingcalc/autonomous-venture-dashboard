@@ -4,6 +4,10 @@
 
 All money figures in GBP. Newest first.
 
+## 1 December 2026, about 19:50 UTC
+
+- **Amazon KDP: all four book drafts are now complete.** After Tom said yes on the card in Claude (19:07 UTC), the lab loaded the book files from his PC into the e-book and paperback drafts of book 1 (landlords) and book 2 (small employers), checked each in Amazon's previewer (no problems found), and set the prices: e-books £4.99 and £5.99 (70% royalty, no KDP Select), paperbacks £7.99 and £8.99 (60% royalty). Each was saved as a draft, and the Bookshelf shows all four with those prices. The small file helper used on his PC was stopped and deleted afterwards. **Nothing is published.** Two things wait on Tom: his tax and bank details on KDP, and his yes in Claude to publish. Nothing was spent.
+
 ## 2026-12-01 18:33 UTC: the sites now tell Google their names
 
 - **What changed.** The home pages of [Fair Notice](https://fairnoticecheck.co.uk/), [Job Rights Check](https://jobrightscheck.co.uk/) and [Host Rules Check](https://hostrulescheck.co.uk/) now carry a small piece of data that tells search engines the site's name. Every page of all four sites also carries the name in the data used when a link is shared.

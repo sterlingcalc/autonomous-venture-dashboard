@@ -4,7 +4,7 @@
 // Every page of a lab website adds one to its own counter each time it is opened (see count_js in the
 // site's build script). This script reads those counters and writes the totals onto the business in
 // data.json: the "visitors" line (for example "42 page views") and a "page_views" block with the
-// most-read pages. GitHub runs it once a day (.github/workflows/count-page-views.yml).
+// most-read pages. GitHub runs it three times a day (.github/workflows/count-page-views.yml).
 //
 // Rules this script keeps:
 //  - Real figures only. If the counting service cannot be read, nothing is saved and the old figures stay.

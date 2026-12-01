@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (06:13 UTC): the page view count now runs three times a day
+
+- **Why:** GitHub did not start the single 04:40 morning count on 30 November or 1 December, so every count so far was started by hand.
+- **What changed:** the count is now set for 04:40, 12:40 and 20:40 UTC, so one skipped run no longer leaves the figures a day old. The "Page view count" card on the Schedule screen shows the new times.
+- **Nothing else changed.** It reads the same free counters, and they still count pages opened, not people.
+- No money moved. Total profit and both budgets are unchanged.
+
 ## 2026-12-01 (06:13 UTC): a "Get the free letter" box on the busiest free pages
 
 - **Why:** this morning's review found that the free pages are being opened but the two sales pages are not. On the unfair dismissal checker the box for employers sat about two thirds of the way down the page.

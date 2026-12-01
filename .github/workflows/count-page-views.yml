@@ -1,6 +1,6 @@
 name: Count page views
 
-# Once a day, reads how many times each page of the lab's websites has been opened and saves the totals
+# Three times a day, reads how many times each page of the lab's websites has been opened and saves the totals
 # onto each business in data.json, so the dashboard shows them (tools/page-views.mjs).
 # The pages add to free counters on abacus.jasoncameron.dev, which needs no account and no keys.
 # If the counting service cannot be read, nothing is saved and the old figures stay.
@@ -8,7 +8,9 @@ name: Count page views
 # to a spare counter called self-test (never to a real page) and reads it back.
 on:
   schedule:
-    - cron: "40 4 * * *"
+    # 04:40, 12:40 and 20:40 UTC. Three times, because GitHub often skips a timed run on a free repository
+    # (it did not start the single 04:40 run on 30 Nov or 1 Dec 2026). The Schedule card in data.json says the same.
+    - cron: "40 4,12,20 * * *"
   workflow_dispatch:
     inputs:
       self_test:

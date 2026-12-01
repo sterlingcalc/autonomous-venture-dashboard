@@ -2486,7 +2486,7 @@ home = f"""
 <p>Private tenants who have had a notice and want to know where they stand, and landlords who want to get their dates right before sending one. It covers private renting in England only.</p>
 <p>Landlords: start with the <a href="landlord-checklist-renters-rights-act/">checklist for private landlords</a>, which puts every rule on this site in one list.</p>
 <p>Worried about your job? Our sister site <a href="https://jobrightscheck.co.uk/">Job Rights Check</a> has a free checker for the unfair dismissal rule that changes on 1 January 2027.</p>
-<p>Let a holiday home or a room to visitors? Our sister site <a href="https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/">Host Rules Check</a> shows which places in the UK charge a visitor levy and what a host must do.</p>
+<p>Let a holiday home or a room to visitors? Our sister site <a href="https://hostrulescheck.co.uk/">Host Rules Check</a> shows which places in the UK charge a visitor levy and what a host must do.</p>
 """
 page("", "Fair Notice: free eviction notice and rent increase checkers for England",
      "Free plain-English checkers for the renting rules that began in England on 1 May 2026. Check eviction notice periods and rent increase dates in seconds.",

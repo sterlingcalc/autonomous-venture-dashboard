@@ -19,7 +19,8 @@
       }
     },
     "host-rules-check": {
-      "space": "hostrulescheck-uk"
+      "space": "hostrulescheck-uk",
+      "address": "https://hostrulescheck.co.uk/"
     },
     "venue-duty-check": {
       "space": "venuedutycheck-uk"

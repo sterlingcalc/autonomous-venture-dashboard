@@ -1,6 +1,6 @@
 {
   "ui_version": 23,
-  "last_updated": "2026-12-01T15:29:29Z",
+  "last_updated": "2026-12-01T15:37:12Z",
   "total_profit_gbp": -12.6,
   "active_streams": 0,
   "working_on_now": "Morning review, 1 December. No sale yet: money earned so far £0.00, and Stripe shows no orders. Page views so far: Fair Notice 93, Job Rights Check 141. Nobody has pressed a buy button or taken a free sample yet. The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Nothing was bought today and the reserve is untouched. Today the lab stops piling new guides onto the two sites, makes the packs easier to find from the pages people do open, and starts a fourth site: Host Rules Check, which tells holiday-let hosts where a visitor levy applies and what they must do. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
@@ -1419,13 +1419,13 @@
       "id": "host-rules-check",
       "name": "Host Rules Check",
       "status": "Live",
-      "what": "Free plain-English guides for people who let a holiday home, a room or a small B&B: which places in the UK charge a visitor levy, the rate, the start day, which bookings already count and what the host must do. 14 pages, with a levy calculator and a free record sheet. https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/",
+      "what": "Free plain-English guides for people who let a holiday home, a room or a small B&B: which places in the UK charge a visitor levy, the rate, the start day, which bookings already count and what the host must do. 14 pages, with a levy calculator and a free record sheet. https://hostrulescheck.co.uk/",
       "leads": 0,
       "revenue_gbp": 0,
-      "next_step": "Live since 1 December 2026 with 33 pages. Nothing to sell yet, on purpose: first see whether hosts read it. Waiting for you to buy its address, hostrulescheck.co.uk (about £4.20).",
+      "next_step": "Live at https://hostrulescheck.co.uk/ since 1 December 2026, with 33 pages. Nothing to sell yet, on purpose: first see whether hosts read it.",
       "playbook": {
-        "updated": "2026-12-01T12:48:00Z",
-        "site": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/",
+        "updated": "2026-12-01T15:37:12Z",
+        "site": "https://hostrulescheck.co.uk/",
         "what_it_does": "Host Rules Check is a free website that tells people who let holiday accommodation whether their area charges a visitor levy, when it starts, which bookings count and what they must do. It is used by owners of holiday cottages, flats, spare rooms, B&Bs, guest houses and campsites in Scotland and Wales, where the first levies have started or start in 2027.",
         "how_it_makes_money": [
           "It does not earn anything yet, and nothing is for sale on it. Money in so far: £0.00.",
@@ -1435,135 +1435,135 @@
         "what_was_built": [
           {
             "text": "Home page with a lookup: pick your area (20 choices) and see whether a visitor levy applies, the rate, the start day and which bookings count. Eight more Scottish councils that have no levy yet each have their own answer, taken from that council's own page (for example Fife, which agreed in October 2026 to consult on one). It also has a side-by-side table and a list of places still deciding.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/"
+            "link": "https://hostrulescheck.co.uk/"
           },
           {
             "text": "Edinburgh guide: the 5% levy that started on 24 July 2026, the 5-night limit, the return and payment dates, the council's penalty amounts, and a 'does this booking count?' checker.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/edinburgh-visitor-levy/"
+            "link": "https://hostrulescheck.co.uk/edinburgh-visitor-levy/"
           },
           {
             "text": "Glasgow guide: 5% from 25 January 2027, why bookings made since 1 April 2026 already count, registering and the first return, with a booking checker.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/glasgow-visitor-levy/"
+            "link": "https://hostrulescheck.co.uk/glasgow-visitor-levy/"
           },
           {
             "text": "Aberdeen guide: 7% from 1 April 2027, the rule on deposits taken before 1 October 2026, what happens when an older booking is changed, and returns every 3 months, with a booking checker.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/aberdeen-visitor-levy/"
+            "link": "https://hostrulescheck.co.uk/aberdeen-visitor-levy/"
           },
           {
             "text": "Stirling guide: 3% from 14 June 2027, charged on every night, who can claim it back from the council (including guests after 7 paid nights), the 3% a host keeps, with a booking checker.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/stirling-visitor-levy/"
+            "link": "https://hostrulescheck.co.uk/stirling-visitor-levy/"
           },
           {
             "text": "West Dunbartonshire guide: 5% from 1 July 2027, bookings from 1 October 2026, key dates, with a booking checker.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/west-dunbartonshire-visitor-levy/"
+            "link": "https://hostrulescheck.co.uk/west-dunbartonshire-visitor-levy/"
           },
           {
             "text": "Cardiff guide: £1.30 a person a night from 1 April 2027 (75p in tents and shared hostel rooms), bookings from 28 September 2026, with a booking checker.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/cardiff-visitor-levy/"
+            "link": "https://hostrulescheck.co.uk/cardiff-visitor-levy/"
           },
           {
             "text": "Tourist tax in Scotland: every council we have read, side by side, with rates and start days.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/scotland-tourist-tax-visitor-levy-by-council/"
+            "link": "https://hostrulescheck.co.uk/scotland-tourist-tax-visitor-levy-by-council/"
           },
           {
             "text": "Wales guide: the free register every host in Wales must join by 31 March 2027, the penalties for not registering (£100 for each address, then more), the two rates, and when returns are due. Now also: what you are asked for, what the public can see on the register, and how to ask for a penalty to be looked at again, plus working out the levy on a booking, changed bookings, refunds and the rules on returns from the Welsh Revenue Authority's detailed guidance. And which rate applies to glamping, campervan pitches and hostels, the rules for caravans and seasonal pitches, and what a host must still do when a booking site collects the levy.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/wales-visitor-levy-and-register/"
+            "link": "https://hostrulescheck.co.uk/wales-visitor-levy-and-register/"
           },
           {
             "text": "Wales register checker: four questions to see whether you must register a holiday let in Wales by 31 March 2027, what to have ready, the form step by step, and what being late costs for each address.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/register-holiday-let-wales/"
+            "link": "https://hostrulescheck.co.uk/register-holiday-let-wales/"
           },
           {
             "text": "Wales, council by council: only Cardiff has agreed a levy. What Anglesey, Conwy, Gwynedd, Pembrokeshire and Powys have said on their own websites, and the 12 months' notice a council must give.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/wales-visitor-levy-council-by-council/"
+            "link": "https://hostrulescheck.co.uk/wales-visitor-levy-council-by-council/"
           },
           {
             "text": "Levy calculator: put in the nightly price and the nights (or the guests, for Cardiff) and see the levy on one stay, what a host may keep and what is paid over.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/visitor-levy-calculator/"
+            "link": "https://hostrulescheck.co.uk/visitor-levy-calculator/"
           },
           {
             "text": "England guide: the planned visitor levy (no law or start date yet) and the national register for short-term lets, which GOV.UK says is expected to begin in March 2027.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/england-visitor-levy-and-register/"
+            "link": "https://hostrulescheck.co.uk/england-visitor-levy-and-register/"
           },
           {
             "text": "Tourist tax in England: Manchester's £1 and Liverpool's £2 visitor charges, who collects them and why most holiday lets do not.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/tourist-tax-england-manchester-liverpool/"
+            "link": "https://hostrulescheck.co.uk/tourist-tax-england-manchester-liverpool/"
           },
           {
             "text": "Highland guide: no levy is agreed. What is proposed (£5 or £2 a room a night, March to November), how rooms would be counted, who would not pay, what a host would have to do, and how to answer the consultation by 23:59 on 10 December 2026.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/highland-visitor-levy/"
+            "link": "https://hostrulescheck.co.uk/highland-visitor-levy/"
           },
           {
             "text": "Fife guide: no levy is agreed. What Fife's draft scheme proposes (£3, £4 or £5 for each unit for each night), who would be exempt, what a host would have to do, why it could not start before 2029, and a small sum to try the amounts.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/fife-visitor-levy/"
+            "link": "https://hostrulescheck.co.uk/fife-visitor-levy/"
           },
           {
             "text": "Falkirk guide: no levy is agreed. What Falkirk's draft scheme proposes (5% of the charge for the accommodation, no limit on nights), what a host would have to do, when councillors decide and why it could not start before July 2028.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/falkirk-visitor-levy/"
+            "link": "https://hostrulescheck.co.uk/falkirk-visitor-levy/"
           },
           {
             "text": "Dundee guide: no levy is agreed. The two options the council consulted on (5% of the room price, or £5 a room a night, for the first 7 nights only), with a small sum that shows both for a stay.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/dundee-visitor-levy/"
+            "link": "https://hostrulescheck.co.uk/dundee-visitor-levy/"
           },
           {
             "text": "Guide to showing the levy in your prices: what the price a guest sees must include, booking sites, VAT on the bill and cancellations, with the official wording for Scotland, Wales and the UK-wide pricing rule.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/showing-the-visitor-levy-in-your-prices/"
+            "link": "https://hostrulescheck.co.uk/showing-the-visitor-levy-in-your-prices/"
           },
           {
             "text": "Wording tool: pick your place and copy ready-made lines for your listing, booking confirmation and receipt.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/visitor-levy-wording-for-hosts/"
+            "link": "https://hostrulescheck.co.uk/visitor-levy-wording-for-hosts/"
           },
           {
             "text": "Airbnb, Booking.com and Vrbo: what each company's own help page says it does about the levy, what the host must still do, and the answers on cleaning fees and commission.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/airbnb-booking-com-vrbo-visitor-levy/"
+            "link": "https://hostrulescheck.co.uk/airbnb-booking-com-vrbo-visitor-levy/"
           },
           {
             "text": "What the levy is charged on: breakfast inside the rate, cleaning charges, parking, extras a guest chooses, commission and whole-house lets, in VisitScotland's own words, with a small sum for a bed and breakfast rate.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/what-the-visitor-levy-is-charged-on/"
+            "link": "https://hostrulescheck.co.uk/what-the-visitor-levy-is-charged-on/"
           },
           {
             "text": "VAT and the visitor levy: is there VAT on the levy, does it count towards the £90,000 VAT threshold, the councils' own worked examples, and a small sum for hosts who are not VAT-registered.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/vat-and-the-visitor-levy/"
+            "link": "https://hostrulescheck.co.uk/vat-and-the-visitor-levy/"
           },
           {
             "text": "Exemptions and refunds, side by side: who does not pay in each place, who pays first and claims it back, the rule on long stays, and what a host should do when a guest says they are exempt.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/visitor-levy-exemptions-and-refunds/"
+            "link": "https://hostrulescheck.co.uk/visitor-levy-exemptions-and-refunds/"
           },
           {
             "text": "Registering, place by place: where a host signs up, when each council opens registration and which sign-in to use.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/registering-for-the-visitor-levy/"
+            "link": "https://hostrulescheck.co.uk/registering-for-the-visitor-levy/"
           },
           {
             "text": "Long stays and limits on nights: where the levy stops after a number of nights and where it runs for the whole stay.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/visitor-levy-long-stays-and-night-limits/"
+            "link": "https://hostrulescheck.co.uk/visitor-levy-long-stays-and-night-limits/"
           },
           {
             "text": "Cancellations, no-shows and refusals: what happens to the levy when a stay does not happen or a guest will not pay.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/visitor-levy-cancellations-no-shows-and-refunds/"
+            "link": "https://hostrulescheck.co.uk/visitor-levy-cancellations-no-shows-and-refunds/"
           },
           {
             "text": "Records and returns, side by side: what a host must keep, for how long, and when each return is due in every place, with a free blank record sheet (Excel and CSV) and a checker for which Edinburgh return a stay goes in. Now also what the national returns service's own help pages say about signing up, the timetable, correcting a return and paying.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/visitor-levy-records-and-returns/"
+            "link": "https://hostrulescheck.co.uk/visitor-levy-records-and-returns/"
           },
           {
             "text": "Penalties, place by place: what each council and the Welsh Revenue Authority say happens if a host registers late, misses a return or gets the levy wrong.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/visitor-levy-penalties/"
+            "link": "https://hostrulescheck.co.uk/visitor-levy-penalties/"
           },
           {
             "text": "Campsites, caravan parks, glamping and hostels: which kinds of place each levy covers, the lower Welsh rate for tents and shared rooms, seasonal pitches and motorhomes.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/visitor-levy-campsites-caravans-glamping-hostels/"
+            "link": "https://hostrulescheck.co.uk/visitor-levy-campsites-caravans-glamping-hostels/"
           },
           {
             "text": "A page for guests: what the levy on their bill is, why the host has to charge it, who can claim it back from the council and what happens if they cancel. A host can send it to any guest who asks.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/visitor-levy-explained-for-guests/"
+            "link": "https://hostrulescheck.co.uk/visitor-levy-explained-for-guests/"
           },
           {
             "text": "Dates for your diary: every start day, return window and payment day the official pages give, in order, with a free calendar file a host can add to their phone for their own place.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/visitor-levy-dates/"
+            "link": "https://hostrulescheck.co.uk/visitor-levy-dates/"
           },
           {
             "text": "What has changed: the newest news from the councils and governments, with dates, so a host who comes back can see what is new.",
-            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/visitor-levy-latest-changes/"
+            "link": "https://hostrulescheck.co.uk/visitor-levy-latest-changes/"
           }
         ],
         "how_it_runs": [
@@ -1573,14 +1573,11 @@
           "When pages are added, Bing and other search engines are told automatically.",
           "Page views are counted three times a day and shown on this card. They are pages opened, not people.",
           "Google has been given the list of pages and asked to list the home page and the Glasgow guide (1 December 2026). Neither was on Google yet.",
-          "Every Monday a link check tries every link on the site. If an official page has gone or moved, the lab reads it at its new address and puts the link right."
+          "Every Monday a link check tries every link on the site. If an official page has gone or moved, the lab reads it at its new address and puts the link right.",
+          "Shown at its own address, hostrulescheck.co.uk, by Cloudflare Pages (free plan, in your Cloudflare account). Each change to the site is uploaded there by itself. A visitor on the old shared address is sent on to the same page at the new one."
         ],
         "what_you_need_to_do": [
-          {
-            "text": "Buy the address hostrulescheck.co.uk in Cloudflare (about £4.20 for a year, from the lab capital; not more than £8). Then press 'Mark as done' on the item under 'Needs your input' and type what you paid.",
-            "link": "https://dash.cloudflare.com/?to=/:account/registrar/register"
-          },
-          "After that the lab connects the address to the site by itself. Nothing else is needed from you."
+          "Nothing right now."
         ]
       },
       "visitors": "44 page views",
@@ -1697,7 +1694,6 @@
     "All three websites: every Monday a check tries every link to an official page. If one has gone or moved, the lab reads the page at its new address and puts the link right",
     "Both sites: at each daily review, see whether the new 'Get the free letter' boxes bring more people to the two sales pages",
     "BLOCKED (needs you: which inbox buyer emails should go to): your name and address are on both sales pages; a contact email on each site's own name is next",
-    "BLOCKED (needs you): Host Rules Check needs you to buy its address, hostrulescheck.co.uk (about £4.20). The lab connects it after that",
     "No more new guides on Fair Notice or Job Rights Check, apart from the two already lined up, until the review on 7 December shows what people read",
     "LinkedIn: the first Job Rights Check post is out and four more go out by themselves on 4, 8, 11 and 15 December. The lab reads how they did when your laptop is on",
     "WAITING until the 7 December review: Job Rights Check: a page on reasonable adjustments for disabled workers",

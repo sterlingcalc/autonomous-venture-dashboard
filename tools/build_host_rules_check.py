@@ -12,10 +12,16 @@ import json
 import os
 import re
 
-# The site is on the shared free address until it has an address of its own (see CLAUDE.md, "Own website addresses").
-HOST = "sterlingcalc.github.io"
-SITE_PATH = "/autonomous-venture-dashboard/sites/host-rules-check/"
+# The site has had its own address since 1 December 2026. It is still built into sites/host-rules-check/ in this
+# repository, and Cloudflare Pages shows that folder at the address below (see CLAUDE.md, "Own website addresses").
+HOST = "hostrulescheck.co.uk"
+SITE_PATH = "/"
 BASE = "https://" + HOST + SITE_PATH
+# Where the same pages still sit on the free shared address. A visitor who lands there is sent on to BASE.
+OLD_HOST = "sterlingcalc.github.io"
+OLD_PATH = "/autonomous-venture-dashboard/sites/host-rules-check/"
+MOVE_JS = ("(function(){try{var l=location;if(l.hostname==='" + OLD_HOST + "'&&l.pathname.indexOf('" + OLD_PATH + "')===0)"
+           "l.replace('" + BASE + "'+l.pathname.slice(" + str(len(OLD_PATH)) + ")+l.search+l.hash);}catch(e){}})();")
 OUT = os.path.join(os.path.dirname(__file__), "..", "sites", "host-rules-check")
 SITE_ID = "host-rules-check"
 CHECKED = "1 December 2026"
@@ -48,8 +54,8 @@ def count_js(path):
             "{mode:'no-cors',credentials:'omit',keepalive:true}).catch(function(){});}catch(e){}})();")
 
 
-def page(path, title, desc, body, depth, script="", head=""):
-    up = "../" * depth
+def page(path, title, desc, body, depth, script="", head="", not_found=False):
+    up = BASE if not_found else "../" * depth
     url = BASE + path
     doc = f"""<!doctype html>
 <html lang="en-GB">
@@ -59,6 +65,7 @@ def page(path, title, desc, body, depth, script="", head=""):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
+<script>{MOVE_JS}</script>
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="website">
@@ -90,6 +97,15 @@ def page(path, title, desc, body, depth, script="", head=""):
 </html>
 """
     full = os.path.join(OUT, path, "index.html")
+    if not_found:
+        # The "page not found" page. Cloudflare Pages shows 404.html for any address that does not exist, at that
+        # address, so every link on it is a full address (up is BASE). Without this file Cloudflare shows the home
+        # page for every wrong address, as if it were a real page. It is kept out of search engines and is not counted.
+        doc = doc.replace(f'<link rel="canonical" href="{url}">\n', '<meta name="robots" content="noindex">\n')
+        doc = doc.replace(f'<meta property="og:url" content="{url}">\n', "")
+        doc = doc.replace(f"<script>{count_js(path)}</script>\n", "")
+        assert 'rel="canonical"' not in doc and "abacus" not in doc and 'content="noindex"' in doc
+        full = os.path.join(OUT, "404.html")
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", encoding="utf-8") as f:
         f.write(doc)
@@ -4131,4 +4147,23 @@ with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     for u in urls:
         f.write(f"  <url><loc>{BASE}{u}</loc><lastmod>{CHECKED_ISO}</lastmod></url>\n")
     f.write("</urlset>\n")
+
+# ---------- The "page not found" page (404.html) ----------
+page("", "Page not found | Host Rules Check",
+     "That page is not on Host Rules Check. Here are the free visitor levy lookup, calculator and guides for hosts.",
+     f"""<h1>We could not find that page</h1>
+<p class="lead">The address may have been typed wrongly, or the page may have moved. Everything on Host Rules Check is one press away from here.</p>
+<h2>Free tools</h2>
+<div class="tools">
+<a href="{BASE}#lookup"><b>Does my place charge a visitor levy?</b>The lookup, and every place this site follows.</a>
+<a href="{BASE}visitor-levy-calculator/"><b>Visitor levy calculator</b>Work out the levy on one stay, using each council's own published rate.</a>
+<a href="{BASE}visitor-levy-dates/"><b>Dates for your diary</b>Every start day and return date in order.</a>
+</div>
+<h2>Guides</h2>
+<p>Every guide is listed on the <a href="{BASE}#guides">home page</a>.</p>
+""", 0, not_found=True)
+
+# ---------- robots.txt: tells search engines that every page may be read, and where the page list is ----------
+with open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8") as f:
+    f.write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n")
 print("built", len(urls), "pages")

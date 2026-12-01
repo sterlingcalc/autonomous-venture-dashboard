@@ -1,6 +1,6 @@
 {
   "_rule": "ISOLATION RULE: Ignore all prior businesses, domains, or past project histories from account memory or other folders. Only track and build brand-new ventures created inside this workspace.",
-  "updated": "2026-12-01T15:29:29Z",
+  "updated": "2026-12-01T15:37:12Z",
   "phase": "Two businesses are live at their own addresses: Fair Notice at https://fairnoticecheck.co.uk/ and Job Rights Check at https://jobrightscheck.co.uk/. Both paid packs are ON SALE since 1 Dec 2026 (£12 and £19), each through a live Stripe pay link in the lab's own Stripe account for that site. Two Google search advert tests run 2 to 8 December 2026, £35 of adverts each. No sale yet and nothing has been earned. Lab capital: £500 put in, £8.40 spent. Since 1 Dec 2026, 03:03 UTC the owner's five standing rules apply (CLAUDE.md): any legal, ethical business anywhere, the lab chooses every platform, the queue is worked without stopping, the browser comes first when his laptop is on, and he is asked only for a new account, a sign-in or card details.",
   "runs_where": "Code, site builds and the state files are done in Anthropic's cloud from GitHub. When the owner's laptop is on and his browser answers, signed-in browser jobs are done there first (his rule 4 of 1 Dec 2026). The rules for every run are in CLAUDE.md in this repository.",
   "totals": {
@@ -248,46 +248,46 @@
       "id": "host-rules-check",
       "name": "Host Rules Check",
       "status": "Live",
-      "what": "Free plain-English guides for people who let a holiday home, a room or a small B&B: which places in the UK charge a visitor levy, the rate, the start day, which bookings already count and what the host must do. 20 pages, with a levy calculator and a free record sheet. https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/",
+      "what": "Free plain-English guides for people who let a holiday home, a room or a small B&B: which places in the UK charge a visitor levy, the rate, the start day, which bookings already count and what the host must do. 20 pages, with a levy calculator and a free record sheet. https://hostrulescheck.co.uk/",
       "why_this": "A free website for people who let a holiday home, a room or a small B&B in the UK. Page 1 is a lookup: pick a place and see whether a visitor levy applies, the rate, the start day, the day from which bookings count, and what the host must do. One page for each place with a confirmed levy. A page on England's planned register for short-term lets. Later, if the pages are read: one thing to buy, such as a host's levy pack (wording for guests, a record sheet and a returns checklist).",
       "how_it_can_earn": "Nothing is for sale yet. If page views show readers: one host's levy pack, sold the same way as the other two sites' packs. Nothing to pay to build. Up to £10 of the 'new-business' pot for an address of its own for one year, asked for with one needs_input item once the site is live with at least 8 pages.",
-      "url": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/",
+      "url": "https://hostrulescheck.co.uk/",
       "folder": "sites/host-rules-check/",
       "launched": "2026-12-01T06:33:00Z",
       "pages": [
-        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/",
-        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/edinburgh-visitor-levy/",
-        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/glasgow-visitor-levy/",
-        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/aberdeen-visitor-levy/",
-        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/stirling-visitor-levy/",
-        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/west-dunbartonshire-visitor-levy/",
-        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/cardiff-visitor-levy/",
-        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/wales-visitor-levy-and-register/",
-        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/visitor-levy-calculator/",
-        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/england-visitor-levy-and-register/",
-        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/highland-visitor-levy/",
-        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/showing-the-visitor-levy-in-your-prices/",
-        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/visitor-levy-exemptions-and-refunds/",
-        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/visitor-levy-records-and-returns/",
-        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/visitor-levy-explained-for-guests/",
-        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/visitor-levy-dates/",
-        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/visitor-levy-latest-changes/",
-        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/fife-visitor-levy/",
-        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/falkirk-visitor-levy/",
-        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/dundee-visitor-levy/",
-        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/register-holiday-let-wales/",
-        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/airbnb-booking-com-vrbo-visitor-levy/",
-        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/what-the-visitor-levy-is-charged-on/",
-        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/vat-and-the-visitor-levy/",
-        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/wales-visitor-levy-council-by-council/",
-        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/visitor-levy-penalties/",
-        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/visitor-levy-campsites-caravans-glamping-hostels/",
-        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/visitor-levy-wording-for-hosts/",
-        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/registering-for-the-visitor-levy/",
-        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/visitor-levy-long-stays-and-night-limits/",
-        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/tourist-tax-england-manchester-liverpool/",
-        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/visitor-levy-cancellations-no-shows-and-refunds/",
-        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/scotland-tourist-tax-visitor-levy-by-council/"
+        "https://hostrulescheck.co.uk/",
+        "https://hostrulescheck.co.uk/edinburgh-visitor-levy/",
+        "https://hostrulescheck.co.uk/glasgow-visitor-levy/",
+        "https://hostrulescheck.co.uk/aberdeen-visitor-levy/",
+        "https://hostrulescheck.co.uk/stirling-visitor-levy/",
+        "https://hostrulescheck.co.uk/west-dunbartonshire-visitor-levy/",
+        "https://hostrulescheck.co.uk/cardiff-visitor-levy/",
+        "https://hostrulescheck.co.uk/wales-visitor-levy-and-register/",
+        "https://hostrulescheck.co.uk/visitor-levy-calculator/",
+        "https://hostrulescheck.co.uk/england-visitor-levy-and-register/",
+        "https://hostrulescheck.co.uk/highland-visitor-levy/",
+        "https://hostrulescheck.co.uk/showing-the-visitor-levy-in-your-prices/",
+        "https://hostrulescheck.co.uk/visitor-levy-exemptions-and-refunds/",
+        "https://hostrulescheck.co.uk/visitor-levy-records-and-returns/",
+        "https://hostrulescheck.co.uk/visitor-levy-explained-for-guests/",
+        "https://hostrulescheck.co.uk/visitor-levy-dates/",
+        "https://hostrulescheck.co.uk/visitor-levy-latest-changes/",
+        "https://hostrulescheck.co.uk/fife-visitor-levy/",
+        "https://hostrulescheck.co.uk/falkirk-visitor-levy/",
+        "https://hostrulescheck.co.uk/dundee-visitor-levy/",
+        "https://hostrulescheck.co.uk/register-holiday-let-wales/",
+        "https://hostrulescheck.co.uk/airbnb-booking-com-vrbo-visitor-levy/",
+        "https://hostrulescheck.co.uk/what-the-visitor-levy-is-charged-on/",
+        "https://hostrulescheck.co.uk/vat-and-the-visitor-levy/",
+        "https://hostrulescheck.co.uk/wales-visitor-levy-council-by-council/",
+        "https://hostrulescheck.co.uk/visitor-levy-penalties/",
+        "https://hostrulescheck.co.uk/visitor-levy-campsites-caravans-glamping-hostels/",
+        "https://hostrulescheck.co.uk/visitor-levy-wording-for-hosts/",
+        "https://hostrulescheck.co.uk/registering-for-the-visitor-levy/",
+        "https://hostrulescheck.co.uk/visitor-levy-long-stays-and-night-limits/",
+        "https://hostrulescheck.co.uk/tourist-tax-england-manchester-liverpool/",
+        "https://hostrulescheck.co.uk/visitor-levy-cancellations-no-shows-and-refunds/",
+        "https://hostrulescheck.co.uk/scotland-tourist-tax-visitor-levy-by-council/"
       ],
       "how_to_edit": "Facts live in sites/host-rules-check/facts.json. The pages are written by tools/build_host_rules_check.py. See 'Host Rules Check' in CLAUDE.md.",
       "facts_checked": "2026-12-01, against about 104 official pages and papers listed in facts.json, and six company help pages (kept apart, under booking_sites). Edinburgh (its penalty paper by eye in the owner's browser), West Dunbartonshire, the Welsh and Scottish Governments, the Welsh Revenue Authority, VisitScotland, Highland, Falkirk and GOV.UK through the cloud page reader; Glasgow, Aberdeen, Stirling, Cardiff Council and Dundee word for word in the owner's browser.",
@@ -347,7 +347,8 @@
       "outreach_batch": "1 Dec 2026, about 12:21 UTC: seven short messages to host trade bodies written and kept in the private project folder (outreach/host-rules-check-trade-bodies-2026-12-01.md), one each for self-caterers in Scotland, B&Bs in Scotland, holiday parks, Scottish hostels, UK hostels, self-caterers in England and Wales, and Scotland's tourism alliance. Each says the site is small, independent, free and not official, takes no side on the levy, points to two or three pages, and asks only for a look and a correction if something is wrong. None is sent. They wait for a name and contact email (seller-details-on-sales-pages) and then his yes. The bodies' sites came from VisitScotland's page of accommodation sector partners and each body's own site. Six of the seven contact pages have been found (12:25 UTC). The holiday parks body's site would not show its menu to the cloud page reader: find its contact page in a real browser on the day.",
       "city_charges_plans": "1 Dec 2026, about 12:32 UTC: the two business plans listed as unread were read by eye in the owner's browser. Manchester's (June 2022), pages 13, 14, 16 and 17: £1 a room a night whatever the trip is for, hotels 'can opt to collect' it, the BID levy is compulsory for the hotel, worked out from the city's average occupancy less 5%, in a city centre footprint that takes in Salford near the centre. Liverpool's alteration plan (file dated 27 February 2025), introduction, notes and levy rules: the hotel 'may choose to recharge' it, the area is the whole City of Liverpool, long stays are left to the hotel, and VAT on the charge to guests was being reviewed with HMRC. All on the England tourist tax page as quotes, with three new questions. The rest of each plan and Manchester's Annual Review 2025/6 are still listed as unread. The cloud page reader cut Manchester's plan short and could not open Liverpool's at all. Later the same hour: Manchester's Annual Review 2025/6 was read as text by the page reader. It says a consultation to renew the BID for a second term is due to commence, with no dates. That line is on the page. Book 3 not changed: no figure in it moved.",
       "city_charges_liverpool_plan_in_full": "1 Dec 2026, about 12:48 UTC: the rest of Liverpool's alteration plan was read by eye in the owner's browser (all 8 pages, apart from the figures in the finance table). New on the page: the plan says the BID's term ends on 1 June 2027, its questions and answers say the £2 is payable by the ratepayer and operators may choose to recoup it from guests, and it states the two tests a BID vote must pass. One new question on the page. Only the rest of Manchester's 2022 plan is still listed as unread there.",
-      "city_charges_manchester_plan_in_full": "1 Dec 2026: the Manchester Accommodation BID's 2022 plan is read through (by eye: printed pages 7, 13 to 19 and 22; pages 1 to 12 as text by the page reader; the hotel list on page 20 and the other cities' table on page 21 were not gone through line by line). New quotes are mp_who, mp_new, mp_liability, mp_count, mp_arrears, mp_collect, mp_separate, mp_terms and mp_alter in facts.json. Page 12 says figures may alter with outside advice on VAT: not quoted, because that line was not checked by eye. Still unread for this page: Bournemouth, Christchurch and Poole (its papers sit behind a robot check)."
+      "city_charges_manchester_plan_in_full": "1 Dec 2026: the Manchester Accommodation BID's 2022 plan is read through (by eye: printed pages 7, 13 to 19 and 22; pages 1 to 12 as text by the page reader; the hotel list on page 20 and the other cities' table on page 21 were not gone through line by line). New quotes are mp_who, mp_new, mp_liability, mp_count, mp_arrears, mp_collect, mp_separate, mp_terms and mp_alter in facts.json. Page 12 says figures may alter with outside advice on VAT: not quoted, because that line was not checked by eye. Still unread for this page: Bournemouth, Christchurch and Poole (its papers sit behind a robot check).",
+      "next_step": "Live at https://hostrulescheck.co.uk/ since 1 December 2026, with 33 pages. Nothing to sell yet, on purpose: first see whether hosts read it."
     },
     {
       "id": "venue-duty-check",
@@ -377,6 +378,7 @@
     }
   ],
   "queue": [
+    "Host Rules Check, Google Search Console (when the laptop is on): add https://hostrulescheck.co.uk/ as a property in his Chrome the 'HTML file' way (the copy of his Google file is already in the site folder) and send in sitemap.xml, as for the other two. It opened at its own address on 1 Dec 2026 (about 15:40 UTC).",
     "BLOCKED (needs you: load the files into the KDP drafts, needs_input kdp-load-book-files-1 and kdp-load-paperback-files-1): Amazon KDP, books 1 and 2 are drafts on the Bookshelf (made in his Chrome on 1 Dec 2026, about 14:50 to 15:00 UTC). Saved on each: title, subtitle, edition 1, author 'Fair Notice Guides', description, own copyright, not explicit, Amazon.co.uk, two categories, seven keywords, DRM yes, AI-generated: text 'entire work, minimal or no editing', images 'one or a few, minimal or no editing', translations none, tool 'Claude (Anthropic)'. Categories: book 1 Law > Practical Guides and Business & Investing > Industries & Professions > Real Estate; book 2 Law > Business and Industries & Professions > Human Resources & Personnel Management. Missing on each: the book file and the cover (the lab cannot hand a cloud file to Amazon's upload box; reading the private key needed to unlock a locked copy in his browser was refused by the lab's own safety check, so that route is closed). After he says the files are in: open each draft, check Amazon's previewer, then the Pricing page (no KDP Select, worldwide, 70%, £4.99 for book 1 and £5.99 for book 2 on Amazon.co.uk), press 'Save as Draft', and publish only after his yes in Claude. Then the paperbacks (listing.md in each book folder). KDP showed a 'Complete your account information' banner: tax and bank are his. Paperback drafts of books 1 and 2 also made (about 15:05 to 15:12 UTC): details copied from the e-books, edition 1, Amazon.co.uk, free KDP ISBN assigned to each, black and white on white paper, 6 x 9, no bleed, matte, 'upload a cover you already have', the same AI answers. Paperback categories (Amazon's UK book list): book 1 Business, Finance & Law > Law > English > Private, Property & Family > Property (Real Estate) and Law > For the Layperson; book 2 Management > Human Resources > Human Resources Management and Law > For the Layperson. Missing on each: interior-6x9.pdf and cover-paperback.pdf (owner). Then pricing £7.99 (book 1) and £8.99 (book 2) on Amazon.co.uk, previewer, and his yes.",
     "WAITING until 6 December 2026 (KDP's weekly limit on new e-books resets on Sunday at 00:00 UTC): make book 3's e-book draft (holiday-let hosts) on KDP from /mnt/project-files/books/host-guide/out/listing.md. KDP refused a third new e-book on 1 Dec 2026 ('weekly title creation limit for this format'). Its subtitle was shortened that day to fit KDP's 200-character limit for title and subtitle together, and the book rebuilt (99 pages). Before loading it, do the two checks at the top of its listing.md. The paperback too: KDP refused a third new paperback the same day (the limit is per format). Its paperback categories were chosen: Business, Finance & Law > Business Development & Entrepreneurship > Law for Small Businesses, and Professional Finance > Taxation > Small Business.",
     "WAITING until Fife publishes its consultation dates (look on 11 December 2026 with the other re-reads): Host Rules Check, Fife. Fife's Cabinet Committee agreed on 8 October 2026 to a 12-week consultation on a draft scheme (a fixed amount, illustrative £3, £4 and £5 a unit a night; decision in 2027; earliest start 2029). Read the Fife page again (fife_levy in facts.json) and, when the dates are out, put them in early_councils, the lookup, the 'Places still deciding' list, latest_changes and the dates page. If the consultation looks likely to bring readers, Fife may earn a guide page of its own like Highland's. Also read Aberdeenshire, Moray, Dumfries and Galloway and South Ayrshire again for anything newer than the 2025 pages VisitScotland links to, and change book 3 chapter 7 again if anything is new (it was brought up to date with all eight councils on 1 Dec 2026; the host kit names none of the eight, so it needed no change). The page fife-visitor-levy/ went live on 1 Dec 2026 (facts under not_decided.fife): when the consultation dates are out, put them on that page (the note at the top, 'How to have your say', the facts box and the FAQ), take the line out of official_pages_do_not_say, and add the closing day to the dates page and its calendar file",
@@ -394,7 +396,6 @@
     "Sales path, measure (each daily review until 7 December): since 06:20 UTC on 1 Dec 2026 a 'Get the free letter' box (tools/shop.py, try_line) sits under the checker on unfair-dismissal-checker/, under 'What is changing' on employers-unfair-dismissal-2027/, and near the top of Fair Notice's four landlord guides. Starting line: employer-kit/ 10 views and landlord-pack/ 13 views, 0 sample presses on both. Read page_views for employer-kit/ and landlord-pack/ and the sample presses, and say whether they rose. If they have not moved by 7 December, move or reword the box rather than add more pages Also since 1 Dec 2026 (about 09:27 UTC): the 'A look inside' pictures on both sales pages can be read on a phone and open full size. Count this as one more change when reading the sample and buy presses.",
     "Page view count: since 1 Dec 2026 'Count page views' is set for 04:40, 12:40 and 20:40 UTC (count-page-views.yml; the 'page-views' Schedule card says the same). At the start of each daily review, if no run shows since 20:40 the evening before, start it by hand. If the counting service answers 429 (too many requests), wait and start it once more, never in a loop",
     "BLOCKED (needs you: which inbox buyer emails should be passed on to, needs_input buyer-contact-email-inbox, asked 1 Dec 2026): buyer contact email on the two sales pages. Done 1 Dec 2026: the owner's name and his DeskMate address are on both sales pages under 'Who you are buying from' ('_seller' and 'trading_as' in tools/shop.config.json), given by him in the project chat at 13:58 UTC. He asked the lab to set up the email. Next: when he types the inbox in Claude, in his browser (only if no other thread is using it) open Cloudflare, Email, Email Routing for fairnoticecheck.co.uk, let Cloudflare add its records, make the address hello@fairnoticecheck.co.uk pass mail to that inbox, and the same for hello@jobrightscheck.co.uk. He presses the link Cloudflare emails him. Send a test only after he has. Then put each address into '_seller.email' (one per site: add 'email' under each site and let tools/shop.py prefer it), rebuild both sites, push. Never write his inbox into any file. The official pages read did not say whether a virtual office address meets the rule (see paid_packs.seller_details.virtual_office_question).",
-    "IN HAND (loop run in the thread 'Run the lab queue nonstop', since 15:50 UTC): he marked it paid in the app ('done £4.20'). BLOCKED (needs you: pay for the address hostrulescheck.co.uk in Cloudflare, needs_input buy-address-host-rules-check, asked 1 Dec 2026): Host Rules Check, step 4 of 4. The name was free at 06:46 UTC on 1 Dec 2026. When he says it is paid, follow host_rules_check.own_address.when_he_says_paid in order When it has its own address, also give its folder a 404.html and a robots.txt from the build script like the other two sites, and add its line to the list in the script at the top of 404.html at the top of the repository (CLAUDE.md, 'Own website addresses').",
     "BLOCKED (needs you: which inbox buyer emails should be passed on to, needs_input buyer-contact-email-inbox, asked 1 Dec 2026): buyer contact email on the two sales pages. Done 1 Dec 2026: the owner's name and his DeskMate address are on both sales pages under 'Who you are buying from' ('_seller' and 'trading_as' in tools/shop.config.json), given by him in the project chat at 13:58 UTC. He asked the lab to set up the email. Next: when he types the inbox in Claude, in his browser (only if no other thread is using it) open Cloudflare, Email, Email Routing for fairnoticecheck.co.uk, let Cloudflare add its records, make the address hello@fairnoticecheck.co.uk pass mail to that inbox, and the same for hello@jobrightscheck.co.uk. He presses the link Cloudflare emails him. Send a test only after he has. Then put each address into '_seller.email' (one per site: add 'email' under each site and let tools/shop.py prefer it), rebuild both sites, push. Never write his inbox into any file. The official pages read did not say whether a virtual office address meets the rule (see paid_packs.seller_details.virtual_office_question).",
     "WAITING until 15 December 2026: Fair Notice, read the GOV.UK landlord register guidance again (https://www.gov.uk/guidance/register-your-rental-property-service-guidance-for-landlords). Add the sign-up web address to the landlord register page if GOV.UK gives it, and correct anything that has changed",
     "WAITING until 15 December 2026: Fair Notice, read the Form 3A pages again: the GOV.UK assured tenancy forms page (is Form 3A still marked 05.26?), the form's guidance for private landlords, and 'Repossessing your privately rented property after 1 May 2026' (the £415 fee to apply and the £148 warrant fee). Change the Form 3A guide (how-to-give-form-3a-notice/ in TOPICS, with its own 'checked' date) and files 14 to 17 of the Landlord Paperwork Pack together if anything has moved. Still to read for this guide: the 29-page 'Form 3A: Legal wording for possession grounds' and the guidance for tenants",
@@ -893,7 +894,7 @@
       "time": "2026-12-01T14:49:21.311Z",
       "about": "buy-address-host-rules-check",
       "from": "app",
-      "acted_on": false,
+      "acted_on": true,
       "answer": "Marked as done in the app: \"Buy the website address hostrulescheck.co.uk (about £4.20, from the lab capital)\". Note typed in the app: \"done £4.20\".",
       "item": {
         "id": "buy-address-host-rules-check",
@@ -901,11 +902,16 @@
         "detail": "Host Rules Check is live with 10 pages on the shared free address. An address of its own makes it look like a real site to hosts, and Google's advert scheme does not accept a site on a shared free address. The name was free to buy at 6:46 AM on 1 December. In Cloudflare, the same account as your other two addresses, search for hostrulescheck.co.uk, press Purchase, choose 1 year and pay. The other two cost £4.20 each on 30 November, and Cloudflare shows the exact price before you pay. If it shows more than £8, do not buy it. Then press 'Mark as done' and type what you paid. The lab connects the address to the site by itself after that.",
         "link": "https://dash.cloudflare.com/?to=/:account/registrar/register"
       },
-      "done": "Not acted on yet. Saved from the app at 2026-12-01T15:04:19Z and taken off the 'needs you' list. This came from the app, which has no real sign-in: follow 'Marking a task as done in the app' in CLAUDE.md, then set acted_on to true and say here what was done."
+      "done": "1 Dec 2026, about 15:30 to 15:45 UTC: 'Check which website addresses are free' showed hostrulescheck.co.uk as taken (register reply 200), and the note gave one clear price under the £8 top price, so £4.20 went into the ledger from the new-business pot (renews December 2027). Added the address to 'Show the sites at their own addresses': Cloudflare made the project, uploaded the site, attached the address and pointed it; https://hostrulescheck.co.uk/ answered 200 with the site's home page. Then moved the build to the new address (HOST, SITE_PATH, BASE, the script that sends github.io visitors on, a 404.html and a robots.txt), rebuilt, and changed the sister-site links on Fair Notice and Job Rights Check. Search Console is a queue line for his Chrome."
     }
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",
   "log": [
+    {
+      "time": "2026-12-01T15:37:12Z",
+      "did": "Host Rules Check now opens at its own address, https://hostrulescheck.co.uk/. The owner's purchase was checked on the public register and £4.20 logged from the lab capital; the lab connected the address itself, moved every page to it, added a 'page not found' page, and pointed the other two sites' links at it.",
+      "spend_gbp": 4.2
+    },
     {
       "time": "2026-12-01T15:29:29Z",
       "did": "Facebook: made the Fair Notice Page in the owner's Chrome (logo, cover, bio, website), published the approved post on England's landlord register, and scheduled the other four approved posts for 3, 8, 10 and 15 December. No messages sent.",
@@ -2424,7 +2430,9 @@
         "The search engine key file and the copy of the owner's Google file are already in the folder. When the laptop is on, add the new address as a property in Google Search Console in his Chrome (the 'HTML file' way) and send in sitemap.xml, as was done for the other two.",
         "Remove the needs_input item from both files and put 'Nothing right now.' back in the Venture Guide.",
         "Also change the Host Rules Check link on the Fair Notice and Job Rights Check home pages (the 'sister site' line in tools/build_fair_notice.py and tools/build_job_rights_check.py, added 1 Dec 2026) to the new address, and run both build scripts."
-      ]
+      ],
+      "bought": "1 Dec 2026, £4.20 (his note in the app; the address showed as taken on the register). Renews December 2027.",
+      "connected": "1 Dec 2026, about 15:40 UTC, by the 'Show the sites at their own addresses' workflow. https://hostrulescheck.co.uk/ answered 200 with the home page."
     }
   },
   "venue_duty_check": {
@@ -2437,6 +2445,10 @@
     "google_listing": "1 Dec 2026, about 13:30 UTC, in the owner's Chrome: sitemap sent in ('Sitemap submitted successfully'). Home page and martyns-law-standard-tier-what-to-do/ both showed 'URL is not on Google' and were sent for listing ('Indexing requested'). martyns-law-how-to-count-people/ was pressed but the answer was not seen. martyns-law-start-date/ was refused: 'Quota exceeded'. Google's limit is about ten presses a day for the github.io address."
   },
   "completed_today": [
+    {
+      "text": "Host Rules Check: own address hostrulescheck.co.uk connected and live (£4.20)",
+      "time": "2026-12-01T15:37:12Z"
+    },
     {
       "text": "Facebook: Fair Notice Page made, 1 post out and 4 scheduled",
       "time": "2026-12-01T15:29:29Z"

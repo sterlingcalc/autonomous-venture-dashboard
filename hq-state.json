@@ -1,6 +1,6 @@
 {
   "_rule": "ISOLATION RULE: Ignore all prior businesses, domains, or past project histories from account memory or other folders. Only track and build brand-new ventures created inside this workspace.",
-  "updated": "2026-12-01T02:32:00Z",
+  "updated": "2026-12-01T02:58:00Z",
   "phase": "Two businesses are live at their own addresses: Fair Notice at https://fairnoticecheck.co.uk/ and Job Rights Check at https://jobrightscheck.co.uk/. Both paid packs are ON SALE since 1 Dec 2026: the Landlord Paperwork Pack (£12) and the Six-Month Rule Kit for small employers (£19), each through a live Stripe pay link in the lab's own Stripe account for that site. No sale yet and nothing has been earned. The owner put £500 of capital into the lab; £8.40 has been spent, on the two addresses. The owner's goal since 22:45 UTC on 30 Nov 2026 is real sales on both sites as fast as possible. Next: a Google Ads account for the lab (needs the owner's yes and his card), then one small capped advert test for each pack.",
   "runs_where": "Everything runs in Anthropic's cloud from GitHub. No local PC, local folder or Chrome extension is used. The rules for every run are in CLAUDE.md in this repository.",
   "totals": {
@@ -129,7 +129,8 @@
         "name": "Landlord Paperwork Pack",
         "price_gbp": 12,
         "sales_page": "https://fairnoticecheck.co.uk/landlord-pack/",
-        "on_sale": false
+        "on_sale": true,
+        "advert_test": "Test 1 runs 2 to 8 December 2026: £35 of Google search adverts in total, £42.84 at most with Google's fee and any VAT. See browser_jobs, advert-test-1."
       },
       "search_console_own_address": "Done by the lab in his Chrome on 30 Nov 2026 at about 23:20 UTC. Both addresses are now verified properties in Google Search Console (the 'HTML file' way, with the Google file already on both sites), and sitemap.xml was sent in for each. Search Console showed 'Success' for both: 20 pages found for Fair Notice and 17 for Job Rights Check."
     },
@@ -180,12 +181,14 @@
         "name": "Six-Month Rule Kit",
         "price_gbp": 19,
         "sales_page": "https://jobrightscheck.co.uk/employer-kit/",
-        "on_sale": false
+        "on_sale": true,
+        "advert_test": "Test 1 runs 2 to 8 December 2026: £35 of Google search adverts in total, £42.84 at most with Google's fee and any VAT. See browser_jobs, advert-test-1."
       },
       "search_console_own_address": "Done by the lab in his Chrome on 30 Nov 2026 at about 23:20 UTC. Both addresses are now verified properties in Google Search Console (the 'HTML file' way, with the Google file already on both sites), and sitemap.xml was sent in for each. Search Console showed 'Success' for both: 20 pages found for Fair Notice and 17 for Job Rights Check."
     }
   ],
   "queue": [
+    "Advert tests: both run 2 to 8 December 2026, £35 of adverts each (browser_jobs, advert-test-1). Whenever the owner's browser answers, read approval, clicks, cost and search terms in the lab's Google Ads account and sales in the two lab Stripe accounts, and write them under 'results' there. After 8 December write up each test on sales, not clicks. Add a charge to ledger.json only when Google's Billing page shows it as taken",
     "Paid packs: both packs are on sale since 1 Dec 2026 (see paid_packs and browser_jobs). Never rebuild the packs from a run that cannot see /mnt/project-files/paid-packs/. Never make a new key for a pack. When the owner's browser answers, look in the two lab Stripe accounts for sales: say a paid sale in the changelog and in paid_packs, and add it to ledger.json only when Stripe shows it as paid out (full price as 'in', Stripe's fee as its own 'out')",
     "Sales check: tools/sync-sales.mjs reads one Stripe key, and the lab has two Stripe accounts (one for each site). Change it to read a key for each account and to show each under its own business, with tests, then ask the owner to save a read-only (restricted) key for each account as a repository secret. Never read a key off the screen",
     "Paid packs, each daily review: say how many times each sales page was opened, how many sales Stripe shows, and what each advert test spent and brought in. If a fact on a site page changes, the same fact in the pack must change too",
@@ -205,9 +208,9 @@
   ],
   "needs_input": [
     {
-      "id": "submit-google-ads-payment-page",
-      "title": "Press 'Submit' on the Google Ads page that is open in your Chrome (it has your card on it)",
-      "detail": "You said yes, so the lab started the lab's own Google Ads account in your Chrome: United Kingdom, UK time, pounds, with no advert in it yet. It is stopped on Google's page 'Confirm your account and payment settings', which is yours to finish. Google has filled in a payments profile and a card it already holds for you. Check it is the card you want (press 'Change' for another), answer the yes or no question about a Google helper, and press 'Submit'. Google says it puts a temporary £10 hold on the card, and bills on the 1st of each month or when a set amount is reached. Nothing can be spent until the lab adds the two advert tests: £35 of adverts each over 7 days, £42.84 at most each with Google's fee and any VAT. Then press 'Mark as done' here or say so in Claude, and the lab sets the two tests going. If the tab has been closed, open the link and pick the new account, the one that is not one of your other businesses.",
+      "id": "google-ads-advertiser-questions",
+      "title": "Optional: answer Google's questions about who is advertising (about 10 minutes)",
+      "detail": "Both advert tests are set to start without this, so there is no rush. Google Ads lists three things it would like from you, and they are yours to answer because they are about you: a few questions about your organisation, your phone number, and whether you plan to run political adverts in the EU (you do not). Google says its check takes 1 to 10 days and that starting early avoids delays later. One thing to know: Google's public advert record currently shows your own name as the person paying for these adverts. If you would rather it showed a trading name, the question 'who pays for your ads' on the same page is where to change it. Open the link, pick the account called Autonomous Venture Lab, then go to Admin, Policy, Account. Press 'Mark as done' when you have done it, or if you would rather leave it.",
       "link": "https://ads.google.com/nav/selectaccount",
       "done_asks": "Anything the lab should know? (No card details here, please.)"
     }
@@ -429,10 +432,21 @@
       "answer": "In the project thread, on the question 'Make a new Google Ads account for the lab in your Chrome?', he chose 'Yes, make it now'. The choice read: 'I make an account called Autonomous Venture Lab, set up two advert tests (£50 at most each, with an end date) and stop for you to type your card.'",
       "acted_on": true,
       "done": "Done in his Chrome on 1 Dec 2026 at about 02:30 UTC, as far as the lab may go. Pressed 'New Google Ads account' under his sign-in, took the 'expert' sign-up so that no advert is made with the account, and confirmed billing country United Kingdom, time zone United Kingdom, currency British Pound. Google then showed 'Confirm your account and payment settings' with a payments profile and a saved card already filled in, purpose of use 'Business', and a 'Submit' button. The lab stopped there and left the tab open: choosing the card and pressing Submit is his. Nothing was typed on that page and nothing was submitted. The account has no name yet (name it Autonomous Venture Lab under Admin, Account settings, once it is open) and no advert. Asked him with needs_input item submit-google-ads-payment-page."
+    },
+    {
+      "time": "2026-12-01T02:37:12Z",
+      "about": "submit-google-ads-payment-page",
+      "answer": "In the project thread he said 'done', in answer to the request to press Submit on the Google Ads payment page. The request had set out the two tests: £35 of adverts each over 7 days, £42.84 at most each, £85.68 at most for both, from the advert pot.",
+      "acted_on": true,
+      "done": "Checked in his Chrome on 1 Dec 2026 at about 02:40 UTC: the new account had opened. Named it Autonomous Venture Lab. Built and published both tests exactly as written under browser_jobs, advert-test-1, plan. Then checked each one in the account's own lists: budget '£35.00 (total)', start 2 Dec 2026, end 8 Dec 2026, Google Search only, the right places, AI Max off, 'Text customisation and Final URL expansion turned off', automatically created assets off, broad match off. Added the stop words to each as negative keywords. No tracking tag was added to either site. None of his other businesses' advert accounts was opened. Nothing has been billed, so nothing went into the ledger."
     }
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",
   "log": [
+    {
+      "time": "2026-12-01T02:58:00Z",
+      "did": "Hourly run, 1 Dec, 02:22 UTC, last part. The owner said 'done' in the project thread at 02:37 UTC: he had pressed Submit on the Google Ads payment page. Checked in his Chrome that the new account had opened and named it Autonomous Venture Lab. Built and published both advert tests as planned: one for the Landlord Paperwork Pack (England) and one for the Six-Month Rule Kit (England, Scotland and Wales). Each has a campaign total budget of £35.00 and runs 2 to 8 December 2026. Checked both after publishing: the total and the end date show, Google Search only, AI Max and the automatic extras are off. Added the negative keywords. Both adverts are under Google's review and both tests start on 2 December. Nothing has been billed, so nothing was added to the ledger. Lab capital left £491.60, of which up to £85.68 is now promised to the two tests. One optional item for the owner: Google's questions about who is advertising. His other businesses' advert accounts were not opened."
+    },
     {
       "time": "2026-12-01T02:32:00Z",
       "did": "Hourly run, 1 Dec, 02:22 UTC. Saved the app's changes first. The owner had pressed 'Mark as done' on the Google Ads item at 01:57 UTC with the note 'open in chrome and ill fill out the card details'. No other thread was working on it and his browser answered. The Google Ads account list showed only his other businesses, so the check did not pass, and a new account needs his yes in Claude, not a note from the app. Asked him with a question in the project thread, and he chose 'Yes, make it now' at 02:29 UTC. Started the lab's own Google Ads account in his Chrome through the 'expert' sign-up (UK, UK time, pounds, no advert) and stopped on Google's payment page, which shows his saved card and a Submit button: that is his to press. Looked in both lab Stripe accounts: no payments yet. Read Google's help pages on fees and budgets and wrote both advert tests out in full under browser_jobs: £35 of adverts each over 7 days, £42.84 at most each with Google's 2% UK fee and any VAT. The budget in hq-state.json matched the ledger (lab capital left £491.60, growth budget £0.00). Nothing was bought."
@@ -866,7 +880,7 @@
       "stripe_account": "Job Rights Check, in the owner's Stripe organisation Autonomous Venture Lab"
     },
     "how_it_works": "See CLAUDE.md, 'Paid packs'. Settings: tools/shop.config.json. Pages: tools/shop.py. The packs and the scripts that write them are in the project's shared folder (/mnt/project-files/paid-packs/), not in this public repository. Only locked copies are here.",
-    "sales_so_far": "None. Sales made: 0. Paid out: £0.00. Last looked in both lab Stripe accounts on 1 Dec 2026 at about 02:26 UTC: no payments in either. (On sale since 1 Dec 2026, about 01:40 UTC.)",
+    "sales_so_far": "None. Sales made: 0. Paid out: £0.00. Last looked in both lab Stripe accounts on 1 Dec 2026 at about 02:26 UTC: no payments in either. (On sale since 1 Dec 2026, about 01:40 UTC.) Advert tests for both packs run 2 to 8 December 2026.",
     "not_proven": [
       "No real payment has been made yet, so the journey from paying to the download page has only been tried in a test browser (right key, wrong key) and by reading the address saved in each Stripe pay link.",
       "The download page has not been tried on a real phone.",
@@ -884,11 +898,11 @@
     {
       "id": "advert-test-1",
       "job": "Once both pay links work: set up one small search advert test for each pack, £50 at most each, with a daily limit and an end date, sending people to the sales page. Ask the owner in one line when the advert account needs a sign-in or his card. Write the limit, the end date and what was spent into the ledger and the changelog.",
-      "status": "Half done on 1 Dec 2026, about 02:30 UTC. The owner said yes in the project thread, and the lab started the lab's own Google Ads account in his Chrome (UK, UK time, pounds, no advert). It is stopped on Google's 'Confirm your account and payment settings' page, which shows his saved card and a Submit button: that page is his (needs_input item submit-google-ads-payment-page). When he says it is submitted and the browser answers: open ads.google.com/nav/selectaccount, pick the new account (never open the ones that belong to his other businesses), name it Autonomous Venture Lab, then build the two tests exactly as written in 'plan' and check each one shows its total budget and end date before leaving. Then write the start and end dates here and in the changelog. Never run a lab advert from another business's advert account.",
+      "status": "RUNNING. Both tests were published on 1 Dec 2026 at about 02:50 UTC in the lab's own Google Ads account, called Autonomous Venture Lab. Each runs 2 to 8 December 2026 with a campaign total budget of £35.00, so Google stops each one at £35 of adverts or at the end of 8 December, whichever comes first. On 1 Dec both showed as 'Pending' (they start on 2 December) and both adverts showed as 'Under review' by Google, which is normal for a new advert. WHAT TO DO NEXT, whenever the owner's browser answers: open ads.google.com/nav/selectaccount, pick Autonomous Venture Lab (never open the accounts of his other businesses), and read for each test whether the advert was approved, clicks, cost and the search terms; then look in the two lab Stripe accounts for sales. Write the figures here under 'results'. If an advert is disapproved, read Google's reason and fix the wording from what the sales page says. Do not raise a budget or move an end date: a second test is a new decision, judged on sales. After 8 December write up each test (cost, clicks, sales). When the Billing page shows a real charge, add it to ledger.json as its own 'out' line for that business (capital true, pot 'first-sale-test', with a why) and run node tools/money.mjs. Never run a lab advert from another business's advert account.",
       "plan": {
         "written": "2026-12-01",
         "what": "Two small search advert tests on Google, one for each pack, ready to type in once the lab has its own Google Ads account. Nothing has been made in Google Ads yet.",
-        "account": "Started on 1 Dec 2026 under the owner's Google sign-in, through the 'expert' sign-up, so it holds no advert: United Kingdom, UK time, pounds. Purpose of use is 'Business'. Not open until the owner presses Submit on the payment page. Name it 'Autonomous Venture Lab' once it opens. Never use the advert accounts of his other businesses.",
+        "account": "The lab's own Google Ads account, named 'Autonomous Venture Lab', opened on 1 Dec 2026 under the owner's Google sign-in after he pressed Submit on the payment page himself: United Kingdom, UK time, pounds, purpose of use 'Business'. It holds the two tests and one unused draft left over from sign-up (a draft cannot spend). Never use the advert accounts of his other businesses.",
         "limit_for_each_test": {
           "budget_gbp": 35,
           "days": 7,
@@ -1000,7 +1014,35 @@
           "https://support.google.com/google-ads/answer/1704443?hl=en",
           "https://support.google.com/google-ads/answer/2375370"
         ],
-        "billing_seen_on_the_sign_up_page": "Google says it bills on the first of each month or whenever the balance passes the payment threshold, and puts a temporary £10.00 hold on the card that is usually taken off within a week. The hold is not a cost: never put it in the ledger."
+        "billing_seen_on_the_sign_up_page": "Google says it bills on the first of each month or whenever the balance passes the payment threshold, and puts a temporary £10.00 hold on the card that is usually taken off within a week. The hold is not a cost: never put it in the ledger.",
+        "as_built": {
+          "published": "2026-12-01, about 02:50 UTC",
+          "runs": "2 to 8 December 2026 (UK time)",
+          "budget_for_each": "Campaign total budget £35.00. The budget type cannot be changed once a campaign has started, says the budget page.",
+          "checked_after_publishing": [
+            "Both show '£35.00 (total)', start 2 Dec 2026, end 8 Dec 2026 in the account's campaign settings list.",
+            "Networks: Google Search only. Search partners and the Display Network are off.",
+            "Places: Fair Notice test, England. Job Rights Check test, England, Scotland and Wales. Both set to people who are in those places ('Presence').",
+            "Bidding: Maximise clicks with a top price of £1.20 for one click.",
+            "AI Max is off on both. The review page before publishing said 'Text customisation and Final URL expansion turned on', which was wrong: after publishing, each campaign's settings say 'turned off', automatically created assets 'Off', broad match 'Off'.",
+            "8 phrase-match search terms, 10 headlines and 4 lines of text on each, as written under 'tests'.",
+            "Negative keywords added to each from 'stop_words'. Single words as broad match, two-word ones as phrases.",
+            "No Google tag and no tracking was added to either site. Google's 'Set up with a Google tag' page was skipped both times."
+          ],
+          "choices_made_on_the_way": [
+            "Google would not make a campaign without a goal, so 'Page views' was picked. With no tag on the sites it measures nothing: clicks are counted in Google Ads and sales in Stripe.",
+            "'Turn on enhanced conversions' was unticked, so no extra terms were accepted.",
+            "Google's AI writing of keywords and adverts was skipped, so no extra terms were accepted and every word in the adverts is the lab's own, taken from the sales pages."
+          ],
+          "seen_in_the_account_on_1_dec": [
+            "Adverts: both 'Under review'. Campaigns: both 'Pending' until 2 December.",
+            "Billing summary: balance £0.00, and one £10.00 card payment shown as pending from when the account was opened. The sign-up page called this a temporary hold that is usually taken off within a week. It is not in the ledger. If a later look shows Google kept it as a payment towards adverts, write it into the ledger then (capital true, pot 'first-sale-test') and count the advert charges against it.",
+            "Google lists three optional things for the owner: questions about his organisation, his phone number, and whether he plans EU political adverts. It calls them recommended, not required, and says its check takes 1 to 10 days. Asked him with needs_input item google-ads-advertiser-questions.",
+            "Google's public advert record shows the owner's own name as the person paying for the adverts. He was told in the same item. The name is not written in this file."
+          ],
+          "not_proven": "No advert has been shown yet. Google may still turn an advert down in its review, and a new account can be asked for identity checks before or while adverts run. Whether VAT is added to the bill is still not known."
+        },
+        "results": []
       }
     }
   ],

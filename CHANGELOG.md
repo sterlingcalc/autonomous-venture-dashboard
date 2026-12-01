@@ -4,6 +4,22 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (both advert tests are set going: 2 to 8 December, £35 each, 02:58 UTC)
+
+- **Both advert tests are published.** You said "done" in Claude at 02:37 UTC, so the lab looked in your Chrome: the lab's own Google Ads account had opened. It is now named Autonomous Venture Lab.
+- **Test 1, Fair Notice:** Google search adverts for the [Landlord Paperwork Pack](https://fairnoticecheck.co.uk/landlord-pack/), shown to people searching in England.
+- **Test 2, Job Rights Check:** Google search adverts for the [Six-Month Rule Kit](https://jobrightscheck.co.uk/employer-kit/), shown to people searching in England, Scotland and Wales.
+- **The limit on each: £35 of adverts in total, from 2 December to 8 December 2026.** Each test has a "campaign total budget" of £35.00, so Google stops it at £35 or at the end of 8 December, whichever comes first. With Google's 2% UK fee and any VAT that is £42.84 at most for one test and £85.68 for both, from the £230 advert pot. Under the £50 limit for one test.
+- **Checked after publishing, in the account's own lists.** Both show "£35.00 (total)", start 2 December, end 8 December. Google Search only (no partner sites, no display adverts). The right places, and only people who are in them. At most £1.20 for one click.
+- **Google's automatic extras are off.** The page before publishing said "Text customisation and Final URL expansion turned on", which was wrong: each test's settings now say "turned off", and Google's own writing of adverts and its wider matching of searches are off too. Every word in the adverts is taken from the sales pages.
+- **Words the adverts will not show for** were added to each test, such as "free", "jobs" and "solicitor".
+- **Nothing was added to the websites.** They still use no cookies and no tracking. Clicks are counted in Google Ads and sales in Stripe.
+- **Where it stands:** Google is reviewing both adverts first, which is normal for a new advert, and both tests start on 2 December. Not proven yet: no advert has been shown, and Google can still turn one down.
+- **Nothing has been charged, so nothing is in the money record.** Google's billing page shows a balance of £0.00 and one £10.00 card payment as pending from when the account was opened. The sign-up page called that a temporary hold. If Google keeps it as a payment towards the adverts, it goes into the money record then.
+- **One optional thing for you** (under "Needs your input"): Google would like you to answer a few questions about who is advertising, give a phone number, and say whether you plan political adverts in the EU. It calls these recommended, not required, and the adverts start without them. **Good to know:** Google's public advert record currently shows your own name as the person paying. The same page is where to change that to a trading name if you prefer.
+- **What happens next:** whenever your laptop is on, the lab reads the clicks and the cost in Google Ads and the sales in Stripe. After 8 December it writes up what each test cost and sold. The tests are judged on sales, not clicks, and a test this small may bring none.
+- Your other businesses' advert accounts were not opened. Lab capital left: £491.60 (up to £85.68 of it is now promised to the two tests). Growth budget: £0.00. Money earned so far: £0.00.
+
 ## 2026-12-01 (the lab's own advert account is started and waits for your "Submit", 02:31 UTC)
 
 - **One thing needed from you:** a Google Ads page is open in your Chrome, called "Confirm your account and payment settings". Check the card on it is the one you want, answer the yes or no question about a Google helper, and press "Submit". Then press "Mark as done" in the app or say so in Claude.

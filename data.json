@@ -1,10 +1,14 @@
 {
   "ui_version": 20,
-  "last_updated": "2026-12-01T02:32:00Z",
+  "last_updated": "2026-12-01T02:58:00Z",
   "total_profit_gbp": -8.4,
   "active_streams": 0,
-  "working_on_now": "Both packs are on sale: the Landlord Paperwork Pack on Fair Notice (£12) and the Six-Month Rule Kit for small employers on Job Rights Check (£19). The lab's own Google Ads account is started in your Chrome and waits for you to press 'Submit' on Google's payment page. Both advert tests are written and ready: £35 of adverts each over 7 days, £42.84 at most each with Google's fee and any VAT. No sale yet. Money earned so far: £0.00. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
+  "working_on_now": "Both packs are on sale: the Landlord Paperwork Pack on Fair Notice (£12) and the Six-Month Rule Kit for small employers on Job Rights Check (£19). A small Google search advert test for each one is set to run 2 to 8 December 2026: £35 of adverts each, £42.84 at most each with Google's fee and any VAT. Google is reviewing both adverts first, which is normal. No sale yet. Money earned so far: £0.00. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
+    {
+      "text": "Both advert tests are set going in the lab's own Google Ads account, now named Autonomous Venture Lab. One sends people searching in England to the Landlord Paperwork Pack, the other sends people in England, Scotland and Wales to the Six-Month Rule Kit. Each is limited to £35 of adverts in total and stops by itself on 8 December. Checked after publishing: the limit and end date show on both, and Google's automatic extras are off",
+      "time": "2026-12-01T02:58:00Z"
+    },
     {
       "text": "You said yes to a Google Ads account for the lab, so the lab started it in your Chrome: United Kingdom, UK time, pounds, with no advert in it. It is stopped on Google's payment page, which has your card on it and is yours to submit. Both advert tests are written and ready to go in the moment you have: £35 of adverts each over 7 days. Looked in both lab Stripe accounts: no sale yet",
       "time": "2026-12-01T02:32:00Z"
@@ -452,9 +456,9 @@
   ],
   "needs_input": [
     {
-      "id": "submit-google-ads-payment-page",
-      "title": "Press 'Submit' on the Google Ads page that is open in your Chrome (it has your card on it)",
-      "detail": "You said yes, so the lab started the lab's own Google Ads account in your Chrome: United Kingdom, UK time, pounds, with no advert in it yet. It is stopped on Google's page 'Confirm your account and payment settings', which is yours to finish. Google has filled in a payments profile and a card it already holds for you. Check it is the card you want (press 'Change' for another), answer the yes or no question about a Google helper, and press 'Submit'. Google says it puts a temporary £10 hold on the card, and bills on the 1st of each month or when a set amount is reached. Nothing can be spent until the lab adds the two advert tests: £35 of adverts each over 7 days, £42.84 at most each with Google's fee and any VAT. Then press 'Mark as done' here or say so in Claude, and the lab sets the two tests going. If the tab has been closed, open the link and pick the new account, the one that is not one of your other businesses.",
+      "id": "google-ads-advertiser-questions",
+      "title": "Optional: answer Google's questions about who is advertising (about 10 minutes)",
+      "detail": "Both advert tests are set to start without this, so there is no rush. Google Ads lists three things it would like from you, and they are yours to answer because they are about you: a few questions about your organisation, your phone number, and whether you plan to run political adverts in the EU (you do not). Google says its check takes 1 to 10 days and that starting early avoids delays later. One thing to know: Google's public advert record currently shows your own name as the person paying for these adverts. If you would rather it showed a trading name, the question 'who pays for your ads' on the same page is where to change it. Open the link, pick the account called Autonomous Venture Lab, then go to Admin, Policy, Account. Press 'Mark as done' when you have done it, or if you would rather leave it.",
       "link": "https://ads.google.com/nav/selectaccount",
       "done_asks": "Anything the lab should know? (No card details here, please.)"
     }
@@ -468,9 +472,9 @@
       "visitors": "4 page views",
       "leads": 0,
       "revenue_gbp": 0,
-      "next_step": "The Landlord Paperwork Pack (£12) is on sale since 1 December 2026. Its advert test is written and ready (£35 over 7 days). It starts once you press 'Submit' on the Google Ads payment page that is open in your Chrome. No sale yet.",
+      "next_step": "The Landlord Paperwork Pack (£12) is on sale since 1 December 2026. Its first advert test runs 2 to 8 December 2026: £35 of Google search adverts in total. Google is reviewing the advert first. No sale yet.",
       "playbook": {
-        "updated": "2026-12-01T02:32:00Z",
+        "updated": "2026-12-01T02:58:00Z",
         "site": "https://fairnoticecheck.co.uk/",
         "what_it_does": "Fair Notice is a free website that helps people in England check an eviction notice or a rent increase against the renting rules that began on 1 May 2026. It is used by renters who have been handed a notice, and by landlords who want to get their dates right.",
         "how_it_makes_money": [
@@ -479,6 +483,7 @@
             "text": "What it sells: the Landlord Paperwork Pack, £12, one payment. 24 Word and Excel files for private landlords in England, plus a PDF copy. On sale since 1 December 2026: the buyer pays by card through Stripe and lands on the download page straight away. There is a 14-day money-back promise. The guides and tools stay free. Sales so far: none.",
             "link": "https://fairnoticecheck.co.uk/landlord-pack/"
           },
+          "Advert test 1: Google search adverts shown to people in England who search for what the pack covers, sending them to the sales page. It runs 2 to 8 December 2026 and is limited to £35 of adverts in total, £42.84 at most with Google's 2% UK fee and any VAT, paid from the lab capital. Nothing has been charged yet. It is judged on sales, and a test this small may bring none.",
           "Stripe takes a fee from each sale. The real fee is written into the money record as its own line when the first sale is paid out, so no figure is guessed here.",
           "Costs: £4.20 so far. That is the address fairnoticecheck.co.uk for one year, paid from the lab capital on 30 November 2026 (the price typed in the app). It renews in November 2027. Google's advert scheme does not take a site on a shared free address, so this is what makes adverts possible later. The site has shown at fairnoticecheck.co.uk since 30 November 2026.",
           "Plan, step 1: adverts on the pages once there are steady visitors. This needs an advert account in your name, so you will only be asked when the visitor numbers make it worth doing.",
@@ -583,10 +588,11 @@
           "It all runs in the cloud, so it keeps going when your PC and phone are switched off.",
           "An automatic step shows this site at fairnoticecheck.co.uk and uploads it again each time a page changes. It uses a Cloudflare key that is saved, hidden, in GitHub. You can delete that key in Cloudflare at any time and the site stays up.",
           "The paid pack: when a fact on a site page changes, the same fact in the pack is changed too. Each daily review reports how often the sales page was opened, how many sales Stripe shows, and what any advert test spent and brought in.",
-          "Sales: a buyer pays on Stripe's page and is sent to the download page, where the files unlock in their own browser. Nobody has to send anything. A sale is counted as money only once Stripe has paid it out to you. Until the sales check can read these Stripe accounts by itself, the lab looks in Stripe when your laptop is on."
+          "Sales: a buyer pays on Stripe's page and is sent to the download page, where the files unlock in their own browser. Nobody has to send anything. A sale is counted as money only once Stripe has paid it out to you. Until the sales check can read these Stripe accounts by itself, the lab looks in Stripe when your laptop is on.",
+          "The advert test stops by itself: Google ends it at £35 of adverts or at the end of 8 December 2026, whichever comes first. The lab cannot see Google Ads from the cloud, so it reads the clicks and the cost in your browser whenever your laptop is on. A charge goes into the money record only once Google has really taken it."
         ],
         "what_you_need_to_do": [
-          "Press 'Submit' on the Google Ads payment page that is open in your Chrome, after checking the card on it. Then press 'Mark as done'. It is under 'Needs your input'.",
+          "Optional: answer Google's questions about who is advertising (about 10 minutes). The adverts start without it. It is under 'Needs your input'.",
           "If a buyer replies to their receipt asking for their money back within 14 days, refund it in Stripe, or ask the lab to do it in your browser.",
           "If your card or bank statement shows a different amount from £4.20 for this address, say so in the project chat.",
           "Later: when there are enough visitors for adverts, you will be asked to sign in to an advert account and add your payout details. The request will show under 'Needs your input'."
@@ -615,9 +621,9 @@
       "what": "Free checkers and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, how probation periods fit with them, the steps for dismissing someone fairly, the time limit for a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. 18 pages. https://jobrightscheck.co.uk/",
       "leads": 0,
       "revenue_gbp": 0,
-      "next_step": "The Six-Month Rule Kit (£19) is on sale since 1 December 2026. Its advert test is written and ready (£35 over 7 days). It starts once you press 'Submit' on the Google Ads payment page that is open in your Chrome. No sale yet.",
+      "next_step": "The Six-Month Rule Kit (£19) is on sale since 1 December 2026. Its first advert test runs 2 to 8 December 2026: £35 of Google search adverts in total. Google is reviewing the advert first. No sale yet.",
       "playbook": {
-        "updated": "2026-12-01T02:32:00Z",
+        "updated": "2026-12-01T02:58:00Z",
         "site": "https://jobrightscheck.co.uk/",
         "what_it_does": "Job Rights Check is a free website with calculators and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, how probation periods fit with them, the steps for dismissing someone fairly, the time limit for making a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. It is used by people who have lost a job, are being made redundant, are off sick, are leaving a job, are having or adopting a child, want to check their holiday or their pay, or are in their first two years in a job, and by small employers who want to get their dates and sums right.",
         "how_it_makes_money": [
@@ -626,6 +632,7 @@
             "text": "What it sells: the Six-Month Rule Kit, £19, one payment. 19 Word and Excel files for small employers in England, Scotland and Wales, plus a PDF copy. On sale since 1 December 2026: the buyer pays by card through Stripe and lands on the download page straight away. There is a 14-day money-back promise. The guides and tools stay free. Sales so far: none.",
             "link": "https://jobrightscheck.co.uk/employer-kit/"
           },
+          "Advert test 1: Google search adverts shown to people in England, Scotland and Wales who search for what the pack covers, sending them to the sales page. It runs 2 to 8 December 2026 and is limited to £35 of adverts in total, £42.84 at most with Google's 2% UK fee and any VAT, paid from the lab capital. Nothing has been charged yet. It is judged on sales, and a test this small may bring none.",
           "Stripe takes a fee from each sale. The real fee is written into the money record as its own line when the first sale is paid out, so no figure is guessed here.",
           "Costs: £4.20 so far. That is the address jobrightscheck.co.uk for one year, paid from the lab capital on 30 November 2026 (the price you gave in the project chat). It renews in November 2027. Google's advert scheme does not take a site on a shared free address, so this is what makes adverts possible later. The site has shown at jobrightscheck.co.uk since 30 November 2026.",
           "Plan: adverts on the pages once there are steady visitors. This needs an advert account in your name, so you will only be asked when the page view counts make it worth doing.",
@@ -728,10 +735,11 @@
           "It all runs in the cloud, so it keeps going when your PC and phone are switched off.",
           "An automatic step shows this site at jobrightscheck.co.uk and uploads it again each time a page changes. It uses a Cloudflare key that is saved, hidden, in GitHub. You can delete that key in Cloudflare at any time and the site stays up.",
           "The paid kit: when a fact on a site page changes, the same fact in the kit is changed too. Each daily review reports how often the sales page was opened, how many sales Stripe shows, and what any advert test spent and brought in.",
-          "Sales: a buyer pays on Stripe's page and is sent to the download page, where the files unlock in their own browser. Nobody has to send anything. A sale is counted as money only once Stripe has paid it out to you. Until the sales check can read these Stripe accounts by itself, the lab looks in Stripe when your laptop is on."
+          "Sales: a buyer pays on Stripe's page and is sent to the download page, where the files unlock in their own browser. Nobody has to send anything. A sale is counted as money only once Stripe has paid it out to you. Until the sales check can read these Stripe accounts by itself, the lab looks in Stripe when your laptop is on.",
+          "The advert test stops by itself: Google ends it at £35 of adverts or at the end of 8 December 2026, whichever comes first. The lab cannot see Google Ads from the cloud, so it reads the clicks and the cost in your browser whenever your laptop is on. A charge goes into the money record only once Google has really taken it."
         ],
         "what_you_need_to_do": [
-          "Press 'Submit' on the Google Ads payment page that is open in your Chrome, after checking the card on it. Then press 'Mark as done'. It is under 'Needs your input'.",
+          "Optional: answer Google's questions about who is advertising (about 10 minutes). The adverts start without it. It is under 'Needs your input'.",
           "If a buyer replies to their receipt asking for their money back within 14 days, refund it in Stripe, or ask the lab to do it in your browser.",
           "If your card or bank statement shows a different amount from £4.20 for this address, say so in the project chat.",
           "Later: when there are enough visitors for adverts, you will be asked to sign in to an advert account and add your payout details. The request will show under 'Needs your input'."
@@ -747,7 +755,7 @@
     }
   ],
   "queue": [
-    "Paid packs: a small advert test for each pack, written and ready: £35 of adverts over 7 days, £42.84 at most each with Google's fee and any VAT. The lab's Google Ads account is started and waits for you to press 'Submit' on its payment page (see 'Needs your input')",
+    "Advert tests: both run 2 to 8 December 2026. Whenever your laptop is on, the lab reads the clicks and the cost in Google Ads and the sales in Stripe, and after 8 December it writes up what each test cost and sold",
     "Paid packs: look in Stripe for sales whenever your laptop is on, and teach the 15-minute sales check to read both Stripe accounts so sales show on the dashboard by themselves",
     "Job Rights Check: a neonatal care leave and pay guide with a calculator, checked against the government and Acas pages. After that, paternity pay and shared parental leave for people who adopt",
     "Job Rights Check: read the Acas and government pages again in mid December (the time limit pages too), and add a 'fire and rehire' page once the government gives a date",
@@ -996,7 +1004,7 @@
     "recent": []
   },
   "money": {
-    "updated": "2026-12-01T02:32:15Z",
+    "updated": "2026-12-01T02:58:49Z",
     "last_entry": "2026-11-30",
     "entries": 3,
     "money_in_gbp": 0,
@@ -1052,7 +1060,7 @@
           "spent_gbp": 0,
           "left_gbp": 230,
           "why": "Both sites are new and have almost no visitors, so the fastest honest way to a first sale is to pay for a small number of people who are searching for exactly what the packs cover. Each test is £50 at most, has a fixed limit and an end date, and is judged on sales, not clicks.",
-          "status": "Both packs are on sale since 1 December 2026: the pay links work. No advert has run yet. Both tests are written out in full (browser_jobs in hq-state.json): £35 of adverts each over 7 days, £42.84 at most each with Google's 2% UK fee and any VAT, £85.68 for both. The lab's own Google Ads account was started on 1 December 2026 and waits for the owner to press Submit on Google's payment page.",
+          "status": "Two advert tests run 2 to 8 December 2026 in the lab's own Google Ads account, one for each pack: £35 of search adverts each as a campaign total, £85.68 at most for both with Google's 2% UK fee and any VAT. Nothing has been charged yet, so nothing is in the ledger. Charges go into the ledger when Google's Billing page shows them as taken.",
           "measure": "Money received for each £1 of advert. A test that brings no sale by the time its £50 is spent is stopped and changed or dropped, not repeated as it was."
         },
         {

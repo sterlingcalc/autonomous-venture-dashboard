@@ -260,6 +260,48 @@
       "page_date": "added to GOV.UK on 10 September 2026",
       "read": "2026-12-01",
       "how_read": "read by the lab's page reader (sections 1 to 5.3 word for word; the rest not yet)"
+    },
+    "stirling_exemptions": {
+      "url": "https://www.stirling.gov.uk/about-the-council/stirling-visitor-levy-scheme/information-on-exemptions/",
+      "name": "Stirling Council: Information on Exemptions",
+      "page_date": "Last updated 21 Oct 2026",
+      "read": "2026-12-01",
+      "how_read": "read in a browser, word for word"
+    },
+    "stirling_providers": {
+      "url": "https://www.stirling.gov.uk/about-the-council/stirling-visitor-levy-scheme/information-for-accommodation-providers/",
+      "name": "Stirling Council: Information for Accommodation Providers",
+      "page_date": "Last updated 26 Oct 2026",
+      "read": "2026-12-01",
+      "how_read": "read in a browser, word for word"
+    },
+    "aberdeen_transitional": {
+      "url": "https://www.aberdeencity.gov.uk/Council-Services/business-and-investment/aberdeen-visitor-levy/information/aberdeen-visitor-levy-transitional-provision/",
+      "name": "Aberdeen City Council: Aberdeen Visitor Levy, Transitional Provision",
+      "page_date": "no date on the page",
+      "read": "2026-12-01",
+      "how_read": "read in a browser, word for word"
+    },
+    "wales_fail_register": {
+      "url": "https://www.gov.wales/failing-register-update-details-or-deregister-your-visitor-accommodation",
+      "name": "Welsh Revenue Authority: Failing to register, update details, or deregister your visitor accommodation",
+      "page_date": "First published and last updated 1 October 2026",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader"
+    },
+    "wales_register_overview": {
+      "url": "https://www.gov.wales/registering-visitor-accommodation-overview",
+      "name": "Welsh Revenue Authority: Registering visitor accommodation, overview",
+      "page_date": "Last updated 29 October 2026",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader"
+    },
+    "edin_scheme": {
+      "url": "https://www.edinburgh.gov.uk/business/scheme-edinburgh-visitor-levy/2",
+      "name": "City of Edinburgh Council: The Scheme for the Edinburgh Visitor Levy, scheme area, start date and duration",
+      "page_date": "no date on the page",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader"
     }
   },
   "scotland_overall": {
@@ -314,6 +356,7 @@
     "country": "Scotland",
     "sources": [
       "edin_guide",
+      "edin_scheme",
       "edin_news_start",
       "edin_exemptions",
       "visitscotland"
@@ -340,7 +383,8 @@
       "keep_2_percent": "To recognise and mitigate costs incurred as a direct result of introducing a visitor levy, accommodation providers can retain 2% of the total levy funds they are due to remit to the Council.",
       "refund_route": "these individuals must still pay the levy upfront and reclaim the levy from the Council.",
       "platform": "The levy will be reported and remitted via visitorlevy.scot, which accommodation providers can sign up to now.",
-      "not_legal_advice": "does not constitute legal advice and does not have legal status."
+      "not_legal_advice": "does not constitute legal advice and does not have legal status.",
+      "penalties": "Accommodation providers who fail to comply may be subject to penalties."
     },
     "covered": [
       "hotels",
@@ -468,6 +512,7 @@
     "sources": [
       "aberdeen_main",
       "aberdeen_timeline",
+      "aberdeen_transitional",
       "visitscotland"
     ],
     "rate_percent": 7,
@@ -492,7 +537,11 @@
       "nil_return": "If you have had no stays, you must still submit a return showing no stays, known as a nil return.",
       "window": "You must submit your return within the statutory 30-day period following the end of each reporting period.",
       "more_to_come": "We will update this page before 1 April 2027 with up-to-date guidance to help accommodation providers understand their responsibilities under Aberdeen's Visitor Levy Scheme.",
-      "approved": "the Finance and Resources Committee approved Aberdeen's 7% visitor levy on 6 August 2025, with a start date of 1 April 2027."
+      "approved": "the Finance and Resources Committee approved Aberdeen's 7% visitor levy on 6 August 2025, with a start date of 1 April 2027.",
+      "nights": "The visitor levy applies to each night of paid accommodation starting on or after 1 April 2027.",
+      "changes": "If a booking is re-booked or materially amended on or after 1 October 2026, these rules use the date of the amendment or new contract rather than the original booking date.",
+      "material": "A material amendment means a change to the dates of stay, number of rooms or price.",
+      "evidence": "Accommodation providers must keep evidence of booking and payment dates, such as booking confirmations and receipts, and apply the rules consistently."
     },
     "covered": [
       "hotels",
@@ -513,8 +562,38 @@
       "Penalties."
     ],
     "still_to_read": [
-      "The council's information for visitors, which lists who is exempt and how a refund is claimed.",
+      "The council's information for visitors, which it says lists who is exempt and how to claim a refund. It was not linked from the council's levy page on 1 December 2026.",
       "The council's 'Guide to the Aberdeen Visitor Levy' (a PDF dated October 2026) and its questions and answers of 14 September 2026."
+    ],
+    "council_examples": [
+      {
+        "what": "Booking agreed and payment received before 1 October 2026",
+        "booked": "15 Sept 2026",
+        "paid": "15 Sept 2026",
+        "first_night": "2 May 2027",
+        "levy": "No"
+      },
+      {
+        "what": "Booking agreed before 1 October 2026, but payment received after that date",
+        "booked": "20 Sept 2026",
+        "paid": "5 Oct 2026",
+        "first_night": "10 April 2027",
+        "levy": "Yes"
+      },
+      {
+        "what": "Booking made after 1 October 2026 for an April 2027 stay",
+        "booked": "5 Oct 2026",
+        "paid": "5 Oct 2026",
+        "first_night": "10 April 2027",
+        "levy": "Yes"
+      },
+      {
+        "what": "Booking agreed and paid for before 1 October 2026, but dates, number of rooms or price changed on or after that date",
+        "booked": "20 Sep 2026",
+        "paid": "20 Sept 2026",
+        "first_night": "5 June 2027",
+        "levy": "Yes - the amendment date replaces the original booking date"
+      }
     ]
   },
   "stirling": {
@@ -523,25 +602,32 @@
     "country": "Scotland",
     "sources": [
       "stirling_details",
+      "stirling_exemptions",
+      "stirling_providers",
       "visitscotland"
     ],
     "rate_percent": 3,
     "start": "2027-06-14",
     "bookings_from": "2027-01-01",
-    "night_cap": 7,
-    "host_keeps_percent": null,
+    "night_cap": null,
+    "host_keeps_percent": 3,
     "records_years": 5,
     "quotes": {
       "start_rule": "Stirling’s Visitor Levy will apply for overnights stays on or after 14 June 2027 for bookings made on or after the 1 January 2027. From then onwards, Stirling’s Visitor Levy will apply all year round.",
       "rate": "Stirling Council have approved a Visitor Levy Scheme which will apply a 3% levy, charged before VAT. The Levy itself is treated as income and thus liable for VAT.",
       "whole_area": "The levy will be charged to everyone staying in paid, overnight accommodation, minus the exemptions listed below and will apply to the entire Stirling Council area.",
-      "seven_nights": "Stays over 7 nights (the first 7 nights will be payable)",
       "residents": "Stirling council residents (by council tax register)",
       "refund_route": "The method for processing exemptions will be by refund from Stirling Council after the visit has taken place.",
       "price_shown": "It is up to accommodation providers to decide whether to list the Visitor Levy as a separate line on visitors' bills (like VAT) but it must be included in the final price advertised to customers and cannot be added afterwards.",
       "collect": "Accommodation providers will collect the levy when visitors book or pay for their booking.",
       "penalties": "We will publish our policy once the policy for penalties and compliance arrangements has been approved and in advance of the scheme starting.",
-      "records": "Accommodation Providers should retain records for 5 years."
+      "records": "Accommodation Providers should retain records for 5 years.",
+      "no_host_exemptions": "Accommodation providers cannot apply exemptions at the point of booking or payment.",
+      "host_pays_if_not_charged": "If an accommodation provider does not charge the levy, they will have to pay it themselves and will not be refunded.",
+      "long_stay": "You can apply for a refund after 7 paid nights if:",
+      "keep": "Please note Stirling Council have already approved that Accommodation Providers can retain 3% of the collected levy for transaction costs and administration purposes.",
+      "keep_example": "If the room costs £100 per night, The Visitor levy would be £3, and the retained amount would be 9p.",
+      "keep_automatic": "The national Visitor Levy Collection Platform Visitorlevy.Scot will make the calculation automatically and reduce it from the final amount to be paid so no manual calculation is required."
     },
     "council_example": "The council's own example: a £100 room with a 3% levy is £103, plus VAT of £20.60, making £123.60.",
     "covered": [
@@ -559,30 +645,38 @@
       "entertainment",
       "transport to or from the accommodation"
     ],
-    "exempt": [
-      "people using the accommodation as their only or main home (for reasons like homelessness, poor housing, domestic abuse, or being an asylum seeker or refugee)",
-      "seasonal pitches on caravan sites rented to owner occupiers for an extended period",
-      "people who get Disability Living Allowance, Disability Assistance, Attendance Allowance, Pension Age Disability Benefit or Personal Independence Payment",
-      "people who get Adult Disability Payment or Scottish Adult Disability Living Allowance (added by Stirling)",
-      "carers who get Carer's Allowance or the carer's element of Universal Credit (added by Stirling)",
-      "Stirling council residents, checked against the council tax register (added by Stirling)",
-      "nights after the first 7 of a stay (added by Stirling)"
-    ],
-    "charity_exemption": "The council has approved a site exemption for charities and educational establishments where the main purpose of a trip is charitable or educational.",
+    "charity_exemption": "A provider can apply for a discretionary site exemption if the property is run by a charity or a trustee of a charity and overnight stays are mainly for charitable or educational purposes.",
     "where_the_pages_differ": [
-      "The page (last updated 26 October 2026) still says details of the charity exemption 'will be published here during the first half of 2026'. They were not on the page."
+      "The council's details page names two extra disability benefits added by Stirling. Its exemptions page (updated 21 October 2026) names three: Adult Disability Payment, Pension Age Disability Payment and Scottish Adult Disability Living Allowance."
     ],
     "official_pages_do_not_say": [
-      "Whether a host collects the levy for nights after the first 7 and the guest claims it back, or does not collect it for those nights at all. The 7-night rule sits in the council's list of exemptions, and the council says exemptions are handled by refund.",
-      "The share a host may keep for costs.",
       "How often returns are due, and the deadlines.",
       "How to register.",
-      "Penalty amounts: the council says its policy will be published before the scheme starts."
+      "Penalty amounts. The council says its policy will be published before the scheme starts."
     ],
     "still_to_read": [
-      "'Final Visitor Levy Scheme Amended 11 December 2025', a PDF linked from the council's page.",
-      "The council's 'Information on Exemptions' page."
-    ]
+      "'Final Visitor Levy Scheme Amended 11 December 2025', a PDF linked from the council's details page.",
+      "'Stirling Information For Accommodation Providers', a PDF linked from the council's page for accommodation providers."
+    ],
+    "refund_after_paid_nights": 7,
+    "not_charged_at_all": [
+      "people using the accommodation as their main or only home, for example because they are homeless or at risk of homelessness, living in very poor housing, experiencing domestic abuse or other violence, unable to live in a home that is unfit, or an asylum seeker or refugee",
+      "people staying on a gypsy/traveller site run by a council or registered social landlord",
+      "people sleeping overnight as part of a journey: a cabin on a ferry or cruise ship (unless the ship is permanently moored), a cabin on a sleeper train, or a campervan or motorhome when not on a campsite or caravan park"
+    ],
+    "pay_then_refund": [
+      "people who get Disability Living Allowance, Disability Assistance, Attendance Allowance, Pension Age Disability Benefit or Personal Independence Payment",
+      "people who get Adult Disability Payment, Pension Age Disability Payment, Scottish Adult Disability Living Allowance, Carer's Allowance or the carer element of Universal Credit (added by Stirling)",
+      "people who live in Stirling, are registered for Council Tax or live in a council tax registered property, and booked and paid for the accommodation themselves (added by Stirling)",
+      "guests on a booking of more than 7 nights, once 7 nights of levy have been paid (added by Stirling)"
+    ],
+    "long_stay_conditions": [
+      "The booking is for more than 7 nights in total",
+      "The booking was made in one single transaction",
+      "7 Nights of Visitor Levy have been paid",
+      "The nights may be non-consecutive"
+    ],
+    "refund_appeal": "If a refund is refused, the guest can appeal in writing by email to the council, which says it will reply within 28 days."
   },
   "west_dunbartonshire": {
     "_read": "2026-12-01",
@@ -669,7 +763,9 @@
       "wales_records",
       "wales_file_pay",
       "wales_overview",
-      "wales_register"
+      "wales_register",
+      "wales_register_overview",
+      "wales_fail_register"
     ],
     "lower_rate_pence": 75,
     "higher_rate_pence": 130,
@@ -704,7 +800,22 @@
       "late": "You must submit and pay your levy returns on time. You may receive a penalty if you are late.",
       "penalty_guidance": "We're preparing the guidance on penalties and fines.",
       "changes": "You only pay for the added nights or guests for changes to bookings.",
-      "refund_guidance": "The Welsh Revenue Authority will publish more guidance about visitor refunds before April 2027."
+      "refund_guidance": "The Welsh Revenue Authority will publish more guidance about visitor refunds before April 2027.",
+      "must_register_by_law": "If you take bookings for overnight stays in Wales, you must register with the Welsh Revenue Authority by law.",
+      "register_even_if": "You must register by 31 March 2027, even if your local council does not introduce Visitor Levy.",
+      "new_after_april": "You must register your accommodation before you open it for bookings.",
+      "agents": "Agents or management companies are not responsible for registering, but they can register on your behalf.",
+      "number": "After completing your registration, you’ll get a unique registration number.",
+      "public": "Some of your details will be public on the register of visitor accommodation.",
+      "update_30": "You must update your registration within 30 days after the change happens.",
+      "reg_penalty": "The penalty for failing to register, update, or deregister your accommodation is £100 per premises.",
+      "premises": "Premises are the addresses you offer your accommodation at.",
+      "another": "If you do not register, update details, or deregister on time, you’ll get another penalty.",
+      "daily": "It's £10 per premises for up to next 30 days.",
+      "daily_sum": "£10 × 3 premises × 30 days = £900 penalty to pay",
+      "further": "If you fail to register within those 30 days, you’ll get a further £1000 penalty per premises.",
+      "example_total": "In total, Leopold now must pay a £4200 penalty (£300 + £900 + £3000 = £4200).",
+      "pay_penalty": "You must pay your penalty within 30 days."
     },
     "lower_rate_places": [
       "a tent on a camping pitch (including temporary ones for events and festivals)",
@@ -747,13 +858,31 @@
     "councils_can_start_on": "1 April or 1 October of any year, after consulting and announcing the levy a year in advance.",
     "registering": "The register is run by the Welsh Revenue Authority and was open for registration on 1 December 2026. Sign-in is through GOV.UK One Login.",
     "official_pages_do_not_say": [
-      "Whether registering costs anything.",
-      "Penalty amounts and interest for late returns.",
+      "Penalty amounts and interest for late levy returns. The guide says guidance on penalties and fines is being prepared.",
       "Whether a council can add to the rate.",
-      "Whether the levy must be shown on the guest's bill."
+      "Whether the levy must be shown on the guest's bill.",
+      "Which details you are asked for when you register."
     ],
     "still_to_read": [
-      "The Welsh Government's linked pages on penalties and on failing to register, update or deregister."
+      "The Welsh Revenue Authority's technical guidance on the register.",
+      "Its pages on asking for a review of a penalty and on appealing to the tribunal."
+    ],
+    "register_cost": "free",
+    "register_penalty_gbp": {
+      "first": 100,
+      "each_day_up_to_30_days": 10,
+      "after_those_30_days": 1000,
+      "for_each": "premises"
+    },
+    "update_within_days": 30,
+    "must_register_if_all": [
+      "you take bookings for overnight stays in visitor accommodation in Wales (for one night, part of the year, or all year round)",
+      "you're responsible for the accommodation (for example, you own or rent it, or act for the owner)",
+      "your bookings are for 31 nights or less"
+    ],
+    "no_need_to_register": [
+      "you do not take bookings for the accommodation (such as friends or family staying for free)",
+      "you're no longer taking bookings for overnight stays"
     ]
   },
   "cardiff": {
@@ -855,9 +984,8 @@
     "Edinburgh's penalty framework page.",
     "Glasgow's 'User Guide for Accommodation Providers' (PDF).",
     "Aberdeen's 'Guide to the Aberdeen Visitor Levy' (PDF), its questions-and-answers PDF and its information for visitors.",
-    "Stirling's 'Final Visitor Levy Scheme Amended 11 December 2025' (PDF) and its 'Information on Exemptions' page.",
-    "The Welsh Government's pages on penalties and on failing to register.",
-    "England: the planned register for short-term lets (GOV.UK) is to be read in step 3, on the day. The later sections of the government's levy response too."
+    "England: the planned register for short-term lets (GOV.UK) is to be read in step 3, on the day. The later sections of the government's levy response too.",
+    "Stirling's final scheme PDF and its information-for-providers PDF."
   ],
   "england": {
     "_read": "2026-12-01",

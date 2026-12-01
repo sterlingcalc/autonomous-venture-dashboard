@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (06:40 UTC): Host Rules Check: gaps filled from six more official pages, and the Stirling guide put right
+
+- **Stirling, corrected.** The first version of the guide said the levy was charged on the first 7 nights only. Stirling Council's own exemptions page (updated 21 October 2026, read today in the owner's browser) says otherwise: the host charges the levy on every night and cannot apply any exemption. A guest who is exempt, or who has paid 7 nights of one longer booking, claims a refund from the council. A host who leaves the levy off has to pay it. The guide, its questions and its booking checker now say this. The page had been live for under an hour.
+- **Stirling, added.** Hosts keep 3% of the levy towards their costs (the council's page for accommodation providers). The full list of who pays nothing and who pays and claims back.
+- **Aberdeen, added.** What happens when an older booking is changed: the council says a change to the dates, the number of rooms or the price on or after 1 October 2026 brings the booking inside the levy. The council's four worked examples are on the page, and the checker mentions it. Hosts must keep proof of booking and payment dates.
+- **Wales, added.** Registering is free. Not registering costs £100 for each address, then £10 a day for each address for up to 30 days, then £1,000 for each address (the Welsh Revenue Authority's own page and its worked example). Changes must be told within 30 days.
+- **Edinburgh, added.** A short note on penalties and appeals from the council's scheme. The amounts are in a document not read yet, and the page says so.
+- **Still not found or not read, and shown as such on the pages:** Aberdeen's list of exemptions (its page for visitors was not linked today), and the PDF guides for Glasgow, Aberdeen and Stirling. They are on the list to try again on 11 December.
+- The 30 test bookings were run again in a phone-sized test browser.
+- No money moved. Total profit and both budgets are unchanged.
+
 ## 2026-12-01 (06:33 UTC): a check that walks the buying path on both sites, three times a day
 
 - **Why:** the two Google advert tests start on 2 December and every click costs money. If a pay link or a download stopped working, the adverts would keep spending on a page nobody can buy from, and until now only a visit in the owner's browser would have shown it.

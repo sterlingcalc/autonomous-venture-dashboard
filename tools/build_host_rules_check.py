@@ -268,6 +268,8 @@ ed_body = f"""<h1>Edinburgh visitor levy: what hosts must do</h1>
 <tr><th>Stays between</th><th>Send your return</th><th>Pay by</th></tr>
 {ed_rows}
 </table></div>
+<h2 id="penalties">Penalties and appeals</h2>
+<p>The council's {a("edin_scheme", "scheme")} says: "{e(EQ["penalties"])}" That page gives no amounts. It says appeals about the council's decisions on running or enforcing the scheme go through the council's Visitor Levy appeal process.</p>
 {not_said(ED)}
 <p>The council says its own guide "{e(EQ["not_legal_advice"])}"</p>"""
 ed_faq = [
@@ -343,10 +345,11 @@ AB_P = {
     "ask": "If a booking is not clear cut, ask Aberdeen City Council.",
     "paidQ": "Did you, or your agent, receive any payment for it before 1 October 2026? A deposit counts.",
     "early": {
-        "yes": ["", "No levy on this booking", ["Aberdeen City Council says the levy does not apply where the booking contract was agreed and the accommodation provider or its agent received a payment of any amount, including a deposit, before 1 October 2026."]],
+        "yes": ["", "No levy on this booking, unless it has been changed", ["Aberdeen City Council says the levy does not apply where the booking contract was agreed and the accommodation provider or its agent received a payment of any amount, including a deposit, before 1 October 2026.", "If the dates, the number of rooms or the price were changed on or after 1 October 2026, the council says the date of the change is used instead, and the levy applies."]],
         "no": ["warn", "Yes, the levy applies to this booking", ["Aberdeen City Council says bookings agreed before 1 October 2026 without any payment received before that date are not protected.", "The levy is 7% of the accommodation cost before VAT, for every night the accommodation is occupied."]],
         "unsure": ["warn", "It depends on whether any payment was received before 1 October 2026", ["If a payment of any amount, including a deposit, was received before 1 October 2026, the council says the levy does not apply.", "If nothing was received before that day, the council says the booking is not protected and the levy applies."]],
         "none": ["warn", "Ask the council about this one", []]}}
+ab_examples = "\n".join(f'<tr><td>{e(r["what"])}</td><td>{e(r["booked"])}</td><td>{e(r["paid"])}</td><td>{e(r["first_night"])}</td><td class="n" style="white-space:normal">{e(r["levy"])}</td></tr>' for r in AB["council_examples"])
 ab_body = f"""<h1>Aberdeen visitor levy: what hosts must do before {day(AB["start"])}</h1>
 <p class="lead">Aberdeen's visitor levy starts on {day(AB["start"])}. At {AB["rate_percent"]}% of the accommodation cost before VAT it is the highest of the five rates on VisitScotland's list of approved schemes, and it is charged for every night. Bookings taken since {day(AB["bookings_from"])} for stays after the start day already count.</p>
 {facts_dl([("Rate", "7% of the accommodation cost, before VAT"), ("Starts", day(AB["start"])), ("Bookings that count", "Made on or after " + day(AB["bookings_from"]) + ", and earlier ones with nothing paid before then"), ("Limit on nights", "None: every night"), ("Returns", "Every 3 months, within 30 days"), ("First return", "July 2027")])}
@@ -361,6 +364,14 @@ ab_body = f"""<h1>Aberdeen visitor levy: what hosts must do before {day(AB["star
 {says("The council says", AQ["paid_before"])}
 {says("And", AQ["not_protected"])}
 <p>So for each booking made before {day(AB["bookings_from"])} for a stay from {day(AB["start"])}, check whether a deposit or any other payment was received before {day(AB["bookings_from"])}.</p>
+<h2 id="changes">If a booking changes</h2>
+{says(AB_C, AQ["changes"])}
+{says("It adds", AQ["material"])}
+<p>These are the council's own examples:</p>
+<div class="tablewrap"><table>
+<tr><th>Booking</th><th>Booked</th><th>Paid</th><th>First night</th><th>Does the levy apply?</th></tr>
+{ab_examples}
+</table></div>
 <h2 id="covered">Which places to stay are covered</h2>
 {ul(AB["covered"])}
 {says("Small hosts are not left out", AQ["vat"])}
@@ -371,15 +382,17 @@ ab_body = f"""<h1>Aberdeen visitor levy: what hosts must do before {day(AB["star
 <li><b>Then every 3 months.</b> "{e(AQ["returns"])}"</li>
 <li><b>Send a return even with no stays.</b> "{e(AQ["nil_return"])}"</li>
 <li><b>Send it within 30 days.</b> "{e(AQ["window"])}"</li>
+<li><b>Keep proof of booking and payment dates.</b> "{e(AQ["evidence"])}"</li>
 </ul>
 <p>More is coming from the council. It says: "{e(AQ["more_to_come"])}"</p>
 <h2 id="who-does-not-pay">Who does not pay</h2>
-<p>The council says some visitors and stays are exempt, and that its information for visitors explains which and how to claim a refund. We have not read that page yet, so the list is not given here. The council's {a("aberdeen_main", "visitor levy page")} links to it.</p>
+<p>The council says some visitors and stays are exempt, and that its information for visitors explains which and how to claim a refund. We could not find that page linked from the council's {a("aberdeen_main", "visitor levy page")} on {CHECKED}, so the list is not given here. The council gives an email address for questions about exemptions on that page.</p>
 {not_said(AB)}"""
 ab_faq = [
     ("When does the Aberdeen visitor levy start?", f"On {day(AB['start'])}. Aberdeen City Council says bookings made on or after {day(AB['bookings_from'])} for stays from {day(AB['start'])} will be subject to the levy, unless an exemption applies."),
     ("How much is the Aberdeen visitor levy?", "The council says it is 7% of the accommodation cost before VAT, charged for every night the accommodation is occupied, at the same rate throughout the year."),
     ("I took a booking before 1 October 2026. Does the levy apply?", "It depends on payment. The council says the levy does not apply where the booking was agreed and a payment of any amount, including a deposit, was received before 1 October 2026. Bookings agreed before then with no payment received before that date are not protected."),
+    ("What if a guest changes a booking made before 1 October 2026?", "The council says that if a booking is re-booked or materially amended on or after 1 October 2026, the date of the amendment or new contract is used instead of the original booking date. A material amendment means a change to the dates of stay, number of rooms or price."),
     ("How often do I send a return in Aberdeen?", "The council says the first return and payment are due in July 2027, covering stays in April, May and June 2027, and after that every three months, in July, October, January and April."),
     ("Do I send a return if I had no guests?", "Yes. The council says that if you have had no stays you must still submit a return showing no stays, known as a nil return."),
     ("Does the levy apply if I am not registered for VAT?", "Yes. The council says the levy applies whether or not the accommodation provider is registered for VAT."),
@@ -393,15 +406,13 @@ ST = facts["stirling"]
 SQ = ST["quotes"]
 ST_C = "Stirling Council says"
 ST_P = {
-    "name": "Stirling", "live": False, "start": ST["start"], "from": ST["bookings_from"], "cap": ST["night_cap"],
-    "capRefund": True,
-    "capLine": "Stirling Council lists nights after the first 7 of a stay as exempt, so 7 of the {n} nights are payable in the end. It says exemptions are handled by refund after the visit, so ask the council whether you collect for all the nights first.",
-    "rateLine": "The levy is 3%, charged before VAT. Guests who live in the Stirling Council area can claim it back.",
+    "name": "Stirling", "live": False, "start": ST["start"], "from": ST["bookings_from"], "cap": None, "capLine": "",
+    "rateLine": "The levy is 3%, charged before VAT, and you collect it for every night. Stirling Council says providers cannot apply exemptions when the guest books or pays: a guest who is exempt, or who has paid for 7 nights of a longer booking, claims a refund from the council.",
     "ask": "If a booking is not clear cut, ask Stirling Council.",
     "early": {"none": ["", "No levy on this booking, going by the council's wording", ["Stirling Council says the levy will apply for overnight stays on or after 14 June 2027 for bookings made on or after 1 January 2027. This one was made before that day.", "The council's page does not say more about earlier bookings."]]}}
 st_body = f"""<h1>Stirling visitor levy: what hosts must do before {day(ST["start"])}</h1>
-<p class="lead">Stirling's visitor levy starts on {day(ST["start"])}. At {ST["rate_percent"]}% before VAT it is the lowest of the five rates on VisitScotland's list of approved schemes, and only the first {ST["night_cap"]} nights of a stay are charged. Bookings made from {day(ST["bookings_from"])} count.</p>
-{facts_dl([("Rate", "3%, charged before VAT"), ("Starts", day(ST["start"])), ("Bookings that count", "Made on or after " + day(ST["bookings_from"])), ("Limit on nights", "The first 7 nights of a stay"), ("Area", "The whole Stirling Council area"), ("Records", "Keep for 5 years")])}
+<p class="lead">Stirling's visitor levy starts on {day(ST["start"])}. At {ST["rate_percent"]}% before VAT it is the lowest of the five rates on VisitScotland's list of approved schemes. You collect it for every night, and a guest on a long booking can claim it back from the council after {ST["refund_after_paid_nights"]} paid nights. Bookings made from {day(ST["bookings_from"])} count.</p>
+{facts_dl([("Rate", "3%, charged before VAT"), ("Starts", day(ST["start"])), ("Bookings that count", "Made on or after " + day(ST["bookings_from"])), ("Long stays", "Guests can claim back after 7 paid nights"), ("What you keep", "3% of the levy, towards your costs"), ("Records", "Keep for 5 years")])}
 {booking_tool(ST_P)}
 <h2 id="when">When it starts and which bookings count</h2>
 {says(ST_C, SQ["start_rule"])}
@@ -415,14 +426,22 @@ st_body = f"""<h1>Stirling visitor levy: what hosts must do before {day(ST["star
 {ul(ST["covered"])}
 {says(ST_C, SQ["whole_area"])}
 <h2 id="who-does-not-pay">Who does not pay, and how they get it back</h2>
-<p>Stirling has more exemptions than the other Scottish schemes read so far. The council lists:</p>
-{ul(ST["exempt"])}
-<p>As a host you still charge the levy, and the guest claims it back. {ST_C}: "{e(SQ["refund_route"])}" It says an online form will be shared on its website well before the scheme starts.</p>
+<p><b>You do not decide who is exempt.</b> {ST_C}: "{e(SQ["no_host_exemptions"])}" It adds: "{e(SQ["host_pays_if_not_charged"])}"</p>
+<p>The council's exemptions page says the levy is not charged at all for:</p>
+{ul(ST["not_charged_at_all"])}
+<p>These guests pay the levy to you first, then apply online to the council for a refund:</p>
+{ul(ST["pay_then_refund"])}
+<h3>Long stays</h3>
+<p>The council's exemptions page says a guest can apply for a refund after 7 paid nights if:</p>
+{ul(ST["long_stay_conditions"])}
+<p>It gives the example of a worker who books Monday to Thursday each week for 6 weeks in one booking. It says separate bookings, stays across more than one property and large gaps between stays do not count.</p>
+<p>{e(ST["refund_appeal"])}</p>
 <p>{e(ST["charity_exemption"])}</p>
 <h2 id="what-to-do">What you must do as a host</h2>
 <ul>
 <li><b>Put the levy in the advertised price.</b> "{e(SQ["price_shown"])}"</li>
-<li><b>Collect it when the guest books or pays.</b> "{e(SQ["collect"])}"</li>
+<li><b>Collect it when the guest books or pays, for every night.</b> "{e(SQ["collect"])}"</li>
+<li><b>Keep your 3%.</b> "{e(SQ["keep"])}" The council's example: "{e(SQ["keep_example"])}" It says the national service works this out for you.</li>
 <li><b>Report and pay through the national service.</b> The council says hosts will use the national platform built by the Improvement Service to report the levy and pay it over, and that the platform works out the amount due.</li>
 <li><b>Keep records for 5 years.</b> "{e(SQ["records"])}" The council lists details of the chargeable transactions, and records of payments and receipts for them.</li>
 </ul>
@@ -432,13 +451,15 @@ st_body = f"""<h1>Stirling visitor levy: what hosts must do before {day(ST["star
 st_faq = [
     ("When does the Stirling visitor levy start?", f"Stirling Council says it will apply for overnight stays on or after {day(ST['start'])}, for bookings made on or after {day(ST['bookings_from'])}, and all year round from then."),
     ("How much is the Stirling visitor levy?", "The council has approved a 3% levy, charged before VAT. The levy itself is treated as income and so is liable for VAT."),
-    ("Is there a limit on the number of nights in Stirling?", "Yes. The council lists stays over 7 nights as exempt, with the first 7 nights payable."),
-    ("Do people who live in Stirling pay it?", "Stirling council residents, checked against the council tax register, are on the council's list of exemptions. The council says exemptions work by refund: the guest pays first and claims the levy back from the council afterwards."),
+    ("Is there a limit on the number of nights in Stirling?", "Not one the host applies. You collect the levy for every night. The council says a guest can apply to it for a refund after 7 paid nights if the booking is for more than 7 nights in total and was made in one single transaction."),
+    ("Do people who live in Stirling pay it?", "They pay it to the host first. The council says someone who lives in Stirling, is registered for Council Tax and personally booked and paid for the accommodation can then apply to the council for a refund."),
+    ("Can I leave the levy off for a guest who says they are exempt?", "No. The council says accommodation providers cannot apply exemptions at the point of booking or payment, and that a provider who does not charge the levy will have to pay it themselves and will not be refunded."),
+    ("Can I keep any of the levy?", "Yes. The council says accommodation providers can retain 3% of the collected levy for transaction costs and administration."),
     ("Can I add the levy at check-out?", "Not as a surprise. The council says the levy must be included in the final price advertised to customers and cannot be added afterwards. It is up to you whether to show it as a separate line on the bill."),
     ("How long must I keep records?", "The council says accommodation providers should retain records for 5 years."),
 ]
-guide("stirling-visitor-levy/", "Stirling visitor levy for hosts: 3% from 14 June 2027 and the 7-night limit",
-      "Plain guide for Stirling hosts and short-term let owners: the 3% visitor levy from 14 June 2027, bookings from 1 January 2027, the 7-night limit, local exemptions and records. Free booking checker.",
+guide("stirling-visitor-levy/", "Stirling visitor levy for hosts: 3% from 14 June 2027, exemptions and refunds",
+      "Plain guide for Stirling hosts and short-term let owners: the 3% visitor levy from 14 June 2027, bookings from 1 January 2027, refunds after 7 nights, local exemptions and the 3% you keep. Free booking checker.",
       st_body, st_faq, ST["sources"], booking_js(ST_P))
 
 # ---------- West Dunbartonshire ----------
@@ -561,14 +582,33 @@ guide("cardiff-visitor-levy/", "Cardiff visitor levy for hosts: £1.30 a person 
       "Plain guide for Cardiff hosts, B&Bs and short-term let owners: the visitor levy from 1 April 2027, why bookings made since 28 September 2026 count, the two rates and registering. Free booking checker.",
       ca_body, ca_faq, CA["sources"], booking_js(CA_P))
 
+WRA = "The Welsh Revenue Authority says"
 wa_body = f"""<h1>Wales: the visitor levy, and the register every host must join by {day(WA["register_by"])}</h1>
 <p class="lead">Two things are happening in Wales. Every host must register their visitor accommodation by {day(WA["register_by"])}, wherever in Wales it is. And a council can choose to charge a visitor levy. So far only Cardiff has, from {day(CA["start"])}.</p>
-{facts_dl([("Register by", day(WA["register_by"]) + ", all of Wales"), ("Councils charging a levy", "Cardiff only"), ("Rates", "£1.30 or 75p a person a night"), ("Who owes it", "The host, who may pass it on"), ("Returns", "Yearly or every 3 months"), ("Records", "Keep for 6 years")])}
+{facts_dl([("Register by", day(WA["register_by"]) + ", all of Wales"), ("Councils charging a levy", "Cardiff only"), ("Rates", "£1.30 or 75p a person a night"), ("Who owes it", "The host, who may pass it on"), ("Returns", "Yearly or every 3 months"), ("Records", "Keep for 6 years"), ("Cost to register", "Free"), ("If you do not register", "£100 for each address, then more")])}
 <h2 id="register">The register: every host in Wales</h2>
-{says(WG, WAQ["register"])}
-{says("It adds", WAQ["register_everyone"])}
-<p>The guide treats you as a visitor accommodation provider if you own or lease visitor accommodation and take any bookings for 31 nights or less.</p>
-<p>{e(WA["registering"])} The Welsh Government's {a("wales_register", "registration page")} is where to start.</p>
+{says(WRA, WAQ["must_register_by_law"])}
+{says("It adds", WAQ["register_even_if"])}
+<p>Its {a("wales_register_overview", "overview of the register")} says you must register if all of these apply:</p>
+{ul(WA["must_register_if_all"])}
+<p>It says you do not have to register if:</p>
+{ul(WA["no_need_to_register"])}
+<p><b>It is free.</b> The overview says registration is free. {e(WA["registering"])} The Welsh Government's {a("wales_register", "registration page")} is where to start.</p>
+<ul>
+<li><b>Opening after 1 April 2027?</b> "{e(WAQ["new_after_april"])}"</li>
+<li><b>If you use an agent:</b> "{e(WAQ["agents"])}"</li>
+<li><b>What you get:</b> "{e(WAQ["number"])}" The overview adds: "{e(WAQ["public"])}"</li>
+<li><b>If something changes:</b> "{e(WAQ["update_30"])}" The page gives the same 30 days to deregister after you stop taking bookings and have no more guests staying.</li>
+</ul>
+<h2 id="register-penalties">If you do not register in time</h2>
+<p>The Welsh Revenue Authority's {a("wales_fail_register", "page on failing to register")} sets out three steps.</p>
+<ol>
+<li><b>£100 for each address.</b> "{e(WAQ["reg_penalty"])}" It explains: "{e(WAQ["premises"])}"</li>
+<li><b>Then £10 a day for each address, for up to 30 days.</b> "{e(WAQ["another"])}" "{e(WAQ["daily"])}" Its example for three houses left for 30 more days: "{e(WAQ["daily_sum"])}".</li>
+<li><b>Then £1,000 for each address.</b> "{e(WAQ["further"])}"</li>
+</ol>
+<p>The page's own example is an owner with three houses who never registers: "{e(WAQ["example_total"])}"</p>
+<p>The same £100 for each address applies to not updating your details, or not taking a place off the register, within 30 days. "{e(WAQ["pay_penalty"])}" The page says you can ask for a review or appeal to the tribunal if you think you should not be paying.</p>
 <h2 id="where">Where a levy is charged</h2>
 <p>The Welsh Government's guide lists the councils that will charge the levy. On {CHECKED} the list had one name, Cardiff, and under "Councils consulting on the levy" it said "None."</p>
 <p>The guide says a council can start a levy on {e(WA["councils_can_start_on"].split(",")[0])}, and must consult and announce it a year ahead. {WG}: "{e(WAQ["six_months"])}" In Cardiff the levy was approved in March 2026, bookings counted from {day(CA["bookings_from"])}, and the levy itself starts on {day(CA["start"])}.</p>
@@ -599,11 +639,13 @@ wa_body = f"""<h1>Wales: the visitor levy, and the register every host must join
 </table></div>
 <h2 id="records">Records</h2>
 {says(WG, WAQ["records"])}
-<h2 id="penalties">Penalties</h2>
-<p>{WG}: "{e(WAQ["late"])}" It also says: "{e(WAQ["penalty_guidance"])}"</p>
+<h2 id="penalties">Penalties for late levy returns</h2>
+<p>{WG}: "{e(WAQ["late"])}" It also says: "{e(WAQ["penalty_guidance"])}" The penalties for not registering are set out <a href="#register-penalties">above</a>.</p>
 {not_said(WA, "The Welsh Government's pages")}"""
 wa_faq = [
     ("Do I have to register if my council does not charge a visitor levy?", f"Yes. The Welsh Government's guide says you must register your visitor accommodation by {day(WA['register_by'])}, even if your local council does not charge Visitor Levy."),
+    ("Does it cost anything to register?", "No. The Welsh Revenue Authority's overview of the register says registration is free."),
+    ("What is the penalty for not registering visitor accommodation in Wales?", "The Welsh Revenue Authority says the penalty for failing to register, update, or deregister your accommodation is £100 per premises. If you still do not register there is another penalty of £10 per premises a day for up to the next 30 days (its example: £10 × 3 premises × 30 days = £900), and after those 30 days a further £1,000 penalty per premises."),
     ("Which councils in Wales charge a visitor levy?", f"On {CHECKED} the Welsh Government's guide listed only Cardiff Council, starting on {day(CA['start'])}, and said no councils were consulting on one."),
     ("How much is the visitor levy in Wales?", "There are two rates: 75 pence per person per night for adults staying in a tent on a camping pitch or a shared room in a hostel, bunkhouse, bothy or dormitory, and £1.30 per person per night for guests of all ages in other accommodation."),
     ("Who is responsible for paying the levy?", "The accommodation provider. The Welsh Government's guide says you can choose to pass the levy costs on to your guests, but you are still responsible for paying it, even if your guests refuse to pay."),
@@ -611,7 +653,7 @@ wa_faq = [
     ("How long must I keep records?", "The Welsh Government's guide says you must keep your records for 6 years after you submit your return."),
 ]
 guide("wales-visitor-levy-and-register/", "Wales visitor levy and the accommodation register: what every host must do by 31 March 2027",
-      "Plain guide for hosts in Wales: the register every visitor accommodation provider must join by 31 March 2027, the £1.30 and 75p levy rates, where it is charged, returns and records.",
+      "Plain guide for hosts in Wales: the free register every visitor accommodation provider must join by 31 March 2027, the penalties for not registering, the £1.30 and 75p levy rates, returns and records.",
       wa_body, wa_faq, WA["sources"])
 
 # ---------- Home: the lookup ----------
@@ -628,7 +670,7 @@ PLACES = [
     place_row("Edinburgh", "edinburgh-visitor-levy/", ED, "5% before VAT", "5 nights in a row", True),
     place_row("Glasgow", "glasgow-visitor-levy/", GL, "5% before VAT", "No limit"),
     place_row("Aberdeen", "aberdeen-visitor-levy/", AB, "7% before VAT", "No limit"),
-    place_row("Stirling", "stirling-visitor-levy/", ST, "3% before VAT", "First 7 nights"),
+    place_row("Stirling", "stirling-visitor-levy/", ST, "3% before VAT", "No limit for the host. Guests can claim back after 7 paid nights"),
     place_row("West Dunbartonshire", "west-dunbartonshire-visitor-levy/", WD, "5% before VAT", "None given"),
     place_row("Cardiff", "cardiff-visitor-levy/", CA, "£1.30 a person a night (75p in tents and shared hostel rooms)", "No levy on stays of 32 nights or more"),
 ]

@@ -4,6 +4,18 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (06:23 UTC): Host Rules Check, step 1 of 4: the official visitor levy pages are read and saved
+
+- **What this is:** the next website the lab is building, for people who let a holiday home, a room or a small B&B. This run did the reading only. No site is live yet.
+- **What was read today, on each council's or government's own page (35 pages):** Edinburgh, Glasgow, Aberdeen, Stirling and West Dunbartonshire in Scotland, the Scottish Government and VisitScotland, the Welsh Government's guide for hosts and Cardiff Council, and the three places still deciding (Highland, Falkirk and Dundee).
+- **Saved in** `sites/host-rules-check/facts.json`: for each place the rate, the start day, the day from which bookings count, any limit on nights, who is let off, what the host must do and when, with the page's address, its date and the quoted wording.
+- **In short:** Edinburgh's 5% levy is already running (since 24 July 2026). Glasgow (5%, 25 January 2027), Aberdeen (7%, 1 April 2027), Stirling (3%, 14 June 2027) and West Dunbartonshire (5%, 1 July 2027) are approved, and all but Stirling already count bookings being taken now. In Wales, Cardiff starts on 1 April 2027 at £1.30 or 75p a person a night, and every host in Wales must register by 31 March 2027.
+- **What is not known yet is written down too:** each place has a list of what its pages do not say (mostly penalty amounts and exact return dates), and where two official pages disagree. Nothing was filled in by guesswork.
+- **How it was read:** five council sites would not open for the cloud page reader, so they were read in the owner's browser while the laptop was on. They are public pages and needed no sign-in.
+- **Sign-ins:** at 06:35 UTC Amazon KDP and Facebook both still showed their sign-in pages, so the book and the Facebook Page still wait for the owner. Nothing was typed.
+- **Next:** step 2, building the site with a "does my place charge a visitor levy?" lookup and a page for each place.
+- No money moved. Total profit and both budgets are unchanged.
+
 ## 2026-12-01 (06:13 UTC): the page view count now runs three times a day
 
 - **Why:** GitHub did not start the single 04:40 morning count on 30 November or 1 December, so every count so far was started by hand.

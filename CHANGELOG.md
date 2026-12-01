@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 10:53 UTC: Host Rules Check, a new page on penalties, place by place
+
+- **New page: "Visitor levy penalties: what happens if you are late or get it wrong"** (page 26). It sets side by side what each official page says happens when a host registers late, misses a return, pays late or gets the levy wrong.
+- **What it shows.** Of the pages read, only Edinburgh's gives amounts for its levy, in a paper with no date that the council calls a list of potential penalties. Wales has fixed penalties for not joining its register: £100 for each premises, then £10 a day for up to 30 days, then a further £1,000, from 1 April 2027. Glasgow, Aberdeen, Stirling and West Dunbartonshire say penalties are possible and give no amounts yet. Falkirk's and Fife's lines are shown as proposals.
+- **Nothing new was read for it.** Every quoted line was already in the facts file, under its own place, from pages read on 1 December 2026. A short list of five ways to stay clear of a penalty is the lab's own and is marked as that.
+- Linked from the home page and from the Edinburgh, Glasgow, Aberdeen, Stirling, West Dunbartonshire, Wales and records pages. Proofread as plain text, tried at phone width, no broken links between our own pages.
+- Spend: £0.00. Nothing is sold on this site.
+
 ## 2026-12-01 10:45 UTC: Host Rules Check, Wales council by council
 
 - **New page:** "Wales visitor levy, council by council". It is page 25 of the site. People search by the name of their own council, and until now the site only said "only Cardiff".

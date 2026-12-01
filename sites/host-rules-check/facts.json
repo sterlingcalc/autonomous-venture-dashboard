@@ -3536,5 +3536,39 @@
       "The Welsh Government's list has no section for councils that have decided against a levy. It lists councils that will charge and councils consulting.",
       "We have not read a levy page from the other 16 Welsh councils, so we say nothing about them beyond the Welsh Government's list."
     ]
+  },
+  "penalties_page": {
+    "_read": "2026-12-01",
+    "_about": "The side by side page on penalties. Every quoted line is held under the place it belongs to (edinburgh, glasgow, aberdeen, stirling, west_dunbartonshire, wales, wales_register_how, records_and_returns, not_decided). Nothing new was read for this page. 'ways_to_stay_clear' is the lab's own list and must stay marked as that.",
+    "sources": [
+      "edin_scheme",
+      "edin_penalty_framework",
+      "edin_appeals",
+      "glasgow_user_guide",
+      "aberdeen_faq",
+      "stirling_details",
+      "stirling_providers_pdf",
+      "wdc_main",
+      "visitorlevy_scot_help",
+      "vs_faq_v2",
+      "wales_fail_register",
+      "wales_reg_tech_penalties",
+      "wales_file_pay"
+    ],
+    "ways_to_stay_clear": [
+      "Register as soon as your council or the Welsh Revenue Authority opens registration. Do not leave it to the last week.",
+      "Send every return, even when there is nothing to pay, unless the official service has told you one is not needed.",
+      "Pay when you send the return, not at the deadline.",
+      "Keep your records for as long as your council asks, with a note of how you worked out the levy.",
+      "If you think a penalty is wrong, ask for a review inside the time limit on the notice. Do not just leave it."
+    ],
+    "pages_do_not_say": [
+      "Glasgow's User Guide (October 2025) does not give penalty amounts. It says the document will be revised once the rate of penalties has been approved.",
+      "Aberdeen's questions and answers give no penalty amounts.",
+      "Stirling's pages give no penalty amounts. The council says it will publish its policy before the levy starts.",
+      "West Dunbartonshire's page gives no penalty amounts.",
+      "Edinburgh's penalty paper has no date on it, and the council's page calls it a list of potential penalties.",
+      "The Welsh Government's guide gives no amounts for late levy returns or late payment. It says guidance on penalties and fines is being prepared."
+    ]
   }
 }

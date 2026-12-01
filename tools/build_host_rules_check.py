@@ -205,6 +205,7 @@ ALL_PAGES = [
     ("vat-and-the-visitor-levy/", "VAT and the visitor levy: is there VAT on it, and does it count towards the threshold?"),
     ("visitor-levy-exemptions-and-refunds/", "Visitor levy exemptions and refunds: who does not pay, place by place"),
     ("visitor-levy-records-and-returns/", "Visitor levy records and returns: what to keep and when to send it"),
+    ("visitor-levy-penalties/", "Visitor levy penalties: what happens if you are late or get it wrong"),
     ("visitor-levy-explained-for-guests/", "The visitor levy on your bill: a page for guests"),
     ("visitor-levy-dates/", "Visitor levy dates: every start day and return date, in order"),
     ("visitor-levy-latest-changes/", "What has changed: visitor levy news for hosts, newest first"),
@@ -315,6 +316,7 @@ ed_body = f"""<h1>Edinburgh visitor levy: what hosts must do</h1>
 </table></div>
 <p>The paper says the daily penalty is "{e(EQ["pf_daily_how"])}" Of the penalty for inaccurate information it says: "{e(EQ["pf_per_inaccuracy"])}" We have copied the interest line as it is written and have not tried to work out what "per day" means there.</p>
 <p>Our own reading, not the council's: the surest way to stay clear of all of these is to send each return and pay it inside the dates in the table above, even when the return is nil.</p>
+<p>Our page on <a href="../visitor-levy-penalties/">penalties, place by place</a> sets these beside what the other councils and Wales have published.</p>
 <h3 id="appeals">Asking the council to look again</h3>
 <p>The council's {a("edin_appeals", "appeals process page")} says a host can ask for a review of:</p>
 {ul(ED["review_can_cover"])}
@@ -408,6 +410,7 @@ gl_body = f"""<h1>Glasgow visitor levy: what hosts must do before {day(GL["start
 <p>It lists the records to keep:</p>
 {ul(GL["records_to_keep"])}
 {says("On penalties", GQ["ug_penalties"])}
+<p>Our page on <a href="../visitor-levy-penalties/">penalties, place by place</a> sets this beside what the other councils have published.</p>
 {says("On inspections", GQ["ug_inspections"])}
 <p>The User Guide is dated October 2025, which is older than the council's web pages. It says of itself that "{e(GQ["ug_may_change"])}" Where it and the council's web pages differ, go by the web pages and ask the council.</p>
 <h2 id="what-to-do">What you must do as a host</h2>
@@ -519,7 +522,7 @@ ab_body = f"""<h1>Aberdeen visitor levy: what hosts must do before {day(AB["star
 <li><b>Keep {AB["host_keeps_percent"]:g}% of the levy towards your costs.</b> The council's own pages that we read give no figure. The national service hosts send returns through, visitorlevy.scot, says of Aberdeen on its page of {a("visitorlevy_scot_schemes", "levy schemes")}: "{e(AQ["portal_keep"])}"</li>
 <li><b>Do not judge exemptions yourself.</b> The guide's notes for hosts say: "{e(AQ["g_toolkit"])}"</li>
 </ul>
-<p><b>If you get it wrong.</b> The questions and answers say: "{e(AQ["faq_wrong"])}" They give no penalty amounts.</p>
+<p><b>If you get it wrong.</b> The questions and answers say: "{e(AQ["faq_wrong"])}" They give no penalty amounts. Our page on <a href="../visitor-levy-penalties/">penalties, place by place</a> shows what other councils have published.</p>
 <p>The guide lists things the council plans to offer hosts: {", ".join(AB["materials_for_hosts"][:-1])} and {AB["materials_for_hosts"][-1]}. It says how to order them will be given separately.</p>
 <p>More is coming from the council. It says: "{e(AQ["more_to_come"])}" The questions and answers end: "{e(AQ["faq_more"])}"</p>
 <h2 id="who-does-not-pay">Who does not pay</h2>
@@ -639,6 +642,7 @@ st_body = f"""<h1>Stirling visitor levy: what hosts must do before {day(ST["star
 <h2 id="penalties">Penalties</h2>
 {says(ST_C, SQ["penalties"])}
 <p>The Information for Accommodation Providers says: "{e(SQ["ip_penalties"])}"</p>
+<p>Our page on <a href="../visitor-levy-penalties/">penalties, place by place</a> shows what other councils have published so far.</p>
 <h2 id="changes">If the scheme changes</h2>
 <p>The final scheme says the council will review the scheme every three years, and: "{e(SQ["sc_review"])}" It counts a bigger area, a higher rate or the removal of an exemption as significant.</p>
 {not_said(ST, "The council's pages and its two papers")}"""
@@ -703,6 +707,7 @@ wd_body = f"""<h1>West Dunbartonshire visitor levy: what hosts must do before {d
 <li><b>Keep your 1.5%.</b> "{e(WQ["keep"])}"</li>
 </ul>
 {says("On penalties, the council says", WQ["penalties"])}
+<p>Our page on <a href="../visitor-levy-penalties/">penalties, place by place</a> shows what other councils have published so far.</p>
 <h2 id="dates">Key dates</h2>
 <div class="tablewrap"><table style="min-width:0">
 <tr><th>When</th><th>What the council's timeline says</th></tr>
@@ -964,6 +969,7 @@ wa_body = f"""<h1>Wales: the visitor levy, and the register every host must join
 {says(WG, WAQ["records"])}
 <p>The technical guidance, in its part on {a("wales_levy_tech_records", "keeping records")}, says: "{e(WAQ["lt_records_include"])}" Its part on overnight stays adds that a host must keep copies of contracts, booking confirmations or other documents that show how the levy on each booking was worked out.</p>
 <h2 id="penalties">Penalties for late levy returns</h2>
+<p>Our page on <a href="../visitor-levy-penalties/">penalties, place by place</a> has the register penalties and what each Scottish council says, side by side.</p>
 <p>{WG}: "{e(WAQ["late"])}" It also says: "{e(WAQ["penalty_guidance"])}" The penalties for not registering are set out <a href="#register-penalties">above</a>.</p>
 {not_said(WA, "The Welsh Government's pages")}"""
 wa_faq = [
@@ -1414,6 +1420,7 @@ home = f"""<h1>Does my place charge a visitor levy?</h1>
 <a href="airbnb-booking-com-vrbo-visitor-levy/"><b>Airbnb, Booking.com and Vrbo</b>What each company's own help page says it does about the levy, and what you must still do yourself.</a>
 <a href="what-the-visitor-levy-is-charged-on/"><b>What the levy is charged on</b>Breakfast, cleaning, parking, extras and commission: what counts in the price, with a sum for a rate that includes breakfast.</a>
 <a href="vat-and-the-visitor-levy/"><b>VAT and the levy</b>Is there VAT on the levy, and can the levy push a small host over the £90,000 VAT threshold? The official wording, the councils' examples and a sum.</a>
+<a href="visitor-levy-penalties/"><b>Penalties, place by place</b>What each council and the Welsh Revenue Authority say happens if you register late, miss a return or get the levy wrong.</a>
 <a href="visitor-levy-explained-for-guests/"><b>A page for your guests</b>Send it to a guest who asks why the levy is on the bill and whether they can claim it back.</a>
 <a href="visitor-levy-dates/"><b>Dates for your diary</b>Every start day and return date in order, with a calendar file for your phone.</a>
 <a href="visitor-levy-latest-changes/"><b>What has changed</b>The newest news from the councils and governments, with dates.</a>
@@ -2478,6 +2485,98 @@ guide("wales-visitor-levy-council-by-council/", "Wales visitor levy by council: 
       "Which Welsh councils charge a visitor levy? Only Cardiff so far. What Anglesey, Conwy, Gwynedd, Pembrokeshire and Powys have said on their own websites, and the 12 months' notice a council must give.",
       wc_body, wc_faq, WC["sources"])
 
+# ---------- Penalties, side by side ----------
+# Nothing new is read for this page: every line is already held under its own place. Edinburgh is the only council with amounts.
+PN = facts["penalties_page"]
+PRQ = facts["records_and_returns"]["quotes"]
+PRR = facts["records_and_returns"]
+WRQ = facts["wales_register_how"]["quotes"]
+pn_pf = ED["penalty_framework"]
+pn_body = f"""<h1>Visitor levy penalties: what happens if you are late or get it wrong</h1>
+<p class="lead">Every scheme lets the council, or in Wales the Welsh Revenue Authority, charge a penalty when a host does not do what the scheme asks. Of the pages we read on {CHECKED}, only Edinburgh's gave amounts for its levy, in a paper the council calls a list of potential penalties. Wales had published the penalties for not joining its register. This page puts what each official page says side by side.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Place</th><th>What the official pages say</th><th>Amounts published?</th></tr></thead>
+<tbody>
+<tr><td class="n"><a href="../edinburgh-visitor-levy/#penalties">Edinburgh</a></td><td>Penalties for no return, no payment, no records, not complying and wrong information, with interest</td><td>Yes, as potential penalties, in a two-page paper with no date</td></tr>
+<tr><td class="n"><a href="../glasgow-visitor-levy/">Glasgow</a></td><td>The council can bring in penalties for not complying or for paying late</td><td>Not yet. The rate had not been approved</td></tr>
+<tr><td class="n"><a href="../aberdeen-visitor-levy/">Aberdeen</a></td><td>Councils have powers to ask for information, assess what is owed and impose penalties</td><td>No</td></tr>
+<tr><td class="n"><a href="../stirling-visitor-levy/">Stirling</a></td><td>A late return or late payment can lead to a penalty</td><td>Not yet. Promised before {day(ST["start"])}</td></tr>
+<tr><td class="n"><a href="../west-dunbartonshire-visitor-levy/">West Dunbartonshire</a></td><td>Hosts who fail to comply may be subject to penalties</td><td>No</td></tr>
+<tr><td class="n"><a href="../wales-visitor-levy-and-register/#register-penalties">Wales, the register</a></td><td>£100 for each premises, then £10 a day for up to 30 days, then a further £1,000</td><td>Yes. They apply from {day(WA["register_penalties_from"])}</td></tr>
+<tr><td class="n"><a href="../wales-visitor-levy-and-register/#penalties">Wales, levy returns</a></td><td>You may receive a penalty if you are late</td><td>Not yet. Guidance is being prepared</td></tr>
+</tbody></table></div>
+
+<h2 id="scotland">Scotland: the same kinds of penalty everywhere, different amounts</h2>
+<p>The Help Centre of {a("visitorlevy_scot_help", "visitorlevy.scot")}, the national returns service, says a council may issue a penalty for {", ".join(PRR["portal_penalties_for_in_our_words"][:-1])} and {PRR["portal_penalties_for_in_our_words"][-1]}.</p>
+<p class="q">"{e(PRQ["vl_penalty_vary"])}"</p>
+<p class="q">"{e(PRQ["vl_excuse"])}"</p>
+<p class="q">"{e(PRQ["vl_interest"])}"</p>
+<p>If you disagree with a penalty, {a("vs_faq_v2", "VisitScotland's FAQs")} give two steps: "{e(PRQ["vs2_appeal_review"])}" "{e(PRQ["vs2_appeal_tribunal"])}"</p>
+
+<h2 id="edinburgh">Edinburgh: the only amounts published so far</h2>
+<p>The council's {a("edin_scheme", "scheme")} says: "{e(EQ["penalties"])}" The amounts are in a two-page paper, the {a("edin_penalty_framework", "Visitor Levy Penalty Framework")}, which the council's page describes as "{e(EQ["pf_about"])}" The paper has no date.</p>
+<p><b>No return.</b> The first penalty comes 31 days after the return date. In the paper's words:</p>
+<ul>
+{"".join(f"<li>{e(x['who'])}: {e(x['first'])}</li>" for x in pn_pf["no_return"])}
+</ul>
+<p>Larger penalties follow after six and 12 months.</p>
+<p><b>No payment.</b> The first penalty is "{e(pn_pf["no_payment"]["first"])}", where "VL Return" is the levy on the return. After five months: "{e(pn_pf["no_payment"]["five_month"])}". After 11 months: "{e(pn_pf["no_payment"]["eleven_month"])}".</p>
+<p><b>Other penalties.</b> The paper also lists penalties for not keeping records, for not complying or obstruction (with a daily penalty of £200 after that), and for inaccurate information, where it says: "{e(EQ["pf_per_inaccuracy"])}"</p>
+<p>The full tables, in the paper's own wording, are in our <a href="../edinburgh-visitor-levy/#penalty-amounts">Edinburgh guide</a>.</p>
+<p><b>Asking the council to look again.</b> "{e(EQ["appeal_30"])}" After that: "{e(EQ["appeal_tribunal"])}" The steps are in the <a href="../edinburgh-visitor-levy/#appeals">Edinburgh guide</a>.</p>
+
+<h2 id="glasgow">Glasgow</h2>
+<p>The council's User Guide (October 2025) says: "{e(GQ["ug_penalties"])}"</p>
+<p>The levy starts on {day(GL["start"])}. We will read the Glasgow pages again before then.</p>
+
+<h2 id="aberdeen">Aberdeen</h2>
+<p>The council's {a("aberdeen_faq", "questions and answers")} (14 September 2026) say: "{e(AQ["faq_wrong"])}"</p>
+
+<h2 id="stirling">Stirling</h2>
+{says(ST_C, SQ["penalties"])}
+<p>Its Information for Accommodation Providers says: "{e(SQ["ip_pay"])}" And: "{e(SQ["ip_penalties"])}"</p>
+
+<h2 id="west-dunbartonshire">West Dunbartonshire</h2>
+{says(WD_C, WQ["penalties"])}
+
+<h2 id="wales-register">Wales: not joining the register</h2>
+<p>This applies to every host in Wales, levy or no levy. The Welsh Revenue Authority's page on {a("wales_fail_register", "failing to register")} says:</p>
+<p class="q">"{e(WAQ["reg_penalty"])}"</p>
+<p>Then: "{e(WAQ["another"])}" That second penalty is £10 for each premises for each day, for up to 30 days. The page's own sum: "{e(WAQ["daily_sum"])}".</p>
+<p>And then: "{e(WAQ["further"])}"</p>
+<p>Its worked example is a host with three premises who never registers: "{e(WAQ["example_total"])}"</p>
+<p>"{e(WRQ["per_each"])}" "{e(WAQ["pay_penalty"])}"</p>
+<p><b>When they begin.</b> The {a("wales_reg_tech_penalties", "technical guidance on penalties")} says: "{e(WAQ["penalties_from"])}" The deadline to register is {day(WA["register_by"])}.</p>
+<p><b>A good reason.</b> "{e(WAQ["excuse"])}" Our <a href="../wales-visitor-levy-and-register/#excuse">Wales guide</a> lists the examples the guidance gives.</p>
+<p>Our <a href="../register-holiday-let-wales/#late-cost">register checker</a> works out what being late would cost for the number of addresses you let.</p>
+
+<h2 id="wales-levy">Wales: late levy returns</h2>
+<p>{WG}: "{e(WAQ["late"])}" It also says: "{e(WAQ["penalty_guidance"])}" So far only Cardiff will charge the levy, from {day(CA["start"])}.</p>
+
+<h2 id="proposals">Places that are only proposing a levy</h2>
+<p>Nothing is decided in these places. Falkirk's draft scheme says: "{e(FKQ["penalties"])}" It adds: "{e(FKQ["last_resort"])}" Fife's draft says of penalties: "{e(FIQ["penalties"])}" It gives no amounts.</p>
+
+<h2 id="stay-clear">Five ways to stay clear of a penalty</h2>
+<p>This list is our own, not from an official page.</p>
+{ul(PN["ways_to_stay_clear"])}
+<p>Our page on <a href="../visitor-levy-records-and-returns/">records and returns</a> has each place's dates, with a free record sheet, and the <a href="../visitor-levy-dates/">dates page</a> has a calendar file for your phone.</p>
+
+<h2 id="not-said">What the pages we read do not say</h2>
+{ul(PN["pages_do_not_say"])}
+"""
+pn_faq = [
+    ("What is the penalty for not paying the visitor levy?", "It depends on the council. Of the councils whose pages we read, only Edinburgh has published amounts. Its penalty paper, which the council calls a list of potential penalties, gives a first penalty of 10% of the levy on the return, 31 days after the return date, with more after five and 11 months. Glasgow and Stirling say their amounts will be published later, and Aberdeen's and West Dunbartonshire's pages give none."),
+    ("What happens if I do not send a visitor levy return in Edinburgh?", "The council's penalty paper gives a first penalty 31 days after the return date: for a residential property, 10% of annual Council Tax, and for a non-residential property, 1% of rateable value. Larger penalties follow after six and 12 months."),
+    ("Is interest charged on a late visitor levy payment in Scotland?", "Yes. The Help Centre of visitorlevy.scot, the national returns service, says interest is added daily to late return and penalty payments, as set out in the Visitor Levy (Scotland) Act 2024."),
+    ("Can a visitor levy penalty be cancelled?", "It can be challenged. The visitorlevy.scot Help Centre says penalties may be waived if the business can demonstrate a reasonable excuse. VisitScotland's FAQs say you may first ask your council to review a decision, including a penalty, and then appeal to the First-tier Tribunal."),
+    ("What is the penalty for not registering a holiday let in Wales?", "The Welsh Revenue Authority says the penalty for failing to register, update, or deregister is £100 per premises. If you still do not register there is another penalty of £10 per premises a day for up to 30 days, and after those 30 days a further £1,000 per premises. Its guidance says the registration penalties only come into force from 1 April 2027."),
+    ("Has Glasgow published its visitor levy penalties?", "Not in the User Guide we read. It says Glasgow City Council can implement penalties for non-compliance or late payment, and that the document will be revised once the rate of penalties has been approved."),
+    ("Do I have to send a return if I had no guests?", "Our page on records and returns sets out what each place says. In Scotland the national returns service says that without an approved temporary closure in place, a return must still be submitted for that quarter."),
+]
+guide("visitor-levy-penalties/", "Visitor levy penalties: late returns, late payment, not registering",
+      "What happens if a host is late or gets the visitor levy wrong: Edinburgh's published penalty amounts, what Glasgow, Aberdeen, Stirling and West Dunbartonshire say, and the Welsh register penalties.",
+      pn_body, pn_faq, PN["sources"])
+
 # ---------- Exemptions and refunds, side by side ----------
 # Built only from what each place's own section of facts.json already holds. No new facts live here.
 VS2Q = facts["records_and_returns"]["quotes"]
@@ -2862,6 +2961,7 @@ rr_body = f"""<h1>Visitor levy records and returns: what to keep and when to sen
 <p><b>If you are shut for more than a quarter.</b> You can ask for a temporary closure on the service. "{e(RQ["vl_closure"])}" "{e(RQ["vl_no_closure"])}"</p>
 <p><b>If you made a mistake on a return.</b> "{e(RQ["vl_amend_unpaid"])}" "{e(RQ["vl_amend_paid"])}"</p>
 <p><b>Ways to pay.</b> The Help Centre lists three: {", ".join(RR["portal_pay_by_in_our_words"][:-1])} and {RR["portal_pay_by_in_our_words"][-1]}. By card, "{e(RQ["vl_card"])}". On BACS: "{e(RQ["vl_bacs"])}"</p>
+<p>Our page on <a href="../visitor-levy-penalties/">penalties, place by place</a> has what each council has published.</p>
 <p><b>If you are late.</b> The Help Centre says a council may issue a penalty for {", ".join(RR["portal_penalties_for_in_our_words"][:-1])} and {RR["portal_penalties_for_in_our_words"][-1]}. "{e(RQ["vl_penalty_vary"])}" "{e(RQ["vl_excuse"])}" And: "{e(RQ["vl_interest"])}".</p>
 <p><b>Exemptions.</b> "{e(RQ["vl_exemptions"])}" It sends hosts to their council's website.</p>
 <p>The step-by-step guides to sending a return are behind the sign-in: "{e(RQ["vl_more_guides"])}" We have not read them.</p>

@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (the app shows buy button presses, 04:30 UTC)
+
+- **New on each business card in the app:** how many times the buy button and the free sample on its sales page were pressed. It sits under the sales line and says "Presses, not sales", so it is never mistaken for money.
+- **When it fills in:** the morning count at 04:40 UTC reads the two counters with the page views. Until a first count has run the card shows nothing new.
+- The app is now screen version 23. The PIN lock check passed.
+- Nothing was bought. Lab capital left: £491.60. Money earned so far: £0.00.
+
 ## 2026-12-01 (LinkedIn page made, Stripe keys working, two sign-ins needed, 04:29 UTC)
 
 - **You said yes to both social pages** (04:24 UTC). The lab made the **LinkedIn page for Job Rights Check** in your browser: https://www.linkedin.com/company/job-rights-check/ . It is empty. Nothing is posted until you say "posts approved".

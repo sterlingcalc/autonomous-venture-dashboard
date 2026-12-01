@@ -1,10 +1,14 @@
 {
-  "ui_version": 22,
-  "last_updated": "2026-12-01T04:29:00Z",
+  "ui_version": 23,
+  "last_updated": "2026-12-01T04:30:00Z",
   "total_profit_gbp": -8.4,
   "active_streams": 0,
   "working_on_now": "Working through the queue without stopping, under your five rules of 1 December. Both packs are on sale (£12 and £19). The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Google is still reviewing both adverts. No sale yet. Money earned so far: £0.00. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
+    {
+      "text": "App: each business card now shows how many times the buy button and the free sample on its sales page were pressed (screen version 23)",
+      "time": "2026-12-01T04:30:00Z"
+    },
     {
       "text": "The sales check now reads both Stripe accounts by itself: your two keys work. No sales yet",
       "time": "2026-12-01T04:29:00Z"
@@ -927,7 +931,7 @@
       "name": "Page view count",
       "icon": "chart",
       "when": "Every morning at 4:40am (5:40am in summer)",
-      "what": "Reads how many times each website page has been opened and puts the total on the business card. These are pages opened, not people.",
+      "what": "Reads how many times each website page has been opened and puts the total on the business card. These are pages opened, not people. It also reads how many times the buy button and the free sample on each sales page were pressed. A press is not a sale.",
       "where": "Runs on GitHub",
       "repeats": "day",
       "hour": 4,
@@ -998,6 +1002,10 @@
     }
   ],
   "appUpgrades": [
+    {
+      "date": "2026-12-01",
+      "note": "New: each business card shows how many times the buy button and the free sample on its sales page were pressed. These are presses, not sales."
+    },
     {
       "date": "2026-12-01",
       "note": "New: a question that needs your yes now has an 'Answer in Claude' button, in place of 'Mark as done'. It opens the question itself, so a 'Yes' typed in the app is never lost."

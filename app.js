@@ -763,12 +763,18 @@
         return '<div class="shop-sales"><b>' + esc(cash(m.total, sales.currency)) + "</b> from " + esc(orders(m.orders)) +
           " in the last 30 days (" + esc(p.name) + ")</div>";
       }).join("");
+      // Button presses on the sales page (buy button, free sample), read each morning with the page views.
+      // They are shown apart from sales on purpose: a press of the buy button is not a sale.
+      var presses = (x.page_views && Array.isArray(x.page_views.presses)) ? x.page_views.presses : [];
+      var pressLine = presses.length ? '<div class="shop-sales presses">' + presses.map(function (p) {
+        return esc(p.what) + ": <b>" + esc(Number(p.count) || 0) + "</b>";
+      }).join("<br>") + '<br><span style="font-size:12px">Presses, not sales. Counted since 1 December 2026.</span></div>' : "";
       return '<article class="card venture"><div class="top-row"><span class="ico square">' + icon("store") + "</span><h3>" + esc(x.name) +
         '</h3><span class="pill ' + cls + '">' + esc(x.status) + "</span></div>" +
         (x.what ? '<div class="next" style="margin-top:10px">' + esc(x.what) + "</div>" : "") + siteLine(x) +
         '<div class="row3"><div><b>' + esc(x.visitors == null ? "0" : x.visitors) + "</b>Visitors</div>" +
         "<div><b>" + esc(x.leads == null ? "0" : x.leads) + "</b>Sales / sign-ups</div>" +
-        "<div><b>" + money(x.revenue_gbp) + "</b>Money in</div></div>" + shopLines +
+        "<div><b>" + money(x.revenue_gbp) + "</b>Money in</div></div>" + shopLines + pressLine +
         '<div class="next"><b>Next step:</b> ' + esc(x.next_step || "Deciding") + "</div>" + guideHtml(x) +
         (Guide ? '<button class="iconbtn req-btn standard-only" type="button" data-request="' + esc(Guide.idOf(x)) + '">Request Change</button>' : "") +
         "</article>";

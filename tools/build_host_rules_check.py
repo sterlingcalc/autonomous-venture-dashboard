@@ -3077,6 +3077,7 @@ ex_body = f"""<h1>Visitor levy exemptions and refunds: who does not pay, place b
 <tr><td><a href="../west-dunbartonshire-visitor-levy/#who-does-not-pay">West Dunbartonshire</a></td><td>People who get {e(five)}</td><td>The pages give no limit</td><td>The council</td></tr>
 <tr><td><a href="../cardiff-visitor-levy/">Cardiff</a> and <a href="../wales-visitor-levy-and-register/#no-levy">Wales</a></td><td>Carers looking after a disabled person, people who were temporarily homeless, people fleeing harm or domestic violence</td><td>No levy on stays of {WA["long_stay_nights"]} nights or more from one booking</td><td>The Welsh Revenue Authority</td></tr>
 </tbody></table></div>
+<p>For the limits on nights by themselves, with the same ten-night booking worked out in four places, see <a href="../visitor-levy-long-stays-and-night-limits/">long stays and limits on nights</a>.</p>
 <h2 id="host">If a guest tells you they are exempt</h2>
 <p>In the Scottish schemes we have read, the host still charges the levy to a guest who is exempt because of a benefit, and the guest claims it back.</p>
 <ul>
@@ -3175,6 +3176,7 @@ gu_body = f"""<h1>The visitor levy on your bill: what it is, and who can claim i
 <tr><td class="n"><a href="../cardiff-visitor-levy/">Cardiff</a></td><td>£1.30 for each person for each night in most places to stay. 75p for adults in tents and shared hostel rooms</td><td>From {day(CA["start"])}</td><td>No levy where the booking allows a stay of more than 31 nights</td></tr>
 </tbody></table></div>
 <p>The Scottish percentages are on the accommodation only. Meals, drinks and parking that is charged separately are not part of the sum.</p>
+<p>Staying a long time? See <a href="../visitor-levy-long-stays-and-night-limits/">long stays and limits on nights</a>.</p>
 <p>Whether the levy applies to your stay also depends on the day you booked. Each place has a day from which bookings count. The guide for each place, linked in the table, has a "Does this booking count?" checker.</p>
 <h2 id="why">Why your host has to charge it</h2>
 <p>In Scotland the council looks to the host for the money, whether or not the guest pays. VisitScotland's {a("vs_faq_v2", "questions and answers for accommodation providers")} (version 2, August 2026) say: "{e(SL["quotes"]["faq_liable"])}" And: "{e(VS2Q["vs2_refusal"])}"</p>
@@ -3428,7 +3430,7 @@ rr_body = f"""<h1>Visitor levy records and returns: what to keep and when to sen
 <h3 id="portal">What the national service's own help pages say</h3>
 <p>The service itself has public pages for hosts: a {a("visitorlevy_scot_help", "Help Centre")} and a list of {a("visitorlevy_scot_schemes", "levy schemes")}. They carry no date. It describes itself this way: "{e(RQ["vl_operated"])}"</p>
 <p><b>Which sign-in to use.</b> "{e(RQ["vl_bis"])}" "{e(RQ["vl_mygov"])}" The service asks for a second security step: "{e(RQ["vl_2fa"])}"</p>
-<p><b>When you can sign up.</b> "{e(RQ["vl_notify"])}" "{e(RQ["vl_too_early"])}" One account covers places in more than one council area: "{e(RQ["vl_one_login"])}"</p>
+<p><b>When you can sign up.</b> "{e(RQ["vl_notify"])}" "{e(RQ["vl_too_early"])}" One account covers places in more than one council area: "{e(RQ["vl_one_login"])}" When each council opens registration is on our page about <a href="../registering-for-the-visitor-levy/">registering</a>.</p>
 <p><b>After you add a property.</b> "{e(RQ["vl_pending"])}" "{e(RQ["vl_pending_returns"])}"</p>
 <p><b>The timetable.</b> The Help Centre gives one set of dates for every year:</p>
 <div class="tablewrap"><table>
@@ -3716,7 +3718,7 @@ dt_body = f"""<h1>Visitor levy dates for hosts: every start day and return date,
 <tbody>
 {_past_rows}
 </tbody></table></div>
-<p>To test one booking against these days, use the "Does this booking count?" checker on the guide for your place.</p>
+<p>To test one booking against these days, use the "Does this booking count?" checker on the guide for your place. When each council opens registration, and how to sign in, is on our page about <a href="../registering-for-the-visitor-levy/">registering</a>.</p>
 <h2 id="calendar">Add the dates to your calendar</h2>
 <p>Each file below adds the dates for one place to the calendar on your phone or computer. Open the file and your calendar app will offer to add them. They work with Apple Calendar, Google Calendar and Outlook.</p>
 <ul>

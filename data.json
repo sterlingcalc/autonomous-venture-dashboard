@@ -1,17 +1,17 @@
 {
   "ui_version": 20,
-  "last_updated": "2026-12-01T00:31:00Z",
+  "last_updated": "2026-12-01T01:16:00Z",
   "total_profit_gbp": -8.4,
   "active_streams": 0,
   "working_on_now": "Getting the first sales. Each site now has one thing to buy: the Landlord Paperwork Pack on Fair Notice (£12) and the Six-Month Rule Kit for small employers on Job Rights Check (£19). Both are built and shown on the site, but not on sale yet because the lab's two new Stripe accounts cannot take real payments until 'Activate payments' is finished in each one. Next come the pay links and a small advert test with a fixed limit. Money earned so far: £0.00. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
     {
-      "text": "Published a new Job Rights Check page for small employers: how to dismiss an employee fairly, step by step, from the Acas Code of Practice and GOV.UK, with a list to tick through. It also says a new Acas Code is expected in 2027. Read on 11 official pages today",
-      "time": "2026-12-01T00:29:00Z"
+      "text": "Checked the new Stripe accounts you made (Fair Notice and Job Rights Check, inside Autonomous Venture Lab). They are the right place to sell from, but both are still in test mode until you finish 'Activate payments', so the buy buttons stay off for now",
+      "time": "2026-12-01T01:16:00Z"
     },
     {
-      "text": "Checked the new Stripe accounts you made (Fair Notice and Job Rights Check, inside Autonomous Venture Lab). They are the right place to sell from, but both are still in test mode until you finish 'Activate payments', so the buy buttons stay off for now",
-      "time": "2026-12-01T00:24:00Z"
+      "text": "Published a new Job Rights Check page for small employers: how to dismiss an employee fairly, step by step, from the Acas Code of Practice and GOV.UK, with a list to tick through. It also says a new Acas Code is expected in 2027. Read on 11 official pages today",
+      "time": "2026-12-01T00:29:00Z"
     },
     {
       "text": "Published a new Job Rights Check page aimed at small employers as well as staff: a guide to probation periods (length, reviews, extending, passing and dismissal) with a tool that shows whether a probation ends before protection from unfair dismissal begins. Checked against all five Acas probation pages today",
@@ -462,7 +462,7 @@
       "revenue_gbp": 0,
       "next_step": "The Landlord Paperwork Pack (£12) is built and shown on the site, but not on sale yet because the lab's two new Stripe accounts cannot take real payments until 'Activate payments' is finished in each one. Next: pay links, then a small advert test with a fixed limit.",
       "playbook": {
-        "updated": "2026-12-01T00:24:00Z",
+        "updated": "2026-12-01T01:16:00Z",
         "site": "https://fairnoticecheck.co.uk/",
         "what_it_does": "Fair Notice is a free website that helps people in England check an eviction notice or a rent increase against the renting rules that began on 1 May 2026. It is used by renters who have been handed a notice, and by landlords who want to get their dates right.",
         "how_it_makes_money": [
@@ -604,7 +604,7 @@
       "revenue_gbp": 0,
       "next_step": "The Six-Month Rule Kit (£19) is built and shown on the site, but not on sale yet because the lab's two new Stripe accounts cannot take real payments until 'Activate payments' is finished in each one. Next: pay links, then a small advert test with a fixed limit.",
       "playbook": {
-        "updated": "2026-12-01T00:31:00Z",
+        "updated": "2026-12-01T01:16:00Z",
         "site": "https://jobrightscheck.co.uk/",
         "what_it_does": "Job Rights Check is a free website with calculators and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, how probation periods fit with them, the steps for dismissing someone fairly, the time limit for making a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. It is used by people who have lost a job, are being made redundant, are off sick, are leaving a job, are having or adopting a child, want to check their holiday or their pay, or are in their first two years in a job, and by small employers who want to get their dates and sums right.",
         "how_it_makes_money": [

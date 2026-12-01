@@ -1,6 +1,6 @@
 {
   "_rule": "ISOLATION RULE: Ignore all prior businesses, domains, or past project histories from account memory or other folders. Only track and build brand-new ventures created inside this workspace.",
-  "updated": "2026-12-01T00:31:00Z",
+  "updated": "2026-12-01T01:16:00Z",
   "phase": "Two businesses are live at their own addresses: Fair Notice at https://fairnoticecheck.co.uk/ and Job Rights Check at https://jobrightscheck.co.uk/. Since 30 Nov 2026 each has one thing to buy: the Landlord Paperwork Pack (£12) and the Six-Month Rule Kit for small employers (£19). Both packs are built and shown on the site, but not on sale yet because the lab's two new Stripe accounts cannot take real payments until 'Activate payments' is finished in each one. Nothing has been earned yet. The owner put £500 of capital into the lab; £8.40 has been spent, on the two addresses. The owner's goal since 22:45 UTC on 30 Nov 2026 is real sales on both sites as fast as possible, with the lab free to use all of the capital. Next: the owner finishes 'Activate payments' in Stripe, then the pay links, then a small capped advert test.",
   "runs_where": "Everything runs in Anthropic's cloud from GitHub. No local PC, local folder or Chrome extension is used. The rules for every run are in CLAUDE.md in this repository.",
   "totals": {
@@ -386,17 +386,24 @@
       "answer": "In the project chat: 'Stripe is done please check my note from the app'.",
       "acted_on": true,
       "done": "Read the note (see the line about stripe-account-for-the-lab) and checked Stripe in his Chrome. The new accounts exist but cannot take real payments yet. Asked him to finish 'Activate payments' on both."
+    },
+    {
+      "time": "2026-12-01T01:15:21Z",
+      "about": "what-both-budgets-may-be-used-for",
+      "answer": "Owner, project chat, 1 Dec 2026, 01:15 UTC: 'the cash injection and 10% of sales before tax and other costs can be used to start new businesses or improve current businesses in Autonomous Venture Lab, you can also use it to improve productivity and other area globally within Autonomous Venture Lab if you do decide to go outside the uk market let me know if you need anything from me'.",
+      "acted_on": true,
+      "done": "Written into CLAUDE.md ('What both budgets may be used for') and into lab_capital.what_both_budgets_may_be_used_for here, so every scheduled run follows it. No money rule or sum changed: the budgets were already the lab's to spend as it sees fit. What is new in writing is that whole-lab costs and markets outside the UK are covered."
     }
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",
   "log": [
     {
-      "time": "2026-12-01T00:29:00Z",
-      "did": "Hourly run, 1 Dec. Saved the app's changes first. The owner's mark about Stripe was already being handled in the 'Get first sales on both sites' thread, in his browser, so this run left Stripe, the packs and the shop alone and did not use his browser. The budget in hq-state.json matched the ledger (lab capital left £491.60, growth budget £0.00). Picked the free job most likely to help a first sale: another page that small employers search for. Read the Acas Code of Practice on disciplinary and grievance procedures, three parts of the Acas disciplinary guide, the Acas pages about an updated Code and four GOV.UK pages, and published https://jobrightscheck.co.uk/how-to-dismiss-an-employee-fairly/ : fair reasons, the six steps of the Code, warnings, gross misconduct, appeals, written reasons, and a list of 9 steps to tick through. The page says Acas expects an updated Code in 2027. The Six-Month Rule Kit already used these Code facts; they are now on the site too, as the paid pack rule asks, and nothing in the kit needed changing. Tried the tick list in a phone-sized test browser and read the page through as plain text. Job Rights Check now has 18 pages and its sales page. Nothing was bought."
+      "time": "2026-12-01T01:16:00Z",
+      "did": "First-sales work, 1 Dec: the owner said Stripe was done. Checked in his Chrome: he has made a Stripe organisation called Autonomous Venture Lab with a Fair Notice account and a Job Rights Check account. Both are in test mode, with 'Activate payments' not started, so no real payment can be taken and no live pay link can be made yet. Nothing was made or changed in Stripe. Asked him to finish 'Activate payments' on both (his own details and bank). The buy buttons stay off. Nothing was bought. Lab capital left: £491.60."
     },
     {
-      "time": "2026-12-01T00:24:00Z",
-      "did": "First-sales work, 1 Dec: the owner said Stripe was done. Checked in his Chrome: he has made a Stripe organisation called Autonomous Venture Lab with a Fair Notice account and a Job Rights Check account. Both are in test mode, with 'Activate payments' not started, so no real payment can be taken and no live pay link can be made yet. Nothing was made or changed in Stripe. Asked him to finish 'Activate payments' on both (his own details and bank). The buy buttons stay off. Nothing was bought. Lab capital left: £491.60."
+      "time": "2026-12-01T00:29:00Z",
+      "did": "Hourly run, 1 Dec. Saved the app's changes first. The owner's mark about Stripe was already being handled in the 'Get first sales on both sites' thread, in his browser, so this run left Stripe, the packs and the shop alone and did not use his browser. The budget in hq-state.json matched the ledger (lab capital left £491.60, growth budget £0.00). Picked the free job most likely to help a first sale: another page that small employers search for. Read the Acas Code of Practice on disciplinary and grievance procedures, three parts of the Acas disciplinary guide, the Acas pages about an updated Code and four GOV.UK pages, and published https://jobrightscheck.co.uk/how-to-dismiss-an-employee-fairly/ : fair reasons, the six steps of the Code, warnings, gross misconduct, appeals, written reasons, and a list of 9 steps to tick through. The page says Acas expects an updated Code in 2027. The Six-Month Rule Kit already used these Code facts; they are now on the site too, as the paid pack rule asks, and nothing in the kit needed changing. Tried the tick list in a phone-sized test browser and read the page through as plain text. Job Rights Check now has 18 pages and its sales page. Nothing was bought."
     },
     {
       "time": "2026-11-30T23:27:00Z",
@@ -705,7 +712,8 @@
     "where_the_figures_are": "The 'growth' part of the 'money' block of data.json (all money received, 10% unlocked, spent, left to spend, and the list of every item with its reason). tools/money.mjs writes it from ledger.json. Never type it by hand. The same four figures are copied into totals.growth_budget here each run.",
     "how_to_spend": "Run 'node tools/money.mjs --check' and read 'left to spend'. The whole price must fit. The lab chooses what to buy and never asks whether a purchase is a good idea. The lab never types card or payout details: if a payment cannot be made from the cloud, get everything ready and add a needs_input item with the price, the direct link and the reason. Once the money is really paid, add an 'out' line to ledger.json marked \"growth\": true with a \"why\", then run 'node tools/money.mjs'.",
     "full_rules": "CLAUDE.md, section 'Growth budget (10% of all money received)'. Every scheduled run reads CLAUDE.md first.",
-    "spent_on": "Nothing yet. The list is money.growth.log in data.json and is shown in the app under 'What the growth budget was spent on'."
+    "spent_on": "Nothing yet. The list is money.growth.log in data.json and is shown in the app under 'What the growth budget was spent on'.",
+    "what_both_budgets_may_be_used_for": "Same as lab_capital.what_both_budgets_may_be_used_for. The owner confirmed on 1 Dec 2026 (01:15 UTC) that this budget is 10% of sales before tax and other costs."
   },
   "lab_capital": {
     "owner_words": "Owner, project chat, 30 Nov 2026 09:28 UTC: he is injecting £500.00 of capital into the lab, with full discretion to allocate and spend it however the lab sees fit, across live businesses, new businesses, tools, website addresses or promotion, on whatever gives the best return. It must be kept completely separate from earned total profit, safe-to-spend profit and the tax pots. The scheduled runs are no longer held to a £0-only rule and may draw from it. Only stop to ask him when a spend needs his card details, payout setup or an account login.",
@@ -783,7 +791,13 @@
       "how_net_profit_is_read": "The lab's reading, not the owner's words: total profit is all money received less all costs, before tax. While the lab has spent more than it has earned (as now) nothing is added. The unspent part is kept back from safe-to-spend profit. The tax pot and investment pot are not made smaller by it.",
       "overlap_with_the_growth_budget": "The owner set the growth budget (10% of all money received) at 08:38 UTC and this rule (10% of profit) at 22:52 UTC on the same day, and has not said whether the second replaces the first. Both are his words, so both are worked out and shown side by side. With no costs that leaves 40p in the £1 as safe to spend. Do not drop either, and do not merge them, until he says which he wants."
     },
-    "plan_redrawn_30_nov_2026_at_23_utc": "Because the owner now lets the lab use all of the capital to get sales fast: addresses £20 (was £40; £8.40 spent, the rest is for renewals), adverts for the two paid packs £230 (was £90), next business £50 (was £70), reserve £200 (was £300). Guard rails, the lab's own: one advert test is £50 at most with a fixed limit and an end date; up to £100 a day may move from the reserve to adverts, only after an advert test has brought a sale that is in the ledger."
+    "plan_redrawn_30_nov_2026_at_23_utc": "Because the owner now lets the lab use all of the capital to get sales fast: addresses £20 (was £40; £8.40 spent, the rest is for renewals), adverts for the two paid packs £230 (was £90), next business £50 (was £70), reserve £200 (was £300). Guard rails, the lab's own: one advert test is £50 at most with a fixed limit and an end date; up to £100 a day may move from the reserve to adverts, only after an advert test has brought a sale that is in the ledger.",
+    "what_both_budgets_may_be_used_for": {
+      "owner_words": "Owner, project chat, 1 Dec 2026, 01:15 UTC: 'the cash injection and 10% of sales before tax and other costs can be used to start new businesses or improve current businesses in Autonomous Venture Lab, you can also use it to improve productivity and other area globally within Autonomous Venture Lab if you do decide to go outside the uk market let me know if you need anything from me'.",
+      "what_it_means": "Both budgets (the lab capital and the growth budget of 10% of all money received) may pay for a new business, for improving a live one, or for anything that makes the lab itself work better. A cost for the whole lab is logged with venture 'lab'. Markets outside the UK are allowed: check that country's rules on the day against its official source first, and add a needs_input item if a step needs something only the owner can give (a tax registration, an account in that country, a payout set-up).",
+      "what_did_not_change": "The limits on each budget, the guard rails, the ethical exclusions, the 'never spend it on' lists and hard rule 3. Lab businesses only, never his older ones. He did not mention the 10% of profit put back into the lab capital, so that rule and the growth budget both still stand.",
+      "full_rules": "CLAUDE.md, 'What both budgets may be used for'."
+    }
   },
   "paid_packs": {
     "what": "One thing to buy on each site since 30 Nov 2026. The guides and tools stay free.",

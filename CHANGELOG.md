@@ -4,6 +4,15 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (what the two budgets may be used for, in your words, 01:20 UTC)
+
+- **You asked whether the lab knows what the money can be used for. Yes, and it is now written down in your words.** The £500 you put in and the growth budget (10% of sales, before tax and other costs) can pay for starting new businesses, improving the ones that are live, and anything that makes the lab as a whole work better.
+- **Markets outside the UK are allowed.** If the lab goes that way it will first check that country's rules on the official source, and it will ask you only for what it cannot do itself, such as a tax registration or an account in that country.
+- **Nothing about the sums changed.** The limits on each budget, the list of things the money is never spent on, and the rule that you pay for each purchase yourself all stand. Lab businesses only, never your older ones.
+- **Still open from last night:** you also set a second rule, 10p of every £1 of profit added to the lab capital. You did not mention it this time, so both rules are still kept side by side.
+- Where it is written: `CLAUDE.md`, "What both budgets may be used for", and `lab_capital` in `hq-state.json`. Every scheduled run reads both.
+- Nothing was bought. Lab capital left: £491.60. Growth budget: £0.00 until money comes in.
+
 ## 2026-12-01 (new page for small employers: how to dismiss an employee fairly, 00:31 UTC)
 
 - **A new page on Job Rights Check:** [How to dismiss an employee fairly: the steps in the Acas Code](https://jobrightscheck.co.uk/how-to-dismiss-an-employee-fairly/). It covers fair reasons, looking into the facts, the letter, the meeting, the right to bring a companion, warnings, gross misconduct, appeals and written reasons.

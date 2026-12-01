@@ -121,6 +121,15 @@ In the project chat he said: "Decide completely on your own how best to spend th
 - **This overlaps with the growth budget, and he has not said which one he means to keep.** The growth budget (08:38 UTC the same day) is 10% of all money received. The profit put back is 10% of profit. Both are his words, so both are worked out and shown, side by side. With no costs that leaves 40p in the £1 as safe to spend (30p tax pot, 10p investment pot, 10p growth budget, 10p put back). Do not drop either one, and do not add them together into one figure, until he says in the project chat which he wants.
 - Everything else under "Lab capital" stands: the money is with the owner, he pays for each purchase himself, nothing is written into the ledger until it is paid, and the "never spend it on" list is unchanged.
 
+### What both budgets may be used for (the owner's words, 1 Dec 2026, 01:15 UTC)
+
+In the project chat he said: "the cash injection and 10% of sales before tax and other costs can be used to start new businesses or improve current businesses in Autonomous Venture Lab, you can also use it to improve productivity and other area globally within Autonomous Venture Lab if you do decide to go outside the uk market let me know if you need anything from me".
+
+- **Both budgets cover the whole lab, not only the two live sites.** The lab capital and the growth budget may pay for starting a new business, improving a live one, or anything that makes the lab itself work better (a tool, a service, a shared cost). A cost for the lab as a whole is logged with `"venture": "lab"`.
+- **Markets outside the UK are allowed.** The lab may build for, sell to or advertise in other countries when that looks like the better return. Before doing so, check that country's rules on the day against its official source (tax on digital sales to buyers there, consumer rights, what may be advertised), the same way UK facts are checked. If the step needs something only he can give, such as a tax registration, an account in that country or a new payout set-up, add a `needs_input` item saying exactly what, and carry on with the rest.
+- **This confirms the growth budget as he set it:** 10% of all money received, before tax and before other costs. He did not mention the 10% of profit put back into the lab capital, so both still stand side by side as written above.
+- **Nothing else changes.** The limits on each budget, the guard rails, the ethical exclusions, the "never spend it on" lists and hard rule 3 all stand. "Within Autonomous Venture Lab" means lab businesses only: never his older businesses.
+
 ### Own website addresses
 
 - **Both sites have shown at their own addresses since 30 Nov 2026:** Fair Notice at https://fairnoticecheck.co.uk/ and Job Rights Check at https://jobrightscheck.co.uk/. `BASE` in each build script is that address. Every page's head carries a small script (`MOVE_JS`) that sends a visitor on the old `github.io` address to the same page at the new one: keep it. Page views are counted only at the new address, so a visitor who is sent on is counted once.

@@ -205,6 +205,7 @@ ALL_PAGES = [
     ("vat-and-the-visitor-levy/", "VAT and the visitor levy: is there VAT on it, and does it count towards the threshold?"),
     ("visitor-levy-exemptions-and-refunds/", "Visitor levy exemptions and refunds: who does not pay, place by place"),
     ("visitor-levy-records-and-returns/", "Visitor levy records and returns: what to keep and when to send it"),
+    ("visitor-levy-wording-for-hosts/", "Visitor levy wording for your listing, booking confirmation and receipt"),
     ("visitor-levy-penalties/", "Visitor levy penalties: what happens if you are late or get it wrong"),
     ("visitor-levy-campsites-caravans-glamping-hostels/", "Campsites, caravan parks, glamping and hostels: does the visitor levy apply?"),
     ("visitor-levy-explained-for-guests/", "The visitor levy on your bill: a page for guests"),
@@ -1422,6 +1423,7 @@ home = f"""<h1>Does my place charge a visitor levy?</h1>
 <a href="airbnb-booking-com-vrbo-visitor-levy/"><b>Airbnb, Booking.com and Vrbo</b>What each company's own help page says it does about the levy, and what you must still do yourself.</a>
 <a href="what-the-visitor-levy-is-charged-on/"><b>What the levy is charged on</b>Breakfast, cleaning, parking, extras and commission: what counts in the price, with a sum for a rate that includes breakfast.</a>
 <a href="vat-and-the-visitor-levy/"><b>VAT and the levy</b>Is there VAT on the levy, and can the levy push a small host over the £90,000 VAT threshold? The official wording, the councils' examples and a sum.</a>
+<a href="visitor-levy-wording-for-hosts/"><b>Wording to copy</b>Pick your place and get ready-made lines for your listing, your booking confirmation and your receipt.</a>
 <a href="visitor-levy-campsites-caravans-glamping-hostels/"><b>Campsites, caravan parks, glamping and hostels</b>Which kinds of place each levy covers, the lower Welsh rate for tents and shared rooms, and what is said about seasonal pitches and motorhomes.</a>
 <a href="visitor-levy-penalties/"><b>Penalties, place by place</b>What each council and the Welsh Revenue Authority say happens if you register late, miss a return or get the levy wrong.</a>
 <a href="visitor-levy-explained-for-guests/"><b>A page for your guests</b>Send it to a guest who asks why the levy is on the bill and whether they can claim it back.</a>
@@ -2024,6 +2026,7 @@ sl_body = f"""<h1>Showing the visitor levy in your prices, on booking sites and 
 <tr><td>2 nights: £210<br>The price includes the Edinburgh visitor levy.</td><td>2 nights: £200<br>Edinburgh visitor levy (5%): £10<br>Total: £210</td></tr>
 </tbody></table></div>
 <p>For your own figures, and for a VAT-registered host, use the <a href="../visitor-levy-calculator/">levy calculator</a> and your council's guide.</p>
+<p><b>Want the words written for you?</b> Our <a href="../visitor-levy-wording-for-hosts/">wording tool</a> writes lines for your listing, booking confirmation and receipt, with your place's rate and start day filled in.</p>
 <h2 id="simple">A simple way to do it</h2>
 <p>These are our own suggestions, drawn from the pages above. They are not rules.</p>
 <ol>
@@ -2691,6 +2694,137 @@ ph_faq = [
 guide("visitor-levy-campsites-caravans-glamping-hostels/", "Visitor levy for campsites, caravan parks, glamping and hostels",
       "Which kinds of place each visitor levy covers: tent, caravan and motorhome pitches, seasonal pitches, glamping and hostels in Edinburgh, Aberdeen, Stirling, Glasgow and Wales, with the lower Welsh rate.",
       ph_body, ph_faq, PH["sources"])
+
+# ---------- Wording tool: lines for a listing, a booking confirmation and a receipt ----------
+# Every line the tool writes is our own wording. The rate, the start day and the council's name come from facts.json.
+WT = facts["wording_tool"]
+WTN = WT["councils"]
+WT_C = {
+    "Edinburgh": {"kind": "pct", "rate": ED["rate_percent"], "council": WTN["Edinburgh"], "start": day(ED["start"]), "from": day(ED["bookings_from"]), "cap": ED["night_cap"], "path": "../edinburgh-visitor-levy/"},
+    "Glasgow": {"kind": "pct", "rate": GL["rate_percent"], "council": WTN["Glasgow"], "start": day(GL["start"]), "from": day(GL["bookings_from"]), "cap": None, "path": "../glasgow-visitor-levy/"},
+    "Aberdeen": {"kind": "pct", "rate": AB["rate_percent"], "council": WTN["Aberdeen"], "start": day(AB["start"]), "from": day(AB["bookings_from"]), "cap": None, "path": "../aberdeen-visitor-levy/"},
+    "Stirling": {"kind": "pct", "rate": ST["rate_percent"], "council": WTN["Stirling"], "start": day(ST["start"]), "from": day(ST["bookings_from"]), "cap": None, "path": "../stirling-visitor-levy/"},
+    "West Dunbartonshire": {"kind": "pct", "rate": WD["rate_percent"], "council": WTN["West Dunbartonshire"], "start": day(WD["start"]), "from": day(WD["bookings_from"]), "cap": None, "path": "../west-dunbartonshire-visitor-levy/"},
+    "Cardiff": {"kind": "pp", "hi": WA["higher_rate_pence"], "lo": WA["lower_rate_pence"], "council": WTN["Cardiff"], "start": day(CA["start"]), "from": day(CA["bookings_from"]), "path": "../cardiff-visitor-levy/"},
+}
+WT_JS = r"""
+(function(){
+var C=__C__;
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function money(p){return p<100?(p+'p'):('£'+(p/100).toFixed(2));}
+function box(id,title,text){
+  var rows=Math.min(12,Math.max(3,Math.ceil(text.length/42)+text.split('\n').length));
+  return '<div class="wtb" style="margin-top:1rem"><p style="margin-bottom:.3rem"><b>'+esc(title)+'</b></p>'+
+    '<textarea readonly id="'+id+'" rows="'+rows+'" style="width:100%;box-sizing:border-box;font:inherit;padding:.6rem;border:1px solid #c9d1cc;border-radius:8px;background:#fff">'+esc(text)+'</textarea>'+
+    '<button type="button" class="wtc" data-t="'+id+'" style="margin-top:.4rem">Copy</button></div>';
+}
+var place=document.getElementById('wtp'),how=document.getElementById('wth'),howW=document.getElementById('wthw'),
+    wales=document.getElementById('wtwales'),rate=document.getElementById('wtr'),whow=document.getElementById('wtwh'),out=document.getElementById('wtout');
+function show(){
+  var c=C[place.value];
+  howW.style.display=(c&&c.kind==='pct')?'':'none';
+  wales.style.display=(c&&c.kind==='pp')?'':'none';
+}
+function write(){
+  var name=place.value,c=C[name];
+  if(!c){out.innerHTML='<p>Choose a place first.</p>';return;}
+  var h='',listing,confirm,receipt,guests,head='[Your business name]\n[Address of the accommodation]\nGuest: [name]\nStay: [arrival date] to [departure date], [number] nights\n';
+  if(c.kind==='pct'){
+    var cap=c.cap?(' It is charged for no more than '+c.cap+' nights in a row on one booking.'):'';
+    var what=name+' visitor levy';
+    if(how.value==='line'){
+      listing='The price you see when you book is the full price. It is made up of the price of the stay and the '+what+', which is '+c.rate+'% of the accommodation price before VAT, set by '+c.council+'. The levy applies to stays from '+c.start+'.'+cap;
+      confirm='Thank you for booking.\nYour stay: [arrival date] to [departure date], [number] nights\nAccommodation: £[amount]\n'+what+' ('+c.rate+'%): £[levy]\nTotal price: £[total]\nWe collect the levy for '+c.council+'.';
+      receipt=head+'Accommodation: £[amount]\n'+what+' ('+c.rate+'%): £[levy]\nTotal paid: £[total]';
+    }else{
+      listing='Our prices include the '+what+'. This is a charge of '+c.rate+'% of the accommodation price before VAT, set by '+c.council+'. It applies to stays from '+c.start+'.'+cap;
+      confirm='Thank you for booking.\nYour stay: [arrival date] to [departure date], [number] nights\nTotal price: £[total]\nThis includes the '+what+' ('+c.rate+'% of the accommodation price before VAT), which we collect for '+c.council+'.';
+      receipt=head+'Total paid: £[total]\nThis includes the '+what+' of £[levy] ('+c.rate+'% of the accommodation price before VAT).';
+    }
+    guests='Some guests can claim the visitor levy back from '+c.council+', for example people who get certain disability benefits. Please ask the council how to claim, and keep your receipt as proof of your stay.';
+  }else{
+    var lo=rate.value==='lo';
+    var r=lo?(money(c.lo)+' for each adult (18 and over) for each night'):(money(c.hi)+' for each person for each night');
+    var who=lo?'adults':'people';
+    if(whow.value==='in'){
+      listing='From '+c.start+' our prices include the cost of the Cardiff visitor levy. Nothing is added for it when you book.';
+      confirm='Thank you for booking.\nYour stay: [arrival date] to [departure date], [number] nights\nTotal booking cost: £[total]\nThis includes the cost of the Cardiff visitor levy.';
+      receipt=head+'Total paid: £[total]\nThis includes the cost of the Cardiff visitor levy.';
+      guests='';
+    }else{
+      listing='We add a visitor levy fee to stays in Cardiff from '+c.start+'. It is '+r+'. The amount is set by Welsh law. You will see the fee and the total price before you book.';
+      confirm='Thank you for booking.\nYour stay: [arrival date] to [departure date], [number] nights\nPrice of the stay: £[amount]\nVisitor levy fee: £[levy] ([number] '+who+' x [number] nights x '+money(lo?c.lo:c.hi)+')\nTotal booking cost: £[total]';
+      receipt=head+'Price of the stay: £[amount]\nVisitor levy fee: £[levy] ([number] '+who+' x [number] nights x '+money(lo?c.lo:c.hi)+')\nTotal paid: £[total]';
+      guests='Some guests can apply to the Welsh Revenue Authority for a refund of the visitor levy, for example a carer who stayed to look after a disabled person. Please keep your receipt.';
+    }
+  }
+  h+=box('wt1','For your listing or website',listing);
+  h+=box('wt2','For your booking confirmation',confirm);
+  h+=box('wt3','For your receipt',receipt);
+  if(guests)h+=box('wt4','A line for guests who may be able to claim it back',guests);
+  h+='<p style="margin-top:1rem">This is our own wording, not an official form of words. Fill in the parts in square brackets. Bookings made before '+esc(c.from)+' may be outside the levy: the <a href="'+c.path+'">'+esc(name)+' guide</a> has a booking checker.</p>';
+  out.innerHTML=h;
+}
+place.addEventListener('change',function(){show();out.innerHTML='';});
+document.getElementById('wtgo').addEventListener('click',write);
+out.addEventListener('click',function(ev){
+  var b=ev.target.closest?ev.target.closest('.wtc'):null;if(!b)return;
+  var ta=document.getElementById(b.getAttribute('data-t'));ta.focus();ta.select();
+  function done(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy';},2000);}
+  function old(){try{document.execCommand('copy');done();}catch(x){}}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(done,old);}else{old();}
+});
+show();
+})();
+""".replace("__C__", json.dumps(WT_C, ensure_ascii=False).replace("</", "<\\/"))
+wt_options = "".join(f'<option value="{e(n)}">{e(n)}</option>' for n in WT_C)
+wt_body = f"""<h1>Visitor levy wording for your listing, booking confirmation and receipt</h1>
+<p class="lead">Pick your place and this tool writes the lines for you, with the rate and the start day from the council's own page filled in. It is free, and nothing you choose leaves your phone or computer. The wording is our own. No council has approved it.</p>
+<div class="card" id="wt">
+<label for="wtp" style="margin-top:0">Where is the place to stay?</label>
+<select id="wtp"><option value="">Choose a place</option>{wt_options}</select>
+<div id="wthw">
+<label for="wth">How do you show your price?</label>
+<select id="wth"><option value="in">One total price that includes the levy</option><option value="line">The stay, the levy and the total, each on its own line</option></select>
+</div>
+<div id="wtwales" style="display:none">
+<label for="wtwh">How will you cover the levy?</label>
+<select id="wtwh"><option value="fee">Add a levy fee to each booking</option><option value="in">Keep it inside my prices, with nothing added</option></select>
+<label for="wtr">Type of place</label>
+<select id="wtr"><option value="hi">Hotel, B&amp;B, guest house, self-catering let, caravan, glamping or anything else</option><option value="lo">A tent on a camping pitch, or a shared room in a hostel, bunkhouse, bothy or dormitory</option></select>
+</div>
+<button type="button" id="wtgo">Write my wording</button>
+<div id="wtout" aria-live="polite"></div>
+</div>
+
+<h2 id="rules">What the official pages ask for</h2>
+<p><b>Scotland.</b> {a("vs_faq_v2", "VisitScotland's FAQs for accommodation providers")} say: "{e(SLQ["faq_legally"])}" And: "{e(SLQ["faq_separate"])}" That is why the tool offers two ways to show a price, and both give the guest the full price when they book.</p>
+<p>The FAQs also say: "{e(SLQ["faq_update"])}" And: "{e(SLQ["faq_terms"])}"</p>
+<p><b>Wales.</b> The host owes the levy and chooses how to cover it. The Welsh Revenue Authority's technical guidance says: "{e(WAQ["lt_upfront"])}" The Welsh Government's page on covering the cost says a booking should show the added levy fees, the price of the stay and the total booking cost.</p>
+<p>Our page on <a href="../showing-the-visitor-levy-in-your-prices/">showing the levy in your prices</a> has each council's own wording and the UK-wide rule on prices.</p>
+
+<h2 id="before">Before you use it</h2>
+{ul(WT["before_you_use_it"])}
+<p>For the amounts, use the <a href="../visitor-levy-calculator/">levy calculator</a>. If you charge VAT, read <a href="../vat-and-the-visitor-levy/">VAT and the visitor levy</a> first: VisitScotland's FAQs say "{e(SLQ["faq_vat"])}"</p>
+
+<h2 id="rates">The rates and days the tool uses</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Place</th><th>Rate</th><th>Stays from</th><th>Bookings count from</th></tr></thead>
+<tbody>
+{"".join(f'<tr><td class="n"><a href="{c["path"]}">{e(n)}</a></td><td>{(str(c["rate"]) + "% before VAT") if c["kind"] == "pct" else "£1.30 or 75p for each person for each night"}</td><td>{e(c["start"])}</td><td>{e(c["from"])}</td></tr>' for n, c in WT_C.items())}
+</tbody></table></div>
+<p>These were checked against each council's page on {CHECKED}. If your place is not in the list, no levy has been agreed there on the pages we read: see the <a href="../">lookup</a>.</p>
+"""
+wt_faq = [
+    ("What should I say about the visitor levy in my listing?", "Say that the price includes it, or show it as its own line with the total. In Scotland, VisitScotland's FAQs say the total price shown to visitors at the time of booking must always include the visitor levy. The tool on this page writes a line for your place with the rate and the start day."),
+    ("Do I have to show the visitor levy as a separate line?", "Not in Scotland. VisitScotland's FAQs say you are not required to display the levy as a separate item, but you may choose to do so. The total price must include it either way."),
+    ("What should a receipt show for the visitor levy?", "VisitScotland's FAQs say your terms and conditions, invoices and receipts should make clear that the levy is included in the total price. A receipt with the address, the dates of the stay and the levy also helps a guest who can claim the levy back from the council."),
+    ("Is this wording official?", "No. It is our own wording, built from the rate and the dates on each council's own page. No council has approved it. Read it through and change anything that does not fit your business."),
+    ("What do I say in Wales if I add a levy fee?", "The Welsh Government's page on covering the cost says a booking should show the added levy fees, the price of the stay and the total booking cost. The tool writes those three lines for a place in Cardiff, the only council that has agreed a levy so far."),
+]
+guide("visitor-levy-wording-for-hosts/", "Visitor levy wording for hosts: listing, confirmation, receipt",
+      "A free tool that writes visitor levy wording for your listing, booking confirmation and receipt, with the rate and start day for Edinburgh, Glasgow, Aberdeen, Stirling, West Dunbartonshire or Cardiff.",
+      wt_body, wt_faq, WT["sources"], WT_JS)
 
 # ---------- Exemptions and refunds, side by side ----------
 # Built only from what each place's own section of facts.json already holds. No new facts live here.

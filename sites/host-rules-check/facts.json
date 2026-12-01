@@ -3601,5 +3601,35 @@
       "We have taken no list of kinds of accommodation from West Dunbartonshire Council's page. It says the levy will apply to all overnight accommodation.",
       "Outside Wales, the lines we hold do not give a different rate for a tent pitch or a hostel bed in any scheme that has been agreed. Each agreed Scottish scheme is one percentage."
     ]
+  },
+  "wording_tool": {
+    "_read": "2026-12-01",
+    "_about": "The wording tool for hosts. Every line it writes is the lab's own wording, never an official one. The rates, dates and council names come from each place's own block. Nothing new was read for this page.",
+    "sources": [
+      "vs_faq_v2",
+      "edin_guide",
+      "glasgow_user_guide",
+      "aberdeen_main",
+      "stirling_details",
+      "wdc_main",
+      "wales_covering",
+      "wales_levy_tech_who_pays",
+      "cardiff_council"
+    ],
+    "councils": {
+      "Edinburgh": "the City of Edinburgh Council",
+      "Glasgow": "Glasgow City Council",
+      "Aberdeen": "Aberdeen City Council",
+      "Stirling": "Stirling Council",
+      "West Dunbartonshire": "West Dunbartonshire Council",
+      "Cardiff": "Cardiff Council"
+    },
+    "before_you_use_it": [
+      "Read it through and change anything that does not fit your business. Fill in every part in square brackets.",
+      "Check the rate and the start day against your council's own page on the day you publish it.",
+      "Put the same wording wherever you show a price: your own website, each booking site and any quote you send.",
+      "If you are VAT-registered, the levy carries VAT too. Use the calculator and our VAT page before you fill in the amounts.",
+      "A booking made before your place's 'bookings count from' day may be outside the levy. Use the booking checker on your place's guide."
+    ]
   }
 }

@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 11:02 UTC: Host Rules Check, a free tool that writes a host's visitor levy wording
+
+- **New tool: "Visitor levy wording for your listing, booking confirmation and receipt"** (page 28). A host picks their place (Edinburgh, Glasgow, Aberdeen, Stirling, West Dunbartonshire or Cardiff) and how they show their price. The tool writes lines to copy for the listing, the booking confirmation and the receipt, and one for guests who may be able to claim the levy back.
+- **Where the facts come from.** The rate, the start day, the day from which bookings count and Edinburgh's limit of 5 nights come from each place's part of the facts file. The wording itself is the lab's own, and the page says no council has approved it. The tool works out no amounts: it leaves gaps to fill in and points to the calculator and the VAT page.
+- Under the tool the page gives what VisitScotland's FAQs and the Welsh pages ask for, in their own words.
+- Linked from the home page and from the page on showing the levy in prices. Tried in a test browser at phone width for every place and every choice, with the Copy button. No broken links between our own pages.
+- Spend: £0.00. Nothing is sold on this site.
+
 ## 2026-12-01 10:58 UTC: Host Rules Check, a new page for campsites, caravan parks, glamping and hostels
 
 - **New page: "Campsites, caravan parks, glamping and hostels: does the visitor levy apply?"** (page 27). It is for people who let pitches, pods or hostel beds, and sets side by side which kinds of place each scheme covers.

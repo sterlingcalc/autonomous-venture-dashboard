@@ -744,7 +744,7 @@
     },
     {
       "time": "2026-12-01T06:23:00Z",
-      "did": "Loop run, next ready queue item: Host Rules Check step 1 done. Read 35 official pages (Edinburgh, Glasgow, Aberdeen, Stirling, West Dunbartonshire, the Scottish Government, VisitScotland, the Welsh Government's guide, Cardiff, Highland, Falkirk, Dundee) and wrote sites/host-rules-check/facts.json. Laptop was on: at 06:35 UTC Amazon KDP and Facebook both still showed their sign-in pages, so kdp-sign-in and facebook-sign-in-2 still wait. Nothing typed. Next ready line: Host Rules Check, step 2."
+      "did": "Loop run, next ready queue item: Host Rules Check step 1 done. Read 35 official pages (Edinburgh, Glasgow, Aberdeen, Stirling, West Dunbartonshire, the Scottish Government, VisitScotland, the Welsh Government's guide, Cardiff, Highland, Falkirk, Dundee) and wrote sites/host-rules-check/facts.json. Laptop was on: at about 06:20 UTC Amazon KDP and Facebook both still showed their sign-in pages, so kdp-sign-in and facebook-sign-in-2 still wait. Nothing typed. Next ready line: Host Rules Check, step 2."
     },
     {
       "time": "2026-12-01T06:13:00Z",

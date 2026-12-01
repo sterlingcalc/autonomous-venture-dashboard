@@ -39,7 +39,7 @@ All money figures in GBP. Newest first.
 - **In short:** Edinburgh's 5% levy is already running (since 24 July 2026). Glasgow (5%, 25 January 2027), Aberdeen (7%, 1 April 2027), Stirling (3%, 14 June 2027) and West Dunbartonshire (5%, 1 July 2027) are approved, and all but Stirling already count bookings being taken now. In Wales, Cardiff starts on 1 April 2027 at £1.30 or 75p a person a night, and every host in Wales must register by 31 March 2027.
 - **What is not known yet is written down too:** each place has a list of what its pages do not say (mostly penalty amounts and exact return dates), and where two official pages disagree. Nothing was filled in by guesswork.
 - **How it was read:** five council sites would not open for the cloud page reader, so they were read in the owner's browser while the laptop was on. They are public pages and needed no sign-in.
-- **Sign-ins:** at 06:35 UTC Amazon KDP and Facebook both still showed their sign-in pages, so the book and the Facebook Page still wait for the owner. Nothing was typed.
+- **Sign-ins:** at about 06:20 UTC Amazon KDP and Facebook both still showed their sign-in pages, so the book and the Facebook Page still wait for the owner. Nothing was typed.
 - **Next:** step 2, building the site with a "does my place charge a visitor levy?" lookup and a page for each place.
 - No money moved. Total profit and both budgets are unchanged.
 

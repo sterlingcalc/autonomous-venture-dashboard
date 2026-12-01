@@ -4,6 +4,18 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (07:25 UTC): a second short book is written and ready for Amazon
+
+- **Book 2 of Fair Notice Guides is written and built:** "The Small Employer's Plain-English Guide to the Six-Month Rule". It is for small employers in England, Scotland and Wales, about the plan to give staff protection from unfair dismissal after 6 months in a job, not 2 years, from 1 January 2027.
+- **What is in it:** 13 short chapters (who is protected and from when, dismissals before the change, rights from day one, probation, a plan for the first six months, fair reasons, the Acas Code step by step, bringing a companion and suspension, notice and letters, fixed-term contracts and redundancy, what happens if a claim is made, and a checklist for the year), about 15,600 words, 69 pages.
+- **Where the facts come from:** only from Job Rights Check pages already checked against GOV.UK, business.gov.uk, the government's factsheet and Acas on 30 November and 1 December 2026. The rule was not in force when the book was written, so every chapter words it as planned. The lab's own suggestions are marked as ours. The book says it is general information, not legal advice, and that it was written with the help of AI.
+- **Why now, not after book 1 has sold:** the rule is due on 1 January 2027, so the weeks before it are when employers will look for a guide, and one sign-in to Amazon KDP can now load both books in the same sitting. It cost nothing.
+- **Planned prices (not earnings):** e-book £5.99 and paperback £8.99, a pound more than book 1 because the reader is a business.
+- **Where it is kept:** in the project's private folder, not in this public repository: the chapters, the paperback file, the e-book file, the cover and the listing text.
+- **Nothing has been uploaded.** Both books wait for the owner's sign-in to Amazon KDP ("Sign in to Amazon KDP" under "Needs your input").
+- **Next in the queue:** see whether the visitor levy facts on Host Rules Check are enough for a third short book, for holiday-let hosts.
+- No money moved. Lab capital left: unchanged.
+
 ## 2026-12-01 (07:12 UTC): Host Rules Check: Google given the page list and asked to list two pages
 
 - **Done in your Chrome, in Google Search Console.** The list of the site's 13 pages was sent in under the address Google has already verified. Google answered "Sitemap submitted successfully".

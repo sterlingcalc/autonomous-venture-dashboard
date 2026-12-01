@@ -13,9 +13,9 @@
       "page_date": "Last updated: 15 November 2026 (as read at about 09:25 UTC on 30 November 2026; the 08:25 UTC read recorded 30 July 2026)"
     },
     "factsheet": {
-      "url": "https://assets.publishing.service.gov.uk/media/6a049a3d22977ebc82cb3f1a/unfair-dismissal-factsheet.pdf",
-      "name": "Government factsheet: Unfair Dismissal",
-      "page_date": "no date shown"
+      "url": "https://www.gov.uk/government/publications/employment-rights-bill-factsheets/unfair-dismissal",
+      "name": "Government factsheet: Unfair dismissal",
+      "page_date": "Updated 25 November 2026 (read on 1 December 2026 at this address; the PDF copy read on 30 November 2026 has been taken down)"
     },
     "govuk_eligibility": {
       "url": "https://www.gov.uk/dismiss-staff/eligibility-to-claim-unfair-dismissal",
@@ -1571,7 +1571,7 @@
       "page_date": "Last updated 31 October 2024"
     },
     "acas_pregnancy_hs": {
-      "url": "https://www.acas.org.uk/your-maternity-leave-pay-and-other-rights/health-at-work-during-pregnancy",
+      "url": "https://www.acas.org.uk/pregnancy-at-work/health-and-safety-during-pregnancy",
       "name": "Acas: Pregnancy at work, health and safety during pregnancy",
       "page_date": "Last updated 2 March 2026"
     },
@@ -1841,7 +1841,7 @@
       "page_date": "Last updated 30 October 2026"
     },
     "acas_sexual_news": {
-      "url": "https://www.acas.org.uk/acas-urges-employers-to-act-now-on-sexual-harassment",
+      "url": "https://www.acas.org.uk/acas-urges-employers-to-prepare-for-sexual-harassment-law-changes",
       "name": "Acas news: Acas urges employers to prepare for sexual harassment law changes",
       "page_date": "3 September 2026"
     }

@@ -26,7 +26,7 @@ CHECKED_ISO = "2026-11-30"
 
 SRC_GROUNDS = "https://www.gov.uk/government/publications/grounds-for-possession-guidance-for-landlords-and-letting-agents/grounds-for-possession-guidance-for-landlords-and-letting-agents"
 SRC_NOTICE = "https://www.gov.uk/evicting-tenants/giving-notice-to-evict-tenants"
-SRC_RENT = "https://www.gov.uk/guidance/renting-out-your-property-guidance-for-landlords-and-letting-agents/rent-increases"
+SRC_RENT = "https://www.gov.uk/assured-tenancy-agreements-a-guide-for-landlords/rent-increases"
 SRC_TENANTS = "https://www.gov.uk/guidance/renters-rights-act-overview-for-tenants"
 
 grounds = json.load(open(os.path.join(OUT, "grounds.json"), encoding="utf-8"))
@@ -647,9 +647,9 @@ SRC_ENDING = "https://www.gov.uk/assured-tenancy-agreements-a-guide-for-landlord
 SRC_T_RENT = "https://www.gov.uk/assured-periodic-tenancies-tenants/rent-increases"
 SRC_MR = "https://www.gov.uk/guidance/apply-for-an-open-market-rent-determination"
 SRC_L_RENT = "https://www.gov.uk/assured-tenancy-agreements-a-guide-for-landlords/rent-increases"
-SRC_FORMS = "https://www.gov.uk/guidance/assured-tenancy-forms-for-privately-rented-properties-from-1-may-2026#form-4a"
-SRC_FORMS_PAGE = "https://www.gov.uk/guidance/assured-tenancy-forms-for-privately-rented-properties-from-1-may-2026"
-SRC_REPOSSESS = "https://www.gov.uk/guidance/renting-out-your-property-guidance-for-landlords-and-letting-agents/repossessing-your-privately-rented-property-on-or-after-1-may-2026"
+SRC_FORMS = "https://www.gov.uk/guidance/assured-tenancy-forms#form-4a"
+SRC_FORMS_PAGE = "https://www.gov.uk/guidance/assured-tenancy-forms"
+SRC_REPOSSESS = "https://www.gov.uk/guidance/repossessing-your-privately-rented-property-after-1-may-2026"
 SRC_HELP_FEES = "https://www.gov.uk/get-help-with-court-fees"
 SRC_REGISTER_NEWS ="https://www.gov.uk/government/news/stronger-protections-and-greater-confidence-for-renters"
 # Read on 1 December 2026 for the guide "Unpaid rent: steps for landlords".

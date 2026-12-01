@@ -111,7 +111,11 @@ function sameSpot(a, b) {
   const x = new URL(a), y = new URL(b);
   const host = (h) => h.replace(/^www\./, "");
   const p = (s) => s.replace(/\/+$/, "");
-  return host(x.hostname) === host(y.hostname) && p(x.pathname) === p(y.pathname);
+  if (host(x.hostname) !== host(y.hostname)) return false;
+  if (p(x.pathname) === p(y.pathname)) return true;
+  // A guide that opens on its first part, or a service that opens on its first step, has not moved:
+  // the new address is the one asked for with more on the end.
+  return y.pathname.startsWith(p(x.pathname) + "/");
 }
 
 // What one answer means, in one word. Kept apart from the asking so it can be tested.

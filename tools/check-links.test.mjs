@@ -35,6 +35,11 @@ test("judges an answer", () => {
   assert.equal(judge({ asked: a, final: a + "/", status: 200 }).verdict, "ok");
   assert.equal(judge({ asked: "https://gov.uk/guide", final: a, status: 200 }).verdict, "ok");
   assert.equal(judge({ asked: a, final: "https://www.gov.uk/new-guide", status: 200 }).verdict, "moved");
+  // A guide that opens on its first part, and a service that opens on its first step, have not moved.
+  assert.equal(judge({ asked: a, final: a + "/first-part", status: 200 }).verdict, "ok");
+  assert.equal(judge({ asked: "https://service.example/", final: "https://service.example/start", status: 200 }).verdict, "ok");
+  assert.equal(judge({ asked: a, final: "https://www.gov.uk/guide-for-landlords", status: 200 }).verdict, "moved");
+  assert.equal(judge({ asked: a, final: "https://other.example/guide/first-part", status: 200 }).verdict, "moved");
   assert.equal(judge({ asked: a, final: a, status: 404 }).verdict, "gone");
   assert.equal(judge({ asked: a, final: a, status: 410 }).verdict, "gone");
   assert.equal(judge({ asked: a, final: a, status: 403 }).verdict, "refused");

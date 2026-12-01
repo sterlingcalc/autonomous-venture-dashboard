@@ -698,6 +698,10 @@ SRC_DEP_L_DISP = "https://www.gov.uk/deposit-protection-schemes-and-landlords/di
 SRC_DEP_T_DISP = "https://www.gov.uk/tenancy-deposit-protection/disputes-and-problems"  # no date shown, read 1 December 2026
 SRC_TFA_ENF = "https://www.gov.uk/government/publications/tenant-fees-act-amended-by-the-renters-rights-act-2025/tenant-fees-act-2019-statutory-guidance-for-enforcement-authorities"  # updated 12 November 2026
 SRC_DAMP = "https://www.gov.uk/government/publications/damp-and-mould-understanding-and-addressing-the-health-risks-for-rented-housing-providers/understanding-and-addressing-the-health-risks-of-damp-and-mould-in-the-home--2"  # updated 1 April 2026
+SRC_RTR_GUIDE = "https://www.gov.uk/government/publications/landlords-guide-to-right-to-rent-checks/landlords-guide-to-right-to-rent-checks-1-october-2026-accessible"  # applies to checks on or after 1 October 2026
+SRC_RTR = "https://www.gov.uk/check-tenant-right-to-rent-documents"  # no date shown, read 1 December 2026
+SRC_RTR_HOW = "https://www.gov.uk/check-tenant-right-to-rent-documents/how-to-check"
+SRC_RTR_FURTHER = "https://www.gov.uk/check-tenant-right-to-rent-documents/further-checks"
 
 # Landlord register: the 9 regions and their 3-month sign-up windows, read from the GOV.UK guidance
 # (table "region registration periods") on the CHECKED date. Each row: region, first day, last day.
@@ -3246,7 +3250,7 @@ $('hdgo').addEventListener('click',function(){
 <li><b>False or misleading information</b> from the tenant, where the landlord is reasonably entitled to take it into account.</li>
 <li><b>The tenant pulls out</b> before the deadline.</li>
 <li><b>The tenant fails to take all reasonable steps</b> to enter into the agreement by the deadline, where the landlord (and any agent) took all reasonable steps.</li>
-<li><b>A Right to Rent problem:</b> the landlord is barred by section 22 of the Immigration Act 2014 from letting to the person, and neither the landlord nor an agent knew or could reasonably have known before taking the deposit.</li>
+<li><b>A Right to Rent problem:</b> the landlord is barred by section 22 of the Immigration Act 2014 from letting to the person, and neither the landlord nor an agent knew or could reasonably have known before taking the deposit. See <a href="../right-to-rent-checks/">right to rent checks</a>.</li>
 <li><b>Not if the landlord is at fault.</b> The schedule says the "pulled out" and "reasonable steps" cases do not apply if, before the deadline, the landlord or agent asked for a banned payment or behaved so that it would be unreasonable to expect the tenant to go ahead.</li>
 </ul>
 <ul>
@@ -3935,6 +3939,134 @@ $('dmgo').addEventListener('click',function(){
                     (SRC_AWAAB_PRS, "Extending Awaab's Law to private rented tenancies and to licences (consultation, published 9 October 2026)"),
                     (SRC_REPAIRS, "Private renting: repairs")],
     },
+    {
+        "path": "right-to-rent-checks/",
+        "short": "Right to rent checks",
+        "card": "For landlords: checking every adult before a tenancy, the three ways to check, the 28-day window, follow-up checks, keeping copies, agents and fines of up to £20,000. With a date tool.",
+        "title": "Right to rent checks for landlords: the rules from 1 October 2026 (England)",
+        "desc": "For private landlords in England: who to check, the three ways to do it, the 28-day window for time-limited permission, follow-up checks, keeping copies, agents, not discriminating, and fines. From the Home Office guide for checks from 1 October 2026. With a date tool.",
+        "h1": "Right to rent checks: what a landlord must do",
+        "lead": "Before a tenancy starts, a landlord in England must check that every adult who will live in the home has the right to rent. The Home Office's guide for checks from 1 October 2026 sets out how. This page sets out what it and GOV.UK say, with a tool for the dates.",
+        "checked": "1 December 2026",
+        "checked_iso": "2026-12-01",
+        "facts": [("Who", "Every adult, 18 or over, named or not"),
+                  ("When", "Within 28 days before the tenancy, for time-limited permission"),
+                  ("Keep copies", "For the tenancy and 1 year after"),
+                  ("The fine", "Up to £20,000 for each tenant, says GOV.UK")],
+        "tool": """
+<h2>Work out the dates</h2>
+<div class="card">
+<label for="rtstart">The day the tenancy agreement will be entered into</label>
+<input type="date" id="rtstart">
+<label for="rtperm">If their permission to stay is time-limited, the day it ends (optional)</label>
+<input type="date" id="rtperm">
+<label for="rtdone">The day you did the check (optional)</label>
+<input type="date" id="rtdone">
+<button id="rtgo2" type="button">Show the dates</button>
+</div>
+<div id="rtout2" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+function d(v){return new Date(v+'T00:00:00Z');}
+function addD(x,n){var y=new Date(x.getTime());y.setUTCDate(y.getUTCDate()+n);return y;}
+function addY(x,n){var y=new Date(x.getTime());y.setUTCFullYear(y.getUTCFullYear()+n);if(y.getUTCDate()!==x.getUTCDate())y.setUTCDate(0);return y;}
+function nice(x){return x.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});}
+$('rtgo2').addEventListener('click',function(){
+  var st=$('rtstart').value,pm=$('rtperm').value,dn=$('rtdone').value,out=$('rtout2'),h='',big;
+  if(!st){out.innerHTML='<div class="result warn"><div class="big">Please enter the tenancy date.</div></div>';return;}
+  var S=d(st);
+  if(pm){big='Check between '+nice(addD(S,-28))+' and '+nice(S);h+='<li>With time-limited permission, the guide says the check must be done no earlier than 28 calendar days before the tenancy agreement is entered into.</li>';
+    var base=dn?d(dn):S,fu=d(pm)>addY(base,1)?d(pm):addY(base,1);
+    h+='<li><b>Follow-up check:</b> GOV.UK says to do it just before the later of the end of their permission and 12 months after your previous check: about <b>'+nice(fu)+'</b>'+(dn?'':' (counted from the tenancy date, as no check date was entered)')+'.</li>';}
+  else{big='Check before '+nice(S);h+='<li>Where the right to rent is not time-limited, the guide says a check may be done at any time before the agreement is entered into.</li>';}
+  h+='<li>Check every adult who will live there, and keep copies for the tenancy and 1 year after it ends.</li><li>Our own dates from the rules below.</li>';
+  out.innerHTML='<div class="result"><div class="big">'+big+'</div><ul>'+h+'</ul></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>Who must be checked</h2>
+<ul>
+<li><b>England.</b> The Home Office's guide says the law "requires landlords and their agents in England to check that all adult occupiers have the right to rent".</li>
+<li><b>Every adult.</b> GOV.UK says: "Before the start of a new tenancy, you must check all tenants aged 18 and over", even if they are not named on the tenancy agreement. The guide covers every adult who will live in the home as their only or main home.</li>
+<li><b>Lodgers too.</b> GOV.UK says you must check that a tenant or lodger can legally rent your property in England.</li>
+<li><b>Everyone, the same way.</b> GOV.UK says: "Check all new tenants. It's against the law to only check people you think are not British citizens." The guide says landlords must not discriminate when carrying out checks.</li>
+</ul>
+
+<h2>When to check</h2>
+<ul>
+<li><b>Time-limited permission.</b> GOV.UK says: "If the tenant is only allowed to stay in the UK for a limited time, you need to do the check in the 28 days before the start of the tenancy."</li>
+<li><b>No time limit.</b> The guide says a check may be done at any time before the agreement is entered into.</li>
+</ul>
+
+<h2>Three ways to check</h2>
+<ul>
+<li><b>Original documents.</b> The guide says to get original documents from its lists, check them in the person's presence, in person or by video call, and make a clear copy of each that cannot be altered.</li>
+<li><b>Online, with a share code.</b> It says to enter the right to rent share code and date of birth on the Home Office service yourself. A share code starts with "R" and is valid for 90 days. It says it is not enough to rely on what the person shows you on their own screen.</li>
+<li><b>A registered digital provider.</b> For valid British or Irish passports, it says checks can be done digitally by a provider registered with the Office for Digital Identities and Attributes. From 1 October 2026, it says, digital checks must use a registered provider.</li>
+<li><b>Not accepted.</b> GOV.UK says: "You cannot accept biometric residence cards or permits." Ask for a share code instead.</li>
+</ul>
+
+<h2>Follow-up checks</h2>
+<ul>
+<li>GOV.UK says to do a follow-up check just before the later of the end of the tenant's permission to stay and 12 months after your previous check.</li>
+<li><b>Report it.</b> It says: "You must tell the Home Office if you find out that your tenant can no longer legally rent property in England after doing a follow-up check."</li>
+</ul>
+
+<h2>Keeping copies</h2>
+<ul>
+<li>The guide says to keep the copies securely for at least one year after the tenancy agreement ends, and then destroy them securely.</li>
+</ul>
+
+<h2>If an agent does it</h2>
+<ul>
+<li>The guide says that where an agent takes on the checks, this should be recorded in a written agreement, and that then the agent is liable for any civil penalty. If checks were not done as set out, the landlord can remain liable.</li>
+</ul>
+
+<h2>The penalties</h2>
+<ul>
+<li>GOV.UK says that if you do not check, you can get a fine of up to £20,000 for each tenant or be sent to prison.</li>
+<li>It says you could be fined or sent to prison for up to 5 years if a tenant fails a follow-up check and you do not report it to the Home Office.</li>
+</ul>
+
+<h2>What changed on 1 October 2026</h2>
+<ul>
+<li>The guide applies to checks done on or after 1 October 2026. Its summary of changes includes making registered providers compulsory for digital checks, the move away from visa vignettes from 1 July 2026, more use of eVisas, and checks applying the same way across nationalities.</li>
+<li>A refusal because of a right to rent bar also affects a holding deposit: see <a href="../holding-deposit-rules/">holding deposit rules</a>.</li>
+</ul>
+
+<h2>Our own tips</h2>
+<ul>
+<li>Check every adult in the same way, and write down the date, the method and who did it.</li>
+<li>Put the follow-up date in your diary the day you do a check for someone with time-limited permission.</li>
+<li>Diary the day to destroy the copies, 1 year after each tenancy ends.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "GOV.UK says to check every adult, keep copies for the tenancy and 1 year after, and do follow-up checks on time. The pack has no right to rent form: the checks are done on the Home Office's own service or with original documents. Its key dates tracker and letting checklists help you keep the dates and the order of steps.", ["Key dates tracker for all your tenancies, in Excel", "Money before move-in: what you can and cannot take", "Advert and offers checklist for the ban on bidding wars"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li>A set form for recording a check. Keep your own dated record with the copies.</li>
+</ul>
+""",
+        "faq": [("Who needs a right to rent check?",
+                 "GOV.UK says that before a new tenancy you must check all tenants aged 18 and over, even if they are not named on the tenancy agreement, and that this covers lodgers too, in England."),
+                ("When should a right to rent check be done?",
+                 "For someone allowed to stay in the UK for a limited time, GOV.UK says in the 28 days before the start of the tenancy. Otherwise the guide says at any time before the agreement is entered into."),
+                ("How long must a landlord keep right to rent copies?",
+                 "The Home Office guide says to keep them securely for at least one year after the tenancy agreement ends, then destroy them securely."),
+                ("What is the fine for not doing a right to rent check?",
+                 "GOV.UK says you can get a fine of up to £20,000 for each tenant or be sent to prison."),
+                ("Can I still accept a biometric residence permit?",
+                 "No. GOV.UK says you cannot accept biometric residence cards or permits, and to ask the tenant for a share code instead.")],
+        "sources": [(SRC_RTR_GUIDE, "Landlord's guide to right to rent checks: 1 October 2026"),
+                    (SRC_RTR, "Check your tenant's right to rent"),
+                    (SRC_RTR_HOW, "Check your tenant's right to rent: how to do a check"),
+                    (SRC_RTR_FURTHER, "Check your tenant's right to rent: further checks")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -4271,7 +4403,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 1 Dec 2026, 23:25 UTC: Fair Notice page on right to rent checks
+
+- **New page for landlords:** [Right to rent checks](https://fairnoticecheck.co.uk/right-to-rent-checks/). Read today in the Home Office's landlord's guide for checks from 1 October 2026 and on GOV.UK: check every adult (lodgers too) in the same way, the 28-day window for time-limited permission, original documents, share codes and registered digital providers, no biometric residence permits, follow-up checks, copies kept for the tenancy plus 1 year, agents, and fines of up to £20,000 for each tenant.
+- A free tool shows the check window and the follow-up date. Only GOV.UK's own fine figure is used: the guide's penalty table was not read word for word.
+- Taken before the sublet page, because it is a legal duty with an official guide. Linked from the guides list and the holding deposit page. Proofread and tried at phone size.
+- Next for Fair Notice: a tenant's request to sublet or take in a lodger.
+
 ## 1 Dec 2026, 23:22 UTC: Job Rights Check page on long-term sickness absence
 
 - **New page for small employers:** [Managing long-term sickness absence](https://jobrightscheck.co.uk/managing-long-term-sickness-absence/). Seven Acas pages were read today: agree how to keep in touch, a doctor's report only with the worker's permission and their rights in writing, trigger points never leading automatically to discipline, reasonable adjustments, phased returns, and dismissal only as a last resort after a fair procedure.

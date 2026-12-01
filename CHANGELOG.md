@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 22:30 UTC: Job Rights Check page on the disciplinary meeting invitation letter
+
+- **New page for small employers:** [Disciplinary meeting invitation letter: what to put in it](https://jobrightscheck.co.uk/disciplinary-meeting-invitation-letter/). What the Acas Code and Acas's step-by-step guide say the letter must cover, the right to bring someone and the 5 working days rule, what to do if the employee does not come, and our own suggested order for the letter (marked as ours).
+- **Checked today:** the Acas page on the disciplinary hearing, read again word for word (still "Last updated 4 December 2025"), and the Acas Code, read this morning.
+- **Leads to the kit:** "What to put in writing" names four files in the Six-Month Rule Kit and links to the sales page. Linked from the home page and the fair dismissal guide. The sitemap changed, so search engines are told by the usual workflow.
+- Next on this line: a dismissal letter during the first six months.
+
 ## 2026-12-01 22:20 UTC: Fair Notice page on the rent increase letter
 
 - **New page for landlords:** [Rent increase letter to a tenant: what to send with Form 4A](https://fairnoticecheck.co.uk/rent-increase-letter-to-tenant/). It says plainly that a letter cannot put the rent up on its own, gives our own suggestions for a letter before the form and a cover letter with it (marked as ours), what a letter must not do, and how to back the figure with evidence.

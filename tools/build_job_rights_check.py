@@ -521,6 +521,7 @@ ALL_PAGES = [
     ("probation-period-rules/", "Probation periods: the rules, and how they fit the 6-month rule"),
     ("probation-review-meeting-letter/", "Probation review meeting letter: what to say, and what Acas expects"),
     ("extend-probation-period/", "Extending a probation period: the rules, the timing and the letter"),
+    ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("how-to-dismiss-an-employee-fairly/", "How to dismiss an employee fairly: the steps in the Acas Code"),
     ("unfair-dismissal-changes-2027/", "Compensation limit, written reasons and time limits: the other changes"),
     ("employment-tribunal-time-limit-calculator/", "Employment tribunal time limit calculator"),
@@ -4418,6 +4419,7 @@ g_fd = f"""
 <ul>
 {FD_LETTER}
 </ul>
+<p>What to put in that letter, line by line: <a href="../disciplinary-meeting-invitation-letter/">disciplinary meeting invitation letter</a>.</p>
 <h3>3. Hold a meeting</h3>
 <ul>
 <li>The Code says to hold the meeting without unreasonable delay, while allowing the employee reasonable time to prepare their case.</li>
@@ -4542,6 +4544,103 @@ guide("how-to-dismiss-an-employee-fairly/",
       "How to dismiss an employee fairly: the Acas Code steps",
       "The steps in the Acas Code for a fair dismissal in England, Scotland and Wales: the reason, investigation, meeting, companion, warnings and appeal. With a tick list.",
       g_fd, faq_fd, [], FAIRDIS_JS, checked=FD_CHECKED, sources_html=FD_SOURCES)
+
+# ----- Guide: invitation to a disciplinary meeting (what to put in the letter), for small employers -----
+# Facts: facts.json "fair_dismissal" and "accompanied" (read on 1 December 2026), and the Acas step 4 page read again
+# at about 22:20 UTC on 1 December 2026 ("Last updated 4 December 2025"): the six points to put in writing, "in good time",
+# asking for a companion, absence. The order of the letter and the notes under "Our own list" are the site's own.
+DMI_CHECKED = "1 December 2026"
+DMI_COVERS = "\n".join(f"<li>{e(x)}</li>" for x in FD["letter_covers"])
+g_dmi = f"""
+<h1>Disciplinary meeting invitation letter: what to put in it</h1>
+<p class="lead">Before a formal disciplinary meeting, the Acas Code says the employee should be told in writing what the problem is, what could happen, and when and where the meeting is, and that they can bring someone. This page sets out what Acas asks for, our own suggestions for the letter, and the five working days rule if their companion cannot come. For employers in England, Scotland and Wales.</p>
+<dl class="facts">
+<div><dt>In writing?</dt><dd>Yes, the Acas Code says so</dd></div>
+<div><dt>How much notice?</dt><dd>No set number: reasonable time to prepare</dd></div>
+<div><dt>Bringing someone</dt><dd>A legal right at a disciplinary hearing</dd></div>
+<div><dt>Companion not free?</dt><dd>Move it, up to {FD_COMP_DAYS} working days</dd></div>
+</dl>
+{shop.try_line(SITE_ID, "../")}
+
+<h2>What the Acas Code says the letter should do</h2>
+<ul>
+<li><b>Enough to prepare.</b> The Code says the written notice should have enough about the alleged misconduct or poor performance, and its possible consequences, for the employee to prepare their case.</li>
+<li><b>The evidence.</b> The Code says it would normally be appropriate to give copies of any written evidence, which may include witness statements.</li>
+<li><b>When, where and a companion.</b> The Code says the notice should give the time and venue of the meeting and tell the employee of their right to be accompanied.</li>
+<li><b>Time to prepare.</b> The Code says to hold the meeting without unreasonable delay, while allowing the employee reasonable time to prepare their case.</li>
+<li><b>Why it matters.</b> The Code says a tribunal can adjust an award by up to {FD_PCT} per cent for an unreasonable failure to follow it.</li>
+</ul>
+<p>Acas's step-by-step guide says that, in good time before the hearing, the employer should put in writing:</p>
+<ul>
+{DMI_COVERS}
+</ul>
+
+<h2>The right to bring someone</h2>
+<ul>
+<li>Acas says that, by law, an employee or worker has the right to be accompanied at a disciplinary hearing.</li>
+<li><b>Who they can bring:</b> someone they work with, a trade union representative certified by their union to act as a companion, or an official employed by a trade union. Acas says an employer might allow others, for example a partner or legal representative.</li>
+<li><b>How they ask.</b> Acas says the employee must make a reasonable request, tell the employer the companion's name and whether they are a colleague or a union representative, and give enough notice for the employer to make arrangements.</li>
+<li><b>If the companion cannot come.</b> The Code says the employer must postpone the hearing to a time the employee proposes, as long as it is reasonable and not more than {FD_COMP_DAYS} working days after the date first proposed. Our <a href="../right-to-be-accompanied/">right to be accompanied</a> page has a tool that works out the last day.</li>
+<li><b>Disabled employees.</b> Acas says employers must make reasonable adjustments for disabled employees, which might mean allowing someone else to be their companion.</li>
+</ul>
+
+<h2>What to put in the letter: our own list</h2>
+<p>This is our suggested order for the letter, built from what the Code and Acas ask for above. It is not official wording.</p>
+<ol>
+<li><b>That it is a formal disciplinary meeting,</b> under your disciplinary procedure if you have one.</li>
+<li><b>What the concern is,</b> in plain words: what happened or what has not improved, with dates.</li>
+<li><b>The evidence,</b> with copies enclosed, and anything else you plan to talk about.</li>
+<li><b>The day, time and place,</b> and who will hold the meeting. The Code says that in misconduct cases, where practicable, the person who looked into it should not be the one who holds the hearing.</li>
+<li><b>The possible outcomes,</b> for example no action, a written warning, or, where it could come to that, dismissal. Only list dismissal if it is a real possibility.</li>
+<li><b>The right to be accompanied,</b> who they can bring, and that they should tell you the name before the meeting.</li>
+<li><b>That they can answer at the meeting,</b> bring evidence and ask for relevant witnesses.</li>
+<li><b>Adjustments:</b> ask them to say if they need any.</li>
+<li><b>What to do if they cannot come,</b> and a name to contact.</li>
+</ol>
+
+<h2>If they do not come</h2>
+<ul>
+<li>Acas says that if the employee is absent or off sick, the employer should contact them and rearrange the hearing.</li>
+<li>Acas says an employer that decides to carry on without them should tell them and give them the chance to send a written statement, then tell them the decision in writing and of their right of appeal.</li>
+<li>The Code says that where an employee is persistently unable or unwilling to attend without good cause, the employer should make a decision on the evidence available.</li>
+</ul>
+
+<h2>Is it a disciplinary meeting at all?</h2>
+<ul>
+<li><b>An investigation meeting is different.</b> The Code says a meeting held only to investigate should not by itself lead to disciplinary action, and there is no legal right to be accompanied at one, though an employer can allow it.</li>
+<li><b>A quiet word may be enough.</b> The Code says many issues can be resolved informally. The formal letter is for when that has not worked, or the matter is serious.</li>
+<li><b>Newer staff.</b> Staff are due to be protected from unfair dismissal after 6 months in a job, not 2 years. {NOT_YET} Our page on <a href="../how-to-dismiss-an-employee-fairly/">dismissing an employee fairly</a> goes through every step of the Code.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "The Acas Code asks for the concern, the possible consequences, the time and place and the right to be accompanied to be put in writing before a formal meeting, and for the decision to be put in writing after it. So a disciplinary case is a trail of paper: the invitation, the notes of the meeting, the outcome letter, and a check that each step was done.", ["Letter: invitation to a formal meeting, with the right to be accompanied", "Formal meeting notes", "Letter: written warning", "Fair dismissal checklist to tick through before any decision"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>How many days' notice of the meeting to give.</b> The Code says reasonable time to prepare, and Acas says in good time.</li>
+<li><b>Wording that must be used.</b> The Code and the Acas page say what to cover, not the words to use.</li>
+<li><b>The exact day an updated Acas Code starts.</b> Acas has consulted on one and expects it to come into effect in 2027. This page uses the Code in force today.</li>
+</ul>
+"""
+faq_dmi = [
+    ("Does an invitation to a disciplinary meeting have to be in writing?",
+     "The Acas Code says that if there is a disciplinary case to answer, the employee should be notified of this in writing, with enough information about the problem and its possible consequences to prepare, the time and venue of the meeting and their right to be accompanied."),
+    ("How much notice should I give of a disciplinary meeting?",
+     "No set number of days. The Acas Code says to hold the meeting without unreasonable delay while allowing the employee reasonable time to prepare, and Acas says the letter should go in good time before the hearing."),
+    ("What should a disciplinary invitation letter include?",
+     "Acas lists the alleged misconduct or performance issue, any evidence from the investigation, any other information the employer plans to talk about, the date, time and location, the right to be accompanied, and the possible outcomes."),
+    ("What if the employee's companion cannot make the date?",
+     "The Acas Code says the employer must postpone to a time the employee proposes, if it is reasonable and not more than five working days after the date first proposed."),
+    ("What if the employee does not turn up?",
+     "Acas says to contact them and rearrange if they are absent or off sick. The Code says that if they are persistently unable or unwilling to attend without good cause, the employer should decide on the evidence available."),
+]
+guide("disciplinary-meeting-invitation-letter/",
+      "Disciplinary meeting invitation letter: what to put in it",
+      "What the Acas Code says a letter inviting an employee to a disciplinary meeting must cover: the concern, evidence, possible outcomes, the right to be accompanied and notice. For employers.",
+      g_dmi, faq_dmi, [], "", checked=DMI_CHECKED,
+      sources_html=(f'<p>Sources: the <a href="{SRC["acas_code"]}" rel="noopener">Acas Code of Practice on disciplinary and grievance procedures</a>, '
+                    f'the Acas step-by-step guide on <a href="{SRC["acas_disc_hearing"]}" rel="noopener">the hearing</a> (read again on {DMI_CHECKED}) '
+                    f'and <a href="{SRC["acas_disc_fair"]}" rel="noopener">a fair procedure</a>, and Acas on <a href="{SRC["acas_code_blog"]}" rel="noopener">the updated Code</a>. '
+                    f'Checked on {DMI_CHECKED}. The change on 1 January 2027 is from <a href="{SRC["employer"]}" rel="noopener">business.gov.uk</a>, checked on {CHECKED}.</p>'))
 
 # ---------- Guide: neonatal care leave and pay ----------
 # How the calculator counts (see "neonatal" in facts.json):
@@ -9141,6 +9240,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="disciplinary-meeting-invitation-letter/"><b>Disciplinary meeting invitation letter</b>For employers: what the Acas Code says the letter must cover, the right to bring someone, the 5 working days rule, and what to do if they do not come. With the kit's letter.</a>
 <a href="how-to-dismiss-an-employee-fairly/"><b>How to dismiss an employee fairly</b>The steps in the Acas Code of Practice: the facts, the letter, the meeting, the right to a companion, warnings and appeals. With a list to tick through.</a>
 <a href="employers-unfair-dismissal-2027/"><b>Small employers: before 1 January 2027</b>Which staff are covered on the day, December dismissals, probation, fair reasons and a short list to work through.</a>
 <a href="employment-tribunal-time-limit-calculator/"><b>Tribunal time limit calculator</b>The limit for most claims went from 3 months to 6 months on 1 October 2026. Pick the kind of claim, enter the date and see the last day to tell Acas.</a>

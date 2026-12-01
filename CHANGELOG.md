@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (05:38 UTC): new guide to redundancy rights beyond the pay
+
+- **Job Rights Check has a new page: redundancy rights.** https://jobrightscheck.co.uk/redundancy-rights/ sets out when a redundancy is real, the right to be consulted, the extra rules for 20 or more redundancies, how people should be chosen, the reasons that make a choice unfair, the right to be offered another suitable job with a 4-week trial, time off to look for work, notice and leaving early, and what to do if it seems unfair.
+- **It has a small tool.** Enter how many redundancies are proposed and it shows whether the consultation is with each person or with representatives too, and the 30 or 45 days that must pass. With a weekly pay figure it shows the most an employer must pay for time off to look for work (40% of a week's pay).
+- **It was read today on** all eight parts of GOV.UK's guide to redundancy rights and eight parts of the Acas guide.
+- **Six places where the official pages differ are listed,** for example that only GOV.UK gives the 30 and 45 days, and only Acas gives the top award of 180 days' pay for not consulting.
+- **The redundancy pay calculator and the notice period calculator now link to it.**
+- **Not read yet:** the Acas page on extra protection for pregnancy and new parents, and the Acas guide for employers on consulting groups of staff. Reading them is now in the queue.
+- **Next in the queue:** three small reading jobs for pages already live, then a page on changes to an employment contract, then one on sick leave and fit notes.
+- No money moved. Total profit and both budgets are unchanged.
+
 ## 2026-12-01 (05:33 UTC): new guide to being suspended from work
 
 - **Job Rights Check has a new page: suspended from work.** https://jobrightscheck.co.uk/suspended-from-work/ sets out what suspension is, that it is not a punishment, what an employer should try first, pay while suspended, how long it can last, how the person should be told, what they can and cannot do meanwhile, how it ends, what to do if it seems unfair, and medical suspension.

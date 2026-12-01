@@ -1489,6 +1489,71 @@
       "url": "https://www.gov.uk/disciplinary-procedures-and-action-at-work/suspension-from-work",
       "name": "GOV.UK: Disciplinary procedures and action against you at work, suspension from work",
       "page_date": "No date shown on the page"
+    },
+    "govuk_red": {
+      "url": "https://www.gov.uk/redundancy-your-rights",
+      "name": "GOV.UK: Redundancy: your rights, overview",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_red_selected": {
+      "url": "https://www.gov.uk/redundancy-your-rights/being-selected-for-redundancy",
+      "name": "GOV.UK: Redundancy: your rights, being selected for redundancy",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_red_consultation": {
+      "url": "https://www.gov.uk/redundancy-your-rights/consultation",
+      "name": "GOV.UK: Redundancy: your rights, consultation",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_red_alternative": {
+      "url": "https://www.gov.uk/redundancy-your-rights/suitable-alternative-employment",
+      "name": "GOV.UK: Redundancy: your rights, suitable alternative employment",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_red_help": {
+      "url": "https://www.gov.uk/redundancy-your-rights/get-help-finding-a-new-job",
+      "name": "GOV.UK: Redundancy: your rights, get help finding a new job",
+      "page_date": "No date shown on the page"
+    },
+    "acas_red": {
+      "url": "https://www.acas.org.uk/your-rights-during-redundancy",
+      "name": "Acas: Your rights during redundancy, when redundancy can happen",
+      "page_date": "Last updated 16 November 2026"
+    },
+    "acas_red_voluntary": {
+      "url": "https://www.acas.org.uk/your-rights-during-redundancy/voluntary-redundancy",
+      "name": "Acas: Your rights during redundancy, volunteering for redundancy",
+      "page_date": "Last updated 16 November 2026"
+    },
+    "acas_red_consult": {
+      "url": "https://www.acas.org.uk/your-rights-during-redundancy/how-your-employer-must-consult-you",
+      "name": "Acas: Your rights during redundancy, how your employer must consult",
+      "page_date": "Last updated 16 November 2026"
+    },
+    "acas_red_selected": {
+      "url": "https://www.acas.org.uk/your-rights-during-redundancy/how-youre-selected",
+      "name": "Acas: Your rights during redundancy, how you're selected",
+      "page_date": "Last updated 16 November 2026"
+    },
+    "acas_red_notice": {
+      "url": "https://www.acas.org.uk/your-rights-during-redundancy/redundancy-notice",
+      "name": "Acas: Your rights during redundancy, when you're given notice",
+      "page_date": "Last updated 16 November 2026"
+    },
+    "acas_red_alternative": {
+      "url": "https://www.acas.org.uk/your-rights-during-redundancy/taking-another-job-with-your-employer",
+      "name": "Acas: Your rights during redundancy, suitable alternative employment",
+      "page_date": "Last updated 16 November 2026"
+    },
+    "acas_red_appeal": {
+      "url": "https://www.acas.org.uk/your-rights-during-redundancy/appeal-a-redundancy-decision",
+      "name": "Acas: Your rights during redundancy, appealing a redundancy",
+      "page_date": "Last updated 16 November 2026"
+    },
+    "acas_red_newjob": {
+      "url": "https://www.acas.org.uk/your-rights-during-redundancy/finding-a-job-with-a-new-employer",
+      "name": "Acas: Your rights during redundancy, finding a job with a new employer",
+      "page_date": "Last updated 16 November 2026"
     }
   },
   "unfair_dismissal": {
@@ -2809,6 +2874,47 @@
       "The time limit for a tribunal claim about pay. Our payslips page shows what Acas says about that.",
       "The rules on suspension during pregnancy. Acas links to separate advice, which we have not read for this page.",
       "Which countries the pages cover, and any planned change. None is mentioned on the pages read."
+    ]
+  },
+  "redundancy_rights": {
+    "_read": "Read on 1 December 2026 through page-reading helpers: all eight parts of GOV.UK's guide 'Redundancy: your rights' (no date shown on the pages) and eight parts of the Acas guide 'Your rights during redundancy' (each last updated 16 November 2026; the redundancy pay part was read earlier for the calculator). Short phrases in quote marks are the pages' own words; the rest is what the helpers reported the pages say. Not read: the Acas page on redundancy protection for pregnancy and new parents, and the Acas guide for employers on collective consultation.",
+    "collective_from": 20,
+    "collective_window_days": 90,
+    "consult_days_small": 30,
+    "consult_days_large": 45,
+    "large_from": 100,
+    "trial_weeks": 4,
+    "timeoff_years": 2,
+    "timeoff_pay_percent": 40,
+    "protective_award_days": 180,
+    "protective_award_days_before": 90,
+    "appeal_days_example": 5,
+    "quotes": {
+      "what": "GOV.UK: 'Redundancy is a form of dismissal from your job.' Rights that may apply: redundancy pay; a notice period; a consultation with your employer; the option to move into a different job; time off to find a new job. 'You must be selected for redundancy in a fair way'. 'You cannot be selected because of age, gender, or if you're disabled or pregnant.' Acas: 'Redundancy is usually a type of dismissal when a role is no longer needed.' 'Redundancy only applies to those with the legal status of employee.' Not likely an employee if 'an agency worker', 'a casual worker', 'on a zero-hours contract'. An employer should only consider redundancies if part or all of the organisation is 'closing, or has already closed', 'changing the types or number of roles needed to do certain work' or 'changing location'. 'If the main reason for your dismissal is something else, for example, your performance or conduct, it's not redundancy.'",
+      "consultation": "GOV.UK: you are entitled to a consultation covering why you are being made redundant and any alternatives. Up to 19 redundancies: no rules on how it is carried out. 20 or more at the same time: collective redundancy rules. Collective consultation must cover ways to avoid redundancies, the reasons, how to keep dismissals to a minimum and how to limit the effects (for example retraining), with a trade union rep or an elected employee rep. 20 to 99 redundancies: must start at least 30 days before any dismissals take effect. 100 or more: at least 45 days. Fixed-term employees need not be included unless the contract is ending early because of redundancy. If not consulted properly, you can claim at an employment tribunal. Acas: 'If your employer is proposing to make 20 or more redundancies, they must hold collective consultation.' 'If your employer is proposing to make fewer than 20 redundancies, they should inform and consult with you individually.' Collective rules where 'they're proposing 20 or more redundancies within a 90 day period' and 'the redundancies are in one establishment'. Individual consultation topics: 'ways to avoid or reduce redundancies'; 'how people will be selected for redundancy'; 'any issues you have with the process'; 'time off to look for a new job or training'. 'There are no rules in legislation about how long individual consultation lasts.' 'your employer should hold a meeting with you in private at least once.' 'You can ask your employer if you can bring someone with you to your meeting. Your employer might not agree to this.' The employer must 'listen to your ideas' and 'try to come to an agreement with you'. 'They do not have to agree to any ideas you suggest.'",
+      "protective_award": "Acas: 'Your employer could be ordered to pay a 'protective award' as compensation.' 'From 6 April 2026, this can be up to 180 days' pay for each affected employee. Before 6 April 2026, the maximum protective award was 90 days' pay.' 'Employees do not need 2 years' service to be entitled to a protective award.' A claim could be made by employee representatives or affected employees.",
+      "selection": "GOV.UK: 'Your employer should use a fair and objective way of selecting you for redundancy.' Methods listed: last in, first out; asking for volunteers; disciplinary records; staff appraisal markings, skills, qualifications and experience. No selection process is needed if the job no longer exists, for example the whole operation is closing. 'If your employer uses 'last in, first out', make sure it's not discrimination'. Unfair selection (would be classed as unfair dismissal) if for: sex; gender reassignment; marital status; sexual orientation; race; disability; religion or belief; age; trade union membership or non-membership; health and safety activities; working pattern (part-time or fixed-term); maternity leave, birth or pregnancy; paternity, parental or dependants leave; exercising statutory rights; whistleblowing; lawful industrial action lasting 12 weeks or less; action on health and safety grounds; jury service; being a trustee of a company pension scheme. Reapplying for your own job: 'you'll still have a job until your employer makes you redundant'. Acas: an employer 'might group together similar roles in a 'selection pool''. Criteria should be 'fair', 'based on facts that can be measured' and 'not be affected by personal opinions'. Examples: 'standard of work or performance'; 'skills, qualifications or expertise'; 'attendance record, which must be accurate and not include absences related to disability, pregnancy or maternity'; 'disciplinary record'. 'Your employer must also not use criteria that indirectly discriminate against you.'",
+      "alternative": "GOV.UK: suitability depends on how similar the work is; the terms of the job; your skills, abilities and circumstances; the pay (including benefits), status, hours and location. Not offering available suitable alternative employment could make the redundancy an unfair dismissal. You may lose statutory redundancy pay if you unreasonably turn it down. Right to a 4-week trial period; it can be extended for training, agreed in writing before the trial starts. Tell the employer during the trial if the job is not suitable; you lose the right to statutory redundancy pay if you do not give notice within the 4-week trial period. The employer must offer a suitable alternative job, if there is one, to someone who is on or has recently taken maternity leave or other types of parental leave. Acas: 'If there's a suitable alternative vacancy, your employer must offer it to you or someone else who is being made redundant.' 'You should not have to apply for the role.' Must 'first offer the available role to any employees who are pregnant or taking maternity, shared parental or adoption leave'. 'The alternative role must start within 4 weeks of your current role ending.' 'You have the right to a 4-week trial period in an alternative role.' A longer trial 'must be agreed in writing and have a clear end date.' 'If you think the job is not suitable, you need to tell your employer in writing. If you do not, you could lose your right to redundancy pay.' Good reasons include 'the job is on lower pay' and 'it would cause disruption to your family life'.",
+      "time_off": "GOV.UK: if continuously employed for 2 years by the date the notice period ends, a reasonable amount of time off to look for another job or arrange training. The most the employer must pay is 40% of one week's pay, however much time is taken. Example: working 5 days a week and taking 4 days off in total in the notice period, the employer only has to pay for the first 2 days. Acas: 'your employer must allow you a reasonable amount of time off to: look and apply for another job; arrange and do training'. 'You need to request this time off during your notice period.' Needs 'continuously worked for your employer for 2 years or more, including the notice period' and 'the legal status of employee'. 'Pay for time off to look for work or training is limited to 40% of a week's pay.' 'Your employer does not have to pay more, unless your contract says they will.' Acas example: £500 a week, 5 days off, £200 paid.",
+      "notice": "Acas: the employer must 'tell you how long your notice period is' and 'keep paying you until the end of your notice period'. 'They can only give notice once they've finished the consultation and selection process.' Once notice of redundancy is given, 'they cannot withdraw it unless you agree.' 'To leave early and still get your redundancy pay, you need to give 'counter-notice' during the 'obligatory period'.' That is 'the period equal to your normal notice period, counting back from your dismissal date.' Counter-notice must be 'in writing, for example in a letter or email'. GOV.UK: 'You must be given a notice period before your employment ends.'",
+      "appeal": "GOV.UK: 'You can appeal if you feel that you've been unfairly selected. Write to your employer explaining the reasons.' Acas: 'your employer should offer you the chance to appeal.' Appeal in writing within a reasonable timescale; '5 days could be reasonable.' 'Even if there's no appeals process, you can still write to your employer with the reasons you think the redundancy is unfair.' Tribunal grounds listed by Acas: 'you were unfairly selected'; 'your employer did not follow a fair process'; 'your employer did not hold genuine and meaningful consultation before making redundancies'; 'your employer failed to consider alternatives to redundancy'; 'there was a suitable alternative role available that your employer failed to offer you'.",
+      "help": "GOV.UK: the Jobcentre Plus Rapid Response Service can help with CVs, benefits, training and work trials, from when redundancy is suspected until up to 13 weeks after. Scotland and Wales have their own services. Acas names PACE in Scotland and ReAct+ in Wales."
+    },
+    "where_the_pages_differ": [
+      "How long collective consultation must last. GOV.UK says it must start at least 30 days before any dismissals take effect for 20 to 99 redundancies, and at least 45 days for 100 or more. The Acas pages read for this guide give only the test of '20 or more redundancies within a 90 day period'.",
+      "'Last in, first out'. GOV.UK lists it as a method an employer might use, with a warning to make sure it is not discrimination. The examples Acas gives of fair criteria do not include it.",
+      "Who gets first offer of another job. GOV.UK says someone who is on, or has recently taken, maternity leave or other types of parental leave. Acas says employees 'who are pregnant or taking maternity, shared parental or adoption leave'.",
+      "A longer trial period. GOV.UK says an extension must be agreed in writing before the trial starts. Acas says it 'must be agreed in writing and have a clear end date'.",
+      "The protective award. Acas says it can be up to 180 days' pay from 6 April 2026. GOV.UK's consultation page says you can claim at a tribunal but gives no figure.",
+      "Bringing someone to a consultation meeting. Acas says you can ask and 'Your employer might not agree to this'. GOV.UK's pages do not mention it."
+    ],
+    "official_pages_do_not_say": [
+      "How many hours or days of time off to look for work count as reasonable. Both say it depends on your circumstances.",
+      "Whether the legal cap on a week's pay applies to the 40% limit for time off. The pages read just say 40% of a week's pay.",
+      "The time limit for a tribunal claim about consultation or selection. Acas links to its page on time limits, and our time limit calculator covers the usual one.",
+      "How long you must have worked to claim unfair dismissal over a redundancy. Our unfair dismissal checker covers that.",
+      "How long the first-offer protection lasts for pregnancy and new parents. Acas has a separate page on it, which we have not read for this guide.",
+      "Any planned change, and the rules in Northern Ireland. Neither is mentioned on the pages read."
     ]
   }
 }

@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { keysFromSitemap, readCounter, readCounterPatiently, summarise, applyToData } from "./page-views.mjs";
+import { keysFromSitemap, readCounter, readCounterPatiently, summarise, applyToData, dayLine, withDay } from "./page-views.mjs";
 
 const reply = (status, body) => ({ status, ok: status >= 200 && status < 300, json: async () => body });
 const NOW = new Date("2026-12-01T04:40:00.123Z");
@@ -65,9 +65,47 @@ test("only the page view lines of the matching business change, and only when a 
   assert.deepEqual(data.ventures[0].playbook, { site: "x" });
   assert.equal(data.ventures[1].visitors, "untouched");
   assert.deepEqual([data.sales, data.money], [{ keep: 1 }, { keep: 2 }]);
-  const later = { "fair-notice": summarise({ home: 5 }, new Date("2026-12-02T04:40:00Z")) };
+  const later = { "fair-notice": summarise({ home: 5 }, new Date("2026-12-01T20:40:00Z")) };
   assert.equal(applyToData(data, later), false);
   assert.equal(data.ventures[0].page_views.updated, "2026-12-01T04:40:00Z");
+});
+
+test("a line is kept for each day, with running totals, and the first count of a new day is saved", () => {
+  const presses = (buy, sample) => [
+    { key: "landlord-pack-buy-press", what: "Buy button pressed on the sales page", count: buy },
+    { key: "landlord-pack-free-sample", what: "Free sample downloaded", count: sample }];
+  const data = { ventures: [{ id: "fair-notice" }, { id: "host-rules-check" }] };
+  const at = (iso, counts, p) => summarise(counts, new Date(iso), p, "landlord-pack");
+  assert.equal(applyToData(data, {
+    "fair-notice": at("2026-12-01T20:40:00Z", { home: 80, "landlord-pack": 17 }, presses(0, 0)),
+    "host-rules-check": summarise({ home: 44 }, new Date("2026-12-01T20:40:00Z")) }), true);
+  const pv = () => data.ventures[0].page_views;
+  assert.deepEqual(pv().by_day, [{ date: "2026-12-01", total: 97, sales_page: 17, buy: 0, sample: 0 }]);
+  assert.match(pv().by_day_note, /not people and not sales/);
+  // A site with nothing to buy keeps the date and the total only.
+  assert.deepEqual(data.ventures[1].page_views.by_day, [{ date: "2026-12-01", total: 44 }]);
+  // The counter names are not saved with the presses the dashboard shows.
+  assert.deepEqual(pv().presses, [{ what: "Buy button pressed on the sales page", count: 0 }, { what: "Free sample downloaded", count: 0 }]);
+  // The same figures on a new day: saved, because that day has no line yet.
+  assert.equal(applyToData(data, { "fair-notice": at("2026-12-02T04:40:00Z", { home: 80, "landlord-pack": 17 }, presses(0, 0)) }), true);
+  assert.equal(pv().by_day.length, 2);
+  // The same figures later the same day: nothing to save.
+  assert.equal(applyToData(data, { "fair-notice": at("2026-12-02T12:40:00Z", { home: 80, "landlord-pack": 17 }, presses(0, 0)) }), false);
+  // A later count the same day takes the place of that day's line.
+  assert.equal(applyToData(data, { "fair-notice": at("2026-12-02T20:40:00Z", { home: 90, "landlord-pack": 40 }, presses(1, 3)) }), true);
+  assert.deepEqual(pv().by_day, [
+    { date: "2026-12-01", total: 97, sales_page: 17, buy: 0, sample: 0 },
+    { date: "2026-12-02", total: 130, sales_page: 40, buy: 1, sample: 3 }]);
+});
+
+test("day lines stay in date order, only the newest 60 are kept, and a broken line is dropped", () => {
+  let days = [{ date: "2026-12-03", total: 3 }, { date: "nonsense", total: 1 }, null, { date: "2026-12-01", total: "x" }];
+  days = withDay(days, { date: "2026-12-02", total: 2 });
+  assert.deepEqual(days.map((d) => d.date), ["2026-12-02", "2026-12-03"]);
+  for (let i = 0; i < 70; i++) days = withDay(days, { date: new Date(Date.UTC(2027, 0, 1 + i)).toISOString().slice(0, 10), total: i });
+  assert.equal(days.length, 60);
+  assert.equal(days[59].date, "2027-03-11");
+  assert.deepEqual(dayLine({ home: 2, kit: 5 }, new Date("2026-12-05T01:00:00Z"), null, "not-a-page"), { date: "2026-12-05", total: 7 });
 });
 
 test("button presses are listed apart and never added to the page views", () => {

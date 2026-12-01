@@ -1039,11 +1039,11 @@
       "how_read": "read in the owner's browser"
     },
     "northyorks_bids": {
-      "url": "https://www.northyorks.gov.uk/business-and-economy/business-improvement-districts",
+      "url": "https://www.northyorks.gov.uk/business-and-economy/business-and-economy/business-improvement-districts",
       "name": "North Yorkshire Council: Business Improvement Districts",
       "page_date": "no date shown; it gives the declaration of result of 18 February 2026",
       "read": "2026-12-01",
-      "how_read": "read in the owner's browser"
+      "how_read": "read in the owner's browser; the link check on the evening of 1 December 2026 found the page at a new address, where it was read again with the page reader and gave the same five figures"
     },
     "chester_abid_result": {
       "url": "https://www.cheshirewestandchester.gov.uk/asset-library/chester-abid-2026-declaration-of-result-270326.pdf",

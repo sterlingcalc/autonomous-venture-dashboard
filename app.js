@@ -408,6 +408,34 @@
     if (!m) return "";
     return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])).toLocaleDateString("en-GB", { day: "numeric", month: long ? "long" : "short", year: "numeric" });
   }
+  // "Day by day" on a business card: what each of the last 7 days brought, worked out as the rise from
+  // one day line to the next (page_views.by_day, kept by tools/page-views.mjs). The lines hold running
+  // totals at the last count of each day, so this is a rough guide. Pages opened and buttons pressed,
+  // never people or sales. The oldest line has nothing before it, so it is shown as the starting line.
+  function dayByDayHtml(x) {
+    var days = (x.page_views && Array.isArray(x.page_views.by_day)) ? x.page_views.by_day.filter(function (d) {
+      return d && plainDay(d.date) && isFinite(Number(d.total));
+    }) : [];
+    if (!days.length) return "";
+    var rise = function (now, before, key) {
+      if (now[key] == null) return null;
+      return Math.max(0, Number(now[key]) - Number(before && before[key] != null ? before[key] : 0));
+    };
+    var count = function (n, one, many) { return "<b>" + esc(n.toLocaleString("en-GB")) + "</b> " + (n === 1 ? one : many); };
+    var rows = [];
+    for (var i = days.length - 1; i >= 0 && rows.length < 7; i--) {
+      var d = days[i], prev = days[i - 1], first = !prev, bits = [];
+      var base = first ? {} : prev;
+      bits.push(count(rise(d, base, "total"), "page opened", "pages opened") + (first ? " so far" : ""));
+      var sp = rise(d, base, "sales_page"), sm = rise(d, base, "sample"), by = rise(d, base, "buy");
+      if (sp != null) bits.push(count(sp, "on the sales page", "on the sales page"));
+      if (sm != null) bits.push(count(sm, "free sample", "free samples"));
+      if (by != null) bits.push(count(by, "buy button press", "buy button presses"));
+      rows.push('<li><span class="day">' + esc(plainDay(d.date).replace(/ \d{4}$/, "")) + (first ? " (start)" : "") + "</span><span>" + bits.join(", ") + "</span></li>");
+    }
+    return '<details class="days"><summary>Day by day</summary><ul>' + rows.join("") +
+      '</ul><p>What each day added, counted three times a day. Pages opened and buttons pressed, not people and not sales.</p></details>';
+  }
   // "−£12.50" for a loss, "£12.50" otherwise.
   function signed(n) { n = Number(n || 0); return (n < 0 ? "−" : "") + money(Math.abs(n)); }
 
@@ -774,7 +802,7 @@
         (x.what ? '<div class="next" style="margin-top:10px">' + esc(x.what) + "</div>" : "") + siteLine(x) +
         '<div class="row3"><div><b>' + esc(x.visitors == null ? "0" : x.visitors) + "</b>Visitors</div>" +
         "<div><b>" + esc(x.leads == null ? "0" : x.leads) + "</b>Sales / sign-ups</div>" +
-        "<div><b>" + money(x.revenue_gbp) + "</b>Money in</div></div>" + shopLines + pressLine +
+        "<div><b>" + money(x.revenue_gbp) + "</b>Money in</div></div>" + shopLines + pressLine + dayByDayHtml(x) +
         '<div class="next"><b>Next step:</b> ' + esc(x.next_step || "Deciding") + "</div>" + guideHtml(x) +
         (Guide ? '<button class="iconbtn req-btn standard-only" type="button" data-request="' + esc(Guide.idOf(x)) + '">Request Change</button>' : "") +
         "</article>";

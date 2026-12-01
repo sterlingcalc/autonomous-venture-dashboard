@@ -180,6 +180,16 @@
   .shop-sales { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
   .shop-sales b { color: var(--text); }
   .req-btn { margin-top: 12px; width: 100%; }
+  .days { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+  .days summary { font-weight: 600; color: var(--text); min-height: 36px; display: flex; align-items: center; justify-content: space-between; list-style: none; }
+  .days summary::-webkit-details-marker { display: none; }
+  .days summary::after { content: "Show"; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: var(--accent-bg); }
+  .days[open] summary::after { content: "Hide"; }
+  .days ul { list-style: none; margin: 4px 0 0; padding: 0; }
+  .days li { display: flex; gap: 10px; padding: 6px 0; border-top: 1px solid var(--line); }
+  .days li .day { flex: 0 0 76px; color: var(--text); font-weight: 600; }
+  .days b { color: var(--text); }
+  .days p { font-size: 12px; margin: 6px 0 0; }
   details summary { cursor: pointer; }
   .guide { border-top: 1px solid var(--line); margin-top: 14px; }
   .guide summary { list-style: none; display: flex; justify-content: space-between; align-items: center; padding: 12px 0 0; font-weight: 700; font-size: 15px; min-height: 40px; }
@@ -895,9 +905,9 @@
   </dialog>
   </div>
 
-  <script src="guide.js?v=23"></script>
-  <script src="mailbox.js?v=23"></script>
-  <script src="profiles.js?v=23"></script>
-  <script src="app.js?v=23"></script>
+  <script src="guide.js?v=24"></script>
+  <script src="mailbox.js?v=24"></script>
+  <script src="profiles.js?v=24"></script>
+  <script src="app.js?v=24"></script>
 </body>
 </html>

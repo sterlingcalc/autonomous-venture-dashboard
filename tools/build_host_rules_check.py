@@ -971,11 +971,30 @@ wa_body = f"""<h1>Wales: the visitor levy, and the register every host must join
 <h2 id="records">Records</h2>
 {says(WG, WAQ["records"])}
 <p>The technical guidance, in its part on {a("wales_levy_tech_records", "keeping records")}, says: "{e(WAQ["lt_records_include"])}" Its part on overnight stays adds that a host must keep copies of contracts, booking confirmations or other documents that show how the levy on each booking was worked out.</p>
+<h2 id="taking-over">If a host dies, cannot carry on or becomes insolvent</h2>
+<p>The technical guidance has a part on {a("wales_levy_tech_death", "death, incapacity and insolvency")}. It says another person may carry on a host's business where the host:</p>
+{ul(WA["carry_on_when_in_our_words"])}
+<p>If you are that person, the guidance says you must notify the Welsh Revenue Authority within 30 days of starting to carry on the business. In our words, you must tell it:</p>
+{ul(WA["carry_on_tell_in_our_words"])}
+<p>"{e(WAQ["lt_carry_treated"])}" So the returns and payments then fall to you.</p>
+<p>You must tell it again if the host recovers, the insolvency ends or you stop running the business. "{e(WAQ["lt_carry_change"])}"</p>
+<h2 id="money">Where the money goes</h2>
+<p>The Welsh Revenue Authority collects the levy and passes it to the council. The guidance's part on {a("wales_levy_tech_used", "how the levy can be used")} says the regulations "{e(WAQ["lt_wra_cap"])}".</p>
+<p class="q">"{e(WAQ["lt_used_only"])}"</p>
+<p>In our words, the guidance says that includes:</p>
+{ul(WA["levy_used_for_in_our_words"])}
+<p>You can see how it was spent. "{e(WAQ["lt_report"])}" In our words, the report must show:</p>
+{ul(WA["council_report_shows_in_our_words"])}
+<p>"{e(WAQ["lt_report_view"])}"</p>
+<p><b>The law will be looked at again.</b> The guidance's part on {a("wales_levy_tech_review", "reviewing the Act")} says: "{e(WAQ["lt_review_act"])}"</p>
+<p><b>More guidance is still to come.</b> The {a("wales_levy_tech_overview", "overview")} says: "{e(WAQ["lt_further_guidance"])}"</p>
 <h2 id="penalties">Penalties for late levy returns</h2>
 <p>Our page on <a href="../visitor-levy-penalties/">penalties, place by place</a> has the register penalties and what each Scottish council says, side by side.</p>
 <p>{WG}: "{e(WAQ["late"])}" It also says: "{e(WAQ["penalty_guidance"])}" The penalties for not registering are set out <a href="#register-penalties">above</a>.</p>
 {not_said(WA, "The Welsh Government's pages")}"""
 wa_faq = [
+    ("What can the Welsh visitor levy be spent on?", "The Welsh Revenue Authority's technical guidance says councils may only use the proceeds for destination management and improvement in the council's area. The council must publish a report every financial year it receives levy money, showing how much was collected and how it has been or will be used."),
+    ("What happens to the Welsh visitor levy if a host dies or becomes insolvent?", "The technical guidance says a person who carries on the business must notify the Welsh Revenue Authority within 30 days of starting to carry it on. The Authority then treats that person as if they were the host."),
     ("Do I have to register if my council does not charge a visitor levy?", f"Yes. The Welsh Government's guide says you must register your visitor accommodation by {day(WA['register_by'])}, even if your local council does not charge Visitor Levy."),
     ("Does it cost anything to register?", "No. The Welsh Revenue Authority's overview of the register says registration is free."),
     ("What is the penalty for not registering visitor accommodation in Wales?", "The Welsh Revenue Authority says the penalty for failing to register, update, or deregister your accommodation is £100 per premises. If you still do not register there is another penalty of £10 per premises a day for up to the next 30 days (its example: £10 × 3 premises × 30 days = £900), and after those 30 days a further £1,000 penalty per premises."),

@@ -4,6 +4,15 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 11:12 UTC: Host Rules Check, the rest of the Welsh levy guidance read, and two new sections in the Wales guide
+
+- **All 19 parts of the Welsh Revenue Authority's technical guidance on the levy are now read.** The last four (its overview; death, incapacity and insolvency; how the levy can be used; reviewing the Act) were read word for word in the owner's browser. Each says it was last updated on 6 October 2026.
+- **Two new sections in the Wales guide.** "If a host dies, cannot carry on or becomes insolvent": the person who carries on the business must tell the Authority within 30 days, and is then treated as the host. "Where the money goes": the Authority's costs are capped at 10% of the levy, the council may only use the money for destination management and improvement, and it must publish a report every year. Two common questions were added.
+- The list of unread documents on the Wales guide is one line shorter. Still unread: four parts of the guidance on the register, and the pages on appealing to the tribunal.
+- Book 3 (private, not yet published) was brought into line and rebuilt at 96 pages.
+- Also checked: every page of all three sites at small-phone width (96 pages). None runs off the side of the screen, and there are no script errors or missing pictures.
+- Spend: £0.00.
+
 ## 2026-12-01 11:07 UTC: the menu on phones no longer breaks a link in half, on all three sites
 
 - A look at both sales pages at phone width, the day before the advert tests start. The buy button, the price and the money-back line are on the first screen. Nothing needed changing there.

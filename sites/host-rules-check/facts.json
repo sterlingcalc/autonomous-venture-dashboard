@@ -585,9 +585,9 @@
     },
     "wales_levy_technical": {
       "url": "https://www.gov.wales/visitor-levy-for-visitor-accommodation-providers-technical-guidance",
-      "name": "Welsh Revenue Authority: Technical Visitor Levy guidance for visitor accommodation providers (fourteen of its 19 parts read)",
+      "name": "Welsh Revenue Authority: Technical Visitor Levy guidance for visitor accommodation providers (all 19 parts read)",
       "page_date": "First published 2 April 2026; each part read says last updated 6 October 2026",
-      "how_read": "found by the lab's page reader; fourteen parts then read word for word in the owner's browser",
+      "how_read": "found by the lab's page reader; eighteen parts then read word for word in the owner's browser, and the part on introducing the levy by the lab's page reader",
       "read": "2026-12-01"
     },
     "wales_levy_tech_transitional": {
@@ -862,6 +862,34 @@
       "page_date": "First published 2 April 2026, last updated 6 October 2026",
       "read": "2026-12-01",
       "how_read": "read by the lab's page reader"
+    },
+    "wales_levy_tech_overview": {
+      "url": "https://www.gov.wales/visitor-levy-for-visitor-accommodation-providers-technical-guidance-overview-html",
+      "name": "Technical guidance on the levy: Overview of Visitor Levy",
+      "page_date": "First published 2 April 2026, last updated 6 October 2026",
+      "how_read": "read word for word in the owner's browser",
+      "read": "2026-12-01"
+    },
+    "wales_levy_tech_death": {
+      "url": "https://www.gov.wales/visitor-levy-for-visitor-accommodation-providers-technical-guidance-death-incapacity-insolvency-html",
+      "name": "Technical guidance on the levy: Death, incapacity, and insolvency cases for Visitor Levy",
+      "page_date": "First published 2 April 2026, last updated 6 October 2026",
+      "how_read": "read word for word in the owner's browser",
+      "read": "2026-12-01"
+    },
+    "wales_levy_tech_used": {
+      "url": "https://www.gov.wales/visitor-levy-for-visitor-accommodation-providers-technical-guidance-levy-used-html",
+      "name": "Technical guidance on the levy: How the levy can be used",
+      "page_date": "First published 2 April 2026, last updated 6 October 2026",
+      "how_read": "read word for word in the owner's browser",
+      "read": "2026-12-01"
+    },
+    "wales_levy_tech_review": {
+      "url": "https://www.gov.wales/visitor-levy-for-visitor-accommodation-providers-technical-guidance-review-act-html",
+      "name": "Technical guidance on the levy: Reviewing the Act",
+      "page_date": "First published 2 April 2026, last updated 6 October 2026",
+      "how_read": "read word for word in the owner's browser",
+      "read": "2026-12-01"
     }
   },
   "scotland_overall": {
@@ -1667,7 +1695,11 @@
       "wales_levy_tech_two_areas",
       "wales_levy_tech_third_party",
       "wales_levy_tech_partnerships",
-      "wales_levy_tech_ceasing"
+      "wales_levy_tech_ceasing",
+      "wales_levy_tech_overview",
+      "wales_levy_tech_death",
+      "wales_levy_tech_used",
+      "wales_levy_tech_review"
     ],
     "lower_rate_pence": 75,
     "higher_rate_pence": 130,
@@ -1795,7 +1827,7 @@
       "lt_records_include": "Records include both paper or digital records, and supporting documentation such as accounts, books, deeds, contracts, vouchers and receipts.",
       "lt_platform_check": "Visitor accommodation providers may need to check whether their platform will be adapting for any Visitor Levy in Wales.",
       "lt_third_rely": "Visitor accommodation providers cannot solely rely on third parties to meet their levy obligations, the responsibility for complying with the levy still lies with the visitor accommodation provider.",
-      "lt_self_assessed": "Visitor Levy is a self-assessed tax. It is the responsibility of the visitor accommodation provider to account for and comply with the levy.",
+      "lt_self_assessed": "Visitor Levy is a self-assessed tax for visitor accommodation providers on booked overnight stays in Wales where the principal council has introduced the levy.",
       "lt_agent_occupier": "An agent or management company who act on behalf of the visitor accommodation provider is unlikely to be an occupier of the premises.",
       "lt_occupier_might": "An occupier might be, for example, a legal owner of the premises, a tenant under a lease, or a person with a right to occupy the premises under a licence to occupy.",
       "lt_offering": "If a person is willing to accept future bookings, they too are offering to provide visitor accommodation.",
@@ -1811,7 +1843,16 @@
       "lt_seasonal_close": "Visitor accommodation providers who close for maintenance, refurbishment or seasonally will still be Visitor accommodation providers, if they continue offering to provide visitor accommodation.",
       "lt_two_areas": "If a visitor accommodation provider has visitor accommodation premises that lie across more than one principal council area, then it is treated for Visitor Levy as being situated in the area where the greater part, or greatest parts, of the premises are located.",
       "lt_joint": "Partners in a partnership and managing members of an unincorporated association are jointly and severally liable for payment of Visitor Levy, penalties and any interest to the WRA.",
-      "lt_one_partner": "Whilst partners are jointly responsible for meeting the levy obligations, anything required or permitted to be done by them can be carried out by one partner only."
+      "lt_one_partner": "Whilst partners are jointly responsible for meeting the levy obligations, anything required or permitted to be done by them can be carried out by one partner only.",
+      "lt_further_guidance": "Further guidance on the levy will be provided in due course, and will cover areas including appeals and reviews, penalties, completing Visitor Levy return and systems.",
+      "lt_carry_on": "When person A carries on the business of person B, they must notify the WRA within 30 days of them starting to carry on the business that:",
+      "lt_carry_treated": "Once WRA has been notified, we will issue a notice to person A, and person B if appropriate, acknowledging that person A will be treated as if they were person B.",
+      "lt_carry_change": "The notice will need to be given within 30 days of the change in circumstances and include information on the date on which the change in circumstances occurred.",
+      "lt_used_only": "Principal councils who have introduced the levy may only use the proceeds of the levy paid to them by the WRA for the purposes of destination management and improvement in the principal council area.",
+      "lt_wra_cap": "cap the amount that the WRA is able to deduct for costs and disbursement at a maximum of 10% of the levy proceeds",
+      "lt_report": "The principal council will need to publish a report every financial year it receives levy proceeds from the WRA on the use of the proceeds.",
+      "lt_report_view": "Visitor accommodation providers will be able to view the report on the council's website and through any other manner that the council considers appropriate.",
+      "lt_review_act": "The Visitor Accommodation (Register and Levy) Etc. (Wales) Act 2025 must be reviewed by the end of the 5-year period, beginning 1 April 2027."
     },
     "lower_rate_places": [
       "a tent on a camping pitch (including temporary ones for events and festivals)",
@@ -1861,7 +1902,6 @@
     ],
     "still_to_read": [
       "Four parts of the technical guidance on the register: its overview, notices requesting information, death, incapacity and insolvency, and review of the Act.",
-      "Four of the 19 parts of the Welsh Revenue Authority's technical guidance on the levy: its overview, death, incapacity and insolvency, how the levy can be used, and reviewing the Act.",
       "Its pages on appealing to the tribunal and on paying during a review or appeal."
     ],
     "register_cost": "free",
@@ -1944,7 +1984,28 @@
       "at check-out"
     ],
     "repayment_days": 90,
-    "guidance_example_bookings_from": "The guidance's worked examples use a council that is not named: its notice is published on 31 March 2026, its levy starts on 1 April 2027 and bookings count from 1 October 2026."
+    "guidance_example_bookings_from": "The guidance's worked examples use a council that is not named: its notice is published on 31 March 2026, its levy starts on 1 April 2027 and bookings count from 1 October 2026.",
+    "carry_on_when_in_our_words": [
+      "has died",
+      "has become incapacitated",
+      "has become subject to insolvency procedures, such as liquidation, bankruptcy, receivership or administration"
+    ],
+    "carry_on_tell_in_our_words": [
+      "that you are carrying on the business",
+      "why",
+      "the date of the event that led to it"
+    ],
+    "levy_used_for_in_our_words": [
+      "reducing the impact of visitors",
+      "keeping up and promoting the use of the Welsh language",
+      "promoting and supporting the sustainable growth of tourism and other kinds of travel",
+      "providing, keeping up and improving infrastructure, facilities and services for visitors, whether or not local people use them too"
+    ],
+    "council_report_shows_in_our_words": [
+      "how much levy was collected for that financial year",
+      "how much the Welsh Revenue Authority took off for its costs",
+      "how the money has been or will be used"
+    ]
   },
   "cardiff": {
     "_read": "2026-12-01",

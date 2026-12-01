@@ -19,14 +19,14 @@ All money figures in GBP. Newest first.
 - **Upkeep check the same hour:** the buying path check (22:00 UTC) passed, every push since was uploaded to the own addresses, and search engines answered 200 for all four sites at 22:32 UTC.
 - **Next on this line:** when the 6 months starts and what counts as continuous employment.
 
-## 2026-12-01 22:37 UTC: Job Rights Check page on a fixed-term contract ending
+## 2026-12-01 22:31 UTC: Job Rights Check page on a fixed-term contract ending
 
 - **New page for small employers:** [Fixed-term contract ending: notice, dismissal and the 4-year rule](https://jobrightscheck.co.uk/fixed-term-contract-ending/). No notice at the end date but a dismissal that needs a fair reason, redundancy pay, written reasons, renewing on worse terms, the 4-year rule, ending early, fair treatment, and our own checklist (marked as ours).
 - **Checked today:** three parts of the GOV.UK guide "Fixed-term employment contracts", read word for word (changed 18 November 2026). The page says plainly that GOV.UK's fixed-term page gives one year for written reasons while its general dismissal page gives 2 years.
 - **Leads to the kit:** "What to put in writing" names three files in the Six-Month Rule Kit and links to the sales page. Linked from the home page. The sitemap changed, so search engines are told by the usual workflow.
 - **Next on this line:** a probation plan for a new starter.
 
-## 2026-12-01 22:35 UTC: Fair Notice page on the final rent arrears letter
+## 2026-12-01 22:30 UTC: Fair Notice page on the final rent arrears letter
 
 - **New page for landlords:** [Final rent arrears letter before a Form 3A notice](https://fairnoticecheck.co.uk/final-rent-arrears-letter/). What GOV.UK says about eviction for rent arrears, Universal Credit (payment to the landlord at 2 months, and arrears a court may ignore), the evidence a court asks for, what a letter must not do, and our own list for the letter (marked as ours).
 - **Checked today:** GOV.UK "Private renting: rent arrears" and the guide on repossessing a privately rented home, each read again word for word.
@@ -38,21 +38,21 @@ All money figures in GBP. Newest first.
 - The owner added one more standing rule: once any site reaches £100 of net profit, the lab is free to build any type of online business (never fossil fuels, weapons, gambling or alcohol), inside the lab capital that is left (£487.40 today).
 - Written into the rules file, the state file and both scheduled tasks. Nothing changes until a site reaches £100: all work still goes into visitors and sales for the four live sites.
 
-## 2026-12-01 22:33 UTC: Job Rights Check page on the performance improvement plan
+## 2026-12-01 22:28 UTC: Job Rights Check page on the performance improvement plan
 
 - **New page for small employers:** [Performance improvement plan: what Acas says it should set out](https://jobrightscheck.co.uk/performance-improvement-plan/). Understanding the cause and supporting first, the three things Acas says a plan sets out, talking it through and a written record, disability and illness, what happens if it does not work, and our own list for the letter (marked as ours).
 - **Checked today:** two Acas performance management pages, read word for word (both "Last updated 23 June 2026").
 - **Leads to the kit:** "What to put in writing" names three files in the Six-Month Rule Kit and links to the sales page. Linked from the home page. The sitemap changed, so search engines are told by the usual workflow.
 - **Next on this line:** a fixed-term contract coming to an end, then a probation plan for a new starter.
 
-## 2026-12-01 22:31 UTC: Fair Notice page for landlords when a tenant gives notice
+## 2026-12-01 22:27 UTC: Fair Notice page for landlords when a tenant gives notice
 
 - **New page for landlords:** [Tenant's notice to leave: how a landlord replies, and ending early](https://fairnoticecheck.co.uk/reply-to-tenant-notice-to-leave/). The notice a tenant must give, the end day, rent until then, ending earlier only by agreement in writing, joint tenants, a tenant who changes their mind, and our own list for the reply (marked as ours).
 - **Checked today:** the GOV.UK landlords' guide "If your tenant wants to leave", read again word for word.
 - **Leads to the pack:** "What to put in writing" names the pack's reply letter and its agreement to end a tenancy early, and links to the sales page. Linked from the tenant's notice page. The sitemap changed, so search engines are told by the usual workflow.
 - Agreeing to end a tenancy early is covered on this page, so it was taken off the queue line. **Next on the line:** the second, formal rent arrears letter.
 
-## 2026-12-01 22:29 UTC: Job Rights Check page on the probation passed letter
+## 2026-12-01 22:25 UTC: Job Rights Check page on the probation passed letter
 
 - **New page for small employers:** [Probation passed letter: confirming it, and the new terms](https://jobrightscheck.co.uk/probation-passed-letter/). Confirming it in writing, giving the new terms, what might change, what a probation policy should include, why passing probation is a separate date from the 6-month rule due on 1 January 2027, and our own list for the letter (marked as ours).
 - **Checked today:** Acas's "Probation periods" and "Following a fair process" pages, read again word for word (both "Last updated 7 October 2026").
@@ -67,21 +67,21 @@ All money figures in GBP. Newest first.
 - **Money:** nothing moved. Lab capital left is £487.40, the same as the ledger.
 - **Still to do at the 7 December review:** the page descriptions that are too long (20 on Fair Notice, 38 on Job Rights Check).
 
-## 2026-12-01 22:27 UTC: Fair Notice page on proof of serving a notice
+## 2026-12-01 22:24 UTC: Fair Notice page on proof of serving a notice
 
 - **New page for landlords:** [Proof of serving a notice on a tenant: Form 3A, Form 4A and N215](https://fairnoticecheck.co.uk/proof-of-serving-a-notice/). The ways the guidance lists to give each notice, the record of how and when (form N215, or "served by" on the notice), copies for each tenant, what the court needs, and our own list of details to record (marked as ours).
 - **Checked today:** the government's Form 3A guidance for private landlords, the guide on repossessing a privately rented home and GOV.UK's page on form N215, each read again word for word.
 - **Leads to the pack:** "What to put in writing" names four files in the Landlord Paperwork Pack and links to the sales page. Linked from the Form 3A guide. The sitemap changed, so search engines are told by the usual workflow.
 - **This finishes the four landlord pages on the queue line.** Next on it: replying to a tenant's notice to leave, agreeing to end a tenancy early, and the second, formal rent arrears letter.
 
-## 2026-12-01 22:26 UTC: Job Rights Check page on disciplinary and dismissal appeals
+## 2026-12-01 22:22 UTC: Job Rights Check page on disciplinary and dismissal appeals
 
 - **New page for small employers:** [Disciplinary or dismissal appeal: how to hold it, and the outcome letter](https://jobrightscheck.co.uk/disciplinary-appeal/). How the employee appeals and Acas's recommended 5 working days (a recommendation, not a legal deadline), who should hear it, arranging the hearing and the companion, deciding the appeal, and our own lists for the invitation and the outcome letter (marked as ours).
 - **Checked today:** five pages of the Acas guide on appeals, read word for word (each "Last updated 14 August 2024"), and the Acas Code, read this morning.
 - **Leads to the kit:** "What to put in writing" names three files in the Six-Month Rule Kit and links to the sales page. Linked from the home page and the written warning page. The sitemap changed, so search engines are told by the usual workflow.
 - **Next on this line:** confirming that probation has been passed.
 
-## 2026-12-01 22:23 UTC: Fair Notice page on replying to a tenant's pet request
+## 2026-12-01 22:20 UTC: Fair Notice page on replying to a tenant's pet request
 
 - **New page for landlords:** [Replying to a tenant's pet request: 28 days and fair reasons](https://fairnoticecheck.co.uk/reply-to-tenant-pet-request/). The 28 days to reply in writing, asking for more details, the reasons GOV.UK says may be fair and the ones it says usually are not, leaseholders, deposits, and our own lists for each kind of reply (marked as ours).
 - **Checked today:** the GOV.UK landlords' guide on pets, read again word for word.

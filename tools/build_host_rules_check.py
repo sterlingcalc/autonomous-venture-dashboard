@@ -190,6 +190,7 @@ ALL_PAGES = [
     ("stirling-visitor-levy/", "Stirling visitor levy: what hosts must do before 14 June 2027"),
     ("west-dunbartonshire-visitor-levy/", "West Dunbartonshire visitor levy: what hosts must do before 1 July 2027"),
     ("cardiff-visitor-levy/", "Cardiff visitor levy: what hosts must do before 1 April 2027"),
+    ("scotland-tourist-tax-visitor-levy-by-council/", "Tourist tax in Scotland: the visitor levy, council by council"),
     ("wales-visitor-levy-and-register/", "Wales: the visitor levy and the register every host must join by 31 March 2027"),
     ("register-holiday-let-wales/", "Do I need to register my holiday let in Wales? A checker, and the form step by step"),
     ("wales-visitor-levy-council-by-council/", "Wales visitor levy, council by council: Anglesey, Conwy, Gwynedd, Pembrokeshire, Powys"),
@@ -1488,6 +1489,7 @@ home = f"""<h1>Does my place charge a visitor levy?</h1>
 <h2 id="places">Places with a visitor levy</h2>
 <div class="tools">
 {cards}
+<a href="scotland-tourist-tax-visitor-levy-by-council/"><b>All of Scotland</b>The five agreed schemes side by side, the four proposals, and what the law says.</a>
 <a href="wales-visitor-levy-and-register/"><b>All of Wales</b>Every host must register by {day(WA["register_by"])}, levy or not.</a>
 </div>
 <h2 id="not-decided">Places that have not decided</h2>
@@ -3700,6 +3702,80 @@ cn_faq = [
 guide("visitor-levy-cancellations-no-shows-and-refunds/", "Visitor levy on cancelled bookings, no-shows and refusals to pay",
       "What happens to the visitor levy when a booking is cancelled, a guest does not turn up, a booking is non-refundable, or a guest will not pay: what each council's pages and the Welsh guidance say.",
       cn_body, cn_faq, CN["sources"])
+
+# ---------- Scotland: the visitor levy, council by council ----------
+# Nothing new is read for this page: agreed schemes, proposals, early-stage councils and the law are each held under their own block.
+SP = facts["scotland_page"]
+assert all(k in SOURCES for k in SP["sources"])
+_sp_early = [n for n in EC["order"] if EC[n]["shown"] != "Fife"]
+_sp_early_rows = "\n".join(f'<li><b>{e(EC[n]["shown"])}: {e(EC[n]["big"][0].lower() + EC[n]["big"][1:])}.</b> {e(EC[n]["lines"][0])}</li>' for n in _sp_early)
+sp_body = f"""<h1>Tourist tax in Scotland: the visitor levy, council by council</h1>
+<p class="lead">Scotland has no single tourist tax. The law lets each council choose whether to charge a visitor levy, which is what most people mean by a tourist tax, and each council sets its own rate and start day. On {CHECKED} one levy was running, in Edinburgh. Four more had been agreed and start in 2027. Four more councils had a proposal on the table with nothing decided. This page sets them side by side for hosts.</p>
+<h2 id="agreed">The five agreed schemes</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Place</th><th>Rate</th><th>Starts</th><th>Bookings count from</th><th>Limit on nights</th><th>Host may keep</th></tr></thead>
+<tbody>
+<tr><td class="n"><a href="../edinburgh-visitor-levy/">Edinburgh</a></td><td>{ED["rate_percent"]}%</td><td>Running since {day(ED["start"])}</td><td>{day(ED["bookings_from"])}</td><td>{ED["night_cap"]} nights in a row</td><td>{ED["host_keeps_percent"]}% of the levy</td></tr>
+<tr><td class="n"><a href="../glasgow-visitor-levy/">Glasgow</a></td><td>{GL["rate_percent"]}%</td><td>{day(GL["start"])}</td><td>{day(GL["bookings_from"])}</td><td>None</td><td>{GL["host_keeps_percent"]}%</td></tr>
+<tr><td class="n"><a href="../aberdeen-visitor-levy/">Aberdeen</a></td><td>{AB["rate_percent"]}%</td><td>{day(AB["start"])}</td><td>{day(AB["bookings_from"])}</td><td>None</td><td>{AB["host_keeps_percent"]:g}%</td></tr>
+<tr><td class="n"><a href="../stirling-visitor-levy/">Stirling</a></td><td>{ST["rate_percent"]}%</td><td>{day(ST["start"])}</td><td>{day(ST["bookings_from"])}</td><td>None for the host. The guest can claim after {ST["refund_after_paid_nights"]} paid nights</td><td>{ST["host_keeps_percent"]}%</td></tr>
+<tr><td class="n"><a href="../west-dunbartonshire-visitor-levy/">West Dunbartonshire</a></td><td>{WD["rate_percent"]}%</td><td>{day(WD["start"])}</td><td>{day(WD["bookings_from"])}</td><td>Not given</td><td>{WD["host_keeps_percent"]}%</td></tr>
+</tbody></table></div>
+<p>Each percentage is of the price of the accommodation before VAT. "Bookings count from" is the day from which a booking for a stay after the start day already carries the levy: each guide has a checker for it. Aberdeen's {AB["host_keeps_percent"]:g}% is the figure given by {a("visitorlevy_scot_schemes", "visitorlevy.scot")}, the national returns service. The council's own pages did not give one.</p>
+<p>These five are the councils on VisitScotland's {a("visitscotland", "list of approved schemes")} (last updated 9 September 2026). To work out the levy on a stay, use the <a href="../visitor-levy-calculator/">levy calculator</a>.</p>
+<h2 id="proposed">Four councils with a proposal and no decision</h2>
+<p>Nothing below is in force. Each council's own page says no decision has been made.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Place</th><th>What is proposed</th><th>Where it stands</th><th>Earliest start the council gives</th></tr></thead>
+<tbody>
+<tr><td class="n"><a href="../highland-visitor-levy/">Highland</a></td><td>A fixed amount: £{HL["proposed_gbp"]["higher"]} a night for each room or area, and £{HL["proposed_gbp"]["lower"]} on campsites and caravan parks</td><td>Views asked for until {day(HL["consultation_closes"])}</td><td>{e(HL["earliest_start"])}</td></tr>
+<tr><td class="n"><a href="../fife-visitor-levy/">Fife</a></td><td>A fixed amount of £{FI["proposed_gbp"]["options"][0]}, £{FI["proposed_gbp"]["options"][1]} or £{FI["proposed_gbp"]["options"][2]} a night for each unit</td><td>A consultation on a draft scheme was agreed on {day(FI["cabinet_agreed"])}</td><td>{e(FI["earliest_start"][0].upper() + FI["earliest_start"][1:])}</td></tr>
+<tr><td class="n"><a href="../falkirk-visitor-levy/">Falkirk</a></td><td>{FK["proposed_percent"]}% of the amount charged for the accommodation</td><td>Views were asked for until {day(FK["consultation_closed"])}</td><td>{e(FK["earliest_start"])}</td></tr>
+<tr><td class="n"><a href="../dundee-visitor-levy/">Dundee</a></td><td>Two options: {DU["options"]["percent"]}%, or a fixed £{DU["options"]["fixed_gbp"]} a night</td><td>Views were asked for until {day(DU["consultation_closed"])}</td><td>{e(DU["earliest_start"])}</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Highland.</b> "{e(HLQ["no_decision"])}"</li>
+<li><b>Fife.</b> "{e(FIQ["no_decision"])}"</li>
+<li><b>Falkirk.</b> "{e(FKQ["no_decision"])}"</li>
+<li><b>Dundee.</b> "{e(DUQ["no_decision"])}"</li>
+</ul>
+<h2 id="early">Seven more councils that have published something</h2>
+<p>VisitScotland's page lists eight councils under the heading "{e(SC["quotes"]["early_engagement_heading"])}". Fife is one, and is in the table above. We followed the link for each of the other seven on {CHECKED}. None has an agreed levy.</p>
+<ul>
+{_sp_early_rows}
+</ul>
+<p>Some of those pages are a year or two old. The <a href="../#lookup">lookup on our home page</a> has the full answer for each, with the page we read.</p>
+<h2 id="elsewhere">Anywhere else in Scotland</h2>
+<p>A council that is not named on this page is not on VisitScotland's list of approved schemes. We have not read those councils' own pages, so we cannot say what each is doing. VisitScotland's page was last updated on 9 September 2026, and things move. Check your own council's website.</p>
+<p>What can be said for every council is the notice the law requires. The Scottish Government's page says: "{e(SC["quotes"]["notice_18_months"])}" So a council that has announced nothing cannot start a levy for at least 18 months.</p>
+<h2 id="law">What the law says</h2>
+<p>The {a("govscot_policy", "Scottish Government's page on the local visitor levy")} (modified 27 May 2026) says: "{e(SC["quotes"]["what_it_is"])}".</p>
+<ul>
+<li><b>When it was passed.</b> "{e(SC["quotes"]["act_2024"])}"</li>
+<li><b>Who decides.</b> "{e(SC["quotes"]["who_decides"])}"</li>
+<li><b>Notice.</b> "{e(SC["quotes"]["notice_18_months"])}" And: "{e(SC["quotes"]["notice_6_months"])}"</li>
+<li><b>A fixed amount is now allowed.</b> {e(SC["amendment_act_2026"])} All five agreed schemes are percentages. Highland's and Fife's proposals are fixed amounts.</li>
+</ul>
+<h2 id="hosts">What a host in a levy area must do</h2>
+<p>VisitScotland lists five things:</p>
+<ol>
+{"".join(f"<li>{e(x)}.</li>" for x in SC["visitscotland_host_steps"])}
+</ol>
+<p>{e(SC["payment_platform"])} See <a href="../registering-for-the-visitor-levy/">registering, place by place</a> and <a href="../visitor-levy-records-and-returns/">records and returns</a>.</p>
+<p>The levy is the same thing for a hotel and for one room let on a booking site. Our pages on <a href="../airbnb-booking-com-vrbo-visitor-levy/">Airbnb, Booking.com and Vrbo</a>, <a href="../showing-the-visitor-levy-in-your-prices/">showing the levy in your prices</a>, <a href="../visitor-levy-exemptions-and-refunds/">exemptions</a> and <a href="../visitor-levy-penalties/">penalties</a> go through the rest.</p>
+<h2 id="rest-of-uk">Wales and England</h2>
+<p>Wales has its own law: <a href="../wales-visitor-levy-and-register/">the Welsh levy and the register</a>. England has no visitor levy yet: see <a href="../england-visitor-levy-and-register/">what is planned for England</a> and <a href="../tourist-tax-england-manchester-liverpool/">the hotel charges in Manchester and Liverpool</a>.</p>"""
+sp_faq = [
+    ("Is there a tourist tax in Scotland?", f"Not a national one. Scottish law lets each council choose whether to charge a visitor levy, which many people call a tourist tax. On 1 December 2026 Edinburgh's was running, at {ED['rate_percent']}% of the accommodation price before VAT, and four more councils had agreed one to start in 2027."),
+    ("Which Scottish councils have a tourist tax?", "VisitScotland's list of approved schemes (last updated 9 September 2026) has five: City of Edinburgh, Glasgow City, Aberdeen City, Stirling and West Dunbartonshire. Edinburgh's started on 24 July 2026. The other four start in 2027."),
+    ("When does the tourist tax start in Scotland?", f"It depends on the council. Edinburgh: {day(ED['start'])}. Glasgow: {day(GL['start'])}. Aberdeen: {day(AB['start'])}. Stirling: {day(ST['start'])}. West Dunbartonshire: {day(WD['start'])}. In each place, bookings made from an earlier day for stays after the start day already count."),
+    ("How much is the tourist tax in Scotland?", f"Each council sets its own rate. The five agreed schemes are a percentage of the price of the accommodation before VAT: {ED['rate_percent']}% in Edinburgh, {GL['rate_percent']}% in Glasgow, {AB['rate_percent']}% in Aberdeen, {ST['rate_percent']}% in Stirling and {WD['rate_percent']}% in West Dunbartonshire."),
+    ("Is there a tourist tax in the Highlands?", "No. The Highland Council has asked for views on a proposed levy until 10 December 2026, and its page says no decision has been made to introduce one."),
+    ("Who collects the visitor levy in Scotland?", "The place the guest stays. VisitScotland says an accommodation provider in a levy area must include the levy in all pricing information, collect it from the visitor, pay it to the local authority and submit records."),
+]
+guide("scotland-tourist-tax-visitor-levy-by-council/", "Tourist tax in Scotland: the visitor levy, council by council (rates and start dates)",
+      "Scotland's tourist tax is a visitor levy set by each council. The five agreed schemes with rates and start days, the four councils with a proposal, and what the law requires of hosts.",
+      sp_body, sp_faq, SP["sources"])
 
 # ---------- Dates page, with a calendar file for each place ----------
 # Every date here is taken from facts.json. A date goes into a calendar file only when an official page gives it as a day.

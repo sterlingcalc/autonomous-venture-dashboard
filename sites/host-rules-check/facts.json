@@ -4032,5 +4032,22 @@
       "Aberdeen: what to do when a guest who has stayed is later refunded. The council's questions and answers say to keep clear records and follow its guidance once published.",
       "Wales: the full rules on refunds and repayments. The technical guidance says the Welsh Revenue Authority will be carrying out more work on them before any levy is introduced."
     ]
+  },
+  "scotland_page": {
+    "_about": "Nothing new is read for this page. The agreed schemes come from each place's own block, the proposals from not_decided, the early-stage councils from early_councils, and the law from scotland_overall.",
+    "sources": [
+      "govscot_policy",
+      "visitscotland",
+      "edin_guide",
+      "glasgow_main",
+      "aberdeen_main",
+      "stirling_details",
+      "wdc_main",
+      "highland_draft_scheme",
+      "fife_levy",
+      "falkirk_draft_scheme",
+      "dundee_consultation",
+      "visitorlevy_scot_schemes"
+    ]
   }
 }

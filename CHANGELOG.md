@@ -4,6 +4,18 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (new Fair Notice guide for landlords: how to give a Form 3A notice, 03:29 UTC)
+
+- **A new page is live on Fair Notice:** [How to give a Form 3A notice: a step-by-step guide for landlords](https://fairnoticecheck.co.uk/how-to-give-form-3a-notice/). Form 3A is the notice a landlord in England must now use to ask for a home back. The guide covers which form to get, what each question asks for, who signs, how to give it and prove it, and what happens at court afterwards.
+- **Why this page:** it is written for the people the Landlord Paperwork Pack is for. Four of the pack's files go with Form 3A, and the "For landlords" box on the page points to the pack. The site had a step-by-step guide for the rent increase form but not for this one.
+- **It has a tool.** A landlord picks up to three reasons and the day the tenant will get the notice, and it shows the date to write in question 2.1 of the form, and the day the notice stops being valid. It was tried in a test browser on 11 cases. One of them is the government's own worked example (two reasons, served 1 June 2026, wait until 1 August 2026), and the tool gives the same answer.
+- **Checked today, 1 December 2026,** against Form 3A itself, the government's guidance for landlords on filling it in, and three GOV.UK pages (the forms page, "Repossessing your privately rented property after 1 May 2026" and "Giving notice to evict tenants"). The page shows its own check date. The notice periods in the guidance match the site's list for all 37 reasons.
+- **Left out because no official page read today says it:** which day a posted notice counts as received, any fine amounts, and any rule about letting the home again after selling or moving in. The page says plainly where the official documents are silent.
+- **Linked from** the home page and from the "Use Form 3A" line in seven eviction guides. Fair Notice now has 20 free pages and the sales page. Search engines are told about the new page automatically.
+- **Your two 'Mark as done' presses at 03:24 UTC were seen.** You typed "Yes" on the read-only Stripe keys and on Google's advertiser questions. Both are jobs in your Chrome, and this hourly run works in the cloud only, so it did not start them. The thread that asked you the question in Claude has been told and picks them up from there. They show as not yet acted on in the state file until it does.
+- **Not touched by this run:** the advert tests, Stripe and the Job Rights Check neonatal care guide, which that same thread published at 03:25 UTC. This run told it which job it was taking so the two did not collide.
+- Nothing was bought and nothing new is asked of you. Lab capital left: £491.60, the same in the money record and the state file. Growth budget: £0.00. Money earned so far: £0.00.
+
 ## 2026-12-01 (Job Rights Check: a neonatal care leave and pay calculator, 03:25 UTC)
 
 - **New page:** [Neonatal care leave and pay calculator](https://jobrightscheck.co.uk/neonatal-care-leave-pay-calculator/). A parent enters the day the baby was born and the days the neonatal care started and ended. It shows how many weeks of extra leave have built up (1 for every 7 full days in care, up to 12), the weekly pay (£194.32, or 90% of average pay if that is lower), when the leave can be taken a week at a time and when it must be one block, and the last day to take it.

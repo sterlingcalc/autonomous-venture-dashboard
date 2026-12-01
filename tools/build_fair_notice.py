@@ -51,7 +51,8 @@ def count_js(path):
             "{mode:'no-cors',credentials:'omit',keepalive:true}).catch(function(){});}catch(e){}})();")
 
 
-def page(path, title, desc, body, depth, script="", head=""):
+def page(path, title, desc, body, depth, script="", head="", checked=None):
+    checked = checked or CHECKED
     up = "../" * depth
     url = BASE + path
     doc = f"""<!doctype html>
@@ -81,7 +82,7 @@ def page(path, title, desc, body, depth, script="", head=""):
 </main>
 <footer><div class="wrap">
 <p><b>Fair Notice</b> is a free, independent guide to the renting rules in England. It is general information, not legal advice, and it is not run by the government. The rules are different in Wales, Scotland and Northern Ireland.</p>
-{shop.footer(SITE_ID)}<p>Facts last checked against GOV.UK on {CHECKED}. If you have been given a notice or are worried about losing your home, get free advice from <a href="https://england.shelter.org.uk/" rel="noopener">Shelter</a> or <a href="https://www.citizensadvice.org.uk/housing/" rel="noopener">Citizens Advice</a>.</p>
+{shop.footer(SITE_ID)}<p>Facts last checked against GOV.UK on {checked}. If you have been given a notice or are worried about losing your home, get free advice from <a href="https://england.shelter.org.uk/" rel="noopener">Shelter</a> or <a href="https://www.citizensadvice.org.uk/housing/" rel="noopener">Citizens Advice</a>.</p>
 <p>This site counts how many times each page is opened, using a free counting service. It uses no cookies and collects no names or other personal details.</p>
 </div></footer>
 {script}
@@ -181,7 +182,7 @@ GUIDES = [
 <h2>If you are a landlord</h2>
 <ul>
 <li><b>Try a managed payment first.</b> If the tenant gets Universal Credit you can ask the Department for Work and Pensions to pay the rent part straight to you. For Housing Benefit, ask the local council.</li>
-<li><b>Use Form 3A</b> and name every reason you are relying on. A notice can list more than one. Remember that Ground 8 falls away if the arrears drop below the level before the hearing.</li>
+<li><b><a href="../how-to-give-form-3a-notice/">Use Form 3A</a></b> and name every reason you are relying on. A notice can list more than one. Remember that Ground 8 falls away if the arrears drop below the level before the hearing.</li>
 <li><b>Keep proof</b> of the rent owed, such as bank statements, and proof of how and when you gave the notice.</li>
 {DEPOSIT}
 </ul>
@@ -236,7 +237,7 @@ GUIDES = [
 
 <h2>If you are a landlord</h2>
 <ul>
-<li><b>Use Form 3A</b>, name Ground 1A, and give at least 4 months.</li>
+<li><b><a href="../how-to-give-form-3a-notice/">Use Form 3A</a></b>, name Ground 1A, and give at least 4 months.</li>
 <li><b>Count the first 12 months.</b> If the tenancy is less than a year old, the notice must end on or after its first anniversary.</li>
 <li><b>Keep proof</b> of how and when you gave the notice.</li>
 {DEPOSIT}
@@ -292,7 +293,7 @@ GUIDES = [
 
 <h2>If you are a landlord</h2>
 <ul>
-<li><b>Use Form 3A</b>, name Ground 1, and give at least 4 months.</li>
+<li><b><a href="../how-to-give-form-3a-notice/">Use Form 3A</a></b>, name Ground 1, and give at least 4 months.</li>
 <li><b>Count the first 12 months.</b> If the tenancy is less than a year old, the notice must end on or after its first anniversary.</li>
 <li><b>Keep proof</b> of how and when you gave the notice.</li>
 {DEPOSIT}
@@ -354,7 +355,7 @@ GUIDES = [
 
 <h2>If you are a landlord</h2>
 <ul>
-<li><b>Use Form 3A</b> and name the reason. Ground 7A needs one of the set events, such as a conviction. Ground 14 covers wider antisocial behaviour but leaves the decision to the court.</li>
+<li><b><a href="../how-to-give-form-3a-notice/">Use Form 3A</a></b> and name the reason. Ground 7A needs one of the set events, such as a conviction. Ground 14 covers wider antisocial behaviour but leaves the decision to the court.</li>
 <li><b>Keep a clear record</b> of what happened and when, and proof of how and when you gave the notice.</li>
 <li>You usually have <b>up to 12 months</b> from giving the notice to apply to court.</li>
 </ul>
@@ -421,7 +422,7 @@ GUIDES = [
 
 <h2>If you are a landlord</h2>
 <ul>
-<li><b>Use Form 3A</b>, name each reason you are relying on, and give at least 2 weeks.</li>
+<li><b><a href="../how-to-give-form-3a-notice/">Use Form 3A</a></b>, name each reason you are relying on, and give at least 2 weeks.</li>
 <li><b>Keep clear evidence</b>: the tenancy agreement, what was broken or damaged, dates, photos and any messages.</li>
 <li><b>Expect the court to weigh it up.</b> These reasons are not automatic, even with good evidence.</li>
 {DEPOSIT}
@@ -482,7 +483,7 @@ GUIDES = [
 <ul>
 <li><b>Give the advance notice.</b> Without it you cannot rely on this reason.</li>
 <li><b>Do not sign too early.</b> If the tenancy is agreed more than 6 months before it starts, this reason is not open to you.</li>
-<li><b>Use Form 3A</b>, name Ground 4A, and give at least 4 months.</li>
+<li><b><a href="../how-to-give-form-3a-notice/">Use Form 3A</a></b>, name Ground 4A, and give at least 4 months.</li>
 <li><b>Keep proof</b> that the tenants are full-time students, of the advance notice, and of how and when you gave the Form 3A notice.</li>
 {DEPOSIT}
 </ul>
@@ -607,7 +608,7 @@ GUIDES = [
 
 <h2>If you are a landlord</h2>
 <ul>
-<li><b>Use Form 3A</b>, name Ground 6, and give at least 4 months.</li>
+<li><b><a href="../how-to-give-form-3a-notice/">Use Form 3A</a></b>, name Ground 6, and give at least 4 months.</li>
 <li><b>Be ready to show the work is needed</b> and that the tenant cannot stay while it is done. Keep plans, quotes and any permissions.</li>
 <li><b>Check the first 6 months rule</b> for your kind of tenancy before giving notice.</li>
 {DEPOSIT}
@@ -642,6 +643,8 @@ SRC_T_RENT = "https://www.gov.uk/assured-periodic-tenancies-tenants/rent-increas
 SRC_MR = "https://www.gov.uk/guidance/apply-for-an-open-market-rent-determination"
 SRC_L_RENT = "https://www.gov.uk/assured-tenancy-agreements-a-guide-for-landlords/rent-increases"
 SRC_FORMS = "https://www.gov.uk/guidance/assured-tenancy-forms-for-privately-rented-properties-from-1-may-2026#form-4a"
+SRC_FORMS_PAGE = "https://www.gov.uk/guidance/assured-tenancy-forms-for-privately-rented-properties-from-1-may-2026"
+SRC_REPOSSESS = "https://www.gov.uk/guidance/renting-out-your-property-guidance-for-landlords-and-letting-agents/repossessing-your-privately-rented-property-on-or-after-1-may-2026"
 SRC_HELP_FEES = "https://www.gov.uk/get-help-with-court-fees"
 SRC_REGISTER_NEWS ="https://www.gov.uk/government/news/stronger-protections-and-greater-confidence-for-renters"
 
@@ -1037,6 +1040,199 @@ $('hrgo').addEventListener('click',function(){
         "sources": [(SRC_FORMS, "Form 4A: Landlord's notice proposing a new rent"),
                     (SRC_L_RENT, "Rent increases: a guide for landlords"),
                     (SRC_MR, "Apply for an open market rent determination")],
+    },
+    {
+        "path": "how-to-give-form-3a-notice/",
+        "short": "Giving a Form 3A notice (for landlords)",
+        "card": "Step by step for landlords: which form to use, how to fill in each question, how to give it and prove it, and a tool that finds the date for question 2.1.",
+        "title": "How to give a Form 3A notice in England: step by step for landlords",
+        "desc": "A plain-English guide for private landlords in England to the Form 3A possession notice (section 8). Find the earliest court date, fill in each question, give the notice the right way and see what happens next.",
+        "h1": "How to give a Form 3A notice: a step-by-step guide for landlords",
+        "lead": "Since 1 May 2026 a private landlord in England who wants a home back has to give the tenant a notice on Form 3A that names a legal reason. This guide goes through the form question by question, and the tool finds the date to write in question 2.1.",
+        "checked": "1 December 2026",
+        "checked_iso": "2026-12-01",
+        "needs_grounds": True,
+        "facts": [("The form", "Form 3A, also known as a section 8 notice"),
+                  ("Notice", "From none to 4 months, depending on the reason"),
+                  ("More than one reason", "Wait for the longest notice period"),
+                  ("How long it lasts", "Normally 12 months from the day it is given")],
+        "tool": """
+<h2>Find the date for question 2.1</h2>
+<div class="card">
+<label for="f3r1">Reason you are using
+<span class="hint">Each reason ("ground") has its own notice period.</span></label>
+<select id="f3r1"></select>
+<label for="f3r2">A second reason (optional)</label>
+<select id="f3r2"></select>
+<label for="f3r3">A third reason (optional)</label>
+<select id="f3r3"></select>
+<label for="f3given">Date the tenant will get the notice
+<span class="hint">Today's date is filled in for you. If you post it, allow extra days for it to arrive.</span></label>
+<input type="date" id="f3given">
+<div id="f3startbox" class="hidden">
+<label for="f3start">Date the tenancy began
+<span class="hint">The moving in and selling reasons cannot be used in the first 12 months of a tenancy.</span></label>
+<input type="date" id="f3start">
+</div>
+<button id="f3go" type="button">Show the dates</button>
+</div>
+<div id="f3out" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var sels=[$('f3r1'),$('f3r2'),$('f3r3')];
+sels.forEach(function(s,i){
+  var h=i?'<option value="">None</option>':'';
+  F3G.forEach(function(g){h+='<option value="'+g.g+'">Ground '+g.g+': '+g.name+' ('+g.notice.toLowerCase()+')</option>';});
+  s.innerHTML=h;
+});
+$('f3r1').value='8';
+$('f3given').value=today();
+function chosen(){var out=[],seen={};sels.forEach(function(s){var v=s.value;if(v&&!seen[v]){seen[v]=1;F3G.forEach(function(g){if(g.g===v)out.push(g);});}});return out;}
+function toggle(){$('f3startbox').classList.toggle('hidden',!chosen().some(function(g){return g.min12;}));}
+sels.forEach(function(s){s.addEventListener('change',toggle);});toggle();
+$('f3go').addEventListener('click',function(){
+  var gs=chosen(),given=parseDay($('f3given').value),out=$('f3out');
+  if(!given){out.innerHTML='<div class="result warn"><div class="big">Please enter the date the tenant will get the notice.</div></div>';return;}
+  if(given<parseDay('2026-05-01')){out.innerHTML='<div class="result warn"><div class="big">That date is before 1 May 2026</div>Form 3A has been the form to use since 1 May 2026. Different rules applied before then.</div>';return;}
+  var end=given,long=null,items=[];
+  gs.forEach(function(g){var e=g.immediate?given:(g.m?addMonths(given,g.m):addDays(given,g.d));if(!long||e>end){end=e;long=g;}});
+  var all0=gs.every(function(g){return g.immediate;}),pushed=false;
+  if(gs.some(function(g){return g.min12;})){
+    var start=parseDay($('f3start').value);
+    if(start){var yr=addMonths(start,12);if(yr>end){end=yr;pushed=true;}}
+    else items.push('Add the date the tenancy began to check the first 12 months rule for the moving in and selling reasons.');
+  }
+  var h;
+  if(all0&&!pushed){
+    h='<div class="big">Question 2.1: '+nice(given)+'</div>'+(gs.length>1?'These reasons have':'Ground '+gs[0].g+' has')+' no notice period. The form says you may enter the date you serve the notice and apply to the court immediately.';
+  }else{
+    h='<div class="big">Question 2.1: '+nice(end)+'</div>';
+    if(pushed)h+='This is 12 months after the tenancy began. It is later than the notice period alone, because the moving in and selling reasons cannot be used in the first 12 months.';
+    else h+=(gs.length>1?'The longest notice period among your reasons is <b>'+long.notice.toLowerCase()+'</b> (Ground '+long.g+').':'Ground '+long.g+' needs at least <b>'+long.notice.toLowerCase()+'</b> of notice.')+' Counting from '+nice(given)+', you cannot begin court proceedings before <b>'+nice(end)+'</b>.';
+    items.push('You may choose to give more notice than the minimum, but not less.');
+  }
+  if(gs.length>1&&!all0)items.push('With more than one reason, the form says you must wait until the longest notice period has run out.');
+  items.push('The notice normally stops being valid 12 months after the day it is given, which is <b>'+nice(addMonths(given,12))+'</b>. Apply to the court well before then if the tenant has not left.');
+  items.push('The tenant does not have to leave when the notice period ends. Only a court can order that.');
+  out.innerHTML='<div class="result">'+h+'<ul><li>'+items.join('</li><li>')+'</li></ul></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<p>This guide is written for landlords. If you are a tenant who has been given a notice, start with the <a href="../eviction-notice-checker/">eviction notice checker</a>.</p>
+
+<h2>Step 1: check that you have a reason the law allows</h2>
+<ul>
+<li>Since 1 May 2026 a landlord can only give a notice under <b>section 8</b>. A section 21 "no-fault" notice can no longer be given, even if the tenancy agreement says it can.</li>
+<li>Every notice has to name at least one of the legal reasons, called <b>grounds</b>. The <a href="../eviction-notice-checker/">eviction notice checker</a> lists all {len(grounds)} with their notice periods.</li>
+<li>The <b>moving in</b> and <b>selling</b> reasons (Grounds 1 and 1A) cannot be used until 12 months after the tenancy started. You can give the notice earlier, but the date in it must be after those 12 months. See the guides to <a href="../landlord-moving-in-eviction/">moving in</a> and <a href="../landlord-selling-eviction/">selling</a>.</li>
+<li>Some reasons only work if the tenant was <b>told in advance</b> that the reason might be used. The government's guide names Grounds 2ZA, 2ZB, 4A and 5C.</li>
+<li><b>Rent arrears and "breathing space".</b> If you have been told that your tenant is in a breathing space (a legal pause on debts), the form's guidance says not to use Form 3A for rent arrears unless a court has given you permission. See the <a href="../rent-arrears-eviction/">rent arrears guide</a>.</li>
+</ul>
+
+<h2>Step 2: get the official form</h2>
+<ul>
+<li>The form is <b>Form 3A: Notice seeking possession of a property let on an assured tenancy or an assured agricultural occupancy in the private rented sector</b>. The copy we read was marked (05.26).</li>
+<li>Download it from the <a href="{SRC_FORMS_PAGE}" rel="noopener">assured tenancy forms page on GOV.UK</a>, so you have the current one. It is free.</li>
+<li>The same page has two documents to read with it: <b>guidance for private landlords</b> on completing the form, and the <b>legal wording for possession grounds</b>, which you will need for question 4.2.</li>
+<li><b>Do not change the form's wording</b> unless the form says you can. GOV.UK says that if you change the wording, the form may not be valid.</li>
+<li>Form 3A is for <b>private renting in England only</b>. Social housing uses a different form, Form 3.</li>
+</ul>
+
+<h2>Step 3: work out the date for question 2.1</h2>
+<p>Question 2.1 asks for the earliest date you can begin court proceedings. The tool at the top of this page works it out. The rules it uses, from the form and its guidance:</p>
+<ul>
+<li>The notice period <b>begins on the day the notice is served</b> on the tenant.</li>
+<li>You must give <b>at least the minimum notice</b> for the reasons you are using. You may choose to give more.</li>
+<li>If you use <b>more than one reason</b>, you must wait until the <b>longest</b> notice period has run out.</li>
+<li><b>Grounds 7A and 14</b> (antisocial behaviour) have no notice period. The form says you may enter the date you serve the notice.</li>
+</ul>
+<div class="card" style="border-left:6px solid var(--brand)">
+<p style="margin:0"><b>The example in the government's guidance.</b> A notice uses Ground 8 (four weeks) and Ground 7 (two months) and is served on <b>1 June 2026</b>. The landlord must wait until <b>1 August 2026</b>, the end of the longer period.</p>
+</div>
+
+<h2>Step 4: fill it in, question by question</h2>
+<p>The guidance says you must complete the form <b>fully and accurately</b> before giving it to your tenant.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Question</th><th>What it asks for</th></tr></thead>
+<tbody>
+<tr><td class="n">1.1</td><td>The full name of the tenant. If it is a joint tenancy you must list all of the tenants.</td></tr>
+<tr><td class="n">1.2</td><td>The address of the home you want back.</td></tr>
+<tr><td class="n">2.1</td><td>The earliest date you can begin court proceedings (see step 3).</td></tr>
+<tr><td class="n">3</td><td>Nothing to fill in. It tells the tenant that the latest date you can apply to court is 12 months from the date the notice is served.</td></tr>
+<tr><td class="n">4.1</td><td>A tick-box list of common reasons. It is optional and does not include every ground.</td></tr>
+<tr><td class="n">4.2</td><td>The <b>full legal wording</b> of each ground you are using, as set out in schedule 2 to the Housing Act 1988. This is mandatory.</td></tr>
+<tr><td class="n">4.3</td><td>Your explanation of why each ground is being used. This is mandatory too.</td></tr>
+<tr><td class="n">5.1 to 5.7</td><td>Signature, whether you are the landlord, agent or licensor, the date, and your name, address, phone number and email.</td></tr>
+</tbody></table></div>
+<p>Three notes on questions 4.2 and 4.3, where most of the care is needed:</p>
+<ul>
+<li><b>Copy the legal wording in full.</b> The form says: do not rely on the name of the ground only. The guidance says that if the wording is left out or is not accurate, your notice may be invalid. Take it from the "legal wording for possession grounds" document on GOV.UK.</li>
+<li><b>Explain each ground in your own words.</b> For question 4.3 the form says to write a heading for each ground and explain why you believe you can use it, with as much evidence as possible. GOV.UK gives bank statements showing unpaid rent as an example of evidence.</li>
+<li><b>An email address is a choice with a consequence.</b> The form says that if you give one in question 5.7, you agree that the tenant and the court may use it to serve documents on you.</li>
+</ul>
+
+<h2>Step 5: sign it</h2>
+<ul>
+<li>The notice must be signed and completed by the <b>landlord</b>, or by someone authorised to give notice for the landlord, such as an agent.</li>
+<li><b>Joint landlords</b> can each sign in the extra signature boxes, or agree for one of them to sign for all.</li>
+<li>The form says you can complete and sign it <b>electronically or by hand</b>.</li>
+<li>If you carry on an answer on an extra sheet, write the number of the question it continues, and sign and date the sheet.</li>
+</ul>
+
+<h2>Step 6: give it to the tenant, and keep proof</h2>
+<ul>
+<li>If your written tenancy agreement says how a notice is to be served, the guidance says to <b>follow that method</b>.</li>
+<li>If it does not, the guidance lists: <b>give it to the tenant in person</b>, which it calls the most reliable method; <b>deliver it to the property yourself</b>, posting it through the letterbox if the tenant is not there; or send it by <b>registered post</b> to the property.</li>
+<li><b>Email</b> only if the written tenancy agreement is clear that email is an agreed way to serve a notice.</li>
+<li>Give a copy to <b>each tenant</b> named in the tenancy agreement, and keep the original.</li>
+<li><b>Record how and when you served it.</b> Either fill in the court's certificate of service, form N215, or write "served by [your name] on [the date]" on the notice.</li>
+<li>The documents we read do not say which day a posted notice counts as received. If you post it, leave extra days before the date in question 2.1.</li>
+</ul>
+
+<h2>Step 7: what happens next</h2>
+<ul>
+<li><b>The tenant does not have to leave</b> during the notice period, or when it ends. If they stay, you have to apply to a court for a possession order.</li>
+<li><b>You cannot remove a tenant yourself.</b> The form tells the tenant that it is illegal for a landlord to try to force them out, for example by changing the locks or harassing them. GOV.UK says illegal eviction is a criminal offence that can lead to a prison sentence.</li>
+<li><b>The notice normally lasts 12 months</b> from the day it was served. You must start the court claim before it runs out.</li>
+<li><b>How to apply.</b> The government's guide says a claim that is only about rent arrears can be made with the Possession Claim Online service. Other claims use paper forms N5 and N119. When we read it, the guide gave the fee to apply as <b>£415</b>.</li>
+<li><b>Bring your proof.</b> The court needs a copy of the notice, and you have to show that you gave it correctly.</li>
+<li><b>The deposit must be in order.</b> For most reasons, a court only makes a possession order if a deposit you took has been protected in a government-approved scheme with the required information given to the tenant, or has been returned, or a dispute about it has been settled. This does not apply to Grounds 7A and 14.</li>
+<li><b>What the court decides.</b> For a mandatory reason, the judge must make a possession order if you prove the reason. For a discretionary reason, the court decides whether an order is reasonable.</li>
+<li><b>When the tenant has to leave.</b> For a mandatory reason the guide says this is usually within 14 days, and the judge may allow up to 6 weeks in a case of extreme hardship.</li>
+<li><b>If the tenant still does not leave</b>, you can ask the court for a warrant, so that bailiffs carry out the eviction. The guide gives the fee for a warrant as <b>£148</b>, and says the tenant gets at least 14 days' notice of the eviction date.</li>
+</ul>
+
+<h2>Common mistakes to avoid</h2>
+<ul>
+<li><b>Using an old form or a letter.</b> Use the current Form 3A from GOV.UK.</li>
+<li><b>Writing only the ground's number or name</b> in question 4.2 instead of its full legal wording.</li>
+<li><b>A date in question 2.1 that is too early</b>, or that falls inside the first 12 months when using the moving in or selling reasons.</li>
+<li><b>Leaving a joint tenant off</b> question 1.1, or giving a copy to only one of them.</li>
+<li><b>No record of how the notice was served.</b></li>
+<li><b>Letting the 12 months run out</b> before applying to court.</li>
+</ul>
+<p>A possession claim can be expensive to get wrong. This page is general information, not legal advice: if a lot is at stake, speak to a solicitor or a landlord association before you serve the notice.</p>
+""",
+        "faq": [("What is Form 3A?",
+                 "Form 3A is the notice a private landlord in England must use to seek possession of a home let on an assured tenancy. Its full name is 'Notice seeking possession of a property let on an assured tenancy or an assured agricultural occupancy in the private rented sector', and it is also known as a section 8 notice."),
+                ("How much notice does a Form 3A have to give?",
+                 "It depends on the reason. The notice periods are 4 months, 2 months, 4 weeks or 2 weeks, and Grounds 7A and 14 for antisocial behaviour have no notice period. If a notice uses more than one reason, the landlord must wait until the longest notice period has run out."),
+                ("Can I give a Form 3A notice by email?",
+                 "The government's guidance for landlords says to serve the notice by email only if the written tenancy agreement is clear that email is an agreed method of service. Otherwise it lists giving it to the tenant in person, delivering it to the property yourself, or registered post."),
+                ("How long does a Form 3A notice last?",
+                 "Normally 12 months from the date it was served. A landlord who wants a possession order must start the court claim before the notice runs out."),
+                ("Does the tenant have to leave when the notice ends?",
+                 "No. The tenant does not have to leave during the notice period or when it ends. If the tenant stays, the landlord must apply to a court for a possession order. A landlord cannot remove a tenant by force."),
+                ("Can a landlord still use a section 21 notice?",
+                 "No. Since 1 May 2026 a private landlord in England cannot serve a section 21 notice, even if the tenancy agreement says they can. A landlord has to use Form 3A and name a legal reason.")],
+        "sources": [(SRC_FORMS_PAGE, "Assured tenancy forms (Form 3A, its guidance for private landlords and the legal wording for possession grounds)"),
+                    (SRC_REPOSSESS, "Repossessing your privately rented property after 1 May 2026"),
+                    (SRC_NOTICE, "Giving notice to evict tenants"),
+                    (SRC_ENDING, "Ending a tenancy")],
     },
     {
         "path": "tenant-notice-to-leave/",
@@ -1775,7 +1971,7 @@ home = f"""
 <h2>The new rules at a glance</h2>
 <div class="card">
 <ul>
-<li><b>Evictions need a reason.</b> A landlord must give a written notice on Form 3A that says which legal reason they are using. Each reason has its own minimum notice period, from none at all up to 4 months.</li>
+<li><b>Evictions need a reason.</b> A landlord must give a written notice on Form 3A that says which legal reason they are using. Each reason has its own minimum notice period, from none at all up to 4 months. Landlords: see <a href="how-to-give-form-3a-notice/">how to give a Form 3A notice</a>.</li>
 <li><b>You do not have to leave when the notice runs out.</b> The landlord has to ask a court for a possession order first.</li>
 <li><b>"No-fault" section 21 notices are on the way out.</b> One given before 1 May 2026 usually cannot be used to start an eviction after 31 July 2026.</li>
 <li><b>Rent can go up once a year at most</b>, and not in the first 12 months of a new tenancy. The landlord must use Form 4A and give at least 2 months' notice. Landlords: see <a href="how-to-increase-rent-form-4a/">how to put the rent up with Form 4A</a>.</li>
@@ -2108,13 +2304,14 @@ for tp in TOPICS:
 <li><a href="../rent-increase-checker/">Rent increase checker</a></li>
 <li><a href="../#guides">Guides to the most common eviction reasons</a></li>
 </ul>
-<p>Sources: GOV.UK, {srcs}. Checked on {CHECKED}.</p>
+<p>Sources: GOV.UK, {srcs}. Checked on {tp.get("checked", CHECKED)}.</p>
 """
-    js = ("<script>\n" + DATE_JS + (LR_JS if tp["path"] == "landlord-register/" else "") + tp["js"] + "</script>") if tp["js"] else ""
+    f3g = ("var F3G=" + json.dumps([{k: g[k] for k in ("g", "name", "notice", "m", "d") + tuple(x for x in ("min12", "immediate") if g.get(x))} for g in grounds], separators=(",", ":"), ensure_ascii=False) + ";\n") if tp.get("needs_grounds") else ""
+    js = ("<script>\n" + DATE_JS + (LR_JS if tp["path"] == "landlord-register/" else "") + f3g + tp["js"] + "</script>") if tp["js"] else ""
     ld = {"@context": "https://schema.org", "@type": "FAQPage",
           "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in tp["faq"]]}
     head = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
-    page(tp["path"], tp["title"], tp["desc"], body, 1, js, head)
+    page(tp["path"], tp["title"], tp["desc"], body, 1, js, head, tp.get("checked"))
 
 # ---------- The paid pack: sales page and download page (see tools/shop.py) ----------
 SHOP_PATH = shop.build(SITE_ID, page, BASE, CHECKED)
@@ -2123,7 +2320,8 @@ SHOP_PATH = shop.build(SITE_ID, page, BASE, CHECKED)
 urls = ["", "eviction-notice-checker/", "rent-increase-checker/"] + [g["path"] for g in GUIDES] + [t["path"] for t in TOPICS] + [SHOP_PATH]
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+    own_date = {t["path"]: t["checked_iso"] for t in TOPICS if t.get("checked_iso")}
     for u in urls:
-        f.write(f"  <url><loc>{BASE}{u}</loc><lastmod>{CHECKED_ISO}</lastmod></url>\n")
+        f.write(f"  <url><loc>{BASE}{u}</loc><lastmod>{own_date.get(u, CHECKED_ISO)}</lastmod></url>\n")
     f.write("</urlset>\n")
 print("built", len(urls), "pages,", len(grounds), "grounds")

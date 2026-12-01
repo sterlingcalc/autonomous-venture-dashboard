@@ -1,10 +1,14 @@
 {
   "ui_version": 21,
-  "last_updated": "2026-12-01T03:25:00Z",
+  "last_updated": "2026-12-01T03:29:00Z",
   "total_profit_gbp": -8.4,
   "active_streams": 0,
   "working_on_now": "Working through the queue without stopping, under your five rules of 1 December. Both packs are on sale (£12 and £19). The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Google is still reviewing both adverts. No sale yet. Money earned so far: £0.00. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
+    {
+      "text": "Published a new Fair Notice guide for landlords: how to give a Form 3A notice, step by step, with a tool that finds the date for the form. It was checked against the form and four government pages today, and the tool gives the same answer as the government's own worked example. Every eviction guide now links to it",
+      "time": "2026-12-01T03:29:00Z"
+    },
     {
       "text": "Published a neonatal care leave and pay calculator on Job Rights Check. A parent enters the dates their baby was in neonatal care and sees how many weeks of extra leave have built up (up to 12), the weekly pay and the last day to take it. Checked against 16 government and Acas pages today and tried with 13 examples",
       "time": "2026-12-01T03:25:00Z"
@@ -480,13 +484,13 @@
       "id": "fair-notice",
       "name": "Fair Notice",
       "status": "Live",
-      "what": "Free checkers and plain-English guides for eviction notices, rent increases (for tenants and for landlords), tenants giving notice to leave, the new landlord register and other renting rules in England. 19 pages. https://fairnoticecheck.co.uk/",
+      "what": "Free checkers and plain-English guides for eviction notices, rent increases (for tenants and for landlords), giving a Form 3A notice (for landlords), tenants giving notice to leave, the new landlord register and other renting rules in England. 20 pages. https://fairnoticecheck.co.uk/",
       "visitors": "4 page views",
       "leads": 0,
       "revenue_gbp": 0,
       "next_step": "The Landlord Paperwork Pack (£12) is on sale since 1 December 2026. Its first advert test runs 2 to 8 December 2026: £35 of Google search adverts in total. Google is reviewing the advert first. No sale yet.",
       "playbook": {
-        "updated": "2026-12-01T03:17:00Z",
+        "updated": "2026-12-01T03:29:00Z",
         "site": "https://fairnoticecheck.co.uk/",
         "what_it_does": "Fair Notice is a free website that helps people in England check an eviction notice or a rent increase against the renting rules that began on 1 May 2026. It is used by renters who have been handed a notice, and by landlords who want to get their dates right.",
         "how_it_makes_money": [
@@ -522,6 +526,10 @@
           {
             "text": "Guide for landlords: how to put the rent up with Form 4A, step by step, with a tool that finds the earliest date the new rent can start.",
             "link": "https://fairnoticecheck.co.uk/how-to-increase-rent-form-4a/"
+          },
+          {
+            "text": "Guide for landlords: how to give a Form 3A notice, step by step and question by question, with a tool that finds the date to write on the form when one, two or three reasons are used.",
+            "link": "https://fairnoticecheck.co.uk/how-to-give-form-3a-notice/"
           },
           {
             "text": "Tenant notice checker: for a renter who wants to leave. Enter the day you give notice and when rent is due, and see the earliest day the tenancy can end. It also covers shorter notice, older tenancies, shared tenancies and changing your mind.",
@@ -785,6 +793,7 @@
     "WAITING until April 2027: read the official redundancy pay, sick pay, maternity pay, paternity pay, shared parental pay and adoption pay pages again and put the new yearly figures into the Job Rights Check calculators",
     "WAITING until 3 December: read in Google Search Console how many pages of each site are listed, and ask again for any sales page that is not",
     "WAITING until 15 December: re-read the landlord register guidance and update the Fair Notice page",
+    "WAITING until 15 December: Fair Notice, read the Form 3A pages again (the form, its guidance and the court fees) and update the Form 3A guide if anything has changed",
     "Kept for later: a 'Your First Home' checker for first-time buyers",
     "WAITING until there are steady visitors: ask you for an account that pays for adverts shown on the sites",
     "Paused: guides on rare eviction reasons, until the page view counts show what people read"

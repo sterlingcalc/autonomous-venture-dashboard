@@ -960,7 +960,7 @@ $('hrgo').addEventListener('click',function(){
 <p>Form 4A is for <b>private renting in England</b> only. The form says that for tenancies in the social rented sector you use Form 4 instead.</p>
 
 <h2>Step 1: talk to your tenant first</h2>
-<p>GOV.UK says you should first discuss any rent increase with your tenant, to make sure it is suitable for both of you. You still have to send Form 4A afterwards, even if you both agree.</p>
+<p>GOV.UK says you should first discuss any rent increase with your tenant, to make sure it is suitable for both of you. You still have to send Form 4A afterwards, even if you both agree. What to put in a letter before and with the form: <a href="../rent-increase-letter-to-tenant/">rent increase letter to a tenant</a>.</p>
 
 <h2>Step 2: choose a rent you can back up</h2>
 <ul>
@@ -2531,6 +2531,95 @@ $('depgo').addEventListener('click',function(){
                     (SRC_GROUNDS, "Grounds for possession: guidance for landlords and letting agents"),
                     (SRC_FORMS_PAGE, "Assured tenancy forms")],
     },
+    {
+        "path": "rent-increase-letter-to-tenant/",
+        "short": "Rent increase letter to a tenant",
+        "card": "What to say before you send Form 4A, what to put in the letter that goes with it, and what a letter can never do on its own. For landlords in England.",
+        "title": "Rent increase letter to a tenant: what to send with Form 4A",
+        "desc": "For private landlords in England: a letter cannot put the rent up by itself. What to say when you first talk about the rent, what to put in the cover letter with Form 4A, and the rules that apply.",
+        "h1": "Rent increase letter to a tenant: what to send with Form 4A",
+        "lead": "In England a letter on its own cannot put the rent up: since 1 May 2026 every increase needs Form 4A. A short letter still helps, first to talk the rent over and then to go with the form. This guide gives the official rules, and our own suggestions for each letter.",
+        "checked": "1 December 2026",
+        "checked_iso": "2026-12-01",
+        "facts": [("A letter alone", "Cannot put the rent up"),
+                  ("The form", "Form 4A, every time"),
+                  ("Notice", "At least 2 months"),
+                  ("How often", "Once a year, not in the first year")],
+        "tool": "",
+        "js": "",
+        "body": f"""
+<p>This guide is written for landlords. If you are a tenant who has been sent a rent increase, see <a href="../challenge-rent-increase/">how to challenge a rent increase</a> or try the <a href="../rent-increase-checker/">rent increase checker</a>.</p>
+
+<h2>A letter is not the notice</h2>
+<ul>
+<li><b>Form 4A, every time.</b> GOV.UK says you need to follow the section 13 process every time you increase the rent, even if you have already agreed the increase with your tenants. That process is Form 4A.</li>
+<li><b>At least 2 months.</b> GOV.UK says you must give the tenant the completed form at least 2 months before you want the increase to start.</li>
+<li><b>Once a year.</b> GOV.UK says you can only increase the rent once a year, and not in the first year of the tenancy.</li>
+<li><b>A rent review clause will not do it.</b> GOV.UK says that if an increase under a rent review clause was agreed before 1 May 2026 but takes effect after 1 May 2026, the increase will not apply.</li>
+</ul>
+<p>So the letters below go with the form. They never replace it. The full steps, and a tool for the start date, are in <a href="../how-to-increase-rent-form-4a/">how to put the rent up with Form 4A</a>.</p>
+
+<h2>Letter 1: talk about the rent first</h2>
+<p>GOV.UK says you should first discuss any rent increase with your tenant to make sure it is suitable for both of you. It does not say how. A short letter or message is one way to start. This is our own list, not a legal requirement:</p>
+<ol>
+<li><b>The rent now,</b> and the new figure you have in mind.</li>
+<li><b>Roughly when</b> you would like it to start, allowing for the 2 months' notice and the once-a-year rule.</li>
+<li><b>Why,</b> in a sentence or two. For example, the rents you have seen for similar homes nearby.</li>
+<li><b>An offer to talk,</b> and a date by when you would like to hear from them.</li>
+<li><b>That the formal notice will follow on Form 4A,</b> so the tenant is not surprised by it.</li>
+</ol>
+
+<h2>Letter 2: the cover letter with Form 4A</h2>
+<p>The official pages do not ask for a cover letter. We suggest one because the form is long and formal, and a few plain lines help the tenant read it. Our own list:</p>
+<ol>
+<li><b>That Form 4A is enclosed,</b> and that it is the official notice of a new rent.</li>
+<li><b>The new rent and the start date,</b> exactly as in questions 4.5 and 4.6 of the form. If the letter and the form ever differ, the form is the notice.</li>
+<li><b>That the present rent is still due</b> until the start date.</li>
+<li><b>How to pay the new amount,</b> if anything changes, such as a standing order.</li>
+<li><b>What the tenant can do.</b> The form itself tells them they can agree with you, in writing, to change or delay the increase, or ask the First-tier Tribunal to decide, as long as the tribunal gets their application before the start date.</li>
+<li><b>Your contact details.</b></li>
+</ol>
+<p>Keep a copy of both letters and of the form, and a note of how and when you gave them. The form says you need to be able to show that you served the notice on your tenant.</p>
+
+<h2>What a letter must not do</h2>
+<ul>
+<li><b>Say the rent has gone up</b> without Form 4A. GOV.UK says the process is needed every time.</li>
+<li><b>Give a different start date or amount</b> from the form.</li>
+<li><b>Tell the tenant they cannot challenge it.</b> If the tenant thinks the new rent is higher than the open market rent, GOV.UK says they can ask the First-tier Tribunal to decide what it should be.</li>
+<li><b>Change the form itself.</b> GOV.UK says that if you change the wording of the form, it may not be valid. Put anything extra in your letter instead.</li>
+</ul>
+
+<h2>Back the figure with evidence</h2>
+<ul>
+<li>GOV.UK describes the open market rent as the rent you would expect to get if you let the home again on the open market.</li>
+<li>Form 4A tells the tenant that the tribunal's figure might be higher or lower than yours, but that they will not have to pay more than the rent you first proposed.</li>
+<li>The tribunal's guidance says evidence from lettings that were actually agreed is stronger.</li>
+<li>Our suggestion: before you write, note three to five similar homes nearby, with the rent, the size and where you saw it. You do not have to send it, but you will have it if the tenant goes to the tribunal.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "No official page says a rent increase has to come with a letter, or what one should say. But GOV.UK does say to talk the increase over first, the dates on the form have to be right, and a tenant can take the figure to a tribunal. So the writing that helps is the friendly letter before, the checklist for the form, the cover letter with it, and a note of the rents you compared.", ["Letter: let's talk about the rent", "Checklist for Form 4A, question by question", "Cover letter to send with Form 4A", "Market rent evidence sheet, in case the tenant goes to the tribunal"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li>That a landlord must send a letter as well as Form 4A, or what one should say.</li>
+<li>That a landlord must give reasons for the increase.</li>
+<li>How to work out the market rent. They only say what it means.</li>
+</ul>
+""",
+        "faq": [("Can a landlord put the rent up with a letter?",
+                 "Not on its own, for a private tenancy in England. GOV.UK says a landlord needs to follow the section 13 process, which uses Form 4A, every time the rent goes up, even if the increase has already been agreed with the tenants."),
+                ("What should a rent increase letter say?",
+                 "Our suggestion: the rent now, the new rent and start date exactly as on Form 4A, that the present rent is due until then, how to pay, and that the tenant can agree a change in writing or ask the First-tier Tribunal to decide before the start date."),
+                ("Do I have to give a reason for a rent increase?",
+                 "The official pages we read do not say a landlord must. GOV.UK does say to discuss any increase with the tenant first, and a tenant who thinks the new rent is above the open market rent can ask the First-tier Tribunal to decide."),
+                ("How much notice does a landlord need to give for a rent increase?",
+                 "At least 2 months. GOV.UK says the completed Form 4A must reach the tenant at least 2 months before the increase starts, and the rent can only go up once a year, and not in the first year of the tenancy."),
+                ("Can I send the letter and Form 4A by email?",
+                 "The GOV.UK guide for landlords lists email only if that is allowed in the tenancy agreement. Otherwise it lists in person or by post. See how to put the rent up with Form 4A for the ways the form itself gives.")],
+        "sources": [(SRC_L_RENT, "Rent increases: a guide for landlords"),
+                    (SRC_FORMS, "Form 4A: Landlord's notice proposing a new rent"),
+                    (SRC_MR, "Apply for an open market rent determination")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -2867,7 +2956,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"landlord-checklist-renters-rights-act/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"landlord-checklist-renters-rights-act/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

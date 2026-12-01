@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 22:20 UTC: Fair Notice page on the rent increase letter
+
+- **New page for landlords:** [Rent increase letter to a tenant: what to send with Form 4A](https://fairnoticecheck.co.uk/rent-increase-letter-to-tenant/). It says plainly that a letter cannot put the rent up on its own, gives our own suggestions for a letter before the form and a cover letter with it (marked as ours), what a letter must not do, and how to back the figure with evidence.
+- **Checked today:** the GOV.UK rent increases guide for landlords, read again quote by quote. Form 4A every time, at least 2 months, once a year and not in the first year, talk it over first, and rent review clauses agreed before 1 May 2026.
+- **Leads to the pack:** "What to put in writing" names the four rent increase files in the Landlord Paperwork Pack and links to the sales page. Linked from the Form 4A guide. The sitemap changed, so search engines are told by the usual workflow.
+- Next on this line: replying to a tenant's pet request, then a record of how a notice was given.
+
 ## 2026-12-01 22:09 UTC: new Job Rights Check page, extending a probation period
 
 - **Job Rights Check: new page for small employers, "Extending a probation period: the rules, the timing and the letter"** (https://jobrightscheck.co.uk/extend-probation-period/). The Acas page on extensions was read again today. Its list of what to agree with the employee has five points: the fifth, the possible outcomes at the end, was missing on our probation page and is now there too. The page covers when an extension makes sense, confirming it before the first period ends, how long it can be, absence, family leave, and why it does not move the 6-month point. It ends with the four files from the Six-Month Rule Kit (£19) that fit. Nothing was spent.

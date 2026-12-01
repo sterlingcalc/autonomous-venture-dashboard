@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { keysFromSitemap, readCounter, summarise, applyToData } from "./page-views.mjs";
+import { keysFromSitemap, readCounter, readCounterPatiently, summarise, applyToData } from "./page-views.mjs";
 
 const reply = (status, body) => ({ status, ok: status >= 200 && status < 300, json: async () => body });
 const NOW = new Date("2026-12-01T04:40:00.123Z");
@@ -99,4 +99,23 @@ test("each sales page counts presses under the names the settings file lists", a
     }
     assert.ok(html.includes(`/hit/${site.space}/`), id);
   }
+});
+
+test("a 'too many requests' reply is waited out and asked again, and still an error if it never clears", async () => {
+  const waits = [];
+  const wait = async (ms) => { waits.push(ms); };
+  let calls = 0;
+  const busyTwice = async () => (++calls <= 2 ? reply(429, {}) : reply(200, { value: 7 }));
+  assert.equal(await readCounterPatiently("https://c.example", "space", "home", { fetcher: busyTwice, wait }), 7);
+  assert.deepEqual(waits, [12000, 12000]);
+  let asked = 0;
+  const alwaysBusy = async () => { asked++; return { ...reply(429, {}), headers: { get: (h) => (h === "retry-after" ? "3" : null) } }; };
+  waits.length = 0;
+  await assert.rejects(readCounterPatiently("https://c.example", "space", "home", { fetcher: alwaysBusy, wait, tries: 3 }), /replied 429/);
+  assert.equal(asked, 3);
+  assert.deepEqual(waits, [3000, 3000]);
+  // any other error is not retried
+  let once = 0;
+  await assert.rejects(readCounterPatiently("https://c.example", "space", "home", { fetcher: async () => { once++; return reply(500, {}); }, wait }), /replied 500/);
+  assert.equal(once, 1);
 });

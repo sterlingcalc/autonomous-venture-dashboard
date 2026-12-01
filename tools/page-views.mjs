@@ -26,7 +26,10 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DATA_FILE = path.join(ROOT, "data.json");
 const CONFIG_FILE = path.join(ROOT, "tools", "page-views.config.json");
 const TOP_PAGES = 5;      // how many of the most-read pages to list
-const PAUSE_MS = 500;     // the service allows 30 requests every 10 seconds; this keeps to 20
+const PAUSE_MS = 700;     // the service allows 30 requests every 10 seconds; this keeps to about 14
+const TRIES = 5;          // how many times one counter is asked for when the service says "too many requests"
+const WAIT_MS = 12000;    // how long to wait before asking again (the service's window is 10 seconds)
+const MAX_WAIT_MS = 30000; // never wait longer than this, whatever the service asks for
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -57,11 +60,32 @@ export function keysFromSitemap(xml, id, address = "") {
 export async function readCounter(service, space, key, fetcher = fetch) {
   const res = await fetcher(`${service}/get/${space}/${key}`, { headers: { accept: "application/json" } });
   if (res.status === 404) return 0;
-  if (!res.ok) throw new Error(`The counting service replied ${res.status} for "${key}".`);
+  if (!res.ok) {
+    const err = new Error(`The counting service replied ${res.status} for "${key}".`);
+    err.status = res.status;
+    const after = Number(res.headers && res.headers.get && res.headers.get("retry-after"));
+    if (Number.isFinite(after) && after > 0) err.retryAfterMs = Math.min(after * 1000, MAX_WAIT_MS);
+    throw err;
+  }
   const body = await res.json();
   const n = Number(body && body.value);
   if (!Number.isFinite(n) || n < 0) throw new Error(`The counting service gave no number for "${key}".`);
   return Math.floor(n);
+}
+
+// Reads one counter, and waits and tries again when the service says "too many requests" (a 429 reply).
+// The service counts requests for each internet address, and GitHub's machines share theirs, so a 429 can
+// come even when this script is reading slowly. On 1 December 2026 the count failed on its 31st counter.
+// Any other error, and a 429 on the last try, is still an error: nothing is guessed.
+export async function readCounterPatiently(service, space, key, { fetcher = fetch, wait = sleep, tries = TRIES } = {}) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await readCounter(service, space, key, fetcher);
+    } catch (err) {
+      if (err.status !== 429 || attempt >= tries) throw err;
+      await wait(err.retryAfterMs || WAIT_MS);
+    }
+  }
 }
 
 // Turns the counts for one site into the lines the dashboard shows. `presses` are counters that are not
@@ -114,12 +138,12 @@ async function main() {
     const xml = await readFile(path.join(ROOT, "sites", id, "sitemap.xml"), "utf8");
     const counts = {};
     for (const key of keysFromSitemap(xml, id, site.address)) {
-      counts[key] = await readCounter(service, site.space, key);
+      counts[key] = await readCounterPatiently(service, site.space, key);
       await sleep(PAUSE_MS);
     }
     const presses = [];
     for (const [key, what] of Object.entries(site.presses || {})) {
-      presses.push({ what: String(what), count: await readCounter(service, site.space, key) });
+      presses.push({ what: String(what), count: await readCounterPatiently(service, site.space, key) });
       await sleep(PAUSE_MS);
     }
     summaries[id] = summarise(counts, new Date(), presses);

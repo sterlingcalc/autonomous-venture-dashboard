@@ -12,7 +12,7 @@ All money figures in GBP. Newest first.
 - The page lists the dates the official pages have not given yet, so nobody takes a gap for a mistake.
 - The home page has a card for it and the site map lists it. The site has 16 pages now.
 - Proofread as plain text, the calendar files were checked, and the page was tried in a phone-sized test browser. The table was too narrow on a phone at first and was redrawn.
-- **Next in the queue:** a small paid kit of Word and Excel files for hosts, so the site has something to sell. Selling it will need a Stripe account for this business, which will be asked for when the kit is ready.
+- **Next in the queue:** write a small kit of Word and Excel files for hosts and keep it ready. It goes on sale only if the pages show readers, as planned on 1 Dec, so nothing is asked of the owner for it now.
 - No money moved.
 
 ## 2026-12-01 (08:07 UTC): Host Rules Check gets a page for guests

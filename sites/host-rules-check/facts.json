@@ -624,6 +624,27 @@
       "page_date": "First published 2 April 2026, last updated 6 October 2026",
       "how_read": "read word for word in the owner's browser",
       "read": "2026-12-01"
+    },
+    "visitorlevy_scot": {
+      "url": "https://visitorlevy.scot/visitorlevy/",
+      "name": "visitorlevy.scot: the national visitor levy service, front page",
+      "page_date": "no date on the page",
+      "how_read": "read word for word in the owner's browser",
+      "read": "2026-12-01"
+    },
+    "visitorlevy_scot_schemes": {
+      "url": "https://visitorlevy.scot/visitorlevy/pages/levy-scheme",
+      "name": "visitorlevy.scot: Levy Schemes",
+      "page_date": "no date on the page",
+      "how_read": "read word for word in the owner's browser",
+      "read": "2026-12-01"
+    },
+    "visitorlevy_scot_help": {
+      "url": "https://visitorlevy.scot/visitorlevy/pages/content/help",
+      "name": "visitorlevy.scot: Help Centre",
+      "page_date": "no date on the page",
+      "how_read": "read word for word in the owner's browser",
+      "read": "2026-12-01"
     }
   },
   "scotland_overall": {
@@ -993,13 +1014,14 @@
       "aberdeen_transitional",
       "aberdeen_guide",
       "aberdeen_faq",
-      "visitscotland"
+      "visitscotland",
+      "visitorlevy_scot_schemes"
     ],
     "rate_percent": 7,
     "start": "2027-04-01",
     "bookings_from": "2026-10-01",
     "night_cap": null,
-    "host_keeps_percent": null,
+    "host_keeps_percent": 2.5,
     "approved_on": "2025-08-06",
     "first_return": "July 2027",
     "returns": "every 3 months: July, October, January and April",
@@ -1046,7 +1068,8 @@
       "g_advise": "Advise the traveller that the levy will normally need to be paid and that an application for a refund can then be made to Aberdeen City Council, with evidence of eligibility.",
       "g_disability": "If you receive a qualifying disability-related benefit, you may be exempt from the Aberdeen Visitor Levy. Someone staying with you in the same accommodation may also be exempt. The levy normally cannot be deducted when you book; you will need to reclaim it from Aberdeen City Council after your stay.",
       "g_toolkit": "Providers should avoid offering legal or tax advice, interpreting individual eligibility or promising that levy funding will support a particular project.",
-      "g_pack": "This pack provides general information for corporate travel buyers and travel-trade partners. It does not constitute legal or tax advice."
+      "g_pack": "This pack provides general information for corporate travel buyers and travel-trade partners. It does not constitute legal or tax advice.",
+      "portal_keep": "Accommodation providers will keep 2.5% of the money collected to offset some of the costs involved."
     },
     "covered": [
       "hotels",
@@ -1061,7 +1084,6 @@
       "caravan and camp sites"
     ],
     "official_pages_do_not_say": [
-      "The share a host may keep for costs. VisitScotland's page says Aberdeen hosts keep a percentage but gives no figure, and the council's questions and answers of 14 September 2026 do not mention it.",
       "The exact return deadlines. The council says it will publish them before the first return is due.",
       "Which disability benefits count for the exemption, and how a visitor claims the money back. The council's guide says to check its current visitor guidance.",
       "What to do when a guest who has stayed is later refunded. The council's questions and answers say to keep clear records and follow its guidance once published.",
@@ -1141,6 +1163,10 @@
       "a window decal",
       "a counter display",
       "an information display covering disability-related exemptions"
+    ],
+    "host_keeps_from": "visitorlevy.scot, the national returns service (its Levy Schemes page and Help Centre). The council's own pages read on 1 Dec 2026 give no figure.",
+    "where_the_pages_differ": [
+      "The council's own pages that we read do not give the share a host may keep. The figure of 2.5% comes from visitorlevy.scot, the national service hosts send returns through."
     ]
   },
   "stirling": {
@@ -2053,8 +2079,6 @@
     }
   },
   "not_read_yet": [
-    "visitorlevy.scot itself (the national service for returns).",
-    "Edinburgh's penalty framework (approved 26 May 2026): not found on the council's visitor levy pages on 1 Dec 2026; try the committee papers. Its appeals process page was read that day.",
     "Aberdeen's information for visitors (who is exempt). Its guide and its questions and answers were read on 1 Dec 2026.",
     "Stirling's 'Business Levy Leaflet' and the FAQ document its paper for hosts mentions. Its final scheme PDF and its information-for-providers PDF were read on 1 Dec 2026.",
     "England: the House of Commons debate of 13 April 2026 on registering short-term holiday lets (Hansard would not open for the lab's reader)."
@@ -2250,7 +2274,10 @@
       "wales_file_pay",
       "wales_when_to_pay",
       "wales_before",
-      "edin_penalty_framework"
+      "edin_penalty_framework",
+      "visitorlevy_scot",
+      "visitorlevy_scot_schemes",
+      "visitorlevy_scot_help"
     ],
     "quotes": {
       "vs_faq_keep": "As standard good practice you should keep all necessary records for at least five years",
@@ -2314,7 +2341,37 @@
       "vs2_seasonal": "Seasonal touring pitches, however, are not in scope.",
       "vs2_barter": "Where no financial transaction takes place, the visitor levy does not apply.",
       "vs2_offer": "Where a promotional offer reduces the price paid by the visitor, the levy is applied to the total accommodation amount actually paid.",
-      "vs2_not_legal": "VisitScotland will respond to enquiries and give general advice where possible but this is not definitive legal advice."
+      "vs2_not_legal": "VisitScotland will respond to enquiries and give general advice where possible but this is not definitive legal advice.",
+      "vl_operated": "visitorlevy.scot is the national online visitor levy portal operated by the Improvement Service on behalf of Scottish local authorities.",
+      "vl_bis": "If you are an accommodation provider, you pay Non-Domestic Rates/Business Rates and your business property is based in a Council area that operates a visitor levy scheme then you should sign in via bisaccount.scot.",
+      "vl_mygov": "If you are an accommodation provider who does not pay Non-Domestic Rates/Business Rates but you operate a Short-Term Let then you should sign in via mygovscot myaccount.",
+      "vl_2fa": "Some services mandate the use of Two-Factor Authentication – including visitorlevy.scot.",
+      "vl_notify": "Each council will notify accommodation providers in their area when they can start to register on the platform, and may issue you with a code which will speed up the registration process.",
+      "vl_too_early": "If you try to register too early, you will be unable to register your property.",
+      "vl_one_login": "You only need one login to manage all your properties on visitorlevy.scot.",
+      "vl_pending": "Your property will be shown as pending until the verification request has been approved by the local authority. Please allow up to 5 working days.",
+      "vl_pending_returns": "You will be unable to submit any returns until it has been approved.",
+      "vl_checkout": "Please record the revenue according to the check out date.",
+      "vl_closure": "If a temporary closure of more than a full quarter is approved, returns will not be required for the approved closure period.",
+      "vl_no_closure": "Without an approved temporary closure in place, a return must still be submitted for that quarter.",
+      "vl_amend_unpaid": "If you have submitted the return but have not yet made payment, you can amend any of the information you previously provided and resubmit.",
+      "vl_amend_paid": "If you have already paid and need to make changes, you can request an additional return form, where you will be asked to provide the updated details.",
+      "vl_accommodation_only": "This figure should be the cost of accommodation only.",
+      "vl_net": "This amount should be net of VAT.",
+      "vl_included": "It would be expected that where other services that are routinely included in the room/property price (and visitors are therefore not given the option to opt out of for a reduced rate), you should include these as part of this figure.",
+      "vl_prepaid": "A booking which has been paid for in part or in full before the cut off date is exempt from the levy.",
+      "vl_card": "you can pay up to 14 transactions in one go, up to a limit of £100,000",
+      "vl_bacs": "Bear in mind BACS payments can be slower to arrive and to get reconciled.",
+      "vl_interest": "Interest is added daily to late return and penalty payments, as set out in the Visitor Levy (Scotland) Act 2024",
+      "vl_penalty_vary": "Penalty amounts will vary by Local Authority, as each sets its own policy.",
+      "vl_excuse": "Penalties may be waived if the business can demonstrate a reasonable excuse.",
+      "vl_retention_note": "Note: This is a % of the visitor levy collected, not a % of the total liable revenue.",
+      "vl_exemptions": "Exemptions are not handled on this platform.",
+      "vl_collected": "The levy will be collected either at the time of booking or at check-in.",
+      "vl_example_14": "Payment of the levy collected in that period and detailed in the corresponding return must be paid by 14th August.",
+      "vl_home_edinburgh": "From 24 July 2026, a levy of 5% on overnight accommodation will be applied to the first 5 consecutive nights', for stays booked after 24 July 2026.",
+      "vl_schemes_edinburgh": "Stays on or after 24 July 2026 which were booked and paid for (in part or full) before 1 October 2025 will not be subject to the levy.",
+      "vl_more_guides": "Once signed in, more guides will become available."
     },
     "edinburgh_records_list": [
       "details of any overnight stays during the period to which the return relates in respect of which levies become payable by the liable person;",
@@ -2362,10 +2419,13 @@
       "for 32 nights or more from 1 booking"
     ],
     "where_the_pages_differ": [
-      "Wales: the Welsh Government's record keeping page lists 'number of guests' for each stay, while its checklist for Cardiff lists 'number of visitors'. Both were read on 1 December 2026."
+      "Wales: the Welsh Government's record keeping page lists 'number of guests' for each stay, while its checklist for Cardiff lists 'number of visitors'. Both were read on 1 December 2026.",
+      "The national service's front page says Edinburgh's levy is for 'stays booked after 24 July 2026'. Its own Levy Schemes page, and the council, say the stays left out are those booked and paid for, in part or in full, before 1 October 2025.",
+      "The national service's Help Centre table gives 13 August as the day to pay for the April to June quarter. The example under the table says 14 August.",
+      "The national service's Help Centre says an older booking is left out only if the payment made before the cut-off day was non-refundable. Aberdeen City Council's own page speaks of a payment of any amount, including a deposit, and does not mention refunds. Go by your own council's page."
     ],
     "official_pages_do_not_say": [
-      "The exact return deadlines for Aberdeen and West Dunbartonshire, and Glasgow's after the first quarter. Aberdeen says it will publish its dates before the first return is due. Glasgow's User Guide gives the first quarter only.",
+      "The exact return deadlines for Aberdeen and West Dunbartonshire, and Glasgow's after the first quarter. Aberdeen says it will publish its dates before the first return is due. Glasgow's User Guide gives the first quarter only. The national service's Help Centre gives one timetable for every quarter, shown above, and does not name the councils it covers.",
       "How long records must be kept in West Dunbartonshire. VisitScotland's FAQs give at least five years as good practice.",
       "Which of Edinburgh's penalties have been used so far. Its penalty framework has no date, and the council's page calls it a list of potential penalties.",
       "Glasgow's penalty amounts. Its User Guide, dated October 2025, says it will be revised once the rate of penalties has been approved.",
@@ -2375,7 +2435,9 @@
       "The name of the Welsh online service, or whether a return can be sent on paper.",
       "An official layout for a host's own records. No page we read gives one."
     ],
-    "still_to_read": [],
+    "still_to_read": [
+      "The guides on sending a return, paying and closing a property on visitorlevy.scot. The site says more guides become available once signed in, and we do not sign in."
+    ],
     "vs_registration_asks_for": [
       "accommodation type (for example hotel, B&B, campsite, self-catering, hostel)",
       "number of units or rooms",
@@ -2398,6 +2460,62 @@
       "Use clear, factual representations with documents to support your case",
       "Confirm the correct contact point at the local authority before submitting any request",
       "Seek professional advice if required"
+    ],
+    "portal_key_dates": [
+      {
+        "quarter": "Quarter 1",
+        "period": "1 April to 30 June",
+        "send": "1 July to 30 July (23:59)",
+        "pay_by": "13 August (23:59)"
+      },
+      {
+        "quarter": "Quarter 2",
+        "period": "1 July to 30 September",
+        "send": "1 October to 30 October (23:59)",
+        "pay_by": "13 November (23:59)"
+      },
+      {
+        "quarter": "Quarter 3",
+        "period": "1 October to 31 December",
+        "send": "1 January to 30 January (23:59)",
+        "pay_by": "13 February (23:59)"
+      },
+      {
+        "quarter": "Quarter 4",
+        "period": "1 January to 31 March",
+        "send": "1 April to 30 April (23:59)",
+        "pay_by": "14 May (23:59)"
+      }
+    ],
+    "portal_prepaid_booking_must_have": [
+      "specific dates (not a month, a week or a season)",
+      "a precise number of rooms",
+      "a stated room price for each night"
+    ],
+    "portal_prepaid_payment_must_be": [
+      "a tangible amount",
+      "directly attributable to a room or rooms",
+      "non-refundable (a refundable deposit does not count)"
+    ],
+    "portal_retention_percent": {
+      "Edinburgh": 2,
+      "Glasgow": 1.5,
+      "Aberdeen": 2.5,
+      "Stirling": 3,
+      "West Dunbartonshire": 1.5
+    },
+    "portal_pay_by_in_our_words": [
+      "by card (through GOV.UK Pay)",
+      "by 'Pay by Bank' (confirmed in your own banking app)",
+      "by BACS bank transfer"
+    ],
+    "portal_penalties_for_in_our_words": [
+      "not sending a return by the deadline",
+      "not paying the levy on time",
+      "not keeping records",
+      "not complying with a notice or obstructing an officer",
+      "giving inaccurate information or documents",
+      "continuing not to comply"
     ]
   },
   "latest_changes": {

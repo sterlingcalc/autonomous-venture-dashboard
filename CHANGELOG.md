@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 09:35 UTC: Host Rules Check, the national returns service for Scotland read and added
+
+- **What was read.** The public pages of visitorlevy.scot, the one service every Scottish host sends returns and payments through: its front page, its list of levy schemes and all 41 answers in its Help Centre. Read word for word in the owner's browser, with no sign-in. The pages carry no date.
+- **A figure the council's own pages do not give.** The service says hosts in Aberdeen "will keep 2.5% of the money collected". The Aberdeen guide, the levy calculator, the side-by-side table and the page for guests now show 2.5%, each time saying it is the national service's figure and that the council's own pages give none.
+- **Added to the records and returns page,** in a new part "What the national service's own help pages say": which sign-in to use (one for hosts who pay business rates, another for short-term lets that do not); that each council tells hosts when they can sign up; one timetable for the year (send the return by the 30th of the month after the quarter, pay by the 13th or 14th of the month after that); the check-out date decides which quarter a stay goes in; what figure to enter; how to correct a return; asking for a temporary closure; three ways to pay; what penalties are for, and that interest is added daily.
+- **Three differences shown plainly on the page:** the service's front page gives a wrong booking cut-off for Edinburgh, while its own schemes page and the council give 1 October 2025; its timetable says pay by 13 August and the example under it says 14 August; and it says a payment made before the cut-off must be non-refundable, while Aberdeen's own page speaks of any amount including a deposit.
+- **Not read:** the step-by-step guides that only show after signing in.
+- **Checked:** read through as plain text, tried at phone width, the calculator tried for Aberdeen, and no broken links between our own pages.
+- **The book for hosts and the host kit** (both in the private folder, neither published) were changed to match and rebuilt. The book is now 89 pages.
+- **Spend:** £0.00.
+
 ## 2026-12-01 09:30 UTC: Host Rules Check, Wales and Cardiff guides now cover the tax office's detailed guidance on the levy
 
 - **What was read.** The Welsh Revenue Authority's "Technical Visitor Levy guidance for visitor accommodation providers" (19 parts, first published 2 April 2026, parts last updated 6 October 2026). The five parts that matter most to a host were read word for word in the owner's browser: bookings made before the levy, who pays, working out the levy, refunds and returns.

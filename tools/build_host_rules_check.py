@@ -445,7 +445,7 @@ AB_P = {
 ab_examples = "\n".join(f'<tr><td>{e(r["what"])}</td><td>{e(r["booked"])}</td><td>{e(r["paid"])}</td><td>{e(r["first_night"])}</td><td class="n" style="white-space:normal">{e(r["levy"])}</td></tr>' for r in AB["council_examples"])
 ab_body = f"""<h1>Aberdeen visitor levy: what hosts must do before {day(AB["start"])}</h1>
 <p class="lead">Aberdeen's visitor levy starts on {day(AB["start"])}. At {AB["rate_percent"]}% of the accommodation cost before VAT it is the highest of the five rates on VisitScotland's list of approved schemes, and it is charged for every night. Bookings taken since {day(AB["bookings_from"])} for stays after the start day already count.</p>
-{facts_dl([("Rate", "7% of the accommodation cost, before VAT"), ("Starts", day(AB["start"])), ("Bookings that count", "Made on or after " + day(AB["bookings_from"]) + ", and earlier ones with nothing paid before then"), ("Limit on nights", "None: every night"), ("Returns", "Every 3 months, within 30 days"), ("First return", "July 2027"), ("Keep records", "5 years from the day the return is made")])}
+{facts_dl([("Rate", "7% of the accommodation cost, before VAT"), ("Starts", day(AB["start"])), ("Bookings that count", "Made on or after " + day(AB["bookings_from"]) + ", and earlier ones with nothing paid before then"), ("Limit on nights", "None: every night"), ("Returns", "Every 3 months, within 30 days"), ("First return", "July 2027"), ("Host keeps", f'{AB["host_keeps_percent"]:g}% of the levy, the national service says'), ("Keep records", "5 years from the day the return is made")])}
 {booking_tool(AB_P)}
 <h2 id="summary">The levy in the council's words</h2>
 {says(AB_C, AQ["summary"])}
@@ -506,6 +506,7 @@ ab_body = f"""<h1>Aberdeen visitor levy: what hosts must do before {day(AB["star
 <li><b>Send it within 30 days.</b> "{e(AQ["window"])}"</li>
 <li><b>Keep proof of booking and payment dates.</b> "{e(AQ["evidence"])}"</li>
 <li><b>Keep your records for 5 years.</b> "{e(AQ["faq_records"])}"</li>
+<li><b>Keep {AB["host_keeps_percent"]:g}% of the levy towards your costs.</b> The council's own pages that we read give no figure. The national service hosts send returns through, visitorlevy.scot, says of Aberdeen on its page of {a("visitorlevy_scot_schemes", "levy schemes")}: "{e(AQ["portal_keep"])}"</li>
 <li><b>Do not judge exemptions yourself.</b> The guide's notes for hosts say: "{e(AQ["g_toolkit"])}"</li>
 </ul>
 <p><b>If you get it wrong.</b> The questions and answers say: "{e(AQ["faq_wrong"])}" They give no penalty amounts.</p>
@@ -943,7 +944,7 @@ CALC_C = {
                 "when": f"Glasgow's levy starts on {day(GL['start'])}. It is charged for every night of the stay.", "extra": []},
     "Aberdeen": {"kind": "pct", "rate": AB["rate_percent"], "cap": None, "keep": keep_line(AB), "path": "../aberdeen-visitor-levy/",
                  "when": f"Aberdeen's levy starts on {day(AB['start'])}. It is charged for every night the accommodation is occupied.",
-                 "keepLine": f"The council's pages did not say on {CHECKED} what share a host may keep for costs.", "extra": []},
+                 "extra": ["The 2.5% is the figure that visitorlevy.scot, the national returns service, gives for Aberdeen. The council's own pages that we read give no figure."]},
     "Stirling": {"kind": "pct", "rate": ST["rate_percent"], "cap": None, "keep": keep_line(ST), "path": "../stirling-visitor-levy/",
                  "when": f"Stirling's levy starts on {day(ST['start'])}. You collect it for every night.",
                  "extra": ["Stirling Council says a guest on one booking of more than 7 nights can apply to the council for a refund after 7 paid nights. That does not change what you collect.",
@@ -1073,7 +1074,7 @@ calc_faq = [
     ("How do I work out the visitor levy on a booking in Scotland?", "Take the price of the accommodation only, before VAT, and multiply it by the council's rate: 5% in Edinburgh, 5% in Glasgow from 25 January 2027, 7% in Aberdeen from 1 April 2027, 3% in Stirling from 14 June 2027 and 5% in West Dunbartonshire from 1 July 2027. In Edinburgh the levy is payable for a maximum of 5 consecutive nights for each booking."),
     ("Is the levy worked out on the price with VAT or without?", "Without. Edinburgh and Glasgow say their levy is charged net of VAT, and Aberdeen, Stirling and West Dunbartonshire say it is charged before VAT."),
     ("How is the visitor levy worked out in Wales?", "It is a fixed amount for each person for each night: £1.30 for guests of all ages in most accommodation, and 75 pence for adults staying in a tent on a camping pitch or a shared room in a hostel, bunkhouse, bothy or dormitory. So far only Cardiff will charge it, from 1 April 2027."),
-    ("Can I keep part of the levy for my costs?", f"In Scotland, yes, in four of the five schemes we have read: 2% of the levy in Edinburgh, 1.5% in Glasgow, 3% in Stirling and 1.5% in West Dunbartonshire. Aberdeen's pages did not give a figure on {CHECKED}."),
+    ("Can I keep part of the levy for my costs?", f"In Scotland, yes: 2% of the levy in Edinburgh, 1.5% in Glasgow, 3% in Stirling, 1.5% in West Dunbartonshire and 2.5% in Aberdeen. Aberdeen's figure comes from visitorlevy.scot, the national returns service. The council's own pages did not give one on {CHECKED}."),
     ("Does the levy apply to meals, parking or other extras?", "No. Each of the five Scottish councils says the levy is on the accommodation only. Aberdeen, for example, says it will not apply to extras such as meals, drinks, parking or transport."),
     ("Does the calculator tell me whether a booking counts?", "No. It works out the amount only. Each place has a day from which bookings count, so use the booking checker on that place's guide first."),
 ]
@@ -1909,7 +1910,7 @@ gu_body = f"""<h1>The visitor levy on your bill: what it is, and who can claim i
 {facts_dl([("Who decides it", "The local council"), ("Who collects it", "The place you stay"), ("Who it is paid to", "The council"), ("Can the host take it off?", "Not usually in Scotland. Refunds come from the council"), ("In the price you were shown?", "In Scotland it must be")])}
 <h2 id="what">What it is</h2>
 <p>A visitor levy, sometimes called a tourism tax, is a charge that a local council can choose to put on paid overnight stays. Each council decides whether to have one, where it applies and how much it is. The place you stay collects it and pays it over to the council.</p>
-<p>It is not a fee your host has made up. In four of the five Scottish schemes the host may keep a small share towards the cost of collecting it: {ED["host_keeps_percent"]}% of the levy in Edinburgh, {GL["host_keeps_percent"]}% in Glasgow, {ST["host_keeps_percent"]}% in Stirling and {WD["host_keeps_percent"]}% in West Dunbartonshire. The rest goes to the council.</p>
+<p>It is not a fee your host has made up. In the five Scottish schemes the host may keep a small share towards the cost of collecting it: {ED["host_keeps_percent"]}% of the levy in Edinburgh, {GL["host_keeps_percent"]}% in Glasgow, {AB["host_keeps_percent"]:g}% in Aberdeen, {ST["host_keeps_percent"]}% in Stirling and {WD["host_keeps_percent"]}% in West Dunbartonshire. The rest goes to the council.</p>
 <h2 id="how-much">How much, place by place</h2>
 <div class="tablewrap"><table>
 <thead><tr><th>Place</th><th>How much</th><th>When</th><th>Limit on nights</th></tr></thead>
@@ -2171,6 +2172,26 @@ rr_body = f"""<h1>Visitor levy records and returns: what to keep and when to sen
 <p><b>Signing up.</b> The FAQs say registering on the national service asks for:</p>
 {ul(RR["vs_registration_asks_for"])}
 <p><b>If you own a holiday home on a park and sublet it.</b> {VSF}: "{e(RQ["vs2_park_owner"])}"</p>
+<h3 id="portal">What the national service's own help pages say</h3>
+<p>The service itself has public pages for hosts: a {a("visitorlevy_scot_help", "Help Centre")} and a list of {a("visitorlevy_scot_schemes", "levy schemes")}. They carry no date. It describes itself this way: "{e(RQ["vl_operated"])}"</p>
+<p><b>Which sign-in to use.</b> "{e(RQ["vl_bis"])}" "{e(RQ["vl_mygov"])}" The service asks for a second security step: "{e(RQ["vl_2fa"])}"</p>
+<p><b>When you can sign up.</b> "{e(RQ["vl_notify"])}" "{e(RQ["vl_too_early"])}" One account covers places in more than one council area: "{e(RQ["vl_one_login"])}"</p>
+<p><b>After you add a property.</b> "{e(RQ["vl_pending"])}" "{e(RQ["vl_pending_returns"])}"</p>
+<p><b>The timetable.</b> The Help Centre gives one set of dates for every year:</p>
+<div class="tablewrap"><table>
+<tr><th>Quarter</th><th>Stays between</th><th>Send the return</th><th>Pay by</th></tr>
+{"".join(f'<tr><td>{e(r["quarter"])}</td><td>{e(r["period"])}</td><td>{e(r["send"])}</td><td class="n">{e(r["pay_by"])}</td></tr>' for r in RR["portal_key_dates"])}
+</table></div>
+<p><b>Which quarter a stay goes in.</b> "{e(RQ["vl_checkout"])}"</p>
+<p><b>The figure to enter.</b> "{e(RQ["vl_accommodation_only"])}" "{e(RQ["vl_net"])}" Extras the guest cannot opt out of stay in: "{e(RQ["vl_included"])}"</p>
+<p><b>Bookings from before the cut-off day.</b> "{e(RQ["vl_prepaid"])}" It says the booking must have {", ".join(RR["portal_prepaid_booking_must_have"][:-1])} and {RR["portal_prepaid_booking_must_have"][-1]}, and the payment must be {", ".join(RR["portal_prepaid_payment_must_be"][:-1])} and {RR["portal_prepaid_payment_must_be"][-1]}. Your council's own page is the one that counts: see the guide for your place.</p>
+<p><b>What you may keep.</b> The Help Centre lists the share each council lets a host keep: {", ".join(f"{k} {v:g}%" for k, v in RR["portal_retention_percent"].items())}. "{e(RQ["vl_retention_note"])}"</p>
+<p><b>If you are shut for more than a quarter.</b> You can ask for a temporary closure on the service. "{e(RQ["vl_closure"])}" "{e(RQ["vl_no_closure"])}"</p>
+<p><b>If you made a mistake on a return.</b> "{e(RQ["vl_amend_unpaid"])}" "{e(RQ["vl_amend_paid"])}"</p>
+<p><b>Ways to pay.</b> The Help Centre lists three: {", ".join(RR["portal_pay_by_in_our_words"][:-1])} and {RR["portal_pay_by_in_our_words"][-1]}. By card, "{e(RQ["vl_card"])}". On BACS: "{e(RQ["vl_bacs"])}"</p>
+<p><b>If you are late.</b> The Help Centre says a council may issue a penalty for {", ".join(RR["portal_penalties_for_in_our_words"][:-1])} and {RR["portal_penalties_for_in_our_words"][-1]}. "{e(RQ["vl_penalty_vary"])}" "{e(RQ["vl_excuse"])}" And: "{e(RQ["vl_interest"])}".</p>
+<p><b>Exemptions.</b> "{e(RQ["vl_exemptions"])}" It sends hosts to their council's website.</p>
+<p>The step-by-step guides to sending a return are behind the sign-in: "{e(RQ["vl_more_guides"])}" We have not read them.</p>
 <h3 id="reviews">If you disagree with a council's decision</h3>
 <p>The FAQs describe two steps. "{e(RQ["vs2_appeal_review"])}" "{e(RQ["vs2_appeal_tribunal"])}" They recommend that hosts:</p>
 {ul(RR["vs_appeal_actions"])}

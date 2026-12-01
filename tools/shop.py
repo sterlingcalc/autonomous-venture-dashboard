@@ -211,6 +211,26 @@ def fit(site, up):
             'b.classList.remove(\'hidden\');}</script>\n')
 
 
+def writing(site, up, para, files):
+    """'What to put in writing' on a page for the people the pack is for: one useful paragraph that stays free
+    (every fact in it must already be on that page), then the files in the pack that do that writing, and one button
+    to the sales page (not straight to Stripe, for the same reasons as fit()). Without a pack on sale only the
+    paragraph is shown. `files` are names from COPY[site]["inside"], so they stay true to the pack."""
+    inside = {x for _, xs in COPY[site]["inside"] for x in xs}
+    bad = [f for f in files if f not in inside]
+    if bad:
+        raise SystemExit(f"shop.writing: not in the pack's list: {bad}")
+    h = f'<h2 id="in-writing">What to put in writing</h2>\n<p>{para}</p>\n'
+    if not on_sale(site):
+        return h
+    c, t = CFG[site], COPY[site]
+    kind = "kit" if "Kit" in c["name"] else "pack"
+    return (h + f'<div class="sample"><p><b>{e(t["try_who"])}</b> The {e(c["name"])} ({price(site)}) has this writing ready to edit:</p><ul>'
+            + "".join(f"<li>{e(x)}</li>" for x in files)
+            + f'</ul><p><a class="buy" href="{up}{c["folder"]}/">See the {kind}, {price(site)}</a></p>'
+            f'<p class="buynote">Files you can edit, in Word and Excel. One of them is free to try on that page.</p></div>\n')
+
+
 def nav(site, up):
     c = CFG[site]
     return f'<a href="{up}{c["folder"]}/">{e(COPY[site]["nav"])}</a>' if on_sale(site) else ""

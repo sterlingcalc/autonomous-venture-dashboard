@@ -711,6 +711,7 @@ g2 = f"""
 <li><b>Notice periods do not change.</b> Keep looking at both the legal minimum and what the contract says.</li>
 </ul>
 
+{shop.writing(SITE_ID, "../", "Three things are worth having on paper before 1 January 2027. First, a list of every start date and the day each person reaches 6 months. Second, your dismissal and disciplinary rules: GOV.UK says you must set them out in writing. Third, a note of each probation review, warning and meeting, made at the time, so you can show the reason and the process if you are asked. If you do dismiss someone during probation, Acas says to give the reasons in writing.", ["Staff start dates tracker in Excel: who is protected, and from when", "Probation review record", "Fair dismissal checklist to tick through before any decision", "Letter: dismissal with notice"])}
 <h2>A short list to work through</h2>
 <p>This is our own plain checklist, built from the official points above. It is not a legal requirement.</p>
 <ol>
@@ -4067,6 +4068,7 @@ g_pb = f"""
 <li>The government says: if you use a contractual probation period, consider how it will work with a 6-month qualifying period. Our <a href="../employers-unfair-dismissal-2027/">guide for small employers</a> has the rest.</li>
 </ul>
 
+{shop.writing(SITE_ID, "../", "Acas says four parts of probation belong in writing: the terms of the probation, in the written statement or the contract if there is one; a record of each review, shared with the employee after the meeting; a pass, confirmed in a letter or email; and any extension, which the employer should tell the employee about in writing before the original probation period ends. A dismissal during probation should come with the reasons in writing too.", ["Probation plan for a new starter", "Probation review record", "Letter: probation passed", "Letter: probation extended"])}
 <h2>A short list for employers</h2>
 <p>This is our own plain checklist, built from the official points above. It is not a legal requirement.</p>
 <ol>
@@ -4298,6 +4300,7 @@ g_fd = f"""
 <li>Acas says an employer that goes ahead without the employee should tell them, and give them the chance to send a written statement.</li>
 </ul>
 
+{shop.writing(SITE_ID, "../", "The Acas Code and Acas's own guide ask for writing at almost every step: rules and procedures set down in writing; a letter telling the employee what the problem is and what could happen, with copies of any written evidence; notes taken at the meeting; the decision in writing; and the result of any appeal in writing. The Code also says employers would be well advised to keep a written record of any disciplinary case.", ["Letter: invitation to a formal meeting, with the right to be accompanied", "Formal meeting notes", "Letter: written warning", "Letter: dismissal with notice"])}
 <h2>When you dismiss</h2>
 <p>The Code says the employee should be told as soon as possible:</p>
 <ul>

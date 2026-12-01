@@ -4,6 +4,10 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 22:02 UTC: Job Rights Check employers' pages say what to put in writing
+
+- **Job Rights Check: the three pages for employers now end with "What to put in writing".** On the pages for small employers before 1 January 2027, probation periods and dismissing fairly, one paragraph stays free and uses only facts already on that page (GOV.UK and Acas). Under it, a box names the four files from the Six-Month Rule Kit (£19) that do that writing, with a button to the sales page. The button goes to the sales page rather than straight to Stripe, so buyers see who is selling, how buying works and the money-back promise. Tried at phone size. Nothing was spent.
+
 ## 2026-12-01 22:00 UTC: Fair Notice checkers point landlords at the files that fit
 
 - **Fair Notice: the two checkers now point landlords at the files that fit their answer.** Once the eviction notice checker or the rent increase checker has given its free answer, a box under it ("Are you the landlord?") lists the three files from the Landlord Paperwork Pack (£12) that fit: the Form 4A checklist, cover letter and market rent evidence sheet after a rent increase answer; the three arrears letters, the arrears log and the repayment plan after an arrears reason (Grounds 8, 10 and 11); the Form 3A checklist, cover letter and notice record after any other reason. One button goes to the sales page, with a link to the free arrears letter. It goes to the sales page rather than straight to Stripe, because that page shows who the seller is, how buying works and the money-back promise, and so the advert tests still read buy presses on the sales page alone. The free answer is unchanged. Tried at phone size. Nothing was spent.

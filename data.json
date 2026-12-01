@@ -1,10 +1,14 @@
 {
   "ui_version": 25,
-  "last_updated": "2026-12-01T22:00:31Z",
+  "last_updated": "2026-12-01T22:02:31Z",
   "total_profit_gbp": -12.6,
   "active_streams": 0,
   "working_on_now": "New focus since the evening of 1 December: no new websites, addresses or books until one business has made £100 of profit. All work now goes into bringing visitors and buyers to Fair Notice and Job Rights Check, then the other two sites. Paused until then: the third book, the kit for holiday-let hosts, and every new-business idea. The lab now works only in the cloud and no longer uses your laptop or browser, so three things wait on you under 'Needs your input': check the two Google adverts (they begin on 2 December, £35 each, about £5 a day), ask Google to list ten pages, and add both sites to Bing. No sale yet: money earned so far £0.00. Lab capital: £500.00 put in, £12.60 spent, £487.40 left.",
   "completed_today": [
+    {
+      "text": "Job Rights Check: the three pages for employers now say what to put in writing and name the files in the kit that do it",
+      "time": "2026-12-01T22:02:31Z"
+    },
     {
       "text": "Fair Notice: after each checker's answer, landlords now see the three files from the pack that fit it, with a link to the pack and the free letter",
       "time": "2026-12-01T22:00:31Z"
@@ -1247,7 +1251,7 @@
       "revenue_gbp": 0,
       "next_step": "No sale yet. 141 page views so far, 10 of them on the kit's sales page; the buy button has not been pressed. Next: a link to the free sample letter under the checker's result, then the first advert test, 2 to 8 December (£35 of Google search adverts in total).",
       "playbook": {
-        "updated": "2026-12-01T21:57:23Z",
+        "updated": "2026-12-01T22:02:31Z",
         "site": "https://jobrightscheck.co.uk/",
         "what_it_does": "Job Rights Check is a free website with calculators and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, how probation periods fit with them, the steps for dismissing someone fairly, the time limit for making a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. It is used by people who have lost a job, are being made redundant, are off sick, are leaving a job, are having or adopting a child, want to check their holiday or their pay, or are in their first two years in a job, and by small employers who want to get their dates and sums right.",
         "how_it_makes_money": [
@@ -1280,15 +1284,15 @@
             "link": "https://jobrightscheck.co.uk/first-six-months-in-a-job/"
           },
           {
-            "text": "Guide, 'Small employers: what to do before 1 January 2027': which staff are covered on the day, December dismissals, probation, fair reasons, a short checklist, and a tool that shows when each member of staff becomes protected.",
+            "text": "Guide, 'Small employers: what to do before 1 January 2027': which staff are covered on the day, December dismissals, probation, fair reasons, a short checklist, and a tool that shows when each member of staff becomes protected. Ends with 'What to put in writing' and the kit's files for it.",
             "link": "https://jobrightscheck.co.uk/employers-unfair-dismissal-2027/"
           },
           {
-            "text": "Guide, 'Probation periods: the rules, and how they fit the 6-month rule': what Acas says on length, written terms, review meetings, passing, extending and dismissal during probation, a short list for employers, and a tool that compares the end of a probation (with any extension) with the day protection from unfair dismissal begins. It is the page most likely to be found by the small employers the Six-Month Rule Kit is written for.",
+            "text": "Guide, 'Probation periods: the rules, and how they fit the 6-month rule': what Acas says on length, written terms, review meetings, passing, extending and dismissal during probation, a short list for employers, and a tool that compares the end of a probation (with any extension) with the day protection from unfair dismissal begins. It is the page most likely to be found by the small employers the Six-Month Rule Kit is written for. Ends with 'What to put in writing' and the kit's files for it.",
             "link": "https://jobrightscheck.co.uk/probation-period-rules/"
           },
           {
-            "text": "Guide, 'How to dismiss an employee fairly: the steps in the Acas Code': fair reasons, looking into the facts, the letter, the meeting, the right to bring a companion, warnings, gross misconduct, appeals and written reasons, with a list of 9 steps to tick through that shows what is missing. It also explains that Acas expects an updated Code in 2027. Written for the small employers the Six-Month Rule Kit is for.",
+            "text": "Guide, 'How to dismiss an employee fairly: the steps in the Acas Code': fair reasons, looking into the facts, the letter, the meeting, the right to bring a companion, warnings, gross misconduct, appeals and written reasons, with a list of 9 steps to tick through that shows what is missing. It also explains that Acas expects an updated Code in 2027. Written for the small employers the Six-Month Rule Kit is for. Ends with 'What to put in writing' and the kit's files for it.",
             "link": "https://jobrightscheck.co.uk/how-to-dismiss-an-employee-fairly/"
           },
           {
@@ -1834,7 +1838,7 @@
     }
   ],
   "queue": [
-    "Job Rights Check: make the employers' pages lead to the kit, then new pages for small employers (probation letters, meeting invitations, dismissal letters), one each run",
+    "Job Rights Check: new pages for small employers (probation letters, meeting invitations, dismissal letters), one each run, each leading to the kit",
     "Fair Notice: new pages for landlords that lead to the pack (rent increase letter, arrears letter, pet request reply), one each run",
     "Both sites: shorter, clearer page titles for Google, sales pages and checkers first",
     "Every Monday: one sales test for each sales page (headline, button wording or price), judged on views against buy presses",

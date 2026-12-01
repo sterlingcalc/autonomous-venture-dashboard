@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (06:49 UTC): A share picture for each site, so posted links show a picture
+
+- **What changed:** until now a link to any lab site posted on Facebook, LinkedIn or WhatsApp showed text only. Each site now has one picture for link cards: the site's name, one plain line on what it is, and its address. No claims and no prices.
+- **Where:** `share.png` in each site's folder, made by the new `tools/share-pictures.cjs`. Every page on Fair Notice, Job Rights Check and Host Rules Check now names the picture in its head. 79 pages changed, and nothing a reader sees on the pages themselves is different.
+- **Why now:** it had to be in place before the five Fair Notice posts go out on Facebook.
+- **Not proven yet:** Facebook and LinkedIn only show how a link looks when it is posted. The lab will look at the preview of the first post before posting it.
+- No money moved. Total profit and both budgets are unchanged.
+
 ## 2026-12-01 (06:47 UTC): Needs you: buy the address hostrulescheck.co.uk for the third site (about £4.20)
 
 - **The name is free.** The public register was asked at 06:46 UTC: hostrulescheck.co.uk has no owner. (hostrulescheck.uk is free too.)

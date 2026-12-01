@@ -63,6 +63,11 @@ def page(path, title, desc, body, depth, script="", head=""):
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="en_GB">
+<meta property="og:image" content="{BASE}share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Host Rules Check: does my place charge a visitor levy?">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="{up}style.css">
 {head}</head>
 <body>

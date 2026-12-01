@@ -707,6 +707,7 @@ SRC_UC_APA = "https://www.gov.uk/government/publications/universal-credit-altern
 SRC_UC_DRP = "https://directpayment.universal-credit.service.gov.uk/"  # the Apply for a Direct Rent Payment service, as linked from the guide
 SRC_DHS_POLICY = "https://www.gov.uk/government/consultations/consultation-on-a-reformed-decent-homes-standard-for-social-and-privately-rented-homes/outcome/the-new-decent-homes-standard-policy-statement"  # 28 January 2026, read 1 December 2026
 SRC_DHS_RESPONSE = "https://www.gov.uk/government/consultations/consultation-on-a-reformed-decent-homes-standard-for-social-and-privately-rented-homes/outcome/consultation-on-a-reformed-decent-homes-standard-for-social-and-privately-rented-homes-government-response"  # 28 January 2026
+SRC_ALARMS = "https://www.gov.uk/government/publications/smoke-and-carbon-monoxide-alarms-explanatory-booklet-for-landlords/the-smoke-and-carbon-monoxide-alarm-england-regulations-2015-qa-booklet-for-the-private-rented-sector-landlords-and-tenants"  # updated 29 July 2022, read 1 December 2026
 
 # Landlord register: the 9 regions and their 3-month sign-up windows, read from the GOV.UK guidance
 # (table "region registration periods") on the CHECKED date. Each row: region, first day, last day.
@@ -3458,7 +3459,7 @@ $('gsgo').addEventListener('click',function(){
 
 <h2>Alarms and fire safety</h2>
 <ul>
-<li>GOV.UK says the landlord must provide a smoke alarm on each storey, and a carbon monoxide alarm in any room with a solid fuel burning appliance, for example a coal fire or wood burning stove.</li>
+<li>The government's guidance on the alarm rules says landlords must have at least one smoke alarm on each storey with a room used as living accommodation, and a carbon monoxide alarm in any such room with a fixed combustion appliance, not counting gas cookers (since 1 October 2022). GOV.UK's private renting page still mentions only solid fuel appliances. See <a href="../smoke-and-carbon-monoxide-alarms/">smoke and carbon monoxide alarms</a>.</li>
 <li>It also says the landlord must make sure furniture and furnishings they supply are fire safe, and provide fire alarms and extinguishers if the property is a large house in multiple occupation.</li>
 </ul>
 
@@ -3492,8 +3493,9 @@ $('gsgo').addEventListener('click',function(){
                 ("What is the fine for breaking the electrical safety rules?",
                  "The government's guidance says local councils may impose a financial penalty of up to £40,000."),
                 ("Which alarms must a landlord provide?",
-                 "GOV.UK says a smoke alarm on each storey, and a carbon monoxide alarm in any room with a solid fuel burning appliance, for example a coal fire or wood burning stove.")],
+                 "The government's guidance says at least one smoke alarm on each storey with a room used as living accommodation, and a carbon monoxide alarm in any such room with a fixed combustion appliance, not counting gas cookers.")],
         "sources": [(SRC_SAFETY, "Private renting: your landlord's safety responsibilities"),
+                    (SRC_ALARMS, "Smoke and carbon monoxide alarm regulations: guidance for landlords and tenants (updated 29 July 2022)"),
                     (SRC_ELEC, "Electrical safety standards in the private and social rented sectors: guidance"),
                     (SRC_WI_PDF, "Written information that must be given to tenants: guidance for landlords and agents (PDF)")],
     },
@@ -4286,6 +4288,112 @@ document.getElementById('dhsgo').addEventListener('click',function(){
         "sources": [(SRC_DHS_POLICY, "The New Decent Homes Standard: policy statement (28 January 2026)"),
                     (SRC_DHS_RESPONSE, "Consultation on a reformed Decent Homes Standard: government response (28 January 2026)")],
     },
+    {
+        "path": "smoke-and-carbon-monoxide-alarms/",
+        "short": "Smoke and CO alarms",
+        "card": "For landlords: a smoke alarm on each storey, carbon monoxide alarms by fixed combustion appliances, the check on day one, repairs, records and the £5,000 fine. With a room checker.",
+        "title": "Smoke and carbon monoxide alarms: a landlord's duties (England)",
+        "desc": "For landlords in England: where smoke and carbon monoxide alarms must go, the check on the first day of a tenancy, repairing faulty alarms, keeping records and the fine of up to £5,000, from the government's guidance on the 2022 rules. With a room checker.",
+        "h1": "Smoke and carbon monoxide alarms: what a landlord must do",
+        "lead": "Landlords in England must fit smoke alarms and, since 1 October 2022, carbon monoxide alarms by most fixed heating appliances. The government's guidance on the alarm rules sets out where they go, the check on day one and repairs. This page sets out what it says, with a room checker.",
+        "checked": "1 December 2026",
+        "checked_iso": "2026-12-01",
+        "facts": [("Smoke alarms", "At least one on each storey with living accommodation"),
+                  ("CO alarms", "In living rooms with a fixed combustion appliance, not gas cookers"),
+                  ("Day one", "Check every alarm works on the day a new tenancy begins"),
+                  ("The fine", "Up to £5,000 if a remedial notice is not followed")],
+        "tool": """
+<h2>Check a room</h2>
+<div class="card">
+<label for="alroom">Is the room used as living accommodation, such as a bedroom, living room or kitchen?</label>
+<select id="alroom"><option value="y">Yes</option><option value="n">No, for example a bathroom or store</option></select>
+<label for="alapp">What fixed appliance burns fuel in it?</label>
+<select id="alapp"><option value="none">None</option><option value="boiler">A gas or oil boiler</option><option value="fire">A gas fire, wood burner or open fire</option><option value="cooker">A gas cooker only</option></select>
+<button id="algo" type="button">Show what is needed</button>
+</div>
+<div id="alout" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+$('algo').addEventListener('click',function(){
+  var r=$('alroom').value,a=$('alapp').value,out=$('alout'),big,h='';
+  if(r==='n'){big='No carbon monoxide alarm needed in this room';h+='<li>The guidance links CO alarms to rooms used as living accommodation. If you are not sure whether a room counts, read the definitions in the guidance.</li>';}
+  else if(a==='boiler'||a==='fire'){big='A carbon monoxide alarm is needed in this room';h+='<li>The guidance says a CO alarm is needed in any room used as living accommodation that contains a fixed combustion appliance, not counting gas cookers.</li>';}
+  else if(a==='cooker'){big='No carbon monoxide alarm required for a gas cooker';h+='<li>The guidance excludes gas cookers. You may still choose to fit one.</li>';}
+  else{big='No carbon monoxide alarm required in this room';}
+  h+='<li>Separately, every storey with a room used as living accommodation needs at least one smoke alarm.</li><li>Our own short checker. The guidance and the regulations set the test.</li>';
+  out.innerHTML='<div class="result"><div class="big">'+big+'</div><ul>'+h+'</ul></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>Where alarms must go</h2>
+<ul>
+<li><b>Smoke alarms.</b> The guidance says landlords must "Ensure at least one smoke alarm is equipped on each storey of their homes where there is a room used as living accommodation."</li>
+<li><b>Carbon monoxide alarms.</b> It says landlords must "Ensure a carbon monoxide alarm is equipped in any room used as living accommodation which contains a fixed combustion appliance (excluding gas cookers)." This came into force on 1 October 2022.</li>
+<li><b>An older page.</b> GOV.UK's private renting page still says carbon monoxide alarms are for rooms with a solid fuel appliance. The 2022 guidance is the newer and wider rule.</li>
+</ul>
+
+<h2>The check on day one</h2>
+<ul>
+<li>The guidance says landlords must check that each alarm is in proper working order "on the day the tenancy begins if it is a new tenancy."</li>
+<li><b>Records.</b> It says: "It is the responsibility of landlords to keep a record of when alarms are tested." It gives the example of going through the inventory on day one and having the tenant sign that the alarms were tested and work.</li>
+</ul>
+
+<h2>Faulty alarms</h2>
+<ul>
+<li>The guidance says landlords must ensure alarms "are repaired or replaced once informed and found that they are faulty."</li>
+<li>It says tenants are advised to try replacing the batteries first, then tell the landlord if the alarm still does not work.</li>
+</ul>
+
+<h2>Which alarms</h2>
+<ul>
+<li>It says: "The regulations do not stipulate the type of alarms (such as mains powered ('hard-wired') or battery powered) that should be installed."</li>
+<li>It says alarms with "sealed for life" batteries are the better option than replaceable batteries, and recommends following the manufacturer's instructions on where to fit them.</li>
+</ul>
+
+<h2>Who is covered</h2>
+<ul>
+<li>The guidance says the rules cover private and social rented homes, with exceptions. These include where a tenant shares a kitchen or living room with the landlord or the landlord's family, long leases, and student halls.</li>
+<li>It says the rules apply to unlicensed houses in multiple occupation. Licensed ones are covered by the licence conditions instead.</li>
+</ul>
+
+<h2>The fine</h2>
+<ul>
+<li>The guidance says: "The requirements are enforced by local authorities who can impose a fine of up to £5,000 where a landlord fails to comply with a remedial notice."</li>
+<li>Gas safety and electrical checks are separate duties: see <a href="../landlord-gas-and-electrical-safety/">gas and electrical safety</a>.</li>
+</ul>
+
+<h2>Our own tips</h2>
+<ul>
+<li>Test every alarm on the first day, with the tenant there, and both sign the inventory.</li>
+<li>Write down each alarm's place and the expiry date on its label.</li>
+<li>Reply to a report of a faulty alarm in writing, with the day it was fixed.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "The guidance says it is the landlord's job to keep a record of when alarms are tested, for example a signed inventory on day one. The pack has no alarm form, but its key dates tracker keeps each tenancy's check dates, and its checklist covers what to give before move-in.", ["Key dates tracker for all your tenancies, in Excel", "Money before move-in: what you can and cannot take"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>A set time</b> to repair a faulty alarm. The guidance says once informed and found faulty.</li>
+<li><b>How long</b> a landlord has to act on a council's remedial notice. We have not read the council guidance that gives it.</li>
+</ul>
+""",
+        "faq": [("Where must a landlord fit smoke alarms?",
+                 "The government's guidance says at least one smoke alarm on each storey of the home where there is a room used as living accommodation."),
+                ("Does a landlord need a carbon monoxide alarm for a gas boiler?",
+                 "Yes, if it is in a room used as living accommodation. Since 1 October 2022 the guidance says a carbon monoxide alarm is needed in any such room with a fixed combustion appliance, not counting gas cookers."),
+                ("Must alarms be hard-wired?",
+                 "No. The guidance says the regulations do not set the type of alarm, mains or battery, though it says sealed for life batteries are the better option."),
+                ("When must alarms be tested?",
+                 "The guidance says on the day the tenancy begins, if it is a new tenancy, and that landlords must keep a record of when alarms are tested."),
+                ("What is the fine for not fitting alarms?",
+                 "The guidance says councils can impose a fine of up to £5,000 where a landlord fails to comply with a remedial notice.")],
+        "sources": [(SRC_ALARMS, "Smoke and carbon monoxide alarm regulations: guidance for landlords and tenants (updated 29 July 2022)"),
+                    (SRC_SAFETY, "Private renting: your landlord's safety responsibilities")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -4622,7 +4730,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 1 Dec 2026, 23:41 UTC: Fair Notice page on smoke and carbon monoxide alarms
+
+- **New page for landlords:** [Smoke and carbon monoxide alarms](https://fairnoticecheck.co.uk/smoke-and-carbon-monoxide-alarms/). The government's guidance on the alarm rules was read today: a smoke alarm on each storey, carbon monoxide alarms in living rooms with a fixed combustion appliance (not gas cookers) since 1 October 2022, the check on day one, records, repairs and the fine of up to £5,000.
+- A free room checker says whether a room needs a carbon monoxide alarm. Our tips are marked as ours.
+- **Put right:** the gas and electrical safety page said carbon monoxide alarms were only for solid fuel appliances, copied from an older GOV.UK page. It now gives the 2022 rule. The landlord pack does not mention alarms, so it needed no change.
+- Next for Fair Notice: HMO licensing for landlords.
+
 ## 1 Dec 2026, 23:38 UTC: Job Rights Check page on giving a reference
 
 - **New page for small employers:** [Giving a reference for a former employee](https://jobrightscheck.co.uk/employee-references/). Four Acas pages were read today: when a reference is required, that it must be accurate and fair, evidence for opinions, what may be said about sickness and discipline, discrimination law, and what a worker can do.

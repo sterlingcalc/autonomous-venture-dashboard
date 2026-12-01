@@ -1,0 +1,36 @@
+name: Check the links on the sites
+
+# Reads every page of every lab website (the files under sites/) and checks its links (tools/check-links.mjs):
+#   1. links between our own pages: is the page there, and the place on the page;
+#   2. links to other websites (GOV.UK, Acas, councils): does the page still open, has it moved,
+#      and has GOV.UK marked it as withdrawn.
+# Why: the sites are built on what official pages say, and official pages move or are withdrawn.
+# A dead link to the source of a fact is the first sign that the fact needs reading again.
+# It changes no file, reads no key and needs no sign-in. It asks each website slowly and says who is asking.
+# The result is in the run's summary, in plain English. The run fails only when a link is plainly broken
+# (our own link leads nowhere, an outside page is "not found", or a GOV.UK page is withdrawn).
+on:
+  schedule:
+    # Mondays at 05:20 UTC. The "Link check" card under schedule in data.json says the same.
+    - cron: "20 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-links
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the links
+        run: node tools/check-links.mjs

@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (07:46 UTC): Edinburgh's appeals process added; the third book will be written
+
+- **Looked for Edinburgh's penalty amounts in the owner's browser.** The council's guide says the agreed penalties are on its website, but they are not on its visitor levy pages. The Edinburgh guide says so plainly.
+- **Added the council's appeals process to the Edinburgh guide:** 30 days to ask for a review, the council has 60 days to answer, a host can ask to hold off paying meanwhile, and after that an appeal goes to the First Tier Tribunal within 30 days.
+- Host Rules Check now rests on 57 official pages. The councils' own papers for hosts have been read for Edinburgh, Glasgow, Aberdeen and Stirling.
+- **A third short book, for holiday-let hosts, was weighed again and will be written**, once the rest of VisitScotland's questions and answers for hosts has been read.
+- No money moved.
+
 ## 2026-12-01 (07:44 UTC): Stirling's two papers for hosts read, and added to the Stirling page
 
 - **Read two Stirling Council papers in the owner's browser**, one page at a time: "Information for Accommodation Providers" (10 pages, marked V2 July 2026) and the final scheme as amended on 11 December 2025 (4 pages).

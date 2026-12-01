@@ -393,6 +393,13 @@
       "page_date": "amended 11 December 2025",
       "read": "2026-12-01",
       "how_read": "read in a browser, word for word"
+    },
+    "edin_appeals": {
+      "url": "https://www.edinburgh.gov.uk/business/information-businesses/2",
+      "name": "The City of Edinburgh Council: Visitor Levy, Information for businesses: Appeals process",
+      "page_date": "no date on the page",
+      "read": "2026-12-01",
+      "how_read": "read in a browser, word for word"
     }
   },
   "scotland_overall": {
@@ -448,6 +455,7 @@
     "sources": [
       "edin_guide",
       "edin_scheme",
+      "edin_appeals",
       "edin_news_start",
       "edin_exemptions",
       "visitscotland"
@@ -483,7 +491,14 @@
       "absorb_option": "Not charge the visitor and pay on their behalf",
       "cancel_refund": "the business should refund the visitor levy to the visitor and not remit it to the local authority",
       "ota_no_agreement": "there is no agreement in place to allow the OTA to pay the visitor levy directly to the local authority",
-      "ota_commission": "commission or service charges often apply"
+      "ota_commission": "commission or service charges often apply",
+      "appeal_30": "A review request must be submitted by a person impacted by the decision, enforcement, penalty, or assessment within 30 days of the date of the action or decision to be reviewed.",
+      "appeal_extension": "The Council will consider an extension to this time limit where there is a good reason why it could not be submitted within the 30-day period.",
+      "appeal_postpone": "You may also apply to the Council for postponement of payment of the levy pending the outcome of a review.",
+      "appeal_60": "The Council has 60 days in which to respond to the review with one of the following options:",
+      "appeal_officers": "Reviews will be considered on a case-by-case basis by at least three senior officers.",
+      "appeal_pay": "Any outstanding levy, interest, or penalty, must be paid, or refunded, within 30 days following the outcome of a review.",
+      "appeal_tribunal": "Once a review has been carried out and a person remains dissatisfied with the Council’s decision, they can appeal to the First Tier Tribunal. The appeal must be submitted within 30 days of the Council’s Review decision."
     },
     "covered": [
       "hotels",
@@ -544,9 +559,24 @@
       "A deadline for signing up to visitorlevy.scot."
     ],
     "still_to_read": [
-      "The council's penalty framework, approved on 26 May 2026, which sets the penalty amounts. The council's guide says the agreed penalties are on the council's website."
+      "The council's penalty framework, approved on 26 May 2026, which sets the penalty amounts. The council's guide says the agreed penalties are on the council's website. We did not find them on the council's visitor levy pages on 1 December 2026."
     ],
-    "price_shown_note": "The council's guide gives this wording as VisitScotland's guidance, not as a rule of its own."
+    "price_shown_note": "The council's guide gives this wording as VisitScotland's guidance, not as a rule of its own.",
+    "review_can_cover": [
+      "how a return was calculated",
+      "the requirement to pay the council within a particular time",
+      "how an exemption was applied",
+      "whether the levy applies to a particular address",
+      "who has been required to pay",
+      "enforcement action under the council's powers to investigate",
+      "a penalty",
+      "the outcome of an assessment by the council"
+    ],
+    "review_outcomes": [
+      "To uphold the decision",
+      "To vary the decision",
+      "To set aside the decision and substitute a new decision"
+    ]
   },
   "glasgow": {
     "_read": "2026-12-01",
@@ -1367,7 +1397,7 @@
   },
   "not_read_yet": [
     "visitorlevy.scot itself (the national service for returns).",
-    "Edinburgh's penalty framework page.",
+    "Edinburgh's penalty framework (approved 26 May 2026): not found on the council's visitor levy pages on 1 Dec 2026; try the committee papers. Its appeals process page was read that day.",
     "Aberdeen's information for visitors (who is exempt). Its guide and its questions and answers were read on 1 Dec 2026.",
     "Stirling's 'Business Levy Leaflet' and the FAQ document its paper for hosts mentions. Its final scheme PDF and its information-for-providers PDF were read on 1 Dec 2026.",
     "England: the House of Commons debate of 13 April 2026 on registering short-term holiday lets (Hansard would not open for the lab's reader)."
@@ -1644,7 +1674,7 @@
       "Whether a return must be sent when there were no stays, anywhere but Aberdeen. Aberdeen City Council says a nil return is needed. Edinburgh's guide and the Welsh pages we read do not use the words.",
       "The exact return deadlines for Aberdeen and West Dunbartonshire, and Glasgow's after the first quarter. Aberdeen says it will publish its dates before the first return is due. Glasgow's User Guide gives the first quarter only.",
       "How long records must be kept in West Dunbartonshire. VisitScotland's FAQs give at least five years as good practice.",
-      "Edinburgh's penalty amounts. The guide says the agreed penalties are on the council's website, and we have not read that page yet.",
+      "Edinburgh's penalty amounts. The guide says the agreed penalties are on the council's website. We did not find them on the council's visitor levy pages on 1 December 2026.",
       "Glasgow's penalty amounts. Its User Guide, dated October 2025, says it will be revised once the rate of penalties has been approved.",
       "Aberdeen's penalty amounts. Its questions and answers of 14 September 2026 say it will publish clear processes for corrections and disputes.",
       "Stirling's penalty amounts. The council says they will be set out before the levy starts on 14 June 2027.",
@@ -1654,7 +1684,7 @@
     ],
     "still_to_read": [
       "The second half of VisitScotland's FAQs, version 2 (the answers on returns, the national system and enforcement). Our page reader gave only the first half word for word.",
-      "Edinburgh's Visitor Levy Penalty Framework."
+      "Edinburgh's Visitor Levy Penalty Framework, approved on 26 May 2026. It was not on the council's visitor levy pages on 1 December 2026."
     ]
   }
 }

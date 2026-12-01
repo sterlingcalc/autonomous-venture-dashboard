@@ -281,9 +281,21 @@ ed_body = f"""<h1>Edinburgh visitor levy: what hosts must do</h1>
 </table></div>
 <h2 id="penalties">Penalties and appeals</h2>
 <p>The council's {a("edin_scheme", "scheme")} says: "{e(EQ["penalties"])}" That page gives no amounts. It says appeals about the council's decisions on running or enforcing the scheme go through the council's Visitor Levy appeal process.</p>
+<h3 id="appeals">Asking the council to look again</h3>
+<p>The council's {a("edin_appeals", "appeals process page")} says a host can ask for a review of:</p>
+{ul(ED["review_can_cover"])}
+<ul>
+<li><b>You have 30 days.</b> "{e(EQ["appeal_30"])}" It adds: "{e(EQ["appeal_extension"])}"</li>
+<li><b>You can ask to hold off paying.</b> "{e(EQ["appeal_postpone"])}" The page says to ask within 30 days of sending the review request, and that the council decides case by case.</li>
+<li><b>The council has 60 days to answer.</b> "{e(EQ["appeal_60"])}" {"; ".join(x.lower() for x in ED["review_outcomes"])}. "{e(EQ["appeal_officers"])}"</li>
+<li><b>Then 30 days to settle up.</b> "{e(EQ["appeal_pay"])}"</li>
+<li><b>If you still disagree.</b> "{e(EQ["appeal_tribunal"])}"</li>
+</ul>
+<p>The page gives the email address to send a review request to.</p>
 {not_said(ED)}
 <p>The council says its own guide "{e(EQ["not_legal_advice"])}"</p>"""
 ed_faq = [
+    ("How do I appeal a visitor levy decision or penalty in Edinburgh?", "The council's appeals process page says a review request must be submitted within 30 days of the date of the action or decision to be reviewed. The council has 60 days to respond. A person who remains dissatisfied can then appeal to the First Tier Tribunal within 30 days of the council's review decision."),
     ("When did the Edinburgh visitor levy start?", f"It started on {day(ED['start'])}. The council's guide says it applies to overnight stays on or after that day that were booked on or after {day(ED['bookings_from'])}."),
     ("How much is the Edinburgh visitor levy?", "It is 5% of the price of the accommodation only, before VAT. Meals, drinks, laundry, entertainment, transport and separately charged parking are left out."),
     ("Is there a limit on the number of nights?", "Yes. The council's guide says the levy is payable for a maximum of 5 consecutive nights for each booking."),

@@ -2714,7 +2714,7 @@ PP_NEXT_LI = (f'<li><b>From April 2027:</b> the figure changes each April. The g
 
 g11 = f"""
 <h1>Paternity pay calculator: how much statutory paternity pay will I get?</h1>
-<p class="lead">Enter the date the baby is due and your average pay. See the legal minimum paternity pay for 1 or 2 weeks, whether you have been in the job long enough, and the dates that matter. Free, in plain English, for fathers, partners and small employers. Uses the figures for 2026 to 2027. For births, not adoption.</p>
+<p class="lead">Enter the date the baby is due and your average pay. See the legal minimum paternity pay for 1 or 2 weeks, whether you have been in the job long enough, and the dates that matter. Free, in plain English, for fathers, partners and small employers. Uses the figures for 2026 to 2027. The calculator is for births: the rules for <a href="#adoption">adoption and surrogacy</a> are further down.</p>
 <dl class="facts">
 <div><dt>Each week</dt><dd>{PP_RATE}, or 90% of your average weekly pay if that is lower</dd></div>
 <div><dt>Paid for</dt><dd>Up to 2 weeks</dd></div>
@@ -2855,6 +2855,38 @@ g11 = f"""
 <li>GOV.UK says you may also be eligible for Statutory Parental Bereavement Pay and Leave.</li>
 <li>Acas says employees are not entitled to statutory paternity leave after a miscarriage.</li>
 <li><b>If the mother dies:</b> Acas describes "bereaved partner's paternity leave", which gives eligible fathers and partners up to 52 weeks' unpaid leave. We did not read its own page, so this page does not cover it. See <a href="{SRC["acas_paternity"]}" rel="noopener">Acas</a>.</li>
+</ul>
+
+<h2 id="adoption">If you are adopting, or having a baby through a surrogate</h2>
+<p>We read these rules on GOV.UK on 1 December 2026: the <a href="{SRC["govuk_spp_adoption"]}" rel="noopener">adoption and surrogacy part</a> of the guide for employees, and the <a href="{SRC["govuk_employers_spp_adoption"]}" rel="noopener">adoption part</a> of the guide for employers. The weekly pay is the same as for a birth: {PP_RATE} or 90% of your average weekly earnings, whichever is lower, for 1 or 2 weeks.</p>
+<h3>Adoption</h3>
+<ul>
+<li><b>Who:</b> GOV.UK describes the person as the "co-adopter or partner" of the person matched with the child.</li>
+<li><b>The leave</b> is a right from your first day in the job, as it is for a birth.</li>
+<li><b>The pay</b> needs at least 26 weeks with your employer by the end of the qualifying week. For an adoption in the UK that is the week you are matched with the child. For an adoption from overseas it is the week the child enters the UK, or the week you want your pay or leave to start.</li>
+<li>For the pay, the employer guide says you must also confirm in writing that you intend to claim Statutory Paternity Pay and are not already claiming Statutory Adoption Pay.</li>
+<li><b>When the leave can start:</b> on the date of placement, or an agreed number of days after it. For an adoption from overseas, on the date the child arrives in England, Scotland or Wales, or an agreed number of days after that.</li>
+<li><b>When it must be finished:</b> within 52 weeks of the placement, or of the child's arrival for an adoption from overseas.</li>
+<li><b>Claiming:</b> GOV.UK says to claim within 7 days of your co-adopter or partner being matched with a child. If you take your 2 weeks separately, it says at least 28 days before the second week. You use GOV.UK's online form, or your employer's own version, and give your employer a copy.</li>
+<li><b>Adopting from overseas:</b> GOV.UK says the notice period is different and is explained in the online form. The page does not give it.</li>
+<li><b>Proof:</b> the employer guide says you must give proof of adoption to qualify for the pay, such as a letter from the adoption agency or the matching certificate. Proof is not needed for the leave unless your employer asks for it.</li>
+<li><b>Changing the start date:</b> 28 days' notice.</li>
+</ul>
+<h3>Surrogacy</h3>
+<ul>
+<li><b>Who:</b> GOV.UK says you must be in a couple and be responsible for the child with your partner.</li>
+<li><b>The pay</b> needs 26 weeks with your employer by the qualifying week, which is the 15th week before the baby is due. That is the same week as for a birth, so the qualifying week the calculator shows applies.</li>
+<li><b>Telling your employer:</b> at least 15 weeks before the baby is due. To get the pay you must do this in writing.</li>
+<li><b>Claiming:</b> GOV.UK says to claim within 28 days, or as soon as you are reasonably able, before you want your leave or pay to start.</li>
+<li>You must also confirm in writing that you intend to apply for a parental order in the 6 months after the child's birth, and that you expect the court to give you that order.</li>
+<li><b>When the leave can start:</b> the date the child is born (or the day after if you are working that day), or a date you choose after the birth. It must end within 52 weeks of the child's birth.</li>
+<li>The employer guide says an intended parent can take unpaid time off to go to 2 antenatal appointments, of up to 6 and a half hours each.</li>
+</ul>
+<h3>What those pages do not say</h3>
+<ul>
+<li>Whether someone who has taken adoption leave or shared parental leave can still take paternity leave.</li>
+<li>The period your average pay is worked out over in an adoption.</li>
+<li><b>The calculator on this page counts from a due date.</b> For an adoption the test is tied to the week you were matched, so use the weekly pay it shows but not its dates. See also our <a href="../adoption-pay-leave-calculator/">adoption pay and leave calculator</a>.</li>
 </ul>
 
 {NEO_LINK}
@@ -3315,7 +3347,7 @@ SHARED_JS = (SHARED_JS.replace("__RATE__", str(SH["standard_weekly_rate_gbp"]))
 
 g13 = f"""
 <h1>Shared parental leave and pay calculator: how many weeks can we share?</h1>
-<p class="lead">Enter how many weeks of maternity leave and pay the birth parent takes. See how many weeks of leave and pay are left to share, how much the shared pay is, and when to tell your employer. Free, in plain English, for parents and small employers in England, Scotland and Wales. For births, not adoption.</p>
+<p class="lead">Enter how many weeks of maternity leave and pay the birth parent takes. See how many weeks of leave and pay are left to share, how much the shared pay is, and when to tell your employer. Free, in plain English, for parents and small employers in England, Scotland and Wales. The calculator is for births: the rules for <a href="#adoption">adoption and surrogacy</a> are further down.</p>
 <dl class="facts">
 <div><dt>Leave to share</dt><dd>Up to {SH["most_leave_weeks_to_share"]} weeks between both parents</dd></div>
 <div><dt>Pay to share</dt><dd>Up to {SH["most_pay_weeks_to_share"]} weeks between both parents</dd></div>
@@ -3387,6 +3419,26 @@ g13 = f"""
 <li>The other parent must also have earned at least <b>£{SH["partner_earnings_total_gbp"]} in total</b> in {SH["partner_earnings_weeks"]} of those {SH["partner_weeks_window"]} weeks. Add up the highest paying weeks. They do not need to be in a row.</li>
 <li><b>If both of you want to take shared leave and pay,</b> you must both pass the first test.</li>
 <li>GOV.UK has <a href="{SH_CHECKER}" rel="noopener">its own checker</a> for whether you can get shared parental leave and pay. Use it before you make plans.</li>
+</ul>
+
+<h2 id="adoption">If you are adopting, or using a surrogate</h2>
+<p>We read these rules on GOV.UK's page <a href="{SRC["govuk_spl_adopters"]}" rel="noopener">Eligibility for adopters or parents using a surrogate</a> on 1 December 2026. The tests are the same shape as for a birth, with different dates.</p>
+<ul>
+<li><b>Both of you</b> must share responsibility for the child from the date the child is placed with you (adoption, or fostering to adopt), or from the due date or birth date (surrogacy).</li>
+<li><b>The parent taking the leave</b> must have been employed continuously by the same employer for at least 26 weeks by the end of the week you or your partner are matched with a child. For a surrogacy it is by the end of the 15th week before the due date.</li>
+<li>They must stay with the same employer until the shared parental leave starts, and for the leave they must be an "employee", not a "worker".</li>
+<li>For the pay they must earn on average at least <b>{SH_LEL} a week</b>.</li>
+<li><b>The other parent</b> must have been working for at least 26 weeks out of the 66 weeks before the week the child was placed with you, and have earned at least <b>£390 in total</b> in 13 of those 66 weeks. Neither set of weeks needs to be in a row.</li>
+<li><b>If both of you want to take shared leave and pay,</b> GOV.UK says both parents must meet the same eligibility criteria.</li>
+<li>If either of you is a "worker", GOV.UK says you might be able to share the pay but not the leave.</li>
+<li>GOV.UK's <a href="{SH_CHECKER}" rel="noopener">own checker</a> covers adoption and surrogacy. It asks for the match date, your employment status and earnings, and whether you can get Statutory Adoption Pay or Statutory Paternity Pay.</li>
+</ul>
+<h3>Where the official pages differ, and what that page does not say</h3>
+<ul>
+<li>GOV.UK counts the other parent's 66 weeks back from the week the child was placed. Acas counts them back from the adoption match date. If your weeks only fit one way, ask Acas or use GOV.UK's checker.</li>
+<li>For a surrogacy, the page words the other parent's test by the week the child was placed and gives no separate wording.</li>
+<li>It does not cover adoption from overseas or parental orders.</li>
+<li><b>The calculator on this page counts from maternity leave.</b> We have not read how the weeks left to share are worked out when it is adoption leave that is ended early, so use GOV.UK's <a href="{SH_PLANNER}" rel="noopener">own planner</a> for that sum. See also our <a href="../adoption-pay-leave-calculator/">adoption pay and leave calculator</a>.</li>
 </ul>
 
 <h2>Workers and the self-employed</h2>
@@ -3721,8 +3773,8 @@ g14 = f"""
 <h2>Your partner</h2>
 <ul>
 <li>GOV.UK says the other partner could get paternity leave instead. Acas says they might be able to get paternity leave and pay.</li>
-<li>Our <a href="../paternity-pay-calculator/">paternity pay calculator</a> is written for births. We have not yet read the rules for paternity pay in an adoption.</li>
-<li>GOV.UK says you may also be eligible to take Shared Parental Leave and Pay. Our <a href="../shared-parental-leave-pay-calculator/">shared parental leave and pay calculator</a> is written for births too.</li>
+<li>Our <a href="../paternity-pay-calculator/#adoption">paternity pay page</a> has the rules for paternity leave and pay in an adoption or a surrogacy, read on GOV.UK on 1 December 2026: who can get it, the 26 weeks for the pay, when the leave can start and the 7 days to claim. Its calculator is written for births.</li>
+<li>GOV.UK says you may also be eligible to take Shared Parental Leave and Pay. Our <a href="../shared-parental-leave-pay-calculator/#adoption">shared parental leave page</a> has the tests for adopters and parents using a surrogate, read on GOV.UK on 1 December 2026. Its calculator is written for births too.</li>
 <li>Having a baby instead? See our <a href="../maternity-pay-calculator/">maternity pay calculator</a>. The weekly figures are the same.</li>
 </ul>
 
@@ -4639,7 +4691,8 @@ SHOP_PATH = shop.build(SITE_ID, page, BASE, CHECKED)
 # ---------- Sitemap ----------
 urls = [""] + [p for p, _ in ALL_PAGES] + [SHOP_PATH]
 # Pages whose facts were read on a later day than CHECKED carry their own date.
-LASTMOD = {"how-to-dismiss-an-employee-fairly/": "2026-12-01", "neonatal-care-leave-pay-calculator/": "2026-12-01"}
+LASTMOD = {"how-to-dismiss-an-employee-fairly/": "2026-12-01", "neonatal-care-leave-pay-calculator/": "2026-12-01",
+           "paternity-pay-calculator/": "2026-12-01", "shared-parental-leave-pay-calculator/": "2026-12-01", "adoption-pay-leave-calculator/": "2026-12-01"}
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in urls:

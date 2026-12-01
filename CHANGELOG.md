@@ -4,6 +4,16 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (Job Rights Check: paternity and shared parental leave for people who adopt, 03:53 UTC)
+
+- **Added to the paternity pay page:** the rules for an adoption and for a baby born through a surrogate. Who can get it, the 26 weeks in the job for the pay and which week that is counted to, when the leave can start, the 52 weeks to finish it, the 7 days to claim after being matched, the proof an employer can ask for, and the written statement about a parental order in a surrogacy.
+- **Added to the shared parental leave page:** the tests for adopters and for parents using a surrogate, with the dates they are counted to.
+- **Read today** on the government's own pages: the paternity guide's adoption and surrogacy part, the employer guide's adoption part, and the shared parental page for adopters. Each new section shows that date and links to its source.
+- **Said plainly where the pages stop:** they do not say whether someone who has taken adoption leave can still take paternity leave, and GOV.UK and Acas count one of the shared parental tests from different weeks. Both calculators are still for births, and the pages say so.
+- **The adoption page** no longer says "we have not yet read" these rules. It points to the two new sections.
+- **Next in the queue:** a free "checklist for private landlords" page on Fair Notice, a Job Rights Check page on bereaved partner's paternity leave, and a batch of 10 short posts for you to approve.
+- Nothing was bought. Lab capital left: £491.60. Money earned so far: £0.00.
+
 ## 2026-12-01 (a "Yes" in the app can no longer get lost, 03:50 UTC)
 
 - **What went wrong:** you typed "Yes" in the app three times on Google's advertiser questions, and each time the lab had to ask again, because a note typed in the app cannot stand as your go-ahead for work done in your name. The app should never have offered "Mark as done" on that question. That was the lab's mistake, not yours.

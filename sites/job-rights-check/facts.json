@@ -914,6 +914,21 @@
       "url": "https://www.acas.org.uk/neonatal-care-leave-and-pay/rights-during-and-after-leave",
       "name": "Acas: neonatal care leave and pay, rights during and after leave",
       "page_date": "Last updated 10 June 2026"
+    },
+    "govuk_spp_adoption": {
+      "url": "https://www.gov.uk/paternity-pay-leave/adoption",
+      "name": "GOV.UK: Paternity pay and leave, adoption and surrogacy",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_employers_spp_adoption": {
+      "url": "https://www.gov.uk/employers-paternity-pay-leave/adoption",
+      "name": "GOV.UK: Statutory Paternity Pay and Leave, employer guide, adoption",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_spl_adopters": {
+      "url": "https://www.gov.uk/shared-parental-leave-and-pay/eligibility-for-adopters",
+      "name": "GOV.UK: Shared Parental Leave and Pay, eligibility for adopters or parents using a surrogate",
+      "page_date": "No date shown on the page"
     }
   },
   "unfair_dismissal": {
@@ -1369,7 +1384,29 @@
       "<b>Which countries are covered.</b> The GOV.UK and Acas pages do not say, apart from GOV.UK saying the rules are different in Northern Ireland.",
       "<b>What happens to the pay if you leave the job or are off sick.</b> GOV.UK says there are special rules. We did not read that page.",
       "<b>Adoption and surrogacy.</b> The rules and the notice are different. We did not read those pages, so this page covers births only. Our <a href=\"../adoption-pay-leave-calculator/\">adoption pay and leave calculator</a> covers the leave and pay of the person who takes adoption leave."
-    ]
+    ],
+    "adoption_and_surrogacy": {
+      "_read": "Read on 1 December 2026: the GOV.UK employee guide's part on adoption and surrogacy, and the employer guide's overview and its part on adoption. Not read: the employee eligibility page again, the online claim form itself, HMRC's adoption tables, and any Northern Ireland page. The helper that reads pages quotes short pieces only, so longer rules are in our own words.",
+      "who": "'co-adopter or partner' of the person matched with the child. Surrogacy: 'in a couple' and 'responsible for the child (with your partner)'.",
+      "leave_from_day_one": "'eligible for Paternity Leave from the first day of employment'",
+      "pay_weeks_in_job": 26,
+      "qualifying_week": "UK adoption: 'the week you're matched with the child'. Overseas: 'the week the child enters the UK' or 'the week you want your pay or leave to start'. Surrogacy: 'the 15th week before the baby is due'. Employer guide, adoption: 26 weeks 'up to any day in the week they were matched with a child or when they want their Paternity Pay to start after matching'.",
+      "pay_written_confirmation": "Employer guide: the employee must 'confirm in writing that they intend to claim Statutory Paternity Pay and are not already claiming Statutory Adoption Pay'.",
+      "start": "Employer guide: 'on the date of placement', 'an agreed number of days after the date of placement', overseas 'on the date the child arrives in England, Scotland or Wales or an agreed number of days after this'. Surrogacy, employee guide: 'the date the child's born (or the day after if you're working that day)' or a chosen date after the birth.",
+      "end_within_weeks": 52,
+      "end": "'Leave must be taken within 52 weeks of the date of' the placement, or for overseas the arrival in England, Scotland or Wales. Surrogacy: 'Your leave must end within 52 weeks of the child's birth'.",
+      "claim_within_days_of_match": 7,
+      "claim": "'Claim within 7 days of your co-adopter or partner being matched with a child.' If the 2 weeks are taken separately: 'at least 28 days before the second week'. Overseas adoption: 'the notice period is different', explained in the online form (period not given on the page).",
+      "change_start_notice_days": 28,
+      "proof": "Employer guide: 'Employees must give you proof of adoption to qualify for Paternity Pay.' 'Proof is not needed for Paternity Leave unless you request it.' It can be 'a letter from their adoption agency or their matching certificate.'",
+      "surrogacy_notice": "'at least 15 weeks before the baby is due'. 'To get Statutory Paternity Pay, you must give this in writing.' 'Claim within 28 days, or as soon as you're reasonably able, before you want your leave or pay to start.' Written statement that you 'intend to apply for a parental order in the 6 months after the child's birth' and 'expect the court to give you that order'.",
+      "weeks": "Employer guide: 'Employees can take either 1 or 2 weeks' leave', 'consecutively or separately'. Pay: '£194.32 a week or 90% of their average weekly earnings (whichever is lower)'.",
+      "not_said": [
+        "Whether someone who has taken adoption leave or shared parental leave can still take paternity leave: not on the pages read.",
+        "The notice period for an overseas adoption: the page says it is different and leaves the detail to the online form.",
+        "The period average pay is worked out over in an adoption: not on the pages read."
+      ]
+    }
   },
   "holiday_pay": {
     "_read": "Read at about 20:30 UTC on 30 November 2026 for the holiday pay calculator page: the GOV.UK 'Holiday pay' and 'Taking holiday before leaving a job' parts of its holiday guide, three GOV.UK guidance pages, three Acas pages on holiday pay, the Acas page on how much holiday someone gets, and two nidirect pages. The 2020 GOV.UK guidance is very long: its last part (more monthly tables and footnotes) was not read word for word, and its line on which countries it covers was read in the PDF copy. The second half of the PDF copy came back only as a summary and was not used.",
@@ -1472,10 +1509,26 @@
       "<b>How your employer works out average weekly pay for shared parental pay.</b> The pages we read do not give the sum. The calculator turns monthly pay into a weekly figure the way HMRC tells employers to for maternity pay, so treat it as a guide.",
       "<b>Adoption and surrogacy.</b> GOV.UK has a separate page on eligibility for adopters and parents using a surrogate. We did not read it today, so this page is about births. Our <a href=\"../adoption-pay-leave-calculator/\">adoption pay and leave calculator</a> covers the leave and pay of the person who takes adoption leave.",
       "<b>Northern Ireland.</b> GOV.UK's guide for employers says shared parental leave and pay as described here are only available in England, Scotland and Wales. We did not read the Northern Ireland government's pages, so this page says nothing about the rules there."
-    ]
+    ],
+    "adopters_and_surrogacy": {
+      "_read": "Read on 1 December 2026: the GOV.UK page 'Eligibility for adopters or parents using a surrogate'. Not read again: the rest of the guide. The helper that reads pages quotes short pieces only, so longer rules are in our own words.",
+      "share_from": "Both 'must share responsibility for the child from' the due date or birth date (surrogacy) or the date the child is placed with you (adoption or fostering to adopt).",
+      "weeks_with_employer": 26,
+      "by_when": "Adoption: 'the end of the week you or your partner are matched with a child'. Surrogacy: 'the end of the 15th week before the due date'.",
+      "pay_average_gbp": 129,
+      "other_parent": "'have been working for at least 26 weeks out of the 66 weeks before the week the child was placed with you', 'do not need to be in a row'. 'have earned at least £390 in total in 13 of the 66 weeks', 'add up the highest paying weeks - they do not need to be in a row'.",
+      "workers": "'If either of you is a 'worker', you might be able to share ShPP ... but not SPL.' 'you must be 'employees' (not 'workers')'",
+      "both": "'Both parents must meet the same eligibility criteria.'",
+      "differs_from_acas": "GOV.UK counts the other parent's 66 weeks back from 'the week the child was placed with you'. Acas (read 30 November 2026) says 'the 66 weeks before the expected birth date or adoption match date'.",
+      "not_said": [
+        "How and when adoption leave or pay must be ended early to start shared leave: on other parts of the guide, written there for maternity leave.",
+        "Overseas adoption and parental orders: not on this page.",
+        "The other parent's test for a surrogacy: the page words it by the week the child was placed, and gives no separate wording for a surrogacy."
+      ]
+    }
   },
   "adoption": {
-    "_read": "Read at about 22:30 UTC on 30 November 2026 for the adoption pay and leave calculator page: all five parts of the GOV.UK guide for employees, all seven parts of the GOV.UK guide for employers, five Acas pages on adoption leave and pay and the Acas page on adoption leave and pay in surrogacy. Not read: GOV.UK's adoption leave planner and its calculator for employers (the tools themselves), the adoption part of the shared parental leave guide, the adoption part of the paternity guide, HMRC's manual, the law itself, and any Northern Ireland page. The helper that reads pages quotes short pieces only, so longer rules are in our own words. Read again in the first week of April 2027: the weekly figure and the lowest pay figure change each April.",
+    "_read": "Read at about 22:30 UTC on 30 November 2026 for the adoption pay and leave calculator page: all five parts of the GOV.UK guide for employees, all seven parts of the GOV.UK guide for employers, five Acas pages on adoption leave and pay and the Acas page on adoption leave and pay in surrogacy. The adoption parts of the paternity and shared parental leave guides were read on 1 December 2026 and are on those two pages (see paternity_pay.adoption_and_surrogacy and shared_parental.adopters_and_surrogacy). Not read: GOV.UK's adoption leave planner and its calculator for employers (the tools themselves), the adoption part of the shared parental leave guide, the adoption part of the paternity guide, HMRC's manual, the law itself, and any Northern Ireland page. The helper that reads pages quotes short pieces only, so longer rules are in our own words. Read again in the first week of April 2027: the weekly figure and the lowest pay figure change each April.",
     "standard_weekly_rate_gbp": 194.32,
     "percent_of_average_weekly_earnings": 90,
     "weeks_at_90_percent": 6,

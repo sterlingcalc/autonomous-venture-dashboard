@@ -1,10 +1,14 @@
 {
   "ui_version": 22,
-  "last_updated": "2026-12-01T03:50:00Z",
+  "last_updated": "2026-12-01T03:53:00Z",
   "total_profit_gbp": -8.4,
   "active_streams": 0,
   "working_on_now": "Working through the queue without stopping, under your five rules of 1 December. Both packs are on sale (£12 and £19). The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Google is still reviewing both adverts. No sale yet. Money earned so far: £0.00. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
+    {
+      "text": "Job Rights Check: added the rules for people who adopt or use a surrogate to the paternity pay page and the shared parental leave page, read on the government's pages today. The adoption page now points to both",
+      "time": "2026-12-01T03:53:00Z"
+    },
     {
       "text": "A question that needs your yes now has an 'Answer in Claude' button that opens the question itself, so a 'Yes' is never lost in the app",
       "time": "2026-12-01T03:50:00Z"
@@ -819,7 +823,9 @@
     "Advert tests: both run 2 to 8 December 2026. Whenever your laptop is on, the lab reads the clicks and the cost in Google Ads and the sales in Stripe, and after 8 December it writes up what each test cost and sold",
     "BLOCKED (needs you: a tap on 'Yes' in Claude): answer Google's questions about who is advertising, as far as the lab can without your phone or ID",
     "BLOCKED (needs you: two read-only Stripe keys, about 5 minutes with the steps under 'Needs your input'): show sales on the dashboard by themselves. Until then the lab looks in Stripe whenever your laptop is on",
-    "Job Rights Check: paternity pay and shared parental leave for people who adopt or use a surrogate, checked against the government pages",
+    "Fair Notice: a free 'checklist for private landlords' page that gathers every duty on the site in one place",
+    "Job Rights Check: a page on bereaved partner's paternity leave, checked against Acas and the government pages",
+    "Both sites: write 10 short, useful posts that point to the free tools, for you to approve in one go",
     "WAITING until book 1 is on Amazon: order one printed proof copy, add the book business to this dashboard, and decide on a second book only when the first has a sale",
     "BLOCKED (needs you: a free Amazon KDP account, or say you already have one): publish book 1 on Amazon. The book is written and its files are ready",
     "WAITING until 15 December: Job Rights Check, read the Acas and government pages again (the time limit pages too), and add a 'fire and rehire' page once the government gives a date",

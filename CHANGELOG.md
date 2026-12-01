@@ -4,6 +4,16 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (04:44 UTC): new guide to carer's leave, and Facebook is still signed out
+
+- **Job Rights Check has a new page: carer's leave.** https://jobrightscheck.co.uk/carers-leave/ covers the week of unpaid leave an employee can take every 12 months to care for someone with a long-term need: who can take it, who counts as a dependant, how much notice to give, when an employer can ask for it to be moved, and the rights that stay in place. It was read today on GOV.UK and on the Acas page (last updated 5 April 2024).
+- **A small tool on the page** shows the notice to give, the day to tell the employer by, and how many days of the week are left. It was tried with 11 cases in a test browser.
+- **Where the two official pages differ, the page says so.** GOV.UK says the person must be expected to need care for "more than 3 months" and Acas says "at least 3 months". For leave that includes a half day, the tool uses the Acas table, which never gives the shorter notice.
+- **The page also says what neither page answers,** such as how the 12 months is counted and whether weekends count towards the notice.
+- **Facebook: still signed out.** The owner marked the Facebook task as done in the app with a question (can one personal account have more than one business). The lab looked in his Chrome at about 04:50 UTC and Facebook still showed its sign-in page, so no page was made and nothing was typed. The question was answered in the thread and the task was asked again ("Facebook is still signed out in Chrome on your laptop").
+- **Next in the queue:** a page on emergency time off for family, then one on asking for flexible working.
+- No money moved. Total profit and both budgets are unchanged.
+
 ## 2026-12-01 (First LinkedIn post is out, four more lined up, 04:37 UTC)
 
 - **You approved the ten posts** in Claude (04:32 UTC).

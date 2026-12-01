@@ -1034,6 +1034,16 @@
       "url": "https://www.acas.org.uk/parental-leave",
       "name": "Acas: ordinary parental leave",
       "page_date": "Last updated 7 April 2026"
+    },
+    "govuk_carers_leave": {
+      "url": "https://www.gov.uk/carers-leave",
+      "name": "GOV.UK: Unpaid carer's leave",
+      "page_date": "No date shown on the page"
+    },
+    "acas_carers_leave": {
+      "url": "https://www.acas.org.uk/carers-leave",
+      "name": "Acas: carer's leave",
+      "page_date": "Last updated 5 April 2024"
     }
   },
   "unfair_dismissal": {
@@ -1940,6 +1950,48 @@
       "What counts as a 'significant reason' to postpone, beyond the one example of serious disruption to the business.",
       "What happens to a workplace pension during the leave.",
       "Whether an employee's notice has to take any set form. GOV.UK says it does not have to be in writing unless the employer asks."
+    ]
+  },
+  "carers_leave": {
+    "_read": "Read on 1 December 2026 through page-reading helpers: the GOV.UK page 'Unpaid carer's leave' (no date shown on the page) and the Acas page 'Carer's leave' (last updated 5 April 2024). The quotes below are from those two reads. GOV.UK's pages on time off for dependants and on rights during leave are linked from the guide but were not read for it.",
+    "every_months": 12,
+    "short_notice_days": 3,
+    "notice_times": 2,
+    "delay_months": 1,
+    "employer_reply_days": 7,
+    "care_months": 3,
+    "law_from": "2024-04-06",
+    "quotes": {
+      "how_much": "GOV.UK: 'Employees can take up to one week of leave every 12 months.' Acas: 'Employees can take up to 1 week of carer's leave every 12 months.'",
+      "a_week": "GOV.UK: 'A 'week' means the length of time they usually work over 7 days. For example, if someone usually works 3 days a week, they can take 3 days of carer's leave.' Hours that change: 'Add up the total number of hours worked in the previous 12 months.' 'Divide that total by 52 (or however many weeks since they started the job, if they've been in the job less than a year).' First week: 'use the amount they're expected to work in a week as the amount of leave they can take.' Acas adds that the hours include holiday and family-related leave, and gives 780 hours over 52 weeks as 15 hours.",
+      "unpaid": "GOV.UK: the page is called 'Unpaid carer's leave' and says 'Employees are entitled to unpaid leave to give or arrange care for a 'dependant''. Acas: 'An employer might choose to pay their employees for this type of leave but they do not have to.'",
+      "who": "GOV.UK: 'Employees are entitled to carer's leave from their first day of work for their employer.' Acas: 'The right to take carer's leave applies from the first day of work.' Acas says anyone who is legally classed as an employee can take it.",
+      "dependant": "GOV.UK: 'The dependant does not have to be a family member. It can be anyone who relies on them for care.' Acas lists: 'their husband, wife, civil partner or partner', 'their child', 'their parent', 'a person who lives in their household (not tenants, lodgers or employees)', 'a person who relies on them for care, such as an elderly neighbour'.",
+      "care_need": "GOV.UK: 'a physical or mental illness or injury that means they're expected to need care for more than 3 months', 'a disability (as defined in the Equality Act 2010)', 'care needs because of their old age'. Acas: 'a disability as defined under the Equality Act 2010', 'an illness or injury that is likely to need care for at least 3 months', 'a care need related to old age'.",
+      "examples": "Acas examples: taking a disabled child to a hospital appointment; moving a parent with dementia into a care home; going with a housebound dependant on a day trip; giving meals and company to an elderly neighbour while their main carer is away with work for the day.",
+      "how_taken": "GOV.UK: 'They can either take a whole week off or take individual days or half days throughout the year.' 'They can only take one week every 12 months.' 'They can use the week of leave on more than one dependant.' Acas says half a day is the minimum.",
+      "notice": "GOV.UK: 'If the request is for half a day or a day, the notice period must be at least 3 days.' 'If the request is for more than one day, the notice period must be at least twice as long as the requested leave.' 'For example, if the request is for 2 days, the notice period must be at least 4 days.' 'The notice period needs to be in full days, even if the request includes half day amounts.' Acas table: half a day to 1 day, 3 days' notice; 1.5 to 2 days, 4 days; 2.5 to 3 days, 6 days; 3.5 to 4 days, 8 days; 4.5 to 5 days, 10 days; 6 days (for someone who works 6 days a week), 12 days.",
+      "writing": "GOV.UK: 'The request does not have to be in writing.' 'Employees do not need to give evidence of their dependant's care needs.' Acas says the same on both points.",
+      "delay": "GOV.UK: 'Employers cannot refuse a carer's leave request but can ask the employee to take it at a different time. They can only do this if the employee's absence would cause serious disruption to the organisation.' The employer must 'agree another date within one month of the requested date for the leave' and 'put the reason for the delay and new date in writing to the employee within 7 days of the original request, and before the requested start date of the leave'. Acas: 'agree another date within 1 month of the date the employee originally requested leave for', and explain in writing within 7 days of the request 'or before the leave starts, whichever is the earlier'.",
+      "cancel": "Acas: an employee who no longer needs the leave should tell the employer as soon as possible. The employer 'does not have to agree' to cancel it, though Acas says it is good practice to consider it.",
+      "rights": "GOV.UK: 'Their employment rights (like holidays and returning to their job) are protected during carer's leave.' Acas: 'all the same terms and conditions – for example, they would still accrue holiday and get any benefits like staff discounts.' 'It's against the law for an employer to dismiss someone or cause them detriment because of something related to carer's leave.' Dismissal 'could be automatically unfair dismissal'.",
+      "other_leave": "GOV.UK: 'If you need to look after someone in an emergency, you can take time off for this without giving a notice period.' 'If an employee is a parent, they can take up to 18 weeks' leave to look after their child. This is separate to carer's leave.' Acas: someone who cannot give the minimum notice 'could take time off for dependants'; other choices are holiday (only if the employee wants to) and special or compassionate leave.",
+      "act": "Acas: the Carer's Leave Act 2023 'came into effect on 6 April 2024.'"
+    },
+    "where_the_pages_differ": [
+      "How long the illness or injury must last. GOV.UK says the person is 'expected to need care for more than 3 months'. Acas says 'likely to need care for at least 3 months'.",
+      "Notice when the leave includes a half day. GOV.UK says the notice must be 'at least twice as long as the requested leave' and 'in full days'. Acas gives a table: 4 days' notice for one and a half or 2 days of leave, 6 days for two and a half or 3, and so on. The tool on this page uses the Acas table, which is never the shorter of the two.",
+      "Pay. GOV.UK calls it unpaid leave. Acas adds that an employer might choose to pay but does not have to.",
+      "Who counts as a dependant. GOV.UK says it can be anyone who relies on the employee for care. Acas gives a list: a husband, wife, civil partner or partner, a child, a parent, a person who lives in the household (not a tenant, lodger or employee), or a person who relies on them for care, such as an elderly neighbour.",
+      "Dismissal. Acas says it is against the law to dismiss someone or treat them worse because of carer's leave. GOV.UK's page says employment rights are protected and does not mention dismissal."
+    ],
+    "official_pages_do_not_say": [
+      "How the 12 months is counted: from your first day of carer's leave, by the calendar year, or by the employer's leave year. Ask your employer which it uses.",
+      "Whether the days of notice are working days or every day of the week. The tool on this page counts every day, so give more notice if you can.",
+      "Which countries it covers. Neither page says. This site covers England, Scotland and Wales.",
+      "Whether an employer may accept less notice. Acas says only that employers should be flexible about time off where they can be.",
+      "What counts as 'serious disruption to the organisation'.",
+      "What happens to a workplace pension during the leave."
     ]
   }
 }

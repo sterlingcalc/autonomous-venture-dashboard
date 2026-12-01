@@ -511,6 +511,7 @@ ALL_PAGES = [
     ("neonatal-care-leave-pay-calculator/", "Neonatal care leave and pay calculator: how many weeks can I take?"),
     ("bereaved-partners-paternity-leave/", "Bereaved partner's paternity leave: time off if your child's other parent dies"),
     ("unpaid-parental-leave/", "Unpaid parental leave: 18 weeks for each child, and how to ask for it"),
+    ("carers-leave/", "Carer's leave: a week off a year to care for someone, and how to ask for it"),
 ]
 
 # A short pointer to the neonatal care page, shown on the maternity, paternity, shared parental and adoption pages.
@@ -4987,6 +4988,7 @@ g_pl = f"""
 <li>GOV.UK gives examples of what it can be used for: to spend more time with your children, to look at new schools, to settle children into new childcare, or to spend more time with family, such as visiting grandparents.</li>
 <li><b>It is unpaid.</b> GOV.UK says: "Parental leave is unpaid." Acas says some employers might offer pay, and that this should be written in the employment contract.</li>
 <li>It is separate from maternity, paternity, adoption and shared parental leave. See our <a href="../maternity-pay-calculator/">maternity</a>, <a href="../paternity-pay-calculator/">paternity</a>, <a href="../adoption-pay-leave-calculator/">adoption</a> and <a href="../shared-parental-leave-pay-calculator/">shared parental leave</a> pages for those.</li>
+<li>Caring for someone with a long-term illness, a disability or needs that come with old age? There is a separate week of leave each year. See our <a href="../carers-leave/">guide to carer's leave</a>.</li>
 </ul>
 
 <h2>Who can take it</h2>
@@ -5108,6 +5110,228 @@ guide("unpaid-parental-leave/",
       "Plain-English guide to unpaid parental leave: who can take it, 18 weeks for each child up to age 18, the 4 weeks a year limit, the 21 days' notice, when an employer can postpone it, and a tool for the weeks left and the dates.",
       g_pl, faq_pl, [], PARENTAL_JS, checked=PL_CHECKED, sources_html=PL_SOURCES)
 
+# ---------- Carer's leave ----------
+# How the tool counts (every rule is on GOV.UK's or Acas's carer's leave page, see carers_leave in facts.json):
+#  - A week of carer's leave is the days the person usually works in a week. Days already taken in the last 12 months come off it.
+#  - Notice: 3 days for half a day or one day. For more, the leave is rounded up to whole days and doubled (the Acas table),
+#    which is never shorter than GOV.UK's "twice as long, in full days".
+#  - The day to tell the employer by is the first day of leave less the notice, counting every day of the week.
+#    The official pages do not say whether weekends count, and the result says so.
+#  - If the employer delays the leave, the new date is shown as no later than 1 month after the first day asked for.
+CL = facts["carers_leave"]
+CL_CHECKED = "1 December 2026"
+CL_NOT = "\n".join(f"<li>{e(x)}</li>" for x in CL["official_pages_do_not_say"])
+CL_DIFFER = "\n".join(f"<li>{e(x)}</li>" for x in CL["where_the_pages_differ"])
+CL_DEPENDANTS = "https://www.gov.uk/time-off-for-dependants"
+CARERS_JS = DATE_JS + """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var SHORT=__SHORT__,TIMES=__TIMES__,DELAY=__DELAY__,REPLY=__REPLY__;
+function box(cls,big,items){
+  var h='<div class="result '+cls+'"><div class="big">'+big+'</div>';
+  if(items&&items.length)h+='<ul>'+items.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>';
+  $('cout').innerHTML=h+'</div>';$('cout').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function dy(n){n=Math.round(n*2)/2;if(n===0.5)return 'half a day';return n+(n===1?' day':' days');}
+$('cgo').addEventListener('click',function(){
+  var want=parseFloat($('cdays').value),week=parseFloat($('cweek').value),used=parseFloat($('cused').value===''?'0':$('cused').value);
+  var start=parseDay($('cstart').value),today=todayDay();
+  if(isNaN(want)||want<=0||isNaN(week)||week<=0||week>7||isNaN(used)||used<0){box('warn','Check the numbers',['Days you want to take off must be more than 0. Days you usually work in a week must be between half a day and 7. Days already taken must be 0 or more.']);return;}
+  if((want*2)%1!==0||(used*2)%1!==0||(week*2)%1!==0){box('warn','Use whole days or half days',['Acas says half a day is the smallest amount of carer\\'s leave that can be taken. Enter days in steps of half a day, such as 0.5, 1 or 1.5.']);return;}
+  var left=week-used;
+  if(left<=0){box('bad','You have used your week of carer\\'s leave',['GOV.UK says employees can take up to one week of this leave every 12 months, and a week is the time you usually work over 7 days. You said you usually work '+dy(week)+' a week and have taken '+dy(used)+' in the last 12 months.','The official pages do not say how the 12 months is counted. Ask your employer when your next week begins.','In an emergency, there is a separate right to time off for dependants, with no set notice. See <a href="__DEP__" rel="noopener">GOV.UK\\'s page on time off for dependants</a>.']);return;}
+  var take=Math.min(want,left),items=[],cls='';
+  if(want>left){cls='warn';items.push('<b>You asked about '+dy(want)+', but only '+dy(left)+' of your week is left.</b> The rest of this answer uses '+dy(take)+'.');}
+  var notice=take<=1?SHORT:Math.ceil(take)*TIMES;
+  items.push('<b>Notice to give: at least '+notice+' days.</b> '+(take<=1?'GOV.UK says the notice for half a day or a day must be at least '+SHORT+' days.':'GOV.UK says the notice for more than one day must be at least twice as long as the leave, in full days. Acas\\'s table gives '+notice+' days for '+dy(take)+'.'));
+  if(start){
+    var by=addDays(start,-notice);
+    if(by<today){cls=cls||'warn';items.push('<b>The day to give notice for that first day has passed.</b> By our count it was '+nice(by)+'. If you tell your employer today, the earliest first day by our count is '+nice(addDays(today,notice))+'. Acas says someone who cannot give the minimum notice could take time off for dependants, which is for emergencies.');}
+    else items.push('<b>Tell your employer by '+nice(by)+', by our count.</b> That counts every day of the week. The official pages do not say whether weekends count, so give more notice if you can.');
+    items.push('<b>If your employer asks you to move the leave,</b> it must agree another date with you within '+DELAY+' month of the one you asked for. By our count that is no later than '+nice(addMonths(start,DELAY))+'. It must also put the reason and the new date in writing within '+REPLY+' days of your request, and before the leave was due to start.');
+  }else{
+    items.push('<b>Add the first day you want to take off,</b> and the tool shows the day to tell your employer by.');
+  }
+  if(left-take>0)items.push('<b>After this leave you would have '+dy(left-take)+' of your week left.</b> The official pages do not say how the 12 months is counted, so ask your employer when a new week begins.');
+  else items.push('<b>After this leave you would have used your whole week.</b> The official pages do not say how the 12 months is counted, so ask your employer when a new week begins.');
+  items.push('<b>You do not have to ask in writing, or show evidence</b> of the care the person needs. Both GOV.UK and Acas say so.');
+  items.push('<b>The leave is unpaid by law.</b> Acas says an employer might choose to pay but does not have to.');
+  box(cls,dy(left)+' of your week left, out of '+dy(week),items);
+});
+})();
+"""
+CARERS_JS = (CARERS_JS.replace("__SHORT__", str(CL["short_notice_days"])).replace("__TIMES__", str(CL["notice_times"]))
+             .replace("__DELAY__", str(CL["delay_months"])).replace("__REPLY__", str(CL["employer_reply_days"]))
+             .replace("__DEP__", CL_DEPENDANTS))
+g_cl = f"""
+<h1>Carer's leave: a week off a year to care for someone, and how to ask for it</h1>
+<p class="lead">Employees who look after someone with a long-term care need can take up to one week of leave every {CL["every_months"]} months to give or arrange that care. It is unpaid by law, it can be taken as half days, days or a whole week, and it is a right from the first day in a job. This page sets out who can take it, how much notice to give and what an employer can and cannot do, in plain English.</p>
+<dl class="facts">
+<div><dt>How much</dt><dd>Up to 1 week every {CL["every_months"]} months</dd></div>
+<div><dt>Pay</dt><dd>Unpaid by law. An employer can choose to pay</dd></div>
+<div><dt>Notice</dt><dd>{CL["short_notice_days"]} days for a day or half a day. Twice the length of the leave for more</dd></div>
+<div><dt>From</dt><dd>The first day in a job</dd></div>
+</dl>
+
+<div class="card" id="carers-tool">
+<h2 style="margin-top:0">Work out the notice and the days left</h2>
+<label for="cdays">Days you want to take off this time<span class="hint">Half a day is the smallest amount. Enter 0.5 for half a day.</span></label>
+<input type="number" id="cdays" min="0.5" max="7" step="0.5" value="1" inputmode="decimal">
+<label for="cweek">Days you usually work in a week<span class="hint">Your week of carer's leave is the time you usually work over 7 days.</span></label>
+<input type="number" id="cweek" min="0.5" max="7" step="0.5" value="5" inputmode="decimal">
+<label for="cused">Days of carer's leave taken in the last 12 months</label>
+<input type="number" id="cused" min="0" max="7" step="0.5" value="0" inputmode="decimal">
+<label for="cstart">The first day you want to take off<span class="hint">Optional. Add it to see the day to tell your employer by.</span></label>
+<input type="date" id="cstart">
+<button id="cgo" type="button">Show the notice and the days left</button>
+<div id="cout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h2>What it is</h2>
+<ul>
+<li>GOV.UK says employees are entitled to unpaid leave "to give or arrange care" for a dependant with a long-term care need.</li>
+<li>Acas gives examples: taking a disabled child to a hospital appointment, moving a parent with dementia into a care home, going with a housebound dependant on a day trip, or giving meals and company to an elderly neighbour while their main carer is away with work for the day.</li>
+<li><b>It is unpaid by law.</b> Acas says: "An employer might choose to pay their employees for this type of leave but they do not have to." Check your contract or staff handbook.</li>
+<li>Acas says the law that created this right, the Carer's Leave Act 2023, came into effect on 6 April 2024.</li>
+</ul>
+
+<h2>Who can take it</h2>
+<ul>
+<li><b>Employees, from day one.</b> GOV.UK says: "Employees are entitled to carer's leave from their first day of work for their employer."</li>
+<li>Acas says anyone who is legally classed as an employee can take it. Neither page says that workers who are not employees, such as some agency workers, have this right.</li>
+<li><b>No evidence needed.</b> GOV.UK says: "Employees do not need to give evidence of their dependant's care needs."</li>
+</ul>
+
+<h2>Who counts as a dependant</h2>
+<p>GOV.UK says: "The dependant does not have to be a family member. It can be anyone who relies on them for care." Acas lists who a dependant can be:</p>
+<ul>
+<li>your husband, wife, civil partner or partner</li>
+<li>your child</li>
+<li>your parent</li>
+<li>a person who lives in your household, but not a tenant, lodger or employee</li>
+<li>a person who relies on you for care, such as an elderly neighbour</li>
+</ul>
+
+<h2>What counts as a long-term care need</h2>
+<p>The person must have one of these:</p>
+<ul>
+<li><b>an illness or injury</b>, physical or mental, that means they are expected to need care for more than {CL["care_months"]} months (GOV.UK's wording. Acas says "at least 3 months")</li>
+<li><b>a disability</b> as defined in the Equality Act 2010</li>
+<li><b>care needs because of old age</b></li>
+</ul>
+
+<h2>How much leave, and what "a week" means</h2>
+<ul>
+<li><b>One week every {CL["every_months"]} months.</b> GOV.UK says: "Employees can take up to one week of leave every 12 months."</li>
+<li><b>A week is your own working week.</b> GOV.UK says a week "means the length of time they usually work over 7 days. For example, if someone usually works 3 days a week, they can take 3 days of carer's leave."</li>
+<li><b>If your hours change each week:</b> GOV.UK says to add up the hours worked in the last 12 months and divide by 52, or by the number of weeks since you started if that is less than a year. Acas says to count holiday and family leave in those hours, and gives the example of 780 hours in a year, which makes 15 hours of carer's leave.</li>
+<li><b>In your first week in a job,</b> GOV.UK says to use the amount you are expected to work in a week.</li>
+<li><b>More than one person to care for?</b> It is still one week. GOV.UK says: "They can use the week of leave on more than one dependant."</li>
+</ul>
+
+<h2>How it can be taken</h2>
+<ul>
+<li>GOV.UK says: "They can either take a whole week off or take individual days or half days throughout the year."</li>
+<li><b>Half a day is the smallest amount.</b> Acas says half a day is the minimum that can be taken.</li>
+</ul>
+
+<h2>How much notice to give</h2>
+<ul>
+<li><b>Half a day or a day: at least {CL["short_notice_days"]} days' notice.</b></li>
+<li><b>More than a day: at least twice the length of the leave.</b> GOV.UK's example: "if the request is for 2 days, the notice period must be at least 4 days."</li>
+<li><b>Count in full days.</b> GOV.UK says the notice "needs to be in full days, even if the request includes half day amounts".</li>
+</ul>
+<p>Acas sets it out as a table:</p>
+<div class="tablewrap"><table style="min-width:0">
+<thead><tr><th scope="col">Leave asked for</th><th scope="col">Notice to give</th></tr></thead>
+<tbody>
+<tr><td>Half a day to 1 day</td><td>3 days</td></tr>
+<tr><td>1.5 to 2 days</td><td>4 days</td></tr>
+<tr><td>2.5 to 3 days</td><td>6 days</td></tr>
+<tr><td>3.5 to 4 days</td><td>8 days</td></tr>
+<tr><td>4.5 to 5 days</td><td>10 days</td></tr>
+<tr><td>6 days, for someone who works 6 days a week</td><td>12 days</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><b>It does not have to be in writing.</b> GOV.UK says: "The request does not have to be in writing." We think a short message is worth sending anyway, so there is a record of the day you asked: that is our tip, not a rule.</li>
+<li><b>Cannot give that much notice?</b> Acas says you could take time off for dependants instead. That is a separate right for emergencies, with no set notice. See <a href="{CL_DEPENDANTS}" rel="noopener">GOV.UK's page on time off for dependants</a>.</li>
+<li><b>Plans changed?</b> Acas says to tell your employer as soon as possible if you no longer need the leave. The employer does not have to agree to cancel it, though Acas says it is good practice to consider it.</li>
+</ul>
+
+<h2>When an employer can ask you to move it</h2>
+<ul>
+<li><b>An employer cannot say no.</b> GOV.UK says: "Employers cannot refuse a carer's leave request but can ask the employee to take it at a different time."</li>
+<li><b>Only for serious disruption.</b> GOV.UK says an employer can only do this if the employee's absence "would cause serious disruption to the organisation".</li>
+<li><b>A new date within {CL["delay_months"]} month.</b> The employer must agree another date with you within one month of the date you asked for.</li>
+<li><b>The reason in writing within {CL["employer_reply_days"]} days.</b> The employer must put the reason for the delay and the new date in writing within {CL["employer_reply_days"]} days of your request, and before the leave was due to start. Acas puts it as within 7 days or before the leave starts, "whichever is the earlier".</li>
+</ul>
+
+<h2>Your rights while you are on leave</h2>
+<ul>
+<li>GOV.UK says: "Their employment rights (like holidays and returning to their job) are protected during carer's leave."</li>
+<li><b>Holiday and benefits:</b> Acas says you keep all the same terms and conditions, so you still build up holiday and get benefits such as staff discounts. Our <a href="../holiday-entitlement-calculator/">holiday entitlement calculator</a> shows the legal minimum.</li>
+<li><b>Going back:</b> Acas says you have the right to return to the same job.</li>
+<li><b>Dismissal:</b> Acas says: "It's against the law for an employer to dismiss someone or cause them detriment because of something related to carer's leave." It says such a dismissal could be automatically unfair. Its examples of detriment include being passed over for promotion, or having hours cut without good reason.</li>
+<li>If you have been dismissed, time limits apply. See our <a href="../employment-tribunal-time-limit-calculator/">tribunal time limit calculator</a>.</li>
+</ul>
+
+<h2>Other kinds of time off</h2>
+<ul>
+<li><b>An emergency:</b> GOV.UK says that if you need to look after someone in an emergency, you can take time off for this without giving a notice period. See <a href="{CL_DEPENDANTS}" rel="noopener">GOV.UK's page on time off for dependants</a>.</li>
+<li><b>Parents:</b> GOV.UK says a parent can take up to 18 weeks' leave to look after their child, and that this is separate from carer's leave. See our <a href="../unpaid-parental-leave/">guide to unpaid parental leave</a>.</li>
+<li><b>Holiday or special leave:</b> Acas says other choices are paid holiday, but only if the employee wants to use it, and any special or compassionate leave the employer offers.</li>
+</ul>
+
+<h2>For employers</h2>
+<ul>
+<li><b>It is a right from the first day of work.</b> There is no qualifying period.</li>
+<li><b>You cannot refuse it.</b> GOV.UK says employees do not need to give evidence of the care the person needs.</li>
+<li><b>You can ask the employee to move it</b> only if the absence would cause serious disruption. Agree a new date within {CL["delay_months"]} month of the one asked for, and put the reason and the new date in writing within {CL["employer_reply_days"]} days of the request and before the leave was due to start.</li>
+<li><b>A request does not have to be in writing,</b> so make sure managers know that a spoken request counts and note the day it was made.</li>
+<li><b>Keep a count for each employee.</b> The week is the employee's own working week, and it can be used a half day at a time.</li>
+<li><b>You can be more generous.</b> Acas says an employer might choose to pay for this leave, and that employers should be flexible about time off where they can be.</li>
+<li>Thinking about the changes to dismissal rules? See <a href="../employers-unfair-dismissal-2027/">what small employers should do before 1 January 2027</a>.</li>
+</ul>
+
+<h2>Where the official pages differ</h2>
+<ul>
+{CL_DIFFER}
+</ul>
+
+<h2>What the official pages do not say</h2>
+<ul>
+{CL_NOT}
+</ul>
+"""
+faq_cl = [
+    ("What is carer's leave?",
+     "It is unpaid time off work for employees to give or arrange care for a dependant with a long-term care need. GOV.UK says employees can take up to one week of leave every 12 months."),
+    ("Is carer's leave paid?",
+     "Not by law. GOV.UK calls it unpaid carer's leave. Acas says an employer might choose to pay for it but does not have to, so check your contract or staff handbook."),
+    ("How much notice do I have to give for carer's leave?",
+     "GOV.UK says at least 3 days for half a day or a day. For more than one day, the notice must be at least twice as long as the leave, so at least 4 days for 2 days of leave. The request does not have to be in writing."),
+    ("Who counts as a dependant for carer's leave?",
+     "GOV.UK says the dependant does not have to be a family member and can be anyone who relies on you for care. Acas lists a husband, wife, civil partner or partner, a child, a parent, a person who lives in your household (not a tenant, lodger or employee), or a person who relies on you for care, such as an elderly neighbour."),
+    ("What is a long-term care need?",
+     "GOV.UK lists a physical or mental illness or injury that means the person is expected to need care for more than 3 months, a disability as defined in the Equality Act 2010, or care needs because of old age."),
+    ("Can my employer refuse carer's leave?",
+     "No. GOV.UK says employers cannot refuse a carer's leave request, but can ask the employee to take it at a different time if the absence would cause serious disruption. The employer must agree another date within one month and put the reason and new date in writing within 7 days of the request, and before the leave was due to start."),
+    ("Do I have to prove that someone needs my care?",
+     "No. GOV.UK says employees do not need to give evidence of their dependant's care needs."),
+    ("Can I take carer's leave as single days or half days?",
+     "Yes. GOV.UK says you can take a whole week off or take individual days or half days throughout the year. Acas says half a day is the smallest amount."),
+]
+CL_SOURCES = (
+    f'<p>Sources: GOV.UK on <a href="{SRC["govuk_carers_leave"]}" rel="noopener">unpaid carer\'s leave</a> and '
+    f'Acas on <a href="{SRC["acas_carers_leave"]}" rel="noopener">carer\'s leave</a> (last updated 5 April 2024). '
+    f'Checked on {CL_CHECKED}.</p>')
+guide("carers-leave/",
+      "Carer's leave: a week of unpaid leave a year, the notice to give and your rights",
+      "Plain-English guide to carer's leave: who can take it, who counts as a dependant, one week every 12 months, 3 days' notice for a day, when an employer can ask you to move it, and a tool for the notice and the days left.",
+      g_cl, faq_cl, [], CARERS_JS, checked=CL_CHECKED, sources_html=CL_SOURCES)
+
 # ---------- Home ----------
 home = f"""
 <h1>Check your job rights, free</h1>
@@ -5136,6 +5360,7 @@ home = f"""
 <a href="neonatal-care-leave-pay-calculator/"><b>Neonatal care leave and pay calculator</b>Extra leave when a baby spends 7 full days or more in neonatal care: how many weeks have built up, up to 12, how much the pay is and the last day to take it.</a>
 <a href="bereaved-partners-paternity-leave/"><b>Bereaved partner's paternity leave</b>Up to 52 weeks of leave to care for a child if the child's mother or main adopter dies in the first year. Who can take it, how to tell an employer, and a tool for the dates.</a>
 <a href="unpaid-parental-leave/"><b>Unpaid parental leave</b>Up to 18 weeks off for each child before they turn 18, a right from the first day in a job. Who can take it, the 4 weeks a year limit, the 21 days' notice, and a tool for the weeks left.</a>
+<a href="carers-leave/"><b>Carer's leave</b>Up to a week of unpaid leave every 12 months to care for someone with a long-term need, a right from the first day in a job. Who counts, the notice to give, and a tool for the dates.</a>
 <a href="unfair-dismissal-changes-2027/"><b>The other changes</b>The limit on compensation goes, written reasons after 6 months, spent convictions, and 6 months to claim. With a tool for your own date.</a>
 </div>
 
@@ -5170,7 +5395,7 @@ urls = [""] + [p for p, _ in ALL_PAGES] + [SHOP_PATH]
 # Pages whose facts were read on a later day than CHECKED carry their own date.
 LASTMOD = {"how-to-dismiss-an-employee-fairly/": "2026-12-01", "neonatal-care-leave-pay-calculator/": "2026-12-01",
            "paternity-pay-calculator/": "2026-12-01", "shared-parental-leave-pay-calculator/": "2026-12-01", "adoption-pay-leave-calculator/": "2026-12-01",
-           "bereaved-partners-paternity-leave/": "2026-12-01", "unpaid-parental-leave/": "2026-12-01"}
+           "bereaved-partners-paternity-leave/": "2026-12-01", "unpaid-parental-leave/": "2026-12-01", "carers-leave/": "2026-12-01"}
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in urls:

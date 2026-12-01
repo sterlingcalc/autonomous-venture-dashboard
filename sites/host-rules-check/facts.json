@@ -785,6 +785,20 @@
       "page_date": "no date shown",
       "read": "2026-12-01",
       "how_read": "read word for word in the owner's browser"
+    },
+    "govuk_register_for_vat": {
+      "url": "https://www.gov.uk/register-for-vat",
+      "name": "GOV.UK: Register for VAT, when to register",
+      "page_date": "no date on the page",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader"
+    },
+    "govuk_vat_thresholds": {
+      "url": "https://www.gov.uk/how-vat-works/vat-thresholds",
+      "name": "GOV.UK: How VAT works, VAT thresholds",
+      "page_date": "no date on the page",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader"
     }
   },
   "scotland_overall": {
@@ -3251,6 +3265,45 @@
       "They give no fixed figure for the value of a breakfast. They leave the method to the host, so long as it is used the same way each time and can be shown.",
       "They do not settle commission. They say to look at the council's own scheme and guidance.",
       "The lines we hold from the five councils' own pages do not mention cleaning charges. We have not searched every council document for the word, so ask your council if it matters to your sum."
+    ]
+  },
+  "vat_and_levy": {
+    "_read": "2026-12-01",
+    "_about": "VAT and the visitor levy. Most quoted lines are held under each place (aberdeen, stirling, cardiff, wales, showing_the_levy, records_and_returns, not_decided.fife). The lines here were read on 1 December 2026 on GOV.UK's pages on registering for VAT and on the Welsh Government's page on applying VAT to Visitor Levy. This page is not tax advice and must keep saying so.",
+    "sources": [
+      "vs_faq_v2",
+      "aberdeen_main",
+      "aberdeen_faq",
+      "glasgow_user_guide",
+      "stirling_details",
+      "stirling_providers_pdf",
+      "edin_guide",
+      "wdc_main",
+      "cardiff_council",
+      "wales_vat",
+      "visitorlevy_scot_help",
+      "fife_draft_scheme",
+      "govuk_register_for_vat",
+      "govuk_vat_thresholds"
+    ],
+    "threshold_gbp": 90000,
+    "quotes": {
+      "govuk_expect": "you expect your taxable turnover to go over £90,000 in the next 30 days",
+      "govuk_30_days": "You have to register within 30 days of the end of the month when you went over the threshold.",
+      "govuk_effective": "Your effective date of registration is the first day of the second month after you go over the threshold.",
+      "wales_raise": "If you decide to raise your prices or charge levy fees, it will count towards your taxable turnover for VAT.",
+      "wales_may_register": "And you may need to register for VAT.",
+      "wales_relief": "You might get a relief on stays of 29 and more nights in a row."
+    },
+    "govuk_in_our_words": "GOV.UK says you must register for VAT if your total taxable turnover for the last 12 months goes over £90,000, or if you expect your taxable turnover to go over £90,000 in the next 30 days. Its table of thresholds gives the same figure: total taxable turnover of more than £90,000, register for VAT.",
+    "wales_who_gets_what_in_our_words": "The Welsh Government's page says a VAT-registered host pays the Visitor Levy to the Welsh Revenue Authority and VAT to HMRC.",
+    "our_example": "A host who is not VAT-registered took £87,000 in the last 12 months, all of it for nights in a 5% levy area. The levy on that is £4,350. Together they come to £91,350, which is over £90,000.",
+    "pages_do_not_say": [
+      "The two GOV.UK pages on registering for VAT that we read do not mention the visitor levy. The lines that say the levy counts towards taxable turnover are from VisitScotland, Aberdeen City Council and the Welsh Government.",
+      "We hold no line from Edinburgh's or West Dunbartonshire's own pages on whether VAT is charged on the levy itself. Both say the levy is worked out before VAT. VisitScotland's FAQs are written for Scotland as a whole.",
+      "The VAT lines we hold do not mention the Flat Rate Scheme or the Tour Operators' Margin Scheme. We have not searched every document for them.",
+      "The Welsh Government's page points to HMRC's guidance on VAT for hotels and holiday accommodation for the relief on long stays. We have not read that guidance for this page.",
+      "The Welsh Government's page on VAT does not say what happens where a host bears the levy and does not charge the guest for it."
     ]
   }
 }

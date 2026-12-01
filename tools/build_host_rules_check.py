@@ -201,6 +201,7 @@ ALL_PAGES = [
     ("showing-the-visitor-levy-in-your-prices/", "Showing the visitor levy in your prices, on booking sites and on the bill"),
     ("airbnb-booking-com-vrbo-visitor-levy/", "Airbnb, Booking.com and Vrbo: who pays the visitor levy to the council?"),
     ("what-the-visitor-levy-is-charged-on/", "What the visitor levy is charged on: breakfast, cleaning, parking and commission"),
+    ("vat-and-the-visitor-levy/", "VAT and the visitor levy: is there VAT on it, and does it count towards the threshold?"),
     ("visitor-levy-exemptions-and-refunds/", "Visitor levy exemptions and refunds: who does not pay, place by place"),
     ("visitor-levy-records-and-returns/", "Visitor levy records and returns: what to keep and when to send it"),
     ("visitor-levy-explained-for-guests/", "The visitor levy on your bill: a page for guests"),
@@ -1281,7 +1282,7 @@ calc_body = f"""<h1>Visitor levy calculator for hosts</h1>
 <li>Stirling Council says: "{e(SQ["rate"].split(". ", 1)[1])}"</li>
 <li>Cardiff Council says: "{e(CQ["vat"])}"</li>
 </ul>
-<p>{SCOT_VAT_NOTE}</p>"""
+<p>{SCOT_VAT_NOTE} Our page on <a href="../vat-and-the-visitor-levy/">VAT and the visitor levy</a> has every official line, the councils' worked examples and a sum for hosts near the VAT threshold.</p>"""
 calc_faq = [
     ("How do I work out the visitor levy on a booking in Scotland?", "Take the price of the accommodation only, before VAT, and multiply it by the council's rate: 5% in Edinburgh, 5% in Glasgow from 25 January 2027, 7% in Aberdeen from 1 April 2027, 3% in Stirling from 14 June 2027 and 5% in West Dunbartonshire from 1 July 2027. In Edinburgh the levy is payable for a maximum of 5 consecutive nights for each booking."),
     ("Is the levy worked out on the price with VAT or without?", "Without. Edinburgh and Glasgow say their levy is charged net of VAT, and Aberdeen, Stirling and West Dunbartonshire say it is charged before VAT."),
@@ -1398,6 +1399,7 @@ home = f"""<h1>Does my place charge a visitor levy?</h1>
 <a href="showing-the-visitor-levy-in-your-prices/"><b>Showing the levy in your prices</b>What the price a guest sees must include, on your site, on booking sites and on the bill.</a>
 <a href="airbnb-booking-com-vrbo-visitor-levy/"><b>Airbnb, Booking.com and Vrbo</b>What each company's own help page says it does about the levy, and what you must still do yourself.</a>
 <a href="what-the-visitor-levy-is-charged-on/"><b>What the levy is charged on</b>Breakfast, cleaning, parking, extras and commission: what counts in the price, with a sum for a rate that includes breakfast.</a>
+<a href="vat-and-the-visitor-levy/"><b>VAT and the levy</b>Is there VAT on the levy, and can the levy push a small host over the £90,000 VAT threshold? The official wording, the councils' examples and a sum.</a>
 <a href="visitor-levy-explained-for-guests/"><b>A page for your guests</b>Send it to a guest who asks why the levy is on the bill and whether they can claim it back.</a>
 <a href="visitor-levy-dates/"><b>Dates for your diary</b>Every start day and return date in order, with a calendar file for your phone.</a>
 <a href="visitor-levy-latest-changes/"><b>What has changed</b>The newest news from the councils and governments, with dates.</a>
@@ -1981,7 +1983,7 @@ sl_body = f"""<h1>Showing the visitor levy in your prices, on booking sites and 
 <h2 id="vat">VAT and the bill</h2>
 <p><b>Scotland.</b> For a VAT-registered host, {VS}: "{e(SLQ["faq_vat"])}" For a host who is not VAT-registered they add: "{e(SLQ["faq_turnover"])}"</p>
 <p><b>Wales.</b> The Welsh Government's page on {a("wales_vat", "applying VAT to Visitor Levy")} says: "{e(WAQ["vat_total"])}" "{e(WAQ["vat_includes"])}" It also says: "{e(WAQ["vat_returns"])}"</p>
-<p>{SCOT_VAT_NOTE}</p>
+<p>{SCOT_VAT_NOTE} There is more on our page <a href="../vat-and-the-visitor-levy/">VAT and the visitor levy</a>, with a sum for hosts who are near the VAT threshold.</p>
 <h2 id="cancel">If a guest cancels or does not turn up</h2>
 <ul>
 <li><b>Wales.</b> "{e(WAQ["refund_intro"])}" {" or ".join(WA["refund_if"])}. "{e(WAQ["no_refund_after"])}"</li>
@@ -2237,6 +2239,9 @@ co_body = f"""<h1>What the visitor levy is charged on: breakfast, cleaning, park
 <p>"{e(COQ["records_five"])}" "{e(COQ["evidence"])}"</p>
 <p>Among the records the FAQs list: "{e(COQ["breakfast_note"])}". Each council sets its own period for keeping records: our page on <a href="../visitor-levy-records-and-returns/">records and returns</a> has them, with a free record sheet.</p>
 
+<h2 id="vat">VAT</h2>
+<p>The price to use is the price before VAT. Whether VAT is then charged on the levy, and what the levy does to a small host's turnover, is on our page <a href="../vat-and-the-visitor-levy/">VAT and the visitor levy</a>.</p>
+
 <h2 id="wales">Wales works differently</h2>
 <p>None of this applies in Wales. There the levy is a fixed amount for each person for each night, so the price of the stay, breakfast and cleaning do not come into the sum. Our <a href="../cardiff-visitor-levy/">Cardiff guide</a> and <a href="../wales-visitor-levy-and-register/">Wales guide</a> have the rates.</p>
 
@@ -2255,6 +2260,147 @@ co_faq = [
 guide("what-the-visitor-levy-is-charged-on/", "What is the visitor levy charged on? Breakfast, cleaning, parking",
       "What counts in the price the Scottish visitor levy is worked out on: breakfast inside the rate, cleaning charges, parking, extras a guest chooses, commission and whole-house lets, with the official wording and a free sum.",
       co_body, co_faq, CO["sources"], CO_JS)
+
+# ---------- VAT and the visitor levy ----------
+# Every rule is a quoted line from an official page. The sum compares the host's own figures with the threshold read on GOV.UK. Not tax advice.
+VT = facts["vat_and_levy"]
+VTQ = VT["quotes"]
+RRQ = facts["records_and_returns"]["quotes"]
+VT_JS = r"""
+function gbp(x){return '£'+x.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function num(id){var s=document.getElementById(id).value;if(s==='')return null;var v=parseFloat(s);return isNaN(v)?null:v;}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function vtbox(cls,big,lines){return '<div class="result'+(cls?' '+cls:'')+'"><div class="big">'+esc(big)+'</div><ul>'+lines.map(function(l){return '<li>'+l+'</li>';}).join('')+'</ul></div>';}
+var VT_LIMIT=__LIMIT__;
+function vtshow(){var own=document.getElementById('vtrate').value==='own';document.getElementById('vtownwrap').style.display=own?'block':'none';document.getElementById('vtaccwrap').style.display=own?'none':'block';}
+function vtcalc(){
+  var o=document.getElementById('vtout'),sales=num('vtsales'),acc=num('vtacc'),r=document.getElementById('vtrate').value,own=num('vtown'),levy,how;
+  if(sales===null||sales<0){o.innerHTML=vtbox('warn','Put in your sales for the last 12 months',['Use everything your business sold in the last 12 months that VAT would apply to, before any levy.']);return;}
+  if(r==='own'){
+    if(own===null||own<0){o.innerHTML=vtbox('warn','Put in the levy for the 12 months',['Use the levy you charged your guests, or expect to charge them, over 12 months.']);return;}
+    levy=own;how='Levy charged to guests, as you typed it: '+gbp(levy)+'.';
+  }else{
+    if(acc===null||acc<0){o.innerHTML=vtbox('warn','Put in the part that was overnight stays',['Use the part of your sales that was for overnight stays in a place with a levy.']);return;}
+    if(acc>sales){o.innerHTML=vtbox('warn','The overnight stays are more than the total',['The part for overnight stays cannot be bigger than all your sales. Check the two figures.']);return;}
+    levy=Math.round(acc*parseFloat(r))/100;how='Levy at '+r+'% of '+gbp(acc)+': '+gbp(levy)+'.';
+  }
+  var total=sales+levy,gap=VT_LIMIT-total,lines=['Sales before the levy: '+gbp(sales)+'.',how,'Together: '+gbp(total)+'. GOV.UK gives the threshold as '+gbp(VT_LIMIT)+' of taxable turnover in the last 12 months.'];
+  var tail='This is a rough sum on your own figures, not tax advice. GOV.UK words the test as the last 12 months, so do the sum again as the months go by, and ask HMRC or an accountant.';
+  if(sales>VT_LIMIT){lines.push('Your sales are over the threshold before any levy is added.');lines.push(tail);o.innerHTML=vtbox('bad','Over the threshold without the levy',lines);return;}
+  if(total>VT_LIMIT){lines.push('On these figures the levy is what takes you over: without it you are '+gbp(VT_LIMIT-sales)+' under.');lines.push('GOV.UK says you have to register within 30 days of the end of the month when you went over the threshold.');lines.push(tail);o.innerHTML=vtbox('bad','With the levy: '+gbp(total-VT_LIMIT)+' over the threshold',lines);return;}
+  if(gap<=VT_LIMIT*0.1){lines.push('You are within a tenth of the threshold. A busier month or a price rise could take you over.');lines.push(tail);o.innerHTML=vtbox('warn','With the levy: '+gbp(gap)+' under the threshold',lines);return;}
+  lines.push(tail);o.innerHTML=vtbox('','With the levy: '+gbp(gap)+' under the threshold',lines);
+}
+document.getElementById('vtrate').addEventListener('change',vtshow);
+document.getElementById('vtgo').addEventListener('click',vtcalc);
+vtshow();
+""".replace("__LIMIT__", str(int(VT["threshold_gbp"])))
+VT_LIMIT_TXT = f"£{int(VT['threshold_gbp']):,}"
+vt_gl = GL["council_example"]
+vt_ab = AB["faq_example"]
+vt_body = f"""<h1>VAT and the visitor levy: is there VAT on it, and does it count towards the threshold?</h1>
+<p class="lead">The official pages in Scotland and Wales say the same two things. A host who is registered for VAT charges VAT on the levy as well as on the room. A host who is not registered charges no VAT, but the levy still counts towards the turnover that decides whether they must register. This page sets out the wording, the councils' own worked examples, and a small sum for hosts near the {VT_LIMIT_TXT} threshold. It is not tax advice.</p>
+{facts_dl([("Levy worked out on", "The price before VAT (Scotland)"), ("VAT on the levy", "Yes, if you are VAT-registered"), ("Not VAT-registered", "No VAT to charge, but the levy counts towards your taxable turnover"), ("VAT registration threshold", f"{VT_LIMIT_TXT} of taxable turnover in 12 months (GOV.UK, read {CHECKED})"), ("On a levy return", "Figures before VAT (Scotland). No VAT on the return (Wales)"), ("Who to ask", "HMRC or an accountant")])}
+<div class="card" id="threshold-sum">
+<h2 style="margin-top:0">Could the levy take you over the VAT threshold?</h2>
+<p>For hosts who are not registered for VAT. Nothing you type leaves your phone or computer.</p>
+<label for="vtsales">Your sales in the last 12 months, before any levy (£)</label>
+<input type="number" id="vtsales" min="0" step="0.01" inputmode="decimal">
+<p class="hint">Everything your business sold that VAT would apply to if you were registered, not only the overnight stays.</p>
+<label for="vtrate">Levy</label>
+<select id="vtrate"><option value="5">5% (Edinburgh, Glasgow, West Dunbartonshire)</option><option value="7">7% (Aberdeen)</option><option value="3">3% (Stirling)</option><option value="own">Wales, or I will type the levy myself</option></select>
+<div id="vtaccwrap">
+<label for="vtacc">Of those sales, the part for overnight stays in a place with a levy (£)</label>
+<input type="number" id="vtacc" min="0" step="0.01" inputmode="decimal">
+<p class="hint">Leave out meals, parking and other extras: the levy is not charged on them.</p>
+</div>
+<div id="vtownwrap" style="display:none">
+<label for="vtown">Levy charged to guests over the 12 months (£)</label>
+<input type="number" id="vtown" min="0" step="0.01" inputmode="decimal">
+<p class="hint">In Wales the levy is an amount for each person for each night. Our <a href="../visitor-levy-calculator/">levy calculator</a> works it out for one stay.</p>
+</div>
+<button type="button" id="vtgo">Work it out</button>
+<div id="vtout" aria-live="polite"></div>
+</div>
+
+<h2 id="before-vat">First, the levy is worked out before VAT</h2>
+<p>In Scotland's percentage schemes the levy is a percentage of the price of the accommodation with no VAT in it.</p>
+<ul>
+<li>{ED_C}: "{e(EQ["rate"])}"</li>
+<li>{GL_C}: "{e(GQ["rate"])}"</li>
+<li>Stirling Council says its levy is "charged before VAT", and West Dunbartonshire Council says: "{e(WQ["before_vat"])}".</li>
+</ul>
+<p>In Wales the levy is a fixed amount for each person for each night, so the price of the stay does not come into it.</p>
+
+<h2 id="registered">If you are registered for VAT: VAT is charged on the levy</h2>
+<p>{a("vs_faq_v2", "VisitScotland's FAQs for accommodation providers")} (version 2, August 2026) say of a VAT-registered provider: "{e(SLQ["faq_vat"])}"</p>
+<p>Aberdeen City Council's {a("aberdeen_faq", "questions and answers")} (14 September 2026): "{e(AQ["faq_vat"].split(" For providers who are not")[0])}" And on the bill: "{e(AQ["faq_vat_line"])}"</p>
+<p>Stirling Council: "{e(SQ["rate"].split(". ", 1)[1])}" Its information for accommodation providers adds: "{e(SQ["ip_vat"].split(". ")[0])}."</p>
+<p>Cardiff Council: "{e(CQ["vat"])}"</p>
+<p>The Welsh Government's page on {a("wales_vat", "applying VAT to Visitor Levy")}: "{e(WAQ["vat_total"])}" "{e(WAQ["vat_includes"])}"</p>
+<p>So the order, in our words, is: work out the levy on the price before VAT, add the levy to the price, then work out VAT on the two together.</p>
+
+<h2 id="examples">The councils' own worked examples</h2>
+<p><b>Stirling (3%).</b> {e(ST["council_example"])}</p>
+<p><b>Aberdeen (7%).</b> From the council's questions and answers, for a VAT-registered hotel: a room at {e(vt_ab["room_before_vat"])} before VAT, a levy of {e(vt_ab["levy"])}, VAT worked out on {e(vt_ab["vat_applies_to"])}, which is {e(vt_ab["vat"])}. The guest pays {e(vt_ab["total_paid"])} and {e(vt_ab["levy_sent"])} is sent to the council as levy.</p>
+<p><b>Glasgow (5%).</b> From the council's User Guide (October 2025), for a hotel registered for VAT and a stay of one night:</p>
+<div class="tablewrap"><table style="min-width:0">
+<thead><tr><th>Item</th><th>Before VAT</th><th>VAT (20%)</th><th>Total</th></tr></thead>
+<tbody>
+{"".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in r) + "</tr>" for r in vt_gl["rows"])}
+<tr><td><b>Total paid by the guest</b></td><td></td><td></td><td><b>{e(vt_gl["total_paid_by_guest"])}</b></td></tr>
+<tr><td>Sent to Glasgow City Council</td><td></td><td></td><td>{e(vt_gl["to_the_council"])}</td></tr>
+<tr><td>Sent to HMRC as VAT</td><td></td><td></td><td>{e(vt_gl["to_hmrc_vat"])}</td></tr>
+</tbody></table></div>
+<p>In Glasgow's example breakfast is left out of the levy but still has VAT on it. Our page on <a href="../what-the-visitor-levy-is-charged-on/">what the levy is charged on</a> covers breakfast, cleaning and commission.</p>
+
+<h2 id="not-registered">If you are not registered for VAT</h2>
+<p>You still have to charge the levy. {ED_C}: "{e(EQ["small_hosts"])}" Glasgow's User Guide: "{e(GQ["ug_small"])}" Aberdeen City Council: "{e(AQ["vat"])}" West Dunbartonshire Council: "{e(WQ["small_hosts"])}"</p>
+<p>You do not add VAT to it. But it is not left out of your turnover:</p>
+<ul>
+<li>Aberdeen's questions and answers: "{e("For providers who are not" + AQ["faq_vat"].split(" For providers who are not")[1])}"</li>
+<li>VisitScotland's FAQs: "{e(SLQ["faq_turnover"])}"</li>
+<li>The Welsh Government: "{e(VTQ["wales_raise"])}" "{e(VTQ["wales_may_register"])}"</li>
+</ul>
+
+<h2 id="threshold">The VAT threshold</h2>
+<p>{e(VT["govuk_in_our_words"])} The pages are {a("govuk_register_for_vat", "Register for VAT")} and {a("govuk_vat_thresholds", "VAT thresholds")}, read on {CHECKED}.</p>
+<p>On timing GOV.UK says: "{e(VTQ["govuk_30_days"])}" "{e(VTQ["govuk_effective"])}"</p>
+<p><b>An example of our own, not from an official page.</b> {e(VT["our_example"])} So a host who has been comfortably under the threshold for years can be taken over it by the levy alone. The sum at the top of this page does this for your own figures.</p>
+
+<h2 id="returns">What goes on a levy return</h2>
+<p><b>Scotland.</b> The help pages of {a("visitorlevy_scot_help", "visitorlevy.scot")}, the national returns service, say of the accommodation figure on a return: "{e(RRQ["vl_accommodation_only"])}" "{e(RRQ["vl_net"])}" VisitScotland's FAQs add: "{e(RRQ["vs2_records_vat"])}"</p>
+<p><b>Wales.</b> "{e(WAQ["vat_returns"])}" {e(VT["wales_who_gets_what_in_our_words"])}</p>
+<p>What to keep and when each return is due is on our page on <a href="../visitor-levy-records-and-returns/">records and returns</a>.</p>
+
+<h2 id="refunds">If you refund the levy</h2>
+<p>VisitScotland's FAQs: "{e(SLQ["faq_refund_vat"])}"</p>
+<p>Who can claim the levy back, and from whom, is on our page on <a href="../visitor-levy-exemptions-and-refunds/">exemptions and refunds</a>.</p>
+
+<h2 id="long-stays">Long stays</h2>
+<p>The Welsh Government's page says: "{e(VTQ["wales_relief"])}" It points to HMRC's guidance on VAT for hotels and holiday accommodation, which we have not read for this page.</p>
+
+<h2 id="fife">Fife's proposal</h2>
+<p>Fife has not decided on a levy. Its draft scheme, which is a proposal only, says "{e(FIQ["vat"].rstrip("."))}". On refunds to people the law leaves out, the draft says "{e(FIQ["vat_not_back"].rstrip("."))}". Our <a href="../fife-visitor-levy/">Fife page</a> has the rest.</p>
+
+<h2 id="advice">This is not tax advice</h2>
+<p>The councils say the same of their own pages. Aberdeen's questions and answers: "{e(AQ["faq_not_tax_advice"])}" Stirling Council: "{e(SQ["ip_vat"].split(". ", 1)[1])}" The Welsh Government's page says you can get advice on VAT from HMRC or your accountant.</p>
+
+<h2 id="not-said">What the pages we read do not say</h2>
+{ul(VT["pages_do_not_say"])}
+"""
+vt_faq = [
+    ("Is there VAT on the visitor levy?", "Yes, if you are registered for VAT. VisitScotland's FAQs say the levy itself is subject to VAT, Aberdeen City Council says it has the same VAT liability as the accommodation, Stirling Council says the levy is treated as income and is liable for VAT, and Cardiff Council says a VAT-registered provider must apply standard rate VAT to any amount collected for the levy."),
+    ("Is the visitor levy worked out before or after VAT?", "Before, in Scotland. Edinburgh and Glasgow say their 5% is of the accommodation portion net of VAT, and Aberdeen, Stirling and West Dunbartonshire say the levy is charged before VAT. VAT is then worked out on the price and the levy together."),
+    ("I am not VAT-registered. Do I charge VAT on the levy?", "No. Aberdeen City Council's questions and answers say that for providers who are not VAT-registered, VAT is not charged, but the levy still counts towards taxable turnover for VAT registration purposes. You still have to charge the levy itself."),
+    ("Does the visitor levy count towards the VAT threshold?", "The official pages we read say it does. VisitScotland's FAQs say the levy still counts towards your taxable turnover, and the Welsh Government says that if you raise your prices or charge levy fees it will count towards your taxable turnover for VAT, and you may need to register."),
+    ("What is the VAT registration threshold?", f"GOV.UK gave it as {VT_LIMIT_TXT} when we read the page on {CHECKED}: you must register if your total taxable turnover for the last 12 months goes over that, or if you expect it to go over that in the next 30 days."),
+    ("Do I put VAT on my visitor levy return?", "No. In Scotland the national returns service says the accommodation figure on a return should be net of VAT. In Wales the Welsh Government says you must not include your VAT on your Visitor Levy returns: the levy goes to the Welsh Revenue Authority and VAT goes to HMRC."),
+    ("If I refund the levy, what happens to the VAT?", "VisitScotland's FAQs say that if you refund the levy to the visitor in full, including VAT, because of a cancellation or no-show, you do not need to pay VAT to HMRC on the refunded amount."),
+]
+guide("vat-and-the-visitor-levy/", "VAT and the visitor levy: is there VAT on it? Does it count?",
+      "Is VAT charged on the visitor levy, and does the levy count towards the VAT registration threshold? The official wording for Scotland and Wales, the councils' worked examples, and a free sum for small hosts.",
+      vt_body, vt_faq, VT["sources"], VT_JS)
 
 # ---------- Exemptions and refunds, side by side ----------
 # Built only from what each place's own section of facts.json already holds. No new facts live here.

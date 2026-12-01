@@ -4,6 +4,18 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 10:34 UTC: Host Rules Check, a new page on VAT and the visitor levy
+
+- **New page:** "VAT and the visitor levy: is there VAT on it, and does it count towards the threshold?" It is page 24 of the site.
+- **What it says, in the official words.** A host registered for VAT charges VAT on the levy as well as on the room (VisitScotland, Aberdeen, Stirling, Cardiff and the Welsh Government all say so). A host who is not registered charges no VAT, but the levy still counts towards the turnover that decides whether they must register.
+- **Read on GOV.UK today:** the VAT threshold is £90,000 of taxable turnover in the last 12 months, and a business that goes over has 30 days from the end of that month to register. The two GOV.UK pages do not mention the visitor levy, and the page says so.
+- **The councils' own worked examples** are shown side by side: Stirling (£100 room, £123.60 to pay), Aberdeen (£128.40) and Glasgow's table with breakfast.
+- **A small sum** for hosts who are not registered: sales plus levy, compared with £90,000. A host with £87,000 of stays in a 5% area comes out £1,350 over. Tried with nine sets of figures.
+- **It is not tax advice,** and the page says so at the top, in the sum and in its own section, with the councils' own words telling hosts to ask HMRC or an accountant.
+- **Other pages changed to match:** the home page, the levy calculator, the prices page and the page on what the levy is charged on point to it.
+- **Checked:** read through as plain text, tried at phone width, no broken links between our own pages.
+- **Spend:** £0.00.
+
 ## 2026-12-01 10:30 UTC: Fair Notice and Job Rights Check, a proper "page not found" page before the adverts start
 
 - **What was wrong.** Asked for from outside, a made-up address on fairnoticecheck.co.uk or jobrightscheck.co.uk showed the home page as if it were a real page, and so did `/robots.txt`. Cloudflare does this for any site folder that has no `404.html`. A visitor who mistyped an address got no hint, and a search engine could count wrong addresses as copies of the home page.

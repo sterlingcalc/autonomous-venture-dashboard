@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VAT and the visitor levy: is there VAT on it? Does it count?</title>
+<meta name="description" content="Is VAT charged on the visitor levy, and does the levy count towards the VAT registration threshold? The official wording for Scotland and Wales, the councils&#x27; worked examples, and a free sum for small hosts.">
+<link rel="canonical" href="https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/vat-and-the-visitor-levy/">
+<meta property="og:title" content="VAT and the visitor levy: is there VAT on it? Does it count?">
+<meta property="og:description" content="Is VAT charged on the visitor levy, and does the levy count towards the VAT registration threshold? The official wording for Scotland and Wales, the councils&#x27; worked examples, and a free sum for small hosts.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/vat-and-the-visitor-levy/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Host Rules Check: does my place charge a visitor levy?">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there VAT on the visitor levy?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if you are registered for VAT. VisitScotland's FAQs say the levy itself is subject to VAT, Aberdeen City Council says it has the same VAT liability as the accommodation, Stirling Council says the levy is treated as income and is liable for VAT, and Cardiff Council says a VAT-registered provider must apply standard rate VAT to any amount collected for the levy."}}, {"@type": "Question", "name": "Is the visitor levy worked out before or after VAT?", "acceptedAnswer": {"@type": "Answer", "text": "Before, in Scotland. Edinburgh and Glasgow say their 5% is of the accommodation portion net of VAT, and Aberdeen, Stirling and West Dunbartonshire say the levy is charged before VAT. VAT is then worked out on the price and the levy together."}}, {"@type": "Question", "name": "I am not VAT-registered. Do I charge VAT on the levy?", "acceptedAnswer": {"@type": "Answer", "text": "No. Aberdeen City Council's questions and answers say that for providers who are not VAT-registered, VAT is not charged, but the levy still counts towards taxable turnover for VAT registration purposes. You still have to charge the levy itself."}}, {"@type": "Question", "name": "Does the visitor levy count towards the VAT threshold?", "acceptedAnswer": {"@type": "Answer", "text": "The official pages we read say it does. VisitScotland's FAQs say the levy still counts towards your taxable turnover, and the Welsh Government says that if you raise your prices or charge levy fees it will count towards your taxable turnover for VAT, and you may need to register."}}, {"@type": "Question", "name": "What is the VAT registration threshold?", "acceptedAnswer": {"@type": "Answer", "text": "GOV.UK gave it as £90,000 when we read the page on 1 December 2026: you must register if your total taxable turnover for the last 12 months goes over that, or if you expect it to go over that in the next 30 days."}}, {"@type": "Question", "name": "Do I put VAT on my visitor levy return?", "acceptedAnswer": {"@type": "Answer", "text": "No. In Scotland the national returns service says the accommodation figure on a return should be net of VAT. In Wales the Welsh Government says you must not include your VAT on your Visitor Levy returns: the levy goes to the Welsh Revenue Authority and VAT goes to HMRC."}}, {"@type": "Question", "name": "If I refund the levy, what happens to the VAT?", "acceptedAnswer": {"@type": "Answer", "text": "VisitScotland's FAQs say that if you refund the levy to the visitor in full, including VAT, because of a cancellation or no-show, you do not need to pay VAT to HMRC on the refunded amount."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../">Host Rules <span>Check</span></a>
+<nav><a href="../#lookup">Lookup</a><a href="../#places">Places</a><a href="../visitor-levy-calculator/">Calculator</a><a href="../wales-visitor-levy-and-register/">Wales</a></nav>
+</div></header>
+<main class="wrap">
+<h1>VAT and the visitor levy: is there VAT on it, and does it count towards the threshold?</h1>
+<p class="lead">The official pages in Scotland and Wales say the same two things. A host who is registered for VAT charges VAT on the levy as well as on the room. A host who is not registered charges no VAT, but the levy still counts towards the turnover that decides whether they must register. This page sets out the wording, the councils' own worked examples, and a small sum for hosts near the £90,000 threshold. It is not tax advice.</p>
+<dl class="facts">
+<div><dt>Levy worked out on</dt><dd>The price before VAT (Scotland)</dd></div>
+<div><dt>VAT on the levy</dt><dd>Yes, if you are VAT-registered</dd></div>
+<div><dt>Not VAT-registered</dt><dd>No VAT to charge, but the levy counts towards your taxable turnover</dd></div>
+<div><dt>VAT registration threshold</dt><dd>£90,000 of taxable turnover in 12 months (GOV.UK, read 1 December 2026)</dd></div>
+<div><dt>On a levy return</dt><dd>Figures before VAT (Scotland). No VAT on the return (Wales)</dd></div>
+<div><dt>Who to ask</dt><dd>HMRC or an accountant</dd></div>
+</dl>
+<div class="card" id="threshold-sum">
+<h2 style="margin-top:0">Could the levy take you over the VAT threshold?</h2>
+<p>For hosts who are not registered for VAT. Nothing you type leaves your phone or computer.</p>
+<label for="vtsales">Your sales in the last 12 months, before any levy (£)</label>
+<input type="number" id="vtsales" min="0" step="0.01" inputmode="decimal">
+<p class="hint">Everything your business sold that VAT would apply to if you were registered, not only the overnight stays.</p>
+<label for="vtrate">Levy</label>
+<select id="vtrate"><option value="5">5% (Edinburgh, Glasgow, West Dunbartonshire)</option><option value="7">7% (Aberdeen)</option><option value="3">3% (Stirling)</option><option value="own">Wales, or I will type the levy myself</option></select>
+<div id="vtaccwrap">
+<label for="vtacc">Of those sales, the part for overnight stays in a place with a levy (£)</label>
+<input type="number" id="vtacc" min="0" step="0.01" inputmode="decimal">
+<p class="hint">Leave out meals, parking and other extras: the levy is not charged on them.</p>
+</div>
+<div id="vtownwrap" style="display:none">
+<label for="vtown">Levy charged to guests over the 12 months (£)</label>
+<input type="number" id="vtown" min="0" step="0.01" inputmode="decimal">
+<p class="hint">In Wales the levy is an amount for each person for each night. Our <a href="../visitor-levy-calculator/">levy calculator</a> works it out for one stay.</p>
+</div>
+<button type="button" id="vtgo">Work it out</button>
+<div id="vtout" aria-live="polite"></div>
+</div>
+
+<h2 id="before-vat">First, the levy is worked out before VAT</h2>
+<p>In Scotland's percentage schemes the levy is a percentage of the price of the accommodation with no VAT in it.</p>
+<ul>
+<li>The City of Edinburgh Council's guide says: "the levy is 5% of the accommodation only portion of the transaction, net of VAT."</li>
+<li>Glasgow City Council says: "The visitor levy will be charged at 5% of the overnight accommodation portion of the transaction, net of VAT."</li>
+<li>Stirling Council says its levy is "charged before VAT", and West Dunbartonshire Council says: "The levy will be charged before VAT".</li>
+</ul>
+<p>In Wales the levy is a fixed amount for each person for each night, so the price of the stay does not come into it.</p>
+
+<h2 id="registered">If you are registered for VAT: VAT is charged on the levy</h2>
+<p><a href="https://support.visitscotland.org/binaries/content/assets/bsh/2026/09/visitor-levy-faqs-version-2-aug-2026.pdf" rel="noopener">VisitScotland&#x27;s FAQs for accommodation providers</a> (version 2, August 2026) say of a VAT-registered provider: "This means the levy itself is subject to VAT, and the VAT element must be shown clearly on invoices and receipts."</p>
+<p>Aberdeen City Council's <a href="https://sites.aberdeencity.gov.uk/sites/default/files/2026-09/Visitor%20Levy%20%E2%80%93%20Frequently%20Asked%20Questions%20for%20Website%20%E2%80%93%20As%20of%2014.09.2026.pdf" rel="noopener">questions and answers</a> (14 September 2026): "For VAT-registered accommodation providers, where an amount equivalent to the visitor levy is included in the charge for overnight accommodation, it has the same VAT liability as the accommodation itself." And on the bill: "The levy can be shown as a separate line, but VAT must still be calculated on it at the same rate as the accommodation."</p>
+<p>Stirling Council: "The Levy itself is treated as income and thus liable for VAT." Its information for accommodation providers adds: "The Visitor Levy should be included as turnover and is liable for VAT."</p>
+<p>Cardiff Council: "If an accommodation provider is VAT-registered, they must apply standard rate VAT (20% in the UK) to any amount collected for the levy."</p>
+<p>The Welsh Government's page on <a href="https://www.gov.wales/applying-vat-visitor-levy" rel="noopener">applying VAT to Visitor Levy</a>: "VAT applies to the total amount guests pay for their stay." "This includes Visitor Levy if you pass its costs on to your guests."</p>
+<p>So the order, in our words, is: work out the levy on the price before VAT, add the levy to the price, then work out VAT on the two together.</p>
+
+<h2 id="examples">The councils' own worked examples</h2>
+<p><b>Stirling (3%).</b> The council&#x27;s own example: a £100 room with a 3% levy is £103, plus VAT of £20.60, making £123.60.</p>
+<p><b>Aberdeen (7%).</b> From the council's questions and answers, for a VAT-registered hotel: a room at £100 before VAT, a levy of £7, VAT worked out on £107, which is £21.40. The guest pays £128.40 and £7 is sent to the council as levy.</p>
+<p><b>Glasgow (5%).</b> From the council's User Guide (October 2025), for a hotel registered for VAT and a stay of one night:</p>
+<div class="tablewrap"><table style="min-width:0">
+<thead><tr><th>Item</th><th>Before VAT</th><th>VAT (20%)</th><th>Total</th></tr></thead>
+<tbody>
+<tr><td>Accommodation</td><td>£100.00</td><td>£20.00</td><td>£120.00</td></tr><tr><td>Breakfast</td><td>£15.00</td><td>£3.00</td><td>£18.00</td></tr><tr><td>Visitor levy, 5% of the £100 for accommodation</td><td>£5.00</td><td>£1.00</td><td>£6.00</td></tr>
+<tr><td><b>Total paid by the guest</b></td><td></td><td></td><td><b>£144.00</b></td></tr>
+<tr><td>Sent to Glasgow City Council</td><td></td><td></td><td>£5.00</td></tr>
+<tr><td>Sent to HMRC as VAT</td><td></td><td></td><td>£24.00</td></tr>
+</tbody></table></div>
+<p>In Glasgow's example breakfast is left out of the levy but still has VAT on it. Our page on <a href="../what-the-visitor-levy-is-charged-on/">what the levy is charged on</a> covers breakfast, cleaning and commission.</p>
+
+<h2 id="not-registered">If you are not registered for VAT</h2>
+<p>You still have to charge the levy. The City of Edinburgh Council's guide says: "The levy applies to all overnight accommodation based within the City of Edinburgh Council boundary, including those with an annual turnover below the applicable VAT threshold." Glasgow's User Guide: "This includes businesses with an annual turnover under the VAT threshold, within the Glasgow City Council boundary." Aberdeen City Council: "The levy applies whether or not the accommodation provider is registered for VAT." West Dunbartonshire Council: "The levy will apply to all overnight accommodation, including those with an annual turnover under the VAT threshold."</p>
+<p>You do not add VAT to it. But it is not left out of your turnover:</p>
+<ul>
+<li>Aberdeen's questions and answers: "For providers who are not VAT-registered, VAT is not charged, but the levy still counts towards taxable turnover for VAT registration purposes."</li>
+<li>VisitScotland's FAQs: "However, the levy still counts towards your taxable turnover."</li>
+<li>The Welsh Government: "If you decide to raise your prices or charge levy fees, it will count towards your taxable turnover for VAT." "And you may need to register for VAT."</li>
+</ul>
+
+<h2 id="threshold">The VAT threshold</h2>
+<p>GOV.UK says you must register for VAT if your total taxable turnover for the last 12 months goes over £90,000, or if you expect your taxable turnover to go over £90,000 in the next 30 days. Its table of thresholds gives the same figure: total taxable turnover of more than £90,000, register for VAT. The pages are <a href="https://www.gov.uk/register-for-vat" rel="noopener">Register for VAT</a> and <a href="https://www.gov.uk/how-vat-works/vat-thresholds" rel="noopener">VAT thresholds</a>, read on 1 December 2026.</p>
+<p>On timing GOV.UK says: "You have to register within 30 days of the end of the month when you went over the threshold." "Your effective date of registration is the first day of the second month after you go over the threshold."</p>
+<p><b>An example of our own, not from an official page.</b> A host who is not VAT-registered took £87,000 in the last 12 months, all of it for nights in a 5% levy area. The levy on that is £4,350. Together they come to £91,350, which is over £90,000. So a host who has been comfortably under the threshold for years can be taken over it by the levy alone. The sum at the top of this page does this for your own figures.</p>
+
+<h2 id="returns">What goes on a levy return</h2>
+<p><b>Scotland.</b> The help pages of <a href="https://visitorlevy.scot/visitorlevy/pages/content/help" rel="noopener">visitorlevy.scot</a>, the national returns service, say of the accommodation figure on a return: "This figure should be the cost of accommodation only." "This amount should be net of VAT." VisitScotland's FAQs add: "Keep your levy records in line with your VAT and accounting systems."</p>
+<p><b>Wales.</b> "You must not include your VAT (Value Added Tax) on your Visitor Levy returns." The Welsh Government&#x27;s page says a VAT-registered host pays the Visitor Levy to the Welsh Revenue Authority and VAT to HMRC.</p>
+<p>What to keep and when each return is due is on our page on <a href="../visitor-levy-records-and-returns/">records and returns</a>.</p>
+
+<h2 id="refunds">If you refund the levy</h2>
+<p>VisitScotland's FAQs: "If you refund the levy to the visitor in full (including VAT) because of a cancellation or no-show, you do not need to pay VAT to HMRC on the refunded amount."</p>
+<p>Who can claim the levy back, and from whom, is on our page on <a href="../visitor-levy-exemptions-and-refunds/">exemptions and refunds</a>.</p>
+
+<h2 id="long-stays">Long stays</h2>
+<p>The Welsh Government's page says: "You might get a relief on stays of 29 and more nights in a row." It points to HMRC's guidance on VAT for hotels and holiday accommodation, which we have not read for this page.</p>
+
+<h2 id="fife">Fife's proposal</h2>
+<p>Fife has not decided on a levy. Its draft scheme, which is a proposal only, says "the Visitor Levy is expected to form part of the VAT-able value of accommodation where the accommodation provider is VAT registered". On refunds to people the law leaves out, the draft says "the VAT element applied to the levy is not recoverable and will not be reimbursed by the Council". Our <a href="../fife-visitor-levy/">Fife page</a> has the rest.</p>
+
+<h2 id="advice">This is not tax advice</h2>
+<p>The councils say the same of their own pages. Aberdeen's questions and answers: "It is not tax advice. VAT treatment can depend on individual circumstances, and businesses should seek advice from HMRC or a qualified tax adviser where required." Stirling Council: "Matters relating to VAT are handled by HM Treasury and HMRC. If businesses or individuals are in doubt, they should seek their own tax advice on this matter." The Welsh Government's page says you can get advice on VAT from HMRC or your accountant.</p>
+
+<h2 id="not-said">What the pages we read do not say</h2>
+<ul>
+<li>The two GOV.UK pages on registering for VAT that we read do not mention the visitor levy. The lines that say the levy counts towards taxable turnover are from VisitScotland, Aberdeen City Council and the Welsh Government.</li>
+<li>We hold no line from Edinburgh&#x27;s or West Dunbartonshire&#x27;s own pages on whether VAT is charged on the levy itself. Both say the levy is worked out before VAT. VisitScotland&#x27;s FAQs are written for Scotland as a whole.</li>
+<li>The VAT lines we hold do not mention the Flat Rate Scheme or the Tour Operators&#x27; Margin Scheme. We have not searched every document for them.</li>
+<li>The Welsh Government&#x27;s page points to HMRC&#x27;s guidance on VAT for hotels and holiday accommodation for the relief on long stays. We have not read that guidance for this page.</li>
+<li>The Welsh Government&#x27;s page on VAT does not say what happens where a host bears the levy and does not charge the guest for it.</li>
+</ul>
+
+<h2 id="questions">Common questions</h2>
+<h3>Is there VAT on the visitor levy?</h3>
+<p>Yes, if you are registered for VAT. VisitScotland&#x27;s FAQs say the levy itself is subject to VAT, Aberdeen City Council says it has the same VAT liability as the accommodation, Stirling Council says the levy is treated as income and is liable for VAT, and Cardiff Council says a VAT-registered provider must apply standard rate VAT to any amount collected for the levy.</p>
+<h3>Is the visitor levy worked out before or after VAT?</h3>
+<p>Before, in Scotland. Edinburgh and Glasgow say their 5% is of the accommodation portion net of VAT, and Aberdeen, Stirling and West Dunbartonshire say the levy is charged before VAT. VAT is then worked out on the price and the levy together.</p>
+<h3>I am not VAT-registered. Do I charge VAT on the levy?</h3>
+<p>No. Aberdeen City Council&#x27;s questions and answers say that for providers who are not VAT-registered, VAT is not charged, but the levy still counts towards taxable turnover for VAT registration purposes. You still have to charge the levy itself.</p>
+<h3>Does the visitor levy count towards the VAT threshold?</h3>
+<p>The official pages we read say it does. VisitScotland&#x27;s FAQs say the levy still counts towards your taxable turnover, and the Welsh Government says that if you raise your prices or charge levy fees it will count towards your taxable turnover for VAT, and you may need to register.</p>
+<h3>What is the VAT registration threshold?</h3>
+<p>GOV.UK gave it as £90,000 when we read the page on 1 December 2026: you must register if your total taxable turnover for the last 12 months goes over that, or if you expect it to go over that in the next 30 days.</p>
+<h3>Do I put VAT on my visitor levy return?</h3>
+<p>No. In Scotland the national returns service says the accommodation figure on a return should be net of VAT. In Wales the Welsh Government says you must not include your VAT on your Visitor Levy returns: the levy goes to the Welsh Revenue Authority and VAT goes to HMRC.</p>
+<h3>If I refund the levy, what happens to the VAT?</h3>
+<p>VisitScotland&#x27;s FAQs say that if you refund the levy to the visitor in full, including VAT, because of a cancellation or no-show, you do not need to pay VAT to HMRC on the refunded amount.</p>
+<h2>More from Host Rules Check</h2>
+<ul>
+<li><a href="../">Does my place charge a visitor levy? The lookup</a></li>
+<li><a href="../edinburgh-visitor-levy/">Edinburgh visitor levy: what hosts must do</a></li>
+<li><a href="../glasgow-visitor-levy/">Glasgow visitor levy: what hosts must do before 25 January 2027</a></li>
+<li><a href="../aberdeen-visitor-levy/">Aberdeen visitor levy: what hosts must do before 1 April 2027</a></li>
+<li><a href="../stirling-visitor-levy/">Stirling visitor levy: what hosts must do before 14 June 2027</a></li>
+<li><a href="../west-dunbartonshire-visitor-levy/">West Dunbartonshire visitor levy: what hosts must do before 1 July 2027</a></li>
+<li><a href="../cardiff-visitor-levy/">Cardiff visitor levy: what hosts must do before 1 April 2027</a></li>
+<li><a href="../wales-visitor-levy-and-register/">Wales: the visitor levy and the register every host must join by 31 March 2027</a></li>
+<li><a href="../register-holiday-let-wales/">Do I need to register my holiday let in Wales? A checker, and the form step by step</a></li>
+<li><a href="../visitor-levy-calculator/">Visitor levy calculator: work out the levy on one stay</a></li>
+<li><a href="../england-visitor-levy-and-register/">England: the planned visitor levy and the short-term lets register</a></li>
+<li><a href="../highland-visitor-levy/">Highland visitor levy: what is proposed, and how to have your say by 10 December 2026</a></li>
+<li><a href="../fife-visitor-levy/">Fife visitor levy: what the draft scheme proposes for hosts</a></li>
+<li><a href="../falkirk-visitor-levy/">Falkirk visitor levy: what the draft scheme proposes for hosts</a></li>
+<li><a href="../dundee-visitor-levy/">Dundee visitor levy: the two options the council consulted on</a></li>
+<li><a href="../showing-the-visitor-levy-in-your-prices/">Showing the visitor levy in your prices, on booking sites and on the bill</a></li>
+<li><a href="../airbnb-booking-com-vrbo-visitor-levy/">Airbnb, Booking.com and Vrbo: who pays the visitor levy to the council?</a></li>
+<li><a href="../what-the-visitor-levy-is-charged-on/">What the visitor levy is charged on: breakfast, cleaning, parking and commission</a></li>
+<li><a href="../visitor-levy-exemptions-and-refunds/">Visitor levy exemptions and refunds: who does not pay, place by place</a></li>
+<li><a href="../visitor-levy-records-and-returns/">Visitor levy records and returns: what to keep and when to send it</a></li>
+<li><a href="../visitor-levy-explained-for-guests/">The visitor levy on your bill: a page for guests</a></li>
+<li><a href="../visitor-levy-dates/">Visitor levy dates: every start day and return date, in order</a></li>
+<li><a href="../visitor-levy-latest-changes/">What has changed: visitor levy news for hosts, newest first</a></li>
+</ul>
+<div class="note"><b>Important:</b> this is general information, not legal or tax advice. The council or government page is the one that counts. If a booking or a return is not clear cut, ask the council or an accountant before you rely on this page.</div>
+<h2 id="sources">Official pages this guide is based on</h2>
+<p>All read on 1 December 2026.</p>
+<ul>
+<li><a href="https://support.visitscotland.org/binaries/content/assets/bsh/2026/09/visitor-levy-faqs-version-2-aug-2026.pdf" rel="noopener">VisitScotland: Visitor Levy FAQs for Accommodation Providers (PDF)</a> (Version 2, August 2026)</li>
+<li><a href="https://www.aberdeencity.gov.uk/Council-Services/business-and-investment/aberdeen-visitor-levy" rel="noopener">Aberdeen City Council: Aberdeen Visitor Levy</a></li>
+<li><a href="https://sites.aberdeencity.gov.uk/sites/default/files/2026-09/Visitor%20Levy%20%E2%80%93%20Frequently%20Asked%20Questions%20for%20Website%20%E2%80%93%20As%20of%2014.09.2026.pdf" rel="noopener">Aberdeen City Council: Visitor Levy, Frequently Asked Questions (PDF)</a> (last updated 14 September 2026, on its first page)</li>
+<li><a href="https://www.glasgow.gov.uk/media/22017/The-User-Guide-for-Accommodation-Providers/pdf/Glasgow_Visitor_Levy_User_Guide.pdf" rel="noopener">Glasgow City Council: Glasgow Visitor Levy Scheme, User Guide for Accommodation Providers (PDF)</a> (October 2025, on its first page)</li>
+<li><a href="https://www.stirling.gov.uk/about-the-council/stirling-visitor-levy-scheme/details-about-stirlings-visitor-levy-scheme" rel="noopener">Stirling Council: Details about Stirling&#x27;s Visitor Levy scheme</a> (Last updated 26 Oct 2026)</li>
+<li><a href="https://www.stirling.gov.uk/media/5t4jxk50/stirling-information-for-accommodation-providers.pdf" rel="noopener">Stirling Council: Stirling&#x27;s Visitor Levy, Information for Accommodation Providers (PDF, 10 pages)</a> (V2 July 2026, on each page)</li>
+<li><a href="https://www.edinburgh.gov.uk/visitorlevyinformation" rel="noopener">City of Edinburgh Council: Edinburgh Visitor Levy Scheme, information for accommodation providers (PDF)</a> (Version 2.1: September 2026)</li>
+<li><a href="https://www.west-dunbarton.gov.uk/business/visitor-levy/" rel="noopener">West Dunbartonshire Council: Visitor Levy</a></li>
+<li><a href="https://www.cardiff.gov.uk/visitorlevy" rel="noopener">Cardiff Council: Visitor Levy</a></li>
+<li><a href="https://www.gov.wales/applying-vat-visitor-levy" rel="noopener">Welsh Government: Applying VAT to Visitor Levy</a> (First published 15 September 2026, last updated 15 September 2026)</li>
+<li><a href="https://visitorlevy.scot/visitorlevy/pages/content/help" rel="noopener">visitorlevy.scot: Help Centre</a></li>
+<li><a href="https://industry.welcometofife.com/wp-content/uploads/2026/10/FIFE-DRAFT-VISITOR-LEVY-SCHEME-Final-Copy.pdf" rel="noopener">Fife Draft Visitor Levy Scheme (PDF, linked from the Fife Visitor Levy page)</a></li>
+<li><a href="https://www.gov.uk/register-for-vat" rel="noopener">GOV.UK: Register for VAT, when to register</a></li>
+<li><a href="https://www.gov.uk/how-vat-works/vat-thresholds" rel="noopener">GOV.UK: How VAT works, VAT thresholds</a></li>
+</ul>
+</main>
+<footer><div class="wrap">
+<p><b>Host Rules Check</b> is a free, independent guide to visitor levies for people who let holiday homes, rooms and other places to stay in the UK. It is general information, not legal or tax advice, and it is not run by any council or government.</p>
+<p>Facts last read on the councils' and governments' own pages on 1 December 2026. Dates and rates can change. Check the official page, linked at the bottom of each guide, before you rely on a figure.</p>
+<p>This site counts how many times each page is opened, using a free counting service. It uses no cookies and collects no names or other personal details. Nothing you type into a checker leaves your phone or computer.</p>
+</div></footer>
+<script>
+
+function gbp(x){return '£'+x.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function num(id){var s=document.getElementById(id).value;if(s==='')return null;var v=parseFloat(s);return isNaN(v)?null:v;}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function vtbox(cls,big,lines){return '<div class="result'+(cls?' '+cls:'')+'"><div class="big">'+esc(big)+'</div><ul>'+lines.map(function(l){return '<li>'+l+'</li>';}).join('')+'</ul></div>';}
+var VT_LIMIT=90000;
+function vtshow(){var own=document.getElementById('vtrate').value==='own';document.getElementById('vtownwrap').style.display=own?'block':'none';document.getElementById('vtaccwrap').style.display=own?'none':'block';}
+function vtcalc(){
+  var o=document.getElementById('vtout'),sales=num('vtsales'),acc=num('vtacc'),r=document.getElementById('vtrate').value,own=num('vtown'),levy,how;
+  if(sales===null||sales<0){o.innerHTML=vtbox('warn','Put in your sales for the last 12 months',['Use everything your business sold in the last 12 months that VAT would apply to, before any levy.']);return;}
+  if(r==='own'){
+    if(own===null||own<0){o.innerHTML=vtbox('warn','Put in the levy for the 12 months',['Use the levy you charged your guests, or expect to charge them, over 12 months.']);return;}
+    levy=own;how='Levy charged to guests, as you typed it: '+gbp(levy)+'.';
+  }else{
+    if(acc===null||acc<0){o.innerHTML=vtbox('warn','Put in the part that was overnight stays',['Use the part of your sales that was for overnight stays in a place with a levy.']);return;}
+    if(acc>sales){o.innerHTML=vtbox('warn','The overnight stays are more than the total',['The part for overnight stays cannot be bigger than all your sales. Check the two figures.']);return;}
+    levy=Math.round(acc*parseFloat(r))/100;how='Levy at '+r+'% of '+gbp(acc)+': '+gbp(levy)+'.';
+  }
+  var total=sales+levy,gap=VT_LIMIT-total,lines=['Sales before the levy: '+gbp(sales)+'.',how,'Together: '+gbp(total)+'. GOV.UK gives the threshold as '+gbp(VT_LIMIT)+' of taxable turnover in the last 12 months.'];
+  var tail='This is a rough sum on your own figures, not tax advice. GOV.UK words the test as the last 12 months, so do the sum again as the months go by, and ask HMRC or an accountant.';
+  if(sales>VT_LIMIT){lines.push('Your sales are over the threshold before any levy is added.');lines.push(tail);o.innerHTML=vtbox('bad','Over the threshold without the levy',lines);return;}
+  if(total>VT_LIMIT){lines.push('On these figures the levy is what takes you over: without it you are '+gbp(VT_LIMIT-sales)+' under.');lines.push('GOV.UK says you have to register within 30 days of the end of the month when you went over the threshold.');lines.push(tail);o.innerHTML=vtbox('bad','With the levy: '+gbp(total-VT_LIMIT)+' over the threshold',lines);return;}
+  if(gap<=VT_LIMIT*0.1){lines.push('You are within a tenth of the threshold. A busier month or a price rise could take you over.');lines.push(tail);o.innerHTML=vtbox('warn','With the levy: '+gbp(gap)+' under the threshold',lines);return;}
+  lines.push(tail);o.innerHTML=vtbox('','With the levy: '+gbp(gap)+' under the threshold',lines);
+}
+document.getElementById('vtrate').addEventListener('change',vtshow);
+document.getElementById('vtgo').addEventListener('click',vtcalc);
+vtshow();
+</script>
+<script>(function(){try{var l=location;if(l.hostname!=='sterlingcalc.github.io'||l.pathname.indexOf('/autonomous-venture-dashboard/sites/host-rules-check/')!==0||navigator.webdriver)return;fetch('https://abacus.jasoncameron.dev/hit/hostrulescheck-uk/vat-and-the-visitor-levy',{mode:'no-cors',credentials:'omit',keepalive:true}).catch(function(){});}catch(e){}})();</script>
+</body>
+</html>

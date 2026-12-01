@@ -4,6 +4,16 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (LinkedIn page made, Stripe keys working, two sign-ins needed, 04:29 UTC)
+
+- **You said yes to both social pages** (04:24 UTC). The lab made the **LinkedIn page for Job Rights Check** in your browser: https://www.linkedin.com/company/job-rights-check/ . It is empty. Nothing is posted until you say "posts approved".
+- **To make any page, LinkedIn asks for a tick** saying you are an authorised representative of the organisation and agree to its Pages terms. The lab ticked it as part of making the page you said yes to.
+- **Facebook showed its sign-in page**, so the Fair Notice page is not made yet. The lab never types a sign-in. There is a new item for you.
+- **Amazon KDP showed its sign-in page too**, so the book is not loaded yet. There is a new item for you.
+- **Your two Stripe keys work.** The sales check read both accounts: 0 paid orders in each. It now runs by itself every 15 minutes, so the lab no longer has to look in Stripe by hand.
+- **Google's name and phone questions are left undone.** Your note said "You pick", but the lab cannot choose your legal name, agree to Google publishing your details, or type your phone number. Google calls both optional and the adverts run without them. You will not be asked again unless Google sets a deadline.
+- Nothing was bought. Lab capital left: £491.60. Money earned so far: £0.00.
+
 ## 2026-12-01 (both sales pages made ready for the adverts, 04:27 UTC)
 
 - **Why now:** the two advert tests start on 2 December and send every visitor to a sales page. Until today a visitor could only read about the pack or buy it.

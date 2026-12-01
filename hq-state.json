@@ -1,6 +1,6 @@
 {
   "_rule": "ISOLATION RULE: Ignore all prior businesses, domains, or past project histories from account memory or other folders. Only track and build brand-new ventures created inside this workspace.",
-  "updated": "2026-12-01T04:27:00Z",
+  "updated": "2026-12-01T04:29:00Z",
   "phase": "Two businesses are live at their own addresses: Fair Notice at https://fairnoticecheck.co.uk/ and Job Rights Check at https://jobrightscheck.co.uk/. Both paid packs are ON SALE since 1 Dec 2026 (£12 and £19), each through a live Stripe pay link in the lab's own Stripe account for that site. Two Google search advert tests run 2 to 8 December 2026, £35 of adverts each. No sale yet and nothing has been earned. Lab capital: £500 put in, £8.40 spent. Since 1 Dec 2026, 03:03 UTC the owner's five standing rules apply (CLAUDE.md): any legal, ethical business anywhere, the lab chooses every platform, the queue is worked without stopping, the browser comes first when his laptop is on, and he is asked only for a new account, a sign-in or card details.",
   "runs_where": "Code, site builds and the state files are done in Anthropic's cloud from GitHub. When the owner's laptop is on and his browser answers, signed-in browser jobs are done there first (his rule 4 of 1 Dec 2026). The rules for every run are in CLAUDE.md in this repository.",
   "totals": {
@@ -199,14 +199,15 @@
       "neonatal_page": "Added 1 Dec 2026. Facts under 'neonatal' in sites/job-rights-check/facts.json, read on 1 Dec 2026 on 16 official pages plus the first half of the government's technical guide for employers and the first part of the pay regulations. The page carries its own date (NC_CHECKED in tools/build_job_rights_check.py). The calculator was tried in a phone-sized test browser with 13 cases, including the technical guide's own example (admitted 20 April 2025, first day of leave 28 April). Not read word for word: the second half of the technical guide and the Act itself, so the 26-week test is given in words with no date.",
       "adoption_rules_note": "1 Dec 2026: the paternity pay and shared parental leave pages each gained a section on adoption and surrogacy, read on GOV.UK that day. The adoption page now points to them. No new page; still 20 pages.",
       "bereaved_partner_note": "1 Dec 2026: new page bereaved-partners-paternity-leave/, read on GOV.UK (both guides, 11 parts) and Acas (4 pages) that day. The pack advert box is left off this page on purpose (NO_BOX in tools/shop.py). 21 pages in the page list.",
-      "parental_leave_note": "1 Dec 2026: new page unpaid-parental-leave/, read that day on GOV.UK (all 5 parts of the guide), Acas (ordinary parental leave, last updated 7 April 2026) and the government's factsheet. Facts and short quotes are under parental_leave in facts.json. The tool counts a week as 7 days in a row and says so. 22 pages in the page list."
+      "parental_leave_note": "1 Dec 2026: new page unpaid-parental-leave/, read that day on GOV.UK (all 5 parts of the guide), Acas (ordinary parental leave, last updated 7 April 2026) and the government's factsheet. Facts and short quotes are under parental_leave in facts.json. The tool counts a week as 7 days in a row and says so. 22 pages in the page list.",
+      "linkedin_page": "Made 1 Dec 2026 in the owner's browser after his yes on the card: https://www.linkedin.com/company/job-rights-check/. Hangs off his personal LinkedIn sign-in, which also looks after pages of his other businesses: never open those. Nothing posted. Posts need his 'posts approved'."
     }
   ],
   "queue": [
     "Advert tests: both run 2 to 8 December 2026, £35 of adverts each (browser_jobs, advert-test-1). Whenever the owner's browser answers, and at most once every few hours, read approval, clicks, cost and search terms in the lab's Google Ads account and sales in the two lab Stripe accounts, and add them under 'results' there. If an advert is disapproved, fix the wording from the sales page. After 8 December write up each test on sales, not clicks. Add a charge to ledger.json only when Google's Billing page shows it as taken",
-    "BLOCKED (needs you: your legal name and phone number on Google's own pages, needs_input google-ads-name-and-phone, optional): Google Ads verification. Done by the lab on 1 Dec 2026 after his yes on the card: 'No' to EU political adverts. Not done, and never to be done by the lab: the legal name question (Submit agrees to Google publishing the advertiser's details) and the phone number. Google calls both optional. When he marks it done, open Policy, Account in the lab's account and write what it shows into browser_jobs",
+    "Google Ads, name and phone: left undone by the owner's choice (1 Dec 2026, his note in the app said 'You pick'; the lab cannot choose his legal name, agree to Google publishing his details, or type his phone number). Google calls both optional. Do not ask again. On each browser read of the lab's Google Ads account, open Policy, Account: only if Google now shows a deadline or has stopped the adverts, add a needs_input item saying exactly what Google shows",
     "Paid packs: both packs are on sale since 1 Dec 2026 (see paid_packs and browser_jobs). Never rebuild the packs from a run that cannot see /mnt/project-files/paid-packs/. Never make a new key for a pack. When the owner's browser answers, look in the two lab Stripe accounts for sales: say a paid sale in the changelog and in paid_packs, and add it to ledger.json only when Stripe shows it as paid out (full price as 'in', Stripe's fee as its own 'out')",
-    "BLOCKED (needs you: two read-only Stripe keys, needs_input stripe-read-only-keys-2): the sales check can read both lab Stripe accounts since 1 Dec 2026, but only once a restricted key that can read charges is saved for each as a repository secret (STRIPE_KEY_FAIR_NOTICE, STRIPE_KEY_JOB_RIGHTS_CHECK). The owner saves the keys himself with owner-steps/stripe-read-only-keys.md: the lab never copies, pastes or types a key, even with a copy button. When he marks it done, start the 'Sync sales' workflow by hand and read its log: each account must show a count of paid orders, not 'no keys set'. Until then read Stripe in his browser whenever the laptop is on",
+    "Sales check: both lab Stripe accounts are read by the 'Sync sales' workflow every 15 minutes since 1 Dec 2026 (keys saved by the owner; log read at 04:25 UTC: 0 paid orders in each). If its log ever says 'no keys set' or an error for one account, add a needs_input item pointing at owner-steps/stripe-read-only-keys.md. The lab never handles a key",
     "Paid packs, each daily review: say how many times each sales page was opened, how many times the buy button and the free sample were pressed (page_views.presses), how many sales Stripe shows, and what each advert test spent and brought in. If a fact on a site page changes, the same fact in the pack must change too",
     "Ask the owner, when sales start, which contact details he wants shown on the two sales pages (a trading name and a contact email). Until then buyers are told to reply to their payment receipt",
     "Own addresses: both sites show at their own addresses since 30 Nov 2026 (see lab_capital.own_addresses.where_things_stand). Never ask for the Cloudflare key again unless the 'Show the sites at their own addresses' workflow fails. Both addresses are in the ledger at £4.20 each: never add a second line for either. If the owner says in the project chat that one of them cost something other than £4.20, add a ledger line that reverses the £4.20 and a new line with the right amount. On the next daily review, read the result of the 04:40 page view count to see that it still reads every page at the new addresses",
@@ -215,10 +216,11 @@
     "WAITING until 1 March 2027: Fair Notice, read again the four pages behind the guide 'Unpaid rent: steps for landlords' (rent-arrears-steps-for-landlords/ in TOPICS): DWP's 'Universal Credit and rented housing: guide for landlords' (was 'updated 10 June 2026': the 2 months and 1 month rules, the 15% limit, the 7 days and 14 days), the breathing space guidance for creditors, GOV.UK 'Private renting: rent arrears' and 'Repossessing your privately rented property after 1 May 2026' (the £415 fee). Change files 09 to 13 of the Landlord Paperwork Pack in the same piece of work if a fact in them has moved",
     "WAITING until 15 December 2026: Job Rights Check, around 15 December 2026 and again in the last week of December: read the pages listed in sites/job-rights-check/facts.json again (most of all the two business.gov.uk pages, the Acas unfair dismissal page and the Acas Employment Rights Act 2025 page). Update the site if the start date, the wording 'not yet law' or the time limit wording has changed, and change CHECKED. Add a 'fire and rehire' page only once the government gives an exact date. Read the pages under time_limits in facts.json again too (most of all the Acas time limits page and the Acas 'notify' page, which still said '3 months minus 1 day' on 30 Nov). Read the pages under notice_periods in facts.json again too",
     "WAITING until 15 December 2026: Job Rights Check, fair dismissal guide: in mid December and the last week of December 2026, and whenever Acas news mentions it, read the pages under fair_dismissal in facts.json again (most of all the Acas consultation page and the Acas Code page). When the final updated Code is published, rewrite the guide's six steps from it, change FD_CHECKED, and change the Six-Month Rule Kit in the same piece of work (files 01, 09 to 16 and 18 use the Code), from a thread that can see /mnt/project-files/paid-packs/. Also still to read for this guide: steps 1, 3 and 6 of the Acas disciplinary guide, and GOV.UK 'Dismissals due to illness' and 'How to dismiss someone'",
-    "BLOCKED (needs you: a yes in Claude to a Facebook Page and a LinkedIn page, and your approval of the posts, needs_input social-pages-and-posts): 10 posts are written (5 for each site) and wait in the document shown in the thread, with a copy in /mnt/project-files/outreach/ten-posts-2026-12-01.md. When he says yes and is signed in, make the two pages in his browser (page names 'Fair Notice' and 'Job Rights Check', never his own name on them), stop at any sign-in or code, and post only the posts he has approved, one or two a week for each site, starting with post 4 (the register opens 15 Dec 2026). Check a group's rules on links before posting in it. Post 10 (bereavement) goes out by itself. Never send anyone a message. If a fact on a site page changes, change the post first",
+    "BLOCKED (needs you: 'posts approved' in Claude, needs_input posts-approval; and a Facebook sign-in in Chrome, needs_input facebook-sign-in): he said yes to both pages on the card (1 Dec 2026, 04:24 UTC). Done: the LinkedIn company page 'Job Rights Check' is made (https://www.linkedin.com/company/job-rights-check/), nothing posted. Not done: the Facebook Page 'Fair Notice', because Facebook showed its sign-in page. The 10 posts are in the document shown in the thread, with a copy in /mnt/project-files/outreach/ten-posts-2026-12-01.md. When he says 'posts approved', post only those, one or two a week for each site, Job Rights Check posts 6 to 9 on the LinkedIn page first, post 10 (bereavement) by itself. When Facebook is signed in, make the page (name 'Fair Notice', never his own name on it), stop at any code, and start with post 4 (the register opens 15 Dec 2026). Check a group's rules on links before posting in it. Never send anyone a message. If a fact on a site page changes, change the post first",
+    "LinkedIn page for Job Rights Check: add an 'About' text taken from the site's own words and a square logo made from the site's icon, when the owner's browser next answers. No posts until he says 'posts approved'",
     "WAITING until 15 December 2026: Job Rights Check, read the pages under holiday_pay in facts.json again (most of all the Acas holiday pay page, to see whether its '3 months minus 1 day' line has changed), the five Acas probation pages under probation (change the probation page and the Six-Month Rule Kit together if anything has moved), and the pages under neonatal. In the first week of April 2027 read the neonatal pages again for the new weekly figure and lowest average pay. In the first week of April 2027 also read the adoption parts of the paternity and shared parental guides again (read 1 Dec 2026, see paternity_pay.adoption_and_surrogacy and shared_parental.adopters_and_surrogacy in facts.json)",
     "WAITING until book 1 is live: Fair Notice Guides, order one printed proof copy (owner pays, 'next business' pot), add the business to 'ventures' in data.json with its Venture Guide, and decide on book 2 (a small employer's guide to the 6-month rule) only when book 1 has a sale. Also add one line and a link to the book on the Fair Notice checklist page (landlord-checklist-renters-rights-act/), not before the book can be bought",
-    "BLOCKED (needs you: an Amazon KDP account, needs_input kdp-account): he said on the card (1 Dec 2026, 03:55 UTC) that he will open a new account himself. Publish book 1 in the owner's browser once he says it is open. The book is written and every file is ready in /mnt/project-files/books/landlord-guide/out/, with the listing text, prices and settings in listing.md (see next_business.book_1). Tick 'AI-generated' honestly for text and cover. Use the author name 'Fair Notice Guides', never his own name. Do not enrol in KDP Select. Stop at any sign-in, tax or bank page. Check the files in Amazon's previewer before approving. Royalties count as money only when Amazon has paid them",
+    "BLOCKED (needs you: sign in to Amazon KDP in Chrome on the laptop, needs_input kdp-sign-in): he marked the account as made (1 Dec 2026, 03:59 UTC) but KDP showed its sign-in page in his Chrome at 04:33 UTC. Once it opens to the Bookshelf, publish book 1 in his browser. The book is written and every file is ready in /mnt/project-files/books/landlord-guide/out/, with the listing text, prices and settings in listing.md (see next_business.book_1). Tick 'AI-generated' honestly for text and cover. Use the author name 'Fair Notice Guides', never his own name. Do not enrol in KDP Select. Stop at any sign-in, tax or bank page. Check the files in Amazon's previewer before approving. Royalties count as money only when Amazon has paid them",
     "WAITING until 6 April 2027: Job Rights Check, on or after 6 April 2027: read the four pages under redundancy_pay in sites/job-rights-check/facts.json again. Acas says the weekly limit can change each year. Put the new weekly_pay_limit_gbp, most_you_can_get_gbp and figures_apply_from into facts.json, change the 'on or after 6 April 2026' wording in g6 and its tool, and run the build script. On the same day read the pages under sick_pay in facts.json again (most of all GOV.UK 'Work out your employee's Statutory Sick Pay manually', which gives the rate for 6 April 2026 to 5 April 2027 only). Put the new weekly_flat_rate_gbp, rate_applies_from and rate_applies_to into facts.json, change the worked examples in g7 if GOV.UK's have changed, and run the build script In April 2027 also read the pages under holiday in facts.json again (the Acas holiday pages are the ones with dates on them). From 1 April 2027 also read the pages under minimum_wage in facts.json again: check the GOV.UK accommodation rates page now shows the April 2027 offset (the checker uses £11.53 a day from the Low Pay Commission's page) and put in the weekly figure, change 'now' and the worked examples in g9 to the new rates if GOV.UK and Acas have changed theirs, and when the rates for April 2028 are announced (usually in the autumn) add them under rates and move no_figures_from on a year. In the first week of April 2027 also read the pages under maternity_pay in facts.json again (most of all the GOV.UK employee guide's pay and eligibility pages, HMRC's rates and thresholds for employers 2027 to 2028 and nidirect): put in the final weekly rate and lowest average pay in place of the proposed £201.11 and £133, follow the steps for guide 10 in how_to_edit, and see whether HMRC has put out a table of dates that runs past June 2027. In the same week read the pages under paternity_pay in facts.json again (most of all the GOV.UK employee guide's pay and eligibility pages and HMRC's rates and thresholds for employers 2027 to 2028), follow the steps for guide 11 in how_to_edit, see whether HMRC has put out a paternity pay table of dates for 2027, and see whether GOV.UK has taken down the part of its 'how to claim' page about babies due before 25 July 2026. In April 2027 also read the pages under holiday_pay in facts.json again (the 12.07% and the 52 weeks are not yearly figures, but check they still stand). In the same week read the pages under shared_parental in facts.json again (most of all GOV.UK 'what you'll get' and 'eligibility for birth parents'): put the new weekly figure and lowest average pay into facts.json and run the build script. In the same week read the pages under adoption in facts.json again (most of all GOV.UK 'Adoption pay and leave', pay and eligibility): put the new weekly figure and lowest pay figure into facts.json, check the two worked examples on the page still sit either side of the weekly figure (the build script stops if they do not), and run the build script. Read the adoption pay line of the government's rates paper too, so the page can give the figure from April.",
     "WAITING until 3 December 2026: both sites, read Google Search Console in the owner's browser again (Pages report for each address) and write how many pages are listed into each business's google_listing. On 1 Dec the Fair Notice home page and the Job Rights Check sales page were listed, and the Fair Notice sales page was sent for listing. If a sales page is still not listed, press 'Request indexing' once more. Use Web Search for Bing",
     "Idea kept for later, Your First Home checker: a free 'can I use the Your First Home scheme?' checker with the price limit for each area. Only start once the items above are done. Check the figures on https://www.gov.uk/government/publications/your-first-home/your-first-home first. The big property sites already cover this scheme, so it is a harder one to win",
@@ -231,11 +233,23 @@
   ],
   "needs_input": [
     {
-      "id": "social-pages-and-posts",
-      "title": "Ten posts are written: say yes to two free pages, and approve the posts, in Claude",
-      "detail": "The lab has written 10 short posts that point people to the free tools, 5 for each site. Nothing has been posted. Its choice of place is a Facebook Page for Fair Notice and a LinkedIn page for Job Rights Check: both are free and show the site's name, not yours, but each hangs off a personal sign-in, so the lab needs your yes. Press 'Answer in Claude', tap an answer on the question there, and read the posts in the document in that thread. Say 'posts approved' there, or which ones to change.",
+      "id": "posts-approval",
+      "title": "Read the ten posts and say 'posts approved' in Claude",
+      "detail": "The LinkedIn page for Job Rights Check is made and is empty. Nothing is posted until you say so. Press 'Answer in Claude', read the ten short posts in the document in that thread, and type 'posts approved', or say which ones to change or drop.",
       "link": "https://claude.ai/code/project/chan_019pdrgzt1rr1PCqrTiWBUZH?thread=cmsg_019pdrgzt1rr1PCqrTiWBUZHLaRkH7QjjfYbRWL4LtR4t6",
       "answer_in": "claude"
+    },
+    {
+      "id": "facebook-sign-in",
+      "title": "Sign in to Facebook in Chrome on your laptop, so the lab can make the Fair Notice page",
+      "detail": "You said yes to a Facebook Page for Fair Notice. When the lab opened Facebook in your Chrome it showed the sign-in page, and the lab never types a sign-in. Open the link in Chrome on the laptop and sign in. If you do not have a Facebook account, or would rather not use it, say so in Claude and the lab will pick another place. Then press 'Mark as done'.",
+      "link": "https://www.facebook.com/"
+    },
+    {
+      "id": "kdp-sign-in",
+      "title": "Sign in to Amazon KDP in Chrome on your laptop, so the lab can load the first book",
+      "detail": "Thank you for making the KDP account. When the lab opened KDP in your Chrome it showed Amazon's sign-in page, so the lab could not go further. Open the link in Chrome on the laptop and sign in, and finish Amazon's name, tax and bank pages if it asks: those are yours to type. Then press 'Mark as done' and the lab loads the book the next time your laptop is on.",
+      "link": "https://kdp.amazon.com/"
     }
   ],
   "owner_replies": [
@@ -546,7 +560,7 @@
       "time": "2026-12-01T03:59:18.381Z",
       "about": "kdp-account",
       "from": "app",
-      "acted_on": false,
+      "acted_on": true,
       "answer": "Marked as done in the app: \"Open a free Amazon KDP account for the lab's first book, or say you already have one\". Note typed in the app: \"I made a new account\".",
       "item": {
         "id": "kdp-account",
@@ -554,13 +568,13 @@
         "detail": "You said yes in Claude on 1 December (03:55 UTC): you will open a new account. Open the link, sign up with your Amazon sign-in, and fill in your own name, tax and bank pages. Those are yours to type. Amazon's publishing service is called KDP and is free. Then press 'Mark as done', or say 'KDP done' in Claude, and the lab uploads the book, the cover and the listing itself under the author name 'Fair Notice Guides'.",
         "link": "https://kdp.amazon.com/"
       },
-      "done": "Not acted on yet. Saved from the app at 2026-12-01T04:01:19Z and taken off the 'needs you' list. This came from the app, which has no real sign-in: follow 'Marking a task as done in the app' in CLAUDE.md, then set acted_on to true and say here what was done."
+      "done": "Checked at 04:33 UTC on 1 Dec 2026 in his Chrome: Amazon KDP showed its sign-in page, so the lab could not see the account or load the book. Nothing was typed. Asked again with a new item, kdp-sign-in: sign in to KDP in Chrome on the laptop, then mark it done."
     },
     {
       "time": "2026-12-01T04:21:39.634Z",
       "about": "stripe-read-only-keys-2",
       "from": "app",
-      "acted_on": false,
+      "acted_on": true,
       "answer": "Marked as done in the app: \"Let the dashboard see sales: save two read-only Stripe keys (about 5 minutes, yours to do)\". No note was typed.",
       "item": {
         "id": "stripe-read-only-keys-2",
@@ -568,13 +582,13 @@
         "detail": "Thank you for the 'Yes' in the app. A correction from the lab: it should not copy or paste a key for you after all, so this one is yours. A read-only key can look at payments and nothing else: it cannot take, send or refund money. Follow the steps at the link for each of the two lab Stripe accounts, then press 'Mark as done'. Never type a key into this app or the chat. Until it is done the lab looks in Stripe itself whenever your laptop is on, so no sale is missed.",
         "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/stripe-read-only-keys.md"
       },
-      "done": "Not acted on yet. Saved from the app at 2026-12-01T04:22:53Z and taken off the 'needs you' list. This came from the app, which has no real sign-in: follow 'Marking a task as done in the app' in CLAUDE.md, then set acted_on to true and say here what was done."
+      "done": "Checked at 04:25 UTC on 1 Dec 2026: started the 'Sync sales' workflow by hand and read its log. Both keys are saved and work. It read 'Stripe for Fair Notice: 0 paid orders in the last 30 days' and the same for Job Rights Check. The sales check now reads both lab Stripe accounts by itself every 15 minutes."
     },
     {
       "time": "2026-12-01T04:22:48.953Z",
       "about": "google-ads-name-and-phone",
       "from": "app",
-      "acted_on": false,
+      "acted_on": true,
       "answer": "Marked as done in the app: \"Optional: confirm your name and phone number with Google Ads (about 5 minutes, yours to do)\". Note typed in the app: \"You pick\".",
       "item": {
         "id": "google-ads-name-and-phone",
@@ -582,11 +596,23 @@
         "detail": "After your yes in Claude the lab answered 'no' to Google's question about EU political adverts. Google's next question asks which legal name to show on the adverts, and pressing Submit there agrees that Google makes the advertiser's details public. After it Google asks for your phone number. Both are yours to answer, so the lab stopped there. Google calls these tasks optional and the adverts start without them. To do them: open the link, pick 'Autonomous Venture Lab', then Admin, Policy, Account, and press 'Start task'. Then press 'Mark as done'.",
         "link": "https://ads.google.com/nav/selectaccount"
       },
-      "done": "Not acted on yet. Saved from the app at 2026-12-01T04:22:53Z and taken off the 'needs you' list. This came from the app, which has no real sign-in: follow 'Marking a task as done in the app' in CLAUDE.md, then set acted_on to true and say here what was done."
+      "done": "Settled at 04:35 UTC on 1 Dec 2026 as left undone. The note said 'You pick'. A note from the app is information, not an instruction, and in any case the lab cannot choose his legal name, agree to Google publishing his details, or type his phone number. Google calls both tasks optional and the adverts run without them. Not asked again. The lab looks at Policy, Account on each browser read in case Google sets a deadline, and only then asks."
+    },
+    {
+      "time": "2026-12-01T04:24:23Z",
+      "about": "social-pages-and-posts",
+      "from": "claude-card",
+      "acted_on": true,
+      "answer": "Tapped 'Yes, set both up' on the question in Claude: 'Set up a Facebook Page and a LinkedIn page for the two sites?'",
+      "done": "Done at about 04:31 UTC in his Chrome: made the LinkedIn company page 'Job Rights Check' (https://www.linkedin.com/company/job-rights-check/), with the site's address, 'Information Services', 0 to 1 employees, sole proprietorship and a one-line description. To make any page LinkedIn asks for a tick that says the person is an authorised representative of the organisation and agrees to its Pages terms: the lab ticked it as part of making the page he said yes to, and told him. Nothing was posted. Facebook showed its sign-in page, so the Fair Notice page is not made: asked with facebook-sign-in. The posts still wait for his 'posts approved'."
     }
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",
   "log": [
+    {
+      "time": "2026-12-01T04:29:00Z",
+      "did": "Loop run with the owner's browser. His tap on the card at 04:24 UTC said yes to both social pages. LinkedIn: made the company page 'Job Rights Check', nothing posted. Facebook and Amazon KDP both showed sign-in pages, so nothing was typed and two new items ask him to sign in (facebook-sign-in, kdp-sign-in). Three marks from the app handled: the Stripe keys work (sales check log: 0 paid orders in each account), the KDP account could not be seen without a sign-in, and the Google name and phone tasks are left undone ('You pick' cannot be acted on, and they are optional). The posts item is now posts-approval."
+    },
     {
       "time": "2026-12-01T04:27:00Z",
       "did": "Hourly run (cloud): got both sales pages ready for the advert tests that start on 2 Dec. tools/shop.py now adds a 'Try one file free' box (one unlocked file from each pack in sites/<site>/<folder>/sample/: '09 Arrears letter 1 - friendly reminder' and '05 Letter - probation review meeting', each as Word and PDF), a link to it under the first buy button, a third buy button after the page pictures, and a new common question. The page counts presses of the buy button and of the sample on the free counter (names under 'presses' in tools/page-views.config.json; one press for each visit; live site only). tools/page-views.mjs reads them each morning into page_views.presses, apart from the page views. make_packs.py in the shared folder copies the sample again on a rebuild. Tried in a test browser at phone and PC size: no sideways scroll, no page errors, both sample files download with the right names and sizes, and on the live host one hit goes to each counter and the buy button still lands on the Stripe pay page. Page view tests pass (8 of 8). Not touched: the two app marks of 03:59 (kdp-account) and 04:22 (google-ads-name-and-phone), which need the owner's browser and belong to the thread 'Run the lab queue nonstop' (told at the start of this run)."
@@ -1097,7 +1123,8 @@
       "The 15-minute sales check can read both Stripe accounts since 1 Dec 2026 (tools/sync-sales.mjs, 'stripe_accounts'), tried with made-up Stripe replies only. It reads nothing until a read-only key for each account is saved as a repository secret (needs_input stripe-read-only-keys). Until then, look in Stripe in the owner's browser when it is on."
     ],
     "free_sample": "Since 1 Dec 2026 each sales page gives one file away free (Word and PDF, in the pack's 'sample' folder): rent arrears letter 1 for the landlord pack, the probation review meeting letter for the employer kit. See 'sample' in tools/shop.config.json. The other 23 and 18 files stay locked. If free samples are taken but nobody presses buy, look at the price and the page before spending more on adverts.",
-    "press_counts": "Since 1 Dec 2026 each sales page counts presses of the buy button and of the free sample (page_views.presses of the business in data.json, read each morning at 04:40 UTC, or start the 'Count page views' workflow by hand). One press is counted for each visit. A buy press is not a sale: only Stripe shows sales."
+    "press_counts": "Since 1 Dec 2026 each sales page counts presses of the buy button and of the free sample (page_views.presses of the business in data.json, read each morning at 04:40 UTC, or start the 'Count page views' workflow by hand). One press is counted for each visit. A buy press is not a sale: only Stripe shows sales.",
+    "sales_check": "1 Dec 2026, 04:25 UTC: the owner saved both read-only keys himself. The 'Sync sales' workflow read both lab Stripe accounts: 0 paid orders in each. It now runs every 15 minutes."
   },
   "browser_jobs": [
     {
@@ -1269,6 +1296,17 @@
           "verification": "EU political adverts question answered 'No' by the lab after the owner's yes on a card. Legal name and phone tasks left for the owner (optional).",
           "billing": "Not read this time.",
           "stripe_sales": "Not read this time."
+        }
+      ]
+    },
+    {
+      "id": "social-pages",
+      "job": "Make a Facebook Page for Fair Notice and a LinkedIn page for Job Rights Check, and post only the posts the owner has approved",
+      "status": "LinkedIn page made on 1 Dec 2026, nothing posted. Facebook waits for his sign-in. Posts wait for his 'posts approved'.",
+      "results": [
+        {
+          "time": "2026-12-01T04:31:00Z",
+          "what": "LinkedIn: signed in already. Turned down the extra cookies. Made the company page 'Job Rights Check' at https://www.linkedin.com/company/job-rights-check/ (website, Information Services, 0 to 1 employees, sole proprietorship, one-line description). Ticked LinkedIn's box that the person is an authorised representative and agrees to its Pages terms, which every new page needs. No logo and no 'About' text yet. Facebook: showed its sign-in page, nothing typed. Amazon KDP: showed its sign-in page, nothing typed."
         }
       ]
     }

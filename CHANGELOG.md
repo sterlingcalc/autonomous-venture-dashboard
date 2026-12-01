@@ -4,6 +4,12 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 13:29 UTC: Venue Duty Check sent to Google
+
+- In the owner's browser, the lab sent the new site's page list to Google Search Console and asked Google to list the home page and the standard tier guide. Google answered "Indexing requested" for both.
+- The counting guide was pressed too, but the answer was not seen. The start date guide was refused: Google allows about ten of these requests a day for one address, and Host Rules Check had used eight this morning. The two left over are in the queue for 2 December.
+- Nothing spent.
+
 ## 2026-12-01 13:25 UTC: Host Rules Check, Manchester's hotel charge plan read through
 
 - **What:** the rest of the Manchester Accommodation BID's 2022 proposal and business plan (26 pages) was read in the owner's browser. The pages on the levy, the rules and the vote were read by eye. The first twelve pages (the case for the BID and what the money is for) were read as text. The list of hotels and the table of taxes in other cities were not gone through line by line, and the page says so.

@@ -1349,6 +1349,7 @@ $('tngo').addEventListener('click',function(){
 <li>You can give it <b>at any point</b>. Tenancies no longer have an end date, so there is no fixed term to wait out.</li>
 <li>You need to <b>keep paying rent</b> during the notice period.</li>
 </ul>
+<p>Landlords: see <a href="../reply-to-tenant-notice-to-leave/">when a tenant gives notice</a> for your side of it.</p>
 
 <h2>Which day should the notice end on?</h2>
 <ul>
@@ -2810,6 +2811,83 @@ $('depgo').addEventListener('click',function(){
                     (SRC_N215, "Certificate of service in civil cases: Form N215"),
                     (SRC_L_RENT, "Rent increases: a guide for landlords")],
     },
+    {
+        "path": "reply-to-tenant-notice-to-leave/",
+        "short": "When a tenant gives notice",
+        "card": "For landlords: the notice a tenant must give, the day it must end, ending early by agreement, joint tenants, a tenant who changes their mind, and what to put in your reply.",
+        "title": "Tenant's notice to leave: how a landlord replies, and ending early",
+        "desc": "For private landlords in England: what GOV.UK says when a tenant gives notice. 2 months at most, the end day, agreeing an earlier end in writing, joint tenants, and what to put in your reply.",
+        "h1": "When a tenant gives notice to leave: a guide for landlords",
+        "lead": "Since 1 May 2026 a private tenant in England can end their tenancy with notice in writing. GOV.UK sets out what notice you can ask for, when it must end, and when an earlier end or a change of mind needs your agreement in writing. This guide sets that out, with our own list for your reply.",
+        "checked": "1 December 2026",
+        "checked_iso": "2026-12-01",
+        "facts": [("Most notice you can ask for", "2 months"),
+                  ("How they give it", "In writing: letter, email or text"),
+                  ("Ending earlier", "Only if you agree, in writing"),
+                  ("Change of mind", "Only if you agree, in writing")],
+        "tool": "",
+        "js": "",
+        "body": f"""
+<p>This guide is written for landlords. If you are a tenant who wants to leave, use the <a href="../tenant-notice-to-leave/">tenant's notice checker</a> to find the earliest day your tenancy can end.</p>
+
+<h2>What the tenant must give</h2>
+<ul>
+<li><b>2 months at most.</b> GOV.UK tells landlords that the maximum notice you can ask your tenant for is 2 months. If the tenancy agreement does not say how much notice the tenant must give, they need to give at least 2 months.</li>
+<li><b>In writing, their choice how.</b> GOV.UK says the notice must be in writing, for example by letter, email or text, and that you cannot tell your tenant how they should give their notice.</li>
+<li><b>The end day.</b> GOV.UK says the notice must be given so that the tenancy ends on a day when the rent is due or the day before the rent is due.</li>
+<li><b>Rent until then.</b> GOV.UK says the tenant will need to continue to pay rent during the notice period before the tenancy ends.</li>
+</ul>
+
+<h2>Ending earlier by agreement</h2>
+<ul>
+<li>GOV.UK says you can agree with your tenant to end the tenancy earlier or have a shorter notice period, and that this will need to be in writing.</li>
+<li>It says the tenant can move out early without paying rent for the rest of the tenancy if you agree to this.</li>
+<li><b>Joint tenants.</b> For a shorter notice period, GOV.UK says you and all the other joint tenants will need to agree.</li>
+</ul>
+
+<h2>Joint tenants</h2>
+<ul>
+<li>GOV.UK says that if a joint tenant wants to leave, one tenant will usually be able to end the joint tenancy without the agreement of the other tenants.</li>
+<li>If the others want to stay on after the notice, GOV.UK says you and the other joint tenants must also agree. If you or they do not agree, the tenancy will need to end.</li>
+</ul>
+
+<h2>If the tenant changes their mind</h2>
+<ul>
+<li>GOV.UK says that if your tenant has given notice but changes their mind, they can only stay if you agree in writing. If you do not agree, the tenancy ends as planned.</li>
+</ul>
+
+<h2>What to put in your reply: our own list</h2>
+<p>GOV.UK does not say a landlord must reply to a tenant's notice. A short reply in writing avoids doubt about the end date. This list is our own suggestion, not a legal requirement.</p>
+<ol>
+<li><b>That you have received the notice,</b> the date you got it, and how.</li>
+<li><b>The end date</b> as you understand it, checked against the rent day.</li>
+<li><b>Rent still due</b> until that date.</li>
+<li><b>Any earlier date you agree to,</b> if you do, in writing, and signed by every joint tenant if there are several.</li>
+<li><b>Arrangements for the end:</b> a time to check the home and hand back keys, and an address for any post.</li>
+<li><b>The deposit:</b> how it will be dealt with. See <a href="../tenancy-deposit-protection-rules/">protecting a tenancy deposit</a>.</li>
+</ol>
+
+{shop.writing(SITE_ID, "../", "GOV.UK says a tenant's notice must be in writing, and that an earlier end, a shorter notice period, or a tenant staying on after changing their mind each needs your agreement in writing. So the writing that helps is a reply that sets out the end date, and a short agreement if you both choose an earlier one.", ["Reply to a tenant's notice to leave", "Agreement to end the tenancy early"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li>That a landlord must reply to a tenant's notice.</li>
+<li>Exactly how the 2 months is counted to the day.</li>
+<li>What wording an agreement to end early must use.</li>
+</ul>
+""",
+        "faq": [("How much notice does a tenant have to give a landlord in England?",
+                 "GOV.UK tells landlords that the most notice you can ask a tenant for is 2 months, and that if the tenancy agreement does not say, the tenant needs to give at least 2 months. It must be in writing, and end on a day the rent is due or the day before."),
+                ("Can I agree to let a tenant leave early?",
+                 "Yes. GOV.UK says you can agree with your tenant to end the tenancy earlier or have a shorter notice period, and that this will need to be in writing."),
+                ("Can one joint tenant end the tenancy?",
+                 "GOV.UK says one tenant will usually be able to end the joint tenancy without the agreement of the other tenants. If the others want to stay, you and they must agree."),
+                ("Can a tenant withdraw their notice?",
+                 "Only if you agree in writing. GOV.UK says that if you do not agree, the tenancy will end as planned."),
+                ("Can I tell a tenant how to give notice?",
+                 "No. GOV.UK says you cannot tell your tenant how they should give their notice. It must be in writing, for example by letter, email or text.")],
+        "sources": [(SRC_LEAVE, "If your tenant wants to leave: a guide for landlords")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -3146,7 +3224,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"landlord-checklist-renters-rights-act/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"landlord-checklist-renters-rights-act/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

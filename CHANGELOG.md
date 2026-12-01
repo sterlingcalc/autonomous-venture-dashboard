@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 22:31 UTC: Fair Notice page for landlords when a tenant gives notice
+
+- **New page for landlords:** [Tenant's notice to leave: how a landlord replies, and ending early](https://fairnoticecheck.co.uk/reply-to-tenant-notice-to-leave/). The notice a tenant must give, the end day, rent until then, ending earlier only by agreement in writing, joint tenants, a tenant who changes their mind, and our own list for the reply (marked as ours).
+- **Checked today:** the GOV.UK landlords' guide "If your tenant wants to leave", read again word for word.
+- **Leads to the pack:** "What to put in writing" names the pack's reply letter and its agreement to end a tenancy early, and links to the sales page. Linked from the tenant's notice page. The sitemap changed, so search engines are told by the usual workflow.
+- Agreeing to end a tenancy early is covered on this page, so it was taken off the queue line. **Next on the line:** the second, formal rent arrears letter.
+
 ## 2026-12-01 22:29 UTC: Job Rights Check page on the probation passed letter
 
 - **New page for small employers:** [Probation passed letter: confirming it, and the new terms](https://jobrightscheck.co.uk/probation-passed-letter/). Confirming it in writing, giving the new terms, what might change, what a probation policy should include, why passing probation is a separate date from the 6-month rule due on 1 January 2027, and our own list for the letter (marked as ours).

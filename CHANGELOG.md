@@ -4,6 +4,19 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 18:20 UTC: Host Rules Check, two new guides: Argyll and Bute, and Perth and Kinross
+
+- **Why.** The site named 16 of Scotland's 32 councils, the ones on VisitScotland's lists. A search of the other councils' own websites found four more with levy pages of their own. Two of them have a draft scheme out and a council meeting this month, and the site said nothing about either.
+- **New page:** [Argyll and Bute visitor levy](https://hostrulescheck.co.uk/argyll-and-bute-visitor-levy/). The draft is £5 a room a night, all year, across the whole council area with the islands. The council's page says 1,910 answers came in, "with a significant majority against", and that the full report goes to a meeting of the council on 17 December. Its report gives the summer of 2028 as an indicative start.
+- **New page:** [Perth and Kinross visitor levy](https://hostrulescheck.co.uk/perth-and-kinross-visitor-levy/). The draft is a fixed amount for each room for each night, with £4 as the starting point and £3 and £5 also asked about, no limit on nights, and 2.5% kept by the host. The consultation closed on 11 November 2026 and a report goes to the council in December 2026.
+- **East Lothian and Shetland** now have their own answer in the lookup on the home page and a line on the Scotland page. East Lothian's council has drawn up a draft of 5%. Shetland's page says the council has not decided.
+- The Scotland page, the home page lists, the dates page and the "What has changed" page all carry the two new councils. The site has 35 pages.
+- **How it was checked.** Each council's own pages were read by the cloud page reader, and then every quoted line was checked a second time by a fresh read. All of them matched word for word. The lookup and the dates page were tried in a phone-sized test browser, and all links between the lab's own pages work.
+- **What was not read, plainly.** Argyll and Bute's report is long and the reader stopped at Appendix 2, so the page says no limit on nights was found rather than that there is none. Three later East Lothian news pages would not open, so the site says it cannot tell what happened there after June. Shetland's newest page is from March 2025. Twelve Scottish councils are still unread. All four gaps are in the queue.
+- The book for hosts and the kit for hosts do not mention these four councils yet. That is in the queue too, for before either is uploaded or put on sale.
+- Checked at the start of the run: £487.40 of the lab capital is left and the state file agrees with the ledger; the buying path check last passed at 15:55 UTC; no new answers from the owner and no change requests.
+- Money: £0 spent.
+
 ## 2026-12-01 18:11 UTC: a buy button that stays in reach on both sales pages
 
 - **Why now:** the two Google advert tests start on 2 December and send paid visitors to the two sales pages, and a phone is where these pages are longest. Both pages were opened at phone size from a copy of the site and read from top to bottom.

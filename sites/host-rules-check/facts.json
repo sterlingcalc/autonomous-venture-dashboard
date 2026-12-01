@@ -1058,6 +1058,97 @@
       "page_date": "Meeting of 24 September 2026. The page calls the minutes draft.",
       "read": "2026-12-01",
       "how_read": "read in the owner's browser (the council's committee website does not open for the lab's page reader)"
+    },
+    "argyll_levy_page": {
+      "url": "https://www.argyll-bute.gov.uk/visitor-levy",
+      "name": "Argyll and Bute Council: Visitor Levy consultation 2026",
+      "page_date": "no date shown",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader; every quote checked a second time by a fresh read"
+    },
+    "argyll_news_jul": {
+      "url": "https://www.argyll-bute.gov.uk/news/2026/jul/views-invited-draft-visitor-levy-scheme",
+      "name": "Argyll and Bute Council news: Views invited on a draft visitor levy scheme",
+      "page_date": "13 July 2026",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader; every quote checked a second time by a fresh read"
+    },
+    "argyll_news_jan": {
+      "url": "https://www.argyll-bute.gov.uk/news/2026/jan/council-continue-pause-possible-implementation-visitor-levy",
+      "name": "Argyll and Bute Council news: Council to continue to pause possible implementation of a visitor levy",
+      "page_date": "29 January 2026",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader; every quote checked a second time by a fresh read"
+    },
+    "argyll_report": {
+      "url": "https://www.argyll-bute.gov.uk/sites/default/files/2026-07/ARGYLL%20AND%20BUTE%20COUNCIL%20PROPOSED%20VISITOR%20LEVY%20SCHEME.pdf",
+      "name": "Argyll and Bute Council: Proposed Visitor Levy Scheme, report to the Council meeting of 24 June 2026 (PDF)",
+      "page_date": "24 June 2026",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader, which gave the report and the draft scheme (Appendix 1) word for word and stopped at the start of Appendix 2; every quote checked a second time by a fresh read"
+    },
+    "argyll_webinar": {
+      "url": "https://www.argyll-bute.gov.uk/business-and-licensing/visitor-levy-25th-august-2026-webinar-questions-and-answers",
+      "name": "Argyll and Bute Council: Visitor Levy, 25th August 2026 webinar questions and answers",
+      "page_date": "no date shown (the webinar was on 25 August 2026)",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader; every quote checked a second time by a fresh read"
+    },
+    "pkc_consultation": {
+      "url": "https://consult.pkc.gov.uk/communities/proposed-draft-vl-scheme/",
+      "name": "Perth and Kinross Council: Proposed Draft Scheme for Perth and Kinross Visitor Levy (consultation page)",
+      "page_date": "opened 19 August 2026, closed 11 November 2026",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader; every quote checked a second time by a fresh read"
+    },
+    "pkc_early": {
+      "url": "https://consult.pkc.gov.uk/communities/perth-and-kinross-visitor-levy/",
+      "name": "Perth and Kinross Council: Perth and Kinross Visitor Levy (the 2025 consultation page, with what happened next)",
+      "page_date": "feedback updated 18 June 2026",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader; every quote checked a second time by a fresh read"
+    },
+    "pkc_draft_scheme": {
+      "url": "https://consult.pkc.gov.uk/communities/proposed-draft-vl-scheme/supporting_documents/pk-draft-visitor-levy-schemepdf",
+      "name": "Perth and Kinross Council: Draft Visitor Levy Scheme, fixed rate (PDF)",
+      "page_date": "no date printed",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader, in full; every quote checked a second time by a fresh read"
+    },
+    "pkc_faq": {
+      "url": "https://www.pkc.gov.uk/article/24555/Perth-and-Kinross-Visitor-Levy-Frequently-Asked-Questions",
+      "name": "Perth and Kinross Council: Visitor Levy, frequently asked questions",
+      "page_date": "19 June 2026",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader; every quote checked a second time by a fresh read"
+    },
+    "eastlothian_levy": {
+      "url": "https://www.eastlothian.gov.uk/visitor-levy",
+      "name": "East Lothian Council: Visitor levy proposal for East Lothian",
+      "page_date": "15 October 2025",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader; every quote checked a second time by a fresh read"
+    },
+    "eastlothian_news_report": {
+      "url": "https://www.eastlothian.gov.uk/news/2026/report-council-asks-approval-consult-draft-visitor-levy",
+      "name": "East Lothian Council news: Report to Council asks for approval to consult on draft visitor levy",
+      "page_date": "no date shown",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader; every quote checked a second time by a fresh read"
+    },
+    "shetland_levy_faq": {
+      "url": "https://www.shetland.gov.uk/business-advice-support/visitor-levy/5",
+      "name": "Shetland Islands Council: Visitor Levy, frequently asked questions",
+      "page_date": "no date shown",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader; every quote checked a second time by a fresh read; all six parts of the council's guide were read once"
+    },
+    "shetland_news": {
+      "url": "https://www.shetland.gov.uk/news/article/2769/workshop-to-look-at-local-visitor-levy",
+      "name": "Shetland Islands Council news: Workshop to look at local visitor levy",
+      "page_date": "19 March 2025",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader; every quote checked a second time by a fresh read"
     }
   },
   "scotland_overall": {
@@ -1106,7 +1197,7 @@
       "South Ayrshire"
     ],
     "official_pages_do_not_say": [
-      "Argyll and Bute is not mentioned on the VisitScotland page."
+      "Argyll and Bute, Perth and Kinross, East Lothian and Shetland are not mentioned on the VisitScotland page. What each council's own page said on 1 December 2026 is under other_councils."
     ],
     "early_engagement_note": "Read again on 1 December 2026. VisitScotland's page (last updated 9 September 2026) names these eight councils under the heading quoted above, with no dates, rates or decisions. What each council's own page said on 1 December 2026 is under early_councils.",
     "consultations_on_visitscotland": [
@@ -2613,6 +2704,139 @@
         "The Fife Visitor Levy page says in its general part \"The charge is calculated as a percentage of the accommodation cost.\" Its part on the draft scheme, and the draft scheme itself, describe a fixed amount for each unit for each night. We have used the draft scheme.",
         "The FAQs ask why 'motorhome, touring caravan and tent pitches' are proposed as exempt. The draft scheme's own list names tent pitches, seasonal caravan pitches and vehicles on a journey, and does not name touring caravan pitches as an item of their own. If you let touring pitches, ask the council how they would be treated."
       ]
+    },
+    "argyll_and_bute": {
+      "_read": "2026-12-01",
+      "sources": [
+        "argyll_levy_page",
+        "argyll_news_jul",
+        "argyll_report",
+        "argyll_webinar",
+        "argyll_news_jan"
+      ],
+      "status": "consultation closed on 5 October 2026; the council is due to consider the findings on 17 December; no decision",
+      "proposed_gbp": 5,
+      "consultation_opened": "2026-07-13",
+      "consultation_closed": "2026-10-05",
+      "council_meets": "17 December",
+      "council_meets_note": "The council's page gives the day and the month and prints no year beside them. The page is headed 'Visitor Levy consultation 2026', so we read it as 17 December 2026.",
+      "responses": 1910,
+      "host_keeps_percent_considered": 2,
+      "earliest_start": "the summer of 2028",
+      "quotes": {
+        "no_decision": "No decision has yet been taken on whether a Visitor Levy Scheme will be introduced in Argyll and Bute.",
+        "rate": "A flat rate of £5 per room/area per night Visitor Levy is proposed that will apply all year-round",
+        "flat_rate_news": "Proposal for a levy based on a flat rate amount, per room, per night.",
+        "consultation_dates": "The consultation runs from Monday 13 July to Monday 5 October 2026",
+        "different_2025": "The revised draft scheme consulted on was different to the one considered in 2025.",
+        "responses": "We welcomed 1,910 responses from residents, businesses and visitors.",
+        "majority_against": "We received views in favour of and against a levy, with a significant majority against.",
+        "findings": "The findings have been presented today (13 November) to the Shadow Visitor Levy Forum",
+        "council_december": "will then go to a meeting of Council on 17 December for consideration.",
+        "next_step": "develop an integrated impact assessment, including an economic impact assessment",
+        "earliest": "At present, an indicative Visitor Levy Scheme start date is the summer of 2028.",
+        "area": "the proposed Visitor Levy Scheme covers the whole of the Argyll and Bute Council area, which included all island communities.",
+        "keep_modelled": "For modelling purposes, a 2% retention rate has been assumed.",
+        "keep_considered": "consideration is being given to a 2% deductions scheme, whereby accommodation providers would retain 2% of the levy collected",
+        "exempt_health": "the draft scheme proposes exemptions for healthcare visits by islanders to the mainland of Argyll and Bute",
+        "exempt_outdoor": "for outdoor education centres with a focus on young people on residential trips.",
+        "room_or_area": "is considered a room or area that is used by a visitor for residential purposes",
+        "pitches": "touring pitches for campervans, tent pitches and temporary campsites",
+        "journey": "undertaking a journey involving one or more overnight stops",
+        "pause_jan": "it was decided to further delay any potential plans for a levy due to the ongoing introduction of the Scottish Government’s Visitor Levy (Amendment) (Scotland) Bill."
+      },
+      "covered_in_our_words": [
+        "Hotels, hostels, guest houses and bed and breakfasts.",
+        "Self-catering places, including short-term lets.",
+        "Caravan parks and camping sites, including tent pitches and touring pitches for campervans.",
+        "A vehicle or a boat that stays in one place all or most of the time and is let to stay in."
+      ],
+      "outside_in_our_words": [
+        "A campervan or motorhome on a trip that is not staying the night on a campsite.",
+        "A cabin on a ferry or a cruise ship, unless the ship is permanently moored.",
+        "Council sites for Gypsies and Travellers."
+      ],
+      "official_pages_do_not_say": [
+        "Whether councillors will go ahead. The findings are due at a meeting of the council on 17 December.",
+        "A start day. The report calls the summer of 2028 'indicative', and only if a scheme is approved.",
+        "The day from which bookings would count.",
+        "Whether hosts would keep a share of the levy. The report assumes 2% for its sums, and the council says it is considering it.",
+        "How the exemption for islanders' healthcare visits would work. The council says the detail has not yet been worked out.",
+        "Any limit on the number of nights. We found none in the part of the report our reader gave word for word."
+      ],
+      "still_to_read": [
+        "The rest of the council's report of 24 June 2026, from Appendix 2 onwards. Our reader stopped there.",
+        "The report on the consultation findings, which the council's page says is on its website.",
+        "The council's decision page for the meeting of 24 June 2026, which would not open for our reader."
+      ]
+    },
+    "perth_and_kinross": {
+      "_read": "2026-12-01",
+      "sources": [
+        "pkc_consultation",
+        "pkc_draft_scheme",
+        "pkc_faq",
+        "pkc_early"
+      ],
+      "status": "consultation closed on 11 November 2026; a report is due to go to the council in December 2026; no decision",
+      "proposed_gbp": {
+        "reference": 4,
+        "options": [
+          3,
+          4,
+          5
+        ]
+      },
+      "consultation_opened": "2026-08-19",
+      "consultation_closed": "2026-11-11",
+      "report_due": "December 2026",
+      "host_keeps_percent_proposed": 2.5,
+      "quotes": {
+        "no_decision": "No decision has been made to introduce a Visitor Levy.",
+        "june_2026": "In June 2026 Councillors agreed to consult on a Draft Scheme only so they can hear views on how a Visitor Levy could work in practice.",
+        "final_decision": "Elected members will then make a final decision.",
+        "opened": "Opened 19 Aug 2026",
+        "closed": "Closed 11 Nov 2026",
+        "approved_consult": "Councillors approved moving forward with a statutory public consultation on a Draft Visitor Levy Scheme",
+        "unit": "based on a fixed-rate levy per room/unit per night.",
+        "december_report": "A further report will be brought back to Perth and Kinross Council in December 2026,",
+        "fixed_rate": "We are proposing introducing a fixed-rate scheme.",
+        "not_per_person": "This is not an option that is available to us under the legislation.",
+        "reference_point": "a fixed-rate levy of £4 per night is identified as the Council’s initial reference point for consultation.",
+        "alternatives": "Alternative rates of £3 and £5 per night are also presented to test stakeholder views",
+        "no_cap": "There will be no cap on the number of nights the levy will be applied by accommodation providers.",
+        "keep": "2.5% of levy for all businesses with no cap",
+        "eighteen_months": "The 18-month implementation period starts after a Local Authority announces its decision on the visitor levy.",
+        "residents": "There will be an exemption in place for residents of Perth and Kinross Council boundary area",
+        "area": "The Scheme covers all the Perth and Kinross Council boundary area",
+        "seasonal_pitches": "seasonal pitches on caravan sites, unless sub-let to another visitor for an overnight stay.",
+        "bookings": "will be subject to the levy from the start date",
+        "collect": "will be responsible for the collection of the visitor levy on behalf of the Council",
+        "quarterly": "Accommodation providers will be required to submit quarterly reports to the proposed national online visitor levy portal",
+        "pay_with_return": "Payment of the levy will be made at the same time as the submission of the quarterly return."
+      },
+      "covered_in_our_words": [
+        "Hotels, hostels, guest houses and bed and breakfasts.",
+        "Self-catering places, including short-term lets.",
+        "All paid places on caravan sites and camping sites, including tent pitches and campervan pitches taken for a short stay.",
+        "A vehicle or a boat that stays in one place all or most of the time and is let to stay in."
+      ],
+      "outside_in_our_words": [
+        "A seasonal pitch on a caravan site, unless it is sub-let to someone else for an overnight stay.",
+        "A motorhome, campervan or boat on a journey with overnight stops.",
+        "Accommodation that is given free of charge.",
+        "Council and housing association sites for Gypsies and Travellers."
+      ],
+      "official_pages_do_not_say": [
+        "Whether councillors will go ahead. A report is due to go to the council in December 2026.",
+        "The amount. £4 is the council's starting point, and £3 and £5 were also asked about.",
+        "A start day. The draft says it would be confirmed after the 18 months the law requires.",
+        "What 'area' means in 'per room or area'. The draft does not define it.",
+        "The dates returns would be due, beyond every 3 months."
+      ],
+      "where_the_pages_differ": [
+        "The council's older levy page (last modified 20 August 2025) and a briefing from June 2025 still speak of a final decision in December 2025 and a start in September 2027 or autumn 2027. Both were written before the decision was put back. The consultation pages from 2026 are the newer ones, and the draft scheme gives no start date."
+      ]
     }
   },
   "not_read_yet": [
@@ -3082,6 +3306,22 @@
         "what": "The council's news page says the consultation on its proposed levy now runs until Thursday 10 December 2026, and that councillors will consider the scheme in January 2027. An earlier page spoke of a council meeting on 10 December.",
         "source": "highland_news_extended",
         "page": "highland-visitor-levy/"
+      },
+      {
+        "when": "2026-11-13",
+        "when_text": "13 November 2026",
+        "place": "Argyll and Bute",
+        "what": "The council's page says the findings of its consultation on a levy of £5 a room a night were presented on this day, that 1,910 answers came in with a significant majority against a levy, and that the full report goes to a meeting of the council on 17 December. The page prints no year beside these dates: it is about the 2026 consultation.",
+        "source": "argyll_levy_page",
+        "page": "argyll-and-bute-visitor-levy/"
+      },
+      {
+        "when": "2026-11-11",
+        "when_text": "11 November 2026",
+        "place": "Perth and Kinross",
+        "what": "The council's consultation on a draft scheme closed on this day. The draft is a fixed amount for each room or area for each night, with £4 as the starting point. The council says a report goes to councillors in December 2026 and that no decision has been made.",
+        "source": "pkc_consultation",
+        "page": "perth-and-kinross-visitor-levy/"
       },
       {
         "when": "2026-11-09",
@@ -4194,7 +4434,135 @@
       "fife_levy",
       "falkirk_draft_scheme",
       "dundee_consultation",
-      "visitorlevy_scot_schemes"
+      "visitorlevy_scot_schemes",
+      "argyll_levy_page",
+      "argyll_report",
+      "pkc_consultation",
+      "pkc_draft_scheme",
+      "eastlothian_levy",
+      "eastlothian_news_report",
+      "shetland_levy_faq",
+      "shetland_news"
     ]
+  },
+  "other_councils": {
+    "_about": "Scottish councils that are on none of VisitScotland's three lists (last updated 9 September 2026) but whose own pages on a visitor levy the lab read on 1 December 2026. Same shape as early_councils: 'quotes' holds only wording copied from that council's page, 'lines' are the answer shown in the lookup. None has an agreed levy. Argyll and Bute and Perth and Kinross also have a guide each, from not_decided.",
+    "_read": "2026-12-01",
+    "order": [
+      "Argyll and Bute",
+      "Perth and Kinross",
+      "East Lothian",
+      "Shetland"
+    ],
+    "Argyll and Bute": {
+      "shown": "Argyll and Bute",
+      "source": "argyll_levy_page",
+      "guide": "argyll-and-bute-visitor-levy/",
+      "big": "Not decided. £5 a room a night is proposed, and councillors meet on 17 December",
+      "quotes": {
+        "no_decision": "No decision has yet been taken on whether a Visitor Levy Scheme will be introduced in Argyll and Bute.",
+        "rate": "A flat rate of £5 per room/area per night Visitor Levy is proposed that will apply all year-round",
+        "flat_rate_news": "Proposal for a levy based on a flat rate amount, per room, per night.",
+        "consultation_dates": "The consultation runs from Monday 13 July to Monday 5 October 2026",
+        "different_2025": "The revised draft scheme consulted on was different to the one considered in 2025.",
+        "responses": "We welcomed 1,910 responses from residents, businesses and visitors.",
+        "majority_against": "We received views in favour of and against a levy, with a significant majority against.",
+        "findings": "The findings have been presented today (13 November) to the Shadow Visitor Levy Forum",
+        "council_december": "will then go to a meeting of Council on 17 December for consideration.",
+        "next_step": "develop an integrated impact assessment, including an economic impact assessment",
+        "earliest": "At present, an indicative Visitor Levy Scheme start date is the summer of 2028.",
+        "area": "the proposed Visitor Levy Scheme covers the whole of the Argyll and Bute Council area, which included all island communities.",
+        "keep_modelled": "For modelling purposes, a 2% retention rate has been assumed.",
+        "keep_considered": "consideration is being given to a 2% deductions scheme, whereby accommodation providers would retain 2% of the levy collected",
+        "exempt_health": "the draft scheme proposes exemptions for healthcare visits by islanders to the mainland of Argyll and Bute",
+        "exempt_outdoor": "for outdoor education centres with a focus on young people on residential trips.",
+        "room_or_area": "is considered a room or area that is used by a visitor for residential purposes",
+        "pitches": "touring pitches for campervans, tent pitches and temporary campsites",
+        "journey": "undertaking a journey involving one or more overnight stops",
+        "pause_jan": "it was decided to further delay any potential plans for a levy due to the ongoing introduction of the Scottish Government’s Visitor Levy (Amendment) (Scotland) Bill."
+      },
+      "lines": [
+        "Argyll and Bute Council asked for views on a draft scheme from 13 July to 5 October 2026. Its report to councillors says: \"A flat rate of £5 per room/area per night Visitor Levy is proposed that will apply all year-round\".",
+        "The council's page says of the answers: \"We welcomed 1,910 responses from residents, businesses and visitors.\" and \"We received views in favour of and against a levy, with a significant majority against.\"",
+        "The page says the full report on the findings goes to a meeting of the council on 17 December. It prints no year. The page is about the 2026 consultation.",
+        "The council's questions and answers say: \"No decision has yet been taken on whether a Visitor Levy Scheme will be introduced in Argyll and Bute.\"",
+        "The report says: \"At present, an indicative Visitor Levy Scheme start date is the summer of 2028.\""
+      ]
+    },
+    "Perth and Kinross": {
+      "shown": "Perth and Kinross",
+      "source": "pkc_consultation",
+      "guide": "perth-and-kinross-visitor-levy/",
+      "big": "Not decided. A fixed amount for each night has been consulted on, with £4 as the starting point",
+      "quotes": {
+        "no_decision": "No decision has been made to introduce a Visitor Levy.",
+        "june_2026": "In June 2026 Councillors agreed to consult on a Draft Scheme only so they can hear views on how a Visitor Levy could work in practice.",
+        "final_decision": "Elected members will then make a final decision.",
+        "opened": "Opened 19 Aug 2026",
+        "closed": "Closed 11 Nov 2026",
+        "approved_consult": "Councillors approved moving forward with a statutory public consultation on a Draft Visitor Levy Scheme",
+        "unit": "based on a fixed-rate levy per room/unit per night.",
+        "december_report": "A further report will be brought back to Perth and Kinross Council in December 2026,",
+        "fixed_rate": "We are proposing introducing a fixed-rate scheme.",
+        "not_per_person": "This is not an option that is available to us under the legislation.",
+        "reference_point": "a fixed-rate levy of £4 per night is identified as the Council’s initial reference point for consultation.",
+        "alternatives": "Alternative rates of £3 and £5 per night are also presented to test stakeholder views",
+        "no_cap": "There will be no cap on the number of nights the levy will be applied by accommodation providers.",
+        "keep": "2.5% of levy for all businesses with no cap",
+        "eighteen_months": "The 18-month implementation period starts after a Local Authority announces its decision on the visitor levy.",
+        "residents": "There will be an exemption in place for residents of Perth and Kinross Council boundary area",
+        "area": "The Scheme covers all the Perth and Kinross Council boundary area",
+        "seasonal_pitches": "seasonal pitches on caravan sites, unless sub-let to another visitor for an overnight stay.",
+        "bookings": "will be subject to the levy from the start date",
+        "collect": "will be responsible for the collection of the visitor levy on behalf of the Council",
+        "quarterly": "Accommodation providers will be required to submit quarterly reports to the proposed national online visitor levy portal",
+        "pay_with_return": "Payment of the levy will be made at the same time as the submission of the quarterly return."
+      },
+      "lines": [
+        "Perth and Kinross Council's consultation on a draft scheme opened on 19 August 2026 and closed on 11 November 2026. Its page says: \"No decision has been made to introduce a Visitor Levy.\"",
+        "The draft is a fixed amount for each room or area for each night. It says \"a fixed-rate levy of £4 per night is identified as the Council’s initial reference point for consultation.\" It also asked about £3 and £5.",
+        "The draft says: \"There will be no cap on the number of nights the levy will be applied by accommodation providers.\"",
+        "The council's page says: \"A further report will be brought back to Perth and Kinross Council in December 2026,\" and that councillors will then decide.",
+        "The draft gives no start date. It says: \"The 18-month implementation period starts after a Local Authority announces its decision on the visitor levy.\""
+      ]
+    },
+    "East Lothian": {
+      "shown": "East Lothian",
+      "source": "eastlothian_levy",
+      "big": "Not decided when we read the council's pages. A draft scheme of 5% has been drawn up",
+      "quotes": {
+        "not_decided": "We have not yet decided whether a visitor levy will be introduced.",
+        "five_percent": "The draft scheme proposes a five per cent levy on paid overnight accommodation",
+        "consult_from": "a 12-week statutory consultation will begin on Friday 26 June",
+        "not_before": "any levy would not commence before spring 2028"
+      },
+      "lines": [
+        "East Lothian Council's own page, last updated on 15 October 2025, says: \"We have not yet decided whether a visitor levy will be introduced.\"",
+        "A council news page about a report going to councillors on Tuesday 23 June says: \"The draft scheme proposes a five per cent levy on paid overnight accommodation\". The page prints no year. In 2026, 23 June was a Tuesday.",
+        "It says that if councillors approved the report, \"a 12-week statutory consultation will begin on Friday 26 June\", and that \"any levy would not commence before spring 2028\".",
+        "The council's website has later news pages about the levy that would not open for our reader on 1 December 2026, so we cannot say what has happened since. Check the council's own page.",
+        "East Lothian is on none of VisitScotland's three lists (last updated 9 September 2026)."
+      ],
+      "still_to_read": "Three later news pages on eastlothian.gov.uk about the consultation and a review of the plans, which would not open for the lab's reader on 1 December 2026. Read them in a real browser."
+    },
+    "Shetland": {
+      "shown": "Shetland",
+      "source": "shetland_levy_faq",
+      "big": "No levy agreed. The council's page says it has not decided",
+      "quotes": {
+        "not_decided": "The Council has not yet decided whether a visitor levy will be introduced in Shetland.",
+        "not_before": "it would be unlikely to come into force before 2027",
+        "cruise_and_motorhomes": "Current legislation does not allow cruise ships or motorhomes to be charged a visitor levy.",
+        "survey": "A Visitor Levy survey is also available online and is open for responses until Friday 11th April 2025."
+      },
+      "lines": [
+        "Shetland Islands Council's questions and answers page says: \"The Council has not yet decided whether a visitor levy will be introduced in Shetland.\"",
+        "It adds that if a scheme were progressed, \"it would be unlikely to come into force before 2027\". The page shows no date.",
+        "A council news page of 19 March 2025 says: \"A Visitor Levy survey is also available online and is open for responses until Friday 11th April 2025.\" That is the newest page on the levy that we read from the council.",
+        "On cruise ships and motorhomes, the questions and answers page says: \"Current legislation does not allow cruise ships or motorhomes to be charged a visitor levy.\"",
+        "Shetland is on none of VisitScotland's three lists (last updated 9 September 2026). Check the council's website for what has happened since 2025.",
+        "If a council does agree a scheme, the Scottish Government says at least 18 months must pass between announcing it and it coming into force."
+      ]
+    }
   }
 }

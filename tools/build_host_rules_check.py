@@ -217,6 +217,8 @@ ALL_PAGES = [
     ("fife-visitor-levy/", "Fife visitor levy: what the draft scheme proposes for hosts"),
     ("falkirk-visitor-levy/", "Falkirk visitor levy: what the draft scheme proposes for hosts"),
     ("dundee-visitor-levy/", "Dundee visitor levy: the two options the council consulted on"),
+    ("argyll-and-bute-visitor-levy/", "Argyll and Bute visitor levy: the £5 a room a night proposal, and when councillors meet"),
+    ("perth-and-kinross-visitor-levy/", "Perth and Kinross visitor levy: what the draft scheme proposes for hosts"),
     ("showing-the-visitor-levy-in-your-prices/", "Showing the visitor levy in your prices, on booking sites and on the bill"),
     ("airbnb-booking-com-vrbo-visitor-levy/", "Airbnb, Booking.com and Vrbo: who pays the visitor levy to the council?"),
     ("what-the-visitor-levy-is-charged-on/", "What the visitor levy is charged on: breakfast, cleaning, parking and commission"),
@@ -251,6 +253,8 @@ TOURIST_TAX = {
     "fife-visitor-levy/": ("", "Is there a tourist tax in Fife?", _TT_NOT_YET + "There was none in Fife on 1 December 2026. Fife Council has agreed to consult on a draft scheme, and its page says no decision has yet been made."),
     "visitor-levy-calculator/": ("Many people call the levy a tourist tax.", "Is this a tourist tax calculator?", "Yes. Tourist tax is the everyday name for a visitor levy. Pick the place and the calculator works out the levy on one stay, from the rate set for that place."),
     "visitor-levy-explained-for-guests/": ("Many people call it a tourist tax.", "Is the visitor levy a tourist tax?", "Yes. Tourist tax is the everyday name. In Scotland and Wales the law calls it a visitor levy. The £1 or £2 a night that some hotels in Manchester and Liverpool add is a different kind of charge."),
+    "argyll-and-bute-visitor-levy/": ("", "Is there a tourist tax in Argyll and Bute?", _TT_NOT_YET + "There was none in Argyll and Bute on 1 December 2026. The council asked for views on a proposal until 5 October 2026, and its questions and answers say no decision has yet been taken."),
+    "perth-and-kinross-visitor-levy/": ("", "Is there a tourist tax in Perth and Kinross?", _TT_NOT_YET + "There was none in Perth and Kinross on 1 December 2026. The council asked for views on a draft scheme until 11 November 2026, and its page says no decision has been made."),
     "dundee-visitor-levy/": ("", "Is there a tourist tax in Dundee?", _TT_NOT_YET + "There was none in Dundee on 1 December 2026. Dundee City Council asked for views on two options until 27 November 2026, and its page says no decision has been taken yet."),
 }
 
@@ -1456,6 +1460,18 @@ for _n in EC["order"]:
             assert any(_said in _q for _q in _c["quotes"].values()), (_n, _said)
     LOOK[_c["shown"]] = {"cls": "", "big": _c["big"], "lines": _c["lines"], "link": _c.get("guide") or SOURCES[_c["source"]]["url"],
                          "linkText": "Read our guide to what is proposed" if _c.get("guide") else ("The page we read on " + CHECKED if SOURCES[_c["source"]]["page_date"].startswith("no date") else "The page we read, dated " + SOURCES[_c["source"]]["page_date"])}
+# Four more Scottish councils that are on none of VisitScotland's lists. Each answer is what that council's own page said
+# when it was read (other_councils in facts.json). Two of them have a guide of their own.
+OC = facts["other_councils"]
+OTHER_SCOT = [OC[n]["shown"] for n in OC["order"]]
+assert not set(OC["order"]) & set(SC["approved_schemes_on_visitscotland"] + SC["consultations_on_visitscotland"] + SC["early_engagement_on_visitscotland"])
+for _n in OC["order"]:
+    _c = OC[_n]
+    for _l in _c["lines"]:
+        for _said in re.findall(r'"([^"]+)"', _l):
+            assert any(_said in _q for _q in _c["quotes"].values()), (_n, _said)
+    LOOK[_c["shown"]] = {"cls": "", "big": _c["big"], "lines": _c["lines"], "link": _c.get("guide") or SOURCES[_c["source"]]["url"],
+                         "linkText": "Read our guide to what is proposed" if _c.get("guide") else ("The page we read on " + CHECKED if SOURCES[_c["source"]]["page_date"].startswith("no date") else "The page we read, dated " + SOURCES[_c["source"]]["page_date"])}
 # Welsh councils other than Cardiff that have said something on their own pages (wales_councils in facts.json). None has an agreed levy.
 WC = facts["wales_councils"]
 WELSH = [WC[n]["shown"] for n in WC["order"]]
@@ -1468,6 +1484,7 @@ for _n in WC["order"]:
                          "linkText": "Wales, council by council"}
 LOOK["Somewhere else in Scotland"] = {"cls": "", "big": "No approved levy on the national list", "lines": [
     "VisitScotland's list of approved schemes (last updated 9 September 2026) has five councils: Aberdeen, Edinburgh, Glasgow, Stirling and West Dunbartonshire.",
+    "We have not read a levy page from your council, so we cannot say whether it is looking at one.",
     "The Scottish Government says a council must allow at least 18 months between announcing a new scheme and it coming into force.",
     "Councils can decide at any time, so check your own council's website too."], "link": "", "linkText": ""}
 LOOK["Somewhere else in Wales"] = {"cls": "warn", "big": "No levy, but you must register by 31 March 2027", "lines": [
@@ -1480,7 +1497,7 @@ LOOK["England"] = {"cls": "", "big": "No visitor levy law yet. One is planned", 
     "It would be a percentage of the accommodation cost, and the host would be the one who owes it.",
     "The government's response gives no start date and no rate. Each authority would decide.",
     "A national register for short-term lets is also planned. GOV.UK says it is expected to begin in March 2027."], "link": "england-visitor-levy-and-register/", "linkText": "Read the England guide"}
-ORDER = ["Edinburgh", "Glasgow", "Aberdeen", "Stirling", "West Dunbartonshire", "Highland", "Falkirk", "Dundee"] + EARLY + ["Somewhere else in Scotland",
+ORDER = ["Edinburgh", "Glasgow", "Aberdeen", "Stirling", "West Dunbartonshire", "Highland", "Falkirk", "Dundee"] + OTHER_SCOT + EARLY + ["Somewhere else in Scotland",
          "Cardiff"] + WELSH + ["Somewhere else in Wales", "England"]
 assert set(ORDER) == set(LOOK)
 LOOK_JS = """
@@ -1507,7 +1524,7 @@ home = f"""<h1>Does my place charge a visitor levy?</h1>
 <h2 id="places">Places with a visitor levy</h2>
 <div class="tools">
 {cards}
-<a href="scotland-tourist-tax-visitor-levy-by-council/"><b>All of Scotland</b>The five agreed schemes side by side, the four proposals, and what the law says.</a>
+<a href="scotland-tourist-tax-visitor-levy-by-council/"><b>All of Scotland</b>The five agreed schemes side by side, the six proposals, and what the law says.</a>
 <a href="wales-visitor-levy-and-register/"><b>All of Wales</b>Every host must register by {day(WA["register_by"])}, levy or not.</a>
 </div>
 <h2 id="not-decided">Places that have not decided</h2>
@@ -1516,6 +1533,8 @@ home = f"""<h1>Does my place charge a visitor levy?</h1>
 <a href="falkirk-visitor-levy/"><b>Falkirk</b>Not decided. A draft scheme of 5% has been consulted on. Councillors are due to decide early in 2027.</a>
 <a href="dundee-visitor-levy/"><b>Dundee</b>Not decided. The council consulted on 5% or £5 a room a night, for the first 7 nights.</a>
 <a href="fife-visitor-levy/"><b>Fife</b>Not decided. A draft scheme of £3, £4 or £5 a unit a night is going out to consultation.</a>
+<a href="argyll-and-bute-visitor-levy/"><b>Argyll and Bute</b>Not decided. £5 a room a night is proposed. The council is due to look at the consultation findings on 17 December.</a>
+<a href="perth-and-kinross-visitor-levy/"><b>Perth and Kinross</b>Not decided. A fixed amount for each night has been consulted on, with £4 as the starting point. A report is due in December 2026.</a>
 <a href="wales-visitor-levy-council-by-council/"><b>Wales, council by council</b>Only Cardiff has agreed a levy. What Anglesey, Conwy, Gwynedd, Pembrokeshire and Powys have said, and how much warning a council must give.</a>
 <a href="england-visitor-levy-and-register/"><b>England</b>No levy yet. A levy and a register for short-term lets are both planned.</a>
 <a href="tourist-tax-england-manchester-liverpool/"><b>Manchester, Liverpool and four no votes</b>The £1 and £2 a night charges some hotels add, which people call a tourist tax, and the votes against one in Cambridge, Nottingham, Harrogate and Chester.</a>
@@ -1555,6 +1574,9 @@ home = f"""<h1>Does my place charge a visitor levy?</h1>
 <li><b>Falkirk:</b> the consultation on a draft scheme closed on 25 November 2026. Falkirk Council says: "{e(ND["falkirk"]["quotes"]["no_decision"])}" The draft is 5%. See <a href="falkirk-visitor-levy/">our Falkirk page</a>.</li>
 <li><b>Dundee:</b> consulted until 27 November 2026 on two options, 5% of the room price or £5 a room a night. Dundee City Council said in June 2026: "{e(ND["dundee"]["quotes"]["not_before"])}" See <a href="dundee-visitor-levy/">our Dundee page</a>.</li>
 <li><b>Fife:</b> not decided. Fife's page for tourism businesses says: "{e(EC["Fife"]["quotes"]["agreed"])}" The draft uses a fixed amount for each night. The page also says: "{e(EC["Fife"]["quotes"]["earliest"])}" See <a href="fife-visitor-levy/">our Fife page</a>.</li>
+<li><b>Argyll and Bute:</b> the consultation on a draft scheme closed on 5 October 2026. The council's report says: "{e(ND["argyll_and_bute"]["quotes"]["rate"])}". Its questions and answers say: "{e(ND["argyll_and_bute"]["quotes"]["no_decision"])}" The findings are due at a meeting of the council on 17 December. See <a href="argyll-and-bute-visitor-levy/">our Argyll and Bute page</a>.</li>
+<li><b>Perth and Kinross:</b> the consultation on a draft scheme closed on 11 November 2026. The draft is a fixed amount for each night, with £4 as the starting point. The council's page says: "{e(ND["perth_and_kinross"]["quotes"]["no_decision"])}" A report is due to go to councillors in December 2026. See <a href="perth-and-kinross-visitor-levy/">our Perth and Kinross page</a>.</li>
+<li><b>East Lothian and Shetland:</b> neither had agreed a levy on the pages we read. East Lothian's council has drawn up a draft scheme of 5%. Shetland's page says the council has not decided. Pick either in the box at the top of this page to see what its own page said.</li>
 <li><b>Seven more Scottish councils:</b> VisitScotland's page (last updated 9 September 2026) also names Aberdeenshire, Comhairle nan Eilean Siar (Western Isles), Dumfries and Galloway, East Ayrshire, Moray, Orkney and South Ayrshire as councils that have published information on a levy. None has agreed one. Orkney's own page says its councillors decided in September 2025 not to bring one in for now, and the Western Isles council says it has paused its work on one. Pick a council in the box at the top of this page to see what its own page said.</li>
 <li><b>England:</b> no levy law yet. The UK government says: "{e(EN["quotes"]["intention"])}" Its response to the consultation gives no start date. A register for short-term lets is planned too. See <a href="england-visitor-levy-and-register/">our England page</a>.</li>
 </ul>
@@ -1946,6 +1968,148 @@ du_faq = [
 guide("dundee-visitor-levy/", "Dundee visitor levy: 5% or £5 a room a night, the two options consulted on",
       "Plain guide for Dundee hosts and short-term let owners: the two visitor levy options the council consulted on (5% or £5 a room a night, first 7 nights only), what a host would have to do, and the earliest it could start.",
       du_body, du_faq, DU["sources"], DU_JS)
+
+# ---------- Argyll and Bute: a draft scheme that has been consulted on, not a levy ----------
+# Nothing is decided. Every line says "proposed", "draft" or "would". The sums are the lab's own and are marked as that.
+AY = ND["argyll_and_bute"]
+AYQ = AY["quotes"]
+AYR = a("argyll_report", "The council's report of 24 June 2026")
+ay_body = f"""<h1>Argyll and Bute visitor levy: what is proposed, and when councillors meet</h1>
+<p class="lead">There is no visitor levy in Argyll and Bute, and none has been agreed. Argyll and Bute Council asked for views on a draft scheme of £{AY["proposed_gbp"]} a room a night from {day(AY["consultation_opened"])} to {day(AY["consultation_closed"])}. Its page says the findings go to a meeting of the council on {AY["council_meets"]}. This page sets out what the council's own pages and report said on {CHECKED}.</p>
+{facts_dl([("Decided?", "No. Consultation closed"), ("Consultation closed", day(AY["consultation_closed"])), ("Proposed amount", f"£{AY['proposed_gbp']} a room or area a night"), ("Months proposed", "All year"), ("Where", "All of Argyll and Bute, islands included"), ("Host would keep", "Not settled. 2% is being considered"), ("Councillors meet", AY["council_meets"]), ("Earliest start", "Summer 2028 (indicative)")])}
+<h2 id="decided">Has anything been decided?</h2>
+{says("The council's " + a("argyll_webinar", "questions and answers from its webinar of 25 August 2026") + " say", AYQ["no_decision"])}
+<p>The {a("argyll_news_jul", "council's news page of 13 July 2026")} says: "{e(AYQ["consultation_dates"])}". The {a("argyll_levy_page", "council's visitor levy page")} now reports on the answers. It says:</p>
+<ul>
+<li>"{e(AYQ["responses"])}"</li>
+<li>"{e(AYQ["majority_against"])}"</li>
+<li>"{e(AYQ["findings"])}"</li>
+</ul>
+<p>It says the full report on the findings "{e(AYQ["council_december"])}" {e(AY["council_meets_note"])}</p>
+<p>Before then, the page says, the council's next steps include to "{e(AYQ["next_step"])}".</p>
+<div class="note"><b>The council says a significant majority of the answers were against a levy.</b> That does not settle what councillors will do. We will change this page when the council decides.</div>
+<h2 id="amounts">What is proposed</h2>
+<p>The draft is a fixed amount for each night, not a percentage of the price. A change to Scottish law in 2026 allowed that.</p>
+<ul>
+<li><b>£{AY["proposed_gbp"]} a room or area a night, all year.</b> {AYR} says: "{e(AYQ["rate"])}".</li>
+<li><b>The whole council area.</b> The report says "{e(AYQ["area"].rstrip("."))}". So the proposal takes in the islands as well as the mainland.</li>
+<li><b>The same amount everywhere.</b> In our words, from the draft scheme: the amount would be the same across the whole council area.</li>
+<li><b>Not the same as last year's idea.</b> The council's page says: "{e(AYQ["different_2025"])}" The scheme looked at in 2025 was a percentage of the price.</li>
+</ul>
+<p>The report says a place to stay "{e(AYQ["room_or_area"])}". It does not say in so many words what an "area" is. Its list of places covered includes "{e(AYQ["pitches"])}".</p>
+<div class="card" id="argyll-sum">
+<h2 style="margin-top:0">What would the draft add to a stay?</h2>
+<p>These sums are ours, using the £{AY["proposed_gbp"]} in the draft. Nothing is charged today.</p>
+<ul>
+<li>One room for 3 nights: 3 × £{AY["proposed_gbp"]} = £{3 * AY["proposed_gbp"]}.</li>
+<li>One cottage let as a whole for 7 nights, if it counts as one room or area: 7 × £{AY["proposed_gbp"]} = £{7 * AY["proposed_gbp"]}.</li>
+<li>Two rooms for 2 nights: 2 × 2 × £{AY["proposed_gbp"]} = £{4 * AY["proposed_gbp"]}.</li>
+</ul>
+<p class="hint">Whether a whole cottage would count once, or once for each bedroom, is not something we found in the part of the report we read. Ask the council before you rely on a figure.</p>
+</div>
+<h2 id="covered">Which places to stay would be covered</h2>
+<p>In our words, from the report's list:</p>
+{ul(AY["covered_in_our_words"])}
+<p>The report lists these as outside the law altogether, again in our words:</p>
+{ul(AY["outside_in_our_words"])}
+<p>On vehicles and boats, the report leaves out those "{e(AYQ["journey"])}".</p>
+<h2 id="exempt">Who would not pay</h2>
+<p>The law itself leaves some people out, such as people who get certain disability benefits. On top of that, the council's news page says "{e(AYQ["exempt_health"])}" and "{e(AYQ["exempt_outdoor"].rstrip("."))}".</p>
+<p>The council's questions and answers say the detail of how the healthcare exemption would work has not yet been decided. See how the agreed schemes handle exemptions on <a href="../visitor-levy-exemptions-and-refunds/">our exemptions and refunds page</a>.</p>
+<h2 id="host">Would hosts keep a share?</h2>
+<p>Not settled. The report says: "{e(AYQ["keep_modelled"])}" The council's questions and answers say "{e(AYQ["keep_considered"])}". In the five schemes agreed elsewhere in Scotland the host's share runs from 1.5% to 3%.</p>
+<h2 id="when">When it could start</h2>
+<p>No start day has been given. The report says: "{e(AYQ["earliest"])}" In our words, it adds that a scheme would start after the 18 months the law requires between a council's decision and the first day of a levy.</p>
+<p>The pages we read give no rule for bookings taken before a start day. Nothing you take a booking for today is inside an Argyll and Bute levy.</p>
+<h2 id="history">How it got here</h2>
+<ul>
+<li><b>2025.</b> After a 12-week consultation, the council decided in September 2025 to pause the idea. That scheme was a percentage of the price.</li>
+<li><b>29 January 2026.</b> The {a("argyll_news_jan", "council's news page")} says "{e(AYQ["pause_jan"])}"</li>
+<li><b>24 June 2026.</b> A report on a new draft scheme went to the council.</li>
+<li><b>{day(AY["consultation_opened"])} to {day(AY["consultation_closed"])}.</b> The consultation on the new draft.</li>
+<li><b>{AY["council_meets"]}.</b> The findings are due at a meeting of the council.</li>
+</ul>
+{not_said(AY, "Argyll and Bute Council's pages and report")}"""
+ay_faq = [
+    ("Is there a visitor levy in Argyll and Bute?", f"No. On {CHECKED} the council's questions and answers said no decision had yet been taken on whether a visitor levy scheme will be introduced in Argyll and Bute. Its consultation on a draft scheme closed on {day(AY['consultation_closed'])}."),
+    ("How much would the Argyll and Bute visitor levy be?", f"The draft scheme proposes a flat £{AY['proposed_gbp']} for each room or area for each night, all year round. Nothing has been decided."),
+    ("When will Argyll and Bute Council decide?", f"The council's page says the full report on the consultation findings goes to a meeting of the council on {AY['council_meets']}. The page prints no year. It is about the 2026 consultation."),
+    ("What did the consultation find?", f"The council's page says it had {AY['responses']:,} responses, with views for and against a levy and a significant majority against."),
+    ("When would an Argyll and Bute visitor levy start?", "No start day has been given. The council's report of 24 June 2026 gives the summer of 2028 as an indicative start date, and only if a scheme is approved."),
+    ("Would the levy cover the islands?", "Under the draft, yes. The council's report says the proposed scheme covers the whole of the Argyll and Bute Council area, including all island communities. The draft also proposes an exemption for healthcare visits by islanders to the mainland of Argyll and Bute."),
+]
+guide("argyll-and-bute-visitor-levy/", "Argyll and Bute visitor levy: £5 a room a night proposed, not decided",
+      "Plain guide for Argyll and Bute hosts: the draft visitor levy of £5 a room a night, what the consultation found, when councillors meet and why it could not start before summer 2028.",
+      ay_body, ay_faq, AY["sources"])
+
+# ---------- Perth and Kinross: a draft scheme that has been consulted on, not a levy ----------
+# Nothing is decided. Every line says "proposed", "draft" or "would". The sums and the earliest-start sum are the lab's own and are marked as that.
+PK = ND["perth_and_kinross"]
+PKQ = PK["quotes"]
+PKD = a("pkc_draft_scheme", "The draft scheme")
+_pk = PK["proposed_gbp"]
+pk_body = f"""<h1>Perth and Kinross visitor levy: what the draft scheme proposes</h1>
+<p class="lead">There is no visitor levy in Perth and Kinross, and none has been agreed. Perth and Kinross Council's consultation on a draft scheme closed on {day(PK["consultation_closed"])}. The draft is a fixed amount for each night, with £{_pk["reference"]} as the starting point. This page sets out what the council's own pages and the draft said on {CHECKED}.</p>
+{facts_dl([("Decided?", "No. Consultation closed"), ("Consultation closed", day(PK["consultation_closed"])), ("Proposed amount", f"£{_pk['reference']} a room or area a night (£{_pk['options'][0]} and £{_pk['options'][2]} also asked about)"), ("Where", "All of Perth and Kinross"), ("Limit on nights", "None proposed"), ("Host would keep", f"{PK['host_keeps_percent_proposed']:g}% of the levy (proposed)"), ("Report to councillors", PK["report_due"]), ("Earliest start", "Not given")])}
+<h2 id="decided">Has anything been decided?</h2>
+{says("The council's " + a("pkc_consultation", "consultation page") + " says", PKQ["no_decision"])}
+<p>It goes on: "{e(PKQ["june_2026"])}" The page shows "{e(PKQ["opened"])}" and "{e(PKQ["closed"])}".</p>
+<p>On what comes next, the {a("pkc_early", "council's earlier consultation page")} says: "{e(PKQ["december_report"])}" and that councillors will then decide whether to bring a levy in. The newer page says: "{e(PKQ["final_decision"])}"</p>
+<h2 id="amounts">What is proposed</h2>
+<p>The {a("pkc_faq", "council's questions and answers")} say: "{e(PKQ["fixed_rate"])}" That is an amount in pounds for each night, not a percentage of the price.</p>
+<ul>
+<li><b>£{_pk["reference"]} as the starting point.</b> {PKD} says "{e(PKQ["reference_point"])}"</li>
+<li><b>£{_pk["options"][0]} and £{_pk["options"][2]} were asked about too.</b> "{e(PKQ["alternatives"])}".</li>
+<li><b>For each room or unit, not each person.</b> The council's earlier page says councillors agreed to consult on a draft "{e(PKQ["unit"].rstrip("."))}". Asked why it could not be for each person, the questions and answers say: "{e(PKQ["not_per_person"])}"</li>
+<li><b>No limit on nights.</b> "{e(PKQ["no_cap"])}"</li>
+<li><b>All of Perth and Kinross.</b> The draft says "{e(PKQ["area"])}".</li>
+</ul>
+<div class="card" id="pk-sum">
+<h2 style="margin-top:0">What would the draft add to a stay?</h2>
+<p>These sums are ours, using the three amounts in the draft. Nothing is charged today.</p>
+<div class="tablewrap"><table style="min-width:0">
+<thead><tr><th>Stay</th><th>At £{_pk["options"][0]}</th><th>At £{_pk["options"][1]}</th><th>At £{_pk["options"][2]}</th></tr></thead>
+<tbody>
+<tr><td>One room, 2 nights</td><td>£{2 * _pk["options"][0]}</td><td>£{2 * _pk["options"][1]}</td><td>£{2 * _pk["options"][2]}</td></tr>
+<tr><td>One room, 7 nights</td><td>£{7 * _pk["options"][0]}</td><td>£{7 * _pk["options"][1]}</td><td>£{7 * _pk["options"][2]}</td></tr>
+<tr><td>Two rooms, 3 nights</td><td>£{6 * _pk["options"][0]}</td><td>£{6 * _pk["options"][1]}</td><td>£{6 * _pk["options"][2]}</td></tr>
+</tbody></table></div>
+<p class="hint">The draft does not say what an "area" is, so it does not say whether a whole cottage would count once or once for each bedroom. Ask the council before you rely on a figure.</p>
+</div>
+<h2 id="covered">Which places to stay would be covered</h2>
+<p>In our words, from the draft scheme's list:</p>
+{ul(PK["covered_in_our_words"])}
+<p>The draft says the levy would not apply to these, again in our words:</p>
+{ul(PK["outside_in_our_words"])}
+<p>On pitches the draft's own words are: "{e(PKQ["seasonal_pitches"])}"</p>
+<h2 id="exempt">Who would not pay</h2>
+<p>The law leaves some people out, such as people who get certain disability benefits. Under the draft they would pay the host first and then ask the council for the money back.</p>
+<p>The draft adds one of its own: "{e(PKQ["residents"])}". In our words, that is for people registered for council tax in the council's area. It also says some kinds of accommodation, such as a place run by a charity, could ask the council to be left out.</p>
+<p>See how the agreed schemes handle exemptions on <a href="../visitor-levy-exemptions-and-refunds/">our exemptions and refunds page</a>.</p>
+<h2 id="host">What a host would have to do</h2>
+<ul>
+<li><b>Collect the levy.</b> The draft says accommodation providers "{e(PKQ["collect"])}".</li>
+<li><b>Send a return every 3 months.</b> "{e(PKQ["quarterly"])}". That is visitorlevy.scot, the service hosts in the agreed schemes use.</li>
+<li><b>Pay with each return.</b> "{e(PKQ["pay_with_return"])}"</li>
+<li><b>Keep a share for your costs.</b> The draft's proposed share is "{e(PKQ["keep"])}".</li>
+</ul>
+<h2 id="when">When it could start</h2>
+<p>No start day has been given. The draft says the start date would be confirmed after the 18 months the law requires, and: "{e(PKQ["eighteen_months"])}"</p>
+<p>Our own sum, not the council's: if councillors agreed a scheme in December 2026, 18 months on would be June 2028. The council has not said that, and it has not yet decided to have a levy at all.</p>
+<p>The draft does say which bookings would count if a scheme is adopted. In our words: a booking taken on or after the day the council formally adopts the scheme, for a stay on or after the start day, "{e(PKQ["bookings"])}". That day has not come, and may not. Nothing you take a booking for today is inside a Perth and Kinross levy.</p>
+{not_said(PK, "Perth and Kinross Council's pages and draft scheme")}"""
+pk_faq = [
+    ("Is there a visitor levy in Perth and Kinross?", f"No. On {CHECKED} the council's consultation page said no decision had been made to introduce a visitor levy. Its consultation on a draft scheme closed on {day(PK['consultation_closed'])}."),
+    ("How much would the Perth and Kinross visitor levy be?", f"The draft scheme is a fixed amount for each room or area for each night. It calls £{_pk['reference']} a night the council's initial reference point, and also asked about £{_pk['options'][0]} and £{_pk['options'][2]}. No amount has been decided."),
+    ("When will Perth and Kinross Council decide?", "The council's page says a further report will be brought back to Perth and Kinross Council in December 2026, and that councillors will then decide."),
+    ("When would a Perth and Kinross visitor levy start?", "No start day has been given. The draft scheme says the start date would be confirmed after the 18 months the law requires, which begin when a council announces its decision."),
+    ("Would there be a limit on the number of nights?", "Not under the draft. It says there will be no cap on the number of nights the levy will be applied."),
+    ("Would people who live in Perth and Kinross pay?", "Not under the draft. It proposes an exemption for residents of the Perth and Kinross Council area who are registered for council tax there."),
+    ("Would hosts keep any of the levy?", f"Under the draft, yes. The proposed share is {PK['host_keeps_percent_proposed']:g}% of the levy for all businesses, with no cap."),
+]
+guide("perth-and-kinross-visitor-levy/", "Perth and Kinross visitor levy: the £4 a night draft and what comes next",
+      "Plain guide for Perth and Kinross hosts: the draft visitor levy of £3, £4 or £5 a room a night, who would be exempt, what a host would have to do, and when councillors decide.",
+      pk_body, pk_faq, PK["sources"])
 
 # ---------- England: what is planned ----------
 # Nothing here is in force. Every line says "planned", "expected" or "intends", as the government's own pages do.
@@ -3781,9 +3945,10 @@ guide("visitor-levy-cancellations-no-shows-and-refunds/", "Visitor levy on cance
 SP = facts["scotland_page"]
 assert all(k in SOURCES for k in SP["sources"])
 _sp_early = [n for n in EC["order"] if EC[n]["shown"] != "Fife"]
+_sp_other_rows = "\n".join(f'<li><b>{e(OC[n]["shown"])}: {e(OC[n]["big"][0].lower() + OC[n]["big"][1:])}.</b> {e(" ".join(OC[n]["lines"][:3]))}</li>' for n in OC["order"] if not OC[n].get("guide"))
 _sp_early_rows = "\n".join(f'<li><b>{e(EC[n]["shown"])}: {e(EC[n]["big"][0].lower() + EC[n]["big"][1:])}.</b> {e(EC[n]["lines"][0])}</li>' for n in _sp_early)
 sp_body = f"""<h1>Tourist tax in Scotland: the visitor levy, council by council</h1>
-<p class="lead">Scotland has no single tourist tax. The law lets each council choose whether to charge a visitor levy, which is what most people mean by a tourist tax, and each council sets its own rate and start day. On {CHECKED} one levy was running, in Edinburgh. Four more had been agreed and start in 2027. Four more councils had a proposal on the table with nothing decided. This page sets them side by side for hosts.</p>
+<p class="lead">Scotland has no single tourist tax. The law lets each council choose whether to charge a visitor levy, which is what most people mean by a tourist tax, and each council sets its own rate and start day. On {CHECKED} one levy was running, in Edinburgh. Four more had been agreed and start in 2027. Six more councils had a proposal on the table with nothing decided. This page sets them side by side for hosts.</p>
 <h2 id="agreed">The five agreed schemes</h2>
 <div class="tablewrap"><table>
 <thead><tr><th>Place</th><th>Rate</th><th>Starts</th><th>Bookings count from</th><th>Limit on nights</th><th>Host may keep</th></tr></thead>
@@ -3796,8 +3961,8 @@ sp_body = f"""<h1>Tourist tax in Scotland: the visitor levy, council by council<
 </tbody></table></div>
 <p>Each percentage is of the price of the accommodation before VAT. "Bookings count from" is the day from which a booking for a stay after the start day already carries the levy: each guide has a checker for it. Aberdeen's {AB["host_keeps_percent"]:g}% is the figure given by {a("visitorlevy_scot_schemes", "visitorlevy.scot")}, the national returns service. The council's own pages did not give one.</p>
 <p>These five are the councils on VisitScotland's {a("visitscotland", "list of approved schemes")} (last updated 9 September 2026). To work out the levy on a stay, use the <a href="../visitor-levy-calculator/">levy calculator</a>.</p>
-<h2 id="proposed">Four councils with a proposal and no decision</h2>
-<p>Nothing below is in force. Each council's own page says no decision has been made. VisitScotland's page (last updated 9 September 2026) lists Dundee, Falkirk and Highland under "{e(SC["quotes"]["consultations_heading"])}". Fife's Cabinet Committee agreed to consult after that, on {day(FI["cabinet_agreed"])}.</p>
+<h2 id="proposed">Six councils with a proposal and no decision</h2>
+<p>Nothing below is in force. Each council's own page says no decision has been made. VisitScotland's page (last updated 9 September 2026) lists Dundee, Falkirk and Highland under "{e(SC["quotes"]["consultations_heading"])}". Fife's Cabinet Committee agreed to consult after that, on {day(FI["cabinet_agreed"])}. Argyll and Bute and Perth and Kinross are not named on VisitScotland's page: their rows come from each council's own pages.</p>
 <div class="tablewrap"><table>
 <thead><tr><th>Place</th><th>What is proposed</th><th>Where it stands</th><th>Earliest start the council gives</th></tr></thead>
 <tbody>
@@ -3805,12 +3970,16 @@ sp_body = f"""<h1>Tourist tax in Scotland: the visitor levy, council by council<
 <tr><td class="n"><a href="../fife-visitor-levy/">Fife</a></td><td>A fixed amount of £{FI["proposed_gbp"]["options"][0]}, £{FI["proposed_gbp"]["options"][1]} or £{FI["proposed_gbp"]["options"][2]} a night for each unit</td><td>A consultation on a draft scheme was agreed on {day(FI["cabinet_agreed"])}</td><td>{e(FI["earliest_start"][0].upper() + FI["earliest_start"][1:])}</td></tr>
 <tr><td class="n"><a href="../falkirk-visitor-levy/">Falkirk</a></td><td>{FK["proposed_percent"]}% of the amount charged for the accommodation</td><td>Views were asked for until {day(FK["consultation_closed"])}</td><td>{e(FK["earliest_start"])}</td></tr>
 <tr><td class="n"><a href="../dundee-visitor-levy/">Dundee</a></td><td>Two options: {DU["options"]["percent"]}%, or a fixed £{DU["options"]["fixed_gbp"]} a night</td><td>Views were asked for until {day(DU["consultation_closed"])}</td><td>{e(DU["earliest_start"])}</td></tr>
+<tr><td class="n"><a href="../argyll-and-bute-visitor-levy/">Argyll and Bute</a></td><td>A fixed amount: £{AY["proposed_gbp"]} a night for each room or area</td><td>Views were asked for until {day(AY["consultation_closed"])}. The findings are due at a council meeting on {AY["council_meets"]}</td><td>{e(AY["earliest_start"][0].upper() + AY["earliest_start"][1:])} (indicative)</td></tr>
+<tr><td class="n"><a href="../perth-and-kinross-visitor-levy/">Perth and Kinross</a></td><td>A fixed amount for each room or area for each night: £{PK["proposed_gbp"]["reference"]} as the starting point, with £{PK["proposed_gbp"]["options"][0]} and £{PK["proposed_gbp"]["options"][2]} also asked about</td><td>Views were asked for until {day(PK["consultation_closed"])}. A report is due in {PK["report_due"]}</td><td>Not given</td></tr>
 </tbody></table></div>
 <ul>
 <li><b>Highland.</b> "{e(HLQ["no_decision"])}"</li>
 <li><b>Fife.</b> "{e(FIQ["no_decision"])}"</li>
 <li><b>Falkirk.</b> "{e(FKQ["no_decision"])}"</li>
 <li><b>Dundee.</b> "{e(DUQ["no_decision"])}"</li>
+<li><b>Argyll and Bute.</b> "{e(AYQ["no_decision"])}"</li>
+<li><b>Perth and Kinross.</b> "{e(PKQ["no_decision"])}"</li>
 </ul>
 <h2 id="early">Seven more councils that have published something</h2>
 <p>VisitScotland's page lists eight councils under the heading "{e(SC["quotes"]["early_engagement_heading"])}". Fife is one, and is in the table above. We followed the link for each of the other seven on {CHECKED}. None has an agreed levy.</p>
@@ -3818,8 +3987,13 @@ sp_body = f"""<h1>Tourist tax in Scotland: the visitor levy, council by council<
 {_sp_early_rows}
 </ul>
 <p>Some of those pages are a year or two old. The <a href="../#lookup">lookup on our home page</a> has the full answer for each, with the page we read.</p>
+<h2 id="others">Two more councils whose own pages we read</h2>
+<p>East Lothian and Shetland are on none of VisitScotland's lists either. We read each council's own pages on {CHECKED}. Neither has an agreed levy.</p>
+<ul>
+{_sp_other_rows}
+</ul>
 <h2 id="elsewhere">Anywhere else in Scotland</h2>
-<p>A council that is not named on this page is on none of VisitScotland's three lists: approved schemes, consultations and early engagement. We have not read those councils' own pages, so we cannot say what each is doing. VisitScotland's page was last updated on 9 September 2026, and things move. Check your own council's website.</p>
+<p>A council that is not named on this page is on none of VisitScotland's three lists: approved schemes, consultations and early engagement. We have not read those councils' own pages, so we cannot say what each is doing. Being off the lists does not mean nothing is happening: Argyll and Bute and Perth and Kinross were both off them with a draft scheme out for views. VisitScotland's page was last updated on 9 September 2026, and things move. Check your own council's website.</p>
 <p>What can be said for every council is the notice the law requires. The Scottish Government's page says: "{e(SC["quotes"]["notice_18_months"])}" So a council that has announced nothing cannot start a levy for at least 18 months.</p>
 <h2 id="law">What the law says</h2>
 <p>The {a("govscot_policy", "Scottish Government's page on the local visitor levy")} (modified 27 May 2026) says: "{e(SC["quotes"]["what_it_is"])}".</p>
@@ -3827,7 +4001,7 @@ sp_body = f"""<h1>Tourist tax in Scotland: the visitor levy, council by council<
 <li><b>When it was passed.</b> "{e(SC["quotes"]["act_2024"])}"</li>
 <li><b>Who decides.</b> "{e(SC["quotes"]["who_decides"])}"</li>
 <li><b>Notice.</b> "{e(SC["quotes"]["notice_18_months"])}" And: "{e(SC["quotes"]["notice_6_months"])}"</li>
-<li><b>A fixed amount is now allowed.</b> {e(SC["amendment_act_2026"])} All five agreed schemes are percentages. Highland's and Fife's proposals are fixed amounts.</li>
+<li><b>A fixed amount is now allowed.</b> {e(SC["amendment_act_2026"])} All five agreed schemes are percentages. The proposals in Highland, Fife, Argyll and Bute and Perth and Kinross are fixed amounts.</li>
 </ul>
 <h2 id="hosts">What a host in a levy area must do</h2>
 <p>VisitScotland lists five things:</p>
@@ -3844,10 +4018,11 @@ sp_faq = [
     ("When does the tourist tax start in Scotland?", f"It depends on the council. Edinburgh: {day(ED['start'])}. Glasgow: {day(GL['start'])}. Aberdeen: {day(AB['start'])}. Stirling: {day(ST['start'])}. West Dunbartonshire: {day(WD['start'])}. In each place, bookings made from an earlier day for stays after the start day already count."),
     ("How much is the tourist tax in Scotland?", f"Each council sets its own rate. The five agreed schemes are a percentage of the price of the accommodation before VAT: {ED['rate_percent']}% in Edinburgh, {GL['rate_percent']}% in Glasgow, {AB['rate_percent']}% in Aberdeen, {ST['rate_percent']}% in Stirling and {WD['rate_percent']}% in West Dunbartonshire."),
     ("Is there a tourist tax in the Highlands?", "No. The Highland Council has asked for views on a proposed levy until 10 December 2026, and its page says no decision has been made to introduce one."),
+    ("Is there a tourist tax in Argyll and Bute or in Perth and Kinross?", "No. Both councils have asked for views on a draft scheme of a fixed amount for each room for each night, £5 in Argyll and Bute and £4 as the starting point in Perth and Kinross. On 1 December 2026 each council's own page said no decision had been made."),
     ("Who collects the visitor levy in Scotland?", "The place the guest stays. VisitScotland says an accommodation provider in a levy area must include the levy in all pricing information, collect it from the visitor, pay it to the local authority and submit records."),
 ]
 guide("scotland-tourist-tax-visitor-levy-by-council/", "Tourist tax in Scotland: the visitor levy, council by council (rates and start dates)",
-      "Scotland's tourist tax is a visitor levy set by each council. The five agreed schemes with rates and start days, the four councils with a proposal, and what the law requires of hosts.",
+      "Scotland's tourist tax is a visitor levy set by each council. The five agreed schemes with rates and start days, the six councils with a proposal, and what the law requires of hosts.",
       sp_body, sp_faq, SP["sources"])
 
 # ---------- Dates page, with a calendar file for each place ----------
@@ -3954,6 +4129,9 @@ ev(_hc, _hc, day(_hc), "highland", "Highland", "The consultation on the proposed
 _s, _e = _month("January 2027")
 ev(_s, _e, "January 2027", "highland", "Highland", "Councillors are due to consider whether to go ahead.", "highland_news_extended")
 ev(_s, _e, "January 2027", "falkirk", "Falkirk", "The council is expected to consider the answers to its consultation when it decides whether to bring in a scheme.", "falkirk_news")
+ev("2026-12-17", "2026-12-17", "17 December 2026", "argyll-and-bute", "Argyll and Bute", "The findings of the consultation on a proposed levy are due at a meeting of the council. Nothing has been decided. The council's page gives the day and month with no year: it is about the 2026 consultation.", "argyll_levy_page")
+_s, _e = _month("December 2026")
+ev(_s, _e, "December 2026", "perth-and-kinross", "Perth and Kinross", "A report on the consultation is due to go to the council, which will then decide whether to bring in a levy.", "pkc_early")
 _s, _e = _month(facts["england_register"]["expected"])
 ev(_s, _e, facts["england_register"]["expected"], "england", "England", "The national register for short-term lets is expected to begin. This is planned and not in force.", "eng_lets_guidance")
 EVENTS = [x for x in EVENTS if x["end"] >= CHECKED_ISO]     # a window that had closed when the pages were read is left out
@@ -4018,7 +4196,7 @@ _past = [(ED["bookings_from"], "Edinburgh", f"Bookings made on or after this day
          (WD["bookings_from"], "West Dunbartonshire", f"Bookings made on or after this day count, for stays from {day(WD['start'])}.")]
 _past.sort(key=lambda x: (x[0], x[1]))
 _past_rows = "\n".join(f'<tr><td style="width:34%"><b>{day(d)}</b></td><td><b>{e(p)}.</b> {e(w)}</td></tr>' for d, p, w in _past)
-_opts = "".join(f'<option value="{slug}">{e(label[0].upper() + label[1:])}</option>' for slug, label, _, _ in CAL_FILES) + '<option value="highland">Highland</option><option value="falkirk">Falkirk</option><option value="england">England</option>'
+_opts = "".join(f'<option value="{slug}">{e(label[0].upper() + label[1:])}</option>' for slug, label, _, _ in CAL_FILES) + '<option value="highland">Highland</option><option value="falkirk">Falkirk</option><option value="argyll-and-bute">Argyll and Bute</option><option value="perth-and-kinross">Perth and Kinross</option><option value="england">England</option>'
 _cal_list = "\n".join(f'<li><a href="{fname}" download>{e(label[0].upper() + label[1:])}</a> ({CAL_COUNTS[slug]} {"entry" if CAL_COUNTS[slug] == 1 else "entries"})</li>' for slug, label, fname, _ in CAL_FILES)
 dt_body = f"""<h1>Visitor levy dates for hosts: every start day and return date, in order</h1>
 <p class="lead">The visitor levy comes with a lot of dates: the day it starts, the day bookings count from, and a return to send every few months. This page puts the dates the official pages give in order, with a free calendar file you can add to your phone. Read on {CHECKED}.</p>
@@ -4058,6 +4236,8 @@ dt_body = f"""<h1>Visitor levy dates for hosts: every start day and return date,
 <li>The exact days for West Dunbartonshire's first returns, and the day its registration opens. The council's timeline gives the months.</li>
 <li>The day the national service opens for Stirling hosts to sign up. The council's Business Levy Leaflet says providers will be required to register from January 2027, and gives no day.</li>
 <li>Any start day for Highland, Falkirk or Dundee. Highland and Falkirk say no decision has been made, and we have seen no decision from Dundee, whose page says a levy would not be brought in until the summer of 2028.</li>
+<li>Any start day for Argyll and Bute or Perth and Kinross. Neither council has decided. Argyll and Bute's report gives the summer of 2028 as an indicative start, and Perth and Kinross's draft gives no date.</li>
+<li>The day in December 2026 on which Perth and Kinross councillors will look at the report on their consultation.</li>
 <li>The dates of Fife's consultation on its draft scheme, and any start day for Fife. Fife's draft scheme gives early 2029 as the earliest.</li>
 <li>The day the register for short-term lets in England opens. GOV.UK says it is expected to begin in March 2027.</li>
 </ul>
@@ -4103,7 +4283,7 @@ _lc_dated = [k for k in SOURCES if not SOURCES[k]["page_date"].startswith("no da
 _lc_undated = len(SOURCES) - len(_lc_dated)
 _lc_list = "\n".join(f'<li><a href="{e(SOURCES[k]["url"])}" rel="noopener">{e(SOURCES[k]["name"])}</a>: {e(SOURCES[k]["page_date"])}</li>' for k in _lc_dated)
 lc_body = f"""<h1>What has changed: visitor levy news for hosts, newest first</h1>
-<p class="lead">Councils and governments are still publishing guidance on the visitor levy, three more Scottish councils have consulted on one, and Fife has agreed to consult. This page lists what the official pages have said and when, newest first, so that you can see at a glance whether anything is new since you last looked. Read on {CHECKED}.</p>
+<p class="lead">Councils and governments are still publishing guidance on the visitor levy, five more Scottish councils have asked for views on one, and Fife has agreed to consult. This page lists what the official pages have said and when, newest first, so that you can see at a glance whether anything is new since you last looked. Read on {CHECKED}.</p>
 <h2 id="changes">The news, newest first</h2>
 <p>Each date is the official page's own date, or the day the thing happened.</p>
 <div class="tablewrap"><table style="min-width:0">

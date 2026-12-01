@@ -4,6 +4,16 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (05:46 UTC): new guide to changes to an employment contract
+
+- **Job Rights Check has a new page: changes to your employment contract.** https://jobrightscheck.co.uk/changes-to-employment-contract/ sets out that both sides usually have to agree, the clauses that let an employer make a change and their limits, what an employer should do first, what to do if you do not agree, the claims that may be open, and "fire and rehire".
+- **It has a small tool.** Type what has changed and it writes a short letter saying you do not agree and are working under protest, which are the words Acas says to put in writing. The letter is made on the reader's own phone or computer and is not sent or saved anywhere.
+- **A planned change in the law is shown as planned, not as the law.** Acas says the law on fire and rehire is expected to change sometime in March 2027, with no exact date yet, and that it will publish detailed advice in December 2026. A queue line is set to read that advice in early January.
+- **It was read today on** GOV.UK's three-part guide and seven parts of the Acas guide for employees.
+- **Five places where the official pages differ are listed,** for example that Acas says an employer does not have to update the written statement after a change, while GOV.UK says it must.
+- **Next in the queue:** a page on sick leave and fit notes, then pregnancy at work, then constructive dismissal.
+- No money moved. Total profit and both budgets are unchanged.
+
 ## 2026-12-01 (05:41 UTC): three guides filled out from nine more Acas pages
 
 - **Working hours guide:** added what Acas says about longer shifts, extra breaks for safety, split shifts, and the rules for under-18s on weekly rest and night hours (which jobs may work until midnight or from 4am, and that no one under 18 may work between midnight and 4am). Two new differences between Acas and GOV.UK are listed.

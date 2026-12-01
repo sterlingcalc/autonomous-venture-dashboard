@@ -1,10 +1,14 @@
 {
   "ui_version": 23,
-  "last_updated": "2026-12-01T05:41:00Z",
+  "last_updated": "2026-12-01T05:46:00Z",
   "total_profit_gbp": -8.4,
   "active_streams": 0,
   "working_on_now": "Working through the queue without stopping, under your five rules of 1 December. Both packs are on sale (£12 and £19). The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Google is still reviewing both adverts. No sale yet. Money earned so far: £0.00. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
+    {
+      "text": "Job Rights Check: published a guide to changes to an employment contract, with a tool that writes a 'working under protest' letter",
+      "time": "2026-12-01T05:46:00Z"
+    },
     {
       "text": "Job Rights Check: read nine more Acas pages and filled the gaps in the working hours, suspension and redundancy guides",
       "time": "2026-12-01T05:41:00Z"
@@ -817,7 +821,7 @@
       "revenue_gbp": 0,
       "next_step": "The Six-Month Rule Kit (£19) is on sale since 1 December 2026. Its first advert test runs 2 to 8 December 2026: £35 of Google search adverts in total. Google is reviewing the advert first. No sale yet.",
       "playbook": {
-        "updated": "2026-12-01T05:41:00Z",
+        "updated": "2026-12-01T05:46:00Z",
         "site": "https://jobrightscheck.co.uk/",
         "what_it_does": "Job Rights Check is a free website with calculators and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, how probation periods fit with them, the steps for dismissing someone fairly, the time limit for making a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. It is used by people who have lost a job, are being made redundant, are off sick, are leaving a job, are having or adopting a child, want to check their holiday or their pay, or are in their first two years in a job, and by small employers who want to get their dates and sums right.",
         "how_it_makes_money": [
@@ -967,6 +971,10 @@
             "text": "Guide and tool: redundancy rights beyond the pay, with a tool for the consultation period and pay for time off to look for work.",
             "link": "https://jobrightscheck.co.uk/redundancy-rights/"
           },
+          {
+            "text": "Guide and tool: changes to an employment contract, with a tool that writes a 'working under protest' letter.",
+            "link": "https://jobrightscheck.co.uk/changes-to-employment-contract/"
+          },
           "Every fact was checked on 30 November 2026 against 132 official pages from the government (GOV.UK, business.gov.uk and, for Northern Ireland, nidirect) and Acas. Things those pages do not say are listed on the site instead of guessed, and the site says the unfair dismissal changes are due on 1 January 2027 but are not in force yet. The fair dismissal guide was checked on 1 December 2026 against 11 more official pages: the Acas Code of Practice, the Acas step-by-step guide and GOV.UK.",
           "Page view counting: each page adds one to a free counter when it is opened. No cookies are used and nothing personal is collected. The site says so at the bottom of every page. Nothing typed into a checker or date tool leaves the visitor's phone.",
           "Behind the scenes: one facts file that the pages are made from, a small script that turns the facts into pages, and a page list for search engines.",
@@ -1051,9 +1059,9 @@
     "BLOCKED (needs you: sign in to Facebook in Chrome on your laptop): make the Facebook Page for Fair Notice and put out its five approved posts",
     "LinkedIn: the first Job Rights Check post is out and four more go out by themselves on 4, 8, 11 and 15 December. The lab reads how they did when your laptop is on",
     "LinkedIn page for Job Rights Check: add a logo (the 'About' text is done)",
-    "Job Rights Check: a page on changes to an employment contract",
     "Job Rights Check: a page on sick leave and fit notes",
     "Job Rights Check: a page on pregnancy at work",
+    "Job Rights Check: a page on constructive dismissal",
     "WAITING until book 1 is on Amazon: order one printed proof copy, add the book business to this dashboard, and decide on a second book only when the first has a sale",
     "BLOCKED (needs you: sign in to Amazon KDP in Chrome on your laptop): publish book 1 on Amazon. The book is written and its files are ready",
     "WAITING until 15 December: Job Rights Check, read the Acas and government pages again (the time limit pages too), and add a 'fire and rehire' page once the government gives a date",

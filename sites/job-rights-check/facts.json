@@ -1599,6 +1599,56 @@
       "url": "https://www.acas.org.uk/collective-consultation-redundancy/if-an-employer-does-not-collectively-consult",
       "name": "Acas: Collective consultation for redundancy, failure to consult",
       "page_date": "Last updated 30 October 2026"
+    },
+    "govuk_contract_agree": {
+      "url": "https://www.gov.uk/your-employment-contract-how-it-can-be-changed",
+      "name": "GOV.UK: Changing an employment contract, getting agreement",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_contract_making": {
+      "url": "https://www.gov.uk/your-employment-contract-how-it-can-be-changed/making-changes",
+      "name": "GOV.UK: Changing an employment contract, making changes",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_contract_problems": {
+      "url": "https://www.gov.uk/your-employment-contract-how-it-can-be-changed/dealing-with-problems",
+      "name": "GOV.UK: Changing an employment contract, dealing with problems",
+      "page_date": "No date shown on the page"
+    },
+    "acas_contract_proposes": {
+      "url": "https://www.acas.org.uk/changing-an-employment-contract/advice-for-employees/if-your-employer-proposes-employment-contract-changes",
+      "name": "Acas: Changes to your contract, if your employer proposes changes",
+      "page_date": "Last updated 27 October 2026"
+    },
+    "acas_contract_consulting": {
+      "url": "https://www.acas.org.uk/changing-an-employment-contract/advice-for-employees/consulting-on-changes-to-your-employment-contract",
+      "name": "Acas: Changes to your contract, consulting",
+      "page_date": "Last updated 27 October 2026"
+    },
+    "acas_contract_fire": {
+      "url": "https://www.acas.org.uk/changing-an-employment-contract/advice-for-employees/if-your-employer-proposes-to-dismiss-and-rehire-you",
+      "name": "Acas: Changes to your contract, fire and rehire",
+      "page_date": "Last updated 27 October 2026"
+    },
+    "acas_contract_proposing": {
+      "url": "https://www.acas.org.uk/changing-an-employment-contract/advice-for-employees/proposing-changes-to-your-employer",
+      "name": "Acas: Changes to your contract, proposing changes to your employer",
+      "page_date": "Last updated 27 October 2026"
+    },
+    "acas_contract_agreed": {
+      "url": "https://www.acas.org.uk/changing-an-employment-contract/advice-for-employees/if-changes-to-your-employment-contract-are-agreed",
+      "name": "Acas: Changes to your contract, if changes are agreed",
+      "page_date": "Last updated 27 October 2026"
+    },
+    "acas_contract_difficult": {
+      "url": "https://www.acas.org.uk/changing-an-employment-contract/advice-for-employees/if-changes-to-your-contract-are-difficult-to-agree",
+      "name": "Acas: Changes to your contract, if changes are difficult to agree",
+      "page_date": "Last updated 27 October 2026"
+    },
+    "acas_contract_without": {
+      "url": "https://www.acas.org.uk/changing-an-employment-contract/advice-for-employees/if-your-employer-introduces-a-contract-change-without-your-agreement",
+      "name": "Acas: Changes to your contract, if changes happen without your agreement",
+      "page_date": "Last updated 27 October 2026"
     }
   },
   "unfair_dismissal": {
@@ -2971,5 +3021,44 @@
     "protection_months": 18,
     "protection_min_leave_weeks": 6,
     "miscarriage_weeks": 2
+  },
+  "contract_changes": {
+    "_read": "Read on 1 December 2026 through page-reading helpers: all three parts of GOV.UK's guide 'Changing an employment contract' (no date shown on the pages) and seven parts of the Acas guide for employees 'Changes to your contract' (each last updated 27 October 2026). Short phrases in quote marks are the pages' own words; the rest is what the helpers reported the pages say. Not read: the first part of the Acas guide ('When changes might happen'), the Acas guide for employers, and the Code of Practice on dismissal and re-engagement on GOV.UK.",
+    "write_months": 1,
+    "claim_months": 6,
+    "claim_cap": 25000,
+    "code_percent": 25,
+    "collective_from": 20,
+    "consult_days_small": 30,
+    "consult_days_large": 45,
+    "ice_employees": 50,
+    "quotes": {
+      "agreement": "GOV.UK: 'Usually, the employer and employee both need to agree to any contract changes.' 'But an employee can insist on a change if they have a legal right to it.' To employers: 'You must get an employee's agreement if you want to make changes to their contract.' To employees: 'You can insist on a change if it's covered by a statutory right - for example not working on a Sunday.' Employers should 'consult or negotiate with employees or their representatives', 'explain the reasons for changes' and 'listen to alternative ideas from employees'.",
+      "flexibility": "GOV.UK: 'Flexibility clauses are terms in a contract that give employers the right to change some conditions of employment, for example relocation.' 'Employers can only use flexibility clauses to make reasonable changes.' 'An employer could not use a flexibility clause to insist on an employee moving to another country to work with 1 week's notice.' Acas: 'You might have previously agreed a clause in your contract that may allow your employer to change certain terms and conditions in some circumstances.' 'These are sometimes called 'flexibility' or 'variation' terms or clauses.' A clause should be 'clear and easy to understand' and provide 'a reasonable notice period before introducing any relevant changes'. 'Flexibility clauses must only be used to make reasonable changes.' Moving someone at short notice outside reasonable commuting distance 'might be a breach of contract even if there is a flexibility clause'. Using a clause without regard to individual circumstances 'could sometimes be unlawful discrimination'.",
+      "collective": "GOV.UK: 'Employers must write to their staff to let them know about any changes to collective agreements with trade unions or staff associations.' These might affect pay and working hours 'whether or not they're a member of the union or staff association.' Acas: 'If your employer has a recognised trade union, they may have a 'collective agreement' to consult with the union about certain contract changes.' The employer must not make direct offers to give up terms covered by the agreement unless it has followed and genuinely believes it has exhausted the agreed collective bargaining procedure; otherwise 'you can make a claim to an employment tribunal'.",
+      "consult": "Acas: if proposing changes the employer must inform 'you and other employees and workers who might be affected' and 'any relevant employee representatives, for example trade union or other elected employee representatives'. Information should usually include what the changes are, who might be affected, 'why your employer believes the changes may be needed', when, and 'any other options that have been considered'. 'Consultation must always be a genuine and meaningful two-way discussion'. Unless representatives negotiate for you, 'your employer should always consult directly with you.' 'If there are 50 or more employees in your organisation, you have the right to request a formal agreement to be informed and consulted.' 'any contract change agreed 'under duress' will not be legally enforceable'.",
+      "agreed": "Acas: 'By law, your employer must put a change in writing within 1 month of the change.' 'If changes are made to your main terms of employment, your employer must put them in writing.' 'Your employer might choose to update your written statement of employment particulars but they do not have to.' 'If a change only affects you, your employer must write to you individually.' GOV.UK: employers must update the terms of the 'written statement' and 'write to their employees within a month to tell them exactly what has changed'. For terms not in the written statement, such as sick leave, they should say where to find information about the change.",
+      "difficult": "Acas: 'continue to explore all options for as long as is reasonably possible.' A change could be 'introduced gradually rather than all at once' or 'introduced on a temporary basis only', or there may be 'solutions that may not need a contract change'.",
+      "without": "GOV.UK: employees may 'have the right to refuse to work under the new conditions'; 'say that they're working any new terms under protest, and are treating the change as a breach of contract'; 'resign and claim constructive dismissal'; 'be able to take a case to an employment tribunal'. 'If an employee disagrees with new terms and conditions but does not say or do anything, this may count as agreeing to the changes.' Acas: 'Even if you do not sign anything, your actions could legally count as 'affirming' (agreeing to) the change' if 'you continue to work under the changed terms and conditions' and 'you do not put in writing to your employer that you object to the change'. ''Working under protest' is when you continue to work for your employer but make it clear to them that you do not agree to the change'. 'You should normally only work under protest for a short time'. Tell the employer in writing that you do not agree, that you are working under protest and that you 'may need to consider taking legal action', 'on a regular basis, while the disagreement with your employer is ongoing', for example 'every time you get paid, if the change affects your pay.' Possible claims: breach of contract; unlawful deduction from wages 'if the change affects your pay'; unlawful discrimination; unfair dismissal while continuing to work, if the change makes terms 'significantly worse than before' ('a very complex claim to make'). 'If you believe an imposed contract change seriously breaches your contract, you might be able to resign and make an employment tribunal claim of constructive dismissal.' 'Before resigning, you should get legal advice.' 'A constructive dismissal claim can be very difficult to win at a tribunal.'",
+      "claims": "GOV.UK on breach of contract: 'they may be able to take their case to a civil court or an employment tribunal'. A tribunal can only take it if it is about an employment contract issue and still has not been solved when the employee ends their employment. 'Usually, employees must make a claim to a tribunal within 6 months of ending their employment. If their employment ended before 1 October 2026, they may need to make a claim within 3 months.' 'This can only be for financial loss (for example, non-payment of wages) up to a maximum of £25,000.' The employer may be able to make a counter-claim.",
+      "fire_rehire": "Acas: 'Fire and rehire means dismissing you, then rehiring you on worse terms and conditions.' 'The legal term is 'dismissal and re-engagement'.' 'Your employer should only do this as a last resort.' The employer 'must have made all reasonable attempts to reach agreement through a full and thorough consultation about changing your contract'. 'For a dismissal to be fair, your employer must:' 'have a fair reason for the dismissal'; 'follow a fair dismissal procedure'; 'give you the right amount of notice'; 'offer you the right of appeal against their dismissal'. 'This applies even if you accept a new contract and continue to work for your employer.' 'You do not have to accept your employer's offer to be rehired on new terms.' If rehired you 'will usually keep your 'period of continuous employment''. 'By law, your employer must 'collectively consult' if they're proposing to fire and rehire 20 or more employees' at one establishment within 90 days or less: '20 to 99 employees – at least 30 days before the first proposed dismissal'; '100 or more employees – at least 45 days before the first proposed dismissal'. 'If the employer has not followed the Code of Practice on dismissal and re-engagement on GOV.UK, this could be taken into account.' 'If it is found they unreasonably failed to comply, the employment tribunal could increase the award by up to 25%.' GOV.UK: 'Employers may, as a last resort, end a contract and re-employ someone on new terms and conditions.'",
+      "planned": "Acas, fire and rehire page (27 October 2026): 'The law on fire and rehire is expected to change sometime in March 2027.' 'The government has not given an exact date yet.' 'In most cases, fire and rehire will become an automatically unfair dismissal.' 'We will publish detailed advice on the new law in December 2026.'",
+      "own_request": "Acas: 'a change to your contract will usually be permanent.' GOV.UK: 'Explain to your employer why you want to make the changes.'"
+    },
+    "where_the_pages_differ": [
+      "Updating the written statement. GOV.UK says employers must update the terms of the written statement and write to employees within a month. Acas says the employer must put the change in writing within 1 month, but 'might choose to update your written statement of employment particulars but they do not have to'.",
+      "Fire and rehire. GOV.UK says only that employers may do it as a last resort and names a procedure to follow. Acas sets out the tests for a fair dismissal, the Code of Practice and a change in the law expected in March 2027. GOV.UK's guide mentions neither the Code nor the planned change.",
+      "What counts as agreeing. GOV.UK says that if you disagree but do not say or do anything, 'this may count as agreeing to the changes'. Acas is more exact: carrying on working under the changed terms without objecting in writing could count as 'affirming' the change.",
+      "The claims you might bring. GOV.UK lists refusing to work under the new conditions, working under protest, resigning and a tribunal case. Acas adds a claim for unlawful deduction from wages, a discrimination claim, and an unfair dismissal claim made while you are still in the job.",
+      "Notice under a flexibility clause. Acas says a clause should give a reasonable notice period before a change. GOV.UK gives one example only: an employer could not use a clause to move someone to another country with 1 week's notice."
+    ],
+    "official_pages_do_not_say": [
+      "How long you can work under protest. Acas says 'for a short time' and gives no number of weeks.",
+      "The exact date the law on fire and rehire will change, or the detail of the new law. Acas says it is expected 'sometime in March 2027' and that the government has not given an exact date.",
+      "The time limit for each kind of claim. GOV.UK gives one for breach of contract after a job ends. The Acas pages read give none. Our tribunal time limit calculator covers the usual one.",
+      "Whether you can bring someone to a meeting about a contract change. The pages read do not mention it.",
+      "Exactly which terms count as your 'main terms of employment'. Our page on the written statement lists what must be in writing.",
+      "Which countries the Acas pages cover. GOV.UK's guide gives a Northern Ireland advice line and a different procedure there."
+    ]
   }
 }

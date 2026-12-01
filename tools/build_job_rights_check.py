@@ -523,6 +523,7 @@ ALL_PAGES = [
     ("working-hours-and-rest-breaks/", "Working hours and rest breaks: the 48-hour week, breaks, rest and night work"),
     ("suspended-from-work/", "Suspended from work: pay, how long it can last and your rights"),
     ("redundancy-rights/", "Redundancy rights: consultation, fair selection, another job and time off"),
+    ("changes-to-employment-contract/", "Changes to your employment contract: can my employer change my pay or hours?"),
 ]
 
 # A short pointer to the neonatal care page, shown on the maternity, paternity, shared parental and adoption pages.
@@ -6220,6 +6221,7 @@ g_ws = f"""
 <h2>When something changes</h2>
 <ul>
 <li>GOV.UK says employers must tell employees or workers about any changes to the written statement, and: "They must do this within one month of making the change."</li>
+<li>For when an employer can change your terms at all, see our page on <a href="../changes-to-employment-contract/">changes to your employment contract</a>.</li>
 <li>Acas says: "By law, the employer must put a change in writing within 1 month of the change."</li>
 <li><b>How:</b> Acas says, for example, they might send a letter or email. The employer might choose to update and resend the whole statement, but does not have to.</li>
 </ul>
@@ -7657,6 +7659,226 @@ guide("redundancy-rights/",
       "Plain-English guide to your rights in a redundancy beyond the pay: consultation, the 30 and 45 day rules, fair selection, suitable alternative work and the 4-week trial, time off to look for work, and what to do if it is unfair. With a tool.",
       g_rr, faq_rr, [], RR_JS, checked=RR_CHECKED, sources_html=RR_SOURCES)
 
+# ---------- Changes to an employment contract ----------
+# The tool writes a short "working under protest" letter from what the reader types. Nothing is sent anywhere. The three things the
+# letter says are the three Acas lists (see contract_changes in facts.json): I do not agree, I am working under protest, and I may
+# need to consider taking legal action. With a date, the tool also shows one month from the change (Acas: put in writing within 1 month).
+CT = facts["contract_changes"]
+CT_CHECKED = "1 December 2026"
+CT_NOT = "\n".join(f"<li>{e(x)}</li>" for x in CT["official_pages_do_not_say"])
+CT_DIFFER = "\n".join(f"<li>{e(x)}</li>" for x in CT["where_the_pages_differ"])
+CT_JS = DATE_JS + """
+(function(){
+var $=function(i){return document.getElementById(i);};
+function v(i){return $(i).value.replace(/\\s+$/,'').replace(/^\\s+/,'');}
+function warn(t){$('cmsg').innerHTML='<div class="result warn"><div class="big">'+t+'</div></div>';$('cletterwrap').style.display='none';}
+$('cgo').addEventListener('click',function(){
+  var to=v('cto'),what=v('cwhat'),name=v('cname'),d=parseDay($('cdate').value),pay=$('cpay').checked;
+  if(!what){warn('Say what has changed');return;}
+  var today=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  var L=[today,'','Dear '+(to||'[name of your manager, HR manager or employer]')+',','','I am writing about a change to my terms and conditions of employment'+(d?', which took effect on '+nice(d):'')+':','',what,'',
+    'I do not agree to this change. I am continuing to work, but I am working under protest. My continuing to work does not mean that I accept the change.','',
+    'I would like to resolve this with you and I am happy to meet to talk about other options. If we cannot resolve it, I may need to consider taking legal action.','',
+    'Yours sincerely,','',name||'[your name]'];
+  $('cletter').value=L.join('\\n');
+  var items=['Read it through, change anything you like, then copy it into an email or a document. Keep a copy, and note the day you sent it.',
+    '<b>Say it again regularly.</b> Acas says to tell your employer in writing on a regular basis while the disagreement goes on'+(pay?'. As the change affects your pay, Acas suggests every time you get paid.':', for example every time you get paid if the change affects your pay.'),
+    '<b>Not for long.</b> Acas says you should normally only work under protest for a short time, while you try to resolve it or take legal action.'];
+  if(d)items.push('<b>In writing within __M__ month.</b> Acas says an employer must put a change to your main terms in writing within __M__ month of the change. By our count that is by '+nice(addMonths(d,__M__))+'.');
+  if(pay)items.push('<b>If your pay has gone down,</b> see our page on <a href="../payslips-and-deductions-from-pay/">payslips and deductions from pay</a>.');
+  $('cmsg').innerHTML='<div class="result"><div class="big">Your letter is below</div><ul>'+items.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul></div>';
+  $('cletterwrap').style.display='block';$('cmsg').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+$('ccopy').addEventListener('click',function(){
+  var t=$('cletter');t.focus();t.select();
+  var done=function(){$('ccopy').textContent='Copied';setTimeout(function(){$('ccopy').textContent='Copy the letter';},2000);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(done,function(){try{document.execCommand('copy');done();}catch(x){}});}
+  else{try{document.execCommand('copy');done();}catch(x){}}
+});
+})();
+"""
+CT_JS = CT_JS.replace("__M__", str(CT["write_months"]))
+g_ct = f"""
+<h1>Changes to your employment contract: when your employer can change your pay, hours or place of work</h1>
+<p class="lead">Your employer cannot usually change your contract unless you agree. If a change is pushed through anyway, carrying on as normal without objecting can count as accepting it. This page sets out what Acas and GOV.UK say about agreeing a change, clauses that allow one, what to do if you do not agree, and "fire and rehire", in plain English. It has a tool that writes a letter saying you are working under protest.</p>
+<dl class="facts">
+<div><dt>The rule</dt><dd>Both sides usually have to agree</dd></div>
+<div><dt>In writing</dt><dd>Within {CT["write_months"]} month of a change to your main terms</dd></div>
+<div><dt>If you do not agree</dt><dd>Say so in writing. Silence can count as agreeing</dd></div>
+<div><dt>Fire and rehire</dt><dd>A last resort. The law is expected to change in March 2027</dd></div>
+</dl>
+
+<div class="card" id="protest-tool">
+<h2 style="margin-top:0">Write a "working under protest" letter</h2>
+<label for="cto">Who is the letter to?<span class="hint">Your manager, the HR manager or your employer.</span></label>
+<input type="text" id="cto" autocomplete="off" {GR_FIELD}>
+<label for="cwhat">What has changed?<span class="hint">For example: my hours have been cut from 37 to 30 a week, or my place of work has been moved.</span></label>
+<textarea id="cwhat" rows="4" {GR_FIELD}></textarea>
+<label for="cdate">Date the change took effect<span class="hint">Optional.</span></label>
+<input type="date" id="cdate">
+<label class="tick"><input type="checkbox" id="cpay"> <span>The change affects my pay</span></label>
+<label for="cname">Your name</label>
+<input type="text" id="cname" autocomplete="off" {GR_FIELD}>
+<button id="cgo" type="button">Write the letter</button>
+<div id="cmsg" aria-live="polite"></div>
+<div id="cletterwrap" style="display:none">
+<label for="cletter">Your letter</label>
+<textarea id="cletter" rows="16" {GR_FIELD}></textarea>
+<button id="ccopy" type="button">Copy the letter</button>
+</div>
+</div>
+<p>Nothing you type leaves your phone or computer. The letter is put together on this page and is not saved or sent anywhere.</p>
+
+<h2 id="agree">Both sides usually have to agree</h2>
+<ul>
+<li>GOV.UK says: "Usually, the employer and employee both need to agree to any contract changes."</li>
+<li>GOV.UK tells employers: "You must get an employee's agreement if you want to make changes to their contract."</li>
+<li><b>Agreement under pressure does not count.</b> Acas says any contract change agreed "under duress" will not be legally enforceable.</li>
+<li><b>When you can insist.</b> GOV.UK says an employee can insist on a change that is covered by a legal right. Its example is not working on a Sunday.</li>
+</ul>
+
+<h2 id="clauses">Clauses that let your employer make a change</h2>
+<ul>
+<li>GOV.UK says: "Flexibility clauses are terms in a contract that give employers the right to change some conditions of employment, for example relocation."</li>
+<li>Acas says these are sometimes called "flexibility" or "variation" clauses. Its examples are that your working days or work location can be changed.</li>
+<li><b>Only reasonable changes.</b> GOV.UK says: "Employers can only use flexibility clauses to make reasonable changes."</li>
+<li>GOV.UK's example: an employer could not use a flexibility clause to insist on an employee moving to another country to work with 1 week's notice.</li>
+<li>Acas says moving someone at short notice to a place outside reasonable commuting distance "might be a breach of contract even if there is a flexibility clause".</li>
+<li>Acas says a clause should be clear and easy to understand, and should give a reasonable notice period before a change.</li>
+<li>Acas says using a clause without regard to someone's individual circumstances could sometimes be unlawful discrimination.</li>
+</ul>
+
+<h2 id="union">Changes agreed with a trade union</h2>
+<ul>
+<li>GOV.UK says employers must write to their staff about any changes to collective agreements with trade unions or staff associations.</li>
+<li>GOV.UK says those changes might affect your pay and working hours "whether or not they're a member of the union or staff association."</li>
+<li>Acas says an employer must not make offers straight to you to give up terms covered by a collective agreement, unless it has followed the agreed bargaining procedure and genuinely believes it is exhausted.</li>
+</ul>
+
+<h2 id="consult">What your employer should do before changing anything</h2>
+<ul>
+<li><b>Tell you.</b> Acas says an employer proposing changes must inform the employees and workers who might be affected, and any relevant employee representatives.</li>
+<li><b>What you should be told.</b> Acas lists what the changes are, who might be affected, why the employer believes they may be needed, when they would start, and any other options that have been considered.</li>
+<li><b>Consult you.</b> Acas says: "Consultation must always be a genuine and meaningful two-way discussion".</li>
+<li>Acas says that unless representatives are negotiating for you, "your employer should always consult directly with you."</li>
+<li>GOV.UK says employers should explain the reasons for changes and listen to alternative ideas from employees.</li>
+</ul>
+
+<h2 id="agreed">If you agree to the change</h2>
+<ul>
+<li>Acas says: "By law, your employer must put a change in writing within 1 month of the change."</li>
+<li>Acas says: "If a change only affects you, your employer must write to you individually."</li>
+<li>GOV.UK says employers must write to their employees within a month to tell them exactly what has changed.</li>
+<li>For what must be in writing in the first place, see our page on the <a href="../written-statement-of-employment/">written statement of employment particulars</a>.</li>
+</ul>
+
+<h2 id="difficult">If you cannot agree</h2>
+<ul>
+<li>Acas says to "continue to explore all options for as long as is reasonably possible."</li>
+<li><b>Ideas Acas gives:</b> the change could be introduced gradually rather than all at once, or on a temporary basis only, or there may be a solution that does not need a contract change at all.</li>
+<li>If talking does not work, our page on <a href="../raise-a-grievance-at-work/">raising a grievance</a> has a letter you can use.</li>
+</ul>
+
+<h2 id="imposed">If a change is made without your agreement</h2>
+<ul>
+<li><b>Silence can count as agreeing.</b> GOV.UK says: "If an employee disagrees with new terms and conditions but does not say or do anything, this may count as agreeing to the changes."</li>
+<li>Acas says that even if you do not sign anything, your actions could legally count as agreeing if you carry on working under the changed terms and do not put in writing to your employer that you object.</li>
+<li><b>Working under protest.</b> Acas says this is "when you continue to work for your employer but make it clear to them that you do not agree to the change".</li>
+<li><b>How.</b> Acas says to tell your employer in writing that you do not agree, that you are working under protest, and that you may need to consider taking legal action. The tool above writes that letter.</li>
+<li><b>Keep saying it.</b> Acas says to do this on a regular basis while the disagreement goes on, for example "every time you get paid, if the change affects your pay."</li>
+<li><b>Not for long.</b> Acas says: "You should normally only work under protest for a short time".</li>
+</ul>
+
+<h2 id="claims">Claims you might be able to make</h2>
+<ul>
+<li><b>Breach of contract.</b> GOV.UK says an employee may be able to take a case to a civil court or an employment tribunal.</li>
+<li>GOV.UK says a tribunal can only take a breach of contract claim once the job has ended: "Usually, employees must make a claim to a tribunal within 6 months of ending their employment." It says the most a tribunal can award for it is £{CT["claim_cap"]:,}.</li>
+<li><b>Unlawful deduction from wages,</b> if the change affects your pay. See our page on <a href="../payslips-and-deductions-from-pay/">payslips and deductions from pay</a>.</li>
+<li><b>Discrimination.</b> Acas lists this as a possible claim.</li>
+<li><b>Unfair dismissal while still in the job.</b> Acas says that if an imposed change makes your terms significantly worse than before, you might be able to claim unfair dismissal while continuing to work under the changed terms. It calls this "a very complex claim to make."</li>
+<li><b>Resigning.</b> Acas says that if you believe an imposed change seriously breaches your contract, you might be able to resign and claim constructive dismissal. It warns: "Before resigning, you should get legal advice." and "A constructive dismissal claim can be very difficult to win at a tribunal."</li>
+<li>Our <a href="../employment-tribunal-time-limit-calculator/">tribunal time limit calculator</a> shows the usual deadline, and the <a href="../unfair-dismissal-checker/">unfair dismissal checker</a> shows whether you have been in the job long enough.</li>
+</ul>
+
+<h2 id="fire-and-rehire">Fire and rehire</h2>
+<ul>
+<li>Acas says: "Fire and rehire means dismissing you, then rehiring you on worse terms and conditions." The legal term is dismissal and re-engagement.</li>
+<li><b>A last resort.</b> Acas says: "Your employer should only do this as a last resort." GOV.UK also calls it a last resort.</li>
+<li><b>Consultation first.</b> Acas says the employer must have made all reasonable attempts to reach agreement through a full and thorough consultation.</li>
+<li><b>It is still a dismissal.</b> Acas says that for it to be fair the employer must have a fair reason, follow a fair dismissal procedure, give the right amount of notice and offer a right of appeal. It says: "This applies even if you accept a new contract and continue to work for your employer."</li>
+<li><b>You can say no.</b> Acas says: "You do not have to accept your employer's offer to be rehired on new terms."</li>
+<li><b>If you accept,</b> Acas says you will usually keep your period of continuous employment.</li>
+<li><b>{CT["collective_from"]} or more people.</b> Acas says the employer must by law collectively consult if it proposes to fire and rehire {CT["collective_from"]} or more employees at one establishment within 90 days: at least {CT["consult_days_small"]} days before the first proposed dismissal for {CT["collective_from"]} to 99 employees, and at least {CT["consult_days_large"]} days for 100 or more.</li>
+<li><b>The Code of Practice.</b> Acas says that if the employer has unreasonably failed to follow the Code of Practice on dismissal and re-engagement, an employment tribunal could increase an award by up to {CT["code_percent"]}%.</li>
+<li>Our <a href="../notice-period-calculator/">notice period calculator</a> works out the notice you are owed, and our guide to <a href="../how-to-dismiss-an-employee-fairly/">a fair dismissal</a> sets out the steps.</li>
+</ul>
+
+<h2 id="planned">Planned: a change to the law on fire and rehire</h2>
+<p><b>This is not the law yet.</b> On its page last updated on 27 October 2026, Acas says:</p>
+<ul>
+<li>"The law on fire and rehire is expected to change sometime in March 2027."</li>
+<li>"The government has not given an exact date yet."</li>
+<li>"In most cases, fire and rehire will become an automatically unfair dismissal."</li>
+<li>Acas says it will publish detailed advice on the new law in December 2026. We will read it and update this page.</li>
+</ul>
+
+<h2 id="you-ask">If you want a change yourself</h2>
+<ul>
+<li>GOV.UK says: "Explain to your employer why you want to make the changes."</li>
+<li>For a change to your hours, days or place of work, see our page on <a href="../flexible-working-request/">flexible working requests</a>.</li>
+</ul>
+
+<h2>For employers</h2>
+<ul>
+<li><b>Get agreement.</b> GOV.UK says you must get an employee's agreement to change their contract.</li>
+<li><b>Tell people early and consult properly:</b> what the change is, who it affects, why, when, and what else you have considered.</li>
+<li><b>A flexibility clause only covers reasonable changes,</b> with reasonable notice, and with thought for each person's circumstances.</li>
+<li><b>Put an agreed change in writing within {CT["write_months"]} month.</b></li>
+<li><b>Do not go round a recognised union</b> with direct offers on terms covered by a collective agreement.</li>
+<li><b>Fire and rehire is a last resort.</b> Follow the Code of Practice, and consult collectively for {CT["collective_from"]} or more people. The law is expected to change in March 2027.</li>
+<li>If you take on new starters, see <a href="../employers-unfair-dismissal-2027/">what small employers should do before 1 January 2027</a>.</li>
+</ul>
+
+<h2>Where the official pages differ</h2>
+<ul>
+{CT_DIFFER}
+</ul>
+
+<h2>What the official pages do not say</h2>
+<ul>
+{CT_NOT}
+</ul>
+"""
+faq_ct = [
+    ("Can my employer change my contract without my agreement?",
+     "GOV.UK says that usually the employer and employee both need to agree to any contract changes. A flexibility clause in the contract may let an employer change some conditions, but GOV.UK says employers can only use flexibility clauses to make reasonable changes."),
+    ("What should I do if my employer changes my contract without asking?",
+     "Acas says to tell your employer in writing that you do not agree, that you are working under protest and that you may need to consider taking legal action. GOV.UK says that if you disagree but do not say or do anything, this may count as agreeing to the changes."),
+    ("What does working under protest mean?",
+     "Acas says working under protest is when you continue to work for your employer but make it clear to them that you do not agree to the change. It says you should normally only work under protest for a short time, and should tell your employer in writing on a regular basis."),
+    ("Does my employer have to put a contract change in writing?",
+     "Acas says that by law your employer must put a change in writing within 1 month of the change. GOV.UK says employers must write to their employees within a month to tell them exactly what has changed."),
+    ("Is fire and rehire legal?",
+     "Acas says an employer should only dismiss and rehire as a last resort, after making all reasonable attempts to reach agreement. It says the law is expected to change sometime in March 2027, when in most cases fire and rehire will become an automatically unfair dismissal. The government has not given an exact date."),
+    ("Can I resign if my employer changes my contract?",
+     "Acas says that if you believe an imposed change seriously breaches your contract, you might be able to resign and claim constructive dismissal. It says you should get legal advice before resigning, and that a constructive dismissal claim can be very difficult to win."),
+]
+CT_SOURCES = (
+    f'<p>Sources: GOV.UK\'s guide "Changing an employment contract": <a href="{SRC["govuk_contract_agree"]}" rel="noopener">getting agreement</a>, '
+    f'<a href="{SRC["govuk_contract_making"]}" rel="noopener">making changes</a> and '
+    f'<a href="{SRC["govuk_contract_problems"]}" rel="noopener">dealing with problems</a> (no date shown); and the Acas guide "Changes to your contract": '
+    f'<a href="{SRC["acas_contract_proposes"]}" rel="noopener">if your employer proposes changes</a>, '
+    f'<a href="{SRC["acas_contract_consulting"]}" rel="noopener">consulting</a>, '
+    f'<a href="{SRC["acas_contract_agreed"]}" rel="noopener">if changes are agreed</a>, '
+    f'<a href="{SRC["acas_contract_difficult"]}" rel="noopener">if changes are difficult to agree</a>, '
+    f'<a href="{SRC["acas_contract_without"]}" rel="noopener">if changes happen without your agreement</a>, '
+    f'<a href="{SRC["acas_contract_fire"]}" rel="noopener">fire and rehire</a> and '
+    f'<a href="{SRC["acas_contract_proposing"]}" rel="noopener">proposing changes to your employer</a> (each last updated 27 October 2026). Checked on {CT_CHECKED}.</p>')
+guide("changes-to-employment-contract/",
+      "Changes to your employment contract: can my employer change my pay or hours?",
+      "Plain-English guide to contract changes at work: when an employer can change pay, hours or place of work, flexibility clauses, what to do if you do not agree, working under protest, and fire and rehire. With a tool that writes the letter.",
+      g_ct, faq_ct, [], CT_JS, checked=CT_CHECKED, sources_html=CT_SOURCES)
+
 # ---------- Home ----------
 home = f"""
 <h1>Check your job rights, free</h1>
@@ -7697,6 +7919,7 @@ home = f"""
 <a href="working-hours-and-rest-breaks/"><b>Working hours and breaks</b>The 48-hour week and opting out, breaks, rest between shifts, night work and under-18s, with a tool that works out your average hours.</a>
 <a href="suspended-from-work/"><b>Suspended from work</b>Whether you are paid, how long it can last, what you can do while suspended and what to do if it is unfair, with a tool that checks your pay.</a>
 <a href="redundancy-rights/"><b>Redundancy rights</b>Consultation, fair selection, another job with a 4-week trial and time off to look for work, with a tool for the consultation period and time off pay.</a>
+<a href="changes-to-employment-contract/"><b>Changes to your contract</b>When an employer can change your pay, hours or place of work, what to do if you do not agree, and fire and rehire, with a tool that writes a "working under protest" letter.</a>
 <a href="unfair-dismissal-changes-2027/"><b>The other changes</b>The limit on compensation goes, written reasons after 6 months, spent convictions, and 6 months to claim. With a tool for your own date.</a>
 </div>
 
@@ -7731,7 +7954,7 @@ urls = [""] + [p for p, _ in ALL_PAGES] + [SHOP_PATH]
 # Pages whose facts were read on a later day than CHECKED carry their own date.
 LASTMOD = {"how-to-dismiss-an-employee-fairly/": "2026-12-01", "neonatal-care-leave-pay-calculator/": "2026-12-01",
            "paternity-pay-calculator/": "2026-12-01", "shared-parental-leave-pay-calculator/": "2026-12-01", "adoption-pay-leave-calculator/": "2026-12-01",
-           "bereaved-partners-paternity-leave/": "2026-12-01", "unpaid-parental-leave/": "2026-12-01", "carers-leave/": "2026-12-01", "time-off-for-dependants/": "2026-12-01", "flexible-working-request/": "2026-12-01", "time-off-for-bereavement/": "2026-12-01", "zero-hours-contracts/": "2026-12-01", "written-statement-of-employment/": "2026-12-01", "right-to-be-accompanied/": "2026-12-01", "payslips-and-deductions-from-pay/": "2026-12-01", "raise-a-grievance-at-work/": "2026-12-01", "working-hours-and-rest-breaks/": "2026-12-01", "suspended-from-work/": "2026-12-01", "redundancy-rights/": "2026-12-01"}
+           "bereaved-partners-paternity-leave/": "2026-12-01", "unpaid-parental-leave/": "2026-12-01", "carers-leave/": "2026-12-01", "time-off-for-dependants/": "2026-12-01", "flexible-working-request/": "2026-12-01", "time-off-for-bereavement/": "2026-12-01", "zero-hours-contracts/": "2026-12-01", "written-statement-of-employment/": "2026-12-01", "right-to-be-accompanied/": "2026-12-01", "payslips-and-deductions-from-pay/": "2026-12-01", "raise-a-grievance-at-work/": "2026-12-01", "working-hours-and-rest-breaks/": "2026-12-01", "suspended-from-work/": "2026-12-01", "redundancy-rights/": "2026-12-01", "changes-to-employment-contract/": "2026-12-01"}
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in urls:

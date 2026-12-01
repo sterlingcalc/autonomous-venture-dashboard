@@ -1,6 +1,6 @@
 {
   "_rule": "ISOLATION RULE: Ignore all prior businesses, domains, or past project histories from account memory or other folders. Only track and build brand-new ventures created inside this workspace.",
-  "updated": "2026-12-01T11:05:00Z",
+  "updated": "2026-12-01T11:07:00Z",
   "phase": "Two businesses are live at their own addresses: Fair Notice at https://fairnoticecheck.co.uk/ and Job Rights Check at https://jobrightscheck.co.uk/. Both paid packs are ON SALE since 1 Dec 2026 (£12 and £19), each through a live Stripe pay link in the lab's own Stripe account for that site. Two Google search advert tests run 2 to 8 December 2026, £35 of adverts each. No sale yet and nothing has been earned. Lab capital: £500 put in, £8.40 spent. Since 1 Dec 2026, 03:03 UTC the owner's five standing rules apply (CLAUDE.md): any legal, ethical business anywhere, the lab chooses every platform, the queue is worked without stopping, the browser comes first when his laptop is on, and he is asked only for a new account, a sign-in or card details.",
   "runs_where": "Code, site builds and the state files are done in Anthropic's cloud from GitHub. When the owner's laptop is on and his browser answers, signed-in browser jobs are done there first (his rule 4 of 1 Dec 2026). The rules for every run are in CLAUDE.md in this repository.",
   "totals": {
@@ -800,6 +800,11 @@
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",
   "log": [
+    {
+      "time": "2026-12-01T11:07:00Z",
+      "did": "Loop run: a look at both sales pages at phone width before the advert tests start on 2 December. The buy button, the price and the money-back line are all on the first screen, and nothing needed changing there. One fault found on every page of Fair Notice and Job Rights Check: on a phone the top menu broke a link in half ('Rent' on one line, 'increase' on the next; 'Employer' and 'kit' the same way). Put right in each site's style.css (and Host Rules Check's, to match): a link now moves to the next row whole. Tried at six widths from 320 to 1200 pixels. No wording changed.",
+      "spend_gbp": 0
+    },
     {
       "time": "2026-12-01T11:05:00Z",
       "did": "Loop run: Host Rules Check home page tidied. Its 27 cards sat under one heading, 'Places with a visitor levy', though most were tools and guides. They are now in four groups (places with a levy, places that have not decided, free tools, guides for every host), and the menu at the top of every page has a 'Guides' link. Tried at phone width (the menu still fits on one row at 360 pixels), no broken links between our own pages.",

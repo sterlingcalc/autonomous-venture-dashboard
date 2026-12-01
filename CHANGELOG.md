@@ -4,6 +4,12 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 11:07 UTC: the menu on phones no longer breaks a link in half, on all three sites
+
+- A look at both sales pages at phone width, the day before the advert tests start. The buy button, the price and the money-back line are on the first screen. Nothing needed changing there.
+- **One fault found and put right.** On a phone the menu at the top of every Fair Notice and Job Rights Check page broke a link in half: "Rent" on one line and "increase" on the next, and "Employer" and "kit" the same way. A link now moves to the next row whole. Host Rules Check was given the same rule so the three sites match.
+- Only each site's style file changed. No wording changed. Tried at six screen widths from a small phone to a PC. Spend: £0.00.
+
 ## 2026-12-01 11:05 UTC: Host Rules Check, home page tidied into four groups
 
 - The home page had 27 cards under one heading, "Places with a visitor levy", although most of them were tools and guides. They are now in four groups: **places with a visitor levy**, **places that have not decided**, **free tools** (calculator, wording tool, Wales register checker, dates) and **guides for every host**.

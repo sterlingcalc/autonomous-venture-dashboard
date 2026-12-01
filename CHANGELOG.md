@@ -4,6 +4,15 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (07:12 UTC): Host Rules Check: Google given the page list and asked to list two pages
+
+- **Done in your Chrome, in Google Search Console.** The list of the site's 13 pages was sent in under the address Google has already verified. Google answered "Sitemap submitted successfully".
+- **Neither the home page nor the Glasgow guide was on Google yet**, so "Request indexing" was pressed for each. Google answered "Indexing requested" both times. Listing usually takes a few days.
+- **The two new pages are live:** showing the levy in your prices, and exemptions and refunds. Both were opened in a browser after publishing.
+- **Still a gap:** Aberdeen's list of who is exempt. It is still not linked from the council's levy page.
+- **Next look:** 3 December, with the other two sites.
+- No money moved.
+
 ## 2026-12-01 (07:07 UTC): Host Rules Check: exemptions and refunds, side by side
 
 - **New page** (https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/visitor-levy-exemptions-and-refunds/). One table shows, for each place, who pays the levy first and claims it back, the rule on long stays, and who pays the refund.

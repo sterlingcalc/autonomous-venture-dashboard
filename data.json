@@ -1,10 +1,14 @@
 {
   "ui_version": 23,
-  "last_updated": "2026-12-01T06:09:00Z",
+  "last_updated": "2026-12-01T06:11:00Z",
   "total_profit_gbp": -8.4,
   "active_streams": 0,
   "working_on_now": "Morning review, 1 December. No sale yet: money earned so far £0.00, and Stripe shows no orders. Page views so far: Fair Notice 93, Job Rights Check 141. Nobody has pressed a buy button or taken a free sample yet. The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Nothing was bought today and the reserve is untouched. Today the lab stops piling new guides onto the two sites, makes the packs easier to find from the pages people do open, and starts a fourth site: Host Rules Check, which tells holiday-let hosts where a visitor levy applies and what they must do. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
+    {
+      "text": "Job Rights Check: published a guide to bullying and harassment at work, with a short checker",
+      "time": "2026-12-01T06:11:00Z"
+    },
     {
       "text": "Morning review: no sale yet, nothing bought, reserve untouched. New plan for today: make the two packs easier to find from the busiest pages, and start a fourth site for holiday-let hosts (visitor levies)",
       "time": "2026-12-01T06:09:00Z"
@@ -845,7 +849,7 @@
       "revenue_gbp": 0,
       "next_step": "No sale yet. 141 page views so far, 10 of them on the kit's sales page; the buy button has not been pressed. Next: a link to the free sample letter under the checker's result, then the first advert test, 2 to 8 December (£35 of Google search adverts in total).",
       "playbook": {
-        "updated": "2026-12-01T06:07:00Z",
+        "updated": "2026-12-01T06:11:00Z",
         "site": "https://jobrightscheck.co.uk/",
         "what_it_does": "Job Rights Check is a free website with calculators and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, how probation periods fit with them, the steps for dismissing someone fairly, the time limit for making a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. It is used by people who have lost a job, are being made redundant, are off sick, are leaving a job, are having or adopting a child, want to check their holiday or their pay, or are in their first two years in a job, and by small employers who want to get their dates and sums right.",
         "how_it_makes_money": [
@@ -1015,6 +1019,10 @@
             "text": "Guide and tool: discrimination at work, with a tool that keeps a record and shows the time limit.",
             "link": "https://jobrightscheck.co.uk/discrimination-at-work/"
           },
+          {
+            "text": "Guide and tool: bullying and harassment at work, with a short checker.",
+            "link": "https://jobrightscheck.co.uk/bullying-and-harassment-at-work/"
+          },
           "Every fact was checked on 30 November 2026 against 132 official pages from the government (GOV.UK, business.gov.uk and, for Northern Ireland, nidirect) and Acas. Things those pages do not say are listed on the site instead of guessed, and the site says the unfair dismissal changes are due on 1 January 2027 but are not in force yet. The fair dismissal guide was checked on 1 December 2026 against 11 more official pages: the Acas Code of Practice, the Acas step-by-step guide and GOV.UK.",
           "Page view counting: each page adds one to a free counter when it is opened. No cookies are used and nothing personal is collected. The site says so at the bottom of every page. Nothing typed into a checker or date tool leaves the visitor's phone.",
           "Behind the scenes: one facts file that the pages are made from, a small script that turns the facts into pages, and a page list for search engines.",
@@ -1095,11 +1103,12 @@
     }
   ],
   "queue": [
+    "Job Rights Check: a page on whistleblowing at work",
+    "Job Rights Check: read four more Acas pages and add them to the bullying and harassment guide",
     "Advert tests: both run 2 to 8 December 2026. Whenever your laptop is on, the lab reads the clicks and the cost in Google Ads and the sales in Stripe, and after 8 December it writes up what each test cost and sold",
     "Job Rights Check: put a link to the free sample letter straight under the unfair dismissal checker's result and on the employers' page, so readers of the busiest pages meet the kit",
     "Fair Notice: put a link to the free arrears letter near the top of the four landlord guides",
     "Make the page view count run three times a day, because GitHub keeps skipping the morning one",
-    "Job Rights Check: a page on bullying and harassment at work",
     "Host Rules Check (new site), step 1: read each council's own visitor levy page and write down the rate, the start day and what hosts must do",
     "Host Rules Check, step 2: build the site with a 'does my place charge a visitor levy?' lookup and a page each for Edinburgh, Glasgow, Aberdeen, Stirling, West Dunbartonshire and Cardiff",
     "Host Rules Check, step 3: add a levy calculator and a page on England's register for short-term lets (expected March 2027)",

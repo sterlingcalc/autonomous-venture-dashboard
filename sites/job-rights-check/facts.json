@@ -1804,6 +1804,46 @@
       "url": "https://www.acas.org.uk/if-youve-been-discriminated-against-at-work",
       "name": "Acas: If you've been discriminated against at work",
       "page_date": "Last updated 1 October 2026"
+    },
+    "govuk_bullying": {
+      "url": "https://www.gov.uk/workplace-bullying-and-harassment",
+      "name": "GOV.UK: Workplace bullying and harassment",
+      "page_date": "No date shown on the page"
+    },
+    "acas_bullying": {
+      "url": "https://www.acas.org.uk/bullying-at-work",
+      "name": "Acas: Bullying at work, what bullying is",
+      "page_date": "Last updated 16 December 2025"
+    },
+    "acas_bullying_if": {
+      "url": "https://www.acas.org.uk/bullying-at-work/if-you-think-youre-being-bullied",
+      "name": "Acas: Bullying at work, if you think you're being bullied",
+      "page_date": "Last updated 16 December 2025"
+    },
+    "acas_harassment_law": {
+      "url": "https://www.acas.org.uk/harassment-at-work",
+      "name": "Acas: Harassment at work, what the law says",
+      "page_date": "Last updated 30 October 2026"
+    },
+    "acas_harassment_prevent": {
+      "url": "https://www.acas.org.uk/harassment-at-work/preventing-harassment",
+      "name": "Acas: Harassment at work, preventing harassment",
+      "page_date": "Last updated 30 October 2026"
+    },
+    "acas_sexual_harassment": {
+      "url": "https://www.acas.org.uk/sexual-harassment",
+      "name": "Acas: Sexual harassment, what sexual harassment is",
+      "page_date": "Last updated 30 October 2026"
+    },
+    "acas_sexual_prevent": {
+      "url": "https://www.acas.org.uk/sexual-harassment/steps-for-employers-to-prevent-sexual-harassment",
+      "name": "Acas: Sexual harassment, preventing sexual harassment",
+      "page_date": "Last updated 30 October 2026"
+    },
+    "acas_sexual_news": {
+      "url": "https://www.acas.org.uk/acas-urges-employers-to-act-now-on-sexual-harassment",
+      "name": "Acas news: Acas urges employers to prepare for sexual harassment law changes",
+      "page_date": "3 September 2026"
     }
   },
   "unfair_dismissal": {
@@ -3374,6 +3414,49 @@
       "Whether you must go through a grievance before you can make a claim. Acas says you can consider a claim if a formal complaint does not resolve the problem.",
       "How to count the time limit when the discrimination happened more than once. The Acas time limits page says this can be complex and to ask Acas.",
       "Any planned change to discrimination law. None is mentioned on the pages read."
+    ]
+  },
+  "bullying_harassment": {
+    "_read": "Read on 1 December 2026 through page-reading helpers: GOV.UK's page 'Workplace bullying and harassment' (no date shown); both parts of the Acas guide 'Bullying at work' (16 December 2025); two parts of the Acas guide 'Harassment at work' (30 October 2026); two parts of the Acas guide 'Sexual harassment' (30 October 2026); and an Acas news item of 3 September 2026. Short phrases in quote marks are the pages' own words; the rest is what the helpers reported the pages say. The sexual harassment page was served at an address under 'employment-rights-act-2025/harassment-law-changes' and gives https://www.acas.org.uk/sexual-harassment as its own address. Not read: the other parts of the Acas harassment guide (harassment related to protected characteristics, other types of harassment, making and handling complaints), the Acas page on handling a bullying or discrimination complaint, and the rest of the sexual harassment guide.",
+    "law_change": "2026-10-30",
+    "on_both_lists": [
+      "age",
+      "disability",
+      "gender reassignment",
+      "race",
+      "religion or belief",
+      "sex",
+      "sexual orientation"
+    ],
+    "govuk_list_only": [
+      "marriage and civil partnership",
+      "pregnancy and maternity"
+    ],
+    "quotes": {
+      "bullying": "GOV.UK: 'Bullying and harassment is behaviour that makes someone feel intimidated or offended.' Examples: 'spreading malicious rumours'; 'unfair treatment'; 'picking on or regularly undermining someone'; 'denying someone's training or promotion opportunities'. It can happen 'face-to-face', 'by letter', 'by email', 'by phone'. Acas: 'Although there is no legal definition of bullying, it can be described as unwanted behaviour from a person or group that is either:' 'offensive, intimidating, malicious or insulting' or 'an abuse or misuse of power that undermines, humiliates, or causes physical or emotional harm to someone'. It can 'be a regular pattern of behaviour or a one-off incident'; 'happen face-to-face, on social media, in emails or calls'; 'happen at work or in other work-related situations'; 'not always be obvious or noticed by others'. 'It can still be bullying even if they do not realise it or do not intend to bully someone.' Examples: 'constantly criticising someone's work'; 'spreading malicious rumours about someone'; 'constantly putting someone down in meetings'; 'deliberately giving someone a heavier workload than everyone else'; 'excluding someone from team social events'; 'putting humiliating, offensive or threatening comments or photos on social media'.",
+      "upward": "Acas: 'Bullying can also happen towards someone more senior, for example a manager.' It is 'sometimes called 'upward bullying' or 'subordinate bullying''. 'It can be from one worker or a group of workers.' Examples: 'showing continued disrespect'; 'refusing to complete tasks'; 'spreading rumours'; 'constantly undermining someone's authority'.",
+      "the_law": "GOV.UK: 'Bullying itself is not against the law, but harassment is.' 'Harassment is unlawful under the Equality Act 2010.' 'This is when the unwanted behaviour is related to one of the following:' age; sex; disability; gender reassignment; marriage and civil partnership; pregnancy and maternity; race; religion or belief; sexual orientation. Acas: 'There is no specific law against bullying.' 'However, by law (Equality Act 2010), bullying behaviour can be discrimination if it relates to any of the following 'protected characteristics':' age; disability; gender reassignment; race; religion or belief; sex; sexual orientation. 'Bullying that's not classed as discrimination could still lead to other legal issues.'",
+      "harassment": "Acas: 'Unwanted behaviour must have the purpose or effect of either:' 'violating someone's dignity'; 'creating an intimidating, hostile, degrading, humiliating or offensive environment for someone'. 'By law, behaviour is unwanted if the person experiencing it does not want it. This is considered from their point of view.' 'It does not matter if the unwanted behaviour was intended or not.' 'The behaviour does not have to be directed at them.' 'It can still be against the law even if the person being harassed does not ask for it to stop.' The law protects from harassment related to protected characteristics, sexual harassment, and 'less favourable treatment as a result of certain types of harassment'.",
+      "sexual": "Acas: 'Sexual harassment is unwanted behaviour of a sexual nature.' Examples: 'making sexual remarks about someone's body, clothing or appearance'; 'asking questions about someone's sex life'; 'telling sexually offensive jokes'; 'touching someone against their will, for example hugging them'; 'sexual assault or rape'. 'What some people might consider as joking, 'banter' or part of their workplace culture can still be sexual harassment.' 'It can happen in person. It can also happen online, for example in meetings, email, social media or messaging tools.' It protects employees and workers, contractors and self-employed people hired to personally do the work, and job applicants. 'Sexual harassment is a 'qualifying disclosure' under whistleblowing law.'",
+      "duty": "Acas: 'On 30 October 2026, the Employment Rights Act 2025 strengthened the law so that employers have to take 'all reasonable steps'. Before, employers only had to take 'reasonable steps'.' 'By law, all employers must take all reasonable steps to prevent sexual harassment of their workers.' 'There's no set list of steps that all employers must take.' 'If you do not take reasonable steps, the Equality and Human Rights Commission (EHRC) could take action against you.' 'You might also have to pay a higher rate of compensation if a worker makes a successful claim at an employment tribunal.' Harassment guide: 'Employers must take all reasonable steps to prevent workers from experiencing harassment.' 'Taking all reasonable steps means doing what is possible with the available resources.' 'Employers must follow a full and fair procedure for handling harassment complaints.'",
+      "third_parties": "Acas: 'From 30 October 2026, employers are liable for harassment from third parties as well as from other workers.' 'This is unless they have taken all reasonable steps to prevent it.' Acas news, 3 September 2026: 'A third party can be anyone in contact with workers who do not work for their organisations, such as:' clients; customers; members of the public; people at conferences or events.",
+      "what_to_do": "GOV.UK: 'Employees should see if they can sort out the problem informally first.' 'If they cannot, they should talk to their:' manager; human resources (HR) department; trade union representative. 'If this does not work, they can make a formal complaint using their employer's grievance procedure.' 'If this does not work and they're still being harassed, they can take legal action at an employment tribunal.' Acas: 'It's usually best to raise the problem informally first.' When talking to the person: 'explain what they did and how it made you feel'; 'stay calm'; 'be firm, not aggressive'. 'You can raise a grievance if:' informal steps have not worked, or 'you feel the situation is too serious to be resolved informally'. 'It's a good idea to keep a diary or record of the bullying, including:' what happened, how it made you feel, dates and times, evidence such as emails or screenshots, and witnesses. 'This should not stop you reporting the bullying.'",
+      "resigning": "Acas: 'You might be able to make a claim to an employment tribunal for constructive dismissal if both of these apply:' 'you have to leave your job because of severe bullying that your employer did nothing about'; 'you have the legal status of employee'. 'Resigning from your job is a big step to take. You should consider this very carefully.'",
+      "employer": "GOV.UK: 'Employers are responsible for preventing bullying and harassment - they're liable for any harassment suffered by their employees.' 'Anti-bullying and harassment policies can help prevent problems.' Acas: 'Employers also have a legal duty of care to protect their workers from harm. This includes dealing with bullying issues.' 'Employers and workers have a mutual duty to treat each other honestly and with respect.' Employers should 'take any bullying complaint seriously and look into it as soon as possible'."
+    },
+    "where_the_pages_differ": [
+      "Which characteristics count. GOV.UK says harassment is unlawful when the unwanted behaviour is related to any of nine things, including marriage and civil partnership and pregnancy and maternity. The Acas page on bullying lists seven and leaves those two out.",
+      "How far the employer is responsible. GOV.UK says employers are 'liable for any harassment suffered by their employees'. Acas says employers are liable unless they have taken all reasonable steps to prevent it.",
+      "What the words mean. GOV.UK gives one description for both: behaviour that makes someone feel intimidated or offended. Acas says there is no legal definition of bullying, and gives a separate legal test for harassment.",
+      "The first steps. GOV.UK says to try to sort it out informally, then talk to your manager, HR or a trade union representative, then use the grievance procedure. Acas also suggests talking to the person, if you feel able to, and keeping a diary."
+    ],
+    "official_pages_do_not_say": [
+      "The time limit for a tribunal claim about harassment. The pages read give none. Our discrimination page shows the two limits the Acas pages give for discrimination claims.",
+      "How much more compensation an employer might pay for not taking all reasonable steps. Acas says only 'a higher rate'.",
+      "When the earlier duty to take 'reasonable steps' to prevent sexual harassment began.",
+      "What to do if you are the one accused of bullying.",
+      "How long bullying has to go on before it counts. Acas says it can be a one-off incident.",
+      "Which countries the pages cover."
     ]
   }
 }

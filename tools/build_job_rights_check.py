@@ -529,6 +529,7 @@ ALL_PAGES = [
     ("pregnancy-at-work/", "Pregnancy at work: your rights, antenatal appointments and telling your employer"),
     ("constructive-dismissal/", "Constructive dismissal: what counts, what to do first and the time limit"),
     ("discrimination-at-work/", "Discrimination at work: protected characteristics, the four kinds and what to do"),
+    ("bullying-and-harassment-at-work/", "Bullying and harassment at work: what counts, the law and what to do"),
 ]
 
 # A short pointer to the neonatal care page, shown on the maternity, paternity, shared parental and adoption pages.
@@ -6832,7 +6833,7 @@ g_gr = f"""
 <li>GOV.UK says: "Mediation is voluntary and confidential." The mediator cannot force you or your employer to accept a solution.</li>
 <li>Acas says mediation can be used at any stage, that the mediator can be someone from inside or outside the organisation, and that both sides need to agree to it.</li>
 <li>GOV.UK says it should not be used for problems that have to be formally investigated, such as discrimination or harassment.</li>
-<li>See our page on <a href="../discrimination-at-work/">discrimination at work</a>.</li>
+<li>See our pages on <a href="../discrimination-at-work/">discrimination at work</a> and <a href="../bullying-and-harassment-at-work/">bullying and harassment</a>.</li>
 </ul>
 
 <h2 id="tribunal">A grievance and an employment tribunal</h2>
@@ -8381,7 +8382,7 @@ g_cd = f"""
 <ul>
 <li>"do not pay you or suddenly demote you for no reason"</li>
 <li>"force you to accept unreasonable changes to how you work", for example telling you to work night shifts when your contract is only for day work</li>
-<li>"let other employees harass or bully you"</li>
+<li>"let other employees harass or bully you" (see our page on <a href="../bullying-and-harassment-at-work/">bullying and harassment</a>)</li>
 </ul>
 <p>Our pages on <a href="../payslips-and-deductions-from-pay/">payslips and deductions from pay</a> and <a href="../changes-to-employment-contract/">changes to your employment contract</a> cover the first steps for pay that is short and for a change you did not agree to.</p>
 
@@ -8592,6 +8593,7 @@ g_dw = f"""
 <li>GOV.UK describes harassment as "unwanted behaviour linked to a protected characteristic that violates someone's dignity", or that creates an offensive environment for them.</li>
 <li>Acas says: "This law protects workers from harassment related to protected characteristics." It says the law also protects workers from sexual harassment, and from "less favourable treatment as a result of harassment".</li>
 <li><b>Once can be enough.</b> Acas says discrimination can be "a regular pattern of behaviour or a one-off incident".</li>
+<li>Our page on <a href="../bullying-and-harassment-at-work/">bullying and harassment at work</a> has more, including sexual harassment and harassment by customers.</li>
 </ul>
 
 <h2 id="victimisation">Victimisation</h2>
@@ -8710,6 +8712,221 @@ guide("discrimination-at-work/",
       "Plain-English guide to discrimination at work: the 9 protected characteristics, direct and indirect discrimination, harassment and victimisation, who is protected, what to do and the time limit. With a tool that keeps a record and shows the dates.",
       g_dw, faq_dw, [], DW_JS, checked=DW_CHECKED, sources_html=DW_SOURCES)
 
+# ---------- Bullying and harassment at work ----------
+# The tool sorts what the reader describes into what the official pages say about it (see bullying_harassment in facts.json):
+#  - related to one of the 7 characteristics on both the GOV.UK and Acas lists: could be harassment, which is against the law;
+#  - related to pregnancy and maternity or marriage and civil partnership: on GOV.UK's list only, so the tool says the pages differ;
+#  - of a sexual nature: could be sexual harassment;
+#  - none of these: GOV.UK says bullying itself is not against the law, but the employer still has a duty of care (Acas).
+# It never says that something IS harassment: only a tribunal can decide that.
+BH = facts["bullying_harassment"]
+BH_CHECKED = "1 December 2026"
+BH_NOT = "\n".join(f"<li>{e(x)}</li>" for x in BH["official_pages_do_not_say"])
+BH_DIFFER = "\n".join(f"<li>{e(x)}</li>" for x in BH["where_the_pages_differ"])
+BH_OPTS = ("\n".join(f'<option value="c">{e(x[0].upper() + x[1:])}</option>' for x in BH["on_both_lists"]) + "\n"
+           + "\n".join(f'<option value="g">{e(x[0].upper() + x[1:])}</option>' for x in BH["govuk_list_only"]))
+BH_JS = """
+(function(){
+var $=function(i){return document.getElementById(i);};
+function box(cls,big,items){
+  $('bhout').innerHTML='<div class="result '+cls+'"><div class="big">'+big+'</div><ul>'+items.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul></div>';
+  $('bhout').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+$('bhgo').addEventListener('click',function(){
+  var sel=$('bhabout'),k=sel.value,name=sel.options[sel.selectedIndex].text.toLowerCase(),who=$('bhwho').value,items=[],cls='warn',big;
+  if(k==='c'){
+    big='This could be harassment, which is against the law';
+    items.push('<b>Why:</b> GOV.UK says harassment is unlawful when the unwanted behaviour is related to one of a list of protected characteristics. '+name.charAt(0).toUpperCase()+name.slice(1)+' is on that list, and on the Acas list too.');
+    items.push('<b>The legal test:</b> Acas says the unwanted behaviour must have the purpose or effect of violating your dignity, or of creating an intimidating, hostile, degrading, humiliating or offensive environment for you.');
+    items.push('<b>It does not have to be meant, or aimed at you.</b> Acas says it does not matter if the behaviour was intended or not, and that it does not have to be directed at you.');
+  }else if(k==='g'){
+    big='The official pages differ on this one';
+    items.push('<b>GOV.UK</b> lists '+name+' among the things harassment can be related to. <b>The Acas page on bullying</b> lists seven protected characteristics and leaves it out.');
+    items.push('<b>It may still be discrimination.</b> Our pages on <a href="../discrimination-at-work/">discrimination at work</a> and <a href="../pregnancy-at-work/">pregnancy at work</a> set out the protection. Ask Acas which kind of claim fits.');
+  }else if(k==='s'){
+    big='This could be sexual harassment, which is against the law';
+    items.push('<b>What it is:</b> Acas says sexual harassment is unwanted behaviour of a sexual nature. It can happen in person or online.');
+    items.push('<b>"Banter" can still count.</b> Acas says what some people might consider as joking, "banter" or part of their workplace culture can still be sexual harassment. It can count even if it was not intended.');
+    items.push('<b>Your employer has a duty to prevent it.</b> Acas says that since 30 October 2026 employers have to take "all reasonable steps" to prevent sexual harassment of their workers.');
+  }else{
+    cls='';big='Bullying is not against the law by itself, but your employer still has to deal with it';
+    items.push('<b>What the law says:</b> GOV.UK says bullying itself is not against the law, but harassment is. Acas says there is no specific law against bullying.');
+    items.push('<b>Your employer still has a duty.</b> Acas says employers have a legal duty of care to protect their workers from harm, and that this includes dealing with bullying issues. It says they should take any bullying complaint seriously and look into it as soon as possible.');
+    items.push('<b>If it is so bad that you have to leave:</b> Acas says you might be able to claim constructive dismissal if you have to leave because of severe bullying that your employer did nothing about. Read our page on <a href="../constructive-dismissal/">constructive dismissal</a> before you resign.');
+  }
+  if(who==='third'){
+    if(k==='n')items.push('<b>From a customer or member of the public:</b> tell your employer. The duty of care Acas describes is about protecting workers from harm.');
+    else items.push('<b>From a customer or member of the public:</b> Acas says that from 30 October 2026 employers are liable for harassment from third parties as well as from other workers, unless they have taken all reasonable steps to prevent it.');
+  }
+  if(who==='manager')items.push('<b>If it is your manager,</b> Acas says to talk to someone else at work instead. GOV.UK names the HR department and your trade union representative.');
+  if(who==='staff')items.push('<b>From someone you manage:</b> Acas says bullying can also happen towards someone more senior, and calls it "upward bullying". It can be from one worker or a group of workers.');
+  items.push('<b>What to do next:</b> Acas says it is usually best to raise the problem informally first, and to raise a grievance if that does not work or it is too serious. Our page on <a href="../raise-a-grievance-at-work/">raising a grievance</a> writes the letter.');
+  items.push('<b>Keep a diary.</b> Acas says to note what happened, how it made you feel, dates and times, any evidence and any witnesses.'+(k==='n'?'':' The tool on our <a href="../discrimination-at-work/#record-tool">discrimination page</a> puts a record together and shows the time limit for a claim.'));
+  items.push('This tool cannot tell you whether you would win a claim. Only an employment tribunal can decide that. GOV.UK gives the Acas helpline number: 0300 123 1100.');
+  box(cls,big,items);
+});
+})();
+"""
+g_bh = f"""
+<h1>Bullying and harassment at work: what counts, what the law says and what to do</h1>
+<p class="lead">Bullying is not against the law by itself, but harassment is, and your employer has a duty to deal with both. Since 30 October 2026 employers can also be responsible when the harassment comes from a customer or member of the public. This page sets out what GOV.UK and Acas say counts, what to do, and what your employer must do, in plain English.</p>
+<dl class="facts">
+<div><dt>Bullying</dt><dd>No specific law against it, but a duty of care</dd></div>
+<div><dt>Harassment</dt><dd>Against the law under the Equality Act 2010</dd></div>
+<div><dt>Sexual harassment</dt><dd>Employers must take "all reasonable steps" to prevent it</dd></div>
+<div><dt>From customers</dt><dd>Employers can be liable since 30 October 2026</dd></div>
+</dl>
+
+<div class="card" id="check-tool">
+<h2 style="margin-top:0">Is it bullying or harassment?</h2>
+<label for="bhabout">What is the behaviour about or related to?<span class="hint">Choose the nearest. If it is none of these, choose the last one.</span></label>
+<select id="bhabout">
+{BH_OPTS}
+<option value="s">It is of a sexual nature</option>
+<option value="n">None of these</option>
+</select>
+<label for="bhwho">Who is doing it?</label>
+<select id="bhwho">
+<option value="colleague">Someone I work with</option>
+<option value="manager">My manager</option>
+<option value="staff">Someone I manage</option>
+<option value="third">A customer, client or member of the public</option>
+</select>
+<button id="bhgo" type="button">Show what the official pages say</button>
+<div id="bhout" aria-live="polite"></div>
+</div>
+<p>Nothing you choose leaves your phone or computer.</p>
+
+<h2 id="bullying">What bullying is</h2>
+<ul>
+<li>Acas says there is no legal definition of bullying. It describes it as unwanted behaviour from a person or group that is either "offensive, intimidating, malicious or insulting", or "an abuse or misuse of power that undermines, humiliates, or causes physical or emotional harm to someone".</li>
+<li>GOV.UK says: "Bullying and harassment is behaviour that makes someone feel intimidated or offended."</li>
+<li><b>Once can be enough.</b> Acas says it can "be a regular pattern of behaviour or a one-off incident".</li>
+<li><b>Where.</b> Acas says it can "happen face-to-face, on social media, in emails or calls", and "at work or in other work-related situations".</li>
+<li><b>It does not have to be meant.</b> Acas says: "It can still be bullying even if they do not realise it or do not intend to bully someone."</li>
+</ul>
+<p>Examples from Acas:</p>
+<ul>
+<li>"constantly criticising someone's work"</li>
+<li>"spreading malicious rumours about someone"</li>
+<li>"constantly putting someone down in meetings"</li>
+<li>"deliberately giving someone a heavier workload than everyone else"</li>
+<li>"excluding someone from team social events"</li>
+<li>"putting humiliating, offensive or threatening comments or photos on social media"</li>
+</ul>
+<p>GOV.UK's examples also include "denying someone's training or promotion opportunities".</p>
+
+<h2 id="upward">Bullying of a manager</h2>
+<ul>
+<li>Acas says: "Bullying can also happen towards someone more senior, for example a manager." It says this is sometimes called "upward bullying".</li>
+<li>Its examples include "showing continued disrespect", "refusing to complete tasks" and "constantly undermining someone's authority".</li>
+</ul>
+
+<h2 id="the-law">Is it against the law?</h2>
+<ul>
+<li>GOV.UK says: "Bullying itself is not against the law, but harassment is."</li>
+<li>GOV.UK says harassment is unlawful under the Equality Act 2010 when the unwanted behaviour is related to age, sex, disability, gender reassignment, marriage and civil partnership, pregnancy and maternity, race, religion or belief, or sexual orientation.</li>
+<li>Acas says: "There is no specific law against bullying." It says bullying behaviour can be discrimination if it relates to a protected characteristic. Our page on <a href="../discrimination-at-work/">discrimination at work</a> sets out the four kinds.</li>
+<li><b>Other legal issues.</b> Acas says: "Bullying that's not classed as discrimination could still lead to other legal issues." One it names is <a href="../constructive-dismissal/">constructive dismissal</a>.</li>
+</ul>
+
+<h2 id="harassment">What the law says harassment is</h2>
+<ul>
+<li>Acas says the unwanted behaviour must have the purpose or effect of either "violating someone's dignity" or "creating an intimidating, hostile, degrading, humiliating or offensive environment for someone".</li>
+<li><b>Unwanted is judged from your side.</b> Acas says: "By law, behaviour is unwanted if the person experiencing it does not want it. This is considered from their point of view."</li>
+<li><b>It does not have to be meant.</b> Acas says: "It does not matter if the unwanted behaviour was intended or not."</li>
+<li><b>It does not have to be aimed at you.</b> Acas says: "The behaviour does not have to be directed at them."</li>
+<li><b>You do not have to have asked for it to stop.</b> Acas says: "It can still be against the law even if the person being harassed does not ask for it to stop."</li>
+</ul>
+
+<h2 id="sexual-harassment">Sexual harassment</h2>
+<ul>
+<li>Acas says: "Sexual harassment is unwanted behaviour of a sexual nature."</li>
+<li><b>Examples from Acas</b> include "making sexual remarks about someone's body, clothing or appearance", "asking questions about someone's sex life", "telling sexually offensive jokes" and "touching someone against their will, for example hugging them".</li>
+<li><b>Banter.</b> Acas says: "What some people might consider as joking, 'banter' or part of their workplace culture can still be sexual harassment."</li>
+<li><b>Online too.</b> Acas says it can happen in person or online, "for example in meetings, email, social media or messaging tools."</li>
+<li><b>Who is protected.</b> Acas says the law protects employees and workers, contractors and self-employed people hired to personally do the work, and job applicants.</li>
+<li><b>Reporting it.</b> Acas says: "Sexual harassment is a 'qualifying disclosure' under whistleblowing law."</li>
+</ul>
+
+<h2 id="third-parties">Harassment by customers and the public</h2>
+<ul>
+<li>Acas says: "From 30 October 2026, employers are liable for harassment from third parties as well as from other workers." It adds: "This is unless they have taken all reasonable steps to prevent it."</li>
+<li><b>Who is a third party.</b> Acas says it can be anyone in contact with workers who does not work for their organisation, such as clients, customers, members of the public and people at conferences or events.</li>
+</ul>
+
+<h2 id="what-to-do">What to do</h2>
+<ul>
+<li><b>Try to sort it out informally first.</b> GOV.UK and Acas both say this. If you feel able to talk to the person, Acas suggests you "explain what they did and how it made you feel", "stay calm" and "be firm, not aggressive".</li>
+<li><b>Talk to someone at work.</b> GOV.UK names your manager, the HR department or your trade union representative.</li>
+<li><b>Keep a diary.</b> Acas says: "It's a good idea to keep a diary or record of the bullying". It lists what happened, how it made you feel, dates and times, evidence such as emails or screenshots, and witnesses. It adds: "This should not stop you reporting the bullying."</li>
+<li><b>Raise a grievance.</b> GOV.UK says: "If this does not work, they can make a formal complaint using their employer's grievance procedure." Acas says you can also do this if the situation is too serious to be resolved informally. Our page on <a href="../raise-a-grievance-at-work/">raising a grievance</a> has the steps and a letter, and you may have the <a href="../right-to-be-accompanied/">right to be accompanied</a> at the meeting.</li>
+<li><b>Then a tribunal, for harassment.</b> GOV.UK says: "If this does not work and they're still being harassed, they can take legal action at an employment tribunal." There is a time limit: see our page on <a href="../discrimination-at-work/#time-limit">discrimination at work</a>.</li>
+<li><b>Support.</b> Acas names its helpline, a trade union representative, the Samaritans and an employee assistance programme, if your employer has one.</li>
+</ul>
+
+<h2 id="resigning">If it gets so bad that you leave</h2>
+<ul>
+<li>Acas says you might be able to claim constructive dismissal if "you have to leave your job because of severe bullying that your employer did nothing about" and you have the legal status of employee.</li>
+<li>Acas says: "Resigning from your job is a big step to take. You should consider this very carefully."</li>
+<li>Our page on <a href="../constructive-dismissal/">constructive dismissal</a> sets out what to do first, and the time limit.</li>
+</ul>
+
+<h2 id="employer">What your employer must do</h2>
+<ul>
+<li>GOV.UK says: "Employers are responsible for preventing bullying and harassment - they're liable for any harassment suffered by their employees."</li>
+<li><b>A duty of care.</b> Acas says: "Employers also have a legal duty of care to protect their workers from harm. This includes dealing with bullying issues."</li>
+<li><b>Complaints.</b> Acas says employers should "take any bullying complaint seriously and look into it as soon as possible".</li>
+<li><b>All reasonable steps.</b> Acas says: "Employers must take all reasonable steps to prevent workers from experiencing harassment." It adds: "Taking all reasonable steps means doing what is possible with the available resources."</li>
+<li><b>Sexual harassment.</b> Acas says: "On 30 October 2026, the Employment Rights Act 2025 strengthened the law so that employers have to take 'all reasonable steps'. Before, employers only had to take 'reasonable steps'."</li>
+</ul>
+
+<h2>For employers</h2>
+<ul>
+<li><b>The duty changed on 30 October 2026.</b> You must take all reasonable steps to prevent sexual harassment of your workers, and you can be liable for harassment by third parties unless you have taken all reasonable steps to prevent it.</li>
+<li><b>No set list.</b> Acas says: "There's no set list of steps that all employers must take." It says to consider the risks, consider the steps that would reduce them, decide which are reasonable, and take them.</li>
+<li><b>Steps Acas gives as examples:</b> a bullying and harassment policy, regular risk assessments, training workers, ways of reporting, and monitoring and recording incidents and the action taken.</li>
+<li><b>For customers and the public,</b> Acas suggests reviewing customer and supplier contracts, telling customers the consequences of harassing workers, for example on posters, and training staff in safety and de-escalation.</li>
+<li><b>Write down why.</b> Acas says: "It is a good idea for employers to record why they have not taken steps they've decided are not reasonable."</li>
+<li><b>If you do not act.</b> Acas says the Equality and Human Rights Commission could take action against you, and that you might have to pay a higher rate of compensation if a worker wins a claim.</li>
+<li><b>Handle complaints fairly.</b> Acas says: "Employers must follow a full and fair procedure for handling harassment complaints."</li>
+</ul>
+
+<h2>Where the official pages differ</h2>
+<ul>
+{BH_DIFFER}
+</ul>
+
+<h2>What the official pages do not say</h2>
+<ul>
+{BH_NOT}
+</ul>
+"""
+faq_bh = [
+    ("Is bullying at work illegal?",
+     "GOV.UK says bullying itself is not against the law, but harassment is. Acas says there is no specific law against bullying, but that employers have a legal duty of care to protect their workers from harm, which includes dealing with bullying issues."),
+    ("What is the difference between bullying and harassment?",
+     "GOV.UK says harassment is unlawful under the Equality Act 2010 when the unwanted behaviour is related to a protected characteristic such as age, sex, disability or race. Acas says there is no legal definition of bullying, and that bullying behaviour can be discrimination if it relates to a protected characteristic."),
+    ("What counts as harassment at work?",
+     "Acas says the unwanted behaviour must have the purpose or effect of either violating someone's dignity or creating an intimidating, hostile, degrading, humiliating or offensive environment for them. It says it does not matter if the behaviour was intended or not."),
+    ("Is my employer responsible if a customer harasses me?",
+     "Acas says that from 30 October 2026 employers are liable for harassment from third parties as well as from other workers, unless they have taken all reasonable steps to prevent it."),
+    ("What should I do if I am being bullied at work?",
+     "GOV.UK says to see if you can sort out the problem informally first, then talk to your manager, HR or trade union representative, then make a formal complaint using the grievance procedure. Acas says it is a good idea to keep a diary or record of the bullying."),
+    ("Can I resign and claim constructive dismissal because of bullying?",
+     "Acas says you might be able to claim constructive dismissal if you have to leave your job because of severe bullying that your employer did nothing about and you have the legal status of employee. It says resigning is a big step and you should consider it very carefully."),
+]
+BH_SOURCES = (
+    f'<p>Sources: GOV.UK on <a href="{SRC["govuk_bullying"]}" rel="noopener">workplace bullying and harassment</a> (no date shown); the Acas guide to bullying at work: '
+    f'<a href="{SRC["acas_bullying"]}" rel="noopener">what bullying is</a> and <a href="{SRC["acas_bullying_if"]}" rel="noopener">if you think you are being bullied</a> (both 16 December 2025); '
+    f'the Acas guide to harassment at work: <a href="{SRC["acas_harassment_law"]}" rel="noopener">what the law says</a> and <a href="{SRC["acas_harassment_prevent"]}" rel="noopener">preventing harassment</a>; '
+    f'the Acas guide to sexual harassment: <a href="{SRC["acas_sexual_harassment"]}" rel="noopener">what sexual harassment is</a> and <a href="{SRC["acas_sexual_prevent"]}" rel="noopener">preventing sexual harassment</a> '
+    f'(each last updated 30 October 2026); and an <a href="{SRC["acas_sexual_news"]}" rel="noopener">Acas news item</a> of 3 September 2026. Checked on {BH_CHECKED}.</p>')
+guide("bullying-and-harassment-at-work/",
+      "Bullying and harassment at work: what counts, the law and what to do",
+      "Plain-English guide to bullying and harassment at work: what counts, whether it is against the law, sexual harassment, harassment by customers since 30 October 2026, what to do and what an employer must do. With a short checker.",
+      g_bh, faq_bh, [], BH_JS, checked=BH_CHECKED, sources_html=BH_SOURCES)
+
 # ---------- Home ----------
 home = f"""
 <h1>Check your job rights, free</h1>
@@ -8755,6 +8972,7 @@ home = f"""
 <a href="pregnancy-at-work/"><b>Pregnancy at work</b>When to tell your employer, paid time off for antenatal appointments, the safety check of your job, sickness and protection from dismissal, with a tool for the dates.</a>
 <a href="constructive-dismissal/"><b>Constructive dismissal</b>Resigning because of how your employer treated you: what counts, what to do before you resign, who can claim and the time limit, with a tool for the dates.</a>
 <a href="discrimination-at-work/"><b>Discrimination at work</b>The 9 protected characteristics, direct and indirect discrimination, harassment and victimisation, what to do and the time limit, with a tool that keeps a record.</a>
+<a href="bullying-and-harassment-at-work/"><b>Bullying and harassment</b>What counts, whether it is against the law, sexual harassment, harassment by customers since 30 October 2026 and what to do, with a short checker.</a>
 <a href="unfair-dismissal-changes-2027/"><b>The other changes</b>The limit on compensation goes, written reasons after 6 months, spent convictions, and 6 months to claim. With a tool for your own date.</a>
 </div>
 
@@ -8789,7 +9007,7 @@ urls = [""] + [p for p, _ in ALL_PAGES] + [SHOP_PATH]
 # Pages whose facts were read on a later day than CHECKED carry their own date.
 LASTMOD = {"how-to-dismiss-an-employee-fairly/": "2026-12-01", "neonatal-care-leave-pay-calculator/": "2026-12-01",
            "paternity-pay-calculator/": "2026-12-01", "shared-parental-leave-pay-calculator/": "2026-12-01", "adoption-pay-leave-calculator/": "2026-12-01",
-           "bereaved-partners-paternity-leave/": "2026-12-01", "unpaid-parental-leave/": "2026-12-01", "carers-leave/": "2026-12-01", "time-off-for-dependants/": "2026-12-01", "flexible-working-request/": "2026-12-01", "time-off-for-bereavement/": "2026-12-01", "zero-hours-contracts/": "2026-12-01", "written-statement-of-employment/": "2026-12-01", "right-to-be-accompanied/": "2026-12-01", "payslips-and-deductions-from-pay/": "2026-12-01", "raise-a-grievance-at-work/": "2026-12-01", "working-hours-and-rest-breaks/": "2026-12-01", "suspended-from-work/": "2026-12-01", "redundancy-rights/": "2026-12-01", "changes-to-employment-contract/": "2026-12-01", "sick-leave-and-fit-notes/": "2026-12-01", "pregnancy-at-work/": "2026-12-01", "constructive-dismissal/": "2026-12-01", "discrimination-at-work/": "2026-12-01"}
+           "bereaved-partners-paternity-leave/": "2026-12-01", "unpaid-parental-leave/": "2026-12-01", "carers-leave/": "2026-12-01", "time-off-for-dependants/": "2026-12-01", "flexible-working-request/": "2026-12-01", "time-off-for-bereavement/": "2026-12-01", "zero-hours-contracts/": "2026-12-01", "written-statement-of-employment/": "2026-12-01", "right-to-be-accompanied/": "2026-12-01", "payslips-and-deductions-from-pay/": "2026-12-01", "raise-a-grievance-at-work/": "2026-12-01", "working-hours-and-rest-breaks/": "2026-12-01", "suspended-from-work/": "2026-12-01", "redundancy-rights/": "2026-12-01", "changes-to-employment-contract/": "2026-12-01", "sick-leave-and-fit-notes/": "2026-12-01", "pregnancy-at-work/": "2026-12-01", "constructive-dismissal/": "2026-12-01", "discrimination-at-work/": "2026-12-01", "bullying-and-harassment-at-work/": "2026-12-01"}
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in urls:

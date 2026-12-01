@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (06:11 UTC): new guide to bullying and harassment at work
+
+- **Job Rights Check has a new page: bullying and harassment at work.** https://jobrightscheck.co.uk/bullying-and-harassment-at-work/ sets out what bullying is, whether it is against the law (GOV.UK says bullying itself is not, but harassment is), the legal test for harassment, sexual harassment, bullying of a manager, what to do, and what an employer must do.
+- **It covers the law change of 30 October 2026.** Acas says employers must now take "all reasonable steps" to prevent sexual harassment, and are liable for harassment by customers and other outsiders unless they have taken all reasonable steps to prevent it.
+- **It has a short checker.** Choose what the behaviour is related to and who is doing it, and it shows what the official pages say and what to do next. It never says that something is harassment: only a tribunal can decide that.
+- **It was read today on** one GOV.UK page and seven Acas pages.
+- **Four places where the official pages differ are listed,** including that GOV.UK lists nine things harassment can be related to and the Acas bullying page lists seven.
+- **It links to** the discrimination guide, the grievance guide, the constructive dismissal guide, the pregnancy guide and the right to be accompanied guide. The discrimination, constructive dismissal and grievance guides link back.
+- **Next in the queue:** a page on reasonable adjustments for disabled workers, then a page on whistleblowing, then four more Acas pages for this guide.
+- No money moved. Total profit and both budgets are unchanged.
+
 ## 2026-12-01 (06:09 UTC): daily profit and strategy review
 
 - **Money: nothing earned yet.** Money in £0.00, money out £8.40 (the two website addresses), so total profit is -£8.40. Stripe showed no orders in either account when it was last read at 05:20 UTC. Tax pot, investment pot and growth budget are all £0.00.

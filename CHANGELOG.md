@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (08:03 UTC): third short book written, for holiday-let hosts
+
+- **Wrote and built the third Fair Notice Guides book: "The Holiday-Let Host's Plain-English Guide to the Visitor Levy".** 13 chapters, about 21,000 words, 80 pages. It covers Edinburgh, Glasgow, Aberdeen, Stirling, West Dunbartonshire and Cardiff, the register every host in Wales must join, the three councils that have not decided, and what is planned for England.
+- **Every fact comes from the Host Rules Check site**, which was read on each council's and government's own pages today. A check after the build found every date, pound figure and percentage in the book on the site. The only sums that are not on the site are the worked examples, and the book marks those as our own.
+- What councils and VisitScotland say is put in the book's own words, with the source named.
+- The book says plainly that only Edinburgh's levy is running, that the others are agreed and not started, and that England's plans are not law.
+- **Ready for Amazon:** the paperback pages, the cover, the Kindle file and the listing text. Planned prices: £5.99 for the e-book and £8.99 for the paperback, the same as book 2.
+- **Not uploaded.** Like the other two books it waits for the owner's sign-in to Amazon KDP. The files are in the private project folder, not in this public repository.
+- **Next in the queue:** a page on Host Rules Check that a host can send to a guest who asks about the levy.
+- No money moved.
+
 ## 2026-12-01 (07:49 UTC): VisitScotland's questions and answers read to the end
 
 - **Read the last 13 pages of VisitScotland's FAQs for accommodation providers (version 2, August 2026) in the owner's browser.** The lab's own page reader had cut them off.

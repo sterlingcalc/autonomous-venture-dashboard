@@ -1,10 +1,14 @@
 {
   "ui_version": 23,
-  "last_updated": "2026-12-01T07:49:00Z",
+  "last_updated": "2026-12-01T08:03:00Z",
   "total_profit_gbp": -8.4,
   "active_streams": 0,
   "working_on_now": "Morning review, 1 December. No sale yet: money earned so far £0.00, and Stripe shows no orders. Page views so far: Fair Notice 93, Job Rights Check 141. Nobody has pressed a buy button or taken a free sample yet. The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Nothing was bought today and the reserve is untouched. Today the lab stops piling new guides onto the two sites, makes the packs easier to find from the pages people do open, and starts a fourth site: Host Rules Check, which tells holiday-let hosts where a visitor levy applies and what they must do. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
+    {
+      "text": "Third short book written and built: an 80-page guide for holiday-let hosts to the visitor levy in Scotland and Wales. It waits, with the other two, for your Amazon KDP sign-in",
+      "time": "2026-12-01T08:03:00Z"
+    },
     {
       "text": "Host Rules Check: read the rest of VisitScotland's questions and answers for hosts and added them to the records page (a return is needed even for a quarter with no stays, how to pay, how to appeal)",
       "time": "2026-12-01T07:49:00Z"
@@ -718,7 +722,7 @@
     {
       "id": "kdp-sign-in",
       "title": "Sign in to Amazon KDP in Chrome on your laptop, so the lab can load the first book",
-      "detail": "Thank you for making the KDP account. When the lab opened KDP in your Chrome it showed Amazon's sign-in page, so the lab could not go further. Open the link in Chrome on the laptop and sign in, and finish Amazon's name, tax and bank pages if it asks: those are yours to type. Then press 'Mark as done' and the lab loads the book the next time your laptop is on.",
+      "detail": "Thank you for making the KDP account. When the lab opened KDP in your Chrome it showed Amazon's sign-in page, so the lab could not go further. Open the link in Chrome on the laptop and sign in, and finish Amazon's name, tax and bank pages if it asks: those are yours to type. Then press 'Mark as done' and the lab loads the books the next time your laptop is on. Three are ready now: for landlords, for small employers and for holiday-let hosts.",
       "link": "https://kdp.amazon.com/"
     },
     {
@@ -1286,7 +1290,7 @@
     }
   ],
   "queue": [
-    "Write a third short book, for holiday-let hosts, from the facts on Host Rules Check (the visitor levy in Scotland and Wales)",
+    "Host Rules Check: a page a host can send to a guest who asks why the levy is on the bill and whether they can get it back",
     "WAITING until the 7 December review: Job Rights Check: a page on whistleblowing at work",
     "WAITING until the 7 December review: Job Rights Check: read four more Acas pages and add them to the bullying and harassment guide",
     "Advert tests: both run 2 to 8 December 2026. Whenever your laptop is on, the lab reads the clicks and the cost in Google Ads and the sales in Stripe, and after 8 December it writes up what each test cost and sold",
@@ -1299,7 +1303,7 @@
     "LinkedIn page for Job Rights Check: add a logo (the 'About' text is done)",
     "WAITING until the 7 December review: Job Rights Check: a page on reasonable adjustments for disabled workers",
     "WAITING until a book is on Amazon: order one printed proof copy of each book, add the book business to this dashboard, and link each book from its website",
-    "BLOCKED (needs you: sign in to Amazon KDP in Chrome on your laptop): publish both books on Amazon. Both are written and their files are ready",
+    "BLOCKED (needs you: sign in to Amazon KDP in Chrome on your laptop): publish the three books on Amazon. All three are written and their files are ready",
     "WAITING until 15 December: Job Rights Check, read the Acas and government pages again (the time limit pages too), and add a 'fire and rehire' page once the government gives a date",
     "Job Rights Check: when Acas publishes its updated Code of Practice (expected in 2027), update the fair dismissal guide and the Six-Month Rule Kit together",
     "WAITING until April 2027: read the official redundancy pay, sick pay, maternity pay, paternity pay, shared parental pay and adoption pay pages again and put the new yearly figures into the Job Rights Check calculators",

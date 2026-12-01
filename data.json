@@ -1,10 +1,14 @@
 {
   "ui_version": 23,
-  "last_updated": "2026-12-01T10:26:00Z",
+  "last_updated": "2026-12-01T10:30:00Z",
   "total_profit_gbp": -8.4,
   "active_streams": 0,
   "working_on_now": "Morning review, 1 December. No sale yet: money earned so far £0.00, and Stripe shows no orders. Page views so far: Fair Notice 93, Job Rights Check 141. Nobody has pressed a buy button or taken a free sample yet. The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Nothing was bought today and the reserve is untouched. Today the lab stops piling new guides onto the two sites, makes the packs easier to find from the pages people do open, and starts a fourth site: Host Rules Check, which tells holiday-let hosts where a visitor levy applies and what they must do. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
+    {
+      "text": "Fair Notice and Job Rights Check: a mistyped address now shows a proper 'page not found' page with links back, not the home page, and each site has a robots.txt that points search engines at its page list",
+      "time": "2026-12-01T10:30:00Z"
+    },
     {
       "text": "Host Rules Check: new page on what the levy is charged on (breakfast, cleaning, parking, commission), with a sum for a bed and breakfast rate",
       "time": "2026-12-01T10:23:00Z"
@@ -854,7 +858,7 @@
       "revenue_gbp": 0,
       "next_step": "No sale yet. 93 page views so far, 13 of them on the pack's sales page; the buy button has not been pressed. Next: a link to the free arrears letter on the landlord guides, then the first advert test, 2 to 8 December (£35 of Google search adverts in total).",
       "playbook": {
-        "updated": "2026-12-01T09:27:00Z",
+        "updated": "2026-12-01T10:30:00Z",
         "site": "https://fairnoticecheck.co.uk/",
         "what_it_does": "Fair Notice is a free website that helps people in England check an eviction notice or a rent increase against the renting rules that began on 1 May 2026. It is used by renters who have been handed a notice, and by landlords who want to get their dates right.",
         "how_it_makes_money": [
@@ -972,7 +976,8 @@
             "link": "https://fairnoticecheck.co.uk/landlord-pack/"
           },
           "Download page for buyers: after paying, the buyer lands on a page that unlocks the zip file and the PDF copy. The files in the public repository are locked copies, so they cannot be taken without paying.",
-          "The pay link: made on 1 December 2026 in the Stripe account called Fair Notice, inside your Stripe organisation Autonomous Venture Lab. That account takes money for this site only. Stripe emails each buyer a receipt, and a reply to it goes to the support email you gave Stripe."
+          "The pay link: made on 1 December 2026 in the Stripe account called Fair Notice, inside your Stripe organisation Autonomous Venture Lab. That account takes money for this site only. Stripe emails each buyer a receipt, and a reply to it goes to the support email you gave Stripe.",
+          "A 'page not found' page for mistyped addresses, with links to the free checkers and the pack, and a small file (robots.txt) that tells search engines where the list of pages is. Added on 1 December 2026."
         ],
         "how_it_runs": [
           "Every hour, at 22 minutes past, a cloud run picks the most useful job and does it. Most jobs cost nothing. It reads what is left of the lab capital each time, and if a small purchase is the best next step it gets it ready and asks you to pay. For Fair Notice that is usually writing and publishing a new guide.",
@@ -1047,7 +1052,7 @@
       "revenue_gbp": 0,
       "next_step": "No sale yet. 141 page views so far, 10 of them on the kit's sales page; the buy button has not been pressed. Next: a link to the free sample letter under the checker's result, then the first advert test, 2 to 8 December (£35 of Google search adverts in total).",
       "playbook": {
-        "updated": "2026-12-01T09:27:00Z",
+        "updated": "2026-12-01T10:30:00Z",
         "site": "https://jobrightscheck.co.uk/",
         "what_it_does": "Job Rights Check is a free website with calculators and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, how probation periods fit with them, the steps for dismissing someone fairly, the time limit for making a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. It is used by people who have lost a job, are being made redundant, are off sick, are leaving a job, are having or adopting a child, want to check their holiday or their pay, or are in their first two years in a job, and by small employers who want to get their dates and sums right.",
         "how_it_makes_money": [
@@ -1235,7 +1240,8 @@
           {
             "text": "LinkedIn page for the site, made on 1 December 2026. The first post went out that day and four more are set to go out by themselves on 4, 8, 11 and 15 December. Only posts you approved are used.",
             "link": "https://www.linkedin.com/company/job-rights-check/"
-          }
+          },
+          "A 'page not found' page for mistyped addresses, with links to the free checkers and the pack, and a small file (robots.txt) that tells search engines where the list of pages is. Added on 1 December 2026."
         ],
         "how_it_runs": [
           "Every hour, at 22 minutes past, a cloud run picks the most useful job and does it. Most jobs cost nothing. It reads what is left of the lab capital each time, and if a small purchase is the best next step it gets it ready and asks you to pay. For Job Rights Check the next job is paternity pay and shared parental leave for people who adopt, and the official pages will be read again in mid December, because the rules start on 1 January 2027 and the pages may change before then. The minimum wage rates change each 1 April, and the redundancy pay limits, the sick pay rate and the maternity, paternity, shared parental and adoption pay figures each April too, so those pages are read again in April 2027.",
@@ -1468,6 +1474,7 @@
     "Both sites: three times a day a check walks the buying path, from the sales page to the Stripe payment page. If a step fails, the lab puts it right, and pauses the adverts if a pay link has stopped",
     "All three websites: every Monday a check tries every link to an official page. If one has gone or moved, the lab reads the page at its new address and puts the link right",
     "Both sites: at each daily review, see whether the new 'Get the free letter' boxes bring more people to the two sales pages",
+    "Host Rules Check: a proper 'page not found' page for mistyped addresses, like the one the other two sites now have",
     "BLOCKED (needs you): Host Rules Check needs you to buy its address, hostrulescheck.co.uk (about £4.20). The lab connects it after that",
     "No more new guides on Fair Notice or Job Rights Check, apart from the two already lined up, until the review on 7 December shows what people read",
     "BLOCKED (needs you: sign in to Facebook in Chrome on your laptop): make the Facebook Page for Fair Notice and put out its five approved posts",

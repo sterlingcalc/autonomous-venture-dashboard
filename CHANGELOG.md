@@ -4,6 +4,16 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 10:30 UTC: Fair Notice and Job Rights Check, a proper "page not found" page before the adverts start
+
+- **What was wrong.** Asked for from outside, a made-up address on fairnoticecheck.co.uk or jobrightscheck.co.uk showed the home page as if it were a real page, and so did `/robots.txt`. Cloudflare does this for any site folder that has no `404.html`. A visitor who mistyped an address got no hint, and a search engine could count wrong addresses as copies of the home page.
+- **What changed.** Both build scripts now write two more files into the site folder: `404.html`, a "We could not find that page" page with links to the free checkers, the guides and the pack, and `robots.txt`, which lets every page be read and names the site's page list. The new page is kept out of search engines and is not counted as a page view.
+- **Proved live.** The "Show the sites at their own addresses" workflow now also asks for a made-up address and for robots.txt each time it runs, and prints what came back. At 10:29 UTC both sites answered 404 with the new page, and both robots.txt files came back as plain text with the page list line. The lab's page reader still showed the old answer a few minutes after the upload: that was an old copy, not the live site.
+- **Checked.** The links between our own pages all work (94 pages read). The new page was opened in a phone-sized test browser. The buying path check was run again after the change and passed for both packs (sales page, buy buttons, free sample, locked files, download page, Stripe payment page). No guide page was added, in line with the 1 December review.
+- **Sales pages looked at on a phone before the adverts start on 2 December:** on both, the name, the price and the buy button are on the first screen. Nothing was changed on them.
+- **Money.** Nothing spent and nothing asked for. Lab capital left £491.60 (£291.60 to use, £200.00 in reserve). Growth budget £0.00. Money in £0.00, money out £8.40, profit -£8.40. `hq-state.json` and the ledger agree.
+- **Next in the queue:** the same kind of page for the shared free address that Host Rules Check uses.
+
 ## 2026-12-01 10:23 UTC: Host Rules Check, a new page on what the levy is charged on
 
 - **New page:** "What the visitor levy is charged on: breakfast, cleaning, parking and commission". It is page 23 of the site. These are the questions a host meets the first time they work out the levy on a real booking.

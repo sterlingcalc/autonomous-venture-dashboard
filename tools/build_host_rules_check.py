@@ -263,6 +263,7 @@ ed_body = f"""<h1>Edinburgh visitor levy: what hosts must do</h1>
 {ul(ED["left_out_of_the_sum"])}
 {says("On extras, the guide says", EQ["extras"])}
 <p>Small hosts are not left out. {ED_C}: "{e(EQ["small_hosts"])}"</p>
+<p><b>Breakfast in the rate, a cleaning charge or commission?</b> See <a href="../what-the-visitor-levy-is-charged-on/">what the levy is charged on</a>, with a sum for a bed and breakfast rate.</p>
 <h2 id="which-bookings">Which bookings count</h2>
 {says(ED_C, EQ["start_rule"])}
 {says("It also says", EQ["paid_before"])}
@@ -373,6 +374,7 @@ gl_body = f"""<h1>Glasgow visitor levy: what hosts must do before {day(GL["start
 <tr><td>Sent to HMRC as VAT</td><td></td><td></td><td>{e(GL["council_example"]["to_hmrc_vat"])}</td></tr>
 </tbody></table></div>
 <p>So in the council's example the levy is worked out on the £100 for the room only, and VAT is then added to the levy. {SCOT_VAT_NOTE} Our <a href="../visitor-levy-calculator/">levy calculator</a> does the first sum for your own prices.</p>
+<p><b>Breakfast in the rate, a cleaning charge or commission?</b> See <a href="../what-the-visitor-levy-is-charged-on/">what the levy is charged on</a>, with a sum for a bed and breakfast rate.</p>
 <h2 id="covered">Which places to stay are covered</h2>
 {says(GL_C, GQ["start"])}
 {says("On student halls", GQ["university"])}
@@ -471,6 +473,7 @@ ab_body = f"""<h1>Aberdeen visitor levy: what hosts must do before {day(AB["star
 <p>So in the council's example the levy is worked out on the £100 for the room only, and VAT is then added to the levy. The questions and answers give the same sum without the breakfast: a room at {e(AB["faq_example"]["room_before_vat"])} before VAT, levy {e(AB["faq_example"]["levy"])}, VAT on {e(AB["faq_example"]["vat_applies_to"])} of {e(AB["faq_example"]["vat"])}, total paid {e(AB["faq_example"]["total_paid"])}, and {e(AB["faq_example"]["levy_sent"])} sent to the council. Our <a href="../visitor-levy-calculator/">levy calculator</a> does the first sum for your own prices.</p>
 <h3 id="vat">VAT</h3>
 <p>The questions and answers say: "{e(AQ["faq_vat"])}" And on the bill: "{e(AQ["faq_vat_line"])}" They also say of their own VAT answers: "{e(AQ["faq_not_tax_advice"])}"</p>
+<p><b>Breakfast in the rate, a cleaning charge or commission?</b> See <a href="../what-the-visitor-levy-is-charged-on/">what the levy is charged on</a>, with a sum for a bed and breakfast rate.</p>
 <h2 id="which-bookings">Which bookings count</h2>
 {says(AB_C, AQ["bookings_rule"])}
 <p>Older bookings are protected only if money changed hands in time:</p>
@@ -574,6 +577,7 @@ st_body = f"""<h1>Stirling visitor levy: what hosts must do before {day(ST["star
 <p>{e(ST["council_example"])}</p>
 <p>The council says the levy applies to the accommodation only, and not to:</p>
 {ul(ST["left_out_of_the_sum"])}
+<p><b>Breakfast in the rate, a cleaning charge or commission?</b> See <a href="../what-the-visitor-levy-is-charged-on/">what the levy is charged on</a>, with a sum for a bed and breakfast rate.</p>
 <h2 id="covered">Which places to stay are covered</h2>
 <p>The council says the levy cannot vary by type of accommodation, so it applies to all kinds, including:</p>
 {ul(ST["covered"])}
@@ -680,6 +684,7 @@ wd_body = f"""<h1>West Dunbartonshire visitor levy: what hosts must do before {d
 <h2 id="charged-on">What the 5% is charged on</h2>
 <p>{WD_C}: "{e(WQ["rate"])}" "{e(WQ["before_vat"])}" and it "{e(WQ["extras"])}"</p>
 {says("Small hosts are not left out", WQ["small_hosts"])}
+<p><b>Breakfast in the rate, a cleaning charge or commission?</b> See <a href="../what-the-visitor-levy-is-charged-on/">what the levy is charged on</a>, with a sum for a bed and breakfast rate.</p>
 <h2 id="who-does-not-pay">Who does not pay, and how they get it back</h2>
 <p>The council's scheme lists these people as exempt:</p>
 {ul(WD["not_liable"])}

@@ -924,19 +924,6 @@
   ],
   "needs_input": [
     {
-      "id": "facebook-sign-in-2",
-      "title": "Facebook is still signed out in Chrome on your laptop",
-      "detail": "The lab opened Facebook in your Chrome at about 04:40 on 1 December and it still showed the sign-in page, so the Fair Notice page is not made yet. On your question: yes, as far as the lab knows one personal Facebook account can look after several Pages, one for each business, and each Page shows its own name, not yours. Open the link in Chrome on the laptop and sign in, then press 'Mark as done'. If you would rather not use Facebook for this, say so in Claude and the lab will pick another place.",
-      "link": "https://www.facebook.com/"
-    },
-    {
-      "id": "buy-address-host-rules-check",
-      "title": "Buy the website address hostrulescheck.co.uk (about £4.20, from the lab capital)",
-      "detail": "Host Rules Check is live with 10 pages on the shared free address. An address of its own makes it look like a real site to hosts, and Google's advert scheme does not accept a site on a shared free address. The name was free to buy at 6:46 AM on 1 December. In Cloudflare, the same account as your other two addresses, search for hostrulescheck.co.uk, press Purchase, choose 1 year and pay. The other two cost £4.20 each on 30 November, and Cloudflare shows the exact price before you pay. If it shows more than £8, do not buy it. Then press 'Mark as done' and type what you paid. The lab connects the address to the site by itself after that.",
-      "link": "https://dash.cloudflare.com/?to=/:account/registrar/register",
-      "done_asks": "What did you pay, in pounds?"
-    },
-    {
       "id": "buyer-contact-email-inbox",
       "title": "Say which of your inboxes buyer emails should be passed on to",
       "detail": "Your name and the DeskMate address are now on both sales pages. The last part is a contact email for buyers. The lab will make one address on each site's own name in Cloudflare, free, and pass the mail on to an inbox of yours. Press 'Answer in Claude' and type the inbox to pass it to. Cloudflare then sends that inbox one email with a link, and you press it. The inbox is never written into the public files.",

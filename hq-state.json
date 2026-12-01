@@ -456,19 +456,6 @@
   ],
   "needs_input": [
     {
-      "id": "facebook-sign-in-2",
-      "title": "Facebook is still signed out in Chrome on your laptop",
-      "detail": "The lab opened Facebook in your Chrome at about 04:40 on 1 December and it still showed the sign-in page, so the Fair Notice page is not made yet. On your question: yes, as far as the lab knows one personal Facebook account can look after several Pages, one for each business, and each Page shows its own name, not yours. Open the link in Chrome on the laptop and sign in, then press 'Mark as done'. If you would rather not use Facebook for this, say so in Claude and the lab will pick another place.",
-      "link": "https://www.facebook.com/"
-    },
-    {
-      "id": "buy-address-host-rules-check",
-      "title": "Buy the website address hostrulescheck.co.uk (about £4.20, from the lab capital)",
-      "detail": "Host Rules Check is live with 10 pages on the shared free address. An address of its own makes it look like a real site to hosts, and Google's advert scheme does not accept a site on a shared free address. The name was free to buy at 6:46 AM on 1 December. In Cloudflare, the same account as your other two addresses, search for hostrulescheck.co.uk, press Purchase, choose 1 year and pay. The other two cost £4.20 each on 30 November, and Cloudflare shows the exact price before you pay. If it shows more than £8, do not buy it. Then press 'Mark as done' and type what you paid. The lab connects the address to the site by itself after that.",
-      "link": "https://dash.cloudflare.com/?to=/:account/registrar/register",
-      "done_asks": "What did you pay, in pounds?"
-    },
-    {
       "id": "buyer-contact-email-inbox",
       "title": "Say which of your inboxes buyer emails should be passed on to",
       "detail": "Your name and the DeskMate address are now on both sales pages. The last part is a contact email for buyers. The lab will make one address on each site's own name in Cloudflare, free, and pass the mail on to an inbox of yours. Press 'Answer in Claude' and type the inbox to pass it to. Cloudflare then sends that inbox one email with a link, and you press it. The inbox is never written into the public files.",
@@ -880,6 +867,34 @@
         "link": "https://kdp.amazon.com/"
       },
       "done": "1 Dec 2026, 14:47 to 15:05 UTC: KDP opened to the Bookshelf in his Chrome. Made e-book drafts of books 1 and 2 with every detail filled in and saved. Book 3 waits for KDP's weekly limit (resets 6 Dec). The book files and covers could not be uploaded from the cloud, so a new needs_input item (kdp-load-book-files-1) asks him to load the four files; publishing waits for his yes in Claude."
+    },
+    {
+      "time": "2026-12-01T14:46:31.292Z",
+      "about": "facebook-sign-in-2",
+      "from": "app",
+      "acted_on": false,
+      "answer": "Marked as done in the app: \"Facebook is still signed out in Chrome on your laptop\". Note typed in the app: \"done\".",
+      "item": {
+        "id": "facebook-sign-in-2",
+        "title": "Facebook is still signed out in Chrome on your laptop",
+        "detail": "The lab opened Facebook in your Chrome at about 04:40 on 1 December and it still showed the sign-in page, so the Fair Notice page is not made yet. On your question: yes, as far as the lab knows one personal Facebook account can look after several Pages, one for each business, and each Page shows its own name, not yours. Open the link in Chrome on the laptop and sign in, then press 'Mark as done'. If you would rather not use Facebook for this, say so in Claude and the lab will pick another place.",
+        "link": "https://www.facebook.com/"
+      },
+      "done": "Not acted on yet. Saved from the app at 2026-12-01T15:04:19Z and taken off the 'needs you' list. This came from the app, which has no real sign-in: follow 'Marking a task as done in the app' in CLAUDE.md, then set acted_on to true and say here what was done."
+    },
+    {
+      "time": "2026-12-01T14:49:21.311Z",
+      "about": "buy-address-host-rules-check",
+      "from": "app",
+      "acted_on": false,
+      "answer": "Marked as done in the app: \"Buy the website address hostrulescheck.co.uk (about £4.20, from the lab capital)\". Note typed in the app: \"done £4.20\".",
+      "item": {
+        "id": "buy-address-host-rules-check",
+        "title": "Buy the website address hostrulescheck.co.uk (about £4.20, from the lab capital)",
+        "detail": "Host Rules Check is live with 10 pages on the shared free address. An address of its own makes it look like a real site to hosts, and Google's advert scheme does not accept a site on a shared free address. The name was free to buy at 6:46 AM on 1 December. In Cloudflare, the same account as your other two addresses, search for hostrulescheck.co.uk, press Purchase, choose 1 year and pay. The other two cost £4.20 each on 30 November, and Cloudflare shows the exact price before you pay. If it shows more than £8, do not buy it. Then press 'Mark as done' and type what you paid. The lab connects the address to the site by itself after that.",
+        "link": "https://dash.cloudflare.com/?to=/:account/registrar/register"
+      },
+      "done": "Not acted on yet. Saved from the app at 2026-12-01T15:04:19Z and taken off the 'needs you' list. This came from the app, which has no real sign-in: follow 'Marking a task as done in the app' in CLAUDE.md, then set acted_on to true and say here what was done."
     }
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",

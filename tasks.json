@@ -1,6 +1,6 @@
 {
   "_note": "The 'needs you' items the admin has marked as done in the app, each with the time and any short note typed (such as the price paid). Saved here by tools/notify.mjs, which then takes the item off the list and tells the lab under owner_replies in hq-state.json. This file is public, so a note must never hold private details.",
-  "updated": "2026-12-01T14:43:53.805Z",
+  "updated": "2026-12-01T14:49:21.311Z",
   "done": [
     {
       "id": "buy-address-fair-notice",
@@ -160,6 +160,22 @@
       "at": "2026-12-01T14:43:53.805Z",
       "note": "all done and signed in on chrome",
       "recorded": "2026-12-01T14:44:41Z",
+      "matched": true
+    },
+    {
+      "id": "facebook-sign-in-2",
+      "title": "Facebook is still signed out in Chrome on your laptop",
+      "at": "2026-12-01T14:46:31.292Z",
+      "note": "done",
+      "recorded": "2026-12-01T15:04:19Z",
+      "matched": true
+    },
+    {
+      "id": "buy-address-host-rules-check",
+      "title": "Buy the website address hostrulescheck.co.uk (about £4.20, from the lab capital)",
+      "at": "2026-12-01T14:49:21.311Z",
+      "note": "done £4.20",
+      "recorded": "2026-12-01T15:04:19Z",
       "matched": true
     }
   ]

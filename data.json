@@ -1,10 +1,14 @@
 {
   "ui_version": 24,
-  "last_updated": "2026-12-01T19:31:01Z",
+  "last_updated": "2026-12-01T19:34:43Z",
   "total_profit_gbp": -12.6,
   "active_streams": 0,
   "working_on_now": "Morning review, 1 December. No sale yet: money earned so far £0.00, and Stripe shows no orders. Page views so far: Fair Notice 93, Job Rights Check 141. Nobody has pressed a buy button or taken a free sample yet. The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Nothing was bought today and the reserve is untouched. Today the lab stops piling new guides onto the two sites, makes the packs easier to find from the pages people do open, and starts a fourth site: Host Rules Check, which tells holiday-let hosts where a visitor levy applies and what they must do. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
+    {
+      "text": "Host Rules Check: East Lothian brought up to date. Its council has put its 5% plan under an independent review, with no decision date",
+      "time": "2026-12-01T19:34:43Z"
+    },
     {
       "text": "Host Rules Check: the Highland guide now says what the council's own impact paper says (about £9.5 million raised over nine months, its ratings, and what it leaves out), 9 days before the consultation closes",
       "time": "2026-12-01T19:31:01Z"
@@ -1474,7 +1478,7 @@
       "revenue_gbp": 0,
       "next_step": "Live at https://hostrulescheck.co.uk/ since 1 December 2026, with 33 pages. Nothing to sell yet, on purpose: first see whether hosts read it.",
       "playbook": {
-        "updated": "2026-12-01T19:31:01Z",
+        "updated": "2026-12-01T19:34:43Z",
         "site": "https://hostrulescheck.co.uk/",
         "what_it_does": "Host Rules Check is a free website that tells people who let holiday accommodation whether their area charges a visitor levy, when it starts, which bookings count and what they must do. It is used by owners of holiday cottages, flats, spare rooms, B&Bs, guest houses and campsites in Scotland and Wales, where the first levies have started or start in 2027.",
         "how_it_makes_money": [

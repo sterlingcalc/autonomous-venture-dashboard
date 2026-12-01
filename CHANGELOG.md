@@ -4,6 +4,10 @@
 
 All money figures in GBP. Newest first.
 
+## 1 December 2026, about 20:05 UTC
+
+- **Host Rules Check: East Lothian brought up to date.** Three newer council news pages that the cloud reader could not open were read in Tom's browser. They say the draft levy of 5% was put out for views from 26 June to 18 September 2026 (530 survey answers), and that on 27 October 2026 councillors agreed to more research, an assessment of every option including no levy, and an independent review before deciding. No date is given for the next report. The East Lothian answer in the home page lookup, the Scotland page and the "What has changed" page now say so, and every quoted line was checked by a second read. No new page was added. Nothing was spent.
+
 ## 2026-12-01 19:31 UTC: Host Rules Check, the Highland guide now covers the council's own impact paper
 
 - **Why.** Highland's consultation on a visitor levy closes on 10 December 2026, and it was extended because an Economic Impact Assessment came out. The [Highland guide](https://hostrulescheck.co.uk/highland-visitor-levy/) said nothing about what the council's papers say on money or bookings, which is what a host answering the consultation most wants to know.

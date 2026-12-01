@@ -1156,6 +1156,27 @@
       "page_date": "dated 2026 on its cover, with no day or month",
       "read": "2026-12-01",
       "how_read": "read by the lab's page reader, twice, as text taken from the PDF; every quoted line was given the same way by both reads. Punctuation marks could not be checked against the printed page, and the layout of its tables did not come through, so only the total in Table 3 is used."
+    },
+    "eastlothian_news_consult": {
+      "url": "https://www.eastlothian.gov.uk/news/2026/consultation-launched-draft-visitor-levy-east-lothian",
+      "name": "East Lothian Council news: Consultation launched on a draft Visitor Levy for East Lothian",
+      "page_date": "no date shown",
+      "read": "2026-12-01",
+      "how_read": "read in a real browser (the owner's Chrome); every quote checked a second time by a fresh read of the page"
+    },
+    "eastlothian_news_asked": {
+      "url": "https://www.eastlothian.gov.uk/news/2026/council-asked-approve-independent-review-visitor-levy-plans",
+      "name": "East Lothian Council news: Council asked to approve independent review of Visitor Levy plans",
+      "page_date": "no date shown",
+      "read": "2026-12-01",
+      "how_read": "read in a real browser (the owner's Chrome); every quote checked a second time by a fresh read of the page"
+    },
+    "eastlothian_news_agreed": {
+      "url": "https://www.eastlothian.gov.uk/news/2026/council-agrees-further-work-and-independent-review-visitor-levy-plans",
+      "name": "East Lothian Council news: Council agrees further work and independent review of Visitor Levy plans",
+      "page_date": "no date shown",
+      "read": "2026-12-01",
+      "how_read": "read in a real browser (the owner's Chrome); every quote checked a second time by a fresh read of the page"
     }
   },
   "scotland_overall": {
@@ -3406,6 +3427,14 @@
         "page": "highland-visitor-levy/"
       },
       {
+        "when": "2026-10-27",
+        "when_text": "27 October 2026",
+        "place": "East Lothian",
+        "what": "Councillors agreed to more research, an assessment of every option (including no levy) and an independent review before any decision on a visitor levy. The draft of 5% had been out for views from 26 June to 18 September 2026. The council gives no date for the next report.",
+        "source": "eastlothian_news_agreed",
+        "page": "scotland-tourist-tax-visitor-levy-by-council/#others"
+      },
+      {
         "when": "2026-10-26",
         "when_text": "26 October 2026",
         "place": "Gwynedd",
@@ -4507,6 +4536,9 @@
       "pkc_draft_scheme",
       "eastlothian_levy",
       "eastlothian_news_report",
+      "eastlothian_news_consult",
+      "eastlothian_news_asked",
+      "eastlothian_news_agreed",
       "shetland_levy_faq",
       "shetland_news"
     ]
@@ -4594,22 +4626,37 @@
     },
     "East Lothian": {
       "shown": "East Lothian",
-      "source": "eastlothian_levy",
-      "big": "Not decided when we read the council's pages. A draft scheme of 5% has been drawn up",
+      "source": "eastlothian_news_agreed",
+      "big": "Not decided. A draft of 5% was consulted on, and in October 2026 the council agreed to have the plans reviewed first",
       "quotes": {
         "not_decided": "We have not yet decided whether a visitor levy will be introduced.",
         "five_percent": "The draft scheme proposes a five per cent levy on paid overnight accommodation",
         "consult_from": "a 12-week statutory consultation will begin on Friday 26 June",
-        "not_before": "any levy would not commence before spring 2028"
+        "not_before": "any levy would not commence before spring 2028",
+        "agreed_review": "Councillors voted unanimously to agree to further research and an assessment of all options (including not introducing a Visitor Levy) plus an independent review of evidence and additional economic analysis.",
+        "further_report": "A further report will be presented to Council at a later date, consolidating the independent review and the council’s assessment work, together with scheme options, recommendations and any further consultation requirements.",
+        "consult_dates": "A 12-week consultation took place from 26 June to 18 September on the Draft Visitor Levy Scheme.",
+        "responses": "The online survey received 530 responses.",
+        "no_cap": "applying throughout the year without a cap on chargeable nights",
+        "meeting_27_oct": "A report to be considered at the full meeting of East Lothian Council on 27 October",
+        "concerns": "Economic and commercial concerns focused on visitor demand, competitiveness, profitability, employment and future investment.",
+        "keep_two": "accommodation providers would retain two per cent of the levy collected to contribute towards their administration costs",
+        "covers": "hotels, guest houses, B&Bs, self-catering accommodation (including short term lets), hostels and paid camping and caravanning accommodation",
+        "example_100": "a one-night stay costing £100 would incur a Visitor Levy of £5",
+        "accommodation_only": "The levy would apply to the accommodation charge only and would not apply to charges for meals, drinks, parking or other services.",
+        "estimate": "It is estimated that the scheme would generate approximately £1.2 million per year",
+        "at_a_later_date": "A further report will be presented to Council at a later date"
       },
       "lines": [
         "East Lothian Council's own page, last updated on 15 October 2025, says: \"We have not yet decided whether a visitor levy will be introduced.\"",
-        "A council news page about a report going to councillors on Tuesday 23 June says: \"The draft scheme proposes a five per cent levy on paid overnight accommodation\". The page prints no year. In 2026, 23 June was a Tuesday.",
-        "It says that if councillors approved the report, \"a 12-week statutory consultation will begin on Friday 26 June\", and that \"any levy would not commence before spring 2028\".",
-        "The council's website has later news pages about the levy that would not open for our reader on 1 December 2026, so we cannot say what has happened since. Check the council's own page.",
+        "The draft scheme was 5% of the price of a night's stay. The council's news page says: \"a one-night stay costing £100 would incur a Visitor Levy of £5\". It says hosts would keep 2% of the levy they collect, and that the levy would be on the room only, not on meals, drinks or parking.",
+        "The draft covered \"hotels, guest houses, B&Bs, self-catering accommodation (including short term lets), hostels and paid camping and caravanning accommodation\", all year round with no limit on the number of nights.",
+        "The council says: \"A 12-week consultation took place from 26 June to 18 September on the Draft Visitor Levy Scheme.\" and \"The online survey received 530 responses.\"",
+        "At the council meeting on 27 October 2026, \"Councillors voted unanimously to agree to further research and an assessment of all options (including not introducing a Visitor Levy) plus an independent review of evidence and additional economic analysis.\"",
+        "The council says a further report will come to councillors \"at a later date\". It gives no date, so there is no date for a decision yet.",
+        "In June 2026 the council said \"any levy would not commence before spring 2028\". That was before it decided to review the plans.",
         "East Lothian is on none of VisitScotland's three lists (last updated 9 September 2026)."
-      ],
-      "still_to_read": "Three later news pages on eastlothian.gov.uk about the consultation and a review of the plans, which would not open for the lab's reader on 1 December 2026. Read them in a real browser."
+      ]
     },
     "Shetland": {
       "shown": "Shetland",

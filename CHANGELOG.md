@@ -4,6 +4,12 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 11:05 UTC: Host Rules Check, home page tidied into four groups
+
+- The home page had 27 cards under one heading, "Places with a visitor levy", although most of them were tools and guides. They are now in four groups: **places with a visitor levy**, **places that have not decided**, **free tools** (calculator, wording tool, Wales register checker, dates) and **guides for every host**.
+- The menu at the top of every page has a fifth link, "Guides". It still fits on one row on a small phone.
+- No wording on any guide changed. Tried at phone width, no broken links between our own pages. Spend: £0.00.
+
 ## 2026-12-01 11:02 UTC: Host Rules Check, a free tool that writes a host's visitor levy wording
 
 - **New tool: "Visitor levy wording for your listing, booking confirmation and receipt"** (page 28). A host picks their place (Edinburgh, Glasgow, Aberdeen, Stirling, West Dunbartonshire or Cardiff) and how they show their price. The tool writes lines to copy for the listing, the booking confirmation and the receipt, and one for guests who may be able to claim the levy back.

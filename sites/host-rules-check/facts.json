@@ -505,6 +505,27 @@
       "page_date": "no date printed; the text says 'As of September 2026'",
       "read": "2026-12-01",
       "how_read": "read by the lab's page reader, in full; the quotes checked a second time"
+    },
+    "highland_engage": {
+      "url": "https://engage.highland.gov.uk/en-GB/projects/highland-visitor-levy",
+      "name": "Highland Council, Engage Highland: Consultation on the Introduction of a Proposed Visitor Levy Scheme",
+      "page_date": "no date shown; consultation phase given as 7 September 2026 00:00 to 10 December 2026 23:59",
+      "read": "2026-12-01",
+      "how_read": "read in a browser, word for word"
+    },
+    "highland_draft_scheme": {
+      "url": "https://engage.highland.gov.uk/uploads/fb4258bf-5c34-403a-a7f2-bfe47de28e76/files/file/content/b2b64a25-d744-47df-bd11-75fee7f62495/Proposed_Tiered_Fixed-Amount_Visitor_Levy_Scheme.pdf",
+      "name": "Highland Council: Proposal to Introduce a Visitor Levy Scheme (the draft scheme, PDF, 16 pages, on the consultation page)",
+      "page_date": "no date printed",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader, in full; the quotes checked a second time, and the line on amounts read in a browser as well"
+    },
+    "highland_faq": {
+      "url": "https://engage.highland.gov.uk/uploads/fb4258bf-5c34-403a-a7f2-bfe47de28e76/files/file/content/411e2f03-e18b-4f7a-879c-aa189a1a39c0/FAQ_with_TOC_2026_0211.pdf",
+      "name": "Highland Council: Visitor Levy Consultation Frequently Asked Questions (PDF, on the consultation page)",
+      "page_date": "last updated on 02 November 2026",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader, in full; the quotes checked a second time"
     }
   },
   "scotland_overall": {
@@ -1420,7 +1441,10 @@
       "sources": [
         "highland_main",
         "highland_news_open",
-        "highland_news_extended"
+        "highland_news_extended",
+        "highland_engage",
+        "highland_draft_scheme",
+        "highland_faq"
       ],
       "status": "consultation open until 10 December 2026; no decision",
       "quotes": {
@@ -1440,13 +1464,44 @@
         "revenue": "A Visitor Levy has the potential to provide a new source of funding of around £9 million per year,",
         "spend": "the net revenue generated would be used only for purposes that support, develop or sustain facilities or services",
         "eia": "The independently prepared Economic Impact Assessment (EIA) is not a statutory requirement",
-        "sessions": "A programme of online and in-person engagement sessions will take place across Highland during the 12-week period"
+        "sessions": "A programme of online and in-person engagement sessions will take place across Highland during the 12-week period",
+        "phase_dates": "7 September 2026 00:00 - 10 December 2026 23:59",
+        "engage_december": "a report be presented to the December 2026 full Council meeting following the conclusion of the consultation period",
+        "draft_rate": "The levy rate will be £2 per room/area, per night for accommodation on Campsites and Caravan Parks and £5 per room/area, per night for all other accommodation types.",
+        "faq_low": "£2 per room/area, per night for Hostels, Campsites and Caravan Parks",
+        "draft_months": "The Visitor Levy will only apply during the high and shoulder seasons (March through November).",
+        "summer_2028": "The Council anticipates introducing the Visitor Levy Scheme in Highland by Summer 2028.",
+        "eighteen_faq": "the earliest such a scheme could be implemented in Highland is 18 months from the announcement of the intention to proceed.",
+        "unit": "A room or area is the single unit of overnight accommodation that is purchased by the visitor and in which they have the right to reside.",
+        "five_bedroom": "A five-bedroom self-catering property would be considered as a single unit of accommodation",
+        "five_bedroom_unless": "unless each bedroom was sold individually to different visitors and the right to reside was only for one room.",
+        "five_rooms": "a purchase of 5 hotel rooms by the same person would be liable for 5 fixed amounts,",
+        "motorhomes": "Motorhomes are included if they are staying in formal accommodation, such as a paid pitch within a caravan park or campsite.",
+        "not_included": "motorhomes staying outside of formal sites; and cruise ship passengers are also not included",
+        "no_powers": "the legal powers to do so are not currently in place",
+        "reimburse": "exemptions will be on a reimbursement basis, upon presentation of the relevant documentary evidence of entitlement directly to the Council.",
+        "reimburse_faq": "visitors in receipt of these benefits would be reimbursed by the Council for the amount they have paid",
+        "charity": "the Council will only use its discretion to apply local exemptions to overnight stays for charitable purposes",
+        "nhs": "it is intended that a financial grant would be provided directly to NHS Highland",
+        "keep_max": "Liable persons would be permitted to deduct and retain a maximum of 5% from any levy payable in respect of a chargeable transaction.",
+        "small": "The Visitor Levy Scheme will be payable by all accommodation businesses, including those which have an annual turnover below the VAT threshold.",
+        "collect": "accommodation providers will be responsible for collecting levies from visitors.",
+        "returns": "Submit quarterly returns",
+        "platform": "A Scotland-wide visitor levy online collection platform, visitorlevy.scot, has been developed",
+        "forward": "including when liability for forward bookings made before the implementation date would commence,",
+        "review": "At least every 3 years a review of the Scheme will be undertaken",
+        "faq_cover": "was last updated on 02 November 2026.",
+        "faq_runs": "out for consultation in Highland from September - November 2026:"
       },
       "proposed": "A fixed amount for each room or area for each night: £5 for hotels, guest houses, B&Bs, short-term lets and similar; £2 for hostels, campsites and caravan parks. Nine months of the year, leaving out December, January and February. Hosts would keep 5% of what they collect.",
       "where_the_pages_differ": [
-        "The September news page spoke of a council meeting on 10 December 2026. The news page of 26 November 2026 says the consultation now runs until Thursday 10 December 2026 and councillors will consider the scheme in January 2027. The later page is the one to follow."
+        "The September news page spoke of a council meeting on 10 December 2026. The news page of 26 November 2026 says the consultation now runs until Thursday 10 December 2026 and councillors will consider the scheme in January 2027. The later page is the one to follow.",
+        "Hostels. The draft scheme gives £2 for 'accommodation on Campsites and Caravan Parks' and £5 for 'all other accommodation types'. It does not name hostels at £2. The council's own levy page and its questions and answers (last updated 2 November 2026) both give £2 for hostels, campsites and caravan parks.",
+        "The consultation page still says a report will go to the December 2026 full Council meeting. The council's news page of 26 November 2026 says councillors will consider the scheme in January 2027.",
+        "The cover of the questions and answers says the proposal is out for consultation from September to November 2026. The consultation page and the news page of 26 November 2026 both give 10 December 2026.",
+        "The council's levy page says hosts 'would retain 5%'. The draft scheme says 'a maximum of 5%'."
       ],
-      "_read": "2026-12-01 (read twice: for the home page, and again in full for the Highland page)",
+      "_read": "2026-12-01 (the council's pages read twice; the consultation page read in a browser, and the draft scheme and the questions and answers read in full the same day)",
       "consultation_closes": "2026-12-10",
       "proposed_gbp": {
         "higher": 5,
@@ -1462,16 +1517,36 @@
       ],
       "engage_address": "https://engage.highland.gov.uk/en-GB/",
       "official_pages_do_not_say": [
-        "A start date. Nothing has been decided.",
-        "Who would not pay, or could claim the levy back. The council's page says the proposal must set this out, but the three pages we read give no list.",
-        "Whether there would be a limit on the number of nights.",
-        "How 'room/area' would be counted for a whole house, a cottage with several bedrooms or a single pitch.",
-        "What the Economic Impact Assessment found. The news page names it but gives no figures.",
-        "The time of day the consultation closes on 10 December 2026."
+        "A start day. The draft says the council expects to bring a scheme in by summer 2028. Nothing has been decided.",
+        "A limit on the number of nights. Neither the draft nor the questions and answers gives one.",
+        "Which bookings would count. The questions and answers say hosts would have to be told when bookings made before the start day begin to count, and give no day.",
+        "Payment days, how long records would have to be kept, and penalties.",
+        "How a guest would claim the levy back, beyond showing evidence to the council.",
+        "What the Economic Impact Assessment found. The news page names it but gives no figures, and we have not read the report itself."
       ],
       "still_to_read": [
-        "The consultation papers on the council's Engage Highland platform: the draft scheme, the impact assessments and the council's questions and answers.",
+        "The other papers on the consultation page: the two impact assessments, the Reinvestment Framework, the webinar slides and the Economic Analysis Report.",
         "The council's page on its earlier consultation on a percentage-based scheme (2024 to 2025)."
+      ],
+      "closes_at": "23:59",
+      "earliest_start": "Summer 2028",
+      "review_every_years": 3,
+      "counted_in_our_words": [
+        "A place let whole to one party would count once. The questions and answers use a five-bedroom self-catering property as the example.",
+        "Rooms sold one by one would each count. Five hotel rooms would mean five amounts for each night, whoever books them.",
+        "The questions and answers give a bed in a hostel dormitory, a private room in a hostel and a pitch on a camping site as examples of a room or area."
+      ],
+      "not_liable_in_our_words": [
+        "People who get certain disability or injury benefits. This is the exemption that Scottish law requires. They would pay and then claim the money back from the council.",
+        "People placed in the accommodation because they are homeless or at risk of it, are fleeing domestic abuse, or are asylum seekers or refugees.",
+        "Stays on gypsy and traveller sites run by a council or a registered social landlord.",
+        "Stays in a vehicle or on a vessel that is on a journey with one or more overnight stops. The papers give cruise and ferry cabins, sleeper trains, and campervans and motorhomes parked away from a formal site as examples.",
+        "Stays for charitable purposes at places listed as charitable organisations on the non-domestic rates register. This is the only local exemption the council proposes."
+      ],
+      "host_would_do_in_our_words": [
+        "Collect the levy from guests.",
+        "Send a return every three months and pay through visitorlevy.scot, the online service used across Scotland.",
+        "Keep up to 5% of the levy on each booking towards the cost of collecting it."
       ]
     },
     "falkirk": {
@@ -2061,6 +2136,14 @@
         "what": "The council's news page says its consultation closes on 25 November 2026, that no final decision has been made, and that the council is expected to consider the answers in January 2027.",
         "source": "falkirk_news",
         "page": "falkirk-visitor-levy/"
+      },
+      {
+        "when": "2026-11-02",
+        "when_text": "2 November 2026",
+        "place": "Highland",
+        "what": "The council's questions and answers for its consultation carry this date. They say a whole self-catering property let to one party would count as one unit, that hostels, campsites and caravan parks would be charged £2, and that a levy could not start until 18 months after the council announces that it will go ahead.",
+        "source": "highland_faq",
+        "page": "highland-visitor-levy/"
       },
       {
         "when": "2026-10-02",

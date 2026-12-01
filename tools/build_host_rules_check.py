@@ -1126,8 +1126,8 @@ function hsum(){
 document.getElementById('hgo').addEventListener('click',hsum);
 """.replace("__KEEP__", str(HL["host_keeps_percent_proposed"]))
 hl_body = f"""<h1>Highland visitor levy: what is proposed, and how to have your say</h1>
-<p class="lead">There is no visitor levy in the Highlands, and none has been agreed. Highland Council is consulting on one until {day(HL["consultation_closes"])}. This page sets out what the council's own pages said about the proposal on {CHECKED}.</p>
-{facts_dl([("Decided?", "No. Consultation open"), ("Consultation closes", "Thursday " + day(HL["consultation_closes"])), ("Proposed amount", "£5 or £2 for each room or area, each night"), ("Months proposed", "Nine. Not December, January or February"), ("Councillors consider it", "January 2027"), ("Earliest start", "No date given")])}
+<p class="lead">There is no visitor levy in the Highlands, and none has been agreed. Highland Council is consulting on one until {day(HL["consultation_closes"])}. This page sets out what the council's own pages and its consultation papers said about the proposal on {CHECKED}.</p>
+{facts_dl([("Decided?", "No. Consultation open"), ("Consultation closes", "Thursday " + day(HL["consultation_closes"]) + ", at " + HL["closes_at"]), ("Proposed amount", "£5 or £2 for each room or area, each night"), ("Months proposed", "Nine: March to November"), ("Councillors consider it", "January 2027"), ("Earliest start", "Summer 2028, the draft says")])}
 <div class="note"><b>If you let a place to stay in the Highlands, this is the time to respond.</b> The consultation is open until Thursday {day(HL["consultation_closes"])}. {HC} "{e(HLQ["how"])}". That is the council's own site at <a href="{e(HL["engage_address"])}" rel="noopener">engage.highland.gov.uk</a>.</div>
 <h2 id="decided">Has anything been decided?</h2>
 {says(HC, HLQ["no_decision"])}
@@ -1146,23 +1146,49 @@ hl_body = f"""<h1>Highland visitor levy: what is proposed, and how to have your 
 <p>This uses the proposed amounts. Nothing is charged today.</p>
 <label for="ht">Type of place</label>
 <select id="ht"><option value="5">Hotel, guest house, B&amp;B, room in a house, short-term let or similar (£5)</option><option value="2">Hostel, campsite or caravan park (£2)</option></select>
+<p class="hint">Hostels: the council's page says £2, but the draft scheme names only campsites and caravan parks at £2. See <a href="#hostels">hostels</a> below.</p>
 <label for="hr">Rooms or areas let</label>
 <input type="number" id="hr" min="1" max="500" inputmode="numeric" value="1">
+<p class="hint">A whole house or cottage let to one party would count as 1, the council's questions and answers say.</p>
 <label for="hn">Number of nights</label>
 <input type="number" id="hn" min="1" max="366" inputmode="numeric" value="3">
 <button type="button" id="hgo">Work it out</button>
 <div id="hout" aria-live="polite"></div>
 </div>
+<h2 id="papers">What the consultation papers add</h2>
+<p>The council's consultation page links to a 16-page draft scheme and a set of questions and answers. The cover of the questions and answers says the document "{e(HLQ["faq_cover"])}" We read both in full on {CHECKED}. They are proposals, like everything else on this page.</p>
+<h3 id="counted">How rooms would be counted</h3>
+{says("The questions and answers say", HLQ["unit"])}
+<p>They give two examples. "{e(HLQ["five_bedroom"])}", they say, "{e(HLQ["five_bedroom_unless"])}" They add that "{e(HLQ["five_rooms"].rstrip(","))}".</p>
+<p>{e(HL["counted_in_our_words"][2])}</p>
+<h3 id="hostels">Hostels: the papers do not agree</h3>
+<p>The draft scheme says: "{e(HLQ["draft_rate"])}" It does not name hostels at £2.</p>
+<p>The council's own levy page says: "{e(HLQ["low"])}" The questions and answers say the same: "{e(HLQ["faq_low"])}".</p>
+<p>If you run a hostel, this is worth raising in your answer to the consultation, so that whatever is agreed is clear.</p>
+<h3 id="motorhomes">Motorhomes and cruise ships</h3>
+{says("The questions and answers say", HLQ["motorhomes"])}
+<p>They also say "{e(HLQ["not_included"])}", and that "{e(HLQ["no_powers"])}".</p>
+<h3 id="exempt">Who would not pay</h3>
+<p>In our words, from the draft scheme and the questions and answers:</p>
+{ul(HL["not_liable_in_our_words"])}
+<p>The draft says "{e(HLQ["reimburse"])}" On that wording, the guest would pay the host as usual and then claim from the council.</p>
+<p>There would be no separate exemption for people travelling for medical treatment. In its place, the draft says, "{e(HLQ["nhs"])}".</p>
+<h3 id="host">What a host would have to do</h3>
+{ul(HL["host_would_do_in_our_words"])}
+<p>The draft says "{e(HLQ["collect"])}" and "{e(HLQ["keep_max"])}" The questions and answers list "{e(HLQ["returns"])}" among the things a host would do on the national online service: "{e(HLQ["platform"])}".</p>
+<p><b>Small businesses would be included.</b> The draft says: "{e(HLQ["small"])}"</p>
+<p><b>Bookings taken before a start day.</b> No rule has been written. The questions and answers say only that councils must give hosts clear information, "{e(HLQ["forward"].rstrip(","))}".</p>
+<p><b>Reviews.</b> The draft says: "{e(HLQ["review"])}".</p>
 <h2 id="when">When it could start</h2>
-<p>No start date has been given. Two things would have to happen first.</p>
+<p>No start day has been given. The draft scheme says: "{e(HLQ["summer_2028"])}" Two things would have to happen first.</p>
 <ul>
 <li><b>Councillors decide.</b> "{e(HLQ["january"])}"</li>
 <li><b>Then 18 months.</b> "{e(HLQ["eighteen_months"])}"</li>
 </ul>
-<p>Our own count, not the council's: if councillors agreed a scheme in January 2027, 18 months later is July 2028. So on that timetable a levy could not start before July 2028, and it may never come in at all.</p>
+<p>Our own count, not the council's: if councillors agreed a scheme in January 2027, 18 months later is July 2028. That fits the draft's "by Summer 2028". It may also never come in at all.</p>
 <h2 id="respond">How to have your say</h2>
 <p>"{e(HLQ["open_until"])}". It opened on Monday 7 September 2026 and was extended after the council published an extra Economic Impact Assessment.</p>
-<p>The council asks people to respond online through its <a href="{e(HL["engage_address"])}" rel="noopener">Engage Highland</a> platform. When the consultation opened it also said: "{e(HLQ["sessions"])}"</p>
+<p>The council asks people to respond online through its <a href="{e(SOURCES["highland_engage"]["url"])}" rel="noopener">consultation page on Engage Highland</a>. That page gives the dates of the consultation as "{e(HLQ["phase_dates"])}", so it closes at one minute to midnight. It also says that people who cannot answer online can ask for a printed form at a Highland library or service point. When the consultation opened the council also said: "{e(HLQ["sessions"])}"</p>
 <p>The council's news page says of the assessment: "{e(HLQ["eia"])}". The pages we read do not say what it found.</p>
 <h2 id="money">What the money would be for</h2>
 <p>The council's convener is quoted as saying: "{e(HLQ["revenue"].rstrip(","))}". The council's news page says "{e(HLQ["spend"])}".</p>
@@ -1172,10 +1198,13 @@ hl_body = f"""<h1>Highland visitor levy: what is proposed, and how to have your 
 hl_faq = [
     ("Is there a visitor levy in the Highlands?", f"No. On {CHECKED} Highland Council's page said that no decision had been made to introduce a Visitor Levy in Highland. It is consulting on a proposal until Thursday {day(HL['consultation_closes'])}."),
     ("How much would the Highland visitor levy be?", "The proposal is a fixed amount: £5 per room or area per night for hotels, guest houses, B&Bs, rooms in houses, short-term lets and similar accommodation, and £2 per room or area per night for hostels, campsites and caravan parks."),
-    ("When would a Highland visitor levy start?", "No start date has been given. The council says the scheme will be considered by Members in January 2027, and that if they decide to proceed an 18-month implementation period would be required first."),
+    ("When would a Highland visitor levy start?", "No start day has been given. The draft scheme says the council anticipates introducing the scheme by Summer 2028. The council says the scheme will be considered by Members in January 2027, and that if they decide to proceed an 18-month implementation period would be required first."),
+    ("Would a whole cottage count as one room for the Highland levy?", "Under the proposal, yes. The council's questions and answers say a five-bedroom self-catering property would be considered as a single unit of accommodation, unless each bedroom was sold individually to different visitors."),
+    ("Would hostels pay £2 or £5?", "The council's papers do not agree. Its levy page and its questions and answers say £2 for hostels, campsites and caravan parks. The draft scheme gives £2 for campsites and caravan parks and £5 for all other accommodation types."),
+    ("Would motorhomes pay the Highland levy?", "Only on a paid pitch. The council's questions and answers say motorhomes are included if they are staying in formal accommodation, such as a paid pitch within a caravan park or campsite, and that motorhomes staying outside formal sites are not included."),
     ("Would the levy apply in winter?", "Not under the proposal. The council says it is proposed that the levy would apply for nine months of the year, excluding December, January and February."),
-    ("How do I respond to the Highland visitor levy consultation?", f"Online, through the council's Engage Highland platform. The council says the consultation is open until Thursday {day(HL['consultation_closes'])}."),
-    ("Would hosts keep any of the levy?", "Under the proposal, yes. The council says accommodation providers would retain 5% of the levy collected to help cover administration costs."),
+    ("How do I respond to the Highland visitor levy consultation?", f"Online, through the council's Engage Highland platform. The council says the consultation is open until Thursday {day(HL['consultation_closes'])}, and its consultation page gives the closing time as 23:59."),
+    ("Would hosts keep any of the levy?", "Under the proposal, yes. The council says accommodation providers would retain 5% of the levy collected to help cover administration costs. The draft scheme words it as a maximum of 5%."),
 ]
 guide("highland-visitor-levy/", "Highland visitor levy: what is proposed, and how to respond by 10 December 2026",
       "Plain guide for Highland hosts and short-term let owners: the proposed visitor levy of £5 or £2 a room a night, the nine months it would cover, when councillors decide and how to respond to the consultation.",

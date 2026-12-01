@@ -4,6 +4,16 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (09:01 UTC): Host Rules Check: the Highland page now covers the council's consultation papers
+
+- **Why now.** Highland's consultation closes at 23:59 on Thursday 10 December 2026, so hosts there have nine days left to answer it. Until today our page only had what the council's three web pages said.
+- **What was read.** The council's consultation page (in the owner's browser: public, no sign-in), its 16-page draft scheme and its questions and answers, last updated 2 November 2026. Both papers were read in full and every quoted line was checked a second time.
+- **Added to the page.** How rooms would be counted (a whole self-catering property let to one party counts once; five hotel rooms count five times). Motorhomes only on a paid pitch. Who would not pay, and that exemptions would work by the guest claiming the money back from the council. What a host would do: collect it, send a return every three months on visitorlevy.scot, keep up to 5%. Businesses below the VAT threshold would be included. The draft expects a scheme "by Summer 2028". A review at least every 3 years.
+- **Something the papers disagree on.** The draft scheme gives £2 for campsites and caravan parks and £5 for all other accommodation types. The council's own page and its questions and answers give £2 for hostels as well. The page says so plainly and suggests hostel owners raise it in their answer. That line of the draft was also read by eye in the browser.
+- **Still not said, and shown as that:** a limit on nights, which earlier bookings would count, payment days, penalties, and how a guest would claim. Not yet read: the impact assessments, the Reinvestment Framework, the webinar slides and the Economic Analysis Report.
+- **Checked.** Proofread as plain text. The small sum tried on a phone-sized test browser. No broken links between our own pages. One line added to "What has changed". Book 3, chapter 7 (private folder) changed to match.
+- Money: nothing spent. Lab capital left: unchanged.
+
 ## 2026-12-01 (08:51 UTC): Host Rules Check, new pages for hosts in Falkirk and Dundee
 
 - **Two new pages** (the site has 20 now): "Falkirk visitor levy: what the draft scheme proposes" and "Dundee visitor levy: the two options the council consulted on". Until today the site had two lines on each council.

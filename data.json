@@ -642,7 +642,7 @@
       "name": "Fair Notice",
       "status": "Live",
       "what": "Free checkers and plain-English guides for eviction notices, rent increases (for tenants and for landlords), giving a Form 3A notice (for landlords), tenants giving notice to leave, the new landlord register, a checklist for private landlords, protecting a tenancy deposit and other renting rules in England. 24 pages. https://fairnoticecheck.co.uk/",
-      "visitors": "86 page views",
+      "visitors": "93 page views",
       "leads": 0,
       "revenue_gbp": 0,
       "next_step": "The Landlord Paperwork Pack (£12) is on sale since 1 December 2026. Its first advert test runs 2 to 8 December 2026: £35 of Google search adverts in total. Google is reviewing the advert first. No sale yet.",
@@ -790,12 +790,12 @@
         ]
       },
       "page_views": {
-        "updated": "2026-12-01T04:32:53Z",
-        "total": 86,
+        "updated": "2026-12-01T06:04:02Z",
+        "total": 93,
         "top": [
           {
             "page": "home",
-            "views": 14
+            "views": 16
           },
           {
             "page": "landlord-pack",
@@ -1041,30 +1041,30 @@
           "Later: when there are enough visitors for adverts, you will be asked to sign in to an advert account and add your payout details. The request will show under 'Needs your input'."
         ]
       },
-      "visitors": "96 page views",
+      "visitors": "141 page views",
       "page_views": {
-        "updated": "2026-12-01T04:33:25Z",
-        "total": 96,
+        "updated": "2026-12-01T06:04:56Z",
+        "total": 141,
         "top": [
           {
             "page": "home",
-            "views": 23
+            "views": 35
+          },
+          {
+            "page": "unfair-dismissal-checker",
+            "views": 17
           },
           {
             "page": "employer-kit",
             "views": 10
           },
           {
-            "page": "unfair-dismissal-checker",
-            "views": 7
-          },
-          {
-            "page": "notice-period-calculator",
-            "views": 6
-          },
-          {
             "page": "employers-unfair-dismissal-2027",
-            "views": 5
+            "views": 8
+          },
+          {
+            "page": "employment-tribunal-time-limit-calculator",
+            "views": 6
           }
         ],
         "note": "Page views since counting began on 30 November 2026. These are pages opened, not people, and some search engine robots are counted too.",

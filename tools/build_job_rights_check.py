@@ -523,6 +523,7 @@ ALL_PAGES = [
     ("extend-probation-period/", "Extending a probation period: the rules, the timing and the letter"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
+    ("written-warning-letter/", "Written warning letter: what the Acas Code says it must set out"),
     ("how-to-dismiss-an-employee-fairly/", "How to dismiss an employee fairly: the steps in the Acas Code"),
     ("unfair-dismissal-changes-2027/", "Compensation limit, written reasons and time limits: the other changes"),
     ("employment-tribunal-time-limit-calculator/", "Employment tribunal time limit calculator"),
@@ -4455,7 +4456,7 @@ g_fd = f"""
 <h2>Warnings before a dismissal</h2>
 <ul>
 <li><b>A first written warning.</b> The Code says that where misconduct is confirmed, or performance is unsatisfactory, it is usual to give the employee a written warning.</li>
-<li><b>A final written warning.</b> The Code says a further act of misconduct, or a failure to improve within a set period, would normally result in a final written warning. If the first problem is serious enough, it may be appropriate to go straight to one.</li>
+<li><b>A final written warning.</b> The Code says a further act of misconduct, or a failure to improve within a set period, would normally result in a final written warning. If the first problem is serious enough, it may be appropriate to go straight to one. What a warning letter should say: <a href="../written-warning-letter/">written warning letter</a>.</li>
 <li><b>What a warning says.</b> The Code says it should set out the misconduct or poor performance, the change needed and by when, how long the warning will remain current, and what could happen if things do not improve.</li>
 <li><b>Three meetings on GOV.UK.</b> GOV.UK describes a first meeting and a first written warning, then a second meeting and a final written warning with a new plan and timescales, then a third meeting where dismissal is possible. It says you must tell the employee of your final decision, whatever it is.</li>
 <li><b>When Acas says dismissal can follow.</b> Acas gives two cases: gross misconduct, or the procedure has had to be repeated and the employee already had a final written warning.</li>
@@ -4739,6 +4740,108 @@ guide("probation-dismissal-letter/",
                     f'the <a href="{SRC["acas_code"]}" rel="noopener">Acas Code of Practice on disciplinary and grievance procedures</a>, '
                     f'Acas on <a href="{SRC["acas_probation_process"]}" rel="noopener">a fair probation process</a>, and GOV.UK on '
                     f'<a href="{SRC["govuk_dismissal"]}" rel="noopener">dismissal rights</a>. Checked on {PDL_CHECKED}. '
+                    f'The change on 1 January 2027 is from <a href="{SRC["employer"]}" rel="noopener">business.gov.uk</a>, checked on {CHECKED}.</p>'))
+
+# ----- Guide: written warning letter (what the Acas Code says it must set out), for small employers -----
+# Facts: the Acas step 5 page ("Last updated 4 December 2025") read again at about 22:18 UTC on 1 December 2026: the
+# six points a first or final written warning should say, the outcome in writing, the appeal; facts.json "fair_dismissal"
+# (the Code, paragraphs 19 to 21 and 26 to 29, read on 1 December 2026). The order of the letter is the site's own.
+WWL_CHECKED = "1 December 2026"
+WWL_SAYS = ["what the misconduct or performance issue is", "the changes needed, with a timescale",
+            "what could happen if the changes are not made",
+            "what could happen if there is further misconduct or no improvement to performance",
+            "how long the warning will stay in place",
+            "any support or training the employer will provide, if related to a performance issue"]
+WWL_LIST = "\n".join(f"<li>{e(x)}</li>" for x in WWL_SAYS)
+g_wwl = f"""
+<h1>Written warning letter: what the Acas Code says it must set out</h1>
+<p class="lead">After a formal disciplinary meeting, a written warning is the usual outcome where misconduct is confirmed or performance has not been good enough. Acas lists six things a first or final written warning should say. This page sets them out, adds our own suggestions for the letter, and covers final warnings, appeals and what happens if nothing improves. For employers in England, Scotland and Wales.</p>
+<dl class="facts">
+<div><dt>Outcome in writing?</dt><dd>Yes, as soon as possible</dd></div>
+<div><dt>How long it lasts</dt><dd>You decide, and the letter must say</dd></div>
+<div><dt>Right of appeal</dt><dd>Offer it</dd></div>
+<div><dt>Final warning first?</dt><dd>Only if it is serious enough</dd></div>
+</dl>
+{shop.try_line(SITE_ID, "../")}
+
+<h2>When a written warning fits</h2>
+<ul>
+<li><b>After the meeting, not before.</b> The Acas Code says to decide after the meeting whether disciplinary or other action is justified, and to tell the employee in writing.</li>
+<li><b>The usual first step.</b> The Code says that where misconduct is confirmed or performance is unsatisfactory, it is usual to give a written warning.</li>
+<li><b>Then a final written warning.</b> The Code says a further act or failure to improve within a set period would normally result in a final written warning. If the first misconduct or performance is serious enough, it may be appropriate to go straight to a final written warning.</li>
+<li><b>Be consistent.</b> Acas says the employer should decide based on the findings from the investigation and meetings, what is fair and reasonable, and what their organisation has done in any similar cases before.</li>
+<li><b>Other outcomes.</b> Acas also describes no action, an informal warning (which some organisations call a verbal warning), other action such as demotion instead of dismissal, and dismissal.</li>
+</ul>
+
+<h2>The six things the warning should say</h2>
+<p>Acas says a first or final written warning should say:</p>
+<ul>
+{WWL_LIST}
+</ul>
+<p>The Code says the same in its own words: the nature of the problem, the change or improvement needed with a timescale, how long the warning will remain current, and the consequences of further misconduct or failure to improve.</p>
+
+<h2>What to put in the letter: our own list</h2>
+<p>This is our suggested order, built around the six points above. It is not official wording.</p>
+<ol>
+<li><b>Which warning it is:</b> a first written warning or a final written warning.</li>
+<li><b>The meeting:</b> the date, who was there, and that you considered what the employee said.</li>
+<li><b>The finding,</b> in plain words, with dates.</li>
+<li><b>The six points</b> Acas lists, each one stated clearly.</li>
+<li><b>Dates you can check:</b> the date the warning starts, the date it ends, and the date by which the change is needed.</li>
+<li><b>The right of appeal:</b> who to write to, and by when.</li>
+<li><b>A copy kept</b> on the employee's file, and a copy given to them.</li>
+</ol>
+
+<h2>How long a warning lasts</h2>
+<ul>
+<li>Acas and the Code say the warning should state how long it will stay in place. Neither gives a number of months, so it is for your own disciplinary policy.</li>
+<li>Write the end date in the letter, so there is no doubt later about whether it was still current.</li>
+</ul>
+
+<h2>Appeals</h2>
+<ul>
+<li><b>Offer it.</b> Acas says the employer should offer the employee the right of appeal, for example if they feel the outcome is too severe or that any stage of the procedure was wrong or unfair.</li>
+<li><b>Grounds in writing.</b> The Code says employees should let employers know the grounds for their appeal in writing.</li>
+<li><b>Someone new if possible.</b> The Code says appeals should be dealt with impartially and, wherever possible, by a manager who has not previously been involved.</li>
+<li><b>A companion.</b> The Code says workers have a statutory right to be accompanied at appeal hearings. See the <a href="../right-to-be-accompanied/">right to be accompanied</a>.</li>
+<li><b>The result in writing.</b> The Code says the employee should be told the result in writing as soon as possible.</li>
+</ul>
+
+<h2>If nothing improves</h2>
+<ul>
+<li>Acas says that if conduct or performance has not improved in the time set, the employer should repeat the disciplinary procedure.</li>
+<li>Acas says that not meeting the requirements of a final written warning in the time set could lead to dismissal. It gives two cases for dismissal: gross misconduct, or the procedure has had to be repeated and the employee already had a final written warning.</li>
+<li>Every step of a dismissal is on our page on <a href="../how-to-dismiss-an-employee-fairly/">dismissing an employee fairly</a>. Staff are due to be protected from unfair dismissal after 6 months in a job, not 2 years. {NOT_YET}</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "Acas says the outcome should be given in writing as soon as possible, and lists six things a written warning should say. The Code adds that the appeal result goes in writing too. So a warning is the note of the meeting, the warning letter itself, and, for a performance problem, a plan of what has to change and by when.", ["Letter: written warning", "Formal meeting notes", "Letter: concerns, with an improvement plan", "Letter: appeal meeting"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>How long a warning should last.</b> Only that the warning must say.</li>
+<li><b>How many days the employee has to appeal.</b> No number is given.</li>
+<li><b>What happens when a warning ends.</b> The pages we read do not say.</li>
+</ul>
+"""
+faq_wwl = [
+    ("What should a written warning letter include?",
+     "Acas says a first or final written warning should say what the misconduct or performance issue is, the changes needed with a timescale, what could happen if the changes are not made or there is further misconduct, how long the warning will stay in place, and any support or training for a performance issue."),
+    ("How long does a written warning last?",
+     "Neither the Acas Code nor the Acas guide gives a number of months. Both say the warning should state how long it will remain current, so the letter must give it."),
+    ("Can I give a final written warning straight away?",
+     "The Acas Code says that if the first misconduct or performance is sufficiently serious, it may be appropriate to move directly to a final written warning."),
+    ("Does an employee have the right to appeal a written warning?",
+     "Acas says the employer should offer the employee the right of appeal. The Code says appeals should be heard without unreasonable delay, by a manager not previously involved wherever possible, and the result given in writing."),
+    ("Is a verbal warning the same as a written warning?",
+     "No. Acas describes an informal warning, which some organisations call a verbal warning, as a separate outcome from a first or final written warning."),
+]
+guide("written-warning-letter/",
+      "Written warning letter: what the Acas Code says it must set out",
+      "The six things Acas says a first or final written warning should say, how long it lasts, appeals, and what happens if nothing improves. For employers in Great Britain.",
+      g_wwl, faq_wwl, [], "", checked=WWL_CHECKED,
+      sources_html=(f'<p>Sources: the Acas step-by-step guide on <a href="{SRC["acas_disc_outcome"]}" rel="noopener">deciding the outcome</a> (read again on {WWL_CHECKED}), '
+                    f'the <a href="{SRC["acas_code"]}" rel="noopener">Acas Code of Practice on disciplinary and grievance procedures</a> and '
+                    f'<a href="{SRC["acas_disc_fair"]}" rel="noopener">a fair procedure</a>. Checked on {WWL_CHECKED}. '
                     f'The change on 1 January 2027 is from <a href="{SRC["employer"]}" rel="noopener">business.gov.uk</a>, checked on {CHECKED}.</p>'))
 
 # ---------- Guide: neonatal care leave and pay ----------
@@ -9341,6 +9444,7 @@ home = f"""
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
 <a href="disciplinary-meeting-invitation-letter/"><b>Disciplinary meeting invitation letter</b>For employers: what the Acas Code says the letter must cover, the right to bring someone, the 5 working days rule, and what to do if they do not come. With the kit's letter.</a>
 <a href="probation-dismissal-letter/"><b>Probation dismissal letter</b>For employers: dismissing in the first months of a job, the notice, what to put in the letter, appeals, and why the first 6 months matter from 2027. With the kit's letters.</a>
+<a href="written-warning-letter/"><b>Written warning letter</b>For employers: the six things Acas says a first or final written warning should say, how long it lasts, appeals, and what happens next. With the kit's letter.</a>
 <a href="how-to-dismiss-an-employee-fairly/"><b>How to dismiss an employee fairly</b>The steps in the Acas Code of Practice: the facts, the letter, the meeting, the right to a companion, warnings and appeals. With a list to tick through.</a>
 <a href="employers-unfair-dismissal-2027/"><b>Small employers: before 1 January 2027</b>Which staff are covered on the day, December dismissals, probation, fair reasons and a short list to work through.</a>
 <a href="employment-tribunal-time-limit-calculator/"><b>Tribunal time limit calculator</b>The limit for most claims went from 3 months to 6 months on 1 October 2026. Pick the kind of claim, enter the date and see the last day to tell Acas.</a>

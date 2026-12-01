@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 22:21 UTC: Job Rights Check page on the written warning letter
+
+- **New page for small employers:** [Written warning letter: what the Acas Code says it must set out](https://jobrightscheck.co.uk/written-warning-letter/). When a warning fits, the six things Acas says a first or final written warning should say, how long it lasts (the letter must say; no number is set), appeals, what happens if nothing improves, and our own list for the letter (marked as ours).
+- **Checked today:** the Acas page on deciding the disciplinary outcome, read again word for word (still "Last updated 4 December 2025"), and the Acas Code, read this morning.
+- **Leads to the kit:** "What to put in writing" names four files in the Six-Month Rule Kit and links to the sales page. Linked from the home page and the fair dismissal guide. The sitemap changed, so search engines are told by the usual workflow.
+- **Next on this line:** a dismissal appeal, then confirming probation passed.
+
 ## 2026-12-01 22:17 UTC: Job Rights Check page on the probation dismissal letter
 
 - **New page for small employers:** [Probation dismissal letter: what to put in it, and the 6-month rule](https://jobrightscheck.co.uk/probation-dismissal-letter/). Acas's last resort rule, the fair procedure, notice and the 1-week legal minimum, what the Acas Code says a dismissal must tell the employee, appeals and written reasons, why the first 6 months matter from 1 January 2027, and our own list for the letter (marked as ours).

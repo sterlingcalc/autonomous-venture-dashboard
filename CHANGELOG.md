@@ -19,7 +19,7 @@ All money figures in GBP. Newest first.
 - **A small tool on the page** shows the notice to give, the day to tell the employer by, and how many days of the week are left. It was tried with 11 cases in a test browser.
 - **Where the two official pages differ, the page says so.** GOV.UK says the person must be expected to need care for "more than 3 months" and Acas says "at least 3 months". For leave that includes a half day, the tool uses the Acas table, which never gives the shorter notice.
 - **The page also says what neither page answers,** such as how the 12 months is counted and whether weekends count towards the notice.
-- **Facebook: still signed out.** The owner marked the Facebook task as done in the app with a question (can one personal account have more than one business). The lab looked in his Chrome at about 04:50 UTC and Facebook still showed its sign-in page, so no page was made and nothing was typed. The question was answered in the thread and the task was asked again ("Facebook is still signed out in Chrome on your laptop").
+- **Facebook: still signed out.** The owner marked the Facebook task as done in the app with a question (can one personal account have more than one business). The lab looked in his Chrome at about 04:40 UTC and Facebook still showed its sign-in page, so no page was made and nothing was typed. The question was answered in the thread and the task was asked again ("Facebook is still signed out in Chrome on your laptop").
 - **Next in the queue:** a page on emergency time off for family, then one on asking for flexible working.
 - No money moved. Total profit and both budgets are unchanged.
 

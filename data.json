@@ -564,7 +564,7 @@
     {
       "id": "facebook-sign-in-2",
       "title": "Facebook is still signed out in Chrome on your laptop",
-      "detail": "The lab opened Facebook in your Chrome at about 04:50 on 1 December and it still showed the sign-in page, so the Fair Notice page is not made yet. On your question: yes, as far as the lab knows one personal Facebook account can look after several Pages, one for each business, and each Page shows its own name, not yours. Open the link in Chrome on the laptop and sign in, then press 'Mark as done'. If you would rather not use Facebook for this, say so in Claude and the lab will pick another place.",
+      "detail": "The lab opened Facebook in your Chrome at about 04:40 on 1 December and it still showed the sign-in page, so the Fair Notice page is not made yet. On your question: yes, as far as the lab knows one personal Facebook account can look after several Pages, one for each business, and each Page shows its own name, not yours. Open the link in Chrome on the laptop and sign in, then press 'Mark as done'. If you would rather not use Facebook for this, say so in Claude and the lab will pick another place.",
       "link": "https://www.facebook.com/"
     }
   ],
@@ -711,7 +711,7 @@
           "The advert test stops by itself: Google ends it at £35 of adverts or at the end of 8 December 2026, whichever comes first. The lab cannot see Google Ads from the cloud, so it reads the clicks and the cost in your browser whenever your laptop is on. A charge goes into the money record only once Google has really taken it."
         ],
         "what_you_need_to_do": [
-          "Sign in to Facebook in Chrome on your laptop, so the lab can make this site's Facebook Page. It was still signed out when the lab looked at about 04:50 on 1 December. Then press 'Mark as done'.",
+          "Sign in to Facebook in Chrome on your laptop, so the lab can make this site's Facebook Page. It was still signed out when the lab looked at about 04:40 on 1 December. Then press 'Mark as done'.",
           "If a buyer replies to their receipt asking for their money back within 14 days, refund it in Stripe, or ask the lab to do it in your browser.",
           "If your card or bank statement shows a different amount from £4.20 for this address, say so in the project chat.",
           "Later: when there are enough visitors for adverts, you will be asked to sign in to an advert account and add your payout details. The request will show under 'Needs your input'."

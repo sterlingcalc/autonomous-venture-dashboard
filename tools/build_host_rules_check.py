@@ -1004,6 +1004,20 @@ LOOK["Falkirk"] = {"cls": "", "big": "Not decided", "lines": [
 LOOK["Dundee"] = {"cls": "", "big": "Not decided", "lines": [
     "Dundee City Council consulted in autumn 2026 on two options: £5 a room a night, or 5% of the nightly room rate, both for at most 7 nights.",
     "The council said in June 2026 that, if agreed, a levy would not be introduced until the summer of 2028."], "link": "", "linkText": ""}
+# Eight more Scottish councils, named on VisitScotland's page as having published information on a levy.
+# Nothing is agreed in any of them, and the lab has not read their own pages: the answer says both.
+EARLY_SHOWN = {"Comhairle nan Eilean Siar": "Comhairle nan Eilean Siar (Western Isles)"}
+EARLY = [EARLY_SHOWN.get(n, n) for n in SC["early_engagement_on_visitscotland"]]
+assert len(EARLY) == 8
+for _n, _shown in zip(SC["early_engagement_on_visitscotland"], EARLY):
+    _lines = [
+        "VisitScotland's page (last updated 9 September 2026) names " + _n + " under the heading \"" + SC["quotes"]["early_engagement_heading"] + "\", as one of the councils that have published information on the visitor levy.",
+        _n + " is not on that page's list of approved schemes, and not on its list of consultations. The page gives no rate and no start day for it.",
+        "The Scottish Government says a council must allow at least 18 months between announcing a new scheme and it coming into force.",
+        "We have not read the council's own pages. Councils can decide at any time, so check its website for the latest."]
+    if _n == "Aberdeenshire":
+        _lines.insert(2, "Aberdeenshire Council is a different council from Aberdeen City Council, whose levy starts on " + day(AB["start"]) + ". Each council decides for its own area.")
+    LOOK[_shown] = {"cls": "", "big": "No levy agreed on the national list. Early discussions only", "lines": _lines, "link": "", "linkText": ""}
 LOOK["Somewhere else in Scotland"] = {"cls": "", "big": "No approved levy on the national list", "lines": [
     "VisitScotland's list of approved schemes (last updated 9 September 2026) has five councils: Aberdeen, Edinburgh, Glasgow, Stirling and West Dunbartonshire.",
     "The Scottish Government says a council must allow at least 18 months between announcing a new scheme and it coming into force.",
@@ -1017,7 +1031,7 @@ LOOK["England"] = {"cls": "", "big": "No visitor levy law yet. One is planned", 
     "It would be a percentage of the accommodation cost, and the host would be the one who owes it.",
     "The government's response gives no start date and no rate. Each authority would decide.",
     "A national register for short-term lets is also planned. GOV.UK says it is expected to begin in March 2027."], "link": "england-visitor-levy-and-register/", "linkText": "Read the England guide"}
-ORDER = ["Edinburgh", "Glasgow", "Aberdeen", "Stirling", "West Dunbartonshire", "Highland", "Falkirk", "Dundee", "Somewhere else in Scotland",
+ORDER = ["Edinburgh", "Glasgow", "Aberdeen", "Stirling", "West Dunbartonshire", "Highland", "Falkirk", "Dundee"] + EARLY + ["Somewhere else in Scotland",
          "Cardiff", "Somewhere else in Wales", "England"]
 assert set(ORDER) == set(LOOK)
 LOOK_JS = """
@@ -1066,6 +1080,7 @@ home = f"""<h1>Does my place charge a visitor levy?</h1>
 <li><b>Highland:</b> consulting until 10 December 2026 on a fixed amount for each room for each night. Highland Council says: "{e(HQ["no_decision"])}" Its latest news page says councillors will consider the scheme in January 2027. See <a href="highland-visitor-levy/">our Highland page</a>.</li>
 <li><b>Falkirk:</b> the consultation on a draft scheme closed on 25 November 2026. Falkirk Council says: "{e(ND["falkirk"]["quotes"]["no_decision"])}"</li>
 <li><b>Dundee:</b> consulted in autumn 2026. Dundee City Council said in June 2026: "{e(ND["dundee"]["quotes"]["not_before"])}"</li>
+<li><b>Eight more Scottish councils:</b> VisitScotland's page (last updated 9 September 2026) lists {e(", ".join(EARLY[:-1]))} and {e(EARLY[-1])} under "{e(SC["quotes"]["early_engagement_heading"])}". It gives no rate or start day for any of them. Pick one in the box at the top of this page to see what that means.</li>
 <li><b>England:</b> no levy law yet. The UK government says: "{e(EN["quotes"]["intention"])}" Its response to the consultation gives no start date. A register for short-term lets is planned too. See <a href="england-visitor-levy-and-register/">our England page</a>.</li>
 </ul>
 <h2 id="how">How a levy comes in</h2>

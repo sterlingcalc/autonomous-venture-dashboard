@@ -416,7 +416,9 @@
       "act_2024": "The Visitor Levy (Scotland) Act was passed on 28 May 2024.",
       "fixed_amount_allowed": "allows local authorities to set the levy as a fixed amount, which can vary by area or purpose",
       "returns_by_stay_date": "requires that returns are based on the date of the stay, not the date the accommodation was sold",
-      "records_and_returns": "You must keep accurate records of all levy charge transactions and submit returns as required to the local authority."
+      "records_and_returns": "You must keep accurate records of all levy charge transactions and submit returns as required to the local authority.",
+      "early_engagement_heading": "Early engagement on possible visitor levy schemes",
+      "early_engagement_intro": "Those who have so far published information on the visitor levy include:"
     },
     "amendment_act_2026": "The Scottish Government's page says the Visitor Levy (Amendment) (Scotland) Bill was passed by the Scottish Parliament on 24 March 2026 and received Royal Assent on 21 May 2026. It lets a council set the levy as a fixed amount.",
     "payment_platform": "visitorlevy.scot is the national online service hosts use to send returns and pay their council. It was built by the Improvement Service with the councils.",
@@ -446,7 +448,8 @@
     ],
     "official_pages_do_not_say": [
       "Argyll and Bute is not mentioned on the VisitScotland page."
-    ]
+    ],
+    "early_engagement_note": "Read again on 1 December 2026. VisitScotland's page (last updated 9 September 2026) names these eight councils under the heading quoted above. It gives no dates, rates or decisions for them. The lab has not read the eight councils' own pages."
   },
   "edinburgh": {
     "_read": "2026-12-01",

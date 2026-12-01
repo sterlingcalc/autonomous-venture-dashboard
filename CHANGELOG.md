@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (08:33 UTC): Host Rules Check, eight more Scottish councils get their own answer
+
+- The "Where is your place to stay?" box on the Host Rules Check home page now has 20 choices. Eight were added: Aberdeenshire, Comhairle nan Eilean Siar (Western Isles), Dumfries and Galloway, East Ayrshire, Fife, Moray, Orkney and South Ayrshire.
+- **Where they come from.** VisitScotland's page on the visitor levy (last updated 9 September 2026, read again today) names these eight under "Early engagement on possible visitor levy schemes", as councils that have published information on a levy. It gives no rate, no start day and no decision for any of them.
+- **What a host there is told.** No levy is agreed on the national list; what VisitScotland's page says and does not say; that a council must leave at least 18 months between announcing a scheme and starting it; and, plainly, that we have not read that council's own pages yet. Aberdeenshire's answer also says it is a different council from Aberdeen City, whose levy starts on 1 April 2027.
+- The eight are also named under "Places still deciding" on the home page. No new guide page was added.
+- Tried in a phone-sized test browser: all 20 choices give an answer, with no errors.
+- **A link the weekly check questioned.** The hourly run's first link check reported that one VisitScotland document linked from this site answered "not found" from GitHub's machines. Opened with the lab's page reader a few minutes later it was there as normal, so the link stays as it is.
+- **Next in the queue:** read each of the eight councils' own pages, so the answers can say what the council itself says.
+- No money moved.
+
 ## 2026-12-01 (08:26 UTC): the three websites now point to each other
 
 - The Fair Notice and Job Rights Check home pages each have one new line pointing to Host Rules Check, and the Host Rules Check home page has one line pointing to both of them.

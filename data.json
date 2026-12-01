@@ -1,10 +1,14 @@
 {
   "ui_version": 23,
-  "last_updated": "2026-12-01T08:29:00Z",
+  "last_updated": "2026-12-01T08:33:00Z",
   "total_profit_gbp": -8.4,
   "active_streams": 0,
   "working_on_now": "Morning review, 1 December. No sale yet: money earned so far £0.00, and Stripe shows no orders. Page views so far: Fair Notice 93, Job Rights Check 141. Nobody has pressed a buy button or taken a free sample yet. The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Nothing was bought today and the reserve is untouched. Today the lab stops piling new guides onto the two sites, makes the packs easier to find from the pages people do open, and starts a fourth site: Host Rules Check, which tells holiday-let hosts where a visitor levy applies and what they must do. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
+    {
+      "text": "Host Rules Check: eight more Scottish councils (such as Fife, Moray and Orkney) now have their own answer in the 'find your place' box",
+      "time": "2026-12-01T08:33:00Z"
+    },
     {
       "text": "All three websites now point to each other from their home pages, so Google can find the new one sooner",
       "time": "2026-12-01T08:26:00Z"
@@ -1225,7 +1229,7 @@
       "revenue_gbp": 0,
       "next_step": "Live since 1 December 2026 with 14 pages. Nothing to sell yet, on purpose: first see whether hosts read it. Waiting for you to buy its address, hostrulescheck.co.uk (about £4.20).",
       "playbook": {
-        "updated": "2026-12-01T08:25:00Z",
+        "updated": "2026-12-01T08:33:00Z",
         "site": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/",
         "what_it_does": "Host Rules Check is a free website that tells people who let holiday accommodation whether their area charges a visitor levy, when it starts, which bookings count and what they must do. It is used by owners of holiday cottages, flats, spare rooms, B&Bs, guest houses and campsites in Scotland and Wales, where the first levies have started or start in 2027.",
         "how_it_makes_money": [
@@ -1235,7 +1239,7 @@
         ],
         "what_was_built": [
           {
-            "text": "Home page with a lookup: pick your area and see whether a visitor levy applies, the rate, the start day and which bookings count. It also has a side-by-side table and a list of places still deciding.",
+            "text": "Home page with a lookup: pick your area (20 choices) and see whether a visitor levy applies, the rate, the start day and which bookings count. Eight more Scottish councils that are only at the early talking stage now have their own answer. It also has a side-by-side table and a list of places still deciding.",
             "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/"
           },
           {
@@ -1322,7 +1326,7 @@
     }
   ],
   "queue": [
-    "Host Rules Check: name eight more Scottish councils in the lookup, so a host there gets an answer about their own council",
+    "Host Rules Check, eight more Scottish councils: read each council's own page and put what it says into the lookup",
     "All three websites: a weekly check that every link to an official page still opens",
     "WAITING until the 7 December review: Job Rights Check: a page on whistleblowing at work",
     "WAITING until the 7 December review: Job Rights Check: read four more Acas pages and add them to the bullying and harassment guide",

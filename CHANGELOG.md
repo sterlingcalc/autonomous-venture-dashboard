@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 22:53 UTC: Job Rights Check page on a letter of concern
+
+- **New page for small employers:** [Letter of concern: raising a problem informally first](https://jobrightscheck.co.uk/informal-warning-letter-of-concern/). What Acas says about talking informally first, support before anything formal and keeping a record; why an informal letter is not a formal warning; when the right to a companion applies; and our own list for the letter (marked as ours).
+- **Checked today:** the Acas Code of Practice on disciplinary and grievance procedures (its foreword and paragraphs 13, 19 and 21) and Acas "Problems with an employee's performance" (last updated 23 June 2026).
+- **Leads to the kit:** "What to put in writing" names four files in the Six-Month Rule Kit, led by its letter about concerns with an improvement plan, and links to the sales page. Linked from the home page and the improvement plan page. The sitemap changed, so search engines are told by the usual workflow.
+- **Next on this line:** a dismissal letter with notice.
+
 ## 2026-12-01 22:51 UTC: upkeep, links checked after six new pages
 
 - **Link check started by hand** after the six new pages of the last half hour: 625 pages on other websites asked for, 599 opened, none not found and none withdrawn. 25 would not answer a robot (the usual council sites, which say nothing about whether a page is there). Links between our own pages: nothing to put right.

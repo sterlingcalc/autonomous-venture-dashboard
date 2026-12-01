@@ -525,6 +525,7 @@ ALL_PAGES = [
     ("probation-plan-for-new-starter/", "Probation plan for a new starter: what to set out on day one"),
     ("continuous-employment-six-months/", "When the 6 months starts: continuous employment explained"),
     ("written-reasons-for-dismissal-letter/", "Written reasons for dismissal: the employer's letter and the 14 days"),
+    ("informal-warning-letter-of-concern/", "Letter of concern: raising a problem informally before a warning"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -4623,6 +4624,82 @@ guide("written-reasons-for-dismissal-letter/",
                     f'<a href="{SRC["leg_era1996_s93"]}" rel="noopener">section 93</a>, and GOV.UK <a href="{SRC["govuk_dismissal"]}" rel="noopener">Dismissal: your rights</a>. Checked on {WR_CHECKED}. '
                     f'The fall to 6 months is on <a href="{SRC["employer"]}" rel="noopener">business.gov.uk</a>, checked on {CHECKED}.</p>'))
 
+# ----- Guide: a letter of concern (an informal warning) before any formal step -----
+# Facts: the Acas Code of Practice on disciplinary and grievance procedures (published 11 March 2015, its foreword and
+# paragraphs 7, 13, 19 and 21) and Acas "Problems with an employee's performance" (23 June 2026), read at about
+# 22:55 UTC on 1 December 2026. The letter's order and the tips are the site's own.
+LC_CHECKED = "1 December 2026"
+g_lc = f"""
+<h1>Letter of concern: raising a problem informally first</h1>
+<p class="lead">Before a formal warning, many problems with conduct or performance can be sorted out with a private conversation, confirmed in a short letter. Acas says employers should talk informally first. This page sets out what Acas says, how informal action differs from a formal warning, and our own suggestions for the letter. For employers in England, Scotland and Wales.</p>
+<dl class="facts">
+<div><dt>Informal first</dt><dd>Acas says talk informally first</dd></div>
+<div><dt>A formal warning?</dt><dd>No. It comes only after the formal steps</dd></div>
+<div><dt>Right to a companion</dt><dd>Where a meeting could lead to a formal warning</dd></div>
+<div><dt>Keep a record</dt><dd>Of every conversation about performance</dd></div>
+</dl>
+{shop.try_line(SITE_ID, "../")}
+
+<h2>What Acas says</h2>
+<ul>
+<li><b>Informal first.</b> Acas says employers should talk to employees informally first if there are problems with their conduct, as this can help to resolve the problem more quickly and avoid formal procedures.</li>
+<li><b>A quiet word.</b> The foreword to the Acas Code says many potential disciplinary or grievance issues can be resolved informally, and that a quiet word is often all that is required. Where an issue cannot be resolved informally, it may be pursued formally.</li>
+<li><b>Help them improve.</b> For performance, Acas says employers should take steps to try to help someone improve before starting a formal disciplinary procedure, for example support such as coaching or mentoring, and training.</li>
+<li><b>Keep a record.</b> Acas says it is important for employers to keep a record of any conversations they have with employees about performance. The Code's foreword says employers would be well advised to keep a written record of any disciplinary cases they deal with.</li>
+</ul>
+
+<h2>Informal is not a formal warning</h2>
+<ul>
+<li><b>A formal warning comes later.</b> The Code says that where misconduct is confirmed or performance is found unsatisfactory, it is usual to give a written warning, and that a warning should set out the problem, the change needed and the timescale. That follows the formal steps: an investigation, a letter, a meeting. See the <a href="../written-warning-letter/">written warning letter</a>.</li>
+<li><b>A companion.</b> The Code says workers have a statutory right to be accompanied where a disciplinary meeting could result in a formal warning or other disciplinary action. So if your meeting could end in a formal warning, treat it as a formal meeting. See the <a href="../right-to-be-accompanied/">right to be accompanied</a>. That last step is our own reading.</li>
+<li><b>If it does not work.</b> Acas says that if informal steps do not work, employers could consider a performance improvement plan. See the <a href="../performance-improvement-plan/">performance improvement plan</a>, and for misconduct the <a href="../disciplinary-meeting-invitation-letter/">disciplinary meeting invitation letter</a>.</li>
+</ul>
+
+<h2>What to put in the letter: our own list</h2>
+<p>No official page gives wording for an informal letter. This order is our own suggestion.</p>
+<ol>
+<li><b>That it follows your conversation,</b> with its date, and that it is <b>informal and not a disciplinary warning.</b></li>
+<li><b>The concern,</b> in plain facts: what happened, or which standard is not being met, with examples and dates.</li>
+<li><b>What good looks like:</b> the standard expected, in terms they can check for themselves.</li>
+<li><b>The support you will give,</b> such as training, coaching or a change to how work is set.</li>
+<li><b>A date to talk again,</b> to see how things are going.</li>
+<li><b>What may happen if things do not improve:</b> that you may then use the formal procedure. Keep it calm and factual.</li>
+<li><b>An invitation to reply,</b> and to raise anything that is affecting their work.</li>
+</ol>
+
+<h2>Our own tips</h2>
+<ul>
+<li>Talk first, in private, and write afterwards. The letter confirms the conversation; it does not replace it.</li>
+<li>Ask whether anything is behind the problem, such as health, caring or something at work. It may change what support fits.</li>
+<li>Keep a copy with your notes, and put the follow-up date in your diary.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "Acas says to talk informally first and to keep a record of every conversation about performance, and the Code says a formal warning comes only after the formal steps. So the writing that helps is a short letter confirming the conversation, the support and a date to review, and notes of each meeting after it.", ["Letter: concerns, with an improvement plan", "Formal meeting notes", "Letter: invitation to a formal meeting, with the right to be accompanied", "Fair dismissal checklist to tick through before any decision"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>Set wording</b> for an informal letter, or the words "letter of concern".</li>
+<li><b>How long to give</b> before moving to formal steps. Acas speaks of a reasonable timeline in an improvement plan.</li>
+<li><b>Whether informal notes count</b> in a later warning. Keep them factual either way.</li>
+</ul>
+"""
+faq_lc = [
+    ("Should an employer deal with a problem informally first?",
+     "Acas says employers should talk to employees informally first if there are problems with their conduct, as this can help to resolve the problem more quickly and avoid formal procedures. The foreword to the Acas Code says a quiet word is often all that is required."),
+    ("Is a letter of concern a disciplinary warning?",
+     "Not if it is informal. The Acas Code says a written warning is usual where misconduct is confirmed or performance is found unsatisfactory after the formal steps. An informal letter should say clearly that it is not a disciplinary warning."),
+    ("Does an employee have a right to be accompanied at an informal meeting?",
+     "The Acas Code says the statutory right applies where a disciplinary meeting could result in a formal warning or other disciplinary action. If a meeting could end in a formal warning, treat it as a formal meeting."),
+    ("What if informal action does not work?",
+     "Acas says that if informal steps do not work, employers could consider a performance improvement plan, and the formal disciplinary procedure can follow. The Code's foreword says an issue that cannot be resolved informally may be pursued formally."),
+]
+guide("informal-warning-letter-of-concern/",
+      "Letter of concern: raising a problem informally before a warning",
+      "For employers: what Acas says about dealing with conduct or performance informally first, how it differs from a formal warning, the right to a companion, and what to put in a letter of concern.",
+      g_lc, faq_lc, [], "", checked=LC_CHECKED,
+      sources_html=(f'<p>Sources: the <a href="{SRC["acas_code"]}" rel="noopener">Acas Code of Practice on disciplinary and grievance procedures</a> (its foreword and paragraphs 13, 19 and 21), '
+                    f'and Acas on <a href="{SRC["acas_perf_problems"]}" rel="noopener">problems with an employee\'s performance</a>. Checked on {LC_CHECKED}.</p>'))
+
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
 # procedures, three parts of the Acas step-by-step guide, the Acas pages about the updated Code, and four GOV.UK pages.
@@ -5205,7 +5282,7 @@ g_pip = f"""
 <ul>
 <li><b>Find the cause.</b> Acas says that if there are problems with someone's performance at work, employers should try to understand why.</li>
 <li><b>Support first.</b> For a problem with ability, Acas says the employer could help the employee improve by offering support, for example through coaching or mentoring, and training.</li>
-<li><b>Before anything formal.</b> Acas says employers should take steps to try to help someone improve before starting a formal disciplinary procedure.</li>
+<li><b>Before anything formal.</b> Acas says employers should take steps to try to help someone improve before starting a formal disciplinary procedure. A first step is often a private talk, confirmed in a <a href="../informal-warning-letter-of-concern/">letter of concern</a>.</li>
 <li><b>Disability.</b> Acas says that if an employee has a disability, employers must make reasonable adjustments, for example giving more time for written tasks, adjusting shift patterns or providing specialist equipment.</li>
 <li><b>Illness.</b> Acas says that if sickness prevents an employee doing their job, the employer should take steps to support them back to work, and that dismissing someone because illness prevents them doing their job should be a last resort.</li>
 </ul>
@@ -10055,6 +10132,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="informal-warning-letter-of-concern/"><b>Letter of concern</b>For employers: raising conduct or performance informally first, how it differs from a formal warning, and what to put in the letter. With the kit's letter.</a>
 <a href="written-reasons-for-dismissal-letter/"><b>Written reasons for dismissal</b>For employers: who can ask, the 14 days, the pregnancy and maternity rule, two weeks' pay if you fail, and what to put in the letter. With the kit's letter.</a>
 <a href="continuous-employment-six-months/"><b>When the 6 months starts</b>For employers: when continuous employment starts, which weeks count, and how statutory notice can move the end date. With the kit's start dates tracker.</a>
 <a href="probation-plan-for-new-starter/"><b>Probation plan for a new starter</b>For employers: what Acas says to set out on day one, what the written statement must say, and our own suggested plan. With the kit's plan.</a>

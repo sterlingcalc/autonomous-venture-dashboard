@@ -127,10 +127,15 @@ a.buy:hover{filter:brightness(1.08)}
 """
 
 
+# Pages where the box is left off, because an advert would be out of place: a page read by someone whose
+# partner has just died is no place to sell dismissal letters. The menu link stays.
+NO_BOX = {"bereaved-partners-paternity-leave/"}
+
+
 def cta(site, up, path):
     """A small box on every other page of the site that points at the sales page. Empty until the pack is on sale."""
     c = CFG[site]
-    if not on_sale(site) or path.startswith(c["folder"] + "/"):
+    if not on_sale(site) or path.startswith(c["folder"] + "/") or path in NO_BOX:
         return ""
     t = COPY[site]
     return (f'<aside class="shop"><b class="who">{e(t["who"])}</b>'

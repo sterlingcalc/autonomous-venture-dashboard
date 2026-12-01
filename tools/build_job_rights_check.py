@@ -509,6 +509,7 @@ ALL_PAGES = [
     ("shared-parental-leave-pay-calculator/", "Shared parental leave and pay calculator: how many weeks can we share?"),
     ("adoption-pay-leave-calculator/", "Adoption pay and leave calculator: how much statutory adoption pay will I get?"),
     ("neonatal-care-leave-pay-calculator/", "Neonatal care leave and pay calculator: how many weeks can I take?"),
+    ("bereaved-partners-paternity-leave/", "Bereaved partner's paternity leave: time off if your child's other parent dies"),
 ]
 
 # A short pointer to the neonatal care page, shown on the maternity, paternity, shared parental and adoption pages.
@@ -2854,7 +2855,7 @@ g11 = f"""
 <li>You can take any leave you booked before losing the baby. If you still have leave left to book, you must do this within 8 weeks of the death.</li>
 <li>GOV.UK says you may also be eligible for Statutory Parental Bereavement Pay and Leave.</li>
 <li>Acas says employees are not entitled to statutory paternity leave after a miscarriage.</li>
-<li><b>If the mother dies:</b> Acas describes "bereaved partner's paternity leave", which gives eligible fathers and partners up to 52 weeks' unpaid leave. We did not read its own page, so this page does not cover it. See <a href="{SRC["acas_paternity"]}" rel="noopener">Acas</a>.</li>
+<li><b>If the mother dies:</b> "bereaved partner's paternity leave" gives eligible fathers and partners up to 52 weeks' unpaid leave in the child's first year. See our <a href="../bereaved-partners-paternity-leave/">guide to bereaved partner's paternity leave</a>.</li>
 </ul>
 
 <h2 id="adoption">If you are adopting, or having a baby through a surrogate</h2>
@@ -4633,6 +4634,264 @@ guide("neonatal-care-leave-pay-calculator/",
       f"Free UK neonatal care leave and pay calculator. Enter the dates your baby was in neonatal care to see the weeks of leave built up (up to 12), the pay ({NC_RATE} a week or 90% of pay) and the last day to take it.",
       g_nc, faq_nc, [], NEONATAL_JS, checked=NC_CHECKED, sources_html=NC_SOURCES)
 
+# ---------- Guide: bereaved partner's paternity leave ----------
+# How the tool counts (see "bereaved_partner" in facts.json):
+#  - The death must be on or after 6 April 2026, and before the child's first birthday (or the first
+#    anniversary of the placement).
+#  - The leave can start the day after the death.
+#  - The most shown is 52 weeks (364 days) from the first day of leave.
+#  - The last day shown is the first birthday or anniversary (GOV.UK's guide for employees). The employer guide
+#    and Acas say "within 52 weeks", which can be a day or two earlier: the result says so every time.
+#  - If the death was less than 14 days before that day, the leave is up to 2 weeks and ends within 14 days of
+#    the death: the tool shows the 14th day after the death.
+#  - "The first 8 weeks after the death" is counted as 56 days from the day after the death. The official pages
+#    do not say how it is counted to the day, and the result says "by our count".
+BP = facts["bereaved_partner"]
+BP_CHECKED = "1 December 2026"
+BP_NOT = "\n".join(f"<li>{e(x)}</li>" for x in BP["official_pages_do_not_say"])
+BP_DIFFER = "\n".join(f"<li>{e(x)}</li>" for x in BP["where_the_pages_differ"])
+BEREAVED_JS = DATE_JS + """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var FROM=parseDay('__FROM__'),SHORT=__SHORT__,INF=__INF__;
+function box(cls,big,items){
+  var h='<div class="result '+cls+'"><div class="big">'+big+'</div>';
+  if(items&&items.length)h+='<ul>'+items.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>';
+  $('bout').innerHTML=h+'</div>';$('bout').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+$('bgo').addEventListener('click',function(){
+  var born=parseDay($('bborn').value),died=parseDay($('bdied').value),adopt=$('bkind').value==='adopt';
+  var day1=adopt?'the first anniversary of the placement':'the child\\'s first birthday';
+  if(!born||!died){box('warn','Enter both dates',['The tool needs the day '+(adopt?'the child was placed with you':'the child was born')+' and the day your partner died.']);return;}
+  if(died<born){box('warn','Check the dates',['The day of the death is before the day '+(adopt?'of the placement':'of the birth')+'. If that is right, this tool cannot work it out. '+ADV]);return;}
+  if(died<FROM){box('bad','This leave does not cover deaths before 6 April 2026',['GOV.UK says the mother, main adopter or main intended parent must have died on or after 6 April 2026.','Other leave may apply. See the guides linked further down this page. '+ADV]);return;}
+  var first=addMonths(born,12);
+  if(died>=first){box('bad','This leave is for the child\\'s first year',['GOV.UK says the child must be less than a year old, or have been in your care for less than a year. By our count '+day1+' was '+nice(first)+', which is on or before the day of the death.','Other leave may apply. '+ADV]);return;}
+  var start=addDays(died,1),gap=Math.round((first-died)/86400000),items=[],last,big;
+  if(gap<SHORT){
+    last=addDays(died,SHORT);
+    big='Up to 2 weeks of leave';
+    items.push('<b>The death was less than 14 days before '+day1+'.</b> GOV.UK says you can then take up to 2 weeks of leave, and the leave must end within 14 days of the death.');
+    items.push('<b>Earliest start: '+nice(start)+',</b> the day after the death.');
+    items.push('<b>Last day, by our count: '+nice(last)+',</b> the 14th day after the death.');
+  }else{
+    last=first;
+    var days=Math.round((last-start)/86400000)+1,w=Math.floor(days/7),r=days%7,capped=days>364;
+    if(capped){last=addDays(start,363);w=52;r=0;}
+    big='Up to '+w+(w===1?' week':' weeks')+(r?' and '+r+(r===1?' day':' days'):'')+' of leave, by our count';
+    items.push('<b>Earliest start: '+nice(start)+',</b> the day after the death.');
+    if(capped)items.push('<b>Last day: '+nice(last)+',</b> the end of 52 weeks from the first day. 52 weeks is the most the law gives.');
+    else items.push('<b>Last day: '+nice(last)+',</b> '+day1+'. GOV.UK\\'s guide for employees says the leave must finish by the end of that day.');
+    items.push('<b>Plan for a day or two less if you need every day.</b> GOV.UK\\'s guide for employers and Acas say "within 52 weeks" of the '+(adopt?'placement':'birth')+', and 52 weeks is 364 days. Agree the last day with your employer in writing.');
+    items.push('<b>You choose how much to take,</b> up to that day. It has to be one single block.');
+  }
+  var inf=addDays(died,INF*7),today=parseDay(todayStr());
+  if(today<=inf)items.push('<b>Until '+nice(inf)+', by our count, you are in the first 8 weeks after the death.</b> To start leave in that time you only have to tell your employer before you are due to start work on the first day of leave. A phone call, a text or telling them in person is enough.');
+  else items.push('<b>The first 8 weeks after the death ended on '+nice(inf)+', by our count.</b> To start leave now, tell your employer in writing at least a week before the first day.');
+  items.push('<b>The leave is unpaid by law.</b> Your employer can choose to pay. Check your contract and any staff handbook.');
+  items.push('<b>You must be an employee</b> in England, Scotland or Wales, with the main caring responsibility for the child. It does not matter how long you have been in the job.');
+  box('',big,items);
+});
+function todayStr(){var t=new Date();return t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2);}
+var ADV='For advice, call the <a href="__ACAS__" rel="noopener">Acas</a> helpline.';
+$('bkind').addEventListener('change',function(){$('bbornlabel').textContent=$('bkind').value==='adopt'?'The day the child was placed with you':'The day the child was born';});
+})();
+"""
+BEREAVED_JS = (BEREAVED_JS.replace("__FROM__", BP["deaths_on_or_after"]).replace("__SHORT__", str(BP["short_window_days"]))
+               .replace("__INF__", str(BP["informal_notice_weeks"])).replace("__ACAS__", SRC["acas_bppl"]))
+g_bp = f"""
+<h1>Bereaved partner's paternity leave: time off if your child's other parent dies</h1>
+<p class="lead">If your child's mother, or the main adopter, dies in the child's first year, the law in England, Scotland and Wales gives the father or partner up to 52 weeks of leave from work to care for the child. It began for deaths on or after 6 April 2026. This page sets out who can take it, how to tell an employer and what an employer has to do, in plain English.</p>
+<dl class="facts">
+<div><dt>How long</dt><dd>Up to {BP["most_weeks"]} weeks, in one block</dd></div>
+<div><dt>Pay</dt><dd>Unpaid by law. An employer can choose to pay</dd></div>
+<div><dt>Time in the job</dt><dd>None needed. It is a right from day one</dd></div>
+<div><dt>Take it by</dt><dd>The child's first birthday</dd></div>
+</dl>
+
+<div class="card" id="bereaved-tool">
+<h2 style="margin-top:0">Work out the dates</h2>
+<label for="bkind">Is this a birth or an adoption?</label>
+<select id="bkind">
+<option value="birth">A birth (including a baby born through a surrogate)</option>
+<option value="adopt">An adoption</option>
+</select>
+<label for="bborn" id="bbornlabel">The day the child was born</label>
+<input type="date" id="bborn">
+<label for="bdied">The day your partner died</label>
+<input type="date" id="bdied">
+<button id="bgo" type="button">Show the dates</button>
+<div id="bout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h2>What it is</h2>
+<ul>
+<li>GOV.UK says: "You may be able to get unpaid time off work to look after your child if the mother, main adopter or main intended parent of your child dies."</li>
+<li>It applies when the death was <b>on or after 6 April 2026</b>.</li>
+<li>Acas says the law is the Bereaved Partner's Paternity Leave Regulations 2026.</li>
+<li>It is separate from the 1 or 2 weeks of ordinary paternity leave. See our <a href="../paternity-pay-calculator/">paternity pay calculator</a> for that.</li>
+</ul>
+
+<h2>Who can take it</h2>
+<p>GOV.UK says you must be one of these:</p>
+<ul>
+<li>the child's father</li>
+<li>the husband, wife, civil partner or partner of the mother</li>
+<li>the husband, wife, civil partner or partner of the main adopter or intended parent</li>
+</ul>
+<p>And all of these must be true:</p>
+<ul>
+<li>the child is <b>less than a year old</b>, or was placed with you for adoption less than a year ago</li>
+<li>you have the <b>main caring responsibility</b> for the child</li>
+<li>you are taking the time off <b>to care for the child</b></li>
+<li>you are an <b>employee</b>, employed in England, Scotland or Wales</li>
+</ul>
+<ul>
+<li><b>No minimum time in the job.</b> GOV.UK says it does not matter how long you have been with your employer, how many hours you work or how much you are paid. Acas calls it a "day one right".</li>
+<li><b>Same-sex partners are included.</b></li>
+<li><b>Separated?</b> Acas says someone who separated from their partner can still take this leave.</li>
+<li><b>Not everyone who works is an employee.</b> Acas says agency workers, casual workers and people on zero-hours contracts are not likely to be employees.</li>
+<li><b>Surrogacy:</b> GOV.UK says you must apply, or intend to apply, for a parental order within 6 months of the child's birth.</li>
+</ul>
+
+<h2>How much leave, and when</h2>
+<ul>
+<li><b>It can start the day after the death.</b></li>
+<li><b>Up to 52 weeks.</b> GOV.UK says it must finish by the end of the child's first birthday, or the first anniversary of the adoption placement. For a child adopted from overseas, it is the anniversary of the child's arrival in England, Scotland or Wales.</li>
+<li>So how much you can take depends on how old the child was when the death happened. GOV.UK's own example is a father who can take 49 weeks, finishing on the child's first birthday.</li>
+<li><b>You choose how much to take,</b> but it must be <b>one continuous block</b>.</li>
+<li><b>If the death was less than 14 days before the first birthday</b> or anniversary, you can take up to 2 weeks. That leave must end within 14 days of the death.</li>
+</ul>
+
+<h2>Pay</h2>
+<ul>
+<li><b>There is no statutory pay for this leave.</b> GOV.UK's guide for employers says it "does not include statutory pay".</li>
+<li>An employer can choose to pay for some or all of it. GOV.UK tells employers that such pay cannot be reclaimed from the government.</li>
+<li>Acas says an employee might need to pay some money back if they do not return to work, depending on their contract. Read yours before you agree to anything.</li>
+<li>GOV.UK points to other help: a benefits calculator for Universal Credit and Child Benefit, and it says you might be eligible for Bereavement Support Payment.</li>
+</ul>
+
+<h2>Telling your employer</h2>
+<p>The rules are lighter in the first 8 weeks after the death.</p>
+<h3>Leave that starts in the first 8 weeks</h3>
+<ul>
+<li>Tell your employer <b>before you are due to start work on the first day of leave</b>.</li>
+<li>You can do it by phone, in person or in writing, such as an email or a text.</li>
+<li>Say the date of the death, the day your leave starts, and the child's date of birth (or the date of the placement or arrival).</li>
+<li>You do not have to give a return date until the end of the first 8 weeks.</li>
+<li>To come back within those 8 weeks, give a week's notice in writing.</li>
+<li>To stay off for longer than 8 weeks, tell your employer in writing by the end of the 8 weeks how much leave you are taking, and confirm that it is to care for your child and that you meet the conditions.</li>
+<li>Acas says the notice has to come from the employee, though an employer could let someone else tell them about the death. It says that if you tell them out loud, the employer should confirm it in writing.</li>
+</ul>
+<h3>Leave that starts more than 8 weeks after the death</h3>
+<ul>
+<li>Tell your employer <b>in writing, at least a week before</b> the leave starts.</li>
+<li>Say the date of the death, the child's date of birth (or placement or arrival), the day the leave starts and the day you plan to return.</li>
+<li>Confirm that the leave is to care for your child and that you meet the conditions. Acas also lists your relationship with the child.</li>
+</ul>
+<h3>You do not need proof</h3>
+<ul>
+<li>GOV.UK says: "You do not need to give proof of death."</li>
+<li>It tells employers they cannot ask for evidence such as a death certificate.</li>
+</ul>
+
+<h2>Changing or cancelling</h2>
+<ul>
+<li><b>Cancelling</b> is done in writing. If the leave was due to start in the first 8 weeks, tell your employer before the first day. If later, at least a week before.</li>
+<li><b>Changing your return date</b> is done in writing. If you are due back within the first 8 weeks, give at least a week's notice. If you are due back later than that, give at least <b>8 weeks' notice</b>.</li>
+<li>Acas says the notice has to be given before both the old return date and the new one.</li>
+<li>GOV.UK says the notice applies "unless your employer agrees otherwise", and tells employers they can agree a different amount of notice or waive it.</li>
+<li>Acas says an employer who does not get the right notice can postpone the return, but not beyond the time the employee is eligible for the leave.</li>
+</ul>
+
+<h2>Taking it with other leave</h2>
+<ul>
+<li>GOV.UK says you can take it before or after any other parental leave and pay you are eligible for. It names paternity leave, shared parental leave, neonatal care leave and unpaid parental leave.</li>
+<li>You can also take it between 2 blocks of another leave, for example between 2 blocks of shared parental leave.</li>
+<li>Each kind of leave has its own time limit. See our <a href="../shared-parental-leave-pay-calculator/">shared parental leave</a> and <a href="../neonatal-care-leave-pay-calculator/">neonatal care leave</a> pages.</li>
+</ul>
+
+<h2>If the child also dies, or an adoption ends</h2>
+<ul>
+<li>GOV.UK says that if your child dies while you are on this leave, the leave must end within 8 weeks, starting from the Sunday after the child's death, unless your employer agrees otherwise.</li>
+<li>The same applies from the Sunday after an adopted child stops being in your care.</li>
+<li>Acas says someone who would have been entitled to this leave, and has not yet taken it for that child, can still take up to 8 weeks.</li>
+<li>GOV.UK says you may then be eligible for Statutory Parental Bereavement Pay and Leave.</li>
+</ul>
+
+<h2>Your rights while you are on leave</h2>
+<ul>
+<li>GOV.UK says your employment rights are protected, including your right to pay rises, to build up holiday and to return to work.</li>
+<li><b>Holiday:</b> Acas says you still build up your usual holiday, bank holidays included. You cannot take holiday or get holiday pay during the leave, but you can arrange to take it before or after, and your employer must let you carry over holiday you could not use. Our <a href="../holiday-entitlement-calculator/">holiday entitlement calculator</a> shows the legal minimum.</li>
+<li><b>Dismissal:</b> Acas says an employee cannot be dismissed because they are taking, have taken or plan to take this leave, and must not be caused "detriment" for it.</li>
+<li><b>Redundancy:</b> Acas says a job cannot be chosen for redundancy only because of the leave. If the job does become redundant, the employer must offer a suitable alternative vacancy if there is one.</li>
+<li><b>Keeping in touch:</b> Acas says you can work for up to {BP["keeping_in_touch_days"]} days during the leave if you and your employer agree. Those days are paid, at no less than the minimum wage. Part of a day counts as a whole day.</li>
+<li><b>Going back:</b> Acas says that if you took only this leave, you have the right to return to the same job. If it was joined to other leave, you usually return to the same job after 26 weeks or less in all. After more than 26 weeks you return on the same terms, and the employer can offer a similar job, no worse than the old one, only if the organisation has changed significantly.</li>
+<li>If you have been dismissed, time limits apply. See our <a href="../employment-tribunal-time-limit-calculator/">tribunal time limit calculator</a>.</li>
+</ul>
+
+<h2>For employers</h2>
+<ul>
+<li><b>It is a right from the first day of employment.</b> Length of service, hours and pay do not matter.</li>
+<li><b>Do not ask for a death certificate</b> or other evidence. GOV.UK says you cannot.</li>
+<li><b>In the first 8 weeks, accept a phone call or a text.</b> GOV.UK says you cannot ask for notice in writing for leave that starts in that time. Acas says you should confirm it in writing yourself.</li>
+<li><b>There is no statutory pay to run through payroll.</b> If you choose to pay, you cannot reclaim it.</li>
+<li><b>You can be flexible.</b> GOV.UK says you can agree a different amount of notice or waive it.</li>
+<li><b>Keep in touch with care.</b> Acas says you must tell someone on leave about important changes that might affect them, such as redundancies or a reorganisation, and must keep information about their situation confidential.</li>
+<li>Acas says an employer should offer support, for example through an employee assistance programme or workplace counselling.</li>
+<li>Thinking about the changes to dismissal rules? See <a href="../employers-unfair-dismissal-2027/">what small employers should do before 1 January 2027</a>.</li>
+</ul>
+
+<h2>Where the official pages differ</h2>
+<ul>
+{BP_DIFFER}
+</ul>
+
+<h2>What the official pages do not say</h2>
+<ul>
+{BP_NOT}
+</ul>
+
+<h2>Help after a death</h2>
+<ul>
+<li>GOV.UK says you can call the Acas helpline for advice about this leave and your rights.</li>
+<li>Acas links to Cruse Bereavement Support and to Mind.</li>
+<li>GOV.UK has a guide to help and support after someone dies, and says local councils have bereavement services.</li>
+</ul>
+"""
+faq_bp = [
+    ("What is bereaved partner's paternity leave?",
+     "It is unpaid time off work to look after your child if the child's mother, main adopter or main intended parent dies in the child's first year. GOV.UK says it applies when the death was on or after 6 April 2026."),
+    ("How long is bereaved partner's paternity leave?",
+     "Up to 52 weeks, taken as one continuous block. GOV.UK says it can start the day after the death and must finish by the end of the child's first birthday, or the first anniversary of an adoption placement."),
+    ("Is bereaved partner's paternity leave paid?",
+     "Not by law. GOV.UK's guide for employers says it does not include statutory pay. An employer can choose to pay for some or all of it."),
+    ("Do I need to have worked for my employer for a set time?",
+     "No. GOV.UK says it does not matter how long you have been with your employer, how many hours you work or how much you are paid. You must be an employee in England, Scotland or Wales."),
+    ("How much notice do I have to give?",
+     "For leave that starts in the first 8 weeks after the death, GOV.UK says you must tell your employer before you are due to start work on the first day of leave, and a phone call or text is enough. For leave that starts later, give at least a week's notice in writing."),
+    ("Can my employer ask for a death certificate?",
+     "No. GOV.UK says you do not need to give proof of death, and tells employers they cannot ask for evidence of entitlement such as a death certificate."),
+    ("Does it apply to adoption and surrogacy?",
+     "Yes. GOV.UK says it covers the death of the main adopter or the main intended parent. In a surrogacy you must apply, or intend to apply, for a parental order within 6 months of the child's birth."),
+]
+BP_SOURCES = (
+    f'<p>Sources: the GOV.UK guide for employees (<a href="{SRC["govuk_bppl"]}" rel="noopener">overview</a>, '
+    f'<a href="{SRC["govuk_bppl_entitled"]}" rel="noopener">what you\'re entitled to</a>, <a href="{SRC["govuk_bppl_eligibility"]}" rel="noopener">eligibility</a>, '
+    f'<a href="{SRC["govuk_bppl_other_leave"]}" rel="noopener">other parental leave</a>, <a href="{SRC["govuk_bppl_notice"]}" rel="noopener">notice</a>, '
+    f'<a href="{SRC["govuk_bppl_change"]}" rel="noopener">cancelling or changing</a>, <a href="{SRC["govuk_bppl_help"]}" rel="noopener">other help</a>), '
+    f'the GOV.UK guide for employers (<a href="{SRC["govuk_employers_bppl"]}" rel="noopener">entitlement</a>, '
+    f'<a href="{SRC["govuk_employers_bppl_eligibility"]}" rel="noopener">eligibility</a>, <a href="{SRC["govuk_employers_bppl_notice"]}" rel="noopener">notice</a>, '
+    f'<a href="{SRC["govuk_employers_bppl_change"]}" rel="noopener">cancelling or changing</a>), and Acas '
+    f'(<a href="{SRC["acas_bppl"]}" rel="noopener">what the law says</a>, <a href="{SRC["acas_bppl_rights"]}" rel="noopener">rights during the leave</a>, '
+    f'<a href="{SRC["acas_bppl_kit"]}" rel="noopener">keeping in touch</a>, <a href="{SRC["acas_bppl_return"]}" rel="noopener">returning to work</a>). '
+    f'Checked on {BP_CHECKED}.</p>')
+guide("bereaved-partners-paternity-leave/",
+      "Bereaved partner's paternity leave UK: up to 52 weeks off if your child's other parent dies",
+      "Plain-English guide to bereaved partner's paternity leave in England, Scotland and Wales: who can take it, up to 52 weeks' unpaid leave from day one, how to tell your employer, and a tool for the dates.",
+      g_bp, faq_bp, [], BEREAVED_JS, checked=BP_CHECKED, sources_html=BP_SOURCES)
+
 # ---------- Home ----------
 home = f"""
 <h1>Check your job rights, free</h1>
@@ -4659,6 +4918,7 @@ home = f"""
 <a href="shared-parental-leave-pay-calculator/"><b>Shared parental leave and pay calculator</b>How many weeks of leave and pay are left to share after maternity leave, how much the shared pay is, who qualifies and the notice to give your employer.</a>
 <a href="adoption-pay-leave-calculator/"><b>Adoption pay and leave calculator</b>The legal minimum adoption pay from your pay: 90% of average pay for 6 weeks, then a set weekly figure for 33 weeks. With when your leave can start and the days to tell your employer by.</a>
 <a href="neonatal-care-leave-pay-calculator/"><b>Neonatal care leave and pay calculator</b>Extra leave when a baby spends 7 full days or more in neonatal care: how many weeks have built up, up to 12, how much the pay is and the last day to take it.</a>
+<a href="bereaved-partners-paternity-leave/"><b>Bereaved partner's paternity leave</b>Up to 52 weeks of leave to care for a child if the child's mother or main adopter dies in the first year. Who can take it, how to tell an employer, and a tool for the dates.</a>
 <a href="unfair-dismissal-changes-2027/"><b>The other changes</b>The limit on compensation goes, written reasons after 6 months, spent convictions, and 6 months to claim. With a tool for your own date.</a>
 </div>
 
@@ -4692,7 +4952,8 @@ SHOP_PATH = shop.build(SITE_ID, page, BASE, CHECKED)
 urls = [""] + [p for p, _ in ALL_PAGES] + [SHOP_PATH]
 # Pages whose facts were read on a later day than CHECKED carry their own date.
 LASTMOD = {"how-to-dismiss-an-employee-fairly/": "2026-12-01", "neonatal-care-leave-pay-calculator/": "2026-12-01",
-           "paternity-pay-calculator/": "2026-12-01", "shared-parental-leave-pay-calculator/": "2026-12-01", "adoption-pay-leave-calculator/": "2026-12-01"}
+           "paternity-pay-calculator/": "2026-12-01", "shared-parental-leave-pay-calculator/": "2026-12-01", "adoption-pay-leave-calculator/": "2026-12-01",
+           "bereaved-partners-paternity-leave/": "2026-12-01"}
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in urls:

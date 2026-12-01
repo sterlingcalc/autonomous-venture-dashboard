@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (Job Rights Check: bereaved partner's paternity leave, 04:09 UTC)
+
+- **Published 1 new page:** "Bereaved partner's paternity leave: time off if your child's other parent dies" at https://jobrightscheck.co.uk/bereaved-partners-paternity-leave/
+- **What it covers:** the right, for deaths on or after 6 April 2026, to up to 52 weeks of unpaid leave to care for a child when the child's mother or main adopter dies in the child's first year. Who can take it, that it is a right from the first day in a job, how to tell an employer (a phone call is enough in the first 8 weeks), changing dates, rights during the leave and a section for employers.
+- **A small tool** works out the first day, the last day and the number of weeks from two dates. Tried in a test browser with 8 sets of dates.
+- **Read today** on the government's guide for employees (7 parts), its guide for employers (4 parts) and Acas (4 pages). The page says where they differ (one says the leave ends on the first birthday, the others say within 52 weeks) and what none of them says.
+- **No advert on this page.** The box for the £19 employer kit is left off it on purpose: a page read by someone whose partner has just died is no place to sell dismissal letters.
+- **The paternity pay page** used to say this leave had not been read. It now links to the new page. The site has 21 pages in its page list.
+- **Next in the queue:** a batch of 10 short posts that point to the free tools, for you to approve in one go.
+- Nothing was bought. Lab capital left: £491.60. Money earned so far: £0.00.
+
 ## 2026-12-01 (Fair Notice: a checklist for private landlords, 04:04 UTC)
 
 - **Published 1 new page:** "Renters' Rights Act: a checklist for private landlords" at https://fairnoticecheck.co.uk/landlord-checklist-renters-rights-act/

@@ -929,6 +929,81 @@
       "url": "https://www.gov.uk/shared-parental-leave-and-pay/eligibility-for-adopters",
       "name": "GOV.UK: Shared Parental Leave and Pay, eligibility for adopters or parents using a surrogate",
       "page_date": "No date shown on the page"
+    },
+    "govuk_bppl": {
+      "url": "https://www.gov.uk/bereaved-partners-paternity-leave",
+      "name": "GOV.UK: Bereaved Partner's Paternity Leave, overview",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_bppl_entitled": {
+      "url": "https://www.gov.uk/bereaved-partners-paternity-leave/what-youre-entitled-to",
+      "name": "GOV.UK: Bereaved Partner's Paternity Leave, what you're entitled to",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_bppl_eligibility": {
+      "url": "https://www.gov.uk/bereaved-partners-paternity-leave/eligibility",
+      "name": "GOV.UK: Bereaved Partner's Paternity Leave, check if you're eligible",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_bppl_other_leave": {
+      "url": "https://www.gov.uk/bereaved-partners-paternity-leave/taking-other-parental-leave",
+      "name": "GOV.UK: Bereaved Partner's Paternity Leave, taking other parental leave",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_bppl_notice": {
+      "url": "https://www.gov.uk/bereaved-partners-paternity-leave/notice-period",
+      "name": "GOV.UK: Bereaved Partner's Paternity Leave, notice period",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_bppl_change": {
+      "url": "https://www.gov.uk/bereaved-partners-paternity-leave/cancel-or-change-your-leave",
+      "name": "GOV.UK: Bereaved Partner's Paternity Leave, cancel or change your leave",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_bppl_help": {
+      "url": "https://www.gov.uk/bereaved-partners-paternity-leave/other-help",
+      "name": "GOV.UK: Bereaved Partner's Paternity Leave, other help",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_employers_bppl": {
+      "url": "https://www.gov.uk/employers-bereaved-partners-paternity-leave",
+      "name": "GOV.UK: Statutory Bereaved Partner's Paternity Leave, employer guide, entitlement",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_employers_bppl_eligibility": {
+      "url": "https://www.gov.uk/employers-bereaved-partners-paternity-leave/eligibility",
+      "name": "GOV.UK: Statutory Bereaved Partner's Paternity Leave, employer guide, eligibility",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_employers_bppl_notice": {
+      "url": "https://www.gov.uk/employers-bereaved-partners-paternity-leave/notice-period",
+      "name": "GOV.UK: Statutory Bereaved Partner's Paternity Leave, employer guide, notice period",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_employers_bppl_change": {
+      "url": "https://www.gov.uk/employers-bereaved-partners-paternity-leave/cancelling-changing-leave",
+      "name": "GOV.UK: Statutory Bereaved Partner's Paternity Leave, employer guide, cancelling or changing leave",
+      "page_date": "No date shown on the page"
+    },
+    "acas_bppl": {
+      "url": "https://www.acas.org.uk/bereaved-partners-paternity-leave",
+      "name": "Acas: bereaved partner's paternity leave, what the law says",
+      "page_date": "Last updated 7 April 2026"
+    },
+    "acas_bppl_rights": {
+      "url": "https://www.acas.org.uk/bereaved-partners-paternity-leave/rights-during-the-leave",
+      "name": "Acas: bereaved partner's paternity leave, rights during the leave",
+      "page_date": "Last updated 7 April 2026"
+    },
+    "acas_bppl_kit": {
+      "url": "https://www.acas.org.uk/bereaved-partners-paternity-leave/keeping-in-touch",
+      "name": "Acas: bereaved partner's paternity leave, keeping in touch",
+      "page_date": "Last updated 7 April 2026"
+    },
+    "acas_bppl_return": {
+      "url": "https://www.acas.org.uk/bereaved-partners-paternity-leave/returning-to-work",
+      "name": "Acas: bereaved partner's paternity leave, returning to work",
+      "page_date": "Last updated 7 April 2026"
     }
   },
   "unfair_dismissal": {
@@ -1751,6 +1826,52 @@
       "Whether an employer can ask for proof. The GOV.UK guide for employers does not say.",
       "The weekly figure from 6 April 2027. £194.32 is the figure for 2026 to 2027 and it usually changes each April.",
       "Anything for Northern Ireland. The pages we read cover England, Scotland and Wales only."
+    ]
+  },
+  "bereaved_partner": {
+    "_read": "Read on 1 December 2026 through page-reading helpers: all 7 parts of the GOV.UK guide for employees, all 4 parts of the GOV.UK guide for employers and the 4 pages of the Acas guide. Short quotes only. Read them again in the first week of April 2027 and whenever a date or figure on the page is questioned.",
+    "deaths_on_or_after": "2026-04-06",
+    "most_weeks": 52,
+    "short_window_days": 14,
+    "informal_notice_weeks": 8,
+    "keeping_in_touch_days": 10,
+    "quotes": {
+      "what": "GOV.UK: 'You may be able to get unpaid time off work to look after your child if the mother, main adopter or main intended parent of your child dies.'",
+      "from": "GOV.UK eligibility: 'the mother, main adopter or main intended parent of your child must have died on or after 6 April 2026'. Acas: 'It applies to deaths that happen on or after 6 April 2026.'",
+      "start": "GOV.UK: 'You can start the leave from the day after the mother, main adopter or main intended parent of your child dies.'",
+      "end_employee_guide": "GOV.UK what you're entitled to: 'It must finish by the end of either: your child's first birthday' or 'the first anniversary of your child's adoption placement (or arrival in England, Scotland or Wales if they were from overseas)'. 'This means you can take up to 52 weeks' leave'.",
+      "end_employer_guide": "GOV.UK employer guide: 'Leave must end within 52 weeks of the date the employee's child' was born, was placed or first arrived. Acas: 'In most cases, they must take the leave within 52 weeks of' the birth, the placement or the child's entry to Great Britain.",
+      "one_block": "GOV.UK: 'You must take leave in one continuous block.'",
+      "short_window": "GOV.UK: 'You can take up to 2 weeks of leave if the death was less than 14 days before' the first birthday or the first anniversary of the placement. 'The leave must end within 14 days of the death.'",
+      "unpaid": "GOV.UK employer guide: 'Bereaved Partner's Paternity Leave does not include statutory pay.' 'You may choose to offer contractual pay but it cannot be reclaimed.' Acas: 'usually unpaid. But an employer can choose to pay for some or all of the leave.'",
+      "who": "GOV.UK: 'You must be one of the following: the child's father; the spouse or partner of the mother; the spouse or partner of the main adopter or intended parent'. Also: 'you have the main caring responsibility for your child', 'you're taking time off to care for your child', 'you're classed as an employee and employed in England, Scotland or Wales'. Acas: 'This includes same-sex partners.' 'Someone who separated from their partner can still take this leave.'",
+      "day_one": "GOV.UK: 'It does not matter how long you've been with your employer, how many hours you work or how much you get paid.' Acas: 'This is a day one right.'",
+      "surrogacy": "GOV.UK: 'You must apply or intend to apply for a parental order within 6 months of your child's birth date.' Employer guide: the main adopter or main intended parent 'would have been the person in an adoptive couple or surrogacy arrangement taking Adoption Leave'.",
+      "notice_first_8_weeks": "GOV.UK: 'You must tell your employer before you're due to start work on the first day of leave', 'over the phone, in person or in writing, for example by email or text message'. 'You do not have to tell your employer when you'll return until the end of the first 8 weeks after the death.' To return within the first 8 weeks: 'a week's notice in writing'.",
+      "notice_after_8_weeks": "GOV.UK: 'You must tell your employer at least a week before your planned leave', in writing, with the date of the death, the child's date of birth or placement, the start date and the planned return date, and confirm the leave is to care for the child and that you are eligible.",
+      "no_proof": "GOV.UK: 'You do not need to give proof of death.' Employer guide: 'You cannot ask for evidence of entitlement to leave, for example a death certificate.' In the first 8 weeks: 'You cannot ask for notice in writing.'",
+      "changing": "GOV.UK: return due within the first 8 weeks, at least a week's notice in writing to come back sooner or later; return due more than 8 weeks after the death, 'at least 8 weeks' notice. Employer guide: 'You can agree to a different amount of notice with your employee or waive the requirement to give notice.'",
+      "child_dies": "GOV.UK: 'The leave must end within 8 weeks, starting from the Sunday after your child's death, unless your employer agrees otherwise.' The same from the Sunday after an adopted child stopped being in your care. Acas: a father or partner who would have been entitled 'can still take up to 8 weeks' if the child dies or the placement ends, if they have not already taken this leave for the same child.",
+      "other_leave": "GOV.UK: 'You can take Bereaved Partner's Paternity Leave before or after any other parental leave and pay you're eligible for', and 'between 2 blocks of another parental leave'.",
+      "rights": "GOV.UK: 'Your employment rights are protected while on leave. This includes your right to: pay rises; build up (accrue) holiday; return to work'. Acas: 'An employee cannot be dismissed because they' are taking, have taken or plan to take the leave; 'must not cause an employee detriment'; in a redundancy 'their employer must offer them a suitable alternative vacancy, if there is one'.",
+      "holiday": "Acas: 'An employee still accrues (builds up) their usual holiday entitlement'. 'This includes bank holidays.' 'They cannot take holiday or get holiday pay while on bereaved partner's paternity leave.'",
+      "kit": "Acas: 'Someone on bereaved partner's paternity leave can work for up to 10 days during the leave.' 'These days are paid.' Pay 'must not be less than the minimum wage'.",
+      "return": "Acas: 'If an employee takes bereaved partner's paternity leave only, they have the right to return to the same job.' With other leave: same job after '26 weeks' leave or less'; after more, 'on the same terms as before', or 'a similar job' that 'cannot be worse than the previous job' if the organisation has changed significantly.",
+      "law": "Acas: 'The law is the Bereaved Partner's Paternity Leave Regulations 2026.'"
+    },
+    "where_the_pages_differ": [
+      "The last day. GOV.UK's guide for employees says the leave must finish by the end of the child's first birthday, or the first anniversary of the placement. Its guide for employers, and Acas, say the leave must be taken within 52 weeks of the birth or placement. 52 weeks is 364 days, so the two can be a day or two apart. If you plan to use every day, agree the last day with your employer in writing.",
+      "Who has to have died. GOV.UK says 'the mother, main adopter or main intended parent'. Acas says 'the mother or parent who gave birth', 'the primary adopter' or 'an intended parent having a baby through surrogacy'. We read these as the same people in different words.",
+      "What to put in a later notice. For leave starting more than 8 weeks after the death, GOV.UK says to confirm that the leave is to care for your child and that you meet the eligibility criteria. Acas lists your relationship with the child and that you have cared for or intend to care for the child. Putting all of it in the notice covers both."
+    ],
+    "official_pages_do_not_say": [
+      "Whether an employer can refuse or delay the leave. The employer guide gives no way to refuse it, and says an employer cannot ask for evidence such as a death certificate.",
+      "Anything about Northern Ireland. GOV.UK says you must be an employee in England, Scotland or Wales.",
+      "What happens to a workplace pension during the leave.",
+      "What records an employer should keep.",
+      "What counts as having 'the main caring responsibility' for the child.",
+      "How much an employer should pay if it chooses to pay. There is no statutory pay for this leave.",
+      "Exactly how the first 8 weeks after the death are counted to the day. The tool on the page counts 56 days from the day after the death and says so."
     ]
   }
 }

@@ -4,6 +4,12 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 15:29 UTC: Fair Notice is on Facebook
+
+- **Facebook:** made a Page called "Fair Notice" in the owner's browser, with a logo, a cover picture, a one-line description and the site's address. No friends were invited and no messages were sent.
+- **Posts:** the approved post about England's new landlord register (it opens on 15 December) is out now. The other four approved Fair Notice posts are lined up in Facebook's own scheduler for 10:00 on 3, 8, 10 and 15 December.
+- Money: £0 spent.
+
 ## 2026-12-01 15:13 UTC: paperback drafts of the two books
 
 - **Amazon KDP:** made paperback drafts of book 1 (landlords) and book 2 (small employers), linked to their e-books. Each has a free Amazon ISBN, black and white print on white paper, 6 by 9 inches, a matte cover, two categories and the same honest answers on AI. Nothing is published.

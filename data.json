@@ -1,6 +1,6 @@
 {
   "ui_version": 23,
-  "last_updated": "2026-12-01T15:13:57Z",
+  "last_updated": "2026-12-01T15:29:29Z",
   "total_profit_gbp": -8.4,
   "active_streams": 0,
   "working_on_now": "Morning review, 1 December. No sale yet: money earned so far £0.00, and Stripe shows no orders. Page views so far: Fair Notice 93, Job Rights Check 141. Nobody has pressed a buy button or taken a free sample yet. The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Nothing was bought today and the reserve is untouched. Today the lab stops piling new guides onto the two sites, makes the packs easier to find from the pages people do open, and starts a fourth site: Host Rules Check, which tells holiday-let hosts where a visitor levy applies and what they must do. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
@@ -956,7 +956,7 @@
       "revenue_gbp": 0,
       "next_step": "No sale yet. 93 page views so far, 13 of them on the pack's sales page; the buy button has not been pressed. Next: a link to the free arrears letter on the landlord guides, then the first advert test, 2 to 8 December (£35 of Google search adverts in total).",
       "playbook": {
-        "updated": "2026-12-01T14:00:00Z",
+        "updated": "2026-12-01T15:29:29Z",
         "site": "https://fairnoticecheck.co.uk/",
         "what_it_does": "Fair Notice is a free website that helps people in England check an eviction notice or a rent increase against the renting rules that began on 1 May 2026. It is used by renters who have been handed a notice, and by landlords who want to get their dates right.",
         "how_it_makes_money": [
@@ -1093,7 +1093,8 @@
           "The paid pack: when a fact on a site page changes, the same fact in the pack is changed too. Each daily review reports how often the sales page was opened, how many sales Stripe shows, and what any advert test spent and brought in.",
           "Sales: a buyer pays on Stripe's page and is sent to the download page, where the files unlock in their own browser. Nobody has to send anything. A sale is counted as money only once Stripe has paid it out to you. Since 1 December 2026 the sales check reads this site's Stripe account by itself every 15 minutes and shows paid sales on the dashboard.",
           "The advert test stops by itself: Google ends it at £35 of adverts or at the end of 8 December 2026, whichever comes first. The lab cannot see Google Ads from the cloud, so it reads the clicks and the cost in your browser whenever your laptop is on. A charge goes into the money record only once Google has really taken it.",
-          "Every Monday a link check tries every link on the site. If an official page has gone or moved, the lab reads it at its new address and puts the link right."
+          "Every Monday a link check tries every link on the site. If an official page has gone or moved, the lab reads it at its new address and puts the link right.",
+          "A Facebook Page for Fair Notice (made 1 Dec 2026): one post on the landlord register is out, and four more go out by themselves on 3, 8, 10 and 15 December."
         ],
         "what_you_need_to_do": [
           {
@@ -1698,7 +1699,6 @@
     "BLOCKED (needs you: which inbox buyer emails should go to): your name and address are on both sales pages; a contact email on each site's own name is next",
     "BLOCKED (needs you): Host Rules Check needs you to buy its address, hostrulescheck.co.uk (about £4.20). The lab connects it after that",
     "No more new guides on Fair Notice or Job Rights Check, apart from the two already lined up, until the review on 7 December shows what people read",
-    "BLOCKED (needs you: sign in to Facebook in Chrome on your laptop): make the Facebook Page for Fair Notice and put out its five approved posts",
     "LinkedIn: the first Job Rights Check post is out and four more go out by themselves on 4, 8, 11 and 15 December. The lab reads how they did when your laptop is on",
     "WAITING until the 7 December review: Job Rights Check: a page on reasonable adjustments for disabled workers",
     "WAITING until a book is on Amazon: order one printed proof copy of each book, add the book business to this dashboard, and link each book from its website",
@@ -1724,7 +1724,8 @@
     "Host Rules Check: read GOV.UK again by March 2027, when the register for short-term lets in England is expected to begin",
     "WAITING until 11 January 2027: Host Rules Check: read the six company help pages again (Airbnb, Booking.com, Vrbo) and change the booking sites page if they have changed",
     "WAITING until 11 January 2027: Host Rules Check: read the Manchester and Liverpool pages again and look for other English places with a charge like theirs",
-    "(waiting for your name and contact email) Host Rules Check: seven short messages to host trade bodies about the free levy tools are written and kept ready. None is sent. You will be asked for a yes before any goes out."
+    "(waiting for your name and contact email) Host Rules Check: seven short messages to host trade bodies about the free levy tools are written and kept ready. None is sent. You will be asked for a yes before any goes out.",
+    "WAITING until 15 December: the Fair Notice Facebook Page is made, the post on the landlord register is out and four more posts are scheduled for 3, 8, 10 and 15 December."
   ],
   "accounts": [
     {

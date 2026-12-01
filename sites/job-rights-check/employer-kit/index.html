@@ -18,6 +18,17 @@
 <meta property="og:image:alt" content="Job Rights Check: check your job rights, free">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
+<style>
+.buybar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.10);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));visibility:hidden;transform:translateY(100%);transition:transform .2s ease,visibility .2s}
+.buybar.on{visibility:visible;transform:none}
+.buybar div{max-width:748px;margin:0 auto;display:flex;gap:14px;align-items:center;justify-content:space-between}
+.buybar span{font-size:15px;line-height:1.35;color:var(--soft);min-width:0}
+.buybar span b{display:block;color:var(--ink)}
+.buybar a.buy{margin:0;font-size:17px;padding:11px 18px;white-space:nowrap;flex:none;text-align:center}
+@media (max-width:560px){.buybar span{display:none}.buybar a.buy{flex:1}}
+@media (prefers-reduced-motion:reduce){.buybar{transition:none}}
+@media print{.buybar{display:none}}
+</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What format are the files?", "acceptedAnswer": {"@type": "Answer", "text": "18 Word files (.docx) and 1 Excel file (.xlsx), plus one PDF with the whole kit to read or print. They open in Word, Excel, Google Docs, Pages, Numbers and LibreOffice."}}, {"@type": "Question", "name": "Can I use it for all my staff?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Use it across your own business, as often as you like. Please do not sell it on or share it publicly."}}, {"@type": "Question", "name": "Does it help me dismiss people before they reach 6 months?", "acceptedAnswer": {"@type": "Answer", "text": "It helps you run probation properly, with clear reviews and records, so that decisions are made on time and fairly. Acas says ending probation before protection begins does not avoid legal risks, because protection from discrimination and other rights apply from day one. The kit says so too."}}, {"@type": "Question", "name": "Is this legal advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is general information and plain-English paperwork, checked against GOV.UK and Acas. An employment tribunal makes the final decision in any dispute."}}, {"@type": "Question", "name": "Can I see a file before I pay?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. One file is free to download on this page, with nothing to sign up for. Three more pages are shown as pictures."}}, {"@type": "Question", "name": "What if it is not what I need?", "acceptedAnswer": {"@type": "Answer", "text": "Reply to your payment receipt within 14 days and ask for your money back."}}, {"@type": "Question", "name": "Does it cover Northern Ireland?", "acceptedAnswer": {"@type": "Answer", "text": "No. The changes do not apply in Northern Ireland."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Six-Month Rule Kit", "description": "19 ready-to-use letters, forms and checklists for small employers, written for the 6-month unfair dismissal rule due to start on 1 January 2027. One payment, instant download.", "image": "https://jobrightscheck.co.uk/employer-kit/preview/page-1.png", "offers": {"@type": "Offer", "price": "19.00", "priceCurrency": "GBP", "availability": "https://schema.org/InStock", "url": "https://jobrightscheck.co.uk/employer-kit/"}}</script>
 </head>
@@ -140,6 +151,7 @@
 <h3>Does it cover Northern Ireland?</h3>
 <p>No. The changes do not apply in Northern Ireland.</p>
 <p class="buynote">This page also counts how many times the buy button and the free sample are pressed, with the same free counting service. It uses no cookies and collects nothing about you.</p>
+<div class="buybar" id="buybar" aria-hidden="true"><div><span><b>Six-Month Rule Kit</b>£19, one payment. Money back within 14 days.</span><a class="buy" data-count="buy" href="https://buy.stripe.com/9B6eVd3yt8f9flX8CLeIw00" rel="noopener">Buy the kit for £19</a></div></div>
 
 
 </main>
@@ -156,6 +168,18 @@ document.addEventListener('click',function(ev){var a=ev.target&&ev.target.closes
 var k=K[a.getAttribute('data-count')];if(!k||done[k])return;done[k]=1;
 try{fetch('https://abacus.jasoncameron.dev/hit/jobrightscheck-uk/'+k,{mode:'no-cors',credentials:'omit',keepalive:true}).catch(function(){});}catch(x){}
 },true);}catch(e){}})();
+</script><script>
+(function(){try{var bar=document.getElementById('buybar');if(!bar||!('IntersectionObserver' in window))return;
+var btns=[].slice.call(document.querySelectorAll('a.buy[data-count="buy"]')).filter(function(a){return !bar.contains(a)});
+if(!btns.length)return;var vis=[];
+function upd(){var any=false;for(var i=0;i<vis.length;i++)if(vis[i])any=true;
+var on=!any&&btns[0].getBoundingClientRect().bottom<0;
+bar.className=on?'buybar on':'buybar';bar.setAttribute('aria-hidden',on?'false':'true');}
+var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++)vis[btns.indexOf(es[i].target)]=es[i].isIntersecting;upd();});
+for(var i=0;i<btns.length;i++){vis[i]=false;io.observe(btns[i]);}
+var wait=0;window.addEventListener('scroll',function(){if(wait)return;wait=1;requestAnimationFrame(function(){wait=0;upd();});},{passive:true});
+document.body.style.paddingBottom=(bar.offsetHeight+10)+'px';
+}catch(e){}})();
 </script>
 <script>(function(){try{if(location.hostname!=='jobrightscheck.co.uk'||navigator.webdriver)return;fetch('https://abacus.jasoncameron.dev/hit/jobrightscheck-uk/employer-kit',{mode:'no-cors',credentials:'omit',keepalive:true}).catch(function(){});}catch(e){}})();</script>
 </body>

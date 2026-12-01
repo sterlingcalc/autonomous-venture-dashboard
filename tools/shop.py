@@ -306,6 +306,49 @@ crypto.subtle.importKey('raw',hex(k),'AES-GCM',false,['decrypt']).then(function(
 """
 
 
+# The buy bar: on the sales page only, a slim bar that stays at the foot of the screen with one buy button, shown
+# only while none of the page's own buy buttons is on screen and the reader has scrolled past the first one. The
+# sales page is about ten phone screens long, and before this there were five screens with no buy button in reach.
+# Its styles sit in the page's own head, not in style.css, so a phone that has kept an old style.css still draws it
+# right. With no JavaScript it stays hidden. It also looks again on every scroll, because a jump down the page
+# (a fast flick, or a link to a part of the page) can pass a button without the browser reporting it. It is hidden with 'visibility', not 'display', so the buying path
+# check (tools/buying-path.check.cjs) still sees it as a buy button and tests its link and its price.
+BAR_CSS = """<style>
+.buybar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.10);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));visibility:hidden;transform:translateY(100%);transition:transform .2s ease,visibility .2s}
+.buybar.on{visibility:visible;transform:none}
+.buybar div{max-width:748px;margin:0 auto;display:flex;gap:14px;align-items:center;justify-content:space-between}
+.buybar span{font-size:15px;line-height:1.35;color:var(--soft);min-width:0}
+.buybar span b{display:block;color:var(--ink)}
+.buybar a.buy{margin:0;font-size:17px;padding:11px 18px;white-space:nowrap;flex:none;text-align:center}
+@media (max-width:560px){.buybar span{display:none}.buybar a.buy{flex:1}}
+@media (prefers-reduced-motion:reduce){.buybar{transition:none}}
+@media print{.buybar{display:none}}
+</style>
+"""
+
+BAR_JS = r"""
+(function(){try{var bar=document.getElementById('buybar');if(!bar||!('IntersectionObserver' in window))return;
+var btns=[].slice.call(document.querySelectorAll('a.buy[data-count="buy"]')).filter(function(a){return !bar.contains(a)});
+if(!btns.length)return;var vis=[];
+function upd(){var any=false;for(var i=0;i<vis.length;i++)if(vis[i])any=true;
+var on=!any&&btns[0].getBoundingClientRect().bottom<0;
+bar.className=on?'buybar on':'buybar';bar.setAttribute('aria-hidden',on?'false':'true');}
+var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++)vis[btns.indexOf(es[i].target)]=es[i].isIntersecting;upd();});
+for(var i=0;i<btns.length;i++){vis[i]=false;io.observe(btns[i]);}
+var wait=0;window.addEventListener('scroll',function(){if(wait)return;wait=1;requestAnimationFrame(function(){wait=0;upd();});},{passive:true});
+document.body.style.paddingBottom=(bar.offsetHeight+10)+'px';
+}catch(e){}})();
+"""
+
+
+def _bar(site, label):
+    c = CFG[site]
+    if not on_sale(site):
+        return ""
+    return (f'<div class="buybar" id="buybar" aria-hidden="true"><div><span><b>{e(c["name"])}</b>{price(site)}, one payment. Money back within 14 days.</span>'
+            f'<a class="buy" data-count="buy" href="{e(c["pay_link"])}" rel="noopener">{e(label)}</a></div></div>\n')
+
+
 def _png_size(path):
     """Width and height of a PNG picture, read from the first bytes of the file."""
     with open(path, "rb") as f:
@@ -385,7 +428,7 @@ def build(site, page, base, checked):
 <h2>Common questions</h2>
 {faq}
 {'<p class="buynote">This page also counts how many times the buy button and the free sample are pressed, with the same free counting service. It uses no cookies and collects nothing about you.</p>' if on_sale(site) else ""}
-"""
+{_bar(site, label)}"""
     ld = [{"@context": "https://schema.org", "@type": "FAQPage",
            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faq"]]}]
     if on_sale(site):
@@ -394,10 +437,13 @@ def build(site, page, base, checked):
                    "offers": {"@type": "Offer", "price": f'{c["price_gbp"]:.2f}', "priceCurrency": "GBP",
                               "availability": "https://schema.org/InStock", "url": base + folder}})
     head = "".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace("</", "<\\/") + "</script>\n" for x in ld)
+    if on_sale(site):
+        head = BAR_CSS + head
     host = base.split("//", 1)[1].strip("/")
     press = ""
     if on_sale(site):
         press = "<script>" + PRESS_JS.replace("__HOST__", host).replace("__SPACE__", SPACES[site]).replace("__KEYS__", json.dumps(press_keys(site))) + "</script>"
+        press += "<script>" + BAR_JS + "</script>"
     page(folder, t["title"] + " (" + pr + ")", t["desc"], body, 1, press, head)
 
     files = [{"file": "../" + d["file"], "name": d["name"], "type": d["type"], "bytes": d["bytes"], "label": d["label"], "hint": d["hint"]}

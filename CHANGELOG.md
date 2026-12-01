@@ -4,6 +4,15 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 18:11 UTC: a buy button that stays in reach on both sales pages
+
+- **Why now:** the two Google advert tests start on 2 December and send paid visitors to the two sales pages, and a phone is where these pages are longest. Both pages were opened at phone size from a copy of the site and read from top to bottom.
+- **What was found:** nothing broken. The buy button is on the first screen, the three page pictures load, nothing scrolls sideways and the pages are light. But each page is about ten phone screens long, and five screens in a row (the list of files and the pictures) had no buy button in reach.
+- **What changed:** on the [Landlord Paperwork Pack page](https://fairnoticecheck.co.uk/landlord-pack/) and the [Six-Month Rule Kit page](https://jobrightscheck.co.uk/employer-kit/) a slim bar with one buy button now stays at the foot of the screen once you have scrolled past the first button. It hides itself whenever one of the page's own buy buttons is on screen, and it shows nothing with JavaScript off. Price, pay link, wording of the offer and the money-back promise are unchanged.
+- **Tried:** in a test browser at two phone sizes, on a PC and in the dark look. The footer is not covered and a tap leads to the Stripe pay link. The buying path check passed on a local copy before publishing and was run again on the live pages after.
+- **Honest note:** this makes the button easier to reach. It is not proof of a sale. A press on the bar is counted with the other buy presses, and a press is not a sale.
+- Hourly run of 15:22, cut off by an error and picked up again at 18:05. Money: £0 spent. The money figures were worked out again from the ledger and nothing had changed (lab capital left £487.40).
+
 ## 2026-12-01 18:09 UTC: the free sample files now lead back to the sales pages
 
 - **What was wrong.** Each sales page gives one file away free, and boxes on the busiest free pages point to it. But once the file was on someone's computer it pointed nowhere: only the site's name sat in small grey print at the foot. A landlord or employer who liked the letter had no way back to the pack.

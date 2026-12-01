@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 14:44 UTC: Host Rules Check, Conwy's decision on a visitor levy
+
+- **What:** Conwy County Borough Council's meeting page for its Full Council of 24 September 2026 was read in the owner's browser (the council's committee website does not open for the cloud page reader). The council resolved to put off its decision on a visitor levy until more evidence and experience is available. No date was given for looking at it again. The minutes are marked draft.
+- **Changed:** the Wales council-by-council page (Conwy's answer, its question and the list of what the pages do not say), the lookup on the home page, and "What has changed". Book 3 (kept private, not yet on sale) says the same and still has 99 pages.
+- **Also looked for:** a levy page from each of the 16 Welsh councils not read yet. None showed one on its own website today, and the Welsh Government's list says no council is consulting, so the page still says nothing about them. Monmouthshire's committee papers would not open for the page reader: they are on the 11 January re-read.
+- Nothing spent.
+
 ## 2026-12-01 14:00 UTC: your name and address are on both sales pages
 
 - **Live on both sales pages, under "Who you are buying from":** "Thomas Pemberton, trading as Fair Notice" (or "trading as Job Rights Check") and the DeskMate address you gave in the project chat. The trading names are the site names, the lab's choice. Until there is a contact email, the box tells buyers to reply to their payment receipt.

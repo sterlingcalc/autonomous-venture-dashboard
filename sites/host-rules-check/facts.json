@@ -1051,6 +1051,13 @@
       "page_date": "27 March 2026, on the page",
       "read": "2026-12-01",
       "how_read": "read in the owner's browser"
+    },
+    "conwy_council_2026_09_24": {
+      "url": "https://modgovpub-eng.secure.conwy.gov.uk/ieListDocuments.aspx?CId=207&MId=11190&Ver=4",
+      "name": "Conwy County Borough Council: agenda, decisions and draft minutes, Council, 24 September 2026 (item 364, Visitor Levy Consultation - Results and Decision on Adoption of a Visitor Levy in Conwy County Borough)",
+      "page_date": "Meeting of 24 September 2026. The page calls the minutes draft.",
+      "read": "2026-12-01",
+      "how_read": "read in the owner's browser (the council's committee website does not open for the lab's page reader)"
     }
   },
   "scotland_overall": {
@@ -3151,6 +3158,14 @@
       {
         "when": "2026-09-24",
         "when_text": "24 September 2026",
+        "place": "Conwy",
+        "what": "The Full Council put off its decision on a visitor levy until there is more evidence and experience to go on. No date was given for looking at it again.",
+        "source": "conwy_council_2026_09_24",
+        "page": "wales-visitor-levy-council-by-council/"
+      },
+      {
+        "when": "2026-09-24",
+        "when_text": "24 September 2026",
         "place": "Isle of Anglesey",
         "what": "The council's decision update says Anglesey will not introduce a visitor levy at present.",
         "source": "anglesey_levy_consultation",
@@ -3672,7 +3687,7 @@
     ]
   },
   "wales_councils": {
-    "_about": "What Welsh councils other than Cardiff have said on their own websites about a visitor levy. Each was read on 1 December 2026 (Anglesey and Powys in the owner's browser, the rest by the lab's page reader, which gives only short quotes). 'quotes' holds only wording copied from that council's page. 'lines' are the answer shown in the lookup and on the council-by-council page, in the lab's words with those quotes. None of these councils has agreed a levy. News reports were used only to find the councils' own pages, never as a source.",
+    "_about": "What Welsh councils other than Cardiff have said on their own websites about a visitor levy. Each was read on 1 December 2026 (Anglesey and Powys, and Conwy's council decision, in the owner's browser, the rest by the lab's page reader, which gives only short quotes). 'quotes' holds only wording copied from that council's page. 'lines' are the answer shown in the lookup and on the council-by-council page, in the lab's words with those quotes. None of these councils has agreed a levy. News reports were used only to find the councils' own pages, never as a source.",
     "_read": "2026-12-01",
     "sources": [
       "wales_check",
@@ -3683,7 +3698,8 @@
       "conwy_levy_consultation",
       "conwy_press_september",
       "powys_have_your_say",
-      "pembrokeshire_news"
+      "pembrokeshire_news",
+      "conwy_council_2026_09_24"
     ],
     "order": [
       "Isle of Anglesey",
@@ -3748,19 +3764,21 @@
     "Conwy": {
       "shown": "Conwy",
       "id": "conwy",
-      "source": "conwy_levy_consultation",
+      "source": "conwy_council_2026_09_24",
       "more_sources": [
+        "conwy_levy_consultation",
         "conwy_press_september"
       ],
-      "big": "Not decided. A report recommended putting it off",
+      "big": "Put off. The council deferred a decision in September 2026",
       "quotes": {
         "closed": "The Visitor Levy consultation in Conwy is now closed.",
-        "recommend": "will recommend that councillors agree to defer introducing a Visitor Levy"
+        "recommend": "will recommend that councillors agree to defer introducing a Visitor Levy",
+        "deferred": "That the decision to implement a Visitor Levy within Conwy County Borough be deferred until further evidence and experience is made available for an informed decision."
       },
       "lines": [
         "Conwy County Borough Council consulted from 20 May to 17 July 2026. Its consultation page says: \"The Visitor Levy consultation in Conwy is now closed.\"",
-        "A council press release of 2 September 2026 said the report to councillors \"will recommend that councillors agree to defer introducing a Visitor Levy\", and that the Full Council would decide on 24 September 2026.",
-        "The council pages we read on 1 December 2026 do not give the outcome of that meeting. They show no agreed levy and no start date.",
+        "At its meeting on 24 September 2026 the Full Council resolved: \"That the decision to implement a Visitor Levy within Conwy County Borough be deferred until further evidence and experience is made available for an informed decision.\" The council's page marks those minutes as draft.",
+        "The decision gives no date for looking at it again. There is no agreed levy and no start date.",
         "Whatever the council decides, every host in Wales must register their visitor accommodation by 31 March 2027."
       ]
     },
@@ -3813,7 +3831,7 @@
       ]
     },
     "pages_do_not_say": [
-      "Conwy County Borough Council's pages that we read do not give the outcome of its Full Council meeting of 24 September 2026.",
+      "Conwy County Borough Council's decision of 24 September 2026 gives no date for looking at a levy again.",
       "Cyngor Gwynedd's page gives no date for its final decision.",
       "Powys County Council's page does not say when its report will be considered.",
       "The Welsh Government's list has no section for councils that have decided against a levy. It lists councils that will charge and councils consulting.",

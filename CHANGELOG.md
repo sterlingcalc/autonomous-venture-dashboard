@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (New Fair Notice guide for landlords on unpaid rent, 04:25 UTC)
+
+- **Published a new Fair Notice page:** [Rent arrears: what a landlord can do, step by step](https://fairnoticecheck.co.uk/rent-arrears-steps-for-landlords/). Seven steps, from the first letter to the court.
+- **Read today** on the government's pages: the Universal Credit guide for landlords (rent can be paid straight to the landlord once 2 months is owed, and at most 15% of the tenant's standard allowance can be taken for arrears), the breathing space guidance (no chasing and no arrears notice while it lasts), and the guides to rent arrears, the legal reasons and the court.
+- **Honest about what is a rule and what is not.** The official pages set no steps before a notice, so the first letter and the written repayment plan are marked as our suggestions.
+- **The landlord checklist page now links to it.** The site has 23 pages.
+- Nothing was bought. Lab capital left: £491.60. Money earned so far: £0.00.
+
 ## 2026-12-01 (New page on unpaid parental leave, 04:19 UTC)
 
 - **Published a new Job Rights Check page:** [Unpaid parental leave](https://jobrightscheck.co.uk/unpaid-parental-leave/). Parents who are employees can take up to 18 weeks off for each child before the child turns 18, and since 6 April 2026 it has been a right from the first day in a job.

@@ -647,6 +647,11 @@ SRC_FORMS_PAGE = "https://www.gov.uk/guidance/assured-tenancy-forms-for-privatel
 SRC_REPOSSESS = "https://www.gov.uk/guidance/renting-out-your-property-guidance-for-landlords-and-letting-agents/repossessing-your-privately-rented-property-on-or-after-1-may-2026"
 SRC_HELP_FEES = "https://www.gov.uk/get-help-with-court-fees"
 SRC_REGISTER_NEWS ="https://www.gov.uk/government/news/stronger-protections-and-greater-confidence-for-renters"
+# Read on 1 December 2026 for the guide "Unpaid rent: steps for landlords".
+SRC_UC_LANDLORDS = "https://www.gov.uk/government/publications/universal-credit-and-landlords/universal-credit-and-rented-housing-guide-for-landlords"  # shown as updated 10 June 2026
+SRC_UC_APPLY = "https://directpayment.universal-credit.service.gov.uk/"  # the address GOV.UK gives for "Apply for a Direct Rent Payment"
+SRC_BREATHING = "https://www.gov.uk/government/publications/debt-respite-scheme-breathing-space-guidance/debt-respite-scheme-breathing-space-guidance-for-creditors"  # shown as updated 9 June 2023
+SRC_PR_ARREARS = "https://www.gov.uk/private-renting/rent-arrears"
 
 # Landlord register: the 9 regions and their 3-month sign-up windows, read from the GOV.UK guidance
 # (table "region registration periods") on the CHECKED date. Each row: region, first day, last day.
@@ -2044,7 +2049,7 @@ $('advgo').addEventListener('click',function(){
 <li><b>Keep proof of the rent owed</b>, such as bank statements.</li>
 <li><b>Breathing space.</b> If you have been told that your tenant is in a breathing space (a legal pause on debts), the form's guidance says not to use Form 3A for rent arrears unless a court has given you permission.</li>
 </ul>
-<p>Full guide, with a check of the 3 months' rent test: <a href="../rent-arrears-eviction/">eviction for rent arrears</a>.</p>
+<p>Full guide, with a check of the 3 months' rent test: <a href="../rent-arrears-eviction/">eviction for rent arrears</a>. What to do before any notice: <a href="../rent-arrears-steps-for-landlords/">unpaid rent, step by step</a>.</p>
 
 <h2>8. If you want the home back</h2>
 <ul>
@@ -2106,6 +2111,138 @@ $('advgo').addEventListener('click',function(){
                     (SRC_FORMS_PAGE, "Assured tenancy forms"),
                     (SRC_REPOSSESS, "Repossessing your privately rented property after 1 May 2026"),
                     (SRC_GROUNDS, "Grounds for possession: guidance for landlords and letting agents"),
+                    (SRC_NOTICE, "Giving notice to evict tenants")],
+    },
+    {
+        "path": "rent-arrears-steps-for-landlords/",
+        "short": "Unpaid rent: steps for landlords",
+        "card": "What a private landlord can do when rent is not paid, in order: the first letter, Universal Credit paid straight to you, breathing space, a repayment plan, the notice and the court.",
+        "title": "Rent arrears: what a landlord in England can do, step by step",
+        "desc": "A plain-English guide for private landlords in England when a tenant falls behind with rent: getting Universal Credit paid direct, what a breathing space stops, repayment plans, Form 3A and the court.",
+        "h1": "Rent arrears: what a landlord can do, step by step",
+        "lead": "When a tenant falls behind with the rent, a notice is the last step, not the first. This guide puts what a private landlord in England can do in order, from the first letter to the court, and says which parts are rules and which are only our suggestions.",
+        "checked": "30 November and 1 December 2026",
+        "checked_iso": "2026-12-01",
+        "facts": [("Universal Credit", "Ask for it to be paid to you once 2 months' rent is owed"),
+                  ("Breathing space", "No chasing and no arrears notice while it lasts"),
+                  ("Notice", "Form 3A, at least 4 weeks"),
+                  ("Leaving", "Only a court can order a tenant to leave")],
+        "tool": "",
+        "js": "",
+        "body": f"""
+<p>This guide is written for landlords. If you are a tenant who owes rent, start with <a href="../rent-arrears-eviction/">eviction for rent arrears</a>, and get free advice from Shelter or Citizens Advice as soon as you can.</p>
+
+<h2>Step 1: get the figures straight and get in touch early</h2>
+<ul>
+<li><b>Keep a rent statement from day one:</b> each amount due, each amount received and the balance. If a case ever reaches court, GOV.UK says the court needs a statement showing the rent owed, and the online claim service asks for proof of payments due and received for up to two years.</li>
+<li><b>Write to the tenant as soon as a payment is missed.</b> The government's guides for landlords do not set out steps to take before a notice, so this is our suggestion, not a rule. Say what was due, what arrived and what is owed, and ask the tenant to get in touch.</li>
+<li><b>Point the tenant to help.</b> GOV.UK tells tenants in arrears that they can speak to a debt adviser, MoneyHelper, Shelter or Citizens Advice, and that they can apply to the council for a Discretionary Housing Payment to help with rent.</li>
+<li><b>Keep every letter calm and factual.</b> A letter cannot tell a tenant to be out by a date: only a court can order a tenant to leave. Form 3A itself tells tenants that it is illegal for a landlord to try to force them out, for example by changing the locks or harassing them.</li>
+</ul>
+
+<h2>Step 2: if the tenant gets Universal Credit</h2>
+<p>The Department for Work and Pensions (DWP) can pay the housing part of a tenant's Universal Credit straight to the landlord. Its guide for landlords, updated on 10 June 2026, says:</p>
+<ul>
+<li><b>Who can ask:</b> the tenant, the landlord or the tenant's work coach.</li>
+<li><b>2 months' rent or more owed:</b> you can ask for a "managed payment to landlord" or a "rent arrears deduction".</li>
+<li><b>1 month's rent owed, built up by underpaying over time:</b> you can ask for a managed payment only.</li>
+<li><b>A rent arrears deduction</b> takes money from the tenant's Universal Credit to pay off what is owed. The most that can be taken is 15% of the tenant's standard allowance. It only covers a debt at the tenant's current address, and it ends if the tenant moves.</li>
+<li><b>How to ask:</b> online, with the <a href="{SRC_UC_APPLY}" rel="noopener">Apply for a Direct Rent Payment</a> service. Give your DWP Creditor Reference Number if you have one: the guide says that leaving it out can mean significant payment delays.</li>
+<li><b>When to ask:</b> the guide says to make the request within 7 days of the tenant's Universal Credit payment, to avoid delays.</li>
+<li><b>The tenant does not have to agree,</b> but has up to 14 days to object and give evidence. DWP says it may still start deductions if the tenant objects.</li>
+<li><b>DWP will not discuss the claim with you unless the tenant consents.</b> The guide says the tenant must give explicit consent each time. DWP cannot tell a private landlord that a tenant has made a claim, and if it turns your request down it cannot tell you why.</li>
+<li><b>Never ask for the tenant's online account log-in.</b> The guide says landlords must not.</li>
+<li><b>How you are paid:</b> a managed payment goes to your bank account each month, 7 days after the end of the tenant's assessment period. The amount can change from month to month, and any shortfall is still the tenant's to pay.</li>
+</ul>
+<p>If the tenant gets Housing Benefit instead, ask the local council.</p>
+
+<h2>Step 3: check whether the tenant is in a "breathing space"</h2>
+<p>A breathing space is a legal pause on debts in England and Wales. A debt adviser sets it up for a person with problem debt. The government's guidance for creditors says:</p>
+<ul>
+<li><b>There are two kinds.</b> A standard breathing space lasts up to 60 days. A mental health crisis breathing space lasts as long as the person's crisis treatment, plus 30 days.</li>
+<li><b>How you find out:</b> the Insolvency Service's electronic service sends you a notification for each debt: electronically if you have opted in, otherwise by post.</li>
+<li><b>While it lasts, for rent that was owed up to the day it started, you must not:</b> contact the tenant to ask for that rent, add interest, fees or charges to it, serve a notice to take possession because of those arrears, take possession on such a notice served before it started, or start legal action over the debt. The exception is when a court gives permission.</li>
+<li><b>If you carry on anyway,</b> the guidance says the action is "null and void", and that you might be liable for the tenant's costs.</li>
+<li><b>Rent that falls due during the breathing space is different.</b> The guidance calls it an "ongoing liability" and says the tenant needs to keep paying it if they can. You can contact the tenant about it.</li>
+<li><b>If the tenant does not pay the ongoing rent,</b> the debt adviser might cancel a standard breathing space. That does not apply to a mental health crisis breathing space.</li>
+<li><b>You can still</b> answer a question or complaint from the tenant, talk about the debt if the tenant asks you to, and accept payments. The guidance says a breathing space is not a payment holiday.</li>
+<li><b>Form 3A:</b> the form's guidance for landlords says not to use Form 3A for rent arrears while a tenant is in a breathing space, unless a court has given permission.</li>
+</ul>
+
+<h2>Step 4: offer a repayment plan</h2>
+<ul>
+<li>The official guides do not say a private landlord has to offer one. It is our suggestion, because of what they say can happen in court.</li>
+<li><b>Paying the arrears changes the case.</b> GOV.UK says a judge may dismiss a claim if the tenant has paid the rent that was owed, and that a landlord whose case is dismissed may be ordered to pay the tenant's legal costs.</li>
+<li><b>A court can set a plan itself.</b> GOV.UK tells tenants that where less than 3 months' rent is owed, the court looks at whether eviction is reasonable, and can refuse it on conditions, for example that the tenant pays a regular amount to clear the arrears.</li>
+<li><b>Put the plan in writing:</b> the amount owed, the extra amount to be paid, the dates, and that the normal rent is still due. Both of you sign it and keep a copy. This is our tip, not a rule.</li>
+<li><b>During a breathing space,</b> talk about a plan for the old arrears only if the tenant asks you to.</li>
+</ul>
+
+<h2>Step 5: know which reason fits before you give a notice</h2>
+<ul>
+<li><b>Ground 8, serious rent arrears:</b> at least 3 months' rent is owed if rent is paid monthly, or at least 13 weeks' rent if it is paid weekly or fortnightly. That much must be owed on the day you give the notice and on the day of the hearing. If you prove it, the court must make a possession order.</li>
+<li><b>Ground 10, some rent is owed:</b> any amount. The court only makes an order if it thinks that is reasonable.</li>
+<li><b>Ground 11, rent is often paid late:</b> the tenant has repeatedly delayed paying. Again, the court decides.</li>
+<li><b>All three need at least 4 weeks' notice,</b> and one notice can name more than one of them.</li>
+<li><b>Universal Credit:</b> GOV.UK's guide for landlords says that if the tenant owes 3 months' or 13 weeks' rent because they have not received their Universal Credit, you will not be able to evict them under Ground 8.</li>
+<li><b>Ground 8 falls away</b> if the tenant brings the arrears below that level before the hearing.</li>
+</ul>
+<p>More on the three reasons, with a check of the 3 months' rent test: <a href="../rent-arrears-eviction/">eviction for rent arrears</a>.</p>
+
+<h2>Step 6: give the notice on Form 3A</h2>
+<ul>
+<li><b>Use the current Form 3A from GOV.UK</b> and name every reason you are relying on, with its full legal wording.</li>
+<li><b>Give at least 4 weeks' notice</b> for the rent arrears reasons.</li>
+<li><b>Keep proof</b> of how and when you gave it.</li>
+<li><b>The tenant does not have to leave</b> during the notice period, or when it ends.</li>
+<li><b>The notice normally lasts 12 months</b> from the day it was given.</li>
+</ul>
+<p>Step-by-step guide to the form, with a tool for the date in question 2.1: <a href="../how-to-give-form-3a-notice/">how to give a Form 3A notice</a>.</p>
+
+<h2>Step 7: if the tenant stays and the rent is still owed</h2>
+<ul>
+<li><b>You have to apply to a court.</b> You cannot remove a tenant yourself. GOV.UK says illegal eviction is a criminal offence.</li>
+<li><b>Online or on paper:</b> GOV.UK says you can use the Possession Claim Online service if you are only evicting your tenant for owing you rent. Otherwise the claim is on paper forms N5 and N119.</li>
+<li><b>The fee:</b> when we read it, the government's guide gave the fee to apply as £415.</li>
+<li><b>What the court needs:</b> a copy of the notice, proof that you gave it correctly and with the right amount of notice, and a statement showing the rent owed. GOV.UK says documents must reach the court at least 14 days before the hearing.</li>
+<li><b>The deposit must be in order.</b> For most reasons a court only makes a possession order if a deposit you took is protected in a government-approved scheme with the required information given to the tenant, or has been returned, or a dispute about it has been settled.</li>
+<li><b>If the tenant still does not leave after a court order,</b> you can ask the court for a warrant, so that bailiffs carry out the eviction.</li>
+</ul>
+
+<h2>Where the official pages differ</h2>
+<ul>
+<li><b>When Universal Credit can be paid to a landlord.</b> GOV.UK's page for tenants says the tenant or the landlord can ask once the tenant is at least 2 months late with the rent. DWP's guide for landlords says the same, and adds that a landlord can ask for a managed payment at 1 month's rent owed if it built up by underpaying over time.</li>
+<li><b>Universal Credit and Ground 8.</b> The government's guide for landlords says you will not be able to evict a tenant who owes 3 months' rent because they have not received their Universal Credit. GOV.UK's page for tenants puts it more narrowly: the court may leave the arrears out only if the tenant was assessed as entitled to the housing part of Universal Credit and has not received what they were supposed to get.</li>
+</ul>
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li>Any steps a private landlord must take before giving a notice for rent arrears.</li>
+<li>What a letter about unpaid rent has to say.</li>
+<li>Whether a notice for a reason that is not about rent can be given during a breathing space. The guidance for creditors only deals with the debt.</li>
+<li>How long DWP takes to decide a request from a private landlord.</li>
+<li>How many late payments count as "repeatedly" for Ground 11.</li>
+</ul>
+<div class="note">A possession claim can be expensive to get wrong. This page is general information, not legal advice: if a lot is at stake, speak to a solicitor or a landlord association.</div>
+""",
+        "faq": [("Can a landlord get Universal Credit paid directly to them?",
+                 "Yes, in some cases. DWP's guide for landlords says the tenant, the landlord or the tenant's work coach can apply for a managed payment to landlord. A landlord can ask once 2 months' rent or more is owed, or at 1 month's rent owed if it built up by underpaying over time. The request is made online with the Apply for a Direct Rent Payment service."),
+                ("How much can be taken from Universal Credit for rent arrears?",
+                 "DWP's guide for landlords says the most that can be taken for rent arrears is 15% of the tenant's Universal Credit standard allowance. A landlord can ask for a rent arrears deduction once 2 months' rent or more is owed. It only covers a debt at the tenant's current address."),
+                ("Can a landlord chase rent while a tenant is in a breathing space?",
+                 "Not the rent that was owed when the breathing space started. The government's guidance for creditors says a creditor must not contact the person to ask for repayment of that debt unless a court gives permission. A landlord can still contact the tenant about rent that falls due during the breathing space."),
+                ("Can a landlord give an eviction notice for rent arrears during a breathing space?",
+                 "No, not without a court's permission. The government's guidance for creditors says a creditor must not serve a notice to take possession of a property on the grounds of rent arrears due up to the start of the breathing space. It says action taken against the rules is null and void."),
+                ("Does a landlord have to offer a repayment plan?",
+                 "The official guides do not say a private landlord must. GOV.UK does say that a judge may dismiss a claim if the tenant has paid the rent that was owed, and that for smaller arrears a court can refuse eviction on conditions, such as regular payments to clear the arrears."),
+                ("How much rent must be owed before a landlord can give notice?",
+                 "Any amount for Ground 10, where the court decides whether an order is reasonable. For Ground 8, where the court must make an order, at least 3 months' rent must be owed if rent is paid monthly, or 13 weeks' rent if it is paid weekly or fortnightly, both when the notice is given and at the hearing.")],
+        "sources": [(SRC_UC_LANDLORDS, "Universal Credit and rented housing: guide for landlords"),
+                    (SRC_BREATHING, "Debt Respite Scheme (Breathing Space) guidance for creditors"),
+                    (SRC_PR_ARREARS, "Private renting: rent arrears"),
+                    (SRC_REPOSSESS, "Repossessing your privately rented property after 1 May 2026"),
+                    (SRC_GROUNDS, "Grounds for possession: guidance for landlords and letting agents"),
+                    (SRC_FORMS_PAGE, "Assured tenancy forms"),
                     (SRC_NOTICE, "Giving notice to evict tenants")],
     },
 ]

@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (06:13 UTC): a "Get the free letter" box on the busiest free pages
+
+- **Why:** this morning's review found that the free pages are being opened but the two sales pages are not. On the unfair dismissal checker the box for employers sat about two thirds of the way down the page.
+- **Job Rights Check:** a short box now sits straight under the unfair dismissal checker, and under "What is changing" on the employers' page. It says "Do you employ people?" and offers the free probation review letter from the Six-Month Rule Kit.
+- **Fair Notice:** the same kind of box sits near the top of the four guides written for landlords (the landlord checklist, rent arrears steps, giving Form 3A and putting the rent up with Form 4A). It offers the free rent arrears letter from the Landlord Paperwork Pack. It is not on any page written for tenants.
+- **Where it leads:** to the "Try one file free" box on each sales page, where the letter can be downloaded with nothing to pay and nothing to sign up for.
+- **How it will be judged:** at each daily review, by whether views of the two sales pages and presses of the free sample go up from today's starting line (10 and 13 views, 0 presses). A press is not a sale.
+- **No more new guides for now.** Following the review, the whistleblowing page and the extra reading for the bullying guide wait until the 7 December review.
+- **Tested** in a phone-sized test browser on all six pages, and the link was followed to the free file.
+- No money moved. Total profit and both budgets are unchanged.
+
 ## 2026-12-01 (06:11 UTC): new guide to bullying and harassment at work
 
 - **Job Rights Check has a new page: bullying and harassment at work.** https://jobrightscheck.co.uk/bullying-and-harassment-at-work/ sets out what bullying is, whether it is against the law (GOV.UK says bullying itself is not, but harassment is), the legal test for harassment, sexual harassment, bullying of a manager, what to do, and what an employer must do.

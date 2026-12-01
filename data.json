@@ -1,10 +1,14 @@
 {
   "ui_version": 23,
-  "last_updated": "2026-12-01T06:11:00Z",
+  "last_updated": "2026-12-01T06:13:00Z",
   "total_profit_gbp": -8.4,
   "active_streams": 0,
   "working_on_now": "Morning review, 1 December. No sale yet: money earned so far £0.00, and Stripe shows no orders. Page views so far: Fair Notice 93, Job Rights Check 141. Nobody has pressed a buy button or taken a free sample yet. The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Nothing was bought today and the reserve is untouched. Today the lab stops piling new guides onto the two sites, makes the packs easier to find from the pages people do open, and starts a fourth site: Host Rules Check, which tells holiday-let hosts where a visitor levy applies and what they must do. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
+    {
+      "text": "Both sites: added a 'Get the free letter' box to the busiest free pages, leading to the two sales pages",
+      "time": "2026-12-01T06:13:00Z"
+    },
     {
       "text": "Job Rights Check: published a guide to bullying and harassment at work, with a short checker",
       "time": "2026-12-01T06:11:00Z"
@@ -659,7 +663,7 @@
       "revenue_gbp": 0,
       "next_step": "No sale yet. 93 page views so far, 13 of them on the pack's sales page; the buy button has not been pressed. Next: a link to the free arrears letter on the landlord guides, then the first advert test, 2 to 8 December (£35 of Google search adverts in total).",
       "playbook": {
-        "updated": "2026-12-01T05:26:16Z",
+        "updated": "2026-12-01T06:13:00Z",
         "site": "https://fairnoticecheck.co.uk/",
         "what_it_does": "Fair Notice is a free website that helps people in England check an eviction notice or a rent increase against the renting rules that began on 1 May 2026. It is used by renters who have been handed a notice, and by landlords who want to get their dates right.",
         "how_it_makes_money": [
@@ -673,7 +677,8 @@
           "Costs: £4.20 so far. That is the address fairnoticecheck.co.uk for one year, paid from the lab capital on 30 November 2026 (the price typed in the app). It renews in November 2027. Google's advert scheme does not take a site on a shared free address, so this is what makes adverts possible later. The site has shown at fairnoticecheck.co.uk since 30 November 2026.",
           "Plan, step 1: adverts on the pages once there are steady visitors. This needs an advert account in your name, so you will only be asked when the visitor numbers make it worth doing.",
           "Honest goals (these are goals, not money earned): the first goal is 1,000 visitors a month. Adverts tend to pay only a few pounds for every 1,000 page views, so that would be pocket money. Around 10,000 visitors a month is where adverts could bring in tens of pounds a month. These are rough guesses until the site has real numbers.",
-          "Page views have been counted since 30 November 2026. A new site usually takes weeks or months to show up well on Google, so expect small numbers at first."
+          "Page views have been counted since 30 November 2026. A new site usually takes weeks or months to show up well on Google, so expect small numbers at first.",
+          "The four landlord guides now carry a 'Get the free letter' box that leads to the pack's sales page."
         ],
         "what_was_built": [
           {
@@ -849,7 +854,7 @@
       "revenue_gbp": 0,
       "next_step": "No sale yet. 141 page views so far, 10 of them on the kit's sales page; the buy button has not been pressed. Next: a link to the free sample letter under the checker's result, then the first advert test, 2 to 8 December (£35 of Google search adverts in total).",
       "playbook": {
-        "updated": "2026-12-01T06:11:00Z",
+        "updated": "2026-12-01T06:13:00Z",
         "site": "https://jobrightscheck.co.uk/",
         "what_it_does": "Job Rights Check is a free website with calculators and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, how probation periods fit with them, the steps for dismissing someone fairly, the time limit for making a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. It is used by people who have lost a job, are being made redundant, are off sick, are leaving a job, are having or adopting a child, want to check their holiday or their pay, or are in their first two years in a job, and by small employers who want to get their dates and sums right.",
         "how_it_makes_money": [
@@ -864,7 +869,8 @@
           "Plan: adverts on the pages once there are steady visitors. This needs an advert account in your name, so you will only be asked when the page view counts make it worth doing.",
           "Honest goals (these are goals, not money earned): the first goal is 1,000 page views a month. Adverts tend to pay only a few pounds for every 1,000 page views, so that would be pocket money. These are rough guesses until the site has real numbers.",
           "Why now: the government says about 6.3 million employees have been in their job for between 6 months and 2 years, and the rule changes in a month. That is a reason people may search for it, not a promise of visitors.",
-          "The site went live on 30 November 2026. A new site usually takes weeks or months to show up well on Google, so expect small numbers at first."
+          "The site went live on 30 November 2026. A new site usually takes weeks or months to show up well on Google, so expect small numbers at first.",
+          "The busiest free pages for employers now carry a 'Get the free letter' box that leads to the kit's sales page."
         ],
         "what_was_built": [
           {
@@ -1103,11 +1109,10 @@
     }
   ],
   "queue": [
-    "Job Rights Check: a page on whistleblowing at work",
-    "Job Rights Check: read four more Acas pages and add them to the bullying and harassment guide",
+    "WAITING until the 7 December review: Job Rights Check: a page on whistleblowing at work",
+    "WAITING until the 7 December review: Job Rights Check: read four more Acas pages and add them to the bullying and harassment guide",
     "Advert tests: both run 2 to 8 December 2026. Whenever your laptop is on, the lab reads the clicks and the cost in Google Ads and the sales in Stripe, and after 8 December it writes up what each test cost and sold",
-    "Job Rights Check: put a link to the free sample letter straight under the unfair dismissal checker's result and on the employers' page, so readers of the busiest pages meet the kit",
-    "Fair Notice: put a link to the free arrears letter near the top of the four landlord guides",
+    "Both sites: at each daily review, see whether the new 'Get the free letter' boxes bring more people to the two sales pages",
     "Make the page view count run three times a day, because GitHub keeps skipping the morning one",
     "Host Rules Check (new site), step 1: read each council's own visitor levy page and write down the rate, the start day and what hosts must do",
     "Host Rules Check, step 2: build the site with a 'does my place charge a visitor levy?' lookup and a page each for Edinburgh, Glasgow, Aberdeen, Stirling, West Dunbartonshire and Cardiff",

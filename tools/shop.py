@@ -31,6 +31,9 @@ COPY = {
         "who": "For landlords",
         "cta": "24 letters, checklists and record sheets for the renting rules that began on 1 May 2026. Rent increases, pet requests, rent arrears, notices and the landlord register.",
         "nav": "Landlord pack",
+        "try_who": "Are you the landlord?",
+        "try_line": "Get our first rent arrears letter, a friendly reminder, free. It is a Word file you can edit, and one of the {n} files in the Landlord Paperwork Pack. There is nothing to sign up for.",
+        "try_button": "Get the free letter",
         "footer": "The guides and checkers are free. We also sell a paperwork pack for landlords.",
         "title": "Landlord Paperwork Pack for the new renting rules in England",
         "desc": "24 ready-to-use letters, checklists and record sheets for private landlords in England, written for the rules that began on 1 May 2026. One payment, instant download.",
@@ -75,6 +78,9 @@ COPY = {
         "who": "For employers",
         "cta": "19 letters, forms and checklists for the 6-month unfair dismissal rule that is due to start on 1 January 2027. Probation plans and reviews, fair warnings, dismissal and appeal letters.",
         "nav": "Employer kit",
+        "try_who": "Do you employ people?",
+        "try_line": "Get our letter inviting a new starter to a probation review, free. It is a Word file you can edit, and one of the {n} files in the Six-Month Rule Kit. There is nothing to sign up for.",
+        "try_button": "Get the free letter",
         "footer": "The guides and calculators are free. We also sell a kit of letters and checklists for small employers.",
         "title": "Six-Month Rule Kit for small employers: probation and fair dismissal paperwork",
         "desc": "19 ready-to-use letters, forms and checklists for small employers, written for the 6-month unfair dismissal rule due to start on 1 January 2027. One payment, instant download.",
@@ -152,6 +158,18 @@ def cta(site, up, path):
     return (f'<aside class="shop"><b class="who">{e(t["who"])}</b>'
             f'<p><b>{e(c["name"])}, {price(site)}.</b> {e(t["cta"])}</p>'
             f'<a class="buy" href="{up}{c["folder"]}/">See what is inside</a></aside>')
+
+
+def try_line(site, up):
+    """One short box for the busiest free pages, pointing at the free sample file on the sales page ('Try one file
+    free'). The build scripts choose the pages: only ones written for the people the pack is for. Empty until the
+    pack is on sale. It reuses the .sample and a.try styles, so style.css needs no change."""
+    c = CFG[site]
+    if not on_sale(site) or not c.get("sample"):
+        return ""
+    t = COPY[site]
+    return (f'<div class="sample"><p><b>{e(t["try_who"])}</b> {e(t["try_line"].format(n=c["file_count"]))}</p>'
+            f'<p><a class="try" href="{up}{c["folder"]}/#sample">{e(t["try_button"])}</a></p></div>')
 
 
 def nav(site, up):

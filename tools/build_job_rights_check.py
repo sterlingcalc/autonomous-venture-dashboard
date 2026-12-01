@@ -218,6 +218,7 @@ checker = f"""
 <button id="jgo" type="button">Check</button>
 <div id="jout" aria-live="polite"></div>
 </div>
+{shop.try_line(SITE_ID, "../")}
 <div class="note"><b>Important:</b> this is general information, not legal advice. It checks one thing only: whether you have been in the job long enough. It cannot tell you whether a dismissal was fair. If you have lost your job, get free advice from {ADVICE} as soon as you can.</div>
 
 <h2>The change in short</h2>
@@ -649,6 +650,8 @@ g2 = f"""
 <li><b>Written reasons after 6 months.</b> The right to ask for written reasons for a dismissal also falls from 2 years to 6 months.</li>
 <li><b>Spent convictions.</b> There will be no minimum time in the job for protection from dismissal because of a spent conviction.</li>
 </ul>
+
+{shop.try_line(SITE_ID, "../")}
 
 <h2>Dismissals between now and 1 January 2027</h2>
 <ul>

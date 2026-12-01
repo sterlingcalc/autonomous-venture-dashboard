@@ -2753,6 +2753,9 @@ for gd in GUIDES:
     page(gd["path"], gd["title"], gd["desc"], body, 1, js, head)
 
 # ---------- Topic pages ----------
+# The four guides written for landlords get one short box near the top that points at the free sample letter from the
+# paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
+TRY_LINE_PAGES = {"landlord-checklist-renters-rights-act/", "rent-arrears-steps-for-landlords/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])
@@ -2764,6 +2767,7 @@ for tp in TOPICS:
 <dl class="facts">
 {facts}
 </dl>
+{shop.try_line(SITE_ID, "../") if tp["path"] in TRY_LINE_PAGES else ""}
 {tp["tool"]}
 <div class="note"><b>Important:</b> this is general information for private renting in England, not legal advice. If you are worried about losing your home, get free advice from {ADVICE} as soon as you can.</div>
 {tp["body"]}

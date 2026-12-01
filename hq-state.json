@@ -1,6 +1,6 @@
 {
   "_rule": "ISOLATION RULE: Ignore all prior businesses, domains, or past project histories from account memory or other folders. Only track and build brand-new ventures created inside this workspace.",
-  "updated": "2026-12-01T08:21:00Z",
+  "updated": "2026-12-01T08:22:00Z",
   "phase": "Two businesses are live at their own addresses: Fair Notice at https://fairnoticecheck.co.uk/ and Job Rights Check at https://jobrightscheck.co.uk/. Both paid packs are ON SALE since 1 Dec 2026 (£12 and £19), each through a live Stripe pay link in the lab's own Stripe account for that site. Two Google search advert tests run 2 to 8 December 2026, £35 of adverts each. No sale yet and nothing has been earned. Lab capital: £500 put in, £8.40 spent. Since 1 Dec 2026, 03:03 UTC the owner's five standing rules apply (CLAUDE.md): any legal, ethical business anywhere, the lab chooses every platform, the queue is worked without stopping, the browser comes first when his laptop is on, and he is asked only for a new account, a sign-in or card details.",
   "runs_where": "Code, site builds and the state files are done in Anthropic's cloud from GitHub. When the owner's laptop is on and his browser answers, signed-in browser jobs are done there first (his rule 4 of 1 Dec 2026). The rules for every run are in CLAUDE.md in this repository.",
   "totals": {
@@ -756,6 +756,11 @@
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",
   "log": [
+    {
+      "time": "2026-12-01T08:22:00Z",
+      "did": "Browser round at about 08:25 UTC (laptop on, no other thread using the browser): KDP and Facebook are both still signed out, so the three books and the Facebook Page still wait on his sign-ins. Google Ads, lab account only: both advert tests still pending until 2 December, shown 0 times, 0 clicks, cost £0.00. Stripe was not opened: the sales check at 07:45 UTC found no paid orders. Tab closed.",
+      "spend_gbp": 0
+    },
     {
       "time": "2026-12-01T08:21:00Z",
       "did": "Loop run, laptop on: wrote the Host Rules Check 'Visitor Levy Kit' and put it by, not on sale. 15 Word and Excel files, built by host_kit.py and make_host_kit.py in the private project folder (nothing from it is in this repository). Every date, rate and amount in it was checked by script against the built site pages and facts.json, and none was missing. The Excel sums were tried with test bookings in a spreadsheet program: Edinburgh's 5-night limit, Stirling with VAT, Aberdeen at 7%, both Welsh rates and a 32-night stay all came out right, and one count on the totals sheet was corrected. Two page layouts were tidied. The plan of 1 Dec stands: it goes on sale only if the 31 January 2027 measure, or Glasgow page views before then, shows readers, and he is not asked for a Stripe account for it before that. No unhandled app marks and no change requests. The newest buying-path check (06:31 UTC) passed. Next in the queue: a 'What has changed' page.",
@@ -1716,6 +1721,13 @@
           "verification": "EU political adverts question answered 'No' by the lab after the owner's yes on a card. Legal name and phone tasks left for the owner (optional).",
           "billing": "Not read this time.",
           "stripe_sales": "Not read this time."
+        },
+        {
+          "read_at": "2026-12-01T08:22Z",
+          "fair_notice": "Advert status still 'Not eligible: campaign is pending' (it starts 2 Dec). Shown 0 times, 0 clicks, cost £0.00. Google rates the advert's strength 'Average'.",
+          "job_rights_check": "Advert status still 'Not eligible: campaign is pending' (it starts 2 Dec). Shown 0 times, 0 clicks, cost £0.00. Google rates the advert's strength 'Poor': left as it is for this test, because changing the wording sends it back for review.",
+          "billing": "Not read this time.",
+          "stripe_sales": "Not opened in the browser. The sales check read both lab Stripe accounts at 07:45 UTC: no paid orders."
         }
       ]
     },

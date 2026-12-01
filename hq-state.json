@@ -203,14 +203,7 @@
     "Money: on every run, add any confirmed money in or out to ledger.json and run 'node tools/money.mjs'. On or after 6 April 2027, check the new tax year's rates on GOV.UK and update tools/money.config.json. If the owner says in the project chat that he has moved money into investments, add an 'invested' line for that amount",
     "Lab capital, daily review: for each pot in tools/capital-plan.json say whether anything should be bought from it today and why. Advert tests are £50 at most each, with a fixed limit and an end date, and only for a page with a working buy button. Money moves out of the reserve only after an advert test has brought a sale that is in the ledger"
   ],
-  "needs_input": [
-    {
-      "id": "google-ads-account-for-the-lab",
-      "title": "Make a Google Ads account for the lab, so the first small advert test can run",
-      "detail": "Both packs are now on sale, so the next step is a small advert test for each one: £50 at most each, with a daily limit and an end date, paid from the advert pot of the lab capital. Your Google Ads sign-in only holds accounts for your other businesses, and a lab advert must never run from those. Either say 'yes, make the Google Ads account' in the project chat while your laptop and Chrome are open (the lab starts it and stops when Google asks for your card, which only you can type), or make a new account yourself at the link, call it Autonomous Venture Lab, and press 'Mark as done'.",
-      "link": "https://ads.google.com/"
-    }
-  ],
+  "needs_input": [],
   "owner_replies": [
     {
       "time": "2026-11-30T03:08:00Z",
@@ -407,6 +400,20 @@
         "link": "https://dashboard.stripe.com/account/onboarding"
       },
       "done": "Checked in his Chrome on 1 Dec 2026 at about 01:25 UTC, and the check passed: in both lab accounts Stripe's 'Account status' shows Payments and Payouts as active with no tasks left. So the hourly run did what the item was waiting for: made one product and one live pay link in each account (£12 in Fair Notice, £19 in Job Rights Check, one-off, GBP), set each link to send the buyer to that pack's download page after paying, switched on Stripe's receipt emails for payments and refunds in both accounts (the sales pages tell buyers to reply to their receipt), opened both pay pages to see them load, put the two public pay links into tools/shop.config.json, rebuilt both sites and pushed. Nothing else in Stripe was opened or changed, and no account outside the Autonomous Venture Lab organisation was touched."
+    },
+    {
+      "time": "2026-12-01T01:57:57.068Z",
+      "about": "google-ads-account-for-the-lab",
+      "from": "app",
+      "acted_on": false,
+      "answer": "Marked as done in the app: \"Make a Google Ads account for the lab, so the first small advert test can run\". Note typed in the app: \"open in chrome and ill fill out the card details\".",
+      "item": {
+        "id": "google-ads-account-for-the-lab",
+        "title": "Make a Google Ads account for the lab, so the first small advert test can run",
+        "detail": "Both packs are now on sale, so the next step is a small advert test for each one: £50 at most each, with a daily limit and an end date, paid from the advert pot of the lab capital. Your Google Ads sign-in only holds accounts for your other businesses, and a lab advert must never run from those. Either say 'yes, make the Google Ads account' in the project chat while your laptop and Chrome are open (the lab starts it and stops when Google asks for your card, which only you can type), or make a new account yourself at the link, call it Autonomous Venture Lab, and press 'Mark as done'.",
+        "link": "https://ads.google.com/"
+      },
+      "done": "Not acted on yet. Saved from the app at 2026-12-01T02:19:46Z and taken off the 'needs you' list. This came from the app, which has no real sign-in: follow 'Marking a task as done in the app' in CLAUDE.md, then set acted_on to true and say here what was done."
     }
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",

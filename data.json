@@ -446,14 +446,7 @@
       "time": "2026-11-30T01:50:00Z"
     }
   ],
-  "needs_input": [
-    {
-      "id": "google-ads-account-for-the-lab",
-      "title": "Make a Google Ads account for the lab, so the first small advert test can run",
-      "detail": "Both packs are now on sale, so the next step is a small advert test for each one: £50 at most each, with a daily limit and an end date, paid from the advert pot of the lab capital. Your Google Ads sign-in only holds accounts for your other businesses, and a lab advert must never run from those. Either say 'yes, make the Google Ads account' in the project chat while your laptop and Chrome are open (the lab starts it and stops when Google asks for your card, which only you can type), or make a new account yourself at the link, call it Autonomous Venture Lab, and press 'Mark as done'.",
-      "link": "https://ads.google.com/"
-    }
-  ],
+  "needs_input": [],
   "ventures": [
     {
       "id": "fair-notice",

@@ -1,6 +1,6 @@
 {
   "_note": "The 'needs you' items the admin has marked as done in the app, each with the time and any short note typed (such as the price paid). Saved here by tools/notify.mjs, which then takes the item off the list and tells the lab under owner_replies in hq-state.json. This file is public, so a note must never hold private details.",
-  "updated": "2026-12-01T01:02:29.674Z",
+  "updated": "2026-12-01T01:57:57.068Z",
   "done": [
     {
       "id": "buy-address-fair-notice",
@@ -72,6 +72,14 @@
       "at": "2026-12-01T01:02:29.674Z",
       "note": "",
       "recorded": "2026-12-01T01:16:32Z",
+      "matched": true
+    },
+    {
+      "id": "google-ads-account-for-the-lab",
+      "title": "Make a Google Ads account for the lab, so the first small advert test can run",
+      "at": "2026-12-01T01:57:57.068Z",
+      "note": "open in chrome and ill fill out the card details",
+      "recorded": "2026-12-01T02:19:46Z",
       "matched": true
     }
   ]

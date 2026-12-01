@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 1 Dec 2026, 23:35 UTC: the page view count saves again, ready for the advert tests
+
+- **Found:** the page view count that started at 22:16 UTC counted every page but could not save. Other runs saved to the repository during each of its three tries, and each try spent two minutes counting again first. The advert guard reads these figures, and the adverts' first day is 2 December.
+- **Fixed:** `Count page views` now counts once, keeps the result, and retries only the save (a second or two each, up to eight times). `tools/page-views.mjs` has two new switches for this, `--keep` and `--from`. The tests pass.
+- **Proved:** started by hand at 23:24 UTC. It was beaten once, tried again and saved. Fair Notice 174 page views (sales page 19, buy presses 0), Job Rights Check 193 (sales page 10, buy presses 0), Host Rules Check 159, Venue Duty Check 13. Pages opened, not people.
+- **Advert guard:** nothing spent yet, the two tests start on 2 December. Its starting lines now use this count (Fair Notice sales page 19, Job Rights Check 10, no buy presses).
+- **Also checked:** the buying path check of 22:00 UTC passed, Stripe showed 0 paid orders in each account at 22:55 UTC, no owner replies were waiting. Both sales pages were opened at phone size and left as they are, so the tests start from a steady page. Money: nothing moved (lab capital left £487.40).
+
 ## 1 Dec 2026, 23:25 UTC: Fair Notice page on right to rent checks
 
 - **New page for landlords:** [Right to rent checks](https://fairnoticecheck.co.uk/right-to-rent-checks/). Read today in the Home Office's landlord's guide for checks from 1 October 2026 and on GOV.UK: check every adult (lodgers too) in the same way, the 28-day window for time-limited permission, original documents, share codes and registered digital providers, no biometric residence permits, follow-up checks, copies kept for the tenancy plus 1 year, agents, and fines of up to £20,000 for each tenant.

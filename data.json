@@ -837,7 +837,7 @@
       "name": "Fair Notice",
       "status": "Live",
       "what": "Free checkers and plain-English guides for eviction notices, rent increases (for tenants and for landlords), giving a Form 3A notice (for landlords), tenants giving notice to leave, the new landlord register, a checklist for private landlords, protecting a tenancy deposit and other renting rules in England. 24 pages. https://fairnoticecheck.co.uk/",
-      "visitors": "93 page views",
+      "visitors": "100 page views",
       "leads": 0,
       "revenue_gbp": 0,
       "next_step": "No sale yet. 93 page views so far, 13 of them on the pack's sales page; the buy button has not been pressed. Next: a link to the free arrears letter on the landlord guides, then the first advert test, 2 to 8 December (£35 of Google search adverts in total).",
@@ -988,16 +988,16 @@
         ]
       },
       "page_views": {
-        "updated": "2026-12-01T06:04:02Z",
-        "total": 93,
+        "updated": "2026-12-01T10:02:33Z",
+        "total": 100,
         "top": [
           {
             "page": "home",
-            "views": 16
+            "views": 21
           },
           {
             "page": "landlord-pack",
-            "views": 13
+            "views": 14
           },
           {
             "page": "eviction-notice-checker",
@@ -1008,7 +1008,7 @@
             "views": 4
           },
           {
-            "page": "rent-arrears-eviction",
+            "page": "mortgage-lender-repossession",
             "views": 4
           }
         ],
@@ -1250,14 +1250,14 @@
           "Later: when there are enough visitors for adverts, you will be asked to sign in to an advert account and add your payout details. The request will show under 'Needs your input'."
         ]
       },
-      "visitors": "141 page views",
+      "visitors": "176 page views",
       "page_views": {
-        "updated": "2026-12-01T06:04:56Z",
-        "total": 141,
+        "updated": "2026-12-01T10:03:30Z",
+        "total": 176,
         "top": [
           {
             "page": "home",
-            "views": 35
+            "views": 37
           },
           {
             "page": "unfair-dismissal-checker",
@@ -1269,7 +1269,7 @@
           },
           {
             "page": "employers-unfair-dismissal-2027",
-            "views": 8
+            "views": 9
           },
           {
             "page": "employment-tribunal-time-limit-calculator",
@@ -1409,6 +1409,34 @@
           },
           "After that the lab connects the address to the site by itself. Nothing else is needed from you."
         ]
+      },
+      "visitors": "20 page views",
+      "page_views": {
+        "updated": "2026-12-01T10:03:46Z",
+        "total": 20,
+        "top": [
+          {
+            "page": "glasgow-visitor-levy",
+            "views": 5
+          },
+          {
+            "page": "home",
+            "views": 5
+          },
+          {
+            "page": "register-holiday-let-wales",
+            "views": 5
+          },
+          {
+            "page": "wales-visitor-levy-and-register",
+            "views": 3
+          },
+          {
+            "page": "highland-visitor-levy",
+            "views": 1
+          }
+        ],
+        "note": "Page views since counting began on 30 November 2026. These are pages opened, not people, and some search engine robots are counted too."
       }
     }
   ],

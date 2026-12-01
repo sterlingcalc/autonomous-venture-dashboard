@@ -336,7 +336,7 @@
       "name": "VisitScotland: Visitor Levy FAQs for Accommodation Providers (PDF)",
       "page_date": "Version 2, August 2026",
       "read": "2026-12-01",
-      "how_read": "read by the lab's page reader"
+      "how_read": "the first part read by the lab's page reader; pages 7 to 10, 16 and 18 to 29 read in a browser, word for word"
     },
     "vs_la_guidance": {
       "url": "https://www.visitscotland.org/binaries/content/assets/dot-org/pdf/tourism-and-events-industry/visitor-levy-guidance.pdf",
@@ -947,7 +947,7 @@
     "official_pages_do_not_say": [
       "How to register, and the day the national service opens for Stirling hosts. The council says it will tell hosts when the platform is available for sign up.",
       "Penalty amounts. The council says they will be set out before the levy starts on 14 June 2027.",
-      "Whether a return must be sent for a quarter with no stays."
+      "Whether Stirling itself asks for a return for a quarter with no stays. VisitScotland's FAQs say a nil return is needed each quarter."
     ],
     "still_to_read": [
       "The 'Frequently Asked Questions (FAQs) about the Visitor Levy' that the council's Information for Accommodation Providers mentions. We did not find it linked from the council's levy pages on 1 December 2026.",
@@ -1620,7 +1620,31 @@
       "wales_six_years_change": "You must keep your records for 6 years after you make the change.",
       "wales_service_opens": "Our service will open on 1 April 2027.",
       "wales_bank_transfer": "You’ll pay the levy by bank transfer to the Welsh Revenue Authority.",
-      "wales_yearly_example": "you must file and pay by 31 May 2028 for the accounting period of 1 April 2027 to 31 March 2028."
+      "wales_yearly_example": "you must file and pay by 31 May 2028 for the accounting period of 1 April 2027 to 31 March 2028.",
+      "vs2_nil": "Even where a provider has no visitor levy to declare for a reporting period, they will still be required to submit a nil return each quarter. This ensures a clear audit trail and avoids repeated requests for information from local authorities.",
+      "vs2_closed": "If you are closed for an extended period (e.g. seasonally, or undergoing renovations), the online platform allows you to mark your property as temporarily closed, and you do not have to submit a nil return. This is at the local authority’s discretion, and the accommodation must be closed for a full quarter or more.",
+      "vs2_frequency": "The frequency of returns is determined by each local authority. However, the national visitorlevy.scot platform, which most local authorities are expected to use, will operate on a quarterly cycle in arrears.",
+      "vs2_quarters": "This means returns will be submitted four times a year, aligned with the financial year quarters, providing consistency across Scotland.",
+      "vs2_return_asks": "Providers must submit quarterly visitor levy returns in arrears, reporting total accommodation revenue only (excluding meals, transport, and other extras in a percentage rate scheme) for each month in the period.",
+      "vs2_payments": "Once a return is submitted, the system will display the levy amount due, which can be paid online or by bank transfer.",
+      "vs2_free": "The platform is free to access.",
+      "vs2_not_visitors": "The platform is for accommodation providers only, not for visitors.",
+      "vs2_small": "All accommodation providers that fall within the scope of the visitor levy (see Question 4.1) are expected to follow the same remittance deadlines as other providers, unless a local authority specifies otherwise.",
+      "vs2_records_five": "Local authorities will also set out record-keeping requirements, including how long records must be retained. In most cases, this will be five years from the date on which a submission is made, unless specified otherwise.",
+      "vs2_records_vat": "Keep your levy records in line with your VAT and accounting systems.",
+      "vs2_cancel_return": "If the levy is refunded in full, or not collected because of a cancellation or no-show, you do not need to include it in your levy return.",
+      "vs2_refusal": "If a stay has taken place, the levy must always be paid to the local authority, regardless of the visitor’s refusal to pay.",
+      "vs2_deductions": "To date, all local authorities with agreed schemes have permitted deductions which range between 1.5% and 3%.",
+      "vs2_appeal_review": "Internal review – You may first request that your local authority reviews any decision, including an information notice or a penalty.",
+      "vs2_appeal_tribunal": "Appeal to Tribunal – If you remain dissatisfied after the internal review, you may appeal to the First-tier Tribunal.",
+      "vs2_park_owner": "In these cases, the caravan or holiday home owner is the accommodation provider and therefore the liable person under the legislation.",
+      "vs2_exempt_collect": "If a local authority decides it will administer exemptions through reimbursement, you must still collect the visitor levy from all visitors at the point of booking or stay.",
+      "vs2_exempt_not_verify": "Accommodation providers would not be responsible for verifying or processing exemption claims.",
+      "vs2_exempt_direct": "Visitors who believe they qualify for an exemption should be directed to the local authority, where they can apply for reimbursement and provide any evidence required.",
+      "vs2_seasonal": "Seasonal touring pitches, however, are not in scope.",
+      "vs2_barter": "Where no financial transaction takes place, the visitor levy does not apply.",
+      "vs2_offer": "Where a promotional offer reduces the price paid by the visitor, the levy is applied to the total accommodation amount actually paid.",
+      "vs2_not_legal": "VisitScotland will respond to enquiries and give general advice where possible but this is not definitive legal advice."
     },
     "edinburgh_records_list": [
       "details of any overnight stays during the period to which the return relates in respect of which levies become payable by the liable person;",
@@ -1671,7 +1695,6 @@
       "Wales: the Welsh Government's record keeping page lists 'number of guests' for each stay, while its checklist for Cardiff lists 'number of visitors'. Both were read on 1 December 2026."
     ],
     "official_pages_do_not_say": [
-      "Whether a return must be sent when there were no stays, anywhere but Aberdeen. Aberdeen City Council says a nil return is needed. Edinburgh's guide and the Welsh pages we read do not use the words.",
       "The exact return deadlines for Aberdeen and West Dunbartonshire, and Glasgow's after the first quarter. Aberdeen says it will publish its dates before the first return is due. Glasgow's User Guide gives the first quarter only.",
       "How long records must be kept in West Dunbartonshire. VisitScotland's FAQs give at least five years as good practice.",
       "Edinburgh's penalty amounts. The guide says the agreed penalties are on the council's website. We did not find them on the council's visitor levy pages on 1 December 2026.",
@@ -1683,8 +1706,30 @@
       "An official layout for a host's own records. No page we read gives one."
     ],
     "still_to_read": [
-      "The second half of VisitScotland's FAQs, version 2 (the answers on returns, the national system and enforcement). Our page reader gave only the first half word for word.",
       "Edinburgh's Visitor Levy Penalty Framework, approved on 26 May 2026. It was not on the council's visitor levy pages on 1 December 2026."
+    ],
+    "vs_registration_asks_for": [
+      "accommodation type (for example hotel, B&B, campsite, self-catering, hostel)",
+      "number of units or rooms",
+      "relevant reference numbers (for example NDR, Council Tax or Short-term Let Licence)",
+      "website and VAT number (if applicable)",
+      "correspondence details"
+    ],
+    "vs_statutory_exemption_benefits": [
+      "Adult Disability Payment",
+      "Pension Age Disability Payment",
+      "Child Disability Payment",
+      "Disability Living Allowance",
+      "Attendance Allowance",
+      "Personal Independence Payment",
+      "War-related pensions and supplements"
+    ],
+    "vs_appeal_actions": [
+      "Keep copies of all notices, correspondence, and supporting evidence",
+      "Record statutory time limits immediately on receipt of a notice and set reminders",
+      "Use clear, factual representations with documents to support your case",
+      "Confirm the correct contact point at the local authority before submitting any request",
+      "Seek professional advice if required"
     ]
   }
 }

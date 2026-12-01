@@ -4,6 +4,19 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (07:49 UTC): VisitScotland's questions and answers read to the end
+
+- **Read the last 13 pages of VisitScotland's FAQs for accommodation providers (version 2, August 2026) in the owner's browser.** The lab's own page reader had cut them off.
+- **Added to the records and returns page on Host Rules Check:**
+  - a return is needed every quarter even when there were no stays, and a place shut for a full quarter or more can be marked as temporarily closed
+  - what the return asks for, and that the levy can be paid online or by bank transfer
+  - what signing up to the national service asks for
+  - that a cancelled booking or a no-show is left out of the return
+  - the two steps for a host who disagrees with a council's decision
+- The exemptions page now quotes the FAQs on hosts not having to check a guest's exemption claim.
+- **Next in the queue: the third short book, for holiday-let hosts.**
+- No money moved.
+
 ## 2026-12-01 (07:46 UTC): Edinburgh's appeals process added; the third book will be written
 
 - **Looked for Edinburgh's penalty amounts in the owner's browser.** The council's guide says the agreed penalties are on its website, but they are not on its visitor levy pages. The Edinburgh guide says so plainly.

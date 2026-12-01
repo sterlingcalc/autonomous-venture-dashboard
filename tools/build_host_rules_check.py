@@ -1352,7 +1352,8 @@ guide("showing-the-visitor-levy-in-your-prices/", "Showing the visitor levy in y
 
 # ---------- Exemptions and refunds, side by side ----------
 # Built only from what each place's own section of facts.json already holds. No new facts live here.
-EX_SOURCES = ["edin_exemptions", "edin_guide", "glasgow_visitors", "glasgow_user_guide", "aberdeen_main", "aberdeen_guide", "aberdeen_faq", "stirling_exemptions", "stirling_providers_pdf", "stirling_scheme_pdf", "wdc_scheme", "wdc_visitors",
+VS2Q = facts["records_and_returns"]["quotes"]
+EX_SOURCES = ["vs_faq_v2", "edin_exemptions", "edin_guide", "glasgow_visitors", "glasgow_user_guide", "aberdeen_main", "aberdeen_guide", "aberdeen_faq", "stirling_exemptions", "stirling_providers_pdf", "stirling_scheme_pdf", "wdc_scheme", "wdc_visitors",
               "wales_who_pays", "wales_check", "cardiff_council"]
 five = ", ".join(GL["benefits_that_get_it_back"][:-1]) + " or " + GL["benefits_that_get_it_back"][-1]
 ex_body = f"""<h1>Visitor levy exemptions and refunds: who does not pay, place by place</h1>
@@ -1376,6 +1377,7 @@ ex_body = f"""<h1>Visitor levy exemptions and refunds: who does not pay, place b
 <li><b>Glasgow.</b> {GL_C}: "{e(GQ["refund_route"])}"</li>
 <li><b>Stirling.</b> {ST_C}: "{e(SQ["no_host_exemptions"])}" It adds: "{e(SQ["host_pays_if_not_charged"])}"</li>
 <li><b>West Dunbartonshire.</b> {WD_C}: "{e(WQ["refund_route"])}"</li>
+<li><b>Across Scotland.</b> VisitScotland's {a("vs_faq_v2", "FAQs for accommodation providers")} (version 2, August 2026) say: "{e(VS2Q["vs2_exempt_collect"])}" And: "{e(VS2Q["vs2_exempt_not_verify"])}" "{e(VS2Q["vs2_exempt_direct"])}"</li>
 </ul>
 <p>So the useful things a host can do are small ones. These are our own suggestions, drawn from the wording above:</p>
 <ol>
@@ -1602,8 +1604,19 @@ rr_body = f"""<h1>Visitor levy records and returns: what to keep and when to sen
 <h2 id="scotland-returns">Scotland: sending a return</h2>
 <p>Hosts in Scotland send returns and pay through one national service, visitorlevy.scot. {ED_C}: "{e(RQ["edin_platform"])}"</p>
 <p><b>Go by the dates of the stay, not the date of the booking.</b> {VSF}: "{e(RQ["vs_faq_stay_dates"])}", "{e(RQ["vs_faq_not_booking"])}" And: "{e(RQ["vs_faq_pay_with_return"])}"</p>
-<p><b>If there were no stays.</b> {AB_C}: "{e(AQ["nil_return"])}" The other councils' pages we read do not say either way.</p>
-<p><b>If a guest does not turn up.</b> {VSF}: "{e(RQ["vs_faq_no_show"])}" Edinburgh's guide says: "{e(RQ["edin_not_payable"])}"</p>
+<p><b>How often.</b> {VSF}: "{e(RQ["vs2_frequency"])}" "{e(RQ["vs2_quarters"])}" Small hosts get no lighter timetable: "{e(RQ["vs2_small"])}"</p>
+<p><b>What the return asks for, and paying.</b> {VSF}: "{e(RQ["vs2_return_asks"])}" Then: "{e(RQ["vs2_payments"])}" On cost: "{e(RQ["vs2_free"])}"</p>
+<p><b>If there were no stays.</b> {VSF}: "{e(RQ["vs2_nil"])}" {AB_C} the same: "{e(AQ["nil_return"])}"</p>
+<p><b>If you are shut for a season.</b> {VSF}: "{e(RQ["vs2_closed"])}"</p>
+<p><b>If a guest does not turn up.</b> {VSF}: "{e(RQ["vs_faq_no_show"])}" And: "{e(RQ["vs2_cancel_return"])}" Edinburgh's guide says: "{e(RQ["edin_not_payable"])}"</p>
+<p><b>If a guest stays and will not pay the levy.</b> {VSF}: "{e(RQ["vs2_refusal"])}"</p>
+<p><b>Signing up.</b> The FAQs say registering on the national service asks for:</p>
+{ul(RR["vs_registration_asks_for"])}
+<p><b>If you own a holiday home on a park and sublet it.</b> {VSF}: "{e(RQ["vs2_park_owner"])}"</p>
+<h3 id="reviews">If you disagree with a council's decision</h3>
+<p>The FAQs describe two steps. "{e(RQ["vs2_appeal_review"])}" "{e(RQ["vs2_appeal_tribunal"])}" They recommend that hosts:</p>
+{ul(RR["vs_appeal_actions"])}
+<p>Edinburgh has published its own time limits. See <a href="../edinburgh-visitor-levy/#appeals">the Edinburgh guide</a>.</p>
 <h3 id="edinburgh-return">What Edinburgh's return asks for</h3>
 <p>Edinburgh is the one scheme already sending returns. Its guide lists what the return asks for each quarter:</p>
 <div class="tablewrap"><table style="min-width:0">
@@ -1669,7 +1682,7 @@ rr_faq = [
     ("How long do I have to keep visitor levy records?", "It depends on the place. The City of Edinburgh Council's guide says providers should retain records for 5 years from the date on which a submission is made. Stirling Council says 5 years. Glasgow City Council's User Guide says 5 years from the date on which the submission is made. Aberdeen City Council's questions and answers say five years from the date the return is made. The Welsh Government says you must keep your records for 6 years after you submit your return. VisitScotland's FAQs give at least five years as standard good practice."),
     ("What records do I need to keep for the visitor levy in Wales?", "The Welsh Government's record keeping page says you must keep records on all stays, and that the records on each stay must include the date of the stay, the number of guests and the number of nights. At the lower rate you must record the number of children under 18, but not their names or dates of birth."),
     ("How often do I send a visitor levy return in Edinburgh?", "Every 3 months, after the period has ended. The council's guide gives a submission period of 30 days after the end of each period. For stays from 1 October to 31 December 2026 the return is sent from 1 to 30 January 2027, and payment is due by 13 February 2027."),
-    ("Do I send a return if I had no stays?", "Aberdeen City Council says yes: if you have had no stays, you must still submit a return showing no stays, known as a nil return. The other official pages read for this guide do not say either way, so ask your council."),
+    ("Do I send a return if I had no stays?", "In Scotland, yes. VisitScotland's FAQs (version 2, August 2026) say that even where a provider has no visitor levy to declare for a reporting period, they will still be required to submit a nil return each quarter. Aberdeen City Council says the same. The FAQs add that a property closed for a full quarter or more can be marked as temporarily closed on the national service, at the local authority's discretion."),
     ("Does a stay go in the return for the booking date or the stay date?", "The stay date. VisitScotland's FAQs say the Act requires returns to local authorities to be made against the actual dates of stay. Edinburgh's guide says a stay that starts in one quarter and finishes in the next should be included in the return for the quarter when the visitor checked out."),
     ("Is there an official record sheet for the visitor levy?", "None of the official pages read for this guide gives one. The Welsh Government says you can choose your own system for saving records. The record sheet on this page is our own layout, not an official form."),
 ]

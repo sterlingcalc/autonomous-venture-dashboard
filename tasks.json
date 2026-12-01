@@ -1,6 +1,6 @@
 {
   "_note": "The 'needs you' items the admin has marked as done in the app, each with the time and any short note typed (such as the price paid). Saved here by tools/notify.mjs, which then takes the item off the list and tells the lab under owner_replies in hq-state.json. This file is public, so a note must never hold private details.",
-  "updated": "2026-12-01T00:10:10.320Z",
+  "updated": "2026-12-01T01:02:29.674Z",
   "done": [
     {
       "id": "buy-address-fair-notice",
@@ -64,6 +64,14 @@
       "at": "2026-12-01T00:10:10.320Z",
       "note": "Autonomous Venture Lab is open in stripe i made a new organisation for you to work from within stripe",
       "recorded": "2026-12-01T00:19:13Z",
+      "matched": true
+    },
+    {
+      "id": "activate-stripe-payments",
+      "title": "Finish 'Activate payments' in the two new Stripe accounts (your own details and bank, about 10 minutes each)",
+      "at": "2026-12-01T01:02:29.674Z",
+      "note": "",
+      "recorded": "2026-12-01T01:16:32Z",
       "matched": true
     }
   ]

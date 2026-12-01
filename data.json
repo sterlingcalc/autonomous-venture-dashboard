@@ -442,15 +442,7 @@
       "time": "2026-11-30T01:50:00Z"
     }
   ],
-  "needs_input": [
-    {
-      "id": "activate-stripe-payments",
-      "title": "Finish 'Activate payments' in the two new Stripe accounts (your own details and bank, about 10 minutes each)",
-      "detail": "Thank you for making the Autonomous Venture Lab organisation with a Fair Notice account and a Job Rights Check account. Both are still in test mode: Stripe shows 'Activate payments: not started' on each, so neither can take a real payment yet. In Stripe, pick Fair Notice in the top-left menu, press 'Activate payments' and fill in what Stripe asks (your business details, your identity and your bank). Then do the same for Job Rights Check. Only you can type these. If you only have time for one, do Fair Notice first. Then press 'Mark as done' here and the lab makes the pay links and switches on the buy buttons.",
-      "link": "https://dashboard.stripe.com/account/onboarding",
-      "done_asks": "Which accounts did you activate: both, or just one?"
-    }
-  ],
+  "needs_input": [],
   "ventures": [
     {
       "id": "fair-notice",

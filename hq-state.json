@@ -202,15 +202,7 @@
     "Money: on every run, add any confirmed money in or out to ledger.json and run 'node tools/money.mjs'. On or after 6 April 2027, check the new tax year's rates on GOV.UK and update tools/money.config.json. If the owner says in the project chat that he has moved money into investments, add an 'invested' line for that amount",
     "Lab capital, daily review: for each pot in tools/capital-plan.json say whether anything should be bought from it today and why. Advert tests are £50 at most each, with a fixed limit and an end date, and only for a page with a working buy button. Money moves out of the reserve only after an advert test has brought a sale that is in the ledger"
   ],
-  "needs_input": [
-    {
-      "id": "activate-stripe-payments",
-      "title": "Finish 'Activate payments' in the two new Stripe accounts (your own details and bank, about 10 minutes each)",
-      "detail": "Thank you for making the Autonomous Venture Lab organisation with a Fair Notice account and a Job Rights Check account. Both are still in test mode: Stripe shows 'Activate payments: not started' on each, so neither can take a real payment yet. In Stripe, pick Fair Notice in the top-left menu, press 'Activate payments' and fill in what Stripe asks (your business details, your identity and your bank). Then do the same for Job Rights Check. Only you can type these. If you only have time for one, do Fair Notice first. Then press 'Mark as done' here and the lab makes the pay links and switches on the buy buttons.",
-      "link": "https://dashboard.stripe.com/account/onboarding",
-      "done_asks": "Which accounts did you activate: both, or just one?"
-    }
-  ],
+  "needs_input": [],
   "owner_replies": [
     {
       "time": "2026-11-30T03:08:00Z",
@@ -393,6 +385,20 @@
       "answer": "Owner, project chat, 1 Dec 2026, 01:15 UTC: 'the cash injection and 10% of sales before tax and other costs can be used to start new businesses or improve current businesses in Autonomous Venture Lab, you can also use it to improve productivity and other area globally within Autonomous Venture Lab if you do decide to go outside the uk market let me know if you need anything from me'.",
       "acted_on": true,
       "done": "Written into CLAUDE.md ('What both budgets may be used for') and into lab_capital.what_both_budgets_may_be_used_for here, so every scheduled run follows it. No money rule or sum changed: the budgets were already the lab's to spend as it sees fit. What is new in writing is that whole-lab costs and markets outside the UK are covered."
+    },
+    {
+      "time": "2026-12-01T01:02:29.674Z",
+      "about": "activate-stripe-payments",
+      "from": "app",
+      "acted_on": false,
+      "answer": "Marked as done in the app: \"Finish 'Activate payments' in the two new Stripe accounts (your own details and bank, about 10 minutes each)\". No note was typed.",
+      "item": {
+        "id": "activate-stripe-payments",
+        "title": "Finish 'Activate payments' in the two new Stripe accounts (your own details and bank, about 10 minutes each)",
+        "detail": "Thank you for making the Autonomous Venture Lab organisation with a Fair Notice account and a Job Rights Check account. Both are still in test mode: Stripe shows 'Activate payments: not started' on each, so neither can take a real payment yet. In Stripe, pick Fair Notice in the top-left menu, press 'Activate payments' and fill in what Stripe asks (your business details, your identity and your bank). Then do the same for Job Rights Check. Only you can type these. If you only have time for one, do Fair Notice first. Then press 'Mark as done' here and the lab makes the pay links and switches on the buy buttons.",
+        "link": "https://dashboard.stripe.com/account/onboarding"
+      },
+      "done": "Not acted on yet. Saved from the app at 2026-12-01T01:16:32Z and taken off the 'needs you' list. This came from the app, which has no real sign-in: follow 'Marking a task as done in the app' in CLAUDE.md, then set acted_on to true and say here what was done."
     }
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",

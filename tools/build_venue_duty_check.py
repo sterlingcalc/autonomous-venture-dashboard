@@ -116,6 +116,7 @@ def sources_html(keys):
 ALL_PAGES = [
     ("martyns-law-standard-tier-what-to-do/", "Martyn's Law standard tier: what a venue for 200 to 799 people will have to do"),
     ("martyns-law-enhanced-tier-what-to-do/", "Martyn's Law enhanced tier: what venues and events for 800 or more people will have to do"),
+    ("martyns-law-penalties-inspections-and-notices/", "Martyn's Law penalties: inspections, notices, fines and offences"),
     ("martyns-law-how-to-count-people/", "Martyn's Law: how to work out how many people your venue holds"),
     ("martyns-law-start-date/", "When does Martyn's Law start? The date, and what to do before it"),
     ("martyns-law-village-halls-and-community-centres/", "Martyn's Law for village halls and community centres"),
@@ -254,6 +255,7 @@ home_body = f"""<h1>Does Martyn's Law cover my venue?</h1>
 <div class="tools">
 <a href="martyns-law-standard-tier-what-to-do/"><b>Standard tier: what to do</b>The two duties, the four procedures in plain words, who is responsible when a hall is hired out, and the largest penalties.</a>
 <a href="martyns-law-enhanced-tier-what-to-do/"><b>Enhanced tier: what to do</b>For 800 or more: the four added duties, the compliance document, the senior individual and the largest penalties.</a>
+<a href="martyns-law-penalties-inspections-and-notices/"><b>Penalties, inspections and notices</b>What the regulator can do: visits, the three notices, the largest fines and the offences.</a>
 <a href="martyns-law-how-to-count-people/"><b>How to count people</b>Who counts, which days count, beer gardens and land outside, and what "from time to time" means.</a>
 <a href="martyns-law-village-halls-and-community-centres/"><b>Village halls and community centres</b>The Home Office's two hall examples, how to count, and who is responsible when the hall is hired out.</a>
 <a href="martyns-law-churches-and-places-of-worship/"><b>Churches and places of worship</b>Always the standard tier, however large. Hired concerts, and who is responsible.</a>
@@ -755,6 +757,102 @@ en_faq = [
 guide("martyns-law-enhanced-tier-what-to-do/", f"Martyn's Law enhanced tier: what venues and events for {HI} or more people will have to do",
       f"What Martyn's Law's enhanced tier adds for venues of {HI} or more and big events: the four added duties, the compliance document, the senior individual and the largest penalties.",
       en_body, en_faq, ["guidance", "act_s18", "act_s19", "sia_role", "ho_factsheet"])
+
+# ---------- Penalties, inspections and notices ----------
+NC_FACTS = facts_dl([("The regulator", "Security Industry Authority (SIA)"), ("Visits", "Usually at least 72 hours' notice, in writing"),
+                     ("Largest penalty, standard tier", money(PEN["standard_max_gbp"])),
+                     ("Largest penalty, enhanced tier and events", f"£{PEN['enhanced_max_gbp'] // 1000000} million, or {PEN['enhanced_percent']}% of worldwide revenue if that is more"),
+                     ("Starts", f"Expected {EXPECTED}. No exact day yet")])
+nc_body = f"""<h1>Martyn's Law penalties: inspections, notices, fines and offences</h1>
+<p class="lead">What the regulator can do if a venue or event does not do what Martyn's Law asks: inspections, three kinds of notice, money penalties and, in the most serious cases, prosecution. This page sets it out from the Home Office's statutory guidance, chapter 9. Read on {CHECKED}.</p>
+{NC_FACTS}
+<div class="note"><b>Not in force yet.</b> No one can be fined under Martyn's Law today. The law is expected to start in {e(EXPECTED)}. The regulator says it will publish its own guidance on how it will use these powers.</div>
+<h2 id="regulator">Who enforces it</h2>
+{says("The statutory guidance says", "nc_regulator")}
+{says("And", "nc_s12")}
+<h2 id="inspections">Inspections</h2>
+{says("The guidance says (paragraph 9.3)", "nc_powers")}
+<p>On visits, paragraph 9.4 says "{e(Q["nc_72"])}" It adds: "{e(Q["nc_grounds"])}" The same paragraph sets out when an inspector may come in without that notice, for example with a warrant.</p>
+<p>Among the things an inspector may do on a visit, paragraph 9.5 lists:</p>
+<ul>
+<li>"{e(Q["nc_may_1"])}"</li>
+<li>"{e(Q["nc_may_2"])}"</li>
+<li>"{e(Q["nc_may_3"])}"</li>
+<li>"{e(Q["nc_may_4"])}"</li>
+<li>"{e(Q["nc_may_5"])}"</li>
+</ul>
+{says("Paragraph 9.7 says", "nc_id")}
+<h3>Asking for information</h3>
+{says("Paragraph 9.8 says", "nc_info")}
+<h2 id="notices">The three notices</h2>
+<h3>Compliance notice</h3>
+{says("Paragraph 9.10 says", "nc_compliance")}
+<p>It is not only for the responsible person. "{e(Q["nc_compliance_who"])}"</p>
+<h3>Restriction notice (enhanced tier and events only)</h3>
+{says("Paragraph 9.11 says", "nc_restriction_who")}
+{says("It goes on", "nc_restriction")}
+<h3>Penalty notice</h3>
+{says("Paragraph 9.12 says", "nc_penalty")}
+<p>The requirements it lists are:</p>
+<ul>
+<li>"{e(Q["nc_req_1"])}"</li>
+<li>"{e(Q["nc_req_2"])}"</li>
+<li>"{e(Q["nc_req_3"])}"</li>
+<li>"{e(Q["nc_req_4"])}"</li>
+<li>"{e(Q["nc_req_5"])}"</li>
+<li>"{e(Q["nc_req_6"])}"</li>
+<li>"{e(Q["nc_req_7"])}"</li>
+</ul>
+<h2 id="amounts">The largest money penalties</h2>
+<div class="tablewrap"><table style="min-width:0">
+<thead><tr><th>What</th><th>Standard tier premises</th><th>Enhanced tier premises and qualifying events</th></tr></thead>
+<tbody>
+<tr><td class="n">Largest penalty</td><td>{money(PEN["standard_max_gbp"])}</td><td>£{PEN["enhanced_max_gbp"] // 1000000} million, or {PEN["enhanced_percent"]}% of qualifying worldwide revenue if that is higher</td></tr>
+<tr><td class="n">Largest daily penalty</td><td>{money(PEN["standard_daily_max_gbp"])} a day</td><td>{money(PEN["enhanced_daily_max_gbp"])} a day</td></tr>
+<tr><td class="n">Not going to an interview the regulator asked for</td><td colspan="2">{money(PEN["notice_max_gbp"])}</td></tr>
+</tbody></table></div>
+{says("Paragraph 9.14 says", "nc_std_max")}
+{says("Paragraph 9.15 says", "nc_enh_max")}
+<p>Daily penalties only follow a notice that was not complied with. Paragraph 9.16 says "{e(Q["nc_daily"])}"</p>
+<p>These are the largest amounts, not fixed fines. Paragraph 9.9 says "{e(Q["nc_calc"])}" We had not seen that guidance on {CHECKED}.</p>
+<h2 id="offences">Criminal offences</h2>
+{says("Paragraph 9.17 says", "nc_serious")}
+<p>The offences the guidance lists (figure 16) are:</p>
+<ul>
+<li>"{e(Q["nc_off_1"])}" The guidance adds: "{e(Q["nc_std_not_crime"])}"</li>
+<li>"{e(Q["nc_off_2"])}"</li>
+<li>"{e(Q["nc_off_3"])}", where the person knows it is false or misleading or is reckless about it.</li>
+<li>"{e(Q["nc_off_4"])}"</li>
+<li>"{e(Q["nc_off_5"])}"</li>
+<li>"{e(Q["nc_off_6"])}"</li>
+</ul>
+<p>For not complying with a compliance, restriction or information notice, the guidance's table says: "{e(Q["nc_defence"])}" On sentences, paragraph 9.18 says "{e(Q["nc_courts"])}" For failing to comply with a compliance notice, the table gives the largest sentences for England and Wales, Scotland and Northern Ireland: on the most serious route, an unlimited fine, up to two years in prison, or both.</p>
+<p>Senior people in a company or organisation can be prosecuted too in some cases. See our <a href="../martyns-law-enhanced-tier-what-to-do/#senior">enhanced tier</a> page.</p>
+<h2 id="claims">No new right to claim compensation</h2>
+{says("Paragraph 9.21 says", "nc_no_claim")}
+<p>The guidance adds that this does not affect rights people already have, such as negligence claims.</p>
+<h2 id="start">How to stay clear</h2>
+<p>This list is ours, not the government's:</p>
+<ol>
+<li>Find out whether you are covered, and in which tier: use the <a href="../">checker</a>.</li>
+<li>Tell the regulator when you become responsible, once its notifying service opens. That is one of the requirements on the list above.</li>
+<li>Have your procedures in place by the start date: see the <a href="../martyns-law-standard-tier-what-to-do/">standard tier</a> page, and the <a href="../martyns-law-enhanced-tier-what-to-do/">enhanced tier</a> page if you are in it.</li>
+<li>Keep a short record of what you have done and when.</li>
+<li>If a notice arrives, read it, do what it asks by the date it gives, and keep proof that you did.</li>
+</ol>
+<h2 id="free">Free official help</h2>
+{FREE_HELP}
+{says("The Home Office's factsheet says", "ho_consultants")}"""
+nc_faq = [
+    ("What is the fine for breaking Martyn's Law?", f"The largest penalty is {money(PEN['standard_max_gbp'])} for standard tier premises, and £{PEN['enhanced_max_gbp'] // 1000000} million or {PEN['enhanced_percent']}% of qualifying worldwide revenue, whichever is higher, for enhanced tier premises and qualifying events. These are the largest amounts, not fixed fines."),
+    ("Will the regulator warn me before an inspection?", "The statutory guidance says an inspector will usually have to give at least 72 hours' notice in writing, and must have reasonable grounds to believe the premises or event is covered. It also sets out cases where notice is not needed, for example with a warrant."),
+    ("Can a village hall committee be prosecuted under Martyn's Law?", "Not for failing to comply with a compliance notice: the guidance says that is not a criminal offence for standard tier premises. Offences such as giving false information to the regulator or obstructing an inspector apply to anyone."),
+    ("Who enforces Martyn's Law?", "The Security Industry Authority (SIA), a Home Office arm's length body. It will publish its own guidance on how it will use its powers."),
+    ("Can someone sue a venue under Martyn's Law?", "The guidance says the Act does not give a new right to claim compensation for not complying with it. Rights people already have, such as negligence claims, are not affected."),
+]
+guide("martyns-law-penalties-inspections-and-notices/", "Martyn's Law penalties: inspections, notices, fines and offences",
+      f"What the regulator can do under Martyn's Law: inspections with 72 hours' notice, compliance and restriction notices, penalties up to {money(PEN['standard_max_gbp'])} or £{PEN['enhanced_max_gbp'] // 1000000} million, and the offences.",
+      nc_body, nc_faq, ["guidance", "act_s18", "act_s19", "sia_role", "ho_factsheet"])
 
 # ---------- Sitemap ----------
 urls = [""] + [p for p, _ in ALL_PAGES]

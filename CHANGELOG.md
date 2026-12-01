@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 16:01 UTC: Venue Duty Check guide on penalties, inspections and notices
+
+- **New page:** [Martyn's Law penalties: inspections, notices, fines and offences](https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/venue-duty-check/martyns-law-penalties-inspections-and-notices/). It covers who enforces the law (the Security Industry Authority), inspections (usually at least 72 hours' notice in writing), the compliance, restriction and penalty notices, the largest fines (£10,000 for the standard tier, £18 million or 5% of worldwide revenue for the enhanced tier and big events), the criminal offences, and that the Act gives no new right to claim compensation.
+- Chapter 9 of the Home Office's statutory guidance was read in full on GOV.UK today, and all 41 quoted lines were checked word for word.
+- The site has 9 pages. One more page is planned (telling the regulator). After that no more pages are added until the 7 December review looks at whether people are reading the site.
+- Money: £0 spent.
+
 ## 2026-12-01 15:58 UTC: Venue Duty Check guide on the enhanced tier
 
 - **New page:** [Martyn's Law enhanced tier: what venues and events for 800 or more people will have to do](https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/venue-duty-check/martyns-law-enhanced-tier-what-to-do/). It covers the four duties added on top of the standard tier, the compliance document that goes to the regulator, the senior individual, others who must help, and the largest penalties (£18 million or 5% of worldwide revenue). Chapter 8 of the Home Office's statutory guidance was read on GOV.UK today, and all 32 quoted lines were checked word for word.

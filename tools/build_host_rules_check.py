@@ -217,7 +217,31 @@ ALL_PAGES = [
 ]
 
 
+# "Tourist tax" is what most people type. Each place guide says once that it is the same thing, and answers it as a question.
+_TT_SCOT = "Yes. Tourist tax is the everyday name. The law, the Visitor Levy (Scotland) Act 2024, and the council call it a visitor levy."
+_TT_NOT_YET = "Tourist tax is the everyday name for a visitor levy. "
+TOURIST_TAX = {
+    "edinburgh-visitor-levy/": ("Many people call it the Edinburgh tourist tax.", "Is the Edinburgh visitor levy the same as the Edinburgh tourist tax?", _TT_SCOT),
+    "glasgow-visitor-levy/": ("Many people call it the Glasgow tourist tax.", "Is the Glasgow visitor levy the same as the Glasgow tourist tax?", _TT_SCOT),
+    "aberdeen-visitor-levy/": ("Many people call it the Aberdeen tourist tax.", "Is the Aberdeen visitor levy the same as the Aberdeen tourist tax?", _TT_SCOT),
+    "stirling-visitor-levy/": ("Many people call it the Stirling tourist tax.", "Is the Stirling visitor levy the same as the Stirling tourist tax?", _TT_SCOT),
+    "west-dunbartonshire-visitor-levy/": ("Many people call it a tourist tax.", "Is the West Dunbartonshire visitor levy a tourist tax?", _TT_SCOT),
+    "cardiff-visitor-levy/": ("Many people call it the Cardiff tourist tax.", "Is the Cardiff visitor levy the same as the Cardiff tourist tax?", "Yes. Tourist tax is the everyday name. The Welsh Government and Cardiff Council call it a visitor levy."),
+    "wales-visitor-levy-and-register/": ("Many people call the levy a tourist tax.", "Is the Welsh visitor levy the same as the Welsh tourist tax?", "Yes. Tourist tax is the everyday name. The Welsh Government calls it a visitor levy. On 1 December 2026 only Cardiff had chosen to charge one."),
+    "highland-visitor-levy/": ("", "Is there a tourist tax in the Highlands?", _TT_NOT_YET + "There was none in Highland on 1 December 2026. The Highland Council is asking for views on a proposal until 10 December 2026, and its page says no decision has been made."),
+    "falkirk-visitor-levy/": ("", "Is there a tourist tax in Falkirk?", _TT_NOT_YET + "There was none in Falkirk on 1 December 2026. Falkirk Council asked for views on a proposal until 25 November 2026, and its page says no final decision has been made."),
+    "fife-visitor-levy/": ("", "Is there a tourist tax in Fife?", _TT_NOT_YET + "There was none in Fife on 1 December 2026. Fife Council has agreed to consult on a draft scheme, and its page says no decision has yet been made."),
+    "dundee-visitor-levy/": ("", "Is there a tourist tax in Dundee?", _TT_NOT_YET + "There was none in Dundee on 1 December 2026. Dundee City Council asked for views on two options until 27 November 2026, and its page says no decision has been taken yet."),
+}
+
+
 def guide(path, title, desc, body, faq, keys, script=""):
+    _tt = TOURIST_TAX.get(path)
+    if _tt:
+        if _tt[0]:
+            _i = body.index('<p class="lead">'); _j = body.index('</p>', _i)
+            body = body[:_j] + " " + _tt[0] + body[_j:]
+        faq = list(faq) + [(_tt[1], _tt[2])]
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(ans)}</p>" for q, ans in faq)
     ld = {"@context": "https://schema.org", "@type": "FAQPage",
           "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in faq]}
@@ -1453,7 +1477,7 @@ cards = "\n".join(f'<a href="{p["path"]}"><b>{e(p["name"])}</b>{e(p["rate"])}. {
 rows = "\n".join(f'<tr><td class="n"><a href="{p["path"]}">{e(p["name"])}</a></td><td>{e(p["rate"])}</td><td>{e(p["start"])}</td><td>{e(p["from"])}</td><td>{e(p["cap"])}</td></tr>' for p in PLACES)
 HQ = ND["highland"]["quotes"]
 home = f"""<h1>Does my place charge a visitor levy?</h1>
-<p class="lead">A free, plain guide for people who let a holiday home, a room, a B&amp;B or any other place to stay in the UK. Pick your area to see whether a visitor levy applies, when it starts, and which bookings already count.</p>
+<p class="lead">A free, plain guide for people who let a holiday home, a room, a B&amp;B or any other place to stay in the UK. Pick your area to see whether a visitor levy applies, when it starts, and which bookings already count. A visitor levy is the charge many people call a tourist tax.</p>
 <div class="card" id="lookup">
 <label for="place" style="margin-top:0">Where is your place to stay?</label>
 <select id="place"><option value="">Choose an area</option>{options}</select>

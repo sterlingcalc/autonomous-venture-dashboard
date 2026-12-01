@@ -3203,5 +3203,54 @@
       "Booking.com's pages for Aberdeen and West Dunbartonshire say hosts should leave the levy out when checking how commission is worked out, but do not show the sum. Its Glasgow page does not mention commission.",
       "None of the company pages we read mentions the Welsh register or the Welsh levy."
     ]
+  },
+  "charged_on": {
+    "_read": "2026-12-01",
+    "_about": "What the Scottish percentage levy is worked out on. Quotes are from questions 2.1 to 2.10 of VisitScotland's FAQs for accommodation providers (version 2, August 2026), pages 6 to 11, read by eye in the owner's browser. Each council's own line is taken from that council's section of this file.",
+    "sources": [
+      "vs_faq_v2",
+      "edin_guide",
+      "glasgow_main",
+      "glasgow_user_guide",
+      "aberdeen_main",
+      "aberdeen_guide",
+      "aberdeen_faq",
+      "stirling_details",
+      "wdc_main",
+      "wales_how_much"
+    ],
+    "quotes": {
+      "portion": "The levy only applies to the part of the charge that covers the cost of overnight accommodation. This is called the accommodation portion.",
+      "act_excludes": "The Act specifies that the accommodation portion does not include any amount attributed to meals or drinks; parking; laundry facilities or services; entertainment or transportation to or from the accommodation, i.e. transfers.",
+      "separate": "It does not apply to any extra charges that are separate from, or added to, the cost of the accommodation.",
+      "parking_exception": "Parking (other than a parking area provided as overnight accommodation)",
+      "your_job": "As the liable person it is your responsibility as the accommodation provider to make sure that the levy is calculated correctly, removing any costs reasonably attributable to the provision of anything in the above list.",
+      "best_placed": "You are best placed to determine what proportion of a charge reasonably relates to the cost of accommodation.",
+      "consistent": "It is important that any methodology used is applied consistently across comparable bookings, supported by appropriate records, and can be explained and evidenced if required.",
+      "breakfast_methods": "Accommodation providers may choose from a range of methods to reasonably attribute a cost for breakfast, provided the approach used can be justified if required.",
+      "breakfast_separately": "Deduct your breakfast price before applying the levy if you normally charge for breakfast separately.",
+      "breakfast_included": "Assign a reasonable value to the breakfast (based on your own pricing or the market rate for an equivalent breakfast) and deduct this amount before applying the levy, if breakfast is normally included in your rate.",
+      "unit": "The visitor levy applies to the cost of the accommodation unit, not per person or per room.",
+      "always": "The calculation is always based on the amount paid for the overnight accommodation.",
+      "records_five": "As standard good practice you should keep all necessary records for at least five years (or longer if your local authority asks) and records must be available for inspection by the local authority if requested.",
+      "evidence": "You should be able to evidence how you determined the accommodation portion of the charge.",
+      "breakfast_note": "Internal notes explaining how you set standard values, such as a breakfast deduction",
+      "third_party_agree": "Unless such an agreement is in place, the accommodation provider must remit the levy to the local authority."
+    },
+    "counted_in_examples": [
+      "Standard cleaning between visitors",
+      "Utilities e.g. electricity, water, heating, and complimentary WiFi",
+      "Basic amenities e.g. soap or toilet paper",
+      "Complimentary refreshments given to all visitors on arrival e.g. tea, coffee, or biscuits in a welcome pack"
+    ],
+    "breakfast_example_in_our_words": "Two visitors pay £150 before VAT for one night in a double room with breakfast. The provider normally charges £15 a person for breakfast. The accommodation portion is £150 less £30, which is £120. At 5% the levy is £6.",
+    "unit_example_in_our_words": "A self-catering property that sleeps 10 is booked for £3,000 before VAT for 5 nights. At 5% the levy is £150, however many people stay.",
+    "commission_examples_in_our_words": "A visitor books for £150 a night, of which £30 is commission, and the levy is 5%. Left out, the levy is £6.00 (5% of £120). Left in, it is £7.50 (5% of £150).",
+    "pages_do_not_say": [
+      "Questions 2.1 to 2.10 of VisitScotland's FAQs do not name pet charges, charges for an extra guest or damage deposits. The test they give is whether the service is routinely part of the price or something the visitor chooses to add.",
+      "They give no fixed figure for the value of a breakfast. They leave the method to the host, so long as it is used the same way each time and can be shown.",
+      "They do not settle commission. They say to look at the council's own scheme and guidance.",
+      "The lines we hold from the five councils' own pages do not mention cleaning charges. We have not searched every council document for the word, so ask your council if it matters to your sum."
+    ]
   }
 }

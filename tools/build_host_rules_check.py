@@ -200,6 +200,7 @@ ALL_PAGES = [
     ("dundee-visitor-levy/", "Dundee visitor levy: the two options the council consulted on"),
     ("showing-the-visitor-levy-in-your-prices/", "Showing the visitor levy in your prices, on booking sites and on the bill"),
     ("airbnb-booking-com-vrbo-visitor-levy/", "Airbnb, Booking.com and Vrbo: who pays the visitor levy to the council?"),
+    ("what-the-visitor-levy-is-charged-on/", "What the visitor levy is charged on: breakfast, cleaning, parking and commission"),
     ("visitor-levy-exemptions-and-refunds/", "Visitor levy exemptions and refunds: who does not pay, place by place"),
     ("visitor-levy-records-and-returns/", "Visitor levy records and returns: what to keep and when to send it"),
     ("visitor-levy-explained-for-guests/", "The visitor levy on your bill: a page for guests"),
@@ -1260,7 +1261,7 @@ calc_body = f"""<h1>Visitor levy calculator for hosts</h1>
 {says("Aberdeen City Council says", AQ["every_night"])}
 {says("Stirling Council says", SQ["rate"])}
 <p>West Dunbartonshire Council says: "{e(WQ["rate"])}" and "{e(WQ["before_vat"])}".</p>
-<p><b>Leave the extras out.</b> Each council says the levy is on the accommodation only. Meals, drinks, parking charged separately and transport are not part of the sum.</p>
+<p><b>Leave the extras out.</b> Each council says the levy is on the accommodation only. Meals, drinks, parking charged separately and transport are not part of the sum. Our page on <a href="../what-the-visitor-levy-is-charged-on/">what the levy is charged on</a> covers breakfast inside the rate, cleaning and commission.</p>
 <p><b>Stirling's own example:</b> "{e(SQ["keep_example"])}"</p>
 <h2 id="wales">Wales: an amount for each person for each night</h2>
 <p>Wales does not use a percentage. {WG}: "{e(WAQ["two_rates"])}"</p>
@@ -1391,6 +1392,7 @@ home = f"""<h1>Does my place charge a visitor levy?</h1>
 <a href="visitor-levy-records-and-returns/"><b>Records and returns</b>What to keep, how long, and when each return is due. With a free record sheet.</a>
 <a href="showing-the-visitor-levy-in-your-prices/"><b>Showing the levy in your prices</b>What the price a guest sees must include, on your site, on booking sites and on the bill.</a>
 <a href="airbnb-booking-com-vrbo-visitor-levy/"><b>Airbnb, Booking.com and Vrbo</b>What each company's own help page says it does about the levy, and what you must still do yourself.</a>
+<a href="what-the-visitor-levy-is-charged-on/"><b>What the levy is charged on</b>Breakfast, cleaning, parking, extras and commission: what counts in the price, with a sum for a rate that includes breakfast.</a>
 <a href="visitor-levy-explained-for-guests/"><b>A page for your guests</b>Send it to a guest who asks why the levy is on the bill and whether they can claim it back.</a>
 <a href="visitor-levy-dates/"><b>Dates for your diary</b>Every start day and return date in order, with a calendar file for your phone.</a>
 <a href="visitor-levy-latest-changes/"><b>What has changed</b>The newest news from the councils and governments, with dates.</a>
@@ -2086,7 +2088,7 @@ bk_body = f"""<h1>Airbnb, Booking.com and Vrbo: who pays the visitor levy to the
 <p>Airbnb's Edinburgh page says the 5% applies to all the fees you charge the guest and names cleaning fees.</p>
 <p>VisitScotland's FAQs (version 2, August 2026) say the Act does not define this, but "{e(BKQ["vs_routinely"])}". "{e(BKQ["vs_not_optional"])}" The first example they give is "{e(BKQ["vs_cleaning"])}".</p>
 <p>Extras a guest chooses are different: "{e(BKQ["vs_optional"])}"</p>
-<p>So a cleaning charge that every guest has to pay is likely to be part of the price the levy is worked out on, and an extra a guest chooses to add is likely not to be. These are VisitScotland's words for Scotland as a whole, not a ruling by your council. If your cleaning charge is unusual, ask the council.</p>
+<p>So a cleaning charge that every guest has to pay is likely to be part of the price the levy is worked out on, and an extra a guest chooses to add is likely not to be. These are VisitScotland's words for Scotland as a whole, not a ruling by your council. If your cleaning charge is unusual, ask the council. More on <a href="../what-the-visitor-levy-is-charged-on/">what the levy is charged on</a>.</p>
 
 <h2 id="commission">Is the levy charged on the booking site's commission?</h2>
 <p>VisitScotland's FAQs: "{e(BKQ["vs_commission_full"])}" On agency fees they say: "{e(BKQ["vs_agency"])}"</p>
@@ -2129,6 +2131,125 @@ bk_faq = [
 guide("airbnb-booking-com-vrbo-visitor-levy/", "Airbnb, Booking.com and Vrbo: who pays the visitor levy?",
       "What Airbnb, Booking.com and Vrbo each say they do about the visitor levy in Edinburgh, Glasgow, Aberdeen and West Dunbartonshire, and what the host must still do: pay the council, check the figure, cleaning fees and commission.",
       bk_body, bk_faq, BK["sources"])
+
+# ---------- What the levy is charged on ----------
+# Scotland's percentage schemes. Every rule is a quoted line from VisitScotland's FAQs (version 2) or a council's own page.
+CO = facts["charged_on"]
+COQ = CO["quotes"]
+CO_JS = r"""
+function gbp(x){return '£'+x.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function num(id){var v=parseFloat(document.getElementById(id).value);return isNaN(v)?null:v;}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function cobox(cls,big,lines){return '<div class="result'+(cls?' '+cls:'')+'"><div class="big">'+esc(big)+'</div><ul>'+lines.map(function(l){return '<li>'+l+'</li>';}).join('')+'</ul></div>';}
+function cocalc(){
+  var o=document.getElementById('coout'),price=num('coprice'),people=num('copeople'),nights=num('conights'),bf=num('cobf'),rate=parseFloat(document.getElementById('corate').value);
+  if(price===null||price<=0){o.innerHTML=cobox('warn','Put in the price of the stay',['Use the whole price for the stay before VAT, with breakfast in it.']);return;}
+  if(!(people>=1)||!(nights>=1)||people%1!==0||nights%1!==0){o.innerHTML=cobox('warn','Put in the people and the nights',['Use whole numbers, 1 or more.']);return;}
+  if(bf===null||bf<0){o.innerHTML=cobox('warn','Put in a value for one breakfast',['Use the price you charge, or would charge, one person for breakfast. Put 0 if no breakfast is included.']);return;}
+  var off=bf*people*nights;
+  if(off>=price){o.innerHTML=cobox('warn','The breakfasts come to as much as the whole price',['Check the figures. '+gbp(bf)+' for '+people+' '+(people===1?'person':'people')+' over '+nights+' '+(nights===1?'night':'nights')+' is '+gbp(off)+'.']);return;}
+  var portion=price-off,levy=Math.round(portion*rate)/100;
+  o.innerHTML=cobox('','Levy at '+rate+'%: '+gbp(levy),[
+    'Breakfast taken off: '+gbp(bf)+' x '+people+' x '+nights+' = '+gbp(off)+'.',
+    'Accommodation portion: '+gbp(price)+' less '+gbp(off)+' = '+gbp(portion)+'.',
+    'Levy: '+rate+'% of '+gbp(portion)+' = '+gbp(levy)+'.',
+    'This follows the method in VisitScotland\'s FAQs. It does not apply Edinburgh\'s limit of 5 nights in a row or tell you whether the booking counts: use the <a href="../visitor-levy-calculator/">levy calculator</a> and your place\'s guide for those.',
+    'Keep a note of the breakfast value you use and use the same one for every like booking.']);
+}
+document.getElementById('cogo').addEventListener('click',cocalc);
+"""
+co_body = f"""<h1>What the visitor levy is charged on: breakfast, cleaning, parking and commission</h1>
+<p class="lead">In Scotland's percentage schemes the levy is worked out on the price of the accommodation alone, before VAT. Meals, parking and other extras come out. Things every guest gets as part of the price, such as cleaning between stays, stay in. This page sets out the official wording, with a small sum for a rate that includes breakfast.</p>
+{facts_dl([("Charged on", "The accommodation only, before VAT"), ("Left out by law", "Meals and drinks, parking, laundry, entertainment, transport"), ("Usually left in", "Cleaning between guests, heating and power, WiFi, soap, a welcome pack"), ("Breakfast in the rate", "Take a fair value off first"), ("Extras a guest chooses", "Usually left out"), ("Commission", "Not settled by the Act. Check your council"), ("Whole house let to a group", "On the price of the unit, not per person"), ("Wales", "Different: an amount per person per night")])}
+<div class="card" id="breakfast-sum">
+<h2 style="margin-top:0">A rate that includes breakfast: the sum</h2>
+<p>Nothing you type leaves your phone or computer.</p>
+<label for="coprice">Price of the whole stay before VAT, breakfast included (£)</label>
+<input type="number" id="coprice" min="0" step="0.01" inputmode="decimal">
+<label for="copeople">People who get breakfast</label>
+<input type="number" id="copeople" min="1" step="1" inputmode="numeric" value="2">
+<label for="conights">Nights</label>
+<input type="number" id="conights" min="1" step="1" inputmode="numeric" value="1">
+<label for="cobf">Value of one breakfast for one person (£)</label>
+<input type="number" id="cobf" min="0" step="0.01" inputmode="decimal">
+<p class="hint">The price you charge for breakfast by itself, or a fair value if you never sell it separately.</p>
+<label for="corate">Levy rate</label>
+<select id="corate"><option value="5">5% (Edinburgh, Glasgow, West Dunbartonshire)</option><option value="7">7% (Aberdeen)</option><option value="3">3% (Stirling)</option></select>
+<button type="button" id="cogo">Work it out</button>
+<div id="coout" aria-live="polite"></div>
+</div>
+
+<h2 id="rule">The rule</h2>
+<p>{a("vs_faq_v2", "VisitScotland's FAQs for accommodation providers")} (version 2, August 2026) put it this way:</p>
+<p class="q">"{e(COQ["portion"])}"</p>
+<p class="q">"{e(COQ["act_excludes"])}"</p>
+<p class="q">"{e(COQ["separate"])}"</p>
+<p>On parking, the list in the FAQs reads: "{e(COQ["parking_exception"])}". So a parking space that is itself the place to stay overnight is not treated as an extra.</p>
+<p>Getting it right is the host's job: "{e(COQ["your_job"])}"</p>
+
+<h2 id="left-in">What stays in the price</h2>
+<p>The FAQs say the Act does not define this, but "{e(BKQ["vs_routinely"])}". "{e(BKQ["vs_not_optional"])}"</p>
+<p>The examples they give:</p>
+{ul(CO["counted_in_examples"])}
+<p>So a cleaning charge that every guest has to pay is likely to be part of the price the levy is worked out on, even if you show it as its own line.</p>
+
+<h2 id="left-out">Extras a guest chooses</h2>
+<p class="q">"{e(BKQ["vs_optional"])}"</p>
+<p>The test in both answers is the same: can the guest have the stay without it? If not, it is probably part of the accommodation price.</p>
+
+<h2 id="breakfast">Breakfast inside the rate</h2>
+<p class="q">"{e(COQ["breakfast_methods"])}"</p>
+<p>The two options they give:</p>
+<ul>
+<li>"{e(COQ["breakfast_separately"])}"</li>
+<li>"{e(COQ["breakfast_included"])}"</li>
+</ul>
+<p>Their example, in our words: {e(CO["breakfast_example_in_our_words"])}</p>
+<p>Whichever way you choose, the FAQs say it should be applied consistently, recorded accurately and capable of being explained to your council. Aberdeen's questions and answers make a similar point: "{e(AQ["faq_portion"])}"</p>
+
+<h2 id="whole-unit">A whole house or flat let to a group</h2>
+<p class="q">"{e(COQ["unit"])}"</p>
+<p>Their example, in our words: {e(CO["unit_example_in_our_words"])} "{e(COQ["always"])}"</p>
+
+<h2 id="commission">Commission and agency fees</h2>
+<p class="q">"{e(BKQ["vs_commission_full"])}"</p>
+<p>Their two examples, in our words: {e(CO["commission_examples_in_our_words"])}</p>
+<p>On agency fees: "{e(BKQ["vs_agency"])}" The FAQs tell hosts to look at their council's own scheme and guidance, which may say more.</p>
+<p>Aberdeen's does. The council's {a("aberdeen_guide", "Guide to the Aberdeen Visitor Levy")} says: "{e(AQ["g_commission"])}"</p>
+<p>What each booking company says it does is on our page <a href="../airbnb-booking-com-vrbo-visitor-levy/">Airbnb, Booking.com and Vrbo: who pays the levy?</a></p>
+
+<h2 id="councils">Each council's own line</h2>
+<ul>
+<li><b><a href="../edinburgh-visitor-levy/">Edinburgh</a>.</b> {ED_C}: "{e(EQ["rate"])}" And: "{e(EQ["extras"])}"</li>
+<li><b><a href="../glasgow-visitor-levy/">Glasgow</a>.</b> {GL_C}: "{e(GQ["rate"])}" The council's User Guide gives these as examples of what is not included: {e(", ".join(x[0].lower() + x[1:] for x in GL["not_in_the_sum"]))}.</li>
+<li><b><a href="../aberdeen-visitor-levy/">Aberdeen</a>.</b> {AB_C}: "{e(AQ["summary"])}"</li>
+<li><b><a href="../stirling-visitor-levy/">Stirling</a>.</b> {ST_C}: "{e(SQ["rate"])}" The council says the levy applies to the accommodation only, and not to: {e(", ".join(ST["left_out_of_the_sum"]))}.</li>
+<li><b><a href="../west-dunbartonshire-visitor-levy/">West Dunbartonshire</a>.</b> The council says the levy will be charged before VAT and "{e(WQ["extras"])}"</li>
+</ul>
+
+<h2 id="records">Keep a note of how you did it</h2>
+<p class="q">"{e(COQ["best_placed"])}" "{e(COQ["consistent"])}"</p>
+<p>"{e(COQ["records_five"])}" "{e(COQ["evidence"])}"</p>
+<p>Among the records the FAQs list: "{e(COQ["breakfast_note"])}". Each council sets its own period for keeping records: our page on <a href="../visitor-levy-records-and-returns/">records and returns</a> has them, with a free record sheet.</p>
+
+<h2 id="wales">Wales works differently</h2>
+<p>None of this applies in Wales. There the levy is a fixed amount for each person for each night, so the price of the stay, breakfast and cleaning do not come into the sum. Our <a href="../cardiff-visitor-levy/">Cardiff guide</a> and <a href="../wales-visitor-levy-and-register/">Wales guide</a> have the rates.</p>
+
+<h2 id="not-said">What the pages we read do not say</h2>
+{ul(CO["pages_do_not_say"])}
+"""
+co_faq = [
+    ("Is the visitor levy charged on breakfast?", "No. In Scotland's percentage schemes the levy is on the accommodation only, and VisitScotland's FAQs say the Act leaves out any amount attributed to meals or drinks. If breakfast is inside your rate, the FAQs say you can take off the price you normally charge for it, or a reasonable value, before working out the levy."),
+    ("Is the visitor levy charged on a cleaning fee?", "Usually yes, if every guest has to pay it. VisitScotland's FAQs say services routinely included in the room or unit price should be counted as part of the accommodation cost, and give standard cleaning between visitors as an example."),
+    ("Is the visitor levy charged on parking?", "Not where parking is an extra. VisitScotland's FAQs list parking among the things the accommodation portion does not include, other than a parking area provided as overnight accommodation."),
+    ("How do I split a bed and breakfast rate?", "VisitScotland's example: two visitors pay £150 before VAT for one night with breakfast, and the provider normally charges £15 a person for breakfast. The accommodation portion is £120, and at 5% the levy is £6. Use the same method for every like booking and keep a note of it."),
+    ("Is the levy per person or per property for a large holiday let?", "In Scotland's percentage schemes it is on the price of the unit. VisitScotland's FAQs say the levy applies to the cost of the accommodation unit, not per person or per room. Their example is a property sleeping 10 booked for £3,000 for 5 nights: at 5% the levy is £150."),
+    ("Is the levy worked out before or after a booking site's commission?", "VisitScotland's FAQs say the Act does not say whether commission is included, and that it is for the host to be able to show the approach taken. Aberdeen's guide says the levy is worked out on the accommodation price including any commission that forms part of it. Check your own council's guide."),
+    ("Is the levy charged on early check-in or towel hire?", "Not usually. VisitScotland's FAQs say that in most cases optional extras, such as towel hire, early check-in or anything a visitor chooses to add on, would not be considered part of the accommodation portion."),
+]
+guide("what-the-visitor-levy-is-charged-on/", "What is the visitor levy charged on? Breakfast, cleaning, parking",
+      "What counts in the price the Scottish visitor levy is worked out on: breakfast inside the rate, cleaning charges, parking, extras a guest chooses, commission and whole-house lets, with the official wording and a free sum.",
+      co_body, co_faq, CO["sources"], CO_JS)
 
 # ---------- Exemptions and refunds, side by side ----------
 # Built only from what each place's own section of facts.json already holds. No new facts live here.

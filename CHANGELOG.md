@@ -4,6 +4,18 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 10:23 UTC: Host Rules Check, a new page on what the levy is charged on
+
+- **New page:** "What the visitor levy is charged on: breakfast, cleaning, parking and commission". It is page 23 of the site. These are the questions a host meets the first time they work out the levy on a real booking.
+- **What was read.** Questions 2.1 to 2.10 of VisitScotland's FAQs for accommodation providers (version 2, August 2026), by eye in the owner's browser.
+- **What the page says, in the official words.** Meals, parking, laundry, entertainment and transport come out of the price. Things every guest gets stay in: cleaning between guests, heating and power, WiFi, a welcome pack. Extras a guest chooses usually come out. The Act does not settle commission, and Aberdeen's guide says it is included. A whole house let to a group is charged on its price, not per person.
+- **A small sum** for a rate that includes breakfast. It gives the same £6.00 as VisitScotland's own example, and was tried with six sets of figures.
+- **Each council's own line** is shown, and the page says Wales works differently (an amount per person per night).
+- **Other pages changed to match:** the home page, the levy calculator and the booking sites page point to it.
+- **Checked:** read through as plain text, tried at phone width, no broken links between our own pages.
+- **Queue:** the rest of VisitScotland's FAQs (returns, the national system, enforcement) can now be read the same way, and is a new line in the queue.
+- **Spend:** £0.00.
+
 ## 2026-12-01 10:13 UTC: Host Rules Check, a new page on Airbnb, Booking.com and Vrbo
 
 - **New page:** "Airbnb, Booking.com and Vrbo: who pays the visitor levy to the council?" It is page 22 of the site. Hosts ask this more than almost anything else, and the answer is the same for all three: the host pays the council.

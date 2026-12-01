@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What is the visitor levy charged on? Breakfast, cleaning, parking</title>
+<meta name="description" content="What counts in the price the Scottish visitor levy is worked out on: breakfast inside the rate, cleaning charges, parking, extras a guest chooses, commission and whole-house lets, with the official wording and a free sum.">
+<link rel="canonical" href="https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/what-the-visitor-levy-is-charged-on/">
+<meta property="og:title" content="What is the visitor levy charged on? Breakfast, cleaning, parking">
+<meta property="og:description" content="What counts in the price the Scottish visitor levy is worked out on: breakfast inside the rate, cleaning charges, parking, extras a guest chooses, commission and whole-house lets, with the official wording and a free sum.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/what-the-visitor-levy-is-charged-on/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Host Rules Check: does my place charge a visitor levy?">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the visitor levy charged on breakfast?", "acceptedAnswer": {"@type": "Answer", "text": "No. In Scotland's percentage schemes the levy is on the accommodation only, and VisitScotland's FAQs say the Act leaves out any amount attributed to meals or drinks. If breakfast is inside your rate, the FAQs say you can take off the price you normally charge for it, or a reasonable value, before working out the levy."}}, {"@type": "Question", "name": "Is the visitor levy charged on a cleaning fee?", "acceptedAnswer": {"@type": "Answer", "text": "Usually yes, if every guest has to pay it. VisitScotland's FAQs say services routinely included in the room or unit price should be counted as part of the accommodation cost, and give standard cleaning between visitors as an example."}}, {"@type": "Question", "name": "Is the visitor levy charged on parking?", "acceptedAnswer": {"@type": "Answer", "text": "Not where parking is an extra. VisitScotland's FAQs list parking among the things the accommodation portion does not include, other than a parking area provided as overnight accommodation."}}, {"@type": "Question", "name": "How do I split a bed and breakfast rate?", "acceptedAnswer": {"@type": "Answer", "text": "VisitScotland's example: two visitors pay £150 before VAT for one night with breakfast, and the provider normally charges £15 a person for breakfast. The accommodation portion is £120, and at 5% the levy is £6. Use the same method for every like booking and keep a note of it."}}, {"@type": "Question", "name": "Is the levy per person or per property for a large holiday let?", "acceptedAnswer": {"@type": "Answer", "text": "In Scotland's percentage schemes it is on the price of the unit. VisitScotland's FAQs say the levy applies to the cost of the accommodation unit, not per person or per room. Their example is a property sleeping 10 booked for £3,000 for 5 nights: at 5% the levy is £150."}}, {"@type": "Question", "name": "Is the levy worked out before or after a booking site's commission?", "acceptedAnswer": {"@type": "Answer", "text": "VisitScotland's FAQs say the Act does not say whether commission is included, and that it is for the host to be able to show the approach taken. Aberdeen's guide says the levy is worked out on the accommodation price including any commission that forms part of it. Check your own council's guide."}}, {"@type": "Question", "name": "Is the levy charged on early check-in or towel hire?", "acceptedAnswer": {"@type": "Answer", "text": "Not usually. VisitScotland's FAQs say that in most cases optional extras, such as towel hire, early check-in or anything a visitor chooses to add on, would not be considered part of the accommodation portion."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../">Host Rules <span>Check</span></a>
+<nav><a href="../#lookup">Lookup</a><a href="../#places">Places</a><a href="../visitor-levy-calculator/">Calculator</a><a href="../wales-visitor-levy-and-register/">Wales</a></nav>
+</div></header>
+<main class="wrap">
+<h1>What the visitor levy is charged on: breakfast, cleaning, parking and commission</h1>
+<p class="lead">In Scotland's percentage schemes the levy is worked out on the price of the accommodation alone, before VAT. Meals, parking and other extras come out. Things every guest gets as part of the price, such as cleaning between stays, stay in. This page sets out the official wording, with a small sum for a rate that includes breakfast.</p>
+<dl class="facts">
+<div><dt>Charged on</dt><dd>The accommodation only, before VAT</dd></div>
+<div><dt>Left out by law</dt><dd>Meals and drinks, parking, laundry, entertainment, transport</dd></div>
+<div><dt>Usually left in</dt><dd>Cleaning between guests, heating and power, WiFi, soap, a welcome pack</dd></div>
+<div><dt>Breakfast in the rate</dt><dd>Take a fair value off first</dd></div>
+<div><dt>Extras a guest chooses</dt><dd>Usually left out</dd></div>
+<div><dt>Commission</dt><dd>Not settled by the Act. Check your council</dd></div>
+<div><dt>Whole house let to a group</dt><dd>On the price of the unit, not per person</dd></div>
+<div><dt>Wales</dt><dd>Different: an amount per person per night</dd></div>
+</dl>
+<div class="card" id="breakfast-sum">
+<h2 style="margin-top:0">A rate that includes breakfast: the sum</h2>
+<p>Nothing you type leaves your phone or computer.</p>
+<label for="coprice">Price of the whole stay before VAT, breakfast included (£)</label>
+<input type="number" id="coprice" min="0" step="0.01" inputmode="decimal">
+<label for="copeople">People who get breakfast</label>
+<input type="number" id="copeople" min="1" step="1" inputmode="numeric" value="2">
+<label for="conights">Nights</label>
+<input type="number" id="conights" min="1" step="1" inputmode="numeric" value="1">
+<label for="cobf">Value of one breakfast for one person (£)</label>
+<input type="number" id="cobf" min="0" step="0.01" inputmode="decimal">
+<p class="hint">The price you charge for breakfast by itself, or a fair value if you never sell it separately.</p>
+<label for="corate">Levy rate</label>
+<select id="corate"><option value="5">5% (Edinburgh, Glasgow, West Dunbartonshire)</option><option value="7">7% (Aberdeen)</option><option value="3">3% (Stirling)</option></select>
+<button type="button" id="cogo">Work it out</button>
+<div id="coout" aria-live="polite"></div>
+</div>
+
+<h2 id="rule">The rule</h2>
+<p><a href="https://support.visitscotland.org/binaries/content/assets/bsh/2026/09/visitor-levy-faqs-version-2-aug-2026.pdf" rel="noopener">VisitScotland&#x27;s FAQs for accommodation providers</a> (version 2, August 2026) put it this way:</p>
+<p class="q">"The levy only applies to the part of the charge that covers the cost of overnight accommodation. This is called the accommodation portion."</p>
+<p class="q">"The Act specifies that the accommodation portion does not include any amount attributed to meals or drinks; parking; laundry facilities or services; entertainment or transportation to or from the accommodation, i.e. transfers."</p>
+<p class="q">"It does not apply to any extra charges that are separate from, or added to, the cost of the accommodation."</p>
+<p>On parking, the list in the FAQs reads: "Parking (other than a parking area provided as overnight accommodation)". So a parking space that is itself the place to stay overnight is not treated as an extra.</p>
+<p>Getting it right is the host's job: "As the liable person it is your responsibility as the accommodation provider to make sure that the levy is calculated correctly, removing any costs reasonably attributable to the provision of anything in the above list."</p>
+
+<h2 id="left-in">What stays in the price</h2>
+<p>The FAQs say the Act does not define this, but "it is expected that services routinely included in the room or unit price should be counted as part of the accommodation cost". "This means that any services which are not optional can typically count as part of the accommodation cost."</p>
+<p>The examples they give:</p>
+<ul>
+<li>Standard cleaning between visitors</li>
+<li>Utilities e.g. electricity, water, heating, and complimentary WiFi</li>
+<li>Basic amenities e.g. soap or toilet paper</li>
+<li>Complimentary refreshments given to all visitors on arrival e.g. tea, coffee, or biscuits in a welcome pack</li>
+</ul>
+<p>So a cleaning charge that every guest has to pay is likely to be part of the price the levy is worked out on, even if you show it as its own line.</p>
+
+<h2 id="left-out">Extras a guest chooses</h2>
+<p class="q">"It is expected that in most cases optional extras (such as towel hire, early check-in, or anything a visitor chooses to add on) would not be considered part of the accommodation portion."</p>
+<p>The test in both answers is the same: can the guest have the stay without it? If not, it is probably part of the accommodation price.</p>
+
+<h2 id="breakfast">Breakfast inside the rate</h2>
+<p class="q">"Accommodation providers may choose from a range of methods to reasonably attribute a cost for breakfast, provided the approach used can be justified if required."</p>
+<p>The two options they give:</p>
+<ul>
+<li>"Deduct your breakfast price before applying the levy if you normally charge for breakfast separately."</li>
+<li>"Assign a reasonable value to the breakfast (based on your own pricing or the market rate for an equivalent breakfast) and deduct this amount before applying the levy, if breakfast is normally included in your rate."</li>
+</ul>
+<p>Their example, in our words: Two visitors pay £150 before VAT for one night in a double room with breakfast. The provider normally charges £15 a person for breakfast. The accommodation portion is £150 less £30, which is £120. At 5% the levy is £6.</p>
+<p>Whichever way you choose, the FAQs say it should be applied consistently, recorded accurately and capable of being explained to your council. Aberdeen's questions and answers make a similar point: "The accommodation portion is the amount reasonably attributable to providing overnight accommodation. It excludes meals, drinks, parking, entertainment, transport and other non-accommodation items. Providers must make a reasonable apportionment where charges are bundled."</p>
+
+<h2 id="whole-unit">A whole house or flat let to a group</h2>
+<p class="q">"The visitor levy applies to the cost of the accommodation unit, not per person or per room."</p>
+<p>Their example, in our words: A self-catering property that sleeps 10 is booked for £3,000 before VAT for 5 nights. At 5% the levy is £150, however many people stay. "The calculation is always based on the amount paid for the overnight accommodation."</p>
+
+<h2 id="commission">Commission and agency fees</h2>
+<p class="q">"The Act does not stipulate whether commission is included, and therefore commission may or may not be included in the accommodation portion on which the visitor levy is calculated, and it is for the accommodation provider to be able to evidence the approach taken."</p>
+<p>Their two examples, in our words: A visitor books for £150 a night, of which £30 is commission, and the levy is 5%. Left out, the levy is £6.00 (5% of £120). Left in, it is £7.50 (5% of £150).</p>
+<p>On agency fees: "Accommodation providers may choose whether to include or exclude agency fees, provided their approach is applied consistently and can be clearly evidenced." The FAQs tell hosts to look at their council's own scheme and guidance, which may say more.</p>
+<p>Aberdeen's does. The council's <a href="https://sites.aberdeencity.gov.uk/sites/default/files/2026-10/AVL%20Expanded%20Guide%2012pp%20A4%20Oct%202026_web.pdf" rel="noopener">Guide to the Aberdeen Visitor Levy</a> says: "Where an intermediary acts as an agent, the levy is calculated on the eligible accommodation price before VAT, including any commission that forms part of that price. It is not calculated only on the net amount received by the accommodation provider after commission."</p>
+<p>What each booking company says it does is on our page <a href="../airbnb-booking-com-vrbo-visitor-levy/">Airbnb, Booking.com and Vrbo: who pays the levy?</a></p>
+
+<h2 id="councils">Each council's own line</h2>
+<ul>
+<li><b><a href="../edinburgh-visitor-levy/">Edinburgh</a>.</b> The City of Edinburgh Council's guide says: "the levy is 5% of the accommodation only portion of the transaction, net of VAT." And: "Anything that they would charge separately (e.g. paid-for parking, paid-for transportation) should not be included in the calculation."</li>
+<li><b><a href="../glasgow-visitor-levy/">Glasgow</a>.</b> Glasgow City Council says: "The visitor levy will be charged at 5% of the overnight accommodation portion of the transaction, net of VAT." The council's User Guide gives these as examples of what is not included: meals or drinks, laundry or services, entertainment, leisure facilities.</li>
+<li><b><a href="../aberdeen-visitor-levy/">Aberdeen</a>.</b> Aberdeen City Council says: "The visitor levy is a charge on paid overnight accommodation in Aberdeen. From 1 April 2027, it will be 7% of the accommodation cost before VAT. It will not apply to extras such as meals, drinks, parking or transport."</li>
+<li><b><a href="../stirling-visitor-levy/">Stirling</a>.</b> Stirling Council says: "Stirling Council have approved a Visitor Levy Scheme which will apply a 3% levy, charged before VAT. The Levy itself is treated as income and thus liable for VAT." The council says the levy applies to the accommodation only, and not to: meals or drinks, parking (unless the parking area is the overnight accommodation), laundry, entertainment, transport to or from the accommodation.</li>
+<li><b><a href="../west-dunbartonshire-visitor-levy/">West Dunbartonshire</a>.</b> The council says the levy will be charged before VAT and "will not be charged on extras like parking, meals, drinks or transport."</li>
+</ul>
+
+<h2 id="records">Keep a note of how you did it</h2>
+<p class="q">"You are best placed to determine what proportion of a charge reasonably relates to the cost of accommodation." "It is important that any methodology used is applied consistently across comparable bookings, supported by appropriate records, and can be explained and evidenced if required."</p>
+<p>"As standard good practice you should keep all necessary records for at least five years (or longer if your local authority asks) and records must be available for inspection by the local authority if requested." "You should be able to evidence how you determined the accommodation portion of the charge."</p>
+<p>Among the records the FAQs list: "Internal notes explaining how you set standard values, such as a breakfast deduction". Each council sets its own period for keeping records: our page on <a href="../visitor-levy-records-and-returns/">records and returns</a> has them, with a free record sheet.</p>
+
+<h2 id="wales">Wales works differently</h2>
+<p>None of this applies in Wales. There the levy is a fixed amount for each person for each night, so the price of the stay, breakfast and cleaning do not come into the sum. Our <a href="../cardiff-visitor-levy/">Cardiff guide</a> and <a href="../wales-visitor-levy-and-register/">Wales guide</a> have the rates.</p>
+
+<h2 id="not-said">What the pages we read do not say</h2>
+<ul>
+<li>Questions 2.1 to 2.10 of VisitScotland&#x27;s FAQs do not name pet charges, charges for an extra guest or damage deposits. The test they give is whether the service is routinely part of the price or something the visitor chooses to add.</li>
+<li>They give no fixed figure for the value of a breakfast. They leave the method to the host, so long as it is used the same way each time and can be shown.</li>
+<li>They do not settle commission. They say to look at the council&#x27;s own scheme and guidance.</li>
+<li>The lines we hold from the five councils&#x27; own pages do not mention cleaning charges. We have not searched every council document for the word, so ask your council if it matters to your sum.</li>
+</ul>
+
+<h2 id="questions">Common questions</h2>
+<h3>Is the visitor levy charged on breakfast?</h3>
+<p>No. In Scotland&#x27;s percentage schemes the levy is on the accommodation only, and VisitScotland&#x27;s FAQs say the Act leaves out any amount attributed to meals or drinks. If breakfast is inside your rate, the FAQs say you can take off the price you normally charge for it, or a reasonable value, before working out the levy.</p>
+<h3>Is the visitor levy charged on a cleaning fee?</h3>
+<p>Usually yes, if every guest has to pay it. VisitScotland&#x27;s FAQs say services routinely included in the room or unit price should be counted as part of the accommodation cost, and give standard cleaning between visitors as an example.</p>
+<h3>Is the visitor levy charged on parking?</h3>
+<p>Not where parking is an extra. VisitScotland&#x27;s FAQs list parking among the things the accommodation portion does not include, other than a parking area provided as overnight accommodation.</p>
+<h3>How do I split a bed and breakfast rate?</h3>
+<p>VisitScotland&#x27;s example: two visitors pay £150 before VAT for one night with breakfast, and the provider normally charges £15 a person for breakfast. The accommodation portion is £120, and at 5% the levy is £6. Use the same method for every like booking and keep a note of it.</p>
+<h3>Is the levy per person or per property for a large holiday let?</h3>
+<p>In Scotland&#x27;s percentage schemes it is on the price of the unit. VisitScotland&#x27;s FAQs say the levy applies to the cost of the accommodation unit, not per person or per room. Their example is a property sleeping 10 booked for £3,000 for 5 nights: at 5% the levy is £150.</p>
+<h3>Is the levy worked out before or after a booking site&#x27;s commission?</h3>
+<p>VisitScotland&#x27;s FAQs say the Act does not say whether commission is included, and that it is for the host to be able to show the approach taken. Aberdeen&#x27;s guide says the levy is worked out on the accommodation price including any commission that forms part of it. Check your own council&#x27;s guide.</p>
+<h3>Is the levy charged on early check-in or towel hire?</h3>
+<p>Not usually. VisitScotland&#x27;s FAQs say that in most cases optional extras, such as towel hire, early check-in or anything a visitor chooses to add on, would not be considered part of the accommodation portion.</p>
+<h2>More from Host Rules Check</h2>
+<ul>
+<li><a href="../">Does my place charge a visitor levy? The lookup</a></li>
+<li><a href="../edinburgh-visitor-levy/">Edinburgh visitor levy: what hosts must do</a></li>
+<li><a href="../glasgow-visitor-levy/">Glasgow visitor levy: what hosts must do before 25 January 2027</a></li>
+<li><a href="../aberdeen-visitor-levy/">Aberdeen visitor levy: what hosts must do before 1 April 2027</a></li>
+<li><a href="../stirling-visitor-levy/">Stirling visitor levy: what hosts must do before 14 June 2027</a></li>
+<li><a href="../west-dunbartonshire-visitor-levy/">West Dunbartonshire visitor levy: what hosts must do before 1 July 2027</a></li>
+<li><a href="../cardiff-visitor-levy/">Cardiff visitor levy: what hosts must do before 1 April 2027</a></li>
+<li><a href="../wales-visitor-levy-and-register/">Wales: the visitor levy and the register every host must join by 31 March 2027</a></li>
+<li><a href="../register-holiday-let-wales/">Do I need to register my holiday let in Wales? A checker, and the form step by step</a></li>
+<li><a href="../visitor-levy-calculator/">Visitor levy calculator: work out the levy on one stay</a></li>
+<li><a href="../england-visitor-levy-and-register/">England: the planned visitor levy and the short-term lets register</a></li>
+<li><a href="../highland-visitor-levy/">Highland visitor levy: what is proposed, and how to have your say by 10 December 2026</a></li>
+<li><a href="../fife-visitor-levy/">Fife visitor levy: what the draft scheme proposes for hosts</a></li>
+<li><a href="../falkirk-visitor-levy/">Falkirk visitor levy: what the draft scheme proposes for hosts</a></li>
+<li><a href="../dundee-visitor-levy/">Dundee visitor levy: the two options the council consulted on</a></li>
+<li><a href="../showing-the-visitor-levy-in-your-prices/">Showing the visitor levy in your prices, on booking sites and on the bill</a></li>
+<li><a href="../airbnb-booking-com-vrbo-visitor-levy/">Airbnb, Booking.com and Vrbo: who pays the visitor levy to the council?</a></li>
+<li><a href="../visitor-levy-exemptions-and-refunds/">Visitor levy exemptions and refunds: who does not pay, place by place</a></li>
+<li><a href="../visitor-levy-records-and-returns/">Visitor levy records and returns: what to keep and when to send it</a></li>
+<li><a href="../visitor-levy-explained-for-guests/">The visitor levy on your bill: a page for guests</a></li>
+<li><a href="../visitor-levy-dates/">Visitor levy dates: every start day and return date, in order</a></li>
+<li><a href="../visitor-levy-latest-changes/">What has changed: visitor levy news for hosts, newest first</a></li>
+</ul>
+<div class="note"><b>Important:</b> this is general information, not legal or tax advice. The council or government page is the one that counts. If a booking or a return is not clear cut, ask the council or an accountant before you rely on this page.</div>
+<h2 id="sources">Official pages this guide is based on</h2>
+<p>All read on 1 December 2026.</p>
+<ul>
+<li><a href="https://support.visitscotland.org/binaries/content/assets/bsh/2026/09/visitor-levy-faqs-version-2-aug-2026.pdf" rel="noopener">VisitScotland: Visitor Levy FAQs for Accommodation Providers (PDF)</a> (Version 2, August 2026)</li>
+<li><a href="https://www.edinburgh.gov.uk/visitorlevyinformation" rel="noopener">City of Edinburgh Council: Edinburgh Visitor Levy Scheme, information for accommodation providers (PDF)</a> (Version 2.1: September 2026)</li>
+<li><a href="https://www.glasgow.gov.uk/article/14799/Glasgow-s-Visitor-Levy" rel="noopener">Glasgow City Council: Glasgow&#x27;s Visitor Levy</a> (Last modified on 03 November 2026)</li>
+<li><a href="https://www.glasgow.gov.uk/media/22017/The-User-Guide-for-Accommodation-Providers/pdf/Glasgow_Visitor_Levy_User_Guide.pdf" rel="noopener">Glasgow City Council: Glasgow Visitor Levy Scheme, User Guide for Accommodation Providers (PDF)</a> (October 2025, on its first page)</li>
+<li><a href="https://www.aberdeencity.gov.uk/Council-Services/business-and-investment/aberdeen-visitor-levy" rel="noopener">Aberdeen City Council: Aberdeen Visitor Levy</a></li>
+<li><a href="https://sites.aberdeencity.gov.uk/sites/default/files/2026-10/AVL%20Expanded%20Guide%2012pp%20A4%20Oct%202026_web.pdf" rel="noopener">Aberdeen City Council: Guide to the Aberdeen Visitor Levy (PDF, 12 pages)</a></li>
+<li><a href="https://sites.aberdeencity.gov.uk/sites/default/files/2026-09/Visitor%20Levy%20%E2%80%93%20Frequently%20Asked%20Questions%20for%20Website%20%E2%80%93%20As%20of%2014.09.2026.pdf" rel="noopener">Aberdeen City Council: Visitor Levy, Frequently Asked Questions (PDF)</a> (last updated 14 September 2026, on its first page)</li>
+<li><a href="https://www.stirling.gov.uk/about-the-council/stirling-visitor-levy-scheme/details-about-stirlings-visitor-levy-scheme" rel="noopener">Stirling Council: Details about Stirling&#x27;s Visitor Levy scheme</a> (Last updated 26 Oct 2026)</li>
+<li><a href="https://www.west-dunbarton.gov.uk/business/visitor-levy/" rel="noopener">West Dunbartonshire Council: Visitor Levy</a></li>
+<li><a href="https://www.gov.wales/visitor-levy-accommodation-providers-steps/how-much" rel="noopener">Welsh Government guide: Visitor Levy rates and how much you must pay in Wales</a></li>
+</ul>
+</main>
+<footer><div class="wrap">
+<p><b>Host Rules Check</b> is a free, independent guide to visitor levies for people who let holiday homes, rooms and other places to stay in the UK. It is general information, not legal or tax advice, and it is not run by any council or government.</p>
+<p>Facts last read on the councils' and governments' own pages on 1 December 2026. Dates and rates can change. Check the official page, linked at the bottom of each guide, before you rely on a figure.</p>
+<p>This site counts how many times each page is opened, using a free counting service. It uses no cookies and collects no names or other personal details. Nothing you type into a checker leaves your phone or computer.</p>
+</div></footer>
+<script>
+
+function gbp(x){return '£'+x.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function num(id){var v=parseFloat(document.getElementById(id).value);return isNaN(v)?null:v;}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function cobox(cls,big,lines){return '<div class="result'+(cls?' '+cls:'')+'"><div class="big">'+esc(big)+'</div><ul>'+lines.map(function(l){return '<li>'+l+'</li>';}).join('')+'</ul></div>';}
+function cocalc(){
+  var o=document.getElementById('coout'),price=num('coprice'),people=num('copeople'),nights=num('conights'),bf=num('cobf'),rate=parseFloat(document.getElementById('corate').value);
+  if(price===null||price<=0){o.innerHTML=cobox('warn','Put in the price of the stay',['Use the whole price for the stay before VAT, with breakfast in it.']);return;}
+  if(!(people>=1)||!(nights>=1)||people%1!==0||nights%1!==0){o.innerHTML=cobox('warn','Put in the people and the nights',['Use whole numbers, 1 or more.']);return;}
+  if(bf===null||bf<0){o.innerHTML=cobox('warn','Put in a value for one breakfast',['Use the price you charge, or would charge, one person for breakfast. Put 0 if no breakfast is included.']);return;}
+  var off=bf*people*nights;
+  if(off>=price){o.innerHTML=cobox('warn','The breakfasts come to as much as the whole price',['Check the figures. '+gbp(bf)+' for '+people+' '+(people===1?'person':'people')+' over '+nights+' '+(nights===1?'night':'nights')+' is '+gbp(off)+'.']);return;}
+  var portion=price-off,levy=Math.round(portion*rate)/100;
+  o.innerHTML=cobox('','Levy at '+rate+'%: '+gbp(levy),[
+    'Breakfast taken off: '+gbp(bf)+' x '+people+' x '+nights+' = '+gbp(off)+'.',
+    'Accommodation portion: '+gbp(price)+' less '+gbp(off)+' = '+gbp(portion)+'.',
+    'Levy: '+rate+'% of '+gbp(portion)+' = '+gbp(levy)+'.',
+    'This follows the method in VisitScotland\'s FAQs. It does not apply Edinburgh\'s limit of 5 nights in a row or tell you whether the booking counts: use the <a href="../visitor-levy-calculator/">levy calculator</a> and your place\'s guide for those.',
+    'Keep a note of the breakfast value you use and use the same one for every like booking.']);
+}
+document.getElementById('cogo').addEventListener('click',cocalc);
+</script>
+<script>(function(){try{var l=location;if(l.hostname!=='sterlingcalc.github.io'||l.pathname.indexOf('/autonomous-venture-dashboard/sites/host-rules-check/')!==0||navigator.webdriver)return;fetch('https://abacus.jasoncameron.dev/hit/hostrulescheck-uk/what-the-visitor-levy-is-charged-on',{mode:'no-cors',credentials:'omit',keepalive:true}).catch(function(){});}catch(e){}})();</script>
+</body>
+</html>

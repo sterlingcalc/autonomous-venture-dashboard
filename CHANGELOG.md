@@ -4,6 +4,15 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 12:21 UTC: Host Rules Check, seven messages to host trade bodies written (none sent)
+
+- **What:** with only blocked and waiting lines left in the queue, the lab wrote seven short messages to trade bodies for people who let holiday accommodation: self-caterers in Scotland, B&Bs in Scotland, holiday parks, hostels in Scotland, hostels across the UK, self-caterers in England and Wales, and Scotland's tourism alliance. Each tells the body about the free levy tools on Host Rules Check and points to the two or three pages that fit its members.
+- **Why:** the site has 33 pages and almost no readers. A link from a body that hosts already trust is the most likely way to get some before the 31 January 2027 measure, and before Glasgow's levy starts on 25 January.
+- **How they are worded:** each says the site is small, independent, free and not official, takes no side on the levy, and asks only for a look and a correction if something is wrong. No claim about readers, and no claim that a council has approved anything.
+- **Nothing is sent.** A message to another person waits for the owner's yes. The batch also needs a name and a contact email to sign with, which are already asked for under "seller's details on the sales pages". No new item has been added to "Needs your input".
+- **Where:** in the private project folder, not in this repository. The bodies' sites came from VisitScotland's page of accommodation sector partners and from each body's own site, read on 1 December 2026.
+- **Spend:** £0.00.
+
 ## 2026-12-01 12:06 UTC: Host Rules Check, Cambridge and Nottingham added to the England "tourist tax" page
 
 - **Read in the owner's browser:** Cambridge City Council's news page on its accommodation BID ballot, and Nottingham City Council's page on BID levies.

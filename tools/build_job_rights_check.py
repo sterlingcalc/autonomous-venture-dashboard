@@ -7987,23 +7987,46 @@ g_sl = f"""
 <ul>
 <li>Acas says: "An employer can contact an employee who is off sick."</li>
 <li>Acas says: "The employer and employee should agree what is an appropriate level of contact."</li>
+<li><b>What to agree.</b> Acas says to agree how often the contact should be, how it is made ("by email, phone or face-to-face meetings") and who it is with. It says this might be your line manager, another manager or an HR manager.</li>
+<li><b>Welfare meetings.</b> Acas says meetings while you are off might be called "welfare meetings".</li>
+<li><b>If contact is too hard.</b> Of someone off with a mental health problem, Acas says: "The employee might find contact too difficult. In this situation, the employer could ask if there's someone else they can check in with." Its examples are a family member or close friend.</li>
+<li><b>News from work.</b> Acas says employers should update employees who are off about promotion or other job opportunities, redundancies and reorganisations that could affect their job.</li>
 <li>If you have been suspended rather than signed off, see our page on <a href="../suspended-from-work/">being suspended from work</a>.</li>
 </ul>
 
 <h2 id="return">Going back to work</h2>
 <ul>
 <li>Acas says: "When an employee returns to work after being off sick they should have a return to work meeting with their employer."</li>
-<li><b>A phased return.</b> Acas says this is when someone who has been absent gradually builds up to returning to work, for example a limited number of hours or days a week to start with.</li>
+<li><b>What the meeting is.</b> Acas says: "A return to work meeting is often just an informal chat between a worker and their manager." It also says: "It's not a legal requirement to have a return to work meeting."</li>
+<li><b>What it covers.</b> Acas says it is a chance to make sure you are ready to return, talk about work updates from while you were off, see if you need any support, agree a plan for returning, and talk about what you would like other workers to know and what you want kept confidential.</li>
+<li><b>You choose what to share.</b> Of the reasons for an absence, Acas says: "A worker does not have to tell them anything."</li>
+<li><b>A phased return</b> is when you build back up gradually. See <a href="#phased-return">phased returns and pay</a> below.</li>
 <li><b>If you are disabled.</b> GOV.UK says: "Employers must make changes to an employee's working conditions if they're disabled." Its examples are working shorter hours or adapting equipment.</li>
 <li>For a lasting change to your hours or place of work, see our page on <a href="../flexible-working-request/">flexible working requests</a>.</li>
+</ul>
+
+<h2 id="phased-return">Phased returns and pay</h2>
+<ul>
+<li>Acas says: "A phased return to work is when someone who's been absent gradually builds up to returning to work."</li>
+<li><b>What it can look like.</b> Acas's examples are "starting on reduced hours", "doing work that is different to their usual job" and "having a lighter workload".</li>
+<li><b>How long.</b> Acas says: "The employer and the worker should agree how long it will be for." It says a fit note will usually give advice on how long, but the two of you should still discuss and agree it together.</li>
+<li><b>Keep it under review.</b> Acas says: "The employer and worker should regularly review how the phased return is going."</li>
+<li><b>Pay for the hours you work.</b> On reduced hours in your usual job, Acas says: "They should get their usual rate of pay for the hours they work."</li>
+<li><b>Pay for the hours you do not work.</b> Acas says this depends on what you have agreed with your employer and on its policy. It lists full pay if the employer has agreed to it or its policy says so; company sick pay, if the employer offers it; or statutory sick pay if you are eligible and the employer offers neither.</li>
+<li><b>Sick pay only covers whole days.</b> Acas says: "Statutory sick pay can only be paid for full non-working days. If someone works part of a day, they cannot be paid statutory sick pay for the rest."</li>
+<li><b>A lighter workload.</b> Acas says "it's up to the employer and worker to agree on a rate of pay", and that the employer should put the agreement in writing, for example in a letter or email.</li>
+<li><b>If you are disabled.</b> Acas says: "If a worker is disabled, their employer must also make reasonable adjustments to support them."</li>
 </ul>
 
 <h2 id="holiday">Holiday and sickness</h2>
 <ul>
 <li><b>You keep building up holiday.</b> GOV.UK says statutory holiday entitlement is built up while an employee is off work sick, "no matter how long they're off".</li>
 <li><b>Carrying it over.</b> GOV.UK says: "Any statutory holiday entitlement that is not used because of illness can be carried over into the next leave year."</li>
+<li><b>How much, and for how long.</b> Acas says: "Workers on long-term sick leave can carry over 4 weeks' unused holiday entitlement, unless the employer allows more to be carried over." It adds: "This holiday must be used within 18 months from the date it's carried over."</li>
 <li><b>Ill on holiday.</b> GOV.UK says: "If they're ill just before or during their holiday, they can take it as sick leave instead."</li>
+<li><b>Tell your employer.</b> Acas says: "A worker must report their sickness to their employer if they want to take any holiday as sick leave."</li>
 <li><b>Taking holiday while off sick.</b> GOV.UK says: "An employee can ask to take their paid holiday for the time they're off work sick."</li>
+<li><b>What you are paid for it.</b> Acas says that while on holiday the worker should get holiday pay. Sick leave can carry on afterwards.</li>
 <li><b>It is your choice.</b> GOV.UK says: "Employers cannot force employees to take annual leave when they're eligible for sick leave."</li>
 <li>Our <a href="../holiday-entitlement-calculator/">holiday entitlement calculator</a> works out how much holiday you get.</li>
 </ul>
@@ -8026,6 +8049,8 @@ g_sl = f"""
 <li><b>Read a "may be fit for work" note carefully.</b> Acas says the employer should carefully consider any fit note recommendations. If you cannot make the changes, treat the person as not fit for work.</li>
 <li><b>Reasonable adjustments are a legal duty</b> for a disabled employee.</li>
 <li><b>Agree how you will keep in touch,</b> and hold a return to work meeting.</li>
+<li><b>Keep people who are off informed</b> about job opportunities, redundancies and reorganisations that could affect their job. Acas warns that it "could be disability discrimination" if an employee who is off sick because of a disability misses a promotion opportunity.</li>
+<li><b>On a phased return,</b> agree the length and the pay, put it in writing and review it regularly.</li>
 <li><b>Keep fit notes confidential.</b> You can take a copy, but the note belongs to the employee.</li>
 <li><b>Do not make someone use holiday</b> when they are eligible for sick leave.</li>
 <li><b>Before dismissing for long-term sickness,</b> consider other work or hours and consult the employee.</li>
@@ -8063,7 +8088,10 @@ SL_SOURCES = (
     f'<a href="{SRC["acas_fit_might"]}" rel="noopener">might be fit for work</a> and '
     f'<a href="{SRC["acas_fit_who"]}" rel="noopener">who to give a fit note to</a> (each last updated 6 January 2025); and Acas on '
     f'<a href="{SRC["acas_sick_leave"]}" rel="noopener">when an employee is off sick</a> and '
-    f'<a href="{SRC["acas_sick_ending"]}" rel="noopener">sickness and ending employment</a> (21 November 2024). Checked on {SL_CHECKED}.</p>')
+    f'<a href="{SRC["acas_sick_ending"]}" rel="noopener">sickness and ending employment</a> (21 November 2024), '
+    f'<a href="{SRC["acas_absence_touch"]}" rel="noopener">keeping in touch during absence</a> (7 April 2026), '
+    f'<a href="{SRC["acas_return_meeting"]}" rel="noopener">return to work meetings</a> and <a href="{SRC["acas_phased_return"]}" rel="noopener">phased returns</a> (both 1 October 2026) and '
+    f'<a href="{SRC["acas_sick_holiday"]}" rel="noopener">sick pay and holiday pay</a> (6 November 2026). Checked on {SL_CHECKED}.</p>')
 guide("sick-leave-and-fit-notes/",
       "Sick leave and fit notes: when you need one and going back to work",
       "Plain-English guide to sick leave: self-certifying for 7 days, when you need a fit note and who can give one, what may be fit for work means, going back to work, holiday while off sick and long-term sickness. With a tool for the dates.",

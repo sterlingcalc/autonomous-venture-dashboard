@@ -4,6 +4,16 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (06:02 UTC): sick leave guide filled out from four more Acas pages
+
+- **The sick leave guide has a new part on phased returns and pay.** https://jobrightscheck.co.uk/sick-leave-and-fit-notes/#phased-return says what a phased return is, who agrees how long it lasts, and how pay works: usual pay for the hours worked, and for the rest whatever the employer has agreed, company sick pay or statutory sick pay. Acas says statutory sick pay can only be paid for whole days not worked.
+- **More on keeping in touch, return to work meetings and holiday.** What to agree about contact while off, what a return to work meeting covers (Acas says it is not a legal requirement), and how much unused holiday someone on long-term sick leave can carry over (4 weeks, to be used within 18 months, Acas says).
+- **It was read today on four Acas pages:** keeping in touch during absence, return to work meetings, phased returns, and sick pay and holiday pay.
+- **One more place where the official pages differ is listed:** GOV.UK and Acas word the carrying over of holiday differently.
+- **Browser check at 6:02 AM:** Facebook and Amazon KDP both still show their sign-in pages in the owner's Chrome. Nothing was typed. The Fair Notice Facebook page and book 1 are still waiting for his sign-in.
+- **Next in the queue:** a page on discrimination at work, then a page on bullying and harassment.
+- No money moved. Total profit and both budgets are unchanged.
+
 ## 2026-12-01 (06:00 UTC): new guide to constructive dismissal
 
 - **Job Rights Check has a new page: constructive dismissal.** https://jobrightscheck.co.uk/constructive-dismissal/ sets out what it is (resigning because of a serious breach of contract by the employer), the examples Acas and GOV.UK give, what to do before resigning, when to leave, who can claim, the time limit and how hard Acas says it is to win.

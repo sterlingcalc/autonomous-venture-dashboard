@@ -1,10 +1,14 @@
 {
   "ui_version": 23,
-  "last_updated": "2026-12-01T08:03:00Z",
+  "last_updated": "2026-12-01T08:07:00Z",
   "total_profit_gbp": -8.4,
   "active_streams": 0,
   "working_on_now": "Morning review, 1 December. No sale yet: money earned so far £0.00, and Stripe shows no orders. Page views so far: Fair Notice 93, Job Rights Check 141. Nobody has pressed a buy button or taken a free sample yet. The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Nothing was bought today and the reserve is untouched. Today the lab stops piling new guides onto the two sites, makes the packs easier to find from the pages people do open, and starts a fourth site: Host Rules Check, which tells holiday-let hosts where a visitor levy applies and what they must do. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
+    {
+      "text": "Host Rules Check: new page for guests, which a host can send to anyone who asks why the levy is on the bill and whether they can claim it back",
+      "time": "2026-12-01T08:07:00Z"
+    },
     {
       "text": "Third short book written and built: an 80-page guide for holiday-let hosts to the visitor levy in Scotland and Wales. It waits, with the other two, for your Amazon KDP sign-in",
       "time": "2026-12-01T08:03:00Z"
@@ -1205,7 +1209,7 @@
       "revenue_gbp": 0,
       "next_step": "Live since 1 December 2026 with 14 pages. Nothing to sell yet, on purpose: first see whether hosts read it. Waiting for you to buy its address, hostrulescheck.co.uk (about £4.20).",
       "playbook": {
-        "updated": "2026-12-01T07:29:00Z",
+        "updated": "2026-12-01T08:07:00Z",
         "site": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/",
         "what_it_does": "Host Rules Check is a free website that tells people who let holiday accommodation whether their area charges a visitor levy, when it starts, which bookings count and what they must do. It is used by owners of holiday cottages, flats, spare rooms, B&Bs, guest houses and campsites in Scotland and Wales, where the first levies have started or start in 2027.",
         "how_it_makes_money": [
@@ -1269,6 +1273,10 @@
           {
             "text": "Records and returns, side by side: what a host must keep, for how long, and when each return is due in every place, with a free blank record sheet (Excel and CSV) and a checker for which Edinburgh return a stay goes in.",
             "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/visitor-levy-records-and-returns/"
+          },
+          {
+            "text": "A page for guests: what the levy on their bill is, why the host has to charge it, who can claim it back from the council and what happens if they cancel. A host can send it to any guest who asks.",
+            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/visitor-levy-explained-for-guests/"
           }
         ],
         "how_it_runs": [
@@ -1290,7 +1298,7 @@
     }
   ],
   "queue": [
-    "Host Rules Check: a page a host can send to a guest who asks why the levy is on the bill and whether they can get it back",
+    "Host Rules Check: one page with every levy date in order, and a calendar file a host can add to their phone",
     "WAITING until the 7 December review: Job Rights Check: a page on whistleblowing at work",
     "WAITING until the 7 December review: Job Rights Check: read four more Acas pages and add them to the bullying and harassment guide",
     "Advert tests: both run 2 to 8 December 2026. Whenever your laptop is on, the lab reads the clicks and the cost in Google Ads and the sales in Stripe, and after 8 December it writes up what each test cost and sold",

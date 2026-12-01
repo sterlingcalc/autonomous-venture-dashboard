@@ -4,6 +4,16 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (08:07 UTC): Host Rules Check gets a page for guests
+
+- **New page: "The visitor levy on your bill: what it is, and who can claim it back".** It is written for the guest, so a host can send one link to anyone who asks about the levy.
+- It covers what the levy is, how much it is in each place, why the host has to charge it, that in Scotland the price shown at booking must include it, who can claim it back from the council, what to keep for a claim, and what happens if a booking is cancelled.
+- **No new facts.** Every line comes from the official wording already checked for the other pages today. What the official pages do not say is listed on the page.
+- The home page has a card for it and the site map lists it. The site has 15 pages now.
+- Proofread as plain text and tried in a phone-sized test browser.
+- **Next in the queue:** one page with every levy date in order, with a calendar file a host can add to their phone.
+- No money moved.
+
 ## 2026-12-01 (08:03 UTC): third short book written, for holiday-let hosts
 
 - **Wrote and built the third Fair Notice Guides book: "The Holiday-Let Host's Plain-English Guide to the Visitor Levy".** 13 chapters, about 21,000 words, 80 pages. It covers Edinburgh, Glasgow, Aberdeen, Stirling, West Dunbartonshire and Cardiff, the register every host in Wales must join, the three councils that have not decided, and what is planned for England.

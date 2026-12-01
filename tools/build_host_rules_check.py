@@ -196,6 +196,7 @@ ALL_PAGES = [
     ("showing-the-visitor-levy-in-your-prices/", "Showing the visitor levy in your prices, on booking sites and on the bill"),
     ("visitor-levy-exemptions-and-refunds/", "Visitor levy exemptions and refunds: who does not pay, place by place"),
     ("visitor-levy-records-and-returns/", "Visitor levy records and returns: what to keep and when to send it"),
+    ("visitor-levy-explained-for-guests/", "The visitor levy on your bill: a page for guests"),
 ]
 
 
@@ -1048,6 +1049,7 @@ home = f"""<h1>Does my place charge a visitor levy?</h1>
 <a href="visitor-levy-exemptions-and-refunds/"><b>Exemptions and refunds</b>Who does not pay, who pays first and claims it back, place by place.</a>
 <a href="visitor-levy-records-and-returns/"><b>Records and returns</b>What to keep, how long, and when each return is due. With a free record sheet.</a>
 <a href="showing-the-visitor-levy-in-your-prices/"><b>Showing the levy in your prices</b>What the price a guest sees must include, on your site, on booking sites and on the bill.</a>
+<a href="visitor-levy-explained-for-guests/"><b>A page for your guests</b>Send it to a guest who asks why the levy is on the bill and whether they can claim it back.</a>
 </div>
 <h2 id="table">Side by side</h2>
 <div class="tablewrap"><table>
@@ -1445,6 +1447,110 @@ ex_faq = [
 guide("visitor-levy-exemptions-and-refunds/", "Visitor levy exemptions and refunds: who does not pay, place by place",
       "Who is exempt from the visitor levy in Edinburgh, Glasgow, Stirling, West Dunbartonshire and Wales, who pays first and claims it back, and what a host should do. Side by side, from the official pages.",
       ex_body, ex_faq, EX_SOURCES)
+
+# ---------- A page for guests ----------
+# Written for the guest, so that a host can send one link in reply to "why is this on my bill?".
+# Built only from facts already used on the other pages. No new facts go in here: add them to facts.json first.
+GU_SOURCES = ["visitscotland", "govscot_policy"] + EX_SOURCES + ["stirling_details", "wales_covering"]
+gu_body = f"""<h1>The visitor levy on your bill: what it is, and who can claim it back</h1>
+<p class="lead">If you have booked a place to stay in Edinburgh, Glasgow, Aberdeen, Stirling, West Dunbartonshire or Cardiff, your bill may show a visitor levy. This page is for guests. It says what the levy is, why the place you are staying has to charge it, and who can ask the council for it back. Hosts are welcome to send it to anyone who asks.</p>
+{facts_dl([("Who decides it", "The local council"), ("Who collects it", "The place you stay"), ("Who it is paid to", "The council"), ("Can the host take it off?", "Not usually in Scotland. Refunds come from the council"), ("In the price you were shown?", "In Scotland it must be")])}
+<h2 id="what">What it is</h2>
+<p>A visitor levy, sometimes called a tourism tax, is a charge that a local council can choose to put on paid overnight stays. Each council decides whether to have one, where it applies and how much it is. The place you stay collects it and pays it over to the council.</p>
+<p>It is not a fee your host has made up. In four of the five Scottish schemes the host may keep a small share towards the cost of collecting it: {ED["host_keeps_percent"]}% of the levy in Edinburgh, {GL["host_keeps_percent"]}% in Glasgow, {ST["host_keeps_percent"]}% in Stirling and {WD["host_keeps_percent"]}% in West Dunbartonshire. The rest goes to the council.</p>
+<h2 id="how-much">How much, place by place</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Place</th><th>How much</th><th>When</th><th>Limit on nights</th></tr></thead>
+<tbody>
+<tr><td class="n"><a href="../edinburgh-visitor-levy/">Edinburgh</a></td><td>{ED["rate_percent"]}% of the price of the accommodation, before VAT</td><td>Since {day(ED["start"])}</td><td>At most {ED["night_cap"]} nights in a row</td></tr>
+<tr><td class="n"><a href="../glasgow-visitor-levy/">Glasgow</a></td><td>{GL["rate_percent"]}% of the price of the accommodation, before VAT</td><td>From {day(GL["start"])}</td><td>None: every night</td></tr>
+<tr><td class="n"><a href="../aberdeen-visitor-levy/">Aberdeen</a></td><td>{AB["rate_percent"]}% of the accommodation cost, before VAT</td><td>From {day(AB["start"])}</td><td>None: every night</td></tr>
+<tr><td class="n"><a href="../stirling-visitor-levy/">Stirling</a></td><td>{ST["rate_percent"]}%, before VAT</td><td>From {day(ST["start"])}</td><td>Every night. A refund can be claimed after {ST["refund_after_paid_nights"]} paid nights on one booking</td></tr>
+<tr><td class="n"><a href="../west-dunbartonshire-visitor-levy/">West Dunbartonshire</a></td><td>{WD["rate_percent"]}%, before VAT</td><td>From {day(WD["start"])}</td><td>The council's pages give no limit</td></tr>
+<tr><td class="n"><a href="../cardiff-visitor-levy/">Cardiff</a></td><td>£1.30 for each person for each night in most places to stay. 75p for adults in tents and shared hostel rooms</td><td>From {day(CA["start"])}</td><td>No levy where the booking allows a stay of more than 31 nights</td></tr>
+</tbody></table></div>
+<p>The Scottish percentages are on the accommodation only. Meals, drinks and parking that is charged separately are not part of the sum.</p>
+<p>Whether the levy applies to your stay also depends on the day you booked. Each place has a day from which bookings count. The guide for each place, linked in the table, has a "Does this booking count?" checker.</p>
+<h2 id="why">Why your host has to charge it</h2>
+<p>In Scotland the council looks to the host for the money, whether or not the guest pays. VisitScotland's {a("vs_faq_v2", "questions and answers for accommodation providers")} (version 2, August 2026) say: "{e(SL["quotes"]["faq_liable"])}" And: "{e(VS2Q["vs2_refusal"])}"</p>
+<p>{ST_C}: "{e(SQ["host_pays_if_not_charged"])}" So a host who leaves the levy off your bill pays it out of their own pocket.</p>
+<p>If a guest refuses to pay, Glasgow City Council's {a("glasgow_user_guide", "User Guide")} (October 2025) says: "{e(GQ["ug_refusal"])}"</p>
+<p><b>Wales is different.</b> There the host owes the levy and chooses whether to pass it on. The Welsh Government's guide says: "{e(WAQ["pass_on"])}"</p>
+<h2 id="price">It should be in the price you were shown</h2>
+<p>In Scotland, VisitScotland's questions and answers say: "{e(SL["quotes"]["faq_legally"])}" The host may show it as its own line or as part of one total: "{e(SL["quotes"]["faq_separate"])}"</p>
+<ul>
+<li><b>Aberdeen.</b> The council's {a("aberdeen_faq", "questions and answers")} (14 September 2026) say: "{e(AQ["faq_shown"])}"</li>
+<li><b>Stirling.</b> {ST_C}: "{e(SQ["price_shown"])}"</li>
+</ul>
+<p>If you paid the levy twice by mistake, VisitScotland's questions and answers say: "{e(SL["quotes"]["faq_duplicate"])}"</p>
+<h2 id="local">I live in Scotland, or in the same town. Do I still pay?</h2>
+<ul>
+<li><b>Glasgow.</b> {GL_C}: "{e(GQ["residents_too"])}"</li>
+<li><b>Stirling.</b> The council's exemptions page says people who live in Stirling pay first and can apply to the council for a refund, if they are registered for Council Tax or live in a council tax registered property, and booked and paid for the accommodation themselves.</li>
+</ul>
+<p>For other places, look at the council's own page on exemptions. They are linked at the bottom of this page.</p>
+<h2 id="back">Who can claim it back</h2>
+<p>In the Scottish schemes, a guest who is exempt because of a benefit pays the levy to the host and then claims it back from the council. The host is told to send you to the council: VisitScotland's questions and answers say "{e(VS2Q["vs2_exempt_direct"])}"</p>
+<h3>Edinburgh</h3>
+<p>{e(ED["people_who_get_it_back"])}</p>
+<h3>Glasgow</h3>
+<p>The council lists these benefits:</p>
+{ul(GL["benefits_that_get_it_back"])}
+<p>{GL_C}: "{e(GQ["refund_route"])}" "{e(GQ["refund_time"])}"</p>
+<h3>Aberdeen</h3>
+<p>The council's {a("aberdeen_guide", "Guide to the Aberdeen Visitor Levy")} says: "{e(AQ["g_disability"])}" The guide does not list which benefits count.</p>
+<h3>Stirling</h3>
+<p>The council's exemptions page says these guests pay the levy first and then apply online to the council for a refund:</p>
+{ul(ST["pay_then_refund"])}
+<p>On long stays, it says a guest can apply for a refund after 7 paid nights if:</p>
+{ul(ST["long_stay_conditions"])}
+<p>The council's {a("stirling_scheme_pdf", "final scheme")} lists what to send with a claim:</p>
+{ul(ST["refund_evidence"])}
+<p>It says: "{e(SQ["sc_refund_time"])}" {e(ST["refund_appeal"])}</p>
+<h3>West Dunbartonshire</h3>
+<p>The council's scheme lists these benefits:</p>
+{ul(WD["benefits_that_get_it_back"])}
+<p>{WD_C}: "{e(WQ["refund_route"])}"</p>
+<h3>Cardiff and Wales</h3>
+<p>Cardiff Council says a visitor will not pay the levy if:</p>
+{ul([CQ["under_18"], CQ["long_stay"].rstrip(", or"), CQ["homeless"].rstrip(".")])}
+<p>{e(WA["visitor_refunds"])} "{e(WAQ["refund_guidance"])}"</p>
+<h2 id="keep">If you plan to claim: what to keep</h2>
+<p>These are our own suggestions, drawn from the wording above. They are not rules.</p>
+<ol>
+<li>Ask for a receipt or invoice that shows your name, the address, the dates and the levy.</li>
+<li>Keep proof that you paid.</li>
+<li>Have your benefit award letter, or a similar paper, to hand.</li>
+<li>Apply soon after the stay. Glasgow gives a calendar month.</li>
+<li>Apply to the council, not to the host. A refund for an exemption comes from the council.</li>
+</ol>
+<h2 id="cancel">If you cancel, or do not turn up</h2>
+<p>The levy is on a stay that takes place. If you paid it in advance and then did not stay, the councils' guides tell the host to give it back to you:</p>
+<ul>
+<li><b>Glasgow.</b> The council's User Guide says: "{e(GQ["ug_cancel"])}"</li>
+<li><b>Stirling.</b> The council's {a("stirling_providers_pdf", "Information for Accommodation Providers")} (V2, July 2026) says: "{e(SQ["ip_cancel"])}"</li>
+<li><b>Aberdeen.</b> The council's questions and answers say: "{e(AQ["faq_cancel"])}"</li>
+<li><b>Wales.</b> The Welsh Government's page says: "{e(WAQ["refund_intro"])}" {e(WA["refund_if"][0])} or {e(WA["refund_if"][1])}. "{e(WAQ["no_refund_after"])}"</li>
+</ul>
+<p>This is about the levy only. Whether you get the price of the stay back depends on the booking terms you agreed.</p>
+<p>If you did stay and the host later refunds your stay, Glasgow's User Guide says: "{e(GQ["ug_refund_stay"])}"</p>
+<h2 id="not-covered">What this page does not cover</h2>
+<ul>
+<li>Which benefits count in Aberdeen, and how to claim there. The council says its information for visitors explains this. We could not find it linked from the council's {a("aberdeen_main", "visitor levy page")} on {CHECKED}.</li>
+<li>How long you have to claim in Edinburgh, Stirling or West Dunbartonshire. Our notes hold a time limit for Glasgow only.</li>
+<li>How visitor refunds will work in Wales. The Welsh Revenue Authority has said it will publish more guidance before April 2027.</li>
+<li>Any dispute between you and a host. This page sets out what the official pages say. It cannot say who is right in a particular case.</li>
+</ul>"""
+gu_faq = [
+    ("Why is there a visitor levy on my bill?", "A visitor levy is a charge that a local council can choose to put on paid overnight stays. The place you stay collects it and pays it to the council. Edinburgh has charged one since 24 July 2026, and Glasgow, Aberdeen, Stirling, West Dunbartonshire and Cardiff have each agreed one that starts in 2027."),
+    ("Can I refuse to pay the visitor levy?", "In Scotland the host owes the council the levy for a stay that has taken place, whether or not the guest pays. Glasgow City Council's User Guide says that where a guest refuses to pay, the accommodation provider could choose to cancel the booking or absorb the cost of the visitor levy."),
+    ("Can my host take the levy off because I get a disability benefit?", "Not usually. In the Scottish schemes read for this page, a guest who is exempt because of a benefit pays the levy to the host and claims it back from the council. Stirling Council says accommodation providers cannot apply exemptions at the point of booking or payment."),
+    ("Do I get the visitor levy back if I cancel?", "The levy is due only where the stay takes place. Glasgow's, Stirling's and Aberdeen's guides for hosts each say that where a booking paid in advance is cancelled, the levy should be refunded to the guest and not sent to the council. Whether the price of the stay itself is refunded depends on the booking terms."),
+    ("Do people who live in Scotland pay the visitor levy?", "In Glasgow, yes: the council says the charge applies to everyone booking accommodation in Glasgow, including people from Scotland and the rest of the UK. In Stirling a resident pays first and can apply to the council for a refund if they are registered for Council Tax and booked and paid for the accommodation themselves."),
+]
+guide("visitor-levy-explained-for-guests/", "The visitor levy on your bill: what it is, why it is charged and who can claim it back",
+      "A plain page for guests: what the visitor levy is in Edinburgh, Glasgow, Aberdeen, Stirling, West Dunbartonshire and Cardiff, why the host has to charge it, and who can claim it back from the council.",
+      gu_body, gu_faq, GU_SOURCES)
 
 # ---------- Records and returns, place by place, with a blank record sheet ----------
 # Rules on this page are quoted lines from the official pages (see 'records_and_returns' in facts.json).

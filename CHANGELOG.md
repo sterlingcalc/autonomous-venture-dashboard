@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 1 Dec 2026, 23:38 UTC: Job Rights Check page on giving a reference
+
+- **New page for small employers:** [Giving a reference for a former employee](https://jobrightscheck.co.uk/employee-references/). Four Acas pages were read today: when a reference is required, that it must be accurate and fair, evidence for opinions, what may be said about sickness and discipline, discrimination law, and what a worker can do.
+- A free tick list flags anything to check again before sending. Our tips are marked as ours, and the kit box says plainly that the kit has no reference letter.
+- Linked from the home page and every page's list. Proofread and tried at phone size.
+- Next for Job Rights Check: holiday for small employers (booking, refusing and carrying over leave).
+
 ## 1 Dec 2026, 23:36 UTC: Fair Notice page on the Decent Homes Standard
 
 - **New page for landlords:** [The Decent Homes Standard](https://fairnoticecheck.co.uk/decent-homes-standard-private-rented/). The government's policy statement and consultation response (28 January 2026) were read today: the new standard is planned to apply from 2035, with EPC C by 1 October 2030 under separate rules, five parts (serious hazards, repair, facilities, warmth, damp and mould), and planned council fines of up to £7,000.

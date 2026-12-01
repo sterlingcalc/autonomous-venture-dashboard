@@ -534,6 +534,7 @@ ALL_PAGES = [
     ("managing-long-term-sickness-absence/", "Managing long-term sickness absence: the steps for employers"),
     ("fair-redundancy-process/", "A fair redundancy process: the steps for small employers"),
     ("settlement-agreements/", "Settlement agreements and protected conversations: a guide for small employers"),
+    ("employee-references/", "Giving a reference for a former employee: what small employers can say"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -5642,6 +5643,118 @@ guide("settlement-agreements/",
                     f'<a href="{SRC["acas_sa_offer"]}" rel="noopener">making a formal offer</a> and '
                     f'<a href="{SRC["acas_sa_conf"]}" rel="noopener">confidentiality</a> (each last updated 25 March 2026), and the '
                     f'<a href="{SRC["acas_sa_code"]}" rel="noopener">Acas Code of Practice on Settlement Agreements</a> (published 29 July 2013). Checked on {SA_CHECKED}.</p>'))
+
+
+# ----- Guide: giving a reference for a former employee -----
+# Facts: four Acas pages on job references (each last updated 1 October 2026), read at about 23:40 UTC on
+# 1 December 2026. The GOV.UK page did not open for the page reader. The tick list is ours.
+RF_CHECKED = "1 December 2026"
+RF_JS = """
+(function(){
+var W={dates:['ok','Job title and dates worked: Acas calls a short summary like this a basic work reference.'],
+perf:['ok','Performance or opinions: Acas says there should be evidence to support any opinion.'],
+sick:['ok','Sickness or absence record: Acas says a detailed reference can include it, but not absences related to disability, adoption, maternity or paternity leave.'],
+disc:['warn','Disciplinary records or investigations: Acas says references should not include them unless recent and relevant.'],
+prot:['warn','Age, disability, race, sex or another protected characteristic: Acas says the law on discrimination applies to references. Leave these out.'],
+pers:['warn','Personal details that have nothing to do with the job: Acas says references must not include irrelevant personal information.']};
+document.getElementById('rfgo').addEventListener('click',function(){
+  var ok=[],warn=[];document.querySelectorAll('.rf').forEach(function(c){if(c.checked){var w=W[c.value];(w[0]==='ok'?ok:warn).push(w[1]);}});
+  var out=document.getElementById('rfout');
+  if(!ok.length&&!warn.length){out.innerHTML='<div class="result warn"><div class="big">Tick at least one thing.</div></div>';return;}
+  out.innerHTML='<div class="result'+(warn.length?' warn':'')+'"><div class="big">'+(warn.length?warn.length+' thing'+(warn.length>1?'s':'')+' to check again':'Nothing flagged')+'</div><ul>'+
+   warn.concat(ok).map(function(x){return '<li>'+x+'</li>';}).join('')+'<li>Whatever you include, Acas says it must be accurate and fair, and not misleading. Our own tick list.</li></ul></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+"""
+g_rf = f"""
+<h1>Giving a reference for a former employee: what small employers can say</h1>
+<p class="lead">Most employers do not have to give a reference, but if you do, Acas says it must be accurate and fair. This page sets out what Acas says you can and cannot include, with a tick list to check a reference before you send it. For employers in England, Scotland and Wales.</p>
+<dl class="facts">
+<div><dt>Must you?</dt><dd>Not by law, unless promised in writing, agreed, or for some financial services jobs</dd></div>
+<div><dt>The rule</dt><dd>Accurate and fair, and not misleading</dd></div>
+<div><dt>Basic reference</dt><dd>A short summary, such as job title and dates</dd></div>
+<div><dt>Discrimination law</dt><dd>Applies to giving references</dd></div>
+</dl>
+{shop.try_line(SITE_ID, "../")}
+
+<h2>Do you have to give one?</h2>
+<ul>
+<li>Acas says: "An employer does not have to give a reference by law unless it's:" promised in writing, for example in an employment contract; for certain financial services jobs regulated by the FCA or PRA; or agreed in some other way, for example as part of a <a href="../settlement-agreements/">settlement agreement</a>.</li>
+<li>It says a reference policy can limit how much is included and who can give a reference, and that some employers have a policy not to give detailed work references.</li>
+</ul>
+
+<h2>What a reference must be</h2>
+<ul>
+<li>Acas says: "If an employer gives a reference it must be accurate and fair."</li>
+<li>It says references must not be misleading or include irrelevant personal information, and: "If opinions are provided, there should be evidence to support the opinion."</li>
+<li><b>Basic or detailed.</b> Acas says a basic work reference is "a short summary of employment", such as the job title and dates worked. It says the amount of detail is up to the person giving it, unless the employer has a policy.</li>
+</ul>
+
+<h2>What you can and cannot include</h2>
+<ul>
+<li><b>A poor reference.</b> Acas says: "As long as it's fair and accurate, a reference can show that you're not suitable for a job."</li>
+<li><b>Sickness and absence.</b> It says a detailed reference can include someone's sickness or absence record, but not absences related to disability, adoption, maternity or paternity leave.</li>
+<li><b>Discipline.</b> It says references should not include disciplinary records or investigations, unless recent and relevant.</li>
+<li><b>Discrimination.</b> Acas says: "An employer must follow the law on discrimination when providing, requesting or checking references."</li>
+</ul>
+
+<div class="card" id="rf-tool">
+<h2 style="margin-top:0">Check a reference before you send it</h2>
+<p>Tick what your reference includes.</p>
+<label><input type="checkbox" class="rf" value="dates"> Job title and dates worked</label>
+<label><input type="checkbox" class="rf" value="perf"> Comments on performance or opinions</label>
+<label><input type="checkbox" class="rf" value="sick"> Sickness or absence record</label>
+<label><input type="checkbox" class="rf" value="disc"> A disciplinary record or investigation</label>
+<label><input type="checkbox" class="rf" value="prot"> Anything about age, health, disability, family or another personal characteristic</label>
+<label><input type="checkbox" class="rf" value="pers"> Personal details not about the job</label>
+<button id="rfgo" type="button">Check it</button>
+<div id="rfout" aria-live="polite"></div>
+</div>
+<p>Nothing you tick leaves your phone or computer.</p>
+
+<h2>If the worker challenges it</h2>
+<ul>
+<li><b>Seeing it.</b> Acas tells workers they can ask either the person who gave the reference or the person who received it to see what was in it. It says a reference may have been given on the understanding it would stay confidential.</li>
+<li><b>Court.</b> Acas says a worker might be able to take an employer to a county court in England and Wales, or a sheriff court in Scotland, where a misleading or inaccurate reference led to a loss.</li>
+<li><b>Tribunal.</b> Where a reference is discriminatory, Acas says the worker has the option of an employment tribunal claim, and might have only 3 months minus 1 day.</li>
+</ul>
+
+<h2>Our own tips</h2>
+<ul>
+<li>Decide a reference policy and use it for everyone.</li>
+<li>Stick to facts you can show from records, and keep a copy of what you sent.</li>
+<li>If in doubt, give a basic reference: job title and dates.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "Acas says opinions in a reference need evidence. The kit has no reference letter, but its probation and meeting records give you dated notes to rely on, and its staff tracker shows the dates someone worked.", ["Probation review record", "Formal meeting notes", "Staff start dates tracker in Excel: who is protected, and from when"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>How long</b> to keep a copy of a reference.</li>
+<li><b>A set wording</b> for a reference. Acas leaves the detail to the person giving it.</li>
+</ul>
+"""
+faq_rf = [
+    ("Does an employer have to give a reference?",
+     "Acas says not by law, unless the employer has promised one in writing, for example in a contract, for certain FCA or PRA regulated financial services jobs, or where it was agreed, for example in a settlement agreement."),
+    ("Can an employer give a bad reference?",
+     "Acas says that as long as it is fair and accurate, a reference can show someone is not suitable for a job. It must not be misleading, inaccurate or discriminatory."),
+    ("Can a reference mention sickness absence?",
+     "Acas says a detailed reference can include a sickness or absence record, but not absences related to disability, adoption, maternity or paternity leave."),
+    ("Can a reference mention disciplinary action?",
+     "Acas says references should not include disciplinary records or investigations unless they are recent and relevant."),
+    ("What is a basic reference?",
+     "Acas says a basic work reference is a short summary of employment, such as the job title and the dates worked."),
+]
+guide("employee-references/",
+      "Giving a reference for a former employee: what small employers can say",
+      "For small employers: what Acas says about giving a job reference, whether you have to, what it must be, what you can include about sickness and discipline, discrimination, and challenges. With a tick list.",
+      g_rf, faq_rf, [], RF_JS, checked=RF_CHECKED,
+      sources_html=(f'<p>Sources: Acas on <a href="{SRC["acas_ref"]}" rel="noopener">when an employer must give a reference</a>, '
+                    f'<a href="{SRC["acas_ref_say"]}" rel="noopener">what employers can say</a>, '
+                    f'<a href="{SRC["acas_ref_cannot"]}" rel="noopener">if you cannot get a reference</a> and '
+                    f'<a href="{SRC["acas_ref_bad"]}" rel="noopener">if you get a bad reference</a> (each last updated 1 October 2026). Checked on {RF_CHECKED}.</p>'))
 
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
@@ -11075,6 +11188,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="employee-references/"><b>Giving a reference</b>For small employers: whether you must, what it must be, sickness, discipline and discrimination. With a tick list.</a>
 <a href="settlement-agreements/"><b>Settlement agreements</b>For small employers: what makes one binding, independent advice, the 10 days to consider, and protected conversations. With a tool.</a>
 <a href="fair-redundancy-process/"><b>A fair redundancy process</b>For small employers: consultation, selection pools and criteria, other work and the 4-week trial, notice, pay and appeals. With a tool.</a>
 <a href="managing-long-term-sickness-absence/"><b>Long-term sickness absence</b>For employers: keeping in touch, a doctor's report with consent, trigger points, disability, a phased return and dismissal only as a last resort.</a>

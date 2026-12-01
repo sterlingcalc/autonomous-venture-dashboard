@@ -2039,6 +2039,26 @@
       "url": "https://www.acas.org.uk/acas-code-of-practice-settlement-agreements",
       "name": "Acas Code of Practice on Settlement Agreements",
       "page_date": "Published 29 July 2013"
+    },
+    "acas_ref": {
+      "url": "https://www.acas.org.uk/providing-a-job-reference",
+      "name": "Acas: when an employer must give a reference",
+      "page_date": "Last updated 1 October 2026"
+    },
+    "acas_ref_say": {
+      "url": "https://www.acas.org.uk/providing-a-job-reference/what-employers-can-say-in-a-reference",
+      "name": "Acas: what employers can say in a reference",
+      "page_date": "Last updated 1 October 2026"
+    },
+    "acas_ref_cannot": {
+      "url": "https://www.acas.org.uk/providing-a-job-reference/if-you-cannot-get-a-reference",
+      "name": "Acas: if you cannot get a reference",
+      "page_date": "Last updated 1 October 2026"
+    },
+    "acas_ref_bad": {
+      "url": "https://www.acas.org.uk/providing-a-job-reference/if-you-get-a-bad-reference",
+      "name": "Acas: if you get a bad reference",
+      "page_date": "Last updated 1 October 2026"
     }
   },
   "unfair_dismissal": {

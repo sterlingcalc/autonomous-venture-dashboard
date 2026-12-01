@@ -1277,5 +1277,126 @@
       "Glasgow City Council's User Guide for Accommodation Providers, a PDF linked from its page for accommodation providers.",
       "The chapter of the CMA's full guidance on local charges and taxes. It would not open for our page reader."
     ]
+  },
+  "records_and_returns": {
+    "_read": "2026-12-01",
+    "_about": "What each official page says a host must keep and send. Read again on 1 December 2026 for the page visitor-levy-records-and-returns/. Wording under 'quotes' is copied from the page named in its key. The record sheet on that page is the lab's own layout, not an official form.",
+    "sources": [
+      "edin_guide",
+      "vs_faq_v2",
+      "visitscotland",
+      "aberdeen_main",
+      "aberdeen_timeline",
+      "stirling_providers",
+      "glasgow_timeline",
+      "wdc_scheme",
+      "wdc_businesses",
+      "wales_records",
+      "wales_file_pay",
+      "wales_when_to_pay",
+      "wales_before"
+    ],
+    "quotes": {
+      "vs_faq_keep": "As standard good practice you should keep all necessary records for at least five years",
+      "vs_faq_keep_full": "As standard good practice you should keep all necessary records for at least five years (or longer if your local authority asks) and records must be available for inspection by the local authority if requested.",
+      "vs_faq_inspect": "records must be available for inspection by the local authority if requested.",
+      "vs_faq_invoices": "Invoices or booking confirmations showing the breakdown of charges, and when the booking was made",
+      "vs_faq_terms": "Copies of your terms and conditions where relevant",
+      "vs_faq_method": "accommodation providers must keep clear records of their chosen method",
+      "vs_faq_stay_dates": "The Act requires returns to local authorities to be made against the actual dates of stay",
+      "vs_faq_quarterly": "Local authorities will set out the deadlines for returns, which are expected to be on a quarterly basis in arrears.",
+      "vs_faq_pay_with_return": "Any visitor levy due to the local authority must be paid at the time the return is submitted.",
+      "vs_faq_no_show": "If the visitor does not stay in your accommodation and no levy payment has been received, you do not need to take any action.",
+      "edin_keep": "accommodation providers should retain records for 5 years from the date on which a submission is made.",
+      "edin_old_bookings": "records should be retained for 5 years after the stay has taken place.",
+      "edin_evidence": "Accommodation providers are required to evidence their calculations if instructed to do so by the Council.",
+      "edin_first": "The first levy reports and payments are due in October 2026, for the period 24 July - 30 September 2026.",
+      "edin_checkout_quarter": "it should be included in the levy return for the quarter when the visitor checked out.",
+      "edin_not_payable": "In circumstances where the levy does not become payable, it should not be included in a levy return.",
+      "edin_no_levy_in_total": "This should not include any levy amount.",
+      "edin_keep_2": "accommodation providers can retain 2% of the total levy funds they are due to remit to the Council.",
+      "edin_keep_calc": "This will be calculated on visitorlevy.scot when accommodation providers submit their returns",
+      "vs_faq_not_booking": "not the booking or invoice dates.",
+      "edin_platform": "The levy will be reported and remitted via visitorlevy.scot, which accommodation providers can sign up to now.",
+      "edin_penalty_framework": "the agreed penalties are available on the Council’s website.",
+      "edin_due_diligence": "this will be taken into account.",
+      "wales_all_stays": "You must keep records on all stays for Visitor Levy.",
+      "wales_must_include": "The records on each stay must include the:",
+      "wales_guests_on_booking": "You must pay the levy based on the number of guests on the booking.",
+      "wales_no_daily": "You do not need to track daily changes in visitor numbers during their stay.",
+      "wales_children": "You must record the number of children under 18 years of age.",
+      "wales_no_names": "You do not need to record their names or dates of birth.",
+      "wales_separate_totals": "You must keep separate totals for each levy rate.",
+      "wales_each_address": "You’ll have to enter the levy totals for each of your accommodation addresses.",
+      "wales_no_levy_stays": "You must record the details of the stays that are:",
+      "wales_own_system": "You can choose your own system for saving records.",
+      "wales_six_years": "You must keep your records for 6 years after you submit your return.",
+      "wales_six_years_change": "You must keep your records for 6 years after you make the change.",
+      "wales_service_opens": "Our service will open on 1 April 2027.",
+      "wales_bank_transfer": "You’ll pay the levy by bank transfer to the Welsh Revenue Authority.",
+      "wales_yearly_example": "you must file and pay by 31 May 2028 for the accounting period of 1 April 2027 to 31 March 2028."
+    },
+    "edinburgh_records_list": [
+      "details of any overnight stays during the period to which the return relates in respect of which levies become payable by the liable person;",
+      "details of the chargeable transactions in relation to which those levies are payable; and",
+      "records of payments, receipts and financial arrangements associated with those chargeable transactions."
+    ],
+    "edinburgh_return_asks_each_quarter": [
+      {
+        "asks": "Availability of the accommodation over this period",
+        "note": "Choose whether the property has Full, Part or No availability for the quarter."
+      },
+      {
+        "asks": "Reason for reduced availability (if applicable)",
+        "note": "Text explaining reason for partial availability (if applicable)"
+      },
+      {
+        "asks": "Total paid by customers for accommodation only",
+        "note": "This should not include any levy amount."
+      },
+      {
+        "asks": "Revenue from overnight stays booked before 1 Oct 2025",
+        "note": "The total taken for the accommodation-only cost, if booked (and paid for in part/full) before 1 October 2025"
+      },
+      {
+        "asks": "Revenue from overnight stays beyond 5 nights",
+        "note": "The total taken for the accommodation-only cost, from the 6th night onwards for stays of 6 consecutive nights or more."
+      }
+    ],
+    "edinburgh_return_money_lines_are": "The three money lines are asked for as a figure for each month of the quarter.",
+    "edinburgh_return_on_request": [
+      "Total availability",
+      "Total occupied nights",
+      "Total nights booked before 1 October 2025",
+      "Number of bookings longer than 5 nights",
+      "Number of stays longer than 5 nights"
+    ],
+    "wales_each_stay": [
+      "date of the stay",
+      "number of guests",
+      "number of nights"
+    ],
+    "wales_no_levy_stays_list": [
+      "cancelled or where visitors do not show up",
+      "provided as temporary housing by a local council",
+      "for 32 nights or more from 1 booking"
+    ],
+    "where_the_pages_differ": [
+      "Wales: the Welsh Government's record keeping page lists 'number of guests' for each stay, while its checklist for Cardiff lists 'number of visitors'. Both were read on 1 December 2026."
+    ],
+    "official_pages_do_not_say": [
+      "Whether a return must be sent when there were no stays, anywhere but Aberdeen. Aberdeen City Council says a nil return is needed. Edinburgh's guide and the Welsh pages we read do not use the words.",
+      "The exact return deadlines for Glasgow, Aberdeen, Stirling and West Dunbartonshire. Aberdeen says it will publish its dates before the first return is due.",
+      "How long records must be kept in Glasgow, Aberdeen and West Dunbartonshire. VisitScotland's FAQs give at least five years as good practice.",
+      "Edinburgh's penalty amounts. The guide says the agreed penalties are on the council's website, and we have not read that page yet.",
+      "Penalty amounts in Wales. The Welsh Government page says guidance on penalties and fines is being prepared.",
+      "The name of the Welsh online service, or whether a return can be sent on paper.",
+      "An official layout for a host's own records. No page we read gives one."
+    ],
+    "still_to_read": [
+      "The second half of VisitScotland's FAQs, version 2 (the answers on returns, the national system and enforcement). Our page reader gave only the first half word for word.",
+      "Edinburgh's Visitor Levy Penalty Framework.",
+      "Glasgow's User Guide for Accommodation Providers (a PDF)."
+    ]
   }
 }

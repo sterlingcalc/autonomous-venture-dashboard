@@ -195,6 +195,7 @@ ALL_PAGES = [
     ("highland-visitor-levy/", "Highland visitor levy: what is proposed, and how to have your say by 10 December 2026"),
     ("showing-the-visitor-levy-in-your-prices/", "Showing the visitor levy in your prices, on booking sites and on the bill"),
     ("visitor-levy-exemptions-and-refunds/", "Visitor levy exemptions and refunds: who does not pay, place by place"),
+    ("visitor-levy-records-and-returns/", "Visitor levy records and returns: what to keep and when to send it"),
 ]
 
 
@@ -900,6 +901,7 @@ home = f"""<h1>Does my place charge a visitor levy?</h1>
 <a href="england-visitor-levy-and-register/"><b>England</b>No levy yet. A levy and a register for short-term lets are both planned.</a>
 <a href="visitor-levy-calculator/"><b>Levy calculator</b>Put in the nightly price and the nights, and see the levy on one stay.</a>
 <a href="visitor-levy-exemptions-and-refunds/"><b>Exemptions and refunds</b>Who does not pay, who pays first and claims it back, place by place.</a>
+<a href="visitor-levy-records-and-returns/"><b>Records and returns</b>What to keep, how long, and when each return is due. With a free record sheet.</a>
 <a href="showing-the-visitor-levy-in-your-prices/"><b>Showing the levy in your prices</b>What the price a guest sees must include, on your site, on booking sites and on the bill.</a>
 </div>
 <h2 id="table">Side by side</h2>
@@ -1284,6 +1286,237 @@ ex_faq = [
 guide("visitor-levy-exemptions-and-refunds/", "Visitor levy exemptions and refunds: who does not pay, place by place",
       "Who is exempt from the visitor levy in Edinburgh, Glasgow, Stirling, West Dunbartonshire and Wales, who pays first and claims it back, and what a host should do. Side by side, from the official pages.",
       ex_body, ex_faq, EX_SOURCES)
+
+# ---------- Records and returns, place by place, with a blank record sheet ----------
+# Rules on this page are quoted lines from the official pages (see 'records_and_returns' in facts.json).
+# The record sheet is our own layout, not an official form, and the page says so. The small checker uses
+# Edinburgh's own timetable only, because Edinburgh is the one scheme already sending returns.
+RR = facts["records_and_returns"]
+RQ = RR["quotes"]
+VSF = "VisitScotland's FAQs say"
+WRK = "The Welsh Government's record keeping page says"
+SHEET_COLUMNS = [
+    ("Booking reference", "Your own number or the booking site's."),
+    ("Date the booking was made", "Each place has a day from which bookings count."),
+    ("Date the first payment was received", "A deposit paid before the cut-off day can take a booking out of the levy in some places."),
+    ("Check-in date", ""),
+    ("Check-out date", "Edinburgh's guide puts a stay in the return for the quarter when the guest checked out."),
+    ("Number of nights", "Worked out for you in the Excel file."),
+    ("Guests on the booking", "Wales charges for each person for each night."),
+    ("Of which children under 18", "Wales, lower rate only."),
+    ("Accommodation price before VAT and levy (£)", "Leave out meals, parking and other extras."),
+    ("Nights the levy applies to", "For example at most 5 in a row in Edinburgh."),
+    ("Levy charged (£)", ""),
+    ("Return period it goes in", "For example October to December 2026."),
+    ("Notes", "Cancelled, no-show, booked before the cut-off day, stay of 32 nights or more, guest says they are exempt."),
+]
+SHEET_DIR = os.path.join(OUT, "visitor-levy-records-and-returns")
+os.makedirs(SHEET_DIR, exist_ok=True)
+SHEET_CSV = "visitor-levy-record-sheet.csv"
+SHEET_XLSX = "visitor-levy-record-sheet.xlsx"
+with open(os.path.join(SHEET_DIR, SHEET_CSV), "w", encoding="utf-8-sig", newline="") as fh:
+    fh.write(",".join('"' + c.replace('"', '""') + '"' for c, _ in SHEET_COLUMNS) + "\r\n")
+
+
+def make_record_sheet(full):
+    """The Excel copy of the record sheet. Written once: delete the file to make it again after changing SHEET_COLUMNS."""
+    try:
+        from openpyxl import Workbook
+        from openpyxl.styles import Alignment, Font, PatternFill
+        from openpyxl.utils import get_column_letter
+    except ImportError:
+        print("openpyxl is not installed: the Excel record sheet was not made again")
+        return
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "Stays"
+    for i, (col, _) in enumerate(SHEET_COLUMNS, 1):
+        c = ws.cell(row=1, column=i, value=col)
+        c.font = Font(bold=True, color="FFFFFF")
+        c.fill = PatternFill("solid", fgColor="1F4E79")
+        c.alignment = Alignment(wrap_text=True, vertical="top")
+        ws.column_dimensions[get_column_letter(i)].width = 30 if col == "Notes" else 18
+    ws.row_dimensions[1].height = 48
+    ws.freeze_panes = "A2"
+    for r in range(2, 502):
+        ws.cell(row=r, column=6, value=f'=IF(AND(D{r}<>"",E{r}<>""),E{r}-D{r},"")')
+        for col in (2, 3, 4, 5):
+            ws.cell(row=r, column=col).number_format = "DD/MM/YYYY"
+        for col in (9, 11):
+            ws.cell(row=r, column=col).number_format = "#,##0.00"
+    notes = wb.create_sheet("How to use")
+    lines = ["Visitor levy record sheet, from Host Rules Check",
+             "This is our own layout. It is not an official form, and no council or government has approved it.",
+             "It is general information, not legal or tax advice. Your council's or government's own page is the one that counts.",
+             "Use one row for each booking. Keep rows for cancelled stays and no-shows too, and say so under Notes.",
+             "The sheet works out the number of nights from the two dates. It works out nothing else: you type the levy you charged.",
+             "Keep your booking confirmations, invoices and receipts as well. The sheet does not replace them.",
+             "What each column is for:"] + [f"{c}: {n}" for c, n in SHEET_COLUMNS if n] + [
+             "Rules, dates and the official pages: " + BASE + "visitor-levy-records-and-returns/",
+             "Facts on that page were read on the official pages on " + CHECKED + "."]
+    for i, line in enumerate(lines, 1):
+        c = notes.cell(row=i, column=1, value=line)
+        c.alignment = Alignment(wrap_text=True, vertical="top")
+        if i == 1:
+            c.font = Font(bold=True, size=14)
+    notes.column_dimensions["A"].width = 110
+    wb.save(full)
+
+
+if not os.path.exists(os.path.join(SHEET_DIR, SHEET_XLSX)):
+    make_record_sheet(os.path.join(SHEET_DIR, SHEET_XLSX))
+
+# Edinburgh's timetable as dates, for the checker. The words shown come from facts.json; these dates must match them.
+RR_ED_PERIODS = [("2026-07-24", "2026-09-30"), ("2026-10-01", "2026-12-31"), ("2027-01-01", "2027-03-31"), ("2027-04-01", "2027-06-30"), ("2027-07-01", "2027-09-30")]
+assert len(RR_ED_PERIODS) == len(ED["return_timetable"])
+for (lo, hi), row in zip(RR_ED_PERIODS, ED["return_timetable"]):
+    assert row["stays"].startswith(str(int(lo[8:])) + " " + MONTHS[int(lo[5:7]) - 1]) and row["stays"].endswith(day(hi)), row["stays"]
+RR_T = [{"lo": lo, "hi": hi, "stays": row["stays"], "send": row["send_return"], "pay": row["pay_by"]} for (lo, hi), row in zip(RR_ED_PERIODS, ED["return_timetable"])]
+RR_JS = DATE_JS + """
+var T=__T__;
+function $(i){return document.getElementById(i);}
+function out(cls,big,lines){var h='<div class="result'+(cls?' '+cls:'')+'"><div class="big">'+esc(big)+'</div><ul>';
+  for(var i=0;i<lines.length;i++)h+='<li>'+esc(lines[i])+'</li>';
+  $('rout').innerHTML=h+'</ul></div>';}
+function which(){
+  var d=parseDay($('co').value);
+  if(!d){out('warn','Put in the check-out date',['Use the day the guest leaves.']);return;}
+  var first=parseDay(T[0].lo),last=parseDay(T[T.length-1].hi);
+  if(d<=first){out('','Before the levy started',['Edinburgh\\'s levy applies to overnight stays on or after 24 July 2026.']);return;}
+  if(d.getTime()===addDays(last,1).getTime()){out('warn','Ask the council which return this goes in',['This guest checks out on 1 October 2027, so every night was in the quarter that ends on 30 September 2027.','The guide speaks of the quarter when the visitor checked out, and its table stops at 30 September 2027. It does not spell this case out.']);return;}
+  if(d>last){out('warn','After the council\\'s published table',['The table in the council\\'s guide runs to stays up to 30 September 2027.','The guide says returns are made every 3 months, in arrears. Look on the council\\'s page for later dates.']);return;}
+  for(var i=0;i<T.length;i++){var lo=parseDay(T[i].lo),hi=parseDay(T[i].hi);
+    if(d>=lo&&d<=hi){
+      var lines=['The council\\'s table puts stays from '+T[i].stays+' in this return.','Send the return: '+T[i].send+'.','Payment is due by '+T[i].pay+'.',
+        'For a stay that starts in one quarter and ends in the next, the guide says it goes in the return for the quarter when the visitor checked out.'];
+      if(d.getTime()===lo.getTime()&&i>0)lines.push('This guest checks out on the first day of a quarter, so every night was in the quarter before. The guide does not spell this case out. Ask the council which return it wants it in.');
+      lines.push('This only shows which return a stay falls in. It does not decide whether the booking is inside the levy.');
+      out(d.getTime()===lo.getTime()&&i>0?'warn':'','Return for stays from '+T[i].stays,lines);return;}}
+}
+$('rgo').addEventListener('click',which);
+""".replace("__T__", json.dumps(RR_T, ensure_ascii=False).replace("</", "<\\/"))
+
+rr_ed_asks = "\n".join(f'<tr><td>{e(r["asks"])}</td><td>{e(r["note"])}</td></tr>' for r in RR["edinburgh_return_asks_each_quarter"])
+rr_ed_dates = "\n".join(f'<tr><td>{e(r["stays"])}</td><td>{e(r["send_return"])}</td><td>{e(r["pay_by"])}</td></tr>' for r in ED["return_timetable"])
+rr_wa_dates = "\n".join(f'<tr><td>{e(r["period"])}</td><td>{e(r["by"])}</td></tr>' for r in WA["quarterly_deadlines"])
+rr_cols = "\n".join(f'<tr><td class="n">{e(c)}</td><td>{e(n)}</td></tr>' for c, n in SHEET_COLUMNS)
+NOT_ON = "Not on the pages we read"
+rr_body = f"""<h1>Visitor levy records and returns: what to keep and when to send it</h1>
+<p class="lead">Charging the levy is half the job. The other half is the paperwork: a record of each stay, and a return to the council or the Welsh Revenue Authority on time. This page puts each place's rules side by side, from the official pages read on {CHECKED}, with a blank record sheet you can use today.</p>
+{facts_dl([("Edinburgh", "A return every 3 months. Keep records 5 years"), ("Glasgow", "First return in April 2027"), ("Aberdeen", "First return in July 2027"), ("Stirling", "Keep records 5 years"), ("West Dunbartonshire", "First returns in October 2027"), ("Wales", "Keep records 6 years")])}
+<h2 id="side-by-side">Side by side</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Place</th><th>How often</th><th>First return</th><th>Time to send it</th><th>Keep records for</th></tr></thead>
+<tbody>
+<tr><td class="n"><a href="../edinburgh-visitor-levy/">Edinburgh</a></td><td>Every 3 months, after the period ends</td><td>October 2026, for stays from 24 July to 30 September 2026</td><td>{ED["return_window_days"]} days after the period ends</td><td>{ED["records_years"]} years from the day the return is sent</td></tr>
+<tr><td class="n"><a href="../glasgow-visitor-levy/">Glasgow</a></td><td>{NOT_ON}</td><td>{e(GL["first_return"])}</td><td>{NOT_ON}</td><td>{NOT_ON}</td></tr>
+<tr><td class="n"><a href="../aberdeen-visitor-levy/">Aberdeen</a></td><td>Every 3 months: July, October, January and April</td><td>{e(AB["first_return"])}, for stays in April, May and June 2027</td><td>{AB["return_window_days"]} days after the period ends</td><td>{NOT_ON}</td></tr>
+<tr><td class="n"><a href="../stirling-visitor-levy/">Stirling</a></td><td>{NOT_ON}</td><td>{NOT_ON}</td><td>{NOT_ON}</td><td>{ST["records_years"]} years</td></tr>
+<tr><td class="n"><a href="../west-dunbartonshire-visitor-levy/">West Dunbartonshire</a></td><td>Every 3 months</td><td>{e(WD["first_return"])}</td><td>{NOT_ON}. The levy is paid with the return</td><td>{NOT_ON}</td></tr>
+<tr><td class="n"><a href="../wales-visitor-levy-and-register/">Wales</a>, with <a href="../cardiff-visitor-levy/">Cardiff</a></td><td>Once a year, or every 3 months if the return is over £{WA["yearly_choice_up_to_gbp"]:,}</td><td>By 31 May 2028 for 1 April 2027 to 31 March 2028, if you file once a year</td><td>By {e(WA["yearly_return_by"])} each year, or {WA["quarterly_window_days"]} days after each 3-month period</td><td>{WA["records_years"]} years after you send the return</td></tr>
+</tbody></table></div>
+<p>"{NOT_ON}" means just that. We have not guessed. VisitScotland's FAQs for hosts say of the Scottish schemes in general: "{e(RQ["vs_faq_quarterly"])}"</p>
+<h2 id="sheet">A blank record sheet</h2>
+<div class="card">
+<p style="margin-top:0"><b>Free to download. Nothing to sign up for.</b> One row for each booking, with a column for each thing the official pages ask a host to be able to show.</p>
+<p><a href="{SHEET_XLSX}" download><b>Excel file</b></a> (works out the nights for you; also opens in Google Sheets, Numbers and LibreOffice) &nbsp;·&nbsp; <a href="{SHEET_CSV}" download><b>CSV file</b></a> (the column headings only, for any spreadsheet or booking system)</p>
+<p class="hint">This is our own layout. It is not an official form, and no council or government has approved it. Keep your booking confirmations, invoices and receipts as well: the sheet does not replace them.</p>
+</div>
+<div class="tablewrap"><table style="min-width:0">
+<tr><th>Column</th><th>Why it is there</th></tr>
+{rr_cols}
+</table></div>
+<h2 id="scotland">Scotland: what to keep</h2>
+<p>{VSF} (version 2, August 2026): "{e(RQ["vs_faq_keep_full"])}" They list, among the things to keep:</p>
+<ul>
+<li>"{e(RQ["vs_faq_invoices"])}"</li>
+<li>"{e(RQ["vs_faq_terms"])}"</li>
+</ul>
+<p>Where a host has a choice about how to work the levy out, the FAQs say "{e(RQ["vs_faq_method"])}".</p>
+<p><b>Edinburgh.</b> The council's guide says "{e(RQ["edin_keep"])}" It gives the list of records from the law:</p>
+{ul(RR["edinburgh_records_list"])}
+<p>For a booking made before 1 October 2025 for a stay on or after 24 July 2026, the guide says "{e(RQ["edin_old_bookings"])}" And: "{e(RQ["edin_evidence"])}"</p>
+<p><b>Aberdeen.</b> {AB_C}: "{e(AQ["evidence"])}"</p>
+<p><b>Stirling.</b> {ST_C}: "{e(SQ["records"])}"</p>
+<p><b>West Dunbartonshire.</b> {WD_C}: "{e(WQ["records"])}"</p>
+<p><b>Glasgow.</b> The council pages we read do not say what records to keep or for how long.</p>
+<h2 id="scotland-returns">Scotland: sending a return</h2>
+<p>Hosts in Scotland send returns and pay through one national service, visitorlevy.scot. {ED_C}: "{e(RQ["edin_platform"])}"</p>
+<p><b>Go by the dates of the stay, not the date of the booking.</b> {VSF}: "{e(RQ["vs_faq_stay_dates"])}", "{e(RQ["vs_faq_not_booking"])}" And: "{e(RQ["vs_faq_pay_with_return"])}"</p>
+<p><b>If there were no stays.</b> {AB_C}: "{e(AQ["nil_return"])}" The other councils' pages we read do not say either way.</p>
+<p><b>If a guest does not turn up.</b> {VSF}: "{e(RQ["vs_faq_no_show"])}" Edinburgh's guide says: "{e(RQ["edin_not_payable"])}"</p>
+<h3 id="edinburgh-return">What Edinburgh's return asks for</h3>
+<p>Edinburgh is the one scheme already sending returns. Its guide lists what the return asks for each quarter:</p>
+<div class="tablewrap"><table style="min-width:0">
+<tr><th>What the return asks for</th><th>The guide's note</th></tr>
+{rr_ed_asks}
+</table></div>
+<p>{e(RR["edinburgh_return_money_lines_are"])} The guide also lists figures the council's enforcement team may ask for: {e(", ".join(x[0].lower() + x[1:] for x in RR["edinburgh_return_on_request"]))}. So it is worth being able to count nights and bookings as well as money.</p>
+<p>The host's share is worked out for you. The guide says "{e(RQ["edin_keep_2"])}" And: "{e(RQ["edin_keep_calc"])}".</p>
+<h3 id="edinburgh-dates">Edinburgh's dates</h3>
+<div class="tablewrap"><table style="min-width:0">
+<tr><th>Stays from</th><th>Send the return</th><th>Pay by</th></tr>
+{rr_ed_dates}
+</table></div>
+<div class="card" id="which-return">
+<label for="co" style="margin-top:0">Edinburgh: which return does a stay go in? Put in the check-out date</label>
+<input type="date" id="co" min="2026-07-24" max="2028-12-31">
+<span class="hint">Nothing you type leaves your phone or computer.</span>
+<button type="button" id="rgo">Show the return</button>
+<div id="rout" aria-live="polite"></div>
+</div>
+<p>For a stay that runs across two quarters, the guide says "{e(RQ["edin_checkout_quarter"])}"</p>
+<h3 id="other-dates">The other Scottish schemes</h3>
+<ul>
+<li><b>Glasgow.</b> {GL_C}: "{e(GQ["first_return"])}"</li>
+<li><b>Aberdeen.</b> {AB_C}: "{e(AQ["first_return"])}" Then: "{e(AQ["returns"])}" And: "{e(AQ["window"])}"</li>
+<li><b>West Dunbartonshire.</b> {WD_C}: "{e(WQ["returns"])}" And: "{e(WQ["pay"])}" Its timeline puts the first returns in {e(WD["first_return"])}.</li>
+<li><b>Stirling.</b> The council's pages we read do not give return dates yet.</li>
+</ul>
+<h2 id="wales">Wales: what to keep</h2>
+<p>{WRK}: "{e(RQ["wales_all_stays"])}" It goes on: "{e(RQ["wales_must_include"])}"</p>
+{ul(RR["wales_each_stay"])}
+<ul>
+<li><b>Guests on the booking.</b> "{e(RQ["wales_guests_on_booking"])}" And: "{e(RQ["wales_no_daily"])}"</li>
+<li><b>Children, at the lower rate.</b> "{e(RQ["wales_children"])}" And: "{e(RQ["wales_no_names"])}"</li>
+<li><b>Two rates.</b> "{e(RQ["wales_separate_totals"])}"</li>
+<li><b>More than one address.</b> "{e(RQ["wales_each_address"])}"</li>
+<li><b>How you keep them.</b> "{e(RQ["wales_own_system"])}"</li>
+<li><b>How long.</b> "{e(RQ["wales_six_years"])}"</li>
+</ul>
+<p><b>Stays with no levy still go in your records.</b> The page says: "{e(RQ["wales_no_levy_stays"])}"</p>
+{ul(RR["wales_no_levy_stays_list"])}
+<p><b>When to start.</b> {WG}: "{e(WAQ["six_months"])}" In Cardiff that day was {day(CA["bookings_from"])}, so hosts there should be keeping records now for stays from {day(CA["start"])}.</p>
+<h2 id="wales-returns">Wales: sending a return</h2>
+<p>{WG}: "{e(WAQ["yearly_deadline"])}" It gives this example: "{e(RQ["wales_yearly_example"])}"</p>
+<p>"{e(WAQ["switch"])}" Then: "{e(WAQ["quarterly_deadline"])}"</p>
+<div class="tablewrap"><table style="min-width:0">
+<tr><th>3-month period</th><th>Send the return and pay by</th></tr>
+{rr_wa_dates}
+</table></div>
+<p>The Welsh Government's page on filing says: "{e(RQ["wales_service_opens"])}" And: "{e(RQ["wales_bank_transfer"])}" On VAT: "{e(WAQ["vat_returns"])}"</p>
+<p>On being late: "{e(WAQ["late"])}"</p>
+<h2 id="simple">A simple way to do it</h2>
+<p>These are our own suggestions, not rules. They are drawn from the wording above.</p>
+<ol>
+<li>Write each booking down on the day you take it, with the date it was made and the date of the first payment. Those two dates decide whether an early booking is inside the levy.</li>
+<li>Keep the booking confirmation and the receipt for every stay, on paper or as files.</li>
+<li>Keep cancelled bookings and no-shows on the sheet, marked as such. Do not delete the row.</li>
+<li>Add up each return period as soon as it ends, while the bookings are fresh, and put the return dates in your diary.</li>
+<li>Keep everything for at least as long as your place says: 5 years in Edinburgh and Stirling, 6 years in Wales.</li>
+</ol>
+{not_said(RR, "The official pages we read")}"""
+rr_faq = [
+    ("How long do I have to keep visitor levy records?", "It depends on the place. The City of Edinburgh Council's guide says providers should retain records for 5 years from the date on which a submission is made. Stirling Council says 5 years. The Welsh Government says you must keep your records for 6 years after you submit your return. VisitScotland's FAQs give at least five years as standard good practice."),
+    ("What records do I need to keep for the visitor levy in Wales?", "The Welsh Government's record keeping page says you must keep records on all stays, and that the records on each stay must include the date of the stay, the number of guests and the number of nights. At the lower rate you must record the number of children under 18, but not their names or dates of birth."),
+    ("How often do I send a visitor levy return in Edinburgh?", "Every 3 months, after the period has ended. The council's guide gives a submission period of 30 days after the end of each period. For stays from 1 October to 31 December 2026 the return is sent from 1 to 30 January 2027, and payment is due by 13 February 2027."),
+    ("Do I send a return if I had no stays?", "Aberdeen City Council says yes: if you have had no stays, you must still submit a return showing no stays, known as a nil return. The other official pages read for this guide do not say either way, so ask your council."),
+    ("Does a stay go in the return for the booking date or the stay date?", "The stay date. VisitScotland's FAQs say the Act requires returns to local authorities to be made against the actual dates of stay. Edinburgh's guide says a stay that starts in one quarter and finishes in the next should be included in the return for the quarter when the visitor checked out."),
+    ("Is there an official record sheet for the visitor levy?", "None of the official pages read for this guide gives one. The Welsh Government says you can choose your own system for saving records. The record sheet on this page is our own layout, not an official form."),
+]
+guide("visitor-levy-records-and-returns/", "Visitor levy records and returns: what hosts must keep and send, place by place",
+      "What records a holiday let host must keep for the visitor levy, how long to keep them and when returns are due in Edinburgh, Glasgow, Aberdeen, Stirling, West Dunbartonshire and Wales. Free record sheet.",
+      rr_body, rr_faq, RR["sources"], RR_JS)
 
 # ---------- Sitemap ----------
 urls = [""] + [p for p, _ in ALL_PAGES]

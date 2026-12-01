@@ -204,4 +204,15 @@ jobs:
           title=$(grep -o -i -m1 '<title>[^<]*' /tmp/page.html 2>/dev/null | sed 's/<title>//I' | cut -c1-80 || true)
           echo "Step 7: https://$ADDRESS/ gave reply ${out:-none}, page title: ${title:-none}"
           echo "- $ADDRESS: Cloudflare says $state; reply ${out:-none}; title ${title:-none}" >> "$GITHUB_STEP_SUMMARY"
-          rm -f /tmp/reply.json /tmp/page.html
+
+          # 8. Ask for an address that does not exist, and for robots.txt. With no 404.html in the
+          #    site folder Cloudflare shows the home page for both, as if they were real pages
+          #    (seen 1 Dec 2026). This only reports what came back: it never fails the run.
+          wrong=$(curl -s -o /tmp/wrong.html -m 30 -w '%{http_code}' "https://$ADDRESS/no-such-page-$(date +%s)/" || true)
+          wrong_title=$(grep -o -i -m1 '<title>[^<]*' /tmp/wrong.html 2>/dev/null | sed 's/<title>//I' | cut -c1-60 || true)
+          robots=$(curl -s -o /tmp/robots.txt -m 30 -w '%{http_code} %{content_type}' "https://$ADDRESS/robots.txt" || true)
+          robots_line=$(grep -i -m1 '^Sitemap:' /tmp/robots.txt 2>/dev/null | cut -c1-80 || true)
+          echo "Step 8: a made-up address gave reply ${wrong:-none}, page title: ${wrong_title:-none} (should be 404 and 'Page not found')"
+          echo "Step 8: robots.txt gave reply ${robots:-none}, page list line: ${robots_line:-none}"
+          echo "- $ADDRESS: a made-up address gave ${wrong:-none} (${wrong_title:-no title}); robots.txt gave ${robots:-none} (${robots_line:-no page list line})" >> "$GITHUB_STEP_SUMMARY"
+          rm -f /tmp/reply.json /tmp/page.html /tmp/wrong.html /tmp/robots.txt

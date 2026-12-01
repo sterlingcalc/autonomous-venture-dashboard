@@ -2180,6 +2180,13 @@
           "job_rights_check": "Advert status still 'Not eligible: this campaign is pending' (it starts 2 Dec). No policy problem shown. Shown 0 times, 0 clicks, cost £0.00.",
           "billing": "Not read this time.",
           "stripe_sales": "Not opened in the browser. The sales check reads both lab Stripe accounts every 15 minutes."
+        },
+        {
+          "read_at": "2026-12-01T13:07Z",
+          "fair_notice": "Advert status still 'Not eligible: campaign is pending' (it starts 2 Dec). No policy problem shown. Shown 0 times, 0 clicks, cost £0.00. Strength 'Average'.",
+          "job_rights_check": "Advert status still 'Not eligible: campaign is pending' (it starts 2 Dec). No policy problem shown. Shown 0 times, 0 clicks, cost £0.00. Strength still 'Poor', left as decided at 08:22.",
+          "billing": "Not read this time.",
+          "stripe_sales": "Not opened in the browser. The sales check reads both lab Stripe accounts every 15 minutes."
         }
       ]
     },

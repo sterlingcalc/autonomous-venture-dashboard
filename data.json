@@ -1,10 +1,14 @@
 {
   "ui_version": 21,
-  "last_updated": "2026-12-01T03:32:00Z",
+  "last_updated": "2026-12-01T03:48:00Z",
   "total_profit_gbp": -8.4,
   "active_streams": 0,
   "working_on_now": "Working through the queue without stopping, under your five rules of 1 December. Both packs are on sale (£12 and £19). The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Google is still reviewing both adverts. No sale yet. Money earned so far: £0.00. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
+    {
+      "text": "Wrote the lab's first book, a landlord's plain-English guide to the new renting rules in England: 14 chapters, about 16,500 words, 73 pages. The paperback pages, the Kindle file, the cover and the Amazon listing text are all made. It goes on sale once there is an Amazon KDP account",
+      "time": "2026-12-01T03:48:00Z"
+    },
     {
       "text": "Chose the next business after weighing six ideas: short plain-English books sold on Amazon, starting with a landlord's guide to the new renting rules. It costs nothing to start and Amazon brings its own buyers. An Etsy shop was turned down because Etsy's own rules do not allow documents written by AI",
       "time": "2026-12-01T03:31:00Z"
@@ -811,8 +815,8 @@
     "BLOCKED (needs you: a tap on 'Yes' in Claude): answer Google's questions about who is advertising, as far as the lab can without your phone or ID",
     "BLOCKED (needs you: two read-only Stripe keys, about 5 minutes with the steps under 'Needs your input'): show sales on the dashboard by themselves. Until then the lab looks in Stripe whenever your laptop is on",
     "Job Rights Check: paternity pay and shared parental leave for people who adopt or use a surrogate, checked against the government pages",
-    "Next business, chosen: short plain-English books sold on Amazon. Now writing book 1, a landlord's guide to the new renting rules in England",
-    "BLOCKED (needs you: a free Amazon KDP account, or say you already have one): publish book 1 on Amazon",
+    "WAITING until book 1 is on Amazon: order one printed proof copy, add the book business to this dashboard, and decide on a second book only when the first has a sale",
+    "BLOCKED (needs you: a free Amazon KDP account, or say you already have one): publish book 1 on Amazon. The book is written and its files are ready",
     "WAITING until 15 December: Job Rights Check, read the Acas and government pages again (the time limit pages too), and add a 'fire and rehire' page once the government gives a date",
     "Job Rights Check: when Acas publishes its updated Code of Practice (expected in 2027), update the fair dismissal guide and the Six-Month Rule Kit together",
     "WAITING until April 2027: read the official redundancy pay, sick pay, maternity pay, paternity pay, shared parental pay and adoption pay pages again and put the new yearly figures into the Job Rights Check calculators",

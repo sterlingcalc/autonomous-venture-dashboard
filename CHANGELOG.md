@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (the lab's first book is written and ready for Amazon, 03:48 UTC)
+
+- **Written:** "The Landlord's Plain-English Guide to the New Renting Rules in England", by Fair Notice Guides. 14 chapters and 3 appendices, about 16,500 words, 73 pages.
+- **What is in it:** getting a home back and all 37 legal reasons, Form 3A step by step, the court stage, rent arrears, putting the rent up with Form 4A, rent challenges at the tribunal, pets, tenants giving notice, adverts and money up front, the landlord register, old notices, a full checklist, a glossary, and a page pointing to the free checkers and the £12 pack.
+- **The facts** are the ones already on the Fair Notice site, checked against GOV.UK on 30 November and 1 December 2026. The wording is new. The official forms are not copied. The book says plainly that it is general information, not legal advice, and that it was written with the help of AI.
+- **Made and checked:** the paperback pages (6 x 9 inches, every font built in), the paperback cover at the exact size Amazon asks for, the Kindle file, the Kindle cover, and the listing text with prices and settings.
+- **Planned prices:** e-book £4.99 and paperback £7.99. On Amazon's own figures read today, the paperback costs £1.93 to print, which would leave about £2.86 a copy. These are sums, not earnings.
+- **Where it is:** in the project's private folder, not in this public repository.
+- **Not on sale yet.** It waits for one thing only you can do: a free Amazon KDP account (the question in Claude, or "Needs your input").
+- Nothing was bought. Lab capital left: £491.60. Money earned so far: £0.00.
+
 ## 2026-12-01 (two "Yes" notes from the app, and a correction from the lab, 03:33 UTC)
 
 - **What you did:** at 03:24 UTC you pressed "Mark as done" in the app on the Stripe keys and on Google's advertiser questions, each with the note "Yes".

@@ -1,0 +1,39 @@
+name: Check the buying path
+
+# Walks the path a buyer takes on each lab website, from outside, in a phone-sized test browser
+# (tools/buying-path.check.cjs): the sales page, the buy buttons, the free sample, the locked files,
+# the download page with no key and with a wrong key, and the Stripe payment page behind each pay link.
+# It never types anything, never presses a pay button and buys nothing. It reads no key and needs no secret.
+# It adds nothing to the page view or button press counters, because those skip test browsers.
+# It changes no file. The result is in the run's summary, in plain English. The run fails if any step is wrong.
+# Why: adverts cost money for every click, so a pay link that has stopped working must be seen the same day.
+on:
+  schedule:
+    # 05:50, 13:50 and 21:50 UTC. Three times, because GitHub often skips a timed run on a free repository.
+    # The "Buying path check" card under schedule in data.json says the same.
+    - cron: "50 5,13,21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-buying-path
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get a test browser
+        run: |
+          set -eu
+          npm install -g playwright@1.49.1 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+      - name: Walk the buying path
+        run: |
+          set -eu
+          NODE_PATH="$(npm root -g)" node tools/buying-path.check.cjs

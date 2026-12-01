@@ -427,6 +427,9 @@ sd_body = f"""<h1>When does Martyn's Law start? The date, and what to do before 
 <p>Twenty-four months from 3 April 2025 is 3 April 2027. That sum is ours: the official pages say "at least 24 months" and "spring 2027", and neither names a day.</p>
 <h2 id="notify">Telling the regulator</h2>
 <p>When the law is in force, the people responsible for premises and events that are covered will have to notify the SIA.</p>
+{says("The statutory guidance says (paragraph 7.64)", "notify_764")}
+{says("It goes on", "notify_regs")}
+<p>We had not seen those regulations on {CHECKED}, so this page does not say how quickly the regulator must be told, or what must be sent.</p>
 {says("The SIA says", "sia_portal")}
 {says("It also says", "sia_testers")}
 {says("And for the standard tier", "sia_no_documents")}

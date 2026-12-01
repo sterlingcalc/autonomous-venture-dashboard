@@ -282,7 +282,9 @@
     "nc_off_4": "Failing to comply with an information notice issued under Schedule 3 para. 3",
     "nc_off_5": "Intentionally obstructing an authorised inspector from exercising their powers.",
     "nc_off_6": "Intentionally pretending to be an authorised inspector.",
-    "nc_no_claim": "The Act does not provide for a person to bring a compensation claim against a responsible person for qualifying premises or a qualifying event for lack of compliance with a statutory requirement under the Act."
+    "nc_no_claim": "The Act does not provide for a person to bring a compensation claim against a responsible person for qualifying premises or a qualifying event for lack of compliance with a statutory requirement under the Act.",
+    "notify_764": "Those responsible for qualifying premises or qualifying events must notify the SIA when they become responsible and when they cease to be responsible.",
+    "notify_regs": "There will be specific timeframes for notifying the SIA and specified information that must be provided. The Secretary of State will set out the requirements in terms of timescales and information by way of regulations enacted in accordance with section 9(3) and section 9(6) of the Act."
   },
   "in_our_words": {
     "_note": "Things the official pages say that are given here in the lab's words, with where each was read.",
@@ -300,7 +302,8 @@
     "worship_page": "Act, Schedule 1 paragraph 9 (read on legislation.gov.uk, 1 Dec 2026). Statutory guidance: Figure 3 ('Places of worship' row), paragraphs 4.28, 4.36, 4.37, 5.14, 5.29 and its synagogue example, 5.30, 7.30, 7.31 and 7.34 (all read in full on GOV.UK, 1 Dec 2026).",
     "events_page": "Statutory guidance chapter 5: paragraphs 5.2 (the six criteria), 5.8, 5.12 to 5.13, 5.19 to 5.20, 5.22 to 5.26 with the park run example, 5.34 with the football testimonial example, 5.35, 5.36; and 6.5 example 2 (all read on GOV.UK, 1 Dec 2026).",
     "enhanced_page": "Statutory guidance chapter 8: paragraph 8.1 and its list of four added duties, 8.18 to 8.19, the chapter 8 summary, 8.56 to 8.57, 8.66 to 8.67, 8.68 and 8.74; and chapter 6, paragraphs 6.8 to 6.9 (all read on GOV.UK, 1 Dec 2026). The examples of measures in figures 12 to 15 and the attack methods in figure 11 were looked at only as headings and are left out on purpose: the site points to the guidance and ProtectUK for them.",
-    "penalties_page": "Statutory guidance chapter 9 in full: paragraphs 9.1 to 9.21, figure 16 (the offence column; the sentences column read but given only as 'up to two years' in prison on the most serious route) and the chapter 9 summary (read on GOV.UK, 1 Dec 2026)."
+    "penalties_page": "Statutory guidance chapter 9 in full: paragraphs 9.1 to 9.21, figure 16 (the offence column; the sentences column read but given only as 'up to two years' in prison on the most serious route) and the chapter 9 summary (read on GOV.UK, 1 Dec 2026).",
+    "start_page_notify": "Statutory guidance paragraph 7.64 (read on GOV.UK, 1 Dec 2026)."
   },
   "penalties": {
     "read_word_for_word": true,
@@ -316,7 +319,8 @@
     "The exact day the Act comes into force. The SIA says spring 2027 is expected and that it will confirm the date.",
     "The day the SIA's online portal for notifying opens.",
     "Any fee for notifying the SIA. None of the pages we read mentions one.",
-    "How many venues are expected to be in each tier."
+    "How many venues are expected to be in each tier.",
+    "How soon after becoming responsible the SIA must be told, and what must be sent: the guidance (paragraph 7.64) says regulations will set this out."
   ],
   "still_to_read": [
     "Chapter 7 from paragraph 7.14, and chapter 8 beyond the paragraphs listed under in_our_words.enhanced_page, of the statutory guidance.",

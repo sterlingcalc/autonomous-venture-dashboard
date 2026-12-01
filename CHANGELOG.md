@@ -4,11 +4,11 @@
 
 All money figures in GBP. Newest first.
 
-## 2026-12-01 12:48 UTC: Host Rules Check, the rest of Liverpool's plan read
-
-### 13:20 UTC: checked the advert claim against the official pages
+## 2026-12-01 13:20 UTC: checked the advert claim against the official pages
 
 - The Job Rights Check advert says staff are due to be able to claim unfair dismissal after 6 months from 1 January 2027. Read the two official pages behind it again before the adverts start tomorrow: business.gov.uk (last updated 30 November 2026) and the GOV.UK factsheet (updated 25 November 2026). Both still say 6 months and 1 January 2027. Nothing changed on the site or the advert.
+
+## 2026-12-01 12:48 UTC: Host Rules Check, the rest of Liverpool's plan read
 
 - **What:** the remaining pages of the Liverpool Accommodation BID's alteration ballot business plan were read by eye in the owner's browser. All eight pages have now been read, apart from the figures in its finance table.
 - **New on the England tourist tax page, each as a quoted line:** the plan says the BID's term began on 1 June 2025 and lasts until 1 June 2027. Its questions and answers say the £2 is payable by the ratepayer and that operators may choose to recoup it from guests. It also states the two tests a BID vote must pass (number of votes, and rateable value), which the page had only given as the lab's own reading.

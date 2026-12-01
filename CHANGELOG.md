@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 22:29 UTC: Job Rights Check page on the probation passed letter
+
+- **New page for small employers:** [Probation passed letter: confirming it, and the new terms](https://jobrightscheck.co.uk/probation-passed-letter/). Confirming it in writing, giving the new terms, what might change, what a probation policy should include, why passing probation is a separate date from the 6-month rule due on 1 January 2027, and our own list for the letter (marked as ours).
+- **Checked today:** Acas's "Probation periods" and "Following a fair process" pages, read again word for word (both "Last updated 7 October 2026").
+- **Leads to the kit:** "What to put in writing" names three files in the Six-Month Rule Kit and links to the sales page. Linked from the home page and the probation review letter page. The sitemap changed, so search engines are told by the usual workflow.
+- **Next on this line:** a letter raising concerns with an improvement plan, a fixed-term contract coming to an end, and a probation plan for a new starter.
+
 ## 2026-12-01 22:36 UTC: 37 long page titles shortened on the two selling sites
 
 - **What changed:** every page title on Fair Notice (17 shortened) and Job Rights Check (20 shortened) is now 70 letters or fewer, so Google shows it in full instead of cutting the end off. The words people search for stay at the front, for example "How much rent in advance can a landlord ask for in England?".

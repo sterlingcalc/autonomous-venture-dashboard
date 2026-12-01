@@ -521,6 +521,7 @@ ALL_PAGES = [
     ("probation-period-rules/", "Probation periods: the rules, and how they fit the 6-month rule"),
     ("probation-review-meeting-letter/", "Probation review meeting letter: what to say, and what Acas expects"),
     ("extend-probation-period/", "Extending a probation period: the rules, the timing and the letter"),
+    ("probation-passed-letter/", "Probation passed letter: confirming it, and the new terms"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("written-warning-letter/", "Written warning letter: what the Acas Code says it must set out"),
@@ -4168,7 +4169,7 @@ g_prm = f"""
 <h2>After the meeting</h2>
 <ul>
 <li><b>Write it up and share it.</b> Acas says managers should keep records of probation reviews and share them with the employee after each review meeting. It says employers must keep records in line with UK GDPR, and that records can help prevent disputes.</li>
-<li><b>A pass.</b> Acas says to confirm it in writing, for example in a letter or email, and to give the employee their new terms of employment.</li>
+<li><b>A pass.</b> Acas says to confirm it in writing, for example in a letter or email, and to give the employee their new terms of employment. See the <a href="../probation-passed-letter/">probation passed letter</a>.</li>
 <li><b>An extension.</b> Acas says to tell the employee in writing, and to confirm it before the original probation period ends: failing to do this "could be a breach of contract". Our <a href="../probation-period-rules/">guide to probation periods</a> has the rest.</li>
 <li><b>If it is not working out.</b> Acas says dismissing during probation should be a last resort, with the correct notice, a fair procedure and the reasons in writing. See the <a href="../probation-dismissal-letter/">probation dismissal letter</a> and <a href="../how-to-dismiss-an-employee-fairly/">dismissing an employee fairly</a>.</li>
 <li><b>The 6-month point.</b> From 1 January 2027 protection from unfair dismissal is due to begin after 6 months in a job, whatever the probation wording says. The tool on our <a href="../probation-period-rules/">probation page</a> shows both dates for one person.</li>
@@ -4282,6 +4283,86 @@ guide("extend-probation-period/",
       g_ext, faq_ext,
       ["acas_probation_extension", "acas_probation_process", "acas_probation_reviews", "employer", "factsheet"],
       "", checked=EXT_CHECKED)
+
+# ----- Guide: probation passed letter (confirming it, and the new terms), for small employers -----
+# Facts: the Acas pages "Probation periods" and "Following a fair process" (both "Last updated 7 October 2026"),
+# read again at about 22:25 UTC on 1 December 2026, and facts.json "probation" (reviews and extension pages read
+# the same day). The order of the letter is the site's own.
+PPL_CHECKED = "1 December 2026"
+g_ppl = f"""
+<h1>Probation passed letter: confirming it, and the new terms</h1>
+<p class="lead">When a new starter passes probation, Acas says the employer should confirm it in writing, and must give the employee their new terms of employment. This page sets out what Acas says, our own suggestions for the letter, and why the end of probation is not the date that matters for unfair dismissal from 1 January 2027. For employers in England, Scotland and Wales.</p>
+<dl class="facts">
+<div><dt>Confirm it</dt><dd>In writing, a letter or email</dd></div>
+<div><dt>New terms</dt><dd>The employer must give them</dd></div>
+<div><dt>Probation by law?</dt><dd>Not required, any length</dd></div>
+<div><dt>Protection from 2027</dt><dd>After 6 months, whatever the probation</dd></div>
+</dl>
+{shop.try_line(SITE_ID, "../")}
+
+<h2>What Acas says</h2>
+<ul>
+<li><b>Confirm it in writing.</b> Acas says that when an employee successfully completes probation, the employer should confirm it in writing, for example in a letter or email.</li>
+<li><b>Give the new terms.</b> Acas says the employer must give the employee their new terms of employment: either an updated written statement of employment particulars, or a separate document setting out the new terms. See our page on the <a href="../written-statement-of-employment/">written statement of employment</a>.</li>
+<li><b>What might change.</b> Acas says employees should check which terms change when they complete probation. For example, they might get access to more employee benefits, or have a longer notice period.</li>
+<li><b>The final review first.</b> Acas describes regular reviews during probation and a final review to discuss the outcome. See the <a href="../probation-review-meeting-letter/">probation review meeting letter</a>.</li>
+</ul>
+
+<h2>Your probation policy</h2>
+<p>Acas says employers should consider having a probation policy, and lists what it should include. Among them:</p>
+<ul>
+<li>conditions for passing probation</li>
+<li>what happens at the final review, including what the different outcomes might be</li>
+<li>how to appeal decisions, including probation reviews and the final probation outcome</li>
+<li>how records are kept in line with the General Data Protection Regulation (UK GDPR)</li>
+</ul>
+
+<h2>What to put in the letter: our own list</h2>
+<p>This is our suggested order. It is not official wording.</p>
+<ol>
+<li><b>That they have passed,</b> and the date it takes effect.</li>
+<li><b>A line on how it went,</b> drawn from the final review.</li>
+<li><b>What changes now,</b> for example the notice period on each side, any benefits that start, and pay if it changes.</li>
+<li><b>Where the new terms are:</b> an updated written statement, or a separate document, enclosed or to follow.</li>
+<li><b>What stays the same,</b> so there is no doubt.</li>
+<li><b>Who to talk to</b> with any questions.</li>
+</ol>
+
+<h2>Passing probation and the 6-month rule</h2>
+<ul>
+<li><b>Different dates.</b> Acas says that from 1 January 2027 protection from unfair dismissal will become a right after 6 months of being in a job, and that someone will be protected if they already have at least 6 months' service on 1 January 2027. {NOT_YET}</li>
+<li><b>Probation does not change it.</b> Acas says the Employment Rights Act 2025 does not affect probation periods: there is still no legal requirement to have one, and they can be any length. Time in the job is what counts for unfair dismissal.</li>
+<li><b>No shortcut.</b> Acas says employers might want probation periods to end before someone gets protection from unfair dismissal, but that this does not avoid legal risks. It also says having protection from unfair dismissal does not mean an employee cannot be dismissed.</li>
+<li>The tool on our <a href="../probation-period-rules/">probation page</a> shows both dates for one person.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "Acas says passing probation should be confirmed in writing and that the employer must give the employee their new terms. It also asks for a record of each review. So the end of probation is a short letter, the record of the final review, and a note of each person's start date so you can see when the 6 months falls.", ["Letter: probation passed", "Probation review record", "Staff start dates tracker in Excel: who is protected, and from when"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>How long a probation should be.</b> Acas says it can be any length.</li>
+<li><b>Set wording for the letter.</b> Acas says only to confirm it in writing.</li>
+<li><b>A deadline for the letter.</b> No number of days is given.</li>
+</ul>
+"""
+faq_ppl = [
+    ("Do I have to confirm in writing that someone has passed probation?",
+     "Acas says that when an employee successfully completes probation, the employer should confirm it in writing, for example in a letter or email, and must give the employee their new terms of employment."),
+    ("What changes when an employee passes probation?",
+     "Acas says employees should check which terms change. For example, they might get access to more employee benefits, or have a longer notice period."),
+    ("Does passing probation give protection from unfair dismissal?",
+     "No. Time in the job is what counts. Acas says that from 1 January 2027 protection from unfair dismissal will become a right after 6 months of being in a job, and that the Employment Rights Act 2025 does not affect probation periods."),
+    ("Is a probation period a legal requirement?",
+     "No. Acas says there is no legal requirement to have a probation period, and they can be any length of time."),
+]
+guide("probation-passed-letter/",
+      "Probation passed letter: confirming it, and the new terms",
+      "What Acas says when a new starter passes probation: confirm it in writing, give the new terms, what might change, and why the 6-month rule from 2027 is a separate date.",
+      g_ppl, faq_ppl, [], "", checked=PPL_CHECKED,
+      sources_html=(f'<p>Sources: Acas on <a href="{SRC["acas_probation"]}" rel="noopener">probation periods</a> and '
+                    f'<a href="{SRC["acas_probation_process"]}" rel="noopener">following a fair process</a> (both read again on {PPL_CHECKED}), and on '
+                    f'<a href="{SRC["acas_probation_reviews"]}" rel="noopener">probation reviews</a>. Checked on {PPL_CHECKED}. '
+                    f'The change on 1 January 2027 is also on <a href="{SRC["employer"]}" rel="noopener">business.gov.uk</a>, checked on {CHECKED}.</p>'))
 
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
@@ -9538,6 +9619,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="probation-passed-letter/"><b>Probation passed letter</b>For employers: confirming it in writing, the new terms, what might change, and why the 6-month rule is a separate date. With the kit's letter.</a>
 <a href="disciplinary-meeting-invitation-letter/"><b>Disciplinary meeting invitation letter</b>For employers: what the Acas Code says the letter must cover, the right to bring someone, the 5 working days rule, and what to do if they do not come. With the kit's letter.</a>
 <a href="probation-dismissal-letter/"><b>Probation dismissal letter</b>For employers: dismissing in the first months of a job, the notice, what to put in the letter, appeals, and why the first 6 months matter from 2027. With the kit's letters.</a>
 <a href="written-warning-letter/"><b>Written warning letter</b>For employers: the six things Acas says a first or final written warning should say, how long it lasts, appeals, and what happens next. With the kit's letter.</a>

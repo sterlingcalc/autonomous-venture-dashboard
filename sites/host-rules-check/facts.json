@@ -529,10 +529,10 @@
     },
     "wales_reg_technical": {
       "url": "https://www.gov.wales/registering-visitor-accommodation-technical-guidance",
-      "name": "Welsh Revenue Authority: Registering visitor accommodation, technical guidance (nine of its parts read)",
+      "name": "Welsh Revenue Authority: Registering visitor accommodation, technical guidance (all 13 parts read)",
       "page_date": "First published and last updated 1 October 2026",
       "read": "2026-12-01",
-      "how_read": "read by the lab's page reader; the quotes checked a second time"
+      "how_read": "nine parts read by the lab's page reader, with the quotes checked a second time; the other four read word for word in the owner's browser"
     },
     "wales_reg_tech_about": {
       "url": "https://www.gov.wales/registering-visitor-accommodation-technical-guidance-about-visitor-accommodation-register-html",
@@ -890,6 +890,48 @@
       "page_date": "First published 2 April 2026, last updated 6 October 2026",
       "how_read": "read word for word in the owner's browser",
       "read": "2026-12-01"
+    },
+    "wales_reg_tech_overview": {
+      "url": "https://www.gov.wales/registering-visitor-accommodation-technical-guidance-overview-html",
+      "name": "Technical guidance on the register: Overview of visitor accommodation registration",
+      "page_date": "First published and last updated 1 October 2026",
+      "read": "2026-12-01",
+      "how_read": "read word for word in the owner's browser"
+    },
+    "wales_reg_tech_notices": {
+      "url": "https://www.gov.wales/registering-visitor-accommodation-technical-guidance-notices-requesting-information-html",
+      "name": "Technical guidance on the register: Notices requesting information",
+      "page_date": "First published and last updated 1 October 2026",
+      "read": "2026-12-01",
+      "how_read": "read word for word in the owner's browser"
+    },
+    "wales_reg_tech_death": {
+      "url": "https://www.gov.wales/registering-visitor-accommodation-technical-guidance-death-incapacity-and-insolvency-html",
+      "name": "Technical guidance on the register: Death, incapacity, and insolvency",
+      "page_date": "First published and last updated 1 October 2026",
+      "read": "2026-12-01",
+      "how_read": "read word for word in the owner's browser"
+    },
+    "wales_reg_tech_review_act": {
+      "url": "https://www.gov.wales/registering-visitor-accommodation-technical-guidance-review-act-html",
+      "name": "Technical guidance on the register: Review of the Act",
+      "page_date": "First published and last updated 1 October 2026",
+      "read": "2026-12-01",
+      "how_read": "read word for word in the owner's browser"
+    },
+    "wra_appeal_tribunal": {
+      "url": "https://www.gov.wales/disagree-wra-tax-decision/appeal-tribunal",
+      "name": "Welsh Revenue Authority: If you disagree with a tax decision, appeal to the tribunal",
+      "page_date": "no date on the page",
+      "read": "2026-12-01",
+      "how_read": "read word for word in the owner's browser"
+    },
+    "wra_paying_during": {
+      "url": "https://www.gov.wales/disagree-wra-tax-decision/paying-tax-during-reviews-appeals",
+      "name": "Welsh Revenue Authority: If you disagree with a tax decision, paying tax during reviews and appeals",
+      "page_date": "no date on the page",
+      "read": "2026-12-01",
+      "how_read": "read word for word in the owner's browser"
     }
   },
   "scotland_overall": {
@@ -1699,7 +1741,13 @@
       "wales_levy_tech_overview",
       "wales_levy_tech_death",
       "wales_levy_tech_used",
-      "wales_levy_tech_review"
+      "wales_levy_tech_review",
+      "wales_reg_tech_overview",
+      "wales_reg_tech_notices",
+      "wales_reg_tech_death",
+      "wales_reg_tech_review_act",
+      "wra_appeal_tribunal",
+      "wra_paying_during"
     ],
     "lower_rate_pence": 75,
     "higher_rate_pence": 130,
@@ -1852,7 +1900,14 @@
       "lt_wra_cap": "cap the amount that the WRA is able to deduct for costs and disbursement at a maximum of 10% of the levy proceeds",
       "lt_report": "The principal council will need to publish a report every financial year it receives levy proceeds from the WRA on the use of the proceeds.",
       "lt_report_view": "Visitor accommodation providers will be able to view the report on the council's website and through any other manner that the council considers appropriate.",
-      "lt_review_act": "The Visitor Accommodation (Register and Levy) Etc. (Wales) Act 2025 must be reviewed by the end of the 5-year period, beginning 1 April 2027."
+      "lt_review_act": "The Visitor Accommodation (Register and Levy) Etc. (Wales) Act 2025 must be reviewed by the end of the 5-year period, beginning 1 April 2027.",
+      "notice_who": "WRA can issue notices to a person requesting information or a document that it believes is relevant to WRA’s functions in maintaining the register.",
+      "notice_deadline": "The deadline for doing so will be specified in the notice but may be amended by agreement with the WRA.",
+      "notice_review": "Where a review is requested, or appeal is made against a notice being issued, or a particular requirement within that notice, the deadline to comply with the notice no longer applies.",
+      "tribunal_independent": "The tax tribunal is an external body; independent of the WRA.",
+      "tribunal_late": "If you do not appeal by the deadline, you'll need to apply to the tribunal for permission to make a late appeal.",
+      "tribunal_pay": "If the tribunal concludes that you're subject to a penalty you must pay within 30 days of the date the appeal was settled.",
+      "penalty_wait": "If you've requested a review or appealed to the tribunal about a penalty, we will not ask you to pay it until a review or appeal ends."
     },
     "lower_rate_places": [
       "a tent on a camping pitch (including temporary ones for events and festivals)",
@@ -1900,10 +1955,7 @@
       "How to claim a repayment of the levy from the Welsh Revenue Authority, and what proof is needed. The technical guidance says more will be published on refunds and repayments.",
       "The day the online service will open for changing your details. The pages say 'early next year'."
     ],
-    "still_to_read": [
-      "Four parts of the technical guidance on the register: its overview, notices requesting information, death, incapacity and insolvency, and review of the Act.",
-      "Its pages on appealing to the tribunal and on paying during a review or appeal."
-    ],
+    "still_to_read": [],
     "register_cost": "free",
     "register_penalty_gbp": {
       "first": 100,
@@ -2005,6 +2057,15 @@
       "how much levy was collected for that financial year",
       "how much the Welsh Revenue Authority took off for its costs",
       "how the money has been or will be used"
+    ],
+    "notice_can_go_to_in_our_words": [
+      "a host, registered or not",
+      "someone the Authority thinks may be a host, or was one in the past",
+      "someone who helps a host provide the accommodation. The guidance's example is a management company that looks after cottages for several hosts."
+    ],
+    "penalty_still_due_if_in_our_words": [
+      "you have more than one penalty",
+      "you are asking for a review or appeal of only part of a penalty"
     ]
   },
   "cardiff": {

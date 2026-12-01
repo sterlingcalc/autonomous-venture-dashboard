@@ -832,6 +832,10 @@ wa_body = f"""<h1>Wales: the visitor levy, and the register every host must join
 <li>"{e(WAQ["home_unless_2"])}"</li>
 </ul>
 <p>So on that wording, if you let a room in the house you live in, that address would be shown, because it is the address of the accommodation.</p>
+<h3 id="information-notice">If the Authority asks you for information</h3>
+<p>The technical guidance has a part on {a("wales_reg_tech_notices", "notices requesting information")}. It says: "{e(WAQ["notice_who"])}" In our words, a notice can go to:</p>
+{ul(WA["notice_can_go_to_in_our_words"])}
+<p>If you have what the notice asks for, you must send it. "{e(WAQ["notice_deadline"])}" The notice sets out your rights to a review and an appeal: "{e(WAQ["notice_review"])}"</p>
 <h2 id="register-penalties">If you do not register in time</h2>
 <p>The Welsh Revenue Authority's {a("wales_fail_register", "page on failing to register")} sets out three steps.</p>
 <ol>
@@ -858,7 +862,9 @@ wa_body = f"""<h1>Wales: the visitor levy, and the register every host must join
 <li><b>Wait for the answer.</b> "{e(WAQ["review_45"])}"</li>
 <li><b>Then the tribunal, if you still disagree.</b> The {a("wales_reg_tech_reviews", "technical guidance")} says: "{e(WAQ["review_first"])}" The page on reviews says: "{e(WAQ["after_review"])}"</li>
 </ol>
-<p><b>Paying while you wait.</b> The technical guidance says: "{e(WAQ["pay_unless"])}"</p>
+<p><b>About the tribunal.</b> The Authority's general guide to disagreeing with one of its decisions, which is written for all the taxes it runs, has a page on {a("wra_appeal_tribunal", "appealing to the tribunal")}. It says: "{e(WAQ["tribunal_independent"])}" On a late appeal: "{e(WAQ["tribunal_late"])}" And if you lose: "{e(WAQ["tribunal_pay"])}"</p>
+<p><b>Paying while you wait.</b> The technical guidance says: "{e(WAQ["pay_unless"])}" The general guide's page on {a("wra_paying_during", "paying during reviews and appeals")} says: "{e(WAQ["penalty_wait"])}" In our words, it says you must still pay on time if:</p>
+{ul(WA["penalty_still_due_if_in_our_words"])}
 <h2 id="where">Where a levy is charged</h2>
 <p>The Welsh Government's guide lists the councils that will charge the levy. On {CHECKED} the list had one name, Cardiff, and under "Councils consulting on the levy" it said "None."</p>
 <p>The guide says a council can start a levy on {e(WA["councils_can_start_on"].split(",")[0])}, and must consult and announce it a year ahead. {WG}: "{e(WAQ["six_months"])}" In Cardiff the levy was approved in March 2026, bookings counted from {day(CA["bookings_from"])}, and the levy itself starts on {day(CA["start"])}.</p>
@@ -978,6 +984,7 @@ wa_body = f"""<h1>Wales: the visitor levy, and the register every host must join
 {ul(WA["carry_on_tell_in_our_words"])}
 <p>"{e(WAQ["lt_carry_treated"])}" So the returns and payments then fall to you.</p>
 <p>You must tell it again if the host recovers, the insolvency ends or you stop running the business. "{e(WAQ["lt_carry_change"])}"</p>
+<p>The technical guidance on the register has a part on {a("wales_reg_tech_death", "the same three cases")}, with the same 30 days.</p>
 <h2 id="money">Where the money goes</h2>
 <p>The Welsh Revenue Authority collects the levy and passes it to the council. The guidance's part on {a("wales_levy_tech_used", "how the levy can be used")} says the regulations "{e(WAQ["lt_wra_cap"])}".</p>
 <p class="q">"{e(WAQ["lt_used_only"])}"</p>

@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 11:14 UTC: Host Rules Check, nothing left unread for Wales
+
+- **The last six Welsh pages on the "not read yet" list were read**, word for word in the owner's browser: four parts of the technical guidance on the register (all 13 parts are now read) and the Welsh Revenue Authority's pages on appealing to the tribunal and on paying during a review or appeal.
+- **Added to the Wales guide:** "If the Authority asks you for information" (who a notice can go to, and that a review or appeal puts its deadline on hold); a paragraph about the tribunal (it is independent, a late appeal needs its permission, and a penalty it upholds must be paid within 30 days); and that a penalty under review is not asked for until the review or appeal ends, with the two cases where it still is.
+- The two general pages are written for all the taxes the Authority runs and carry no date. The guide says so.
+- The list of unread official documents on the Wales guide is now empty. Spend: £0.00.
+
 ## 2026-12-01 11:12 UTC: Host Rules Check, the rest of the Welsh levy guidance read, and two new sections in the Wales guide
 
 - **All 19 parts of the Welsh Revenue Authority's technical guidance on the levy are now read.** The last four (its overview; death, incapacity and insolvency; how the levy can be used; reviewing the Act) were read word for word in the owner's browser. Each says it was last updated on 6 October 2026.

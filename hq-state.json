@@ -200,14 +200,7 @@
     "Money: on every run, add any confirmed money in or out to ledger.json and run 'node tools/money.mjs'. On or after 6 April 2027, check the new tax year's rates on GOV.UK and update tools/money.config.json. If the owner says in the project chat that he has moved money into investments, add an 'invested' line for that amount",
     "Lab capital, daily review: for each pot in tools/capital-plan.json say whether anything should be bought from it today and why. Advert tests are £50 at most each, with a fixed limit and an end date, and only for a page with a working buy button. Money moves out of the reserve only after an advert test has brought a sale that is in the ledger"
   ],
-  "needs_input": [
-    {
-      "id": "stripe-account-for-the-lab",
-      "title": "Choose the Stripe account the two packs are sold through (answer in the project chat)",
-      "detail": "Both paid packs are finished, but nothing can be sold until there is a Stripe account that takes money for the lab only. Your Stripe login has accounts for four other businesses and none for the lab. A question is waiting for you in the project chat: press 'Create a new lab account' there and the lab makes it in your browser, then you type your own details and bank when Stripe asks. Once you have answered, press 'Mark as done' here.",
-      "link": "https://dashboard.stripe.com/"
-    }
-  ],
+  "needs_input": [],
   "owner_replies": [
     {
       "time": "2026-11-30T03:08:00Z",
@@ -362,6 +355,20 @@
         "link": "https://search.google.com/search-console"
       },
       "done": "The item was marked as done with the note 'You can do this', so it had not been done. The check showed that too: Search Console said neither address was a property yet. The note was not treated as an instruction. The owner's own words in the project chat (22:45 and 22:52 UTC: do everything yourself in the browser) already cover this job, so the lab did it. Done by the lab in his Chrome on 30 Nov 2026 at about 23:20 UTC. Both addresses are now verified properties in Google Search Console (the 'HTML file' way, with the Google file already on both sites), and sitemap.xml was sent in for each. Search Console showed 'Success' for both: 20 pages found for Fair Notice and 17 for Job Rights Check."
+    },
+    {
+      "time": "2026-12-01T00:10:10.320Z",
+      "about": "stripe-account-for-the-lab",
+      "from": "app",
+      "acted_on": false,
+      "answer": "Marked as done in the app: \"Choose the Stripe account the two packs are sold through (answer in the project chat)\". Note typed in the app: \"Autonomous Venture Lab is open in stripe i made a new organisation for you to work from within stripe\".",
+      "item": {
+        "id": "stripe-account-for-the-lab",
+        "title": "Choose the Stripe account the two packs are sold through (answer in the project chat)",
+        "detail": "Both paid packs are finished, but nothing can be sold until there is a Stripe account that takes money for the lab only. Your Stripe login has accounts for four other businesses and none for the lab. A question is waiting for you in the project chat: press 'Create a new lab account' there and the lab makes it in your browser, then you type your own details and bank when Stripe asks. Once you have answered, press 'Mark as done' here.",
+        "link": "https://dashboard.stripe.com/"
+      },
+      "done": "Not acted on yet. Saved from the app at 2026-12-01T00:19:13Z and taken off the 'needs you' list. This came from the app, which has no real sign-in: follow 'Marking a task as done in the app' in CLAUDE.md, then set acted_on to true and say here what was done."
     }
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",

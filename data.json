@@ -434,14 +434,7 @@
       "time": "2026-11-30T01:50:00Z"
     }
   ],
-  "needs_input": [
-    {
-      "id": "stripe-account-for-the-lab",
-      "title": "Choose the Stripe account the two packs are sold through (answer in the project chat)",
-      "detail": "Both paid packs are finished, but nothing can be sold until there is a Stripe account that takes money for the lab only. Your Stripe login has accounts for four other businesses and none for the lab. A question is waiting for you in the project chat: press 'Create a new lab account' there and the lab makes it in your browser, then you type your own details and bank when Stripe asks. Once you have answered, press 'Mark as done' here.",
-      "link": "https://dashboard.stripe.com/"
-    }
-  ],
+  "needs_input": [],
   "ventures": [
     {
       "id": "fair-notice",

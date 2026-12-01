@@ -4,7 +4,7 @@
 
 All money figures in GBP. Newest first.
 
-## 1 December 2026, about 22:10 UTC: new focus rules from the owner, side projects paused until £100
+## 2026-12-01 21:57 UTC: new focus rules from the owner, side projects paused until £100
 
 The owner replaced the project instructions this evening and asked for the lab's rules and state file to match, for unlaunched side projects to be paused, and for the links that wait on him.
 

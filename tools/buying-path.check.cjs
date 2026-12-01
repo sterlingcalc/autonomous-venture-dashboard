@@ -113,8 +113,14 @@ async function checkSite(browser, site, c) {
     let payStatus = 0;
     try { const r = await pay.goto(c.pay_link, { timeout: 60000, waitUntil: 'domcontentloaded' }); payStatus = r ? r.status() : 0; } catch (err) { payStatus = 0; }
     const want = price(c.price_gbp) + (Number.isInteger(c.price_gbp) ? '.00' : '');
-    try { await pay.waitForFunction((w) => document.body && document.body.innerText.includes(w), want, { timeout: 30000 }); } catch (err) { /* said below */ }
-    const payText = (await pay.innerText('body').catch(() => '')) || '';
+    // Stripe's page does not let a waiting script run inside it, so the text is asked for from outside, once a
+    // second for up to 40 seconds, until the price shows or the page says it cannot take a payment.
+    let payText = '';
+    for (let i = 0; i < 40; i += 1) {
+      payText = (await pay.innerText('body').catch(() => '')) || '';
+      if (payText.includes(want) || BROKEN.test(payText)) break;
+      await pay.waitForTimeout(1000);
+    }
     const host = (() => { try { return new URL(pay.url()).hostname; } catch (err) { return ''; } })();
     say(payStatus === 200 && /(^|\.)stripe\.com$/.test(host), 'Pay link opens a Stripe payment page' + (payStatus === 200 ? '' : ` (reply ${payStatus || 'none'})`));
     say(payText.includes(want), `Payment page shows the price ${want}`);
@@ -138,10 +144,6 @@ async function checkSite(browser, site, c) {
           ids: b ? Array.from(b.children).map((x) => x.tagName.toLowerCase() + (x.id ? '#' + x.id : '') + '(' + x.querySelectorAll('*').length + ')').slice(0, 10).join(' ') : '',
           wd: navigator.webdriver, ua: navigator.userAgent.replace(/[0-9.]+/g, 'N') };
       }).catch(() => null);
-      const html = await pay.content().catch(() => '');
-      note('Words in the page code: ' + ['is_active', '"active"', 'inactive', 'livemode', 'unit_amount', 'amount', 'gbp', 'captcha', 'error', c.name].map((w) => w + ' x' + (html.split(w).length - 1)).join(', '));
-      const fake = await ctx.request.get('https://buy.stripe.com/thislinkdoesnotexist000000', { timeout: 30000 }).then((r) => r.status()).catch(() => 0);
-      note(`For comparison, a made-up pay link gives reply ${fake}.`);
       if (dom) note(`Inside the page: ${dom.els} parts, body shown as ${dom.vis}, ${dom.tc} characters of hidden or shown text, top parts: ${dom.ids}; test browser flag ${dom.wd}; browser ${dom.ua}`);
     }
     await payCtx.close();

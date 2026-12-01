@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 10:36 UTC: a proper "page not found" page for the free address
+
+- **What was wrong.** A mistyped address under the shared free address, such as a wrong Host Rules Check page, showed GitHub's own bare error page with no way back to the site.
+- **What it does now.** One page, `404.html` at the top of the repository, answers every wrong address there. A wrong Host Rules Check address shows that site's lookup, calculator and dates page. A wrong old Fair Notice or Job Rights Check address is sent on to the site's own address, where that site's own page answers. Anything else shows all three sites.
+- **Kept out of search engines, not counted, and not kept by the app.**
+- **Checked:** tried in a test browser with five wrong addresses at phone width.
+- **Spend:** £0.00.
+
 ## 2026-12-01 10:34 UTC: Host Rules Check, a new page on VAT and the visitor levy
 
 - **New page:** "VAT and the visitor levy: is there VAT on it, and does it count towards the threshold?" It is page 24 of the site.

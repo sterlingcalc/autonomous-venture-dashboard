@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page not found</title>
+<meta name="description" content="That page is not here. The address may have been typed wrongly, or the page may have moved.">
+<meta name="robots" content="noindex">
+<script>
+/* GitHub shows this one page for any wrong address under this repository's free address.
+   The two sites that have an address of their own are sent on to it, where that site's own 'page not found' page answers.
+   When another site gets its own address, add its line to the list below. This page is not counted and is not kept by sw.js. */
+(function(){try{var l=location,p=l.pathname,m=[['/autonomous-venture-dashboard/sites/fair-notice/','https://fairnoticecheck.co.uk/'],['/autonomous-venture-dashboard/sites/job-rights-check/','https://jobrightscheck.co.uk/']];for(var i=0;i<m.length;i++){if(p.indexOf(m[i][0])===0){l.replace(m[i][1]+p.slice(m[i][0].length)+l.search+l.hash);return;}}}catch(e){}})();
+</script>
+<style>
+:root{--bg:#f6f7f4;--card:#fff;--ink:#17211c;--soft:#55635b;--line:#dfe4de;--brand:#0f766e}
+@media (prefers-color-scheme:dark){:root{--bg:#101613;--card:#18211c;--ink:#eef2ee;--soft:#a9b6ae;--line:#2b3830;--brand:#5eead4}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--brand)}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px 40px}
+h1{font-size:clamp(27px,6vw,38px);line-height:1.15;letter-spacing:-.02em;margin:28px 0 10px}
+h2{font-size:22px;line-height:1.25;margin:30px 0 8px}
+.lead{font-size:19px;color:var(--soft);margin:0 0 18px}
+.tools{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin:18px 0}
+.tools a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:var(--ink)}
+.tools a b{display:block;font-size:19px;color:var(--brand);margin-bottom:4px}
+.tools a:hover{border-color:var(--brand)}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>We could not find that page</h1>
+<p class="lead">The address may have been typed wrongly, or the page may have moved.</p>
+
+<div id="hrc" hidden>
+<h2>Host Rules Check</h2>
+<p>Free guides to the visitor levy for people who let holiday accommodation. Everything is one press away from here.</p>
+<div class="tools">
+<a href="https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/"><b>Does my place charge a visitor levy?</b>The lookup, and every guide: Edinburgh, Glasgow, Aberdeen, Stirling, West Dunbartonshire, Cardiff and Wales.</a>
+<a href="https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/visitor-levy-calculator/"><b>Visitor levy calculator</b>Work out the levy on one stay, using each council's own published rate.</a>
+<a href="https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/visitor-levy-dates/"><b>Dates for your diary</b>Every start day and return date in order.</a>
+</div>
+</div>
+
+<div id="all">
+<h2>Looking for one of these?</h2>
+<div class="tools">
+<a href="https://fairnoticecheck.co.uk/"><b>Fair Notice</b>Free checkers and guides to the renting rules in England, for tenants and landlords.</a>
+<a href="https://jobrightscheck.co.uk/"><b>Job Rights Check</b>Free checkers and guides to rights at work in England, Scotland and Wales, for workers and small employers.</a>
+<a href="https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/"><b>Host Rules Check</b>Free guides to the visitor levy for people who let holiday accommodation.</a>
+</div>
+<p><a href="https://sterlingcalc.github.io/autonomous-venture-dashboard/">Venture Lab dashboard</a></p>
+</div>
+</main>
+<script>
+(function(){try{if(location.pathname.indexOf('/autonomous-venture-dashboard/sites/host-rules-check/')===0){document.getElementById('hrc').hidden=false;document.getElementById('all').hidden=true;document.title='Page not found | Host Rules Check';}}catch(e){}})();
+</script>
+</body>
+</html>

@@ -527,6 +527,7 @@ ALL_PAGES = [
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
     ("written-warning-letter/", "Written warning letter: what the Acas Code says it must set out"),
     ("disciplinary-appeal/", "Disciplinary or dismissal appeal: how to hold it, and the outcome letter"),
+    ("fixed-term-contract-ending/", "Fixed-term contract ending: notice, dismissal and the 4-year rule"),
     ("how-to-dismiss-an-employee-fairly/", "How to dismiss an employee fairly: the steps in the Acas Code"),
     ("unfair-dismissal-changes-2027/", "Compensation limit, written reasons and time limits: the other changes"),
     ("employment-tribunal-time-limit-calculator/", "Employment tribunal time limit calculator"),
@@ -5109,6 +5110,95 @@ guide("disciplinary-appeal/",
                     f'<a href="{SRC["acas_appeal_outcome"]}" rel="noopener">getting the outcome</a> and <a href="{SRC["acas_appeal_dismissal"]}" rel="noopener">appealing a dismissal</a>), '
                     f'all read again on {APL_CHECKED}, the Acas step-by-step guide on <a href="{SRC["acas_disc_outcome"]}" rel="noopener">deciding the outcome</a> and the '
                     f'<a href="{SRC["acas_code"]}" rel="noopener">Acas Code of Practice on disciplinary and grievance procedures</a>. Checked on {APL_CHECKED}.</p>'))
+
+# ----- Guide: a fixed-term contract coming to an end, for small employers -----
+# Facts: GOV.UK "Fixed-term employment contracts" (renewing or ending, and employees' rights; changed 18 November 2026),
+# read at about 22:31 UTC on 1 December 2026, and facts.json "fair_dismissal" (the Code does not cover non-renewal).
+# The checklist headed as ours is the site's own.
+FTC_CHECKED = "1 December 2026"
+g_ftc = f"""
+<h1>Fixed-term contract ending: notice, dismissal and the 4-year rule</h1>
+<p class="lead">A fixed-term contract normally ends by itself on its end date, but GOV.UK says the end of one counts as a dismissal, and the usual rights on unfair dismissal, redundancy and written reasons can apply. This page sets out what GOV.UK says, for employers in England, Scotland and Wales, with our own checklist for the weeks before the end date.</p>
+<dl class="facts">
+<div><dt>Notice at the end date</dt><dd>None needed, GOV.UK says</dd></div>
+<div><dt>Is it a dismissal?</dt><dd>Yes, GOV.UK says so</dd></div>
+<div><dt>Ending it early</dt><dd>Only if the contract allows, with notice</dd></div>
+<div><dt>4 years or more</dt><dd>Usually becomes permanent</dd></div>
+</dl>
+{shop.try_line(SITE_ID, "../")}
+
+<h2>At the end date</h2>
+<ul>
+<li><b>It ends by itself.</b> GOV.UK says fixed-term contracts will normally end automatically when they reach the agreed end date, and the employer does not have to give any notice.</li>
+<li><b>But it is a dismissal.</b> GOV.UK says not renewing a fixed-term contract is considered to be a dismissal, and the employer needs to show there is a fair reason for not renewing it, for example if they were planning to stop doing the work the contract was for.</li>
+<li><b>Unfair dismissal.</b> GOV.UK's fixed-term page gives the right not to be unfairly dismissed after 2 years' service, the rule until 1 January 2027. The government says that qualifying period is due to fall to 6 months. {NOT_YET}</li>
+<li><b>Redundancy pay.</b> GOV.UK says the employee may be entitled to statutory redundancy pay after 2 years' service if the reason for not renewing is redundancy. See the <a href="../redundancy-pay-calculator/">redundancy pay calculator</a>.</li>
+<li><b>Written reasons.</b> GOV.UK's fixed-term page says the employee is entitled to a written statement of reasons for not renewing the contract after one year's service. Its general page on dismissal gives 2 years for written reasons, so the two GOV.UK pages differ: if asked, giving reasons is the careful choice.</li>
+<li><b>The Acas Code.</b> The Code says it does not apply to the non-renewal of fixed-term contracts on their expiry. The dismissal still has to be fair.</li>
+</ul>
+
+<h2>Renewing on worse terms</h2>
+<ul>
+<li>GOV.UK says that if an employer offers to renew on less favourable terms and no agreement is reached, the employee may be able to claim unfair dismissal.</li>
+</ul>
+
+<h2>The 4-year rule</h2>
+<ul>
+<li>GOV.UK says any employee on fixed-term contracts for 4 or more years will automatically become a permanent employee, unless the employer can show there is a good business reason not to.</li>
+<li>It says an employer and unions, or a staff association, may make a collective agreement that removes that automatic right.</li>
+</ul>
+
+<h2>Ending it early</h2>
+<ul>
+<li><b>Check the contract.</b> GOV.UK says that if the contract says nothing about being ended early, the employer may be in breach of contract.</li>
+<li><b>The minimum notice.</b> GOV.UK gives one week after one month's continuous work, and one week for each year after 2 years or more. It says the contract may specify a longer notice period.</li>
+<li>GOV.UK says that if an employer ends a contract without the proper notice, the employee may be able to claim breach of contract. Our <a href="../notice-period-calculator/">notice period calculator</a> shows the legal minimum.</li>
+</ul>
+
+<h2>Fair treatment while it lasts</h2>
+<ul>
+<li>GOV.UK says employers must not treat workers on fixed-term contracts less favourably than permanent employees doing the same or largely the same job, unless there is a good business reason.</li>
+<li>It says fixed-term employees should get the same pay and conditions as permanent staff, the same or an equivalent benefits package, and information about permanent vacancies in the organisation.</li>
+</ul>
+
+<h2>Before the end date: our own checklist</h2>
+<p>This is our own list, not an official one.</p>
+<ol>
+<li>Note every fixed-term end date, and each person's start date with any earlier contracts, so you can see the 4-year point and the length of service.</li>
+<li>Decide well ahead whether you will renew, and write down the reason if you will not.</li>
+<li>Tell the employee in writing what will happen, and when.</li>
+<li>If the reason is redundancy, check their length of service for redundancy pay.</li>
+<li>Be ready to give written reasons if asked.</li>
+</ol>
+
+{shop.writing(SITE_ID, "../", "GOV.UK says the end of a fixed-term contract is a dismissal that needs a fair reason, that written reasons can be asked for after one year's service, and that 4 years of fixed-term contracts usually makes someone permanent. So the writing that matters is a record of each contract's dates and the reason for each decision.", ["Fixed-term contracts checklist", "Staff start dates tracker in Excel: who is protected, and from when", "Letter: written reasons for dismissal"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>How the 2027 change applies to fixed-term staff.</b> The GOV.UK fixed-term pages we read do not mention it yet.</li>
+<li><b>How long before the end date to tell the employee.</b> No notice is needed at the end date itself.</li>
+</ul>
+"""
+faq_ftc = [
+    ("Does a fixed-term contract need notice to end?",
+     "Not at the end date. GOV.UK says fixed-term contracts normally end automatically when they reach the agreed end date, and the employer does not have to give any notice."),
+    ("Is not renewing a fixed-term contract a dismissal?",
+     "Yes. GOV.UK says it is considered to be a dismissal, and the employer needs to show there is a fair reason for not renewing the contract."),
+    ("Does an employee on fixed-term contracts become permanent?",
+     "GOV.UK says anyone on fixed-term contracts for 4 or more years will automatically become a permanent employee, unless the employer can show a good business reason, or a collective agreement removes that right."),
+    ("Can I end a fixed-term contract early?",
+     "GOV.UK says that if the contract says nothing about being ended early, the employer may be in breach of contract. The minimum notice is one week after one month's work, and one week per year after 2 years."),
+    ("Do fixed-term staff get redundancy pay?",
+     "GOV.UK says they may be entitled to statutory redundancy pay after 2 years' service if the reason for not renewing is redundancy."),
+]
+guide("fixed-term-contract-ending/",
+      "Fixed-term contract ending: notice, dismissal and the 4-year rule",
+      "What GOV.UK says when a fixed-term contract ends: no notice at the end date, but it is a dismissal; fair reasons, redundancy pay, written reasons, ending early and the 4-year rule.",
+      g_ftc, faq_ftc, [], "", checked=FTC_CHECKED,
+      sources_html=(f'<p>Sources: GOV.UK on fixed-term contracts (<a href="{SRC["govuk_fixed_term_ending"]}" rel="noopener">renewing or ending</a> and '
+                    f'<a href="{SRC["govuk_fixed_term_rights"]}" rel="noopener">employees\' rights</a>), read on {FTC_CHECKED}, and the '
+                    f'<a href="{SRC["acas_code"]}" rel="noopener">Acas Code of Practice</a>. '
+                    f'The change on 1 January 2027 is from <a href="{SRC["employer"]}" rel="noopener">business.gov.uk</a>, checked on {CHECKED}.</p>'))
 
 # ---------- Guide: neonatal care leave and pay ----------
 # How the calculator counts (see "neonatal" in facts.json):
@@ -9714,6 +9804,7 @@ home = f"""
 <a href="performance-improvement-plan/"><b>Performance improvement plan</b>For employers: understanding the cause, support first, what Acas says the plan sets out, the letter, and what happens if it does not work. With the kit's letter.</a>
 <a href="written-warning-letter/"><b>Written warning letter</b>For employers: the six things Acas says a first or final written warning should say, how long it lasts, appeals, and what happens next. With the kit's letter.</a>
 <a href="disciplinary-appeal/"><b>Disciplinary or dismissal appeal</b>For employers: time to appeal, who should hear it, the invitation, the companion, and what the outcome letter should include. With the kit's letters.</a>
+<a href="fixed-term-contract-ending/"><b>Fixed-term contract ending</b>For employers: no notice at the end date, but it is a dismissal; fair reasons, redundancy pay, written reasons, ending early and the 4-year rule. With the kit's checklist.</a>
 <a href="how-to-dismiss-an-employee-fairly/"><b>How to dismiss an employee fairly</b>The steps in the Acas Code of Practice: the facts, the letter, the meeting, the right to a companion, warnings and appeals. With a list to tick through.</a>
 <a href="employers-unfair-dismissal-2027/"><b>Small employers: before 1 January 2027</b>Which staff are covered on the day, December dismissals, probation, fair reasons and a short list to work through.</a>
 <a href="employment-tribunal-time-limit-calculator/"><b>Tribunal time limit calculator</b>The limit for most claims went from 3 months to 6 months on 1 October 2026. Pick the kind of claim, enter the date and see the last day to tell Acas.</a>

@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 22:37 UTC: Job Rights Check page on a fixed-term contract ending
+
+- **New page for small employers:** [Fixed-term contract ending: notice, dismissal and the 4-year rule](https://jobrightscheck.co.uk/fixed-term-contract-ending/). No notice at the end date but a dismissal that needs a fair reason, redundancy pay, written reasons, renewing on worse terms, the 4-year rule, ending early, fair treatment, and our own checklist (marked as ours).
+- **Checked today:** three parts of the GOV.UK guide "Fixed-term employment contracts", read word for word (changed 18 November 2026). The page says plainly that GOV.UK's fixed-term page gives one year for written reasons while its general dismissal page gives 2 years.
+- **Leads to the kit:** "What to put in writing" names three files in the Six-Month Rule Kit and links to the sales page. Linked from the home page. The sitemap changed, so search engines are told by the usual workflow.
+- **Next on this line:** a probation plan for a new starter.
+
 ## 2026-12-01 22:35 UTC: Fair Notice page on the final rent arrears letter
 
 - **New page for landlords:** [Final rent arrears letter before a Form 3A notice](https://fairnoticecheck.co.uk/final-rent-arrears-letter/). What GOV.UK says about eviction for rent arrears, Universal Credit (payment to the landlord at 2 months, and arrears a court may ignore), the evidence a court asks for, what a letter must not do, and our own list for the letter (marked as ours).

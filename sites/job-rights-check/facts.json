@@ -1874,6 +1874,16 @@
       "url": "https://www.acas.org.uk/performance-management/dismissals-for-capability-or-conduct",
       "name": "Acas: dismissals for capability or conduct",
       "page_date": "Last updated 23 June 2026 (read on 1 December 2026 at about 22:28 UTC)"
+    },
+    "govuk_fixed_term_ending": {
+      "url": "https://www.gov.uk/fixed-term-contracts/renewing-or-ending-a-fixedterm-contract",
+      "name": "GOV.UK: fixed-term contracts, renewing or ending",
+      "page_date": "changed 18 November 2026 (read on 1 December 2026 at about 22:31 UTC)"
+    },
+    "govuk_fixed_term_rights": {
+      "url": "https://www.gov.uk/fixed-term-contracts/employees-rights",
+      "name": "GOV.UK: fixed-term contracts, employees' rights",
+      "page_date": "changed 18 November 2026 (read on 1 December 2026 at about 22:31 UTC)"
     }
   },
   "unfair_dismissal": {

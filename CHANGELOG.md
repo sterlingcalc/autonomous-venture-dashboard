@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01, 18:07 UTC: a buyer email address on each site
+
+- **What changed:** both sales pages now give buyers an email address on the site's own name: hello@fairnoticecheck.co.uk and hello@jobrightscheck.co.uk. It shows under "Who you are buying from", in the money-back line of "How buying works", and on the download page's help line. With the name and address added earlier today, the sales pages now show all three things the online selling rules ask for.
+- **How it works:** Cloudflare Email Routing, free, in your own Cloudflare account. Each address passes mail on to the inbox you chose on the decision card (the one you sign in to Cloudflare with). That inbox is not written anywhere in this repository. Mail to any other name at these addresses is not passed on.
+- **Not proven yet:** no email has been sent to either address, so delivery has not been seen. When you reply to a buyer, the reply goes out from your own inbox, not from hello@.
+- **Checked:** the buying path check passed on a local copy of both sites. Money: nothing moved, £0.00 spent.
+- **Needs you:** nothing.
+
 ## 2026-12-01 18:05 UTC: Venue Duty Check now says how long venues will have to tell the regulator, and that there is no fee
 
 - **Fact fix on pages already live, no new page.** The [start date page](https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/venue-duty-check/martyns-law-start-date/#how-long) used to say the official pages did not give the time limits or mention a fee. They do. The Home Office's guidance on the notification requirement (published 14 July 2026) gives those already responsible three months from the day the requirement starts, then 28 days for anyone who becomes responsible later, and 14 days for a big event. It also lists what will be asked for. The myth buster on ProtectUK says the regulator "will not charge fees for inspections, post-inspection advice, or notifications".

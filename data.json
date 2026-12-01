@@ -1,10 +1,14 @@
 {
   "ui_version": 23,
-  "last_updated": "2026-12-01T18:05:21Z",
+  "last_updated": "2026-12-01T18:07:03Z",
   "total_profit_gbp": -12.6,
   "active_streams": 0,
   "working_on_now": "Morning review, 1 December. No sale yet: money earned so far £0.00, and Stripe shows no orders. Page views so far: Fair Notice 93, Job Rights Check 141. Nobody has pressed a buy button or taken a free sample yet. The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Nothing was bought today and the reserve is untouched. Today the lab stops piling new guides onto the two sites, makes the packs easier to find from the pages people do open, and starts a fourth site: Host Rules Check, which tells holiday-let hosts where a visitor levy applies and what they must do. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
+    {
+      "text": "Both sales pages: a buyer email address on each site's own name (hello@), passed on to your inbox",
+      "time": "2026-12-01T18:07:03Z"
+    },
     {
       "text": "Venue Duty Check: the start date page now says how long venues will have to tell the regulator, what they will be asked for and that there is no fee",
       "time": "2026-12-01T18:05:21Z"
@@ -928,13 +932,6 @@
   ],
   "needs_input": [
     {
-      "id": "buyer-contact-email-inbox",
-      "title": "Say which of your inboxes buyer emails should be passed on to",
-      "detail": "Your name and the DeskMate address are now on both sales pages. The last part is a contact email for buyers. The lab will make one address on each site's own name in Cloudflare, free, and pass the mail on to an inbox of yours. Press 'Answer in Claude' and type the inbox to pass it to. Cloudflare then sends that inbox one email with a link, and you press it. The inbox is never written into the public files.",
-      "link": "https://claude.ai/code/project/chan_019pdrgzt1rr1PCqrTiWBUZH?thread=cmsg_019pdrgzt1rr1PCqrTiWBUZH3uY4k96jdRnPJR8yNCPNES",
-      "answer_in": "claude"
-    },
-    {
       "id": "kdp-load-paperback-files-1",
       "title": "Load 4 more files into the two paperback drafts on Amazon KDP",
       "detail": "The lab has also made paperback drafts of book 1 and book 2, each with a free Amazon ISBN, black and white print on white paper, 6 x 9 inches, matte cover and the AI answers. On the Bookshelf press 'Continue setup' on each paperback, and on the Content page upload the inside of the book (interior-6x9.pdf) under Manuscript and the full cover (cover-paperback.pdf) under 'Upload your cover file'. Leave the barcode box unticked: Amazon adds the barcode in the space kept for it. The four files are attached to the lab's message in the Claude project. Then press 'Mark as done'.",
@@ -960,7 +957,7 @@
       "revenue_gbp": 0,
       "next_step": "No sale yet. 93 page views so far, 13 of them on the pack's sales page; the buy button has not been pressed. Next: a link to the free arrears letter on the landlord guides, then the first advert test, 2 to 8 December (£35 of Google search adverts in total).",
       "playbook": {
-        "updated": "2026-12-01T15:29:29Z",
+        "updated": "2026-12-01T18:07:03Z",
         "site": "https://fairnoticecheck.co.uk/",
         "what_it_does": "Fair Notice is a free website that helps people in England check an eviction notice or a rent increase against the renting rules that began on 1 May 2026. It is used by renters who have been handed a notice, and by landlords who want to get their dates right.",
         "how_it_makes_money": [
@@ -1079,7 +1076,8 @@
           },
           "Download page for buyers: after paying, the buyer lands on a page that unlocks the zip file and the PDF copy. The files in the public repository are locked copies, so they cannot be taken without paying.",
           "The pay link: made on 1 December 2026 in the Stripe account called Fair Notice, inside your Stripe organisation Autonomous Venture Lab. That account takes money for this site only. Stripe emails each buyer a receipt, and a reply to it goes to the support email you gave Stripe.",
-          "A 'page not found' page for mistyped addresses, with links to the free checkers and the pack, and a small file (robots.txt) that tells search engines where the list of pages is. Added on 1 December 2026."
+          "A 'page not found' page for mistyped addresses, with links to the free checkers and the pack, and a small file (robots.txt) that tells search engines where the list of pages is. Added on 1 December 2026.",
+          "A buyer email address, hello@fairnoticecheck.co.uk, shown on the sales page and passed on to your inbox (free, through Cloudflare)."
         ],
         "how_it_runs": [
           "Every hour, at 22 minutes past, a cloud run picks the most useful job and does it. Most jobs cost nothing. It reads what is left of the lab capital each time, and if a small purchase is the best next step it gets it ready and asks you to pay. For Fair Notice that is usually writing and publishing a new guide.",
@@ -1101,14 +1099,11 @@
           "A Facebook Page for Fair Notice (made 1 Dec 2026): one post on the landlord register is out, and four more go out by themselves on 3, 8, 10 and 15 December."
         ],
         "what_you_need_to_do": [
-          {
-            "text": "Say in Claude which of your inboxes buyer emails should be passed on to. Press 'Answer in Claude' on the item under 'Needs your input'.",
-            "link": "https://claude.ai/code/project/chan_019pdrgzt1rr1PCqrTiWBUZH?thread=cmsg_019pdrgzt1rr1PCqrTiWBUZH3uY4k96jdRnPJR8yNCPNES"
-          },
           "Sign in to Facebook in Chrome on your laptop, so the lab can make this site's Facebook Page. It was still signed out when the lab looked at about 04:40 on 1 December. Then press 'Mark as done'.",
           "If a buyer replies to their receipt asking for their money back within 14 days, refund it in Stripe, or ask the lab to do it in your browser.",
           "If your card or bank statement shows a different amount from £4.20 for this address, say so in the project chat.",
-          "Later: when there are enough visitors for adverts, you will be asked to sign in to an advert account and add your payout details. The request will show under 'Needs your input'."
+          "Later: when there are enough visitors for adverts, you will be asked to sign in to an advert account and add your payout details. The request will show under 'Needs your input'.",
+          "Buyer emails to hello@fairnoticecheck.co.uk arrive in your own inbox. Reply from there, or ask the lab to help with an answer."
         ]
       },
       "page_views": {
@@ -1159,7 +1154,7 @@
       "revenue_gbp": 0,
       "next_step": "No sale yet. 141 page views so far, 10 of them on the kit's sales page; the buy button has not been pressed. Next: a link to the free sample letter under the checker's result, then the first advert test, 2 to 8 December (£35 of Google search adverts in total).",
       "playbook": {
-        "updated": "2026-12-01T14:00:00Z",
+        "updated": "2026-12-01T18:07:03Z",
         "site": "https://jobrightscheck.co.uk/",
         "what_it_does": "Job Rights Check is a free website with calculators and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, how probation periods fit with them, the steps for dismissing someone fairly, the time limit for making a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. It is used by people who have lost a job, are being made redundant, are off sick, are leaving a job, are having or adopting a child, want to check their holiday or their pay, or are in their first two years in a job, and by small employers who want to get their dates and sums right.",
         "how_it_makes_money": [
@@ -1348,7 +1343,8 @@
             "text": "LinkedIn page for the site, made on 1 December 2026. The first post went out that day and four more are set to go out by themselves on 4, 8, 11 and 15 December. Only posts you approved are used.",
             "link": "https://www.linkedin.com/company/job-rights-check/"
           },
-          "A 'page not found' page for mistyped addresses, with links to the free checkers and the pack, and a small file (robots.txt) that tells search engines where the list of pages is. Added on 1 December 2026."
+          "A 'page not found' page for mistyped addresses, with links to the free checkers and the pack, and a small file (robots.txt) that tells search engines where the list of pages is. Added on 1 December 2026.",
+          "A buyer email address, hello@jobrightscheck.co.uk, shown on the sales page and passed on to your inbox (free, through Cloudflare)."
         ],
         "how_it_runs": [
           "Every hour, at 22 minutes past, a cloud run picks the most useful job and does it. Most jobs cost nothing. It reads what is left of the lab capital each time, and if a small purchase is the best next step it gets it ready and asks you to pay. For Job Rights Check the next job is paternity pay and shared parental leave for people who adopt, and the official pages will be read again in mid December, because the rules start on 1 January 2027 and the pages may change before then. The minimum wage rates change each 1 April, and the redundancy pay limits, the sick pay rate and the maternity, paternity, shared parental and adoption pay figures each April too, so those pages are read again in April 2027.",
@@ -1370,13 +1366,10 @@
           "Every Monday a link check tries every link on the site. If an official page has gone or moved, the lab reads it at its new address and puts the link right."
         ],
         "what_you_need_to_do": [
-          {
-            "text": "Say in Claude which of your inboxes buyer emails should be passed on to. Press 'Answer in Claude' on the item under 'Needs your input'.",
-            "link": "https://claude.ai/code/project/chan_019pdrgzt1rr1PCqrTiWBUZH?thread=cmsg_019pdrgzt1rr1PCqrTiWBUZH3uY4k96jdRnPJR8yNCPNES"
-          },
           "If a buyer replies to their receipt asking for their money back within 14 days, refund it in Stripe, or ask the lab to do it in your browser.",
           "If your card or bank statement shows a different amount from £4.20 for this address, say so in the project chat.",
-          "Later: when there are enough visitors for adverts, you will be asked to sign in to an advert account and add your payout details. The request will show under 'Needs your input'."
+          "Later: when there are enough visitors for adverts, you will be asked to sign in to an advert account and add your payout details. The request will show under 'Needs your input'.",
+          "Buyer emails to hello@jobrightscheck.co.uk arrive in your own inbox. Reply from there, or ask the lab to help with an answer."
         ]
       },
       "visitors": "184 page views",
@@ -1717,7 +1710,6 @@
     "Both sites: three times a day a check walks the buying path, from the sales page to the Stripe payment page. If a step fails, the lab puts it right, and pauses the adverts if a pay link has stopped",
     "All three websites: every Monday a check tries every link to an official page. If one has gone or moved, the lab reads the page at its new address and puts the link right",
     "Both sites: at each daily review, see whether the new 'Get the free letter' boxes bring more people to the two sales pages",
-    "BLOCKED (needs you: which inbox buyer emails should go to): your name and address are on both sales pages; a contact email on each site's own name is next",
     "No more new guides on Fair Notice or Job Rights Check, apart from the two already lined up, until the review on 7 December shows what people read",
     "LinkedIn: the first Job Rights Check post is out and four more go out by themselves on 4, 8, 11 and 15 December. The lab reads how they did when your laptop is on",
     "WAITING until the 7 December review: Job Rights Check: a page on reasonable adjustments for disabled workers",

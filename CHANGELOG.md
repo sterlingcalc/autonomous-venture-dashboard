@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 22:42 UTC: Job Rights Check page on a probation plan for a new starter
+
+- **New page for small employers:** [Probation plan for a new starter: what to set out on day one](https://jobrightscheck.co.uk/probation-plan-for-new-starter/). What Acas says to set out at the start (expectations, regular structured reviews, training, who to talk to), what the written statement must already say about probation, day one rights, the 6-month rule from 2027, and our own suggested plan (marked as ours).
+- **Checked today:** Acas "Probation periods" and "Following a fair process" (both last updated 7 October 2026) and "What the written statement must include" (24 July 2025).
+- **Leads to the kit:** "What to put in writing" names four files in the Six-Month Rule Kit, including its probation plan, and links to the sales page. Linked from the home page and the probation rules page. The sitemap changed, so search engines are told by the usual workflow.
+- **Upkeep check the same hour:** the buying path check (22:00 UTC) passed, every push since was uploaded to the own addresses, and search engines answered 200 for all four sites at 22:32 UTC.
+- **Next on this line:** when the 6 months starts and what counts as continuous employment.
+
 ## 2026-12-01 22:37 UTC: Job Rights Check page on a fixed-term contract ending
 
 - **New page for small employers:** [Fixed-term contract ending: notice, dismissal and the 4-year rule](https://jobrightscheck.co.uk/fixed-term-contract-ending/). No notice at the end date but a dismissal that needs a fair reason, redundancy pay, written reasons, renewing on worse terms, the 4-year rule, ending early, fair treatment, and our own checklist (marked as ours).

@@ -522,6 +522,7 @@ ALL_PAGES = [
     ("probation-review-meeting-letter/", "Probation review meeting letter: what to say, and what Acas expects"),
     ("extend-probation-period/", "Extending a probation period: the rules, the timing and the letter"),
     ("probation-passed-letter/", "Probation passed letter: confirming it, and the new terms"),
+    ("probation-plan-for-new-starter/", "Probation plan for a new starter: what to set out on day one"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -4028,6 +4029,7 @@ g_pb = f"""
 <li><b>Keep a record.</b> Acas says managers should keep records of probation reviews and share them with the employee after each meeting.</li>
 <li><b>Off sick on the day?</b> Acas says the employer should rearrange the review.</li>
 <li><b>Inviting someone to a review?</b> See <a href="../probation-review-meeting-letter/">what to put in a probation review meeting letter</a>.</li>
+<li><b>Starting someone new?</b> See <a href="../probation-plan-for-new-starter/">what to set out in a probation plan</a>.</li>
 </ul>
 <p>Acas says a review is a chance to:</p>
 <ul>
@@ -4364,6 +4366,97 @@ guide("probation-passed-letter/",
       sources_html=(f'<p>Sources: Acas on <a href="{SRC["acas_probation"]}" rel="noopener">probation periods</a> and '
                     f'<a href="{SRC["acas_probation_process"]}" rel="noopener">following a fair process</a> (both read again on {PPL_CHECKED}), and on '
                     f'<a href="{SRC["acas_probation_reviews"]}" rel="noopener">probation reviews</a>. Checked on {PPL_CHECKED}. '
+                    f'The change on 1 January 2027 is also on <a href="{SRC["employer"]}" rel="noopener">business.gov.uk</a>, checked on {CHECKED}.</p>'))
+
+# ----- Guide: a probation plan for a new starter -----
+# Facts: the Acas pages "Probation periods" and "Following a fair process" (both "Last updated 7 October 2026") and
+# "What the written statement must include" (24 July 2025), read again at about 22:36 UTC on 1 December 2026.
+# The plan's order and the lists marked as ours are the site's own.
+PNP_CHECKED = "1 December 2026"
+g_pnp = f"""
+<h1>Probation plan for a new starter: what to set out on day one</h1>
+<p class="lead">A probation plan is the note you give a new starter at the start: what they need to show to pass, when you will review it, what training they get and who to go to. This page sets out what Acas says, what the written statement must already say about probation, and our own suggested plan. For employers in England, Scotland and Wales.</p>
+<dl class="facts">
+<div><dt>Probation by law?</dt><dd>Not required, any length</dd></div>
+<div><dt>In the written statement</dt><dd>Its length and conditions, by day one</dd></div>
+<div><dt>Reviews</dt><dd>Regular and structured, says Acas</dd></div>
+<div><dt>Protection from 2027</dt><dd>After 6 months, whatever the probation</dd></div>
+</dl>
+{shop.try_line(SITE_ID, "../")}
+
+<h2>What Acas says about the start</h2>
+<ul>
+<li><b>What probation is for.</b> Acas says a probation period is a time at the start of employment to check if someone is suitable for a job. It lets the employer assess the employee's performance, skills and fit, and lets the employee check the role is right for them.</li>
+<li><b>Clear expectations from the start.</b> Acas says employers should set out expectations for successfully completing probation, for example meeting targets and objectives, satisfactory attendance, and doing mandatory training.</li>
+<li><b>Regular reviews.</b> Acas says employers should make sure employees have regular structured probation reviews. See the <a href="../probation-review-meeting-letter/">probation review meeting letter</a>.</li>
+<li><b>Objectives and support.</b> Acas says managers might need to use the performance management process to set objectives with a new employee, and to help a new employee improve their performance.</li>
+<li><b>Any length.</b> Acas says there is no legal requirement to have a probation period, and that they can be any length. It says probations of 6 months or less might not be appropriate for all roles, and that technical or specialist roles might need longer.</li>
+</ul>
+
+<h2>What must already be in writing</h2>
+<ul>
+<li><b>The written statement.</b> Acas says the principal statement must be given on or before the first day of work, and must include any probation period, including its conditions and how long it is. See our page on the <a href="../written-statement-of-employment/">written statement of employment</a>.</li>
+<li><b>A policy counts only if you say so.</b> Acas says the terms and conditions of probation must be set out in the written statement or the contract, and that if they are in a policy, the employer must make this clear in the written statement or the contract.</li>
+<li><b>Rights from day one still apply.</b> Acas says day one employment rights apply during probation, for example the minimum wage, paid holiday and protection against discrimination, and that employees are entitled to sick pay during probation.</li>
+</ul>
+
+<h2>Your probation policy</h2>
+<p>Acas says a probation policy should include, among other things:</p>
+<ul>
+<li>conditions for passing probation</li>
+<li>when reviews happen</li>
+<li>expectations for performance and conduct</li>
+<li>details of any training the employer provides</li>
+<li>who to talk to if there are any problems</li>
+</ul>
+
+<h2>What to put in the plan: our own list</h2>
+<p>This is our suggested order. It is not official wording.</p>
+<ol>
+<li><b>The start date, the length of probation and the end date,</b> matching the written statement.</li>
+<li><b>Three to five objectives</b> for the role, each one you can see or measure.</li>
+<li><b>Attendance and conduct</b> you expect, in plain words.</li>
+<li><b>Training,</b> including anything mandatory, with dates.</li>
+<li><b>Review dates</b> written in now, for example at the end of month 1, month 3 and before the end date.</li>
+<li><b>Who their manager is,</b> and who else to talk to if there is a problem.</li>
+<li><b>What happens at the end:</b> a pass, an extension, or not passing, and how to appeal if your policy allows it.</li>
+<li><b>Both names and the date,</b> with a copy for each of you.</li>
+</ol>
+
+<h2>The plan and the 6-month rule</h2>
+<ul>
+<li><b>Different dates.</b> Acas says that from 1 January 2027 protection from unfair dismissal will become a right after 6 months of being in a job, and that someone will be protected if they already have at least 6 months' service on 1 January 2027. {NOT_YET}</li>
+<li><b>Probation does not change it.</b> Acas says the Employment Rights Act 2025 does not affect probation periods. Time in the job is what counts.</li>
+<li><b>No shortcut.</b> Acas says employers might want probation to end before someone gets protection from unfair dismissal, but that this does not avoid legal risks.</li>
+<li>The tool on our <a href="../probation-period-rules/">probation page</a> shows both dates for one person. When they pass, see the <a href="../probation-passed-letter/">probation passed letter</a>; if more time is needed, see <a href="../extend-probation-period/">extending a probation period</a>.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "Acas says employers should set out clear expectations for passing probation from the start and hold regular structured reviews. So the plan is a short document you both keep, a record of each review against it, and a note of each person's start date so you can see when the 6 months falls.", ["Probation plan for a new starter", "Probation review record", "Your probation wording: points to check", "Staff start dates tracker in Excel: who is protected, and from when"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>A set form for the plan.</b> Acas lists what to set out, not a template.</li>
+<li><b>How often to review.</b> Acas says regular and structured, and gives no number.</li>
+<li><b>How long probation should be.</b> Acas says it can be any length.</li>
+</ul>
+"""
+faq_pnp = [
+    ("What should a probation plan include?",
+     "Acas says employers should set out expectations for successfully completing probation, for example meeting targets and objectives, satisfactory attendance and doing mandatory training, and that a probation policy should cover when reviews happen, any training given and who to talk to if there are problems."),
+    ("Does probation have to be in the written statement?",
+     "Yes, if there is one. Acas says the principal statement, given on or before the first day of work, must include any probation period, including its conditions and how long it is."),
+    ("How long should a probation period be?",
+     "Acas says there is no legal requirement to have one and they can be any length. It says 6 months or less might not suit every role, and that technical or specialist roles might need longer."),
+    ("Does a probation period affect the 6-month unfair dismissal rule?",
+     "No. Acas says the Employment Rights Act 2025 does not affect probation periods, and that from 1 January 2027 protection from unfair dismissal will become a right after 6 months of being in a job."),
+]
+guide("probation-plan-for-new-starter/",
+      "Probation plan for a new starter: what to set out on day one",
+      "What Acas says to set out when a new starter begins probation: expectations, reviews, training and who to talk to, what the written statement must say, and our own suggested plan.",
+      g_pnp, faq_pnp, [], "", checked=PNP_CHECKED,
+      sources_html=(f'<p>Sources: Acas on <a href="{SRC["acas_probation"]}" rel="noopener">probation periods</a> and '
+                    f'<a href="{SRC["acas_probation_process"]}" rel="noopener">following a fair process</a>, and on '
+                    f'<a href="{SRC["acas_ws_include"]}" rel="noopener">what the written statement must include</a>. Checked on {PNP_CHECKED}. '
                     f'The change on 1 January 2027 is also on <a href="{SRC["employer"]}" rel="noopener">business.gov.uk</a>, checked on {CHECKED}.</p>'))
 
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
@@ -9798,6 +9891,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="probation-plan-for-new-starter/"><b>Probation plan for a new starter</b>For employers: what Acas says to set out on day one, what the written statement must say, and our own suggested plan. With the kit's plan.</a>
 <a href="probation-passed-letter/"><b>Probation passed letter</b>For employers: confirming it in writing, the new terms, what might change, and why the 6-month rule is a separate date. With the kit's letter.</a>
 <a href="disciplinary-meeting-invitation-letter/"><b>Disciplinary meeting invitation letter</b>For employers: what the Acas Code says the letter must cover, the right to bring someone, the 5 working days rule, and what to do if they do not come. With the kit's letter.</a>
 <a href="probation-dismissal-letter/"><b>Probation dismissal letter</b>For employers: dismissing in the first months of a job, the notice, what to put in the letter, appeals, and why the first 6 months matter from 2027. With the kit's letters.</a>

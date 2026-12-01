@@ -206,6 +206,7 @@ ALL_PAGES = [
     ("visitor-levy-exemptions-and-refunds/", "Visitor levy exemptions and refunds: who does not pay, place by place"),
     ("visitor-levy-records-and-returns/", "Visitor levy records and returns: what to keep and when to send it"),
     ("visitor-levy-penalties/", "Visitor levy penalties: what happens if you are late or get it wrong"),
+    ("visitor-levy-campsites-caravans-glamping-hostels/", "Campsites, caravan parks, glamping and hostels: does the visitor levy apply?"),
     ("visitor-levy-explained-for-guests/", "The visitor levy on your bill: a page for guests"),
     ("visitor-levy-dates/", "Visitor levy dates: every start day and return date, in order"),
     ("visitor-levy-latest-changes/", "What has changed: visitor levy news for hosts, newest first"),
@@ -588,7 +589,7 @@ st_body = f"""<h1>Stirling visitor levy: what hosts must do before {day(ST["star
 {ul(ST["covered"])}
 {says(ST_C, SQ["whole_area"])}
 <p>Small hosts are covered. The Information for Accommodation Providers says: "{e(SQ["ip_small"])}"</p>
-<p><b>Caravan sites.</b> The final scheme says: "{e(SQ["sc_pitches"])}"</p>
+<p><b>Caravan sites.</b> The final scheme says: "{e(SQ["sc_pitches"])}" Our page for <a href="../visitor-levy-campsites-caravans-glamping-hostels/">campsites, caravan parks, glamping and hostels</a> sets this beside the other schemes.</p>
 <p><b>If you do not charge for the stay.</b> The final scheme says: "{e(SQ["sc_no_charge"])}"</p>
 <h2 id="who-does-not-pay">Who does not pay, and how they get it back</h2>
 <p><b>You do not decide who is exempt.</b> {ST_C}: "{e(SQ["no_host_exemptions"])}" It adds: "{e(SQ["host_pays_if_not_charged"])}"</p>
@@ -893,6 +894,7 @@ wa_body = f"""<h1>Wales: the visitor levy, and the register every host must join
 <p><b>"{e(WAQ["higher_rate"].rstrip(":"))}"</b></p>
 {ul(WA["higher_rate_places"])}
 <h3 id="which-rate">Which rate applies to your place</h3>
+<p>Run a campsite, a caravan park, a glamping site or a hostel? Our page for <a href="../visitor-levy-campsites-caravans-glamping-hostels/">campsites, caravan parks, glamping and hostels</a> has worked sums for a tent pitch, a campervan pitch and a hostel.</p>
 <p>The technical guidance has a part on {a("wales_levy_tech_rates", "levy rates")} that settles the cases hosts ask about most.</p>
 <ul>
 <li><b>Tent pitches are the lower rate. Pitches for caravans, motorhomes and campervans are the higher rate.</b> "{e(WAQ["lt_tent_pitch"])}" "{e(WAQ["lt_motorhome_pitch"])}"</li>
@@ -1420,6 +1422,7 @@ home = f"""<h1>Does my place charge a visitor levy?</h1>
 <a href="airbnb-booking-com-vrbo-visitor-levy/"><b>Airbnb, Booking.com and Vrbo</b>What each company's own help page says it does about the levy, and what you must still do yourself.</a>
 <a href="what-the-visitor-levy-is-charged-on/"><b>What the levy is charged on</b>Breakfast, cleaning, parking, extras and commission: what counts in the price, with a sum for a rate that includes breakfast.</a>
 <a href="vat-and-the-visitor-levy/"><b>VAT and the levy</b>Is there VAT on the levy, and can the levy push a small host over the £90,000 VAT threshold? The official wording, the councils' examples and a sum.</a>
+<a href="visitor-levy-campsites-caravans-glamping-hostels/"><b>Campsites, caravan parks, glamping and hostels</b>Which kinds of place each levy covers, the lower Welsh rate for tents and shared rooms, and what is said about seasonal pitches and motorhomes.</a>
 <a href="visitor-levy-penalties/"><b>Penalties, place by place</b>What each council and the Welsh Revenue Authority say happens if you register late, miss a return or get the levy wrong.</a>
 <a href="visitor-levy-explained-for-guests/"><b>A page for your guests</b>Send it to a guest who asks why the levy is on the bill and whether they can claim it back.</a>
 <a href="visitor-levy-dates/"><b>Dates for your diary</b>Every start day and return date in order, with a calendar file for your phone.</a>
@@ -2576,6 +2579,118 @@ pn_faq = [
 guide("visitor-levy-penalties/", "Visitor levy penalties: late returns, late payment, not registering",
       "What happens if a host is late or gets the visitor levy wrong: Edinburgh's published penalty amounts, what Glasgow, Aberdeen, Stirling and West Dunbartonshire say, and the Welsh register penalties.",
       pn_body, pn_faq, PN["sources"])
+
+# ---------- Campsites, caravan parks, glamping and hostels ----------
+# Nothing new is read for this page: every line is already held under its own place.
+PH = facts["pitches_and_hostels"]
+PHV = facts["records_and_returns"]["quotes"]
+PHE = facts["england"]["quotes"]
+ph_lo = WA["lower_rate_pence"] / 100
+ph_hi = WA["higher_rate_pence"] / 100
+def ph_gbp(x): return f"£{x:,.2f}"
+def ph_p(x): return f"{int(round(x * 100))}p" if x < 1 else ph_gbp(x)
+ph_body = f"""<h1>Campsites, caravan parks, glamping and hostels: does the visitor levy apply?</h1>
+<p class="lead">In most schemes, yes. A paid pitch or a hostel bed is paid overnight accommodation. But the detail differs from place to place: Wales has a lower rate for tents and shared hostel rooms, seasonal pitches are mostly left out, and Fife's draft would leave tent pitches out altogether. This page puts what each official page says side by side. It was last checked on {CHECKED}.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Place</th><th>Campsites and caravan sites</th><th>Hostels</th><th>Rate</th></tr></thead>
+<tbody>
+<tr><td class="n"><a href="../edinburgh-visitor-levy/#covered">Edinburgh</a></td><td>Covered, including tent and campervan pitches</td><td>Covered</td><td>{ED["rate_percent"]}% of the price before VAT</td></tr>
+<tr><td class="n"><a href="../glasgow-visitor-levy/">Glasgow</a></td><td>Not named in the council's line</td><td>Covered</td><td>{GL["rate_percent"]}%</td></tr>
+<tr><td class="n"><a href="../aberdeen-visitor-levy/#covered">Aberdeen</a></td><td>Covered</td><td>Covered</td><td>{AB["rate_percent"]}%</td></tr>
+<tr><td class="n"><a href="../stirling-visitor-levy/#covered">Stirling</a></td><td>Covered. Seasonal pitches are not, unless sub-let</td><td>Covered</td><td>{ST["rate_percent"]}%</td></tr>
+<tr><td class="n"><a href="../west-dunbartonshire-visitor-levy/">West Dunbartonshire</a></td><td colspan="2">"all overnight accommodation"</td><td>{WD["rate_percent"]}%</td></tr>
+<tr><td class="n"><a href="../cardiff-visitor-levy/">Cardiff</a> (Welsh rates)</td><td>Tent pitch: {ph_p(ph_lo)} for each adult for each night. Caravan, motorhome or campervan pitch: {ph_gbp(ph_hi)} for each person</td><td>Shared room: {ph_p(ph_lo)} for each adult. Private room: {ph_gbp(ph_hi)} for each person</td><td>Fixed amounts</td></tr>
+</tbody></table></div>
+<p>The Scottish percentages are of what is paid for the accommodation, so on a pitch the levy is worked out on the pitch fee. Our page on <a href="../what-the-visitor-levy-is-charged-on/">what the levy is charged on</a> has the parts of a bill that are left out.</p>
+
+<h2 id="scotland">Scotland: what each council lists</h2>
+<p><b>Edinburgh.</b> In our words, the council's list of places that are covered includes {e(ED["covered"][5])}; {e(ED["covered"][1])}; and {e(ED["covered"][6])}.</p>
+<p><b>Aberdeen.</b> In our words, the council's list includes {e(AB["covered"][9])}, {e(AB["covered"][5])}, and {e(AB["covered"][7])}.</p>
+<p><b>Stirling.</b> The council says the levy cannot vary by type of accommodation. In our words, its list includes {e(ST["covered"][5])} and {e(ST["covered"][1])}.</p>
+<p><b>Glasgow.</b> {GL_C}: "{e(GQ["start"])}"</p>
+<p><b>West Dunbartonshire.</b> {WD_C}: "{e(WQ["small_hosts"])}"</p>
+<p><b>Parking.</b> Parking is one of the things left out of the sum, but {a("vs_faq_v2", "VisitScotland's FAQs")} word it this way: "{e(COQ["parking_exception"])}". So a space that is itself the place to stay overnight is not treated as an extra.</p>
+
+<h2 id="seasonal">Seasonal pitches</h2>
+<p>A pitch kept for a whole season is treated differently from a pitch booked for a few nights.</p>
+<ul>
+<li><b>Scotland.</b> VisitScotland's FAQs say: "{e(PHV["vs2_seasonal"])}"</li>
+<li><b>Stirling.</b> The final scheme says: "{e(SQ["sc_pitches"])}"</li>
+<li><b>Wales.</b> The Welsh Revenue Authority's guidance gives the example of a caravan owner whose agreement lets him keep his tourer on a pitch all season. "{e(WAQ["lt_seasonal"])}"</li>
+<li><b>Fife (a proposal only).</b> The draft scheme would leave out: "{e(FIQ["seasonal_pitches"])}"</li>
+</ul>
+
+<h2 id="sublet">A caravan or lodge you own on someone else's park</h2>
+<p>If you own a caravan or holiday home on a park and let it to visitors, the levy duties are yours, not the park's.</p>
+<ul>
+<li><b>Scotland.</b> VisitScotland's FAQs say: "{e(PHV["vs2_park_owner"])}"</li>
+<li><b>Wales.</b> "{e(WAQ["lt_private_caravans"])}" "{e(WAQ["lt_sublet"])}"</li>
+</ul>
+<p>In Wales that also means joining the register. Our <a href="../register-holiday-let-wales/">register checker</a> takes two minutes.</p>
+
+<h2 id="motorhomes">Motorhomes and campervans</h2>
+<p>The line the official pages draw is between a paid pitch and a stop on a journey.</p>
+<ul>
+<li><b>Edinburgh.</b> In our words, the council's list has {e(ED["covered"][5])}.</li>
+<li><b>Stirling.</b> The council's exemptions page says the levy is not charged at all for {e(ST["not_charged_at_all"][2])}.</li>
+<li><b>Wales.</b> "{e(WAQ["lt_motorhome_pitch"])}" And a tent beside the van does not change it: "{e(WAQ["lt_annexed"])}"</li>
+<li><b>Highland (a proposal only).</b> The council's questions and answers say: "{e(HLQ["motorhomes"])}" They also say "{e(HLQ["not_included"])}".</li>
+<li><b>Fife (a proposal only).</b> The draft goes further. In our words, it would leave out: {e(FI["left_out_in_our_words"][0])}</li>
+<li><b>Dundee (a proposal only).</b> The council's consultation papers say: "{e(DUQ["pitches"])}" They also say: "{e(DUQ["cruise_motorhomes"])}"</li>
+</ul>
+<p><b>A van or boat that stays put.</b> A vehicle or boat that is let as a place to stay and does not travel is covered. In our words, Edinburgh's list has {e(ED["covered"][6])}, and Aberdeen's has {e(AB["covered"][7])}.</p>
+
+<h2 id="wales">Wales: two rates, and which one a pitch or a bed gets</h2>
+<p>Welsh law fixes the amounts. So far only Cardiff will charge the levy, from {day(CA["start"])}. The Welsh Government's guide gives the lower rate as "{e(WAQ["lower_rate"].rstrip(":"))}":</p>
+{ul(WA["lower_rate_places"])}
+<p>And the higher rate as "{e(WAQ["higher_rate"].rstrip(":"))}":</p>
+{ul(WA["higher_rate_places"])}
+<p>The technical guidance on {a("wales_levy_tech_rates", "levy rates")} settles the cases in between:</p>
+<ul>
+<li><b>Tent pitches are the lower rate. Caravan, motorhome and campervan pitches are the higher rate.</b> "{e(WAQ["lt_tent_pitch"])}"</li>
+<li><b>Glamping is the higher rate.</b> "{e(WAQ["lt_glamping"])}"</li>
+<li><b>A private room in a hostel is the higher rate.</b> "{e(WAQ["lt_private_room"])}"</li>
+<li><b>A group that books a whole hostel or bunkhouse stays at the lower rate.</b> "{e(WAQ["lt_group_books"])}"</li>
+<li><b>Under-18s are not counted at the lower rate.</b> "{e(WAQ["lt_under18_first"])}"</li>
+<li><b>If you have both kinds, keep them apart in your records.</b> "{e(WAQ["lt_both_rates_records"])}"</li>
+</ul>
+<h3 id="sums">Four sums</h3>
+<p>These sums are our own, worked from the two Welsh rates.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Booking</th><th>Sum</th><th>Levy</th></tr></thead>
+<tbody>
+<tr><td>Two adults and two children under 18 in a tent, 3 nights</td><td>2 adults x {ph_p(ph_lo)} x 3 nights</td><td class="n">{ph_gbp(2 * ph_lo * 3)}</td></tr>
+<tr><td>The same family on a campervan pitch, 3 nights</td><td>4 people x {ph_gbp(ph_hi)} x 3 nights</td><td class="n">{ph_gbp(4 * ph_hi * 3)}</td></tr>
+<tr><td>Six adults in a shared hostel room, 2 nights</td><td>6 adults x {ph_p(ph_lo)} x 2 nights</td><td class="n">{ph_gbp(6 * ph_lo * 2)}</td></tr>
+<tr><td>Two adults in a glamping pod, 2 nights</td><td>2 people x {ph_gbp(ph_hi)} x 2 nights</td><td class="n">{ph_gbp(2 * ph_hi * 2)}</td></tr>
+</tbody></table></div>
+<p>The <a href="../visitor-levy-calculator/">levy calculator</a> works out any stay, and the <a href="../wales-visitor-levy-and-register/#which-rate">Wales guide</a> has the rest of the rules.</p>
+
+<h2 id="proposals">Places that are only proposing a levy</h2>
+<p>Nothing is decided in these places.</p>
+<ul>
+<li><b><a href="../highland-visitor-levy/">Highland</a>.</b> A fixed amount is proposed. The draft scheme says: "{e(HLQ["draft_rate"])}" The council's questions and answers give the lower amount as "{e(HLQ["faq_low"])}", so the two papers differ on hostels.</li>
+<li><b><a href="../fife-visitor-levy/">Fife</a>.</b> The draft would leave out "{e(FIQ["tent_pitches"])}" In our words, it would cover: {e(FI["covered_in_our_words"][1])}</li>
+<li><b><a href="../falkirk-visitor-levy/">Falkirk</a>.</b> In our words, the draft would cover: {e(FK["covered_in_our_words"][2])}</li>
+<li><b><a href="../england-visitor-levy-and-register/">England</a>.</b> There is no law yet. The government's response to its consultation says: "{e(PHE["local_exempt"])}". The examples it gives are "{e(PHE["local_examples"])}".</li>
+</ul>
+
+<h2 id="not-said">What the pages we read do not say</h2>
+{ul(PH["pages_do_not_say"])}
+<p>If you run a campsite or caravan park in Glasgow or West Dunbartonshire, ask the council before you rely on this page.</p>
+"""
+ph_faq = [
+    ("Does the visitor levy apply to campsites?", "In most schemes, yes. Edinburgh's list of covered places includes caravan sites and campsites, including tent and campervan pitches, and Aberdeen's and Stirling's lists include them too. In Wales a tent pitch is charged the lower rate. Fife's draft scheme, which is only a proposal, would leave tent pitches out."),
+    ("Is there a visitor levy on a motorhome or campervan?", "On a paid pitch, yes in most schemes. Edinburgh's list includes campervan pitches, and in Wales a pitch for a motorhome is charged the higher rate. Stirling's exemptions page says the levy is not charged for a campervan or motorhome when it is not on a campsite or caravan park."),
+    ("Do seasonal pitches pay the visitor levy?", "Mostly not. VisitScotland's FAQs say seasonal touring pitches are not in scope. Stirling's final scheme says seasonal pitches are not eligible unless they are sub-let to another visitor for an overnight stay."),
+    ("What is the Welsh visitor levy on a tent pitch?", f"The lower rate: {ph_p(ph_lo)} for each adult for each night. Under-18s are not counted at the lower rate. So far only Cardiff will charge the levy, from 1 April 2027."),
+    ("Is glamping charged the lower rate in Wales?", f"No. The Welsh Revenue Authority's guidance says the higher rate applies to a glamping pod, shepherd's hut, yurt or similar. That is {ph_gbp(ph_hi)} for each person for each night."),
+    ("What is the Welsh visitor levy in a hostel?", f"A shared room is the lower rate, {ph_p(ph_lo)} for each adult for each night. A private room is the higher rate, {ph_gbp(ph_hi)} for each person. A group that books a whole hostel stays at the lower rate."),
+    ("I own a static caravan on a park and let it out. Who deals with the levy?", "You do. VisitScotland's FAQs say the caravan or holiday home owner is the accommodation provider and the liable person. In Wales the guidance says the provider responsible for a sub-let caravan must meet the registration and levy requirements."),
+]
+guide("visitor-levy-campsites-caravans-glamping-hostels/", "Visitor levy for campsites, caravan parks, glamping and hostels",
+      "Which kinds of place each visitor levy covers: tent, caravan and motorhome pitches, seasonal pitches, glamping and hostels in Edinburgh, Aberdeen, Stirling, Glasgow and Wales, with the lower Welsh rate.",
+      ph_body, ph_faq, PH["sources"])
 
 # ---------- Exemptions and refunds, side by side ----------
 # Built only from what each place's own section of facts.json already holds. No new facts live here.

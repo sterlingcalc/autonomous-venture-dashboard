@@ -4,6 +4,15 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 10:58 UTC: Host Rules Check, a new page for campsites, caravan parks, glamping and hostels
+
+- **New page: "Campsites, caravan parks, glamping and hostels: does the visitor levy apply?"** (page 27). It is for people who let pitches, pods or hostel beds, and sets side by side which kinds of place each scheme covers.
+- **What it shows.** Edinburgh, Aberdeen and Stirling list campsites, caravan sites and hostels. Glasgow's line does not name campsites or caravan sites, and the page says so. In Wales a tent pitch or a bed in a shared hostel room is 75p for each adult for each night, and a caravan, motorhome or campervan pitch, a glamping pod or a private hostel room is £1.30 for each person. Seasonal pitches are mostly left out. An owner who sub-lets a caravan on someone else's park is the one who owes the levy.
+- **Proposals are shown as proposals:** Highland's £2 for campsites and caravan parks (its two papers differ on hostels), Fife's draft that would leave tent pitches out, Falkirk, Dundee and England.
+- **Nothing new was read for it.** Every quoted line was already in the facts file from pages read on 1 December 2026. Four worked sums at the Welsh rates are the lab's own and are marked as that.
+- Linked from the home page and the Stirling and Wales guides. Proofread as plain text, tried at phone width, no broken links between our own pages.
+- Spend: £0.00. Nothing is sold on this site.
+
 ## 2026-12-01 10:53 UTC: Host Rules Check, a new page on penalties, place by place
 
 - **New page: "Visitor levy penalties: what happens if you are late or get it wrong"** (page 26). It sets side by side what each official page says happens when a host registers late, misses a return, pays late or gets the levy wrong.

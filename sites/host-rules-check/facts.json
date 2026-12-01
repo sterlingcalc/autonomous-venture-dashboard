@@ -3570,5 +3570,36 @@
       "Edinburgh's penalty paper has no date on it, and the council's page calls it a list of potential penalties.",
       "The Welsh Government's guide gives no amounts for late levy returns or late payment. It says guidance on penalties and fines is being prepared."
     ]
+  },
+  "pitches_and_hostels": {
+    "_read": "2026-12-01",
+    "_about": "The page for campsites, caravan parks, glamping and hostels. Every quoted line and every list is held under the place it belongs to. Nothing new was read for this page. The sums are the lab's own, worked from the Welsh rates in 'wales'.",
+    "sources": [
+      "edin_guide",
+      "glasgow_main",
+      "aberdeen_main",
+      "stirling_details",
+      "stirling_exemptions",
+      "stirling_scheme_pdf",
+      "wdc_main",
+      "vs_faq_v2",
+      "wales_how_much",
+      "wales_levy_tech_rates",
+      "wales_levy_tech_accommodation",
+      "wales_levy_tech_overnight",
+      "cardiff_council",
+      "highland_faq",
+      "highland_draft_scheme",
+      "fife_draft_scheme",
+      "falkirk_draft_scheme",
+      "dundee_consultation",
+      "dundee_faq",
+      "eng_response"
+    ],
+    "pages_do_not_say": [
+      "Glasgow City Council's line names hotels, hostels, guest houses, bed and breakfasts and self-catering accommodation. It does not name campsites or caravan sites.",
+      "We have taken no list of kinds of accommodation from West Dunbartonshire Council's page. It says the levy will apply to all overnight accommodation.",
+      "Outside Wales, the lines we hold do not give a different rate for a tent pitch or a hostel bed in any scheme that has been agreed. Each agreed Scottish scheme is one percentage."
+    ]
   }
 }

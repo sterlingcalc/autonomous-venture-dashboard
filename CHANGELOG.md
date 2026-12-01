@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 1 Dec 2026, 23:55 UTC: Job Rights Check page on TUPE for small employers
+
+- **New page for small employers:** [TUPE for small employers](https://jobrightscheck.co.uk/tupe-for-small-employers/). Acas's and GOV.UK's TUPE pages were read today: when TUPE applies, who transfers on the same terms, informing and consulting (directly, for small employers), the staff information due 28 days before, and why terms cannot be changed or staff dismissed because of the transfer.
+- A free tool shows the 28-day date. Our checklist is marked as ours, and the kit box says plainly that the kit has no TUPE letter.
+- Linked from the home page and every page's list. Proofread and tried at phone size.
+- Next for Job Rights Check: employing young workers and school-age children.
+
 ## 1 Dec 2026, 23:53 UTC: Fair Notice page on rent repayment orders
 
 - **New page for landlords:** [Rent repayment orders](https://fairnoticecheck.co.uk/rent-repayment-orders/). The government's guide to the Renters' Rights Act and its roadmap were read today: what an order is, the offences that can lead to one (including the new offence of misusing a possession ground), the most doubling to 24 months' rent, 24 months to apply, superior landlords and repeat offenders, and the 1 May 2026 start.

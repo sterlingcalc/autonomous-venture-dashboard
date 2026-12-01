@@ -2114,6 +2114,56 @@
       "url": "https://www.acas.org.uk/lay-offs-and-short-time-working/applying-for-redundancy-pay",
       "name": "Acas: lay-offs and short-time working, applying for redundancy pay",
       "page_date": "Last updated 7 April 2026"
+    },
+    "acas_tupe": {
+      "url": "https://www.acas.org.uk/tupe/advice-for-employers-and-employees",
+      "name": "Acas: TUPE, advice for employers and employees",
+      "page_date": "Last updated 23 February 2026"
+    },
+    "acas_tupe_consult": {
+      "url": "https://www.acas.org.uk/tupe/advice-for-employers-and-employees/how-your-employer-should-inform-and-consult-you-during-tupe",
+      "name": "Acas: TUPE, informing and consulting",
+      "page_date": "Last updated 23 February 2026"
+    },
+    "acas_tupe_eli": {
+      "url": "https://www.acas.org.uk/tupe/advice-for-employers-and-employees/employee-liability-information",
+      "name": "Acas: TUPE, employee liability information",
+      "page_date": "Last updated 23 February 2026"
+    },
+    "acas_tupe_object": {
+      "url": "https://www.acas.org.uk/tupe/advice-for-employers-and-employees/if-employees-do-not-want-to-transfer",
+      "name": "Acas: TUPE, if employees do not want to transfer",
+      "page_date": "Last updated 23 February 2026"
+    },
+    "acas_tupe_change": {
+      "url": "https://www.acas.org.uk/tupe/advice-for-employers-and-employees/changing-your-employment-contract-after-a-tupe-transfer",
+      "name": "Acas: TUPE, changing the contract after a transfer",
+      "page_date": "Last updated 23 February 2026"
+    },
+    "acas_tupe_red": {
+      "url": "https://www.acas.org.uk/managing-redundancies-in-a-tupe-transfer",
+      "name": "Acas: managing redundancies in a TUPE transfer",
+      "page_date": "Last updated 24 September 2024"
+    },
+    "govuk_tupe": {
+      "url": "https://www.gov.uk/transfers-takeovers",
+      "name": "GOV.UK: business transfers, takeovers and TUPE",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_tupe_consult": {
+      "url": "https://www.gov.uk/transfers-takeovers/consulting-and-informing",
+      "name": "GOV.UK: TUPE, consulting and informing",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_tupe_contracts": {
+      "url": "https://www.gov.uk/transfers-takeovers/transfers-of-employment-contracts",
+      "name": "GOV.UK: TUPE, transfers of employment contracts",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_tupe_info": {
+      "url": "https://www.gov.uk/transfers-takeovers/information-about-employees-during-transfers",
+      "name": "GOV.UK: TUPE, information about employees",
+      "page_date": "No date shown on the page"
     }
   },
   "unfair_dismissal": {

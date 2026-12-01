@@ -537,6 +537,7 @@ ALL_PAGES = [
     ("employee-references/", "Giving a reference for a former employee: what small employers can say"),
     ("managing-staff-holiday-requests/", "Managing staff holiday requests: notice, refusing and carrying over"),
     ("lay-offs-and-short-time-working/", "Lay-offs and short-time working: the rules for small employers"),
+    ("tupe-for-small-employers/", "TUPE for small employers: buying or selling a business with staff"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -5988,6 +5989,133 @@ guide("lay-offs-and-short-time-working/",
                     f'<a href="{SRC["acas_layoff"]}" rel="noopener">how lay-offs and short-time working work</a> and '
                     f'<a href="{SRC["acas_layoff_red"]}" rel="noopener">applying for redundancy pay</a> (last updated 7 April 2026). Checked on {LO_CHECKED}.</p>'))
 
+
+# ----- Guide: TUPE for small employers -----
+# Facts: Acas "TUPE" (six pages, last updated 23 February 2026, and its TUPE redundancy page, 24 September 2024) and
+# GOV.UK "Business transfers, takeovers and TUPE" (four sections), read at about 23:56 UTC on 1 December 2026.
+# The tool counts 28 days back from the transfer day. Our list is ours.
+TU_CHECKED = "1 December 2026"
+TU_JS = DATE_JS + """
+(function(){
+var $=function(i){return document.getElementById(i);};
+$('tugo').addEventListener('click',function(){
+  var d=parseDay($('tudate').value),out=$('tuout');
+  if(!d){out.innerHTML='<div class="result warn"><div class="big">Please enter the transfer date.</div></div>';return;}
+  out.innerHTML='<div class="result"><div class="big">Employee liability information by '+nice(addDays(d,-28))+'</div><ul>'+
+   '<li>Acas says the old employer must give it to the new employer at least 28 days before the transfer date. GOV.UK says at least 4 weeks.</li>'+
+   '<li>Informing and consulting staff must happen before the transfer. The pages we read give no set number of days, so start as early as you can.</li>'+
+   '<li>Our own count.</li></ul></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+"""
+g_tu = f"""
+<h1>TUPE for small employers: buying or selling a business with staff</h1>
+<p class="lead">When a business, part of a business or a service contract moves to a new employer, the staff who work in it usually move too, on the same terms. This is TUPE. This page sets out what Acas and GOV.UK say small employers must do, with a tool for the 28-day deadline. For employers in England, Scotland and Wales.</p>
+<dl class="facts">
+<div><dt>Who moves</dt><dd>Everyone assigned to the part that transfers</dd></div>
+<div><dt>Their terms</dt><dd>The same, and their service is not broken</dd></div>
+<div><dt>Staff information</dt><dd>To the new employer at least 28 days before</dd></div>
+<div><dt>Small employers</dt><dd>Can inform and consult staff directly</dd></div>
+</dl>
+{shop.try_line(SITE_ID, "../")}
+
+<h2>When TUPE applies</h2>
+<ul>
+<li>GOV.UK says there are 2 types of transfer: business transfers, where "a business or part of a business moves from one employer to another", and service provision changes, where contracts are taken over.</li>
+<li>It says: "The size of the business does not matter."</li>
+<li><b>Share sales.</b> Acas says: "TUPE is not likely to apply if it's a transfer of shares or equipment only."</li>
+</ul>
+
+<h2>Who transfers, and on what terms</h2>
+<ul>
+<li>Acas says: "All employees assigned to the business, or part of the business, that's transferring will automatically transfer with it." It says: "An employer cannot choose which employees they want to transfer."</li>
+<li>GOV.UK says the new employer takes over the employees' contracts, including all the previous terms and conditions, and that their start date stays the same, so continuous employment is not broken. See <a href="../continuous-employment-six-months/">continuous employment</a>.</li>
+<li><b>Pensions.</b> GOV.UK says pension rights earned up to the transfer are protected, but the new employer does not have to continue an identical pension.</li>
+</ul>
+
+<h2>Informing and consulting</h2>
+<ul>
+<li>Acas says: "By law, both the old and new employers must inform and consult before a TUPE transfer."</li>
+<li>GOV.UK says employers must tell the trade union or employee representatives that the transfer is happening, when and why, how it will affect staff, whether there will be any reorganisation, and how many agency workers are used.</li>
+<li><b>Small employers.</b> GOV.UK says that for transfers completing on or after 1 July 2024, employers can inform and consult staff directly if they have fewer than 50 employees or are transferring fewer than 10 employees. Otherwise, without a union, representatives must be elected.</li>
+<li>GOV.UK says: "Employers can be penalised if they do not do this."</li>
+</ul>
+
+<h2>Employee liability information</h2>
+<ul>
+<li>Acas says it includes each employee's name and age, their written statement of employment particulars, disciplinary and grievance records from the last 2 years, collective agreements, and claims made or likely in the last 2 years.</li>
+<li>It says: "The old employer must give employee liability information to the new employer at least 28 days before the transfer date."</li>
+<li>Acas says that if this goes wrong, the new employer could get compensation of at least £500 for each employee with missing or wrong information.</li>
+</ul>
+
+<div class="card" id="tu-tool">
+<h2 style="margin-top:0">Work out the 28-day deadline</h2>
+<label for="tudate">The transfer date</label>
+<input type="date" id="tudate">
+<button id="tugo" type="button">Show the date</button>
+<div id="tuout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h2>Changing terms and dismissals</h2>
+<ul>
+<li><b>Terms.</b> GOV.UK says: "The new employer cannot change an employee's terms and conditions if the reason is the transfer itself." It says a change may be possible for an economic, technical or organisational reason involving changes in the workforce, and the employee needs to agree. See <a href="../changes-to-employment-contract/">changes to an employment contract</a>.</li>
+<li><b>Dismissals.</b> GOV.UK says: "The new employer cannot make employees redundant just because they were transferred from another employer." Acas says redundancy without a valid economic, technical or organisational reason will be an automatic unfair dismissal, and that an employer cannot make redundancies before a transfer for reasons that relate to it.</li>
+<li><b>Service needed.</b> Acas says that to claim, the employee must have 2 years' continuous service. From 1 January 2027 the qualifying period for ordinary unfair dismissal is due to fall to 6 months: see <a href="../employers-unfair-dismissal-2027/">what small employers should do before 1 January 2027</a>.</li>
+</ul>
+
+<h2>If someone does not want to move</h2>
+<ul>
+<li>Acas says: "If employees do not want to transfer to the new employer, they can refuse." It says they cannot usually then claim redundancy pay or unfair dismissal.</li>
+<li>GOV.UK says that if working conditions are significantly worse because of the transfer, they can object, or resign and claim unfair dismissal.</li>
+</ul>
+
+<h2>Our own checklist</h2>
+<p>No official page gives these steps in this order. They are our own suggestions.</p>
+<ol>
+<li>Work out early whether TUPE applies, and who is assigned to the part that moves.</li>
+<li>Agree a timetable with the other employer, with the 28-day date in it.</li>
+<li>Tell staff in writing what is happening, when and why, and meet them.</li>
+<li>Do not change terms or dismiss anyone because of the transfer.</li>
+<li>Keep copies of everything you sent and when.</li>
+</ol>
+
+{shop.writing(SITE_ID, "../", "The new employer takes on each person's start date, and Acas says the information handed over includes written statements and recent disciplinary and grievance records. The kit has no TUPE letter, but its staff tracker keeps start dates and who is protected from when, and its meeting notes record what was said.", ["Staff start dates tracker in Excel: who is protected, and from when", "Formal meeting notes"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>How long before</b> the transfer informing and consulting must start.</li>
+<li><b>The award</b> for failing to inform and consult. GOV.UK says only that employers can be penalised.</li>
+</ul>
+"""
+faq_tu = [
+    ("Does TUPE apply to a small business?",
+     "GOV.UK says the size of the business does not matter. TUPE covers business transfers and service provision changes. Acas says it is not likely to apply to a transfer of shares or equipment only."),
+    ("Who transfers under TUPE?",
+     "Acas says all employees assigned to the business, or the part that is transferring, move automatically, and the employer cannot choose which ones."),
+    ("When must employee liability information be given?",
+     "Acas says the old employer must give it to the new employer at least 28 days before the transfer date."),
+    ("Can a small employer consult staff directly?",
+     "GOV.UK says that for transfers completing on or after 1 July 2024, employers can inform and consult directly if they have fewer than 50 employees or are transferring fewer than 10 employees."),
+    ("Can the new employer change terms after a TUPE transfer?",
+     "GOV.UK says not if the reason is the transfer itself. A change may be possible for an economic, technical or organisational reason involving changes in the workforce, and the employee needs to agree."),
+]
+guide("tupe-for-small-employers/",
+      "TUPE for small employers: buying or selling a business with staff",
+      "For small employers: what Acas and GOV.UK say about TUPE, who transfers, informing and consulting staff directly, employee liability information 28 days before, changing terms, dismissals and objecting. With a date tool.",
+      g_tu, faq_tu, [], TU_JS, checked=TU_CHECKED,
+      sources_html=(f'<p>Sources: Acas on <a href="{SRC["acas_tupe"]}" rel="noopener">TUPE</a>, '
+                    f'<a href="{SRC["acas_tupe_consult"]}" rel="noopener">informing and consulting</a>, '
+                    f'<a href="{SRC["acas_tupe_eli"]}" rel="noopener">employee liability information</a>, '
+                    f'<a href="{SRC["acas_tupe_object"]}" rel="noopener">employees who do not want to transfer</a> and '
+                    f'<a href="{SRC["acas_tupe_change"]}" rel="noopener">changing the contract</a> (each last updated 23 February 2026), and '
+                    f'<a href="{SRC["acas_tupe_red"]}" rel="noopener">redundancies in a TUPE transfer</a> (24 September 2024); and GOV.UK on '
+                    f'<a href="{SRC["govuk_tupe"]}" rel="noopener">business transfers and TUPE</a>, '
+                    f'<a href="{SRC["govuk_tupe_consult"]}" rel="noopener">consulting and informing</a>, '
+                    f'<a href="{SRC["govuk_tupe_contracts"]}" rel="noopener">employment contracts</a> and '
+                    f'<a href="{SRC["govuk_tupe_info"]}" rel="noopener">information about employees</a>. Checked on {TU_CHECKED}.</p>'))
+
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
 # procedures, three parts of the Acas step-by-step guide, the Acas pages about the updated Code, and four GOV.UK pages.
@@ -11420,6 +11548,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="tupe-for-small-employers/"><b>TUPE for small employers</b>Buying or selling a business with staff: who transfers, consulting, the 28-day staff information and changing terms. With a tool.</a>
 <a href="lay-offs-and-short-time-working/"><b>Lay-offs and short-time working</b>For small employers: when it is allowed, guarantee pay of up to £41 a day, and redundancy claims. With a tool.</a>
 <a href="managing-staff-holiday-requests/"><b>Staff holiday requests</b>For small employers: notice to ask and to refuse, setting holiday at Christmas, carrying over and leaving. With a tool.</a>
 <a href="employee-references/"><b>Giving a reference</b>For small employers: whether you must, what it must be, sickness, discipline and discrimination. With a tick list.</a>

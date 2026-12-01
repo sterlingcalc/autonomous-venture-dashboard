@@ -2505,6 +2505,7 @@ $('depgo').addEventListener('click',function(){
 <ul>
 <li><b>A repayment plan in writing:</b> the amount owed, the extra amount to be paid, the dates, and that the normal rent is still due. This is our suggestion: GOV.UK says that, where less than 3 months' rent is owed, a court can refuse eviction on conditions such as regular payments to clear the arrears.</li>
 <li><b>The three reasons for a notice:</b> Ground 8 (at least 3 months' rent owed if paid monthly, or 13 weeks' rent if paid weekly or fortnightly, both when the notice is given and at the hearing), Ground 10 (some rent owed) and Ground 11 (rent often paid late). All need at least 4 weeks' notice on Form 3A. See <a href="../rent-arrears-eviction/">eviction for rent arrears</a>.</li>
+<li>The last letter before a notice: <a href="../final-rent-arrears-letter/">final rent arrears letter</a>.</li>
 <li>Every step in order, from the first letter to the court: <a href="../rent-arrears-steps-for-landlords/">unpaid rent, step by step</a>.</li>
 </ul>
 
@@ -2888,6 +2889,91 @@ $('depgo').addEventListener('click',function(){
                  "No. GOV.UK says you cannot tell your tenant how they should give their notice. It must be in writing, for example by letter, email or text.")],
         "sources": [(SRC_LEAVE, "If your tenant wants to leave: a guide for landlords")],
     },
+    {
+        "path": "final-rent-arrears-letter/",
+        "short": "Final rent arrears letter",
+        "card": "For landlords: the last letter before a notice for unpaid rent. What GOV.UK says about eviction for arrears, Universal Credit, the court, and what to put in the letter.",
+        "title": "Final rent arrears letter before a Form 3A notice (England)",
+        "desc": "For private landlords in England: what to put in the last letter about unpaid rent before a notice, the 3 months' rent test, Universal Credit, what a court can do, and what a letter must not say.",
+        "h1": "Final rent arrears letter: before you give notice",
+        "lead": "If friendly reminders have not worked, a last letter before a notice gives the tenant a clear picture and one more chance to pay or agree a plan. No official page says you must send one, so this guide sets out what GOV.UK says about eviction for arrears, and our own suggestions for the letter.",
+        "checked": "1 December 2026",
+        "checked_iso": "2026-12-01",
+        "facts": [("Letter required?", "No official page says so"),
+                  ("Notice for arrears", "Form 3A, at least 4 weeks"),
+                  ("Court approves eviction", "Rent 3 months late (13 weeks if weekly)"),
+                  ("Universal Credit", "Payment to you possible at 2 months owed")],
+        "tool": "",
+        "js": "",
+        "body": f"""
+<p>This guide is written for landlords. If you are a tenant who owes rent, start with <a href="../rent-arrears-eviction/">eviction for rent arrears</a>, and get free advice from Shelter or Citizens Advice as soon as you can.</p>
+
+<h2>Before you write: the breathing space check</h2>
+<p>If you have been told the tenant is in a breathing space, the government's guidance for creditors limits contact about rent owed up to the day it started. See <a href="../rent-arrears-letter-to-tenant/">the first rent arrears letter</a> for what it stops, and what it does not.</p>
+
+<h2>What GOV.UK says about eviction for rent arrears</h2>
+<ul>
+<li><b>A section 8 notice.</b> GOV.UK's page on rent arrears tells tenants that a landlord needs to use a section 8 notice, which since 1 May 2026 is Form 3A, and must give 4 weeks' notice to move out if the tenant is in rent arrears or frequently in rent arrears.</li>
+<li><b>When a court approves it.</b> GOV.UK says a court will approve eviction if rent is 3 months late for rent paid monthly, or 13 weeks late for rent paid weekly or fortnightly.</li>
+<li><b>Less than that.</b> GOV.UK says that if the rent is not that late, the court will consider whether eviction would be "reasonable and proportionate". It says a court can decide not to approve the eviction but set conditions, such as paying an amount regularly to clear the arrears.</li>
+<li><b>Only a court can end it.</b> A notice does not make a tenant leave. If they stay, you have to apply to a court. See <a href="../how-to-give-form-3a-notice/">how to give a Form 3A notice</a>.</li>
+</ul>
+
+<h2>Universal Credit</h2>
+<ul>
+<li><b>Paid straight to you.</b> GOV.UK says that if the tenant gets Universal Credit and is at least 2 months late on rent, the tenant or the landlord can ask for the rent to be paid straight to the landlord. It calls this an Alternative Payment Arrangement.</li>
+<li><b>Arrears the court may ignore.</b> GOV.UK tells tenants who owe at least 3 months' rent that the court may ignore arrears where they have been assessed as entitled to a Universal Credit element for housing and have not received what they were supposed to get.</li>
+<li>So check with the tenant whether a benefit payment is late before you count the arrears. More on asking for payment to you: <a href="../rent-arrears-steps-for-landlords/">unpaid rent, step by step</a>.</li>
+</ul>
+
+<h2>What to put in a final letter: our own list</h2>
+<p>No official page says what this letter must contain, or that you must send it. This list is our own suggestion.</p>
+<ol>
+<li><b>The figures:</b> each missed payment with its date, anything received, and the total owed today. Enclose a rent statement.</li>
+<li><b>The earlier letters</b> and their dates.</li>
+<li><b>A last offer:</b> a date to pay in full, or to agree a written plan to clear what is owed alongside the normal rent.</li>
+<li><b>What you may do next, stated plainly:</b> that you may give notice on Form 3A naming the rent arrears reasons, with at least 4 weeks' notice, and that only a court can decide whether the tenancy ends.</li>
+<li><b>Universal Credit:</b> if they get it, that you can ask for the rent to be paid to you.</li>
+<li><b>Where to get help.</b> GOV.UK tells tenants in arrears they can speak to a debt adviser, get advice from MoneyHelper, Shelter or Citizens Advice, and apply for a discretionary housing payment.</li>
+<li><b>Your contact details,</b> and a copy kept with the date it was sent.</li>
+</ol>
+
+<h2>What a letter must not do</h2>
+<ul>
+<li><b>Say they must be out by a date.</b> Only a court can order a tenant to leave.</li>
+<li><b>Threaten to change the locks or remove them.</b> GOV.UK says illegal eviction is a criminal offence.</li>
+<li><b>Stand in for the notice.</b> A letter is not Form 3A.</li>
+</ul>
+
+<h2>The evidence a court asks for</h2>
+<ul>
+<li>The government's guide on repossessing a privately rented home lists a statement showing rent owed by the tenant as evidence.</li>
+<li>For a claim only about rent, it points to the Possession Claim Online service, and says you need to give proof of payments due and received for up to two years.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "No official page says a landlord must write before giving notice for arrears. But the court asks for a statement of rent owed and proof of payments due and received, and GOV.UK says a court can set conditions such as regular payments. So the writing that helps is a clear last letter, a plan in writing if you agree one, and a log of every payment.", ["Three letters, from a friendly reminder to the last one before a notice", "Repayment plan agreement", "Arrears log in Excel that works out the 3 months' rent test for you", "Checklist before you give Form 3A"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li>That a private landlord must send a letter before giving notice for arrears.</li>
+<li>How long to wait after the last letter.</li>
+<li>Set wording for the letter.</li>
+</ul>
+""",
+        "faq": [("Do I have to send a final letter before giving notice for rent arrears?",
+                 "The official pages we read do not say a private landlord must. A last letter is our suggestion. A notice for rent arrears is given on Form 3A, and GOV.UK says the landlord must give 4 weeks' notice."),
+                ("How much rent must be owed for a court to approve eviction?",
+                 "GOV.UK says a court will approve eviction if rent is 3 months late for rent paid monthly, or 13 weeks late for rent paid weekly or fortnightly. If it is not that late, the court considers whether eviction would be reasonable and proportionate."),
+                ("Can I get the tenant's Universal Credit paid to me?",
+                 "GOV.UK says that if the tenant gets Universal Credit and is at least 2 months late on rent, the tenant or the landlord can ask for the rent to be paid straight to the landlord, called an Alternative Payment Arrangement."),
+                ("What should a final rent arrears letter say?",
+                 "Our suggestion: the figures with a rent statement, the earlier letters, a last date to pay or agree a plan, that you may give notice on Form 3A and only a court can end the tenancy, and where the tenant can get help."),
+                ("Can the letter tell the tenant to leave?",
+                 "No. Only a court can order a tenant to leave, and GOV.UK says illegal eviction is a criminal offence.")],
+        "sources": [(SRC_PR_ARREARS, "Private renting: rent arrears"),
+                    (SRC_REPOSSESS, "Repossessing your privately rented property after 1 May 2026"),
+                    (SRC_BREATHING, "Debt Respite Scheme (Breathing Space) guidance for creditors")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -3224,7 +3310,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"landlord-checklist-renters-rights-act/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 22:35 UTC: Fair Notice page on the final rent arrears letter
+
+- **New page for landlords:** [Final rent arrears letter before a Form 3A notice](https://fairnoticecheck.co.uk/final-rent-arrears-letter/). What GOV.UK says about eviction for rent arrears, Universal Credit (payment to the landlord at 2 months, and arrears a court may ignore), the evidence a court asks for, what a letter must not do, and our own list for the letter (marked as ours).
+- **Checked today:** GOV.UK "Private renting: rent arrears" and the guide on repossessing a privately rented home, each read again word for word.
+- **Leads to the pack:** "What to put in writing" names four pack files and links to the sales page. Linked from the first arrears letter page. The sitemap changed, so search engines are told by the usual workflow.
+- **Next on this line:** a rent arrears repayment plan in writing, and the landlord's side of a rent tribunal challenge.
+
 ## 2026-12-01 22:29 UTC: what happens after a site reaches £100
 
 - The owner added one more standing rule: once any site reaches £100 of net profit, the lab is free to build any type of online business (never fossil fuels, weapons, gambling or alcohol), inside the lab capital that is left (£487.40 today).

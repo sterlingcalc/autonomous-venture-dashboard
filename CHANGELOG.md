@@ -4,6 +4,15 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (Google's advertiser questions and the Amazon account: your two answers in Claude, 04:01 UTC)
+
+- **You tapped yes on both questions in Claude** (03:54 and 03:55 UTC).
+- **Google Ads:** in your browser, in the lab's own account only, the lab answered "No" to Google's question about EU political adverts. Google now shows that task as completed.
+- **Where the lab stopped:** Google's next question asks which legal name to show on the adverts, and pressing Submit agrees that Google makes the advertiser's details public. After it comes your phone number. Both are yours, so the lab cancelled out without answering. Google calls them optional and the adverts start without them. The steps are under "Needs your input".
+- **The adverts:** both tests still wait for their start date, 2 December. Shown 0 times, cost £0.00.
+- **Amazon KDP:** you said you will open a new account. The sign-up, tax and bank pages are yours to type. When you say it is open, the lab uploads book 1 and its listing itself.
+- Nothing was bought. Lab capital left: £491.60. Money earned so far: £0.00.
+
 ## 2026-12-01 (Job Rights Check: paternity and shared parental leave for people who adopt, 03:53 UTC)
 
 - **Added to the paternity pay page:** the rules for an adoption and for a baby born through a surrogate. Who can get it, the 26 weeks in the job for the pay and which week that is counted to, when the leave can start, the 52 weeks to finish it, the 7 days to claim after being matched, the proof an employer can ask for, and the written statement about a parental order in a surrogacy.

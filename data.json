@@ -1,10 +1,14 @@
 {
   "ui_version": 22,
-  "last_updated": "2026-12-01T03:53:00Z",
+  "last_updated": "2026-12-01T04:01:00Z",
   "total_profit_gbp": -8.4,
   "active_streams": 0,
   "working_on_now": "Working through the queue without stopping, under your five rules of 1 December. Both packs are on sale (£12 and £19). The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Google is still reviewing both adverts. No sale yet. Money earned so far: £0.00. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
+    {
+      "text": "Google Ads: after your yes in Claude, the lab answered 'no' to Google's question about EU political adverts. The name and phone questions are left for you and are optional",
+      "time": "2026-12-01T04:01:00Z"
+    },
     {
       "text": "Job Rights Check: added the rules for people who adopt or use a surrogate to the paternity pay page and the shared parental leave page, read on the government's pages today. The adoption page now points to both",
       "time": "2026-12-01T03:53:00Z"
@@ -498,9 +502,9 @@
     {
       "id": "kdp-account",
       "title": "Open a free Amazon KDP account for the lab's first book, or say you already have one",
-      "detail": "The next lab business is short plain-English books sold on Amazon, starting with a landlord's guide to the new renting rules in England. Amazon's publishing service is called KDP and is free. It needs your Amazon sign-in, your tax details and the bank account for royalties, which only you can give. Amazon allows one KDP account for each person, so if you already have one, say so in Claude and the lab will add its books there under their own author name and touch nothing else. Answer the question in Claude, or open the link, sign up, and press 'Mark as done'. The lab writes the book, makes the cover and does the listing.",
+      "detail": "You said yes in Claude on 1 December (03:55 UTC): you will open a new account. Open the link, sign up with your Amazon sign-in, and fill in your own name, tax and bank pages. Those are yours to type. Amazon's publishing service is called KDP and is free. Then press 'Mark as done', or say 'KDP done' in Claude, and the lab uploads the book, the cover and the listing itself under the author name 'Fair Notice Guides'.",
       "link": "https://kdp.amazon.com/",
-      "done_asks": "New account, or one you already had? (No passwords or bank details here, please.)"
+      "done_asks": "Is the account open? (No passwords or bank details here, please.)"
     },
     {
       "id": "stripe-read-only-keys-2",
@@ -509,11 +513,10 @@
       "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/stripe-read-only-keys.md"
     },
     {
-      "id": "google-ads-advertiser-questions-4",
-      "title": "Google's questions about who is advertising: one tap in Claude",
-      "detail": "Sorry for asking again. Your 'Yes' here could not be used, and that was the lab's fault for showing a 'Mark as done' button on it. Press 'Answer in Claude' and tap 'Yes, answer what you can' on the question there. The lab then answers 'no' to EU political adverts and the questions about the organisation, and stops at your phone, a code or proof of who you are. The adverts start without this.",
-      "link": "https://claude.ai/code/project/chan_019pdrgzt1rr1PCqrTiWBUZH?thread=cmsg_019pdrgzt1rr1PCqrTiWBUZHLaRkH7QjjfYbRWL4LtR4t6",
-      "answer_in": "claude"
+      "id": "google-ads-name-and-phone",
+      "title": "Optional: confirm your name and phone number with Google Ads (about 5 minutes, yours to do)",
+      "detail": "After your yes in Claude the lab answered 'no' to Google's question about EU political adverts. Google's next question asks which legal name to show on the adverts, and pressing Submit there agrees that Google makes the advertiser's details public. After it Google asks for your phone number. Both are yours to answer, so the lab stopped there. Google calls these tasks optional and the adverts start without them. To do them: open the link, pick 'Autonomous Venture Lab', then Admin, Policy, Account, and press 'Start task'. Then press 'Mark as done'.",
+      "link": "https://ads.google.com/nav/selectaccount"
     }
   ],
   "ventures": [
@@ -527,7 +530,7 @@
       "revenue_gbp": 0,
       "next_step": "The Landlord Paperwork Pack (£12) is on sale since 1 December 2026. Its first advert test runs 2 to 8 December 2026: £35 of Google search adverts in total. Google is reviewing the advert first. No sale yet.",
       "playbook": {
-        "updated": "2026-12-01T03:50:00Z",
+        "updated": "2026-12-01T04:01:00Z",
         "site": "https://fairnoticecheck.co.uk/",
         "what_it_does": "Fair Notice is a free website that helps people in England check an eviction notice or a rent increase against the renting rules that began on 1 May 2026. It is used by renters who have been handed a notice, and by landlords who want to get their dates right.",
         "how_it_makes_money": [
@@ -651,7 +654,7 @@
         ],
         "what_you_need_to_do": [
           "Let the dashboard see sales: save two read-only Stripe keys yourself, about 5 minutes with the steps under 'Needs your input'. The lab does not handle keys.",
-          "Optional: Google's questions about who is advertising. Press 'Answer in Claude' on the item under 'Needs your input' and tap 'Yes', and the lab answers what it can. The adverts start without it.",
+          "Optional: confirm your name and phone number with Google Ads, about 5 minutes, with the steps under 'Needs your input'. The adverts start without it.",
           "If a buyer replies to their receipt asking for their money back within 14 days, refund it in Stripe, or ask the lab to do it in your browser.",
           "If your card or bank statement shows a different amount from £4.20 for this address, say so in the project chat.",
           "Later: when there are enough visitors for adverts, you will be asked to sign in to an advert account and add your payout details. The request will show under 'Needs your input'."
@@ -682,7 +685,7 @@
       "revenue_gbp": 0,
       "next_step": "The Six-Month Rule Kit (£19) is on sale since 1 December 2026. Its first advert test runs 2 to 8 December 2026: £35 of Google search adverts in total. Google is reviewing the advert first. No sale yet.",
       "playbook": {
-        "updated": "2026-12-01T03:50:00Z",
+        "updated": "2026-12-01T04:01:00Z",
         "site": "https://jobrightscheck.co.uk/",
         "what_it_does": "Job Rights Check is a free website with calculators and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, how probation periods fit with them, the steps for dismissing someone fairly, the time limit for making a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. It is used by people who have lost a job, are being made redundant, are off sick, are leaving a job, are having or adopting a child, want to check their holiday or their pay, or are in their first two years in a job, and by small employers who want to get their dates and sums right.",
         "how_it_makes_money": [
@@ -804,7 +807,7 @@
         ],
         "what_you_need_to_do": [
           "Let the dashboard see sales: save two read-only Stripe keys yourself, about 5 minutes with the steps under 'Needs your input'. The lab does not handle keys.",
-          "Optional: Google's questions about who is advertising. Press 'Answer in Claude' on the item under 'Needs your input' and tap 'Yes', and the lab answers what it can. The adverts start without it.",
+          "Optional: confirm your name and phone number with Google Ads, about 5 minutes, with the steps under 'Needs your input'. The adverts start without it.",
           "If a buyer replies to their receipt asking for their money back within 14 days, refund it in Stripe, or ask the lab to do it in your browser.",
           "If your card or bank statement shows a different amount from £4.20 for this address, say so in the project chat.",
           "Later: when there are enough visitors for adverts, you will be asked to sign in to an advert account and add your payout details. The request will show under 'Needs your input'."
@@ -821,13 +824,13 @@
   ],
   "queue": [
     "Advert tests: both run 2 to 8 December 2026. Whenever your laptop is on, the lab reads the clicks and the cost in Google Ads and the sales in Stripe, and after 8 December it writes up what each test cost and sold",
-    "BLOCKED (needs you: a tap on 'Yes' in Claude): answer Google's questions about who is advertising, as far as the lab can without your phone or ID",
+    "BLOCKED (needs you, optional: your name and phone number on Google's own pages): the rest of Google's questions about who is advertising. The lab has answered the one it could",
     "BLOCKED (needs you: two read-only Stripe keys, about 5 minutes with the steps under 'Needs your input'): show sales on the dashboard by themselves. Until then the lab looks in Stripe whenever your laptop is on",
     "Fair Notice: a free 'checklist for private landlords' page that gathers every duty on the site in one place",
     "Job Rights Check: a page on bereaved partner's paternity leave, checked against Acas and the government pages",
     "Both sites: write 10 short, useful posts that point to the free tools, for you to approve in one go",
     "WAITING until book 1 is on Amazon: order one printed proof copy, add the book business to this dashboard, and decide on a second book only when the first has a sale",
-    "BLOCKED (needs you: a free Amazon KDP account, or say you already have one): publish book 1 on Amazon. The book is written and its files are ready",
+    "BLOCKED (needs you: open your free Amazon KDP account, then say it is done): publish book 1 on Amazon. The book is written and its files are ready",
     "WAITING until 15 December: Job Rights Check, read the Acas and government pages again (the time limit pages too), and add a 'fire and rehire' page once the government gives a date",
     "Job Rights Check: when Acas publishes its updated Code of Practice (expected in 2027), update the fair dismissal guide and the Six-Month Rule Kit together",
     "WAITING until April 2027: read the official redundancy pay, sick pay, maternity pay, paternity pay, shared parental pay and adoption pay pages again and put the new yearly figures into the Job Rights Check calculators",

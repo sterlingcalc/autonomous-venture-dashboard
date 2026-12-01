@@ -763,6 +763,27 @@ wa_body = f"""<h1>Wales: the visitor levy, and the register every host must join
 <li><b>What you get:</b> "{e(WAQ["number"])}" The overview adds: "{e(WAQ["public"])}"</li>
 <li><b>If something changes:</b> "{e(WAQ["update_30"])}" The page gives the same 30 days to deregister after you stop taking bookings and have no more guests staying.</li>
 </ul>
+<h3 id="asked">What you are asked for</h3>
+<p>The {a("wales_register", "registration page")} says: "{e(WAQ["need_to_provide"])}"</p>
+{ul(WA["register_asks_for"])}
+<p><b>You can send the form in early.</b> The Welsh Revenue Authority's {a("wales_reg_tech_when", "technical guidance")} says: "{e(WAQ["early_form"])}"</p>
+<p><b>You cannot change your details online yet.</b> The registration page says: "{e(WAQ["only_registration_now"])}" It adds: "{e(WAQ["updates_next_year"])}"</p>
+<h3 id="public">What the public can see</h3>
+<p>The register is public, so anyone can look a host up. The Welsh Revenue Authority's {a("wales_public_register", "page about the public register")} says: "{e(WAQ["public_hides"])}"</p>
+{ul(WA["public_register_hides"])}
+<p>In our words, the same page says the register does show:</p>
+{ul(WA["public_register_shows_in_our_words"])}
+<p><b>If you let in your own name.</b> The {a("wales_reg_tech_about", "technical guidance")} says: "{e(WAQ["name_not_published"])}"</p>
+<ul>
+<li>"{e(WAQ["name_unless_1"])}"</li>
+<li>"{e(WAQ["name_unless_2"])}"</li>
+</ul>
+<p><b>If you let part of your own home.</b> It says: "{e(WAQ["home_not_published"])}"</p>
+<ul>
+<li>"{e(WAQ["home_unless_1"])}"</li>
+<li>"{e(WAQ["home_unless_2"])}"</li>
+</ul>
+<p>So on that wording, if you let a room in the house you live in, that address would be shown, because it is the address of the accommodation.</p>
 <h2 id="register-penalties">If you do not register in time</h2>
 <p>The Welsh Revenue Authority's {a("wales_fail_register", "page on failing to register")} sets out three steps.</p>
 <ol>
@@ -772,6 +793,24 @@ wa_body = f"""<h1>Wales: the visitor levy, and the register every host must join
 </ol>
 <p>The page's own example is an owner with three houses who never registers: "{e(WAQ["example_total"])}"</p>
 <p>The same £100 for each address applies to not updating your details, or not taking a place off the register, within 30 days. "{e(WAQ["pay_penalty"])}" The page says you can ask for a review or appeal to the tribunal if you think you should not be paying.</p>
+<p><b>Several places at one address count once.</b> The page says: "{e(WAQ["barn"])}"</p>
+<h3 id="penalty-start">When the penalties begin</h3>
+<p>The {a("wales_reg_tech_penalties", "technical guidance on penalties")} says: "{e(WAQ["penalties_from"])}" It adds the second and third steps together: "{e(WAQ["up_to_1300"])}"</p>
+<p>If you never register, the Welsh Revenue Authority can do it for you. The guidance says: "{e(WAQ["wra_may_register"])}" The page on failing to register says: "{e(WAQ["wra_registers_late"])}"</p>
+<h3 id="excuse">If you had a good reason</h3>
+<p>The guidance says: "{e(WAQ["excuse"])}"</p>
+<p>In our words, it gives these as examples of what may count as a reasonable excuse:</p>
+{ul(WA["excuse_examples_in_our_words"])}
+<p>And these as things that generally do not:</p>
+{ul(WA["not_excuses_in_our_words"])}
+<p>It also says a penalty can be reduced or cancelled for special circumstances, which it describes as uncommon or exceptional. "{e(WAQ["special"])}"</p>
+<h3 id="review">Asking for a review, then appealing</h3>
+<ol>
+<li><b>Ask for a review within {WA["review_within_days"]} days.</b> The Welsh Revenue Authority's {a("wra_review", "page on reviews")} says: "{e(WAQ["review_30"])}" "{e(WAQ["review_late"])}" The request is made on an online form linked from that page.</li>
+<li><b>Wait for the answer.</b> "{e(WAQ["review_45"])}"</li>
+<li><b>Then the tribunal, if you still disagree.</b> The {a("wales_reg_tech_reviews", "technical guidance")} says: "{e(WAQ["review_first"])}" The page on reviews says: "{e(WAQ["after_review"])}"</li>
+</ol>
+<p><b>Paying while you wait.</b> The technical guidance says: "{e(WAQ["pay_unless"])}"</p>
 <h2 id="where">Where a levy is charged</h2>
 <p>The Welsh Government's guide lists the councils that will charge the levy. On {CHECKED} the list had one name, Cardiff, and under "Councils consulting on the levy" it said "None."</p>
 <p>The guide says a council can start a levy on {e(WA["councils_can_start_on"].split(",")[0])}, and must consult and announce it a year ahead. {WG}: "{e(WAQ["six_months"])}" In Cardiff the levy was approved in March 2026, bookings counted from {day(CA["bookings_from"])}, and the levy itself starts on {day(CA["start"])}.</p>
@@ -809,6 +848,9 @@ wa_faq = [
     ("Do I have to register if my council does not charge a visitor levy?", f"Yes. The Welsh Government's guide says you must register your visitor accommodation by {day(WA['register_by'])}, even if your local council does not charge Visitor Levy."),
     ("Does it cost anything to register?", "No. The Welsh Revenue Authority's overview of the register says registration is free."),
     ("What is the penalty for not registering visitor accommodation in Wales?", "The Welsh Revenue Authority says the penalty for failing to register, update, or deregister your accommodation is £100 per premises. If you still do not register there is another penalty of £10 per premises a day for up to the next 30 days (its example: £10 × 3 premises × 30 days = £900), and after those 30 days a further £1,000 penalty per premises."),
+    ("When do the penalties for not registering start?", "The Welsh Revenue Authority's technical guidance says penalties for registration only come into force from 1 April 2027 onwards. The deadline to register is 31 March 2027."),
+    ("Is my home address shown on the public register of visitor accommodation?", "The technical guidance says the address of an individual's sole or main residence will not be published unless the individual consents, or that home is the address of the premises where they provide visitor accommodation. The register does not show a provider's date of birth, phone number or email address."),
+    ("Can I challenge a penalty for not registering?", "Yes. The Welsh Revenue Authority says you need to request a review within 30 days from the date it issues its decision letter, and that the review usually takes up to 45 days. Its technical guidance says an appeal cannot be lodged with the tribunal unless a review is first carried out."),
     ("Which councils in Wales charge a visitor levy?", f"On {CHECKED} the Welsh Government's guide listed only Cardiff Council, starting on {day(CA['start'])}, and said no councils were consulting on one."),
     ("How much is the visitor levy in Wales?", "There are two rates: 75 pence per person per night for adults staying in a tent on a camping pitch or a shared room in a hostel, bunkhouse, bothy or dormitory, and £1.30 per person per night for guests of all ages in other accommodation."),
     ("Who is responsible for paying the levy?", "The accommodation provider. The Welsh Government's guide says you can choose to pass the levy costs on to your guests, but you are still responsible for paying it, even if your guests refuse to pay."),

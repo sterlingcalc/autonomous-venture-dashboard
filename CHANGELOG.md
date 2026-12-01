@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (09:08 UTC): Host Rules Check: the Wales page now covers the register's detailed guidance
+
+- **Why.** Every host in Wales must join the register by 31 March 2027, so this is the page with the widest audience on the site. Until now it had the basics and the penalty amounts only.
+- **What was read.** Nine parts of the Welsh Revenue Authority's technical guidance on the register (first published 1 October 2026), its page on the public register and its page on asking for a review. Every quoted line was checked a second time.
+- **Added to the page.** The details a host is asked for. What the public register shows, and what it hides (date of birth, phone number, email; an individual's name and home address only in set cases). The form can be sent up to 30 days early. Details cannot be changed online until "early next year". Several places at one address count once. Penalties only begin on 1 April 2027. The Authority can register a host itself, and that counts as late. What may count as a reasonable excuse. How to challenge a penalty: a review within 30 days, usually answered in up to 45 days, and only then the tribunal.
+- **One difference between official pages, shown plainly.** One page says a penalty must be paid within 30 days. The technical guidance says within 30 days unless a review or appeal has been asked for.
+- **Still not read, and listed on the page:** four parts of the guidance, the technical guidance on the levy itself, and the pages on appealing and on paying during a review.
+- **Checked.** Proofread as plain text, tried at phone width, no broken links between our own pages.
+- **Book 3** (private folder, not uploaded) changed to match for Highland and Wales and rebuilt at 84 pages. Its cover was remade for the new page count.
+- Money: nothing spent. Lab capital left: unchanged.
+
 ## 2026-12-01 (09:01 UTC): Host Rules Check: the Highland page now covers the council's consultation papers
 
 - **Why now.** Highland's consultation closes at 23:59 on Thursday 10 December 2026, so hosts there have nine days left to answer it. Until today our page only had what the council's three web pages said.

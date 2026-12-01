@@ -526,6 +526,55 @@
       "page_date": "last updated on 02 November 2026",
       "read": "2026-12-01",
       "how_read": "read by the lab's page reader, in full; the quotes checked a second time"
+    },
+    "wales_reg_technical": {
+      "url": "https://www.gov.wales/registering-visitor-accommodation-technical-guidance",
+      "name": "Welsh Revenue Authority: Registering visitor accommodation, technical guidance (nine of its parts read)",
+      "page_date": "First published and last updated 1 October 2026",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader; the quotes checked a second time"
+    },
+    "wales_reg_tech_about": {
+      "url": "https://www.gov.wales/registering-visitor-accommodation-technical-guidance-about-visitor-accommodation-register-html",
+      "name": "Technical guidance on the register: About the visitor accommodation register",
+      "page_date": "First published and last updated 1 October 2026",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader; the quotes checked a second time"
+    },
+    "wales_reg_tech_when": {
+      "url": "https://www.gov.wales/registering-visitor-accommodation-technical-guidance-when-and-how-register-html",
+      "name": "Technical guidance on the register: When and how to register",
+      "page_date": "First published and last updated 1 October 2026",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader; the quotes checked a second time"
+    },
+    "wales_reg_tech_penalties": {
+      "url": "https://www.gov.wales/registering-visitor-accommodation-technical-guidance-penalties-failing-register-or-notify-wra-changes-and-inaccuracies-html",
+      "name": "Technical guidance on the register: Penalties for failing to register or notify WRA of changes and inaccuracies",
+      "page_date": "First published and last updated 1 October 2026",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader; the quotes checked a second time"
+    },
+    "wales_reg_tech_reviews": {
+      "url": "https://www.gov.wales/registering-visitor-accommodation-technical-guidance-reviews-and-appeals-html",
+      "name": "Technical guidance on the register: Reviews and appeals",
+      "page_date": "First published and last updated 1 October 2026",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader; the quotes checked a second time"
+    },
+    "wales_public_register": {
+      "url": "https://www.gov.wales/viewing-visitor-accommodation-details-public-register",
+      "name": "Welsh Revenue Authority: Viewing visitor accommodation details on the public register",
+      "page_date": "First published and last updated 1 October 2026",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader; the quotes checked a second time"
+    },
+    "wra_review": {
+      "url": "https://www.gov.wales/disagree-wra-tax-decision/request-review-tax-decision-penalty",
+      "name": "Welsh Revenue Authority: If you disagree with a tax decision, request a review",
+      "page_date": "no date on the page",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader; the quotes checked a second time"
     }
   },
   "scotland_overall": {
@@ -1229,7 +1278,7 @@
     "price_display": "not stated on the council's main page or its page for businesses, both read again on 2026-12-01 for this point"
   },
   "wales": {
-    "_read": "2026-12-01",
+    "_read": "2026-12-01 (the technical guidance on the register and the review pages read later the same day)",
     "country": "Wales",
     "sources": [
       "wales_steps",
@@ -1245,7 +1294,14 @@
       "wales_register_overview",
       "wales_fail_register",
       "wales_covering",
-      "wales_vat"
+      "wales_vat",
+      "wales_reg_technical",
+      "wales_reg_tech_about",
+      "wales_reg_tech_when",
+      "wales_reg_tech_penalties",
+      "wales_reg_tech_reviews",
+      "wales_public_register",
+      "wra_review"
     ],
     "lower_rate_pence": 75,
     "higher_rate_pence": 130,
@@ -1308,7 +1364,33 @@
       "vat_includes": "This includes Visitor Levy if you pass its costs on to your guests.",
       "vat_returns": "You must not include your VAT (Value Added Tax) on your Visitor Levy returns.",
       "refund_intro": "If you charge the levy in advance, you should refund your visitors if they:",
-      "no_refund_after": "If the stay has happened, you do not have to refund your guests."
+      "no_refund_after": "If the stay has happened, you do not have to refund your guests.",
+      "need_to_provide": "You’ll need to provide:",
+      "public_hides": "The public register does not show a provider's:",
+      "name_not_published": "The WRA will not publish the name of a visitor accommodation provider if they are an individual unless:",
+      "name_unless_1": "the individual consents to have their name published, or",
+      "name_unless_2": "the individual’s forename and surname are part of the business name of the visitor accommodation provider",
+      "home_not_published": "The WRA will not publish the address of an individual’s sole or main residence unless either of the following apply:",
+      "home_unless_1": "the individual, who is the visitor accommodation provider, consents to the publication of their address, or",
+      "home_unless_2": "the sole or main residence of the individual is the address of the premises where they provide, or offer to provide, visitor accommodation",
+      "barn": "If you have a converted barn and a cottage at the same address, you have 1 premises.",
+      "penalties_from": "Penalties for registration only come into force from 01 April 2027 onwards.",
+      "up_to_1300": "This means that further penalties of up to £1300 per unregistered premise may apply.",
+      "excuse": "A person will not be liable to a penalty if they satisfy the WRA, or the First-tier Tribunal on appeal, that there is a reasonable excuse for the failure which resulted in penalty being imposed.",
+      "special": "Special circumstances do not include a person’s ability to pay.",
+      "review_30": "You need to request a review within 30 days from the date we issue our decision letter.",
+      "review_late": "If you request after this deadline, we may still decide to look at it.",
+      "review_45": "The review usually takes up to 45 days, but this may change if agreed.",
+      "review_first": "In practice, this means an appeal cannot be lodged with the tribunal unless a review is first carried out by the WRA in respect of the disputed decision.",
+      "after_review": "You can ask the tax tribunal to hear your appeal, you must do this within 30 days of the review decision letter.",
+      "pay_unless": "Any penalty must be paid within a period of 30 days beginning with the day on which the notice of the penalty is issued, unless the taxpayer requests a review or appeals to the tribunal in respect of that penalty.",
+      "early_form": "A person may complete the registration form up to 30 days before they begin providing, or offering to provide, visitor accommodation at premises in Wales.",
+      "wra_may_register": "If a visitor accommodation provider is not registered and has not submitted a registration form to the WRA, then the WRA may register that person.",
+      "wra_registers_late": "This registration will count as a late registration, and the same penalties will apply.",
+      "only_registration_now": "Our service is only open for registration now.",
+      "updates_next_year": "We'll allow registration updates early next year.",
+      "register_opens": "The register opens on 1 October 2026.",
+      "free_mandatory": "Registering does not cost anything but is a mandatory requirement for visitor accommodation providers."
     },
     "lower_rate_places": [
       "a tent on a camping pitch (including temporary ones for events and festivals)",
@@ -1354,11 +1436,13 @@
       "Penalty amounts and interest for late levy returns. The guide says guidance on penalties and fines is being prepared.",
       "Whether a council can add to the rate.",
       "Whether the levy must be its own line on the guest's bill or receipt. The Welsh Government page says what a booking should show, which is on our page about showing the levy in your prices.",
-      "Which details you are asked for when you register."
+      "How several pitches on one site, or several rooms in one house, are counted. The pages give only the example of a barn and a cottage at one address.",
+      "The day the online service will open for changing your details. The pages say 'early next year'."
     ],
     "still_to_read": [
-      "The Welsh Revenue Authority's technical guidance on the register.",
-      "Its pages on asking for a review of a penalty and on appealing to the tribunal."
+      "Four parts of the technical guidance on the register: its overview, notices requesting information, death, incapacity and insolvency, and review of the Act.",
+      "The Welsh Revenue Authority's technical guidance on the levy itself (first published 2 April 2026).",
+      "Its pages on appealing to the tribunal and on paying during a review or appeal."
     ],
     "register_cost": "free",
     "register_penalty_gbp": {
@@ -1389,6 +1473,48 @@
     "refund_if": [
       "cancel their booking",
       "do not show up"
+    ],
+    "register_penalties_from": "2027-04-01",
+    "review_within_days": 30,
+    "review_usually_takes_days": 45,
+    "register_asks_for": [
+      "contact details, such as name, address, phone number, date of birth and email",
+      "company or charity number (if applicable)",
+      "trading name (if applicable)",
+      "address of accommodation",
+      "name of accommodation (if applicable)",
+      "types of accommodation you offer",
+      "when your accommodation is usually open for bookings",
+      "number of rooms or bookable units",
+      "how many people can stay"
+    ],
+    "public_register_hides": [
+      "date of birth",
+      "phone number",
+      "email address"
+    ],
+    "public_register_shows_in_our_words": [
+      "For the host: the registration number, any company or charity number, the company or provider name, the trading or advertising name and the business address.",
+      "For the place: its name, its address, the type of accommodation, when it is open for bookings, the number of rooms or spaces and the most guests it takes."
+    ],
+    "excuse_examples_in_our_words": [
+      "a bereavement",
+      "serious illness or an unexpected stay in hospital",
+      "records lost in a fire, flood or theft",
+      "a computer or software failure just before or while filling in the form",
+      "the Welsh Revenue Authority's own online service being unexpectedly down",
+      "delays in the post",
+      "delays linked to a disability"
+    ],
+    "not_excuses_in_our_words": [
+      "finding the form too difficult",
+      "pressure of work",
+      "not knowing the law",
+      "not being reminded by the Welsh Revenue Authority",
+      "relying on someone else to do it, unless you took reasonable care"
+    ],
+    "where_the_pages_differ": [
+      "The page on failing to register says 'You must pay your penalty within 30 days.' The technical guidance says a penalty must be paid within 30 days 'unless the taxpayer requests a review or appeals to the tribunal in respect of that penalty'."
     ]
   },
   "cardiff": {

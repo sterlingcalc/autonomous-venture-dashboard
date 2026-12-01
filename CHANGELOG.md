@@ -4,6 +4,11 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 22:29 UTC: what happens after a site reaches £100
+
+- The owner added one more standing rule: once any site reaches £100 of net profit, the lab is free to build any type of online business (never fossil fuels, weapons, gambling or alcohol), inside the lab capital that is left (£487.40 today).
+- Written into the rules file, the state file and both scheduled tasks. Nothing changes until a site reaches £100: all work still goes into visitors and sales for the four live sites.
+
 ## 2026-12-01 22:33 UTC: Job Rights Check page on the performance improvement plan
 
 - **New page for small employers:** [Performance improvement plan: what Acas says it should set out](https://jobrightscheck.co.uk/performance-improvement-plan/). Understanding the cause and supporting first, the three things Acas says a plan sets out, talking it through and a written record, disability and illness, what happens if it does not work, and our own list for the letter (marked as ours).

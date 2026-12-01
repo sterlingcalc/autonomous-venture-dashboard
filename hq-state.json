@@ -966,6 +966,14 @@
       "answer": "please do this ... yes and stop asking me to do things that you can do ... Sync CLAUDE.md to match the updated Project instructions.",
       "acted_on": true,
       "done": "The three items were done in his browser instead of being left to him: Google Ads read (both adverts enabled, pending 2 December, £0.00), Search Console checked (the ten main pages are all on Google; one newer page refused by the daily limit), Bing Webmaster Tools set up with four lab sites imported. CLAUDE.md 'Focus rules' point 3 now says cloud first, his browser for signed-in dashboards when it is connected. Lab capital baseline in his instructions is now £487.40, the same as the ledger. Both scheduled tasks were made again with the new wording."
+    },
+    {
+      "time": "2026-12-01T22:26:46Z",
+      "from": "claude",
+      "about": "after-100-any-online-business",
+      "answer": "Once any site reaches £100, the lab has full freedom to build any type of online business (except fossil fuels, weapons, gambling or alcohol) as long as it stays within the £487.40 budget.",
+      "acted_on": true,
+      "done": "Written into CLAUDE.md ('Focus rules', point 1), focus_rule.after_100_gbp here and both scheduled tasks."
     }
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",
@@ -3042,7 +3050,14 @@
       "'No new guides until 7 December' is lifted for pages that lead to a pack.",
       "The hosts' kit is paused as an unlaunched side project, though it would be a product on a live site: it also needs a new Stripe account."
     ],
-    "browser": "Cloud first, his browser as the fallback (his project instructions as changed at 22:08 UTC on 1 Dec 2026; his words at 22:03 UTC: 'stop asking me to do things that you can do'). When a step needs a signed-in dashboard (Search Console, Bing Webmaster Tools, Google Ads, Stripe) and his desktop browser or Claude in Chrome answers, the run does it itself and stops only at a sign-in, a code, a new account, card or payout details, an identity check or a prompt to approve spending. With no browser, one needs_input item with a link. Never C:\\ paths, local folders or Remote Control. Only this lab's accounts."
+    "browser": "Cloud first, his browser as the fallback (his project instructions as changed at 22:08 UTC on 1 Dec 2026; his words at 22:03 UTC: 'stop asking me to do things that you can do'). When a step needs a signed-in dashboard (Search Console, Bing Webmaster Tools, Google Ads, Stripe) and his desktop browser or Claude in Chrome answers, the run does it itself and stops only at a sign-in, a code, a new account, card or payout details, an identity check or a prompt to approve spending. With no browser, one needs_input item with a link. Never C:\\ paths, local folders or Remote Control. Only this lab's accounts.",
+    "after_100_gbp": {
+      "his_words": "once any site reaches £100, you have full freedom to build any type of online business (except fossil fuels, weapons, gambling, or alcohol) as long as it stays within your £487.40 budget.",
+      "said": "2026-12-01T22:26:46Z, in Claude",
+      "what_changes": "The day tools/money.mjs shows one venture at £100 of net profit or more, the ban on new ventures ends and the PAUSED lines may be taken again. The lab chooses and builds any kind of online business itself, without asking.",
+      "what_stays": "No fossil fuels, weapons, gambling or alcohol. The budget is the lab capital left by the ledger on the day (£487.40 on 1 Dec 2026). He pays for each purchase himself, and a new account still needs his yes.",
+      "lab_reading": "The other focus rules (advert limits, £0.00 on new software unless the whole price fits the capital) stay until he says otherwise."
+    }
   },
   "advert_guard": {
     "why": "The owner's rule of 1 Dec 2026: pause and flag a paid test at once if £15 has been spent with no press of a buy button. When his browser answers, read the real cost in the lab's own Google Ads account. When it does not, watch what the cloud can count.",

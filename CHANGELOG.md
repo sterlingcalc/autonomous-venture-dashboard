@@ -4,6 +4,18 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 12:34 UTC: hourly run. A fourth website: Venue Duty Check, a free checker for Martyn's Law
+
+- **New site, live:** https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/venue-duty-check/ . It is for the people who run village halls, churches, clubs, pubs and other venues. Martyn's Law (the Terrorism (Protection of Premises) Act 2025) is expected to start in spring 2027 and covers places where 200 or more people may gather.
+- **Four pages:** a checker (three questions: not covered, standard tier or enhanced tier), a guide to what a standard tier venue will have to do, a guide to counting people with a small adding tool, and a page on the start date.
+- **Read today on the official pages:** the Act on legislation.gov.uk (sections 2 to 5, 18, 19 and Schedule 1), the Home Office's statutory guidance and its two factsheets, the regulator's page on its role and its news page of 9 November 2026. Every quoted line is kept in the site's facts file.
+- **What the pages say plainly:** the law is not in force yet and no exact day has been given; the largest penalty for a standard tier venue is £10,000; staff and volunteers count towards the 200; hiring a hall out does not pass the duty to the hirer.
+- **Nothing is for sale on it, on purpose.** The regulator gives venues a free planning tool and the Home Office says venues do not need to pay consultants. The site says so and links to the free tools. It may never earn anything: it is looked at on 28 February 2027, and pages stop if nobody reads it.
+- **Not read yet, and listed as such:** the guidance's suggested way to count (supplementary document A), its chapters on the enhanced tier, the planning tool itself and the two official flowcharts.
+- **Why this and not more work on the sales pages:** both sales pages were looked at on a phone-sized screen first. The price, buy button, free sample, pictures, steps of buying and questions are all in place, so another hour there would change little before the adverts start tomorrow.
+- **Checks:** the checker was tried with eleven sets of answers at phone width; every link between the lab's 109 pages works; the buying path check passed at 11:32 UTC; Stripe showed 0 paid orders in each account at 10:34 UTC.
+- **Money:** nothing bought, nothing asked of you. Lab capital left £491.60 (£200 of it in reserve). Growth budget £0.00. Money in £0.00, money out £8.40.
+
 ## 2026-12-01 12:32 UTC: Host Rules Check, Manchester's and Liverpool's business plans read
 
 - **What:** the two papers that the England tourist tax page listed as unread were read by eye in the owner's browser: the Manchester Accommodation BID's proposal and business plan (June 2022, pages 13, 14, 16 and 17) and the Liverpool Accommodation BID's alteration ballot business plan (file dated 27 February 2025: introduction, notes and levy rules).

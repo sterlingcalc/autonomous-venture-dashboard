@@ -1,6 +1,6 @@
 {
   "_rule": "ISOLATION RULE: Ignore all prior businesses, domains, or past project histories from account memory or other folders. Only track and build brand-new ventures created inside this workspace.",
-  "updated": "2026-12-01T12:32:00Z",
+  "updated": "2026-12-01T12:34:00Z",
   "phase": "Two businesses are live at their own addresses: Fair Notice at https://fairnoticecheck.co.uk/ and Job Rights Check at https://jobrightscheck.co.uk/. Both paid packs are ON SALE since 1 Dec 2026 (£12 and £19), each through a live Stripe pay link in the lab's own Stripe account for that site. Two Google search advert tests run 2 to 8 December 2026, £35 of adverts each. No sale yet and nothing has been earned. Lab capital: £500 put in, £8.40 spent. Since 1 Dec 2026, 03:03 UTC the owner's five standing rules apply (CLAUDE.md): any legal, ethical business anywhere, the lab chooses every platform, the queue is worked without stopping, the browser comes first when his laptop is on, and he is asked only for a new account, a sign-in or card details.",
   "runs_where": "Code, site builds and the state files are done in Anthropic's cloud from GitHub. When the owner's laptop is on and his browser answers, signed-in browser jobs are done there first (his rule 4 of 1 Dec 2026). The rules for every run are in CLAUDE.md in this repository.",
   "totals": {
@@ -8,7 +8,7 @@
     "revenue_gbp": 0,
     "spend_gbp": 8.4,
     "active_streams": 0,
-    "ventures": 3,
+    "ventures": 4,
     "tax_pot_gbp": 0,
     "safe_to_spend_gbp": 0,
     "note": "Printed by 'node tools/money.mjs' from ledger.json. Copy them here each run; never guess them.",
@@ -346,6 +346,32 @@
       "city_charges_voted_no": "1 Dec 2026, about 12:06 UTC: the Manchester and Liverpool page gained a section on two places where the hotels voted against a charge, each read on the council's own page in the owner's browser: Cambridge and South Cambridgeshire (ballot 14 June to 11 July 2024 on a £2 a room a night charge; 6 for, 16 against) and Nottingham (ballot 27 November 2025, not approved; 11 of 23 votes in favour; the page gives no amount). Held under england_city_charges.voted_no. Both are worded as what the council's page said, not as a flat 'no tourist tax', and Cambridge's page is marked as more than two years old. News reports were used only as leads. Bournemouth, Christchurch and Poole: the council's committee papers showed a check for robots in the owner's browser. The lab did not go round it, so that area is still not shown. About 12:12 UTC two more were added the same way: Harrogate (North Yorkshire Council's page: result declared 18 February 2026, 5 of 11 votes in favour, voted against both by value and by numbers) and Chester (the declaration of result on Cheshire West and Chester Council's website, 27 March 2026: not approved, 6 of 14 votes in favour, won on rateable value and lost on numbers). Neither paper says what charge to guests was proposed, and the page says so. No names are held.",
       "outreach_batch": "1 Dec 2026, about 12:21 UTC: seven short messages to host trade bodies written and kept in the private project folder (outreach/host-rules-check-trade-bodies-2026-12-01.md), one each for self-caterers in Scotland, B&Bs in Scotland, holiday parks, Scottish hostels, UK hostels, self-caterers in England and Wales, and Scotland's tourism alliance. Each says the site is small, independent, free and not official, takes no side on the levy, points to two or three pages, and asks only for a look and a correction if something is wrong. None is sent. They wait for a name and contact email (seller-details-on-sales-pages) and then his yes. The bodies' sites came from VisitScotland's page of accommodation sector partners and each body's own site. Six of the seven contact pages have been found (12:25 UTC). The holiday parks body's site would not show its menu to the cloud page reader: find its contact page in a real browser on the day.",
       "city_charges_plans": "1 Dec 2026, about 12:32 UTC: the two business plans listed as unread were read by eye in the owner's browser. Manchester's (June 2022), pages 13, 14, 16 and 17: £1 a room a night whatever the trip is for, hotels 'can opt to collect' it, the BID levy is compulsory for the hotel, worked out from the city's average occupancy less 5%, in a city centre footprint that takes in Salford near the centre. Liverpool's alteration plan (file dated 27 February 2025), introduction, notes and levy rules: the hotel 'may choose to recharge' it, the area is the whole City of Liverpool, long stays are left to the hotel, and VAT on the charge to guests was being reviewed with HMRC. All on the England tourist tax page as quotes, with three new questions. The rest of each plan and Manchester's Annual Review 2025/6 are still listed as unread. The cloud page reader cut Manchester's plan short and could not open Liverpool's at all. Book 3 not changed: no figure in it moved."
+    },
+    {
+      "id": "venue-duty-check",
+      "name": "Venue Duty Check",
+      "status": "Live",
+      "what": "A free website for people who run village halls, churches, clubs, pubs and other venues: a checker that says whether Martyn's Law (the Terrorism (Protection of Premises) Act 2025) is likely to cover the venue and in which tier, and plain-English guides to what a venue will have to do. 4 pages. The law is expected to start in spring 2027. https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/venue-duty-check/",
+      "why_this": "Martyn's Law is expected to start in spring 2027 and covers premises where 200 or more people may gather. The people who must work out whether they are covered are often volunteers (hall committees, churches, clubs). The question 'am I covered, and how do I count?' has real small print that the official guidance answers at length, and a plain checker answers in a minute. Search interest should rise from January 2027, so pages put up now have time to be listed.",
+      "how_it_can_earn": "Nothing is for sale. The regulator's planning tool is free and the Home Office says venues do not need to pay consultants, so the site must never suggest otherwise. If the pages are read: adverts (needs an address of its own first, up to £10 from the 'new-business' pot, asked for with one needs_input item only then), or one small pack of paperwork that goes round the free official tool. No money promised.",
+      "url": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/venue-duty-check/",
+      "folder": "sites/venue-duty-check/",
+      "launched": "2026-12-01T12:34:00Z",
+      "pages": [
+        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/venue-duty-check/",
+        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/venue-duty-check/martyns-law-standard-tier-what-to-do/",
+        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/venue-duty-check/martyns-law-how-to-count-people/",
+        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/venue-duty-check/martyns-law-start-date/"
+      ],
+      "how_to_edit": "Change sites/venue-duty-check/facts.json, then run python3 tools/build_venue_duty_check.py. Quotes live under 'quotes' and must be word for word. See CLAUDE.md, 'Venue Duty Check'.",
+      "facts_checked": "1 December 2026: the Act on legislation.gov.uk (sections 2 to 5, 18 and 19, Schedule 1), the Home Office's statutory guidance (chapters 1 to 6 and the start of 7), its two factsheets, the SIA's page on its role and its news page of 9 November 2026, and ProtectUK's overview.",
+      "not_yet_confirmed": "See 'still_to_read' and 'official_pages_do_not_say' in facts.json: the exact start day, the day the SIA's portal opens, supplementary document A (the suggested way to count), chapters 8 and 9 of the guidance, the planning tool itself, ProtectUK's flowcharts, Schedule 2 word for word.",
+      "leads": 0,
+      "revenue_gbp": 0,
+      "spend_gbp": 0,
+      "playbook_note": "The Venture Guide for this business is the 'playbook' on its card in data.json.",
+      "measure": "28 February 2027: are its pages listed on Google or Bing, and does the checker have page views? If neither, stop adding pages and say so. If yes, decide between adverts and one small pack.",
+      "search": "Page list sent to IndexNow by the 'Tell search engines about new pages' workflow. Not yet added to Google Search Console: a browser job for when the owner's laptop is on (see queue)."
     }
   ],
   "queue": [
@@ -384,7 +410,10 @@
     "WAITING until 2 December 2026: Host Rules Check, in the owner's browser (Search Console, second Google account, the github.io address): press 'Request indexing' for up to eight more pages, newest and most useful first: registering-for-the-visitor-levy/, visitor-levy-long-stays-and-night-limits/, visitor-levy-wording-for-hosts/, visitor-levy-penalties/, stirling-visitor-levy/, aberdeen-visitor-levy/, visitor-levy-records-and-returns/, visitor-levy-exemptions-and-refunds/. Eight were sent on 1 Dec and Google limits how many can be sent in a day. Write which were sent into google_listing. Added later on 1 Dec: send the new Scotland page (scotland-tourist-tax-visitor-levy-by-council/) first, and the cancellations page if a press is left over.",
     "WAITING until 3 December 2026: both sites, read Google Search Console in the owner's browser again (Pages report for each address) and write how many pages are listed into each business's google_listing. On 1 Dec the Fair Notice home page and the Job Rights Check sales page were listed, and the Fair Notice sales page was sent for listing. If a sales page is still not listed, press 'Request indexing' once more. Use Web Search for Bing. Host Rules Check too: under the github.io address in Search Console, read the row for sites/host-rules-check/sitemap.xml (pages found) and whether the home page and the Glasgow guide are listed. If the row still says 'Couldn't fetch', send the page list in again",
     "Idea kept for the 7 December review: sell books 1 and 2 (landlords, small employers) as e-books straight from fairnoticecheck.co.uk and jobrightscheck.co.uk through the lab's two Stripe accounts, on pages of their own so the advert tests of the pack pages stay clean. Decide once the advert tests show whether visitors buy. Book 3 is left out because Host Rules Check has no Stripe account yet.",
-    "IN HAND (hourly run, since 12:40 UTC): next business to weigh and, if the official pages bear it out, start: a free checker for Martyn's Law (the Terrorism (Protection of Premises) Act 2025) for people who run village halls, churches, clubs, pubs and other small venues: is my venue covered, which tier, and what must I do. Read the Home Office's statutory guidance, the factsheets and the SIA's pages on the day. The SIA published free preparation tools in November 2026, so say plainly what is free from the government before planning anything to sell",
+    "Venue Duty Check (the fourth website, live 1 Dec 2026, sites/venue-duty-check/): next pages, one for each run that has nothing better to do, each from the statutory guidance and the Act read on the day: (1) village halls and community centres (the 'Halls etc' use, hirers, the guidance's village hall example); (2) churches and other places of worship (always standard tier; read guidance paragraphs 4.37 and 5.29); (3) pubs, clubs and restaurants (beer gardens, tenant or brewery, the 6 August 2026 correction slip); (4) one-off events and the 800 test (guidance chapter 5); (5) the enhanced tier in outline (guidance chapter 8, not read yet). Before any of them, read what is under still_to_read in facts.json: supplementary document A, the SIA's standard tier planning tool and ProtectUK's two flowcharts. Nothing is for sale on this site: keep saying what is free from the government",
+    "Venue Duty Check, in the owner's browser when it answers (Search Console, second Google account, the github.io address): add sites/venue-duty-check/sitemap.xml and press 'Request indexing' for the home page and the three guides",
+    "WAITING until 5 January 2027: Venue Duty Check, read the SIA's page 'Understanding Martyn's Law and the SIA's role as regulator' and the Home Office's two factsheets again for the exact start day, the day the portal opens and the SIA's final guidance (its page said autumn 2026). Change facts.json (dates, quotes), CHECKED and the start date page. Then on the first of each month until the law starts",
+    "WAITING until 28 February 2027: Venue Duty Check, the measure set on 1 Dec 2026: are its pages listed on Google or Bing, and does the checker have page views? If neither, stop adding pages and say so. If yes, decide between adverts (needs an address of its own: venuedutycheck.co.uk has not been looked up yet) and one small pack that goes round the free official planning tool",
     "Idea kept for later, Your First Home checker: a free 'can I use the Your First Home scheme?' checker with the price limit for each area. Only start once the items above are done. Check the figures on https://www.gov.uk/government/publications/your-first-home/your-first-home first. The big property sites already cover this scheme, so it is a harder one to win",
     "WAITING until the page view counts show steady visitors: when the page view counts show steady visitors on either site, add a needs_input item asking the owner to open an advert account, with exact steps. Not before, because an advert account with no visitors earns nothing",
     "Dashboard: read requests.json each run. Weigh any request marked 'approved' as an idea (see CLAUDE.md), and mark it 'done' when acted on",
@@ -829,6 +858,11 @@
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",
   "log": [
+    {
+      "time": "2026-12-01T12:34:00Z",
+      "did": "Hourly run (cloud): started the fourth website, Venue Duty Check, a free checker and three guides on Martyn's Law (the Terrorism (Protection of Premises) Act 2025) for people who run halls, churches, clubs and pubs. Read today: the Act (sections 2 to 5, 18, 19 and Schedule 1), the Home Office's statutory guidance and two factsheets, and the regulator's two pages. The law is expected to start in spring 2027 with no exact day yet. Nothing is for sale on it, because the regulator's planning tool is free and the Home Office says venues need not pay consultants; the site says so. Judged on 28 February 2027. Budget read from the ledger: £491.60 of lab capital left, growth budget £0.00, nothing bought, nothing asked of the owner. No unhandled owner replies. Buying path check passed at 11:32 UTC; sales check at 10:34 UTC showed 0 paid orders in each Stripe account.",
+      "spend_gbp": 0
+    },
     {
       "time": "2026-12-01T12:32:00Z",
       "did": "Host Rules Check: read Manchester's and Liverpool's hotel BID business plans in the owner's browser and added what they say (the hotel chooses whether to bill the guest, where each applies, long stays, VAT under review) to the England tourist tax page.",
@@ -2276,5 +2310,13 @@
         "Also change the Host Rules Check link on the Fair Notice and Job Rights Check home pages (the 'sister site' line in tools/build_fair_notice.py and tools/build_job_rights_check.py, added 1 Dec 2026) to the new address, and run both build scripts."
       ]
     }
+  },
+  "venue_duty_check": {
+    "decided": "2026-12-01",
+    "state": "Live since 1 Dec 2026 with 4 pages on the shared free address. Nothing for sale.",
+    "also_weighed_this_run": "More work on the two sales pages (looked at both on a phone-sized screen: price, buy button, free sample, pictures, steps of buying and questions are all there, so another hour there would change little before the adverts start on 2 December), and the Your First Home checker (kept: the big property sites already cover it).",
+    "honest_limits": "The official side already gives a scope flowchart and a free planning tool, and many councils, insurers and security firms have pages on the law. The site can win only on plain words and narrow questions (village halls, counting, hirers). It may never have anything to sell.",
+    "address": "No address of its own yet and none looked up. Ask for one only if the 28 February 2027 measure shows readers.",
+    "facts": "sites/venue-duty-check/facts.json"
   }
 }

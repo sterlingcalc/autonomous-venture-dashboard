@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Martyn&#x27;s Law: how to count people for the 200 and 800 limits</title>
+<meta name="description" content="How to count people for Martyn&#x27;s Law: staff and volunteers count, so can a busy day once a year, and so does a beer garden. With a simple adding tool.">
+<link rel="canonical" href="https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/venue-duty-check/martyns-law-how-to-count-people/">
+<meta property="og:title" content="Martyn&#x27;s Law: how to count people for the 200 and 800 limits">
+<meta property="og:description" content="How to count people for Martyn&#x27;s Law: staff and volunteers count, so can a busy day once a year, and so does a beer garden. With a simple adding tool.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/venue-duty-check/martyns-law-how-to-count-people/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/venue-duty-check/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Venue Duty Check: does Martyn's Law cover my venue?">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do staff count towards the 200 for Martyn's Law?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The statutory guidance says the figure must include staff working at the premises, and that staff means all those working there, whether as employees, contractors, volunteers or otherwise."}}, {"@type": "Question", "name": "Is the number the building's capacity?", "acceptedAnswer": {"@type": "Answer", "text": "Not by itself. The test is the greatest number of people it is reasonable to expect at the same time, from time to time. A fire safety occupancy figure can help, but the guidance's own example sets it beside records of how many people really come."}}, {"@type": "Question", "name": "Does one busy day a year count?", "acceptedAnswer": {"@type": "Answer", "text": "It can. The guidance says 'from time to time' means occasionally, and gives once a year as an example. Planned and expected busy days count. A one-off that nobody could foresee does not."}}, {"@type": "Question", "name": "Does a beer garden count?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The guidance gives a pub with a beer garden as an example of a building and other land, and says it does not matter whether people are in the building or gathered on the land outside."}}, {"@type": "Question", "name": "Do I need to keep a record of how I counted?", "acceptedAnswer": {"@type": "Answer", "text": "The guidance says the method used must be evidenced and must satisfy the regulator if needed. A dated note saying which day you looked at and where each figure came from is a simple way to do that. That suggestion is ours."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../">Venue Duty <span>Check</span></a>
+<nav><a href="../#checker">Checker</a><a href="../martyns-law-standard-tier-what-to-do/">What to do</a><a href="../martyns-law-how-to-count-people/">Counting people</a><a href="../martyns-law-start-date/">Start date</a></nav>
+</div></header>
+<main class="wrap">
+<h1>Martyn's Law: how to work out how many people your venue holds</h1>
+<p class="lead">Whether Martyn's Law covers a venue turns on one number: the most people you can reasonably expect there at the same time. 200 brings a venue in. 800 moves it to the enhanced tier. This page sets out how the Home Office's guidance says to work the number out. Read on 1 December 2026.</p>
+<p class="q">The Act's test is whether: "it is reasonable to expect that from time to time 200 or more individuals may be present on the premises at the same time"</p>
+<h2 id="rule">The rule in one line</h2>
+<p class="q">The statutory guidance says (paragraph 4.23): "A reasonable method should be used to calculate the greatest expected number of individuals"</p>
+<p>It is the greatest number you expect, at the busiest times. It is not an average, and it is not the most the building could ever hold if you never expect that many.</p>
+<h2 id="who">Who counts</h2>
+<p>Everybody there at the same time: visitors, customers, the congregation, an audience, and the people working.</p>
+<p class="q">The guidance says: "This figure must include staff working at the premises in connection with a Schedule 1 use."</p>
+<p>And it says staff means "all those working at premises or events, whether as employees, contractors, volunteers or otherwise." So volunteers on the door and the caterers in the kitchen count.</p>
+<div class="card">
+<h2 style="margin-top:0">Add it up</h2>
+<p>Think of the busiest day you can reasonably expect.</p>
+<label for="c1">Visitors, customers or congregation at the busiest moment</label>
+<input type="number" id="c1" min="0" inputmode="numeric">
+<label for="c2">Paid staff working then</label>
+<input type="number" id="c2" min="0" inputmode="numeric">
+<label for="c3">Volunteers and contractors working then</label>
+<input type="number" id="c3" min="0" inputmode="numeric">
+<button type="button" id="cgo">Add it up</button>
+<div id="cout" aria-live="polite"></div>
+</div>
+<h2 id="methods">Ways of working it out that the guidance names</h2>
+<ul>
+<li><b>Your own records.</b> The guidance points to "historic ticketing or attendance data or fixed seating/standing positions".</li>
+<li><b>Your busiest times.</b> It says to look at "the busiest trading or visiting times to establish the maximum numbers".</li>
+<li><b>Tickets sold</b>, for an event.</li>
+<li><b>Your fire safety number.</b> One of its examples is about a shop with a "maximum occupancy figure of 300 based on its assessment of safe occupancy for fire safety", and it also looks at the shop's records of how many people really come in.</li>
+</ul>
+<p>The guidance also says a suggested method is set out in its supplementary document A. We have not read that document yet, so it is not described here.</p>
+<h2 id="time">"From time to time": do rare busy days count?</h2>
+<p>Yes, if they are planned or expected. The guidance says "from time to time" is understood to mean occasionally.</p>
+<p class="q">The guidance says (paragraph 4.31): "If 200 or more individuals (including staff) can reasonably be expected to be present on the premises on occasion, this criterion is likely to be met."</p>
+<p>On events it gives the example "for example, once a year. This criterion will be met if there is a reasonable expectation that the threshold will be reached occasionally".</p>
+<ul>
+<li>A nightclub that reaches 800 on five or six special nights a year is in the enhanced tier, in the guidance's example.</li>
+<li>A one-off that nobody could foresee does not bring a venue in. Planned and expected busy days do.</li>
+<li>A one-off that is not expected to happen again does not move a venue up a tier.</li>
+</ul>
+<p>So a village hall that holds 80 most weeks but expects 250 at its fair every summer is likely to be in the standard tier. That reading is ours, from the passages above: the guidance does not give that exact example.</p>
+<h2 id="outside">Gardens, yards and land outside</h2>
+<p class="q">The guidance says: "Examples of a building and other land could include a pub with a beer garden"</p>
+<p>Land that is part of the premises and used with them counts. The guidance says "it is not relevant whether individuals are expected to be present in the buildings, only gathered on the land outside". So people in the beer garden or on the field are counted with the people indoors.</p>
+<p>The pages we read do not mention churchyards or car parks by name.</p>
+<h2 id="units">A shop or café inside a bigger building</h2>
+<p>The guidance says a shopping centre and the units inside it are usually looked at separately, each with its own responsible person. The units' numbers are added together for the centre's total, but not when one unit is working out its own.</p>
+<h2 id="under">If your number is 199 or fewer</h2>
+<p>The guidance says premises with "199 or fewer" are out of scope. Keep a short note of the number and how you reached it, in case you are ever asked, and look at it again if the way the venue is used changes.</p>
+<h2 id="events">Counting for a single event</h2>
+<p>A single event has its own test: 800 or more people at the same time at some point during it, with checks on who comes in.</p>
+<p class="q">The guidance says (paragraph 5.19): "The threshold for the maximum number of individuals is not an average throughout the duration of the event."</p>
+<p>It also says that "a suggested entry charge or donation does not satisfy this criterion": an event where people may give what they like at the door is not one with entry checks.</p>
+<h2 id="questions">Common questions</h2>
+<h3>Do staff count towards the 200 for Martyn&#x27;s Law?</h3>
+<p>Yes. The statutory guidance says the figure must include staff working at the premises, and that staff means all those working there, whether as employees, contractors, volunteers or otherwise.</p>
+<h3>Is the number the building&#x27;s capacity?</h3>
+<p>Not by itself. The test is the greatest number of people it is reasonable to expect at the same time, from time to time. A fire safety occupancy figure can help, but the guidance&#x27;s own example sets it beside records of how many people really come.</p>
+<h3>Does one busy day a year count?</h3>
+<p>It can. The guidance says &#x27;from time to time&#x27; means occasionally, and gives once a year as an example. Planned and expected busy days count. A one-off that nobody could foresee does not.</p>
+<h3>Does a beer garden count?</h3>
+<p>Yes. The guidance gives a pub with a beer garden as an example of a building and other land, and says it does not matter whether people are in the building or gathered on the land outside.</p>
+<h3>Do I need to keep a record of how I counted?</h3>
+<p>The guidance says the method used must be evidenced and must satisfy the regulator if needed. A dated note saying which day you looked at and where each figure came from is a simple way to do that. That suggestion is ours.</p>
+<h2>More from Venue Duty Check</h2>
+<ul>
+<li><a href="../">Does Martyn's Law cover my venue? The checker</a></li>
+<li><a href="../martyns-law-standard-tier-what-to-do/">Martyn&#x27;s Law standard tier: what a venue for 200 to 799 people will have to do</a></li>
+<li><a href="../martyns-law-start-date/">When does Martyn&#x27;s Law start? The date, and what to do before it</a></li>
+</ul>
+<div class="note"><b>Important:</b> this is general information, not legal or security advice. The law is not in force yet. The Act and the government's own guidance are what count. If your venue is near a limit or has an unusual set-up, read the official guidance or ask the regulator.</div>
+<h2 id="sources">Official pages this guide is based on</h2>
+<p>All read on 1 December 2026.</p>
+<ul>
+<li><a href="https://www.gov.uk/government/publications/the-terrorism-protection-of-premises-act-2025/terrorism-protection-of-premises-act-2025-statutory-guidance" rel="noopener">Home Office: Terrorism (Protection of Premises) Act 2025, statutory guidance</a> (April 2026, updated 25 August 2026)</li>
+<li><a href="https://www.legislation.gov.uk/ukpga/2025/10" rel="noopener">Terrorism (Protection of Premises) Act 2025, on legislation.gov.uk</a> (Royal Assent 3 April 2025; marked &#x27;Prospective&#x27; when read)</li>
+<li><a href="https://homeofficemedia.blog.gov.uk/2025/04/03/martyns-law-factsheet/" rel="noopener">Home Office: Martyn&#x27;s Law factsheet</a> (posted 3 April 2025, updated April 2026)</li>
+<li><a href="https://www.gov.uk/government/publications/terrorism-protection-of-premises-act-2025-factsheets/terrorism-protection-of-premises-act-2025-standard-duty-requirements-factsheet" rel="noopener">Home Office: standard duty requirements factsheet</a> (updated 24 July 2026)</li>
+</ul>
+</main>
+<footer><div class="wrap">
+<p><b>Venue Duty Check</b> is a free, independent guide to Martyn's Law for people who run halls, places of worship, clubs, pubs and other venues in the UK. It is general information, not legal or security advice, and it is not run by the government, the police or the regulator.</p>
+<p>Facts last read on GOV.UK, ProtectUK and legislation.gov.uk on 1 December 2026. The law is not in force yet and details can change. Check the official page, linked at the bottom of each guide, before you rely on anything here.</p>
+<p>This site counts how many times each page is opened, using a free counting service. It uses no cookies and collects no names or other personal details. Nothing you type into the checker leaves your phone or computer.</p>
+</div></footer>
+<script>
+
+(function(){var LO=200,HI=800;function n(i){var x=parseInt(document.getElementById(i).value,10);return isNaN(x)||x<0?0:x}
+document.getElementById('cgo').addEventListener('click',function(){var t=n('c1')+n('c2')+n('c3'),o=document.getElementById('cout');
+var w=t<LO?'That is under '+LO+', so on these numbers the venue is not covered.':(t<HI?'That is '+LO+' to '+(HI-1)+', which is the standard tier.':'That is '+HI+' or more, which is the enhanced tier unless the venue is a place of worship, childcare, a school or a further education college.');
+o.innerHTML='<div class="result'+(t<LO?'':' warn')+'"><p class="big">'+t+' people at the same time</p><p>'+w+'</p><p style="font-size:14.5px">Write down the day you had in mind and where each number came from. The guidance says the method must be evidenced.</p></div>';});})();
+</script>
+<script>(function(){try{var l=location;if(l.hostname!=='sterlingcalc.github.io'||l.pathname.indexOf('/autonomous-venture-dashboard/sites/venue-duty-check/')!==0||navigator.webdriver)return;fetch('https://abacus.jasoncameron.dev/hit/venuedutycheck-uk/martyns-law-how-to-count-people',{mode:'no-cors',credentials:'omit',keepalive:true}).catch(function(){});}catch(e){}})();</script>
+</body>
+</html>

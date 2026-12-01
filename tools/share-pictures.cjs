@@ -23,6 +23,10 @@ const SITES = [
     big: 'Does my place charge a visitor levy?',
     small: 'Free plain-English guides for people who let holiday accommodation in the UK',
     address: '' },
+  { id: 'venue-duty-check', first: 'Venue Duty', second: 'Check', brand: '#7c2d12',
+    big: "Does Martyn's Law cover my venue?",
+    small: 'A free plain-English checker for halls, churches, clubs, pubs and other venues in the UK',
+    address: '' },
 ];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 

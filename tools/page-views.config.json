@@ -20,6 +20,9 @@
     },
     "host-rules-check": {
       "space": "hostrulescheck-uk"
+    },
+    "venue-duty-check": {
+      "space": "venuedutycheck-uk"
     }
   }
 }

@@ -705,6 +705,8 @@ SRC_RTR_FURTHER = "https://www.gov.uk/check-tenant-right-to-rent-documents/furth
 SRC_UC_LL = "https://www.gov.uk/government/publications/universal-credit-and-landlords/universal-credit-and-rented-housing-guide-for-landlords"  # updated 10 June 2026, read 1 December 2026
 SRC_UC_APA = "https://www.gov.uk/government/publications/universal-credit-alternative-payment-arrangements/alternative-payment-arrangements"  # updated 3 December 2025, read 1 December 2026
 SRC_UC_DRP = "https://directpayment.universal-credit.service.gov.uk/"  # the Apply for a Direct Rent Payment service, as linked from the guide
+SRC_DHS_POLICY = "https://www.gov.uk/government/consultations/consultation-on-a-reformed-decent-homes-standard-for-social-and-privately-rented-homes/outcome/the-new-decent-homes-standard-policy-statement"  # 28 January 2026, read 1 December 2026
+SRC_DHS_RESPONSE = "https://www.gov.uk/government/consultations/consultation-on-a-reformed-decent-homes-standard-for-social-and-privately-rented-homes/outcome/consultation-on-a-reformed-decent-homes-standard-for-social-and-privately-rented-homes-government-response"  # 28 January 2026
 
 # Landlord register: the 9 regions and their 3-month sign-up windows, read from the GOV.UK guidance
 # (table "region registration periods") on the CHECKED date. Each row: region, first day, last day.
@@ -4184,6 +4186,106 @@ $('ucgo').addEventListener('click',function(){
         "sources": [(SRC_UC_LL, "Universal Credit and rented housing: guide for landlords (updated 10 June 2026)"),
                     (SRC_UC_APA, "Alternative Payment Arrangements (updated 3 December 2025)")],
     },
+    {
+        "path": "decent-homes-standard-private-rented/",
+        "short": "Decent Homes Standard",
+        "card": "For landlords: the new standard for private rented homes from 2035, its five parts, what changed on kitchens and bathrooms, heating, window restrictors and the planned fines. With a tick list.",
+        "title": "The Decent Homes Standard for private landlords: what is planned for 2035",
+        "desc": "For private landlords in England: what the government's policy statement of 28 January 2026 says about the new Decent Homes Standard, its five parts, when it applies, what changes, and how councils will enforce it. With a tick list.",
+        "h1": "The Decent Homes Standard: what private landlords need to know",
+        "lead": "The government plans a new Decent Homes Standard for private rented homes in England, applying from 2035. Its policy statement of 28 January 2026 sets out five parts and says landlords should not leave everything until the end. This page sets out what it says, with a tick list. The new standard is not law yet.",
+        "checked": "1 December 2026",
+        "checked_iso": "2026-12-01",
+        "facts": [("Applies", "From 2035, says the policy statement"),
+                  ("Five parts", "Hazards, repair, facilities, warmth, damp and mould"),
+                  ("Earlier", "EPC C by 1 October 2030, under separate rules"),
+                  ("Law yet?", "No: regulations still to come")],
+        "tool": """
+<h2>Tick what is true of your home today</h2>
+<div class="card" id="dhs-tool">
+<label><input type="checkbox" class="dhs" value="A"> No serious hazards (no Category 1 hazards)</label>
+<label><input type="checkbox" class="dhs" value="B"> Key parts, such as the roof, walls, windows, kitchen and bathroom, are in good repair</label>
+<label><input type="checkbox" class="dhs" value="C"> A kitchen with adequate space and layout, and a well-placed bathroom and WC</label>
+<label><input type="checkbox" class="dhs" value="D"> Heating that heats the whole home and that the tenant can programme, and an EPC of C or better</label>
+<label><input type="checkbox" class="dhs" value="E"> Any damp and mould has been put right</label>
+<button id="dhsgo" type="button">Show what to look at</button>
+</div>
+<div id="dhsout" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var N={A:'Part A: free of Category 1 hazards. The policy statement says the law already requires private rented homes to meet this part.',
+B:'Part B: reasonable state of repair. Kitchens and bathrooms must be kept in good repair.',
+C:'Part C: reasonably modern facilities. Houses need at least 2, and flats at least 3, from the list.',
+D:'Part D: thermal comfort. EPC C by 1 October 2030 comes earlier, under separate rules.',
+E:'Part E: damp and mould. A home will be non-decent if damp and mould have not been put right.'};
+document.getElementById('dhsgo').addEventListener('click',function(){
+  var left=[];document.querySelectorAll('.dhs').forEach(function(c){if(!c.checked)left.push(N[c.value]);});
+  var out=document.getElementById('dhsout');
+  out.innerHTML=left.length?'<div class="result warn"><div class="big">'+left.length+' part'+(left.length>1?'s':'')+' to look at</div><ul><li>'+left.join('</li><li>')+'</li><li>Our own short list from the policy statement. Only the regulations, when made, will set the test.</li></ul></div>'
+   :'<div class="result"><div class="big">Nothing ticked as missing</div><ul><li>Keep records of repairs and checks. Our own short list from the policy statement: only the regulations, when made, will set the test.</li></ul></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>When it applies</h2>
+<ul>
+<li>The policy statement says: "The new DHS will apply from 2035". It also says landlords "should not delay all action until the end of the implementation period".</li>
+<li><b>Earlier for energy.</b> It says private rented homes must be at "an EPC C or equivalent by 1 October 2030", under separate rules. See <a href="../energy-performance-certificate-rented-home/">EPC rules</a>.</li>
+<li><b>Not law yet.</b> It says the Renters' Rights Act 2025 places a legal duty on private landlords to meet standards set in regulations. Those regulations have not been made.</li>
+</ul>
+
+<h2>The five parts</h2>
+<ul>
+<li><b>A. No serious hazards.</b> Homes "must be free of 'category 1' hazards", judged under the Housing Health and Safety Rating System. The policy statement says the law already requires private rented homes to meet this part, and that the review of that system "will not change how a category 1 hazard is defined".</li>
+<li><b>B. Good repair.</b> A home fails if a key building part, or two or more other parts, is not in a reasonable state of repair. It says: "Kitchens and bathrooms must also be kept in good repair."</li>
+<li><b>C. Reasonably modern facilities.</b> Houses must have at least 2, and flats at least 3, from a list that includes a kitchen with adequate space and layout, a well-placed bathroom and WC, and adequate noise insulation.</li>
+<li><b>D. Warmth.</b> Homes "must provide a reasonable degree of thermal comfort". It says the main heating must heat the whole home and be programmable by tenants.</li>
+<li><b>E. Damp and mould.</b> It says: "Homes will be non-decent if a landlord has not remedied damp and mould." See <a href="../damp-and-mould-landlord-duties/">damp and mould duties</a>.</li>
+</ul>
+
+<h2>What changes from the old standard</h2>
+<ul>
+<li><b>Age.</b> The government response says: "Bathroom and kitchen age is no longer a reason for failure." Repair is what counts.</li>
+<li><b>Window restrictors.</b> The policy statement covers child-resistant window restrictors that an adult can override, for windows that meet set conditions.</li>
+<li><b>Floor coverings.</b> The government response says it will not bring in a set rule on floor coverings.</li>
+</ul>
+
+<h2>How councils will enforce it</h2>
+<ul>
+<li>The policy statement says the standard "will be enforced by local authorities", with a duty to act on Category 1 hazards.</li>
+<li>It plans a new power for councils to issue immediate civil penalties of up to £7,000, subject to secondary legislation, and to raise the most for not following enforcement action from £30,000 to £40,000.</li>
+</ul>
+
+<h2>Our own tips</h2>
+<ul>
+<li>Fix hazards and damp now: those duties already apply.</li>
+<li>Plan bigger jobs, such as heating and insulation, around the 2030 EPC date.</li>
+<li>Keep dated records of repairs, checks and what tenants reported.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "The standard is not law yet, and no official page sets out a form for it. What helps now is a clear record of dates: when each check was done, when a repair was reported and fixed, and when the next certificate is due. The pack's key dates tracker keeps those dates for all your tenancies.", ["Key dates tracker for all your tenancies, in Excel", "The new rules at a glance: every key number and date on two pages"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li>The exact regulations. The policy statement sets out plans, and the wording may change before they are made.</li>
+<li>The detailed guidance it promised. We have not seen it published.</li>
+</ul>
+""",
+        "faq": [("When does the Decent Homes Standard apply to private landlords?",
+                 "The government's policy statement of 28 January 2026 says the new Decent Homes Standard will apply from 2035. It is not law yet: regulations are still to be made."),
+                ("What are the five parts of the new Decent Homes Standard?",
+                 "Free of Category 1 hazards, a reasonable state of repair, reasonably modern facilities, a reasonable degree of thermal comfort, and damp and mould put right."),
+                ("Will an old kitchen fail the Decent Homes Standard?",
+                 "The government response says bathroom and kitchen age is no longer a reason for failure. Kitchens and bathrooms must be kept in good repair."),
+                ("What fines will councils be able to give?",
+                 "The policy statement plans immediate civil penalties of up to £7,000, subject to secondary legislation, and a higher maximum of £40,000 for not following enforcement action."),
+                ("Do I need to do anything before 2035?",
+                 "The policy statement says landlords should not delay all action until the end of the implementation period. Category 1 hazards already apply, and EPC C is planned by 1 October 2030.")],
+        "sources": [(SRC_DHS_POLICY, "The New Decent Homes Standard: policy statement (28 January 2026)"),
+                    (SRC_DHS_RESPONSE, "Consultation on a reformed Decent Homes Standard: government response (28 January 2026)")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -4520,7 +4622,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

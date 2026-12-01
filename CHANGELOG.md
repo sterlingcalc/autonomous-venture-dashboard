@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 1 Dec 2026, 23:36 UTC: Fair Notice page on the Decent Homes Standard
+
+- **New page for landlords:** [The Decent Homes Standard](https://fairnoticecheck.co.uk/decent-homes-standard-private-rented/). The government's policy statement and consultation response (28 January 2026) were read today: the new standard is planned to apply from 2035, with EPC C by 1 October 2030 under separate rules, five parts (serious hazards, repair, facilities, warmth, damp and mould), and planned council fines of up to £7,000.
+- A free tick list shows which of the five parts to look at. The page says plainly the standard is not law yet. Our tips are marked as ours.
+- Linked from the guides list. Proofread and tried at phone size.
+- Next for Fair Notice: the sublet page if an official source turns up, then the landlord database and ombudsman once GOV.UK gives start dates.
+
 ## 1 Dec 2026, 23:34 UTC: Job Rights Check page on settlement agreements
 
 - **New page for small employers:** [Settlement agreements and protected conversations](https://jobrightscheck.co.uk/settlement-agreements/). Four Acas pages and the Acas Code's page were read today: what makes an agreement binding (in writing, specific claims, a named, insured independent adviser), paying for advice, at least 10 days to consider, protected conversations and what loses that protection, the meeting, confidentiality and tax.

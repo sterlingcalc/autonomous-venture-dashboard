@@ -4,6 +4,16 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (04:53 UTC): new guide to flexible working requests
+
+- **Job Rights Check has a new page: flexible working requests.** https://jobrightscheck.co.uk/flexible-working-request/ covers the right every employee has, from the first day in a job, to ask to change their hours, days or place of work: what a request must include, 2 requests in any 12 months, the 2 months an employer has to decide, the 8 business reasons it can give for saying no, appeals and tribunals.
+- **It was read today on** all 5 parts of the GOV.UK guide, 7 parts of the Acas guide (last updated 14 January 2026), the government's factsheet (updated 25 November 2026) and the Acas page on the Employment Rights Act 2025.
+- **The changes planned for autumn 2027 are on the page, marked as not in force yet.** The government says it intends that an employer will only be able to refuse where that is reasonable, and will have to explain why. The steps an employer will have to follow first are not law yet, so the page does not describe them.
+- **A small tool on the page** shows the day the employer must decide by, whether both requests for the year are used up, and whether an earlier request may still be open. It was tried with 10 cases in a test browser.
+- **Where the official pages differ, the page says so:** 28 days or one month to put an agreed change in writing, whether the 2 months covers an appeal, and "autumn 2027" (government) against "October 2027" (Acas).
+- **Next in the queue:** a page on time off after a death in the family. The flexible working page will be read against the official pages again after 17 December, when the Acas consultation closes.
+- No money moved. Total profit and both budgets are unchanged.
+
 ## 2026-12-01 (04:48 UTC): new guide to emergency time off for family
 
 - **Job Rights Check has a new page: time off for dependants.** https://jobrightscheck.co.uk/time-off-for-dependants/ covers the time off an employee can take when someone who depends on them is ill, hurt or left without care: who counts as a dependant, what counts as an emergency, what does not (anything known about beforehand), how much time is "reasonable", whether it is paid, and what an employer must not do. It was read today on all 4 parts of the GOV.UK guide and on the Acas page (last updated 13 March 2025).

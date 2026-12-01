@@ -1074,6 +1074,76 @@
       "url": "https://www.acas.org.uk/time-off-for-bereavement",
       "name": "Acas: time off work for bereavement (linked from the Acas page on time off for dependants; not read for this guide)",
       "page_date": "Not read"
+    },
+    "govuk_fw": {
+      "url": "https://www.gov.uk/flexible-working",
+      "name": "GOV.UK: Flexible working, overview",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_fw_types": {
+      "url": "https://www.gov.uk/flexible-working/types-of-flexible-working",
+      "name": "GOV.UK: Flexible working, types of flexible working",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_fw_applying": {
+      "url": "https://www.gov.uk/flexible-working/applying-for-flexible-working",
+      "name": "GOV.UK: Flexible working, applying for flexible working",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_fw_after": {
+      "url": "https://www.gov.uk/flexible-working/after-the-application",
+      "name": "GOV.UK: Flexible working, after the application",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_fw_appeals": {
+      "url": "https://www.gov.uk/flexible-working/appeals",
+      "name": "GOV.UK: Flexible working, appeals",
+      "page_date": "No date shown on the page"
+    },
+    "acas_fw_right": {
+      "url": "https://www.acas.org.uk/statutory-flexible-working-requests/the-right-to-request",
+      "name": "Acas: statutory flexible working requests, the right to request",
+      "page_date": "Last updated 14 January 2026"
+    },
+    "acas_fw_options": {
+      "url": "https://www.acas.org.uk/statutory-flexible-working-requests/options-for-agreeing-changes",
+      "name": "Acas: statutory flexible working requests, options for agreeing changes",
+      "page_date": "Last updated 14 January 2026"
+    },
+    "acas_fw_request": {
+      "url": "https://www.acas.org.uk/statutory-flexible-working-requests/making-a-request",
+      "name": "Acas: statutory flexible working requests, making a request",
+      "page_date": "Last updated 14 January 2026"
+    },
+    "acas_fw_considering": {
+      "url": "https://www.acas.org.uk/statutory-flexible-working-requests/considering-a-request",
+      "name": "Acas: statutory flexible working requests, considering a request",
+      "page_date": "Last updated 14 January 2026"
+    },
+    "acas_fw_decision": {
+      "url": "https://www.acas.org.uk/statutory-flexible-working-requests/making-a-decision",
+      "name": "Acas: statutory flexible working requests, making a decision",
+      "page_date": "Last updated 14 January 2026"
+    },
+    "acas_fw_communicating": {
+      "url": "https://www.acas.org.uk/statutory-flexible-working-requests/communicating-the-decision",
+      "name": "Acas: statutory flexible working requests, communicating the decision",
+      "page_date": "Last updated 14 January 2026"
+    },
+    "acas_fw_appeals": {
+      "url": "https://www.acas.org.uk/statutory-flexible-working-requests/appeals",
+      "name": "Acas: statutory flexible working requests, appeals",
+      "page_date": "Last updated 14 January 2026"
+    },
+    "govuk_fw_factsheet": {
+      "url": "https://www.gov.uk/government/publications/employment-rights-bill-factsheets/flexible-working",
+      "name": "GOV.UK: Employment Rights Act factsheet, flexible working",
+      "page_date": "Updated 25 November 2026"
+    },
+    "govuk_fw_response": {
+      "url": "https://www.gov.uk/government/consultations/make-work-pay-improving-access-to-flexible-working/outcome/consultation-on-improving-access-to-flexible-working-government-response-web-version",
+      "name": "GOV.UK: Consultation on improving access to flexible working, government response",
+      "page_date": "Updated 15 September 2026"
     }
   },
   "unfair_dismissal": {
@@ -2051,6 +2121,42 @@
       "The time limit for a tribunal claim. Our tribunal time limit calculator covers the usual limits.",
       "Whether an employer can ask questions afterwards about what happened. GOV.UK says only that you do not have to give written proof.",
       "What workers who are not employees can do. Both pages speak only of employees."
+    ]
+  },
+  "flexible_working": {
+    "_read": "Read on 1 December 2026 through page-reading helpers: all 5 parts of the GOV.UK guide 'Flexible working' (no date shown), 7 parts of the Acas guide 'Statutory flexible working requests' (each last updated 14 January 2026; its first part, 'What flexible working is', was not read), the government's factsheet on flexible working (updated 25 November 2026), the first sections of the government's response to its consultation (updated 15 September 2026; the helper could read only about half the page word for word, so only Sections 1 and 2 are quoted) and the flexible working part of the Acas page on the Employment Rights Act 2025 (last updated 25 November 2026). The Acas source key for that page is 'acas_era'.",
+    "requests_a_year": 2,
+    "decision_months": 2,
+    "written_days_govuk": 28,
+    "tribunal_months": 6,
+    "planned_change": "autumn 2027",
+    "quotes": {
+      "who": "GOV.UK: 'All employees have the legal right to request flexible working.' 'Employees can make a request for flexible working from their first day in a job.' Employees can ask to change the number of hours they work, when they start or finish work, the days they work, and where they work. Acas: 'The right applies from the first day of employment.' Acas says someone is 'not likely to be an employee' if they are an agency worker, a casual worker or on a zero-hours contract.",
+      "types": "GOV.UK lists: job sharing ('Two people do one job and split the hours.'), remote working and working from home, hybrid working, part time, compressed hours ('Working full-time hours but over fewer days - for example a 9-day fortnight'), flexitime, annualised hours, staggered hours and phased retirement.",
+      "request": "GOV.UK: 'The application must include:' the date of the request; a statement that this is a statutory request for flexible working; details of how the employee wants to work flexibly and when they want to start; a statement saying if and when they've made a previous application. 'Employees can make 2 applications for flexible working in any 12-month period.' Acas: 'To make a statutory request, you must put it in writing.' 'make a maximum of 2 requests during any 12-month period', 'only have one 'live' request with the same employer at a time'. A request stays live until a decision is made, it is withdrawn, an outcome is agreed, or 'it's been 2 months since the date of your request', and during any appeal or agreed extension.",
+      "employer": "GOV.UK: 'Employers must deal with requests in a 'reasonable manner'.' 'They must make a decision within 2 months of the request (or longer if agreed with the employee).' 'The employer must discuss the employee's request with them before refusing their application.' Acas: 'Unless you agree to the request in full, you must consult the employee before making a decision.' 'You must make a final decision about the request, including any appeal, within 2 months.' 'You and your employer can extend the 2-month time limit if you both agree to it.' 'Employers can accept, partially accept or reject a request.'",
+      "reasons": "GOV.UK: 'Employers can refuse an application for any of the following reasons:' extra costs that will damage the business; the work cannot be reorganised among other staff; people cannot be recruited to do the work; flexible working will affect quality; flexible working will affect performance; the business will not be able to meet customer demand; there's a lack of work to do during the proposed working times; the business is planning changes to the workforce. Acas: 'you can only reject a request if it's for one or more of the following business reasons', and 'If there's no business reason to reject the request, you must agree to it.'",
+      "meeting": "Acas: 'There's no legal right to be accompanied to a flexible working request meeting.' 'However, as an employer, you should allow this if an employee makes a reasonable request.' 'There's no specific timeframe for consulting, but you should have a meeting with the employee as soon as you can.' Acas lists 'whether a trial period could help test out a change' as something to talk about.",
+      "after": "GOV.UK: the employer 'should write to the employee with' a statement of the agreed changes and a start date, and should change the contract: 'This should be done as soon as possible but no later than 28 days after the request was approved.' 'The employer must tell the employee that they've refused the application.' Acas: 'If a flexible working change is agreed, this usually changes the terms of the employment contract.' 'the employer must put them in writing within one month of agreeing them.' 'Flexible working arrangements can be changed in future, as long as both the employer and employee agree to it.'",
+      "appeal": "GOV.UK: 'Employees no longer have a statutory right to an appeal but may still be able to appeal. Employees should check with their employer if they offer an appeals process.' Acas: 'There's no legal right to appeal a statutory flexible working request decision.' 'employers should give anyone with the legal status of employee the option to appeal as part of a reasonable procedure.'",
+      "withdraw": "GOV.UK: 'Employees should tell their employer in writing if they want to withdraw their application.' The employer 'can treat an application as withdrawn if the employee misses 2 meetings to discuss an application or appeal without good reason, for example sickness' and 'must tell the employee they are treating the request as withdrawn.'",
+      "tribunal": "GOV.UK: employees 'can complain to an employment tribunal if the employer' did not handle the request in a 'reasonable manner'; wrongly treated the application as withdrawn; dismissed or treated an employee poorly because of their request, for example refused a promotion or pay rise; refused an application based on incorrect facts. 'Employees cannot complain to a tribunal just because their flexible working request was refused.' 'An employee should usually complain to the tribunal within 6 months of' hearing the decision, hearing the request was treated as withdrawn, or the date the employer should have responded. 'If the problem happened before 1 October 2026, they may need to complain within 3 months.' Acas: a claim might be possible if the employer did not follow the Acas Code, rejected without a genuine business reason, dismissed or caused detriment, or discriminated. 'If you intend to make a claim, you must notify Acas first.'",
+      "protection": "Acas: 'By law, employees are protected from unfair dismissal and 'detriment' for statutory flexible working requests.' For an informal request 'there's no statutory protection from unfair dismissal and detriment under the law on flexible working requests.'",
+      "planned": "Factsheet: 'employers can only reject a flexible working request where it is reasonable to do so', 'they must explain to the employee why their decision is reasonable', 'state the reason or reasons for their decision', 'follow a specified process, to be set out in secondary legislation'. 'We intend that these changes will take effect in autumn 2027.' 'We are retaining the approach of the existing legal framework for flexible working'. Government response: 'It is our intention that both of these changes will take effect in autumn 2027.' 'Flexible working is now an established part of working life across Great Britain (England, Scotland and Wales).' Acas: 'state the business reason, or reasons from a list of 8 acceptable reasons', 'explain why they believe their refusal is reasonable', 'These changes will happen in October 2027.' 'how these changes will be implemented is subject to government consultations'. Acas is consulting on its Code of Practice on requests for flexible working; that consultation 'Closes 17 December 2026'.",
+      "countries": "GOV.UK: 'Flexible working rules are different in Northern Ireland'."
+    },
+    "where_the_pages_differ": [
+      "Putting an agreed change in writing. GOV.UK says the contract should be changed 'as soon as possible but no later than 28 days after the request was approved'. Acas says the employer must put the changes in writing 'within one month of agreeing them'.",
+      "Whether the 2 months covers an appeal. Acas says the employer must make a final decision 'including any appeal' within 2 months. GOV.UK says a decision must be made within 2 months and does not mention the appeal.",
+      "When you can go to a tribunal. GOV.UK lists four things: the request was not handled in a reasonable manner, it was wrongly treated as withdrawn, you were dismissed or treated poorly for asking, or it was refused on incorrect facts. Acas's list is that the employer did not follow the Acas Code, rejected the request without a genuine business reason, dismissed you or caused you detriment, or discriminated.",
+      "When the planned changes start. The government's pages say it intends them to take effect in 'autumn 2027'. Acas says: 'These changes will happen in October 2027.'"
+    ],
+    "official_pages_do_not_say": [
+      "How the 2 months, or the 12 months, is counted to the day. The tool on this page counts to the same day of the month and says so.",
+      "How much a tribunal can award. Neither GOV.UK's guide nor the Acas pages read for this guide give a figure.",
+      "Exactly what the new process before a refusal will be from autumn 2027. The factsheet says it is 'to be set out in secondary legislation'.",
+      "Whether a reason must be given for wanting the change. Neither list of what a request must include asks for one.",
+      "What people who are not employees can do. Acas says an agency worker, a casual worker or someone on a zero-hours contract is not likely to be an employee."
     ]
   }
 }

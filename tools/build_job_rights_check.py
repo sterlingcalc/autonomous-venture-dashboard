@@ -513,6 +513,7 @@ ALL_PAGES = [
     ("unpaid-parental-leave/", "Unpaid parental leave: 18 weeks for each child, and how to ask for it"),
     ("carers-leave/", "Carer's leave: a week off a year to care for someone, and how to ask for it"),
     ("time-off-for-dependants/", "Time off for dependants: emergency time off for family, and what counts"),
+    ("flexible-working-request/", "Flexible working requests: your right to ask, and what an employer must do"),
 ]
 
 # A short pointer to the neonatal care page, shown on the maternity, paternity, shared parental and adoption pages.
@@ -5282,6 +5283,7 @@ g_cl = f"""
 <li><b>An emergency:</b> GOV.UK says that if you need to look after someone in an emergency, you can take time off for this without giving a notice period. See <a href="../time-off-for-dependants/">our guide to time off for dependants</a>.</li>
 <li><b>Parents:</b> GOV.UK says a parent can take up to 18 weeks' leave to look after their child, and that this is separate from carer's leave. See our <a href="../unpaid-parental-leave/">guide to unpaid parental leave</a>.</li>
 <li><b>Holiday or special leave:</b> Acas says other choices are paid holiday, but only if the employee wants to use it, and any special or compassionate leave the employer offers.</li>
+<li><b>A lasting change to your hours:</b> see our <a href="../flexible-working-request/">guide to flexible working requests</a>.</li>
 </ul>
 
 <h2>For employers</h2>
@@ -5518,6 +5520,224 @@ guide("time-off-for-dependants/",
       "Plain-English guide to time off for dependants: who counts as a dependant, what counts as an emergency, how much time is reasonable, whether it is paid, what to tell your employer, and a picker that shows what the official pages say.",
       g_td, faq_td, [], DEPENDANTS_JS, checked=TD_CHECKED, sources_html=TD_SOURCES)
 
+# ---------- Flexible working requests ----------
+# How the tool counts (rules from GOV.UK's guide and the Acas pages, see flexible_working in facts.json):
+#  - 2 statutory requests in any 12 months: an earlier request counts if it was made in the 12 months up to the new request's date.
+#    If both slots are used, the earliest day for a new request is shown as the day after the older one is 12 months old.
+#  - One live request at a time: an earlier request is treated as possibly still live for 2 months from its date.
+#  - The employer's decision is due 2 months after the request, counted to the same day of the month.
+#  - The official pages do not say how these periods are counted to the day, and the result says so.
+FW = facts["flexible_working"]
+FW_CHECKED = "1 December 2026"
+FW_NOT = "\n".join(f"<li>{e(x)}</li>" for x in FW["official_pages_do_not_say"])
+FW_DIFFER = "\n".join(f"<li>{e(x)}</li>" for x in FW["where_the_pages_differ"])
+FLEX_JS = DATE_JS + """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var MAX=__MAX__,MONTHS=__MONTHS__;
+function box(cls,big,items){
+  var h='<div class="result '+cls+'"><div class="big">'+big+'</div>';
+  if(items&&items.length)h+='<ul>'+items.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>';
+  $('fout').innerHTML=h+'</div>';$('fout').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+var COUNT='These dates are by our count, to the same day of the month. The official pages do not say how the periods are counted to the day, so leave a few days to spare.';
+$('fgo').addEventListener('click',function(){
+  var req=parseDay($('fdate').value),p=[parseDay($('fprev1').value),parseDay($('fprev2').value)].filter(function(x){return x;});
+  if(!req){box('warn','Enter the date of the request',['Use the date on the request, or the day you plan to send it.']);return;}
+  if(p.some(function(x){return x>=req;})){box('warn','Check the earlier dates',['An earlier request must have a date before the one you are checking.']);return;}
+  var from=addMonths(req,-12),inYear=p.filter(function(x){return x>=from;}).sort(function(a,b){return a-b;});
+  if(inYear.length>=MAX){
+    var next=addDays(addMonths(inYear[inYear.length-MAX],12),1);
+    box('bad','You have already made '+MAX+' requests in the 12 months before that date',['GOV.UK says employees can make '+MAX+' applications for flexible working in any 12-month period.','<b>Earliest day for a new statutory request, by our count: '+nice(next)+'.</b> That is the day after your older request is 12 months old.','You can still ask informally. Acas says an informal request does not have the legal protection from dismissal and detriment that a statutory request has.',COUNT]);return;
+  }
+  var live=inYear.filter(function(x){return addMonths(x,MONTHS)>req;});
+  if(live.length){
+    var l=live[live.length-1];
+    box('warn','Your earlier request may still be live',['Acas says you can only have one live request with the same employer at a time.','A request stays live until a decision is made, you withdraw it, an outcome is agreed, or 2 months have passed since its date. It also stays live during any appeal and any extra time you have agreed.','<b>Your request of '+nice(l)+' is 2 months old on '+nice(addMonths(l,MONTHS))+', by our count.</b> If it has already been decided, agreed or withdrawn, you can make the new request now.',COUNT]);return;
+  }
+  var due=addMonths(req,MONTHS),items=[];
+  items.push('<b>Your employer must decide by '+nice(due)+', by our count.</b> That is 2 months from '+nice(req)+'. Acas says the 2 months includes any appeal. It can be longer only if you both agree.');
+  items.push('<b>Before saying no, your employer must talk to you.</b> GOV.UK says the employer must discuss the request with the employee before refusing it.');
+  items.push('<b>Your request must be in writing and include:</b> the date, a statement that it is a statutory request for flexible working, the change you want and when you want it to start, and whether you have made an earlier request and when.');
+  items.push('<b>This would be request '+(inYear.length+1)+' of '+MAX+'</b> in the 12 months up to that date.');
+  items.push('<b>If it is refused,</b> the employer must tell you the business reasons. You cannot go to a tribunal just because the answer was no, but you can if it was not handled in a reasonable manner. GOV.UK says the usual time limit is 6 months. See our <a href="../employment-tribunal-time-limit-calculator/">tribunal time limit calculator</a>.');
+  if(req>=parseDay('2027-09-01'))items.push('<b>The rules are planned to change in autumn 2027.</b> See "What is planned to change" below, and check this page again nearer the time.');
+  items.push(COUNT);
+  box('','Decision due by '+nice(due),items);
+});
+})();
+"""
+FLEX_JS = FLEX_JS.replace("__MAX__", str(FW["requests_a_year"])).replace("__MONTHS__", str(FW["decision_months"]))
+g_fw = f"""
+<h1>Flexible working requests: your right to ask, and what an employer must do</h1>
+<p class="lead">Every employee has a legal right to ask to change their hours, their days or where they work, from the first day in a job. It is a right to ask, not a right to get: an employer can say no, but only for one of 8 business reasons, only after talking to you, and within {FW["decision_months"]} months. This page sets out how to ask, what the employer must do and what is planned to change in autumn 2027, in plain English.</p>
+<dl class="facts">
+<div><dt>Who</dt><dd>All employees, from the first day in a job</dd></div>
+<div><dt>How often</dt><dd>{FW["requests_a_year"]} requests in any 12 months, one at a time</dd></div>
+<div><dt>Decision</dt><dd>Within {FW["decision_months"]} months, unless you both agree to longer</dd></div>
+<div><dt>Refusal</dt><dd>Only for one of 8 business reasons, after talking to you</dd></div>
+</dl>
+
+<div class="card" id="flex-tool">
+<h2 style="margin-top:0">Work out the dates for a request</h2>
+<label for="fdate">Date of the request<span class="hint">The date on it, or the day you plan to send it.</span></label>
+<input type="date" id="fdate">
+<label for="fprev1">Date of an earlier statutory request to this employer<span class="hint">Optional. Leave empty if this is your first.</span></label>
+<input type="date" id="fprev1">
+<label for="fprev2">Date of another earlier request<span class="hint">Optional.</span></label>
+<input type="date" id="fprev2">
+<button id="fgo" type="button">Show the dates</button>
+<div id="fout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h2>What you can ask for</h2>
+<ul>
+<li>GOV.UK says: "All employees have the legal right to request flexible working." Employees can ask to change the number of hours they work, when they start or finish, the days they work, and where they work.</li>
+<li><b>From day one.</b> GOV.UK says: "Employees can make a request for flexible working from their first day in a job."</li>
+<li><b>Employees only.</b> Acas says someone is "not likely to be an employee" if they are an agency worker, a casual worker or on a zero-hours contract.</li>
+<li>GOV.UK lists these kinds of flexible working: job sharing, remote working and working from home, hybrid working, part time, compressed hours (full-time hours over fewer days, for example a 9-day fortnight), flexitime, annualised hours, staggered hours and phased retirement.</li>
+</ul>
+
+<h2>How to ask</h2>
+<p>Acas says: "To make a statutory request, you must put it in writing." A letter or an email will do. The request must include:</p>
+<ul>
+<li>the date</li>
+<li>a statement that it is a statutory request for flexible working</li>
+<li>how you want to work flexibly, and when you want the change to start</li>
+<li>whether you have made an earlier request, and its date</li>
+</ul>
+<ul>
+<li><b>{FW["requests_a_year"]} requests in any 12 months.</b> GOV.UK says: "Employees can make 2 applications for flexible working in any 12-month period."</li>
+<li><b>One at a time.</b> Acas says you can only have one "live" request with the same employer at a time. A request stays live until it is decided, withdrawn or agreed, or 2 months have passed, and during any appeal or agreed extra time.</li>
+<li><b>Your employer may have a form.</b> GOV.UK says employers may ask employees to use a standard form.</li>
+<li><b>You are protected for asking.</b> Acas says: "By law, employees are protected from unfair dismissal and 'detriment' for statutory flexible working requests." It says an informal request does not have that protection.</li>
+</ul>
+
+<h2>What the employer must do</h2>
+<ul>
+<li><b>Deal with it in a reasonable manner.</b> GOV.UK's examples: assessing the advantages and disadvantages of the application, discussing possible alternatives to the request, and offering an appeal process.</li>
+<li><b>Talk to you before saying no.</b> GOV.UK says: "The employer must discuss the employee's request with them before refusing their application." Acas says an employer must consult the employee unless it agrees to the request in full.</li>
+<li><b>Decide within {FW["decision_months"]} months.</b> GOV.UK says: "They must make a decision within 2 months of the request (or longer if agreed with the employee)." Acas says the 2 months includes any appeal.</li>
+<li><b>Yes, part yes, or no.</b> Acas says: "Employers can accept, partially accept or reject a request."</li>
+<li><b>A trial can help.</b> Acas lists whether a trial period could help test out a change as something to talk about.</li>
+</ul>
+
+<h2>The 8 reasons an employer can say no</h2>
+<p>GOV.UK says: "Employers can refuse an application for any of the following reasons:"</p>
+<ul>
+<li>extra costs that will damage the business</li>
+<li>the work cannot be reorganised among other staff</li>
+<li>people cannot be recruited to do the work</li>
+<li>flexible working will affect quality</li>
+<li>flexible working will affect performance</li>
+<li>the business will not be able to meet customer demand</li>
+<li>there is a lack of work to do during the proposed working times</li>
+<li>the business is planning changes to the workforce</li>
+</ul>
+<p>Acas says: "If there's no business reason to reject the request, you must agree to it." If the answer is no, GOV.UK says the employer must tell the employee, giving the business reasons.</p>
+
+<h2>The meeting</h2>
+<ul>
+<li>Acas says there is no set time for the talk, but that an employer should have a meeting with the employee as soon as it can.</li>
+<li><b>Bringing someone:</b> Acas says: "There's no legal right to be accompanied to a flexible working request meeting." It says an employer should allow it if the employee makes a reasonable request.</li>
+<li><b>Missing meetings:</b> GOV.UK says an employer can treat a request as withdrawn if the employee misses 2 meetings to discuss an application or appeal without good reason, for example sickness. It must tell the employee it is doing so.</li>
+</ul>
+
+<h2>If the answer is yes</h2>
+<ul>
+<li>GOV.UK says the employer should write to the employee with a statement of the agreed changes and a start date, and should change the contract "as soon as possible but no later than 28 days after the request was approved".</li>
+<li>Acas says an agreed change usually changes the terms of the employment contract, and that the employer must put the changes in writing within one month of agreeing them.</li>
+<li><b>It is a lasting change.</b> Acas says: "Flexible working arrangements can be changed in future, as long as both the employer and employee agree to it."</li>
+</ul>
+
+<h2>If the answer is no</h2>
+<ul>
+<li><b>Appeals:</b> GOV.UK says: "Employees no longer have a statutory right to an appeal but may still be able to appeal." Acas says employers should give employees the option to appeal as part of a reasonable procedure. Check your employer's policy.</li>
+<li><b>A tribunal cannot overturn a no just because you disagree.</b> GOV.UK says: "Employees cannot complain to a tribunal just because their flexible working request was refused."</li>
+<li><b>You can complain to a tribunal</b> if the employer did not handle the request in a reasonable manner, wrongly treated it as withdrawn, dismissed you or treated you poorly because of the request, or refused it based on incorrect facts (GOV.UK's list).</li>
+<li><b>Time limit:</b> GOV.UK says an employee should usually complain to the tribunal within 6 months of hearing the decision, or of the date the employer should have responded. If the problem happened before 1 October 2026, it says the limit may be 3 months. Acas says you must notify Acas first. See our <a href="../employment-tribunal-time-limit-calculator/">tribunal time limit calculator</a>.</li>
+<li><b>Changed your mind?</b> GOV.UK says employees should tell their employer in writing if they want to withdraw their application.</li>
+</ul>
+
+<h2 id="planned">What is planned to change in autumn 2027</h2>
+<p>These changes are <b>not in force yet</b>. They come from the Employment Rights Act 2025. The government's factsheet (updated 25 November 2026) says: "We intend that these changes will take effect in autumn 2027."</p>
+<ul>
+<li><b>A refusal will have to be reasonable.</b> The factsheet says "employers can only reject a flexible working request where it is reasonable to do so".</li>
+<li><b>The employer will have to explain.</b> It must "state the reason or reasons for their decision" and "explain to the employee why their decision is reasonable".</li>
+<li><b>A set process before a refusal.</b> Employers will have to "follow a specified process, to be set out in secondary legislation". That process has not been made into law yet.</li>
+<li><b>The 8 business reasons stay.</b> Acas says the employer will have to state the reason or reasons "from a list of 8 acceptable reasons".</li>
+<li><b>It stays a right to ask.</b> The factsheet says the government is keeping the approach of the existing legal framework.</li>
+<li><b>The Acas Code is being looked at.</b> Acas is consulting on its Code of Practice on requests for flexible working. Its page says the consultation closes on 17 December 2026.</li>
+</ul>
+<p>We will update this page when the date and the process are confirmed.</p>
+
+<h2>Carers and parents</h2>
+<ul>
+<li>A flexible working request is for a lasting change. For time off, see our guides to <a href="../carers-leave/">carer's leave</a>, <a href="../time-off-for-dependants/">time off for dependants</a> and <a href="../unpaid-parental-leave/">unpaid parental leave</a>.</li>
+</ul>
+
+<h2>For employers</h2>
+<ul>
+<li><b>Every employee can ask from day one,</b> twice in any 12 months.</li>
+<li><b>You have {FW["decision_months"]} months</b> from the date of the request to give a final decision, including any appeal, unless you both agree to longer. Put any extension in writing.</li>
+<li><b>You must talk to the employee before refusing,</b> and a refusal must be for one or more of the 8 business reasons.</li>
+<li><b>Put the decision in writing.</b> Acas says a refusal letter should set out the business reason or reasons and how the employee can appeal.</li>
+<li><b>If you agree, put the change in writing</b> within 28 days (GOV.UK) or one month (Acas). Working to 28 days meets both.</li>
+<li><b>Do not treat someone worse for asking.</b> Acas says employees are protected from unfair dismissal and detriment for statutory requests.</li>
+<li><b>From autumn 2027, as planned,</b> you will also have to explain why a refusal is reasonable and follow a set process first. See <a href="#planned">what is planned to change</a>.</li>
+<li>Thinking about the changes to dismissal rules? See <a href="../employers-unfair-dismissal-2027/">what small employers should do before 1 January 2027</a>.</li>
+</ul>
+
+<h2>Northern Ireland</h2>
+<ul>
+<li>GOV.UK says: "Flexible working rules are different in Northern Ireland". This page covers England, Scotland and Wales.</li>
+</ul>
+
+<h2>Where the official pages differ</h2>
+<ul>
+{FW_DIFFER}
+</ul>
+
+<h2>What the official pages do not say</h2>
+<ul>
+{FW_NOT}
+</ul>
+"""
+faq_fw = [
+    ("Who can make a flexible working request?",
+     "GOV.UK says all employees have the legal right to request flexible working, and can make a request from their first day in a job."),
+    ("How many flexible working requests can I make in a year?",
+     "GOV.UK says employees can make 2 applications for flexible working in any 12-month period. Acas says you can only have one live request with the same employer at a time."),
+    ("How long does my employer have to decide on a flexible working request?",
+     "GOV.UK says the employer must make a decision within 2 months of the request, or longer if agreed with the employee. Acas says the 2 months includes any appeal."),
+    ("Can my employer refuse a flexible working request?",
+     "Yes, but only for one or more of 8 business reasons, such as extra costs that will damage the business or not being able to meet customer demand. GOV.UK says the employer must discuss the request with the employee before refusing it."),
+    ("What must a flexible working request include?",
+     "GOV.UK says the application must include the date, a statement that it is a statutory request for flexible working, details of how the employee wants to work flexibly and when they want to start, and a statement saying if and when they have made a previous application."),
+    ("Can I appeal if my flexible working request is refused?",
+     "GOV.UK says employees no longer have a statutory right to an appeal but may still be able to appeal, and should check whether their employer offers an appeals process. Acas says employers should offer one as part of a reasonable procedure."),
+    ("Can I take my employer to a tribunal over a refused request?",
+     "GOV.UK says employees cannot complain to a tribunal just because the request was refused. They can if the employer did not handle it in a reasonable manner, wrongly treated it as withdrawn, dismissed or treated them poorly because of it, or refused it based on incorrect facts."),
+    ("Are the flexible working rules changing in 2027?",
+     "The government's factsheet says it intends changes to take effect in autumn 2027: employers will only be able to reject a request where it is reasonable to do so, and will have to explain why. These changes are not in force yet."),
+]
+FW_SOURCES = (
+    f'<p>Sources: the GOV.UK guide to flexible working (<a href="{SRC["govuk_fw"]}" rel="noopener">overview</a>, '
+    f'<a href="{SRC["govuk_fw_types"]}" rel="noopener">types</a>, <a href="{SRC["govuk_fw_applying"]}" rel="noopener">applying</a>, '
+    f'<a href="{SRC["govuk_fw_after"]}" rel="noopener">after the application</a>, <a href="{SRC["govuk_fw_appeals"]}" rel="noopener">appeals</a>); '
+    f'Acas on statutory flexible working requests (<a href="{SRC["acas_fw_right"]}" rel="noopener">the right to request</a>, '
+    f'<a href="{SRC["acas_fw_request"]}" rel="noopener">making a request</a>, <a href="{SRC["acas_fw_considering"]}" rel="noopener">considering a request</a>, '
+    f'<a href="{SRC["acas_fw_decision"]}" rel="noopener">making a decision</a>, <a href="{SRC["acas_fw_communicating"]}" rel="noopener">communicating the decision</a>, '
+    f'<a href="{SRC["acas_fw_options"]}" rel="noopener">options for agreeing changes</a>, <a href="{SRC["acas_fw_appeals"]}" rel="noopener">appeals</a>, all last updated 14 January 2026); '
+    f'the government\'s <a href="{SRC["govuk_fw_factsheet"]}" rel="noopener">factsheet on flexible working</a> (updated 25 November 2026) and its '
+    f'<a href="{SRC["govuk_fw_response"]}" rel="noopener">response to the consultation</a>; and Acas on the '
+    f'<a href="{SRC["acas_era"]}" rel="noopener">Employment Rights Act 2025</a> (last updated 25 November 2026). Checked on {FW_CHECKED}.</p>')
+guide("flexible-working-request/",
+      "Flexible working requests: how to ask, the 2-month limit and the 8 reasons to refuse",
+      "Plain-English guide to flexible working requests: a right to ask from day one, 2 requests a year, what a request must include, the 2-month limit, the 8 business reasons for refusal, what is planned to change in autumn 2027, and a tool for the dates.",
+      g_fw, faq_fw, [], FLEX_JS, checked=FW_CHECKED, sources_html=FW_SOURCES)
+
 # ---------- Home ----------
 home = f"""
 <h1>Check your job rights, free</h1>
@@ -5548,6 +5768,7 @@ home = f"""
 <a href="unpaid-parental-leave/"><b>Unpaid parental leave</b>Up to 18 weeks off for each child before they turn 18, a right from the first day in a job. Who can take it, the 4 weeks a year limit, the 21 days' notice, and a tool for the weeks left.</a>
 <a href="carers-leave/"><b>Carer's leave</b>Up to a week of unpaid leave every 12 months to care for someone with a long-term need, a right from the first day in a job. Who counts, the notice to give, and a tool for the dates.</a>
 <a href="time-off-for-dependants/"><b>Time off for dependants</b>Emergency time off when someone who depends on you is ill, hurt or left without care. What counts, how much time is reasonable, whether it is paid, and what to tell your employer.</a>
+<a href="flexible-working-request/"><b>Flexible working requests</b>Your right to ask to change your hours, days or place of work from day one. What a request must include, the 2-month limit, the 8 reasons an employer can say no, and a tool for the dates.</a>
 <a href="unfair-dismissal-changes-2027/"><b>The other changes</b>The limit on compensation goes, written reasons after 6 months, spent convictions, and 6 months to claim. With a tool for your own date.</a>
 </div>
 
@@ -5582,7 +5803,7 @@ urls = [""] + [p for p, _ in ALL_PAGES] + [SHOP_PATH]
 # Pages whose facts were read on a later day than CHECKED carry their own date.
 LASTMOD = {"how-to-dismiss-an-employee-fairly/": "2026-12-01", "neonatal-care-leave-pay-calculator/": "2026-12-01",
            "paternity-pay-calculator/": "2026-12-01", "shared-parental-leave-pay-calculator/": "2026-12-01", "adoption-pay-leave-calculator/": "2026-12-01",
-           "bereaved-partners-paternity-leave/": "2026-12-01", "unpaid-parental-leave/": "2026-12-01", "carers-leave/": "2026-12-01", "time-off-for-dependants/": "2026-12-01"}
+           "bereaved-partners-paternity-leave/": "2026-12-01", "unpaid-parental-leave/": "2026-12-01", "carers-leave/": "2026-12-01", "time-off-for-dependants/": "2026-12-01", "flexible-working-request/": "2026-12-01"}
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in urls:

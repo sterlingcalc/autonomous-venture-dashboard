@@ -693,6 +693,10 @@ SRC_EPC = "https://www.gov.uk/buy-sell-your-home/energy-performance-certificates
 SRC_EPC_FIND = "https://www.gov.uk/find-energy-certificate"
 SRC_PRS_2030 = "https://www.gov.uk/government/consultations/improving-the-energy-performance-of-privately-rented-homes-2025-update"  # government response published 21 January 2026
 SRC_PRS_2030_PDF = "https://assets.publishing.service.gov.uk/media/69722b193f2908a349040547/prs-homes-energy-performance-government-response.pdf"  # DESNZ, 2026
+SRC_DEP_L = "https://www.gov.uk/deposit-protection-schemes-and-landlords"  # no date shown, read 1 December 2026
+SRC_DEP_L_DISP = "https://www.gov.uk/deposit-protection-schemes-and-landlords/disputes"  # no date shown, read 1 December 2026
+SRC_DEP_T_DISP = "https://www.gov.uk/tenancy-deposit-protection/disputes-and-problems"  # no date shown, read 1 December 2026
+SRC_TFA_ENF = "https://www.gov.uk/government/publications/tenant-fees-act-amended-by-the-renters-rights-act-2025/tenant-fees-act-2019-statutory-guidance-for-enforcement-authorities"  # updated 12 November 2026
 
 # Landlord register: the 9 regions and their 3-month sign-up windows, read from the GOV.UK guidance
 # (table "region registration periods") on the CHECKED date. Each row: region, first day, last day.
@@ -2062,6 +2066,7 @@ $('depgo').addEventListener('click',function(){
 <li>The landlord must return the deposit <b>within 10 days of both sides agreeing</b> how much the tenant gets back.</li>
 <li>If there is a dispute, the deposit <b>stays protected in the scheme</b> until it is sorted out.</li>
 <li>Each scheme has a <b>free dispute resolution service</b>. Nobody has to use it, and it only goes ahead if both sides agree. Both are asked for evidence, and the decision is <b>final</b>.</li>
+<li>Landlords: see <a href="../deposit-deductions-and-disputes/">deposit deductions and disputes</a> for what can come off and the evidence you need.</li>
 <li>A tenant who cannot contact the landlord can <b>raise a dispute with the scheme</b> to get the deposit back. GOV.UK warns there may be a time limit, so contact the scheme quickly.</li>
 </ul>
 
@@ -3698,6 +3703,122 @@ $('rtgo').addEventListener('click',function(){
                     (SRC_L_RENT, "Assured periodic tenancies: a guide for landlords, rent increases"),
                     (SRC_FORMS, "Form 4A: Landlord's notice proposing a new rent")],
     },
+    {
+        "path": "deposit-deductions-and-disputes/",
+        "short": "Deposit deductions and disputes",
+        "card": "For landlords: what you can take from a deposit at the end, the evidence you need, cleaning, the 10 days to repay, and the scheme's free dispute service. With a tool for the sum and the date.",
+        "title": "Deposit deductions and disputes at the end of a tenancy: the landlord's side (England)",
+        "desc": "For private landlords in England: what can come off a tenancy deposit, fair wear and tear, cleaning under the Tenant Fees Act, the evidence you need, the 10 days to repay once agreed, and the scheme's free dispute service. With a tool.",
+        "h1": "Deposit deductions and disputes: the landlord's side",
+        "lead": "At the end of a tenancy you can only keep part of a deposit for a real loss you can show, and the rest must go back within 10 days of agreeing the amount. If you cannot agree, the deposit stays in the scheme. This page sets out what GOV.UK says, with a tool for the sum and the date.",
+        "checked": "1 December 2026",
+        "checked_iso": "2026-12-01",
+        "facts": [("Repay", "Within 10 days of agreeing the amount"),
+                  ("Deductions", "Real losses, backed by evidence"),
+                  ("Wear and tear", "Normal wear and tear is allowed for"),
+                  ("If you disagree", "Free dispute service, if both agree to use it")],
+        "tool": """
+<h2>Work out what to return, and when</h2>
+<div class="card">
+<label for="ddep">Deposit held (£)</label>
+<input type="number" id="ddep" min="0" step="0.01" inputmode="decimal">
+<label for="dclaim">Total you are claiming, with evidence for each part (£)</label>
+<input type="number" id="dclaim" min="0" step="0.01" inputmode="decimal">
+<label for="dagreed">Day you and the tenant agreed the amount (leave empty if you have not agreed)</label>
+<input type="date" id="dagreed">
+<button id="dgo" type="button">Work it out</button>
+</div>
+<div id="dout" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+function nice(x){return x.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});}
+function gbp(n){return '£'+n.toFixed(2).replace(/\\B(?=(\\d{3})+(?!\\d))/g,',');}
+$('dgo').addEventListener('click',function(){
+  var dep=parseFloat($('ddep').value),cl=parseFloat($('dclaim').value)||0,ag=$('dagreed').value,out=$('dout'),h='';
+  if(!(dep>0)){out.innerHTML='<div class="result warn"><div class="big">Please enter the deposit held.</div></div>';return;}
+  if(cl<0)cl=0;
+  var back=Math.max(dep-cl,0),cls='result';
+  if(cl>dep){h+='<li>Your claim is more than the deposit. The deposit can only cover its own amount: anything above it would have to be claimed from the tenant separately.</li>';cls='result warn';}
+  if(ag){var d=new Date(ag+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+10);h+='<li>GOV.UK says the deposit must be returned within 10 days of you both agreeing how much the tenant gets back: by about <b>'+nice(d)+'</b>.</li>';}
+  else{h+='<li>No agreement yet: if you cannot agree, the deposit stays protected in the scheme until it is settled, and you can both use its free dispute service.</li>';}
+  h+='<li>Keep the evidence for each part of the claim: a deduction needs a real loss you can show.</li><li>Our own sum. It is not advice on whether a deduction is fair.</li>';
+  out.innerHTML='<div class="'+cls+'"><div class="big">Return '+gbp(back)+' of '+gbp(dep)+'</div><ul>'+h+'</ul></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>What a deposit is for</h2>
+<ul>
+<li>GOV.UK says tenants should get their deposit back if they meet the terms of the tenancy agreement, do not damage the property, and pay the rent and bills.</li>
+<li><b>Damages for a breach.</b> The government's Tenant Fees Act guidance says the Act does not affect a landlord's right to recover damages for a breach of the tenancy agreement by way of a deduction from the deposit.</li>
+<li><b>Real losses only.</b> Its guidance for tenants says a landlord "can only require a payment of damages to recover losses or costs they have actually incurred".</li>
+<li><b>Evidence.</b> It says a landlord "will need to provide evidence to support any deductions from the deposit at the end of the tenancy", and that a claim for damages should be backed by evidence of the loss or costs, given to the tenant.</li>
+</ul>
+
+<h2>Cleaning and wear and tear</h2>
+<ul>
+<li>The guidance for tenants says: "Your landlord cannot require you to pay a regular cleaning fee or to pay for a professional clean when you move out."</li>
+<li>It says the tenant is responsible for returning the home in the same condition as when they moved in, allowing for normal wear and tear.</li>
+<li>It says the landlord may be able to recover the cost of cleaning by claiming against the deposit, or by claiming for damages.</li>
+<li><b>Keys.</b> It says a landlord must give written evidence that the cost of replacement keys is reasonable.</li>
+</ul>
+
+<h2>Returning the deposit</h2>
+<ul>
+<li>GOV.UK says: "The deposit must be returned to your tenants within 10 days of you both agreeing how much they'll get back."</li>
+<li>If you cannot agree, it says: "The deposit is protected in the scheme until the issue is settled."</li>
+<li>For your timetable for protecting a deposit at the start, see <a href="../tenancy-deposit-protection-rules/">tenancy deposit protection</a>.</li>
+</ul>
+
+<h2>If you cannot agree</h2>
+<ul>
+<li><b>The free service.</b> GOV.UK tells landlords to use the scheme's free dispute resolution service if they disagree with the tenant about how much should be returned.</li>
+<li><b>Both must agree to use it.</b> GOV.UK tells tenants: "You do not have to use the service but if you do, both you and the landlord have to agree to it."</li>
+<li><b>Evidence, and a final decision.</b> It says both sides will be asked to provide evidence, and the decision will be final.</li>
+<li><b>If the tenant cannot reach you,</b> GOV.UK says they can raise a dispute with the scheme to get the deposit back, and the scheme will refund it if the dispute service agrees. Keep your contact details up to date with the scheme.</li>
+</ul>
+
+<h2>If the tenant asks to leave early</h2>
+<ul>
+<li>Where a tenant asks to end the tenancy early, the enforcement guidance lists a payment the landlord may charge, and says it can be up to the rent they would have received if the tenant had given the correct amount of notice. See <a href="../reply-to-tenant-notice-to-leave/">replying to a tenant's notice to leave</a>.</li>
+</ul>
+
+<h2>Our own list of evidence to keep</h2>
+<p>No official page gives this list. It is our own suggestion.</p>
+<ol>
+<li><b>A check-in record</b> signed by the tenant: the condition of each room, with dated photos.</li>
+<li><b>A check-out record</b> on the day they leave, set out the same way, with photos.</li>
+<li><b>Quotes, invoices and receipts</b> for any repair or cleaning you claim for.</li>
+<li><b>The rent account</b>, if rent is owed.</li>
+<li><b>Your letters or emails</b> with the tenant about the deposit, and the day you agreed the amount.</li>
+</ol>
+
+{shop.writing(SITE_ID, "../", "GOV.UK says a deduction needs evidence of a real loss, and that the deposit goes back within 10 days of agreeing the amount. The pack has no deposit letter. Its files on the money you may take at the start, and on a tenant leaving, help you keep the records the scheme will ask for.", ["Money before move-in: what you can and cannot take", "Reply to a tenant's notice to leave", "Agreement to end the tenancy early", "Key dates tracker for all your tenancies, in Excel"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li>A time limit for a landlord to raise a dispute. Each scheme sets its own rules: check yours.</li>
+<li>A list of what counts as normal wear and tear.</li>
+<li>Whether unpaid rent can be taken from the deposit. Check your tenancy agreement and your scheme's rules.</li>
+</ul>
+""",
+        "faq": [("How long does a landlord have to return a deposit?",
+                 "GOV.UK says the deposit must be returned within 10 days of you both agreeing how much the tenant will get back. If you cannot agree, it stays protected in the scheme until the issue is settled."),
+                ("Can a landlord charge for professional cleaning?",
+                 "The government's Tenant Fees Act guidance for tenants says a landlord cannot require a regular cleaning fee or a professional clean when the tenant moves out, but may be able to recover the cost of cleaning by claiming against the deposit, allowing for normal wear and tear."),
+                ("What can a landlord deduct from a deposit?",
+                 "The guidance says a landlord can recover damages for a breach of the tenancy agreement from the deposit, but only for losses or costs actually incurred, and must provide evidence to support any deductions."),
+                ("What if the landlord and tenant cannot agree?",
+                 "GOV.UK says each scheme has a free dispute resolution service. Both sides have to agree to use it, both are asked for evidence, and the decision is final.")],
+        "sources": [(SRC_DEP_L, "Deposit protection schemes and landlords"),
+                    (SRC_DEP_L_DISP, "Deposit protection schemes and landlords: disputes"),
+                    (SRC_DEP_T_DISP, "Tenancy deposit protection: disputes and problems"),
+                    (SRC_TFA_ENF, "Tenant Fees Act 2019: statutory guidance for enforcement authorities (updated 12 November 2026)"),
+                    (SRC_TFA_TENANTS, "Tenant Fees Act 2019: guidance for tenants (last updated 12 November 2026)")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -4034,7 +4155,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 1 Dec 2026, 23:16 UTC: Fair Notice page on deposit deductions and disputes
+
+- **New page for landlords:** [Deposit deductions and disputes](https://fairnoticecheck.co.uk/deposit-deductions-and-disputes/). Read today on GOV.UK and in the Tenant Fees Act guidance (updated 12 November 2026): deductions only for real losses with evidence, no required professional clean but cleaning costs can be claimed allowing for normal wear and tear, the 10 days to repay once the amount is agreed, and the scheme's free dispute service with a final decision.
+- A free tool works out what to return and the 10-day date. Our evidence list is marked as ours, and the pack box says plainly that the pack has no deposit letter.
+- Linked from the guides list and the deposit protection page. Proofread and tried at phone size.
+- Next for Fair Notice: damp and mould duties for private landlords.
+
 ## 1 Dec 2026, 23:11 UTC: Job Rights Check page on gross misconduct
 
 - **New page for small employers:** [Gross misconduct](https://jobrightscheck.co.uk/gross-misconduct/). Read today on Acas and in the Acas Code: what gross misconduct is, the examples, that rules should list examples, that it can mean dismissal without notice for a first offence but only after a fair process, suspension, and the pay still owed (work done, holiday and expenses).

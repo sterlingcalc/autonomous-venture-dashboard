@@ -531,6 +531,7 @@ ALL_PAGES = [
     ("disciplinary-investigation/", "Investigating before a disciplinary: the steps for employers"),
     ("gross-misconduct/", "Gross misconduct: what it is and how to deal with it fairly"),
     ("how-long-does-a-warning-last/", "How long does a written warning last? What Acas says, with a date tool"),
+    ("managing-long-term-sickness-absence/", "Managing long-term sickness absence: the steps for employers"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -5260,6 +5261,128 @@ guide("how-long-does-a-warning-last/",
                     f'Acas on <a href="{SRC["acas_disc_outcome"]}" rel="noopener">deciding on the disciplinary outcome</a> (4 December 2025) and the '
                     f'<a href="{SRC["acas_code"]}" rel="noopener">Acas Code of Practice on disciplinary and grievance procedures</a> (published 11 March 2015). Checked on {WL_CHECKED}.</p>'))
 
+
+# ----- Guide: managing long-term sickness absence (the employer's side) -----
+# Facts: Acas "Sickness and ending employment" (21 November 2024), "Absence trigger points" (29 November 2024),
+# "Disability-related absence" (10 September 2024), "Keeping in touch during absence" (7 April 2026), "Returning to
+# work after absence" (1 October 2026), "Getting a doctor's report about an employee's health" (20 May 2025) and
+# "Dismissals for capability or conduct" (23 June 2026), read at about 23:25 UTC on 1 December 2026. The order of
+# steps and the tips are the site's own. The tool adds 21 days to the day a medical report is applied for.
+LS_CHECKED = "1 December 2026"
+LS_JS = DATE_JS + """
+(function(){
+var $=function(i){return document.getElementById(i);};
+$('lsgo').addEventListener('click',function(){
+  var d=parseDay($('lsdate').value),out=$('lsout');
+  if(!d){out.innerHTML='<div class="result warn"><div class="big">Please enter the date.</div></div>';return;}
+  out.innerHTML='<div class="result"><div class="big">21 days ends '+nice(addDays(d,21))+'</div><ul>'+
+   '<li>Acas says a worker who wants to see the report before it goes to you must contact their doctor within 21 days of the application being made.</li>'+
+   '<li>They can also ask to see a copy at any time within 6 months of the report being completed.</li>'+
+   '<li>Our own count of 21 days from the date you enter.</li></ul></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+"""
+g_ls = f"""
+<h1>Managing long-term sickness absence: the steps for employers</h1>
+<p class="lead">When someone is off sick for a long time, Acas says to keep in touch, find out about their health with their consent, look at changes that could help them back, and treat dismissal as a last resort after a fair procedure. This page sets out what Acas says, with a tool for the medical report dates. For employers in England, Scotland and Wales.</p>
+<dl class="facts">
+<div><dt>Keep in touch</dt><dd>Agree how, and how often</dd></div>
+<div><dt>Medical report</dt><dd>Only with the worker's permission</dd></div>
+<div><dt>Disabled staff</dt><dd>Reasonable adjustments are a must</dd></div>
+<div><dt>Dismissal</dt><dd>A last resort, after a fair procedure</dd></div>
+</dl>
+{shop.try_line(SITE_ID, "../")}
+
+<h2>While they are off</h2>
+<ul>
+<li><b>Agree the contact.</b> Acas says: "Employers and employees should agree on how to stay in touch during absence and how much contact is reasonable." It says to agree the purpose, type and level of contact, so that it is useful and not overwhelming.</li>
+<li><b>Sick pay and fit notes.</b> See the <a href="../statutory-sick-pay-calculator/">statutory sick pay calculator</a> and <a href="../sick-leave-and-fit-notes/">sick leave and fit notes</a>.</li>
+<li><b>Occupational health.</b> Acas says the employer might consider a referral to a medical service such as occupational health.</li>
+</ul>
+
+<h2>Asking for a doctor's report</h2>
+<ul>
+<li><b>Permission first.</b> Acas says: "An employer must get a worker's permission to ask for a report about their health." It says to tell them why you are asking and who will see it.</li>
+<li><b>Their rights in writing.</b> It says the employer must tell the worker in writing of their rights under the Access to Medical Reports Act 1988. These include refusing permission, asking to see the report before it goes to the employer, and asking the doctor to correct anything inaccurate or misleading.</li>
+<li><b>Ask only what you need.</b> Acas's examples are how long the worker is likely to be off, whether they are disabled, and what support might help them return.</li>
+<li><b>If they say no,</b> Acas says the employer decides on what the worker has said, the fit note and any occupational health report.</li>
+<li><b>Keep it private.</b> It says the information should only be available to those who genuinely need it.</li>
+</ul>
+
+<div class="card" id="ls-tool">
+<h2 style="margin-top:0">Medical report dates</h2>
+<label for="lsdate">The day you applied to the doctor for the report</label>
+<input type="date" id="lsdate">
+<button id="lsgo" type="button">Show the date</button>
+<div id="lsout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h2>Disability and trigger points</h2>
+<ul>
+<li><b>Adjustments.</b> Acas says an employer must make adjustments for someone who is disabled if the adjustments are reasonable.</li>
+<li><b>Trigger points.</b> Acas says some absence policies set automatic "trigger points" or "review points", but: "An employer should not use review points to automatically trigger disciplinary action for absence."</li>
+<li><b>A different approach.</b> It says absence related to disability, pregnancy or mental health might need a different approach, for example not counting disability or pregnancy absence towards review points.</li>
+<li>Acas also suggests recording disability-related absence separately from other sickness absence.</li>
+</ul>
+
+<h2>Coming back</h2>
+<ul>
+<li>Acas says that when someone returns after an absence they should talk with their employer, though a return to work meeting is not a legal requirement.</li>
+<li>It suggests agreeing a plan for returning, if appropriate, for example a phased return to work, and reviewing reasonable adjustments for a disabled worker.</li>
+</ul>
+
+<h2>If they cannot return</h2>
+<ul>
+<li><b>Try to avoid it.</b> Acas says: "An employer should take steps to avoid dismissing an employee on the grounds of capability." Its examples are changing their role or a phased return.</li>
+<li><b>Other roles.</b> Before a capability dismissal, Acas says employers should try changing duties if possible, or finding a different role if there is one, and discuss and agree any change with the employee.</li>
+<li><b>A last resort.</b> It says: "Dismissal should be a last resort."</li>
+<li><b>A fair procedure.</b> It says employers must follow a fair procedure in line with the Acas Code, and if they have a separate capability procedure they must follow it.</li>
+<li><b>Disabled staff.</b> It says an employer must do all they reasonably can to support the person first, and must not dismiss or discipline someone just because they are disabled.</li>
+<li>Acas says an employee can take sick leave during their notice period. For notice, see the <a href="../notice-period-calculator/">notice period calculator</a> and the <a href="../dismissal-letter-with-notice/">dismissal letter</a> page.</li>
+</ul>
+
+<h2>Our own order of steps</h2>
+<p>No official page gives these steps in this order. They are our own suggestion.</p>
+<ol>
+<li>Agree how to keep in touch, and write it down.</li>
+<li>Ask for consent to a medical or occupational health report, with their rights in writing.</li>
+<li>Meet to talk through the report: adjustments, a phased return, other duties.</li>
+<li>Give it time, and review at agreed dates.</li>
+<li>Only then, if nothing works, a formal meeting with the right to be accompanied, and a written decision with a right of appeal.</li>
+</ol>
+
+{shop.writing(SITE_ID, "../", "Acas says a capability dismissal needs a fair procedure in line with the Acas Code and must be a last resort. The kit is written for probation and dismissal, not for managing sickness, but its meeting letter, meeting notes and dismissal letter fit the final, formal stage.", ["Letter: invitation to a formal meeting, with the right to be accompanied", "Formal meeting notes", "Letter: dismissal with notice", "Fair dismissal checklist to tick through before any decision"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>How long</b> someone must be off before an employer can consider dismissal.</li>
+<li><b>Set wording</b> for a consent form or a meeting letter.</li>
+</ul>
+"""
+faq_ls = [
+    ("Can I dismiss an employee who is on long-term sick leave?",
+     "Acas says an employer might dismiss someone whose illness means they are no longer capable of doing their job, but should take steps to avoid it, such as changing their role or a phased return. It says dismissal should be a last resort and must follow a fair procedure."),
+    ("Do I need the employee's permission for a medical report?",
+     "Yes. Acas says an employer must get a worker's permission to ask for a report about their health, and must tell them in writing of their rights under the Access to Medical Reports Act 1988."),
+    ("Can absence trigger points lead straight to disciplinary action?",
+     "Acas says an employer should not use review points to automatically trigger disciplinary action for absence, and that disability, pregnancy or mental health absence might need a different approach."),
+    ("How often should I contact someone who is off sick?",
+     "Acas says employers and employees should agree how to stay in touch and how much contact is reasonable, depending on the employee's circumstances, so that it is useful and not overwhelming."),
+]
+guide("managing-long-term-sickness-absence/",
+      "Managing long-term sickness absence: the steps for employers",
+      "For employers: what Acas says about long-term sickness, keeping in touch, a doctor's report with consent, trigger points, disability, a phased return and dismissal only as a last resort. With a medical report date tool.",
+      g_ls, faq_ls, [], LS_JS, checked=LS_CHECKED,
+      sources_html=(f'<p>Sources: Acas on <a href="{SRC["acas_sick_ending"]}" rel="noopener">sickness and ending employment</a> (21 November 2024), '
+                    f'<a href="{SRC["acas_trigger_points"]}" rel="noopener">absence trigger points</a> (29 November 2024), '
+                    f'<a href="{SRC["acas_disability_absence"]}" rel="noopener">disability-related absence</a> (10 September 2024), '
+                    f'<a href="{SRC["acas_absence_touch"]}" rel="noopener">keeping in touch during absence</a> (7 April 2026), '
+                    f'<a href="{SRC["acas_return_meeting"]}" rel="noopener">returning to work after absence</a> (1 October 2026), '
+                    f'<a href="{SRC["acas_doctor_report"]}" rel="noopener">getting a doctor\'s report</a> (20 May 2025) and '
+                    f'<a href="{SRC["acas_perf_dismissal"]}" rel="noopener">dismissals for capability or conduct</a> (23 June 2026). Checked on {LS_CHECKED}.</p>'))
+
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
 # procedures, three parts of the Acas step-by-step guide, the Acas pages about the updated Code, and four GOV.UK pages.
@@ -9807,7 +9930,7 @@ g_sl = f"""
 <li><b>On a phased return,</b> agree the length and the pay, put it in writing and review it regularly.</li>
 <li><b>Keep fit notes confidential.</b> You can take a copy, but the note belongs to the employee.</li>
 <li><b>Do not make someone use holiday</b> when they are eligible for sick leave.</li>
-<li><b>Before dismissing for long-term sickness,</b> consider other work or hours and consult the employee.</li>
+<li><b>Before dismissing for long-term sickness,</b> consider other work or hours and consult the employee. See <a href="../managing-long-term-sickness-absence/">managing long-term sickness absence</a>.</li>
 </ul>
 
 <h2>Where the official pages differ</h2>
@@ -10692,6 +10815,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="managing-long-term-sickness-absence/"><b>Long-term sickness absence</b>For employers: keeping in touch, a doctor's report with consent, trigger points, disability, a phased return and dismissal only as a last resort.</a>
 <a href="how-long-does-a-warning-last/"><b>How long a warning lasts</b>Acas's examples of six and 12 months, setting periods in your procedure, and what happens when a warning expires. With a date tool.</a>
 <a href="gross-misconduct/"><b>Gross misconduct</b>For employers: what it is, the examples, dismissal without notice after a fair process, and the pay still owed. With a tick list.</a>
 <a href="disciplinary-investigation/"><b>Investigating before a disciplinary</b>For employers: who investigates, meetings, witnesses, the report and what comes next, from the Acas guide and Code.</a>

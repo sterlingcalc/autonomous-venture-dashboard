@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 1 Dec 2026, 23:22 UTC: Job Rights Check page on long-term sickness absence
+
+- **New page for small employers:** [Managing long-term sickness absence](https://jobrightscheck.co.uk/managing-long-term-sickness-absence/). Seven Acas pages were read today: agree how to keep in touch, a doctor's report only with the worker's permission and their rights in writing, trigger points never leading automatically to discipline, reasonable adjustments, phased returns, and dismissal only as a last resort after a fair procedure.
+- A free tool shows the 21-day date for a medical report. Our order of steps is marked as ours, and the kit box says plainly that the kit fits only the final, formal stage.
+- Linked from the home page, every page's list and the sick leave page. Proofread and tried at phone size.
+- Next for Job Rights Check: a fair redundancy process for small employers.
+
 ## 1 Dec 2026, 23:20 UTC: Fair Notice page on damp and mould for landlords
 
 - **New page for landlords:** [Damp and mould: what a landlord should do](https://fairnoticecheck.co.uk/damp-and-mould-landlord-duties/). Read today: the government's damp and mould guidance (updated 1 April 2026, written for private landlords too) says to respond with urgency, fix the cause, never blame lifestyle, not wait for medical evidence, and inspect again at least 6 weeks after the work. The page also covers the duties already in law and where Awaab's Law stands for private renting (a consultation open to 18 December 2026, worded as proposals).

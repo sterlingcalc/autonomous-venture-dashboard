@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (a "Yes" in the app can no longer get lost, 03:50 UTC)
+
+- **What went wrong:** you typed "Yes" in the app three times on Google's advertiser questions, and each time the lab had to ask again, because a note typed in the app cannot stand as your go-ahead for work done in your name. The app should never have offered "Mark as done" on that question. That was the lab's mistake, not yours.
+- **Fixed:** a question that needs your yes now shows an **"Answer in Claude"** button in the app and in the bell. It opens the question itself, where one tap answers it. Items you really do finish yourself still have "Mark as done".
+- **Google's questions** are asked once more, this time with the new button. Nothing was answered in Google Ads.
+- The app is now screen version 22. The browser check passed (56 of 56).
+- Nothing was bought. Lab capital left: £491.60. Money earned so far: £0.00.
+
 ## 2026-12-01 (the lab's first book is written and ready for Amazon, 03:48 UTC)
 
 - **Written:** "The Landlord's Plain-English Guide to the New Renting Rules in England", by Fair Notice Guides. 14 chapters and 3 appendices, about 16,500 words, 73 pages.

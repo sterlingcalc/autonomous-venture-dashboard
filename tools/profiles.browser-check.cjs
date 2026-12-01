@@ -16,13 +16,14 @@ const check = (name, ok) => { ok ? pass++ : fail++; console.log((ok ? 'ok   ' : 
 // Every pretend phone starts from the same saved profiles, as real phones do.
 const ADMIN_0000 = { id: 'admin', name: 'Tom', role: 'admin', ...MB.newPin('0000') };
 
-async function world(browser, { ntfy = 'up', storage } = {}) {
+async function world(browser, { ntfy = 'up', storage, extra } = {}) {
   // A made-up admin whose PIN is 0000, and two made-up "needs you" items.
   const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data.json'), 'utf8'));
   data.needs_input = [
     { id: 'buy-test-address', title: 'Buy the test address', detail: 'Made up for the check.', link: 'https://example.com/', done_asks: 'What did you pay?' },
     { title: 'An older item with no id', detail: 'Also made up.' },
   ];
+  if (extra) data.needs_input.push(extra);
   const w = {
     mailbox: [], ntfy, posts: 0,
     users: JSON.stringify({ updated: '2026-01-01T00:00:00Z', mailbox: 'vt-mail-check0000', users: [ADMIN_0000] }),
@@ -180,6 +181,15 @@ async function world(browser, { ntfy = 'up', storage } = {}) {
   await w.press('close-admin');
   check('PIN set with Enter unlocks', await w.tryPin('3141'));
   check('workflow applies both notes in order', (await w.workflow()) === 2 && JSON.parse(w.users).users.length === 2);
+  await w.ctx.close();
+
+  // 6b. An item that is answered in Claude has a link button and no "Mark as done".
+  w = await world(browser, { extra: { id: 'say-yes-in-claude', title: 'A made-up question', detail: 'Made up.', link: 'https://claude.ai/code/project/made-up', answer_in: 'claude' } });
+  await w.open(); await w.tryPin('0000'); await w.page.waitForSelector('#needs-list a.done-btn');
+  check('an item answered in Claude has an "Answer in Claude" link and no "Mark as done"',
+    (await w.page.locator('#needs-list [data-done]').count()) === 2 &&
+    (await w.page.getAttribute('#needs-list a.done-btn', 'href')) === 'https://claude.ai/code/project/made-up' &&
+    (await w.page.textContent('#needs-list a.done-btn')) === 'Answer in Claude');
   await w.ctx.close();
 
   // 7. "Mark as done" on a "needs you" item.

@@ -727,8 +727,8 @@
     $("needs-list").innerHTML = needs.length ? needs.map(function (x) {
       var n = x.item;
       return "<li><div><b>" + esc(n.title) + "</b>" + esc(n.detail || "") +
-        (n.link ? ' <a href="' + esc(n.link) + '" target="_blank" rel="noopener">Open</a>' : "") +
-        doneButton(x.index) + "</div></li>";
+        (n.link && !answeredInClaude(n) ? ' <a href="' + esc(n.link) + '" target="_blank" rel="noopener">Open</a>' : "") +
+        doneButton(x.index, n) + "</div></li>";
     }).join("") : '<li><span class="empty">Nothing needs you right now.</span></li>';
     $("done-marks").innerHTML = marks.length ? '<div class="sales-sub">Marked as done</div><ul class="list">' + marks.map(function (m) {
       return '<li><span class="tick">' + icon("check") + "</span><div><b>" + esc(m.title) + '</b><span class="done-line">Marked as done ' + esc(ago(m.at)) +
@@ -830,14 +830,22 @@
     var weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
     return Profiles.doneList().filter(function (m) { return Date.parse(m.at) > weekAgo; }).slice(0, 5);
   }
-  function doneButton(index) {
+  // An item that asks for a yes or a choice ("answer_in": "claude") is answered in Claude, not here,
+  // so it gets an "Answer in Claude" button that opens its link and no "Mark as done".
+  function answeredInClaude(n) {
+    return !!n && n.answer_in === "claude" && /^https:\/\/claude\.ai\//.test(n.link || "");
+  }
+  function doneButton(index, n) {
+    if (answeredInClaude(n)) {
+      return '<a class="iconbtn primary done-btn" href="' + esc(n.link) + '" target="_blank" rel="noopener noreferrer">Answer in Claude</a>';
+    }
     return '<button class="iconbtn primary done-btn" type="button" data-done="' + index + '">' + icon("check") + "Mark as done</button>";
   }
 
   var doneItem = null;
   function openDone(index) {
     var n = ((current && current.needs_input) || [])[index];
-    if (!n || !n.title || !Profiles || !Profiles.isAdmin()) return;
+    if (!n || !n.title || !Profiles || !Profiles.isAdmin() || answeredInClaude(n)) return;
     doneItem = n;
     $("done-what").textContent = n.title;
     // The lab can ask for one thing to be typed with the tick, such as the price paid ("done_asks").
@@ -897,8 +905,8 @@
       openNeeds(current).forEach(function (x) {
         var n = x.item;
         items.push('<div class="alert-item warn"><b>' + esc(n.title) + "</b>" + esc(n.detail || "") +
-          (n.link ? ' <a href="' + esc(n.link) + '" target="_blank" rel="noopener">Open</a>' : "") +
-          "<br>" + doneButton(x.index) + "</div>");
+          (n.link && !answeredInClaude(n) ? ' <a href="' + esc(n.link) + '" target="_blank" rel="noopener">Open</a>' : "") +
+          "<br>" + doneButton(x.index, n) + "</div>");
       });
       if (waiting) {
         items.push('<div class="alert-item"><b>' + waiting + (waiting === 1 ? " change request is" : " change requests are") + " waiting for you</b>" +

@@ -1,10 +1,14 @@
 {
-  "ui_version": 21,
-  "last_updated": "2026-12-01T03:48:00Z",
+  "ui_version": 22,
+  "last_updated": "2026-12-01T03:50:00Z",
   "total_profit_gbp": -8.4,
   "active_streams": 0,
   "working_on_now": "Working through the queue without stopping, under your five rules of 1 December. Both packs are on sale (£12 and £19). The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Google is still reviewing both adverts. No sale yet. Money earned so far: £0.00. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
+    {
+      "text": "A question that needs your yes now has an 'Answer in Claude' button that opens the question itself, so a 'Yes' is never lost in the app",
+      "time": "2026-12-01T03:50:00Z"
+    },
     {
       "text": "Wrote the lab's first book, a landlord's plain-English guide to the new renting rules in England: 14 chapters, about 16,500 words, 73 pages. The paperback pages, the Kindle file, the cover and the Amazon listing text are all made. It goes on sale once there is an Amazon KDP account",
       "time": "2026-12-01T03:48:00Z"
@@ -499,6 +503,13 @@
       "title": "Let the dashboard see sales: save two read-only Stripe keys (about 5 minutes, yours to do)",
       "detail": "Thank you for the 'Yes' in the app. A correction from the lab: it should not copy or paste a key for you after all, so this one is yours. A read-only key can look at payments and nothing else: it cannot take, send or refund money. Follow the steps at the link for each of the two lab Stripe accounts, then press 'Mark as done'. Never type a key into this app or the chat. Until it is done the lab looks in Stripe itself whenever your laptop is on, so no sale is missed.",
       "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/stripe-read-only-keys.md"
+    },
+    {
+      "id": "google-ads-advertiser-questions-4",
+      "title": "Google's questions about who is advertising: one tap in Claude",
+      "detail": "Sorry for asking again. Your 'Yes' here could not be used, and that was the lab's fault for showing a 'Mark as done' button on it. Press 'Answer in Claude' and tap 'Yes, answer what you can' on the question there. The lab then answers 'no' to EU political adverts and the questions about the organisation, and stops at your phone, a code or proof of who you are. The adverts start without this.",
+      "link": "https://claude.ai/code/project/chan_019pdrgzt1rr1PCqrTiWBUZH?thread=cmsg_019pdrgzt1rr1PCqrTiWBUZHLaRkH7QjjfYbRWL4LtR4t6",
+      "answer_in": "claude"
     }
   ],
   "ventures": [
@@ -512,7 +523,7 @@
       "revenue_gbp": 0,
       "next_step": "The Landlord Paperwork Pack (£12) is on sale since 1 December 2026. Its first advert test runs 2 to 8 December 2026: £35 of Google search adverts in total. Google is reviewing the advert first. No sale yet.",
       "playbook": {
-        "updated": "2026-12-01T03:32:00Z",
+        "updated": "2026-12-01T03:50:00Z",
         "site": "https://fairnoticecheck.co.uk/",
         "what_it_does": "Fair Notice is a free website that helps people in England check an eviction notice or a rent increase against the renting rules that began on 1 May 2026. It is used by renters who have been handed a notice, and by landlords who want to get their dates right.",
         "how_it_makes_money": [
@@ -636,7 +647,7 @@
         ],
         "what_you_need_to_do": [
           "Let the dashboard see sales: save two read-only Stripe keys yourself, about 5 minutes with the steps under 'Needs your input'. The lab does not handle keys.",
-          "Optional: Google's questions about who is advertising. Tap 'Yes' on the question in Claude and the lab answers what it can, or answer them yourself. The adverts start without it. It is under 'Needs your input'.",
+          "Optional: Google's questions about who is advertising. Press 'Answer in Claude' on the item under 'Needs your input' and tap 'Yes', and the lab answers what it can. The adverts start without it.",
           "If a buyer replies to their receipt asking for their money back within 14 days, refund it in Stripe, or ask the lab to do it in your browser.",
           "If your card or bank statement shows a different amount from £4.20 for this address, say so in the project chat.",
           "Later: when there are enough visitors for adverts, you will be asked to sign in to an advert account and add your payout details. The request will show under 'Needs your input'."
@@ -667,7 +678,7 @@
       "revenue_gbp": 0,
       "next_step": "The Six-Month Rule Kit (£19) is on sale since 1 December 2026. Its first advert test runs 2 to 8 December 2026: £35 of Google search adverts in total. Google is reviewing the advert first. No sale yet.",
       "playbook": {
-        "updated": "2026-12-01T03:32:00Z",
+        "updated": "2026-12-01T03:50:00Z",
         "site": "https://jobrightscheck.co.uk/",
         "what_it_does": "Job Rights Check is a free website with calculators and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, how probation periods fit with them, the steps for dismissing someone fairly, the time limit for making a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. It is used by people who have lost a job, are being made redundant, are off sick, are leaving a job, are having or adopting a child, want to check their holiday or their pay, or are in their first two years in a job, and by small employers who want to get their dates and sums right.",
         "how_it_makes_money": [
@@ -789,7 +800,7 @@
         ],
         "what_you_need_to_do": [
           "Let the dashboard see sales: save two read-only Stripe keys yourself, about 5 minutes with the steps under 'Needs your input'. The lab does not handle keys.",
-          "Optional: Google's questions about who is advertising. Tap 'Yes' on the question in Claude and the lab answers what it can, or answer them yourself. The adverts start without it. It is under 'Needs your input'.",
+          "Optional: Google's questions about who is advertising. Press 'Answer in Claude' on the item under 'Needs your input' and tap 'Yes', and the lab answers what it can. The adverts start without it.",
           "If a buyer replies to their receipt asking for their money back within 14 days, refund it in Stripe, or ask the lab to do it in your browser.",
           "If your card or bank statement shows a different amount from £4.20 for this address, say so in the project chat.",
           "Later: when there are enough visitors for adverts, you will be asked to sign in to an advert account and add your payout details. The request will show under 'Needs your input'."
@@ -928,6 +939,10 @@
     }
   ],
   "appUpgrades": [
+    {
+      "date": "2026-12-01",
+      "note": "New: a question that needs your yes now has an 'Answer in Claude' button, in place of 'Mark as done'. It opens the question itself, so a 'Yes' typed in the app is never lost."
+    },
     {
       "date": "2026-11-30",
       "note": "New: an 'Open in Claude' button at the top of every screen, which opens the project chat in the Claude app or a new tab. Only the admin sees it. (A 'Copy Status Summary' button was added with it and taken out again the same evening, at your request.)"

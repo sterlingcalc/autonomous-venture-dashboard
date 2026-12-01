@@ -19,6 +19,7 @@ on:
     paths:
       - "sites/fair-notice/**"
       - "sites/job-rights-check/**"
+      - "sites/host-rules-check/**"
 
 permissions:
   contents: read
@@ -42,6 +43,9 @@ jobs:
           - project: job-rights-check
             folder: sites/job-rights-check
             address: jobrightscheck.co.uk
+          - project: host-rules-check
+            folder: sites/host-rules-check
+            address: hostrulescheck.co.uk
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       ACCOUNT_SECRET: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

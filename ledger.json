@@ -57,6 +57,16 @@
       "capital": true,
       "pot": "addresses",
       "why": "An address of its own lets Job Rights Check apply for adverts later, which it cannot do on the free shared address, and it is easier to share and to trust."
+    },
+    {
+      "date": "2026-12-01",
+      "venture": "host-rules-check",
+      "type": "out",
+      "amount_gbp": 4.2,
+      "what": "Website address hostrulescheck.co.uk for one year. The price came from a note typed in the app",
+      "capital": true,
+      "pot": "new-business",
+      "why": "An address of its own makes Host Rules Check look like a real site to hosts, and lets it apply for adverts later, which it cannot do on the free shared address."
     }
   ]
 }

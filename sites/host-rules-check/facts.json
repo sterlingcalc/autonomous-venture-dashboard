@@ -975,6 +975,13 @@
       "read": "2026-12-01",
       "how_read": "a PDF, read by eye in the owner's browser: the cover and pages 13, 14, 16 and 17"
     },
+    "manchester_abid_review": {
+      "url": "https://manchester-abid.files.svdcdn.com/production/images/ABID-Annual-Report-2025-26-1.pdf?dm=1778492673",
+      "name": "Manchester Accommodation BID: Annual Review 2025/6",
+      "page_date": "no date in the text; it speaks of meetings since April 2025",
+      "read": "2026-12-01",
+      "how_read": "a PDF, read as text by the lab's page reader, to the end"
+    },
     "liverpool_abid_charge": {
       "url": "https://liverpoolbidcompany.com/liverpool-abid-charge/",
       "name": "Liverpool BID Company: Liverpool ABID Charge",
@@ -3992,6 +3999,7 @@
       "manchester_abid_who",
       "manchester_abid_contributors",
       "manchester_abid_plan",
+      "manchester_abid_review",
       "liverpool_abid_charge",
       "liverpool_abid_statement",
       "liverpool_abid_plan",
@@ -4062,10 +4070,12 @@
       "lp_exemptions": "There is a 10% buffer in place for year 4 as the alteration Levy model begins. There are no other proposed exemptions and discounts.",
       "lp_vat": "The Liverpool ABID charge Levy bill is not subject to VAT however the question of VAT on the ABID charge if applied to guests is currently being reviewed with HMRC. Until such time as a definitive ruling is given it may be prudent for hoteliers to apply VAT at standard UK rate at time of billing.",
       "lp_long": "It is at the hotel providers discretion for how they approach long term stays. There is no appeals process for long term stays.",
-      "lp_day": "The Levy eligibility and liability is determined from 1st June annually. Billing will take place quarterly in arrears with the first bill being issued from 1st September."
+      "lp_day": "The Levy eligibility and liability is determined from 1st June annually. Billing will take place quarterly in arrears with the first bill being issued from 1st September.",
+      "mr_second_term": "With the consultation to renew the Accommodation BID for a second term due to commence, the results speak for themselves."
     },
     "pages_do_not_say": [
       "Manchester: a limit on the number of nights. The parts of the 2022 business plan that we read give none, and we have not read the whole plan.",
+      "Manchester: when the consultation on a second term opens, when hotels would vote, and whether the charge would change. The Annual Review 2025/6 gives no dates.",
       "Which guests, if any, are let off either charge. Manchester's 2022 plan says the charge is due whatever the purpose of the trip. The exemptions in Liverpool's plan are for the businesses that pay the levy, not for guests.",
       "Manchester's zone street by street. The 2022 plan has a map and a list of streets, which we have not copied here. The map on the BID's website only loads if marketing cookies are accepted, which we declined.",
       "What a guest can do if they do not want to pay the charge. Both plans leave it to the hotel whether to add the charge to the bill, and the parts we read say nothing about a guest who objects.",
@@ -4073,7 +4083,7 @@
       "Nottingham, Harrogate and Chester: the charge to guests that was proposed. Each council's page or paper gives the result of the vote and says nothing of an amount."
     ],
     "still_to_read": [
-      "The rest of the Manchester Accommodation BID's 2022 business plan (we read its cover and pages 13, 14, 16 and 17), and its Annual Review 2025/6.",
+      "The rest of the Manchester Accommodation BID's 2022 business plan (we read its cover and pages 13, 14, 16 and 17).",
       "The rest of the Liverpool Accommodation BID's alteration business plan (we read its cover, its introduction, its notes and its levy rules).",
       "Bournemouth, Christchurch and Poole Council's pages and papers on an accommodation BID there. Neither the council's page nor its committee papers would open for us on 1 December 2026, so nothing about that area is shown here.",
       "Any other town or city in England with a charge of this kind, or a vote on one. We have shown only the places we read on their own official pages."

@@ -2069,6 +2069,7 @@ cc_body = f"""<h1>Tourist tax in England: Manchester's and Liverpool's visitor c
 <li><b>How the hotel's levy is worked out.</b> "{e(CCQ["mp_formula"])}" As we read that, it is the average for the city, not a count of the hotel's own guests.</li>
 <li><b>Where.</b> The plan describes a city centre footprint made up of: "{e(CCQ["mp_footprint_1"])}" "{e(CCQ["mp_footprint_2"])}" "{e(CCQ["mp_footprint_3"])}" It has a map and a list of streets. The key to the map says: "{e(CCQ["mp_perimeter"])}"</li>
 <li><b>For how long.</b> "{e(CCQ["mp_term"])}"</li>
+<li><b>A second term.</b> By our own count, five years from 1 April 2023 ends in spring 2028, and the plan's cover says 2023 to 2028. The BID's {a("manchester_abid_review", "Annual Review 2025/6")} says: "{e(CCQ["mr_second_term"])}" It gives no date for that consultation or for a vote.</li>
 </ul>
 <p>A plan is what was proposed. For what happens today, go by the BID's own pages quoted above, or ask the hotel.</p>
 <h2 id="liverpool">Liverpool: the ABID Charge</h2>

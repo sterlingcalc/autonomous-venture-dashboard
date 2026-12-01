@@ -9,7 +9,7 @@ All money figures in GBP. Newest first.
 - **Host Rules Check now opens at https://hostrulescheck.co.uk/.** The owner bought the address and marked it done in the app. The lab checked the public register (it now shows as taken), logged the £4.20 from the lab capital's "new business" pot (renews December 2027), and connected the address to the site itself through Cloudflare.
 - Every page moved to the new address. A visitor on the old shared address is sent on to the same page. The site also has a "page not found" page and a `robots.txt` now, like the other two.
 - The "sister site" links on Fair Notice and Job Rights Check point at the new address.
-- **Still to do:** add the new address to Google Search Console in the owner's browser and send in its page list.
+- **Google:** the new address was added to Google Search Console in the owner's browser (it was verified straight away) and its page list sent in. Asking Google to list single pages waits until tomorrow, because today's daily limit is used up.
 - Money: £4.20 spent from the lab capital. £487.40 of the capital is left (the "new business" pot has £45.80).
 
 ## 2026-12-01 15:29 UTC: Fair Notice is on Facebook

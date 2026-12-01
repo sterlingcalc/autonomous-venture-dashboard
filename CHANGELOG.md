@@ -4,6 +4,19 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 21:29 UTC: hourly run. Last checks before the adverts begin
+
+- **Nothing new from you, and nothing bought.** Money checked against the ledger: money in £0.00, money out £12.60, lab capital left £487.40 (reserve £200 untouched), growth budget £0.00. The state file agreed.
+- **Why this run was checks, not a new page.** The two Google advert tests begin on 2 December, and from then each visitor to a sales page is paid for. Every older line in the queue waits on a date, on Amazon or on your browser. So the hour went on making sure nothing a buyer touches is broken.
+- **The buying path, from outside** (started by hand at 21:23 UTC): every step worked on both sites. Sales page, four buy buttons at the right price, the free sample, the page pictures, the locked files, the download page staying shut with no key and with a wrong key, and Stripe's payment page showing Landlord Paperwork Pack at £12.00 and Six-Month Rule Kit at £19.00 with a pay button.
+- **Both download pages, opened with their real keys.** In a test browser at phone size and at PC size, on a copy of the sites exactly as they are published: the files unlocked, both downloads saved, and each was a real zip or PDF of exactly the size the page states (landlord pack: 25 files in the zip; employer kit: 20). The page opened again later with no key in the address, which is what a buyer's bookmark does. A wrong key and no key stayed shut and showed the right help email. No key was shown or written anywhere.
+- **The test is kept** beside the pack scripts in the private project folder (`try_download_pages.cjs`), so any run that can see that folder can repeat it after a change to the shop or before a new advert test. `CLAUDE.md` says how.
+- **The kit's main claim, read again tonight** on the three official pages behind it (business.gov.uk for employers, and two Acas pages): still 1 January 2027, still 6 months in place of 2 years, still not yet in force, still England, Scotland and Wales only, and the limit on compensation is still due to go the same day. Nothing on the site or in the advert needed changing.
+- **One small fix.** The Six-Month Rule Kit's download page called it a "pack" in three places (the zip button, the line under the PDF button, and the link shown to someone who arrives without paying). It now says "kit". Only that one page changed.
+- **Host Rules Check, kept ready:** the seven draft messages to host trade bodies (not sent, in the private folder) now point at hostrulescheck.co.uk and not the old shared address. They still wait for your yes, and for the 7 December review to choose.
+- **Still not proven,** as before: that a real card payment goes through, and that Stripe sends the buyer on to the download page. Only a first sale shows that.
+- **Sales check** at 21:10 UTC ran clean: no orders in either lab Stripe account. Nothing was spent.
+
 ## 2026-12-01 20:28 UTC: hourly run. The sites are ready for the day a book goes live on Amazon
 
 - **Nothing new from you, and nothing bought.** Every older line in the queue waits on a date, on Amazon's review or on your browser. Money checked against the ledger: money in £0.00, money out £12.60, lab capital left £487.40 (reserve £200 untouched), growth budget £0.00.

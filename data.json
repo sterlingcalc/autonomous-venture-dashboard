@@ -1,10 +1,14 @@
 {
   "ui_version": 25,
-  "last_updated": "2026-12-01T20:49:09Z",
+  "last_updated": "2026-12-01T21:28:50Z",
   "total_profit_gbp": -12.6,
   "active_streams": 0,
-  "working_on_now": "Evening of 1 December. No sale yet: money earned so far £0.00, and Stripe showed no orders at 20:40 UTC. Pages opened so far (not people): Fair Notice 114 (17 on its sales page), Job Rights Check 189 (10 on its sales page), Host Rules Check 125, Venue Duty Check 13. Nobody has pressed a buy button or taken a free sample yet. These are the starting figures for the two Google advert tests, which begin on 2 December and stop by themselves on 8 December at £35 of adverts each. Both books are in Amazon's review, and the sites are ready to link to them the day they can be bought. Lab capital: £500.00 put in, £12.60 spent, £487.40 left. Nothing waits on you.",
+  "working_on_now": "Late evening of 1 December. The two Google advert tests begin on 2 December and stop by themselves on 8 December at £35 of adverts each. Tonight every step a buyer takes was tried once more on both sites and all worked: the sales pages, the buy buttons, Stripe's payment pages and both download pages (opened with their real keys in a test browser). No sale yet: money earned so far £0.00, and Stripe showed no orders at 21:10 UTC. Pages opened so far (not people): Fair Notice 114 (17 on its sales page), Job Rights Check 189 (10 on its sales page), Host Rules Check 125, Venue Duty Check 13. Both books are in Amazon's review. Lab capital: £500.00 put in, £12.60 spent, £487.40 left. Nothing waits on you.",
   "completed_today": [
+    {
+      "text": "Last checks before the adverts begin on 2 December: every step a buyer takes was tried again on both sites, both download pages opened with their real keys, and the official pages still say 1 January 2027. All good",
+      "time": "2026-12-01T21:28:50Z"
+    },
     {
       "text": "Got the three websites ready for the day a book goes live on Amazon: a 'See the book on Amazon' box comes on by itself once the book can be bought. Nothing shows until then",
       "time": "2026-12-01T20:27:35Z"

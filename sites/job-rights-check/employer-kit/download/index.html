@@ -42,14 +42,14 @@
 </div></footer>
 <script>
 (function(){
-var F=[{"file": "../files/pack.bin", "name": "Job-Rights-Check-Six-Month-Rule-Kit.zip", "type": "application/zip", "bytes": 1104668, "label": "Download the whole pack (zip file)", "hint": "Every Word and Excel file, plus a PDF copy. Best on a computer."}, {"file": "../files/read.bin", "name": "Job-Rights-Check-Six-Month-Rule-Kit-to-read.pdf", "type": "application/pdf", "bytes": 517089, "label": "Download the PDF copy", "hint": "The whole pack in one file, to read or print. Easier on a phone."}],STORE='shop-job-rights-check',box=document.getElementById('dl');
+var F=[{"file": "../files/pack.bin", "name": "Job-Rights-Check-Six-Month-Rule-Kit.zip", "type": "application/zip", "bytes": 1104668, "label": "Download the whole kit (zip file)", "hint": "Every Word and Excel file, plus a PDF copy. Best on a computer."}, {"file": "../files/read.bin", "name": "Job-Rights-Check-Six-Month-Rule-Kit-to-read.pdf", "type": "application/pdf", "bytes": 517089, "label": "Download the PDF copy", "hint": "The whole kit in one file, to read or print. Easier on a phone."}],STORE='shop-job-rights-check',box=document.getElementById('dl');
 function show(h){box.innerHTML=h;}
 function hex(h){var a=new Uint8Array(h.length/2);for(var i=0;i<a.length;i++)a[i]=parseInt(h.substr(i*2,2),16);return a;}
 function size(n){return n>1048576?(n/1048576).toFixed(1)+' MB':Math.round(n/1024)+' KB';}
 var HELP='<p>If you have paid and cannot get your files, email <a href="mailto:hello@jobrightscheck.co.uk">hello@jobrightscheck.co.uk</a> or reply to your payment receipt and we will put it right or give you your money back.</p>';
 var m=/[?&#]k=([0-9a-fA-F]{64})(?![0-9a-fA-F])/.exec(location.search+location.hash),k=m?m[1].toLowerCase():null,fresh=!!k;
 try{if(!k)k=localStorage.getItem(STORE);}catch(x){}
-if(!k){show('<div class="result warn"><p class="big">This page opens after you pay</p><p>You are sent here straight after paying, by a link that unlocks your files. This visit did not come from that link.</p>'+HELP+'<p><a href="../">See what is in the pack</a></p></div>');return;}
+if(!k){show('<div class="result warn"><p class="big">This page opens after you pay</p><p>You are sent here straight after paying, by a link that unlocks your files. This visit did not come from that link.</p>'+HELP+'<p><a href="../">See what is in the kit</a></p></div>');return;}
 if(!window.crypto||!crypto.subtle||!window.Promise||!window.fetch){show('<div class="result warn"><p class="big">This browser is too old to open the files</p><p>Please open this same link in an up-to-date browser, such as Chrome, Edge, Safari or Firefox.</p>'+HELP+'</div>');return;}
 show('<p>Getting your files ready. This takes a few seconds.</p>');
 crypto.subtle.importKey('raw',hex(k),'AES-GCM',false,['decrypt']).then(function(key){

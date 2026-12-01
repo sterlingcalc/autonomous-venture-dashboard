@@ -283,7 +283,7 @@ function size(n){return n>1048576?(n/1048576).toFixed(1)+' MB':Math.round(n/1024
 var HELP='<p>If you have paid and cannot get your files, __HELPWHO__ and we will put it right or give you your money back.</p>';
 var m=/[?&#]k=([0-9a-fA-F]{64})(?![0-9a-fA-F])/.exec(location.search+location.hash),k=m?m[1].toLowerCase():null,fresh=!!k;
 try{if(!k)k=localStorage.getItem(STORE);}catch(x){}
-if(!k){show('<div class="result warn"><p class="big">This page opens after you pay</p><p>You are sent here straight after paying, by a link that unlocks your files. This visit did not come from that link.</p>'+HELP+'<p><a href="../">See what is in the pack</a></p></div>');return;}
+if(!k){show('<div class="result warn"><p class="big">This page opens after you pay</p><p>You are sent here straight after paying, by a link that unlocks your files. This visit did not come from that link.</p>'+HELP+'<p><a href="../">See what is in the __KIND__</a></p></div>');return;}
 if(!window.crypto||!crypto.subtle||!window.Promise||!window.fetch){show('<div class="result warn"><p class="big">This browser is too old to open the files</p><p>Please open this same link in an up-to-date browser, such as Chrome, Edge, Safari or Firefox.</p>'+HELP+'</div>');return;}
 show('<p>Getting your files ready. This takes a few seconds.</p>');
 crypto.subtle.importKey('raw',hex(k),'AES-GCM',false,['decrypt']).then(function(key){
@@ -446,12 +446,14 @@ def build(site, page, base, checked):
         press += "<script>" + BAR_JS + "</script>"
     page(folder, t["title"] + " (" + pr + ")", t["desc"], body, 1, press, head)
 
-    files = [{"file": "../" + d["file"], "name": d["name"], "type": d["type"], "bytes": d["bytes"], "label": d["label"], "hint": d["hint"]}
+    # The labels are written by the pack build script and say "pack". On a site that sells a kit, say "kit".
+    word = lambda x: x.replace("whole pack", "whole " + kind)
+    files = [{"file": "../" + d["file"], "name": d["name"], "type": d["type"], "bytes": d["bytes"], "label": word(d["label"]), "hint": word(d["hint"])}
              for d in c["downloads"]]
     em = _email(site)
     who = (f'email <a href="mailto:{e(em)}">{e(em)}</a> or reply to your payment receipt' if em else
            "reply to the receipt email from your payment")
-    js = DOWNLOAD_JS.replace("__FILES__", json.dumps(files)).replace("__STORE__", "shop-" + site).replace("__HELPWHO__", who)
+    js = DOWNLOAD_JS.replace("__FILES__", json.dumps(files)).replace("__STORE__", "shop-" + site).replace("__KIND__", kind).replace("__HELPWHO__", who)
     dbody = f"""
 <h1>Your {e(c["name"])}</h1>
 <div id="dl"><p>Getting your files ready.</p></div>

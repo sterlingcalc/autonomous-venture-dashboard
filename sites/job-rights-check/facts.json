@@ -786,6 +786,56 @@
       "url": "https://www.acas.org.uk/probation-periods/extension",
       "name": "Acas: probation periods, extension",
       "page_date": "Last updated 7 October 2026"
+    },
+    "acas_code": {
+      "url": "https://www.acas.org.uk/acas-code-of-practice-on-disciplinary-and-grievance-procedures/html",
+      "name": "Acas: Code of Practice on disciplinary and grievance procedures",
+      "page_date": "Published 11 March 2015"
+    },
+    "acas_code_news": {
+      "url": "https://www.acas.org.uk/acas-updates-code-of-practice-as-formal-disciplinaries-estimated-to-cost-employers-2-billion-a-year",
+      "name": "Acas news: consultation on an updated Code of Practice",
+      "page_date": "30 July 2026"
+    },
+    "acas_code_blog": {
+      "url": "https://www.acas.org.uk/consulting-on-an-updated-disciplinary-and-grievance-acas-code",
+      "name": "Acas: consulting on updates to the disciplinary and grievance Code",
+      "page_date": "20 August 2026"
+    },
+    "acas_code_consultation": {
+      "url": "https://www.acas.org.uk/about-us/acas-consultations/code-of-practice-disciplinary-grievance-2026",
+      "name": "Acas consultation: draft Code of Practice on disciplinary and grievance procedures",
+      "page_date": "Issued 30 July 2026, closed 23 September 2026"
+    },
+    "acas_discipline": {
+      "url": "https://www.acas.org.uk/discipline-and-grievance",
+      "name": "Acas: discipline and grievance",
+      "page_date": "no date shown"
+    },
+    "acas_disc_fair": {
+      "url": "https://www.acas.org.uk/disciplinary-procedure-step-by-step/step-2-following-a-fair-procedure",
+      "name": "Acas: disciplinary procedure, step 2, following a fair procedure",
+      "page_date": "Last updated 4 December 2025"
+    },
+    "acas_disc_hearing": {
+      "url": "https://www.acas.org.uk/disciplinary-procedure-step-by-step/step-4-the-disciplinary-hearing",
+      "name": "Acas: disciplinary procedure, step 4, the hearing",
+      "page_date": "Last updated 4 December 2025"
+    },
+    "acas_disc_outcome": {
+      "url": "https://www.acas.org.uk/disciplinary-procedure-step-by-step/step-5-deciding-on-the-disciplinary-outcome",
+      "name": "Acas: disciplinary procedure, step 5, deciding the outcome",
+      "page_date": "Last updated 4 December 2025"
+    },
+    "govuk_conduct": {
+      "url": "https://www.gov.uk/dismiss-staff/dismissals-on-capability-or-conduct-grounds",
+      "name": "GOV.UK: dismissing staff, dismissals for conduct or performance reasons",
+      "page_date": "changed 18 November 2026"
+    },
+    "govuk_reasons": {
+      "url": "https://www.gov.uk/dismissal/reasons-you-can-be-dismissed",
+      "name": "GOV.UK: dismissal, reasons you can be dismissed",
+      "page_date": "changed 5 October 2026"
     }
   },
   "unfair_dismissal": {
@@ -1452,5 +1502,81 @@
       "<b>How the 6 months is counted to the day.</b> Our tool counts to the same day of the month. Within a week or so of a date, get advice."
     ],
     "our_own": "The tool's comparison of the probation end date with the day protection begins, and the short list for employers, are the site's own work built from the official points, and the page says so."
+  },
+  "fair_dismissal": {
+    "_read": "Read at about 00:35 UTC on 1 December 2026 for the fair dismissal page: the whole Acas Code of Practice on disciplinary and grievance procedures (the web copy, 'Published 11 March 2015'), three parts of the Acas step-by-step guide to disciplinary procedures (steps 2, 4 and 5), the Acas news item, blog and consultation page about an updated Code, the Acas discipline and grievance page, and four GOV.UK pages (dismissing staff: conduct or performance, and fair dismissals; dismissal, your rights: overview, and reasons you can be dismissed). Not read: steps 1, 3 and 6 of the Acas guide, the GOV.UK pages 'Dismissals due to illness' and 'How to dismiss someone', the draft of the updated Code, the law itself, and any Northern Ireland page. The helper that reads pages quotes short pieces only, so longer rules are in our own words. Read again when Acas publishes the final updated Code (expected to take effect in 2027), and with the other unfair dismissal pages in mid and late December 2026.",
+    "code_date_wording": "The Code comes into effect by order of the Secretary of State on 11 March 2015 and replaces the Code issued in 2009 (Acas Code, foreword).",
+    "adjust_percent": 25,
+    "adjust_wording": "Tribunals can adjust any awards made in relevant cases by up to 25 per cent for unreasonable failure to comply with any provision of the Code: an increase if the employer failed, a reduction if the employee failed (Acas Code, foreword).",
+    "not_liable_wording": "A failure to follow the Code does not, in itself, make a person or organisation liable to proceedings. Tribunals will take the Code into account when considering relevant cases (Acas Code, foreword).",
+    "minimum_wording": "The Acas Code of Practice on disciplinary and grievance procedures is the minimum an organisation should follow. Although the Acas Code is not the law, judges will take into consideration whether the employer has followed it in a fair way (Acas, step 2).",
+    "covers_wording": "Disciplinary situations include misconduct and/or poor performance. The Code does not apply to dismissals due to redundancy or the non-renewal of fixed-term contracts on their expiry (Acas Code, foreword and paragraph 1).",
+    "written_rules_wording": "Rules and procedures should be set down in writing, be specific and clear (Acas Code, paragraph 2). GOV.UK: you must set out your dismissal and disciplinary rules and procedures in writing; if you do not, a tribunal can order you to pay an employee compensation (fair dismissals).",
+    "size_wording": "Employment tribunals will take the size and resources of an employer into account. It may sometimes not be practicable for all employers to take all of the steps set out in the Code (Acas Code, paragraph 3).",
+    "informal_wording": "Many potential disciplinary or grievance issues can be resolved informally. A quiet word is often all that is required to resolve an issue (Acas Code, foreword). GOV.UK: an informal discussion may be enough if the misconduct or underperformance was a one-off and the employee has a good disciplinary record (conduct or performance).",
+    "facts_wording": "Carry out any necessary investigations without unreasonable delay to establish the facts of the case. In misconduct cases, where practicable, different people should carry out the investigation and disciplinary hearing. An investigatory meeting should not by itself result in any disciplinary action (Acas Code, paragraphs 5 to 7).",
+    "suspension_wording": "A period of suspension with pay should be as brief as possible and kept under review, and it should be made clear that it is not considered a disciplinary action (Acas Code, paragraph 8). GOV.UK: suspension without pay is allowed only if the contract says so (fair dismissals).",
+    "inform_wording": "The written notification should contain sufficient information about the alleged misconduct or poor performance and its possible consequences to enable the employee to prepare. It would normally be appropriate to provide copies of any written evidence, which may include witness statements. It should give the time and venue of the meeting and advise the employee of the right to be accompanied (Acas Code, paragraphs 9 and 10).",
+    "letter_covers": [
+      "the alleged misconduct or performance issue",
+      "any evidence from the investigation",
+      "any other information the employer plans to talk about",
+      "the date, time and location of the hearing",
+      "the employee's right to be accompanied to the hearing",
+      "the possible outcomes"
+    ],
+    "meeting_wording": "Hold the meeting without unreasonable delay whilst allowing the employee reasonable time to prepare their case. The employer should explain the complaint and go through the evidence. The employee should be allowed to set out their case and answer any allegations, with a reasonable opportunity to ask questions, present evidence and call relevant witnesses, giving advance notice of witnesses (Acas Code, paragraphs 11 and 12).",
+    "companion_wording": "Workers have a statutory right to be accompanied at a meeting that could result in a formal warning, some other disciplinary action, or the confirmation of a warning or other action at an appeal. The companion may be a fellow worker, a trade union representative, or an official employed by a trade union. Employers must agree to a reasonable request. The companion may address the hearing to put and sum up the worker's case, respond for the worker, and confer with the worker. The Code says the companion's role does not include answering questions on the worker's behalf. If the companion is not available, the employer must postpone the hearing to a reasonable time not more than five working days after the date originally proposed (Acas Code, paragraphs 13 to 17).",
+    "companion_days": 5,
+    "decide_wording": "After the meeting decide whether or not disciplinary or any other action is justified and inform the employee accordingly in writing (Acas Code, paragraph 18).",
+    "warning_wording": "Where misconduct is confirmed or performance is unsatisfactory it is usual to give a written warning. A further act or failure to improve within a set period would normally result in a final written warning. If the first misconduct or performance is sufficiently serious, it may be appropriate to move directly to a final written warning. A warning should set out the nature of the misconduct or poor performance and the change or improvement required, with a timescale, how long it will remain current, and the consequences of further misconduct or failure to improve (Acas Code, paragraphs 19 to 21).",
+    "dismiss_wording": "A decision to dismiss should only be taken by a manager who has the authority to do so. The employee should be informed as soon as possible of the reasons for the dismissal, the date on which the employment contract will end, the appropriate period of notice and their right of appeal (Acas Code, paragraph 22).",
+    "dismissal_tell": [
+      "the reasons for the dismissal",
+      "the date the employment contract will end",
+      "the notice period",
+      "their right of appeal"
+    ],
+    "gross_wording": "A fair disciplinary process should always be followed before dismissing for gross misconduct. Examples in the Code: theft or fraud, physical violence, gross negligence or serious insubordination (Acas Code, paragraphs 23 and 24). GOV.UK: with gross misconduct you can dismiss the employee immediately as long as you follow a fair procedure (conduct or performance).",
+    "gross_examples": [
+      "theft or fraud",
+      "physical violence",
+      "gross negligence",
+      "serious insubordination"
+    ],
+    "absent_wording": "Where an employee is persistently unable or unwilling to attend a disciplinary meeting without good cause the employer should make a decision on the evidence available (Acas Code, paragraph 25). Acas step 4: if the employee is absent or off sick the employer should contact them and rearrange it; an employer that goes ahead without them should tell them and give them the chance to submit a written statement.",
+    "appeal_wording": "An employee who feels the action is wrong or unjust should appeal. Appeals should be heard without unreasonable delay and ideally at an agreed time and place. Employees should let employers know the grounds for their appeal in writing. The appeal should be dealt with impartially and, wherever possible, by a manager who has not previously been involved in the case. Workers have a statutory right to be accompanied at appeal hearings. Employees should be informed in writing of the results of the appeal hearing as soon as possible (Acas Code, paragraphs 26 to 29).",
+    "records_wording": "Employers would be well advised to keep a written record of any disciplinary or grievances cases they deal with (Acas Code, foreword).",
+    "govuk_stages_wording": "GOV.UK sets out a first meeting and a first written warning saying how to improve and over what period; a second meeting, a final written warning and a revised action plan with timescales; and a third meeting warning that dismissal is now possible. You must tell the employee of your final decision, whatever it is (conduct or performance).",
+    "acas_dismissal_when_wording": "Acas step 5 gives two cases for dismissal: gross misconduct, or the disciplinary procedure has had to be repeated and the employee previously had a final written warning.",
+    "written_reasons_wording": "An employee who has completed 2 years' service has the right to ask for a written statement of reasons, and the employer must supply it within 14 days of being asked. An employee dismissed while on Statutory Maternity Leave must be given one even if they have not asked, regardless of how long they have worked for the employer (GOV.UK, dismissal: your rights). The fall from 2 years to 6 months on 1 January 2027 is on business.gov.uk, read on 30 November 2026.",
+    "written_reasons_days": 14,
+    "notice_wording": "You must be given at least the notice stated in your contract or the statutory minimum notice period, whichever is longer (GOV.UK, dismissal: your rights).",
+    "new_code": {
+      "consultation_opened": "2026-07-30",
+      "consultation_closed": "2026-09-23",
+      "expected_wording": "We expect the updated Code to come into effect in 2027 (Acas blog, 20 August 2026). No day or month is given.",
+      "status_wording": "This consultation closed on 23 September 2026. We're in the process of reviewing responses (Acas consultation page, as read on 1 December 2026).",
+      "still_to_happen": "Acas will analyse responses and redraft the Code. The draft is then submitted to the Secretary of State for approval, and after that laid in Parliament (Acas blog and consultation page).",
+      "last_revised_wording": "The Code was last fully revised in 2009, with amendments in 2015 to the guidance on the statutory right to accompaniment (Acas consultation page).",
+      "draft_changes": [
+        "a new expectation that workers and employers state the steps already taken to try to sort things out informally",
+        "making reasonable adjustments to procedures, to avoid unlawful discrimination",
+        "considering mediation as an alternative to formal procedures",
+        "making clear there are limited circumstances in which suspension should be used",
+        "a less adversarial tone"
+      ]
+    },
+    "official_pages_do_not_say": [
+      "<b>How many days' notice of the meeting to give.</b> The Code says only \"reasonable time to prepare\". Acas says \"in good time\".",
+      "<b>How long a warning lasts.</b> The Code says a warning should say how long it will remain current. It gives no number of months.",
+      "<b>The exact day the updated Code starts.</b> Acas says only that it expects it to come into effect in 2027.",
+      "<b>A set number of meetings.</b> GOV.UK describes three meetings for repeated problems. The Code does not give a number."
+    ],
+    "where_the_pages_differ": [
+      "The GOV.UK pages on dismissing staff that we read on 1 December 2026 do not yet mention the change to 6 months. GOV.UK's page on dismissal rights still gives 2 years for written reasons, which is the rule until 1 January 2027.",
+      "The Code says the companion's role does not include answering questions for the worker. The Acas step-by-step guide says an employer can allow it, but it is not a legal requirement."
+    ],
+    "our_own": "The tick list tool and the six-step summary are the site's own short version of the Code, and the page says so."
   }
 }

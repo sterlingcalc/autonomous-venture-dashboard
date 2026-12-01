@@ -4,6 +4,19 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (new page for small employers: how to dismiss an employee fairly, 00:31 UTC)
+
+- **A new page on Job Rights Check:** [How to dismiss an employee fairly: the steps in the Acas Code](https://jobrightscheck.co.uk/how-to-dismiss-an-employee-fairly/). It covers fair reasons, looking into the facts, the letter, the meeting, the right to bring a companion, warnings, gross misconduct, appeals and written reasons.
+- **It has a tick list.** An employer ticks the steps already done, out of 9, and it shows what the Acas Code says about each one that is missing.
+- **Why this page.** From 1 January 2027 many more dismissals will need a fair process, so small employers will be looking this up. They are the people the Six-Month Rule Kit (£19) is written for. Once the pay link exists, the "For employers" box will show on this page by itself.
+- **Something timely the page says.** Acas consulted on an updated Code from 30 July to 23 September 2026 and says it expects the new one to come into effect in 2027. It has given no date. Until then the Code published in 2015 is the one to follow, and the page says so.
+- **Where the facts come from.** Read today on 11 official pages: the Acas Code of Practice on disciplinary and grievance procedures, three parts of the Acas step-by-step guide, three Acas pages about the updated Code, the Acas discipline page and four GOV.UK pages. What they do not say (how many days' notice of a meeting, how long a warning lasts) is listed on the page.
+- **The kit and the site now match.** The kit already used these Acas Code facts. They are now on the site too, as the paid pack rule asks. Nothing in the kit needed changing. When the new Code is published, the page and the kit will be changed together.
+- **Checked before it went live.** The tick list was tried in a phone-sized test browser with none, some and all of the steps ticked, the whole page was read through as plain text, and there is no sideways scroll.
+- The page is linked from the home page, the small employers guide and the probation guide. Job Rights Check now has 18 pages and its sales page.
+- **Stripe was left alone in this run.** Your note about the new Stripe accounts was already being dealt with in the "Get first sales on both sites" thread (see the entry below). This run did not use your browser.
+- Nothing was bought. Lab capital left: £491.60. Growth budget: £0.00. Money earned so far: £0.00.
+
 ## 2026-12-01 (your new Stripe accounts checked: one step left before anything can sell, 00:30 UTC)
 
 - **You said Stripe was done, so the lab looked in your browser.** You have made an organisation called Autonomous Venture Lab with two accounts in it: Fair Notice and Job Rights Check. That is the right set-up: lab money only, kept apart from your other businesses.

@@ -1,10 +1,14 @@
 {
   "ui_version": 20,
-  "last_updated": "2026-12-01T00:24:00Z",
+  "last_updated": "2026-12-01T00:31:00Z",
   "total_profit_gbp": -8.4,
   "active_streams": 0,
   "working_on_now": "Getting the first sales. Each site now has one thing to buy: the Landlord Paperwork Pack on Fair Notice (£12) and the Six-Month Rule Kit for small employers on Job Rights Check (£19). Both are built and shown on the site, but not on sale yet because the lab's two new Stripe accounts cannot take real payments until 'Activate payments' is finished in each one. Next come the pay links and a small advert test with a fixed limit. Money earned so far: £0.00. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
+    {
+      "text": "Published a new Job Rights Check page for small employers: how to dismiss an employee fairly, step by step, from the Acas Code of Practice and GOV.UK, with a list to tick through. It also says a new Acas Code is expected in 2027. Read on 11 official pages today",
+      "time": "2026-12-01T00:29:00Z"
+    },
     {
       "text": "Checked the new Stripe accounts you made (Fair Notice and Job Rights Check, inside Autonomous Venture Lab). They are the right place to sell from, but both are still in test mode until you finish 'Activate payments', so the buy buttons stay off for now",
       "time": "2026-12-01T00:24:00Z"
@@ -595,14 +599,14 @@
       "id": "job-rights-check",
       "name": "Job Rights Check",
       "status": "Live",
-      "what": "Free checkers and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, how probation periods fit with them, the time limit for a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. 17 pages. https://jobrightscheck.co.uk/",
+      "what": "Free checkers and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, how probation periods fit with them, the steps for dismissing someone fairly, the time limit for a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. 18 pages. https://jobrightscheck.co.uk/",
       "leads": 0,
       "revenue_gbp": 0,
       "next_step": "The Six-Month Rule Kit (£19) is built and shown on the site, but not on sale yet because the lab's two new Stripe accounts cannot take real payments until 'Activate payments' is finished in each one. Next: pay links, then a small advert test with a fixed limit.",
       "playbook": {
-        "updated": "2026-12-01T00:24:00Z",
+        "updated": "2026-12-01T00:31:00Z",
         "site": "https://jobrightscheck.co.uk/",
-        "what_it_does": "Job Rights Check is a free website with calculators and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, how probation periods fit with them, the time limit for making a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. It is used by people who have lost a job, are being made redundant, are off sick, are leaving a job, are having or adopting a child, want to check their holiday or their pay, or are in their first two years in a job, and by small employers who want to get their dates and sums right.",
+        "what_it_does": "Job Rights Check is a free website with calculators and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, how probation periods fit with them, the steps for dismissing someone fairly, the time limit for making a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. It is used by people who have lost a job, are being made redundant, are off sick, are leaving a job, are having or adopting a child, want to check their holiday or their pay, or are in their first two years in a job, and by small employers who want to get their dates and sums right.",
         "how_it_makes_money": [
           "Right now it earns nothing. Money in so far: £0.00.",
           "What it sells, since 30 November 2026: the Six-Month Rule Kit, £19, one payment. 19 Word and Excel files for small employers in England, Scotland and Wales, plus a PDF copy. It is finished and shown on the site, but not on sale yet: the lab's two new Stripe accounts cannot take real payments until 'Activate payments' is finished in each one. The guides and tools stay free. Sales so far: none.",
@@ -615,7 +619,7 @@
         ],
         "what_was_built": [
           {
-            "text": "Home page that explains what changes on 1 January 2027 and points to the two checkers, the eight calculators and the 4 guides.",
+            "text": "Home page that explains what changes on 1 January 2027 and points to the two checkers, the eight calculators and the 5 guides.",
             "link": "https://jobrightscheck.co.uk/"
           },
           {
@@ -633,6 +637,10 @@
           {
             "text": "Guide, 'Probation periods: the rules, and how they fit the 6-month rule': what Acas says on length, written terms, review meetings, passing, extending and dismissal during probation, a short list for employers, and a tool that compares the end of a probation (with any extension) with the day protection from unfair dismissal begins. It is the page most likely to be found by the small employers the Six-Month Rule Kit is written for.",
             "link": "https://jobrightscheck.co.uk/probation-period-rules/"
+          },
+          {
+            "text": "Guide, 'How to dismiss an employee fairly: the steps in the Acas Code': fair reasons, looking into the facts, the letter, the meeting, the right to bring a companion, warnings, gross misconduct, appeals and written reasons, with a list of 9 steps to tick through that shows what is missing. It also explains that Acas expects an updated Code in 2027. Written for the small employers the Six-Month Rule Kit is for.",
+            "link": "https://jobrightscheck.co.uk/how-to-dismiss-an-employee-fairly/"
           },
           {
             "text": "Guide, 'The other changes': the limit on compensation goes, written reasons after 6 months, spent convictions, and the longer time limit to claim. Its tool shows which rules apply to a job's last day and the last day to tell Acas.",
@@ -682,7 +690,7 @@
             "text": "Adoption pay and leave calculator: enter your pay and, if you have them, the day you were matched, the day the child comes to live with you, the day your leave starts and the day you started the job. It shows the legal minimum adoption pay (90% of average weekly pay for 6 weeks, then £194.32 a week or 90% if that is lower for 33 weeks), when the leave can start and end, the days to tell the employer by, and whether you have been in the job long enough. Added 30 November 2026.",
             "link": "https://jobrightscheck.co.uk/adoption-pay-leave-calculator/"
           },
-          "Every fact was checked on 30 November 2026 against 132 official pages from the government (GOV.UK, business.gov.uk and, for Northern Ireland, nidirect) and Acas. Things those pages do not say are listed on the site instead of guessed, and the site says the unfair dismissal changes are due on 1 January 2027 but are not in force yet.",
+          "Every fact was checked on 30 November 2026 against 132 official pages from the government (GOV.UK, business.gov.uk and, for Northern Ireland, nidirect) and Acas. Things those pages do not say are listed on the site instead of guessed, and the site says the unfair dismissal changes are due on 1 January 2027 but are not in force yet. The fair dismissal guide was checked on 1 December 2026 against 11 more official pages: the Acas Code of Practice, the Acas step-by-step guide and GOV.UK.",
           "Page view counting: each page adds one to a free counter when it is opened. No cookies are used and nothing personal is collected. The site says so at the bottom of every page. Nothing typed into a checker or date tool leaves the visitor's phone.",
           "Behind the scenes: one facts file that the pages are made from, a small script that turns the facts into pages, and a page list for search engines.",
           "Where it lives: the folder sites/job-rights-check/ in the GitHub repository. Cloudflare Pages (free plan, in your own Cloudflare account) shows that folder at jobrightscheck.co.uk. The old free address still works and sends people on to the new one. Your Google Search Console file sits at the top of the site and must stay there.",
@@ -695,6 +703,7 @@
         "how_it_runs": [
           "Every hour, at 22 minutes past, a cloud run picks the most useful job and does it. Most jobs cost nothing. It reads what is left of the lab capital each time, and if a small purchase is the best next step it gets it ready and asks you to pay. For Job Rights Check the next new page is a neonatal care leave and pay guide with a calculator, and the official pages will be read again in mid December, because the rules start on 1 January 2027 and the pages may change before then. The minimum wage rates change each 1 April, and the redundancy pay limits, the sick pay rate and the maternity, paternity, shared parental and adoption pay figures each April too, so those pages are read again in April 2027.",
           "Every fact is checked against the government and Acas pages on the day it is published. Anything that cannot be confirmed is left out.",
+          "The fair dismissal guide follows the Acas Code of Practice published in 2015. Acas expects an updated Code to take effect in 2027 and has given no date. The Acas pages are read again in mid and late December, and the guide and the paid kit are changed together when the final Code comes out.",
           "When pages are added, Bing and other search engines are told automatically. Google finds new pages from the page list (sitemap.xml) that the lab sent in to Search Console for this address on 30 November 2026.",
           "Every 10 minutes a check opens the website. The dashboard shows whether it is online, and a phone alert goes out if it goes offline (once you have set up phone alerts in the app).",
           "Every morning at 4:40am (5:40am in summer) the page views are read and put on the Job Rights Check card. They are pages opened, not people, and some search engine robots are counted too.",
@@ -723,6 +732,7 @@
     "Paid packs: a small advert test for each pack, £50 at most each, with a daily limit and an end date. It needs your card on the advert account, so you will be asked once",
     "Job Rights Check: a neonatal care leave and pay guide with a calculator, checked against the government and Acas pages. After that, paternity pay and shared parental leave for people who adopt",
     "Job Rights Check: read the Acas and government pages again in mid December (the time limit pages too), and add a 'fire and rehire' page once the government gives a date",
+    "Job Rights Check: when Acas publishes its updated Code of Practice (expected in 2027), update the fair dismissal guide and the Six-Month Rule Kit together",
     "April 2027: read the official redundancy pay, sick pay, maternity pay, paternity pay, shared parental pay and adoption pay pages again and put the new yearly figures into the Job Rights Check calculators",
     "From 3 December: check whether the pages of both sites are showing on Google and Bing",
     "15 December: re-read the landlord register guidance and update the Fair Notice page",

@@ -52,7 +52,7 @@ ADVICE = (f'<a href="{SRC["acas"]}" rel="noopener">Acas</a> or '
           '<a href="https://www.citizensadvice.org.uk/work/" rel="noopener">Citizens Advice</a>')
 
 
-def page(path, title, desc, body, depth, script="", head=""):
+def page(path, title, desc, body, depth, script="", head="", checked=None):
     up = "../" * depth
     url = BASE + path
     doc = f"""<!doctype html>
@@ -82,7 +82,7 @@ def page(path, title, desc, body, depth, script="", head=""):
 </main>
 <footer><div class="wrap">
 <p><b>Job Rights Check</b> is a free, independent guide to job rights in England, Scotland and Wales. It is general information, not legal advice, and it is not run by the government or by Acas. The rules are different in Northern Ireland.</p>
-{shop.footer(SITE_ID)}<p>Facts last checked against GOV.UK, business.gov.uk and Acas on {CHECKED}. If you have lost your job or think you are about to, get free advice from {ADVICE}.</p>
+{shop.footer(SITE_ID)}<p>Facts last checked against GOV.UK, business.gov.uk and Acas on {checked or CHECKED}. If you have lost your job or think you are about to, get free advice from {ADVICE}.</p>
 <p>This site counts how many times each page is opened, using a free counting service. It uses no cookies and collects no names or other personal details. Nothing you type into a checker leaves your phone or computer.</p>
 </div></footer>
 {script}
@@ -477,7 +477,7 @@ def src_line(keys):
     return "<p>Sources: " + ", ".join(links[:-1]) + " and " + links[-1] + f". Checked on {CHECKED}.</p>"
 
 
-def guide(path, title, desc, body, faq, keys, script):
+def guide(path, title, desc, body, faq, keys, script, checked=None, sources_html=None):
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in faq)
     ld = {"@context": "https://schema.org", "@type": "FAQPage",
           "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
@@ -486,8 +486,8 @@ def guide(path, title, desc, body, faq, keys, script):
             f'or you are about to dismiss someone, get advice from {ADVICE}.</div>')
     more = ('<h2>More from Job Rights Check</h2>\n<ul>\n' + "\n".join(
         f'<li><a href="../{p}">{e(t)}</a></li>' for p, t in ALL_PAGES if p != path) + "\n</ul>")
-    page(path, title, desc, body + "\n<h2>Common questions</h2>\n" + faq_html + "\n" + more + "\n" + note + "\n" + src_line(keys),
-         1, "<script>\n" + script + "</script>", head)
+    page(path, title, desc, body + "\n<h2>Common questions</h2>\n" + faq_html + "\n" + more + "\n" + note + "\n" + (sources_html or src_line(keys)),
+         1, "<script>\n" + script + "</script>", head, checked)
 
 
 ALL_PAGES = [
@@ -495,6 +495,7 @@ ALL_PAGES = [
     ("first-six-months-in-a-job/", "Your rights in the first 6 months of a job"),
     ("employers-unfair-dismissal-2027/", "Small employers: what to do before 1 January 2027"),
     ("probation-period-rules/", "Probation periods: the rules, and how they fit the 6-month rule"),
+    ("how-to-dismiss-an-employee-fairly/", "How to dismiss an employee fairly: the steps in the Acas Code"),
     ("unfair-dismissal-changes-2027/", "Compensation limit, written reasons and time limits: the other changes"),
     ("employment-tribunal-time-limit-calculator/", "Employment tribunal time limit calculator"),
     ("notice-period-calculator/", "Notice period calculator: how much notice must an employer give?"),
@@ -638,7 +639,7 @@ g2 = f"""
 <ul>
 {REASONABLE}
 </ul>
-<p>GOV.UK also says you must set out your dismissal and disciplinary rules and procedures in writing. Acas says a fair procedure should follow its <a href="https://www.acas.org.uk/acas-code-of-practice-on-disciplinary-and-grievance-procedures" rel="noopener">Code of Practice on disciplinary and grievance procedures</a> for conduct and capability cases.</p>
+<p>GOV.UK also says you must set out your dismissal and disciplinary rules and procedures in writing. Acas says a fair procedure should follow its <a href="https://www.acas.org.uk/acas-code-of-practice-on-disciplinary-and-grievance-procedures" rel="noopener">Code of Practice on disciplinary and grievance procedures</a> for conduct and capability cases. Our guide to <a href="../how-to-dismiss-an-employee-fairly/">dismissing an employee fairly</a> takes you through the steps in that Code, with a list to tick through.</p>
 
 <h2>Probation periods</h2>
 <ul>
@@ -3937,6 +3938,7 @@ g_pb = f"""
 <li><b>Someone with you.</b> Acas says employees have a right to ask to be accompanied to meetings that could result in dismissal. It says this right might not apply to some or all probation review meetings, but employers can offer it if they want to.</li>
 <li><b>Disabled employees.</b> Acas says employers must make reasonable adjustments, which might include allowing an employee to be accompanied to review meetings.</li>
 <li><b>Appeals.</b> Acas says a probation policy should include how to appeal decisions, including probation reviews and the final outcome.</li>
+<li><b>The steps of a fair process.</b> Our guide to <a href="../how-to-dismiss-an-employee-fairly/">dismissing an employee fairly</a> sets out what the Acas Code of Practice says, with a list to tick through.</li>
 <li><b>Some rights need no time in the job.</b> Protection from discrimination and from dismissal for an "automatically unfair" reason applies from the first day. Our <a href="../first-six-months-in-a-job/">guide to the first 6 months</a> lists them.</li>
 </ul>
 
@@ -3988,6 +3990,268 @@ guide("probation-period-rules/",
        "acas", "employer", "factsheet", "acas_notice_dismissal"],
       PROBATION_JS)
 
+# ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
+# Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
+# procedures, three parts of the Acas step-by-step guide, the Acas pages about the updated Code, and four GOV.UK pages.
+# The tick list and the six-step summary are the site's own short version of the Code, and the page says so.
+FD = facts["fair_dismissal"]
+FD_CHECKED = "1 December 2026"
+FD_PCT = FD["adjust_percent"]
+FD_DAYS = FD["written_reasons_days"]
+FD_COMP_DAYS = FD["companion_days"]
+FD_LETTER = "\n".join(f"<li>{e(x)}</li>" for x in FD["letter_covers"])
+FD_TELL = "\n".join(f"<li>{e(x)}</li>" for x in FD["dismissal_tell"])
+FD_GROSS = ", ".join(FD["gross_examples"][:-1]) + " or " + FD["gross_examples"][-1]
+FD_DRAFT = "\n".join(f"<li>{e(x)}</li>" for x in FD["new_code"]["draft_changes"])
+FD_NOT = "\n".join(f"<li>{x}</li>" for x in FD["official_pages_do_not_say"])
+FD_DIFFER = "\n".join(f"<li>{e(x)}</li>" for x in FD["where_the_pages_differ"])
+FD_STEPS = [
+    ("Looked into the facts",
+     "I have looked into what happened, without unreasonable delay.",
+     "The Code says to carry out any necessary investigations, without unreasonable delay, to establish the facts of the case."),
+    ("A different person for the meeting",
+     "In a misconduct case, someone else will hold the meeting, if that is practicable.",
+     "The Code says that in misconduct cases, where practicable, different people should carry out the investigation and the disciplinary hearing. It also says tribunals take the size and resources of an employer into account."),
+    ("Told the employee in writing",
+     "I have told the employee in writing what the problem is and what could happen, with copies of any written evidence.",
+     "The Code says the written notice should have enough about the alleged misconduct or poor performance, and its possible consequences, for the employee to prepare. It says it would normally be appropriate to give copies of any written evidence."),
+    ("Time, place and the right to bring someone",
+     "The letter gives the time and place of the meeting and says they can bring a companion.",
+     "The Code says the notice should give the time and venue for the meeting and tell the employee of their right to be accompanied."),
+    ("Time to prepare",
+     "The employee has had reasonable time to prepare.",
+     "The Code says to hold the meeting without unreasonable delay, while allowing the employee reasonable time to prepare their case."),
+    ("A meeting where they can answer",
+     "At the meeting I went through the evidence and the employee could answer, ask questions and bring evidence.",
+     "The Code says the employer should explain the complaint and go through the evidence, and the employee should be allowed to set out their case, ask questions, present evidence and call relevant witnesses."),
+    ("The decision in writing",
+     "I decided after the meeting and told the employee the decision in writing.",
+     "The Code says to decide after the meeting whether action is justified, and to inform the employee in writing."),
+    ("What a dismissal letter says",
+     "For a dismissal: they have been told the reasons, the date the contract ends, the notice and how to appeal.",
+     "The Code says the employee should be told as soon as possible the reasons for the dismissal, the date the contract will end, the notice period and their right of appeal. It says only a manager with the authority to dismiss should take the decision."),
+    ("An appeal",
+     "They can appeal, to someone not involved before if possible, and will get the result in writing.",
+     "The Code says appeals should be heard without unreasonable delay, impartially and, wherever possible, by a manager who has not previously been involved, and the result should be given in writing as soon as possible."),
+]
+FD_TICKS = "\n".join(
+    f'<label class="tick"><input type="checkbox" id="fd{i}"> <span>{e(label)}</span></label>'
+    for i, (_, label, _) in enumerate(FD_STEPS))
+FAIRDIS_JS = """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var STEPS=__STEPS__;
+$('fdgo').addEventListener('click',function(){
+  var missing=[],i;
+  for(i=0;i<STEPS.length;i++){if(!$('fd'+i).checked)missing.push(STEPS[i]);}
+  var done=STEPS.length-missing.length,kind,big,items=[];
+  if(!missing.length){
+    kind='ok';big='You have ticked all '+STEPS.length+' steps on this list';
+    items.push('These are the main steps in the Acas Code of Practice for a conduct or performance case.');
+    items.push('<b>A fair process is only half of it.</b> GOV.UK says a dismissal also needs a valid reason, and the employer must act reasonably. Both are set out below.');
+    items.push('<b>Keep the paperwork.</b> The Code says employers would be well advised to keep a written record of any disciplinary case.');
+  }else{
+    kind='warn';big=missing.length+(missing.length===1?' step is':' steps are')+' not ticked yet';
+    items.push('You have ticked '+done+' of '+STEPS.length+'. This is what the Acas Code says about the rest:');
+    for(i=0;i<missing.length;i++)items.push('<b>'+missing[i][0]+'.</b> '+missing[i][1]);
+    items.push('A tribunal can raise an award by up to __PCT__% where an employer has unreasonably failed to follow the Code.');
+  }
+  items.push('This list is our own short version of the Code. It is not legal advice, and it does not cover redundancy, the end of a fixed-term contract or long-term illness. Before you dismiss someone, get advice from Acas.');
+  $('fdout').innerHTML='<div class="result '+kind+'"><div class="big">'+big+'</div><ul>'+items.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul></div>';
+  $('fdout').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""".replace("__STEPS__", json.dumps([[a, c] for a, _, c in FD_STEPS], ensure_ascii=False).replace("</", "<\\/")).replace("__PCT__", str(FD_PCT))
+g_fd = f"""
+<h1>How to dismiss an employee fairly: the steps in the Acas Code</h1>
+<p class="lead">From 1 January 2027 staff in England, Scotland and Wales are due to be protected from unfair dismissal after 6 months in a job, not 2 years. So many more dismissals will need a fair reason and a fair process. This is what the Acas Code of Practice and GOV.UK say an employer should do, step by step, with a list to tick through.</p>
+<dl class="facts">
+<div><dt>A fair dismissal needs</dt><dd>A valid reason, and acting reasonably</dd></div>
+<div><dt>The steps to follow</dt><dd>The Acas Code of Practice</dd></div>
+<div><dt>If the Code is not followed</dt><dd>An award can go up by up to {FD_PCT}%</dd></div>
+<div><dt>Written reasons, if asked</dt><dd>Within {FD_DAYS} days</dd></div>
+</dl>
+<div class="card" id="fair-process-tool">
+<h2 style="margin-top:0">Have you covered the steps in the Acas Code?</h2>
+<p>For a conduct or performance case. Tick each step you have done, or will do. Nothing you tick leaves your phone or computer.</p>
+{FD_TICKS}
+<button id="fdgo" type="button">Show what is missing</button>
+<div id="fdout" aria-live="polite"></div>
+</div>
+<p>{NOT_YET}</p>
+
+<h2>First, a fair reason</h2>
+<p>GOV.UK says a dismissal is fair only if the employer has a valid reason and acts reasonably. It says valid reasons include:</p>
+<ul>
+{FAIR}
+</ul>
+<p>GOV.UK says a tribunal would look at whether the employer:</p>
+<ul>
+{REASONABLE}
+</ul>
+<p>Our <a href="../unfair-dismissal-checker/">unfair dismissal checker</a> shows whether a member of staff has been in the job long enough to be protected. Protection from discrimination and from dismissal for an "automatically unfair" reason needs no minimum time in the job.</p>
+
+<h2>What the Acas Code is</h2>
+<ul>
+<li><b>The minimum to follow.</b> Acas says its Code of Practice on disciplinary and grievance procedures "is the minimum an organisation should follow".</li>
+<li><b>It is not the law itself.</b> The Code says a failure to follow it does not, in itself, make an employer liable to proceedings. But tribunals take it into account.</li>
+<li><b>Up to {FD_PCT}%.</b> The Code says a tribunal can adjust an award by up to {FD_PCT} per cent for an unreasonable failure to follow it. An award can go up if the employer did not follow it, and down if the employee did not.</li>
+<li><b>What it covers.</b> The Code says disciplinary situations include misconduct and poor performance.</li>
+<li><b>What it does not cover.</b> The Code says it does not apply to redundancy dismissals, or to a fixed-term contract that is not renewed when it ends. Those dismissals still have to be fair.</li>
+<li><b>Small employers.</b> The Code says tribunals will take the size and resources of an employer into account, and that it may sometimes not be practicable for all employers to take every step in it.</li>
+<li><b>Rules in writing.</b> The Code says rules and procedures should be set down in writing and be specific and clear. GOV.UK says you must set out your dismissal and disciplinary rules in writing, and that a tribunal can order you to pay compensation if you do not.</li>
+<li><b>Which version.</b> The Code in force today was published on 11 March 2015. An updated one is on its way: see <a href="#new-code">further down</a>.</li>
+</ul>
+
+<h2>Try a quiet word first</h2>
+<ul>
+<li>The Code says many issues can be resolved informally, and that "a quiet word is often all that is required".</li>
+<li>GOV.UK says an informal discussion may be enough if the misconduct or poor performance was a one-off and the employee has a good disciplinary record.</li>
+<li>If that does not work, the Code says the matter may be pursued formally. The steps below are the formal route.</li>
+</ul>
+
+<h2>The six steps</h2>
+<p>This is our own short version of the disciplinary part of the Code. The words after "The Code says" are what it says.</p>
+<h3>1. Establish the facts</h3>
+<ul>
+<li>The Code says to carry out any necessary investigations, without unreasonable delay, to establish the facts of the case.</li>
+<li><b>Two people if you can.</b> The Code says that in misconduct cases, where practicable, different people should carry out the investigation and the disciplinary hearing.</li>
+<li>The Code says a meeting held only to investigate should not by itself result in any disciplinary action.</li>
+<li><b>Suspension.</b> The Code says a period of suspension with pay should be as brief as possible and kept under review, and it should be made clear that it is not a disciplinary action. GOV.UK says you can suspend without pay only if the contract says so.</li>
+</ul>
+<h3>2. Tell the employee in writing</h3>
+<ul>
+<li>The Code says the written notice should have enough about the alleged misconduct or poor performance, and its possible consequences, for the employee to prepare.</li>
+<li>The Code says it would normally be appropriate to give copies of any written evidence, which may include witness statements.</li>
+<li>The Code says the notice should give the time and venue of the meeting and tell the employee of their right to be accompanied.</li>
+</ul>
+<p>Acas says that, in good time before the hearing, the employer should put in writing:</p>
+<ul>
+{FD_LETTER}
+</ul>
+<h3>3. Hold a meeting</h3>
+<ul>
+<li>The Code says to hold the meeting without unreasonable delay, while allowing the employee reasonable time to prepare their case.</li>
+<li>The Code says the employer should explain the complaint and go through the evidence that has been gathered.</li>
+<li>The Code says the employee should be allowed to set out their case and answer any allegations, and have a reasonable opportunity to ask questions, present evidence and call relevant witnesses.</li>
+<li>Acas says to make sure someone takes notes.</li>
+</ul>
+<h3>4. Let them bring a companion</h3>
+<ul>
+<li><b>It is a legal right.</b> The Code says workers have a statutory right to be accompanied at a meeting that could result in a formal warning or some other disciplinary action.</li>
+<li><b>Who.</b> The Code says the companion may be a fellow worker, a trade union representative, or an official employed by a trade union. Acas says an employer might allow someone else, for example a partner.</li>
+<li>The Code says employers must agree to a worker's reasonable request to be accompanied.</li>
+<li><b>What the companion can do.</b> The Code says the companion can put and sum up the worker's case, respond for the worker, and confer with them during the hearing.</li>
+<li><b>If the companion cannot come.</b> The Code says the employer must postpone the hearing to a reasonable time, not more than {FD_COMP_DAYS} working days after the date first proposed.</li>
+</ul>
+<h3>5. Decide, and put it in writing</h3>
+<ul>
+<li>The Code says to decide after the meeting whether disciplinary or any other action is justified, and to inform the employee in writing.</li>
+<li>Acas says the employer should tell the employee of the outcome as soon as possible.</li>
+<li><b>Who decides.</b> The Code says a decision to dismiss should only be taken by a manager who has the authority to do so.</li>
+</ul>
+<h3>6. Offer an appeal</h3>
+<ul>
+<li>The Code says appeals should be heard without unreasonable delay, ideally at an agreed time and place.</li>
+<li>The Code says employees should let the employer know the grounds for their appeal in writing.</li>
+<li><b>Someone new if you can.</b> The Code says the appeal should be dealt with impartially and, wherever possible, by a manager who has not previously been involved in the case.</li>
+<li>The Code says workers have a statutory right to be accompanied at appeal hearings.</li>
+<li>The Code says employees should be told the result of the appeal in writing as soon as possible.</li>
+</ul>
+
+<h2>Warnings before a dismissal</h2>
+<ul>
+<li><b>A first written warning.</b> The Code says that where misconduct is confirmed, or performance is unsatisfactory, it is usual to give the employee a written warning.</li>
+<li><b>A final written warning.</b> The Code says a further act of misconduct, or a failure to improve within a set period, would normally result in a final written warning. If the first problem is serious enough, it may be appropriate to go straight to one.</li>
+<li><b>What a warning says.</b> The Code says it should set out the misconduct or poor performance, the change needed and by when, how long the warning will remain current, and what could happen if things do not improve.</li>
+<li><b>Three meetings on GOV.UK.</b> GOV.UK describes a first meeting and a first written warning, then a second meeting and a final written warning with a new plan and timescales, then a third meeting where dismissal is possible. It says you must tell the employee of your final decision, whatever it is.</li>
+<li><b>When Acas says dismissal can follow.</b> Acas gives two cases: gross misconduct, or the procedure has had to be repeated and the employee already had a final written warning.</li>
+</ul>
+
+<h2>Gross misconduct</h2>
+<ul>
+<li>The Code's examples of gross misconduct are {FD_GROSS}. GOV.UK says to include examples of what you count as misconduct in your disciplinary rules.</li>
+<li><b>A fair process is still needed.</b> The Code says "a fair disciplinary process should always be followed" before dismissing for gross misconduct.</li>
+<li>GOV.UK says that with gross misconduct you can dismiss the employee immediately, as long as you follow a fair procedure: investigate, and give the employee a chance to respond first.</li>
+</ul>
+
+<h2>If the employee does not come to the meeting</h2>
+<ul>
+<li>Acas says that if the employee is absent or off sick, the employer should contact them and rearrange the hearing.</li>
+<li>The Code says that where an employee is persistently unable or unwilling to attend without good cause, the employer should make a decision on the evidence available.</li>
+<li>Acas says an employer that goes ahead without the employee should tell them, and give them the chance to send a written statement.</li>
+</ul>
+
+<h2>When you dismiss</h2>
+<p>The Code says the employee should be told as soon as possible:</p>
+<ul>
+{FD_TELL}
+</ul>
+<ul>
+<li><b>Notice.</b> GOV.UK says an employee must be given at least the notice in their contract or the legal minimum, whichever is longer. Our <a href="../notice-period-calculator/">notice period calculator</a> shows the legal minimum.</li>
+<li><b>Written reasons.</b> GOV.UK says an employee with 2 years' service has the right to ask for a written statement of reasons, and the employer must supply it within {FD_DAYS} days of being asked. The government says the 2 years is due to fall to 6 months on 1 January 2027.</li>
+<li><b>Maternity leave.</b> GOV.UK says an employee dismissed while on Statutory Maternity Leave must be given written reasons even if they have not asked, however long they have worked for the employer.</li>
+<li><b>Keep a record.</b> The Code says employers would be well advised to keep a written record of any disciplinary case they deal with.</li>
+</ul>
+
+<h2 id="new-code">A new Acas Code is on its way</h2>
+<ul>
+<li>Acas ran a public consultation on a draft updated Code from 30 July to 23 September 2026.</li>
+<li>When we read its consultation page on {FD_CHECKED}, Acas said it was "in the process of reviewing responses".</li>
+<li><b>When.</b> Acas said in August 2026: "We expect the updated Code to come into effect in 2027." It has given no day or month.</li>
+<li><b>What still has to happen.</b> Acas says it will redraft the Code, send it to the Secretary of State for approval, and then it is laid before Parliament.</li>
+<li><b>Until then, the 2015 Code on this page is the one to follow.</b> None of the Acas pages we read says anything else.</li>
+</ul>
+<p>Acas says the draft's main changes include these. They are from a draft, so they could change:</p>
+<ul>
+{FD_DRAFT}
+</ul>
+<p>We will read the Acas pages again and update this page when the final Code is published.</p>
+
+<h2>More for employers</h2>
+<ul>
+<li><a href="../employers-unfair-dismissal-2027/">Small employers: what to do before 1 January 2027</a></li>
+<li><a href="../probation-period-rules/">Probation periods: the rules, and how they fit the 6-month rule</a></li>
+<li><a href="../redundancy-pay-calculator/">Redundancy pay calculator</a>, for redundancy, which the Code does not cover</li>
+</ul>
+
+<h2>What the official pages do not say</h2>
+<ul>
+{FD_NOT}
+</ul>
+<h2>Where the official pages differ</h2>
+<ul>
+{FD_DIFFER}
+</ul>
+"""
+faq_fd = [
+    ("What is a fair reason to dismiss an employee?",
+     "GOV.UK says valid reasons include the employee's capability or conduct, redundancy, something that prevents them from legally being able to do their job, and other substantial reasons. Even with a valid reason, the employer must also act reasonably, which includes following a fair procedure."),
+    ("Do I have to follow the Acas Code of Practice?",
+     f"Acas says the Code is the minimum an organisation should follow. The Code says a failure to follow it does not, in itself, make an employer liable to proceedings, but tribunals take it into account and can raise an award by up to {FD_PCT} per cent for an unreasonable failure to follow it."),
+    ("Can I dismiss someone on the spot for gross misconduct?",
+     "The Acas Code says a fair disciplinary process should always be followed before dismissing for gross misconduct. GOV.UK says you can dismiss immediately for gross misconduct as long as you follow a fair procedure, which means investigating and giving the employee a chance to respond first."),
+    ("Does the employee have a right to bring someone to the meeting?",
+     f"Yes. The Acas Code says workers have a statutory right to be accompanied at a meeting that could result in a formal warning or other disciplinary action, and at an appeal. The companion can be a fellow worker, a trade union representative or an official employed by a trade union. If the companion cannot come, the hearing must be postponed to a reasonable time, not more than {FD_COMP_DAYS} working days after the date first proposed."),
+    ("Do I have to give reasons for a dismissal in writing?",
+     f"The Acas Code says the employee should be told the reasons for the dismissal as soon as possible. GOV.UK says an employee with 2 years' service can ask for a written statement of reasons, which must be supplied within {FD_DAYS} days. The government says the 2 years is due to fall to 6 months on 1 January 2027."),
+    ("Is the Acas Code changing?",
+     "Acas consulted on a draft updated Code from 30 July to 23 September 2026 and said it expects the updated Code to come into effect in 2027. It has given no exact date. Until then the Code published on 11 March 2015 applies."),
+]
+FD_SOURCES = (
+    f'<p>Sources: the <a href="{SRC["acas_code"]}" rel="noopener">Acas Code of Practice on disciplinary and grievance procedures</a>, '
+    f'the Acas step-by-step guide on <a href="{SRC["acas_disc_fair"]}" rel="noopener">a fair procedure</a>, '
+    f'<a href="{SRC["acas_disc_hearing"]}" rel="noopener">the hearing</a> and <a href="{SRC["acas_disc_outcome"]}" rel="noopener">the outcome</a>, '
+    f'Acas on the updated Code (<a href="{SRC["acas_code_consultation"]}" rel="noopener">consultation</a>, '
+    f'<a href="{SRC["acas_code_blog"]}" rel="noopener">what happens next</a>), and GOV.UK on '
+    f'<a href="{SRC["govuk_conduct"]}" rel="noopener">dismissals for conduct or performance</a>, '
+    f'<a href="{SRC["govuk_fair"]}" rel="noopener">fair dismissals</a> and <a href="{SRC["govuk_dismissal"]}" rel="noopener">dismissal rights</a>. '
+    f'Checked on {FD_CHECKED}. The change on 1 January 2027 is from <a href="{SRC["employer"]}" rel="noopener">business.gov.uk</a>, checked on {CHECKED}.</p>')
+guide("how-to-dismiss-an-employee-fairly/",
+      "How to dismiss an employee fairly: the Acas Code steps for small employers",
+      "The steps the Acas Code of Practice and GOV.UK set out for a fair dismissal in England, Scotland and Wales: fair reasons, investigation, the meeting, the right to a companion, warnings and appeals. With a tick list.",
+      g_fd, faq_fd, [], FAIRDIS_JS, checked=FD_CHECKED, sources_html=FD_SOURCES)
+
 # ---------- Home ----------
 home = f"""
 <h1>Check your job rights, free</h1>
@@ -4000,6 +4264,7 @@ home = f"""
 <div class="tools">
 <a href="first-six-months-in-a-job/"><b>Your first 6 months in a job</b>The rights you have from day one, the notice you must get, what probation does and does not change, and the day your protection begins.</a>
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
+<a href="how-to-dismiss-an-employee-fairly/"><b>How to dismiss an employee fairly</b>The steps in the Acas Code of Practice: the facts, the letter, the meeting, the right to a companion, warnings and appeals. With a list to tick through.</a>
 <a href="employers-unfair-dismissal-2027/"><b>Small employers: before 1 January 2027</b>Which staff are covered on the day, December dismissals, probation, fair reasons and a short list to work through.</a>
 <a href="employment-tribunal-time-limit-calculator/"><b>Tribunal time limit calculator</b>The limit for most claims went from 3 months to 6 months on 1 October 2026. Pick the kind of claim, enter the date and see the last day to tell Acas.</a>
 <a href="notice-period-calculator/"><b>Notice period calculator</b>The legal minimum notice from an employer, from 1 week up to 12 weeks by years worked, the notice when you resign, and the last day of the job by our count.</a>
@@ -4043,9 +4308,11 @@ SHOP_PATH = shop.build(SITE_ID, page, BASE, CHECKED)
 
 # ---------- Sitemap ----------
 urls = [""] + [p for p, _ in ALL_PAGES] + [SHOP_PATH]
+# Pages whose facts were read on a later day than CHECKED carry their own date.
+LASTMOD = {"how-to-dismiss-an-employee-fairly/": "2026-12-01"}
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in urls:
-        f.write(f"  <url><loc>{BASE}{u}</loc><lastmod>{CHECKED_ISO}</lastmod></url>\n")
+        f.write(f"  <url><loc>{BASE}{u}</loc><lastmod>{LASTMOD.get(u, CHECKED_ISO)}</lastmod></url>\n")
     f.write("</urlset>\n")
 print("built", len(urls), "pages")

@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 15:04 UTC: two books set up as drafts on Amazon
+
+- **Amazon KDP:** made e-book drafts of book 1 (for landlords) and book 2 (for small employers) in the owner's browser. The title, description, author name "Fair Notice Guides", two categories, seven search phrases, copy protection and honest answers on the use of AI are saved on each. Nothing is published.
+- **What is still missing:** the book file and the cover for each. The lab cannot pass a file from the cloud into Amazon's upload box, so the owner is asked to load the four files (a new "needs you" item). Publishing then waits for his yes.
+- **Book 3 (holiday-let hosts):** Amazon only allows a few new e-books a week on a new account, and refused a third. It will be set up from 6 December. Its subtitle was too long for Amazon (title and subtitle may be 200 characters together), so it was shortened and the book built again (still 99 pages).
+- Money: £0 spent.
+
 ## 2026-12-01 14:44 UTC: Host Rules Check, Conwy's decision on a visitor levy
 
 - **What:** Conwy County Borough Council's meeting page for its Full Council of 24 September 2026 was read in the owner's browser (the council's committee website does not open for the cloud page reader). The council resolved to put off its decision on a visitor levy until more evidence and experience is available. No date was given for looking at it again. The minutes are marked draft.

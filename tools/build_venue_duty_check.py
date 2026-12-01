@@ -117,6 +117,7 @@ ALL_PAGES = [
     ("martyns-law-standard-tier-what-to-do/", "Martyn's Law standard tier: what a venue for 200 to 799 people will have to do"),
     ("martyns-law-how-to-count-people/", "Martyn's Law: how to work out how many people your venue holds"),
     ("martyns-law-start-date/", "When does Martyn's Law start? The date, and what to do before it"),
+    ("martyns-law-village-halls-and-community-centres/", "Martyn's Law for village halls and community centres"),
 ]
 
 NOTE = ('<div class="note"><b>Important:</b> this is general information, not legal or security advice. The law is not in force yet. '
@@ -250,6 +251,7 @@ home_body = f"""<h1>Does Martyn's Law cover my venue?</h1>
 <div class="tools">
 <a href="martyns-law-standard-tier-what-to-do/"><b>Standard tier: what to do</b>The two duties, the four procedures in plain words, who is responsible when a hall is hired out, and the largest penalties.</a>
 <a href="martyns-law-how-to-count-people/"><b>How to count people</b>Who counts, which days count, beer gardens and land outside, and what "from time to time" means.</a>
+<a href="martyns-law-village-halls-and-community-centres/"><b>Village halls and community centres</b>The Home Office's two hall examples, how to count, and who is responsible when the hall is hired out.</a>
 <a href="martyns-law-start-date/"><b>When it starts</b>What the regulator has said about the date, and what can be done before it.</a>
 </div>
 <h2 id="free">What is free from the government</h2>
@@ -372,7 +374,7 @@ ct_body = f"""<h1>Martyn's Law: how to work out how many people your venue holds
 <li><b>Tickets sold</b>, for an event.</li>
 <li><b>Your fire safety number.</b> One of its examples is about a shop with a "{e(Q["guidance_fire"])}", and it also looks at the shop's records of how many people really come in.</li>
 </ul>
-<p>The guidance also says a suggested method is set out in its supplementary document A. We have not read that document yet, so it is not described here.</p>
+<p>The Home Office's {a("guidance_doc_a", "supplementary document A")} lists six ways in all: the fire safety figure, past attendance records, fixed seats or standing places, tickets or registration, a limit set on a licence, and other means backed by evidence. It says: "{e(Q["doc_a_other"])}"</p>
 <h2 id="time">"From time to time": do rare busy days count?</h2>
 <p>Yes, if they are planned or expected. The guidance says "from time to time" is understood to mean occasionally.</p>
 {says("The guidance says (paragraph 4.31)", "guidance_occasion")}
@@ -404,7 +406,7 @@ ct_faq = [
 ]
 guide("martyns-law-how-to-count-people/", "Martyn's Law: how to count people for the 200 and 800 limits",
       "How to count people for Martyn's Law: staff and volunteers count, so can a busy day once a year, and so does a beer garden. With a simple adding tool.",
-      ct_body, ct_faq, ["guidance", "act", "ho_factsheet", "factsheet_standard"], ADD_JS)
+      ct_body, ct_faq, ["guidance", "guidance_doc_a", "act", "ho_factsheet", "factsheet_standard"], ADD_JS)
 
 # ---------- Start date ----------
 sd_body = f"""<h1>When does Martyn's Law start? The date, and what to do before it</h1>
@@ -449,6 +451,85 @@ sd_faq = [
 guide("martyns-law-start-date/", "When does Martyn's Law start? Expected spring 2027",
       f"Martyn's Law is expected to come into force in {EXPECTED}, with no exact day yet. What the regulator has said about the date, and what a venue can do now.",
       sd_body, sd_faq, ["sia_role", "sia_tools_news", "ho_factsheet", "factsheet_standard", "guidance", "act"])
+
+# ---------- Village halls and community centres ----------
+VH_FACTS = facts_dl([("The use in the Act", '"' + Q["act_halls"] + '"'), ("Covered from", f"{LO} people at the same time, from time to time"),
+                     ("Enhanced tier from", f"{HI} people"), ("Who is responsible", "Whoever controls the hall, usually its committee or trustees (our reading)"),
+                     ("Starts", f"Expected {EXPECTED}. No exact day yet")])
+vh_body = f"""<h1>Martyn's Law for village halls and community centres</h1>
+<p class="lead">A hall that is hired out for events and activities is one of the uses Martyn's Law lists. Whether yours is covered turns on how many people you can reasonably expect there at the same time, staff and volunteers included. This page sets out what the Home Office's guidance says about halls, its two worked examples, and what it says about hiring the hall out. Read on {CHECKED}.</p>
+{VH_FACTS}
+<div class="note"><b>Not in force yet.</b> Nothing on this page has to be done today. The law is expected to start in {e(EXPECTED)}.</div>
+<h2 id="counts">Does a village hall count?</h2>
+<p>Schedule 1 to the Act lists the uses that count. One of them is "{e(Q["act_halls"])}". The statutory guidance's table of uses says, for halls:</p>
+{says("The statutory guidance says (Figure 3, 'Halls etc.')", "guidance_halls_figure")}
+<p>So a village hall or community centre is the right kind of place. What decides whether it is covered is the number of people, and the Act's test is whether "{e(Q["act_200"])}".</p>
+<h2 id="examples">The guidance's two examples</h2>
+<h3>A village hall that is not covered (paragraph 4.34)</h3>
+{says("The guidance says", "vh_activities")}
+{says("It goes on", "vh_occupancy")}
+<p>The fire safety figure is above {LO}. But the guidance says the "{e(Q["vh_150"])}"</p>
+{says("The guidance concludes", "vh_out")}
+<p>Then a band from the village hires the hall for one concert. "{e(Q["vh_concert"])}"</p>
+{says("The guidance says", "vh_unforeseen")}
+{says("But it adds", "vh_repeat")}
+<h3>A community centre that is covered (paragraph 5.30)</h3>
+{says("The guidance says", "cc_hall")}
+<p>Those running it reasonably expect {LO} or more people at the same time, from time to time, staff included.</p>
+{says("The guidance concludes", "cc_in_scope")}
+<p>Our reading of the two together: the fire safety number alone does not decide it. What counts is what you can reasonably expect from the way the hall is really used, including busy events you plan or expect, such as a yearly fair or regular shows. A one-off that nobody could see coming does not bring a hall in.</p>
+<h2 id="count">Working out your number</h2>
+<p>The Home Office's supplementary document A lists six ways of working the number out. Three fit most halls:</p>
+<ul>
+<li><b>Your records.</b> "{e(Q["doc_a_history"])}"</li>
+<li><b>Your fire safety figure.</b> "{e(Q["doc_a_fire"])}"</li>
+<li><b>Tickets</b>, for a ticketed event. "{e(Q["doc_a_tickets"])}"</li>
+</ul>
+<p>It also says: "{e(Q["doc_a_other"])}" Staff count, and the guidance says staff means "{e(Q["guidance_staff_means"])}" So the volunteers running the tea bar and the hirer's helpers count too. Our page on <a href="../martyns-law-how-to-count-people/">how to count people</a> has a simple adding tool.</p>
+<h2 id="hire">When the hall is hired out</h2>
+{says("The statutory guidance says (paragraph 6.13)", "guidance_hired")}
+<p>So for a covered hall, the duty stays with the hall's own committee or trustees when it is let for a party, a class, a show or a market. The guidance then says what that means in practice (paragraphs 6.14 and 6.15):</p>
+<ul>
+<li>Depending on the hall and the hire terms, "{e(Q["hire_hiring_party"])}"</li>
+<li>"{e(Q["hire_explain"])}"</li>
+<li>"{e(Q["hire_oversight"])}"</li>
+<li>"{e(Q["hire_contract"])}", in the same way as fire and health and safety rules usually are.</li>
+<li>If the regulator asks, "{e(Q["hire_demonstrate"])}"</li>
+</ul>
+<h2 id="big">A very big ticketed event</h2>
+<p>An event with {T["event_from"]} or more people at the same time, and checks on who comes in, can be a "qualifying event" with its own responsible person. The guidance's example (paragraph 6.5, example 2) is a private company hiring a standard tier village hall for a one-off ticketed fundraiser that meets all the criteria.</p>
+{says("It says", "vh_event_company")}
+{says("And", "vh_committee")}
+{says("It adds that", "vh_coordinate")}
+<p>That example is about {T["event_from"]} or more people. Most hall events are far smaller, and for those the hall's own responsible person stays in charge.</p>
+<h2 id="start">A simple way to start</h2>
+<p>Nothing is required yet. This list is ours, not the government's:</p>
+<ol>
+<li>Write down the busiest times the hall really has, from your bookings and any attendance records, and how many people (with helpers) each brings. Keep the note with the date.</li>
+<li>If the busiest planned or regular events reach {LO}, read <a href="../martyns-law-standard-tier-what-to-do/">what the standard tier will ask</a>.</li>
+<li>Agree who on the committee will look after it, and put it on a meeting agenda.</li>
+<li>Look at your hire agreement. The guidance says a covered hall should explain to hirers what is expected of them, and must be able to show it set this out if the regulator asks.</li>
+<li>Try the regulator's free planning tool. You do not need to pay anyone to get ready.</li>
+</ol>
+<h2 id="free">Free official help</h2>
+{FREE_HELP}
+{says("The Home Office's factsheet says", "ho_consultants")}
+<h2 id="notsaid">What we have not found</h2>
+<ul>
+<li>The Home Office's supplementary document B, its scope examples, has no village hall or community centre example (read on {CHECKED}).</li>
+<li>The pages we read do not mention church halls, scout huts or sports pavilions by name. Our reading is that whether a church hall counts as a place of worship or as a hall depends on what it is mainly used for, but we have not found an official example.</li>
+<li>We have not read the regulator's planning tool or ProtectUK's flowcharts themselves.</li>
+</ul>"""
+vh_faq = [
+    ("Does Martyn's Law apply to village halls?", f"It can. A venue for hire for events or activities is one of the uses the Act lists, and the guidance names village halls and community centres. A hall is covered if it is reasonable to expect {LO} or more people there at the same time, from time to time, counting staff and volunteers."),
+    ("Is my village hall covered if its fire safety capacity is over 200?", f"Not by that alone. In the guidance's own example a village hall with a safe occupancy figure of 250 is out of scope, because its records show no more than 150 people at any one time in five years."),
+    ("Does one big concert bring a village hall into Martyn's Law?", f"Not if it was unforeseen and is not expected to be repeated, in the guidance's example. If the concerts carry on and {LO} or more people can reasonably be expected, the hall comes into the standard tier."),
+    ("Who is responsible when a village hall is hired out?", "The guidance says the responsible person remains the same when premises are hired out. It may look to the hirer to carry out some procedures, should explain what is expected of them, and keeps overall responsibility."),
+    ("Can a hirer be the responsible person?", f"Only for a qualifying event: {T['event_from']} or more people at the same time with checks on entry. In the guidance's example the company running such an event is responsible for the event, and the hall's management committee stays responsible for the premises outside it."),
+]
+guide("martyns-law-village-halls-and-community-centres/", "Martyn's Law for village halls and community centres",
+      f"Is your village hall or community centre covered by Martyn's Law? The Home Office's two hall examples, how to count, and who is responsible when the hall is hired out.",
+      vh_body, vh_faq, ["guidance", "guidance_doc_a", "guidance_doc_b", "act_schedule_1", "ho_factsheet", "sia_tools_news"])
 
 # ---------- Sitemap ----------
 urls = [""] + [p for p, _ in ALL_PAGES]

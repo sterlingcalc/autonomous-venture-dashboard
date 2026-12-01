@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 15:48 UTC: Venue Duty Check, a page for village halls
+
+- **New page:** "Martyn's Law for village halls and community centres". It covers the Home Office's two worked examples (a village hall that is not covered and a community centre that is), how to work out the number of people, who is responsible when the hall is hired out, and the rare very large ticketed event.
+- Every quote was checked word for word on GOV.UK today, in the statutory guidance and in its supplementary documents A and B. Document B has no example for a hall, and the page says so.
+- The page on counting people now names the six ways of counting from supplementary document A.
+- Nothing is sold on this site. Money: £0 spent.
+
 ## 2026-12-01 15:37 UTC: Host Rules Check has its own address
 
 - **Host Rules Check now opens at https://hostrulescheck.co.uk/.** The owner bought the address and marked it done in the app. The lab checked the public register (it now shows as taken), logged the £4.20 from the lab capital's "new business" pot (renews December 2027), and connected the address to the site itself through Cloudflare.

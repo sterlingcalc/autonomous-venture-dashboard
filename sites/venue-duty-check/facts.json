@@ -51,6 +51,16 @@
       "name": "The Act, section 19: Daily penalties",
       "url": "https://www.legislation.gov.uk/ukpga/2025/10/section/19",
       "page_date": "no date"
+    },
+    "guidance_doc_a": {
+      "name": "Home Office: non-statutory supplementary document A, methods for assessing the reasonable expectation of individuals present",
+      "url": "https://www.gov.uk/government/publications/the-terrorism-protection-of-premises-act-2025/non-statutory-supplementary-document-a-methods-for-assessing-the-reasonable-expectation-of-individuals-present-at-the-premises-and-events-accessible",
+      "page_date": "updated 25 August 2026"
+    },
+    "guidance_doc_b": {
+      "name": "Home Office: non-statutory supplementary document B, scope illustrative examples",
+      "url": "https://www.gov.uk/government/publications/the-terrorism-protection-of-premises-act-2025/non-statutory-supplementary-document-b-scope-illustrative-examples-accessible",
+      "page_date": "updated 25 August 2026"
     }
   },
   "links": {
@@ -142,7 +152,29 @@
     "act_s18_18m": "the maximum amount is £18 million.",
     "act_s18_5pc": "5% of the person's qualifying worldwide revenue for the person's most recent complete accounting period.",
     "act_s19_standard": "if the contravention relates to standard duty premises, £500;",
-    "act_s19_enhanced": "if the contravention relates to enhanced duty premises or a qualifying event, £50,000."
+    "act_s19_enhanced": "if the contravention relates to enhanced duty premises or a qualifying event, £50,000.",
+    "guidance_halls_figure": "This includes village halls, community centres, venues for hire for events or activities, exhibition halls and conference centres.",
+    "vh_activities": "A village hall hosts regular community activities including sports clubs, Guides, Scouts and jumble sales.",
+    "vh_occupancy": "The hall has a safe occupancy figure of 250 individuals.",
+    "vh_150": "historic records of attendance at these activities demonstrate that there have not been more than 150 individuals on the premises at any one time in the last five years.",
+    "vh_out": "Therefore, those responsible for the village hall consider that it is out of scope of the legislation.",
+    "vh_concert": "They expect to sell 220 tickets and have additional support staff, which will result in 250 individuals being present on the premises at any one time for this event.",
+    "vh_unforeseen": "The premises will not be drawn into the standard tier and will remain out of scope of the legislation, as this event was unforeseen and is not expected to be repeated.",
+    "vh_repeat": "However, if the band’s success continues and they subsequently hire the hall to play further concerts on the premises, and it is reasonable to expect that 200 or more individuals may be present on the premises at the same time, the premises would be drawn into scope of the standard tier.",
+    "cc_hall": "A community centre has a large hall that is available for hire. It is hired out for events and activities including amateur dramatics performances and craft markets, and as an overspill space for the local mosque for Friday prayers and during Ramadan.",
+    "cc_in_scope": "Therefore, the community centre is in scope of the Act as standard tier premises.",
+    "hire_hiring_party": "the responsible person may look to the hiring party to deliver specific public protection procedures or measures.",
+    "hire_explain": "The responsible person should explain the legal requirements to any individual, organisation or company that hires the premises and explain what is expected from them.",
+    "hire_oversight": "The responsible person will, however, maintain responsibility for oversight of the premises and overall compliance with the Act.",
+    "hire_contract": "Communicating requirements and delivery expectations could be specified and agreed in the contract to hire the premises",
+    "hire_demonstrate": "the responsible person must be able to demonstrate that they clearly specified the requirements to the hirer and took reasonable actions to ensure that the hirer complied with these requirements.",
+    "vh_event_company": "the private company will be the responsible person for the event.",
+    "vh_committee": "The management committee of the village hall remains the responsible person for the premises outside of the event.",
+    "vh_coordinate": "the responsible person for the village hall and the private company will be required to co-ordinate to ensure the qualifying event meets the Act’s requirements.",
+    "doc_a_history": "Information such as records taken from previous years which reflect actual usage at peak times.",
+    "doc_a_fire": "Maximum number of individuals that can be reasonably accommodated in a building for fire safety purposes.",
+    "doc_a_tickets": "The maximum number of tickets that can be issued or the number of individuals that can register prior to entry can be used to establish an upper limit on attendance.",
+    "doc_a_other": "Other means can be used to assess numbers, together with a justification and supporting evidence."
   },
   "in_our_words": {
     "_note": "Things the official pages say that are given here in the lab's words, with where each was read.",
@@ -155,7 +187,8 @@
     "excluded": "Statutory guidance, paragraph 4.35 (Schedule 2): the Houses of Parliament and the devolved legislatures and governments; parks, gardens and other open-air places unless there are measures to check payment, tickets or membership; and transport premises that already have their own security rules.",
     "higher_education": "Statutory guidance, paragraph 4.39: higher education can fall within the enhanced tier.",
     "events_six": "Home Office factsheet and section 3 of the Act: a qualifying event is open to the public, has 800 or more individuals present at the same time at some point, has checks on entry (payment, a ticket or pass, or club membership or guests), is not at premises that are already enhanced tier, and is not excluded. Events at places of worship, childcare premises, schools and further education colleges are excluded (Schedule 2, as summarised to us; statutory guidance paragraph 5.28).",
-    "correction": "The guidance's correction slip of 6 August 2026 says example 3 in paragraph 6.3 should say the tenant of a pub is the responsible person, not the brewery, because the tenant is in control."
+    "correction": "The guidance's correction slip of 6 August 2026 says example 3 in paragraph 6.3 should say the tenant of a pub is the responsible person, not the brewery, because the tenant is in control.",
+    "halls_page": "Statutory guidance: Figure 3 ('Halls etc.' row), paragraph 4.34 and its village hall example, paragraph 5.30's community centre example, paragraphs 6.13 to 6.15 on hiring, and paragraph 6.5 example 2. Supplementary document A's table of six methods. Supplementary document B (read 1 Dec 2026) has no village hall or community centre example: its nearest are an exhibition hall and events on hired land."
   },
   "penalties": {
     "read_word_for_word": true,
@@ -174,11 +207,11 @@
     "How many venues are expected to be in each tier."
   ],
   "still_to_read": [
-    "Supplementary document A to the statutory guidance (a suggested method for working out the number of people).",
     "Chapters 7 (from paragraph 7.14), 8 and 9 of the statutory guidance.",
     "The SIA's standard tier planning tool itself, and ProtectUK's two scope flowcharts.",
     "Schedule 2 of the Act, word for word (read so far through the statutory guidance, paragraph 4.35).",
     "The SIA's final guidance and consultation report, which its page said were due in autumn 2026.",
-    "Section 17 of the Act and Schedule 3 (how the SIA investigates and gives notices), and which penalty provisions are in force 'for specified purposes'."
+    "Section 17 of the Act and Schedule 3 (how the SIA investigates and gives notices), and which penalty provisions are in force 'for specified purposes'.",
+    "Supplementary document A beyond its table of six methods (the table was read on 1 December 2026)."
   ]
 }

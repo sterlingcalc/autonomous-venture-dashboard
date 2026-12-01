@@ -2086,15 +2086,16 @@ cc_body = f"""<h1>Tourist tax in England: Manchester's and Liverpool's visitor c
 <p><b>The vote was challenged, and the challenge failed.</b> The council's news site said on 3 June 2025 that a request had been made to the Secretary of State for the ballot result to be voided, and that the levy stayed in force in the meantime. The Liverpool BID Company's {a("liverpool_abid_decision", "news page of 25 November 2025")} is headed: "{e(CCQ["l_appeal"])}" It adds: "{e(CCQ["l_held"])}"</p>
 <p>By our own sum, where VAT applies at 20% the charge comes to £{CCL["charge_gbp"] * 1.2:.2f} a room a night.</p>
 <h3>What the BID's business plan adds</h3>
-<p>The {a("liverpool_abid_plan", "alteration ballot business plan")} is the paper hotels voted on in spring 2025. The file's own title gives version 6, 27 February 2025. We read its introduction, its notes and its levy rules.</p>
+<p>The {a("liverpool_abid_plan", "alteration ballot business plan")} is the paper hotels voted on in spring 2025. The file's own title gives version 6, 27 February 2025. We read all eight pages, apart from the figures in its finance table.</p>
 <ul>
-<li><b>The hotel chooses whether to put it on the bill.</b> "{e(CCQ["lp_recharge"])}"</li>
+<li><b>The hotel chooses whether to put it on the bill.</b> "{e(CCQ["lp_recharge"])}" Its questions and answers add: "{e(CCQ["lp_payable_by"])}"</li>
 <li><b>Where.</b> "{e(CCQ["lp_boundary"])}"</li>
 <li><b>How the hotel's levy is worked out.</b> The formula is: "{e(CCQ["lp_formula"])}"</li>
 <li><b>Long stays.</b> "{e(CCQ["lp_long"])}"</li>
 <li><b>VAT.</b> "{e(CCQ["lp_vat"])}" We have not read anything newer on this.</li>
 <li><b>Exemptions for the businesses that pay.</b> "{e(CCQ["lp_exemptions"])}"</li>
 <li><b>When hotels are billed.</b> "{e(CCQ["lp_day"])}"</li>
+<li><b>Until when.</b> The plan's timetable says "{e(CCQ["lp_term_begins"])}" and then: "{e(CCQ["lp_term"])}" So, going by the plan, the BID's present term ends on {day(CCL["term_until"])}. We have read nothing on what follows.</li>
 </ul>
 <p>A plan is what was proposed. For what happens today, go by the pages quoted above, or ask the hotel.</p>
 <h2 id="voted-no">Cambridge, Nottingham, Harrogate and Chester: the vote was no</h2>
@@ -2103,7 +2104,7 @@ cc_body = f"""<h1>Tourist tax in England: Manchester's and Liverpool's visitor c
 <p><b>Nottingham.</b> The council's page says: "{e(CCQ["n_requested"])}" The ballot was on {day(CCT["ballot"])}. The declaration on the page says "{e(CCQ["n_result"])}" And: "{e(CCQ["n_majority"])}" It gives {CCT["votes_cast"]} votes cast, {CCT["in_favour"]} of them in favour. The page does not give the amount of the charge that was proposed.</p>
 <p><b>Harrogate.</b> {a("northyorks_bids", "North Yorkshire Council's page on Business Improvement Districts")} gives the declaration of result of {day(CCH["declared"])} for a proposed Harrogate Accommodation Business Improvement District: {CCH["votes_cast"]} votes cast, {CCH["in_favour"]} of them in favour. It says: "{e(CCQ["h_result"])}"</p>
 <p><b>Chester.</b> The {a("chester_abid_result", "declaration of result")} on Cheshire West and Chester Council's website, dated {day(CCR["declared"])}, says "{e(CCQ["ch_result"])}" It gives {CCR["votes_cast"]} votes cast, {CCR["in_favour"]} of them in favour, and explains: "{e(CCQ["ch_split"])}"</p>
-<p>Chester's declaration shows why a vote can fail when the bigger businesses want it. As we read these declarations, a proposal has to win twice: by the number of businesses voting, and by their rateable value added up. In Chester, and going by the figures on the council's page in Nottingham too, it won on value and lost on numbers.</p>
+<p>Chester's declaration shows why a vote can fail when the bigger businesses want it. A proposal has to win twice. Liverpool's plan puts the rule this way: "{e(CCQ["lp_two_tests"])}" In Chester, and going by the figures on the council's page in Nottingham too, it won on value and lost on numbers.</p>
 <p>So none of the four had a charge of this kind on the pages we read on {CHECKED}. Cambridge's page is more than two years old and a new vote can be held later, so check the council's website for anything newer.</p>
 <h2 id="small-hosts">If you let a holiday home, a flat or rooms there</h2>
 <p>Going by the wording above, the places that collect these charges are the ones inside the zone with a rateable value at or over the line: £{CCM["rateable_value_from_gbp"]:,} in Manchester, £{CCL["rateable_value_from_gbp"]:,} in Liverpool. Liverpool's is worded for hotels and serviced accommodation. In our view a single holiday let will normally be well below those figures.</p>
@@ -2138,6 +2139,7 @@ cc_faq = [
     ("Does the Manchester City Visitor Charge apply to business trips?", "The Manchester Accommodation BID's proposal and business plan of June 2022 says the charge will be due from every room or unit occupied, regardless of the trip purpose. It also says hotels can opt to collect it from guests, so ask the hotel."),
     ("Where does the Liverpool charge apply?", "The Liverpool Accommodation BID's alteration ballot business plan says the BID area is the City of Liverpool and includes all Liverpool postcodes. Liverpool City Council says the levy is only payable in respect of hotel or serviced accommodation with a rateable value of £45,000 or more."),
     ("Is the Liverpool charge added on a long stay?", "The Liverpool Accommodation BID's alteration ballot business plan says it is at the hotel provider's discretion how they approach long term stays. Ask the hotel before you book."),
+    ("How long will Liverpool's £2 charge last?", "The Liverpool Accommodation BID's alteration ballot business plan says the term begins on 1 June 2025 and that the Accommodation BID term will last until 1 June 2027. We have read nothing on a vote to renew it, so check the Liverpool BID Company's website nearer the time."),
     ("Who has to pay Liverpool's £2 charge to the BID?", "Liverpool City Council says the levy is only payable in respect of hotel or serviced accommodation with a rateable value of £45,000 or more."),
     ("Is the Manchester or Liverpool charge the same as the visitor levy in Scotland?", "No. In Scotland a council brings in a visitor levy under the Visitor Levy (Scotland) Act and it covers small hosts as well as hotels. The Manchester and Liverpool charges are levies on larger hotels and serviced apartments under Business Improvement District law, voted for by those businesses."),
 ]

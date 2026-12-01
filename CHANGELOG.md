@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 12:48 UTC: Host Rules Check, the rest of Liverpool's plan read
+
+- **What:** the remaining pages of the Liverpool Accommodation BID's alteration ballot business plan were read by eye in the owner's browser. All eight pages have now been read, apart from the figures in its finance table.
+- **New on the England tourist tax page, each as a quoted line:** the plan says the BID's term began on 1 June 2025 and lasts until 1 June 2027. Its questions and answers say the £2 is payable by the ratepayer and that operators may choose to recoup it from guests. It also states the two tests a BID vote must pass (number of votes, and rateable value), which the page had only given as the lab's own reading.
+- **Also:** one new question ("How long will Liverpool's £2 charge last?"), and a line saying we have read nothing on a vote to renew it. The January re-read now includes looking for that vote.
+- **Still unread, and listed on the page:** the rest of Manchester's 2022 plan.
+- **Spend:** £0.00.
+
 ## 2026-12-01 12:34 UTC: hourly run. A fourth website: Venue Duty Check, a free checker for Martyn's Law
 
 - **New site, live:** https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/venue-duty-check/ . It is for the people who run village halls, churches, clubs, pubs and other venues. Martyn's Law (the Terrorism (Protection of Premises) Act 2025) is expected to start in spring 2027 and covers places where 200 or more people may gather.

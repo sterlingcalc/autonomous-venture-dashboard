@@ -1001,7 +1001,7 @@
       "name": "Liverpool BID Company: Accommodation BID, 2025 to 2027 Alteration Ballot Business Plan",
       "page_date": "the file's own title gives version 6, 27 February 2025",
       "read": "2026-12-01",
-      "how_read": "a PDF, read by eye in the owner's browser: the cover, the introduction, the notes and the levy rules"
+      "how_read": "a PDF of 8 pages, read by eye in the owner's browser: all of it except the figures in the finance forecast table"
     },
     "liverpool_abid_decision": {
       "url": "https://liverpoolbidcompany.com/uk-government-finds-in-favour-of-liverpools-overnight-levy/",
@@ -4028,7 +4028,8 @@
       "ballot_closed": "2025-04-24",
       "votes_for": 26,
       "votes_against": 18,
-      "appeal_rejected_reported": "2025-11-25"
+      "appeal_rejected_reported": "2025-11-25",
+      "term_until": "2027-06-01"
     },
     "quotes": {
       "m_charge": "The above activities are funded by the City Visitor Charge; a supplementary £1 (plus VAT, where applicable) Charge per room/unit per night for guests, added to accommodation costs.",
@@ -4071,11 +4072,16 @@
       "lp_vat": "The Liverpool ABID charge Levy bill is not subject to VAT however the question of VAT on the ABID charge if applied to guests is currently being reviewed with HMRC. Until such time as a definitive ruling is given it may be prudent for hoteliers to apply VAT at standard UK rate at time of billing.",
       "lp_long": "It is at the hotel providers discretion for how they approach long term stays. There is no appeals process for long term stays.",
       "lp_day": "The Levy eligibility and liability is determined from 1st June annually. Billing will take place quarterly in arrears with the first bill being issued from 1st September.",
-      "mr_second_term": "With the consultation to renew the Accommodation BID for a second term due to commence, the results speak for themselves."
+      "mr_second_term": "With the consultation to renew the Accommodation BID for a second term due to commence, the results speak for themselves.",
+      "lp_term": "The Accommodation BID term will last until 1st June 2027.",
+      "lp_term_begins": "Term begins - 1st June 2025",
+      "lp_two_tests": "To form a BID, over half of the businesses in a designated area must vote ‘YES’ by total number of votes cast, and also by rateable value of those votes cast.",
+      "lp_payable_by": "The Liverpool ABID Charge (Accommodation BID), is a fee of £2 per room or unit per night payable by the existing ratepayer. Operators may choose to recoup this from guests by adding to the final bill for guests staying in paid accommodation within the Liverpool Accommodation BID area."
     },
     "pages_do_not_say": [
       "Manchester: a limit on the number of nights. The parts of the 2022 business plan that we read give none, and we have not read the whole plan.",
       "Manchester: when the consultation on a second term opens, when hotels would vote, and whether the charge would change. The Annual Review 2025/6 gives no dates.",
+      "Liverpool: what happens after 1 June 2027, when the plan says the BID's term ends. We have read nothing on a vote to renew it.",
       "Which guests, if any, are let off either charge. Manchester's 2022 plan says the charge is due whatever the purpose of the trip. The exemptions in Liverpool's plan are for the businesses that pay the levy, not for guests.",
       "Manchester's zone street by street. The 2022 plan has a map and a list of streets, which we have not copied here. The map on the BID's website only loads if marketing cookies are accepted, which we declined.",
       "What a guest can do if they do not want to pay the charge. Both plans leave it to the hotel whether to add the charge to the bill, and the parts we read say nothing about a guest who objects.",
@@ -4084,7 +4090,6 @@
     ],
     "still_to_read": [
       "The rest of the Manchester Accommodation BID's 2022 business plan (we read its cover and pages 13, 14, 16 and 17).",
-      "The rest of the Liverpool Accommodation BID's alteration business plan (we read its cover, its introduction, its notes and its levy rules).",
       "Bournemouth, Christchurch and Poole Council's pages and papers on an accommodation BID there. Neither the council's page nor its committee papers would open for us on 1 December 2026, so nothing about that area is shown here.",
       "Any other town or city in England with a charge of this kind, or a vote on one. We have shown only the places we read on their own official pages."
     ],

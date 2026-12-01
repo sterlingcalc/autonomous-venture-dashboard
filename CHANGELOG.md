@@ -4,7 +4,14 @@
 
 All money figures in GBP. Newest first.
 
-## 2026-12-01 22:42 UTC: Job Rights Check page on a probation plan for a new starter
+## 2026-12-01 22:37 UTC: Fair Notice page on a rent arrears repayment plan
+
+- **New page for landlords:** [Rent arrears repayment plan: agreeing one in writing](https://fairnoticecheck.co.uk/rent-arrears-repayment-plan/). What GOV.UK tells tenants about plans, why a plan matters if a case reaches court, suspended possession orders and what happens if one is broken, Universal Credit and a breathing space, and our own list for a written plan (marked as ours).
+- **Checked today:** GOV.UK's tenants' guide to notices served from 1 May 2026 (published 7 April 2026), "Private renting: rent arrears", and the landlords' pages on possession hearings and orders (changed 20 October 2026) and on tenants who do not follow a possession order (changed 20 November 2026: a warrant on form N325A, £148).
+- **Leads to the pack:** "What to put in writing" names the Landlord Paperwork Pack's repayment plan agreement, arrears log and letters, and links to the sales page. Linked from the arrears steps page and the first arrears letter page. The sitemap changed, so search engines are told by the usual workflow.
+- **Next on this line:** the written information a landlord must give a new tenant, and the landlord's side of a rent tribunal challenge.
+
+## 2026-12-01 22:35 UTC: Job Rights Check page on a probation plan for a new starter
 
 - **New page for small employers:** [Probation plan for a new starter: what to set out on day one](https://jobrightscheck.co.uk/probation-plan-for-new-starter/). What Acas says to set out at the start (expectations, regular structured reviews, training, who to talk to), what the written statement must already say about probation, day one rights, the 6-month rule from 2027, and our own suggested plan (marked as ours).
 - **Checked today:** Acas "Probation periods" and "Following a fair process" (both last updated 7 October 2026) and "What the written statement must include" (24 July 2025).

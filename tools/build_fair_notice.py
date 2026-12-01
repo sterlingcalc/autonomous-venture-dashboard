@@ -675,6 +675,9 @@ SRC_UC_APPLY = "https://directpayment.universal-credit.service.gov.uk/"  # the a
 SRC_BREATHING = "https://www.gov.uk/government/publications/debt-respite-scheme-breathing-space-guidance/debt-respite-scheme-breathing-space-guidance-for-creditors"  # shown as updated 9 June 2023
 SRC_PR_ARREARS = "https://www.gov.uk/private-renting/rent-arrears"
 SRC_N215 = "https://www.gov.uk/government/publications/form-n215-certificate-of-service"  # shown as last updated 24 July 2026
+SRC_ORDERS = "https://www.gov.uk/evicting-tenants/possession-hearings-and-orders"  # changed 20 October 2026
+SRC_ORDER_BROKEN = "https://www.gov.uk/evicting-tenants/if-tenants-do-not-follow-a-possession-order"  # changed 20 November 2026
+SRC_TENANT_NOTICES = "https://www.gov.uk/guidance/notices-of-possession-served-from-1-may-2026-a-guide-for-tenants-who-are-renting-from-a-private-landlord"  # published 7 April 2026
 
 # Landlord register: the 9 regions and their 3-month sign-up windows, read from the GOV.UK guidance
 # (table "region registration periods") on the CHECKED date. Each row: region, first day, last day.
@@ -2378,7 +2381,7 @@ $('depgo').addEventListener('click',function(){
 <li>The official guides do not say a private landlord has to offer one. It is our suggestion, because of what they say can happen in court.</li>
 <li><b>Paying the arrears changes the case.</b> GOV.UK says a judge may dismiss a claim if the tenant has paid the rent that was owed, and that a landlord whose case is dismissed may be ordered to pay the tenant's legal costs.</li>
 <li><b>A court can set a plan itself.</b> GOV.UK tells tenants that where less than 3 months' rent is owed, the court looks at whether eviction is reasonable, and can refuse it on conditions, for example that the tenant pays a regular amount to clear the arrears.</li>
-<li><b>Put the plan in writing:</b> the amount owed, the extra amount to be paid, the dates, and that the normal rent is still due. Both of you sign it and keep a copy. This is our tip, not a rule.</li>
+<li><b>Put the plan in writing:</b> the amount owed, the extra amount to be paid, the dates, and that the normal rent is still due. Both of you sign it and keep a copy. This is our tip, not a rule. See <a href="../rent-arrears-repayment-plan/">a rent arrears repayment plan</a>.</li>
 <li><b>During a breathing space,</b> talk about a plan for the old arrears only if the tenant asks you to.</li>
 </ul>
 
@@ -2505,6 +2508,7 @@ $('depgo').addEventListener('click',function(){
 <ul>
 <li><b>A repayment plan in writing:</b> the amount owed, the extra amount to be paid, the dates, and that the normal rent is still due. This is our suggestion: GOV.UK says that, where less than 3 months' rent is owed, a court can refuse eviction on conditions such as regular payments to clear the arrears.</li>
 <li><b>The three reasons for a notice:</b> Ground 8 (at least 3 months' rent owed if paid monthly, or 13 weeks' rent if paid weekly or fortnightly, both when the notice is given and at the hearing), Ground 10 (some rent owed) and Ground 11 (rent often paid late). All need at least 4 weeks' notice on Form 3A. See <a href="../rent-arrears-eviction/">eviction for rent arrears</a>.</li>
+<li>Agreeing a plan: <a href="../rent-arrears-repayment-plan/">rent arrears repayment plan</a>.</li>
 <li>The last letter before a notice: <a href="../final-rent-arrears-letter/">final rent arrears letter</a>.</li>
 <li>Every step in order, from the first letter to the court: <a href="../rent-arrears-steps-for-landlords/">unpaid rent, step by step</a>.</li>
 </ul>
@@ -2974,6 +2978,96 @@ $('depgo').addEventListener('click',function(){
                     (SRC_REPOSSESS, "Repossessing your privately rented property after 1 May 2026"),
                     (SRC_BREATHING, "Debt Respite Scheme (Breathing Space) guidance for creditors")],
     },
+    {
+        "path": "rent-arrears-repayment-plan/",
+        "short": "Rent arrears repayment plan",
+        "card": "For landlords: agreeing a plan to clear unpaid rent. What GOV.UK says about plans, the court and suspended orders, and what to put in a written plan.",
+        "title": "Rent arrears repayment plan: agreeing one in writing (England)",
+        "desc": "For private landlords in England: what GOV.UK says about repayment plans for unpaid rent, what a court can do, suspended possession orders, and what to put in a written plan.",
+        "h1": "Rent arrears repayment plan: agreeing one in writing",
+        "lead": "When a tenant falls behind but can pay something, a written plan to clear the arrears alongside the normal rent is often the quickest way to get paid. No official page says a private landlord must offer one, so this guide sets out what GOV.UK says about plans and the court, and our own suggestions for the plan.",
+        "checked": "1 December 2026",
+        "checked_iso": "2026-12-01",
+        "facts": [("Plan required?", "No official page says so"),
+                  ("Court approves eviction", "Rent 3 months late (13 weeks if weekly)"),
+                  ("Less than that", "Court can set conditions, like regular payments"),
+                  ("Suspended order broken", "Ask the court for a warrant (N325A)")],
+        "tool": "",
+        "js": "",
+        "body": f"""
+<p>This guide is written for landlords. If you are a tenant who owes rent, start with <a href="../rent-arrears-eviction/">eviction for rent arrears</a>, and get free advice from Shelter or Citizens Advice as soon as you can.</p>
+
+<h2>What GOV.UK tells tenants about a plan</h2>
+<ul>
+<li><b>Talk to the landlord.</b> GOV.UK's guide for tenants facing a notice tells them to speak to their landlord or agent, who may agree to reduce the rent or set up a repayment plan.</li>
+<li><b>Stick to it.</b> It says that if a tenant agrees a plan to pay off the rent they owe, it is important they stick to it, and that they should talk to the landlord if they cannot keep to it.</li>
+<li><b>Paying regularly helps.</b> It tells tenants that paying an amount regularly may help them keep their home if the case goes to court.</li>
+<li><b>Before a hearing.</b> It says the tenant and landlord should try to reach a settlement before the hearing, and that the landlord may agree to let the tenant stay if they repay any rent owed through a monthly plan. It also says a mediator may help them agree a repayment plan together.</li>
+</ul>
+
+<h2>Why a plan matters if it reaches court</h2>
+<ul>
+<li><b>When a court approves eviction.</b> GOV.UK says a court will approve eviction if rent is 3 months late for rent paid monthly, or 13 weeks late for rent paid weekly or fortnightly.</li>
+<li><b>Less than that.</b> GOV.UK says that if the rent is not that late, the court will consider whether eviction would be "reasonable and proportionate". It says a court can decide not to approve the eviction but set conditions, for example paying an amount regularly to clear the arrears.</li>
+<li><b>Paid in full.</b> GOV.UK says a judge may dismiss the case if the tenant has paid any rent that was owed. Then no possession order is made. See <a href="../rent-arrears-eviction/">eviction for rent arrears</a> for the three reasons and the 3 months' rent test.</li>
+</ul>
+
+<h2>Suspended possession orders</h2>
+<ul>
+<li><b>What one is.</b> GOV.UK's guide for landlords says a suspended order means the tenant can stay if they make the payments stated in the order and obey any other conditions in it.</li>
+<li><b>If the tenant breaks it.</b> GOV.UK says you can ask the court for a warrant for possession if the tenant breaks the terms of a suspended order. Where the terms were about rent arrears or other money, the form is N325A. The fee it gives is £148.</li>
+<li><b>The tenant can ask too.</b> GOV.UK says the tenant can apply to suspend the warrant, and the judge could delay the eviction or let the tenant stay if they show their circumstances have changed.</li>
+</ul>
+
+<h2>Universal Credit and a breathing space</h2>
+<ul>
+<li><b>Paid straight to you.</b> GOV.UK says that if the tenant gets Universal Credit and is at least 2 months late on rent, the tenant or the landlord can ask for the rent to be paid straight to the landlord. DWP can also take a set amount for arrears: see <a href="../rent-arrears-steps-for-landlords/">unpaid rent, step by step</a>.</li>
+<li><b>During a breathing space,</b> the government's guidance for creditors limits contact about rent owed up to the day it started. Talk about a plan for those arrears only if the tenant asks you to.</li>
+</ul>
+
+<h2>What to put in a written plan: our own list</h2>
+<p>No official page says what a private landlord's repayment plan must contain. This list is our own suggestion.</p>
+<ol>
+<li><b>Both names, the address, and the date</b> the plan is agreed.</li>
+<li><b>The total owed today,</b> with a rent statement attached.</li>
+<li><b>The normal rent,</b> and that it is still due in full on the usual day.</li>
+<li><b>The extra amount</b> towards the arrears, how often, and the first and last payment dates.</li>
+<li><b>What happens if a payment is missed:</b> that the tenant should tell you at once, and that you may then take the next step. Keep it calm and factual.</li>
+<li><b>That the plan does not change the tenancy</b> or the rent.</li>
+<li><b>Where to get help.</b> GOV.UK tells tenants in arrears they can speak to a debt adviser, get advice from MoneyHelper, Shelter or Citizens Advice, and apply for a discretionary housing payment.</li>
+<li><b>Both signatures,</b> a copy for each of you, and each payment written in your arrears log.</li>
+</ol>
+
+<h2>Keep it realistic</h2>
+<ul>
+<li>A plan the tenant cannot afford is broken in the first month. Ask what they can pay after the normal rent. This is our tip, not a rule.</li>
+<li>Do not let a plan stand in for a notice if one is needed later. A notice for arrears is given on Form 3A with at least 4 weeks' notice: see <a href="../how-to-give-form-3a-notice/">how to give a Form 3A notice</a>.</li>
+<li>If the plan is not working, see the <a href="../final-rent-arrears-letter/">final rent arrears letter</a>.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "No official page says what a repayment plan must contain. But GOV.UK tells tenants to stick to a plan they agree, and a court asks for a statement of rent owed. So the writing that helps is a short signed plan with the figures and dates, and a log of every payment against it.", ["Repayment plan agreement", "Arrears log in Excel that works out the 3 months' rent test for you", "Three letters, from a friendly reminder to the last one before a notice"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li>That a private landlord must offer a repayment plan.</li>
+<li>How much a tenant should pay each month towards arrears.</li>
+<li>Set wording for a plan.</li>
+</ul>
+""",
+        "faq": [("Does a landlord have to agree a repayment plan for rent arrears?",
+                 "The official pages we read do not say a private landlord must. GOV.UK tells tenants to speak to their landlord, who may agree to set up a repayment plan, and says that paying an amount regularly may help them keep their home if the case goes to court."),
+                ("Can a court stop an eviction if the tenant is paying off the arrears?",
+                 "GOV.UK says that if rent is less than 3 months late (13 weeks if paid weekly or fortnightly), the court considers whether eviction would be reasonable and proportionate, and can set conditions such as paying an amount regularly to clear the arrears."),
+                ("What is a suspended possession order?",
+                 "GOV.UK says it means the tenant can stay if they make the payments stated in the order and obey any other conditions in it. If the tenant breaks the terms, the landlord can ask the court for a warrant for possession, on form N325A where the terms were about rent arrears."),
+                ("What should a rent arrears repayment plan include?",
+                 "Our suggestion: the total owed with a rent statement, that the normal rent is still due, the extra amount and dates, what happens if a payment is missed, where to get help, and both signatures.")],
+        "sources": [(SRC_TENANT_NOTICES, "Notices of possession served from 1 May 2026: a guide for tenants"),
+                    (SRC_PR_ARREARS, "Private renting: rent arrears"),
+                    (SRC_ORDERS, "Evicting tenants: possession hearings and orders"),
+                    (SRC_ORDER_BROKEN, "Evicting tenants: if tenants do not follow a possession order"),
+                    (SRC_BREATHING, "Debt Respite Scheme (Breathing Space) guidance for creditors")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -3310,7 +3404,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

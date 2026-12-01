@@ -1,10 +1,14 @@
 {
   "ui_version": 23,
-  "last_updated": "2026-12-01T05:22:00Z",
+  "last_updated": "2026-12-01T05:26:16Z",
   "total_profit_gbp": -8.4,
   "active_streams": 0,
   "working_on_now": "Working through the queue without stopping, under your five rules of 1 December. Both packs are on sale (£12 and £19). The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Google is still reviewing both adverts. No sale yet. Money earned so far: £0.00. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
+    {
+      "text": "Fair Notice: published a guide to protecting a tenancy deposit, with a tool that shows the last day of the 30 days",
+      "time": "2026-12-01T05:26:16Z"
+    },
     {
       "text": "Job Rights Check: published a guide to raising a grievance at work, with a tool that writes the letter",
       "time": "2026-12-01T05:22:00Z"
@@ -601,13 +605,13 @@
       "id": "fair-notice",
       "name": "Fair Notice",
       "status": "Live",
-      "what": "Free checkers and plain-English guides for eviction notices, rent increases (for tenants and for landlords), giving a Form 3A notice (for landlords), tenants giving notice to leave, the new landlord register, a checklist for private landlords and other renting rules in England. 23 pages. https://fairnoticecheck.co.uk/",
+      "what": "Free checkers and plain-English guides for eviction notices, rent increases (for tenants and for landlords), giving a Form 3A notice (for landlords), tenants giving notice to leave, the new landlord register, a checklist for private landlords, protecting a tenancy deposit and other renting rules in England. 24 pages. https://fairnoticecheck.co.uk/",
       "visitors": "86 page views",
       "leads": 0,
       "revenue_gbp": 0,
       "next_step": "The Landlord Paperwork Pack (£12) is on sale since 1 December 2026. Its first advert test runs 2 to 8 December 2026: £35 of Google search adverts in total. Google is reviewing the advert first. No sale yet.",
       "playbook": {
-        "updated": "2026-12-01T04:44:00Z",
+        "updated": "2026-12-01T05:26:16Z",
         "site": "https://fairnoticecheck.co.uk/",
         "what_it_does": "Fair Notice is a free website that helps people in England check an eviction notice or a rent increase against the renting rules that began on 1 May 2026. It is used by renters who have been handed a notice, and by landlords who want to get their dates right.",
         "how_it_makes_money": [
@@ -655,6 +659,10 @@
           {
             "text": "Guide for landlords: what to do when rent is not paid, step by step, from the first letter and Universal Credit paid straight to the landlord, through breathing space and a repayment plan, to the notice and the court.",
             "link": "https://fairnoticecheck.co.uk/rent-arrears-steps-for-landlords/"
+          },
+          {
+            "text": "Guide: protecting a tenancy deposit. The 30 days a landlord has to put a deposit in an approved scheme and to give the tenant ten details, what a court can order if they do not (up to 3 times the deposit), and why it matters when a landlord wants the home back. It has a tool that shows the last day.",
+            "link": "https://fairnoticecheck.co.uk/tenancy-deposit-protection-rules/"
           },
           {
             "text": "Tenant notice checker: for a renter who wants to leave. Enter the day you give notice and when rent is due, and see the earliest day the tenancy can end. It also covers shorter notice, older tenancies, shared tenancies and changing your mind.",
@@ -1033,7 +1041,8 @@
     "WAITING until January: read the official pages on the planned zero-hours changes again each month and update the guide when a start date is set",
     "WAITING until January: read the official pages on the written statement again once the duty to tell workers about joining a trade union is due to start",
     "WAITING until January: read the official pages on bringing a companion again, and check for the updated Acas Code",
-    "WAITING until January: check again which time limit Acas gives for a claim about money wrongly taken from pay"
+    "WAITING until January: check again which time limit Acas gives for a claim about money wrongly taken from pay",
+    "WAITING until March 2027: Fair Notice, read the official tenancy deposit pages again and update the deposit guide and the pack if anything has changed"
   ],
   "accounts": [
     {

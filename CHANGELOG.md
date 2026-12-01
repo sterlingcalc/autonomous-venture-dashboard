@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (05:26 UTC): new Fair Notice guide to protecting a tenancy deposit, with a date tool
+
+- **Fair Notice has a new page: protecting a tenancy deposit.** https://fairnoticecheck.co.uk/tenancy-deposit-protection-rules/ sets out who must protect a deposit, the three approved schemes, the 30 days to protect it, the ten details the tenant must be given in the same 30 days, how much deposit can be taken, what a court can order if a deposit was not protected (up to 3 times the deposit), why it matters when a landlord wants the home back, and the 10 days to give it back at the end.
+- **It has a small tool.** Enter the day the deposit was received and it shows the last day of the 30 days and how many days are left, or says the 30 days have passed and what GOV.UK says can happen then. Add the day both sides agreed the amount and it shows the day the deposit is due back.
+- **It was read today on** four parts of GOV.UK's guide "Tenancy deposit protection", the "Rent in advance and deposits" page of the guide for landlords, and "Repossessing your privately rented property after 1 May 2026".
+- **The page is plain about what is missing.** GOV.UK does not say how to count the 30 days or the 10 days, gives no lowest amount of compensation, and does not say what happens when a deposit is protected late. The page says so and gives no figure of its own.
+- The rent in advance page and the landlord checklist now link to the new page, and the new page points landlords to the Landlord Paperwork Pack. Nothing in the pack was changed: its deposit lines already match.
+- **This was the hourly cloud run.** Another run was adding Job Rights Check pages at the same time, so this one worked on Fair Notice and left that site and the owner's browser alone. No new answer from the owner and no change request were waiting.
+- **Budget read from the ledger at the start:** lab capital £500.00 put in, £8.40 spent, £491.60 left. Growth budget £0.00. Nothing was bought and nothing was asked for.
+- No money moved. Total profit and both budgets are unchanged.
+
 ## 2026-12-01 (05:22 UTC): new guide to raising a grievance at work, with a letter tool
 
 - **Job Rights Check has a new page: raising a grievance at work.** https://jobrightscheck.co.uk/raise-a-grievance-at-work/ sets out the steps as GOV.UK and Acas describe them: talk first, put it in writing, the meeting, the decision in writing, the appeal, and mediation. It also says that a grievance does not stop the clock for an employment tribunal claim.

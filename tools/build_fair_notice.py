@@ -1856,6 +1856,7 @@ $('advgo').addEventListener('click',function(){
 <h2>The deposit must be protected</h2>
 <ul>
 <li>A landlord must keep a tenant's deposit safe in a <b>government-approved tenancy deposit protection scheme</b>.</li>
+<li>It must be protected <b>within 30 days</b> of being received. See <a href="../tenancy-deposit-protection-rules/">protecting a tenancy deposit</a> for the steps and a date tool.</li>
 <li>This matters later too. A court only makes a possession order if the deposit has been dealt with properly. See the <a href="../eviction-notice-checker/">eviction notice checker</a>.</li>
 </ul>
 
@@ -1886,6 +1887,183 @@ $('advgo').addEventListener('click',function(){
                  "You can report the landlord or agent to your local council. The council can investigate and can ask them to pay the money back.")],
         "sources": [(SRC_ADVANCE, "Rent in advance and deposits"),
                     (SRC_TENANTS, "Renters' Rights Act: overview for tenants")],
+    },
+    {
+        "path": "tenancy-deposit-protection-rules/",
+        "short": "Protecting a tenancy deposit",
+        "card": "The 30 days a landlord has to protect a deposit and tell the tenant, what a court can order if they do not, and a tool that finds the last day.",
+        "title": "Tenancy deposit protection in England: the 30-day rule, what to tell the tenant and what happens if you miss it",
+        "desc": "Plain-English guide to tenancy deposit protection in England. Protect the deposit within 30 days, the 10 things to tell the tenant, up to 3 times the deposit if you do not, and a free date tool.",
+        "h1": "Tenancy deposit protection: the 30-day rule",
+        "lead": "A private landlord in England who takes a deposit must put it in a government-approved scheme within 30 days of getting it, and has the same 30 days to give the tenant a set list of details. A landlord who does not can be ordered to pay the tenant up to 3 times the deposit, and for most reasons a court will not order the tenant to leave.",
+        "checked": "1 December 2026",
+        "checked_iso": "2026-12-01",
+        "facts": [("Protect the deposit", "Within 30 days of getting it"),
+                  ("Tell the tenant the details", "Within 30 days of getting the deposit"),
+                  ("Give it back", "Within 10 days of both sides agreeing the amount"),
+                  ("If it was not protected", "A court can order up to 3 times the deposit")],
+        "tool": """
+<h2>Find the last day to protect a deposit</h2>
+<div class="card">
+<label for="depgot">Date the deposit was received
+<span class="hint">The day the landlord or letting agent got the money.</span></label>
+<input type="date" id="depgot">
+<label for="depagreed">Date you both agreed how much will be returned
+<span class="hint">Only at the end of a tenancy. Leave empty if it has not ended.</span></label>
+<input type="date" id="depagreed">
+<button id="depgo" type="button">Show the dates</button>
+</div>
+<div id="depout" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+$('depgo').addEventListener('click',function(){
+  var got=parseDay($('depgot').value),agreed=parseDay($('depagreed').value),out=$('depout'),now=parseDay(today()),h='';
+  if(!got&&!agreed){out.innerHTML='<div class="result warn"><div class="big">Please enter a date.</div></div>';return;}
+  if(got&&got>now){out.innerHTML='<div class="result warn"><div class="big">That date is in the future.</div>Enter the day the deposit was received.</div>';return;}
+  if(got&&agreed&&agreed<got){out.innerHTML='<div class="result warn"><div class="big">Please check the dates.</div>The date you agreed the amount is before the date the deposit was received.</div>';return;}
+  if(got){
+    var last=addDays(got,30),left=Math.round((last-now)/86400000);
+    if(left>=0){
+      h+='<div class="result"><div class="big">Last day: '+nice(last)+'</div>That is 30 days after the deposit was received. By then the deposit must be in an approved scheme <b>and</b> the tenant must have been given the details listed below. '
+        +(left===0?'<b>That is today.</b>':'There '+(left===1?'is <b>1 day</b>':'are <b>'+left+' days</b>')+' left.')
+        +'<ul><li>Do not leave it to the last day.</li>'
+        +'<li>The 30 days are our own count from the day the deposit was received. GOV.UK says "within 30 days of getting it" and does not say how to count the days.</li></ul></div>';
+    }else{
+      h+='<div class="result warn"><div class="big">The 30 days ended on '+nice(last)+'</div>That was '+(-left)+' day'+(left===-1?'':'s')+' ago. If the deposit is not in an approved scheme, or the tenant has not been given the details, the tenant can apply to the county court.'
+        +'<ul><li>The court can order the deposit to be repaid, or paid into a scheme within 14 days.</li>'
+        +'<li>The court may also order the landlord to pay the tenant <b>up to 3 times the deposit</b>.</li>'
+        +'<li>For most reasons, a court only makes a possession order once the deposit has been dealt with properly. See "If you want the home back" below.</li>'
+        +'<li>GOV.UK does not say what happens when a deposit is protected late. Get legal advice.</li></ul></div>';
+    }
+  }
+  if(agreed){
+    if(agreed>now){h+='<div class="result warn"><div class="big">The agreed date is in the future.</div>Enter the day you both agreed the amount.</div>';}
+    else{var back=addDays(agreed,10);
+    h+='<div class="result"><div class="big">Deposit back by: '+nice(back)+'</div>That is 10 days after you both agreed how much will be returned. GOV.UK says the landlord must return the deposit "within 10 days of you both agreeing how much you\\'ll get back". The 10 days are our own count from the day of the agreement.</div>';}
+  }
+  out.innerHTML=h;out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>Who must protect a deposit</h2>
+<ul>
+<li>GOV.UK says a landlord <b>must put the deposit in a government-approved tenancy deposit scheme</b> if the home is rented on an <b>assured periodic tenancy</b>. That is the usual kind of private tenancy in England: it replaced the assured shorthold tenancy on 1 May 2026.</li>
+<li>GOV.UK says the <b>landlord or letting agent</b> must do this.</li>
+<li>It still applies when <b>someone else paid the deposit</b>, such as the tenant's parents or a rent deposit scheme.</li>
+<li>A deposit must be <b>money</b>. The government's guide for landlords says it is illegal to take a deposit in any other form, and that anything taken must be given back before a court will order possession.</li>
+</ul>
+
+<h2>The three approved schemes</h2>
+<p>GOV.UK lists three schemes for England and Wales:</p>
+<ul>
+<li><a href="https://www.depositprotection.com/" rel="noopener">Deposit Protection Service</a></li>
+<li><a href="https://www.mydeposits.co.uk/" rel="noopener">MyDeposits</a></li>
+<li><a href="https://www.tenancydepositscheme.com/" rel="noopener">Tenancy Deposit Scheme</a></li>
+</ul>
+<p>Scotland and Northern Ireland have their own schemes and rules. This page covers England.</p>
+
+<h2>The 30 days</h2>
+<ul>
+<li>The deposit must be put in a scheme <b>within 30 days of getting it</b>.</li>
+<li>The clock starts when the deposit is <b>received</b>, not when the tenant moves in.</li>
+<li>A <b>holding deposit</b> does not have to be protected. Once the person becomes a tenant, GOV.UK says the holding deposit <b>becomes a deposit, which must be protected</b>.</li>
+</ul>
+
+<h2>The 10 things to tell the tenant</h2>
+<p>Once the landlord has the deposit, they have 30 days to tell the tenant:</p>
+<ol>
+<li>the address of the rented home</li>
+<li>how much deposit was paid</li>
+<li>how the deposit is protected</li>
+<li>the name and contact details of the scheme and of its dispute resolution service</li>
+<li>the landlord's or letting agency's name and contact details</li>
+<li>the name and contact details of anyone else who paid the deposit</li>
+<li>why the landlord would keep some or all of the deposit</li>
+<li>how to apply to get the deposit back</li>
+<li>what to do if the tenant cannot get hold of the landlord at the end of the tenancy</li>
+<li>what to do if there is a dispute over the deposit</li>
+</ol>
+<p>Protecting the deposit is only half the job. Give the tenant this list in writing and keep proof of the day you gave it.</p>
+
+<h2>How much deposit you can take</h2>
+<ul>
+<li><b>Up to 5 weeks' rent</b> if the rent for the year is less than £50,000.</li>
+<li><b>Up to 6 weeks' rent</b> if the rent for the year is £50,000 or more.</li>
+<li>A holding deposit can be up to one week's rent.</li>
+</ul>
+<p>Work out the limits for your rent with the tool on <a href="../rent-in-advance-rules/">rent in advance and deposits</a>.</p>
+
+<h2>If the deposit is not protected</h2>
+<ul>
+<li>The tenant can <b>apply to the local county court</b>. GOV.UK names Form N208 and gives the court fee as <b>£387</b>, which the tenant can claim back from the landlord if they win.</li>
+<li>If the court finds the deposit was not protected, it can order the landlord to <b>repay it</b>, or to <b>pay it into a scheme within 14 days</b>.</li>
+<li>The court may also order the landlord to pay the tenant <b>up to 3 times the deposit</b>, within 14 days of the order.</li>
+<li>GOV.UK also says the court may decide the tenant <b>will not have to leave</b> when the tenancy ends.</li>
+<li>GOV.UK tells tenants it can be quicker and cheaper to <b>write to the landlord first</b>, and that a landlord may offer to pay the deposit back to avoid legal costs.</li>
+</ul>
+
+<h2 id="possession">If you want the home back</h2>
+<p>The government's guide for landlords says a court will only give a possession order if one or more of these has happened:</p>
+<ul>
+<li>the deposit was put into a government-approved scheme, the scheme's requirements were met and the tenant was given the correct information</li>
+<li>the deposit has been returned to the tenant, in full or with deductions the tenant agreed to</li>
+<li>the tenant challenged the landlord in court over the deposit rules, and the case has been decided, settled or withdrawn</li>
+</ul>
+<p>These rules <b>do not apply to grounds 7A or 14</b>, the two reasons for antisocial behaviour. For every other reason, check the deposit is in order before you start. See <a href="../how-to-give-form-3a-notice/">how to give a Form 3A notice</a> and the <a href="../eviction-notice-checker/">eviction notice checker</a>.</p>
+
+<h2>At the end of the tenancy</h2>
+<ul>
+<li>The landlord must return the deposit <b>within 10 days of both sides agreeing</b> how much the tenant gets back.</li>
+<li>If there is a dispute, the deposit <b>stays protected in the scheme</b> until it is sorted out.</li>
+<li>Each scheme has a <b>free dispute resolution service</b>. Nobody has to use it, and it only goes ahead if both sides agree. Both are asked for evidence, and the decision is <b>final</b>.</li>
+<li>A tenant who cannot contact the landlord can <b>raise a dispute with the scheme</b> to get the deposit back. GOV.UK warns there may be a time limit, so contact the scheme quickly.</li>
+</ul>
+
+<h2>If you are a landlord</h2>
+<ul>
+<li><b>Protect the deposit in the first week</b>, not on day 30.</li>
+<li><b>Give the tenant the 10 details</b> in the same week and keep proof.</li>
+<li><b>Keep proof</b> that the deposit is protected and that the tenant was given the details. The government's guide says a landlord has to show both to use most reasons for getting a home back.</li>
+<li><b>Agree the amount at the end, then pay within 10 days.</b></li>
+</ul>
+<p>There is a "money before move-in" checklist with these steps in the <a href="../landlord-pack/">Landlord Paperwork Pack</a>, and the full list of duties is on the <a href="../landlord-checklist-renters-rights-act/">landlord checklist</a>.</p>
+
+<h2>If you are a tenant</h2>
+<ul>
+<li><b>Not sure your deposit is protected?</b> GOV.UK says to contact the schemes and ask.</li>
+<li><b>Write to the landlord and the letting agent first</b> if it is not protected.</li>
+<li><b>Get legal advice before applying to court.</b> GOV.UK says you do not need a solicitor to apply.</li>
+<li><b>Get free advice</b> from {ADVICE}.</li>
+</ul>
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li>GOV.UK does not say <b>how to count the 30 days</b> or the 10 days. The tool above counts from the day after the deposit was received.</li>
+<li>GOV.UK gives "up to 3 times the deposit" and <b>no lowest amount</b>. This page gives none either.</li>
+<li>GOV.UK does not say what happens when a deposit is <b>protected late</b>, or by when the deposit must be in order before a possession order. Get legal advice if that is your case.</li>
+</ul>
+""",
+        "faq": [("How long does a landlord have to protect a deposit in England?",
+                 "30 days. GOV.UK says the landlord or letting agent must put the deposit in a government-approved tenancy deposit scheme within 30 days of getting it."),
+                ("What must a landlord tell the tenant about the deposit?",
+                 "Within 30 days of getting the deposit the landlord must tell the tenant ten things, including the address of the home, how much was paid, how it is protected, the scheme's name and contact details, why any of it might be kept, how to get it back and what to do in a dispute."),
+                ("What happens if a landlord does not protect the deposit?",
+                 "The tenant can apply to the county court. The court can order the landlord to repay the deposit or pay it into a scheme within 14 days, and may also order the landlord to pay the tenant up to 3 times the deposit."),
+                ("Can a landlord evict a tenant if the deposit was not protected?",
+                 "For most reasons, no. The government's guide for landlords says a court only gives a possession order if the deposit was protected with the right information given, or has been returned, or a court case about it has finished. This does not apply to grounds 7A and 14 for antisocial behaviour."),
+                ("How long does a landlord have to return a deposit?",
+                 "10 days from the day the landlord and tenant agree how much will be returned. If they cannot agree, the deposit stays protected in the scheme until the dispute is sorted out."),
+                ("Does a holding deposit have to be protected?",
+                 "No. But once the person becomes a tenant, GOV.UK says the holding deposit becomes a deposit, which must be protected.")],
+        "sources": [("https://www.gov.uk/tenancy-deposit-protection", "Tenancy deposit protection: overview"),
+                    ("https://www.gov.uk/tenancy-deposit-protection/information-landlords-must-give-tenants", "Information landlords must give tenants"),
+                    ("https://www.gov.uk/tenancy-deposit-protection/if-your-landlord-doesnt-protect-your-deposit", "If your landlord does not protect your deposit"),
+                    ("https://www.gov.uk/tenancy-deposit-protection/disputes-and-problems", "Disputes and problems"),
+                    (SRC_ADVANCE, "Rent in advance and deposits"),
+                    (SRC_REPOSSESS, "Repossessing your privately rented property after 1 May 2026")],
     },
     {
         "path": "rental-bidding-ban/",
@@ -1995,6 +2173,7 @@ $('advgo').addEventListener('click',function(){
 <li><b>Protect the tenancy deposit</b> in a government-approved scheme. This matters later too: for most reasons, a court only makes a possession order if the deposit has been dealt with properly.</li>
 </ul>
 <p>Full guide, with a tool that works out the limits for your rent: <a href="../rent-in-advance-rules/">rent in advance and deposits</a>.</p>
+<p>The 30 days to protect a deposit, and what to tell the tenant: <a href="../tenancy-deposit-protection-rules/">protecting a tenancy deposit</a>.</p>
 
 <h2>3. The tenancy itself</h2>
 <ul>

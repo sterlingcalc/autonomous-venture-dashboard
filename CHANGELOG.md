@@ -4,6 +4,10 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 22:08 UTC: Job Rights Check titles for search results
+
+- **Job Rights Check: clearer titles and descriptions for search results.** The home page, the unfair dismissal checker, the sales page and the four pages for employers now have titles of 50 to 63 letters (they were up to 84) and short descriptions that say what the reader gets. On the sales page only the search title and description changed. Both sites' main pages are now done; the longer guide titles wait in the queue. Nothing was spent.
+
 ## 2026-12-01 22:07 UTC: Fair Notice titles for search results
 
 - **Fair Notice: clearer titles and descriptions for search results.** The home page, both checkers, the sales page and the new arrears letter page now have titles of 50 to 65 letters (they were up to 76 and got cut off) and descriptions under 160 letters that say what the reader gets. On the sales page only the search title and description changed, not the headline, button or price. Job Rights Check is next. Nothing was spent.

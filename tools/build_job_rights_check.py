@@ -327,7 +327,7 @@ ld = {"@context": "https://schema.org", "@type": "FAQPage",
 head = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
 page("unfair-dismissal-checker/",
      "Unfair dismissal checker: the 6-month rule from 1 January 2027",
-     "Free checker for the new unfair dismissal rule in England, Scotland and Wales. Enter your start date to see whether the 2-year or 6-month rule applies and the day you are protected.",
+     "Enter your start date to see whether the 2-year or 6-month rule applies and the day you are protected from unfair dismissal. Free, for England, Scotland and Wales.",
      checker, 1, "<script>\n" + CHECK_JS + "</script>", head)
 
 # ---------- Guides ----------
@@ -744,8 +744,8 @@ faq2 = [
      "The government says the cap on the compensatory award will be removed from 1 January 2027. As of 6 April 2026 it is the lower of £123,543 or 52 weeks' gross pay. The government says the vast majority of awards are well below the cap."),
 ]
 guide("employers-unfair-dismissal-2027/",
-      "Small employers: the 6-month unfair dismissal rule from 1 January 2027",
-      "What small employers in England, Scotland and Wales need to know before 1 January 2027: who is covered, December dismissals, probation, fair reasons and a short checklist.",
+      "Small employers: the 6-month unfair dismissal rule in 2027",
+      "What small employers in Great Britain need to know before 1 January 2027: who is covered, December dismissals, probation, fair reasons and a checklist.",
       g2, faq2,
       ["employer", "factsheet", "govuk_fair", "govuk_eligibility", "acas", "acas_probation", "acas_probation_dismissal", "acas_era"],
       START_JS)
@@ -4102,8 +4102,8 @@ faq_pb = [
      "Acas says day one rights apply during probation, including the minimum wage and paid holiday. It also says employees can take time off sick during probation and are entitled to sick pay."),
 ]
 guide("probation-period-rules/",
-      "Probation period rules: length, reviews, extension and the 6-month rule from 2027",
-      "What Acas says about probation periods in England, Scotland and Wales: length, reviews, extending, passing and dismissal. With a tool that shows whether a probation ends before unfair dismissal protection begins.",
+      "Probation period rules: reviews, extensions and the 2027 change",
+      "What Acas says on probation periods: length, reviews, extending, passing and dismissal, with a tool that shows if a probation ends before protection begins.",
       g_pb, faq_pb,
       ["acas_probation", "acas_probation_process", "acas_probation_reviews", "acas_probation_extension", "acas_probation_dismissal",
        "acas", "employer", "factsheet", "acas_notice_dismissal"],
@@ -4190,8 +4190,8 @@ faq_prm = [
      "Acas says the employer should rearrange the review."),
 ]
 guide("probation-review-meeting-letter/",
-      "Probation review meeting letter: what to say, and what Acas expects",
-      "For small employers in England, Scotland and Wales: what Acas says about probation review meetings, what to put in the invitation letter, bringing someone, and what to do after. With a free letter to edit.",
+      "Probation review meeting letter: what to put in it",
+      "What Acas says about probation review meetings, what to put in the invitation, bringing someone and what to do after. For employers, with a free letter to edit.",
       g_prm, faq_prm,
       ["acas_probation_reviews", "acas_probation_dismissal", "acas_probation_process", "acas_probation_extension", "employer"],
       "", checked=PRM_CHECKED)
@@ -4456,8 +4456,8 @@ FD_SOURCES = (
     f'<a href="{SRC["govuk_fair"]}" rel="noopener">fair dismissals</a> and <a href="{SRC["govuk_dismissal"]}" rel="noopener">dismissal rights</a>. '
     f'Checked on {FD_CHECKED}. The change on 1 January 2027 is from <a href="{SRC["employer"]}" rel="noopener">business.gov.uk</a>, checked on {CHECKED}.</p>')
 guide("how-to-dismiss-an-employee-fairly/",
-      "How to dismiss an employee fairly: the Acas Code steps for small employers",
-      "The steps the Acas Code of Practice and GOV.UK set out for a fair dismissal in England, Scotland and Wales: fair reasons, investigation, the meeting, the right to a companion, warnings and appeals. With a tick list.",
+      "How to dismiss an employee fairly: the Acas Code steps",
+      "The steps in the Acas Code for a fair dismissal in England, Scotland and Wales: the reason, investigation, meeting, companion, warnings and appeal. With a tick list.",
       g_fd, faq_fd, [], FAIRDIS_JS, checked=FD_CHECKED, sources_html=FD_SOURCES)
 
 # ---------- Guide: neonatal care leave and pay ----------
@@ -9114,8 +9114,8 @@ home = f"""
 <p>Renting a home in England? Our sister site <a href="https://fairnoticecheck.co.uk/">Fair Notice</a> has free checkers for eviction notices and rent increases.</p>
 <p>Let a holiday home or a room to visitors? Our sister site <a href="https://hostrulescheck.co.uk/">Host Rules Check</a> shows which places in the UK charge a visitor levy and what a host must do.</p>
 """
-page("", "Job Rights Check: free unfair dismissal checker for the 6-month rule",
-     "Free plain-English checker for the unfair dismissal rule change on 1 January 2027 in England, Scotland and Wales. See if you have been in your job long enough to be protected.",
+page("", "Job Rights Check: unfair dismissal checker and work calculators",
+     "Free plain-English checkers for England, Scotland and Wales: the 6-month unfair dismissal rule from 1 January 2027, notice, holiday, sick and redundancy pay.",
      home, 0)
 
 # ---------- The paid kit: sales page and download page (see tools/shop.py) ----------

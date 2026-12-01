@@ -1791,6 +1791,7 @@ $('petgo').addEventListener('click',function(){
 <li><b>Reply in writing within 28 days</b>, even if the answer is no.</li>
 <li><b>Check your lease.</b> If you are a leaseholder you may need the freeholder's permission.</li>
 <li><b>Give your reason</b> if you refuse, and make sure it is about this pet and this home.</li>
+<li>What to put in each kind of reply: <a href="../reply-to-tenant-pet-request/">replying to a pet request</a>.</li>
 <li><b>Problems later?</b> The guide says to speak to the tenant first to try to sort out any issue with the pet.</li>
 </ul>
 """,
@@ -2620,6 +2621,107 @@ $('depgo').addEventListener('click',function(){
                     (SRC_FORMS, "Form 4A: Landlord's notice proposing a new rent"),
                     (SRC_MR, "Apply for an open market rent determination")],
     },
+    {
+        "path": "reply-to-tenant-pet-request/",
+        "short": "Replying to a pet request",
+        "card": "For landlords: the 28 days to reply in writing, asking for more details, the reasons that may be fair and the ones that usually are not, and what to put in your reply.",
+        "title": "Replying to a tenant's pet request: 28 days and fair reasons",
+        "desc": "For private landlords in England: how to reply to a tenant's request to keep a pet. The 28 days, asking for more details, fair and unfair reasons to refuse, and what to put in the letter.",
+        "h1": "Replying to a tenant's pet request: a guide for landlords",
+        "lead": "Since 1 May 2026 a tenant in England can ask in writing to keep a pet, and the landlord has 28 days to reply in writing. A refusal needs a reason that stands up. This guide sets out what GOV.UK says, and what we suggest each kind of reply says.",
+        "checked": "1 December 2026",
+        "checked_iso": "2026-12-01",
+        "facts": [("Time to reply", "28 days, in writing"),
+                  ("Need more details?", "Ask within the 28 days"),
+                  ("Saying no", "Explain why"),
+                  ("Saying yes", "Cannot be taken back")],
+        "tool": "",
+        "js": "",
+        "body": f"""
+<p>This guide is written for landlords. If you are a tenant who wants to keep a pet, see <a href="../can-landlord-refuse-pet/">can my landlord refuse a pet?</a>, which has a tool that works out the date an answer is due.</p>
+
+<h2>The time limit</h2>
+<ul>
+<li><b>28 days, in writing.</b> GOV.UK tells landlords: you have 28 days to respond in writing.</li>
+<li><b>More details.</b> GOV.UK says you can ask the tenant for more information about the pet if needed. Its example has the landlord asking within the 28 days.</li>
+<li><b>Then the rest of the 28 days, or 7 more days.</b> Once the tenant has sent the details, GOV.UK says you have either the remainder of the original 28 days or an extra 7 days to give your final decision, whichever is later.</li>
+<li><b>No reply from the tenant.</b> GOV.UK says that if the tenant does not respond when you ask for more information, you do not have to consider the request.</li>
+<li>GOV.UK does not say exactly how the days are counted. Reply early rather than on the last day.</li>
+</ul>
+
+<h2>Reasons that may be fair</h2>
+<p>GOV.UK says it may be reasonable to refuse when:</p>
+<ul>
+<li>another tenant has an allergy</li>
+<li>the property is too small for a large pet or several pets</li>
+<li>the pet is illegal to own</li>
+<li>you are a leaseholder and the freeholder does not allow pets</li>
+</ul>
+<p><b>Leaseholders:</b> GOV.UK says you may need to ask your freeholder for permission, and to check the terms of your lease.</p>
+
+<h2>Reasons that are usually not fair</h2>
+<p>GOV.UK says it would usually be unreasonable to refuse if you:</p>
+<ul>
+<li>do not like pets</li>
+<li>have had issues with tenants who had pets in the past</li>
+<li>have had previous tenants with pets who damaged the property</li>
+<li>have general concerns about potential damage in the future</li>
+<li>think a pet might affect future rentals</li>
+<li>know the tenant needs an assistance animal, such as a guide dog</li>
+</ul>
+
+<h2>What to put in your reply: our own lists</h2>
+<p>GOV.UK does not give wording for a reply. These lists are our own suggestions, not legal requirements.</p>
+<h3>If you need more details</h3>
+<ol>
+<li>The date you got the request, and the pet it is about.</li>
+<li>Exactly what you need to know, for example the size of the animal or how much room it needs.</li>
+<li>That you will give your decision once you have the details, and by when.</li>
+</ol>
+<h3>If the answer is yes</h3>
+<ol>
+<li>The pet you are agreeing to, described as in the request.</li>
+<li>That a request for another pet would need asking again. GOV.UK says so.</li>
+<li>A friendly line on reporting any damage early, so it can be put right.</li>
+</ol>
+<p>GOV.UK says that once you agree, you cannot change your mind or change the tenancy agreement, and that the tenant can still keep the pet if you try. So be sure before you say yes.</p>
+<h3>If the answer is no</h3>
+<ol>
+<li>The pet the request was about, and the date you got it.</li>
+<li><b>The reason,</b> about this pet and this home. GOV.UK says that if you refuse, you should explain why.</li>
+<li>Any evidence behind it, such as the lease term that bans pets.</li>
+<li>Whether a different pet, or the same pet later, might be possible.</li>
+</ol>
+<p>GOV.UK says a tenant who believes a refusal is unreasonable can challenge it: they can make a complaint to you, or apply to the court to start proceedings against you.</p>
+
+<h2>Damage and deposits</h2>
+<ul>
+<li>GOV.UK says you can keep money from the deposit to cover repair costs caused by pet damage.</li>
+<li>It says you may also be able to claim through insurance if you or the tenant have a relevant policy, but you cannot claim for the same damage twice.</li>
+<li>The page we read does not say a landlord can require pet insurance or charge more for a pet. See the <a href="../rent-in-advance-rules/">limits on deposits and rent in advance</a>.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "GOV.UK says a landlord has 28 days to respond to a pet request in writing, and should explain why if the answer is no. So every pet request needs a letter: one asking for more details if you need them, then a yes, or a no that gives a reason that stands up.", ["Letter asking for more details", "Letter saying yes", "Letter saying no, with the reasons that may be fair and the ones that usually are not"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li>Any set wording for a reply.</li>
+<li>How the 28 days and the 7 days are counted to the day.</li>
+<li>Whether a landlord can attach conditions to a yes.</li>
+</ul>
+""",
+        "faq": [("How long does a landlord have to reply to a pet request?",
+                 "28 days, in writing. If you ask for more information, GOV.UK says you then have the remainder of the original 28 days or an extra 7 days to give a final decision, whichever is later."),
+                ("What are fair reasons for a landlord to refuse a pet?",
+                 "GOV.UK gives examples where refusing may be reasonable: another tenant has an allergy, the property is too small for a large pet or several pets, the pet is illegal to own, or you are a leaseholder and the freeholder does not allow pets."),
+                ("Can I refuse a pet because a past tenant's pet caused damage?",
+                 "GOV.UK says it would usually be unreasonable to refuse because previous tenants with pets damaged the property, or because of general concerns about damage in the future."),
+                ("Do I have to give a reason for refusing a pet?",
+                 "GOV.UK says that if you refuse a request for a pet, you should explain why. A tenant who thinks the refusal is unreasonable can complain to you or apply to the court."),
+                ("Can I change my mind after agreeing to a pet?",
+                 "No. GOV.UK says once you agree to your tenant having a pet, you cannot change your mind or change the tenancy agreement.")],
+        "sources": [(SRC_PETS, "If a tenant wants a pet to live with them: a guide for landlords")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -2956,7 +3058,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"landlord-checklist-renters-rights-act/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"landlord-checklist-renters-rights-act/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

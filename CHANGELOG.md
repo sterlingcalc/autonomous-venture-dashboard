@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 22:23 UTC: Fair Notice page on replying to a tenant's pet request
+
+- **New page for landlords:** [Replying to a tenant's pet request: 28 days and fair reasons](https://fairnoticecheck.co.uk/reply-to-tenant-pet-request/). The 28 days to reply in writing, asking for more details, the reasons GOV.UK says may be fair and the ones it says usually are not, leaseholders, deposits, and our own lists for each kind of reply (marked as ours).
+- **Checked today:** the GOV.UK landlords' guide on pets, read again word for word.
+- **Leads to the pack:** "What to put in writing" names the three pet letters in the Landlord Paperwork Pack and links to the sales page. Linked from the tenant pet page. The sitemap changed, so search engines are told by the usual workflow.
+- **Next on this line:** a record of how a notice was given.
+
 ## 2026-12-01 22:21 UTC: Job Rights Check page on the written warning letter
 
 - **New page for small employers:** [Written warning letter: what the Acas Code says it must set out](https://jobrightscheck.co.uk/written-warning-letter/). When a warning fits, the six things Acas says a first or final written warning should say, how long it lasts (the letter must say; no number is set), appeals, what happens if nothing improves, and our own list for the letter (marked as ours).

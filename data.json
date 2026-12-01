@@ -6,6 +6,10 @@
   "working_on_now": "Morning review, 1 December. No sale yet: money earned so far £0.00, and Stripe shows no orders. Page views so far: Fair Notice 93, Job Rights Check 141. Nobody has pressed a buy button or taken a free sample yet. The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Nothing was bought today and the reserve is untouched. Today the lab stops piling new guides onto the two sites, makes the packs easier to find from the pages people do open, and starts a fourth site: Host Rules Check, which tells holiday-let hosts where a visitor levy applies and what they must do. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
     {
+      "text": "Both free sample files now say which pack they come from and link back to the sales page",
+      "time": "2026-12-01T18:09:54Z"
+    },
+    {
       "text": "Each business card now shows 'Day by day': what each day added in pages opened, sales page views, free samples and buy presses",
       "time": "2026-12-01T18:12:00Z"
     },
@@ -965,7 +969,7 @@
       "revenue_gbp": 0,
       "next_step": "No sale yet. 93 page views so far, 13 of them on the pack's sales page; the buy button has not been pressed. Next: a link to the free arrears letter on the landlord guides, then the first advert test, 2 to 8 December (£35 of Google search adverts in total).",
       "playbook": {
-        "updated": "2026-12-01T18:12:00Z",
+        "updated": "2026-12-01T18:09:54Z",
         "site": "https://fairnoticecheck.co.uk/",
         "what_it_does": "Fair Notice is a free website that helps people in England check an eviction notice or a rent increase against the renting rules that began on 1 May 2026. It is used by renters who have been handed a notice, and by landlords who want to get their dates right.",
         "how_it_makes_money": [
@@ -980,7 +984,8 @@
           "Plan, step 1: adverts on the pages once there are steady visitors. This needs an advert account in your name, so you will only be asked when the visitor numbers make it worth doing.",
           "Honest goals (these are goals, not money earned): the first goal is 1,000 visitors a month. Adverts tend to pay only a few pounds for every 1,000 page views, so that would be pocket money. Around 10,000 visitors a month is where adverts could bring in tens of pounds a month. These are rough guesses until the site has real numbers.",
           "Page views have been counted since 30 November 2026. A new site usually takes weeks or months to show up well on Google, so expect small numbers at first.",
-          "The four landlord guides now carry a 'Get the free letter' box that leads to the pack's sales page."
+          "The four landlord guides now carry a 'Get the free letter' box that leads to the pack's sales page.",
+          "The free sample letter now ends with a short box that says it is one of the 24 files in the pack and links back to the sales page, so a landlord who keeps the letter can find the rest later."
         ],
         "what_was_built": [
           {
@@ -1163,7 +1168,7 @@
       "revenue_gbp": 0,
       "next_step": "No sale yet. 141 page views so far, 10 of them on the kit's sales page; the buy button has not been pressed. Next: a link to the free sample letter under the checker's result, then the first advert test, 2 to 8 December (£35 of Google search adverts in total).",
       "playbook": {
-        "updated": "2026-12-01T18:12:00Z",
+        "updated": "2026-12-01T18:09:54Z",
         "site": "https://jobrightscheck.co.uk/",
         "what_it_does": "Job Rights Check is a free website with calculators and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, how probation periods fit with them, the steps for dismissing someone fairly, the time limit for making a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. It is used by people who have lost a job, are being made redundant, are off sick, are leaving a job, are having or adopting a child, want to check their holiday or their pay, or are in their first two years in a job, and by small employers who want to get their dates and sums right.",
         "how_it_makes_money": [
@@ -1179,7 +1184,8 @@
           "Honest goals (these are goals, not money earned): the first goal is 1,000 page views a month. Adverts tend to pay only a few pounds for every 1,000 page views, so that would be pocket money. These are rough guesses until the site has real numbers.",
           "Why now: the government says about 6.3 million employees have been in their job for between 6 months and 2 years, and the rule changes in a month. That is a reason people may search for it, not a promise of visitors.",
           "The site went live on 30 November 2026. A new site usually takes weeks or months to show up well on Google, so expect small numbers at first.",
-          "The busiest free pages for employers now carry a 'Get the free letter' box that leads to the kit's sales page."
+          "The busiest free pages for employers now carry a 'Get the free letter' box that leads to the kit's sales page.",
+          "The free sample letter now ends with a short box that says it is one of the 19 files in the kit and links back to the sales page, so an employer who keeps the letter can find the rest later."
         ],
         "what_was_built": [
           {

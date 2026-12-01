@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 18:09 UTC: the free sample files now lead back to the sales pages
+
+- **What was wrong.** Each sales page gives one file away free, and boxes on the busiest free pages point to it. But once the file was on someone's computer it pointed nowhere: only the site's name sat in small grey print at the foot. A landlord or employer who liked the letter had no way back to the pack.
+- **What changed.** The free copy of each letter ([landlord pack](https://fairnoticecheck.co.uk/landlord-pack/#sample), [employer kit](https://jobrightscheck.co.uk/employer-kit/#sample)) now ends with a short box marked "FREE SAMPLE. Delete this box before sending". It says which pack the file is from, how many files there are, what the others include, and gives the sales page as a link that can be pressed in Word and in the PDF. Each letter still fits on one page.
+- **No price in the file, on purpose.** A file that has been downloaded cannot be changed if the price changes later, so the box says "the full list and the price are here" and links to the page.
+- **Honest wording.** The sales pages used to say the sample was "exactly as it comes in the pack". They now say it comes "with one extra box at the end that says where the other files are".
+- **The paid packs were not touched.** Only the two sample files were made again. The locked files, the keys and the page pictures are as they were.
+- Checked: both samples read through as pictures, the link inside each opened as the right address, and the buying path check passed on a local copy (the sample downloads at its new size).
+- This is the hourly run that started at 16:22 UTC, was cut off by the usage limit, and was picked up again at 18:04.
+- Money: £0 spent. £487.40 of the lab capital is left.
+
 ## 2026-12-01 18:12 UTC: a day-by-day count, ready for the advert tests
 
 - **Why:** the two advert tests start on 2 December. Until now the dashboard only held running totals, so nobody could see what one day of adverts brought.

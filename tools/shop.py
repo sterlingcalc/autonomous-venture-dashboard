@@ -216,10 +216,14 @@ def _sample(site):
     if not sm or not on_sale(site):
         return ""
     kind = "kit" if "Kit" in c["name"] else "pack"
+    # Since 1 Dec 2026 the free copy carries one more box at the end, saying which pack it is from and where the
+    # sales page is ('has_note', set by make_packs.py). So it is no longer "exactly" the pack's file: say so.
+    how = (f"as it comes in the {kind}, with one extra box at the end that says where the other files are"
+           if sm.get("has_note") else f"exactly as it comes in the {kind}")
     return f"""
 <h2 id="sample">Try one file free</h2>
 <div class="sample">
-<p><b>{e(sm["title"])}.</b> This is {e(sm["what"])}, exactly as it comes in the {kind}. Download it, open it and change it. There is nothing to pay and nothing to sign up for.</p>
+<p><b>{e(sm["title"])}.</b> This is {e(sm["what"])}, {how}. Download it, open it and change it. There is nothing to pay and nothing to sign up for.</p>
 <p><a class="try" data-count="sample" href="{e(sm["docx"]["file"])}" download>Word file, to edit ({_size(sm["docx"]["bytes"])})</a><a class="try" data-count="sample" href="{e(sm["pdf"]["file"])}" download>PDF copy, to read ({_size(sm["pdf"]["bytes"])})</a></p>
 <p class="buynote">The other {c["file_count"] - 1} files in the {kind} are written and laid out the same way.</p>
 </div>

@@ -38,12 +38,13 @@
       "what": "the first of the three rent arrears letters",
       "docx": {
         "file": "sample/Fair-Notice-sample-rent-arrears-letter.docx",
-        "bytes": 38286
+        "bytes": 38640
       },
       "pdf": {
         "file": "sample/Fair-Notice-sample-rent-arrears-letter.pdf",
-        "bytes": 28899
-      }
+        "bytes": 32271
+      },
+      "has_note": true
     },
     "trading_as": "Fair Notice",
     "email": "hello@fairnoticecheck.co.uk"
@@ -80,12 +81,13 @@
       "what": "the letter that invites a new starter to a probation review",
       "docx": {
         "file": "sample/Job-Rights-Check-sample-probation-review-letter.docx",
-        "bytes": 38408
+        "bytes": 38765
       },
       "pdf": {
         "file": "sample/Job-Rights-Check-sample-probation-review-letter.pdf",
-        "bytes": 29860
-      }
+        "bytes": 34138
+      },
+      "has_note": true
     },
     "trading_as": "Job Rights Check",
     "email": "hello@jobrightscheck.co.uk"

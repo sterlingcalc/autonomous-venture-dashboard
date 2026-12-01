@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (both sales pages made ready for the adverts, 04:27 UTC)
+
+- **Why now:** the two advert tests start on 2 December and send every visitor to a sales page. Until today a visitor could only read about the pack or buy it.
+- **One file from each pack is now free to try.** On the [landlord pack page](https://fairnoticecheck.co.uk/landlord-pack/#sample) it is the first rent arrears letter. On the [employer kit page](https://jobrightscheck.co.uk/employer-kit/#sample) it is the letter that invites a new starter to a probation review. Each comes as a Word file to edit and a PDF to read, with nothing to sign up for. The other 23 and 18 files stay locked until someone pays.
+- **A third buy button** sits half way down each page, after the pictures and the sample, and a link under the first button jumps to the sample. On a phone the page is long, and the next button used to be several screens below the first.
+- **The pages now count two button presses:** the buy button and the free sample, with the same free counter as the page views. No cookies, and nothing about the person. Each page says so at the bottom. The morning count reads them from tomorrow.
+- **What that is for:** the lab can now see where people stop (page opened, sample taken, buy pressed, paid), so a test with no sale still says something. A press of the buy button is not a sale. Only Stripe shows sales.
+- **Tried in a test browser** at phone and PC size on both pages: nothing runs off the side, both files download, each press is counted once, and the buy button still opens the Stripe pay page.
+- **Two things you marked in the app** (the Amazon account at 03:59 UTC and Google's name and phone at 04:22 UTC) need your browser, so this cloud run left them to the thread that is working through the queue, and told it.
+- Nothing was bought. Lab capital left: £491.60. Money earned so far: £0.00.
+
 ## 2026-12-01 (New Fair Notice guide for landlords on unpaid rent, 04:25 UTC)
 
 - **Published a new Fair Notice page:** [Rent arrears: what a landlord can do, step by step](https://fairnoticecheck.co.uk/rent-arrears-steps-for-landlords/). Seven steps, from the first letter to the court.

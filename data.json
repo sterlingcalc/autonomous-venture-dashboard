@@ -1,10 +1,14 @@
 {
   "ui_version": 23,
-  "last_updated": "2026-12-01T13:29:00Z",
+  "last_updated": "2026-12-01T14:00:00Z",
   "total_profit_gbp": -8.4,
   "active_streams": 0,
   "working_on_now": "Morning review, 1 December. No sale yet: money earned so far £0.00, and Stripe shows no orders. Page views so far: Fair Notice 93, Job Rights Check 141. Nobody has pressed a buy button or taken a free sample yet. The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Nothing was bought today and the reserve is untouched. Today the lab stops piling new guides onto the two sites, makes the packs easier to find from the pages people do open, and starts a fourth site: Host Rules Check, which tells holiday-let hosts where a visitor levy applies and what they must do. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
+    {
+      "text": "Your name and the DeskMate address now show on both sales pages under 'Who you are buying from'",
+      "time": "2026-12-01T14:00:00Z"
+    },
     {
       "text": "New website live: Venue Duty Check, a free checker that tells people who run halls, churches, clubs and pubs whether Martyn's Law is likely to cover their venue. 4 pages, every fact read on the official pages today.",
       "time": "2026-12-01T12:34:00Z"
@@ -939,9 +943,9 @@
       "done_asks": "What did you pay, in pounds?"
     },
     {
-      "id": "seller-details-on-sales-pages",
-      "title": "Say what name, address and contact email buyers should see on the two sales pages",
-      "detail": "The official rules on selling online say a seller's website must show three things: the seller's name, the address they are based at, and an email address (read on 1 December on legislation.gov.uk and GOV.UK; this is what those pages say, not legal advice). The two sales pages show none of them yet, and the paid adverts start on 2 December. They are your own details, so the lab cannot choose them for you. Press 'Answer in Claude' and say: (1) the name to show, which is your own name, or your own name 'trading as' a business name; (2) a postal address you are happy to have on a public page; (3) yes or no to a contact address on each site's own name that is passed on to your inbox by Cloudflare (Cloudflare's price page lists this on its free plan). The lab then puts them on both pages. If you would rather not show a home address, say so, and the lab will price a business address to pay for from the lab capital.",
+      "id": "buyer-contact-email-inbox",
+      "title": "Say which of your inboxes buyer emails should be passed on to",
+      "detail": "Your name and the DeskMate address are now on both sales pages. The last part is a contact email for buyers. The lab will make one address on each site's own name in Cloudflare, free, and pass the mail on to an inbox of yours. Press 'Answer in Claude' and type the inbox to pass it to. Cloudflare then sends that inbox one email with a link, and you press it. The inbox is never written into the public files.",
       "link": "https://claude.ai/code/project/chan_019pdrgzt1rr1PCqrTiWBUZH?thread=cmsg_019pdrgzt1rr1PCqrTiWBUZH3uY4k96jdRnPJR8yNCPNES",
       "answer_in": "claude"
     }
@@ -957,7 +961,7 @@
       "revenue_gbp": 0,
       "next_step": "No sale yet. 93 page views so far, 13 of them on the pack's sales page; the buy button has not been pressed. Next: a link to the free arrears letter on the landlord guides, then the first advert test, 2 to 8 December (£35 of Google search adverts in total).",
       "playbook": {
-        "updated": "2026-12-01T11:30:00Z",
+        "updated": "2026-12-01T14:00:00Z",
         "site": "https://fairnoticecheck.co.uk/",
         "what_it_does": "Fair Notice is a free website that helps people in England check an eviction notice or a rent increase against the renting rules that began on 1 May 2026. It is used by renters who have been handed a notice, and by landlords who want to get their dates right.",
         "how_it_makes_money": [
@@ -1098,7 +1102,7 @@
         ],
         "what_you_need_to_do": [
           {
-            "text": "Say in Claude what name, postal address and contact email buyers should see on the sales page. The rules on selling online ask for all three. Press 'Answer in Claude' on the item under 'Needs your input'.",
+            "text": "Say in Claude which of your inboxes buyer emails should be passed on to. Press 'Answer in Claude' on the item under 'Needs your input'.",
             "link": "https://claude.ai/code/project/chan_019pdrgzt1rr1PCqrTiWBUZH?thread=cmsg_019pdrgzt1rr1PCqrTiWBUZH3uY4k96jdRnPJR8yNCPNES"
           },
           "Sign in to Facebook in Chrome on your laptop, so the lab can make this site's Facebook Page. It was still signed out when the lab looked at about 04:40 on 1 December. Then press 'Mark as done'.",
@@ -1155,7 +1159,7 @@
       "revenue_gbp": 0,
       "next_step": "No sale yet. 141 page views so far, 10 of them on the kit's sales page; the buy button has not been pressed. Next: a link to the free sample letter under the checker's result, then the first advert test, 2 to 8 December (£35 of Google search adverts in total).",
       "playbook": {
-        "updated": "2026-12-01T11:30:00Z",
+        "updated": "2026-12-01T14:00:00Z",
         "site": "https://jobrightscheck.co.uk/",
         "what_it_does": "Job Rights Check is a free website with calculators and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, how probation periods fit with them, the steps for dismissing someone fairly, the time limit for making a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. It is used by people who have lost a job, are being made redundant, are off sick, are leaving a job, are having or adopting a child, want to check their holiday or their pay, or are in their first two years in a job, and by small employers who want to get their dates and sums right.",
         "how_it_makes_money": [
@@ -1367,7 +1371,7 @@
         ],
         "what_you_need_to_do": [
           {
-            "text": "Say in Claude what name, postal address and contact email buyers should see on the sales page. The rules on selling online ask for all three. Press 'Answer in Claude' on the item under 'Needs your input'.",
+            "text": "Say in Claude which of your inboxes buyer emails should be passed on to. Press 'Answer in Claude' on the item under 'Needs your input'.",
             "link": "https://claude.ai/code/project/chan_019pdrgzt1rr1PCqrTiWBUZH?thread=cmsg_019pdrgzt1rr1PCqrTiWBUZH3uY4k96jdRnPJR8yNCPNES"
           },
           "If a buyer replies to their receipt asking for their money back within 14 days, refund it in Stripe, or ask the lab to do it in your browser.",
@@ -1679,7 +1683,7 @@
     "Both sites: three times a day a check walks the buying path, from the sales page to the Stripe payment page. If a step fails, the lab puts it right, and pauses the adverts if a pay link has stopped",
     "All three websites: every Monday a check tries every link to an official page. If one has gone or moved, the lab reads the page at its new address and puts the link right",
     "Both sites: at each daily review, see whether the new 'Get the free letter' boxes bring more people to the two sales pages",
-    "BLOCKED (needs you: the name, address and contact email to show to buyers): both sales pages have a box ready for 'Who you are buying from'. It shows as soon as you say in Claude what to put in it",
+    "BLOCKED (needs you: which inbox buyer emails should go to): your name and address are on both sales pages; a contact email on each site's own name is next",
     "BLOCKED (needs you): Host Rules Check needs you to buy its address, hostrulescheck.co.uk (about £4.20). The lab connects it after that",
     "No more new guides on Fair Notice or Job Rights Check, apart from the two already lined up, until the review on 7 December shows what people read",
     "BLOCKED (needs you: sign in to Facebook in Chrome on your laptop): make the Facebook Page for Fair Notice and put out its five approved posts",

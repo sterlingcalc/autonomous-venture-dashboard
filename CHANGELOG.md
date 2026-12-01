@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 14:00 UTC: your name and address are on both sales pages
+
+- **Live on both sales pages, under "Who you are buying from":** "Thomas Pemberton, trading as Fair Notice" (or "trading as Job Rights Check") and the DeskMate address you gave in the project chat. The trading names are the site names, the lab's choice. Until there is a contact email, the box tells buyers to reply to their payment receipt.
+- **What the official pages say about a virtual office address:** Trading Standards' guidance asks for "the geographical address where you are established". None of the official pages read today say whether a virtual office address meets that, either way.
+- **Next, one question for you (answered in Claude):** which of your inboxes should buyer emails be passed on to? The lab will make an address on each site's own name in Cloudflare, free, and pass the mail on. Cloudflare will email that inbox a link for you to press. Your inbox is never written into the public files.
+- Tried at phone width and with the buying path check on a local copy. Spend: £0.00.
+
 ## 2026-12-01 13:29 UTC: Venue Duty Check sent to Google
 
 - In the owner's browser, the lab sent the new site's page list to Google Search Console and asked Google to list the home page and the standard tier guide. Google answered "Indexing requested" for both.

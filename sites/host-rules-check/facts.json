@@ -821,13 +821,6 @@
       "read": "2026-12-01",
       "how_read": "read by the lab's page reader"
     },
-    "gwynedd_consultation": {
-      "url": "https://www.gwynedd.llyw.cymru/en-gb/have-your-say/live-consultations-and-surveys/gwynedd-visitor-levy-consultation",
-      "name": "Cyngor Gwynedd: Gwynedd visitor levy consultation",
-      "page_date": "no date on the page",
-      "read": "2026-12-01",
-      "how_read": "read by the lab's page reader"
-    },
     "conwy_levy_consultation": {
       "url": "https://www.conwy.gov.uk/en/Visitor/Visitor-levy-consultation-in-Conwy-County.aspx",
       "name": "Conwy County Borough Council: Visitor levy consultation in Conwy County",
@@ -3631,7 +3624,6 @@
       "anglesey_levy_consultation",
       "anglesey_news",
       "gwynedd_levy",
-      "gwynedd_consultation",
       "conwy_levy_consultation",
       "conwy_press_september",
       "powys_have_your_say",
@@ -3720,9 +3712,6 @@
       "shown": "Gwynedd",
       "id": "gwynedd",
       "source": "gwynedd_levy",
-      "more_sources": [
-        "gwynedd_consultation"
-      ],
       "big": "Not decided. The council consulted in 2026",
       "quotes": {
         "considering": "Cyngor Gwynedd is currently considering the potential introduction of a levy locally, but no decision has yet been made."
@@ -3732,7 +3721,8 @@
         "The council consulted from 20 May to 26 July 2026. Its page says a report went to the Full Council on 24 September 2026, and that members agreed the matter should come back to the Full Council for a final decision once the consultation responses have been analysed. It gives no date for that.",
         "The page says 12 months' notice is required before a levy comes into effect locally.",
         "Whatever the council decides, every host in Wales must register their visitor accommodation by 31 March 2027."
-      ]
+      ],
+      "_consultation_page": "The council's separate consultation page (https://www.gwynedd.llyw.cymru/en-gb/have-your-say/live-consultations-and-surveys/gwynedd-visitor-levy-consultation) was a second source until 1 December 2026. From about 11:50 UTC that day it answered 'page not found' to the link check twice, after opening for it at 10:01. The lab's page reader still showed it (consultation period 20 May to 26 July 2026, now closed), which may have been a kept copy. It was taken off the page so that readers are not sent to a dead link. The council's main levy page, read again the same hour (last updated 26 October 2026), gives the same consultation dates and the same 'no decision' line. Not shown on the site."
     },
     "Pembrokeshire": {
       "shown": "Pembrokeshire",

@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 22:41 UTC: Job Rights Check page on when the 6 months starts
+
+- **New page for small employers:** [When the 6 months starts: continuous employment explained](https://jobrightscheck.co.uk/continuous-employment-six-months/). The start date, which weeks count (including the 26-week limit for sickness with no contract in place), how statutory notice can move the end date past the 6-month point, the rule due from 1 January 2027, and our own list of dates to keep for each person (marked as ours).
+- **Checked today:** sections 211, 212 and 97 of the Employment Rights Act 1996 on legislation.gov.uk (shown as up to date to 26 and 27 November 2026), Acas on the written statement (24 July 2025) and on the Employment Rights Act 2025 (25 November 2026), and the government's unfair dismissal factsheet. The three sections were added to the sources in the site's facts file.
+- **Leads to the kit:** "What to put in writing" names three files in the Six-Month Rule Kit, led by the staff start dates tracker, and links to the sales page. Linked from the home page and the probation rules page. The sitemap changed, so search engines are told by the usual workflow.
+- **Next on this line:** an employer's letter giving written reasons for a dismissal.
+
 ## 2026-12-01 22:37 UTC: Fair Notice page on a rent arrears repayment plan
 
 - **New page for landlords:** [Rent arrears repayment plan: agreeing one in writing](https://fairnoticecheck.co.uk/rent-arrears-repayment-plan/). What GOV.UK tells tenants about plans, why a plan matters if a case reaches court, suspended possession orders and what happens if one is broken, Universal Credit and a breathing space, and our own list for a written plan (marked as ours).

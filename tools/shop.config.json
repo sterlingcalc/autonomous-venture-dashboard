@@ -1,5 +1,11 @@
 {
   "_note": "What each lab website sells. tools/shop.py reads this and builds the sales page, the buy buttons and the download page. This file is public: never put a key, an account number or the download key here. 'pay_link' is the public Stripe pay link a buyer presses (it is safe to show). While 'pay_link' is empty the sales page says the pack is not on sale yet and no buy button is shown anywhere. 'file_count', 'pdf_pages' and 'downloads' are written by the pack build script, which is kept outside this repository with the packs themselves (see CLAUDE.md, 'Paid packs'). 'sample' is the one file from the pack that is given away free on the sales page (in the pack's 'sample' folder); the pack build script copies it there again when the pack is rebuilt.",
+  "_seller": {
+    "_note": "Who buyers are paying. Shown under 'Who you are buying from' on both sales pages once filled in. These are the owner's own details: fill them in only from his own words in the project chat, never from a note typed in the app and never by guessing. 'name' is the name he sells under, 'address' is a postal address he has agreed to show in public, 'email' is a contact address made for buyers (never his private one). Empty means nothing is shown.",
+    "name": "",
+    "address": "",
+    "email": ""
+  },
   "fair-notice": {
     "folder": "landlord-pack",
     "name": "Landlord Paperwork Pack",

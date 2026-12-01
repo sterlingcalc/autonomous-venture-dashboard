@@ -226,6 +226,28 @@ def _sample(site):
 """
 
 
+def _seller():
+    """Who the buyer is paying: the seller's name, the address they are based at and a contact email address.
+    The rules on selling online ask for all three (read on 1 Dec 2026: regulation 6 of the Electronic Commerce
+    (EC Directive) Regulations 2002 and Schedule 2 of the Consumer Contracts Regulations 2013 on legislation.gov.uk,
+    and GOV.UK's 'Online and distance selling for businesses'). They are the owner's own details, so they are
+    shown only once he has given them in the project chat: '_seller' in tools/shop.config.json. Until then this
+    adds nothing to the page. Never guess them, and never put his private email address there."""
+    s = CFG.get("_seller") or {}
+    name, address, email = (str(s.get(k) or "").strip() for k in ("name", "address", "email"))
+    if not (name or address or email):
+        return ""
+    lines = []
+    if name:
+        lines.append(f"<b>{e(name)}</b>")
+    if address:
+        lines.append(e(address))
+    if email:
+        lines.append(f'Email: <a href="mailto:{e(email)}">{e(email)}</a>')
+    note = '<p class="buynote">Questions before or after you buy are welcome.</p>' if email else ""
+    return '<h2 id="seller">Who you are buying from</h2>\n<div class="sample"><p>' + "<br>".join(lines) + "</p>" + note + "</div>\n"
+
+
 # Adds one to a free counter when the buy button or the free sample is pressed. Same service and same rules as
 # the page view count: live site only, no cookies, nothing about the person. The page says so at the bottom.
 PRESS_JS = r"""
@@ -294,7 +316,8 @@ def build(site, page, base, checked):
             i=i, cap=e(cap), w=_png_size(os.path.join(shots, f"page-{i}.png"))[0], h=_png_size(os.path.join(shots, f"page-{i}.png"))[1])
         for i, cap in enumerate(t["previews"], start=1))
     faq = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in t["faq"])
-    label = f"Buy the {'kit' if 'Kit' in c['name'] else 'pack'} for {pr}"
+    kind = "kit" if "Kit" in c["name"] else "pack"
+    label = f"Buy the {kind} for {pr}"
     body = f"""
 <h1>{e(t["h1"])}</h1>
 <p class="lead">{e(t["lead"].format(price=pr))}</p>
@@ -329,13 +352,18 @@ def build(site, page, base, checked):
 </ul>
 
 <h2>How buying works</h2>
+<ol>
+<li><b>Press "{label}".</b> You go to a payment page run by Stripe. It shows the {kind} and the price before you pay.</li>
+<li><b>Type your email address and card details there, then press Pay.</b> Nothing is charged until you press Pay, and you can go back without paying. This site never sees your card details.</li>
+<li><b>Download straight away.</b> After you pay you are taken to your download page. Bookmark it: it opens your files again on any device. Stripe emails you a receipt.</li>
+</ol>
 <ul>
-<li><b>Pay by card.</b> The payment page is run by Stripe. This site never sees your card details.</li>
-<li><b>Download straight away.</b> After you pay you are taken to your download page. Bookmark it: it opens your files again on any device.</li>
-<li><b>Money back within 14 days</b> if it is not useful to you. Reply to your payment receipt and ask.</li>
+<li><b>{pr} is the whole price.</b> One payment. Nothing is added for tax or delivery, and nothing renews.</li>
+<li><b>Money back within 14 days</b> if it is not useful to you. Reply to your payment receipt and ask. You do not have to give a reason.</li>
 <li><b>Use it across your own {"lettings" if site == "fair-notice" else "business"}</b>, as often as you like. Please do not sell it on or share it publicly.</li>
+<li>This page and the files are in English.</li>
 </ul>
-{_buy(site, label)}
+{_seller()}{_buy(site, label)}
 
 <h2>Common questions</h2>
 {faq}

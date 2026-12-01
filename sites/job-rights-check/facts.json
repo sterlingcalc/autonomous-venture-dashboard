@@ -1934,6 +1934,16 @@
       "url": "https://www.acas.org.uk/investigations-for-discipline-and-grievance-step-by-step/step-6-what-happens-after-an-investigation",
       "name": "Acas: investigations at work, step 6, after an investigation",
       "page_date": "Last updated 24 June 2026"
+    },
+    "acas_types_dismissal": {
+      "url": "https://www.acas.org.uk/dismissals/types-of-dismissal",
+      "name": "Acas: dismissals, types of dismissal",
+      "page_date": "Last updated 27 October 2026"
+    },
+    "acas_disc_options": {
+      "url": "https://www.acas.org.uk/disciplinary-procedure-step-by-step",
+      "name": "Acas: disciplinary procedure, step 1, understanding the options",
+      "page_date": "Last updated 4 December 2025"
     }
   },
   "unfair_dismissal": {

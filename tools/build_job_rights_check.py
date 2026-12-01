@@ -529,6 +529,7 @@ ALL_PAGES = [
     ("dismissal-letter-with-notice/", "Dismissal letter with notice: what Acas says it should include"),
     ("responding-to-a-grievance/", "Responding to an employee's grievance: the steps for employers"),
     ("disciplinary-investigation/", "Investigating before a disciplinary: the steps for employers"),
+    ("gross-misconduct/", "Gross misconduct: what it is and how to deal with it fairly"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -4740,7 +4741,7 @@ g_dl = f"""
 <li><b>The contract.</b> Acas says the employer may give more notice than the statutory minimum, but cannot give less. Give the contract's notice if it is longer.</li>
 <li><b>When it starts.</b> Acas says that if the contract does not say, notice starts the day after the employer tells the employee in person, and that notice given in writing starts when the employee has had a reasonable amount of time to read it.</li>
 <li><b>Pay.</b> Acas says an employee must be paid as normal for any time they work during notice. It says an employee could be entitled to payment in lieu of notice, meaning they stop work straight away but are still paid for the notice period, where the employer has written this into the contract or agreed it.</li>
-<li><b>Gross misconduct.</b> The Code says some acts, termed gross misconduct, may call for dismissal without notice for a first offence, but that a fair disciplinary process should always be followed first.</li>
+<li><b>Gross misconduct.</b> The Code says some acts, termed gross misconduct, may call for dismissal without notice for a first offence, but that a fair disciplinary process should always be followed first. See <a href="../gross-misconduct/">gross misconduct</a>.</li>
 </ul>
 
 <h2>The appeal</h2>
@@ -5043,6 +5044,121 @@ guide("disciplinary-investigation/",
                     f'<a href="{SRC["acas_investigation_meetings"]}" rel="noopener">step 4</a>, <a href="{SRC["acas_invest_5"]}" rel="noopener">step 5</a> and '
                     f'<a href="{SRC["acas_invest_6"]}" rel="noopener">step 6</a> (each last updated 24 June 2026), and the '
                     f'<a href="{SRC["acas_code"]}" rel="noopener">Acas Code of Practice on disciplinary and grievance procedures</a> (published 11 March 2015; paragraphs 5 to 9). Checked on {INV_CHECKED}.</p>'))
+
+
+# ----- Guide: gross misconduct (the employer's side) -----
+# Facts: Acas "Types of dismissal" (27 October 2026), "Step 1: understanding the options" and "Step 5: deciding on the
+# disciplinary outcome" (both 4 December 2025), the Acas Code (published 11 March 2015) paragraphs 3, 8, 22, 23 and 24,
+# read at about 23:15 UTC on 1 December 2026; Acas "Dismissals with and without notice" (27 October 2026) and GOV.UK
+# on holiday before leaving a job, read earlier the same day. The tick list and the tips are the site's own.
+GM_CHECKED = "1 December 2026"
+GM_JS = """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var L=['You have investigated and have the facts','You told the employee the allegations and evidence in writing','You held a meeting and let them bring a companion','A manager with authority decided, after the meeting','You looked at what was done in similar cases before','You will tell them the reasons, and their right of appeal, in writing'];
+$('gmgo').addEventListener('click',function(){
+  var miss=[];for(var i=0;i<L.length;i++){if(!$('gm'+i).checked)miss.push(L[i]);}
+  var out=$('gmout');
+  if(!miss.length){out.innerHTML='<div class="result"><div class="big">All six steps ticked</div><ul><li>Those are the steps the Acas Code and Acas describe. Put the outcome in writing: see the <a href="../dismissal-letter-with-notice/">dismissal letter</a> page.</li><li>Pay what is still owed: wages for work done, holiday not taken and expenses.</li></ul></div>';}
+  else{out.innerHTML='<div class="result warn"><div class="big">'+miss.length+' step'+(miss.length>1?'s':'')+' not done yet</div><ul><li>'+miss.join('</li><li>')+'</li><li>Acas says the employer must still carry out an investigation and a fair disciplinary procedure, even for gross misconduct.</li></ul></div>';}
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+"""
+g_gm = f"""
+<h1>Gross misconduct: what it is and how to deal with it fairly</h1>
+<p class="lead">Gross misconduct can justify dismissal without notice, even for a first offence. But Acas and the Acas Code are clear that a fair process still comes first. This page sets out what they say, with a tick list to check your steps. For employers in England, Scotland and Wales.</p>
+<dl class="facts">
+<div><dt>What it is</dt><dd>Something very serious, or with very serious effects</dd></div>
+<div><dt>First offence</dt><dd>Can lead to dismissal without notice</dd></div>
+<div><dt>The process</dt><dd>Investigation and a fair procedure, always</dd></div>
+<div><dt>Still owed</dt><dd>Pay for work done, holiday and expenses</dd></div>
+</dl>
+{shop.try_line(SITE_ID, "../")}
+
+<div class="card" id="gm-tool">
+<h2 style="margin-top:0">Check your steps</h2>
+<p>Tick what you have done.</p>
+<label><input type="checkbox" id="gm0"> You have investigated and have the facts</label>
+<label><input type="checkbox" id="gm1"> You told the employee the allegations and evidence in writing</label>
+<label><input type="checkbox" id="gm2"> You held a meeting and let them bring a companion</label>
+<label><input type="checkbox" id="gm3"> A manager with authority decided, after the meeting</label>
+<label><input type="checkbox" id="gm4"> You looked at what was done in similar cases before</label>
+<label><input type="checkbox" id="gm5"> You will tell them the reasons, and their right of appeal, in writing</label>
+<button id="gmgo" type="button">Check</button>
+<div id="gmout" aria-live="polite"></div>
+</div>
+<p>Nothing you tick leaves your phone or computer. The six steps are our own summary of the Acas pages below.</p>
+
+<h2>What gross misconduct is</h2>
+<ul>
+<li>Acas says: "Gross misconduct is when an employee has done something that's very serious or has very serious effects."</li>
+<li><b>Acas's examples:</b> fraud, physical violence, "gross negligence" (a serious lack of care to their duties or other people) and serious insubordination, for example refusing to take reasonable orders from a supervisor.</li>
+<li><b>It depends on the workplace.</b> Acas says what is seen as gross misconduct can depend on the organisation, and that an organisation might have its own policy or rules with other examples.</li>
+<li><b>Put examples in your rules.</b> The Code says: "Disciplinary rules should give examples of acts which the employer regards as acts of gross misconduct." Its examples include theft or fraud, physical violence, gross negligence or serious insubordination.</li>
+</ul>
+
+<h2>Dismissal without notice, after a fair process</h2>
+<ul>
+<li><b>A first offence.</b> The Code says some acts, termed gross misconduct, "may call for dismissal without notice for a first offence".</li>
+<li><b>But follow the process.</b> It also says "a fair disciplinary process should always be followed, before dismissing for gross misconduct". Acas says that even where there has been gross misconduct, the employer must still carry out an investigation and a fair disciplinary procedure.</li>
+<li><b>Then the decision.</b> Acas says the employer might then decide on dismissal without notice or pay in lieu of notice. The Code says only a manager with the authority to dismiss should take the decision.</li>
+<li><b>Fair and consistent.</b> Acas says the outcome should be based on the findings from the investigation and meetings, what is fair and reasonable, and what the organisation has done in similar cases before. The Code says what is reasonable depends on all the circumstances of the case.</li>
+<li><b>The steps.</b> See <a href="../disciplinary-investigation/">investigating before a disciplinary</a>, the <a href="../disciplinary-meeting-invitation-letter/">meeting invitation letter</a> and <a href="../how-to-dismiss-an-employee-fairly/">how to dismiss an employee fairly</a>.</li>
+</ul>
+
+<h2>Suspension while you investigate</h2>
+<ul>
+<li>The Code says a suspension with pay should be as brief as possible, kept under review, and made clear that it is not a disciplinary action. See <a href="../suspended-from-work/">suspension from work</a>.</li>
+</ul>
+
+<h2>Pay when someone is dismissed</h2>
+<ul>
+<li><b>Notice.</b> Acas says that if the employee has done something serious enough to justify dismissal for gross misconduct, they would not be entitled to the statutory notice period or any payment for it.</li>
+<li><b>What is still owed.</b> Acas says the employer must still pay for work not yet paid for, holiday built up and expenses owed.</li>
+<li><b>Holiday.</b> GOV.UK says: "Employers must pay for untaken statutory leave, even if the worker is dismissed for gross misconduct." Work it out with the <a href="../holiday-pay-calculator/">holiday pay calculator</a>.</li>
+</ul>
+
+<h2>Why it matters</h2>
+<ul>
+<li>The Code's foreword says a tribunal can adjust an award by up to 25 per cent for an unreasonable failure to follow it.</li>
+<li>From 1 January 2027 the time in a job for unfair dismissal protection is due to fall to 6 months. See <a href="../employers-unfair-dismissal-2027/">what the change means for employers</a>.</li>
+</ul>
+
+<h2>Our own tips</h2>
+<ul>
+<li>List your examples of gross misconduct in your rules now, before you need them, and make sure staff have seen them.</li>
+<li>Keep the investigation and the decision with different people where you can.</li>
+<li>Write down why the act was serious enough, and what you considered in the employee's favour.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "The Code says a fair disciplinary process should always come before a dismissal for gross misconduct, and that the employee should be told the reasons and their right of appeal. So the writing is the same as any fair dismissal: the invitation, notes of the meeting, the outcome letter and the appeal.", ["Letter: invitation to a formal meeting, with the right to be accompanied", "Formal meeting notes", "Fair dismissal checklist to tick through before any decision", "Letter: appeal meeting"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>A full list</b> of what counts as gross misconduct. Acas says it can depend on the organisation.</li>
+<li><b>Set wording</b> for the rules or for a dismissal letter without notice.</li>
+</ul>
+"""
+faq_gm = [
+    ("What counts as gross misconduct?",
+     "Acas says gross misconduct is when an employee has done something that's very serious or has very serious effects. Its examples are fraud, physical violence, gross negligence and serious insubordination. The Acas Code adds theft, and says disciplinary rules should give examples."),
+    ("Can I dismiss someone on the spot for gross misconduct?",
+     "Not without a fair process. The Acas Code says gross misconduct may call for dismissal without notice for a first offence, but that a fair disciplinary process should always be followed first. Acas says the employer must still investigate."),
+    ("Do I have to pay notice for gross misconduct?",
+     "Acas says an employee dismissed for gross misconduct would not be entitled to the statutory notice period or any payment for it, but the employer must still pay for work not yet paid for, holiday built up and expenses owed."),
+    ("Do I pay holiday to someone dismissed for gross misconduct?",
+     "Yes. GOV.UK says employers must pay for untaken statutory leave, even if the worker is dismissed for gross misconduct."),
+]
+guide("gross-misconduct/",
+      "Gross misconduct: what it is and how to deal with it fairly",
+      "For employers: what Acas and the Acas Code say gross misconduct is, the examples, dismissal without notice after a fair process, suspension, and the pay still owed. With a tick list of the steps.",
+      g_gm, faq_gm, [], GM_JS, checked=GM_CHECKED,
+      sources_html=(f'<p>Sources: Acas on <a href="{SRC["acas_types_dismissal"]}" rel="noopener">types of dismissal</a> (27 October 2026), '
+                    f'<a href="{SRC["acas_notice"]}" rel="noopener">dismissals with and without notice</a> (27 October 2026), '
+                    f'<a href="{SRC["acas_disc_options"]}" rel="noopener">understanding the options</a> and <a href="{SRC["acas_disc_outcome"]}" rel="noopener">deciding on the disciplinary outcome</a> (both 4 December 2025); '
+                    f'GOV.UK on <a href="{SRC["govuk_holiday_leaving"]}" rel="noopener">holiday before leaving a job</a>; and the '
+                    f'<a href="{SRC["acas_code"]}" rel="noopener">Acas Code of Practice on disciplinary and grievance procedures</a> (published 11 March 2015; its foreword and paragraphs 3, 8, 22, 23 and 24). Checked on {GM_CHECKED}.</p>'))
 
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
@@ -10477,6 +10593,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="gross-misconduct/"><b>Gross misconduct</b>For employers: what it is, the examples, dismissal without notice after a fair process, and the pay still owed. With a tick list.</a>
 <a href="disciplinary-investigation/"><b>Investigating before a disciplinary</b>For employers: who investigates, meetings, witnesses, the report and what comes next, from the Acas guide and Code.</a>
 <a href="responding-to-a-grievance/"><b>Responding to a grievance</b>For employers: the meeting within 5 working days, the right to a companion, the written decision and the appeal, with a date tool.</a>
 <a href="dismissal-letter-with-notice/"><b>Dismissal letter with notice</b>For employers: the reasons, end date, notice and right of appeal Acas says to give in writing, the legal minimum notice and pay in lieu. With the kit's letter.</a>

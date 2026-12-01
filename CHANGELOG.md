@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 1 Dec 2026, 23:11 UTC: Job Rights Check page on gross misconduct
+
+- **New page for small employers:** [Gross misconduct](https://jobrightscheck.co.uk/gross-misconduct/). Read today on Acas and in the Acas Code: what gross misconduct is, the examples, that rules should list examples, that it can mean dismissal without notice for a first offence but only after a fair process, suspension, and the pay still owed (work done, holiday and expenses).
+- A free tick list checks six steps before a decision. It and our tips are marked as ours.
+- It ends with four kit files. Linked from the home page, every page's list and the dismissal letter page. Proofread and tried at phone size.
+- Next for Job Rights Check: dismissing for poor performance (capability).
+
 ## 1 Dec 2026, 23:09 UTC: Fair Notice page for landlords facing a rent tribunal
 
 - **New page for landlords:** [When a tenant takes your rent increase to the tribunal](https://fairnoticecheck.co.uk/rent-tribunal-landlord-evidence/). Read today on GOV.UK and Form 4A: the landlord can reply on form MR2 within 28 days, rents actually agreed for similar homes count most, the decision is often made on the papers, the tenant never pays more than the rent first proposed, when the new rent starts, and appeals.

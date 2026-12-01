@@ -365,6 +365,20 @@
       "page_date": "October 2025, on its first page",
       "read": "2026-12-01",
       "how_read": "read in a browser, word for word"
+    },
+    "aberdeen_guide": {
+      "url": "https://sites.aberdeencity.gov.uk/sites/default/files/2026-10/AVL%20Expanded%20Guide%2012pp%20A4%20Oct%202026_web.pdf",
+      "name": "Aberdeen City Council: Guide to the Aberdeen Visitor Levy (PDF, 12 pages)",
+      "page_date": "no date printed on its pages; the file name says October 2026",
+      "read": "2026-12-01",
+      "how_read": "read in a browser, word for word"
+    },
+    "aberdeen_faq": {
+      "url": "https://sites.aberdeencity.gov.uk/sites/default/files/2026-09/Visitor%20Levy%20%E2%80%93%20Frequently%20Asked%20Questions%20for%20Website%20%E2%80%93%20As%20of%2014.09.2026.pdf",
+      "name": "Aberdeen City Council: Visitor Levy, Frequently Asked Questions (PDF)",
+      "page_date": "last updated 14 September 2026, on its first page",
+      "read": "2026-12-01",
+      "how_read": "read in a browser, word for word"
     }
   },
   "scotland_overall": {
@@ -647,6 +661,8 @@
       "aberdeen_main",
       "aberdeen_timeline",
       "aberdeen_transitional",
+      "aberdeen_guide",
+      "aberdeen_faq",
       "visitscotland"
     ],
     "rate_percent": 7,
@@ -675,7 +691,32 @@
       "nights": "The visitor levy applies to each night of paid accommodation starting on or after 1 April 2027.",
       "changes": "If a booking is re-booked or materially amended on or after 1 October 2026, these rules use the date of the amendment or new contract rather than the original booking date.",
       "material": "A material amendment means a change to the dates of stay, number of rooms or price.",
-      "evidence": "Accommodation providers must keep evidence of booking and payment dates, such as booking confirmations and receipts, and apply the rules consistently."
+      "evidence": "Accommodation providers must keep evidence of booking and payment dates, such as booking confirmations and receipts, and apply the rules consistently.",
+      "faq_responsible": "This means the provider is responsible for charging, collecting, reporting and remitting the levy to the local authority, even where bookings are taken through agents or platforms.",
+      "faq_payable": "The levy becomes payable when the visitor takes entry to the accommodation for a chargeable night. In practice, payment may be taken in advance, at check-in or at check-out, provided the visitor was told the total price including the levy at the point of booking.",
+      "faq_cancel": "If a booking is cancelled and the visitor does not stay, the visitor levy must not be remitted and any levy collected should be refunded. If no levy was collected before cancellation, nothing is due.",
+      "faq_refund_later": "Where a stay has taken place but a refund or adjustment is later made, providers should keep clear records and follow Aberdeen City Council guidance once published.",
+      "faq_long": "In Aberdeen, the levy applies for the full length of a chargeable stay, unless an exemption applies. Aberdeen has not adopted a cap on the number of chargeable nights.",
+      "faq_portion": "The accommodation portion is the amount reasonably attributable to providing overnight accommodation. It excludes meals, drinks, parking, entertainment, transport and other non-accommodation items. Providers must make a reasonable apportionment where charges are bundled.",
+      "faq_agent": "Where the third party acts only as an agent or facilitator, the levy should be calculated on the accommodation price for the stay, excluding separately identifiable non-accommodation items. It should not simply be calculated on the net amount received after commission.",
+      "faq_resale": "Where accommodation is sold to a third party for onward resale, current Scottish Government information indicates that the levy is calculated on the first sale price.",
+      "faq_third_party": "A third party may collect, report or pay the levy on behalf of the accommodation provider only where appropriate arrangements are in place and, where required, agreed by the local authority.",
+      "faq_holds": "Provisional holds, options or flexible allocations would not qualify unless the specific booking details were fixed before 1 October 2026.",
+      "faq_invoice": "Regulations may require invoices to show the accommodation charge and the visitor levy separately. Aberdeen guidance expects clear price transparency so visitors can see how the total price is made up.",
+      "faq_records": "Records supporting visitor levy returns must be kept for five years from the date the return is made, unless a different period is specified by the local authority. This applies to providers and any agents acting on their behalf.",
+      "faq_vat": "For VAT-registered accommodation providers, where an amount equivalent to the visitor levy is included in the charge for overnight accommodation, it has the same VAT liability as the accommodation itself. For providers who are not VAT-registered, VAT is not charged, but the levy still counts towards taxable turnover for VAT registration purposes.",
+      "faq_vat_line": "The levy can be shown as a separate line, but VAT must still be calculated on it at the same rate as the accommodation.",
+      "faq_not_tax_advice": "It is not tax advice. VAT treatment can depend on individual circumstances, and businesses should seek advice from HMRC or a qualified tax adviser where required.",
+      "faq_wrong": "Local authorities have powers to request information, assess liabilities, and impose penalties for non-compliance. There are also review and appeal routes. Aberdeen will publish clear processes for corrections and disputes.",
+      "faq_shown": "Visitors must be told the total price including the levy at the point of booking. The levy may be shown separately but must not be hidden or added unexpectedly later.",
+      "faq_more": "Further guidance will be published ahead of April 2027.",
+      "g_calc": "The Visitor Levy is calculated at 7% of the eligible accommodation charge before VAT, for each occupied night.",
+      "g_commission": "Where an intermediary acts as an agent, the levy is calculated on the eligible accommodation price before VAT, including any commission that forms part of that price. It is not calculated only on the net amount received by the accommodation provider after commission.",
+      "g_complimentary": "For example, no Levy is due on a genuinely complimentary room. Some visitors may also qualify for an exemption but will need to pay the Levy first and claim a refund.",
+      "g_advise": "Advise the traveller that the levy will normally need to be paid and that an application for a refund can then be made to Aberdeen City Council, with evidence of eligibility.",
+      "g_disability": "If you receive a qualifying disability-related benefit, you may be exempt from the Aberdeen Visitor Levy. Someone staying with you in the same accommodation may also be exempt. The levy normally cannot be deducted when you book; you will need to reclaim it from Aberdeen City Council after your stay.",
+      "g_toolkit": "Providers should avoid offering legal or tax advice, interpreting individual eligibility or promising that levy funding will support a particular project.",
+      "g_pack": "This pack provides general information for corporate travel buyers and travel-trade partners. It does not constitute legal or tax advice."
     },
     "covered": [
       "hotels",
@@ -690,14 +731,14 @@
       "caravan and camp sites"
     ],
     "official_pages_do_not_say": [
-      "The share a host may keep for costs. VisitScotland's page says Aberdeen hosts keep a percentage but gives no figure.",
+      "The share a host may keep for costs. VisitScotland's page says Aberdeen hosts keep a percentage but gives no figure, and the council's questions and answers of 14 September 2026 do not mention it.",
       "The exact return deadlines. The council says it will publish them before the first return is due.",
-      "How long records must be kept.",
-      "Penalties."
+      "Which disability benefits count for the exemption, and how a visitor claims the money back. The council's guide says to check its current visitor guidance.",
+      "What to do when a guest who has stayed is later refunded. The council's questions and answers say to keep clear records and follow its guidance once published.",
+      "Penalty amounts, and how to correct a return or dispute one. The questions and answers say Aberdeen will publish clear processes for corrections and disputes."
     ],
     "still_to_read": [
-      "The council's information for visitors, which it says lists who is exempt and how to claim a refund. It was not linked from the council's levy page on 1 December 2026.",
-      "The council's 'Guide to the Aberdeen Visitor Levy' (a PDF dated October 2026) and its questions and answers of 14 September 2026."
+      "The council's information for visitors, which it says lists who is exempt and how to claim a refund. It was not linked from the council's levy page on 1 December 2026."
     ],
     "council_examples": [
       {
@@ -728,6 +769,48 @@
         "first_night": "5 June 2027",
         "levy": "Yes - the amendment date replaces the original booking date"
       }
+    ],
+    "records_years": 5,
+    "council_example": {
+      "_note": "From the worked example in the council's Guide to the Aberdeen Visitor Levy. Figures copied from its table.",
+      "rows": [
+        [
+          "Eligible accommodation charge",
+          "£100.00",
+          "£20.00",
+          "£120.00"
+        ],
+        [
+          "Visitor levy, 7% of the £100 accommodation charge",
+          "£7.00",
+          "£1.40",
+          "£8.40"
+        ],
+        [
+          "Breakfast, shown as its own item",
+          "£15.00",
+          "£3.00",
+          "£18.00"
+        ]
+      ],
+      "total_paid_by_guest": "£146.40",
+      "to_the_council": "£7.00",
+      "to_hmrc_vat": "£24.40"
+    },
+    "faq_example": {
+      "_note": "From 'Common scenarios (illustrative)' in the council's questions and answers: a VAT-registered hotel.",
+      "room_before_vat": "£100",
+      "levy": "£7",
+      "vat_applies_to": "£107",
+      "vat": "£21.40",
+      "total_paid": "£128.40",
+      "levy_sent": "£7"
+    },
+    "materials_for_hosts": [
+      "a digital information pack",
+      "a window decal",
+      "a counter display",
+      "an information display covering disability-related exemptions"
     ]
   },
   "stirling": {
@@ -1185,7 +1268,7 @@
   "not_read_yet": [
     "visitorlevy.scot itself (the national service for returns).",
     "Edinburgh's penalty framework page.",
-    "Aberdeen's 'Guide to the Aberdeen Visitor Levy' (PDF), its questions-and-answers PDF and its information for visitors.",
+    "Aberdeen's information for visitors (who is exempt). Its guide and its questions and answers were read on 1 Dec 2026.",
     "Stirling's final scheme PDF and its information-for-providers PDF.",
     "England: the House of Commons debate of 13 April 2026 on registering short-term holiday lets (Hansard would not open for the lab's reader)."
   ],
@@ -1296,6 +1379,8 @@
       "glasgow_providers",
       "glasgow_user_guide",
       "aberdeen_main",
+      "aberdeen_guide",
+      "aberdeen_faq",
       "stirling_details",
       "stirling_providers",
       "wdc_main",
@@ -1354,6 +1439,7 @@
       "visitscotland",
       "aberdeen_main",
       "aberdeen_timeline",
+      "aberdeen_faq",
       "stirling_providers",
       "glasgow_timeline",
       "glasgow_user_guide",
@@ -1455,9 +1541,10 @@
     "official_pages_do_not_say": [
       "Whether a return must be sent when there were no stays, anywhere but Aberdeen. Aberdeen City Council says a nil return is needed. Edinburgh's guide and the Welsh pages we read do not use the words.",
       "The exact return deadlines for Aberdeen, Stirling and West Dunbartonshire, and Glasgow's after the first quarter. Aberdeen says it will publish its dates before the first return is due. Glasgow's User Guide gives the first quarter only.",
-      "How long records must be kept in Aberdeen and West Dunbartonshire. VisitScotland's FAQs give at least five years as good practice.",
+      "How long records must be kept in West Dunbartonshire. VisitScotland's FAQs give at least five years as good practice.",
       "Edinburgh's penalty amounts. The guide says the agreed penalties are on the council's website, and we have not read that page yet.",
       "Glasgow's penalty amounts. Its User Guide, dated October 2025, says it will be revised once the rate of penalties has been approved.",
+      "Aberdeen's penalty amounts. Its questions and answers of 14 September 2026 say it will publish clear processes for corrections and disputes.",
       "Penalty amounts in Wales. The Welsh Government page says guidance on penalties and fines is being prepared.",
       "The name of the Welsh online service, or whether a return can be sent on paper.",
       "An official layout for a host's own records. No page we read gives one."

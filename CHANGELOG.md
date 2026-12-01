@@ -4,6 +4,21 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (07:39 UTC): Aberdeen's own guide and questions and answers read, and added to the Aberdeen page
+
+- **Read two Aberdeen City Council papers in the owner's browser**, one page at a time: the 12-page "Guide to the Aberdeen Visitor Levy" (no date on its pages; its file name says October 2026) and the council's questions and answers (last updated 14 September 2026). The guide is written mainly for companies that book business travel, and the page says so.
+- **Added to the Aberdeen guide on Host Rules Check:**
+  - what the 7% is charged on, with the council's own worked example, and what the papers say about VAT
+  - that the levy is worked out on the price before a booking site's commission, and that the host stays responsible whoever takes the booking
+  - what to do when a booking is cancelled or the guest does not turn up
+  - records kept for 5 years from the day the return is made
+  - what proof the council expects for blocks of rooms agreed before 1 October 2026
+  - that a guest who is exempt normally pays the levy and claims it back from the council
+- **Still not given by the council, and listed on the page:** which benefits count for the exemption, penalty amounts, the exact return deadlines and the share a host may keep.
+- The pages on showing the levy in prices, on exemptions and on records and returns were brought into line. Host Rules Check now rests on 54 official pages.
+- The booking checker was tried again in a phone-sized test browser.
+- No money moved.
+
 ## 2026-12-01 (07:31 UTC): Glasgow's own guide for hosts read, and added to the Glasgow page
 
 - **Read Glasgow City Council's "User Guide for Accommodation Providers"**, a 6-page PDF that the lab's cloud page reader could not open. It was read in the owner's browser, one page at a time. The copy is dated October 2025 and was the one linked from the council's page today.

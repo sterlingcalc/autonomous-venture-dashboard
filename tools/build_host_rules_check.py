@@ -404,12 +404,28 @@ AB_P = {
 ab_examples = "\n".join(f'<tr><td>{e(r["what"])}</td><td>{e(r["booked"])}</td><td>{e(r["paid"])}</td><td>{e(r["first_night"])}</td><td class="n" style="white-space:normal">{e(r["levy"])}</td></tr>' for r in AB["council_examples"])
 ab_body = f"""<h1>Aberdeen visitor levy: what hosts must do before {day(AB["start"])}</h1>
 <p class="lead">Aberdeen's visitor levy starts on {day(AB["start"])}. At {AB["rate_percent"]}% of the accommodation cost before VAT it is the highest of the five rates on VisitScotland's list of approved schemes, and it is charged for every night. Bookings taken since {day(AB["bookings_from"])} for stays after the start day already count.</p>
-{facts_dl([("Rate", "7% of the accommodation cost, before VAT"), ("Starts", day(AB["start"])), ("Bookings that count", "Made on or after " + day(AB["bookings_from"]) + ", and earlier ones with nothing paid before then"), ("Limit on nights", "None: every night"), ("Returns", "Every 3 months, within 30 days"), ("First return", "July 2027")])}
+{facts_dl([("Rate", "7% of the accommodation cost, before VAT"), ("Starts", day(AB["start"])), ("Bookings that count", "Made on or after " + day(AB["bookings_from"]) + ", and earlier ones with nothing paid before then"), ("Limit on nights", "None: every night"), ("Returns", "Every 3 months, within 30 days"), ("First return", "July 2027"), ("Keep records", "5 years from the day the return is made")])}
 {booking_tool(AB_P)}
 <h2 id="summary">The levy in the council's words</h2>
 {says(AB_C, AQ["summary"])}
 {says("On nights", AQ["every_night"])}
 {says("The council approved it in 2025", AQ["approved"])}
+<p>The council has also put out two papers, both read for this page on {CHECKED}: a {a("aberdeen_guide", "Guide to the Aberdeen Visitor Levy")} (a 12-page PDF with no date on its pages; its file name says October 2026) and a set of {a("aberdeen_faq", "questions and answers")} (a PDF last updated 14 September 2026). The guide is written mainly for companies that book business travel. It says of itself: "{e(AQ["g_pack"])}" The council says it will update its web page before 1 April 2027, so check that page too before you rely on either paper.</p>
+<h2 id="charged-on">What the 7% is charged on</h2>
+<p>The guide says: "{e(AQ["g_calc"])}" The questions and answers explain the part that counts: "{e(AQ["faq_portion"])}"</p>
+<p>On long stays they say: "{e(AQ["faq_long"])}"</p>
+<p>The guide's own worked example:</p>
+<div class="tablewrap"><table style="min-width:0">
+<thead><tr><th>Item</th><th>Before VAT</th><th>VAT (20%)</th><th>Total</th></tr></thead>
+<tbody>
+{"".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in r) + "</tr>" for r in AB["council_example"]["rows"])}
+<tr><td><b>Total paid by the visitor</b></td><td></td><td></td><td><b>{e(AB["council_example"]["total_paid_by_guest"])}</b></td></tr>
+<tr><td>Visitor levy due to Aberdeen City Council</td><td></td><td></td><td>{e(AB["council_example"]["to_the_council"])}</td></tr>
+<tr><td>VAT due to HMRC</td><td></td><td></td><td>{e(AB["council_example"]["to_hmrc_vat"])}</td></tr>
+</tbody></table></div>
+<p>So in the council's example the levy is worked out on the £100 for the room only, and VAT is then added to the levy. The questions and answers give the same sum without the breakfast: a room at {e(AB["faq_example"]["room_before_vat"])} before VAT, levy {e(AB["faq_example"]["levy"])}, VAT on {e(AB["faq_example"]["vat_applies_to"])} of {e(AB["faq_example"]["vat"])}, total paid {e(AB["faq_example"]["total_paid"])}, and {e(AB["faq_example"]["levy_sent"])} sent to the council. Our <a href="../visitor-levy-calculator/">levy calculator</a> does the first sum for your own prices.</p>
+<h3 id="vat">VAT</h3>
+<p>The questions and answers say: "{e(AQ["faq_vat"])}" And on the bill: "{e(AQ["faq_vat_line"])}" They also say of their own VAT answers: "{e(AQ["faq_not_tax_advice"])}"</p>
 <h2 id="which-bookings">Which bookings count</h2>
 {says(AB_C, AQ["bookings_rule"])}
 <p>Older bookings are protected only if money changed hands in time:</p>
@@ -424,21 +440,41 @@ ab_body = f"""<h1>Aberdeen visitor levy: what hosts must do before {day(AB["star
 <tr><th>Booking</th><th>Booked</th><th>Paid</th><th>First night</th><th>Does the levy apply?</th></tr>
 {ab_examples}
 </table></div>
+<p><b>If you hold blocks of rooms for a company or a tour operator.</b> The questions and answers set out what proof the council expects before a block agreed before {day(AB["bookings_from"])} is left out of the levy: fixed dates, a fixed number of rooms, a fixed price for each night, and a payment made before that day that is tied to those rooms and cannot be refunded. They say: "{e(AQ["faq_holds"])}" Read questions 13 and 13A in the {a("aberdeen_faq", "questions and answers")} before you treat a block as outside the levy.</p>
 <h2 id="covered">Which places to stay are covered</h2>
 {ul(AB["covered"])}
 {says("Small hosts are not left out", AQ["vat"])}
+<h2 id="booking-sites">Booking sites and agents</h2>
+<p>The host stays responsible whoever takes the booking. The questions and answers say the accommodation provider is the liable person in law: "{e(AQ["faq_responsible"])}"</p>
+<p><b>Commission.</b> The guide says: "{e(AQ["g_commission"])}" The questions and answers put it this way: "{e(AQ["faq_agent"])}"</p>
+<p><b>If you sell rooms to a company that sells them on.</b> "{e(AQ["faq_resale"])}"</p>
+<p><b>Can a booking site send the levy in for you?</b> "{e(AQ["faq_third_party"])}" They add that this does not take away the host's own legal responsibility.</p>
+<h2 id="cancellations">Cancellations, no-shows and refunds</h2>
+<p>The questions and answers say: "{e(AQ["faq_payable"])}"</p>
+<ul>
+<li><b>The booking is cancelled, or the guest does not turn up.</b> "{e(AQ["faq_cancel"])}"</li>
+<li><b>The guest stayed and you refund them later.</b> "{e(AQ["faq_refund_later"])}"</li>
+</ul>
 <h2 id="what-to-do">What you must do as a host</h2>
 <ul>
-<li><b>Show the full price when the guest books.</b> "{e(AQ["price_shown"])}"</li>
+<li><b>Show the full price when the guest books.</b> "{e(AQ["price_shown"])}" The questions and answers add: "{e(AQ["faq_shown"])}"</li>
+<li><b>Make the bill clear.</b> "{e(AQ["faq_invoice"])}"</li>
 <li><b>Send your first return and payment in July 2027.</b> "{e(AQ["first_return"])}"</li>
 <li><b>Then every 3 months.</b> "{e(AQ["returns"])}"</li>
 <li><b>Send a return even with no stays.</b> "{e(AQ["nil_return"])}"</li>
 <li><b>Send it within 30 days.</b> "{e(AQ["window"])}"</li>
 <li><b>Keep proof of booking and payment dates.</b> "{e(AQ["evidence"])}"</li>
+<li><b>Keep your records for 5 years.</b> "{e(AQ["faq_records"])}"</li>
+<li><b>Do not judge exemptions yourself.</b> The guide's notes for hosts say: "{e(AQ["g_toolkit"])}"</li>
 </ul>
-<p>More is coming from the council. It says: "{e(AQ["more_to_come"])}"</p>
+<p><b>If you get it wrong.</b> The questions and answers say: "{e(AQ["faq_wrong"])}" They give no penalty amounts.</p>
+<p>The guide lists things the council plans to offer hosts: {", ".join(AB["materials_for_hosts"][:-1])} and {AB["materials_for_hosts"][-1]}. It says how to order them will be given separately.</p>
+<p>More is coming from the council. It says: "{e(AQ["more_to_come"])}" The questions and answers end: "{e(AQ["faq_more"])}"</p>
 <h2 id="who-does-not-pay">Who does not pay</h2>
-<p>The council says some visitors and stays are exempt, and that its information for visitors explains which and how to claim a refund. We could not find that page linked from the council's {a("aberdeen_main", "visitor levy page")} on {CHECKED}, so the list is not given here. The council gives an email address for questions about exemptions on that page.</p>
+<p>In Aberdeen a guest who is exempt normally pays the levy and claims it back from the council. The host does not normally take it off the bill. The council's {a("aberdeen_guide", "Guide to the Aberdeen Visitor Levy")} says, in wording written for visitors: "{e(AQ["g_disability"])}"</p>
+<p>For a guest who asks you about it, the guide suggests: "{e(AQ["g_advise"])}"</p>
+<p>It also says not all stays are treated the same: "{e(AQ["g_complimentary"])}"</p>
+<p>The guide does not list which benefits count. The council says its information for visitors explains who is exempt and how to claim a refund. We could not find that page linked from the council's {a("aberdeen_main", "visitor levy page")} on {CHECKED}, so the list is not given here. The council gives an email address for questions about exemptions on that page.</p>
 {not_said(AB)}"""
 ab_faq = [
     ("When does the Aberdeen visitor levy start?", f"On {day(AB['start'])}. Aberdeen City Council says bookings made on or after {day(AB['bookings_from'])} for stays from {day(AB['start'])} will be subject to the levy, unless an exemption applies."),
@@ -448,6 +484,10 @@ ab_faq = [
     ("How often do I send a return in Aberdeen?", "The council says the first return and payment are due in July 2027, covering stays in April, May and June 2027, and after that every three months, in July, October, January and April."),
     ("Do I send a return if I had no guests?", "Yes. The council says that if you have had no stays you must still submit a return showing no stays, known as a nil return."),
     ("Does the levy apply if I am not registered for VAT?", "Yes. The council says the levy applies whether or not the accommodation provider is registered for VAT."),
+    ("Is the Aberdeen levy worked out before or after a booking site's commission?", "Before. The council's guide says that where an intermediary acts as an agent, the levy is calculated on the eligible accommodation price before VAT, including any commission that forms part of that price, and not only on the net amount the accommodation provider receives after commission."),
+    ("What happens to the levy if a guest cancels a booking in Aberdeen?", "The council's questions and answers of 14 September 2026 say that if a booking is cancelled and the visitor does not stay, the levy must not be remitted and any levy collected should be refunded. If no levy was collected before the cancellation, nothing is due."),
+    ("How long must I keep visitor levy records in Aberdeen?", "The council's questions and answers say records supporting visitor levy returns must be kept for five years from the date the return is made, unless a different period is specified by the local authority."),
+    ("Can a guest with a disability benefit have the Aberdeen levy taken off the bill?", "Not normally. The council's guide says a visitor who receives a qualifying disability-related benefit may be exempt, but the levy normally cannot be deducted at booking and is reclaimed from Aberdeen City Council after the stay. The guide does not list which benefits count."),
 ]
 guide("aberdeen-visitor-levy/", "Aberdeen visitor levy for hosts: 7% from 1 April 2027, and the deposit rule",
       "Plain guide for Aberdeen hosts and short-term let owners: the 7% visitor levy from 1 April 2027, the rule on bookings and deposits taken before 1 October 2026, and return dates. Free booking checker.",
@@ -1167,7 +1207,7 @@ sl_body = f"""<h1>Showing the visitor levy in your prices, on booking sites and 
 <tbody>
 <tr><td><a href="../edinburgh-visitor-levy/">Edinburgh</a></td><td>The council's guide repeats the national wording: "{e(EQ["price_shown"])}". It also says: "{e(EQ["no_billing_rules"])}"</td></tr>
 <tr><td><a href="../glasgow-visitor-levy/">Glasgow</a></td><td>The council's User Guide (October 2025) says: "{e(GQ["ug_advise"])}" It gives no layout for a bill.</td></tr>
-<tr><td><a href="../aberdeen-visitor-levy/">Aberdeen</a></td><td>"{e(AQ["price_shown"])}"</td></tr>
+<tr><td><a href="../aberdeen-visitor-levy/">Aberdeen</a></td><td>"{e(AQ["price_shown"])}" The council's {a("aberdeen_faq", "questions and answers")} (14 September 2026) add: "{e(AQ["faq_shown"])}" On bills: "{e(AQ["faq_invoice"])}"</td></tr>
 <tr><td><a href="../stirling-visitor-levy/">Stirling</a></td><td>"{e(SQ["price_shown"])}"</td></tr>
 <tr><td><a href="../west-dunbartonshire-visitor-levy/">West Dunbartonshire</a></td><td>The council's main page and its page for businesses do not say. The page for businesses points hosts to VisitScotland's FAQs.</td></tr>
 <tr><td><a href="../cardiff-visitor-levy/">Cardiff</a></td><td>Wales has its own rules. See the next section.</td></tr>
@@ -1200,6 +1240,7 @@ sl_body = f"""<h1>Showing the visitor levy in your prices, on booking sites and 
 <li>On the site's commission: "{e(SLQ["faq_commission"])}". Check your council's guide before you work out the levy on a booking that carries commission.</li>
 </ul>
 <p>Edinburgh's guide notes that "{e(EQ["ota_calc"])}". So look at each site's settings, and check the price a guest is shown there.</p>
+<p>Aberdeen's {a("aberdeen_guide", "Guide to the Aberdeen Visitor Levy")} is plain on commission: "{e(AQ["g_commission"])}"</p>
 <p><b>Wales.</b> {WG2}: "{e(WAQ["platform"])}" "{e(WAQ["platform_check"])}"</p>
 <h2 id="vat">VAT and the bill</h2>
 <p><b>Scotland.</b> For a VAT-registered host, {VS}: "{e(SLQ["faq_vat"])}" For a host who is not VAT-registered they add: "{e(SLQ["faq_turnover"])}"</p>
@@ -1209,6 +1250,8 @@ sl_body = f"""<h1>Showing the visitor levy in your prices, on booking sites and 
 <ul>
 <li><b>Wales.</b> "{e(WAQ["refund_intro"])}" {" or ".join(WA["refund_if"])}. "{e(WAQ["no_refund_after"])}"</li>
 <li><b>Scotland.</b> {VS}: "{e(SLQ["faq_refund_vat"])}" They also say: "{e(SLQ["faq_duplicate"])}"</li>
+<li><b>Aberdeen.</b> The council's {a("aberdeen_faq", "questions and answers")} (14 September 2026) say: "{e(AQ["faq_cancel"])}"</li>
+<li><b>Glasgow.</b> The council's User Guide (October 2025) says: "{e(GQ["ug_cancel"])}"</li>
 </ul>
 <h2 id="example">One price, shown two ways</h2>
 <p>A made-up example. A host in Edinburgh who is not VAT-registered lets a flat for 2 nights at £100 a night. The levy is 5% of £200, which is £10. Either of these shows the guest the full price when they book:</p>
@@ -1243,19 +1286,19 @@ guide("showing-the-visitor-levy-in-your-prices/", "Showing the visitor levy in y
 
 # ---------- Exemptions and refunds, side by side ----------
 # Built only from what each place's own section of facts.json already holds. No new facts live here.
-EX_SOURCES = ["edin_exemptions", "edin_guide", "glasgow_visitors", "glasgow_user_guide", "aberdeen_main", "stirling_exemptions", "wdc_scheme", "wdc_visitors",
+EX_SOURCES = ["edin_exemptions", "edin_guide", "glasgow_visitors", "glasgow_user_guide", "aberdeen_main", "aberdeen_guide", "aberdeen_faq", "stirling_exemptions", "wdc_scheme", "wdc_visitors",
               "wales_who_pays", "wales_check", "cardiff_council"]
 five = ", ".join(GL["benefits_that_get_it_back"][:-1]) + " or " + GL["benefits_that_get_it_back"][-1]
 ex_body = f"""<h1>Visitor levy exemptions and refunds: who does not pay, place by place</h1>
 <p class="lead">In Scotland a host does not usually take the levy off the bill. A guest who is exempt because of a benefit pays it and claims it back from the council. Wales works differently: some stays carry no levy at all. This page puts the rules side by side, from the official pages read on {CHECKED}.</p>
-{facts_dl([("Edinburgh", "Pay, then claim back from the council"), ("Glasgow", "Claim within a calendar month of the stay"), ("Stirling", "Hosts cannot apply any exemption"), ("West Dunbartonshire", "Pay, then ask the council"), ("Aberdeen", "List not on the page we read"), ("Wales", "Some stays carry no levy")])}
+{facts_dl([("Edinburgh", "Pay, then claim back from the council"), ("Glasgow", "Claim within a calendar month of the stay"), ("Stirling", "Hosts cannot apply any exemption"), ("West Dunbartonshire", "Pay, then ask the council"), ("Aberdeen", "Pay, then claim back from the council"), ("Wales", "Some stays carry no levy")])}
 <h2 id="side-by-side">Side by side</h2>
 <div class="tablewrap"><table>
 <thead><tr><th>Place</th><th>Who pays first and claims it back</th><th>Long stays</th><th>Who refunds</th></tr></thead>
 <tbody>
 <tr><td><a href="../edinburgh-visitor-levy/#who-does-not-pay">Edinburgh</a></td><td>People who get certain disability benefits</td><td>Levy on at most {ED["night_cap"]} nights in a row</td><td>The council</td></tr>
 <tr><td><a href="../glasgow-visitor-levy/#who-does-not-pay">Glasgow</a></td><td>People who get {e(five)}</td><td>No limit: every night of the stay</td><td>The council, within 28 days</td></tr>
-<tr><td><a href="../aberdeen-visitor-levy/#who-does-not-pay">Aberdeen</a></td><td>Not on the page we read</td><td>No limit: every night</td><td>Not on the page we read</td></tr>
+<tr><td><a href="../aberdeen-visitor-levy/#who-does-not-pay">Aberdeen</a></td><td>People who get a qualifying disability-related benefit. The council's guide does not list the benefits</td><td>No limit: every night</td><td>The council</td></tr>
 <tr><td><a href="../stirling-visitor-levy/#who-does-not-pay">Stirling</a></td><td>People on disability or carer benefits, and Stirling residents who booked and paid themselves</td><td>Refund after {ST["refund_after_paid_nights"]} paid nights on one booking of more than 7 nights</td><td>The council</td></tr>
 <tr><td><a href="../west-dunbartonshire-visitor-levy/#who-does-not-pay">West Dunbartonshire</a></td><td>People who get {e(five)}</td><td>The pages give no limit</td><td>The council</td></tr>
 <tr><td><a href="../cardiff-visitor-levy/">Cardiff</a> and <a href="../wales-visitor-levy-and-register/#no-levy">Wales</a></td><td>Carers looking after a disabled person, people who were temporarily homeless, people fleeing harm or domestic violence</td><td>No levy on stays of {WA["long_stay_nights"]} nights or more from one booking</td><td>The Welsh Revenue Authority</td></tr>
@@ -1303,7 +1346,10 @@ ex_body = f"""<h1>Visitor levy exemptions and refunds: who does not pay, place b
 {ul(WD["benefits_that_get_it_back"])}
 <p>{e(WD["charity_exemption"])}</p>
 <h2 id="aberdeen">Aberdeen</h2>
-<p>The council says some visitors and stays are exempt, and that its information for visitors explains which and how to claim a refund. We could not find that page linked from the council's {a("aberdeen_main", "visitor levy page")} on {CHECKED}, so the list is not given here.</p>
+<p>The council's {a("aberdeen_guide", "Guide to the Aberdeen Visitor Levy")} (a PDF; its file name says October 2026) says, in wording written for visitors: "{e(AQ["g_disability"])}"</p>
+<p>It also says: "{e(AQ["g_complimentary"])}" For hosts it adds: "{e(AQ["g_toolkit"])}"</p>
+<p>On long stays, the council's {a("aberdeen_faq", "questions and answers")} (14 September 2026) say: "{e(AQ["faq_long"])}"</p>
+<p>The guide does not list which benefits count. The council says its information for visitors explains who is exempt and how to claim a refund. We could not find that page linked from the council's {a("aberdeen_main", "visitor levy page")} on {CHECKED}.</p>
 <h2 id="wales">Wales, including Cardiff</h2>
 <p>In Wales the host owes the levy, at an amount for each person each night. The Welsh Government's guide says no levy is due on:</p>
 {ul(WA["no_levy_on"])}
@@ -1311,7 +1357,7 @@ ex_body = f"""<h1>Visitor levy exemptions and refunds: who does not pay, place b
 <p>Only Cardiff has decided to charge the levy so far, from {day(CA["start"])}.</p>
 <h2 id="not-covered">What this page does not cover</h2>
 <ul>
-<li>Aberdeen's list of who is exempt. We have not found it on the council's site yet.</li>
+<li>Which benefits count in Aberdeen, and how a visitor there claims the money back. The council's guide says to check its visitor guidance, and we have not found that on the council's site yet.</li>
 <li>What a host does when a guest is in a "not liable" group in Edinburgh, Glasgow or West Dunbartonshire, such as a household placed in emergency housing. Ask the council before you leave the levy off a bill.</li>
 <li>How long a guest has to claim in Edinburgh, Stirling or West Dunbartonshire. Our notes hold a time limit for Glasgow only.</li>
 <li>How visitor refunds will work in Wales. The Welsh Revenue Authority has said it will publish more guidance before April 2027.</li>
@@ -1445,14 +1491,14 @@ rr_cols = "\n".join(f'<tr><td class="n">{e(c)}</td><td>{e(n)}</td></tr>' for c, 
 NOT_ON = "Not on the pages we read"
 rr_body = f"""<h1>Visitor levy records and returns: what to keep and when to send it</h1>
 <p class="lead">Charging the levy is half the job. The other half is the paperwork: a record of each stay, and a return to the council or the Welsh Revenue Authority on time. This page puts each place's rules side by side, from the official pages read on {CHECKED}, with a blank record sheet you can use today.</p>
-{facts_dl([("Edinburgh", "A return every 3 months. Keep records 5 years"), ("Glasgow", "A return every quarter, the first in April 2027. Keep records 5 years"), ("Aberdeen", "First return in July 2027"), ("Stirling", "Keep records 5 years"), ("West Dunbartonshire", "First returns in October 2027"), ("Wales", "Keep records 6 years")])}
+{facts_dl([("Edinburgh", "A return every 3 months. Keep records 5 years"), ("Glasgow", "A return every quarter, the first in April 2027. Keep records 5 years"), ("Aberdeen", "First return in July 2027. Keep records 5 years"), ("Stirling", "Keep records 5 years"), ("West Dunbartonshire", "First returns in October 2027"), ("Wales", "Keep records 6 years")])}
 <h2 id="side-by-side">Side by side</h2>
 <div class="tablewrap"><table>
 <thead><tr><th>Place</th><th>How often</th><th>First return</th><th>Time to send it</th><th>Keep records for</th></tr></thead>
 <tbody>
 <tr><td class="n"><a href="../edinburgh-visitor-levy/">Edinburgh</a></td><td>Every 3 months, after the period ends</td><td>October 2026, for stays from 24 July to 30 September 2026</td><td>{ED["return_window_days"]} days after the period ends</td><td>{ED["records_years"]} years from the day the return is sent</td></tr>
 <tr><td class="n"><a href="../glasgow-visitor-levy/">Glasgow</a></td><td>Every quarter</td><td>{e(GL["first_return"])}, for stays from {e(GL["first_quarter"]["stays"])}</td><td>{GL["return_window_days"]} days after the period ends, then {GL["payment_window_days"]} days to pay (first quarter, from the council's User Guide)</td><td>{GL["records_years"]} years from the day the return is sent</td></tr>
-<tr><td class="n"><a href="../aberdeen-visitor-levy/">Aberdeen</a></td><td>Every 3 months: July, October, January and April</td><td>{e(AB["first_return"])}, for stays in April, May and June 2027</td><td>{AB["return_window_days"]} days after the period ends</td><td>{NOT_ON}</td></tr>
+<tr><td class="n"><a href="../aberdeen-visitor-levy/">Aberdeen</a></td><td>Every 3 months: July, October, January and April</td><td>{e(AB["first_return"])}, for stays in April, May and June 2027</td><td>{AB["return_window_days"]} days after the period ends</td><td>{AB["records_years"]} years from the day the return is made</td></tr>
 <tr><td class="n"><a href="../stirling-visitor-levy/">Stirling</a></td><td>{NOT_ON}</td><td>{NOT_ON}</td><td>{NOT_ON}</td><td>{ST["records_years"]} years</td></tr>
 <tr><td class="n"><a href="../west-dunbartonshire-visitor-levy/">West Dunbartonshire</a></td><td>Every 3 months</td><td>{e(WD["first_return"])}</td><td>{NOT_ON}. The levy is paid with the return</td><td>{NOT_ON}</td></tr>
 <tr><td class="n"><a href="../wales-visitor-levy-and-register/">Wales</a>, with <a href="../cardiff-visitor-levy/">Cardiff</a></td><td>Once a year, or every 3 months if the return is over £{WA["yearly_choice_up_to_gbp"]:,}</td><td>By 31 May 2028 for 1 April 2027 to 31 March 2028, if you file once a year</td><td>By {e(WA["yearly_return_by"])} each year, or {WA["quarterly_window_days"]} days after each 3-month period</td><td>{WA["records_years"]} years after you send the return</td></tr>
@@ -1478,7 +1524,7 @@ rr_body = f"""<h1>Visitor levy records and returns: what to keep and when to sen
 <p><b>Edinburgh.</b> The council's guide says "{e(RQ["edin_keep"])}" It gives the list of records from the law:</p>
 {ul(RR["edinburgh_records_list"])}
 <p>For a booking made before 1 October 2025 for a stay on or after 24 July 2026, the guide says "{e(RQ["edin_old_bookings"])}" And: "{e(RQ["edin_evidence"])}"</p>
-<p><b>Aberdeen.</b> {AB_C}: "{e(AQ["evidence"])}"</p>
+<p><b>Aberdeen.</b> {AB_C}: "{e(AQ["evidence"])}" Its {a("aberdeen_faq", "questions and answers")} (a PDF last updated 14 September 2026) say: "{e(AQ["faq_records"])}"</p>
 <p><b>Stirling.</b> {ST_C}: "{e(SQ["records"])}"</p>
 <p><b>West Dunbartonshire.</b> {WD_C}: "{e(WQ["records"])}"</p>
 <p><b>Glasgow.</b> The council's {a("glasgow_user_guide", "User Guide for Accommodation Providers")} (a PDF dated October 2025) says: "{e(GQ["ug_records"])}" It lists:</p>
@@ -1546,11 +1592,11 @@ rr_body = f"""<h1>Visitor levy records and returns: what to keep and when to sen
 <li>Keep the booking confirmation and the receipt for every stay, on paper or as files.</li>
 <li>Keep cancelled bookings and no-shows on the sheet, marked as such. Do not delete the row.</li>
 <li>Add up each return period as soon as it ends, while the bookings are fresh, and put the return dates in your diary.</li>
-<li>Keep everything for at least as long as your place says: 5 years in Edinburgh and Stirling, 6 years in Wales.</li>
+<li>Keep everything for at least as long as your place says: 5 years in Edinburgh, Glasgow, Aberdeen and Stirling, 6 years in Wales.</li>
 </ol>
 {not_said(RR, "The official pages we read")}"""
 rr_faq = [
-    ("How long do I have to keep visitor levy records?", "It depends on the place. The City of Edinburgh Council's guide says providers should retain records for 5 years from the date on which a submission is made. Stirling Council says 5 years. Glasgow City Council's User Guide says 5 years from the date on which the submission is made. The Welsh Government says you must keep your records for 6 years after you submit your return. VisitScotland's FAQs give at least five years as standard good practice."),
+    ("How long do I have to keep visitor levy records?", "It depends on the place. The City of Edinburgh Council's guide says providers should retain records for 5 years from the date on which a submission is made. Stirling Council says 5 years. Glasgow City Council's User Guide says 5 years from the date on which the submission is made. Aberdeen City Council's questions and answers say five years from the date the return is made. The Welsh Government says you must keep your records for 6 years after you submit your return. VisitScotland's FAQs give at least five years as standard good practice."),
     ("What records do I need to keep for the visitor levy in Wales?", "The Welsh Government's record keeping page says you must keep records on all stays, and that the records on each stay must include the date of the stay, the number of guests and the number of nights. At the lower rate you must record the number of children under 18, but not their names or dates of birth."),
     ("How often do I send a visitor levy return in Edinburgh?", "Every 3 months, after the period has ended. The council's guide gives a submission period of 30 days after the end of each period. For stays from 1 October to 31 December 2026 the return is sent from 1 to 30 January 2027, and payment is due by 13 February 2027."),
     ("Do I send a return if I had no stays?", "Aberdeen City Council says yes: if you have had no stays, you must still submit a return showing no stays, known as a nil return. The other official pages read for this guide do not say either way, so ask your council."),

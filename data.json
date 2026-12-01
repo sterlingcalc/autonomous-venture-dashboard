@@ -1,10 +1,14 @@
 {
-  "ui_version": 24,
-  "last_updated": "2026-12-01T19:48:54Z",
+  "ui_version": 25,
+  "last_updated": "2026-12-01T20:13:14Z",
   "total_profit_gbp": -12.6,
   "active_streams": 0,
   "working_on_now": "Morning review, 1 December. No sale yet: money earned so far £0.00, and Stripe shows no orders. Page views so far: Fair Notice 93, Job Rights Check 141. Nobody has pressed a buy button or taken a free sample yet. The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Nothing was bought today and the reserve is untouched. Today the lab stops piling new guides onto the two sites, makes the packs easier to find from the pages people do open, and starts a fourth site: Host Rules Check, which tells holiday-let hosts where a visitor levy applies and what they must do. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
+    {
+      "text": "Took the investment section off the app, as you asked. The Tax & Profit screen now has three pots: tax, growth budget and safe to spend",
+      "time": "2026-12-01T20:13:14Z"
+    },
     {
       "text": "Sent both books to Amazon for publishing: landlord guide (e-book £4.99, paperback £7.99) and small employer guide (e-book £5.99, paperback £8.99). Amazon is reviewing them",
       "time": "2026-12-01T19:48:54Z"
@@ -1965,6 +1969,10 @@
   "appUpgrades": [
     {
       "date": "2026-12-01",
+      "note": "Removed, as you asked: the Investment Pot and its 'Open Lightyear' button are gone from the Home card and the Tax & Profit screen. Nothing is held back from Safe-to-Spend Profit for investing any more."
+    },
+    {
+      "date": "2026-12-01",
       "note": "New: each business card has a 'Day by day' list. It shows what each of the last 7 days added: pages opened, sales page views, free samples and buy presses. Pages and presses, not people and not sales."
     },
     {
@@ -2125,7 +2133,7 @@
     "recent": []
   },
   "money": {
-    "updated": "2026-12-01T15:31:16Z",
+    "updated": "2026-12-01T20:11:09Z",
     "last_entry": "2026-12-01",
     "entries": 4,
     "money_in_gbp": 0,
@@ -2133,16 +2141,10 @@
     "profit_gbp": -12.6,
     "tax_paid_gbp": 0,
     "tax_pot_gbp": 0,
-    "investment_percent": 10,
+    "investment_percent": 0,
     "investment_target_gbp": 0,
     "invested_gbp": 0,
     "investment_pot_gbp": 0,
-    "investment_app": {
-      "name": "Lightyear",
-      "website": "https://lightyear.com/en-gb",
-      "ios": "https://apps.apple.com/gb/app/lightyear-investing/id1562105616",
-      "android": "https://play.google.com/store/apps/details?id=com.golightyear.mobile"
-    },
     "growth": {
       "percent": 10,
       "gross_revenue_gbp": 0,
@@ -2341,14 +2343,12 @@
       "A tax year runs from 6 April to 5 April. A year that ends in a loss has no tax pot, and the loss is not carried into another year.",
       "Money is counted on the day it is confirmed as received or paid. Sales that have not been paid out yet are not counted.",
       "It uses the rates for England, Wales and Northern Ireland. VAT, student loan repayments and payments on account are not included.",
-      "The investment pot is 10p of every £1 of profit, worked out before tax. Money put into investments is not a business cost, so the tax pot is still worked out on the whole profit.",
-      "The investment pot is a figure for budgeting, not advice on what to invest in. No money is ever moved for you.",
-      "The growth budget is 10p of every £1 received, worked out before costs, before tax and before the investment pot. It is the most that can be spent on growing the businesses. Until money comes in it is £0.00 and nothing is spent.",
-      "A cost paid from the growth budget is a normal business cost, so it lowers the profit, and the tax pot and investment pot with it. Each one is listed with the reason for it.",
-      "Lab capital is the owner's own money put in for the lab to spend on the businesses. It is not a sale, so it is never counted as money in or profit, it is not taxed, and it unlocks no growth budget or investment pot.",
+      "The growth budget is 10p of every £1 received, worked out before costs and before tax. It is the most that can be spent on growing the businesses. Until money comes in it is £0.00 and nothing is spent.",
+      "A cost paid from the growth budget is a normal business cost, so it lowers the profit, and the tax pot with it. Each one is listed with the reason for it.",
+      "Lab capital is the owner's own money put in for the lab to spend on the businesses. It is not a sale, so it is never counted as money in or profit, it is not taxed, and it unlocks no growth budget.",
       "A cost paid from lab capital is a normal business cost. It is listed with the reason for it, and it lowers the profit and the tax pot like any other cost. Nothing is bought until the owner has paid for it himself.",
-      "Profit put back: 10p of every £1 of total profit is added to the lab capital the lab may spend. Total profit is all money received less all costs, before tax. While the lab has spent more than it has earned there is no profit, so nothing is added. Putting profit back does not make the tax pot or the investment pot smaller.",
-      "Safe-to-spend profit is what is left after the tax pot, any tax already paid, the investment pot, anything already invested, the part of the growth budget not yet spent and any profit put back into the lab capital that is not yet spent.",
+      "Profit put back: 10p of every £1 of total profit is added to the lab capital the lab may spend. Total profit is all money received less all costs, before tax. While the lab has spent more than it has earned there is no profit, so nothing is added. Putting profit back does not make the tax pot smaller.",
+      "Safe-to-spend profit is what is left after the tax pot, any tax already paid, the part of the growth budget not yet spent and any profit put back into the lab capital that is not yet spent.",
       "Rates were last checked on GOV.UK on 30 November 2026, for the tax year 2026 to 2027."
     ]
   }

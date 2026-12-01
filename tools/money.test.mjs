@@ -7,8 +7,12 @@ import { buildMoney, checkLedger, checkPlan, applyToData, sameFigures, taxYearOf
 const fileConfig = JSON.parse(await readFile(new URL("./money.config.json", import.meta.url), "utf8"));
 // The older checks below are about the tax pot, the investment pot and the growth budget on their own, so they run
 // with "profit put back" switched off. That rule has its own checks further down, which use withBack.
-const config = { ...fileConfig, capital_reinvest_percent: 0 };
-const withBack = { ...fileConfig, capital_reinvest_percent: 10 };
+// The owner had the investment pot taken off the app on 1 Dec 2026, so the settings file now has it at 0 with no
+// investing app. The older checks still prove that a pot can be worked out, so they switch it back on here.
+const withPot = { ...fileConfig, investment_percent: 10, investment_app: { name: "Lightyear", website: "https://lightyear.com/en-gb",
+  ios: "https://apps.apple.com/gb/app/lightyear-investing/id1562105616", android: "https://play.google.com/store/apps/details?id=com.golightyear.mobile" } };
+const config = { ...withPot, capital_reinvest_percent: 0 };
+const withBack = { ...withPot, capital_reinvest_percent: 10 };
 const ventures = [{ id: "fair-notice", name: "Fair Notice" }, { id: "second", name: "Second Shop" }];
 const NOW = new Date("2026-11-30T06:00:00Z");
 const line = (date, venture, type, amount_gbp, what = "Test line", extra = {}) => ({ date, venture, type, amount_gbp, what, ...extra });
@@ -238,6 +242,21 @@ test("the growth share comes from the settings file", () => {
   assert.throws(() => run([], { ...config, growth_percent: "lots" }));
   const { growth_percent, ...old } = config;
   assert.throws(() => run([], old)); // a settings file with no growth share is a mistake, not a silent 0%
+});
+
+test("the settings file has no investment pot, and the notes on the screen say nothing about investing", () => {
+  assert.equal(fileConfig.investment_percent, 0);
+  assert.equal("investment_app" in fileConfig, false);
+  const cfg = { ...fileConfig };
+  const { money } = run([line("2026-11-01", "fair-notice", "in", 100)], cfg);
+  assert.deepEqual([money.investment_percent, money.investment_target_gbp, money.investment_pot_gbp], [0, 0, 0]);
+  assert.equal("investment_app" in money, false);
+  assert.doesNotMatch(JSON.stringify(money.assumptions), /invest/i);
+  // Every pound of profit is in one of the pots that are left: tax 30, growth 10, put back 10, safe 50.
+  assert.deepEqual([money.tax_pot_gbp, money.growth.left_gbp, money.safe_to_spend_gbp], [30, 10, 50]);
+  // If money is ever recorded as invested, the notes say so again.
+  const later = run([line("2026-11-01", "fair-notice", "in", 100), line("2026-11-02", "lab", "invested", 5, "Moved into investments")], cfg).money;
+  assert.match(JSON.stringify(later.assumptions), /invest/i);
 });
 
 test("the investing app button gets a name and plain https links only", () => {

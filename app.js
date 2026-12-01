@@ -449,27 +449,6 @@
     return html;
   }
 
-  // The "Open Lightyear" button in the investment card. The owner asked for it (30 Nov 2026): it is a shortcut
-  // to the investing app he uses, not a recommendation. A web page can only open another app when that app
-  // publishes a link for it, and Lightyear does not. So on a phone the button opens Lightyear's page in the
-  // app store, where the button says "Open" once the app is installed. On a PC it opens Lightyear's website.
-  function safeLink(u) { return typeof u === "string" && /^https:\/\//.test(u) ? u : ""; }
-  function investAppHtml(a) {
-    var site = a && typeof a === "object" ? safeLink(a.website) : "";
-    if (!site || !a.name) return "";
-    var store = device === "ios" ? safeLink(a.ios) : device === "android" ? safeLink(a.android) : "";
-    // Inside the Android app a plain link is handed to the phone, which opens the store. In a browser it opens a new tab.
-    var how = guideInApp ? "" : ' target="_blank" rel="noopener"';
-    var name = esc(a.name);
-    return '<div class="invest-app"><a class="navbtn" href="' + esc(store || site) + '"' + how + ">" + icon("out") + "Open " + name + "</a>" +
-      '<p class="sales-note">' + (store
-        ? "This opens " + name + " in the " + (device === "ios" ? "App Store" : "Play Store") + ". Tap <b>Open</b> there to go into the app. If it is not installed yet, the same page has the button to get it."
-        : "This opens the " + name + " website. Use <b>Login</b> at the top to open your account in the browser.") + "</p>" +
-      '<div class="more">' + (store ? '<a href="' + esc(site) + '"' + how + ">" + name + " website</a>" : "") +
-      (!store && safeLink(a.ios) ? '<a href="' + esc(a.ios) + '"' + how + ">iPhone app</a>" : "") +
-      (!store && safeLink(a.android) ? '<a href="' + esc(a.android) + '"' + how + ">Android app</a>" : "") + "</div></div>";
-  }
-
   // Lab capital (owner's cash injection, 30 Nov 2026): the owner's own money put in for the lab to spend on the
   // businesses. It is not a sale, so it is shown apart from profit, the tax pot and the growth budget.
   function paintCapital(c) {
@@ -518,13 +497,13 @@
     var m = d.money && typeof d.money === "object" ? d.money : null;
     $("money-card").classList.toggle("hidden", !m);
     if (!m) {
-      $("tax-pot").textContent = $("safe").textContent = $("invest-pot").textContent = $("grow-pot").textContent = "–";
-      $("tax-pot-sub").textContent = $("safe-sub").textContent = $("invest-sub").textContent = $("invest-rate").textContent =
+      $("tax-pot").textContent = $("safe").textContent = $("grow-pot").textContent = "–";
+      $("tax-pot-sub").textContent = $("safe-sub").textContent =
         $("grow-sub").textContent = $("grow-rate").textContent = $("grow-count").textContent = "";
-      $("split-body").innerHTML = $("year-body").innerHTML = $("money-by").innerHTML = $("invest-body").innerHTML = $("grow-body").innerHTML =
+      $("split-body").innerHTML = $("year-body").innerHTML = $("money-by").innerHTML = $("grow-body").innerHTML =
         '<p class="empty">The tax and profit figures have not been worked out yet.</p>';
       $("ledger").innerHTML = $("grow-log").innerHTML = '<li class="empty">Nothing to show yet.</li>';
-      $("assume").innerHTML = $("invest-app").innerHTML = "";
+      $("assume").innerHTML = "";
       $("year-dates").textContent = $("ledger-count").textContent = "";
       $("years-card").classList.add("hidden");
       paintCapital(null);
@@ -533,35 +512,15 @@
     paintCapital(m.capital);
     var pot = Number(m.tax_pot_gbp) || 0, safe = Number(m.safe_to_spend_gbp) || 0, profit = Number(m.profit_gbp) || 0;
     var pct = Number(m.pot_percent) || 0;
-    // The investment pot: a share of profit worked out before tax. "invest" is what is still to put in.
-    var invest = Number(m.investment_pot_gbp) || 0, invested = Number(m.invested_gbp) || 0;
-    var investPct = Number(m.investment_percent) || 0, investTarget = Number(m.investment_target_gbp) || 0;
-    $("home-invest").textContent = money(invest);
-    $("invest-pot").textContent = money(invest);
-    $("invest-sub").textContent = invest > 0
-      ? "Put this into investments. It is " + investPct + "p of every £1 of profit, worked out before tax."
-      : investTarget > 0 ? "Nothing more to put in right now. " + money(invested) + " is already invested."
-        : "Nothing to invest yet. When profit comes in, " + investPct + "p of every £1 goes here, worked out before tax.";
-    $("invest-rate").textContent = investPct + "% of profit before tax";
-    $("invest-body").innerHTML =
-      '<div class="acc"><span>' + (profit < 0 ? "Loss so far" : "Profit before tax") + "</span><b>" + esc(signed(profit)) + "</b></div>" +
-      '<div class="acc"><span>' + investPct + "% of that for investing</span><b>" + esc(money(investTarget)) + "</b></div>" +
-      (invested > 0 ? '<div class="acc"><span>Already invested</span><b>' + esc(money(invested)) + "</b></div>" : "") +
-      '<div class="acc"><span>Still to put in</span><b>' + esc(money(invest)) + "</b></div>" +
-      '<ul class="year-lines"><li>This is worked out on profit <b>before tax</b>. The tax pot is not made smaller by it, because money put into investments is not a business cost.</li>' +
-      "<li>When you have moved money into investments, say how much in the project chat and it comes off this pot.</li>" +
-      "<li>It is a figure for budgeting, not advice on what to invest in.</li></ul>";
-    $("invest-app").innerHTML = investAppHtml(m.investment_app);
-
     // The growth budget (owner's rule, 30 Nov 2026): a share of all money received, worked out before costs,
-    // tax and investing. It is the most the lab may spend on growing the businesses. "growLeft" is what is unspent.
+    // and tax. It is the most the lab may spend on growing the businesses. "growLeft" is what is unspent.
     var g = m.growth && typeof m.growth === "object" ? m.growth : {};
     var growPct = Number(g.percent) || 0, growIn = Number(g.gross_revenue_gbp) || 0, growUnlocked = Number(g.unlocked_gbp) || 0;
     var growSpent = Number(g.spent_gbp) || 0, growLeft = Number(g.left_gbp) || 0;
     $("home-grow").textContent = money(growLeft);
     $("grow-pot").textContent = money(growLeft);
     $("grow-sub").textContent = growLeft > 0
-      ? "Kept for growing the businesses. It is " + growPct + "p of every £1 received, before tax and investing."
+      ? "Kept for growing the businesses. It is " + growPct + "p of every £1 received, before tax."
       : growUnlocked > 0 ? "All of the growth budget so far has been spent. More unlocks as money comes in."
         : "Nothing to spend yet. When money comes in, " + growPct + "p of every £1 received unlocks here.";
     $("grow-rate").textContent = growPct + "% of money in, before tax";
@@ -570,7 +529,7 @@
       '<div class="acc"><span>' + growPct + "% of that unlocked for growth</span><b>" + esc(money(growUnlocked)) + "</b></div>" +
       '<div class="acc"><span>Spent so far</span><b>' + esc(money(growSpent)) + "</b></div>" +
       '<div class="acc"><span>Left to spend</span><b>' + esc(money(growLeft)) + "</b></div>" +
-      '<ul class="year-lines"><li>This is worked out on all money received, <b>before costs, before tax and before the investment pot</b>. It is separate from the investment pot.</li>' +
+      '<ul class="year-lines"><li>This is worked out on all money received, <b>before costs and before tax</b>.</li>' +
       "<li>It is the most that can be spent on growing the businesses. Everything bought with it is listed with the reason.</li>" +
       "<li>Each thing bought is a business cost, so it lowers the profit and the tax pot with it.</li>" +
       (growIn > 0 ? "" : "<li>Until money comes in, nothing is spent at all.</li>") + "</ul>";
@@ -592,27 +551,26 @@
       : profit > 0 ? "Nothing more to set aside right now."
         : "Nothing to set aside yet. When profit comes in, " + pct + "p of every £1 goes here.";
     $("safe-sub").textContent = safe > 0
-      ? "What is left of the profit after the tax pot, the investment pot and the growth budget."
+      ? "What is left of the profit after the tax pot and the growth budget."
       : profit < 0 ? "More has been spent than earned so far (" + signed(profit) + "), so nothing is safe to spend."
         : "Nothing has been earned yet.";
     if (m.note) $("tax-note-text").textContent = m.note;
 
     // The bar that splits confirmed profit into the tax pot, tax already paid, and what is safe to spend.
-    var paid = Number(m.tax_paid_gbp) || 0, forInvesting = invest + invested, whole = pot + paid + forInvesting + growLeft + safe;
+    var paid = Number(m.tax_paid_gbp) || 0, whole = pot + paid + growLeft + safe;
     var part = function (n) { return (n / whole * 100).toFixed(1); };
     $("split-body").innerHTML =
       '<div class="acc"><span>Money in</span><b>' + esc(money(m.money_in_gbp)) + "</b></div>" +
       '<div class="acc"><span>Money out</span><b>' + esc(money(m.money_out_gbp)) + "</b></div>" +
       '<div class="acc"><span>' + (profit < 0 ? "Loss so far" : "Confirmed profit") + "</span><b>" + esc(signed(profit)) + "</b></div>" +
       (whole > 0
-        ? '<div class="split" style="margin-top:14px" role="img" aria-label="Tax ' + esc(money(pot + paid)) + ", investing " + esc(money(forInvesting)) +
+        ? '<div class="split" style="margin-top:14px" role="img" aria-label="Tax ' + esc(money(pot + paid)) +
           ", growth budget left " + esc(money(growLeft)) + ", safe to spend " + esc(money(safe)) + '">' +
-          '<i class="t" style="width:' + part(pot + paid) + '%"></i><i class="v" style="width:' + part(forInvesting) + '%"></i><i class="g" style="width:' + part(growLeft) + '%"></i><i class="s" style="width:' + part(safe) + '%"></i></div>' +
+          '<i class="t" style="width:' + part(pot + paid) + '%"></i><i class="g" style="width:' + part(growLeft) + '%"></i><i class="s" style="width:' + part(safe) + '%"></i></div>' +
           '<div class="legend"><span class="t">Tax' + (paid > 0 ? " (pot and already paid) " : " pot ") + esc(money(pot + paid)) + "</span>" +
-          '<span class="v">Investing' + (invested > 0 ? " (pot and already invested) " : " pot ") + esc(money(forInvesting)) + "</span>" +
           '<span class="g">Growth budget left ' + esc(money(growLeft)) + "</span>" +
           "<span>Safe to spend " + esc(money(safe)) + "</span></div>"
-        : '<p class="sales-note">No profit to split yet. As soon as money is confirmed, this shows how much of it is tax pot, how much is for investing, how much is growth budget and how much is safe to spend.</p>');
+        : '<p class="sales-note">No profit to split yet. As soon as money is confirmed, this shows how much of it is tax pot, how much is growth budget and how much is safe to spend.</p>');
 
     var y = m.tax_year || {};
     $("year-dates").textContent = y.starts ? plainDay(y.starts) + " to " + plainDay(y.ends) : "";

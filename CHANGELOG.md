@@ -4,6 +4,12 @@
 
 All money figures in GBP. Newest first.
 
+## 1 December 2026, about 20:13 UTC
+
+- **The investment section is off the app, as Tom asked.** His words in Claude: "Can we remove the investment section". Gone from the Home card and the Tax & Profit screen: the Investment Pot, its "Open Lightyear" button, the "Investing" part of the bar under "Where the profit goes" and the notes about it. The Tax & Profit screen now has three pots (tax, growth budget, safe to spend) with the lab capital card under them.
+- **Nothing is held back for investing any more.** The 10% of profit that used to be set aside for the pot is now part of Safe-to-Spend Profit, so the figures on the screen add up. That part is the lab's reading of his words, and he has been told. No figure changed today, because there is no profit yet.
+- **Nothing else was touched.** The ledger, the lab capital (£487.40 left), the growth budget and the tax pot are as they were. The rules in `CLAUDE.md` now say the pot is gone and must not come back unless he asks. Screen version 25. Nothing was spent.
+
 ## 1 December 2026, about 19:50 UTC
 
 - **Both books have been sent to Amazon for publishing.** Tom said yes in Claude, then finished his KDP account and identity check. The lab then pressed Publish on all four in his Chrome: the landlord guide (Kindle e-book £4.99, paperback £7.99) and the small employer guide (e-book £5.99, paperback £8.99), under the name Fair Notice Guides. Amazon shows each one as "In review", which it says can take up to 72 hours. When they go live, the two websites will link to them. There is no money yet, because royalties only count once Amazon pays out. Nothing was spent.

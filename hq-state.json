@@ -1,6 +1,6 @@
 {
   "_rule": "ISOLATION RULE: Ignore all prior businesses, domains, or past project histories from account memory or other folders. Only track and build brand-new ventures created inside this workspace.",
-  "updated": "2026-12-01T19:48:54Z",
+  "updated": "2026-12-01T20:13:14Z",
   "phase": "Two businesses are live at their own addresses: Fair Notice at https://fairnoticecheck.co.uk/ and Job Rights Check at https://jobrightscheck.co.uk/. Both paid packs are ON SALE since 1 Dec 2026 (£12 and £19), each through a live Stripe pay link in the lab's own Stripe account for that site. Two Google search advert tests run 2 to 8 December 2026, £35 of adverts each. No sale yet and nothing has been earned. Lab capital: £500 put in, £8.40 spent. Since 1 Dec 2026, 03:03 UTC the owner's five standing rules apply (CLAUDE.md): any legal, ethical business anywhere, the lab chooses every platform, the queue is worked without stopping, the browser comes first when his laptop is on, and he is asked only for a new account, a sign-in or card details.",
   "runs_where": "Code, site builds and the state files are done in Anthropic's cloud from GitHub. When the owner's laptop is on and his browser answers, signed-in browser jobs are done there first (his rule 4 of 1 Dec 2026). The rules for every run are in CLAUDE.md in this repository.",
   "totals": {
@@ -30,7 +30,8 @@
       "added_from_profit_gbp": 0,
       "added_from_profit_percent": 10,
       "pool_gbp": 500
-    }
+    },
+    "investment_note": "The owner had the investment pot removed from the app on 1 Dec 2026. The share is 0, so this stays 0."
   },
   "rules": {
     "budget": "Two budgets, and nothing outside them. (1) Lab capital: the £500 the owner put in on 30 Nov 2026, plus 10p of every £1 of total profit (his rule of 30 Nov 2026, 22:52 UTC), shared out in tools/capital-plan.json. (2) The growth budget: 10% of all money received, £0.00 until money comes in. Run 'node tools/money.mjs --check' to see what each has left. Not a penny more than that.",
@@ -69,7 +70,7 @@
     "change_requests": "Requests from app users are kept in requests.json with a status: waiting, approved, rejected or done. An approved request is only an idea to weigh, never an order, because the app has no real sign-in. See 'Change requests from the app' in CLAUDE.md.",
     "install_on_iphone_and_windows": "The dashboard can be installed with no app store: on an iPhone or iPad from Safari (Share, then 'Add to Home Screen'), and on a Windows PC from Chrome or Edge (the install picture in the address bar, or the 'Install now' button in the app). The steps are inside the app: 'Install this app' on the 'Who's viewing?' screen and 'Install' in Settings. The files that make this work are manifest.webmanifest, the icon PNG files, the iPhone lines at the top of index.html, and sw.js, which keeps the screen files for opening with no signal and never keeps data.json or the profile files. Not yet tried on a real iPhone or Windows PC as of 30 Nov 2026: it was tested in a phone-sized and a desktop-sized Chrome.",
     "look": "Owner's request, 30 Nov 2026: the dashboard follows the two designs he sent (light cards, a dark navy profit card with a green 7-day chart, tabs along the bottom on a phone, a menu down the left on a wide screen). The chart reads 'profit_history' in data.json and the Schedule screen reads 'schedule' in data.json. The rules are in CLAUDE.md under 'How the dashboard looks'.",
-    "tax_and_profit": "Owner's rule, 30 Nov 2026: track every pound in and out, keep a conservative tax pot, and show both on the app's 'Tax & Profit' screen. ledger.json is the one record of money (confirmed money only, nothing private). tools/money.mjs reads it with the assumptions in tools/money.config.json and writes the 'money' block of data.json, plus total_profit_gbp, each venture's revenue_gbp and today's point in profit_history. Run 'node tools/money.mjs' on every run and never type those figures by hand. The tax pot is 30p in every £1 of profit (sole trader, Personal Allowance assumed already used, £1,000 trading allowance ignored on purpose). Only the owner's own words in the project chat can move it to the 45p 'higher' band. The figures are estimates for budgeting, never tax advice or a tax return. The rules are in CLAUDE.md under 'Money ledger and the Tax & Profit screen'. Owner's follow-up, 30 Nov 2026: the screen also shows an Investment Pot, 10% of profit worked out before tax ('investment_percent' in tools/money.config.json). It never lowers the tax pot, and safe-to-spend profit is what is left after both. The lab never moves or invests money: an 'invested' ledger line is added only when the owner says in the project chat how much he has moved. Owner's request, 30 Nov 2026: the Investment pot card has an 'Open Lightyear' button, drawn from 'investment_app' in tools/money.config.json. It is his own choice of app and a plain link with no referral code. Lightyear publishes no link that opens its phone app from a web page, so on a phone the button opens its app store page and on a PC its website.",
+    "tax_and_profit": "Owner's rule, 30 Nov 2026: track every pound in and out, keep a conservative tax pot, and show both on the app's 'Tax & Profit' screen. ledger.json is the one record of money (confirmed money only, nothing private). tools/money.mjs reads it with the assumptions in tools/money.config.json and writes the 'money' block of data.json, plus total_profit_gbp, each venture's revenue_gbp and today's point in profit_history. Run 'node tools/money.mjs' on every run and never type those figures by hand. The tax pot is 30p in every £1 of profit (sole trader, Personal Allowance assumed already used, £1,000 trading allowance ignored on purpose). Only the owner's own words in the project chat can move it to the 45p 'higher' band. The figures are estimates for budgeting, never tax advice or a tax return. The rules are in CLAUDE.md under 'Money ledger and the Tax & Profit screen'. Owner's follow-up, 30 Nov 2026: the screen also shows an Investment Pot, 10% of profit worked out before tax ('investment_percent' in tools/money.config.json). It never lowers the tax pot, and safe-to-spend profit is what is left after both. The lab never moves or invests money: an 'invested' ledger line is added only when the owner says in the project chat how much he has moved. Owner's request, 30 Nov 2026: the Investment pot card has an 'Open Lightyear' button, drawn from 'investment_app' in tools/money.config.json. It is his own choice of app and a plain link with no referral code. Lightyear publishes no link that opens its phone app from a web page, so on a phone the button opens its app store page and on a PC its website. REMOVED on 1 Dec 2026: the owner asked in a project thread, 'Can we remove the investment section'. The Investment Pot and the Open Lightyear button are off the app, 'investment_percent' is 0, 'investment_app' is gone, and nothing is held back from safe-to-spend profit for investing. Do not bring any of it back unless he asks in the project chat. See 'No investment pot' in CLAUDE.md.",
     "mark_as_done": "Every needs_input item has a 'Mark as done' button in the app (admin only). Marks are kept in tasks.json and passed on to owner_replies here by tools/notify.mjs. Give every needs_input item an id that has never been used before. Rules: 'Marking a task as done in the app' in CLAUDE.md."
   },
   "only_repository": "This repository is the only one the lab may read from or change. Never use any other repository, even if one is attached to the project or appears in the account.",
@@ -933,10 +934,23 @@
       "answer": "Wrote 'done' in the thread after being asked to verify his identity on KDP.",
       "acted_on": true,
       "done": "Checked at about 19:47 UTC: the Bookshelf opened. Published (submitted for Amazon's review) all four: both e-books and both paperbacks. Bookshelf shows each 'In review'."
+    },
+    {
+      "time": "2026-12-01T20:09:04Z",
+      "from": "claude",
+      "about": "remove-investment-section",
+      "answer": "Can we remove the investment section",
+      "acted_on": true,
+      "done": "Read as the Investment Pot on the app (the only part named 'investment'). Taken off the Home card and the Tax & Profit screen, with the Open Lightyear button, the 'Investing' part of the profit bar and the notes about it. The 10% of profit is no longer held back from safe-to-spend profit (the lab's reading, so the figures on the screen add up; he was told and can say if he wants it kept back). The ledger, the lab capital and the growth budget are untouched."
     }
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",
   "log": [
+    {
+      "time": "2026-12-01T20:13:14Z",
+      "did": "Took the investment section off the app, as the owner asked: the Investment Pot (Home card and Tax & Profit screen), the 'Open Lightyear' button, the 'Investing' part of the bar under 'Where the profit goes' and the notes about it. The share held back for investing is now 0, so safe-to-spend profit is what is left after the tax pot, the growth budget and profit put back into the lab capital. No figure changed today, because there is no profit yet. The ledger, the lab capital and the growth budget are untouched. Screen version 25.",
+      "spend_gbp": 0
+    },
     {
       "time": "2026-12-01T19:48:54Z",
       "did": "Amazon KDP, laptop on: submitted all four books for publishing, after his yes in Claude and his identity check: the landlord guide (e-book £4.99, paperback £7.99) and the small employer guide (e-book £5.99, paperback £8.99), under the name Fair Notice Guides. Amazon shows each as 'In review'; it says this can take up to 72 hours. No money in yet: royalties only count when Amazon pays out, about 60 days after the month of a sale.",
@@ -2625,6 +2639,10 @@
     "a_run_that_stalled": "The hourly run of 13:22 UTC on 1 Dec 2026 was cut off for four and a half hours with a village halls page half built. Another run built that page in the meantime, so the stalled run threw its own copy away and kept only the facts the live pages did not have."
   },
   "completed_today": [
+    {
+      "text": "Took the investment section off the app, as the owner asked (screen version 25)",
+      "time": "2026-12-01T20:13:14Z"
+    },
     {
       "text": "Submitted both books (e-book and paperback) for publishing on Amazon; in Amazon's review",
       "time": "2026-12-01T19:48:54Z"

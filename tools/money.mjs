@@ -13,7 +13,8 @@
 //  - Total profit, each business's "money in" and today's point on the profit chart are worked out
 //    from the ledger, so they can never disagree with it.
 //  - The tax pot is an estimate for budgeting. It is deliberately on the high side. It is not a tax return.
-//  - The investment pot is a share of profit worked out before tax (10p in the £1). It never shrinks the
+//  - The investment pot is a share of profit worked out before tax. The owner had it taken off the app on
+//    1 Dec 2026, so "investment_percent" is 0 and nothing is held back for it. When a share is set, it never shrinks the
 //    tax pot, because money put into investments is not a business cost. It is a budgeting figure, not advice.
 //  - The growth budget is a share of all money received (10p in the £1), worked out before tax and before
 //    the investment pot. It is the most the lab may spend on growing the businesses. A cost paid from it is
@@ -395,6 +396,9 @@ export function buildMoney(ledger, config, ventures, now = new Date(), plan = nu
   const newestFirst = [...entries].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : b.order - a.order));
   const lastDay = newestFirst.length ? newestFirst[0].date : "";
 
+  // The owner had the investment pot taken off the app on 1 Dec 2026 ("investment_percent" is 0). The notes only
+  // speak of investing if a share is set again or money has been recorded as invested.
+  const investOn = investPct > 0 || totals.invested > 0;
   const assumptions = [
     `The tax pot is ${pct}p of every £1 of profit. ${band.made_of}`,
     band.fits,
@@ -403,18 +407,20 @@ export function buildMoney(ledger, config, ventures, now = new Date(), plan = nu
     "A tax year runs from 6 April to 5 April. A year that ends in a loss has no tax pot, and the loss is not carried into another year.",
     "Money is counted on the day it is confirmed as received or paid. Sales that have not been paid out yet are not counted.",
     "It uses the rates for England, Wales and Northern Ireland. VAT, student loan repayments and payments on account are not included.",
-    `The investment pot is ${investPct}p of every £1 of profit, worked out before tax. Money put into investments is not a business cost, so the tax pot is still worked out on the whole profit.`,
-    "The investment pot is a figure for budgeting, not advice on what to invest in. No money is ever moved for you.",
-    `The growth budget is ${growthPct}p of every £1 received, worked out before costs, before tax and before the investment pot. It is the most that can be spent on growing the businesses. Until money comes in it is £0.00 and nothing is spent.`,
-    "A cost paid from the growth budget is a normal business cost, so it lowers the profit, and the tax pot and investment pot with it. Each one is listed with the reason for it.",
+    ...(investOn ? [
+      `The investment pot is ${investPct}p of every £1 of profit, worked out before tax. Money put into investments is not a business cost, so the tax pot is still worked out on the whole profit.`,
+      "The investment pot is a figure for budgeting, not advice on what to invest in. No money is ever moved for you.",
+    ] : []),
+    `The growth budget is ${growthPct}p of every £1 received, worked out before costs${investOn ? ", before tax and before the investment pot" : " and before tax"}. It is the most that can be spent on growing the businesses. Until money comes in it is £0.00 and nothing is spent.`,
+    `A cost paid from the growth budget is a normal business cost, so it lowers the profit, and the tax pot${investOn ? " and investment pot" : ""} with it. Each one is listed with the reason for it.`,
     ...(totals.capitalIn > 0 ? [
-      "Lab capital is the owner's own money put in for the lab to spend on the businesses. It is not a sale, so it is never counted as money in or profit, it is not taxed, and it unlocks no growth budget or investment pot.",
+      `Lab capital is the owner's own money put in for the lab to spend on the businesses. It is not a sale, so it is never counted as money in or profit, it is not taxed, and it unlocks no growth budget${investOn ? " or investment pot" : ""}.`,
       "A cost paid from lab capital is a normal business cost. It is listed with the reason for it, and it lowers the profit and the tax pot like any other cost. Nothing is bought until the owner has paid for it himself.",
     ] : []),
     ...(reinvestPct > 0 ? [
-      `Profit put back: ${reinvestPct}p of every £1 of total profit is added to the lab capital the lab may spend. Total profit is all money received less all costs, before tax. While the lab has spent more than it has earned there is no profit, so nothing is added. Putting profit back does not make the tax pot or the investment pot smaller.`,
+      `Profit put back: ${reinvestPct}p of every £1 of total profit is added to the lab capital the lab may spend. Total profit is all money received less all costs, before tax. While the lab has spent more than it has earned there is no profit, so nothing is added. Putting profit back does not make the tax pot${investOn ? " or the investment pot" : ""} smaller.`,
     ] : []),
-    "Safe-to-spend profit is what is left after the tax pot, any tax already paid, the investment pot, anything already invested, the part of the growth budget not yet spent and any profit put back into the lab capital that is not yet spent.",
+    `Safe-to-spend profit is what is left after the tax pot, any tax already paid, ${investOn ? "the investment pot, anything already invested, " : ""}the part of the growth budget not yet spent and any profit put back into the lab capital that is not yet spent.`,
     `Rates were last checked on GOV.UK on ${longDay(config.checked)}, for the tax year ${config.checked_for_tax_year.replace("-", " to 20")}.`,
   ];
 
@@ -534,7 +540,7 @@ async function main() {
   const m = result.money;
   const gbp = (n) => "£" + Number(n).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   console.log(`Ledger lines: ${m.entries}. Money in ${gbp(m.money_in_gbp)}, money out ${gbp(m.money_out_gbp)}, profit ${gbp(m.profit_gbp)}.`);
-  console.log(`Tax pot to set aside ${gbp(m.tax_pot_gbp)} (${m.pot_percent}% of profit). Investment pot to put in ${gbp(m.investment_pot_gbp)} (${m.investment_percent}% of profit before tax).`);
+  console.log(`Tax pot to set aside ${gbp(m.tax_pot_gbp)} (${m.pot_percent}% of profit).` + (m.investment_percent > 0 || m.invested_gbp > 0 ? ` Investment pot to put in ${gbp(m.investment_pot_gbp)} (${m.investment_percent}% of profit before tax).` : " No investment pot (taken off the app on 1 Dec 2026)."));
   console.log(`Growth budget: ${m.growth.percent}% of ${gbp(m.growth.gross_revenue_gbp)} received is ${gbp(m.growth.unlocked_gbp)} unlocked, ${gbp(m.growth.spent_gbp)} spent, ${gbp(m.growth.left_gbp)} left to spend.`);
   console.log(`Lab capital: ${gbp(m.capital.put_in_gbp)} put in by the owner, ${gbp(m.capital.reinvested_gbp)} added from profit (${m.capital.reinvest_percent}p of every £1 of profit), ${gbp(m.capital.spent_gbp)} spent, ${gbp(m.capital.left_gbp)} left (${gbp(m.capital.to_use_gbp)} to use, ${gbp(m.capital.reserve_gbp)} in reserve). Not counted as profit and not taxed.`);
   for (const p of m.capital.pots) console.log(`   ${p.id}: ${gbp(p.left_gbp)} left of ${gbp(p.planned_gbp)} (${p.name})`);

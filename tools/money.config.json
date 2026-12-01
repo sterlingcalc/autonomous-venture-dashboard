@@ -14,20 +14,12 @@
       "fits": "This fits someone whose total income for the year, from everything, is between £50,271 and £100,000. Above £100,000 the real rate can be higher still, so ask an accountant."
     }
   },
-  "investment_percent": 10,
-  "_investment": "Owner's rule, 30 Nov 2026: 10% of profit before tax goes into an Investment Pot. It is worked out on profit before the tax pot is taken off, and it never lowers the tax pot. Only the owner's own words in the project chat change this number.",
+  "investment_percent": 0,
+  "_investment": "Owner's words, 1 Dec 2026 (project thread): \"Can we remove the investment section\". The Investment Pot (10% of profit before tax, his rule of 30 Nov 2026) and its Open Lightyear button were taken off the app, and nothing is held back for investing any more, so this is 0. tools/money.mjs still knows how to work a pot out. Only the owner's own words in the project chat bring it back.",
   "growth_percent": 10,
-  "_growth": "Owner's rule, 30 Nov 2026: once money comes in, the lab may spend up to 10% of all money received (gross revenue, worked out before costs, before tax and before the investment pot) on whatever best grows the lab and its businesses. This is separate from the 10% investment pot. Until money comes in the budget is £0.00 and nothing is spent. A cost paid from it is an \"out\" line in ledger.json marked \"growth\": true with a \"why\". Only the owner's own words in the project chat change this number.",
+  "_growth": "Owner's rule, 30 Nov 2026: once money comes in, the lab may spend up to 10% of all money received (gross revenue, worked out before costs and before tax) on whatever best grows the lab and its businesses. Until money comes in the budget is £0.00 and nothing is spent. A cost paid from it is an \"out\" line in ledger.json marked \"growth\": true with a \"why\". Only the owner's own words in the project chat change this number.",
   "capital_reinvest_percent": 10,
-  "_capital_reinvest": "Owner's rule, 30 Nov 2026 (project chat, 22:52 UTC): every £1.00 of net profit earned adds £0.10 (10%) to the lab capital the lab may spend. Read as: 10% of total profit (all money received less all costs, before tax), rounded down to the penny, and nothing while the total is a loss. It is added to the lab capital figures by tools/money.mjs. It does not lower the tax pot or the investment pot. The unspent part is kept back from safe-to-spend profit. Only the owner's own words in the project chat change this number.",
-  "investment_app": {
-    "_note": "Owner's request, 30 Nov 2026: a button in the investment part of the Tax & Profit screen that opens Lightyear, the investing app he uses. It is his own choice of app, shown as a shortcut. It is not a recommendation by the lab, and it must stay a plain link with no referral or tracking code. Links checked on Lightyear's own help page on 30 Nov 2026. Lightyear does not publish a link that opens its phone app straight from a web page, so on a phone the button opens Lightyear's page in the app store, where the button says Open once the app is installed.",
-    "name": "Lightyear",
-    "website": "https://lightyear.com/en-gb",
-    "ios": "https://apps.apple.com/gb/app/lightyear-investing/id1562105616",
-    "android": "https://play.google.com/store/apps/details?id=com.golightyear.mobile",
-    "checked": "2026-11-30"
-  },
+  "_capital_reinvest": "Owner's rule, 30 Nov 2026 (project chat, 22:52 UTC): every £1.00 of net profit earned adds £0.10 (10%) to the lab capital the lab may spend. Read as: 10% of total profit (all money received less all costs, before tax), rounded down to the penny, and nothing while the total is a loss. It is added to the lab capital figures by tools/money.mjs. It does not lower the tax pot. The unspent part is kept back from safe-to-spend profit. Only the owner's own words in the project chat change this number.",
   "checked": "2026-11-30",
   "checked_for_tax_year": "2026-27",
   "facts_checked": [

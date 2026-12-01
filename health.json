@@ -1,6 +1,6 @@
 {
   "_note": "Whether each venture's website is online. Written by tools/notify.mjs every 10 minutes, and only when something changes.",
-  "last_changed": "2026-11-30T08:33:43Z",
+  "last_changed": "2026-12-01T06:33:15Z",
   "sites": {
     "fair-notice": {
       "name": "Fair Notice",
@@ -11,6 +11,11 @@
       "name": "Job Rights Check",
       "status": "online",
       "since": "2026-11-30T08:33:43Z"
+    },
+    "host-rules-check": {
+      "name": "Host Rules Check",
+      "status": "online",
+      "since": "2026-12-01T06:33:15Z"
     }
   }
 }

@@ -932,6 +932,27 @@
       "page_date": "no date on the page",
       "read": "2026-12-01",
       "how_read": "read word for word in the owner's browser"
+    },
+    "stirling_visitors": {
+      "url": "https://www.stirling.gov.uk/about-the-council/stirling-visitor-levy-scheme/information-for-visitors/",
+      "name": "Stirling Council: Information for Visitors",
+      "page_date": "Last updated 26 Oct 2026",
+      "read": "2026-12-01",
+      "how_read": "read in a browser, word for word"
+    },
+    "stirling_timeline": {
+      "url": "https://www.stirling.gov.uk/about-the-council/stirling-visitor-levy-scheme/information-for-accommodation-providers/visitor-levy-timeline/",
+      "name": "Stirling Council: Visitor Levy timeline (a picture)",
+      "page_date": "First published 11 Mar 2026, last updated 14 Jul 2026",
+      "read": "2026-12-01",
+      "how_read": "a picture, read by eye in a browser"
+    },
+    "stirling_leaflet": {
+      "url": "https://www.stirling.gov.uk/media/bhepeuhs/business-levy-leaflet.pdf",
+      "name": "Stirling Council: Business Levy Leaflet (PDF, 2 pages)",
+      "page_date": "Listed by the council as 14 Sep 2026",
+      "read": "2026-12-01",
+      "how_read": "a PDF, read by eye in a browser, both pages"
     }
   },
   "scotland_overall": {
@@ -1466,6 +1487,9 @@
       "stirling_providers",
       "stirling_providers_pdf",
       "stirling_scheme_pdf",
+      "stirling_visitors",
+      "stirling_leaflet",
+      "stirling_timeline",
       "visitscotland"
     ],
     "rate_percent": 3,
@@ -1518,7 +1542,20 @@
       "sc_council_paid": "Individuals who are exempt or excluded will need to pay the levy to the accommodation provider and request reimbursement from the Council, unless their accommodation has been arranged and paid for directly via the Council.",
       "sc_refund_time": "The Council will assess the evidence received and if possible, pay the reimbursement via bank transfer within 5 working days if the applicant is eligible.",
       "sc_returns": "They will be required to submit quarterly reports, detailing the total accommodation charges and the total levy collected to a national online visitor levy portal. The levy will be payable at the same time as submitting returns.",
-      "sc_review": "Significant changes to the scheme will require an 18-month implementation period."
+      "sc_review": "Significant changes to the scheme will require an 18-month implementation period.",
+      "lf_register": "Accommodation providers will be required to register on the visitor levy collection portal visitorlevy.scot from January 2027. We will contact the relevant businesses to confirm details from September 2026",
+      "lf_collect": "For direct bookings, add the Visitor Levy to overnight stays and clearly show it on customer invoices. Online Travel Agents (OTAs) will have their own processes for billing.",
+      "lf_record": "Keep records of all bookings, payments and levy amounts collected for a period of 5 years plus the current year.",
+      "lf_return": "Submit your quarterly levy returns through the Visitorlevy.scot online portal. The first return will be expected during July 2027.",
+      "lf_exempt": "Please note that exemptions can only be claimed by the visitor after the stay has taken place. Stirling Council will refund the Visitor Levy charge directly on receipt of an online application and any required evidence.",
+      "lf_all_pay": "All visitors will need to pay the Visitor Levy in the first instance.",
+      "tl_register": "Collection platform open for registrations",
+      "vis_early": "The levy will apply to stays from 14 June 2027 where the booking was made on or after 1 January 2027. Bookings made before 1 January 2027 will not be charged provided full payment has been made or a deposit has been taken.",
+      "vis_price": "Your accommodation provider or booking agent will collect the levy on behalf of Stirling Council. The price you see advertised for the accommodation will include the Visitor Levy.",
+      "vis_receipt": "The Visitor Levy will be clearly identified during the booking process and in most cases shown as a separate item on your accommodation invoice or receipt.",
+      "vis_cancel": "If your stay does not take place, any Visitor Levy paid should be refunded by the accommodation provider.",
+      "vis_refund": "If you are eligible for an exemption, you will pay the levy to your accommodation provider and then apply to Stirling Council for a refund.",
+      "vis_refund_when": "Applications for exemption refunds can be submitted online on the Stirling Council Visitor Levy website after 14 June 2027. The process will be simple and straightforward, but supporting evidence will be required."
     },
     "council_example": "The council's own example: a £100 room with a 3% levy is £103, plus VAT of £20.60, making £123.60.",
     "covered": [
@@ -1538,19 +1575,20 @@
     ],
     "charity_exemption": "A provider can apply for a discretionary site exemption if the property is run by a charity or a trustee of a charity and overnight stays are mainly for charitable or educational purposes.",
     "where_the_pages_differ": [
-      "Bookings made before 1 January 2027. The council's web page says the levy applies to bookings made on or after 1 January 2027. Its Information for Accommodation Providers (V2, July 2026) says bookings made before that day are not liable 'provided payment in full or part has been made', and that the payment must be non-refundable. So a booking made before 1 January 2027 with nothing paid by then, or with only a refundable deposit, is not clear cut. Ask the council.",
+      "Bookings made before 1 January 2027. The council's web page says the levy applies to bookings made on or after 1 January 2027. Its Information for Accommodation Providers (V2, July 2026) says bookings made before that day are not liable 'provided payment in full or part has been made', and that the payment must be non-refundable. Its Information for Visitors page says they will not be charged 'provided full payment has been made or a deposit has been taken', and does not say the deposit must be non-refundable. So a booking made before 1 January 2027 with nothing paid by then, or with only a refundable deposit, is not clear cut. Ask the council.",
       "When to pay. The scheme says the levy is payable at the same time as submitting returns. The Information for Accommodation Providers says at the same time as the return or at least within 14 days of the end of the submission period.",
       "The return window. The Information for Accommodation Providers heads its table 'Submission Period (30 days after stay)', and the table itself gives whole months, such as 1 July to 31 July 2027.",
-      "The council's details page names two extra disability benefits added by Stirling. Its exemptions page (updated 21 October 2026) names three: Adult Disability Payment, Pension Age Disability Payment and Scottish Adult Disability Living Allowance."
+      "The council's details page names two extra disability benefits added by Stirling. Its exemptions page (updated 21 October 2026) names three: Adult Disability Payment, Pension Age Disability Payment and Scottish Adult Disability Living Allowance.",
+      "How long to keep records. The council's web page says 5 years. Its Information for Accommodation Providers says 5 years from the date on which a return is made. Its Business Levy Leaflet says 5 years plus the current year. Keeping them for the longest of the three covers all of them.",
+      "When hosts can sign up. The Business Levy Leaflet (listed by the council as 14 September 2026) says providers will be required to register from January 2027. The council's timeline picture is older (last updated 14 July 2026): read by eye, its marker for the collection platform opening for registrations sits at about February 2027."
     ],
     "official_pages_do_not_say": [
-      "How to register, and the day the national service opens for Stirling hosts. The council says it will tell hosts when the platform is available for sign up.",
+      "The exact day the national service opens for Stirling hosts to sign up. The council's Business Levy Leaflet says providers will be required to register on visitorlevy.scot from January 2027, and the council says it will tell hosts when the platform is available.",
       "Penalty amounts. The council says they will be set out before the levy starts on 14 June 2027.",
       "Whether Stirling itself asks for a return for a quarter with no stays. VisitScotland's FAQs say a nil return is needed each quarter."
     ],
     "still_to_read": [
-      "The 'Frequently Asked Questions (FAQs) about the Visitor Levy' that the council's Information for Accommodation Providers mentions. We did not find it linked from the council's levy pages on 1 December 2026.",
-      "The council's 'Business Levy Leaflet' and its timeline picture, both on its levy pages."
+      "The 'Frequently Asked Questions (FAQs) about the Visitor Levy' that the council's Information for Accommodation Providers mentions. We did not find it on the council's levy pages, or in its list of downloadable resources, on 1 December 2026."
     ],
     "refund_after_paid_nights": 7,
     "not_charged_at_all": [
@@ -1622,7 +1660,15 @@
       "if the person is exempt, a copy of the benefit award letter or a similar document",
       "the booking confirmation or invoice, with that person's name on it",
       "proof of payment for the overnight accommodation"
-    ]
+    ],
+    "register_from": "January 2027",
+    "leaflet_example": {
+      "accommodation_gbp": 1400,
+      "levy_gbp": 42,
+      "guest_pays_gbp": 1442,
+      "to_council_gbp": 40.74,
+      "host_keeps_gbp": 1.26
+    }
   },
   "west_dunbartonshire": {
     "_read": "2026-12-01",
@@ -2641,6 +2687,7 @@
       "aberdeen_faq",
       "stirling_providers",
       "stirling_providers_pdf",
+      "stirling_leaflet",
       "glasgow_timeline",
       "glasgow_user_guide",
       "wdc_scheme",
@@ -2905,6 +2952,14 @@
         "page": ""
       },
       {
+        "when": "2026-11-27",
+        "when_text": "27 November 2026",
+        "place": "Dundee",
+        "what": "The council's consultation on two options, 5% of the room price or £5 a room a night, closed on this day. Its page says the answers go to councillors, who will decide whether to go ahead at all. No decision day is given.",
+        "source": "dundee_consultation",
+        "page": "dundee-visitor-levy/"
+      },
+      {
         "when": "2026-11-26",
         "when_text": "26 November 2026",
         "place": "Highland",
@@ -2927,6 +2982,22 @@
         "what": "The council's questions and answers for its consultation carry this date. They say a whole self-catering property let to one party would count as one unit, that hostels, campsites and caravan parks would be charged £2, and that a levy could not start until 18 months after the council announces that it will go ahead.",
         "source": "highland_faq",
         "page": "highland-visitor-levy/"
+      },
+      {
+        "when": "2026-10-26",
+        "when_text": "26 October 2026",
+        "place": "Gwynedd",
+        "what": "Cyngor Gwynedd's page, updated on this day, says the council is considering a levy but no decision has yet been made. A report went to the Full Council on 24 September 2026, and the matter is to come back for a final decision once the consultation responses have been analysed.",
+        "source": "gwynedd_levy",
+        "page": "wales-visitor-levy-council-by-council/"
+      },
+      {
+        "when": "2026-10-08",
+        "when_text": "8 October 2026",
+        "place": "Fife",
+        "what": "Fife's page for tourism businesses says the council's Cabinet Committee agreed on this day to hold a 12-week consultation on a draft scheme, with illustrative amounts of £3, £4 and £5 for each unit for each night. It says no decision has been made, and that the earliest a levy could start in Fife is 2029. Consultation dates were still to come when the page was read.",
+        "source": "fife_levy",
+        "page": "fife-visitor-levy/"
       },
       {
         "when": "2026-10-02",
@@ -2969,6 +3040,14 @@
         "page": "cardiff-visitor-levy/"
       },
       {
+        "when": "2026-09-24",
+        "when_text": "24 September 2026",
+        "place": "Isle of Anglesey",
+        "what": "The council's decision update says Anglesey will not introduce a visitor levy at present.",
+        "source": "anglesey_levy_consultation",
+        "page": "wales-visitor-levy-council-by-council/"
+      },
+      {
         "when": "2026-09-15",
         "when_text": "15 September 2026",
         "place": "Wales",
@@ -2983,6 +3062,14 @@
         "what": "The council's questions and answers on the levy show this as the day they were last updated.",
         "source": "aberdeen_faq",
         "page": "aberdeen-visitor-levy/"
+      },
+      {
+        "when": "2026-09-14",
+        "when_text": "14 September 2026",
+        "place": "Stirling",
+        "what": "The council's Business Levy Leaflet, listed on its site with this date, says providers will be required to register on visitorlevy.scot from January 2027, and that the first return is expected during July 2027.",
+        "source": "stirling_leaflet",
+        "page": "stirling-visitor-levy/"
       },
       {
         "when": "2026-09-10",
@@ -3047,38 +3134,6 @@
         "what": "Cardiff Council's newsroom said the levy had been approved by Full Council.",
         "source": "cardiff_news_approved",
         "page": "cardiff-visitor-levy/"
-      },
-      {
-        "when": "2026-10-08",
-        "when_text": "8 October 2026",
-        "place": "Fife",
-        "what": "Fife's page for tourism businesses says the council's Cabinet Committee agreed on this day to hold a 12-week consultation on a draft scheme, with illustrative amounts of £3, £4 and £5 for each unit for each night. It says no decision has been made, and that the earliest a levy could start in Fife is 2029. Consultation dates were still to come when the page was read.",
-        "source": "fife_levy",
-        "page": "fife-visitor-levy/"
-      },
-      {
-        "when": "2026-11-27",
-        "when_text": "27 November 2026",
-        "place": "Dundee",
-        "what": "The council's consultation on two options, 5% of the room price or £5 a room a night, closed on this day. Its page says the answers go to councillors, who will decide whether to go ahead at all. No decision day is given.",
-        "source": "dundee_consultation",
-        "page": "dundee-visitor-levy/"
-      },
-      {
-        "when": "2026-10-26",
-        "when_text": "26 October 2026",
-        "place": "Gwynedd",
-        "what": "Cyngor Gwynedd's page, updated on this day, says the council is considering a levy but no decision has yet been made. A report went to the Full Council on 24 September 2026, and the matter is to come back for a final decision once the consultation responses have been analysed.",
-        "source": "gwynedd_levy",
-        "page": "wales-visitor-levy-council-by-council/"
-      },
-      {
-        "when": "2026-09-24",
-        "when_text": "24 September 2026",
-        "place": "Isle of Anglesey",
-        "what": "The council's decision update says Anglesey will not introduce a visitor levy at present.",
-        "source": "anglesey_levy_consultation",
-        "page": "wales-visitor-levy-council-by-council/"
       }
     ]
   },

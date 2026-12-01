@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 11:20 UTC: Host Rules Check, Stirling's leaflet, timeline and visitor page read
+
+- **Read in the owner's browser:** Stirling Council's two-page Business Levy Leaflet (listed by the council as 14 September 2026), its timeline picture (last updated 14 July 2026) and its Information for Visitors page (last updated 26 October 2026).
+- **New on the Stirling guide:** the leaflet says hosts will be required to register on visitorlevy.scot from January 2027 (it gives no day); the leaflet's four steps and its £1,400 example (£42 levy, £40.74 to the council, £1.26 kept); and what the council tells guests (the advertised price includes the levy, and in most cases it is a separate line on the receipt).
+- **Three places where the council's own documents differ are now shown:** early bookings (the visitors page says full payment or a deposit, with no word on refunds), how long to keep records (5 years, 5 years from the return, or 5 years plus the current year), and when sign-up opens (the older timeline picture points at about February 2027).
+- The records page, the dates page and "What has changed" were updated to match. The only Stirling document still unread is the FAQs its paper mentions, which the council's pages did not link.
+- In the private folder: book 3 was brought into line and rebuilt at 97 pages, and its list of sources was corrected. The host kit was rebuilt. Spend: £0.00.
+
 ## 2026-12-01 11:14 UTC: Host Rules Check, nothing left unread for Wales
 
 - **The last six Welsh pages on the "not read yet" list were read**, word for word in the owner's browser: four parts of the technical guidance on the register (all 13 parts are now read) and the Welsh Revenue Authority's pages on appealing to the tribunal and on paying during a review or appeal.

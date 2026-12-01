@@ -566,17 +566,19 @@ ST_P = {
         "none": ["warn", "Ask the council about this one", []]}}
 st_body = f"""<h1>Stirling visitor levy: what hosts must do before {day(ST["start"])}</h1>
 <p class="lead">Stirling's visitor levy starts on {day(ST["start"])}. At {ST["rate_percent"]}% before VAT it is the lowest of the five rates on VisitScotland's list of approved schemes. You collect it for every night, and a guest on a long booking can claim it back from the council after {ST["refund_after_paid_nights"]} paid nights. Bookings made from {day(ST["bookings_from"])} count.</p>
-{facts_dl([("Rate", "3%, charged before VAT"), ("Starts", day(ST["start"])), ("Bookings that count", "Made on or after " + day(ST["bookings_from"]) + ". For earlier ones, see below"), ("Long stays", "Guests can claim back after 7 paid nights"), ("What you keep", "3% of the levy, towards your costs"), ("Returns", "Every quarter, the first in July 2027"), ("Records", "Keep for 5 years")])}
+{facts_dl([("Rate", "3%, charged before VAT"), ("Starts", day(ST["start"])), ("Bookings that count", "Made on or after " + day(ST["bookings_from"]) + ". For earlier ones, see below"), ("Long stays", "Guests can claim back after 7 paid nights"), ("What you keep", "3% of the levy, towards your costs"), ("Sign up", "From January 2027, on visitorlevy.scot"), ("Returns", "Every quarter, the first in July 2027"), ("Records", "Keep for 5 years")])}
 {booking_tool(ST_P)}
 <h2 id="when">When it starts and which bookings count</h2>
 {says(ST_C, SQ["start_rule"])}
 <p>The council has also put out two papers, both read for this page on {CHECKED}: its {a("stirling_providers_pdf", "Information for Accommodation Providers")} (a 10-page PDF marked V2 July 2026) and the {a("stirling_scheme_pdf", "final scheme")} as amended on 11 December 2025 (a 4-page PDF). The first says of itself: "{e(SQ["ip_not_advice"])}"</p>
+<p>We also read the council's two-page {a("stirling_leaflet", "Business Levy Leaflet")}, its {a("stirling_timeline", "timeline picture")} and its {a("stirling_visitors", "Information for Visitors")} page on the same day. The leaflet sums the job up in <a href="#four-steps">four steps</a>.</p>
 <h3 id="early-bookings">Bookings taken before {day(ST["bookings_from"])}</h3>
 <p>The Information for Accommodation Providers says: "{e(SQ["ip_early"])}"</p>
 <p>Under "Advance Bookings and reservations" it says: "{e(SQ["ip_advance"])}" It says the booking or contract must specify:</p>
 {ul(ST["advance_booking_must_specify"])}
 <p>And that the payment or deposit must be:</p>
 {ul(ST["advance_payment_must_be"])}
+<p>The council's Information for Visitors page puts it a third way: "{e(SQ["vis_early"])}" It does not say the deposit must be one the guest cannot have back. The paper for hosts does, and it is the fuller of the two.</p>
 <div class="note"><b>Not clear cut:</b> an early booking with nothing paid before {day(ST["bookings_from"])}, or with only a deposit the guest can have back. The council's web page and its paper for hosts do not give the same answer (see <a href="#differ">where the official pages differ</a>). Ask the council.</div>
 <h2 id="charged-on">What the 3% is charged on</h2>
 {says(ST_C, SQ["rate"])}
@@ -598,6 +600,7 @@ st_body = f"""<h1>Stirling visitor levy: what hosts must do before {day(ST["star
 {ul(ST["not_charged_at_all"])}
 <p>These guests pay the levy to you first, then apply online to the council for a refund:</p>
 {ul(ST["pay_then_refund"])}
+<p>The Business Levy Leaflet says: "{e(SQ["lf_all_pay"])}" And: "{e(SQ["lf_exempt"])}" It asks hosts to point guests who may be eligible to the council's website. The Information for Visitors page tells guests when they can claim: "{e(SQ["vis_refund_when"])}"</p>
 <h3>Long stays</h3>
 <p>The council's exemptions page says a guest can apply for a refund after 7 paid nights if:</p>
 {ul(ST["long_stay_conditions"])}
@@ -618,6 +621,25 @@ st_body = f"""<h1>Stirling visitor levy: what hosts must do before {day(ST["star
 <li><b>Report and pay through the national service, every quarter.</b> The council says hosts will use the national platform built by the Improvement Service to report the levy and pay it over, and that the platform works out the amount due. The dates are <a href="#returns">below</a>.</li>
 <li><b>Keep records for 5 years.</b> "{e(SQ["records"])}" The council lists details of the chargeable transactions, and records of payments and receipts for them.</li>
 </ul>
+<h3 id="four-steps">The council's leaflet: four steps</h3>
+<p>The council's Business Levy Leaflet sets the job out as four steps:</p>
+<ol>
+<li><b>Register.</b> "{e(SQ["lf_register"])}"</li>
+<li><b>Collect.</b> "{e(SQ["lf_collect"])}"</li>
+<li><b>Record.</b> "{e(SQ["lf_record"])}"</li>
+<li><b>Submit returns and pay.</b> "{e(SQ["lf_return"])}"</li>
+</ol>
+<p><b>The leaflet's example.</b> The accommodation costs £1,400. The levy at 3% is £42, so the visitor pays £1,442. The host sends £40.74 to the council and keeps £1.26, which is 3% of the levy, for administration costs.</p>
+<p>The leaflet also lists the help the council says is available to hosts, which includes guidance notes, training sessions and webinars, help with the registration portal and one-to-one support.</p>
+<h3 id="guests-told">What the council tells your guests</h3>
+<p>Your guests may have read the council's Information for Visitors page before they book. It tells them:</p>
+<ul>
+<li>"{e(SQ["vis_price"])}"</li>
+<li>"{e(SQ["vis_receipt"])}"</li>
+<li>"{e(SQ["vis_refund"])}"</li>
+<li>"{e(SQ["vis_cancel"])}"</li>
+</ul>
+<p>So a guest in Stirling will expect the levy to be in the price they first see, and will usually expect to see it as a line of its own on the receipt.</p>
 <h2 id="returns">Returns and payment</h2>
 <p>The Information for Accommodation Providers says: "{e(SQ["ip_returns"])}". And: "{e(SQ["ip_free"])}"</p>
 <div class="tablewrap"><table style="min-width:0">
@@ -627,7 +649,7 @@ st_body = f"""<h1>Stirling visitor levy: what hosts must do before {day(ST["star
 </tbody></table></div>
 <p>"{e(SQ["ip_first"])}"</p>
 <p><b>Paying.</b> "{e(SQ["ip_pay"])}" The final scheme puts it more tightly: "{e(SQ["sc_returns"])}" So plan to pay when you send the return.</p>
-<p><b>Signing up.</b> "{e(SQ["ip_signup"])}"</p>
+<p><b>Signing up.</b> The Business Levy Leaflet says: "{e(SQ["lf_register"])}" The Information for Accommodation Providers says: "{e(SQ["ip_signup"])}" The council's timeline picture is older than the leaflet and, read by eye, places "{e(SQ["tl_register"])}" at about February 2027 (see <a href="#differ">where the official pages differ</a>). No page we read gave the day.</p>
 <h2 id="booking-sites">Booking sites, and selling direct</h2>
 <p>The Information for Accommodation Providers says: "{e(SQ["ip_ota"])}"</p>
 <p>And: "{e(SQ["ip_direct"])}"</p>
@@ -640,6 +662,7 @@ st_body = f"""<h1>Stirling visitor levy: what hosts must do before {day(ST["star
 <h2 id="records">Records</h2>
 <p>The Information for Accommodation Providers says: "{e(SQ["ip_records"])}" It gives the period as "{e(SQ["ip_records_from"])}", and lists:</p>
 {ul(ST["records_to_keep"])}
+<p>The council's Business Levy Leaflet gives the period a little differently: "{e(SQ["lf_record"])}"</p>
 <p>If a booking site or agent collects the levy and sends returns for you: "{e(SQ["ip_third_party"])}"</p>
 <h2 id="penalties">Penalties</h2>
 {says(ST_C, SQ["penalties"])}
@@ -647,7 +670,7 @@ st_body = f"""<h1>Stirling visitor levy: what hosts must do before {day(ST["star
 <p>Our page on <a href="../visitor-levy-penalties/">penalties, place by place</a> shows what other councils have published so far.</p>
 <h2 id="changes">If the scheme changes</h2>
 <p>The final scheme says the council will review the scheme every three years, and: "{e(SQ["sc_review"])}" It counts a bigger area, a higher rate or the removal of an exemption as significant.</p>
-{not_said(ST, "The council's pages and its two papers")}"""
+{not_said(ST, "The council's pages, its two papers and its leaflet")}"""
 st_faq = [
     ("When does the Stirling visitor levy start?", f"Stirling Council says it will apply for overnight stays on or after {day(ST['start'])}, for bookings made on or after {day(ST['bookings_from'])}, and all year round from then."),
     ("How much is the Stirling visitor levy?", "The council has approved a 3% levy, charged before VAT. The levy itself is treated as income and so is liable for VAT."),
@@ -656,7 +679,8 @@ st_faq = [
     ("Can I leave the levy off for a guest who says they are exempt?", "No. The council says accommodation providers cannot apply exemptions at the point of booking or payment, and that a provider who does not charge the levy will have to pay it themselves and will not be refunded."),
     ("Can I keep any of the levy?", "Yes. The council says accommodation providers can retain 3% of the collected levy for transaction costs and administration."),
     ("Can I add the levy at check-out?", "Not as a surprise. The council says the levy must be included in the final price advertised to customers and cannot be added afterwards. It is up to you whether to show it as a separate line on the bill."),
-    ("How long must I keep records?", "The council says accommodation providers should retain records for 5 years. Its Information for Accommodation Providers gives this as 5 years from the date on which a return is made."),
+    ("How long must I keep records?", "The council says accommodation providers should retain records for 5 years. Its Information for Accommodation Providers gives this as 5 years from the date on which a return is made, and its Business Levy Leaflet says 5 years plus the current year."),
+    ("When do Stirling hosts have to register for the visitor levy?", "Stirling Council's Business Levy Leaflet says accommodation providers will be required to register on the visitor levy collection portal, visitorlevy.scot, from January 2027. The council says it will tell providers when the platform is available for sign up. No page we read gave the day."),
     ("When is the first Stirling visitor levy return due?", "Stirling Council's Information for Accommodation Providers (V2, July 2026) says the council expects the first return and payment to be made in July 2027, for stays from 14 June to 30 June 2027. After that returns are quarterly."),
     ("I took a Stirling booking before 1 January 2027. Does the levy apply?", "The council's Information for Accommodation Providers says bookings made before 1 January 2027 are not liable provided payment in full or part has been made, and that the payment must be a tangible amount, directly attributable to the accommodation and non-refundable. If nothing was paid before that day, ask the council."),
     ("What happens to the levy if a Stirling guest cancels or does not turn up?", "The council's Information for Accommodation Providers says that where a cancellation occurs on a booking that is pre-paid in advance, the business should refund the levy to the visitor and not remit it to the council, and that no-shows should be treated in the same way."),
@@ -3213,6 +3237,7 @@ rr_body = f"""<h1>Visitor levy records and returns: what to keep and when to sen
 <p><b>Aberdeen.</b> {AB_C}: "{e(AQ["evidence"])}" Its {a("aberdeen_faq", "questions and answers")} (a PDF last updated 14 September 2026) say: "{e(AQ["faq_records"])}"</p>
 <p><b>Stirling.</b> {ST_C}: "{e(SQ["records"])}" Its {a("stirling_providers_pdf", "Information for Accommodation Providers")} (a PDF marked V2 July 2026) says: "{e(SQ["ip_records"])}" It gives the period as "{e(SQ["ip_records_from"])}", and lists:</p>
 {ul(ST["records_to_keep"])}
+<p>Stirling's {a("stirling_leaflet", "Business Levy Leaflet")} gives the period as "5 years plus the current year".</p>
 <p><b>West Dunbartonshire.</b> {WD_C}: "{e(WQ["records"])}"</p>
 <p><b>Glasgow.</b> The council's {a("glasgow_user_guide", "User Guide for Accommodation Providers")} (a PDF dated October 2025) says: "{e(GQ["ug_records"])}" It lists:</p>
 {ul(GL["records_to_keep"])}
@@ -3532,7 +3557,7 @@ dt_body = f"""<h1>Visitor levy dates for hosts: every start day and return date,
 <li>Glasgow's return and payment dates after the first quarter. The council's User Guide gives the first quarter only, as an indication.</li>
 <li>The exact days for Aberdeen's returns. The council gives the months, and says a return is due within 30 days of the end of each period.</li>
 <li>The exact days for West Dunbartonshire's first returns, and the day its registration opens. The council's timeline gives the months.</li>
-<li>The day the national service opens for Stirling hosts to sign up.</li>
+<li>The day the national service opens for Stirling hosts to sign up. The council's Business Levy Leaflet says providers will be required to register from January 2027, and gives no day.</li>
 <li>Any start day for Highland, Falkirk or Dundee. Highland and Falkirk say no decision has been made, and we have seen no decision from Dundee, whose page says a levy would not be brought in until the summer of 2028.</li>
 <li>The dates of Fife's consultation on its draft scheme, and any start day for Fife. Fife's draft scheme gives early 2029 as the earliest.</li>
 <li>The day the register for short-term lets in England opens. GOV.UK says it is expected to begin in March 2027.</li>
@@ -3555,7 +3580,7 @@ if(f&&f[1]>0)h='<p><a href="'+f[0]+'" download><b>Add '+(v==='all'?'all the date
 cal.innerHTML=h;}
 sel.addEventListener('change',go);go();})();
 """.replace("__FILES__", json.dumps({slug: [fname, CAL_COUNTS[slug]] for slug, _, fname, _ in CAL_FILES}))
-DT_SOURCES = ["edin_guide", "glasgow_main", "glasgow_timeline", "glasgow_user_guide", "aberdeen_main", "aberdeen_timeline", "stirling_details", "stirling_providers_pdf", "stirling_scheme_pdf",
+DT_SOURCES = ["edin_guide", "glasgow_main", "glasgow_timeline", "glasgow_user_guide", "aberdeen_main", "aberdeen_timeline", "stirling_details", "stirling_providers_pdf", "stirling_scheme_pdf", "stirling_leaflet",
               "wdc_main", "wdc_timeline", "wales_register", "wales_register_overview", "wales_when_to_pay", "wales_cardiff_checklist", "cardiff_council",
               "highland_news_extended", "falkirk_news", "eng_lets_guidance"]
 guide("visitor-levy-dates/", "Visitor levy dates for hosts: start days, return dates and a free calendar file",

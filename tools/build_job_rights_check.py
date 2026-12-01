@@ -7033,6 +7033,9 @@ g_wh = f"""
 <li><b>Is the break paid?</b> GOV.UK says: "The break does not have to be paid - it depends on their employment contract."</li>
 <li><b>When it is taken.</b> GOV.UK says the employer can say when, as long as the break is taken in one go, somewhere in the middle of the day and not at the beginning or end, and can be spent away from the workstation.</li>
 <li>GOV.UK says a break does not count if the worker has to go back to work before it ends.</li>
+<li><b>Longer shifts.</b> Acas says there is no automatic right to more breaks on a longer shift, such as 12 hours, but that the employer should consider it.</li>
+<li><b>Extra breaks for safety.</b> Acas says employers must consider any need for extra breaks for health and safety. Its example is that people doing repetitive or very heavy work may need more rest breaks.</li>
+<li><b>Split shifts and shift changes.</b> Acas says shift workers who cannot get the full {WH["daily_rest_hours"]} hours between shifts have the same right as other workers to compensatory rest: the same amount of rest, later or in a different way.</li>
 </ul>
 
 <h2>If your job means you cannot take the usual breaks</h2>
@@ -7058,8 +7061,11 @@ g_wh = f"""
 <li>GOV.UK says: "If you're under 18, you cannot work more than {WH["young_day_hours"]} hours a day or {WH["young_week_hours"]} hours a week." These hours cannot be averaged out.</li>
 <li><b>Break:</b> {WH["young_break_minutes"]} minutes if you work more than {WH["young_break_after_hours"]} hours.</li>
 <li><b>Daily rest:</b> {WH["young_daily_rest_hours"]} hours.</li>
-<li><b>Weekly rest:</b> {WH["young_weekly_rest_hours"]} hours.</li>
+<li><b>Weekly rest:</b> {WH["young_weekly_rest_hours"]} hours. Acas says the 2 days should be taken together, and that where there is a good business reason why that is not possible it can be at least {WH["young_weekly_rest_min_hours"]} hours, with the remaining 12 hours taken as soon as possible afterwards.</li>
 <li><b>Nights:</b> GOV.UK says workers aged 16 or 17 cannot work between midnight and 4am, and usually cannot work between 10pm and 6am. There are exceptions for some kinds of work.</li>
+<li>Acas gives the restricted hours as 10pm to 6am, or 11pm to 7am if the contract allows work after 10pm.</li>
+<li><b>The exceptions.</b> Acas says young workers can work until midnight or from 4am in advertising, agriculture, a bakery, catering, a hospital or similar, a hotel, pub or restaurant, post or newspaper delivery, and retail. That is only if no adult workers are available and the work will not harm their education or training.</li>
+<li>Acas says it is against the law for anyone under 18 to work between midnight and 4am, even in those jobs.</li>
 </ul>
 
 <h2 id="problems">If you are not getting your breaks, or your hours are over the limit</h2>
@@ -7120,7 +7126,10 @@ WH_SOURCES = (
     f'<a href="{SRC["acas_wt_48"]}" rel="noopener">the 48-hour weekly maximum</a>, '
     f'<a href="{SRC["acas_wt_oncall"]}" rel="noopener">being on call</a>, '
     f'<a href="{SRC["acas_wt_night"]}" rel="noopener">night workers</a> and '
-    f'<a href="{SRC["acas_wt_jobs"]}" rel="noopener">jobs with different rules</a> (each last updated 21 March 2025). Checked on {WH_CHECKED}.</p>')
+    f'<a href="{SRC["acas_wt_jobs"]}" rel="noopener">jobs with different rules</a> (each last updated 21 March 2025); Acas on '
+    f'<a href="{SRC["acas_rest"]}" rel="noopener">the right to rest</a> and '
+    f'<a href="{SRC["acas_rest_missed"]}" rel="noopener">missed rest</a> (21 March 2025) and on '
+    f'<a href="{SRC["acas_young"]}" rel="noopener">people under 18</a> (31 October 2024). Checked on {WH_CHECKED}.</p>')
 guide("working-hours-and-rest-breaks/",
       "Working hours and rest breaks: the 48-hour week, breaks and night work",
       "Plain-English guide to working hours: the 48-hour weekly limit and how the average is worked out, opting out and back in, rest breaks, daily and weekly rest, night work and the rules for under-18s. With a tool that works out your average weekly hours.",
@@ -7149,6 +7158,16 @@ $('sgo').addEventListener('click',function(){
   if(d&&d>t){box('warn','Check the date',['The start date is in the future. Enter the day the suspension began, or leave it empty.']);return;}
   var n=d?Math.round((t-d)/86400000):null;
   var sofar=d?('<b>You have been suspended for '+(n===0?'less than a day':(n+(n===1?' day':' days')))+', since '+nice(d)+'.</b> '):'';
+  if(k==='pregnancy'){
+    var pc='',pb='Full pay, if you are an employee';
+    items.push('Acas says that where a risk cannot be removed and there is no suitable other work, an employer must suspend a pregnant employee, and: "By law, the employee should still get full pay."');
+    items.push('<b>How long.</b> Acas says the suspension must last until either your maternity leave begins or it is safe for you to start work again.');
+    if(sofar)items.push(sofar);
+    if(pay!=='full'){pc='warn';pb='Check why your pay has changed';items.push('<b>When Acas says pay can stop:</b> if an employee refuses suitable alternative work without a valid reason, the employer could suspend them without pay.');items.push('<b>If that does not fit,</b> raise it with your employer in writing. Our page on <a href="../payslips-and-deductions-from-pay/">payslips and deductions from pay</a> covers what to do when pay is short.');}
+    items.push('<b>Before suspending,</b> Acas says the employer must first try to remove the risk, then change your working conditions or hours, then offer suitable alternative work at the same rate of pay.');
+    items.push('<b>Workers and agency workers.</b> Acas says employers should consider suspending a worker on full pay. For agency workers there is a 12-week qualifying period.');
+    box(pc,pb,items);return;
+  }
   if(k==='medical'){
     var cls='',big='Usual pay for up to '+WEEKS+' weeks, if you qualify';
     items.push('Acas says the pay on medical suspension is "usual pay (including bonuses) for up to '+WEEKS+' weeks", for an employee who has been employed for a month or more.');
@@ -7203,6 +7222,7 @@ g_su = f"""
 <select id="skind">
 <option value="investigation">During an investigation at work</option>
 <option value="medical">Medical suspension (dangerous chemicals, lead or radiation)</option>
+<option value="pregnancy">Health and safety while pregnant</option>
 </select>
 <label for="spay">What is happening to your pay?</label>
 <select id="spay">
@@ -7315,6 +7335,17 @@ g_su = f"""
 <li><b>When pay is not due.</b> Acas says there is no right to this pay if the person is not available for suitable alternative work when reasonably asked, or refuses suitable alternative work without good reason.</li>
 </ul>
 
+<h2 id="pregnancy">Suspension for health and safety during pregnancy</h2>
+<ul>
+<li><b>The risk assessment.</b> Acas says employers must carry out an individual risk assessment when a worker tells them in writing that they are pregnant, have given birth in the last 6 months or are breastfeeding.</li>
+<li><b>Three steps before suspension.</b> Acas says the employer must take steps to remove and reduce the risks. If they cannot be removed, it must temporarily change the person's working conditions or hours if possible. If that is not possible, it must offer an employee suitable alternative work, if there is any, at the same rate of pay.</li>
+<li><b>Then suspension on full pay.</b> Acas says: "In this case, an employer must suspend someone if they have the legal status of employee. By law, the employee should still get full pay."</li>
+<li><b>How long.</b> Acas says the suspension must last until either maternity leave begins or it is safe to start work again.</li>
+<li><b>When pay can stop.</b> Acas says that if an employee refuses suitable alternative work without a valid reason, the employer could suspend them without pay.</li>
+<li><b>Workers.</b> Acas says: "Employers should consider suspending someone with the legal status of worker on full pay."</li>
+<li><b>Agency workers.</b> Acas says that after the 12-week qualifying period the agency must offer suitable alternative work if possible, and if there is none it must suspend the agency worker on full pay for the length of the original assignment.</li>
+</ul>
+
 <h2>For employers</h2>
 <ul>
 <li><b>Do not suspend automatically.</b> Find out first what happened, who is involved and how serious it might be.</li>
@@ -7357,12 +7388,13 @@ SU_SOURCES = (
     f'<a href="{SRC["acas_susp_health"]}" rel="noopener">supporting mental health</a>, '
     f'<a href="{SRC["acas_susp_pay"]}" rel="noopener">pay and holiday</a> and '
     f'<a href="{SRC["acas_susp_end"]}" rel="noopener">ending the investigation</a> (each last updated 6 February 2025); Acas on '
-    f'<a href="{SRC["acas_medical_susp"]}" rel="noopener">medical suspension</a> (6 February 2025); the '
+    f'<a href="{SRC["acas_medical_susp"]}" rel="noopener">medical suspension</a> (6 February 2025) and '
+    f'<a href="{SRC["acas_pregnancy_hs"]}" rel="noopener">health and safety during pregnancy</a> (2 March 2026); the '
     f'<a href="{SRC["acas_code"]}" rel="noopener">Acas Code of Practice</a> (published 11 March 2015); and GOV.UK on '
     f'<a href="{SRC["govuk_susp"]}" rel="noopener">suspension from work</a> (no date shown). Checked on {SU_CHECKED}.</p>')
 guide("suspended-from-work/",
       "Suspended from work: pay, how long it can last and your rights",
-      "Plain-English guide to being suspended from work: whether you are paid, how long a suspension can last, what you can do while suspended, medical suspension, and what to do if it is unfair. With a tool that checks your pay.",
+      "Plain-English guide to being suspended from work: whether you are paid, how long a suspension can last, what you can do while suspended, medical and pregnancy suspension, and what to do if it is unfair. With a tool that checks your pay.",
       g_su, faq_su, [], SU_JS, checked=SU_CHECKED, sources_html=SU_SOURCES)
 
 # ---------- Redundancy rights beyond the pay ----------
@@ -7468,7 +7500,10 @@ g_rr = f"""
 <li>Acas says: "If your employer is proposing to make 20 or more redundancies, they must hold collective consultation."</li>
 <li><b>The test.</b> Acas says it applies where the employer is proposing {RR["collective_from"]} or more redundancies within a {RR["collective_window_days"]} day period, in one establishment.</li>
 <li><b>Who is consulted.</b> Recognised trade union representatives, or employee representatives if there is no recognised union. Acas says employers should also consult employees individually.</li>
-<li><b>How long.</b> GOV.UK says that for {RR["collective_from"]} to {RR["large_from"]-1} redundancies the consultation must start at least {RR["consult_days_small"]} days before any dismissals take effect, and for {RR["large_from"]} or more at least {RR["consult_days_large"]} days.</li>
+<li><b>When it must start.</b> GOV.UK says that for {RR["collective_from"]} to {RR["large_from"]-1} redundancies the consultation must start at least {RR["consult_days_small"]} days before any dismissals take effect, and for {RR["large_from"]} or more at least {RR["consult_days_large"]} days. The Acas guide for employers gives the same numbers of days.</li>
+<li><b>How long it lasts.</b> Acas tells employers: "There are no rules for how long consultation must last." It says that if consultation finishes sooner, no one may be made redundant before the end of the {RR["consult_days_small"]} or {RR["consult_days_large"]} days.</li>
+<li><b>Who counts towards the {RR["collective_from"]}.</b> Acas says the count includes people who volunteer for redundancy and people being moved to other roles. It tells employers: "You should not stagger redundancies to avoid consultation."</li>
+<li><b>The government must be told too.</b> Acas says employers must by law inform the Redundancy Payments Service about planned redundancies, and could be fined if they do not.</li>
 <li><b>What it must cover.</b> GOV.UK lists ways to avoid redundancies, the reasons for them, how to keep the number of dismissals to a minimum, and how to limit the effects, for example by offering retraining.</li>
 <li><b>Fixed-term contracts.</b> GOV.UK says the employer does not need to include you in collective consultation unless it is ending your contract early because of redundancy.</li>
 <li><b>If the employer does not consult.</b> Acas says a tribunal could order a "protective award". It says: "From 6 April 2026, this can be up to 180 days' pay for each affected employee."</li>
@@ -7508,12 +7543,24 @@ g_rr = f"""
 <li>Acas says: "If there's a suitable alternative vacancy, your employer must offer it to you or someone else who is being made redundant." It says: "You should not have to apply for the role."</li>
 <li>GOV.UK says not offering suitable alternative employment that is available could make the redundancy an unfair dismissal.</li>
 <li><b>What makes it suitable.</b> GOV.UK lists how similar the work is, the terms of the job, your skills, abilities and circumstances, and the pay, status, hours and location.</li>
-<li><b>First offer for some people.</b> Acas says the employer must first offer the role to any employees "who are pregnant or taking maternity, shared parental or adoption leave".</li>
+<li><b>First offer for some people.</b> Acas says the employer must first offer the role to any employees "who are pregnant or taking maternity, shared parental or adoption leave". See <a href="#protection">extra protection</a> below.</li>
 <li><b>When it must start.</b> Acas says: "The alternative role must start within 4 weeks of your current role ending." If not, it says you still count as redundant and should get redundancy pay.</li>
 <li><b>The trial.</b> Acas says: "You have the right to a 4-week trial period in an alternative role."</li>
 <li><b>A longer trial.</b> If you need training, a longer trial can be agreed. Acas says it "must be agreed in writing and have a clear end date". GOV.UK says it must be agreed in writing before the trial starts.</li>
 <li><b>If it is not suitable, say so in writing.</b> Acas says: "If you do not, you could lose your right to redundancy pay." GOV.UK says you lose the right to statutory redundancy pay if you do not give notice within the {RR["trial_weeks"]}-week trial.</li>
 <li><b>Turning a job down.</b> GOV.UK says you may lose statutory redundancy pay if you unreasonably turn down suitable alternative employment. Acas gives lower pay and disruption to family life as examples of good reasons.</li>
+</ul>
+
+<h2 id="protection">Extra protection if you are pregnant or a new parent</h2>
+<ul>
+<li>Acas says: "Pregnant employees and some new parents have special protection in a redundancy situation."</li>
+<li><b>What it is.</b> Acas says the employer must offer them a suitable alternative vacancy, if there is one, and that anyone with this protection has priority over other employees.</li>
+<li><b>Who.</b> Employees who are pregnant, or taking maternity leave, adoption leave, shared parental leave, neonatal care leave or bereaved partner's paternity leave. Acas says it does not apply to other types of leave, such as paternity leave.</li>
+<li><b>Pregnancy and maternity.</b> Acas says the protection starts when the employee tells the employer they are pregnant, and ends {RR["protection_months"]} months from the exact date the baby is born. If the employer was not given the exact date, it ends {RR["protection_months"]} months from the expected week of childbirth.</li>
+<li><b>Adoption leave.</b> It starts on the day adoption leave begins and ends {RR["protection_months"]} months from the date the placement starts.</li>
+<li><b>Shared parental leave, neonatal care leave and bereaved partner's paternity leave.</b> It starts on the day the leave begins. With less than {RR["protection_min_leave_weeks"]} weeks of leave it ends on the last day of the leave. With {RR["protection_min_leave_weeks"]} weeks or more in one go it ends {RR["protection_months"]} months from the birth or placement.</li>
+<li><b>After a miscarriage or stillbirth.</b> Acas says that after a miscarriage in the first 24 weeks the protection ends {RR["miscarriage_weeks"]} weeks from the end of the pregnancy, and that after a stillbirth after 24 weeks it ends {RR["protection_months"]} months from the date of the birth.</li>
+<li><b>If the vacancy is not offered.</b> Acas says "it might be automatically unfair dismissal", and for someone who is pregnant or on maternity leave it could also be pregnancy and maternity discrimination.</li>
 </ul>
 
 <h2 id="time-off">Time off to look for work</h2>
@@ -7599,7 +7646,12 @@ RR_SOURCES = (
     f'<a href="{SRC["acas_red_notice"]}" rel="noopener">when you\'re given notice</a>, '
     f'<a href="{SRC["acas_red_alternative"]}" rel="noopener">suitable alternative employment</a>, '
     f'<a href="{SRC["acas_red_appeal"]}" rel="noopener">appealing a redundancy</a> and '
-    f'<a href="{SRC["acas_red_newjob"]}" rel="noopener">finding a job with a new employer</a> (each last updated 16 November 2026). Checked on {RR_CHECKED}.</p>')
+    f'<a href="{SRC["acas_red_newjob"]}" rel="noopener">finding a job with a new employer</a> (each last updated 16 November 2026); Acas on '
+    f'<a href="{SRC["acas_red_protection"]}" rel="noopener">redundancy protection for pregnancy and new parents</a> (7 April 2026); and the Acas guide for employers on collective consultation: '
+    f'<a href="{SRC["acas_cc"]}" rel="noopener">when you must consult</a>, '
+    f'<a href="{SRC["acas_cc_when"]}" rel="noopener">when to begin</a>, '
+    f'<a href="{SRC["acas_cc_how"]}" rel="noopener">how to hold it</a> and '
+    f'<a href="{SRC["acas_cc_fail"]}" rel="noopener">failure to consult</a> (30 October 2026). Checked on {RR_CHECKED}.</p>')
 guide("redundancy-rights/",
       "Redundancy rights: consultation, fair selection, another job and time off",
       "Plain-English guide to your rights in a redundancy beyond the pay: consultation, the 30 and 45 day rules, fair selection, suitable alternative work and the 4-week trial, time off to look for work, and what to do if it is unfair. With a tool.",

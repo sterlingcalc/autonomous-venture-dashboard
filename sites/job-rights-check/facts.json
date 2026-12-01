@@ -1554,6 +1554,51 @@
       "url": "https://www.acas.org.uk/your-rights-during-redundancy/finding-a-job-with-a-new-employer",
       "name": "Acas: Your rights during redundancy, finding a job with a new employer",
       "page_date": "Last updated 16 November 2026"
+    },
+    "acas_rest": {
+      "url": "https://www.acas.org.uk/rest-breaks",
+      "name": "Acas: Rest and breaks at work, the right to rest",
+      "page_date": "Last updated 21 March 2025"
+    },
+    "acas_rest_missed": {
+      "url": "https://www.acas.org.uk/rest-breaks/making-up-for-missed-rest-breaks",
+      "name": "Acas: Rest and breaks at work, missed rest and compensatory rest",
+      "page_date": "Last updated 21 March 2025"
+    },
+    "acas_young": {
+      "url": "https://www.acas.org.uk/young-workers-and-work-experience",
+      "name": "Acas: Pay and hours for young workers, people under 18",
+      "page_date": "Last updated 31 October 2024"
+    },
+    "acas_pregnancy_hs": {
+      "url": "https://www.acas.org.uk/your-maternity-leave-pay-and-other-rights/health-at-work-during-pregnancy",
+      "name": "Acas: Pregnancy at work, health and safety during pregnancy",
+      "page_date": "Last updated 2 March 2026"
+    },
+    "acas_red_protection": {
+      "url": "https://www.acas.org.uk/redundancy-protection-for-pregnancy-and-new-parents",
+      "name": "Acas: Redundancy protection for pregnancy and new parents",
+      "page_date": "Last updated 7 April 2026"
+    },
+    "acas_cc": {
+      "url": "https://www.acas.org.uk/collective-consultation-redundancy",
+      "name": "Acas: Collective consultation for redundancy, when you must consult",
+      "page_date": "Last updated 30 October 2026"
+    },
+    "acas_cc_when": {
+      "url": "https://www.acas.org.uk/collective-consultation-redundancy/when-to-begin-collective-consultation",
+      "name": "Acas: Collective consultation for redundancy, when to begin consultation",
+      "page_date": "Last updated 30 October 2026"
+    },
+    "acas_cc_how": {
+      "url": "https://www.acas.org.uk/collective-consultation-redundancy/how-to-hold-collective-consultation",
+      "name": "Acas: Collective consultation for redundancy, how to hold consultation",
+      "page_date": "Last updated 30 October 2026"
+    },
+    "acas_cc_fail": {
+      "url": "https://www.acas.org.uk/collective-consultation-redundancy/if-an-employer-does-not-collectively-consult",
+      "name": "Acas: Collective consultation for redundancy, failure to consult",
+      "page_date": "Last updated 30 October 2026"
     }
   },
   "unfair_dismissal": {
@@ -2794,7 +2839,7 @@
     ]
   },
   "working_hours": {
-    "_read": "Read on 1 December 2026 through page-reading helpers: GOV.UK's guides 'Maximum weekly working hours' (3 parts), 'Rest breaks at work' (6 parts, with the disputes part) and 'Night working hours' (3 parts), none of which shows a date; and seven parts of the Acas guide 'Working time rules' (each last updated 21 March 2025). The Acas pages on rest breaks and on young workers are linked from that guide but were not read.",
+    "_read": "Read on 1 December 2026 through page-reading helpers: GOV.UK's guides 'Maximum weekly working hours' (3 parts), 'Rest breaks at work' (6 parts, with the disputes part) and 'Night working hours' (3 parts), none of which shows a date; and seven parts of the Acas guide 'Working time rules' (each last updated 21 March 2025). Read later the same day: both parts of the Acas guide 'Rest and breaks at work' (21 March 2025) and the Acas page 'People under 18' in 'Pay and hours for young workers' (31 October 2024).",
     "weekly_limit": 48,
     "ref_weeks": 17,
     "max_ref_weeks": 52,
@@ -2826,14 +2871,18 @@
       "night": "GOV.UK: 'Staff who regularly work at least 3 hours during the 'night period' are night workers.' 'The night period is 11pm to 6am, unless the worker and employer agree a different night period.' 'Night workers must not work more than an average of 8 hours in a 24-hour period.' 'Workers cannot opt out of the limit.' 'Night workers who deal with special hazards or whose work involves mental or physical strain cannot work longer than 8 hours in any 24-hour period.' 'Employers must offer workers a free health assessment before they become a night worker.' 'Workers do not have to accept.' Records of night workers' hours kept for at least 2 years. Acas: a night worker 'usually works at least 3 hours a day during 'night time''.",
       "problems": "GOV.UK, disputes: 'Workers who cannot take or are not allowed rest breaks should speak to their manager informally.' Then a grievance, the Acas helpline, and 'If a worker cannot solve a problem, they may be able to make a claim to an employment tribunal.' Acas: 'talking with their employer informally' first, then 'making a formal complaint to their employer'. If the employer does not resolve it, report to the Health and Safety Executive (for example building sites, factories, hospitals, schools) or the local authority (for example hairdressers, health clubs, offices, shops): the 48-hour maximum, night-work limits, record-keeping and health assessments. A tribunal claim can be made about the 20-minute break, 11-hour daily rest, weekly rest or holiday. Workers 'may also be able to claim if they have experienced detriment because they raised a concern about working time.'",
       "records": "Acas: employers must keep records showing the 48-hour limit is kept (unless opted out), night limits are kept, health assessments were offered and young workers are not working in restricted periods. 'Employers must keep these records for 2 years from the date they were made.'",
-      "countries": "Acas: the Regulations apply the Working Time Directive 'to England, Scotland and Wales.'"
+      "countries": "Acas: the Regulations apply the Working Time Directive 'to England, Scotland and Wales.'",
+      "acas_rest": "Acas: 'If someone works more than 6 hours in a day, they have the right to a rest break of at least 20 minutes.' Breaks should be 'planned in advance' and 'taken during the working day, not at the start or end of the day.' No automatic right to more breaks on a longer shift (its example is 12 hours); the employer 'should consider it'. No pay for the break unless the contract says so or the employer has agreed. Employers 'must also consider any need for extra breaks for the health and safety of everyone'; people doing 'repetitive or very heavy work may need more rest breaks'. Daily rest: 'at least 11 hours' uninterrupted rest between finishing work and starting work the next day.' Weekly: 'in a 7-day period – at least 24 hours of rest'; 'in a 14-day period – at least 48 hours of rest, which they can take as 1 block of 48 hours or 2 blocks of 24 hours'. Shift workers on shift changes or split shifts 'have the same right as other workers to compensatory rest'. Compensatory rest is rest 'later or in a different way' for an 'equivalent period'; working through rest 'should not happen regularly'. If not getting rest: 'talking with their employer', then 'raising a grievance', then a tribunal claim or a report to the Health and Safety Executive or the local authority. No time limit for a claim is given.",
+      "acas_young": "Acas: 'a young worker is someone who has reached school leaving age but is under 18.' Young workers 'must not work more than: 8 hours a day; 40 hours a week'. 'a 30-minute break if their working day is longer than 4.5 hours'. '12 hours' rest in any 24-hour period in which they work'. '48 hours' (2 days) rest taken together, each week or – if there is a good business reason why this is not possible – at least 36 hours' rest, with the remaining 12 hours taken as soon as possible afterwards.' Night work is restricted 'between 10pm and 6am if their contract does not say' and 'between 11pm and 7am if their contract allows for them to work after 10pm'. They can work until midnight or from 4am in advertising, agriculture, a bakery, catering, a hospital or similar, a hotel, pub or restaurant, post or newspaper delivery, and retail, if 'there are no adult workers available' and the work will not harm education or training. It is against the law for anyone under 18 to work between midnight and 4am. Whether a young worker can opt out of the limits: not stated."
     },
     "where_the_pages_differ": [
       "Who to complain to. Acas says the 48-hour limit and the night work limits can be reported to the Health and Safety Executive or the local authority. GOV.UK's page on disputes names only the Acas helpline and an employment tribunal.",
       "Where the opt-out is written. Acas says it 'should be separate from the employment contract'. GOV.UK says you can cancel it 'even if it's part of your employment contract'.",
       "Who is a night worker. GOV.UK says staff who 'regularly work at least 3 hours during the 'night period''. Acas says someone who 'usually works at least 3 hours a day during 'night time''.",
       "Time on call. GOV.UK says time on call at the workplace counts and time on call away from it does not. Acas adds that sleep-in time 'usually counts as working time, even if the person spends it asleep'.",
-      "Who is outside the 48-hour limit. GOV.UK lists kinds of job, such as security and surveillance. Acas names self-employed people and managing and senior executives, and says some of the listed jobs keep the 48-hour average over a longer period."
+      "Who is outside the 48-hour limit. GOV.UK lists kinds of job, such as security and surveillance. Acas names self-employed people and managing and senior executives, and says some of the listed jobs keep the 48-hour average over a longer period.",
+      "Weekly rest for under-18s. GOV.UK gives 'weekly rest of 48 hours'. Acas says it can be at least 36 hours where there is a good business reason, with the remaining 12 hours taken as soon as possible afterwards.",
+      "Night hours for under-18s. GOV.UK says they usually cannot work between 10pm and 6am. Acas adds that the restricted hours are 11pm to 7am if the contract allows work after 10pm."
     ],
     "official_pages_do_not_say": [
       "How a week of holiday or sickness is treated when working out the average. GOV.UK says holiday is not working time, but the pages read do not say how the sum is adjusted.",
@@ -2841,10 +2890,11 @@
       "How many hours a day an adult can be asked to work. The pages read give a weekly average and rest periods, not a daily limit for day workers.",
       "Any planned change. None is mentioned on the pages read.",
       "The rules in Northern Ireland. Acas says the Regulations apply to England, Scotland and Wales."
-    ]
+    ],
+    "young_weekly_rest_min_hours": 36
   },
   "suspension": {
-    "_read": "Read on 1 December 2026 through a page-reading helper: all five parts of the Acas guide 'Suspension during a work investigation' and the Acas page 'Medical suspension from work' (each last updated 6 February 2025), and GOV.UK's page 'Suspension from work' in its guide to disciplinary procedures (no date shown on the page). Short phrases in quote marks are the pages' own words; the rest is what the helper reported the pages say. The Acas letter template and the Acas advice on suspension during pregnancy are linked from those pages but were not read.",
+    "_read": "Read on 1 December 2026 through a page-reading helper: all five parts of the Acas guide 'Suspension during a work investigation' and the Acas page 'Medical suspension from work' (each last updated 6 February 2025), and GOV.UK's page 'Suspension from work' in its guide to disciplinary procedures (no date shown on the page). Short phrases in quote marks are the pages' own words; the rest is what the helper reported the pages say. Read later the same day: the Acas page 'Health and safety during pregnancy' (2 March 2026). The Acas letter template is linked from those pages but was not read.",
     "medical_pay_weeks": 26,
     "medical_min_months": 1,
     "quotes": {
@@ -2859,7 +2909,8 @@
       "support": "Acas: the employer has 'a legal 'duty of care'' to support the person and look out for their wellbeing: regular contact, saying when the investigation is likely to end, and making sure 'the suspension only lasts for as long as it needs to'. Sources of support named: an employee assistance programme, a mental health champion or network, a trade union, mental health helplines, Citizens Advice, the Acas helpline.",
       "ending": "Acas: with no further action, 'the employer should end the suspension as soon as possible.' Talk through the return date, what to tell colleagues, any concerns and support. Good practice to confirm in writing that no further action is being taken. If a disciplinary procedure is needed, 'the employer should decide whether to continue the suspension.'",
       "disagree": "Acas: raise it informally first by 'talking with your employer'. If not resolved, 'you can raise a grievance'. A trade union representative may help. 'it's up to your employer to decide whether the suspension will continue.' Problems with pay: raise them with the employer first.",
-      "medical": "Acas: 'By law, medical suspension is when an employer tells an employee to stop working because there are health and safety issues working with' dangerous chemicals, lead or radiation. Only for people with 'the legal status of employee'; agency, casual and zero-hours workers are 'not likely' to be employees. First the employer should consider changes to the workplace and 'suitable alternative work – with the same pay and terms and conditions'. Pay: 'usual pay (including bonuses) for up to 26 weeks', if 'employed for a month or more'. No pay if the person is not available for suitable alternative work when reasonably asked, refuses suitable work without good reason, or is an independent contractor. The page links to separate advice on 'suspension and health and safety during pregnancy'."
+      "medical": "Acas: 'By law, medical suspension is when an employer tells an employee to stop working because there are health and safety issues working with' dangerous chemicals, lead or radiation. Only for people with 'the legal status of employee'; agency, casual and zero-hours workers are 'not likely' to be employees. First the employer should consider changes to the workplace and 'suitable alternative work – with the same pay and terms and conditions'. Pay: 'usual pay (including bonuses) for up to 26 weeks', if 'employed for a month or more'. No pay if the person is not available for suitable alternative work when reasonably asked, refuses suitable work without good reason, or is an independent contractor. The page links to separate advice on 'suspension and health and safety during pregnancy'.",
+      "pregnancy": "Acas: 'Employers must carry out an individual risk assessment when a worker tells them in writing that:' they are pregnant, have given birth within the last 6 months, or are breastfeeding. 'An employer must take steps to remove and reduce risks once they have identified them.' If risks cannot be removed, 'the employer must temporarily change the person's working conditions or hours if it is possible.' If not, the employer 'must offer anyone with the legal status of employee suitable alternative work if it is available', 'at the same rate of pay'. If neither is possible: 'In this case, an employer must suspend someone if they have the legal status of employee. By law, the employee should still get full pay.' The suspension 'must last until either:' 'their maternity leave begins' or 'it's safe for them to start work again'. An employee who refuses suitable alternative work without a valid reason: the employer 'could suspend them without pay.' 'Employers should consider suspending someone with the legal status of worker on full pay.' Agency workers: after the '12-week minimum qualifying period' the agency must offer suitable alternative work if possible, and if there is none 'must suspend the agency worker on full pay' for 'the length of the original assignment'."
     },
     "where_the_pages_differ": [
       "Pay when the contract allows no pay. GOV.UK says your employer can suspend you without pay 'if your employment contract says your employer can do this, but they must be acting reasonably'. Acas says the person 'should continue to get' their pay, and that an employee could take legal action over reduced or stopped pay even where the contract appears to allow it.",
@@ -2872,12 +2923,12 @@
       "What 'full pay' covers when your pay changes from week to week, such as overtime or commission. Acas mentions benefits in the contract, for example a bonus.",
       "Whether a long or unreasonable suspension lets you resign and claim. Acas says an unreasonable decision risks 'breaching the employment contract', but the pages read do not set out a claim for that.",
       "The time limit for a tribunal claim about pay. Our payslips page shows what Acas says about that.",
-      "The rules on suspension during pregnancy. Acas links to separate advice, which we have not read for this page.",
+      "What a pregnant employee can do if the employer does not act on a risk. The Acas page read points to Health and Safety Executive guidance and gives no steps.",
       "Which countries the pages cover, and any planned change. None is mentioned on the pages read."
     ]
   },
   "redundancy_rights": {
-    "_read": "Read on 1 December 2026 through page-reading helpers: all eight parts of GOV.UK's guide 'Redundancy: your rights' (no date shown on the pages) and eight parts of the Acas guide 'Your rights during redundancy' (each last updated 16 November 2026; the redundancy pay part was read earlier for the calculator). Short phrases in quote marks are the pages' own words; the rest is what the helpers reported the pages say. Not read: the Acas page on redundancy protection for pregnancy and new parents, and the Acas guide for employers on collective consultation.",
+    "_read": "Read on 1 December 2026 through page-reading helpers: all eight parts of GOV.UK's guide 'Redundancy: your rights' (no date shown on the pages) and eight parts of the Acas guide 'Your rights during redundancy' (each last updated 16 November 2026; the redundancy pay part was read earlier for the calculator). Short phrases in quote marks are the pages' own words; the rest is what the helpers reported the pages say. Read later the same day: the Acas page 'Redundancy protection for pregnancy and new parents' (7 April 2026) and all five parts of the Acas guide for employers 'Collective consultation for redundancy' (30 October 2026).",
     "collective_from": 20,
     "collective_window_days": 90,
     "consult_days_small": 30,
@@ -2898,14 +2949,16 @@
       "time_off": "GOV.UK: if continuously employed for 2 years by the date the notice period ends, a reasonable amount of time off to look for another job or arrange training. The most the employer must pay is 40% of one week's pay, however much time is taken. Example: working 5 days a week and taking 4 days off in total in the notice period, the employer only has to pay for the first 2 days. Acas: 'your employer must allow you a reasonable amount of time off to: look and apply for another job; arrange and do training'. 'You need to request this time off during your notice period.' Needs 'continuously worked for your employer for 2 years or more, including the notice period' and 'the legal status of employee'. 'Pay for time off to look for work or training is limited to 40% of a week's pay.' 'Your employer does not have to pay more, unless your contract says they will.' Acas example: £500 a week, 5 days off, £200 paid.",
       "notice": "Acas: the employer must 'tell you how long your notice period is' and 'keep paying you until the end of your notice period'. 'They can only give notice once they've finished the consultation and selection process.' Once notice of redundancy is given, 'they cannot withdraw it unless you agree.' 'To leave early and still get your redundancy pay, you need to give 'counter-notice' during the 'obligatory period'.' That is 'the period equal to your normal notice period, counting back from your dismissal date.' Counter-notice must be 'in writing, for example in a letter or email'. GOV.UK: 'You must be given a notice period before your employment ends.'",
       "appeal": "GOV.UK: 'You can appeal if you feel that you've been unfairly selected. Write to your employer explaining the reasons.' Acas: 'your employer should offer you the chance to appeal.' Appeal in writing within a reasonable timescale; '5 days could be reasonable.' 'Even if there's no appeals process, you can still write to your employer with the reasons you think the redundancy is unfair.' Tribunal grounds listed by Acas: 'you were unfairly selected'; 'your employer did not follow a fair process'; 'your employer did not hold genuine and meaningful consultation before making redundancies'; 'your employer failed to consider alternatives to redundancy'; 'there was a suitable alternative role available that your employer failed to offer you'.",
-      "help": "GOV.UK: the Jobcentre Plus Rapid Response Service can help with CVs, benefits, training and work trials, from when redundancy is suspected until up to 13 weeks after. Scotland and Wales have their own services. Acas names PACE in Scotland and ReAct+ in Wales."
+      "help": "GOV.UK: the Jobcentre Plus Rapid Response Service can help with CVs, benefits, training and work trials, from when redundancy is suspected until up to 13 weeks after. Scotland and Wales have their own services. Acas names PACE in Scotland and ReAct+ in Wales.",
+      "protection": "Acas: 'Pregnant employees and some new parents have special protection in a redundancy situation.' It covers employees who are pregnant or taking maternity leave, adoption leave, shared parental leave, neonatal care leave or bereaved partner's paternity leave; not 'other types of leave, for example paternity leave.' 'the employer must offer them a suitable alternative vacancy, if there is one.' 'Anyone who has this redundancy protection has priority over other employees.' Pregnancy: 'starts when an employee tells their employer that they are pregnant' and 'ends 18 months from the exact date the baby is born', or, if the exact date was not given, 'ends 18 months from the expected week of childbirth.' Miscarriage in the first 24 weeks: 'ends 2 weeks from the end of the pregnancy.' Stillbirth after 24 weeks: 'ends 18 months from the date of the birth.' Adoption leave: starts the day leave begins, ends 18 months from the placement. Shared parental leave, neonatal care leave and bereaved partner's paternity leave: starts the day the leave begins; under 6 weeks of leave it ends on the last day of leave; with 6 weeks or more in one go it ends 18 months from the birth or placement. The extended protection dates from 6 April 2024. 'The redundancy protected period ends when the employment ends.' If no vacancy is offered when there is one: 'it might be automatically unfair dismissal.' and, for pregnancy or maternity leave, 'it could also be pregnancy and maternity discrimination.'",
+      "collective_employers": "Acas guide for employers: collective consultation is required where 'you're proposing 20 or more redundancies', 'the redundancies are in one establishment' and 'you propose to make the redundancies within a 90-day period'. The count includes voluntary redundancies and people being moved to other roles. 'You should not stagger redundancies to avoid consultation.' 'You must start consultation for:' '20 to 99 redundancies – at least 30 days before the proposed date of any redundancy' and '100 or more redundancies – at least 45 days before the proposed date of any redundancy'. 'There are no rules for how long consultation must last.' 'If consultation finishes sooner, you must not make anyone redundant before the end of the 30 or 45 days.' 'If nobody is willing to be elected, you should consult with the affected employees directly. This should be a last resort.' 'By law, you must inform the government's Redundancy Payments Service (RPS) about your planned redundancies.' 'You could be fined if you do not notify the RPS.' Failure to consult: 'From 6 April 2026, this can be up to 180 days' full pay for each affected employee.' One section of the 'when to begin' page still says 'up to 90 days' pay for each affected employee'; a later section of the same page gives 180 from 6 April 2026."
     },
     "where_the_pages_differ": [
-      "How long collective consultation must last. GOV.UK says it must start at least 30 days before any dismissals take effect for 20 to 99 redundancies, and at least 45 days for 100 or more. The Acas pages read for this guide give only the test of '20 or more redundancies within a 90 day period'.",
+      "When the 30 or 45 days are counted from. GOV.UK says consultation must start at least 30 or 45 days 'before any dismissals take effect'. The Acas guide for employers says at least 30 or 45 days 'before the proposed date of any redundancy'.",
       "'Last in, first out'. GOV.UK lists it as a method an employer might use, with a warning to make sure it is not discrimination. The examples Acas gives of fair criteria do not include it.",
       "Who gets first offer of another job. GOV.UK says someone who is on, or has recently taken, maternity leave or other types of parental leave. Acas says employees 'who are pregnant or taking maternity, shared parental or adoption leave'.",
       "A longer trial period. GOV.UK says an extension must be agreed in writing before the trial starts. Acas says it 'must be agreed in writing and have a clear end date'.",
-      "The protective award. Acas says it can be up to 180 days' pay from 6 April 2026. GOV.UK's consultation page says you can claim at a tribunal but gives no figure.",
+      "The protective award. Three Acas pages say it can be up to 180 days' pay from 6 April 2026. One part of an Acas page for employers still says 'up to 90 days' pay', and a later part of the same page gives 180. GOV.UK's consultation page gives no figure.",
       "Bringing someone to a consultation meeting. Acas says you can ask and 'Your employer might not agree to this'. GOV.UK's pages do not mention it."
     ],
     "official_pages_do_not_say": [
@@ -2913,8 +2966,10 @@
       "Whether the legal cap on a week's pay applies to the 40% limit for time off. The pages read just say 40% of a week's pay.",
       "The time limit for a tribunal claim about consultation or selection. Acas links to its page on time limits, and our time limit calculator covers the usual one.",
       "How long you must have worked to claim unfair dismissal over a redundancy. Our unfair dismissal checker covers that.",
-      "How long the first-offer protection lasts for pregnancy and new parents. Acas has a separate page on it, which we have not read for this guide.",
       "Any planned change, and the rules in Northern Ireland. Neither is mentioned on the pages read."
-    ]
+    ],
+    "protection_months": 18,
+    "protection_min_leave_weeks": 6,
+    "miscarriage_weeks": 2
   }
 }

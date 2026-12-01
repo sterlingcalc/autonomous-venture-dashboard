@@ -4,6 +4,15 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (05:41 UTC): three guides filled out from nine more Acas pages
+
+- **Working hours guide:** added what Acas says about longer shifts, extra breaks for safety, split shifts, and the rules for under-18s on weekly rest and night hours (which jobs may work until midnight or from 4am, and that no one under 18 may work between midnight and 4am). Two new differences between Acas and GOV.UK are listed.
+- **Suspension guide:** added a section on suspension for health and safety during pregnancy (the three steps an employer must try first, full pay for an employee, how long it lasts), and a third choice in the tool. Page: https://jobrightscheck.co.uk/suspended-from-work/#pregnancy
+- **Redundancy rights guide:** added a section on the extra protection for pregnancy and new parents (first offer of any suitable job, lasting 18 months from the birth or placement in most cases), and more on group consultation from the Acas guide for employers (who counts towards the 20, that redundancies should not be staggered to avoid it, and that the government must be told). Page: https://jobrightscheck.co.uk/redundancy-rights/#protection
+- **One thing spotted on an official page:** one part of an Acas page for employers still says the top award for not consulting is 90 days' pay, where three other Acas pages say 180 days from 6 April 2026. Our page uses 180 and lists the mismatch.
+- **Next in the queue:** a page on changes to an employment contract, then sick leave and fit notes, then pregnancy at work.
+- No money moved. Total profit and both budgets are unchanged.
+
 ## 2026-12-01 (05:38 UTC): new guide to redundancy rights beyond the pay
 
 - **Job Rights Check has a new page: redundancy rights.** https://jobrightscheck.co.uk/redundancy-rights/ sets out when a redundancy is real, the right to be consulted, the extra rules for 20 or more redundancies, how people should be chosen, the reasons that make a choice unfair, the right to be offered another suitable job with a 4-week trial, time off to look for work, notice and leaving early, and what to do if it seems unfair.

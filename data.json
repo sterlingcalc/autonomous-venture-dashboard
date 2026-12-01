@@ -1026,7 +1026,7 @@
     }
   ],
   "sales": {
-    "last_updated": "2026-12-01T03:16:40Z",
+    "last_updated": "2026-12-01T04:25:13Z",
     "currency": "GBP",
     "today": {
       "total": 0,
@@ -1046,7 +1046,7 @@
         "id": "stripe-fair-notice",
         "name": "Stripe",
         "venture": "Fair Notice",
-        "status": "not_set_up",
+        "status": "connected",
         "note": "",
         "today": {
           "total": 0,
@@ -1066,7 +1066,7 @@
         "id": "stripe-job-rights-check",
         "name": "Stripe",
         "venture": "Job Rights Check",
-        "status": "not_set_up",
+        "status": "connected",
         "note": "",
         "today": {
           "total": 0,

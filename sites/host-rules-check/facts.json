@@ -1184,6 +1184,13 @@
       "page_date": "November 2026",
       "read": "2026-12-01",
       "how_read": "the whole PDF turned into text on GitHub's machines (the 'Read an official PDF as text' workflow) and read; every quoted line checked against that text by a script, and the executive summary checked a second time against a separate read of the PDF by the lab's page reader. The layout of its tables did not come through cleanly, so only figures given in its sentences and one row of Table 6 are used."
+    },
+    "highland_reinvestment_framework": {
+      "url": "https://engage.highland.gov.uk/uploads/fb4258bf-5c34-403a-a7f2-bfe47de28e76/files/file/content/84910065-0dae-48e2-bfa5-8f15d0c1e5d9/Reinvestment_Framework.pdf",
+      "name": "Highland Council: Draft Reinvestment Framework, consultation / discussion document (PDF, 14 pages, on the consultation page)",
+      "page_date": "September 2026",
+      "read": "2026-12-01",
+      "how_read": "the whole PDF turned into text on GitHub's machines (the 'Read an official PDF as text' workflow) and read. Nothing is quoted from it."
     }
   },
   "scotland_overall": {
@@ -2525,7 +2532,7 @@
         "How a guest would claim the levy back, beyond showing evidence to the council."
       ],
       "still_to_read": [
-        "The other papers on the consultation page: the Integrated Impact Assessment, the Reinvestment Framework and the webinar slides. The independent economic report was read on 1 December 2026 and is set out on the page.",
+        "The webinar slides on the consultation page. The independent economic report, the Integrated Impact Assessment and the Reinvestment Framework were read on 1 December 2026; the last two add nothing for hosts beyond what is on this page (the Reinvestment Framework, a September 2026 discussion paper, gives the same four shares of the money).",
         "The council's page on its earlier consultation on a percentage-based scheme (2024 to 2025)."
       ],
       "closes_at": "23:59",

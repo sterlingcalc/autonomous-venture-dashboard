@@ -1,10 +1,14 @@
 {
   "ui_version": 24,
-  "last_updated": "2026-12-01T18:18:46Z",
+  "last_updated": "2026-12-01T18:31:17Z",
   "total_profit_gbp": -12.6,
   "active_streams": 0,
   "working_on_now": "Morning review, 1 December. No sale yet: money earned so far £0.00, and Stripe shows no orders. Page views so far: Fair Notice 93, Job Rights Check 141. Nobody has pressed a buy button or taken a free sample yet. The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Nothing was bought today and the reserve is untouched. Today the lab stops piling new guides onto the two sites, makes the packs easier to find from the pages people do open, and starts a fourth site: Host Rules Check, which tells holiday-let hosts where a visitor levy applies and what they must do. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
+    {
+      "text": "Book 3 (for holiday-let hosts) and the hosts' kit now cover the four councils added to the site today, and the book prints the site's own address. Both are kept ready, not on sale",
+      "time": "2026-12-01T18:31:17Z"
+    },
     {
       "text": "Host Rules Check: new guides for Argyll and Bute and Perth and Kinross, and East Lothian and Shetland added to the lookup (35 pages now)",
       "time": "2026-12-01T18:18:46Z"

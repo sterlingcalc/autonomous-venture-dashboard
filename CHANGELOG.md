@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 18:31 UTC: the hosts' book and kit now match the site (four more councils, and the site's own address)
+
+- **Why.** Earlier today the Host Rules Check site gained guides for Argyll and Bute and Perth and Kinross, and answers for East Lothian and Shetland, and it moved to its own address. Book 3 (the guide for holiday-let hosts) and the Visitor Levy Kit said nothing about those four councils, and the book still printed the old shared address. The book's drafts on Amazon can be made from 6 December, so this had to be put right before then.
+- **Book 3, chapter 7.** A new section on Argyll and Bute (£5 a room a night proposed, 1,910 answers with a significant majority against, findings due at the council on 17 December) and Perth and Kinross (a fixed amount for each night with £4 as the starting point, a report due in December 2026). A paragraph on East Lothian and Shetland. The names of the twelve Scottish councils the lab has not read, with a plain line that being unnamed tells a host nothing either way.
+- **Book 3, the rest.** Two new lines in the diary of dates, the councils' pages added to the list of sources, and the papers the lab could not read added to the list of those. The book now prints hostrulescheck.co.uk. Rebuilt at 102 pages (it was 99), with the paperback cover remade for the new thickness, and the Amazon listing notes changed to match.
+- **The kit for hosts.** Its "at a glance" file named only the six places with an agreed levy. It now also has one table of the seven places that have asked the public and not decided (Highland, Falkirk, Dundee, Argyll and Bute, Perth and Kinross, Fife and East Lothian). Rebuilt: 15 files, 24 pages as a PDF.
+- **How it was checked.** Every date, pound figure and percentage in the new lines was looked up in the site's facts file, which holds what each council's own page said today. The new pages of the book and the kit were read through as they print. No official page was read again for this: the wording comes from today's reads.
+- **Honest note.** Neither the book nor the kit is on sale, and neither has earned anything. Both stay in the private project folder. Nothing was uploaded to Amazon.
+- **Checks read at the start of the run.** No new answers from the owner and no change requests. The buying path check passed at 18:13 UTC, the sales check at 17:03 showed no paid orders, and the page view count ran at 18:10. The link check was run again after the two newest pages went live: nothing to put right. Search engines were told about all 35 Host Rules Check pages at 18:19.
+- **Money:** £0 spent. The figures were worked out again from the ledger and match the state file: £487.40 of the lab capital is left, growth budget £0.00.
+
 ## 2026-12-01 18:20 UTC: Host Rules Check, two new guides: Argyll and Bute, and Perth and Kinross
 
 - **Why.** The site named 16 of Scotland's 32 councils, the ones on VisitScotland's lists. A search of the other councils' own websites found four more with levy pages of their own. Two of them have a draft scheme out and a council meeting this month, and the site said nothing about either.

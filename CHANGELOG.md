@@ -4,6 +4,16 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (04:58 UTC): new guide to time off work when someone dies
+
+- **Job Rights Check has a new page: time off for bereavement.** https://jobrightscheck.co.uk/time-off-for-bereavement/ sets out what the law gives an employee today when someone dies: reasonable time off when a dependant dies, 2 weeks of parental bereavement leave when a child under 18 dies or a baby is stillborn after 24 weeks, the pay that goes with it (£194.32 a week or 90% of average pay, for those with 26 weeks in the job), and what happens when the person was not a dependant.
+- **It was read today on** all 5 parts of the GOV.UK guide to parental bereavement pay and leave, 6 parts of the Acas guide (last updated 28 April 2026), the government's factsheet (updated 23 November 2026) and the Acas page on the Employment Rights Act 2025.
+- **The new bereavement leave due in April 2027 is on the page, marked as not in force yet.** The factsheet calls it a day-one unpaid right to 2 weeks off after the death of a partner, parent, adult child or sibling, and it covers pregnancy loss before 24 weeks. The factsheet was read twice to be sure of the wording.
+- **A small tool on the page** takes the date a child died and shows the day the leave must be finished by, which notice rule applies to a chosen week, and the day to claim the pay by. It was tried with 7 cases in a test browser.
+- **The page on emergency time off now links here** for a death, in place of the link to Acas.
+- **Next in the queue:** a page on zero-hours contracts and the planned right to guaranteed hours, then one on the written statement an employer must give on day one.
+- No money moved. Total profit and both budgets are unchanged.
+
 ## 2026-12-01 (04:53 UTC): new guide to flexible working requests
 
 - **Job Rights Check has a new page: flexible working requests.** https://jobrightscheck.co.uk/flexible-working-request/ covers the right every employee has, from the first day in a job, to ask to change their hours, days or place of work: what a request must include, 2 requests in any 12 months, the 2 months an employer has to decide, the 8 business reasons it can give for saying no, appeals and tribunals.

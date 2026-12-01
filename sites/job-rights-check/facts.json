@@ -1072,8 +1072,8 @@
     },
     "acas_bereavement": {
       "url": "https://www.acas.org.uk/time-off-for-bereavement",
-      "name": "Acas: time off work for bereavement (linked from the Acas page on time off for dependants; not read for this guide)",
-      "page_date": "Not read"
+      "name": "Acas: time off work for bereavement, leave and pay when someone dies",
+      "page_date": "Last updated 28 April 2026"
     },
     "govuk_fw": {
       "url": "https://www.gov.uk/flexible-working",
@@ -1144,6 +1144,56 @@
       "url": "https://www.gov.uk/government/consultations/make-work-pay-improving-access-to-flexible-working/outcome/consultation-on-improving-access-to-flexible-working-government-response-web-version",
       "name": "GOV.UK: Consultation on improving access to flexible working, government response",
       "page_date": "Updated 15 September 2026"
+    },
+    "govuk_pbl": {
+      "url": "https://www.gov.uk/parental-bereavement-pay-leave",
+      "name": "GOV.UK: Statutory Parental Bereavement Pay and Leave, overview",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_pbl_entitled": {
+      "url": "https://www.gov.uk/parental-bereavement-pay-leave/what-you-are-entitled-to",
+      "name": "GOV.UK: Statutory Parental Bereavement Pay and Leave, what you're entitled to",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_pbl_eligible": {
+      "url": "https://www.gov.uk/parental-bereavement-pay-leave/check-if-youre-eligible",
+      "name": "GOV.UK: Statutory Parental Bereavement Pay and Leave, check if you're eligible",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_pbl_claim": {
+      "url": "https://www.gov.uk/parental-bereavement-pay-leave/how-to-claim",
+      "name": "GOV.UK: Statutory Parental Bereavement Pay and Leave, how to claim",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_pbl_cancel": {
+      "url": "https://www.gov.uk/parental-bereavement-pay-leave/cancelling-your-leave-or-pay",
+      "name": "GOV.UK: Statutory Parental Bereavement Pay and Leave, cancelling your leave or pay",
+      "page_date": "No date shown on the page"
+    },
+    "acas_bereavement_child": {
+      "url": "https://www.acas.org.uk/time-off-for-bereavement/if-an-employees-child-dies",
+      "name": "Acas: time off work for bereavement, time off after a child dies",
+      "page_date": "Last updated 28 April 2026"
+    },
+    "acas_bereavement_support": {
+      "url": "https://www.acas.org.uk/time-off-for-bereavement/employees-what-to-do-after-a-death",
+      "name": "Acas: time off work for bereavement, getting support",
+      "page_date": "Last updated 28 April 2026"
+    },
+    "acas_bereavement_supporting": {
+      "url": "https://www.acas.org.uk/time-off-for-bereavement/supporting-an-employee-after-a-death",
+      "name": "Acas: time off work for bereavement, supporting someone after a death",
+      "page_date": "Last updated 28 April 2026"
+    },
+    "acas_bereavement_stillbirth": {
+      "url": "https://www.acas.org.uk/time-off-for-bereavement/stillbirth-or-miscarriage",
+      "name": "Acas: time off work for bereavement, stillbirth or miscarriage",
+      "page_date": "Last updated 28 April 2026"
+    },
+    "acas_bereavement_policy": {
+      "url": "https://www.acas.org.uk/time-off-for-bereavement/the-benefits-of-a-bereavement-policy",
+      "name": "Acas: time off work for bereavement, having a bereavement policy",
+      "page_date": "Last updated 28 April 2026"
     }
   },
   "unfair_dismissal": {
@@ -2157,6 +2207,48 @@
       "Exactly what the new process before a refusal will be from autumn 2027. The factsheet says it is 'to be set out in secondary legislation'.",
       "Whether a reason must be given for wanting the change. Neither list of what a request must include asks for one.",
       "What people who are not employees can do. Acas says an agency worker, a casual worker or someone on a zero-hours contract is not likely to be an employee."
+    ]
+  },
+  "bereavement": {
+    "_read": "Read on 1 December 2026 through page-reading helpers: all 5 parts of the GOV.UK guide 'Statutory Parental Bereavement Pay and Leave' (no date shown), 6 parts of the Acas guide 'Time off work for bereavement' (each last updated 28 April 2026; the part 'If someone at work dies' was not read), the bereavement part of the government's factsheet on bereavement, paternity and unpaid parental leave (updated 23 November 2026, read twice for exact wording) and the bereavement part of the Acas page on the Employment Rights Act 2025 (last updated 25 November 2026).",
+    "pbl_weeks": 2,
+    "window_weeks": 56,
+    "first_weeks": 8,
+    "pay_rate": 194.32,
+    "pay_percent": 90,
+    "service_weeks": 26,
+    "earnings": 129,
+    "claim_days": 28,
+    "planned_weeks": 2,
+    "planned_from": "April 2027",
+    "quotes": {
+      "legal_right": "Acas: 'Anyone with the legal status of employee has a legal right to time off if:' 'a 'dependant' dies', 'their child is stillborn or dies under the age of 18'. For anyone else: 'There's no legal right to time off in these circumstances.' Factsheet: 'There is currently no statutory right for employees to take bereavement leave following a death (except for parents who lose a child aged under 18, or stillborn from 24 weeks).'",
+      "dependant": "Acas: 'An employee has the right to 'statutory time off for dependants' if a dependant dies.' 'The law on time off for dependants does not say how much time off someone can take. It says the amount should be 'reasonable'.' 'This includes leave to arrange or attend a funeral.' 'There's no legal right for time off for dependants to be paid. But some employers might offer pay.' Dependants: husband, wife, civil partner or partner; child; parent; 'a person who lives in their household'; 'a person who relies on them, such as an elderly neighbour'.",
+      "not_dependant": "Acas: 'There's no legal right to time off for a funeral if the person who died was not a dependant.' 'an employer can choose to offer time off', which 'might be called compassionate leave or special leave'. 'In all circumstances there's no legal right for this time off to be paid.' Other choices: 'paid holiday entitlement (annual leave)' and 'unpaid leave'. 'employers should be compassionate towards a person's individual situation'.",
+      "pay_general": "Acas: 'There is no legal right to paid time off for bereavement.' 'unless someone is eligible for parental bereavement pay when a child dies.' 'Check your contract or organisation's policy to see if your organisation offers leave or pay for bereavement.' 'Anyone taking sick leave or holiday should get their usual sick pay or holiday pay.'",
+      "pbl_who": "GOV.UK: 'your child dies before they turn 18, or if you have a stillbirth after 24 weeks of pregnancy'. Leave: 'it does not matter how long you've worked for your employer'. 'the child or baby's parent - either biological, adoptive or parent of a child born to a surrogate', 'the partner of the child or baby's parent', or someone the child was living with: 'the child or baby was living with you at your home for 4 continuous weeks, ending with the date of death' with day-to-day responsibility.",
+      "pbl_leave": "GOV.UK: '2 weeks' leave from the first day of your employment for each child who has died or was stillborn'. 'You can take 2 weeks leave in one block or as 2 separate blocks of one week.' 'must finish within 56 weeks of the date of the death or stillbirth'. 'can start on or after the date of the death or stillbirth'. Acas: 'Parental bereavement leave needs to be used within 56 weeks.'",
+      "pbl_pay": "GOV.UK: '£194.32 a week or 90% of your average weekly earnings (whichever is lower)'. To get the pay: 'continuously employed by your employer for at least 26 weeks up to the end of the 'relevant week'' (the week, ending on a Saturday, before the week of the death), 'earn on average £129 a week before tax (gross) over an 8-week period', and 'continue to be employed up to the day the child dies or is stillborn'.",
+      "pbl_notice": "GOV.UK: in the first 8 weeks 'You must give your employer notice before you would normally start work on the first day'. After that 'at least one week's notice before the start of the week or weeks'. Say the date of death, when the leave begins, and 'either 1 or 2 weeks'. 'You do not need to give them notice in writing'. 'You do not need to give proof of death or stillbirth'. Cancelling: in the first 8 weeks 'no later than the time you would normally start work on the first day of planned leave'; later 'no later than one week before the start of the planned leave'.",
+      "pbl_claim": "GOV.UK: claim pay 'within 28 days, starting from the first day of the week you're claiming the payment for'. The claim is in writing: your name, the dates claimed and the date of death.",
+      "pbl_rights": "GOV.UK: 'Your employment rights are protected while on Parental Bereavement Leave', including pay rises, building up holiday and returning to work.",
+      "stillbirth": "Acas: 'If a child is stillborn after 24 weeks of pregnancy, eligible parents are still entitled to maternity or paternity leave.' 'Parents may both be entitled to 2 weeks of parental bereavement leave'. Before 24 weeks: 'there's no entitlement to statutory maternity, paternity or parental bereavement leave.' 'You do not have to tell your employer you've had a miscarriage.'",
+      "support": "Acas: 'It's best to let your employer know as soon as you can if you need time off work.' 'If you're not well enough to work, you might get sick pay if you take sick leave.' 'It's a good idea to talk to your employer before you return to work'. 'not allowing someone to attend a religious ceremony after a death could be religion or belief discrimination'. For employers: 'consider their personal circumstances, including different religious and cultural practices', 'As an employer, you should tailor your support to each person's needs.' A policy should cover 'how much time off and pay workers are entitled to' and 'what happens if the person who died is not a child or dependant'.",
+      "planned": "Factsheet: 'This is a day-one unpaid right to 2 weeks time off for employees to grieve the loss of a loved one, including pregnancy loss.' 'Employees can take up to 2 weeks of leave, calculated based on their average working pattern.' 'Leave will be available to employees who experience a bereavement of their partner (cohabiting and non-cohabiting), parents (biological, adopted and step), adult children (biological, adopted and step), siblings (biological, adopted, step and half), and equivalent relationships for those raised in kinship arrangements and foster carers.' 'Leave will be available to employees who experience all types of pregnancy loss before 24 weeks (including terminations and IVF embryo transfer loss).' 'Leave will be available to parents, partners of the mother who expected to have responsibility for the child's upbringing and intended parents in a surrogacy arrangement.' 'Leave can be taken within 56 weeks of the bereavement, and it can be taken in discontinuous, single days.' 'Notice can be given as soon as reasonably practicable if the leave is being taken within the first eight weeks of bereavement, and one week's notice is required thereafter.' 'Any form of notice is acceptable.' 'There are no evidence requirements for this entitlement.' 'The entitlement is due to come into force in April 2027.' 'It would be at employers' discretion to enhance the entitlement in length or offer pay, as a number already do.' Acas, under 'April 2027 changes': 'There will be a new right to statutory bereavement leave, including pregnancy loss.' 'The leave will be unpaid.' 'In most cases, how these changes will be implemented is subject to government consultations.'",
+      "countries": "GOV.UK says the rules on eligibility are different for people employed in Northern Ireland where the bereavement was on or after 6 April 2026."
+    },
+    "where_the_pages_differ": [
+      "Whether the 2 weeks after a child dies are paid. One Acas page says 'Some parents have a right to 2 weeks paid time off'. GOV.UK shows why 'some': the leave is a right from the first day in a job, but the pay needs 26 weeks with the employer and average pay of £129 a week.",
+      "When a dependant dies. Acas says an employee has the right to time off for dependants if a dependant dies, including time to arrange or go to a funeral. GOV.UK's guide to time off for dependants does not mention a death.",
+      "The new bereavement leave planned for April 2027. The government's factsheet gives the length (2 weeks), who is covered and the notice rules. The Acas page on the Employment Rights Act 2025 says only that there will be a new unpaid right, including pregnancy loss, and that how changes are brought in is mostly subject to government consultations.",
+      "The Acas guide to time off for bereavement (last updated 28 April 2026) does not mention the new right at all."
+    ],
+    "official_pages_do_not_say": [
+      "The exact day in April 2027 when the new bereavement leave starts, or whether the regulations for it have been made.",
+      "Whether parental bereavement leave and pay stay exactly as they are once the new right starts. The factsheet does not say.",
+      "How much time off is 'reasonable' when a dependant dies. Neither Acas nor GOV.UK gives a number of days.",
+      "Which tax year the £194.32 a week applies to. GOV.UK gives the figure without a date. Other GOV.UK pages give the same figure for the year from April 2026.",
+      "How the 56 weeks is counted to the day. The tool on this page counts 56 times 7 days from the date of the death and says so."
     ]
   }
 }

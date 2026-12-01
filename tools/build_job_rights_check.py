@@ -514,6 +514,7 @@ ALL_PAGES = [
     ("carers-leave/", "Carer's leave: a week off a year to care for someone, and how to ask for it"),
     ("time-off-for-dependants/", "Time off for dependants: emergency time off for family, and what counts"),
     ("flexible-working-request/", "Flexible working requests: your right to ask, and what an employer must do"),
+    ("time-off-for-bereavement/", "Time off work when someone dies: what the law gives you, and what is changing"),
 ]
 
 # A short pointer to the neonatal care page, shown on the maternity, paternity, shared parental and adoption pages.
@@ -5351,7 +5352,7 @@ var A={
  care:['','This is the kind of emergency the right covers',['GOV.UK lists "disruption of care arrangements": a child minder or carer does not turn up, or a nursing home or nursery closes unexpectedly.','<b>How long:</b> a reasonable amount of time to deal with the emergency, for example to sort out other care.',TELL,PAY]],
  school:['','This is the kind of emergency the right covers',['GOV.UK lists a child being involved in an incident during school time: in a fight, injured on a school trip, or suspended from school.','Acas also gives the example of a child\\'s school closing unexpectedly.',TELL,PAY]],
  labour:['','Covered, if the labour is unexpected and they rely on you',['GOV.UK says you could take time off if a dependant goes into labour unexpectedly and they rely on you to take them to the hospital.','<b>After the birth:</b> GOV.UK says you cannot use this time off to care for the child after the birth, unless it is an emergency, and that you could be entitled to paternity or parental leave. See our <a href="../paternity-pay-calculator/">paternity</a> and <a href="../unpaid-parental-leave/">unpaid parental leave</a> pages.',TELL,PAY]],
- died:['warn','The two official pages differ on this',['Acas gives "a dependant dies" as an example of when time off for dependants can be used.','GOV.UK\\'s list of emergencies does not mention a death. It says an employer may allow compassionate leave, which can be paid or unpaid.','Acas has a separate page on <a href="__BER__" rel="noopener">time off work for bereavement</a>. Check your contract or staff handbook too.','If your child\\'s other parent has died in the child\\'s first year, see our <a href="../bereaved-partners-paternity-leave/">guide to bereaved partner\\'s paternity leave</a>.',TELL]],
+ died:['warn','The two official pages differ on this',['Acas gives "a dependant dies" as an example of when time off for dependants can be used.','GOV.UK\\'s list of emergencies does not mention a death. It says an employer may allow compassionate leave, which can be paid or unpaid.','See our <a href="../time-off-for-bereavement/">guide to time off work when someone dies</a>. Check your contract or staff handbook too.','If your child\\'s other parent has died in the child\\'s first year, see our <a href="../bereaved-partners-paternity-leave/">guide to bereaved partner\\'s paternity leave</a>.',TELL]],
  planned:['bad','Not covered: you knew about it beforehand',['GOV.UK says: "You cannot have time off if you knew about a situation beforehand." Its example is taking your child to hospital for an appointment.','<b>If the person has a long-term care need,</b> carer\\'s leave may fit: up to a week a year, with notice. See our <a href="../carers-leave/">guide to carer\\'s leave</a>.','<b>If it is your child,</b> see our <a href="../unpaid-parental-leave/">guide to unpaid parental leave</a>.','Acas says other choices are paid holiday, if you want to use it, or any compassionate or special leave your employer offers.']],
  arrange:['','GOV.UK says this is covered',['GOV.UK says: "You can also take time off to arrange longer term care for a dependant."','The time off is to make the arrangements, not to give the care yourself over a long time. For that, see our <a href="../carers-leave/">guide to carer\\'s leave</a>.',TELL,PAY]],
  longer:['warn','The right covers dealing with the emergency, not a long stay at home',['GOV.UK\\'s example: if your child falls ill you could take time off to go to the doctor and make care arrangements. It says your employer may then ask you to take annual leave or parental leave if you want to look after your child for longer.','Neither page gives a number of days. Acas says the employer should be as flexible as it can be, depending on your circumstances.','See our <a href="../unpaid-parental-leave/">unpaid parental leave</a> and <a href="../carers-leave/">carer\\'s leave</a> guides.']],
@@ -5418,7 +5419,7 @@ g_td = f"""
 </ul>
 <ul>
 <li>GOV.UK adds: "You can also take time off to arrange longer term care for a dependant."</li>
-<li>Acas also gives the examples of a child's school closing unexpectedly, and a dependant dying.</li>
+<li>Acas also gives the examples of a child's school closing unexpectedly, and a dependant dying. See our <a href="../time-off-for-bereavement/">guide to time off work when someone dies</a>.</li>
 </ul>
 
 <h2>What does not count</h2>
@@ -5738,6 +5739,212 @@ guide("flexible-working-request/",
       "Plain-English guide to flexible working requests: a right to ask from day one, 2 requests a year, what a request must include, the 2-month limit, the 8 business reasons for refusal, what is planned to change in autumn 2027, and a tool for the dates.",
       g_fw, faq_fw, [], FLEX_JS, checked=FW_CHECKED, sources_html=FW_SOURCES)
 
+# ---------- Time off for bereavement ----------
+# How the tool counts (rules from GOV.UK's parental bereavement guide, see bereavement in facts.json):
+#  - Parental bereavement leave must finish within 56 weeks of the death: shown as the date of death plus 56 x 7 days.
+#  - The first 8 weeks (same-day notice) end on the date of death plus 8 x 7 days. After that, one week's notice.
+#  - A week of leave is 7 days from its first day. Pay must be claimed within 28 days starting with that first day.
+#  - The official pages do not say how these periods are counted to the day, and the result says so.
+BV = facts["bereavement"]
+BV_CHECKED = "1 December 2026"
+BV_NOT = "\n".join(f"<li>{e(x)}</li>" for x in BV["official_pages_do_not_say"])
+BV_DIFFER = "\n".join(f"<li>{e(x)}</li>" for x in BV["where_the_pages_differ"])
+BEREAVE_JS = DATE_JS + """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var WIN=__WIN__,FIRST=__FIRST__,CLAIM=__CLAIM__;
+function box(cls,big,items){
+  var h='<div class="result '+cls+'"><div class="big">'+big+'</div>';
+  if(items&&items.length)h+='<ul>'+items.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>';
+  $('bout').innerHTML=h+'</div>';$('bout').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+var COUNT='These dates are by our count. The official pages do not say how the periods are counted to the day, so leave a few days to spare.';
+$('bgo').addEventListener('click',function(){
+  var died=parseDay($('bdied').value),start=parseDay($('bstart').value),today=todayDay();
+  if(!died){box('warn','Enter the date',['Enter the date the child died or was stillborn.']);return;}
+  if(died>today){box('warn','That date is in the future',['Enter the date the child died or was stillborn.']);return;}
+  var end=addDays(died,WIN*7),first=addDays(died,FIRST*7),items=[],cls='';
+  items.push('<b>The leave must finish by '+nice(end)+', by our count.</b> GOV.UK says it must finish within '+WIN+' weeks of the date of the death or stillbirth.');
+  if(start){
+    if(start<died){box('warn','Check the first day of leave',['GOV.UK says the leave can start on or after the date of the death or stillbirth.']);return;}
+    var last=addDays(start,6);
+    if(last>end){cls='bad';items.push('<b>A week starting '+nice(start)+' would run past that date.</b> Pick an earlier week.');}
+    else{
+      if(start<=first)items.push('<b>Notice for a week starting '+nice(start)+':</b> this is in the first '+FIRST+' weeks, so tell your employer before you would normally start work on the first day of the leave. It does not have to be in writing.');
+      else items.push('<b>Notice for a week starting '+nice(start)+':</b> this is after the first '+FIRST+' weeks, so give at least one week\\'s notice. By our count, tell your employer by '+nice(addDays(start,-7))+'. It does not have to be in writing.');
+      items.push('<b>To get the pay for that week, claim by '+nice(addDays(start,CLAIM-1))+', by our count.</b> GOV.UK says to claim within '+CLAIM+' days, starting from the first day of the week you are claiming for. The claim is in writing: your name, the dates and the date of death.');
+    }
+  }else{
+    items.push('<b>Until '+nice(first)+', by our count,</b> you can start a week of leave by telling your employer before your normal start time that day. After that, give at least one week\\'s notice.');
+  }
+  items.push('<b>2 weeks in all for each child,</b> in one block or as 2 separate weeks.');
+  items.push('<b>Pay is separate.</b> The leave is a right from the first day in a job. The pay needs 26 weeks with your employer and average pay of at least £129 a week.');
+  items.push(COUNT);
+  box(cls,'Leave to be finished by '+nice(end),items);
+});
+})();
+"""
+BEREAVE_JS = (BEREAVE_JS.replace("__WIN__", str(BV["window_weeks"])).replace("__FIRST__", str(BV["first_weeks"])).replace("__CLAIM__", str(BV["claim_days"])))
+g_bv = f"""
+<h1>Time off work when someone dies: what the law gives you, and what is changing</h1>
+<p class="lead">Today the law gives employees time off after a death in two cases only: when a dependant dies, and when a child under 18 dies or a baby is stillborn after 24 weeks. For anyone else it is up to the employer. A wider right to bereavement leave is due to start in April 2027. This page sets out what you can take now, what is paid, and what is planned, in plain English.</p>
+<dl class="facts">
+<div><dt>A dependant dies</dt><dd>A "reasonable" amount of time off. Unpaid by law</dd></div>
+<div><dt>A child under 18 dies</dt><dd>{BV["pbl_weeks"]} weeks' leave, within {BV["window_weeks"]} weeks. Pay if you qualify</dd></div>
+<div><dt>Anyone else</dt><dd>No legal right yet. Up to the employer</dd></div>
+<div><dt>Planned</dt><dd>A new unpaid right, due in {BV["planned_from"]}</dd></div>
+</dl>
+
+<h2>If a dependant has died</h2>
+<ul>
+<li>Acas says: "An employee has the right to 'statutory time off for dependants' if a dependant dies."</li>
+<li><b>Who is a dependant:</b> Acas lists a husband, wife, civil partner or partner, a child, a parent, a person who lives in your household, or a person who relies on you, such as an elderly neighbour.</li>
+<li><b>How long:</b> Acas says the law "does not say how much time off someone can take. It says the amount should be 'reasonable'."</li>
+<li><b>The funeral:</b> Acas says this includes leave to arrange or attend a funeral.</li>
+<li><b>Pay:</b> Acas says there is no legal right for this time off to be paid, but some employers might offer pay.</li>
+<li>For more on this right, see our <a href="../time-off-for-dependants/">guide to time off for dependants</a>.</li>
+</ul>
+
+<h2>If the person was not a dependant</h2>
+<ul>
+<li>Acas says: "There's no legal right to time off for a funeral if the person who died was not a dependant."</li>
+<li><b>An employer can choose to give time off.</b> Acas says this might be called compassionate leave or special leave. Check your contract or staff handbook.</li>
+<li><b>Other choices:</b> Acas lists paid holiday and unpaid leave.</li>
+<li>Acas says employers should be compassionate towards a person's individual situation, for example when a friend dies.</li>
+<li><b>This is due to change in {BV["planned_from"]}.</b> See <a href="#planned">what is planned</a> below.</li>
+</ul>
+
+<h2 id="child">If your child has died, or your baby was stillborn</h2>
+<p>This is called parental bereavement leave. GOV.UK says it applies if "your child dies before they turn 18, or if you have a stillbirth after 24 weeks of pregnancy".</p>
+<ul>
+<li><b>{BV["pbl_weeks"]} weeks' leave, from day one.</b> GOV.UK says you can take "2 weeks' leave from the first day of your employment for each child who has died or was stillborn".</li>
+<li><b>One block or two.</b> GOV.UK says: "You can take 2 weeks leave in one block or as 2 separate blocks of one week."</li>
+<li><b>Within {BV["window_weeks"]} weeks.</b> The leave can start on or after the date of the death or stillbirth, and must finish within {BV["window_weeks"]} weeks of it.</li>
+<li><b>Who can take it:</b> the child's parent (biological, adoptive, or the parent of a child born to a surrogate), the partner of the child's parent, or someone the child had been living with for 4 weeks in a row up to the death, who had day-to-day responsibility for them. GOV.UK's eligibility page has the full list.</li>
+<li><b>No proof needed.</b> GOV.UK says: "You do not need to give proof of death or stillbirth".</li>
+<li><b>Your rights are protected.</b> GOV.UK says your employment rights are protected during the leave, including pay rises, building up holiday and returning to work.</li>
+</ul>
+
+<div class="card" id="bereavement-tool">
+<h2 style="margin-top:0">Work out the dates for parental bereavement leave</h2>
+<label for="bdied">Date the child died or was stillborn</label>
+<input type="date" id="bdied">
+<label for="bstart">First day of a week of leave<span class="hint">Optional. Add it to see the notice to give and the day to claim pay by.</span></label>
+<input type="date" id="bstart">
+<button id="bgo" type="button">Show the dates</button>
+<div id="bout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h3>The pay</h3>
+<ul>
+<li><b>How much:</b> GOV.UK says "£194.32 a week or 90% of your average weekly earnings (whichever is lower)".</li>
+<li><b>Who gets it:</b> you must have been continuously employed by your employer for at least {BV["service_weeks"]} weeks up to the end of the week before the week of the death, earn on average at least £{BV["earnings"]} a week before tax over an 8-week period, and still be employed on the day the child dies or is stillborn.</li>
+<li><b>Claim within {BV["claim_days"]} days,</b> starting from the first day of the week you are claiming for. The claim is in writing: your name, the dates you are claiming for and the date of death.</li>
+<li>So a new starter gets the 2 weeks of leave, but may not get the pay.</li>
+</ul>
+
+<h3>Telling your employer</h3>
+<ul>
+<li><b>In the first {BV["first_weeks"]} weeks:</b> GOV.UK says you must give notice "before you would normally start work on the first day" of the leave.</li>
+<li><b>From week 9 to week {BV["window_weeks"]}:</b> give at least one week's notice.</li>
+<li><b>What to say:</b> the date of the death, when you want the leave to begin, and whether you are taking 1 or 2 weeks.</li>
+<li><b>Not in writing.</b> GOV.UK says you do not need to give notice in writing. A phone call, voicemail, text or email will do.</li>
+<li><b>Changing your mind:</b> in the first {BV["first_weeks"]} weeks, you can cancel up to the time you would normally start work on the first day of the leave. After that, cancel at least one week before it starts.</li>
+</ul>
+
+<h2>Stillbirth and miscarriage</h2>
+<ul>
+<li><b>After 24 weeks:</b> Acas says: "If a child is stillborn after 24 weeks of pregnancy, eligible parents are still entitled to maternity or paternity leave." It says both parents may also be entitled to 2 weeks of parental bereavement leave. See our <a href="../maternity-pay-calculator/">maternity</a> and <a href="../paternity-pay-calculator/">paternity</a> pages.</li>
+<li><b>Before 24 weeks:</b> Acas says "there's no entitlement to statutory maternity, paternity or parental bereavement leave." This is due to change in {BV["planned_from"]}: see below.</li>
+<li>Acas says: "You do not have to tell your employer you've had a miscarriage."</li>
+<li><b>If you are not well enough to work,</b> Acas says you might get sick pay if you take sick leave. See our <a href="../statutory-sick-pay-calculator/">statutory sick pay calculator</a>.</li>
+</ul>
+
+<h2>If your child's other parent has died</h2>
+<ul>
+<li>A separate right gives a father or partner up to 52 weeks of leave if the child's mother or main adopter dies in the child's first year. See our <a href="../bereaved-partners-paternity-leave/">guide to bereaved partner's paternity leave</a>.</li>
+</ul>
+
+<h2 id="planned">What is planned for {BV["planned_from"]}</h2>
+<p>This is <b>not in force yet</b>. It comes from the Employment Rights Act 2025. The government's factsheet (updated 23 November 2026) says: "The entitlement is due to come into force in April 2027."</p>
+<ul>
+<li><b>What it is:</b> the factsheet calls it "a day-one unpaid right to 2 weeks time off for employees to grieve the loss of a loved one, including pregnancy loss".</li>
+<li><b>Who it covers:</b> the factsheet lists the death of a partner (living together or not), a parent (biological, adopted or step), an adult child (biological, adopted or step), a brother or sister (biological, adopted, step or half), and the same relationships for people raised in kinship care and for foster carers.</li>
+<li><b>Pregnancy loss before 24 weeks:</b> the factsheet says leave will be available for "all types of pregnancy loss before 24 weeks", including terminations and IVF embryo transfer loss. It will be for parents, partners of the mother who expected to have responsibility for the child's upbringing, and intended parents in a surrogacy arrangement.</li>
+<li><b>When it can be taken:</b> "within 56 weeks of the bereavement", and it can be taken as separate single days.</li>
+<li><b>Notice:</b> as soon as reasonably practicable in the first 8 weeks, and one week's notice after that. The factsheet says: "Any form of notice is acceptable."</li>
+<li><b>No evidence:</b> the factsheet says: "There are no evidence requirements for this entitlement."</li>
+<li><b>Unpaid.</b> The factsheet says it is for employers to decide whether to give more time or to pay.</li>
+</ul>
+<p>The Acas page on the Act lists this under its April 2027 changes, and says that how most of the changes will be brought in is subject to government consultations. We will update this page when the start date is confirmed.</p>
+
+<h2>Looking after yourself, and going back</h2>
+<ul>
+<li>Acas says: "It's best to let your employer know as soon as you can if you need time off work."</li>
+<li>Acas says it is a good idea to talk to your employer before you return to work.</li>
+<li><b>Religious and cultural practices:</b> Acas says not allowing someone to attend a religious ceremony after a death could be religion or belief discrimination.</li>
+</ul>
+
+<h2>For employers</h2>
+<ul>
+<li><b>Two rights apply now:</b> reasonable time off when an employee's dependant dies, and 2 weeks of parental bereavement leave from day one when a child under 18 dies or is stillborn after 24 weeks.</li>
+<li><b>No proof.</b> GOV.UK says an employee does not need to give proof of death or stillbirth to take parental bereavement leave.</li>
+<li><b>Parental bereavement pay</b> is £194.32 a week or 90% of average weekly earnings, whichever is lower, for employees with {BV["service_weeks"]} weeks' service who earn at least £{BV["earnings"]} a week on average.</li>
+<li><b>Have a policy.</b> Acas says a bereavement policy should cover how much time off and pay workers are entitled to, and what happens if the person who died is not a child or dependant.</li>
+<li><b>Fit the support to the person.</b> Acas says to consider personal circumstances, including different religious and cultural practices.</li>
+<li><b>Plan for {BV["planned_from"]}.</b> The new unpaid bereavement leave is due then. Check your handbook against it when the date is confirmed.</li>
+<li>Thinking about the changes to dismissal rules? See <a href="../employers-unfair-dismissal-2027/">what small employers should do before 1 January 2027</a>.</li>
+</ul>
+
+<h2>Northern Ireland</h2>
+<ul>
+<li>{e(BV["quotes"]["countries"])} This page covers England, Scotland and Wales.</li>
+</ul>
+
+<h2>Where the official pages differ</h2>
+<ul>
+{BV_DIFFER}
+</ul>
+
+<h2>What the official pages do not say</h2>
+<ul>
+{BV_NOT}
+</ul>
+"""
+faq_bv = [
+    ("Am I entitled to time off work when someone dies?",
+     "Acas says anyone with the legal status of employee has a legal right to time off if a dependant dies, or if their child is stillborn or dies under the age of 18. For anyone else there is currently no legal right, and it is up to the employer."),
+    ("Is bereavement leave paid?",
+     "Acas says there is no legal right to paid time off for bereavement, unless someone is eligible for parental bereavement pay when a child dies. Check your contract or your employer's policy."),
+    ("How much time off can I take when a dependant dies?",
+     "Acas says the law on time off for dependants does not say how much time off someone can take. It says the amount should be reasonable, and that it includes leave to arrange or attend a funeral."),
+    ("What is parental bereavement leave?",
+     "GOV.UK says it is 2 weeks' leave, from the first day of your employment, for each child who has died before they turn 18 or was stillborn after 24 weeks of pregnancy. It can be taken in one block or as 2 separate weeks, and must finish within 56 weeks."),
+    ("How much is parental bereavement pay?",
+     "GOV.UK says £194.32 a week or 90% of your average weekly earnings, whichever is lower. To get it you need at least 26 weeks with your employer and average pay of at least £129 a week."),
+    ("Can I take time off for a grandparent's or friend's funeral?",
+     "Acas says there is no legal right to time off for a funeral if the person who died was not a dependant. An employer can choose to offer compassionate or special leave, or you could use holiday or unpaid leave."),
+    ("Is there leave after a miscarriage?",
+     "Acas says that before 24 weeks of pregnancy there is no entitlement to statutory maternity, paternity or parental bereavement leave. The government's factsheet says a new unpaid right, due in April 2027, will cover pregnancy loss before 24 weeks."),
+    ("Is bereavement leave changing in 2027?",
+     "The government's factsheet says a new day-one unpaid right to 2 weeks of time off after the death of a partner, parent, adult child or sibling, including pregnancy loss, is due to come into force in April 2027. It is not in force yet."),
+]
+BV_SOURCES = (
+    f'<p>Sources: the GOV.UK guide to Statutory Parental Bereavement Pay and Leave (<a href="{SRC["govuk_pbl"]}" rel="noopener">overview</a>, '
+    f'<a href="{SRC["govuk_pbl_entitled"]}" rel="noopener">what you\'re entitled to</a>, <a href="{SRC["govuk_pbl_eligible"]}" rel="noopener">eligibility</a>, '
+    f'<a href="{SRC["govuk_pbl_claim"]}" rel="noopener">how to claim</a>, <a href="{SRC["govuk_pbl_cancel"]}" rel="noopener">cancelling</a>); '
+    f'Acas on time off work for bereavement (<a href="{SRC["acas_bereavement"]}" rel="noopener">leave and pay when someone dies</a>, '
+    f'<a href="{SRC["acas_bereavement_child"]}" rel="noopener">after a child dies</a>, <a href="{SRC["acas_bereavement_stillbirth"]}" rel="noopener">stillbirth or miscarriage</a>, '
+    f'<a href="{SRC["acas_bereavement_support"]}" rel="noopener">getting support</a>, <a href="{SRC["acas_bereavement_supporting"]}" rel="noopener">supporting someone</a>, '
+    f'<a href="{SRC["acas_bereavement_policy"]}" rel="noopener">having a policy</a>, all last updated 28 April 2026); the government\'s '
+    f'<a href="{SRC["govuk_paternity_factsheet"]}" rel="noopener">factsheet on bereavement, paternity and unpaid parental leave</a> (updated 23 November 2026); and Acas on the '
+    f'<a href="{SRC["acas_era"]}" rel="noopener">Employment Rights Act 2025</a> (last updated 25 November 2026). Checked on {BV_CHECKED}.</p>')
+guide("time-off-for-bereavement/",
+      "Time off work for bereavement: your rights now, parental bereavement leave and the 2027 change",
+      "Plain-English guide to time off work when someone dies: time off for a dependant, 2 weeks of parental bereavement leave and pay, miscarriage and stillbirth, the new bereavement leave due in April 2027, and a tool for the dates.",
+      g_bv, faq_bv, [], BEREAVE_JS, checked=BV_CHECKED, sources_html=BV_SOURCES)
+
 # ---------- Home ----------
 home = f"""
 <h1>Check your job rights, free</h1>
@@ -5769,6 +5976,7 @@ home = f"""
 <a href="carers-leave/"><b>Carer's leave</b>Up to a week of unpaid leave every 12 months to care for someone with a long-term need, a right from the first day in a job. Who counts, the notice to give, and a tool for the dates.</a>
 <a href="time-off-for-dependants/"><b>Time off for dependants</b>Emergency time off when someone who depends on you is ill, hurt or left without care. What counts, how much time is reasonable, whether it is paid, and what to tell your employer.</a>
 <a href="flexible-working-request/"><b>Flexible working requests</b>Your right to ask to change your hours, days or place of work from day one. What a request must include, the 2-month limit, the 8 reasons an employer can say no, and a tool for the dates.</a>
+<a href="time-off-for-bereavement/"><b>Time off for bereavement</b>What the law gives you when someone dies: time off for a dependant, 2 weeks of parental bereavement leave and pay, and the new bereavement leave due in April 2027. With a tool for the dates.</a>
 <a href="unfair-dismissal-changes-2027/"><b>The other changes</b>The limit on compensation goes, written reasons after 6 months, spent convictions, and 6 months to claim. With a tool for your own date.</a>
 </div>
 
@@ -5803,7 +6011,7 @@ urls = [""] + [p for p, _ in ALL_PAGES] + [SHOP_PATH]
 # Pages whose facts were read on a later day than CHECKED carry their own date.
 LASTMOD = {"how-to-dismiss-an-employee-fairly/": "2026-12-01", "neonatal-care-leave-pay-calculator/": "2026-12-01",
            "paternity-pay-calculator/": "2026-12-01", "shared-parental-leave-pay-calculator/": "2026-12-01", "adoption-pay-leave-calculator/": "2026-12-01",
-           "bereaved-partners-paternity-leave/": "2026-12-01", "unpaid-parental-leave/": "2026-12-01", "carers-leave/": "2026-12-01", "time-off-for-dependants/": "2026-12-01", "flexible-working-request/": "2026-12-01"}
+           "bereaved-partners-paternity-leave/": "2026-12-01", "unpaid-parental-leave/": "2026-12-01", "carers-leave/": "2026-12-01", "time-off-for-dependants/": "2026-12-01", "flexible-working-request/": "2026-12-01", "time-off-for-bereavement/": "2026-12-01"}
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in urls:

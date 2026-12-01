@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 13:25 UTC: Host Rules Check, Manchester's hotel charge plan read through
+
+- **What:** the rest of the Manchester Accommodation BID's 2022 proposal and business plan (26 pages) was read in the owner's browser. The pages on the levy, the rules and the vote were read by eye. The first twelve pages (the case for the BID and what the money is for) were read as text. The list of hotels and the table of taxes in other cities were not gone through line by line, and the page says so.
+- **New on the England tourist tax page, each as a quoted line:** which places are in (hotels and short stay serviced apartments with a rateable value of £75,000 or more inside the area), that places opening later join by themselves, that hotels are to explain the charge in their booking terms and on booking sites, that Manchester City Council collects the hotels' levy every quarter in arrears, and that changing the area or the way the levy is worked out needs a new vote.
+- **Also:** two new questions ("Does a Manchester hotel have to tell me about the charge before I book?" and "Can the Manchester charge go up?"). The plan is no longer on the page's list of things we have not read. Still on that list: Bournemouth, Christchurch and Poole.
+- Still 33 pages. Nothing spent.
+
 ## 2026-12-01 13:20 UTC: checked the advert claim against the official pages
 
 - The Job Rights Check advert says staff are due to be able to claim unfair dismissal after 6 months from 1 January 2027. Read the two official pages behind it again before the adverts start tomorrow: business.gov.uk (last updated 30 November 2026) and the GOV.UK factsheet (updated 25 November 2026). Both still say 6 months and 1 January 2027. Nothing changed on the site or the advert.

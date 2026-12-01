@@ -973,7 +973,7 @@
       "name": "Manchester Accommodation BID: Proposal and Business Plan for Manchester Accommodation Business Improvement District 2023 to 2028",
       "page_date": "June 2022, printed on the cover",
       "read": "2026-12-01",
-      "how_read": "a PDF, read by eye in the owner's browser: the cover and pages 13, 14, 16 and 17"
+      "how_read": "a PDF of 26 pages. Read by eye in the owner's browser: printed pages 7, 13 to 19 and 22. Printed pages 1 to 12 (the case for the BID and what the money is for) were read as text by a page reader. Not read line by line: the list of hotels on page 20 and the table of taxes in other cities on page 21."
     },
     "manchester_abid_review": {
       "url": "https://manchester-abid.files.svdcdn.com/production/images/ABID-Annual-Report-2025-26-1.pdf?dm=1778492673",
@@ -4076,20 +4076,28 @@
       "lp_term": "The Accommodation BID term will last until 1st June 2027.",
       "lp_term_begins": "Term begins - 1st June 2025",
       "lp_two_tests": "To form a BID, over half of the businesses in a designated area must vote ‘YES’ by total number of votes cast, and also by rateable value of those votes cast.",
-      "lp_payable_by": "The Liverpool ABID Charge (Accommodation BID), is a fee of £2 per room or unit per night payable by the existing ratepayer. Operators may choose to recoup this from guests by adding to the final bill for guests staying in paid accommodation within the Liverpool Accommodation BID area."
+      "lp_payable_by": "The Liverpool ABID Charge (Accommodation BID), is a fee of £2 per room or unit per night payable by the existing ratepayer. Operators may choose to recoup this from guests by adding to the final bill for guests staying in paid accommodation within the Liverpool Accommodation BID area.",
+      "mp_who": "The ABID will be comprised of hotels and short stay serviced apartments in Manchester regional centre (broadly within the Manchester/Salford inner ring road) with a rateable value of £75,000 or more (see pages 16-17 for more details).",
+      "mp_new": "Any new properties opening during the period of the ABID within its geographical area automatically participate and contribute.",
+      "mp_liability": "Liability for the BID levy will only arise in respect of hereditaments that are identifiable by the relevant billing authority as hotels or short stay serviced apartments (based on billing authority records, including VOA classifications CH, CH1, CH2 and CH3) and have a rateable value of £75,000 or more and are within the geographic boundary defined as the ABID area (see page 17).",
+      "mp_count": "The number of properties or hereditaments liable for the levy is approximately 73.",
+      "mp_arrears": "The levy will be charged quarterly in arrears.",
+      "mp_collect": "Manchester City Council will be responsible for collection of the levy.",
+      "mp_separate": "Properties will be encouraged to identify the levy as separate from the property’s other charges.",
+      "mp_terms": "Properties will be responsible for explaining the inclusion of the City Tourism Charge within their booking terms and conditions and through third party booking sites.",
+      "mp_alter": "However, any changes to the ABID boundary, to the methodology relating to the levy or Business Plan Objectives would require an Alteration Ballot."
     },
     "pages_do_not_say": [
-      "Manchester: a limit on the number of nights. The parts of the 2022 business plan that we read give none, and we have not read the whole plan.",
+      "Manchester: a limit on the number of nights. We found none in the 2022 business plan, which says the charge is due from every room or unit occupied.",
       "Manchester: when the consultation on a second term opens, when hotels would vote, and whether the charge would change. The Annual Review 2025/6 gives no dates.",
       "Liverpool: what happens after 1 June 2027, when the plan says the BID's term ends. We have read nothing on a vote to renew it.",
       "Which guests, if any, are let off either charge. Manchester's 2022 plan says the charge is due whatever the purpose of the trip. The exemptions in Liverpool's plan are for the businesses that pay the levy, not for guests.",
       "Manchester's zone street by street. The 2022 plan has a map and a list of streets, which we have not copied here. The map on the BID's website only loads if marketing cookies are accepted, which we declined.",
-      "What a guest can do if they do not want to pay the charge. Both plans leave it to the hotel whether to add the charge to the bill, and the parts we read say nothing about a guest who objects.",
+      "What a guest can do if they do not want to pay the charge. Both plans leave it to the hotel whether to add the charge to the bill, and we found nothing in either about a guest who objects.",
       "Whether HMRC has ruled on VAT on Liverpool's charge to guests. The plan, whose file is dated February 2025, says the question was being reviewed.",
       "Nottingham, Harrogate and Chester: the charge to guests that was proposed. Each council's page or paper gives the result of the vote and says nothing of an amount."
     ],
     "still_to_read": [
-      "The rest of the Manchester Accommodation BID's 2022 business plan (we read its cover and pages 13, 14, 16 and 17).",
       "Bournemouth, Christchurch and Poole Council's pages and papers on an accommodation BID there. Neither the council's page nor its committee papers would open for us on 1 December 2026, so nothing about that area is shown here.",
       "Any other town or city in England with a charge of this kind, or a vote on one. We have shown only the places we read on their own official pages."
     ],

@@ -228,18 +228,6 @@
   ],
   "needs_input": [
     {
-      "id": "stripe-read-only-keys-2",
-      "title": "Let the dashboard see sales: save two read-only Stripe keys (about 5 minutes, yours to do)",
-      "detail": "Thank you for the 'Yes' in the app. A correction from the lab: it should not copy or paste a key for you after all, so this one is yours. A read-only key can look at payments and nothing else: it cannot take, send or refund money. Follow the steps at the link for each of the two lab Stripe accounts, then press 'Mark as done'. Never type a key into this app or the chat. Until it is done the lab looks in Stripe itself whenever your laptop is on, so no sale is missed.",
-      "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/stripe-read-only-keys.md"
-    },
-    {
-      "id": "google-ads-name-and-phone",
-      "title": "Optional: confirm your name and phone number with Google Ads (about 5 minutes, yours to do)",
-      "detail": "After your yes in Claude the lab answered 'no' to Google's question about EU political adverts. Google's next question asks which legal name to show on the adverts, and pressing Submit there agrees that Google makes the advertiser's details public. After it Google asks for your phone number. Both are yours to answer, so the lab stopped there. Google calls these tasks optional and the adverts start without them. To do them: open the link, pick 'Autonomous Venture Lab', then Admin, Policy, Account, and press 'Start task'. Then press 'Mark as done'.",
-      "link": "https://ads.google.com/nav/selectaccount"
-    },
-    {
       "id": "social-pages-and-posts",
       "title": "Ten posts are written: say yes to two free pages, and approve the posts, in Claude",
       "detail": "The lab has written 10 short posts that point people to the free tools, 5 for each site. Nothing has been posted. Its choice of place is a Facebook Page for Fair Notice and a LinkedIn page for Job Rights Check: both are free and show the site's name, not yours, but each hangs off a personal sign-in, so the lab needs your yes. Press 'Answer in Claude', tap an answer on the question there, and read the posts in the document in that thread. Say 'posts approved' there, or which ones to change.",
@@ -564,6 +552,34 @@
         "link": "https://kdp.amazon.com/"
       },
       "done": "Not acted on yet. Saved from the app at 2026-12-01T04:01:19Z and taken off the 'needs you' list. This came from the app, which has no real sign-in: follow 'Marking a task as done in the app' in CLAUDE.md, then set acted_on to true and say here what was done."
+    },
+    {
+      "time": "2026-12-01T04:21:39.634Z",
+      "about": "stripe-read-only-keys-2",
+      "from": "app",
+      "acted_on": false,
+      "answer": "Marked as done in the app: \"Let the dashboard see sales: save two read-only Stripe keys (about 5 minutes, yours to do)\". No note was typed.",
+      "item": {
+        "id": "stripe-read-only-keys-2",
+        "title": "Let the dashboard see sales: save two read-only Stripe keys (about 5 minutes, yours to do)",
+        "detail": "Thank you for the 'Yes' in the app. A correction from the lab: it should not copy or paste a key for you after all, so this one is yours. A read-only key can look at payments and nothing else: it cannot take, send or refund money. Follow the steps at the link for each of the two lab Stripe accounts, then press 'Mark as done'. Never type a key into this app or the chat. Until it is done the lab looks in Stripe itself whenever your laptop is on, so no sale is missed.",
+        "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/stripe-read-only-keys.md"
+      },
+      "done": "Not acted on yet. Saved from the app at 2026-12-01T04:22:53Z and taken off the 'needs you' list. This came from the app, which has no real sign-in: follow 'Marking a task as done in the app' in CLAUDE.md, then set acted_on to true and say here what was done."
+    },
+    {
+      "time": "2026-12-01T04:22:48.953Z",
+      "about": "google-ads-name-and-phone",
+      "from": "app",
+      "acted_on": false,
+      "answer": "Marked as done in the app: \"Optional: confirm your name and phone number with Google Ads (about 5 minutes, yours to do)\". Note typed in the app: \"You pick\".",
+      "item": {
+        "id": "google-ads-name-and-phone",
+        "title": "Optional: confirm your name and phone number with Google Ads (about 5 minutes, yours to do)",
+        "detail": "After your yes in Claude the lab answered 'no' to Google's question about EU political adverts. Google's next question asks which legal name to show on the adverts, and pressing Submit there agrees that Google makes the advertiser's details public. After it Google asks for your phone number. Both are yours to answer, so the lab stopped there. Google calls these tasks optional and the adverts start without them. To do them: open the link, pick 'Autonomous Venture Lab', then Admin, Policy, Account, and press 'Start task'. Then press 'Mark as done'.",
+        "link": "https://ads.google.com/nav/selectaccount"
+      },
+      "done": "Not acted on yet. Saved from the app at 2026-12-01T04:22:53Z and taken off the 'needs you' list. This came from the app, which has no real sign-in: follow 'Marking a task as done in the app' in CLAUDE.md, then set acted_on to true and say here what was done."
     }
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",

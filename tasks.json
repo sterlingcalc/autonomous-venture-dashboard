@@ -1,6 +1,6 @@
 {
   "_note": "The 'needs you' items the admin has marked as done in the app, each with the time and any short note typed (such as the price paid). Saved here by tools/notify.mjs, which then takes the item off the list and tells the lab under owner_replies in hq-state.json. This file is public, so a note must never hold private details.",
-  "updated": "2026-12-01T03:59:18.381Z",
+  "updated": "2026-12-01T04:22:48.953Z",
   "done": [
     {
       "id": "buy-address-fair-notice",
@@ -128,6 +128,22 @@
       "at": "2026-12-01T03:59:18.381Z",
       "note": "I made a new account",
       "recorded": "2026-12-01T04:01:19Z",
+      "matched": true
+    },
+    {
+      "id": "stripe-read-only-keys-2",
+      "title": "Let the dashboard see sales: save two read-only Stripe keys (about 5 minutes, yours to do)",
+      "at": "2026-12-01T04:21:39.634Z",
+      "note": "",
+      "recorded": "2026-12-01T04:22:53Z",
+      "matched": true
+    },
+    {
+      "id": "google-ads-name-and-phone",
+      "title": "Optional: confirm your name and phone number with Google Ads (about 5 minutes, yours to do)",
+      "at": "2026-12-01T04:22:48.953Z",
+      "note": "You pick",
+      "recorded": "2026-12-01T04:22:53Z",
       "matched": true
     }
   ]

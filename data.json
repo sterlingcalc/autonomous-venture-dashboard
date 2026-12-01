@@ -516,18 +516,6 @@
   ],
   "needs_input": [
     {
-      "id": "stripe-read-only-keys-2",
-      "title": "Let the dashboard see sales: save two read-only Stripe keys (about 5 minutes, yours to do)",
-      "detail": "Thank you for the 'Yes' in the app. A correction from the lab: it should not copy or paste a key for you after all, so this one is yours. A read-only key can look at payments and nothing else: it cannot take, send or refund money. Follow the steps at the link for each of the two lab Stripe accounts, then press 'Mark as done'. Never type a key into this app or the chat. Until it is done the lab looks in Stripe itself whenever your laptop is on, so no sale is missed.",
-      "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/stripe-read-only-keys.md"
-    },
-    {
-      "id": "google-ads-name-and-phone",
-      "title": "Optional: confirm your name and phone number with Google Ads (about 5 minutes, yours to do)",
-      "detail": "After your yes in Claude the lab answered 'no' to Google's question about EU political adverts. Google's next question asks which legal name to show on the adverts, and pressing Submit there agrees that Google makes the advertiser's details public. After it Google asks for your phone number. Both are yours to answer, so the lab stopped there. Google calls these tasks optional and the adverts start without them. To do them: open the link, pick 'Autonomous Venture Lab', then Admin, Policy, Account, and press 'Start task'. Then press 'Mark as done'.",
-      "link": "https://ads.google.com/nav/selectaccount"
-    },
-    {
       "id": "social-pages-and-posts",
       "title": "Ten posts are written: say yes to two free pages, and approve the posts, in Claude",
       "detail": "The lab has written 10 short posts that point people to the free tools, 5 for each site. Nothing has been posted. Its choice of place is a Facebook Page for Fair Notice and a LinkedIn page for Job Rights Check: both are free and show the site's name, not yours, but each hangs off a personal sign-in, so the lab needs your yes. Press 'Answer in Claude', tap an answer on the question there, and read the posts in the document in that thread. Say 'posts approved' there, or which ones to change.",

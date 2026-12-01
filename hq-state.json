@@ -213,22 +213,7 @@
     "Money: on every run, add any confirmed money in or out to ledger.json and run 'node tools/money.mjs'. On or after 6 April 2027, check the new tax year's rates on GOV.UK and update tools/money.config.json. If the owner says in the project chat that he has moved money into investments, add an 'invested' line for that amount",
     "Lab capital, daily review: for each pot in tools/capital-plan.json say whether anything should be bought from it today and why. Advert tests are £50 at most each, with a fixed limit and an end date, and only for a page with a working buy button. Money moves out of the reserve only after an advert test has brought a sale that is in the ledger"
   ],
-  "needs_input": [
-    {
-      "id": "stripe-read-only-keys",
-      "title": "Let the dashboard see sales: two read-only Stripe keys (say yes in Claude, or about 5 minutes yourself)",
-      "detail": "The 15-minute sales check can now read both lab Stripe accounts, but each needs a read-only key saved in GitHub first. A read-only key can look at payments and nothing else: it cannot take, send or refund money. The easy way: say yes to the question in Claude and the lab does it in your Chrome, stopping only if Stripe asks for your password or a code. Or do it yourself with the steps at the link, then press 'Mark as done'. Never type a key into this app or the chat.",
-      "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/stripe-read-only-keys.md",
-      "done_asks": "Anything the lab should know? (Never paste a key here.)"
-    },
-    {
-      "id": "google-ads-advertiser-questions-2",
-      "title": "Google's questions about who is advertising: say yes in Claude and the lab answers what it can",
-      "detail": "You marked this as done with a note asking the lab to fill out the rest. The lab looked in Google Ads on 1 December at about 03:25 UTC: none of the four tasks has been started. The app takes anything that looks like a phone number or an email out of a note, because these files are public, so that part of your note never reached the lab. Answering Google in your name needs your yes in Claude, not a note here. Say yes on the question there and the lab answers 'no' to EU political adverts and the questions about the organisation, and stops at anything that asks for your phone, a code or proof of who you are. The adverts start without any of this.",
-      "link": "https://ads.google.com/nav/selectaccount",
-      "done_asks": "Anything the lab should know? (Phone numbers and emails are removed from notes.)"
-    }
-  ],
+  "needs_input": [],
   "owner_replies": [
     {
       "time": "2026-11-30T03:08:00Z",
@@ -474,6 +459,34 @@
       "acted_on": true,
       "answer": "In the project thread 'Run the lab queue nonstop' he set five permanent standing rules, to be carried out on every run: (1) any legal, ethical venture globally, not only software and not only the UK, no weapons, gambling, alcohol or fossil fuels, inside the capital rule (£491.60 + 10% of sales); (2) the lab decides all platforms, tools, hosts, suppliers, channels and workflows, and notifies him only to create an account, sign in or enter card details; (3) keep a running queue, never sit idle, mark a task that needs an account, sign-in or card as BLOCKED, alert him and jump to the next; (4) when his Windows laptop is awake with Claude and Chrome, do live browser work first; (5) never ask for confirmation on niche, platform, budget split, copy or code, publishing or outreach.",
       "done": "Saved word for word in CLAUDE.md, 'The owner's five standing rules', with how each run applies them. These are rules for every run, so they stay in force. Two readings are the lab's own and are marked there: the old flat ban on a new Etsy store or paid Shopify store is read as lifted when the cost fits a budget, and a message sent to another person or a public post under his name still waits for his yes."
+    },
+    {
+      "time": "2026-12-01T03:24:02.578Z",
+      "about": "stripe-read-only-keys",
+      "from": "app",
+      "acted_on": false,
+      "answer": "Marked as done in the app: \"Let the dashboard see sales: two read-only Stripe keys (say yes in Claude, or about 5 minutes yourself)\". Note typed in the app: \"Yes\".",
+      "item": {
+        "id": "stripe-read-only-keys",
+        "title": "Let the dashboard see sales: two read-only Stripe keys (say yes in Claude, or about 5 minutes yourself)",
+        "detail": "The 15-minute sales check can now read both lab Stripe accounts, but each needs a read-only key saved in GitHub first. A read-only key can look at payments and nothing else: it cannot take, send or refund money. The easy way: say yes to the question in Claude and the lab does it in your Chrome, stopping only if Stripe asks for your password or a code. Or do it yourself with the steps at the link, then press 'Mark as done'. Never type a key into this app or the chat.",
+        "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/stripe-read-only-keys.md"
+      },
+      "done": "Not acted on yet. Saved from the app at 2026-12-01T03:25:37Z and taken off the 'needs you' list. This came from the app, which has no real sign-in: follow 'Marking a task as done in the app' in CLAUDE.md, then set acted_on to true and say here what was done."
+    },
+    {
+      "time": "2026-12-01T03:24:42.924Z",
+      "about": "google-ads-advertiser-questions-2",
+      "from": "app",
+      "acted_on": false,
+      "answer": "Marked as done in the app: \"Google's questions about who is advertising: say yes in Claude and the lab answers what it can\". Note typed in the app: \"Yes\".",
+      "item": {
+        "id": "google-ads-advertiser-questions-2",
+        "title": "Google's questions about who is advertising: say yes in Claude and the lab answers what it can",
+        "detail": "You marked this as done with a note asking the lab to fill out the rest. The lab looked in Google Ads on 1 December at about 03:25 UTC: none of the four tasks has been started. The app takes anything that looks like a phone number or an email out of a note, because these files are public, so that part of your note never reached the lab. Answering Google in your name needs your yes in Claude, not a note here. Say yes on the question there and the lab answers 'no' to EU political adverts and the questions about the organisation, and stops at anything that asks for your phone, a code or proof of who you are. The adverts start without any of this.",
+        "link": "https://ads.google.com/nav/selectaccount"
+      },
+      "done": "Not acted on yet. Saved from the app at 2026-12-01T03:25:37Z and taken off the 'needs you' list. This came from the app, which has no real sign-in: follow 'Marking a task as done in the app' in CLAUDE.md, then set acted_on to true and say here what was done."
     }
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",

@@ -474,22 +474,7 @@
       "time": "2026-11-30T01:50:00Z"
     }
   ],
-  "needs_input": [
-    {
-      "id": "stripe-read-only-keys",
-      "title": "Let the dashboard see sales: two read-only Stripe keys (say yes in Claude, or about 5 minutes yourself)",
-      "detail": "The 15-minute sales check can now read both lab Stripe accounts, but each needs a read-only key saved in GitHub first. A read-only key can look at payments and nothing else: it cannot take, send or refund money. The easy way: say yes to the question in Claude and the lab does it in your Chrome, stopping only if Stripe asks for your password or a code. Or do it yourself with the steps at the link, then press 'Mark as done'. Never type a key into this app or the chat.",
-      "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/stripe-read-only-keys.md",
-      "done_asks": "Anything the lab should know? (Never paste a key here.)"
-    },
-    {
-      "id": "google-ads-advertiser-questions-2",
-      "title": "Google's questions about who is advertising: say yes in Claude and the lab answers what it can",
-      "detail": "You marked this as done with a note asking the lab to fill out the rest. The lab looked in Google Ads on 1 December at about 03:25 UTC: none of the four tasks has been started. The app takes anything that looks like a phone number or an email out of a note, because these files are public, so that part of your note never reached the lab. Answering Google in your name needs your yes in Claude, not a note here. Say yes on the question there and the lab answers 'no' to EU political adverts and the questions about the organisation, and stops at anything that asks for your phone, a code or proof of who you are. The adverts start without any of this.",
-      "link": "https://ads.google.com/nav/selectaccount",
-      "done_asks": "Anything the lab should know? (Phone numbers and emails are removed from notes.)"
-    }
-  ],
+  "needs_input": [],
   "ventures": [
     {
       "id": "fair-notice",

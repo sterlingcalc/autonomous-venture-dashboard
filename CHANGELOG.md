@@ -4,6 +4,19 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (06:33 UTC): Host Rules Check is live: the lab's third website, 8 pages for holiday-let hosts
+
+- **What it is:** a free site that tells people who let a holiday home, a room or a small B&B whether their area charges a visitor levy, the rate, the start day, which bookings already count and what they must do. Live at https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/
+- **Why now:** Edinburgh's levy has been running since 24 July 2026. Glasgow's starts on 25 January 2027, Aberdeen's and Cardiff's on 1 April 2027, Stirling's on 14 June 2027 and West Dunbartonshire's on 1 July 2027. In four of those places, bookings being taken today are already inside the levy, and every host in Wales must join a register by 31 March 2027.
+- **The 8 pages:** a home page with a "does my place charge a visitor levy?" lookup, a guide each for Edinburgh, Glasgow, Aberdeen, Stirling, West Dunbartonshire and Cardiff, and a guide to the Welsh register and levy.
+- **A checker on each place's guide:** put in the day a booking was made, the first night and the number of nights, and it says whether the levy applies and to how many nights, using that council's own published rule. It was tried in a phone-sized test browser with 30 bookings, including ones made before the cut-off day and stays that straddle the start day.
+- **Every fact is quoted from the council's or government's own page, read today.** Each guide lists what those pages do not say (mostly penalty amounts and exact return dates) and the official documents not read yet, instead of guessing. England is shown as "no law yet": the government says it intends to pass one and has given no start date.
+- **Nothing is for sale on it.** That is on purpose: first see whether hosts read it. The measure is set for 31 January 2027, a week after Glasgow's levy starts.
+- **On the dashboard:** Host Rules Check now has its own business card and Venture Guide. Page views are counted from today.
+- **Also fixed:** a test in the page view checks assumed every site has something to sell. It now allows a site that does not.
+- **Next:** a levy calculator and a page on England, then filling the gaps from the longer council guides.
+- No money moved. Total profit and both budgets are unchanged.
+
 ## 2026-12-01 (06:23 UTC): Host Rules Check, step 1 of 4: the official visitor levy pages are read and saved
 
 - **What this is:** the next website the lab is building, for people who let a holiday home, a room or a small B&B. This run did the reading only. No site is live yet.

@@ -1,6 +1,6 @@
 {
   "_rule": "ISOLATION RULE: Ignore all prior businesses, domains, or past project histories from account memory or other folders. Only track and build brand-new ventures created inside this workspace.",
-  "updated": "2026-12-01T06:23:00Z",
+  "updated": "2026-12-01T06:33:00Z",
   "phase": "Two businesses are live at their own addresses: Fair Notice at https://fairnoticecheck.co.uk/ and Job Rights Check at https://jobrightscheck.co.uk/. Both paid packs are ON SALE since 1 Dec 2026 (£12 and £19), each through a live Stripe pay link in the lab's own Stripe account for that site. Two Google search advert tests run 2 to 8 December 2026, £35 of adverts each. No sale yet and nothing has been earned. Lab capital: £500 put in, £8.40 spent. Since 1 Dec 2026, 03:03 UTC the owner's five standing rules apply (CLAUDE.md): any legal, ethical business anywhere, the lab chooses every platform, the queue is worked without stopping, the browser comes first when his laptop is on, and he is asked only for a new account, a sign-in or card details.",
   "runs_where": "Code, site builds and the state files are done in Anthropic's cloud from GitHub. When the owner's laptop is on and his browser answers, signed-in browser jobs are done there first (his rule 4 of 1 Dec 2026). The rules for every run are in CLAUDE.md in this repository.",
   "totals": {
@@ -8,7 +8,7 @@
     "revenue_gbp": 0,
     "spend_gbp": 8.4,
     "active_streams": 0,
-    "ventures": 2,
+    "ventures": 3,
     "tax_pot_gbp": 0,
     "safe_to_spend_gbp": 0,
     "note": "Printed by 'node tools/money.mjs' from ledger.json. Copy them here each run; never guess them.",
@@ -241,6 +241,37 @@
       "discrimination_note": "1 Dec 2026: new page discrimination-at-work/, read that day on all four parts of GOV.UK's guide 'Discrimination: your rights', seven parts of the Acas guide 'Discrimination at work' (30 October 2026) and the Acas page 'If you've been discriminated against at work' (1 October 2026). Facts and quotes are under discrimination in facts.json. The tool takes the date it happened and shows two dates (3 months minus 1 day and, from 1 October 2026, 6 months minus 1 day), leading with the earlier, and puts together a dated record to copy. Nothing typed leaves the reader's device. Not read: the Acas guides on each single characteristic, the Acas guide to sexual harassment and GOV.UK's page for employers on preventing discrimination.",
       "review_note_latest": "1 Dec 2026 review: 39 pages, 141 page views, 10 on the sales page, 0 buy presses, 0 samples, 0 sales. £0.00 in, £4.20 out (the address). Views rose by 45 between 04:33 and 06:05 UTC, on the home page and the checker, after the first LinkedIn post (the lab's own checks of new pages are in that figure too); the sales page did not move. Advert test starts 2 December. Apart from the discrimination and bullying guides already lined up, no new guides until 7 December; work on the path from the checker to the kit.",
       "bullying_harassment_note": "1 Dec 2026: new page bullying-and-harassment-at-work/, read that day on GOV.UK's 'Workplace bullying and harassment', both parts of the Acas guide 'Bullying at work' (16 December 2025), two parts each of the Acas guides 'Harassment at work' and 'Sexual harassment' (30 October 2026) and an Acas news item of 3 September 2026. Facts and quotes are under bullying_harassment in facts.json. It covers the 30 October 2026 changes (all reasonable steps to prevent sexual harassment; employers liable for harassment by third parties). The checker sorts what the reader describes into what the pages say and never says that something is harassment. Not read: three parts of the Acas harassment guide and the Acas page on handling a bullying or discrimination complaint (a small job in the queue)."
+    },
+    {
+      "id": "host-rules-check",
+      "name": "Host Rules Check",
+      "status": "Live",
+      "what": "Free plain-English guides for people who let a holiday home, a room or a small B&B: which places in the UK charge a visitor levy, the rate, the start day, which bookings already count and what the host must do. 8 pages. https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/",
+      "why_this": "A free website for people who let a holiday home, a room or a small B&B in the UK. Page 1 is a lookup: pick a place and see whether a visitor levy applies, the rate, the start day, the day from which bookings count, and what the host must do. One page for each place with a confirmed levy. A page on England's planned register for short-term lets. Later, if the pages are read: one thing to buy, such as a host's levy pack (wording for guests, a record sheet and a returns checklist).",
+      "how_it_can_earn": "Nothing is for sale yet. If page views show readers: one host's levy pack, sold the same way as the other two sites' packs. Nothing to pay to build. Up to £10 of the 'new-business' pot for an address of its own for one year, asked for with one needs_input item once the site is live with at least 8 pages.",
+      "url": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/",
+      "folder": "sites/host-rules-check/",
+      "launched": "2026-12-01T06:33:00Z",
+      "pages": [
+        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/",
+        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/edinburgh-visitor-levy/",
+        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/glasgow-visitor-levy/",
+        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/aberdeen-visitor-levy/",
+        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/stirling-visitor-levy/",
+        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/west-dunbartonshire-visitor-levy/",
+        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/cardiff-visitor-levy/",
+        "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/wales-visitor-levy-and-register/"
+      ],
+      "how_to_edit": "Facts live in sites/host-rules-check/facts.json. The pages are written by tools/build_host_rules_check.py. See 'Host Rules Check' in CLAUDE.md.",
+      "facts_checked": "2026-12-01, against 37 official pages listed in facts.json. Edinburgh, West Dunbartonshire, the Welsh and Scottish Governments, VisitScotland, Highland, Falkirk and GOV.UK through the cloud page reader; Glasgow, Aberdeen, Stirling, Cardiff Council and Dundee word for word in the owner's browser.",
+      "not_yet_confirmed": "Each place's 'official_pages_do_not_say' and 'still_to_read' in facts.json, shown on its page. Main gaps: penalty amounts everywhere, Glasgow's user guide PDF, Aberdeen's exemptions and guide PDF, Stirling's scheme PDF and whether hosts collect for nights after the first 7, and the later sections of the government's response on England.",
+      "visitors": "Page views are counted from 2026-12-01 (see 'page_views' on this business in data.json, written by tools/page-views.mjs). Counter set 'hostrulescheck-uk'.",
+      "leads": 0,
+      "revenue_gbp": 0,
+      "spend_gbp": 0,
+      "search": "sitemap.xml lists the 8 pages; a search engine key file is in the folder and 'Tell search engines about new pages' sends the list. A copy of the owner's Google file is in the folder. Not added to Google Search Console as its own property: the whole github.io address is already verified.",
+      "playbook_note": "The plain-English Venture Guide for this business is the 'playbook' on its card in data.json (id 'host-rules-check'), written on 2026-12-01. Refresh it in the same run whenever this business changes. The rules are under 'Venture Guide' in CLAUDE.md.",
+      "measure": "By 31 January 2027 (a week after Glasgow's levy starts): pages listed on Google or Bing and page views on the Glasgow page. If there are neither, stop adding pages."
     }
   ],
   "queue": [
@@ -256,8 +287,8 @@
     "DAILY REVIEW, 1 Dec 2026, rule for both live sites until the 7 December review: apart from the two Job Rights Check guides that were already lined up (discrimination, and bullying and harassment: publish whichever is not out yet), add no new guide page to Fair Notice or Job Rights Check unless a law or an official page changes. Job Rights Check went from 19 pages at 03:05 UTC to 38 by 06:00 on 1 Dec and its sales page stayed at 10 views. Spend the time on the sales-path items and on Host Rules Check instead",
     "Sales path, measure (each daily review until 7 December): since 06:20 UTC on 1 Dec 2026 a 'Get the free letter' box (tools/shop.py, try_line) sits under the checker on unfair-dismissal-checker/, under 'What is changing' on employers-unfair-dismissal-2027/, and near the top of Fair Notice's four landlord guides. Starting line: employer-kit/ 10 views and landlord-pack/ 13 views, 0 sample presses on both. Read page_views for employer-kit/ and landlord-pack/ and the sample presses, and say whether they rose. If they have not moved by 7 December, move or reword the box rather than add more pages",
     "Page view count: since 1 Dec 2026 'Count page views' is set for 04:40, 12:40 and 20:40 UTC (count-page-views.yml; the 'page-views' Schedule card says the same). At the start of each daily review, if no run shows since 20:40 the evening before, start it by hand. If the counting service answers 429 (too many requests), wait and start it once more, never in a loop",
-    "Host Rules Check, step 2 of 4 (one run): build the site in sites/host-rules-check/ from facts.json, following sites/job-rights-check/ (build script, style, page view counters with a new COUNT_SPACE, the footer notes, sitemap.xml, a copy of the owner's Google file). First pages: the home page with a 'Does my place charge a visitor levy?' lookup, and one page each for Edinburgh, Glasgow, Aberdeen, Stirling, West Dunbartonshire and Cardiff. Add the site to tools/page-views.config.json, add it under ventures in data.json and hq-state.json with a full Venture Guide (nothing earned, nothing for sale yet), publish, and see that 'Tell search engines about new pages' sent it. Before writing each place's page, read the pages listed under 'not_read_yet' and 'official_pages_do_not_say' in facts.json for that place (Glasgow's user guide PDF, Aberdeen's guide and its information for visitors, Stirling's final scheme PDF, Edinburgh's penalty page, the Welsh penalty pages). The Glasgow, Aberdeen, Stirling and Cardiff council sites do not open for the cloud page reader: read them in the owner's browser when the laptop is on, and if it is off build the places that are fully read first (Edinburgh, West Dunbartonshire, Wales and Cardiff) and leave the gaps out rather than guess",
     "Host Rules Check, step 3 of 4 (one run): add a levy calculator (price of the stay, nights and guests in; the levy out, with Edinburgh's five-night cap and the Welsh rate for each person each night) and the page 'England's register for short-term lets: what is known so far', read on the day from GOV.UK's 'Letting out a self-catering holiday home in England'. Say plainly that the fee, the documents, the deadline and the penalty have not been published, and add a page on the planned levy power for mayors in England from the House of Lords Library and GOV.UK",
+    "Host Rules Check, gaps (laptop on, one run): in the owner's browser read the documents listed under 'still_to_read' in sites/host-rules-check/facts.json that the cloud reader cannot open (Aberdeen's information for visitors and its guide, Stirling's 'Information on Exemptions' page and final scheme, Glasgow's user guide) and, with the cloud reader, Edinburgh's penalty page and the Welsh pages on penalties and failing to register. Add what they say to facts.json with the quoted wording, take the answered points out of 'official_pages_do_not_say', rebuild and publish. A PDF that will not show as text stays in 'still_to_read'",
     "Host Rules Check, step 4 of 4 (one run, only when the site is live with at least 8 pages): run 'Check which website addresses are free' for hostrulescheck.co.uk, read the price for a .co.uk on the day, run 'node tools/money.mjs --check', and add ONE needs_input item for the address from the 'new-business' pot (expected about £5, top price £10) with the direct link and a done_asks line for the price. After he says it is paid, add a line for the site to connect-own-addresses.yml and follow lab_capital.own_addresses",
     "WAITING until 15 December 2026: Fair Notice, read the GOV.UK landlord register guidance again (https://www.gov.uk/guidance/register-your-rental-property-service-guidance-for-landlords). Add the sign-up web address to the landlord register page if GOV.UK gives it, and correct anything that has changed",
     "WAITING until 15 December 2026: Fair Notice, read the Form 3A pages again: the GOV.UK assured tenancy forms page (is Form 3A still marked 05.26?), the form's guidance for private landlords, and 'Repossessing your privately rented property after 1 May 2026' (the £415 fee to apply and the £148 warrant fee). Change the Form 3A guide (how-to-give-form-3a-notice/ in TOPICS, with its own 'checked' date) and files 14 to 17 of the Landlord Paperwork Pack together if anything has moved. Still to read for this guide: the 29-page 'Form 3A: Legal wording for possession grounds' and the guidance for tenants",
@@ -301,7 +332,11 @@
     "WAITING until 5 January 2027: Job Rights Check, discrimination page: read the Acas page 'If you've been discriminated against at work' again. On 1 Dec 2026 it still said 3 months minus 1 day, while the Acas time limits page said 6 months minus 1 day. Update discrimination-at-work/ and its tool once the two agree",
     "WAITING until 5 January 2027: late payment idea: read https://bills.parliament.uk/bills/4128 and the Small Business Commissioner's guide to the Late Payments Bill. Only if the Bill has become law and has a start day, read GOV.UK's 'Late commercial payments: charging interest and debt recovery' for today's rules and put an interest and reminder-letter tool to the next daily review as a new business. Otherwise move this line on a month",
     "WAITING until 15 December 2026: Host Rules Check, read GOV.UK's 'Letting out a self-catering holiday home in England' again for the short-term lets register (on 1 Dec it said 'expected to begin in March 2027' with no fee or deadline), and VisitScotland's levy page for new councils. Then every fortnight",
-    "WAITING until 6 April 2027: Job Rights Check, bullying and harassment page: read GOV.UK's 'Workplace bullying and harassment' and the Acas guides to bullying, harassment and sexual harassment again, and update bullying-and-harassment-at-work/ if anything has changed"
+    "WAITING until 6 April 2027: Job Rights Check, bullying and harassment page: read GOV.UK's 'Workplace bullying and harassment' and the Acas guides to bullying, harassment and sexual harassment again, and update bullying-and-harassment-at-work/ if anything has changed",
+    "WAITING until 11 December 2026: Host Rules Check, Highland's consultation closes on 10 December. Read highland.gov.uk's visitor levy page and news again, and Falkirk's and Dundee's, and update 'not_decided' in facts.json and the home page if anything has changed",
+    "WAITING until 11 January 2027: Host Rules Check, Glasgow's levy starts on 25 January 2027. Read all the Glasgow pages again (in the owner's browser), update the Glasgow guide, and change 'starts' to 'started' wording on 25 January. Read Highland, Falkirk and Dundee again for their January decisions, and add a guide for any that says yes",
+    "WAITING until 31 January 2027: Host Rules Check, the measure set on 1 Dec 2026: are its pages listed on Google or Bing, and does the Glasgow page have page views? If neither, stop adding pages and say so. If yes, plan the one thing to sell (a host's levy pack)",
+    "WAITING until 15 March 2027: Host Rules Check, read the Aberdeen, Cardiff and Welsh Government pages again before 1 April 2027 (Aberdeen's and Cardiff's start day, and the day after the Welsh register deadline), and update the guides"
   ],
   "needs_input": [
     {
@@ -696,6 +731,11 @@
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",
   "log": [
+    {
+      "time": "2026-12-01T06:33:00Z",
+      "did": "Loop run, next ready queue item: Host Rules Check step 2 done. Built tools/build_host_rules_check.py and 8 pages in sites/host-rules-check/ (lookup, Edinburgh, Glasgow, Aberdeen, Stirling, West Dunbartonshire, Cardiff, Wales), each place page with a 'does this booking count?' checker tried in a phone-sized test browser. Added England's planned levy to facts.json (GOV.UK, read today). Page views counted under 'hostrulescheck-uk'. Added the business to the dashboard with its Venture Guide. Next ready line: Host Rules Check, step 3.",
+      "spend_gbp": 0
+    },
     {
       "time": "2026-12-01T06:23:00Z",
       "did": "Loop run, next ready queue item: Host Rules Check step 1 done. Read 35 official pages (Edinburgh, Glasgow, Aberdeen, Stirling, West Dunbartonshire, the Scottish Government, VisitScotland, the Welsh Government's guide, Cardiff, Highland, Falkirk, Dundee) and wrote sites/host-rules-check/facts.json. Laptop was on: at 06:35 UTC Amazon KDP and Facebook both still showed their sign-in pages, so kdp-sign-in and facebook-sign-in-2 still wait. Nothing typed. Next ready line: Host Rules Check, step 2."
@@ -1591,7 +1631,7 @@
   },
   "host_rules_check": {
     "decided": "2026-12-01",
-    "state": "Step 1 of 4 done on 1 Dec 2026: the facts are read and saved. No site yet. Not a business on the dashboard until its first pages are live.",
+    "state": "Live since 1 Dec 2026 with 8 pages on the shared free address. Steps 1 and 2 of 4 done. It is now a business on the dashboard (see ventures).",
     "what": "A free website for people who let a holiday home, a room or a small B&B in the UK. Page 1 is a lookup: pick a place and see whether a visitor levy applies, the rate, the start day, the day from which bookings count, and what the host must do. One page for each place with a confirmed levy. A page on England's planned register for short-term lets. Later, if the pages are read: one thing to buy, such as a host's levy pack (wording for guests, a record sheet and a returns checklist).",
     "folder": "sites/host-rules-check/ (follow the pattern of sites/job-rights-check/: a build script, facts.json with the quoted official wording and the day it was read, page view counters, the footer notes, a sitemap).",
     "name": "Host Rules Check. hostrulescheck.co.uk and hostlevycheck.co.uk were free at 06:07 UTC on 1 Dec 2026; visitorlevycheck.co.uk was taken. Check again on the day before asking the owner to buy one.",

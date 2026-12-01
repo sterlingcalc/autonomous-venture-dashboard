@@ -1659,18 +1659,22 @@
           "Nothing right now."
         ]
       },
-      "visitors": "111 page views",
+      "visitors": "125 page views",
       "page_views": {
-        "updated": "2026-12-01T18:14:21Z",
-        "total": 111,
+        "updated": "2026-12-01T20:48:29Z",
+        "total": 125,
         "top": [
           {
             "page": "home",
-            "views": 18
+            "views": 20
           },
           {
             "page": "airbnb-booking-com-vrbo-visitor-levy",
-            "views": 8
+            "views": 9
+          },
+          {
+            "page": "wales-visitor-levy-and-register",
+            "views": 7
           },
           {
             "page": "cardiff-visitor-levy",
@@ -1679,17 +1683,13 @@
           {
             "page": "edinburgh-visitor-levy",
             "views": 6
-          },
-          {
-            "page": "glasgow-visitor-levy",
-            "views": 6
           }
         ],
         "note": "Page views since counting began on 30 November 2026. These are pages opened, not people, and some search engine robots are counted too.",
         "by_day": [
           {
             "date": "2026-12-01",
-            "total": 111
+            "total": 125
           }
         ],
         "by_day_note": "One line for each day the count ran: the running totals at the last count of that day (UTC), so the rise from one line to the next is roughly what that day brought. 'total' is all page views; 'sales_page', 'sample' and 'buy' are the sales page, the free sample and the buy button. Pages opened and buttons pressed, not people and not sales."

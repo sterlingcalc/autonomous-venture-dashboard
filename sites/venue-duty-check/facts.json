@@ -190,7 +190,27 @@
     "w530th": "for example, premises wholly or mainly used as a town hall",
     "w514": "The responsible person for the premises will continue to be the person in control of the premises and control will not transfer to the organiser of the private event.",
     "w730": "it is important to recognise that a large number of individuals being present at these premises may influence the appropriateness of public protection procedures.",
-    "w734": "it needs to be clear which procedures are in place for fire safety, and which are to respond to a terrorist attack."
+    "w734": "it needs to be clear which procedures are in place for fire safety, and which are to respond to a terrorist attack.",
+    "e_six": "Events that satisfy the following six criteria will be qualifying events.",
+    "e_c1": "The event takes place at premises as defined in section 3(1) – that is, a building, other land, or a building and other land",
+    "e_c2": "The event takes place at premises that are not already covered by the Act as enhanced tier premises",
+    "e_c3": "The event is accessible to the public",
+    "e_c4": "It is reasonable to expect that, at some point during the event, 800 or more individuals may be present on the premises at the same time in connection with their use for the event",
+    "e_c5": "The event has measures in place to check that attendees satisfy an entry condition",
+    "e_c6": "The event is not taking place at excluded premises",
+    "e_field": "An event can occur on land without buildings, such as in a park or field.",
+    "e_check": "This criterion will only be met if there are measures in place to check that members of the public have paid, have a ticket or pass, or are members (or guests) of a club, association or similar body to gain access.",
+    "e_perimeter": "For entry controls to be in place, the event will need a well-defined and secure perimeter so that the entry check will be meaningful.",
+    "e_free": "This criterion applies both to paid-for events and to free events where there is a specific check on entry as described above.",
+    "e_dress": "Other forms of entry conditions – for example, having specific search criteria or a dress code – do not meet this criterion.",
+    "e_run": "This event would not be in scope as there is no entry condition to the part of the park where the run is taking place.",
+    "e_soldout": "even if they ultimately cannot attend due to available tickets selling out, for example.",
+    "e_private": "Some examples include where access is restricted to relatives and friends invited to a wedding reception or employees invited to a corporate event that is not open to the public.",
+    "e_oneoff": "If the premises are hosting a one-off event which will attract 800 or more individuals on a single occasion, the event would not result in the premises becoming enhanced tier premises under section 2(3) of the Act.",
+    "e_testimonial": "The testimonial, with an expected attendance that meets the enhanced tier threshold, is a one-off and is not expected to occur again.",
+    "e_rp": "the responsible person for the qualifying event will be the individual, company or organisation who has, for the duration of the event, control of the premises in connection with their use for the event.",
+    "e_enhanced_do": "The private company must therefore comply with the enhanced duty requirements, including notifying the regulator of the event and submitting a compliance document.",
+    "e_800same": "The threshold will only be met if at least 800 individuals are expected to be present at the same time."
   },
   "in_our_words": {
     "_note": "Things the official pages say that are given here in the lab's words, with where each was read.",
@@ -205,7 +225,8 @@
     "events_six": "Home Office factsheet and section 3 of the Act: a qualifying event is open to the public, has 800 or more individuals present at the same time at some point, has checks on entry (payment, a ticket or pass, or club membership or guests), is not at premises that are already enhanced tier, and is not excluded. Events at places of worship, childcare premises, schools and further education colleges are excluded (Schedule 2, as summarised to us; statutory guidance paragraph 5.28).",
     "correction": "The guidance's correction slip of 6 August 2026 says example 3 in paragraph 6.3 should say the tenant of a pub is the responsible person, not the brewery, because the tenant is in control.",
     "halls_page": "Statutory guidance: Figure 3 ('Halls etc.' row), paragraph 4.34 and its village hall example, paragraph 5.30's community centre example, paragraphs 6.13 to 6.15 on hiring, and paragraph 6.5 example 2. Supplementary document A's table of six methods. Supplementary document B (read 1 Dec 2026) has no village hall or community centre example: its nearest are an exhibition hall and events on hired land.",
-    "worship_page": "Act, Schedule 1 paragraph 9 (read on legislation.gov.uk, 1 Dec 2026). Statutory guidance: Figure 3 ('Places of worship' row), paragraphs 4.28, 4.36, 4.37, 5.14, 5.29 and its synagogue example, 5.30, 7.30, 7.31 and 7.34 (all read in full on GOV.UK, 1 Dec 2026)."
+    "worship_page": "Act, Schedule 1 paragraph 9 (read on legislation.gov.uk, 1 Dec 2026). Statutory guidance: Figure 3 ('Places of worship' row), paragraphs 4.28, 4.36, 4.37, 5.14, 5.29 and its synagogue example, 5.30, 7.30, 7.31 and 7.34 (all read in full on GOV.UK, 1 Dec 2026).",
+    "events_page": "Statutory guidance chapter 5: paragraphs 5.2 (the six criteria), 5.8, 5.12 to 5.13, 5.19 to 5.20, 5.22 to 5.26 with the park run example, 5.34 with the football testimonial example, 5.35, 5.36; and 6.5 example 2 (all read on GOV.UK, 1 Dec 2026)."
   },
   "penalties": {
     "read_word_for_word": true,

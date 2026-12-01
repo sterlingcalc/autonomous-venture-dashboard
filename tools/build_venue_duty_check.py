@@ -119,6 +119,7 @@ ALL_PAGES = [
     ("martyns-law-start-date/", "When does Martyn's Law start? The date, and what to do before it"),
     ("martyns-law-village-halls-and-community-centres/", "Martyn's Law for village halls and community centres"),
     ("martyns-law-churches-and-places-of-worship/", "Martyn's Law for churches, mosques, synagogues, temples and gurdwaras"),
+    ("martyns-law-events-fetes-fairs-concerts-and-festivals/", "Martyn's Law for events: fetes, fairs, concerts and festivals"),
 ]
 
 NOTE = ('<div class="note"><b>Important:</b> this is general information, not legal or security advice. The law is not in force yet. '
@@ -254,6 +255,7 @@ home_body = f"""<h1>Does Martyn's Law cover my venue?</h1>
 <a href="martyns-law-how-to-count-people/"><b>How to count people</b>Who counts, which days count, beer gardens and land outside, and what "from time to time" means.</a>
 <a href="martyns-law-village-halls-and-community-centres/"><b>Village halls and community centres</b>The Home Office's two hall examples, how to count, and who is responsible when the hall is hired out.</a>
 <a href="martyns-law-churches-and-places-of-worship/"><b>Churches and places of worship</b>Always the standard tier, however large. Hired concerts, and who is responsible.</a>
+<a href="martyns-law-events-fetes-fairs-concerts-and-festivals/"><b>Fetes, fairs, concerts and festivals</b>The six tests for events: 800 at the same time, open to the public, and a check on entry.</a>
 <a href="martyns-law-start-date/"><b>When it starts</b>What the regulator has said about the date, and what can be done before it.</a>
 </div>
 <h2 id="free">What is free from the government</h2>
@@ -593,6 +595,74 @@ pw_faq = [
 guide("martyns-law-churches-and-places-of-worship/", "Martyn's Law for churches, mosques, synagogues, temples and gurdwaras",
       f"Places of worship are covered by Martyn's Law from {LO} people and always stay in the standard tier. What the guidance says about size, hired concerts and who is responsible.",
       pw_body, pw_faq, ["act_schedule_1", "guidance", "ho_factsheet", "sia_tools_news"])
+
+# ---------- Events: fetes, fairs, concerts and festivals ----------
+EV_FACTS = facts_dl([("Covered from", f"{T['event_from']} people at the same time, at some point during the event"), ("Also needs", "Open to the public, and a check on entry (ticket, payment, pass or membership)"),
+                     ("Not enough", "A donation bucket, a suggested charge or a dress code"), ("Who is responsible", "Whoever controls the place for the event"),
+                     ("Starts", f"Expected {EXPECTED}. No exact day yet")])
+ev_body = f"""<h1>Martyn's Law for events: fetes, fairs, concerts and festivals</h1>
+<p class="lead">Martyn's Law has a separate test for events, so a one-off event can be covered even where the place it is held is not. The bar is high: {T["event_from"]} or more people at the same time, open to the public, with a check on who comes in. Most village fetes, school fairs and charity concerts will not meet it. This page sets out the test from the Home Office's guidance. Read on {CHECKED}.</p>
+{EV_FACTS}
+<div class="note"><b>Not in force yet.</b> Nothing on this page has to be done today. The law is expected to start in {e(EXPECTED)}.</div>
+<h2 id="six">The six tests</h2>
+{says("The statutory guidance says (paragraph 5.2)", "e_six")}
+<ol>
+<li>"{e(Q["e_c1"])}"</li>
+<li>"{e(Q["e_c2"])}"</li>
+<li>"{e(Q["e_c3"])}"</li>
+<li>"{e(Q["e_c4"])}"</li>
+<li>"{e(Q["e_c5"])}"</li>
+<li>"{e(Q["e_c6"])}"</li>
+</ol>
+<p>An event that fails any one of them is not a "qualifying event". The place it is held may still be covered on its own account: see the <a href="../">checker</a>.</p>
+<h2 id="where">Fields and parks count too</h2>
+{says("The guidance says (paragraph 5.8)", "e_field")}
+<p>So unlike the test for buildings, an event on a village green or a farmer's field can be covered, if it meets the other five tests.</p>
+<h2 id="number">{T["event_from"]} at the same time, not over the day</h2>
+{says("The guidance says (paragraph 5.19)", "guidance_not_average")}
+{says("And (paragraph 5.20)", "e_800same")}
+<p>Our reading: a fete that sees 1,500 visitors over a whole afternoon, but never more than a few hundred on the field at once, does not meet this test. The number counts staff and volunteers as well as visitors. See <a href="../martyns-law-how-to-count-people/">how to count people</a>.</p>
+<h2 id="entry">A check on who comes in</h2>
+{says("The guidance says (paragraph 5.22)", "e_check")}
+{says("It adds", "e_perimeter")}
+<ul>
+<li><b>Free events can count.</b> "{e(Q["e_free"])}"</li>
+<li><b>A donation bucket does not.</b> The guidance says "{e(Q["guidance_donation"])}".</li>
+<li><b>Nor does a dress code.</b> "{e(Q["e_dress"])}"</li>
+<li><b>Paying to take part is not the same as paying to get in.</b> In the guidance's example of a run in a park, runners pay and have a code checked, but spectators gather freely. "{e(Q["e_run"])}"</li>
+</ul>
+<h2 id="public">Open to the public</h2>
+<p>An event counts as public where anyone could in principle come, "{e(Q["e_soldout"])}" Private events do not.</p>
+{says("The guidance says (paragraph 5.13)", "e_private")}
+<h2 id="oneoff">A one-off big event at a hall or ground</h2>
+{says("The guidance says (paragraph 5.34)", "e_oneoff")}
+<p>Instead the event itself may be a qualifying event. The guidance's example is a football ground that usually expects 600 people and once has a testimonial game for 1,000. "{e(Q["e_testimonial"])}" It concludes that the testimonial is a qualifying event.</p>
+<p>If big events of {T["event_from"]} or more are held from time to time, say every year, the guidance says the place itself moves into the enhanced tier instead. Its example of "from time to time" includes "{e(Q["guidance_once_a_year"])}".</p>
+<h2 id="who">Who is responsible for a qualifying event</h2>
+<p>The guidance's paragraph 5.35 says "{e(Q["e_rp"])}"</p>
+<p>In its village hall example (paragraph 6.5), a private company hires the hall for a one-off ticketed fundraiser that meets all the tests. "{e(Q["e_enhanced_do"])}" The hall's management committee stays responsible for the hall outside the event. Places of worship are different: an event there is never a qualifying event. See our <a href="../martyns-law-churches-and-places-of-worship/">places of worship</a> page.</p>
+<p>We have not yet read the guidance's chapters on what the enhanced duties ask in detail, so they are not described here.</p>
+<h2 id="start">A simple way to check your event</h2>
+<p>This list is ours, not the government's:</p>
+<ol>
+<li>Estimate the most people (visitors, stallholders, staff and volunteers) on site at the same moment, not over the day. If it is under {T["event_from"]}, the event test is not met.</li>
+<li>Ask whether anyone is checked on the way in: a ticket, a wristband, a paid gate, a members' list. If not, the test is not met.</li>
+<li>If both are yes, and the event is open to the public, read the official guidance and the regulator's pages before going further.</li>
+<li>Whatever the answer, check whether the hall, ground or building you use is covered on its own: see the <a href="../">checker</a>.</li>
+</ol>
+<h2 id="free">Free official help</h2>
+{FREE_HELP}
+{says("The Home Office's factsheet says", "ho_consultants")}"""
+ev_faq = [
+    ("Does Martyn's Law apply to a village fete?", f"Only if it meets all six tests for a qualifying event, including {T['event_from']} or more people present at the same time and a check on entry such as tickets or a paid gate. A free fete with open access does not meet the entry test."),
+    ("Does a donation bucket at the gate count as an entry check?", "No. The statutory guidance says a suggested entry charge or donation does not satisfy the entry condition test."),
+    ("Is the 800 counted over the whole day?", f"No. The guidance says the threshold is not an average throughout the event, and is only met if at least {T['event_from']} people are expected to be present at the same time."),
+    ("Can a free event be a qualifying event?", "Yes, if there is a specific check on entry, such as tickets or wristbands. The guidance says the entry test applies to paid-for events and to free events with a specific check on entry."),
+    ("Who is responsible for a big event in a hired hall?", "The person, company or organisation that controls the place for the duration of the event. In the guidance's village hall example, the company running a qualifying event is responsible for the event and the hall's committee stays responsible for the hall outside it."),
+]
+guide("martyns-law-events-fetes-fairs-concerts-and-festivals/", "Martyn's Law for events: fetes, fairs, concerts and festivals",
+      f"Is your fete, fair, concert or festival covered by Martyn's Law? The six tests for events: {T['event_from']} at the same time, open to the public, and a check on entry.",
+      ev_body, ev_faq, ["guidance", "ho_factsheet", "sia_tools_news"])
 
 # ---------- Sitemap ----------
 urls = [""] + [p for p, _ in ALL_PAGES]

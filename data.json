@@ -1,6 +1,6 @@
 {
   "ui_version": 23,
-  "last_updated": "2026-12-01T15:51:21Z",
+  "last_updated": "2026-12-01T15:53:42Z",
   "total_profit_gbp": -12.6,
   "active_streams": 0,
   "working_on_now": "Morning review, 1 December. No sale yet: money earned so far £0.00, and Stripe shows no orders. Page views so far: Fair Notice 93, Job Rights Check 141. Nobody has pressed a buy button or taken a free sample yet. The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Nothing was bought today and the reserve is untouched. Today the lab stops piling new guides onto the two sites, makes the packs easier to find from the pages people do open, and starts a fourth site: Host Rules Check, which tells holiday-let hosts where a visitor levy applies and what they must do. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
@@ -1618,7 +1618,7 @@
       "revenue_gbp": 0,
       "next_step": "Live since 1 December 2026 with 4 pages. Nothing to sell, on purpose: the government's own tools are free, so first see whether venue managers read it. Looked at again on 28 February 2027.",
       "playbook": {
-        "updated": "2026-12-01T15:51:21Z",
+        "updated": "2026-12-01T15:53:42Z",
         "site": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/venue-duty-check/",
         "what_it_does": "Venue Duty Check is a free website that tells the people who run a venue whether Martyn's Law is likely to cover it, which tier it falls in and what they will have to do. It is for the volunteers and managers who look after village halls, churches, clubs, pubs and other places where 200 or more people can gather.",
         "how_it_makes_money": [
@@ -1651,6 +1651,10 @@
           {
             "text": "Martyn's Law for churches, mosques, synagogues, temples and gurdwaras: always the standard tier, hired concerts, who is responsible",
             "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/venue-duty-check/martyns-law-churches-and-places-of-worship/"
+          },
+          {
+            "text": "Martyn's Law for events: fetes, fairs, concerts and festivals (the six tests for an event)",
+            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/venue-duty-check/martyns-law-events-fetes-fairs-concerts-and-festivals/"
           }
         ],
         "how_it_runs": [

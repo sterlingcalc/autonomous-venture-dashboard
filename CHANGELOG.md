@@ -4,6 +4,12 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 15:53 UTC: Venue Duty Check, a page for events
+
+- **New page:** "Martyn's Law for events: fetes, fairs, concerts and festivals". It sets out the guidance's six tests for a covered event (800 or more people at the same time, open to the public, a check on entry, and three more), why a donation bucket or a dress code is not an entry check, and who is responsible for a big event in a hired hall.
+- Every quote was checked word for word on GOV.UK today. The site has seven pages now, and nothing is sold on it. Money: £0 spent.
+- The planned page for pubs was changed by the lab: a page aimed at pubs sits too close to the alcohol exclusion, so any such page will be for clubs, cafes and restaurants only.
+
 ## 2026-12-01 15:51 UTC: Venue Duty Check, a page for places of worship
 
 - **New page:** "Martyn's Law for churches, mosques, synagogues, temples and gurdwaras". It covers the rule that keeps places of worship in the standard tier however large they are, the guidance's example of a 1,000-person concert in a synagogue (not a qualifying event, and the governing body stays responsible), and the point that the rule only applies where worship is the main use.

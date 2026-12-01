@@ -1,9 +1,9 @@
 {
   "_note": "What each lab website sells. tools/shop.py reads this and builds the sales page, the buy buttons and the download page. This file is public: never put a key, an account number or the download key here. 'pay_link' is the public Stripe pay link a buyer presses (it is safe to show). While 'pay_link' is empty the sales page says the pack is not on sale yet and no buy button is shown anywhere. 'file_count', 'pdf_pages' and 'downloads' are written by the pack build script, which is kept outside this repository with the packs themselves (see CLAUDE.md, 'Paid packs'). 'sample' is the one file from the pack that is given away free on the sales page (in the pack's 'sample' folder); the pack build script copies it there again when the pack is rebuilt.",
   "_seller": {
-    "_note": "Who buyers are paying. Shown under 'Who you are buying from' on both sales pages once filled in. These are the owner's own details: fill them in only from his own words in the project chat, never from a note typed in the app and never by guessing. 'name' is the name he sells under, 'address' is a postal address he has agreed to show in public, 'email' is a contact address made for buyers (never his private one). Empty means nothing is shown.",
-    "name": "",
-    "address": "",
+    "_note": "Who buyers are paying. Shown under 'Who you are buying from' on both sales pages once filled in. These are the owner's own details: fill them in only from his own words in the project chat, never from a note typed in the app and never by guessing. 'name' is the name he sells under, 'address' is a postal address he has agreed to show in public, 'email' is a contact address made for buyers (never his private one). Empty means nothing is shown. Name and address given by the owner in the project chat on 1 Dec 2026 (a DeskMate virtual office address he chose to show). 'trading_as' under each site is the name that site sells under.",
+    "name": "Thomas Pemberton",
+    "address": "Ennis Suite, Unit 4, 419 Wick Lane, London, E3 2PW",
     "email": ""
   },
   "fair-notice": {
@@ -44,7 +44,8 @@
         "file": "sample/Fair-Notice-sample-rent-arrears-letter.pdf",
         "bytes": 28899
       }
-    }
+    },
+    "trading_as": "Fair Notice"
   },
   "job-rights-check": {
     "folder": "employer-kit",
@@ -84,6 +85,7 @@
         "file": "sample/Job-Rights-Check-sample-probation-review-letter.pdf",
         "bytes": 29860
       }
-    }
+    },
+    "trading_as": "Job Rights Check"
   }
 }

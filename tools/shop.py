@@ -226,25 +226,27 @@ def _sample(site):
 """
 
 
-def _seller():
+def _seller(site):
     """Who the buyer is paying: the seller's name, the address they are based at and a contact email address.
     The rules on selling online ask for all three (read on 1 Dec 2026: regulation 6 of the Electronic Commerce
     (EC Directive) Regulations 2002 and Schedule 2 of the Consumer Contracts Regulations 2013 on legislation.gov.uk,
-    and GOV.UK's 'Online and distance selling for businesses'). They are the owner's own details, so they are
-    shown only once he has given them in the project chat: '_seller' in tools/shop.config.json. Until then this
-    adds nothing to the page. Never guess them, and never put his private email address there."""
+    and GOV.UK's 'Online and distance selling for businesses'). They are the owner's own details, given by him in
+    the project chat: '_seller' in tools/shop.config.json. 'trading_as' on each site is the name the site sells
+    under. Never guess them, and never put his private email address there. Empty means nothing is shown."""
     s = CFG.get("_seller") or {}
     name, address, email = (str(s.get(k) or "").strip() for k in ("name", "address", "email"))
     if not (name or address or email):
         return ""
+    trading = str(CFG[site].get("trading_as") or "").strip()
     lines = []
     if name:
-        lines.append(f"<b>{e(name)}</b>")
+        lines.append(f"<b>{e(name)}</b>" + (f", trading as {e(trading)}" if trading else ""))
     if address:
-        lines.append(e(address))
+        lines.append("<br>".join(e(part.strip()) for part in address.split(",") if part.strip()))
     if email:
         lines.append(f'Email: <a href="mailto:{e(email)}">{e(email)}</a>')
-    note = '<p class="buynote">Questions before or after you buy are welcome.</p>' if email else ""
+    note = ('<p class="buynote">Questions before or after you buy are welcome.</p>' if email else
+            '<p class="buynote">After you buy, reply to your payment receipt email and it reaches us.</p>')
     return '<h2 id="seller">Who you are buying from</h2>\n<div class="sample"><p>' + "<br>".join(lines) + "</p>" + note + "</div>\n"
 
 
@@ -363,7 +365,7 @@ def build(site, page, base, checked):
 <li><b>Use it across your own {"lettings" if site == "fair-notice" else "business"}</b>, as often as you like. Please do not sell it on or share it publicly.</li>
 <li>This page and the files are in English.</li>
 </ul>
-{_seller()}{_buy(site, label)}
+{_seller(site)}{_buy(site, label)}
 
 <h2>Common questions</h2>
 {faq}

@@ -1667,7 +1667,19 @@ sl_body = f"""<h1>Showing the visitor levy in your prices, on booking sites and 
 <p class="q">"{e(SLQ["cma_mandatory"])}"</p>
 <p class="q">"{e(SLQ["cma_local"])}"</p>
 <p>About charges a customer has to pay, it adds: "{e(SLQ["cma_separately"])}" So give the total as well as any breakdown. Where part of the price is paid locally, it tells businesses to "{e(SLQ["cma_pay_locally"])}".</p>
-<p>The CMA's full guidance (the copy dated 18 November 2025) lists, among charges a customer must pay, "{e(SLQ["cma_list_fragment"])}". The parts we read do not use the words "visitor levy", and we could not open the chapter on local charges and taxes. VisitScotland's guidance for councils does make the link: it says "{e(SLQ["la_dmcc"])}".</p>
+<p>The CMA's full guidance (the copy dated 18 November 2025) lists, among charges a customer must pay, "{e(SLQ["cma_list_fragment"])}". VisitScotland's guidance for councils makes the link to the levy: it says "{e(SLQ["la_dmcc"])}".</p>
+<h3 id="cma-local">What the CMA says about local charges and taxes</h3>
+<p>The {a("cma_209", "full guidance")} has a section headed "{e(SLQ["cma_heading"])}" (paragraphs 5.37 to 5.48). It does not use the words "visitor levy". It speaks of local taxes: "{e(SLQ["cma_537"])}" It goes on: "{e(SLQ["cma_537b"])}" By "UCP provisions" it means the law on unfair commercial practices.</p>
+<ul>
+<li><b>In the headline price.</b> "{e(SLQ["cma_538"])}"</li>
+<li><b>In an advert, before you know who is coming.</b> Its example is close to a holiday let: "{e(SLQ["cma_539"].rstrip(","))}".</li>
+<li><b>A "from" price.</b> "{e(SLQ["cma_540"])}"</li>
+<li><b>Once you know the booking.</b> "{e(SLQ["cma_542"])}"</li>
+<li><b>If the guest pays the levy on arrival.</b> "{e(SLQ["cma_544"])}" And: "{e(SLQ["cma_547"])}"</li>
+<li><b>If you really cannot work it out in advance.</b> "{e(SLQ["cma_541"])}"</li>
+<li><b>If a council changes its rate after a guest has booked.</b> A footnote says that where a public body brings in or changes a charge between booking and payment, "{e(SLQ["cma_fn63"])}"</li>
+<li><b>If a booking site shows your price.</b> A footnote says: "{e(SLQ["cma_fn62"])}".</li>
+</ul>
 <p>The CMA says of its own guidance: "{e(SLQ["cma_not_law"])}". And: "{e(SLQ["cma_doubt"])}"</p>
 <h2 id="booking-sites">If a booking site takes the booking</h2>
 <p><b>Scotland.</b> {VS}:</p>

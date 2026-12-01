@@ -4,6 +4,15 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (09:12 UTC): Host Rules Check: what the competition watchdog says about showing local taxes in a price
+
+- **What was read.** The section of the CMA's full price guidance headed "How should local charges and taxes be presented?" (paragraphs 5.37 to 5.48). The cloud reader could not get that far into the 58-page file, so it was read word for word in the owner's browser (a public GOV.UK file, no sign-in).
+- **Added to the page on showing the levy in prices.** Local taxes should be in the headline total price. An advert for a week in a cottage for four should include the tax for those four people. A "from" price includes the least a guest would pay. The total is shown whenever and to whoever the money is paid, with a clear "pay now" and "pay later" breakdown. If a public body changes a tax after a guest has booked, the trader has not broken the rule so long as the price shown included what was then expected. A booking site normally acts for the provider.
+- **Said plainly.** The section speaks of "tourist taxes" and does not use the words "visitor levy". The rest of that chapter was not read.
+- **Checked.** Proofread as plain text, tried at phone width, no broken links between our own pages. The source link is the GOV.UK page, not the file, because a file's address changes.
+- **Book 3** (private folder) chapter 10 changed to match and rebuilt, still 84 pages.
+- Money: nothing spent. Lab capital left: unchanged.
+
 ## 2026-12-01 (09:08 UTC): Host Rules Check: the Wales page now covers the register's detailed guidance
 
 - **Why.** Every host in Wales must join the register by 31 March 2027, so this is the page with the widest audience on the site. Until now it had the basics and the penalty amounts only.

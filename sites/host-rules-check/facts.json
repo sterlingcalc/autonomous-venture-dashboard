@@ -354,10 +354,10 @@
     },
     "cma_209": {
       "url": "https://www.gov.uk/government/publications/price-transparency-cma209",
-      "name": "Competition and Markets Authority: Price transparency guidance (CMA209), where the full guidance is published",
+      "name": "Competition and Markets Authority: Price transparency guidance (CMA209), where the full guidance is published (PDF, 58 pages, 18 November 2025 on its cover)",
       "page_date": "Published 18 November 2025, last updated 7 January 2026",
       "read": "2026-12-01",
-      "how_read": "read by the lab's page reader"
+      "how_read": "page read by the lab's page reader; chapters 1 to 4 of the full guidance read by the page reader, and paragraphs 5.37 to 5.48 on local charges and taxes read in a browser, word for word"
     },
     "glasgow_user_guide": {
       "url": "https://www.glasgow.gov.uk/media/22017/The-User-Guide-for-Accommodation-Providers/pdf/Glasgow_Visitor_Levy_User_Guide.pdf",
@@ -2004,7 +2004,7 @@
     ]
   },
   "showing_the_levy": {
-    "_read": "2026-12-01. The VisitScotland FAQs were read in version 2 (August 2026); each line under quotes was checked word for word against that version. The CMA's summary page was read in full; of the full guidance (the copy dated 18 November 2025) only the parts up to chapter 4 could be opened.",
+    "_read": "2026-12-01. The VisitScotland FAQs were read in version 2 (August 2026); each line under quotes was checked word for word against that version. The CMA's summary page was read in full. Of the CMA's full guidance (the copy with 18 November 2025 on its cover) chapters 1 to 4 were read by the page reader and paragraphs 5.37 to 5.48, 'How should local charges and taxes be presented?', were read in a browser later the same day. The rest of chapter 5 was not read.",
     "sources": [
       "vs_faq_v2",
       "vs_la_guidance",
@@ -2052,17 +2052,29 @@
       "cma_pay_locally": "give them clear ‘pay now’ / ‘pay locally’ amounts in addition to the overall total",
       "cma_list_fragment": "local taxes, resort fees and other unavoidable charges that become payable on arrival or departure at hotels",
       "cma_not_law": "This Guidance is not intended to be a substitute for, or definitive interpretation of, the law",
-      "cma_doubt": "If you are in any doubt about what you need to do, read the full guidance or seek independent legal advice."
+      "cma_doubt": "If you are in any doubt about what you need to do, read the full guidance or seek independent legal advice.",
+      "cma_heading": "How should local charges and taxes be presented?",
+      "cma_537": "While commonly referred to as ‘tourist taxes’, the responsibility for paying, or at least collecting, local charges and taxes will normally sit with the local trader who provides the service e.g. the hotel, accommodation provider or car rental office.",
+      "cma_537b": "The UCP provisions therefore apply to these charges in the same way as any other mandatory charge.",
+      "cma_538": "Local charges and taxes will normally be reasonably calculable and, therefore, should be included in the headline total price.",
+      "cma_539": "if taxes are charged on a per person, per night basis, and the advertisement indicates a week’s stay in a cottage for four adults, the indicative price should include the amount payable in taxes for those four people,",
+      "cma_540": "The ‘from’ price should include the minimum mandatory fees that a consumer would have to pay to stay there.",
+      "cma_541": "If exceptionally none of the above situations apply, and the trader is unable to reasonably calculate the total price in advance, the trader should ensure that the charges are set out with equal prominence next to the headline price.",
+      "cma_542": "Once the trader has been given the consumer’s specific requirements (eg how many people will be staying) the applicable local taxes and charges that will be payable should be included in the total price.",
+      "cma_544": "The requirement to include the total price in each invitation to purchase is unaffected by when the payment is taken or who it is paid to.",
+      "cma_547": "Where the total price includes a ‘pay now’ price and a ‘pay later’ price, the trader should also provide a clear and prominent breakdown of the total price.",
+      "cma_fn62": "Intermediaries advertising products on behalf of other traders will, for the purposes of the UCP provisions, normally be deemed to be acting on behalf of the product’s provider",
+      "cma_fn63": "a trader will not be considered to have breached the requirement to provide a fully inclusive total price, provided that they had presented the total price including the local charges and taxes that were expected to apply to the booking at the time it was made."
     },
     "official_pages_do_not_say": [
       "Whether the levy must be its own line on a bill or receipt in Wales. The Welsh Government page says what a booking should show.",
       "What West Dunbartonshire Council itself asks for. Its web page for businesses does not say how to show the levy in a price. Glasgow's User Guide says only that guests should be advised of the levy in line with price transparency law.",
-      "Whether the CMA's guidance names visitor levies. The parts we read speak of local taxes and local charges, and do not use the words visitor levy.",
+      "Whether the CMA's guidance names visitor levies. Its section on local charges and taxes speaks of 'tourist taxes' and local taxes, and does not use the words visitor levy.",
       "Any rule about a sign or notice at the property.",
       "How VAT works when an exempt guest gets the levy back. VisitScotland's FAQs say details will come in a later version."
     ],
     "still_to_read": [
-      "The chapter of the CMA's full guidance on local charges and taxes. It would not open for our page reader."
+      "The rest of chapter 5 of the CMA's full guidance, which covers other kinds of charge."
     ]
   },
   "records_and_returns": {

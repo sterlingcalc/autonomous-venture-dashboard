@@ -524,6 +524,7 @@ ALL_PAGES = [
     ("probation-passed-letter/", "Probation passed letter: confirming it, and the new terms"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
+    ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
     ("written-warning-letter/", "Written warning letter: what the Acas Code says it must set out"),
     ("disciplinary-appeal/", "Disciplinary or dismissal appeal: how to hold it, and the outcome letter"),
     ("how-to-dismiss-an-employee-fairly/", "How to dismiss an employee fairly: the steps in the Acas Code"),
@@ -4924,6 +4925,94 @@ guide("written-warning-letter/",
       sources_html=(f'<p>Sources: the Acas step-by-step guide on <a href="{SRC["acas_disc_outcome"]}" rel="noopener">deciding the outcome</a> (read again on {WWL_CHECKED}), '
                     f'the <a href="{SRC["acas_code"]}" rel="noopener">Acas Code of Practice on disciplinary and grievance procedures</a> and '
                     f'<a href="{SRC["acas_disc_fair"]}" rel="noopener">a fair procedure</a>. Checked on {WWL_CHECKED}. '
+                    f'The change on 1 January 2027 is from <a href="{SRC["employer"]}" rel="noopener">business.gov.uk</a>, checked on {CHECKED}.</p>'))
+
+# ----- Guide: performance improvement plan (raising concerns in writing), for small employers -----
+# Facts: the Acas performance management pages "Problems with an employee's performance" and "Dismissals for capability
+# or conduct" (both "Last updated 23 June 2026"), read at about 22:28 UTC on 1 December 2026. The order of the letter
+# is the site's own.
+PIP_CHECKED = "1 December 2026"
+g_pip = f"""
+<h1>Performance improvement plan: what Acas says it should set out</h1>
+<p class="lead">When someone's work is not good enough, Acas says employers should first try to understand why, and help them improve before any formal procedure. If informal steps do not work, a performance improvement plan is the next step. This page sets out what Acas says the plan should include, our own suggestions for the letter that goes with it, and how it fits with warnings and the 6-month rule. For employers in England, Scotland and Wales.</p>
+<dl class="facts">
+<div><dt>First step</dt><dd>Understand why, then support</dd></div>
+<div><dt>The plan sets out</dt><dd>Objectives, a timeline, support</dd></div>
+<div><dt>In writing?</dt><dd>Acas says it is a good idea</dd></div>
+<div><dt>Disability</dt><dd>Reasonable adjustments first</dd></div>
+</dl>
+{shop.try_line(SITE_ID, "../")}
+
+<h2>Before a plan</h2>
+<ul>
+<li><b>Find the cause.</b> Acas says that if there are problems with someone's performance at work, employers should try to understand why.</li>
+<li><b>Support first.</b> For a problem with ability, Acas says the employer could help the employee improve by offering support, for example through coaching or mentoring, and training.</li>
+<li><b>Before anything formal.</b> Acas says employers should take steps to try to help someone improve before starting a formal disciplinary procedure.</li>
+<li><b>Disability.</b> Acas says that if an employee has a disability, employers must make reasonable adjustments, for example giving more time for written tasks, adjusting shift patterns or providing specialist equipment.</li>
+<li><b>Illness.</b> Acas says that if sickness prevents an employee doing their job, the employer should take steps to support them back to work, and that dismissing someone because illness prevents them doing their job should be a last resort.</li>
+</ul>
+
+<h2>What the plan should set out</h2>
+<p>Acas says that if informal steps do not work, employers could consider a performance improvement plan, sometimes called a training or development plan. It says the plan should set out:</p>
+<ul>
+<li>specific objectives for the employee</li>
+<li>a reasonable timeline to meet them</li>
+<li>any further support or training they need</li>
+</ul>
+<ul>
+<li><b>Talk it through.</b> Acas says employers should talk to the employee about the plan to make sure they understand it, and that it is a good idea to share a written record with them.</li>
+<li><b>Say what happens next.</b> Acas says the employer should make clear what will happen if the employee does not make the required improvements. It gives an extension to the timeline, or a final written warning followed by dismissal if the issue continues, as options.</li>
+<li><b>Keep records.</b> Acas says it is important to keep a record of any conversations with employees about performance.</li>
+</ul>
+
+<h2>What to put in the letter: our own list</h2>
+<p>This is our suggested order for the letter that goes with the plan. It is not official wording.</p>
+<ol>
+<li><b>The concern,</b> with examples and dates, and what good work looks like in the role.</li>
+<li><b>What you have talked about,</b> including anything the employee said about the cause.</li>
+<li><b>The objectives,</b> each one specific, with how it will be measured.</li>
+<li><b>The timeline,</b> and the dates you will meet to review progress.</li>
+<li><b>The support:</b> training, coaching, or any adjustments agreed.</li>
+<li><b>What happens if it works,</b> and what could happen if it does not, said plainly.</li>
+<li><b>An invitation</b> to raise anything that is getting in the way, including health.</li>
+</ol>
+
+<h2>If it does not work</h2>
+<ul>
+<li><b>A fair procedure.</b> Acas says that to dismiss someone because of a conduct or capability issue, employers must follow a fair procedure, in line with the Acas Code of Practice, which a tribunal takes into account. It says this is likely to be a disciplinary procedure, and that a separate capability procedure must be followed if the employer has one.</li>
+<li><b>Other roles first.</b> Before dismissing for capability, Acas says to try changing the employee's duties if possible, or finding a different role if there is one.</li>
+<li><b>Evidence.</b> Acas says the employer must have evidence of the poor performance and of the steps taken to support the employee, such as records of regular, fair performance reviews and performance improvement plans showing a failure to improve.</li>
+<li>The steps are on our pages on the <a href="../disciplinary-meeting-invitation-letter/">disciplinary meeting invitation</a>, the <a href="../written-warning-letter/">written warning letter</a> and <a href="../how-to-dismiss-an-employee-fairly/">dismissing an employee fairly</a>.</li>
+<li><b>Newer staff.</b> Staff are due to be protected from unfair dismissal after 6 months in a job, not 2 years. {NOT_YET}</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "Acas says it is a good idea to share a written record of a performance improvement plan, that employers should keep a record of conversations about performance, and that a capability dismissal needs evidence of the problem and of the support given. So the writing that matters is the letter setting out the concern and the plan, and the notes of each meeting after it.", ["Letter: concerns, with an improvement plan", "Formal meeting notes", "Letter: invitation to a formal meeting, with the right to be accompanied"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>How long a plan should run.</b> Acas says only a reasonable timeline.</li>
+<li><b>How often to review it.</b> No number is given.</li>
+<li><b>Set wording for the plan or the letter.</b></li>
+</ul>
+"""
+faq_pip = [
+    ("What should a performance improvement plan include?",
+     "Acas says a performance improvement plan should set out specific objectives for the employee, a reasonable timeline to meet them, and any further support or training they need."),
+    ("Do I have to put a performance improvement plan in writing?",
+     "Acas says it is a good idea to share a written record with the employee, that employers should talk the plan through so the employee understands it, and that it is important to keep a record of conversations about performance."),
+    ("Should I try informal steps before a formal procedure?",
+     "Yes. Acas says employers should try to understand why there is a problem and take steps to help someone improve before starting a formal disciplinary procedure."),
+    ("What if the employee does not improve?",
+     "Acas says the employer should make clear what will happen, for example an extension to the timeline, or a final written warning followed by dismissal if the issue continues. Any dismissal needs a fair procedure in line with the Acas Code."),
+    ("What if the poor performance is linked to a disability?",
+     "Acas says that if an employee has a disability, employers must make reasonable adjustments, and must do all they reasonably can to support the person before any dismissal."),
+]
+guide("performance-improvement-plan/",
+      "Performance improvement plan: what Acas says it should set out",
+      "What Acas says about a performance improvement plan: understanding the cause, support first, what the plan sets out, putting it in writing, and what happens if it does not work.",
+      g_pip, faq_pip, [], "", checked=PIP_CHECKED,
+      sources_html=(f'<p>Sources: Acas on <a href="{SRC["acas_perf_problems"]}" rel="noopener">problems with an employee\'s performance</a> and '
+                    f'<a href="{SRC["acas_perf_dismissal"]}" rel="noopener">dismissals for capability or conduct</a>, both read on {PIP_CHECKED}. '
                     f'The change on 1 January 2027 is from <a href="{SRC["employer"]}" rel="noopener">business.gov.uk</a>, checked on {CHECKED}.</p>'))
 
 # ----- Guide: disciplinary or dismissal appeal (holding it and the outcome letter), for small employers -----
@@ -9622,6 +9711,7 @@ home = f"""
 <a href="probation-passed-letter/"><b>Probation passed letter</b>For employers: confirming it in writing, the new terms, what might change, and why the 6-month rule is a separate date. With the kit's letter.</a>
 <a href="disciplinary-meeting-invitation-letter/"><b>Disciplinary meeting invitation letter</b>For employers: what the Acas Code says the letter must cover, the right to bring someone, the 5 working days rule, and what to do if they do not come. With the kit's letter.</a>
 <a href="probation-dismissal-letter/"><b>Probation dismissal letter</b>For employers: dismissing in the first months of a job, the notice, what to put in the letter, appeals, and why the first 6 months matter from 2027. With the kit's letters.</a>
+<a href="performance-improvement-plan/"><b>Performance improvement plan</b>For employers: understanding the cause, support first, what Acas says the plan sets out, the letter, and what happens if it does not work. With the kit's letter.</a>
 <a href="written-warning-letter/"><b>Written warning letter</b>For employers: the six things Acas says a first or final written warning should say, how long it lasts, appeals, and what happens next. With the kit's letter.</a>
 <a href="disciplinary-appeal/"><b>Disciplinary or dismissal appeal</b>For employers: time to appeal, who should hear it, the invitation, the companion, and what the outcome letter should include. With the kit's letters.</a>
 <a href="how-to-dismiss-an-employee-fairly/"><b>How to dismiss an employee fairly</b>The steps in the Acas Code of Practice: the facts, the letter, the meeting, the right to a companion, warnings and appeals. With a list to tick through.</a>

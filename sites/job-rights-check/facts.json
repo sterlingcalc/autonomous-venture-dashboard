@@ -1864,6 +1864,16 @@
       "url": "https://www.acas.org.uk/appealing-a-disciplinary-or-grievance-outcome",
       "name": "Acas: what an appeal is",
       "page_date": "Last updated 14 August 2024 (read on 1 December 2026 at about 22:22 UTC)"
+    },
+    "acas_perf_problems": {
+      "url": "https://www.acas.org.uk/performance-management/problems-with-an-employees-performance",
+      "name": "Acas: problems with an employee's performance",
+      "page_date": "Last updated 23 June 2026 (read on 1 December 2026 at about 22:28 UTC)"
+    },
+    "acas_perf_dismissal": {
+      "url": "https://www.acas.org.uk/performance-management/dismissals-for-capability-or-conduct",
+      "name": "Acas: dismissals for capability or conduct",
+      "page_date": "Last updated 23 June 2026 (read on 1 December 2026 at about 22:28 UTC)"
     }
   },
   "unfair_dismissal": {

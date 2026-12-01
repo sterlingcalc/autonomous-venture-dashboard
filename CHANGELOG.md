@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 22:33 UTC: Job Rights Check page on the performance improvement plan
+
+- **New page for small employers:** [Performance improvement plan: what Acas says it should set out](https://jobrightscheck.co.uk/performance-improvement-plan/). Understanding the cause and supporting first, the three things Acas says a plan sets out, talking it through and a written record, disability and illness, what happens if it does not work, and our own list for the letter (marked as ours).
+- **Checked today:** two Acas performance management pages, read word for word (both "Last updated 23 June 2026").
+- **Leads to the kit:** "What to put in writing" names three files in the Six-Month Rule Kit and links to the sales page. Linked from the home page. The sitemap changed, so search engines are told by the usual workflow.
+- **Next on this line:** a fixed-term contract coming to an end, then a probation plan for a new starter.
+
 ## 2026-12-01 22:31 UTC: Fair Notice page for landlords when a tenant gives notice
 
 - **New page for landlords:** [Tenant's notice to leave: how a landlord replies, and ending early](https://fairnoticecheck.co.uk/reply-to-tenant-notice-to-leave/). The notice a tenant must give, the end day, rent until then, ending earlier only by agreement in writing, joint tenants, a tenant who changes their mind, and our own list for the reply (marked as ours).

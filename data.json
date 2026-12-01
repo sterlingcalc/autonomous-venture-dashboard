@@ -1173,7 +1173,7 @@
       "name": "Fair Notice",
       "status": "Live",
       "what": "Free checkers and plain-English guides for eviction notices, rent increases (for tenants and for landlords), giving a Form 3A notice (for landlords), tenants giving notice to leave, the new landlord register, a checklist for private landlords, protecting a tenancy deposit and other renting rules in England. 24 pages. https://fairnoticecheck.co.uk/",
-      "visitors": "114 page views",
+      "visitors": "174 page views",
       "leads": 0,
       "revenue_gbp": 0,
       "next_step": "No sale yet. 93 page views so far, 13 of them on the pack's sales page; the buy button has not been pressed. Next: a link to the free arrears letter on the landlord guides, then the first advert test, 2 to 8 December (£35 of Google search adverts in total).",
@@ -1396,28 +1396,28 @@
         ]
       },
       "page_views": {
-        "updated": "2026-12-01T18:12:48Z",
-        "total": 114,
+        "updated": "2026-12-01T23:24:37Z",
+        "total": 174,
         "top": [
           {
             "page": "home",
-            "views": 25
+            "views": 27
           },
           {
             "page": "landlord-pack",
-            "views": 17
+            "views": 19
           },
           {
             "page": "eviction-notice-checker",
-            "views": 8
+            "views": 10
           },
           {
             "page": "section-21-notice-still-valid",
-            "views": 5
+            "views": 7
           },
           {
-            "page": "antisocial-behaviour-eviction",
-            "views": 4
+            "page": "how-to-increase-rent-form-4a",
+            "views": 6
           }
         ],
         "note": "Page views since counting began on 30 November 2026. These are pages opened, not people, and some search engine robots are counted too.",
@@ -1435,8 +1435,8 @@
         "by_day": [
           {
             "date": "2026-12-01",
-            "total": 114,
-            "sales_page": 17,
+            "total": 174,
+            "sales_page": 19,
             "buy": 0,
             "sample": 0
           }
@@ -1752,14 +1752,14 @@
           "Buyer emails to hello@jobrightscheck.co.uk arrive in your own inbox. Reply from there, or ask the lab to help with an answer."
         ]
       },
-      "visitors": "189 page views",
+      "visitors": "193 page views",
       "page_views": {
-        "updated": "2026-12-01T18:13:32Z",
-        "total": 189,
+        "updated": "2026-12-01T23:25:49Z",
+        "total": 193,
         "top": [
           {
             "page": "home",
-            "views": 43
+            "views": 44
           },
           {
             "page": "unfair-dismissal-checker",
@@ -1793,7 +1793,7 @@
         "by_day": [
           {
             "date": "2026-12-01",
-            "total": 189,
+            "total": 193,
             "sales_page": 10,
             "buy": 0,
             "sample": 0
@@ -1978,10 +1978,10 @@
           "Nothing right now."
         ]
       },
-      "visitors": "125 page views",
+      "visitors": "159 page views",
       "page_views": {
-        "updated": "2026-12-01T20:48:29Z",
-        "total": 125,
+        "updated": "2026-12-01T23:26:28Z",
+        "total": 159,
         "top": [
           {
             "page": "home",
@@ -1992,23 +1992,23 @@
             "views": 9
           },
           {
-            "page": "wales-visitor-levy-and-register",
-            "views": 7
+            "page": "edinburgh-visitor-levy",
+            "views": 8
           },
           {
             "page": "cardiff-visitor-levy",
-            "views": 6
+            "views": 7
           },
           {
-            "page": "edinburgh-visitor-levy",
-            "views": 6
+            "page": "glasgow-visitor-levy",
+            "views": 7
           }
         ],
         "note": "Page views since counting began on 30 November 2026. These are pages opened, not people, and some search engine robots are counted too.",
         "by_day": [
           {
             "date": "2026-12-01",
-            "total": 125
+            "total": 159
           }
         ],
         "by_day_note": "One line for each day the count ran: the running totals at the last count of that day (UTC), so the rise from one line to the next is roughly what that day brought. 'total' is all page views; 'sales_page', 'sample' and 'buy' are the sales page, the free sample and the buy button. Pages opened and buttons pressed, not people and not sales."

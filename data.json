@@ -1,10 +1,14 @@
 {
   "ui_version": 23,
-  "last_updated": "2026-12-01T09:22:00Z",
+  "last_updated": "2026-12-01T09:27:00Z",
   "total_profit_gbp": -8.4,
   "active_streams": 0,
   "working_on_now": "Morning review, 1 December. No sale yet: money earned so far £0.00, and Stripe shows no orders. Page views so far: Fair Notice 93, Job Rights Check 141. Nobody has pressed a buy button or taken a free sample yet. The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Nothing was bought today and the reserve is untouched. Today the lab stops piling new guides onto the two sites, makes the packs easier to find from the pages people do open, and starts a fourth site: Host Rules Check, which tells holiday-let hosts where a visitor levy applies and what they must do. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
+    {
+      "text": "Both sales pages: the three 'A look inside' pictures can now be read on a phone, and open full size when pressed",
+      "time": "2026-12-01T09:27:00Z"
+    },
     {
       "text": "Job Rights Check: the LinkedIn page now has its logo",
       "time": "2026-12-01T09:22:00Z"
@@ -822,7 +826,7 @@
       "revenue_gbp": 0,
       "next_step": "No sale yet. 93 page views so far, 13 of them on the pack's sales page; the buy button has not been pressed. Next: a link to the free arrears letter on the landlord guides, then the first advert test, 2 to 8 December (£35 of Google search adverts in total).",
       "playbook": {
-        "updated": "2026-12-01T08:36:00Z",
+        "updated": "2026-12-01T09:27:00Z",
         "site": "https://fairnoticecheck.co.uk/",
         "what_it_does": "Fair Notice is a free website that helps people in England check an eviction notice or a rent increase against the renting rules that began on 1 May 2026. It is used by renters who have been handed a notice, and by landlords who want to get their dates right.",
         "how_it_makes_money": [
@@ -936,7 +940,7 @@
           "Behind the scenes: one facts file that every page is made from, a small script that turns the facts into pages, and a page list for search engines.",
           "Where it lives: the folder sites/fair-notice/ in the GitHub repository. Cloudflare Pages (free plan, in your own Cloudflare account) shows that folder at fairnoticecheck.co.uk. The old free address still works and sends people on to the new one. Your Google Search Console file sits at the top of the site and must stay there.",
           {
-            "text": "Sales page for the Landlord Paperwork Pack (£12): what is inside, three sample pages, how buying works, the buy button and the 14-day money-back promise. Since 1 December 2026 it also gives one file away free as a sample (rent arrears letter 1 (a friendly reminder), as a Word file and a PDF), so a visitor can judge the pack before paying, and it has a third buy button half way down.",
+            "text": "Sales page for the Landlord Paperwork Pack (£12): what is inside, three pages shown as pictures you can read on a phone and open full size, how buying works, the buy button and the 14-day money-back promise. Since 1 December 2026 it also gives one file away free as a sample (rent arrears letter 1 (a friendly reminder), as a Word file and a PDF), so a visitor can judge the pack before paying, and it has a third buy button half way down.",
             "link": "https://fairnoticecheck.co.uk/landlord-pack/"
           },
           "Download page for buyers: after paying, the buyer lands on a page that unlocks the zip file and the PDF copy. The files in the public repository are locked copies, so they cannot be taken without paying.",
@@ -1015,7 +1019,7 @@
       "revenue_gbp": 0,
       "next_step": "No sale yet. 141 page views so far, 10 of them on the kit's sales page; the buy button has not been pressed. Next: a link to the free sample letter under the checker's result, then the first advert test, 2 to 8 December (£35 of Google search adverts in total).",
       "playbook": {
-        "updated": "2026-12-01T08:36:00Z",
+        "updated": "2026-12-01T09:27:00Z",
         "site": "https://jobrightscheck.co.uk/",
         "what_it_does": "Job Rights Check is a free website with calculators and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, how probation periods fit with them, the steps for dismissing someone fairly, the time limit for making a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. It is used by people who have lost a job, are being made redundant, are off sick, are leaving a job, are having or adopting a child, want to check their holiday or their pay, or are in their first two years in a job, and by small employers who want to get their dates and sums right.",
         "how_it_makes_money": [
@@ -1195,7 +1199,7 @@
           "Behind the scenes: one facts file that the pages are made from, a small script that turns the facts into pages, and a page list for search engines.",
           "Where it lives: the folder sites/job-rights-check/ in the GitHub repository. Cloudflare Pages (free plan, in your own Cloudflare account) shows that folder at jobrightscheck.co.uk. The old free address still works and sends people on to the new one. Your Google Search Console file sits at the top of the site and must stay there.",
           {
-            "text": "Sales page for the Six-Month Rule Kit (£19): what is inside, three sample pages, how buying works, the buy button and the 14-day money-back promise. Since 1 December 2026 it also gives one file away free as a sample (the letter inviting a new starter to a probation review, as a Word file and a PDF), so a visitor can judge the kit before paying, and it has a third buy button half way down.",
+            "text": "Sales page for the Six-Month Rule Kit (£19): what is inside, three pages shown as pictures you can read on a phone and open full size, how buying works, the buy button and the 14-day money-back promise. Since 1 December 2026 it also gives one file away free as a sample (the letter inviting a new starter to a probation review, as a Word file and a PDF), so a visitor can judge the kit before paying, and it has a third buy button half way down.",
             "link": "https://jobrightscheck.co.uk/employer-kit/"
           },
           "Download page for buyers: after paying, the buyer lands on a page that unlocks the zip file and the PDF copy. The files in the public repository are locked copies, so they cannot be taken without paying.",

@@ -4,6 +4,16 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (09:27 UTC): the sample pages on both sales pages can now be read on a phone
+
+- **Why now.** The two advert tests start on 2 December and send people straight to the two sales pages. Each page has a part called "A look inside" with three pictures of files from the pack. They were whole A4 pages shrunk to fit, so on a phone the words were far too small to read, and half of each letter's picture was empty paper. A visitor could not judge the pack from them.
+- **What changed.** The six pictures were made again from the same pack files: twice as sharp, showing only the written part of the page, and each one now opens full size when pressed. One line above them says what they are: the first page of three of the files, with the parts to fill in marked in yellow.
+- **What was not touched.** The packs, the locked copies, the keys, the prices, the pay links and the free sample are exactly as they were. Nothing was rebuilt except the pictures.
+- **Checked.** Both sales pages tried at phone width and at PC width in a test browser: the pictures load, nothing scrolls sideways, and the buying path check passes on a local copy. The pack build script (kept in the private folder) now makes the pictures this way, and was shown to give the very same six files.
+- **Also read on this run.** The buying path check, started by hand at 09:23 UTC: every step works on both sites, and both Stripe payment pages show the right product, price and a pay button. The sales check at 09:23 UTC: 0 paid orders in each lab Stripe account. No new replies from the owner and no change requests from the app.
+- **Honest limit.** Clearer pictures do not prove anyone will buy. The 9 December write-up of the advert tests will show whether the free sample and the buy buttons get pressed.
+- Money: nothing spent. Lab capital left: £491.60, unchanged.
+
 ## 2026-12-01 09:22 UTC: Job Rights Check, the LinkedIn page now has its logo
 
 - **What was done.** In the owner's browser, the square logo (the name in white on the site's blue) was added to the Job Rights Check page on LinkedIn. LinkedIn showed "Changes saved". The page and its posts now show the logo in place of LinkedIn's grey placeholder.

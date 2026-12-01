@@ -1356,6 +1356,7 @@
       "aberdeen_timeline",
       "stirling_providers",
       "glasgow_timeline",
+      "glasgow_user_guide",
       "wdc_scheme",
       "wdc_businesses",
       "wales_records",
@@ -1453,17 +1454,17 @@
     ],
     "official_pages_do_not_say": [
       "Whether a return must be sent when there were no stays, anywhere but Aberdeen. Aberdeen City Council says a nil return is needed. Edinburgh's guide and the Welsh pages we read do not use the words.",
-      "The exact return deadlines for Glasgow, Aberdeen, Stirling and West Dunbartonshire. Aberdeen says it will publish its dates before the first return is due.",
-      "How long records must be kept in Glasgow, Aberdeen and West Dunbartonshire. VisitScotland's FAQs give at least five years as good practice.",
+      "The exact return deadlines for Aberdeen, Stirling and West Dunbartonshire, and Glasgow's after the first quarter. Aberdeen says it will publish its dates before the first return is due. Glasgow's User Guide gives the first quarter only.",
+      "How long records must be kept in Aberdeen and West Dunbartonshire. VisitScotland's FAQs give at least five years as good practice.",
       "Edinburgh's penalty amounts. The guide says the agreed penalties are on the council's website, and we have not read that page yet.",
+      "Glasgow's penalty amounts. Its User Guide, dated October 2025, says it will be revised once the rate of penalties has been approved.",
       "Penalty amounts in Wales. The Welsh Government page says guidance on penalties and fines is being prepared.",
       "The name of the Welsh online service, or whether a return can be sent on paper.",
       "An official layout for a host's own records. No page we read gives one."
     ],
     "still_to_read": [
       "The second half of VisitScotland's FAQs, version 2 (the answers on returns, the national system and enforcement). Our page reader gave only the first half word for word.",
-      "Edinburgh's Visitor Levy Penalty Framework.",
-      "Glasgow's User Guide for Accommodation Providers (a PDF)."
+      "Edinburgh's Visitor Levy Penalty Framework."
     ]
   }
 }

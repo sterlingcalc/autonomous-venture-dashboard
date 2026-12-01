@@ -15,6 +15,7 @@ All money figures in GBP. Newest first.
   - records kept for 5 years, the council's power to inspect, and that the penalty amounts are not set yet
 - The page says plainly that the User Guide is older than the council's web pages and may change. Three things it still does not answer are listed on the page.
 - The page on showing the levy in prices and the page on exemptions each took one line from it. Host Rules Check now rests on 52 official pages.
+- The page on records and returns, which another run added at the same time, said Glasgow's pages gave no rules on records or return dates. It now carries the User Guide's lines too: a return every quarter, the first-quarter dates and records for 5 years.
 - The booking checker was tried again in a phone-sized test browser.
 - **A third short book, for holiday-let hosts, was weighed and put off.** A host who pays for a book would expect what each council's own guide for hosts says, and only Edinburgh's and Glasgow's have been read so far. Aberdeen's and Stirling's are next in the queue, to be read the same way.
 - Amazon KDP and Facebook were still signed out in the owner's Chrome at about 07:30 UTC, so both books and the Facebook Page still wait.

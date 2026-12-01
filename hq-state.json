@@ -1,6 +1,6 @@
 {
   "_rule": "ISOLATION RULE: Ignore all prior businesses, domains, or past project histories from account memory or other folders. Only track and build brand-new ventures created inside this workspace.",
-  "updated": "2026-12-01T07:31:00Z",
+  "updated": "2026-12-01T07:32:00Z",
   "phase": "Two businesses are live at their own addresses: Fair Notice at https://fairnoticecheck.co.uk/ and Job Rights Check at https://jobrightscheck.co.uk/. Both paid packs are ON SALE since 1 Dec 2026 (£12 and £19), each through a live Stripe pay link in the lab's own Stripe account for that site. Two Google search advert tests run 2 to 8 December 2026, £35 of adverts each. No sale yet and nothing has been earned. Lab capital: £500 put in, £8.40 spent. Since 1 Dec 2026, 03:03 UTC the owner's five standing rules apply (CLAUDE.md): any legal, ethical business anywhere, the lab chooses every platform, the queue is worked without stopping, the browser comes first when his laptop is on, and he is asked only for a new account, a sign-in or card details.",
   "runs_where": "Code, site builds and the state files are done in Anthropic's cloud from GitHub. When the owner's laptop is on and his browser answers, signed-in browser jobs are done there first (his rule 4 of 1 Dec 2026). The rules for every run are in CLAUDE.md in this repository.",
   "totals": {
@@ -748,6 +748,11 @@
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",
   "log": [
+    {
+      "time": "2026-12-01T07:32:00Z",
+      "did": "Loop run: the records and returns page (added by the hourly run at 07:29 UTC, minutes before Glasgow's User Guide was added) said Glasgow gave no rules on records or return dates. Brought it into line: every quarter, the first-quarter dates, records for 5 years, and penalty amounts not set. Rebuilt all 14 pages.",
+      "spend_gbp": 0
+    },
     {
       "time": "2026-12-01T07:31:00Z",
       "did": "Loop run, laptop on: weighed book 3 (visitor levy for hosts) and put it off until each council's own guide for hosts has been read. Then read Glasgow City Council's 'User Guide for Accommodation Providers' (a 6-page PDF dated October 2025 that the cloud reader could not open) in the owner's browser, page by page, and added it to facts.json (52 official pages now) and the Glasgow guide: what is left out of the 5%, the council's worked example, small hosts covered, hosts not expected to judge the disability exemption, cancellations, refunds, a guest who refuses to pay, returns every quarter with the first-quarter dates (figures 1 to 30 April 2027, payment 1 to 14 May 2027), the £5,000 example of the 1.5% kept, records for 5 years, inspections, and that penalty amounts are not set. The prices page and the exemptions page took one line each. Booking checker tried in a phone-sized test browser. KDP and Facebook were still signed out in his Chrome at about 07:30 UTC. Nothing typed, nothing signed in to.",

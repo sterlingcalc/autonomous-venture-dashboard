@@ -1445,13 +1445,13 @@ rr_cols = "\n".join(f'<tr><td class="n">{e(c)}</td><td>{e(n)}</td></tr>' for c, 
 NOT_ON = "Not on the pages we read"
 rr_body = f"""<h1>Visitor levy records and returns: what to keep and when to send it</h1>
 <p class="lead">Charging the levy is half the job. The other half is the paperwork: a record of each stay, and a return to the council or the Welsh Revenue Authority on time. This page puts each place's rules side by side, from the official pages read on {CHECKED}, with a blank record sheet you can use today.</p>
-{facts_dl([("Edinburgh", "A return every 3 months. Keep records 5 years"), ("Glasgow", "First return in April 2027"), ("Aberdeen", "First return in July 2027"), ("Stirling", "Keep records 5 years"), ("West Dunbartonshire", "First returns in October 2027"), ("Wales", "Keep records 6 years")])}
+{facts_dl([("Edinburgh", "A return every 3 months. Keep records 5 years"), ("Glasgow", "A return every quarter, the first in April 2027. Keep records 5 years"), ("Aberdeen", "First return in July 2027"), ("Stirling", "Keep records 5 years"), ("West Dunbartonshire", "First returns in October 2027"), ("Wales", "Keep records 6 years")])}
 <h2 id="side-by-side">Side by side</h2>
 <div class="tablewrap"><table>
 <thead><tr><th>Place</th><th>How often</th><th>First return</th><th>Time to send it</th><th>Keep records for</th></tr></thead>
 <tbody>
 <tr><td class="n"><a href="../edinburgh-visitor-levy/">Edinburgh</a></td><td>Every 3 months, after the period ends</td><td>October 2026, for stays from 24 July to 30 September 2026</td><td>{ED["return_window_days"]} days after the period ends</td><td>{ED["records_years"]} years from the day the return is sent</td></tr>
-<tr><td class="n"><a href="../glasgow-visitor-levy/">Glasgow</a></td><td>{NOT_ON}</td><td>{e(GL["first_return"])}</td><td>{NOT_ON}</td><td>{NOT_ON}</td></tr>
+<tr><td class="n"><a href="../glasgow-visitor-levy/">Glasgow</a></td><td>Every quarter</td><td>{e(GL["first_return"])}, for stays from {e(GL["first_quarter"]["stays"])}</td><td>{GL["return_window_days"]} days after the period ends, then {GL["payment_window_days"]} days to pay (first quarter, from the council's User Guide)</td><td>{GL["records_years"]} years from the day the return is sent</td></tr>
 <tr><td class="n"><a href="../aberdeen-visitor-levy/">Aberdeen</a></td><td>Every 3 months: July, October, January and April</td><td>{e(AB["first_return"])}, for stays in April, May and June 2027</td><td>{AB["return_window_days"]} days after the period ends</td><td>{NOT_ON}</td></tr>
 <tr><td class="n"><a href="../stirling-visitor-levy/">Stirling</a></td><td>{NOT_ON}</td><td>{NOT_ON}</td><td>{NOT_ON}</td><td>{ST["records_years"]} years</td></tr>
 <tr><td class="n"><a href="../west-dunbartonshire-visitor-levy/">West Dunbartonshire</a></td><td>Every 3 months</td><td>{e(WD["first_return"])}</td><td>{NOT_ON}. The levy is paid with the return</td><td>{NOT_ON}</td></tr>
@@ -1481,7 +1481,8 @@ rr_body = f"""<h1>Visitor levy records and returns: what to keep and when to sen
 <p><b>Aberdeen.</b> {AB_C}: "{e(AQ["evidence"])}"</p>
 <p><b>Stirling.</b> {ST_C}: "{e(SQ["records"])}"</p>
 <p><b>West Dunbartonshire.</b> {WD_C}: "{e(WQ["records"])}"</p>
-<p><b>Glasgow.</b> The council pages we read do not say what records to keep or for how long.</p>
+<p><b>Glasgow.</b> The council's {a("glasgow_user_guide", "User Guide for Accommodation Providers")} (a PDF dated October 2025) says: "{e(GQ["ug_records"])}" It lists:</p>
+{ul(GL["records_to_keep"])}
 <h2 id="scotland-returns">Scotland: sending a return</h2>
 <p>Hosts in Scotland send returns and pay through one national service, visitorlevy.scot. {ED_C}: "{e(RQ["edin_platform"])}"</p>
 <p><b>Go by the dates of the stay, not the date of the booking.</b> {VSF}: "{e(RQ["vs_faq_stay_dates"])}", "{e(RQ["vs_faq_not_booking"])}" And: "{e(RQ["vs_faq_pay_with_return"])}"</p>
@@ -1510,7 +1511,7 @@ rr_body = f"""<h1>Visitor levy records and returns: what to keep and when to sen
 <p>For a stay that runs across two quarters, the guide says "{e(RQ["edin_checkout_quarter"])}"</p>
 <h3 id="other-dates">The other Scottish schemes</h3>
 <ul>
-<li><b>Glasgow.</b> {GL_C}: "{e(GQ["first_return"])}"</li>
+<li><b>Glasgow.</b> {GL_C}: "{e(GQ["first_return"])}" Its User Guide (October 2025) says: "{e(GQ["ug_quarterly"])}" For the first quarter it gives stays from {e(GL["first_quarter"]["stays"])}, figures sent {e(GL["first_quarter"]["send_figures"])} and payment {e(GL["first_quarter"]["pay"])}, as an indication, and says more will follow once the system design is finalised.</li>
 <li><b>Aberdeen.</b> {AB_C}: "{e(AQ["first_return"])}" Then: "{e(AQ["returns"])}" And: "{e(AQ["window"])}"</li>
 <li><b>West Dunbartonshire.</b> {WD_C}: "{e(WQ["returns"])}" And: "{e(WQ["pay"])}" Its timeline puts the first returns in {e(WD["first_return"])}.</li>
 <li><b>Stirling.</b> The council's pages we read do not give return dates yet.</li>
@@ -1549,7 +1550,7 @@ rr_body = f"""<h1>Visitor levy records and returns: what to keep and when to sen
 </ol>
 {not_said(RR, "The official pages we read")}"""
 rr_faq = [
-    ("How long do I have to keep visitor levy records?", "It depends on the place. The City of Edinburgh Council's guide says providers should retain records for 5 years from the date on which a submission is made. Stirling Council says 5 years. The Welsh Government says you must keep your records for 6 years after you submit your return. VisitScotland's FAQs give at least five years as standard good practice."),
+    ("How long do I have to keep visitor levy records?", "It depends on the place. The City of Edinburgh Council's guide says providers should retain records for 5 years from the date on which a submission is made. Stirling Council says 5 years. Glasgow City Council's User Guide says 5 years from the date on which the submission is made. The Welsh Government says you must keep your records for 6 years after you submit your return. VisitScotland's FAQs give at least five years as standard good practice."),
     ("What records do I need to keep for the visitor levy in Wales?", "The Welsh Government's record keeping page says you must keep records on all stays, and that the records on each stay must include the date of the stay, the number of guests and the number of nights. At the lower rate you must record the number of children under 18, but not their names or dates of birth."),
     ("How often do I send a visitor levy return in Edinburgh?", "Every 3 months, after the period has ended. The council's guide gives a submission period of 30 days after the end of each period. For stays from 1 October to 31 December 2026 the return is sent from 1 to 30 January 2027, and payment is due by 13 February 2027."),
     ("Do I send a return if I had no stays?", "Aberdeen City Council says yes: if you have had no stays, you must still submit a return showing no stays, known as a nil return. The other official pages read for this guide do not say either way, so ask your council."),

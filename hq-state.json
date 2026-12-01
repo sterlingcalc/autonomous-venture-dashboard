@@ -2039,7 +2039,8 @@
       "wales_form_steps": "1 Dec 2026: chapter 8 gained 'The register: filling in the form' (the seven steps of the Welsh Revenue Authority's guide to its service). Rebuilt at 94 pages with a new paperback cover for that page count.",
       "wales_levy_points": "1 Dec 2026: chapter 8 gained who counts as the provider, booking sites, which rate applies, caravans and seasonal pitches, and stopping (from nine more parts of the Welsh levy guidance). Rebuilt at 94 pages with a new paperback cover. The build script hangs on a '###' heading: use '##' only (noted in the book's README).",
       "booking_sites_and_cleaning": "1 Dec 2026, about 10:17 UTC: chapter 10 gained a paragraph (a booking site's own levy figure is not always the figure you owe; no company named) and a section 'Cleaning charges' from VisitScotland's FAQs. Rebuilt at 93 pages; cover remade for 93 pages; listing.md and README changed to match.",
-      "breakfast_and_whole_unit": "1 Dec 2026, about 10:26 UTC: chapter 2 gained 'A rate that includes breakfast' (VisitScotland's two methods and its £150 example, and that a whole unit is charged on its price, not per person). Rebuilt at 94 pages; cover remade for 94 pages; listing.md and README changed to match."
+      "breakfast_and_whole_unit": "1 Dec 2026, about 10:26 UTC: chapter 2 gained 'A rate that includes breakfast' (VisitScotland's two methods and its £150 example, and that a whole unit is charged on its price, not per person). Rebuilt at 94 pages; cover remade for 94 pages; listing.md and README changed to match.",
+      "welsh_councils": "1 Dec 2026: chapter 8 gained a short list of what Anglesey, Gwynedd, Conwy, Powys and Pembrokeshire have said, and the 12 months' notice rule, to match the new site page. Rebuilt at 95 pages (cover remade for 95)."
     }
   },
   "host_rules_check": {

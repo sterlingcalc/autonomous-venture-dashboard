@@ -2089,6 +2089,31 @@
       "url": "https://www.acas.org.uk/checking-holiday-entitlement/bank-holidays-and-christmas",
       "name": "Acas: bank holidays and Christmas",
       "page_date": "Last updated 1 October 2026"
+    },
+    "govuk_layoff": {
+      "url": "https://www.gov.uk/lay-offs-short-timeworking",
+      "name": "GOV.UK: lay-offs and short-time working",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_layoff_gp": {
+      "url": "https://www.gov.uk/lay-offs-short-timeworking/guarantee-pay",
+      "name": "GOV.UK: lay-offs and short-time working, guarantee pay",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_layoff_red": {
+      "url": "https://www.gov.uk/lay-offs-short-timeworking/applying-for-redundancy-",
+      "name": "GOV.UK: lay-offs and short-time working, applying for redundancy",
+      "page_date": "No date shown on the page"
+    },
+    "acas_layoff": {
+      "url": "https://www.acas.org.uk/lay-offs-and-short-time-working",
+      "name": "Acas: lay-offs and short-time working, how they work",
+      "page_date": "Last updated 7 April 2026"
+    },
+    "acas_layoff_red": {
+      "url": "https://www.acas.org.uk/lay-offs-and-short-time-working/applying-for-redundancy-pay",
+      "name": "Acas: lay-offs and short-time working, applying for redundancy pay",
+      "page_date": "Last updated 7 April 2026"
     }
   },
   "unfair_dismissal": {

@@ -536,6 +536,7 @@ ALL_PAGES = [
     ("settlement-agreements/", "Settlement agreements and protected conversations: a guide for small employers"),
     ("employee-references/", "Giving a reference for a former employee: what small employers can say"),
     ("managing-staff-holiday-requests/", "Managing staff holiday requests: notice, refusing and carrying over"),
+    ("lay-offs-and-short-time-working/", "Lay-offs and short-time working: the rules for small employers"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -5870,6 +5871,122 @@ guide("managing-staff-holiday-requests/",
                     f'<a href="{SRC["acas_hol_asking"]}" rel="noopener">asking for and taking holiday</a>, '
                     f'<a href="{SRC["acas_hol_carry"]}" rel="noopener">carrying over holiday</a> and '
                     f'<a href="{SRC["acas_hol_bank"]}" rel="noopener">bank holidays</a> (each last updated 1 October 2026). Checked on {HR_CHECKED}.</p>'))
+
+
+# ----- Guide: lay-offs and short-time working for small employers -----
+# Facts: GOV.UK "Lay-offs and short-time working" (overview, guarantee pay, applying for redundancy) and Acas
+# "Lay-offs and short-time working" (two pages, last updated 7 April 2026), read at about 23:50 UTC on 1 December 2026.
+# The guarantee pay figure (£41 a day, 5 days in 3 months) is on both. The tool works out guarantee pay only.
+LO_CHECKED = "1 December 2026"
+LO_JS = """
+(function(){
+var $=function(i){return document.getElementById(i);};
+$('logo').addEventListener('click',function(){
+  var p=parseFloat($('lopay').value),n=parseInt($('lodays').value,10),out=$('loout');
+  if(!(p>0)||!(n>0)){out.innerHTML='<div class="result warn"><div class="big">Please enter the daily pay and the number of days.</div></div>';return;}
+  var rate=Math.min(p,41),days=Math.min(n,5),tot=rate*days;
+  out.innerHTML='<div class="result"><div class="big">Guarantee pay: about £'+tot.toFixed(2)+'</div><ul>'+
+   '<li>'+days+' day'+(days>1?'s':'')+' at £'+rate.toFixed(2)+'. GOV.UK says the most is £41 a day for 5 days in any 3-month period, so £205 at most.</li>'+
+   (p<41?'<li>GOV.UK says someone who usually earns less than £41 a day gets their normal daily rate.</li>':'')+
+   (n>5?'<li>Only 5 days count in any 3-month period.</li>':'')+
+   '<li>Only for days with no work at all, when the employee is available for work and has not turned down reasonable alternative work. Our own sum.</li></ul></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+"""
+g_lo = f"""
+<h1>Lay-offs and short-time working: the rules for small employers</h1>
+<p class="lead">When work dries up, an employer may want to send staff home or cut their hours for a while. Acas says this is only allowed in some cases, and that staff may be owed guarantee pay and, after a time, can claim redundancy pay. This page sets out what GOV.UK and Acas say, with a guarantee pay tool. For employers in England, Scotland and Wales.</p>
+<dl class="facts">
+<div><dt>Lay-off</dt><dd>Off work for at least 1 working day</dd></div>
+<div><dt>Short-time</dt><dd>Hours are cut</dd></div>
+<div><dt>Guarantee pay</dt><dd>Up to £41 a day, 5 days in any 3 months</dd></div>
+<div><dt>Redundancy claim</dt><dd>After 4 weeks in a row, or 6 in 13 weeks</dd></div>
+</dl>
+{shop.try_line(SITE_ID, "../")}
+
+<h2>What they are</h2>
+<ul>
+<li>GOV.UK says: "A lay-off is if you're off work for at least 1 working day. Short-time working is when your hours are cut."</li>
+</ul>
+
+<h2>When an employer can do it</h2>
+<ul>
+<li>Acas says employers can lay off employees without pay, or put them on short-time working, only where the contract allows it, there is clear evidence of custom and practice, a national industry agreement or an agreement with a trade union allows it, or the employer and employee agree to change the contract.</li>
+<li>GOV.UK tells employees they should get full pay unless their contract allows unpaid or reduced pay lay-offs.</li>
+<li>Acas says an agreed permanent change must be confirmed in writing within 1 month of the change.</li>
+<li><b>A last resort.</b> Acas says: "Lay-offs and short-time working may help avoid redundancies. But they should be a last resort for employers." It suggests other options first, such as agreeing holiday, home working, more flexible working or unpaid leave.</li>
+<li><b>Fair selection.</b> Acas says: "Employers must select employees for lay-offs or short-time working in a fair way."</li>
+<li><b>How long.</b> Acas says there is no limit in law, and that it depends on what the contract says.</li>
+</ul>
+
+<h2>Guarantee pay</h2>
+<ul>
+<li>GOV.UK says: "The maximum you can get is £41 a day for 5 days in any 3-month period - so a maximum of £205."</li>
+<li>It says to qualify the employee must have been employed continuously for 1 month, make sure they are reasonably available for work, not refuse reasonable alternative work, and not be laid off because of industrial action.</li>
+<li>It says not paying guarantee pay counts as an unlawful deduction from wages, which can be claimed at an employment tribunal.</li>
+</ul>
+
+<div class="card" id="lo-tool">
+<h2 style="margin-top:0">Work out guarantee pay</h2>
+<label for="lopay">The employee's normal pay for a day (£)</label>
+<input type="number" id="lopay" min="0" step="0.01" inputmode="decimal">
+<label for="lodays">Workless days in this 3-month period</label>
+<input type="number" id="lodays" min="1" step="1" inputmode="numeric">
+<button id="logo" type="button">Show guarantee pay</button>
+<div id="loout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h2>When staff can claim redundancy pay</h2>
+<ul>
+<li><b>The trigger.</b> GOV.UK says an employee can claim if they are laid off or on short-time for 4 or more weeks in a row, or 6 or more weeks in a 13-week period, getting less than half a week's pay. Acas adds that in the 13-week case no more than 3 of the weeks can be in a row, and that the employee needs 2 years' continuous service.</li>
+<li><b>Their notice.</b> GOV.UK says the employee must write to the employer within 4 weeks of the last day of the lay-off or short-time period.</li>
+<li><b>Your 7 days.</b> Acas says: "After an employee applies to claim redundancy pay, their employer has 7 days to respond."</li>
+<li><b>Counter-notice.</b> Acas says employers can only give counter-notice if they expect to offer at least 13 weeks' work in a row, and GOV.UK says that work must start within 4 weeks. Acas says counter-notice must be in writing.</li>
+<li><b>They must resign.</b> GOV.UK says: "You must resign to get redundancy pay." Acas says: "They still need to work their resignation notice period."</li>
+<li>Work out the amount with the <a href="../redundancy-pay-calculator/">redundancy pay calculator</a>. If redundancy becomes permanent, see <a href="../fair-redundancy-process/">a fair redundancy process</a>.</li>
+</ul>
+
+<h2>Our own checklist</h2>
+<p>No official page gives these steps. They are our own suggestions.</p>
+<ol>
+<li>Check what each contract says before you lay anyone off.</li>
+<li>Try the other options Acas lists, and talk to staff first.</li>
+<li>Choose who is affected fairly, and put the dates and pay in writing.</li>
+<li>Keep a count of workless days and weeks for each person.</li>
+<li>Diary the 7 days to reply if someone writes to claim redundancy pay.</li>
+</ol>
+
+{shop.writing(SITE_ID, "../", "Acas says a change to the contract must be confirmed in writing, and an employer has 7 days to answer a claim for redundancy pay. The kit has no lay-off letter, but its staff tracker shows each person's start date, which decides the 1-month and 2-year tests.", ["Staff start dates tracker in Excel: who is protected, and from when", "Formal meeting notes"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>A set length</b> for a lay-off. Acas says there is no limit in law.</li>
+<li><b>A set wording</b> for a lay-off letter.</li>
+</ul>
+"""
+faq_lo = [
+    ("Can an employer lay off staff without pay?",
+     "Acas says only if the contract allows it, there is clear custom and practice, a national industry or trade union agreement, or the employee agrees to change the contract."),
+    ("How much is statutory guarantee pay?",
+     "GOV.UK says up to £41 a day for 5 days in any 3-month period, so £205 at most, for employees with 1 month's continuous employment."),
+    ("When can a laid-off employee claim redundancy pay?",
+     "GOV.UK says after 4 or more weeks in a row, or 6 or more in a 13-week period, on less than half a week's pay. They must write within 4 weeks and resign to get it."),
+    ("How long does an employer have to reply to a redundancy claim after a lay-off?",
+     "Acas says 7 days. An employer can give counter-notice only if it expects to offer at least 13 weeks' work in a row, starting within 4 weeks."),
+    ("How long can a lay-off last?",
+     "Acas says there is no limit in law: it depends on what the contract says."),
+]
+guide("lay-offs-and-short-time-working/",
+      "Lay-offs and short-time working: the rules for small employers",
+      "For small employers: what GOV.UK and Acas say about lay-offs and short-time working, when they are allowed, statutory guarantee pay of up to £41 a day, and when staff can claim redundancy pay. With a guarantee pay tool.",
+      g_lo, faq_lo, [], LO_JS, checked=LO_CHECKED,
+      sources_html=(f'<p>Sources: GOV.UK on <a href="{SRC["govuk_layoff"]}" rel="noopener">lay-offs and short-time working</a>, '
+                    f'<a href="{SRC["govuk_layoff_gp"]}" rel="noopener">guarantee pay</a> and '
+                    f'<a href="{SRC["govuk_layoff_red"]}" rel="noopener">applying for redundancy</a>; and Acas on '
+                    f'<a href="{SRC["acas_layoff"]}" rel="noopener">how lay-offs and short-time working work</a> and '
+                    f'<a href="{SRC["acas_layoff_red"]}" rel="noopener">applying for redundancy pay</a> (last updated 7 April 2026). Checked on {LO_CHECKED}.</p>'))
 
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
@@ -11303,6 +11420,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="lay-offs-and-short-time-working/"><b>Lay-offs and short-time working</b>For small employers: when it is allowed, guarantee pay of up to £41 a day, and redundancy claims. With a tool.</a>
 <a href="managing-staff-holiday-requests/"><b>Staff holiday requests</b>For small employers: notice to ask and to refuse, setting holiday at Christmas, carrying over and leaving. With a tool.</a>
 <a href="employee-references/"><b>Giving a reference</b>For small employers: whether you must, what it must be, sickness, discipline and discrimination. With a tick list.</a>
 <a href="settlement-agreements/"><b>Settlement agreements</b>For small employers: what makes one binding, independent advice, the 10 days to consider, and protected conversations. With a tool.</a>

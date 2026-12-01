@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 1 Dec 2026, 23:48 UTC: Job Rights Check page on lay-offs and short-time working
+
+- **New page for small employers:** [Lay-offs and short-time working](https://jobrightscheck.co.uk/lay-offs-and-short-time-working/). GOV.UK's and Acas's pages were read today: when an employer may lay staff off or cut hours, a last resort with other options first, statutory guarantee pay of up to £41 a day for 5 days in 3 months, and when staff can claim redundancy pay.
+- A free tool works out guarantee pay. Our checklist is marked as ours, and the kit box says plainly that the kit has no lay-off letter.
+- Linked from the home page and every page's list. Proofread and tried at phone size.
+- Next for Job Rights Check: TUPE for small employers buying or selling a business.
+
 ## 1 Dec 2026, 23:46 UTC: Fair Notice page on HMO licences
 
 - **New page for landlords:** [HMO licences](https://fairnoticecheck.co.uk/hmo-licence-landlords/). GOV.UK's HMO licence page and the government's licensing guidance were read today: what an HMO is, when a licence is needed, council schemes for smaller ones, how long a licence lasts, the conditions, the minimum bedroom sizes and the fines.

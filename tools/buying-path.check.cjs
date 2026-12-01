@@ -102,7 +102,14 @@ async function checkSite(browser, site, c) {
 
     // 7. The payment page behind the pay link. Read only: nothing is typed and nothing is pressed.
     if (LOCAL) { note('Payment page not opened (local try-out).'); return; }
-    const pay = await ctx.newPage();
+    // Opened as an ordinary desktop browser set to the UK, because Stripe's page draws itself with scripts.
+    const payCtx = await browser.newContext({ ...devices['Desktop Chrome'], locale: 'en-GB', timezoneId: 'Europe/London' });
+    const pay = await payCtx.newPage();
+    const trouble = [];
+    pay.on('console', (m) => { if (m.type() === 'error' && trouble.length < 6) trouble.push('page error: ' + m.text().replace(/\S+@\S+/g, '[email left out]').slice(0, 160)); });
+    pay.on('pageerror', (err) => { if (trouble.length < 6) trouble.push('script error: ' + String(err.message || err).slice(0, 160)); });
+    pay.on('requestfailed', (r) => { if (trouble.length < 6) { let h = ''; try { h = new URL(r.url()).hostname; } catch (err) { /* no address */ } trouble.push('did not load: ' + h + ' (' + ((r.failure() || {}).errorText || '') + ')'); } });
+    pay.on('response', (r) => { if (r.status() >= 400 && trouble.length < 6) { let h = ''; try { h = new URL(r.url()).hostname; } catch (err) { /* no address */ } trouble.push('reply ' + r.status() + ' from ' + h); } });
     let payStatus = 0;
     try { const r = await pay.goto(c.pay_link, { timeout: 60000, waitUntil: 'domcontentloaded' }); payStatus = r ? r.status() : 0; } catch (err) { payStatus = 0; }
     const want = price(c.price_gbp) + (Number.isInteger(c.price_gbp) ? '.00' : '');
@@ -123,8 +130,9 @@ async function checkSite(browser, site, c) {
       note(`The payment page's title was "${(await pay.title().catch(() => '')).slice(0, 80)}" and it showed ${payText.length} characters of text` + (shown ? `, starting: ${shown}` : '.'));
       note(`Buttons on it: ${await pay.$$eval('button', (bs) => bs.map((b) => (b.innerText || b.getAttribute('aria-label') || '').trim().slice(0, 30)).filter(Boolean).slice(0, 12).join(' | ')).catch(() => '')}`);
       note(`Frames on it: ${pay.frames().map((f) => { try { return new URL(f.url()).hostname; } catch (err) { return ''; } }).filter(Boolean).join(', ')}`);
+      for (const t of trouble) note(t);
     }
-    await pay.close();
+    await payCtx.close();
   } finally {
     await ctx.close();
   }

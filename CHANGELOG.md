@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 1 Dec 2026, 23:09 UTC: Fair Notice page for landlords facing a rent tribunal
+
+- **New page for landlords:** [When a tenant takes your rent increase to the tribunal](https://fairnoticecheck.co.uk/rent-tribunal-landlord-evidence/). Read today on GOV.UK and Form 4A: the landlord can reply on form MR2 within 28 days, rents actually agreed for similar homes count most, the decision is often made on the papers, the tenant never pays more than the rent first proposed, when the new rent starts, and appeals.
+- A free date tool shows the reply date. Our own evidence list is marked as ours, and the page says plainly what the official pages leave out.
+- It ends with the pack's market rent evidence sheet. Linked from the guides list and the tenant's challenge page. Proofread and tried at phone size.
+- Next for Fair Notice: the landlord's side of a deposit dispute.
+
 ## 1 Dec 2026, 23:07 UTC: Job Rights Check page on investigating before a disciplinary
 
 - **New page for small employers:** [Investigating before a disciplinary](https://jobrightscheck.co.uk/disciplinary-investigation/). Acas's six-step guide to investigations (last updated 24 June 2026) and the Acas Code were read today: who investigates, keeping it private, telling the employee, suspension, evidence, how long it should take, investigation meetings (no legal right to a companion, but good practice), witness statements, the report and what comes next.

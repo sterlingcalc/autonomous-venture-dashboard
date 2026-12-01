@@ -860,7 +860,7 @@ $('crgo').addEventListener('click',function(){
 <h2>If you are a landlord</h2>
 <ul>
 <li><b>Use Form 4A and give at least 2 months.</b> A notice that breaks the timing rules can be challenged for that alone. See <a href="../how-to-increase-rent-form-4a/">how to put the rent up with Form 4A, step by step</a>.</li>
-<li><b>You have 28 days to reply</b> to a tenant's application, on form MR2. You must copy in the tenant and the tribunal.</li>
+<li><b>You have 28 days to reply</b> to a tenant's application, on form MR2. You must copy in the tenant and the tribunal. See <a href="../rent-tribunal-landlord-evidence/">the landlord's side of the tribunal</a>.</li>
 <li><b>Bring evidence of rents for similar homes nearby.</b> Lettings that were actually agreed carry more weight.</li>
 <li><b>The tenant will not be made to pay more than you first proposed</b>, even if the tribunal puts the market rent higher.</li>
 <li><b>You and the tenant can still agree</b> in writing to change or delay the increase before the start date.</li>
@@ -3597,6 +3597,107 @@ $('epcgo').addEventListener('click',function(){
                     (SRC_PRS_2030, "Improving the energy performance of privately rented homes: 2025 update (government response, 21 January 2026)"),
                     (SRC_PRS_2030_PDF, "Government response (PDF)")],
     },
+    {
+        "path": "rent-tribunal-landlord-evidence/",
+        "short": "Rent tribunal: the landlord's side",
+        "card": "For landlords: when a tenant takes your Form 4A rent to the tribunal, the 28 days to reply on form MR2, the evidence that counts, when the new rent starts, and an appeal. With a date tool.",
+        "title": "Tenant challenged your rent increase? The landlord's side of the tribunal (England)",
+        "desc": "For private landlords in England whose tenant has applied to the First-tier Tribunal about a Form 4A rent increase: the 28 days to reply on form MR2, market rent evidence, inspections and hearings, when the new rent starts, and appeals. With a date tool.",
+        "h1": "When a tenant takes your rent increase to the tribunal",
+        "lead": "Under the new rules a tenant can ask the First-tier Tribunal to set the market rent after a Form 4A notice. You can reply, with evidence, within 28 days. This page sets out what GOV.UK and Form 4A say, with a tool for your reply date and our own list of the evidence to gather.",
+        "checked": "1 December 2026",
+        "checked_iso": "2026-12-01",
+        "facts": [("Your reply", "Form MR2, within 28 days, copied to the tenant"),
+                  ("Best evidence", "Rents actually agreed for similar homes"),
+                  ("The most the tenant pays", "The rent you first proposed"),
+                  ("Disagree with the decision", "Ask for permission to appeal")],
+        "tool": """
+<h2>Work out your reply date</h2>
+<div class="card">
+<label for="rtgot">The day you received the tenant's application</label>
+<input type="date" id="rtgot">
+<label for="rtstart">The start date in your Form 4A (optional)</label>
+<input type="date" id="rtstart">
+<button id="rtgo" type="button">Show my dates</button>
+</div>
+<div id="rtout" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+function d(v){return new Date(v+'T00:00:00Z');}
+function addD(x,n){var y=new Date(x.getTime());y.setUTCDate(y.getUTCDate()+n);return y;}
+function nice(x){return x.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});}
+$('rtgo').addEventListener('click',function(){
+  var g=$('rtgot').value,st=$('rtstart').value,out=$('rtout');
+  if(!g){out.innerHTML='<div class="result warn"><div class="big">Please enter the day you received the application.</div></div>';return;}
+  var by=addD(d(g),28),h='<li>Send form MR2 to the tribunal and a copy to the tenant by then. Replying is your choice.</li><li>Our own count: 28 days from the day you received it. If unsure, reply sooner.</li>';
+  if(st){h+='<li>GOV.UK says the tribunal usually makes the new rent payable from your start date of <b>'+nice(d(st))+'</b> if it decides before then. If it decides later, the new rent will usually start from the next payment date after the decision.</li>';}
+  out.innerHTML='<div class="result"><div class="big">Reply by '+nice(by)+'</div><ul>'+h+'</ul></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>What happens when a tenant applies</h2>
+<ul>
+<li><b>The application reaches you.</b> GOV.UK says that if the tenant applied online, the tribunal sends you the application. If they applied by post or email, the tenant sends it, or the tribunal forwards it.</li>
+<li><b>Your reply.</b> GOV.UK tells tenants: "Your landlord can respond to your application by completing the MR2 form." It adds: "They have 28 days if they want to respond." You must send a copy to the tenant and the tribunal.</li>
+<li><b>The tribunal's job.</b> GOV.UK says it decides the open market rent based on the details from both of you, using its own expertise.</li>
+<li><b>What open market rent means.</b> The landlords' guide says: "The open market rent is the rent that you would expect to receive if you were to relet the property on the open market."</li>
+</ul>
+
+<h2>The evidence that counts</h2>
+<ul>
+<li><b>Real lettings.</b> GOV.UK says evidence from lettings agreed on the open market is stronger than housing association rents, fair rent decisions or local housing allowance rates.</li>
+<li><b>Repairs and improvements.</b> It asks for details of repairs and improvements, who did the work and who paid, and the home's features and who provided them. Be ready with your side of these.</li>
+<li><b>Paper, an inspection or a hearing.</b> GOV.UK says the tribunal will decide if an inspection or a hearing is needed. The decision is often made just on the documents, and it may use online resources to look at the property. A hearing could be in person or online.</li>
+</ul>
+
+<h2>The decision</h2>
+<ul>
+<li><b>The ceiling.</b> Form 4A says the tribunal's figure might be higher or lower than the rent you proposed, but the tenant will not be required to pay more than the rent you first proposed.</li>
+<li><b>A notice that is not valid.</b> GOV.UK tells tenants that if the notice is not valid, they do not need to pay the proposed new rent. Check your dates with the <a href="../how-to-increase-rent-form-4a/">Form 4A guide</a> before you reply.</li>
+<li><b>When the new rent starts.</b> GOV.UK says: "The tribunal usually decides that the new rent is payable from the proposed new rent start date in the landlord's notice if this is after the date of the tribunal's decision." If the decision comes after that date, it will usually start from the next payment date after the decision.</li>
+<li><b>Hardship.</b> GOV.UK says a tenant can ask for the payment date to be put back if paying would cause hardship, giving full details of their finances.</li>
+<li><b>Appeals.</b> GOV.UK says that anyone who does not agree with the decision can apply for permission to appeal, giving reasons. The form it links to is for the Upper Tribunal (Lands Chamber).</li>
+</ul>
+
+<h2>Our own list of evidence to gather</h2>
+<p>No official page gives this list. It is our own suggestion, built on what GOV.UK says counts.</p>
+<ol>
+<li><b>Three to six similar homes</b> let nearby in recent months: address or street, size, rent agreed and the date, with the advert or agent's note.</li>
+<li><b>How each compares</b> with yours: bedrooms, condition, parking, garden, furnishing.</li>
+<li><b>Work you paid for</b> since the tenancy began, with invoices, and any work the tenant did or paid for.</li>
+<li><b>Recent photos</b> of the home, and your <a href="../energy-performance-certificate-rented-home/">EPC</a> and safety certificates.</li>
+<li><b>A copy of your Form 4A</b> and proof of how and when you gave it. See <a href="../proof-of-serving-a-notice/">proof of serving a notice</a>.</li>
+</ol>
+
+{shop.writing(SITE_ID, "../", "GOV.UK says the tribunal decides on the details from both sides, often on the documents alone, and that rents actually agreed on the open market count for more. So the writing that helps is a clear sheet of similar lettings, set out the same way for each, sent with your MR2.", ["Market rent evidence sheet, in case the tenant goes to the tribunal", "Checklist for Form 4A, question by question", "Cover letter to send with Form 4A"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li>Which rent to collect while the tribunal decides, when the notice is valid.</li>
+<li>Whether a landlord can withdraw the notice, or settle on a different figure with the tenant, once an application is in.</li>
+<li>Whether the landlord can ask for a hearing or an inspection.</li>
+<li>Whether the landlord can be made to pay the tenant's £47 fee.</li>
+</ul>
+<p>Are you the tenant? See <a href="../challenge-rent-increase/">how to challenge a rent increase</a>.</p>
+""",
+        "faq": [("How long does a landlord have to reply to a rent tribunal application?",
+                 "GOV.UK says the landlord can respond on form MR2 and has 28 days if they want to respond, sending a copy to the tenant and the tribunal."),
+                ("Can the tribunal set a higher rent than I proposed?",
+                 "Form 4A says the tribunal's figure might be higher or lower than the rent the landlord proposed, but the tenant will not be required to pay more than the rent the landlord first proposed."),
+                ("What evidence should a landlord send?",
+                 "GOV.UK says evidence from lettings agreed on the open market is stronger than housing association rents, fair rent decisions or local housing allowance rates. It also asks about repairs, improvements and who paid for them."),
+                ("When does the new rent start after the tribunal decides?",
+                 "GOV.UK says the tribunal usually makes it payable from the start date in the landlord's notice if that is after the decision, and otherwise usually from the next payment date after the decision."),
+                ("Is there a hearing?",
+                 "GOV.UK says the tribunal decides whether an inspection or a hearing is needed, and that the decision is often made just on the documents. A hearing could be in person or online.")],
+        "sources": [(SRC_MR, "Apply for an open market rent determination (last updated 10 August 2026)"),
+                    (SRC_L_RENT, "Assured periodic tenancies: a guide for landlords, rent increases"),
+                    (SRC_FORMS, "Form 4A: Landlord's notice proposing a new rent")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -3933,7 +4034,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

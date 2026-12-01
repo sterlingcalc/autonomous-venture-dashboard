@@ -575,6 +575,13 @@
       "page_date": "no date on the page",
       "read": "2026-12-01",
       "how_read": "read by the lab's page reader; the quotes checked a second time"
+    },
+    "edin_penalty_framework": {
+      "url": "https://www.edinburgh.gov.uk/downloads/download/16350/visitor-levy-penalty-framework",
+      "name": "City of Edinburgh Council: Visitor Levy Penalty Framework v1 (PDF, 2 pages, on the council's downloads page)",
+      "page_date": "no date printed",
+      "read": "2026-12-01",
+      "how_read": "read in a browser, word for word"
     }
   },
   "scotland_overall": {
@@ -636,7 +643,8 @@
       "edin_appeals",
       "edin_news_start",
       "edin_exemptions",
-      "visitscotland"
+      "visitscotland",
+      "edin_penalty_framework"
     ],
     "rate_percent": 5,
     "start": "2026-07-24",
@@ -676,7 +684,14 @@
       "appeal_60": "The Council has 60 days in which to respond to the review with one of the following options:",
       "appeal_officers": "Reviews will be considered on a case-by-case basis by at least three senior officers.",
       "appeal_pay": "Any outstanding levy, interest, or penalty, must be paid, or refunded, within 30 days following the outcome of a review.",
-      "appeal_tribunal": "Once a review has been carried out and a person remains dissatisfied with the Council’s decision, they can appeal to the First Tier Tribunal. The appeal must be submitted within 30 days of the Council’s Review decision."
+      "appeal_tribunal": "Once a review has been carried out and a person remains dissatisfied with the Council’s decision, they can appeal to the First Tier Tribunal. The appeal must be submitted within 30 days of the Council’s Review decision.",
+      "pf_about": "A list of potential penalties associated with the Visitor Levy scheme.",
+      "pf_first": "First penalty amount (31 days after return date)",
+      "pf_three": "Recommended not implemented",
+      "pf_daily_how": "triggered automatically on a daily basis after penalty for failure to comply or obstruction has been issued.",
+      "pf_interest": "2.5% above the Bank of England base rate per day",
+      "pf_per_inaccuracy": "Can be multiple penalties – i.e. a penalty per each inaccuracy.",
+      "pf_set_by": "Amount set by each LA, manually applied by each local authority via the Visitor Levy online platform at visitorlevy.scot"
     },
     "covered": [
       "hotels",
@@ -734,11 +749,12 @@
       "The council's exemptions page says the groups listed are not liable to pay the levy. Its guide for accommodation providers says people on the listed benefits must pay first and claim the money back. The guide is the fuller account of how it works."
     ],
     "official_pages_do_not_say": [
-      "A deadline for signing up to visitorlevy.scot."
+      "A deadline for signing up to visitorlevy.scot.",
+      "The date of the penalty framework, and which of its penalties the council has used so far. The paper has no date, and the council's page calls it a list of potential penalties.",
+      "What 'per day' means for interest. The paper says 2.5% above the Bank of England base rate per day and does not explain it.",
+      "Which amount applies where the paper gives two (1% of rateable value, or 10% of annual Council Tax). Its first table puts residential property under Council Tax and non-residential property under rateable value, and the other table does not say."
     ],
-    "still_to_read": [
-      "The council's penalty framework, approved on 26 May 2026, which sets the penalty amounts. The council's guide says the agreed penalties are on the council's website. We did not find them on the council's visitor levy pages on 1 December 2026."
-    ],
+    "still_to_read": [],
     "price_shown_note": "The council's guide gives this wording as VisitScotland's guidance, not as a rule of its own.",
     "review_can_cover": [
       "how a return was calculated",
@@ -754,7 +770,57 @@
       "To uphold the decision",
       "To vary the decision",
       "To set aside the decision and substitute a new decision"
-    ]
+    ],
+    "penalty_framework": {
+      "_about": "Copied from the two-page paper 'Visitor Levy Penalty framework v1', read by eye in a browser on 1 Dec 2026. Spellings such as 'Ratable' are the paper's own. The paper has no date. The council's downloads page calls it a list of potential penalties.",
+      "no_return": [
+        {
+          "who": "Residential (Subject to Council Tax)",
+          "first": "10% of annual Council Tax (indicative penalty value range £108 to £398)",
+          "three_month": "Recommended not implemented",
+          "six_month": "50% of Annual Council tax (indicative penalty value range £544 to £1990)",
+          "twelve_month": "100% of Annual Council tax (indicative penalty value range £1084 to £3983)"
+        },
+        {
+          "who": "Non-Residential (Commercial, Hospitality and Leisure etc.)",
+          "first": "1% of Ratable Value (indicative penalty range £81 to £9,870)",
+          "three_month": "Recommended not implemented",
+          "six_month": "2% of Ratable Value (indicative penalty range £162 to £19,740)",
+          "twelve_month": "5% of Ratable Value (indicative penalty range £405 to £49,350)"
+        }
+      ],
+      "no_payment": {
+        "first": "10% of VL Return",
+        "five_month": "Additional 10% of VL Return (20% Cumulative)",
+        "eleven_month": "Additional 50% of VL Return (70% Cumulative)"
+      },
+      "other": [
+        {
+          "for": "Penalty for failure to keep and preserve records",
+          "amount": "1% Ratable value - £81 to £9,870, or 10% of annual Council Tax - £108 to £398"
+        },
+        {
+          "for": "Penalty for failure to comply or obstruction",
+          "amount": "1% Ratable value - £81 to £9,870, or 10% of annual Council Tax - £108 to £398"
+        },
+        {
+          "for": "Daily default penalties for failure to comply or obstruction",
+          "amount": "£200"
+        },
+        {
+          "for": "Penalties for inaccurate information or documents",
+          "amount": "0.5% of rateable value, or Council Tax annual charge."
+        },
+        {
+          "for": "Interest on unpaid levy",
+          "amount": "2.5% above the Bank of England base rate per day"
+        },
+        {
+          "for": "Interest on unpaid penalties",
+          "amount": "2.5% above the Bank of England base rate per day"
+        }
+      ]
+    }
   },
   "glasgow": {
     "_read": "2026-12-01",
@@ -2096,7 +2162,8 @@
       "wales_records",
       "wales_file_pay",
       "wales_when_to_pay",
-      "wales_before"
+      "wales_before",
+      "edin_penalty_framework"
     ],
     "quotes": {
       "vs_faq_keep": "As standard good practice you should keep all necessary records for at least five years",
@@ -2213,7 +2280,7 @@
     "official_pages_do_not_say": [
       "The exact return deadlines for Aberdeen and West Dunbartonshire, and Glasgow's after the first quarter. Aberdeen says it will publish its dates before the first return is due. Glasgow's User Guide gives the first quarter only.",
       "How long records must be kept in West Dunbartonshire. VisitScotland's FAQs give at least five years as good practice.",
-      "Edinburgh's penalty amounts. The guide says the agreed penalties are on the council's website. We did not find them on the council's visitor levy pages on 1 December 2026.",
+      "Which of Edinburgh's penalties have been used so far. Its penalty framework has no date, and the council's page calls it a list of potential penalties.",
       "Glasgow's penalty amounts. Its User Guide, dated October 2025, says it will be revised once the rate of penalties has been approved.",
       "Aberdeen's penalty amounts. Its questions and answers of 14 September 2026 say it will publish clear processes for corrections and disputes.",
       "Stirling's penalty amounts. The council says they will be set out before the levy starts on 14 June 2027.",
@@ -2221,9 +2288,7 @@
       "The name of the Welsh online service, or whether a return can be sent on paper.",
       "An official layout for a host's own records. No page we read gives one."
     ],
-    "still_to_read": [
-      "Edinburgh's Visitor Levy Penalty Framework, approved on 26 May 2026. It was not on the council's visitor levy pages on 1 December 2026."
-    ],
+    "still_to_read": [],
     "vs_registration_asks_for": [
       "accommodation type (for example hotel, B&B, campsite, self-catering, hostel)",
       "number of units or rooms",

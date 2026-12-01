@@ -288,6 +288,26 @@ ed_body = f"""<h1>Edinburgh visitor levy: what hosts must do</h1>
 </table></div>
 <h2 id="penalties">Penalties and appeals</h2>
 <p>The council's {a("edin_scheme", "scheme")} says: "{e(EQ["penalties"])}" That page gives no amounts. It says appeals about the council's decisions on running or enforcing the scheme go through the council's Visitor Levy appeal process.</p>
+<h3 id="penalty-amounts">The penalty amounts</h3>
+<p>A two-page paper on the council's website, the {a("edin_penalty_framework", "Visitor Levy Penalty Framework")}, sets out amounts. The council's page describes it as "{e(EQ["pf_about"])}" The paper has no date on it. The tables below copy its wording and its spelling. "Ratable Value" is the value used for business rates, and "VL Return" is the levy on a return.</p>
+<p><b>If you do not send a return.</b> The paper heads the first column "{e(EQ["pf_first"])}".</p>
+<div class="tablewrap"><table>
+<tr><th>Kind of property</th><th>First penalty</th><th>After six months</th><th>After 12 months</th></tr>
+{"".join(f'<tr><td>{e(x["who"])}</td><td>{e(x["first"])}</td><td>{e(x["six_month"])}</td><td>{e(x["twelve_month"])}</td></tr>' for x in ED["penalty_framework"]["no_return"])}
+</table></div>
+<p>The paper also has a column for a three-month penalty. For both kinds of property it says only: "{e(EQ["pf_three"])}".</p>
+<p><b>If you do not pay the levy.</b></p>
+<div class="tablewrap"><table>
+<tr><th>First penalty, 31 days after the return date</th><th>After five months</th><th>After 11 months</th></tr>
+<tr><td>{e(ED["penalty_framework"]["no_payment"]["first"])}</td><td>{e(ED["penalty_framework"]["no_payment"]["five_month"])}</td><td>{e(ED["penalty_framework"]["no_payment"]["eleven_month"])}</td></tr>
+</table></div>
+<p><b>Other penalties and interest.</b></p>
+<div class="tablewrap"><table>
+<tr><th>What for</th><th>Amount in the paper</th></tr>
+{"".join(f'<tr><td>{e(x["for"])}</td><td>{e(x["amount"])}</td></tr>' for x in ED["penalty_framework"]["other"])}
+</table></div>
+<p>The paper says the daily penalty is "{e(EQ["pf_daily_how"])}" Of the penalty for inaccurate information it says: "{e(EQ["pf_per_inaccuracy"])}" We have copied the interest line as it is written and have not tried to work out what "per day" means there.</p>
+<p>Our own reading, not the council's: the surest way to stay clear of all of these is to send each return and pay it inside the dates in the table above, even when the return is nil.</p>
 <h3 id="appeals">Asking the council to look again</h3>
 <p>The council's {a("edin_appeals", "appeals process page")} says a host can ask for a review of:</p>
 {ul(ED["review_can_cover"])}
@@ -302,6 +322,8 @@ ed_body = f"""<h1>Edinburgh visitor levy: what hosts must do</h1>
 {not_said(ED)}
 <p>The council says its own guide "{e(EQ["not_legal_advice"])}"</p>"""
 ed_faq = [
+    ("What is the penalty for a late visitor levy return in Edinburgh?", "The council's Visitor Levy Penalty Framework, which it describes as a list of potential penalties, gives a first penalty 31 days after the return date: 10% of annual Council Tax for residential property, or 1% of rateable value for non-residential property. It gives larger amounts after six and 12 months."),
+    ("What is the penalty for not paying the Edinburgh visitor levy?", "The council's Visitor Levy Penalty Framework gives 10% of the levy on the return 31 days after the return date, a further 10% after five months and a further 50% after 11 months, with interest on unpaid levy."),
     ("How do I appeal a visitor levy decision or penalty in Edinburgh?", "The council's appeals process page says a review request must be submitted within 30 days of the date of the action or decision to be reviewed. The council has 60 days to respond. A person who remains dissatisfied can then appeal to the First Tier Tribunal within 30 days of the council's review decision."),
     ("When did the Edinburgh visitor levy start?", f"It started on {day(ED['start'])}. The council's guide says it applies to overnight stays on or after that day that were booked on or after {day(ED['bookings_from'])}."),
     ("How much is the Edinburgh visitor levy?", "It is 5% of the price of the accommodation only, before VAT. Meals, drinks, laundry, entertainment, transport and separately charged parking are left out."),

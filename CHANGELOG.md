@@ -4,6 +4,20 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 09:18 UTC: Host Rules Check, Edinburgh guide now shows the council's penalty amounts
+
+- **What was missing.** The Edinburgh guide said the council's penalty amounts could not be found. The council's guide for hosts says the agreed penalties are on its website, but they are not on its visitor levy pages.
+- **What was found.** A two-page paper, the Visitor Levy Penalty Framework, on the council's downloads pages. It was read by eye in the owner's browser. It has no date on it, and the council's page calls it "A list of potential penalties associated with the Visitor Levy scheme."
+- **What the guide now shows,** in a new section "The penalty amounts", copied from the paper:
+  - Not sending a return: 31 days after the return date, 10% of annual Council Tax for residential property or 1% of rateable value for non-residential property. After six months 50% or 2%. After 12 months 100% or 5%.
+  - Not paying: 10% of the levy on the return, a further 10% after five months and a further 50% after 11 months.
+  - Not keeping records, or failing to comply: 1% of rateable value or 10% of annual Council Tax. A daily penalty of £200. Inaccurate information: 0.5% of rateable value or of the annual Council Tax charge. Interest on unpaid levy and penalties.
+- **Said plainly on the page:** the paper does not say which of these have been used so far, or which amount applies where it gives two.
+- **Also changed:** two new questions and answers on the Edinburgh guide. The records and returns page no longer says Edinburgh's amounts could not be found. Nothing was added to "What has changed", because the paper has no date.
+- **Checked:** read through as plain text, tried at phone width with no sideways scrolling, and no broken links between our own pages.
+- **The book for hosts** (kept in the private folder, not published) was changed to match. It is now 86 pages, so its paperback cover was rebuilt for the wider spine.
+- **Spend:** £0.00.
+
 ## 2026-12-01 (09:12 UTC): Host Rules Check: what the competition watchdog says about showing local taxes in a price
 
 - **What was read.** The section of the CMA's full price guidance headed "How should local charges and taxes be presented?" (paragraphs 5.37 to 5.48). The cloud reader could not get that far into the 58-page file, so it was read word for word in the owner's browser (a public GOV.UK file, no sign-in).

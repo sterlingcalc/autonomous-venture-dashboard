@@ -1,5 +1,6 @@
 // Makes the picture that shows when a link to a lab website is shared (Facebook, LinkedIn, WhatsApp and so on).
 // One 1200 by 630 picture for each site, saved as sites/<site>/share.png. Each build script points og:image at it.
+// It also makes a square logo for each site, sites/<site>/logo-square.png, for the profile picture of a social media page.
 //
 // Run from the top of the repository:   NODE_PATH=$(npm root -g) node tools/share-pictures.cjs
 // Needs the Playwright test browser that the cloud workspace already has. Nothing is sent anywhere.
@@ -54,6 +55,19 @@ body{width:1200px;height:630px;background:#f6f7f4;font-family:Inter,"DejaVu Sans
     await page.screenshot({ path: out, type: 'png' });
     const over = await page.evaluate(() => document.body.scrollHeight > 630 || document.body.scrollWidth > 1200);
     console.log(s.id + ': saved share.png' + (over ? '  (WARNING: the words do not fit)' : ''));
+  }
+  // A square logo for each site (400 by 400), for the profile picture of a social media page: sites/<site>/logo-square.png.
+  const sq = await browser.newPage({ viewport: { width: 400, height: 400 }, deviceScaleFactor: 1 });
+  for (const s of SITES) {
+    await sq.setContent(`<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:400px;height:400px;background:${s.brand};color:#fff;font-family:Inter,"DejaVu Sans",Arial,sans-serif;display:flex;flex-direction:column;justify-content:center;padding:0 44px}
+div{font-size:${s.first.length > 6 ? 62 : 84}px;line-height:1.08;font-weight:800;letter-spacing:-1.5px}
+.b{opacity:.82}
+</style></head><body>${s.first.split(' ').map(w => '<div>' + esc(w) + '</div>').join('')}<div class="b">${esc(s.second)}</div></body></html>`);
+    await sq.evaluate(() => document.fonts.ready);
+    await sq.screenshot({ path: path.join(__dirname, '..', 'sites', s.id, 'logo-square.png'), type: 'png' });
+    console.log(s.id + ': saved logo-square.png');
   }
   await browser.close();
 })();

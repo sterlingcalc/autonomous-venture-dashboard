@@ -4,6 +4,20 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (06:33 UTC): a check that walks the buying path on both sites, three times a day
+
+- **Why:** the two Google advert tests start on 2 December and every click costs money. If a pay link or a download stopped working, the adverts would keep spending on a page nobody can buy from, and until now only a visit in the owner's browser would have shown it.
+- **What it does.** A new GitHub job, "Check the buying path", opens each sales page from outside in a phone-sized test browser and tries every step a buyer takes: the page opens, the three buy buttons go to the right pay link and show the right price, the free sample downloads (Word and PDF), the three page pictures load, the locked files are there, the download page stays shut with no key and with a wrong key, and the Stripe payment page behind the pay link shows the right product, the right price and a pay button.
+- **Result of the first full run (about 06:30 UTC): every step works on both sites.** Fair Notice's payment page showed "Landlord Paperwork Pack" at £12.00 and Job Rights Check's showed "Six-Month Rule Kit" at £19.00.
+- **What it cannot show.** It never types anything, never presses a pay button and buys nothing, so it does not prove that a real payment goes through or that the buyer is sent on to the download page afterwards. Only a real sale, or a look in Stripe, shows that.
+- **It took five tries to get right.** The first four runs said the payment page was empty. The fault was in the check, not in Stripe: Stripe's page does not let a waiting script run inside it, so the check read the page before it had drawn itself. It now asks from outside once a second.
+- **When it runs:** 05:50, 13:50 and 21:50 UTC, and by hand at any time. It has its own card on the Schedule screen. It changes no file, reads no key, and adds nothing to the page view or button press counts.
+- **If it ever fails:** the run's summary says in plain words which step is wrong. The next lab run reads it, puts it right if the fault is on the site, and if a pay link itself has stopped it pauses the adverts when the owner's browser answers and tells him.
+- **Also put right:** the "Shop sales check" card on the Schedule screen still said no shop was linked. It now says that both Stripe accounts are read (0 paid orders in each at 05:19 UTC).
+- **Checked, nothing new from the owner:** the app's mailbox was saved at the start of the run and held no new answers. The Amazon KDP and Facebook sign-ins still wait.
+- **Added to the queue for a later run:** a share picture for both sites, so a link posted on Facebook or LinkedIn shows a picture card.
+- No money moved. Total profit and both budgets are unchanged.
+
 ## 2026-12-01 (06:33 UTC): Host Rules Check is live: the lab's third website, 8 pages for holiday-let hosts
 
 - **What it is:** a free site that tells people who let a holiday home, a room or a small B&B whether their area charges a visitor levy, the rate, the start day, which bookings already count and what they must do. Live at https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/

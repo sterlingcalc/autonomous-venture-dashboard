@@ -6,6 +6,10 @@
   "working_on_now": "Morning review, 1 December. No sale yet: money earned so far £0.00, and Stripe shows no orders. Page views so far: Fair Notice 93, Job Rights Check 141. Nobody has pressed a buy button or taken a free sample yet. The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Nothing was bought today and the reserve is untouched. Today the lab stops piling new guides onto the two sites, makes the packs easier to find from the pages people do open, and starts a fourth site: Host Rules Check, which tells holiday-let hosts where a visitor levy applies and what they must do. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
     {
+      "text": "Built a check that walks the buying path on both sites three times a day, up to the Stripe payment page. First full run: every step works",
+      "time": "2026-12-01T06:33:00Z"
+    },
+    {
       "text": "Launched the lab's third website, Host Rules Check: 8 pages telling holiday-let hosts whether their area charges a visitor levy and which bookings count",
       "time": "2026-12-01T06:33:00Z"
     },
@@ -675,7 +679,7 @@
       "revenue_gbp": 0,
       "next_step": "No sale yet. 93 page views so far, 13 of them on the pack's sales page; the buy button has not been pressed. Next: a link to the free arrears letter on the landlord guides, then the first advert test, 2 to 8 December (£35 of Google search adverts in total).",
       "playbook": {
-        "updated": "2026-12-01T06:13:00Z",
+        "updated": "2026-12-01T06:33:00Z",
         "site": "https://fairnoticecheck.co.uk/",
         "what_it_does": "Fair Notice is a free website that helps people in England check an eviction notice or a rent increase against the renting rules that began on 1 May 2026. It is used by renters who have been handed a notice, and by landlords who want to get their dates right.",
         "how_it_makes_money": [
@@ -803,6 +807,7 @@
           "Every 10 minutes a check opens the website. The dashboard shows whether it is online, and a phone alert goes out if it goes offline (once you have set up phone alerts in the app).",
           "Every morning at 4:40am (5:40am in summer) the page views are read and put on the Fair Notice card. They are pages opened, not people, and some search engine robots are counted too. The counting service is free and run by one person, so it could stop without warning.",
           "Since 1 December 2026 the sales page counts how many times the buy button and the free sample are pressed, with the same free counter as the page views (no cookies, nothing about the person). The morning count reads them. A press of the buy button is not a sale: only Stripe shows sales. It lets the lab see where people stop: page opened, sample taken, buy pressed, paid.",
+          "Three times a day (5:50am, 1:50pm and 9:50pm, an hour later in summer) a check opens the sales page from outside, as a buyer on a phone would, and tries every step: the buy buttons, the free sample, the files a buyer downloads and the Stripe payment page. It never pays for anything. First full run on 1 December 2026: every step worked. It cannot prove a real payment goes through: only a sale shows that.",
           "Every morning at 6am UK time a review looks at what is working and sets the to-do list for the day.",
           "Every Sunday at 11pm UK time the phone app gets one small improvement.",
           "It all runs in the cloud, so it keeps going when your PC and phone are switched off.",
@@ -866,7 +871,7 @@
       "revenue_gbp": 0,
       "next_step": "No sale yet. 141 page views so far, 10 of them on the kit's sales page; the buy button has not been pressed. Next: a link to the free sample letter under the checker's result, then the first advert test, 2 to 8 December (£35 of Google search adverts in total).",
       "playbook": {
-        "updated": "2026-12-01T06:13:00Z",
+        "updated": "2026-12-01T06:33:00Z",
         "site": "https://jobrightscheck.co.uk/",
         "what_it_does": "Job Rights Check is a free website with calculators and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, how probation periods fit with them, the steps for dismissing someone fairly, the time limit for making a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. It is used by people who have lost a job, are being made redundant, are off sick, are leaving a job, are having or adopting a child, want to check their holiday or their pay, or are in their first two years in a job, and by small employers who want to get their dates and sums right.",
         "how_it_makes_money": [
@@ -1065,6 +1070,7 @@
           "Every 10 minutes a check opens the website. The dashboard shows whether it is online, and a phone alert goes out if it goes offline (once you have set up phone alerts in the app).",
           "Every morning at 4:40am (5:40am in summer) the page views are read and put on the Job Rights Check card. They are pages opened, not people, and some search engine robots are counted too.",
           "Since 1 December 2026 the sales page counts how many times the buy button and the free sample are pressed, with the same free counter as the page views (no cookies, nothing about the person). The morning count reads them. A press of the buy button is not a sale: only Stripe shows sales. It lets the lab see where people stop: page opened, sample taken, buy pressed, paid.",
+          "Three times a day (5:50am, 1:50pm and 9:50pm, an hour later in summer) a check opens the sales page from outside, as a buyer on a phone would, and tries every step: the buy buttons, the free sample, the files a buyer downloads and the Stripe payment page. It never pays for anything. First full run on 1 December 2026: every step worked. It cannot prove a real payment goes through: only a sale shows that.",
           "Every morning at 6am UK time a review looks at what is working and sets the to-do list for the day.",
           "It all runs in the cloud, so it keeps going when your PC and phone are switched off.",
           "An automatic step shows this site at jobrightscheck.co.uk and uploads it again each time a page changes. It uses a Cloudflare key that is saved, hidden, in GitHub. You can delete that key in Cloudflare at any time and the site stays up.",
@@ -1188,6 +1194,7 @@
     "WAITING until the 7 December review: Job Rights Check: a page on whistleblowing at work",
     "WAITING until the 7 December review: Job Rights Check: read four more Acas pages and add them to the bullying and harassment guide",
     "Advert tests: both run 2 to 8 December 2026. Whenever your laptop is on, the lab reads the clicks and the cost in Google Ads and the sales in Stripe, and after 8 December it writes up what each test cost and sold",
+    "Both sites: three times a day a check walks the buying path, from the sales page to the Stripe payment page. If a step fails, the lab puts it right, and pauses the adverts if a pay link has stopped",
     "Both sites: at each daily review, see whether the new 'Get the free letter' boxes bring more people to the two sales pages",
     "Host Rules Check, step 3: add a levy calculator and a page on England's register for short-term lets (expected March 2027)",
     "Host Rules Check: read the longer council guides that would not open for the cloud reader, and fill the gaps on each page",
@@ -1216,7 +1223,8 @@
     "WAITING until January: check again which time limit Acas gives for a claim about money wrongly taken from pay",
     "WAITING until March 2027: Fair Notice, read the official tenancy deposit pages again and update the deposit guide and the pack if anything has changed",
     "WAITING until 5 January: look again at the late payment law for small firms, an idea kept for later",
-    "Host Rules Check: read each council's pages again before its levy starts (Glasgow in January, Aberdeen and Cardiff in March) and when Highland, Falkirk and Dundee decide"
+    "Host Rules Check: read each council's pages again before its levy starts (Glasgow in January, Aberdeen and Cardiff in March) and when Highland, Falkirk and Dundee decide",
+    "Both sites: make a share picture, so a link posted on Facebook or LinkedIn shows a picture card"
   ],
   "accounts": [
     {
@@ -1264,6 +1272,20 @@
       "offset": 280
     },
     {
+      "id": "buying-path",
+      "name": "Buying path check",
+      "icon": "pound",
+      "when": "Three times a day: 5:50am, 1:50pm and 9:50pm (an hour later in summer)",
+      "what": "Opens each sales page from outside, as a buyer on a phone would, and checks every step: the buy buttons, the free sample, the files a buyer downloads, and that the Stripe payment page shows the right product and price. It never pays for anything. If a step is wrong, the next lab run reads the result and puts it right. GitHub sometimes skips a run, which is why it is set for three times a day.",
+      "where": "Runs on GitHub",
+      "repeats": "minutes",
+      "every": 480,
+      "offset": 350,
+      "on": true,
+      "button": "See the businesses",
+      "opens": "businesses"
+    },
+    {
       "id": "daily-review",
       "name": "Daily strategy review",
       "icon": "chart",
@@ -1299,7 +1321,7 @@
       "name": "Shop sales check",
       "icon": "pound",
       "when": "Every 15 minutes",
-      "what": "Reads paid sales from shops that belong to these businesses. No shop is linked yet, so there is nothing to count. GitHub often starts this later than planned, sometimes by an hour or more.",
+      "what": "Reads paid sales from the two Stripe accounts that belong to Fair Notice and Job Rights Check, one for each business, and shows them on the dashboard. A sale shown here is not profit until Stripe has paid it out. GitHub often starts this later than planned, sometimes by an hour or more.",
       "where": "Runs on GitHub",
       "repeats": "minutes",
       "every": 15,

@@ -197,6 +197,7 @@ ALL_PAGES = [
     ("visitor-levy-exemptions-and-refunds/", "Visitor levy exemptions and refunds: who does not pay, place by place"),
     ("visitor-levy-records-and-returns/", "Visitor levy records and returns: what to keep and when to send it"),
     ("visitor-levy-explained-for-guests/", "The visitor levy on your bill: a page for guests"),
+    ("visitor-levy-dates/", "Visitor levy dates: every start day and return date, in order"),
 ]
 
 
@@ -1050,6 +1051,7 @@ home = f"""<h1>Does my place charge a visitor levy?</h1>
 <a href="visitor-levy-records-and-returns/"><b>Records and returns</b>What to keep, how long, and when each return is due. With a free record sheet.</a>
 <a href="showing-the-visitor-levy-in-your-prices/"><b>Showing the levy in your prices</b>What the price a guest sees must include, on your site, on booking sites and on the bill.</a>
 <a href="visitor-levy-explained-for-guests/"><b>A page for your guests</b>Send it to a guest who asks why the levy is on the bill and whether they can claim it back.</a>
+<a href="visitor-levy-dates/"><b>Dates for your diary</b>Every start day and return date in order, with a calendar file for your phone.</a>
 </div>
 <h2 id="table">Side by side</h2>
 <div class="tablewrap"><table>
@@ -1795,6 +1797,241 @@ rr_faq = [
 guide("visitor-levy-records-and-returns/", "Visitor levy records and returns: what hosts must keep and send, place by place",
       "What records a holiday let host must keep for the visitor levy, how long to keep them and when returns are due in Edinburgh, Glasgow, Aberdeen, Stirling, West Dunbartonshire and Wales. Free record sheet.",
       rr_body, rr_faq, RR["sources"], RR_JS)
+
+# ---------- Dates page, with a calendar file for each place ----------
+# Every date here is taken from facts.json. A date goes into a calendar file only when an official page gives it as a day.
+# A month with no day ("July 2027") is shown on the page and left out of the calendar files.
+import calendar
+import datetime
+import hashlib
+import re
+
+
+def _span(text):
+    """'1 to 30 October 2026', '14 June to 30 June 2027' or '13 November 2026' gives (first day, last day)."""
+    s = text.split("(")[0].strip()
+    m = re.fullmatch(r"(\d{1,2})(?: ([A-Z][a-z]+))? to (\d{1,2}) ([A-Z][a-z]+) (\d{4})", s)
+    if m:
+        d1, m1, d2, m2, y = m.groups()
+        m1 = m1 or m2
+        return (f"{y}-{MONTHS.index(m1) + 1:02d}-{int(d1):02d}", f"{y}-{MONTHS.index(m2) + 1:02d}-{int(d2):02d}")
+    m = re.fullmatch(r"(\d{1,2}) ([A-Z][a-z]+) (\d{4})", s)
+    d1, m1, y = m.groups()
+    iso = f"{y}-{MONTHS.index(m1) + 1:02d}-{int(d1):02d}"
+    return (iso, iso)
+
+
+def _month(text):
+    """'July 2027' gives (a sort key at the start of the month, the last day of the month)."""
+    mname, y = text.split()
+    mi = MONTHS.index(mname) + 1
+    return (f"{y}-{mi:02d}-00", f"{y}-{mi:02d}-{calendar.monthrange(int(y), mi)[1]:02d}")
+
+
+EVENTS = []   # sort key, last day it matters, text for 'When', place slugs, place name, what happens, source key, calendar entries
+
+
+def ev(sort, end, when, slugs, place, what, src, cal=()):
+    EVENTS.append({"sort": sort, "end": end, "when": when, "slugs": slugs, "place": place, "what": what, "src": src, "cal": list(cal)})
+
+
+for r in ED["return_timetable"]:
+    w1, w2 = _span(r["send_return"]); pay = _span(r["pay_by"])[0]
+    ev(w1, pay, r["send_return"], "edinburgh", "Edinburgh", f"Send the return for stays from {r['stays']}. Pay by {r['pay_by']}.", "edin_guide",
+       [(w1, f"Edinburgh visitor levy: the return for stays from {r['stays']} can be sent from today"),
+        (w2, f"Edinburgh visitor levy: last day to send the return for stays from {r['stays']}"),
+        (pay, f"Edinburgh visitor levy: pay by today for stays from {r['stays']}")])
+
+ev(GL["start"], GL["start"], day(GL["start"]), "glasgow", "Glasgow", f"The levy starts. It applies to stays from this day that were booked on or after {day(GL['bookings_from'])}.", "glasgow_main",
+   [(GL["start"], "Glasgow visitor levy starts today")])
+_fq = GL["first_quarter"]; w1, w2 = _span(_fq["send_figures"]); p1, p2 = _span(_fq["pay"])
+ev(w1, p2, _fq["send_figures"].split(" (")[0], "glasgow", "Glasgow",
+   f"Send the first return, for stays from {_fq['stays']}. Then pay from {_fq['pay'].split(' (')[0]}, within 14 days of sending it. The council's User Guide gives these dates as an indication.", "glasgow_user_guide",
+   [(w1, f"Glasgow visitor levy: the first return (stays from {_fq['stays']}) can be sent from today"),
+    (w2, "Glasgow visitor levy: last day to send the first return (given by the council as an indication)"),
+    (p2, "Glasgow visitor levy: last day to pay for the first quarter (given by the council as an indication)")])
+
+ev(AB["start"], AB["start"], day(AB["start"]), "aberdeen", "Aberdeen",
+   f"The levy starts. Bookings made on or after {day(AB['bookings_from'])} count, and so do older ones with nothing paid before that day.", "aberdeen_main",
+   [(AB["start"], "Aberdeen visitor levy starts today")])
+_s, _e = _month(AB["first_return"])
+ev(_s, _e, AB["first_return"], "aberdeen", "Aberdeen", "First return and payment, for stays in April, May and June 2027. The council says a return must be sent within the 30 days after each period ends, and that it will publish the exact dates.", "aberdeen_main")
+for _m, _what in [("October 2027", "July, August and September 2027"), ("January 2028", "October, November and December 2027"), ("April 2028", "January, February and March 2028")]:
+    _s, _e = _month(_m)
+    ev(_s, _e, _m, "aberdeen", "Aberdeen", f"Return and payment for stays in {_what}.", "aberdeen_main")
+
+ev(ST["bookings_from"], ST["bookings_from"], day(ST["bookings_from"]), "stirling", "Stirling",
+   f"Bookings made from this day count, for stays from {day(ST['start'])}. For bookings taken earlier, see the Stirling guide.", "stirling_details",
+   [(ST["bookings_from"], f"Stirling visitor levy: bookings made from today count, for stays from {day(ST['start'])}")])
+ev(ST["start"], ST["start"], day(ST["start"]), "stirling", "Stirling", "The levy starts.", "stirling_details", [(ST["start"], "Stirling visitor levy starts today")])
+for _stays, _win in ST["submission_periods"]["rows"]:
+    w1, w2 = _span(_win)
+    ev(w1, w2, _win, "stirling", "Stirling", f"Send the return for stays from {_stays}. The council's scheme says the levy is payable when the return is sent. Its paper for hosts says then, or at least within 14 days of the end of this window.", "stirling_providers_pdf",
+       [(w1, f"Stirling visitor levy: the return for stays from {_stays} can be sent from today"),
+        (w2, f"Stirling visitor levy: last day of the return window for stays from {_stays}. The council's scheme says to pay with the return")])
+
+_wd_words = {"Payment platform registration and training becomes available.": "Registration and training for the payment service become available.",
+             "Visitor levy live.": f"The levy starts. Bookings made on or after {day(WD['bookings_from'])} count.",
+             "Accommodation providers are due to make their first levy returns and payments.": "Hosts are due to make their first returns and payments."}
+for _row in WD["timeline"]:
+    if _row["when"] == day(WD["bookings_from"]): continue        # already passed: it is in the second table
+    if re.fullmatch(r"[A-Z][a-z]+ \d{4}", _row["when"]):
+        _s, _e = _month(_row["when"]); _cal = []
+    else:
+        _s = _e = _span(_row["when"])[0]; _cal = [(_s, "West Dunbartonshire visitor levy starts today")]
+    ev(_s, _e, _row["when"], "west-dunbartonshire", "West Dunbartonshire", _wd_words.get(_row["what"], _row["what"]), "wdc_timeline", _cal)
+
+ev(WA["register_by"], WA["register_by"], day(WA["register_by"]), "wales cardiff", "All of Wales",
+   "Last day to register visitor accommodation with the Welsh Revenue Authority. The Welsh Government's Cardiff checklist says 'before' this day, so do not leave it until the day itself.", "wales_register",
+   [(WA["register_by"], "Wales: register your visitor accommodation with the Welsh Revenue Authority by today (better: before today)")])
+ev(CA["start"], CA["start"], day(CA["start"]), "cardiff", "Cardiff",
+   f"The levy starts. Bookings made on or after {day(CA['bookings_from'])} count. The Welsh Government's guide says its online service opens on this day.", "cardiff_council",
+   [(CA["start"], "Cardiff visitor levy starts today")])
+for _dl, (_py, _by) in zip(WA["quarterly_deadlines"], [(2027, 2027), (2027, 2027), (2027, 2028), (2028, 2028)]):
+    _txt = _dl["by"]
+    if "leap" in _txt: _txt = "29 February" if calendar.isleap(_by) else "1 March"
+    _iso = _span(f"{_txt} {_by}")[0]
+    ev(_iso, _iso, f"{_txt} {_by}", "cardiff", "Cardiff", f"File and pay for stays from {_dl['period']} {_py}, if you file every 3 months.", "wales_when_to_pay",
+       [(_iso, f"Cardiff visitor levy: last day to file and pay for {_dl['period']} {_py} (if you file every 3 months)")])
+ev("2028-05-31", "2028-05-31", f"{WA['yearly_return_by']} 2028", "cardiff", "Cardiff", "File and pay for 1 April 2027 to 31 March 2028, if you file once a year.", "wales_when_to_pay",
+   [("2028-05-31", "Cardiff visitor levy: last day to file and pay for 1 April 2027 to 31 March 2028 (if you file once a year)")])
+
+_hc = facts["not_decided"]["highland"]["consultation_closes"]
+ev(_hc, _hc, day(_hc), "highland", "Highland", "The consultation on the proposed levy closes. Nothing has been decided.", "highland_news_extended",
+   [(_hc, "Highland: the consultation on the proposed visitor levy closes today")])
+_s, _e = _month("January 2027")
+ev(_s, _e, "January 2027", "highland", "Highland", "Councillors are due to consider whether to go ahead.", "highland_news_extended")
+ev(_s, _e, "January 2027", "falkirk", "Falkirk", "The council is expected to consider the answers to its consultation when it decides whether to bring in a scheme.", "falkirk_news")
+_s, _e = _month(facts["england_register"]["expected"])
+ev(_s, _e, facts["england_register"]["expected"], "england", "England", "The national register for short-term lets is expected to begin. This is planned and not in force.", "eng_lets_guidance")
+EVENTS = [x for x in EVENTS if x["end"] >= CHECKED_ISO]     # a window that had closed when the pages were read is left out
+for x in EVENTS: x["cal"] = [c for c in x["cal"] if c[0] >= CHECKED_ISO]
+EVENTS.sort(key=lambda x: (x["sort"], x["place"]))
+
+
+def _ics_text(s):
+    return s.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+
+
+def _fold(line):
+    out, b = [], line.encode("utf-8")
+    while len(b) > 75:
+        cut = 75
+        while (b[cut] & 0xC0) == 0x80: cut -= 1
+        out.append(b[:cut].decode("utf-8")); b = b" " + b[cut:]
+    out.append(b.decode("utf-8"))
+    return "\r\n".join(out)
+
+
+DATES_DIR = os.path.join(OUT, "visitor-levy-dates")
+os.makedirs(DATES_DIR, exist_ok=True)
+
+
+def write_ics(fname, name, slug):
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Host Rules Check//Visitor levy dates//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:" + _ics_text(name)]
+    n = 0
+    for x in EVENTS:
+        if slug != "all" and slug not in x["slugs"].split(): continue
+        for iso, summary in x["cal"]:
+            d = datetime.date.fromisoformat(iso)
+            note = (f"From the official pages read on {CHECKED}. Dates can change, so check the official page before you rely on this: {SOURCES[x['src']]['url']}\n"
+                    f"Made by Host Rules Check, which is independent and not official. {BASE}visitor-levy-dates/")
+            lines += ["BEGIN:VEVENT", "UID:" + hashlib.sha1((iso + summary).encode("utf-8")).hexdigest()[:24] + "@host-rules-check",
+                      "DTSTAMP:" + CHECKED_ISO.replace("-", "") + "T000000Z", "DTSTART;VALUE=DATE:" + d.strftime("%Y%m%d"),
+                      "DTEND;VALUE=DATE:" + (d + datetime.timedelta(days=1)).strftime("%Y%m%d"), "SUMMARY:" + _ics_text(summary),
+                      "DESCRIPTION:" + _ics_text(note), "TRANSP:TRANSPARENT", "END:VEVENT"]
+            n += 1
+    lines.append("END:VCALENDAR")
+    with open(os.path.join(DATES_DIR, fname), "w", encoding="utf-8", newline="") as fh:
+        fh.write("\r\n".join(_fold(x) for x in lines) + "\r\n")
+    return n
+
+
+CAL_FILES = [("all", "every place", "visitor-levy-dates-all.ics", "Visitor levy dates (Host Rules Check)"),
+             ("edinburgh", "Edinburgh", "visitor-levy-dates-edinburgh.ics", "Edinburgh visitor levy dates"),
+             ("glasgow", "Glasgow", "visitor-levy-dates-glasgow.ics", "Glasgow visitor levy dates"),
+             ("aberdeen", "Aberdeen", "visitor-levy-dates-aberdeen.ics", "Aberdeen visitor levy dates"),
+             ("stirling", "Stirling", "visitor-levy-dates-stirling.ics", "Stirling visitor levy dates"),
+             ("west-dunbartonshire", "West Dunbartonshire", "visitor-levy-dates-west-dunbartonshire.ics", "West Dunbartonshire visitor levy dates"),
+             ("cardiff", "Cardiff", "visitor-levy-dates-cardiff.ics", "Cardiff visitor levy dates"),
+             ("wales", "the rest of Wales", "visitor-levy-dates-wales.ics", "Wales: register your visitor accommodation")]
+CAL_COUNTS = {slug: write_ics(fname, name, slug) for slug, _, fname, name in CAL_FILES}
+
+_rows = "\n".join(f'<tr data-p="{x["slugs"]}" data-end="{x["end"]}"><td style="width:34%"><b>{e(x["when"])}</b></td><td><b>{e(x["place"])}.</b> {e(x["what"])}</td></tr>' for x in EVENTS)
+_past = [(ED["bookings_from"], "Edinburgh", f"Bookings made on or after this day count, for stays from {day(ED['start'])}."),
+         (GL["bookings_from"], "Glasgow", f"Bookings made on or after this day count, for stays from {day(GL['start'])}."),
+         (ED["start"], "Edinburgh", "The levy started."),
+         (CA["bookings_from"], "Cardiff", f"Bookings made on or after this day count, for stays from {day(CA['start'])}."),
+         (AB["bookings_from"], "Aberdeen", f"Bookings made on or after this day count, for stays from {day(AB['start'])}. So do older ones with nothing paid before it."),
+         (WD["bookings_from"], "West Dunbartonshire", f"Bookings made on or after this day count, for stays from {day(WD['start'])}.")]
+_past.sort(key=lambda x: (x[0], x[1]))
+_past_rows = "\n".join(f'<tr><td style="width:34%"><b>{day(d)}</b></td><td><b>{e(p)}.</b> {e(w)}</td></tr>' for d, p, w in _past)
+_opts = "".join(f'<option value="{slug}">{e(label[0].upper() + label[1:])}</option>' for slug, label, _, _ in CAL_FILES) + '<option value="highland">Highland</option><option value="falkirk">Falkirk</option><option value="england">England</option>'
+_cal_list = "\n".join(f'<li><a href="{fname}" download>{e(label[0].upper() + label[1:])}</a> ({CAL_COUNTS[slug]} {"entry" if CAL_COUNTS[slug] == 1 else "entries"})</li>' for slug, label, fname, _ in CAL_FILES)
+dt_body = f"""<h1>Visitor levy dates for hosts: every start day and return date, in order</h1>
+<p class="lead">The visitor levy comes with a lot of dates: the day it starts, the day bookings count from, and a return to send every few months. This page puts the dates the official pages give in order, with a free calendar file you can add to your phone. Read on {CHECKED}.</p>
+<div class="card" id="pick">
+<h2 style="margin-top:0">Show the dates for my place</h2>
+<label for="dp">Where is the place you let?</label>
+<select id="dp">{_opts}</select>
+<div id="dcal" aria-live="polite"></div>
+<p class="hint">Nothing you choose leaves your phone or computer.</p>
+</div>
+<h2 id="coming">The dates, in order</h2>
+<p>A month with no day, such as "July 2027", means the official page gives the month only.</p>
+<div class="tablewrap"><table id="dates" style="min-width:0">
+<thead><tr><th>When</th><th>Where and what</th></tr></thead>
+<tbody>
+{_rows}
+</tbody></table></div>
+<h2 id="passed">Days that have already passed, and still matter</h2>
+<p>Each place has a day from which bookings count. All but Stirling's had passed when this page was written, which is why a booking you already hold may carry the levy.</p>
+<div class="tablewrap"><table style="min-width:0">
+<thead><tr><th>Day</th><th>Where and what</th></tr></thead>
+<tbody>
+{_past_rows}
+</tbody></table></div>
+<p>To test one booking against these days, use the "Does this booking count?" checker on the guide for your place.</p>
+<h2 id="calendar">Add the dates to your calendar</h2>
+<p>Each file below adds the dates for one place to the calendar on your phone or computer. Open the file and your calendar app will offer to add them. They work with Apple Calendar, Google Calendar and Outlook.</p>
+<ul>
+{_cal_list}
+</ul>
+<div class="note"><b>These files are our own, not official.</b> A date is in a file only where an official page gives it as a day. A month with no day is on this page and not in the files. The files do not update themselves: if a council changes a date, the entry in your calendar stays as it was. Look at this page, and your council's, before each return.</div>
+<h2 id="not-given">Dates the official pages have not given</h2>
+<p>The official pages did not give these on {CHECKED}. We have not guessed them.</p>
+<ul>
+<li>Glasgow's return and payment dates after the first quarter. The council's User Guide gives the first quarter only, as an indication.</li>
+<li>The exact days for Aberdeen's returns. The council gives the months, and says a return is due within 30 days of the end of each period.</li>
+<li>The exact days for West Dunbartonshire's first returns, and the day its registration opens. The council's timeline gives the months.</li>
+<li>The day the national service opens for Stirling hosts to sign up.</li>
+<li>Any start day for Highland, Falkirk or Dundee. Highland and Falkirk say no decision has been made, and we have seen no decision from Dundee, whose page says a levy would not be brought in until the summer of 2028.</li>
+<li>The day the register for short-term lets in England opens. GOV.UK says it is expected to begin in March 2027.</li>
+</ul>
+<p>The Edinburgh dates on this page run as far as the return for stays from July to September 2027. Edinburgh's returns carry on every 3 months after that.</p>"""
+dt_faq = [
+    ("When does the visitor levy start in each place?", f"Edinburgh's started on {day(ED['start'])}. Glasgow's starts on {day(GL['start'])}, Aberdeen's and Cardiff's on {day(AB['start'])}, Stirling's on {day(ST['start'])} and West Dunbartonshire's on {day(WD['start'])}."),
+    ("When is the first visitor levy return due in Glasgow?", f"The council's User Guide gives the first quarter as an indication: figures for stays from {_fq['stays']} sent from {_fq['send_figures'].split(' (')[0]}, and payment from {_fq['pay'].split(' (')[0]}."),
+    ("When must hosts in Wales register?", f"The Welsh Government's guide says you must register your visitor accommodation by {day(WA['register_by'])}, even if your local council does not charge Visitor Levy. Its checklist for Cardiff says to register before that day."),
+    ("Are these calendar files official?", "No. They are made by Host Rules Check from the dates on the official pages. A date is in a file only where an official page gives it as a day. They do not update themselves, so check your council's page before each return."),
+    ("Why do bookings count before the levy starts?", "Each scheme has two dates: the day the levy starts, which is about when the guest stays, and an earlier day from which bookings count, which is about when the booking was made. A booking made on or after the earlier day, for a stay on or after the start day, carries the levy."),
+]
+DT_JS = """
+(function(){var FILES=__FILES__;var sel=document.getElementById('dp'),rows=document.querySelectorAll('#dates tbody tr'),cal=document.getElementById('dcal');
+var n=new Date(),today=n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2);
+for(var i=0;i<rows.length;i++){if(rows[i].getAttribute('data-end')<today){rows[i].style.opacity='0.55';rows[i].cells[0].appendChild(document.createTextNode(' (passed)'));}}
+function go(){var v=sel.value,shown=0;for(var i=0;i<rows.length;i++){var on=v==='all'||rows[i].getAttribute('data-p').split(' ').indexOf(v)>=0;rows[i].style.display=on?'':'none';if(on)shown++;}
+var f=FILES[v],h='<p style="margin-bottom:0">'+shown+(shown===1?' date':' dates')+' shown below.</p>';
+if(f&&f[1]>0)h='<p><a href="'+f[0]+'" download><b>Add '+(v==='all'?'all the dates':'these dates')+' to my calendar</b></a> ('+f[1]+(f[1]===1?' entry':' entries')+')</p>'+h;
+cal.innerHTML=h;}
+sel.addEventListener('change',go);go();})();
+""".replace("__FILES__", json.dumps({slug: [fname, CAL_COUNTS[slug]] for slug, _, fname, _ in CAL_FILES}))
+DT_SOURCES = ["edin_guide", "glasgow_main", "glasgow_timeline", "glasgow_user_guide", "aberdeen_main", "aberdeen_timeline", "stirling_details", "stirling_providers_pdf", "stirling_scheme_pdf",
+              "wdc_main", "wdc_timeline", "wales_register", "wales_register_overview", "wales_when_to_pay", "wales_cardiff_checklist", "cardiff_council",
+              "highland_news_extended", "falkirk_news", "eng_lets_guidance"]
+guide("visitor-levy-dates/", "Visitor levy dates for hosts: start days, return dates and a free calendar file",
+      "Every visitor levy date for hosts in one list: start days, the days bookings count from, and return and payment dates for Edinburgh, Glasgow, Aberdeen, Stirling, West Dunbartonshire and Cardiff. Free calendar file.",
+      dt_body, dt_faq, DT_SOURCES, DT_JS)
 
 # ---------- Sitemap ----------
 urls = [""] + [p for p, _ in ALL_PAGES]

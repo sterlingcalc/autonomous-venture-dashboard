@@ -1,0 +1,159 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Host Rules Check//Visitor levy dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Stirling visitor levy dates
+BEGIN:VEVENT
+UID:2a9503ba5da153cd742e5d11@host-rules-check
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Stirling visitor levy: bookings made from today count\, for stays f
+ rom 14 June 2027
+DESCRIPTION:From the official pages read on 1 December 2026. Dates can chan
+ ge\, so check the official page before you rely on this: https://www.stirl
+ ing.gov.uk/about-the-council/stirling-visitor-levy-scheme/details-about-st
+ irlings-visitor-levy-scheme\nMade by Host Rules Check\, which is independe
+ nt and not official. https://sterlingcalc.github.io/autonomous-venture-das
+ hboard/sites/host-rules-check/visitor-levy-dates/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:e374e749072a83c902e40c1d@host-rules-check
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270614
+DTEND;VALUE=DATE:20270615
+SUMMARY:Stirling visitor levy starts today
+DESCRIPTION:From the official pages read on 1 December 2026. Dates can chan
+ ge\, so check the official page before you rely on this: https://www.stirl
+ ing.gov.uk/about-the-council/stirling-visitor-levy-scheme/details-about-st
+ irlings-visitor-levy-scheme\nMade by Host Rules Check\, which is independe
+ nt and not official. https://sterlingcalc.github.io/autonomous-venture-das
+ hboard/sites/host-rules-check/visitor-levy-dates/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:c3c0b2380276127a56482e2d@host-rules-check
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:Stirling visitor levy: the return for stays from 14 June to 30 June
+  2027 can be sent from today
+DESCRIPTION:From the official pages read on 1 December 2026. Dates can chan
+ ge\, so check the official page before you rely on this: https://www.stirl
+ ing.gov.uk/media/5t4jxk50/stirling-information-for-accommodation-providers
+ .pdf\nMade by Host Rules Check\, which is independent and not official. ht
+ tps://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules
+ -check/visitor-levy-dates/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:4196f093658d1d7e386864ab@host-rules-check
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270801
+SUMMARY:Stirling visitor levy: last day of the return window for stays from
+  14 June to 30 June 2027. The council's scheme says to pay with the return
+DESCRIPTION:From the official pages read on 1 December 2026. Dates can chan
+ ge\, so check the official page before you rely on this: https://www.stirl
+ ing.gov.uk/media/5t4jxk50/stirling-information-for-accommodation-providers
+ .pdf\nMade by Host Rules Check\, which is independent and not official. ht
+ tps://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules
+ -check/visitor-levy-dates/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:af7566d9be33021c8fc69940@host-rules-check
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20271001
+DTEND;VALUE=DATE:20271002
+SUMMARY:Stirling visitor levy: the return for stays from 1 July to 30 Septe
+ mber 2027 can be sent from today
+DESCRIPTION:From the official pages read on 1 December 2026. Dates can chan
+ ge\, so check the official page before you rely on this: https://www.stirl
+ ing.gov.uk/media/5t4jxk50/stirling-information-for-accommodation-providers
+ .pdf\nMade by Host Rules Check\, which is independent and not official. ht
+ tps://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules
+ -check/visitor-levy-dates/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:f8985a86af10b279a8bfab04@host-rules-check
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20271031
+DTEND;VALUE=DATE:20271101
+SUMMARY:Stirling visitor levy: last day of the return window for stays from
+  1 July to 30 September 2027. The council's scheme says to pay with the re
+ turn
+DESCRIPTION:From the official pages read on 1 December 2026. Dates can chan
+ ge\, so check the official page before you rely on this: https://www.stirl
+ ing.gov.uk/media/5t4jxk50/stirling-information-for-accommodation-providers
+ .pdf\nMade by Host Rules Check\, which is independent and not official. ht
+ tps://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules
+ -check/visitor-levy-dates/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:b5f948dc2c86b0fd9aaa4141@host-rules-check
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20280101
+DTEND;VALUE=DATE:20280102
+SUMMARY:Stirling visitor levy: the return for stays from 1 October to 31 De
+ cember 2027 can be sent from today
+DESCRIPTION:From the official pages read on 1 December 2026. Dates can chan
+ ge\, so check the official page before you rely on this: https://www.stirl
+ ing.gov.uk/media/5t4jxk50/stirling-information-for-accommodation-providers
+ .pdf\nMade by Host Rules Check\, which is independent and not official. ht
+ tps://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules
+ -check/visitor-levy-dates/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:53a3ac3d500f773475035d39@host-rules-check
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20280131
+DTEND;VALUE=DATE:20280201
+SUMMARY:Stirling visitor levy: last day of the return window for stays from
+  1 October to 31 December 2027. The council's scheme says to pay with the 
+ return
+DESCRIPTION:From the official pages read on 1 December 2026. Dates can chan
+ ge\, so check the official page before you rely on this: https://www.stirl
+ ing.gov.uk/media/5t4jxk50/stirling-information-for-accommodation-providers
+ .pdf\nMade by Host Rules Check\, which is independent and not official. ht
+ tps://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules
+ -check/visitor-levy-dates/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:38069ce79330c44f05bfbaf1@host-rules-check
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20280401
+DTEND;VALUE=DATE:20280402
+SUMMARY:Stirling visitor levy: the return for stays from 1 January to 31 Ma
+ rch 2028 can be sent from today
+DESCRIPTION:From the official pages read on 1 December 2026. Dates can chan
+ ge\, so check the official page before you rely on this: https://www.stirl
+ ing.gov.uk/media/5t4jxk50/stirling-information-for-accommodation-providers
+ .pdf\nMade by Host Rules Check\, which is independent and not official. ht
+ tps://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules
+ -check/visitor-levy-dates/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2c39f46c224ad81ce48dad67@host-rules-check
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20280430
+DTEND;VALUE=DATE:20280501
+SUMMARY:Stirling visitor levy: last day of the return window for stays from
+  1 January to 31 March 2028. The council's scheme says to pay with the ret
+ urn
+DESCRIPTION:From the official pages read on 1 December 2026. Dates can chan
+ ge\, so check the official page before you rely on this: https://www.stirl
+ ing.gov.uk/media/5t4jxk50/stirling-information-for-accommodation-providers
+ .pdf\nMade by Host Rules Check\, which is independent and not official. ht
+ tps://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules
+ -check/visitor-levy-dates/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

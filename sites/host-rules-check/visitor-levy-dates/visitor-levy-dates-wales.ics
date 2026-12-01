@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Host Rules Check//Visitor levy dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Wales: register your visitor accommodation
+BEGIN:VEVENT
+UID:a2742d3fc611c17fbefe63cd@host-rules-check
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:Wales: register your visitor accommodation with the Welsh Revenue A
+ uthority by today (better: before today)
+DESCRIPTION:From the official pages read on 1 December 2026. Dates can chan
+ ge\, so check the official page before you rely on this: https://www.gov.w
+ ales/register-your-visitor-accommodation-wales\nMade by Host Rules Check\,
+  which is independent and not official. https://sterlingcalc.github.io/aut
+ onomous-venture-dashboard/sites/host-rules-check/visitor-levy-dates/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

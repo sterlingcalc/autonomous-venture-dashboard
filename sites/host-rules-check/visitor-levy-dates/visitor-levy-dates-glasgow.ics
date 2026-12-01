@@ -1,0 +1,65 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Host Rules Check//Visitor levy dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Glasgow visitor levy dates
+BEGIN:VEVENT
+UID:5b4cc047aaff94876aabc959@host-rules-check
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:Glasgow visitor levy starts today
+DESCRIPTION:From the official pages read on 1 December 2026. Dates can chan
+ ge\, so check the official page before you rely on this: https://www.glasg
+ ow.gov.uk/article/14799/Glasgow-s-Visitor-Levy\nMade by Host Rules Check\,
+  which is independent and not official. https://sterlingcalc.github.io/aut
+ onomous-venture-dashboard/sites/host-rules-check/visitor-levy-dates/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:04a54d85f5c4b9d8521b5432@host-rules-check
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270402
+SUMMARY:Glasgow visitor levy: the first return (stays from 25 January to 31
+  March 2027) can be sent from today
+DESCRIPTION:From the official pages read on 1 December 2026. Dates can chan
+ ge\, so check the official page before you rely on this: https://www.glasg
+ ow.gov.uk/media/22017/The-User-Guide-for-Accommodation-Providers/pdf/Glasg
+ ow_Visitor_Levy_User_Guide.pdf\nMade by Host Rules Check\, which is indepe
+ ndent and not official. https://sterlingcalc.github.io/autonomous-venture-
+ dashboard/sites/host-rules-check/visitor-levy-dates/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:e4b18d942160b5c8b8043881@host-rules-check
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:Glasgow visitor levy: last day to send the first return (given by t
+ he council as an indication)
+DESCRIPTION:From the official pages read on 1 December 2026. Dates can chan
+ ge\, so check the official page before you rely on this: https://www.glasg
+ ow.gov.uk/media/22017/The-User-Guide-for-Accommodation-Providers/pdf/Glasg
+ ow_Visitor_Levy_User_Guide.pdf\nMade by Host Rules Check\, which is indepe
+ ndent and not official. https://sterlingcalc.github.io/autonomous-venture-
+ dashboard/sites/host-rules-check/visitor-levy-dates/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:3115d44ac4fc51ff78ed77e9@host-rules-check
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270514
+DTEND;VALUE=DATE:20270515
+SUMMARY:Glasgow visitor levy: last day to pay for the first quarter (given 
+ by the council as an indication)
+DESCRIPTION:From the official pages read on 1 December 2026. Dates can chan
+ ge\, so check the official page before you rely on this: https://www.glasg
+ ow.gov.uk/media/22017/The-User-Guide-for-Accommodation-Providers/pdf/Glasg
+ ow_Visitor_Levy_User_Guide.pdf\nMade by Host Rules Check\, which is indepe
+ ndent and not official. https://sterlingcalc.github.io/autonomous-venture-
+ dashboard/sites/host-rules-check/visitor-levy-dates/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

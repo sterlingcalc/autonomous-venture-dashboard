@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Host Rules Check//Visitor levy dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:West Dunbartonshire visitor levy dates
+BEGIN:VEVENT
+UID:b2c136948c0b9c7eca383efb@host-rules-check
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:West Dunbartonshire visitor levy starts today
+DESCRIPTION:From the official pages read on 1 December 2026. Dates can chan
+ ge\, so check the official page before you rely on this: https://www.west-
+ dunbarton.gov.uk/business/visitor-levy/?step=/business/visitor-levy/timeli
+ ne-for-levy\nMade by Host Rules Check\, which is independent and not offic
+ ial. https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/hos
+ t-rules-check/visitor-levy-dates/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

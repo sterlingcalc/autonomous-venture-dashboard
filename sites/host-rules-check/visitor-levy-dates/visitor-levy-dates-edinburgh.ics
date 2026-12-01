@@ -1,0 +1,175 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Host Rules Check//Visitor levy dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Edinburgh visitor levy dates
+BEGIN:VEVENT
+UID:efebee661009b9da54823078@host-rules-check
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Edinburgh visitor levy: the return for stays from 1 October to 31 D
+ ecember 2026 can be sent from today
+DESCRIPTION:From the official pages read on 1 December 2026. Dates can chan
+ ge\, so check the official page before you rely on this: https://www.edinb
+ urgh.gov.uk/visitorlevyinformation\nMade by Host Rules Check\, which is in
+ dependent and not official. https://sterlingcalc.github.io/autonomous-vent
+ ure-dashboard/sites/host-rules-check/visitor-levy-dates/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:a383db5e42d6e5b615a68ae9@host-rules-check
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:Edinburgh visitor levy: last day to send the return for stays from 
+ 1 October to 31 December 2026
+DESCRIPTION:From the official pages read on 1 December 2026. Dates can chan
+ ge\, so check the official page before you rely on this: https://www.edinb
+ urgh.gov.uk/visitorlevyinformation\nMade by Host Rules Check\, which is in
+ dependent and not official. https://sterlingcalc.github.io/autonomous-vent
+ ure-dashboard/sites/host-rules-check/visitor-levy-dates/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:5023d2867874484d1e8a01ff@host-rules-check
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:Edinburgh visitor levy: pay by today for stays from 1 October to 31
+  December 2026
+DESCRIPTION:From the official pages read on 1 December 2026. Dates can chan
+ ge\, so check the official page before you rely on this: https://www.edinb
+ urgh.gov.uk/visitorlevyinformation\nMade by Host Rules Check\, which is in
+ dependent and not official. https://sterlingcalc.github.io/autonomous-vent
+ ure-dashboard/sites/host-rules-check/visitor-levy-dates/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2316eee171879a20968fcd42@host-rules-check
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270402
+SUMMARY:Edinburgh visitor levy: the return for stays from 1 January to 31 M
+ arch 2027 can be sent from today
+DESCRIPTION:From the official pages read on 1 December 2026. Dates can chan
+ ge\, so check the official page before you rely on this: https://www.edinb
+ urgh.gov.uk/visitorlevyinformation\nMade by Host Rules Check\, which is in
+ dependent and not official. https://sterlingcalc.github.io/autonomous-vent
+ ure-dashboard/sites/host-rules-check/visitor-levy-dates/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:e2bda7427ca039f3f3d0adcf@host-rules-check
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:Edinburgh visitor levy: last day to send the return for stays from 
+ 1 January to 31 March 2027
+DESCRIPTION:From the official pages read on 1 December 2026. Dates can chan
+ ge\, so check the official page before you rely on this: https://www.edinb
+ urgh.gov.uk/visitorlevyinformation\nMade by Host Rules Check\, which is in
+ dependent and not official. https://sterlingcalc.github.io/autonomous-vent
+ ure-dashboard/sites/host-rules-check/visitor-levy-dates/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:d0c9012d1c96a8965d8d84c2@host-rules-check
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270514
+DTEND;VALUE=DATE:20270515
+SUMMARY:Edinburgh visitor levy: pay by today for stays from 1 January to 31
+  March 2027
+DESCRIPTION:From the official pages read on 1 December 2026. Dates can chan
+ ge\, so check the official page before you rely on this: https://www.edinb
+ urgh.gov.uk/visitorlevyinformation\nMade by Host Rules Check\, which is in
+ dependent and not official. https://sterlingcalc.github.io/autonomous-vent
+ ure-dashboard/sites/host-rules-check/visitor-levy-dates/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0cdd6c263f0ab7952b26c612@host-rules-check
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:Edinburgh visitor levy: the return for stays from 1 April to 30 Jun
+ e 2027 can be sent from today
+DESCRIPTION:From the official pages read on 1 December 2026. Dates can chan
+ ge\, so check the official page before you rely on this: https://www.edinb
+ urgh.gov.uk/visitorlevyinformation\nMade by Host Rules Check\, which is in
+ dependent and not official. https://sterlingcalc.github.io/autonomous-vent
+ ure-dashboard/sites/host-rules-check/visitor-levy-dates/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:d5471d01c61db88744635798@host-rules-check
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270730
+DTEND;VALUE=DATE:20270731
+SUMMARY:Edinburgh visitor levy: last day to send the return for stays from 
+ 1 April to 30 June 2027
+DESCRIPTION:From the official pages read on 1 December 2026. Dates can chan
+ ge\, so check the official page before you rely on this: https://www.edinb
+ urgh.gov.uk/visitorlevyinformation\nMade by Host Rules Check\, which is in
+ dependent and not official. https://sterlingcalc.github.io/autonomous-vent
+ ure-dashboard/sites/host-rules-check/visitor-levy-dates/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:1930c6a55df754621f143d6a@host-rules-check
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20270813
+DTEND;VALUE=DATE:20270814
+SUMMARY:Edinburgh visitor levy: pay by today for stays from 1 April to 30 J
+ une 2027
+DESCRIPTION:From the official pages read on 1 December 2026. Dates can chan
+ ge\, so check the official page before you rely on this: https://www.edinb
+ urgh.gov.uk/visitorlevyinformation\nMade by Host Rules Check\, which is in
+ dependent and not official. https://sterlingcalc.github.io/autonomous-vent
+ ure-dashboard/sites/host-rules-check/visitor-levy-dates/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:99c81d7b4e3cae4e426fb092@host-rules-check
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20271001
+DTEND;VALUE=DATE:20271002
+SUMMARY:Edinburgh visitor levy: the return for stays from 1 July to 30 Sept
+ ember 2027 can be sent from today
+DESCRIPTION:From the official pages read on 1 December 2026. Dates can chan
+ ge\, so check the official page before you rely on this: https://www.edinb
+ urgh.gov.uk/visitorlevyinformation\nMade by Host Rules Check\, which is in
+ dependent and not official. https://sterlingcalc.github.io/autonomous-vent
+ ure-dashboard/sites/host-rules-check/visitor-levy-dates/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:a55a17290615390bb9c9d297@host-rules-check
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20271030
+DTEND;VALUE=DATE:20271031
+SUMMARY:Edinburgh visitor levy: last day to send the return for stays from 
+ 1 July to 30 September 2027
+DESCRIPTION:From the official pages read on 1 December 2026. Dates can chan
+ ge\, so check the official page before you rely on this: https://www.edinb
+ urgh.gov.uk/visitorlevyinformation\nMade by Host Rules Check\, which is in
+ dependent and not official. https://sterlingcalc.github.io/autonomous-vent
+ ure-dashboard/sites/host-rules-check/visitor-levy-dates/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:c77fbbd967a94e0311c74862@host-rules-check
+DTSTAMP:20261201T000000Z
+DTSTART;VALUE=DATE:20271113
+DTEND;VALUE=DATE:20271114
+SUMMARY:Edinburgh visitor levy: pay by today for stays from 1 July to 30 Se
+ ptember 2027
+DESCRIPTION:From the official pages read on 1 December 2026. Dates can chan
+ ge\, so check the official page before you rely on this: https://www.edinb
+ urgh.gov.uk/visitorlevyinformation\nMade by Host Rules Check\, which is in
+ dependent and not official. https://sterlingcalc.github.io/autonomous-vent
+ ure-dashboard/sites/host-rules-check/visitor-levy-dates/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

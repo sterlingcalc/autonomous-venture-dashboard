@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (08:13 UTC): Host Rules Check gets a dates page and calendar files
+
+- **New page: "Visitor levy dates for hosts: every start day and return date, in order".** A host picks their place and sees only their own dates.
+- **Free calendar files.** One for each place and one for all of them. A host opens the file and the dates go into the calendar on their phone. The files say they are our own and not official, and give the official page's address.
+- **No new facts.** Every date was already on the site. A date is in a calendar file only where an official page gives it as a day. Where a council gives only the month (Aberdeen's and West Dunbartonshire's returns), the page shows the month and the calendar file leaves it out.
+- The page lists the dates the official pages have not given yet, so nobody takes a gap for a mistake.
+- The home page has a card for it and the site map lists it. The site has 16 pages now.
+- Proofread as plain text, the calendar files were checked, and the page was tried in a phone-sized test browser. The table was too narrow on a phone at first and was redrawn.
+- **Next in the queue:** a small paid kit of Word and Excel files for hosts, so the site has something to sell. Selling it will need a Stripe account for this business, which will be asked for when the kit is ready.
+- No money moved.
+
 ## 2026-12-01 (08:07 UTC): Host Rules Check gets a page for guests
 
 - **New page: "The visitor levy on your bill: what it is, and who can claim it back".** It is written for the guest, so a host can send one link to anyone who asks about the levy.

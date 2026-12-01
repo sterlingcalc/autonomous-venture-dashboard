@@ -561,7 +561,7 @@
       "name": "Fair Notice",
       "status": "Live",
       "what": "Free checkers and plain-English guides for eviction notices, rent increases (for tenants and for landlords), giving a Form 3A notice (for landlords), tenants giving notice to leave, the new landlord register, a checklist for private landlords and other renting rules in England. 23 pages. https://fairnoticecheck.co.uk/",
-      "visitors": "4 page views",
+      "visitors": "86 page views",
       "leads": 0,
       "revenue_gbp": 0,
       "next_step": "The Landlord Paperwork Pack (£12) is on sale since 1 December 2026. Its first advert test runs 2 to 8 December 2026: £35 of Google search adverts in total. Google is reviewing the advert first. No sale yet.",
@@ -706,19 +706,42 @@
         ]
       },
       "page_views": {
-        "updated": "2026-11-30T08:30:51Z",
-        "total": 4,
+        "updated": "2026-12-01T04:32:53Z",
+        "total": 86,
         "top": [
           {
-            "page": "eviction-notice-checker",
-            "views": 2
+            "page": "home",
+            "views": 14
           },
           {
-            "page": "home",
-            "views": 2
+            "page": "landlord-pack",
+            "views": 13
+          },
+          {
+            "page": "eviction-notice-checker",
+            "views": 7
+          },
+          {
+            "page": "antisocial-behaviour-eviction",
+            "views": 4
+          },
+          {
+            "page": "rent-arrears-eviction",
+            "views": 4
           }
         ],
-        "note": "Page views since counting began on 30 November 2026. These are pages opened, not people, and some search engine robots are counted too."
+        "note": "Page views since counting began on 30 November 2026. These are pages opened, not people, and some search engine robots are counted too.",
+        "presses": [
+          {
+            "what": "Buy button pressed on the sales page",
+            "count": 0
+          },
+          {
+            "what": "Free sample downloaded",
+            "count": 0
+          }
+        ],
+        "presses_note": "Button presses on the sales page since counting began on 1 December 2026. One press is counted for each page visit. A press of the buy button is not a sale: only Stripe shows sales."
       }
     },
     {
@@ -870,12 +893,44 @@
           "Later: when there are enough visitors for adverts, you will be asked to sign in to an advert account and add your payout details. The request will show under 'Needs your input'."
         ]
       },
-      "visitors": "0 page views",
+      "visitors": "96 page views",
       "page_views": {
-        "updated": "2026-11-30T08:30:53Z",
-        "total": 0,
-        "top": [],
-        "note": "Page views since counting began on 30 November 2026. These are pages opened, not people, and some search engine robots are counted too."
+        "updated": "2026-12-01T04:33:25Z",
+        "total": 96,
+        "top": [
+          {
+            "page": "home",
+            "views": 23
+          },
+          {
+            "page": "employer-kit",
+            "views": 10
+          },
+          {
+            "page": "unfair-dismissal-checker",
+            "views": 7
+          },
+          {
+            "page": "notice-period-calculator",
+            "views": 6
+          },
+          {
+            "page": "employers-unfair-dismissal-2027",
+            "views": 5
+          }
+        ],
+        "note": "Page views since counting began on 30 November 2026. These are pages opened, not people, and some search engine robots are counted too.",
+        "presses": [
+          {
+            "what": "Buy button pressed on the sales page",
+            "count": 0
+          },
+          {
+            "what": "Free sample downloaded",
+            "count": 0
+          }
+        ],
+        "presses_note": "Button presses on the sales page since counting began on 1 December 2026. One press is counted for each page visit. A press of the buy button is not a sale: only Stripe shows sales."
       }
     }
   ],

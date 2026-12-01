@@ -1,6 +1,6 @@
 {
   "ui_version": 23,
-  "last_updated": "2026-12-01T16:01:15Z",
+  "last_updated": "2026-12-01T18:04:51Z",
   "total_profit_gbp": -12.6,
   "active_streams": 0,
   "working_on_now": "Morning review, 1 December. No sale yet: money earned so far £0.00, and Stripe shows no orders. Page views so far: Fair Notice 93, Job Rights Check 141. Nobody has pressed a buy button or taken a free sample yet. The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Nothing was bought today and the reserve is untouched. Today the lab stops piling new guides onto the two sites, makes the packs easier to find from the pages people do open, and starts a fourth site: Host Rules Check, which tells holiday-let hosts where a visitor levy applies and what they must do. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
@@ -936,6 +936,13 @@
       "detail": "The lab has also made paperback drafts of book 1 and book 2, each with a free Amazon ISBN, black and white print on white paper, 6 x 9 inches, matte cover and the AI answers. On the Bookshelf press 'Continue setup' on each paperback, and on the Content page upload the inside of the book (interior-6x9.pdf) under Manuscript and the full cover (cover-paperback.pdf) under 'Upload your cover file'. Leave the barcode box unticked: Amazon adds the barcode in the space kept for it. The four files are attached to the lab's message in the Claude project. Then press 'Mark as done'.",
       "link": "https://kdp.amazon.com/en_US/bookshelf",
       "done_asks": "Anything Amazon flagged when you uploaded?"
+    },
+    {
+      "id": "kdp-files-on-pc-yes-1",
+      "title": "Should the lab load the book files into KDP using your PC?",
+      "detail": "You asked in the app for the lab to load the book files for you. Chrome alone cannot pick a file from your PC, so the lab would copy the 8 files to a new folder on your PC and upload them by controlling your screen. Nothing is published. Answer on the card in Claude.",
+      "link": "https://claude.ai/code/project/chan_019pdrgzt1rr1PCqrTiWBUZH?thread=cmsg_019pdrgzt1rr1PCqrTiWBUZHLaRkH7QjjfYbRWL4LtR4t6",
+      "answer_in": "claude"
     }
   ],
   "ventures": [

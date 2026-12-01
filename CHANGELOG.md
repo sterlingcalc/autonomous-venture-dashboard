@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 22:26 UTC: Job Rights Check page on disciplinary and dismissal appeals
+
+- **New page for small employers:** [Disciplinary or dismissal appeal: how to hold it, and the outcome letter](https://jobrightscheck.co.uk/disciplinary-appeal/). How the employee appeals and Acas's recommended 5 working days (a recommendation, not a legal deadline), who should hear it, arranging the hearing and the companion, deciding the appeal, and our own lists for the invitation and the outcome letter (marked as ours).
+- **Checked today:** five pages of the Acas guide on appeals, read word for word (each "Last updated 14 August 2024"), and the Acas Code, read this morning.
+- **Leads to the kit:** "What to put in writing" names three files in the Six-Month Rule Kit and links to the sales page. Linked from the home page and the written warning page. The sitemap changed, so search engines are told by the usual workflow.
+- **Next on this line:** confirming that probation has been passed.
+
 ## 2026-12-01 22:23 UTC: Fair Notice page on replying to a tenant's pet request
 
 - **New page for landlords:** [Replying to a tenant's pet request: 28 days and fair reasons](https://fairnoticecheck.co.uk/reply-to-tenant-pet-request/). The 28 days to reply in writing, asking for more details, the reasons GOV.UK says may be fair and the ones it says usually are not, leaseholders, deposits, and our own lists for each kind of reply (marked as ours).

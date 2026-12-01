@@ -524,6 +524,7 @@ ALL_PAGES = [
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("written-warning-letter/", "Written warning letter: what the Acas Code says it must set out"),
+    ("disciplinary-appeal/", "Disciplinary or dismissal appeal: how to hold it, and the outcome letter"),
     ("how-to-dismiss-an-employee-fairly/", "How to dismiss an employee fairly: the steps in the Acas Code"),
     ("unfair-dismissal-changes-2027/", "Compensation limit, written reasons and time limits: the other changes"),
     ("employment-tribunal-time-limit-calculator/", "Employment tribunal time limit calculator"),
@@ -4788,7 +4789,7 @@ g_wwl = f"""
 <li><b>The finding,</b> in plain words, with dates.</li>
 <li><b>The six points</b> Acas lists, each one stated clearly.</li>
 <li><b>Dates you can check:</b> the date the warning starts, the date it ends, and the date by which the change is needed.</li>
-<li><b>The right of appeal:</b> who to write to, and by when.</li>
+<li><b>The right of appeal:</b> who to write to, and by when. See <a href="../disciplinary-appeal/">holding an appeal</a>.</li>
 <li><b>A copy kept</b> on the employee's file, and a copy given to them.</li>
 </ol>
 
@@ -4843,6 +4844,101 @@ guide("written-warning-letter/",
                     f'the <a href="{SRC["acas_code"]}" rel="noopener">Acas Code of Practice on disciplinary and grievance procedures</a> and '
                     f'<a href="{SRC["acas_disc_fair"]}" rel="noopener">a fair procedure</a>. Checked on {WWL_CHECKED}. '
                     f'The change on 1 January 2027 is from <a href="{SRC["employer"]}" rel="noopener">business.gov.uk</a>, checked on {CHECKED}.</p>'))
+
+# ----- Guide: disciplinary or dismissal appeal (holding it and the outcome letter), for small employers -----
+# Facts: five pages of the Acas guide "Appealing a disciplinary or grievance outcome" (each "Last updated 14 August 2024"),
+# read at about 22:22 UTC on 1 December 2026, and facts.json "fair_dismissal" (the Code, paragraphs 26 to 29, read the
+# same day). The lists headed as ours are the site's own.
+APL_CHECKED = "1 December 2026"
+g_apl = f"""
+<h1>Disciplinary or dismissal appeal: how to hold it, and the outcome letter</h1>
+<p class="lead">After a warning or a dismissal, the Acas Code says the employee should be able to appeal, and that the result should be given in writing. Acas's guide on appeals adds who should hear it, what the invitation should say, and what the outcome letter should include. This page sets it out for employers in England, Scotland and Wales, with our own lists for the two letters.</p>
+<dl class="facts">
+<div><dt>Time to appeal</dt><dd>Acas recommends 5 working days</dd></div>
+<div><dt>Who hears it</dt><dd>A manager not involved before</dd></div>
+<div><dt>Bringing someone</dt><dd>A legal right at an appeal hearing</dd></div>
+<div><dt>The outcome</dt><dd>In writing, with the reason</dd></div>
+</dl>
+{shop.try_line(SITE_ID, "../")}
+
+<h2>How the employee appeals</h2>
+<ul>
+<li><b>In writing, with the grounds.</b> The Code says employees should let employers know the grounds for their appeal in writing. Acas says that if the organisation's policy does not say how to appeal, the employee should raise it in writing, saying why they think the outcome was wrong or unfair and what they would like to happen next.</li>
+<li><b>How long they have.</b> Acas says to appeal as soon as possible or within the time the organisation's policy sets, and recommends 5 working days from receiving the outcome as an appropriate amount of time. That is a recommendation, not a legal deadline.</li>
+<li><b>Say it in your outcome letter.</b> Acas says the employer should offer the employee the right of appeal, so put who to write to, and by when, in every warning or dismissal letter.</li>
+</ul>
+
+<h2>Who should hear it</h2>
+<ul>
+<li>Acas says the person hearing the appeal should be a manager who was not previously involved in deciding the outcome, and should have the authority to make the final decision.</li>
+<li><b>Small business?</b> Acas says that if that is not possible, the employer could bring in an external person to carry out the appeal, and should try to make the process as impartial as it can. The Code says appeals should be dealt with impartially and, wherever possible, by a manager who has not previously been involved.</li>
+</ul>
+
+<h2>Arranging the hearing</h2>
+<ul>
+<li><b>As soon as possible, in writing.</b> Acas says the employer should arrange the hearing as soon as possible and tell the employee in writing the date, time and place of the hearing and about their right to be accompanied. The Code says appeals should be heard without unreasonable delay and ideally at an agreed time and place.</li>
+<li><b>A companion.</b> Acas says that, by law, an employee or worker can bring a companion to both disciplinary and grievance appeal hearings: someone they work with, a certified trade union representative or a trade union official. Employers can allow others but do not have to. See the <a href="../right-to-be-accompanied/">right to be accompanied</a>, including the 5 working days rule if the companion cannot come.</li>
+<li><b>Disabled employees.</b> Acas says employers must make reasonable adjustments, which might mean allowing someone else to attend.</li>
+<li><b>New information.</b> Acas says that if more investigation finds new or more serious information, the employer should not increase the original disciplinary outcome, unless the disciplinary policy allows it, and that the employee should be shown the report.</li>
+</ul>
+
+<h2>Deciding the appeal</h2>
+<ul>
+<li>Acas says an appeal is used to review whether a decision should be overturned or changed. The person hearing it looks at whether the original outcome was fair, and changes it if it is clear it was not right.</li>
+<li><b>A dismissal appeal.</b> Acas says that if an appeal against dismissal is not successful, the dismissal stays in place and takes effect from the original date. If it is successful, the employee will usually be reinstated automatically.</li>
+</ul>
+
+<h2>The outcome letter</h2>
+<p>Acas says the employer should tell the employee the appeal outcome as soon as possible in writing, including the reason for the decision and whether it is the final decision. The Code also says the employee should be told the result in writing as soon as possible.</p>
+<p>Building on that, this is our own list for the letter. It is not official wording.</p>
+<ol>
+<li><b>The appeal:</b> what was appealed, the grounds given, and the date of the hearing.</li>
+<li><b>Who decided,</b> and that they were not involved before.</li>
+<li><b>The decision:</b> the original outcome stands, is changed, or is overturned.</li>
+<li><b>The reason,</b> taking each ground in turn.</li>
+<li><b>What happens now,</b> for example the new outcome, or the warning or dismissal date staying as it was.</li>
+<li><b>Whether this is the final decision</b> under your procedure.</li>
+</ol>
+
+<h2>Our own list for the invitation</h2>
+<ol>
+<li>That you have received their appeal, and the grounds as you understand them.</li>
+<li>The date, time and place, and who will hear it.</li>
+<li>Their right to bring a companion, and to tell you the name as soon as possible.</li>
+<li>Any new information you will rely on, with a copy.</li>
+<li>Adjustments: ask them to say if they need any.</li>
+</ol>
+
+{shop.writing(SITE_ID, "../", "The Acas Code asks for the grounds of an appeal to be put in writing and for the result to be given in writing. Acas adds that the hearing date, time, place and the right to be accompanied should be in writing too. So an appeal is two letters from you, the invitation and the outcome, with a note of the hearing between them.", ["Letter: appeal meeting", "Letter: appeal outcome", "Formal meeting notes"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>A legal time limit for appealing.</b> Acas only recommends 5 working days.</li>
+<li><b>How soon the hearing or the outcome must come.</b> Only "as soon as possible" and "without unreasonable delay".</li>
+<li><b>A set list of appeal outcomes.</b> Acas speaks of a decision being overturned or changed.</li>
+</ul>
+"""
+faq_apl = [
+    ("How long does an employee have to appeal a disciplinary decision?",
+     "There is no set legal time limit in the pages we read. Acas says to appeal as soon as possible or within the time the organisation's policy sets, and recommends 5 working days from receiving the outcome."),
+    ("Who should hear a disciplinary appeal?",
+     "Acas says a manager who was not previously involved in deciding the outcome and who has the authority to make the final decision. If that is not possible, it says an external person could carry out the appeal."),
+    ("Can the employee bring someone to an appeal hearing?",
+     "Yes. Acas says that, by law, an employee or worker can bring a companion to both disciplinary and grievance appeal hearings: a colleague, a certified trade union representative or a trade union official."),
+    ("What should an appeal outcome letter include?",
+     "Acas says the employer should tell the employee the appeal outcome as soon as possible in writing, including the reason for the decision and whether it is the final decision."),
+    ("Can an appeal make the outcome worse?",
+     "Acas says that if more investigation finds new or more serious information, the employer should not increase the original disciplinary outcome, unless the disciplinary policy allows it."),
+]
+guide("disciplinary-appeal/",
+      "Disciplinary or dismissal appeal: the hearing and the outcome letter",
+      "What Acas says about disciplinary and dismissal appeals: time to appeal, who hears it, the invitation, the companion, and what the outcome letter should include. For employers.",
+      g_apl, faq_apl, [], "", checked=APL_CHECKED,
+      sources_html=(f'<p>Sources: the Acas guide on appeals (<a href="{SRC["acas_appeal_what"]}" rel="noopener">what an appeal is</a>, '
+                    f'<a href="{SRC["acas_appeal_how"]}" rel="noopener">how to appeal</a>, <a href="{SRC["acas_appeal_hearing"]}" rel="noopener">preparing for a hearing</a>, '
+                    f'<a href="{SRC["acas_appeal_outcome"]}" rel="noopener">getting the outcome</a> and <a href="{SRC["acas_appeal_dismissal"]}" rel="noopener">appealing a dismissal</a>), '
+                    f'all read again on {APL_CHECKED}, the Acas step-by-step guide on <a href="{SRC["acas_disc_outcome"]}" rel="noopener">deciding the outcome</a> and the '
+                    f'<a href="{SRC["acas_code"]}" rel="noopener">Acas Code of Practice on disciplinary and grievance procedures</a>. Checked on {APL_CHECKED}.</p>'))
 
 # ---------- Guide: neonatal care leave and pay ----------
 # How the calculator counts (see "neonatal" in facts.json):
@@ -9445,6 +9541,7 @@ home = f"""
 <a href="disciplinary-meeting-invitation-letter/"><b>Disciplinary meeting invitation letter</b>For employers: what the Acas Code says the letter must cover, the right to bring someone, the 5 working days rule, and what to do if they do not come. With the kit's letter.</a>
 <a href="probation-dismissal-letter/"><b>Probation dismissal letter</b>For employers: dismissing in the first months of a job, the notice, what to put in the letter, appeals, and why the first 6 months matter from 2027. With the kit's letters.</a>
 <a href="written-warning-letter/"><b>Written warning letter</b>For employers: the six things Acas says a first or final written warning should say, how long it lasts, appeals, and what happens next. With the kit's letter.</a>
+<a href="disciplinary-appeal/"><b>Disciplinary or dismissal appeal</b>For employers: time to appeal, who should hear it, the invitation, the companion, and what the outcome letter should include. With the kit's letters.</a>
 <a href="how-to-dismiss-an-employee-fairly/"><b>How to dismiss an employee fairly</b>The steps in the Acas Code of Practice: the facts, the letter, the meeting, the right to a companion, warnings and appeals. With a list to tick through.</a>
 <a href="employers-unfair-dismissal-2027/"><b>Small employers: before 1 January 2027</b>Which staff are covered on the day, December dismissals, probation, fair reasons and a short list to work through.</a>
 <a href="employment-tribunal-time-limit-calculator/"><b>Tribunal time limit calculator</b>The limit for most claims went from 3 months to 6 months on 1 October 2026. Pick the kind of claim, enter the date and see the last day to tell Acas.</a>

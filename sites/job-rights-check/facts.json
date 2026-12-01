@@ -1844,6 +1844,26 @@
       "url": "https://www.acas.org.uk/acas-urges-employers-to-prepare-for-sexual-harassment-law-changes",
       "name": "Acas news: Acas urges employers to prepare for sexual harassment law changes",
       "page_date": "3 September 2026"
+    },
+    "acas_appeal_how": {
+      "url": "https://www.acas.org.uk/appealing-a-disciplinary-or-grievance-outcome/how-to-appeal",
+      "name": "Acas: appealing a disciplinary or grievance, how to appeal",
+      "page_date": "Last updated 14 August 2024 (read on 1 December 2026 at about 22:22 UTC)"
+    },
+    "acas_appeal_outcome": {
+      "url": "https://www.acas.org.uk/appealing-a-disciplinary-or-grievance-outcome/getting-the-appeal-outcome",
+      "name": "Acas: appealing a disciplinary or grievance, getting the outcome",
+      "page_date": "Last updated 14 August 2024 (read on 1 December 2026 at about 22:22 UTC)"
+    },
+    "acas_appeal_dismissal": {
+      "url": "https://www.acas.org.uk/appealing-a-disciplinary-or-grievance-outcome/appealing-a-dismissal",
+      "name": "Acas: appealing a dismissal",
+      "page_date": "Last updated 14 August 2024 (read on 1 December 2026 at about 22:22 UTC)"
+    },
+    "acas_appeal_what": {
+      "url": "https://www.acas.org.uk/appealing-a-disciplinary-or-grievance-outcome",
+      "name": "Acas: what an appeal is",
+      "page_date": "Last updated 14 August 2024 (read on 1 December 2026 at about 22:22 UTC)"
     }
   },
   "unfair_dismissal": {

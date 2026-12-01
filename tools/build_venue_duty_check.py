@@ -215,7 +215,7 @@ home_faq = [
     ("When does Martyn's Law start?", f"The regulator, the Security Industry Authority, says it is expected to come into force in {EXPECTED} and that it will confirm the exact date. On {CHECKED} no exact day had been given."),
     ("Does Martyn's Law apply to village halls?", f"It can. A hall hired out for events is one of the uses the Act lists. It is covered if it is reasonable to expect {LO} or more people there at the same time, from time to time, counting staff and volunteers. A hall that never expects {LO} is outside the law."),
     ("Does Martyn's Law apply to churches?", f"A place of worship is covered if {LO} or more people can reasonably be expected at the same time, from time to time. The Act keeps places of worship in the standard tier whatever the number, even above {HI}."),
-    ("Do I have to pay anyone to comply?", "The Home Office's factsheet says premises and events do not need to spend money on consultants to be compliant. The statutory guidance says it is not mandatory to use third-party products or services. The regulator has published a free planning tool for the standard tier."),
+    ("Do I have to pay anyone to comply?", "The Home Office's factsheet says premises and events do not need to spend money on consultants to be compliant. The statutory guidance says it is not mandatory to use third-party products or services. The regulator has published a free planning tool for the standard tier. The official myth buster on ProtectUK says the regulator will not charge fees for inspections, post-inspection advice or notifications."),
 ]
 home_ld = {"@context": "https://schema.org", "@type": "FAQPage",
            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in home_faq]}
@@ -268,7 +268,7 @@ home_body = f"""<h1>Does Martyn's Law cover my venue?</h1>
 {says("The Home Office's factsheet says", "ho_consultants")}
 <h2 id="questions">Common questions</h2>
 """ + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(ans)}</p>" for q, ans in home_faq) + "\n" + NOTE + "\n" + sources_html(
-    ["act", "act_schedule_1", "guidance", "factsheet_standard", "ho_factsheet", "sia_role", "sia_tools_news", "protectuk"])
+    ["act", "act_schedule_1", "guidance", "factsheet_standard", "ho_factsheet", "sia_role", "sia_tools_news", "protectuk", "myth_buster"])
 page("", "Does Martyn's Law cover my venue? Free checker for halls and churches",
      f"Free checker: is your village hall, church, club or pub covered by Martyn's Law, and in which tier? Three questions. The law is expected to start in {EXPECTED}.",
      home_body, 0, "<script>\n" + CHECK_JS + "</script>",
@@ -286,6 +286,7 @@ st_body = f"""<h1>Martyn's Law standard tier: what a venue for {LO} to {HI - 1} 
 <li><b>Have procedures ready.</b> Have in place, so far as is reasonably practicable, appropriate public protection procedures to reduce the risk of physical harm if there were an attack.</li>
 </ol>
 {says("The regulator's news page says", "sia_no_documents")}
+<p>The Home Office's notification guidance gives those who are already responsible three months from the day the requirement starts. The official myth buster on ProtectUK says: "{e(Q["myth_fee"])}" <a href="../martyns-law-start-date/#how-long">How long you will have and what you will be asked for</a>.</p>
 <h2 id="four">The four procedures, in plain words</h2>
 <p>The Act lists four kinds of procedure. They are things people do, not things you buy.</p>
 <div class="tablewrap"><table style="min-width:0">
@@ -344,7 +345,7 @@ st_faq = [
 ]
 guide("martyns-law-standard-tier-what-to-do/", "Martyn's Law standard tier: what a 200 to 799 venue must do",
       f"What Martyn's Law will ask of a standard tier venue ({LO} to {HI - 1} people): the two duties, the four procedures, hired halls and the largest penalties.",
-      st_body, st_faq, ["sia_role", "sia_tools_news", "factsheet_standard", "ho_factsheet", "guidance", "act", "act_s18", "act_s19"])
+      st_body, st_faq, ["sia_role", "sia_tools_news", "factsheet_standard", "ho_factsheet", "guidance", "notification", "myth_buster", "act", "act_s18", "act_s19"])
 
 # ---------- How to count people ----------
 ADD_JS = """
@@ -429,11 +430,39 @@ sd_body = f"""<h1>When does Martyn's Law start? The date, and what to do before 
 <p>When the law is in force, the people responsible for premises and events that are covered will have to notify the SIA.</p>
 {says("The statutory guidance says (paragraph 7.64)", "notify_764")}
 {says("It goes on", "notify_regs")}
-<p>We had not seen those regulations on {CHECKED}, so this page does not say how quickly the regulator must be told, or what must be sent.</p>
+<h3 id="how-long">How long you will have</h3>
+<p>The Home Office has a separate guidance page on the notification requirement, published on 14 July 2026. It says: "{e(Q["notify_not_in_force"])}"</p>
+{says("On premises it says (paragraph 6)", "notify_three_months")}
+<p>From the same guidance, in our words:</p>
+<ul>
+<li><b>Already responsible on the day the requirement starts:</b> three months from that day.</li>
+<li><b>Become responsible during those three months:</b> until the end of the three months, or 28 days, whichever is later.</li>
+<li><b>After the three months:</b> 28 days from becoming responsible, or from stopping.</li>
+<li><b>A qualifying event:</b> 14 days. Read paragraph 14 of the guidance for the day the 14 days run from.</li>
+</ul>
+{says("If something changes", "notify_28")}
+<h3 id="asked">What you will be asked for</h3>
+<p>The guidance lists what must be given. In our words, for premises:</p>
+<ul>
+<li>the name and contact details of each responsible person, with a company or charity number if there is one</li>
+<li>anyone else who has some control of the premises</li>
+<li>the postal address, and the address of each building if there is more than one</li>
+<li>whether the responsible person is also responsible for other covered premises or events</li>
+<li>the greatest number of people who can reasonably be expected at the same time</li>
+<li>which of the uses in Schedule 1 the premises have</li>
+<li>any website or social media page</li>
+<li>any licence to sell alcohol or to put on entertainment: what it is, its dates and who issued it</li>
+<li>whether there is seating in an area next to the premises</li>
+</ul>
+{says("Somebody else can send it in", "notify_behalf")}
+<p>The legal responsibility stays with the responsible person all the same. The guidance also says that knowingly or recklessly giving false or misleading information is an offence.</p>
+<h3 id="fee">No fee</h3>
+{says("The official myth buster on ProtectUK says", "myth_fee")}
+<p>We have read the Home Office's guidance, not the regulations themselves. Check {a("notification", "the notification guidance")} before you rely on a time limit.</p>
 {says("The SIA says", "sia_portal")}
 {says("It also says", "sia_testers")}
 {says("And for the standard tier", "sia_no_documents")}
-<p>None of the pages we read gives the day the portal opens, or mentions a fee for notifying.</p>
+<p>None of the pages we read gives the day the portal opens. The notification guidance says: "{e(Q["notify_portal"])}".</p>
 <h2 id="now">What has been published so far</h2>
 <ul>
 <li><b>April 2026:</b> the Home Office's statutory guidance (updated 25 August 2026).</li>
@@ -454,6 +483,8 @@ sd_body = f"""<h1>When does Martyn's Law start? The date, and what to do before 
 <h2 id="notsaid">What the official pages do not say</h2>
 {ul(facts["official_pages_do_not_say"])}"""
 sd_faq = [
+    ("How long will venues have to notify the SIA once Martyn's Law starts?", "The Home Office's notification guidance says those responsible for qualifying premises on the day the requirement starts must notify the SIA within three months of that day. After those three months it gives 28 days from becoming responsible."),
+    ("Is there a fee to notify the SIA under Martyn's Law?", "The official myth buster on ProtectUK says the SIA will not charge fees for inspections, post-inspection advice or notifications."),
     ("Is Martyn's Law in force yet?", f"No. It became law on 3 April 2025, but on {CHECKED} its duties had not started. The regulator says it is expected to come into force in {EXPECTED}."),
     ("What is the exact start date of Martyn's Law?", f"No exact day had been given on {CHECKED}. The Security Industry Authority says it will confirm the exact date before it happens."),
     ("Can I register my venue with the SIA now?", "Not yet. The SIA says venues will be able to tell it through an online portal that it is building, and that from early 2027 it will invite volunteers to help test the portal."),
@@ -461,7 +492,7 @@ sd_faq = [
 ]
 guide("martyns-law-start-date/", "When does Martyn's Law start? Expected spring 2027",
       f"Martyn's Law is expected to come into force in {EXPECTED}, with no exact day yet. What the regulator has said about the date, and what a venue can do now.",
-      sd_body, sd_faq, ["sia_role", "sia_tools_news", "ho_factsheet", "factsheet_standard", "guidance", "act"])
+      sd_body, sd_faq, ["sia_role", "sia_tools_news", "ho_factsheet", "factsheet_standard", "guidance", "notification", "myth_buster", "act"])
 
 # ---------- Village halls and community centres ----------
 VH_FACTS = facts_dl([("The use in the Act", '"' + Q["act_halls"] + '"'), ("Covered from", f"{LO} people at the same time, from time to time"),
@@ -499,6 +530,7 @@ vh_body = f"""<h1>Martyn's Law for village halls and community centres</h1>
 <p>It also says: "{e(Q["doc_a_other"])}" Staff count, and the guidance says staff means "{e(Q["guidance_staff_means"])}" So the volunteers running the tea bar and the hirer's helpers count too. Our page on <a href="../martyns-law-how-to-count-people/">how to count people</a> has a simple adding tool.</p>
 <h2 id="hire">When the hall is hired out</h2>
 {says("The statutory guidance says (paragraph 6.13)", "guidance_hired")}
+<p>The official myth buster on ProtectUK lists "People who hire qualifying premises are the responsible person" as a myth. It answers: "{e(Q["myth_hirer"])}" It says a hire contract may ask things of the hirer, but "{e(Q["myth_hirer_2"])}"</p>
 <p>So for a covered hall, the duty stays with the hall's own committee or trustees when it is let for a party, a class, a show or a market. The guidance then says what that means in practice (paragraphs 6.14 and 6.15):</p>
 <ul>
 <li>Depending on the hall and the hire terms, "{e(Q["hire_hiring_party"])}"</li>
@@ -513,6 +545,16 @@ vh_body = f"""<h1>Martyn's Law for village halls and community centres</h1>
 {says("And", "vh_committee")}
 {says("It adds that", "vh_coordinate")}
 <p>That example is about {T["event_from"]} or more people. Most hall events are far smaller, and for those the hall's own responsible person stays in charge.</p>
+<h2 id="club">A club that uses the hall as its home</h2>
+<p>The Home Office's guidance on working out the principal use of premises (published 10 September 2026) has an example of this.</p>
+{says("Example 8 begins", "pu_rugby")}
+{says("It concludes", "pu_hall")}
+<p>So the hall stays a hall. The guidance says of its examples: "{e(Q["pu_examples"])}"</p>
+<p>Members-only use does not take a hall outside the law either. Schedule 1 to the Act says "{e(Q["act_access_limited"])}" to people who have paid, people with tickets or passes, or "{e(Q["act_club_members"])}".</p>
+<h2 id="cost">Fees and things to buy</h2>
+{says("The official myth buster on ProtectUK says", "myth_fee")}
+<p>It also says venues "{e(Q["myth_services"])}" On first aid kits it says: "{e(Q["myth_kits"])}"</p>
+<p>Once the law starts, the Home Office's notification guidance gives a hall that is already covered three months to tell the regulator. <a href="../martyns-law-start-date/#how-long">How long you will have and what you will be asked for</a>.</p>
 <h2 id="start">A simple way to start</h2>
 <p>Nothing is required yet. This list is ours, not the government's:</p>
 <ol>
@@ -528,7 +570,7 @@ vh_body = f"""<h1>Martyn's Law for village halls and community centres</h1>
 <h2 id="notsaid">What we have not found</h2>
 <ul>
 <li>The Home Office's supplementary document B, its scope examples, has no village hall or community centre example (read on {CHECKED}).</li>
-<li>The pages we read do not mention church halls, scout huts or sports pavilions by name. Our reading is that whether a church hall counts as a place of worship or as a hall depends on what it is mainly used for, but we have not found an official example.</li>
+<li>The pages we read do not mention church halls, scout huts or sports pavilions by name. Our reading is that whether a church hall counts as a place of worship or as a hall depends on what it is mainly used for. The nearest official examples we have found are in {a("principal_use", "the Home Office's principal use guidance")}: a village hall used as a rugby clubhouse (a hall) and a place of worship that also holds concerts (a place of worship).</li>
 <li>We have not read the regulator's planning tool or ProtectUK's flowcharts themselves.</li>
 </ul>"""
 vh_faq = [
@@ -536,11 +578,12 @@ vh_faq = [
     ("Is my village hall covered if its fire safety capacity is over 200?", f"Not by that alone. In the guidance's own example a village hall with a safe occupancy figure of 250 is out of scope, because its records show no more than 150 people at any one time in five years."),
     ("Does one big concert bring a village hall into Martyn's Law?", f"Not if it was unforeseen and is not expected to be repeated, in the guidance's example. If the concerts carry on and {LO} or more people can reasonably be expected, the hall comes into the standard tier."),
     ("Who is responsible when a village hall is hired out?", "The guidance says the responsible person remains the same when premises are hired out. It may look to the hirer to carry out some procedures, should explain what is expected of them, and keeps overall responsibility."),
+    ("Will a village hall have to pay a fee under Martyn's Law?", "The official myth buster on ProtectUK says the Security Industry Authority will not charge fees for inspections, post-inspection advice or notifications."),
     ("Can a hirer be the responsible person?", f"Only for a qualifying event: {T['event_from']} or more people at the same time with checks on entry. In the guidance's example the company running such an event is responsible for the event, and the hall's management committee stays responsible for the premises outside it."),
 ]
 guide("martyns-law-village-halls-and-community-centres/", "Martyn's Law for village halls and community centres",
       f"Is your village hall or community centre covered by Martyn's Law? The Home Office's two hall examples, how to count, and who is responsible when the hall is hired out.",
-      vh_body, vh_faq, ["guidance", "guidance_doc_a", "guidance_doc_b", "act_schedule_1", "ho_factsheet", "sia_tools_news"])
+      vh_body, vh_faq, ["guidance", "guidance_doc_a", "guidance_doc_b", "act_schedule_1", "principal_use", "notification", "myth_buster", "ho_factsheet", "sia_tools_news"])
 
 # ---------- Churches and places of worship ----------
 PW_FACTS = facts_dl([("The use in the Act", "Communal worship or other communal religious practice"), ("Covered from", f"{LO} people at the same time, from time to time"),

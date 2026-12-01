@@ -61,13 +61,29 @@
       "name": "Home Office: non-statutory supplementary document B, scope illustrative examples",
       "url": "https://www.gov.uk/government/publications/the-terrorism-protection-of-premises-act-2025/non-statutory-supplementary-document-b-scope-illustrative-examples-accessible",
       "page_date": "updated 25 August 2026"
+    },
+    "notification": {
+      "name": "Home Office: Terrorism (Protection of Premises) Act 2025, notification requirement",
+      "url": "https://www.gov.uk/government/publications/terrorism-protection-of-premises-act-2025-notification-requirement/terrorism-protection-of-premises-act-2025-notification-requirement-accessible",
+      "page_date": "published 14 July 2026"
+    },
+    "principal_use": {
+      "name": "Home Office: Terrorism (Protection of Premises) Act, principal use of premises",
+      "url": "https://www.gov.uk/government/publications/terrorism-protection-of-premises-act-principal-use-of-premises/terrorism-protection-of-premises-act-principal-use-of-premises-accessible",
+      "page_date": "published 10 September 2026"
+    },
+    "myth_buster": {
+      "name": "ProtectUK: Martyn's Law myth buster (PDF)",
+      "url": "https://www.protectuk.police.uk/sites/default/files/2026-04/46.39_HO_Martyns%20Law_Myth_buster_Final_WEB.pdf",
+      "page_date": "no date on the document"
     }
   },
   "links": {
     "_note": "Official pages that the pages above link to. The lab has not opened these itself yet (see still_to_read), so nothing is said about what is in them beyond what the linking page says.",
     "planning_tool": "https://www.gov.uk/government/publications/martyns-law-standard-tier-planning-tool",
     "protectuk_resources": "https://www.protectuk.police.uk/martyns-law/resources",
-    "protectuk_home": "https://www.protectuk.police.uk/martyns-law"
+    "protectuk_home": "https://www.protectuk.police.uk/martyns-law",
+    "notification_guidance": "https://www.gov.uk/government/publications/terrorism-protection-of-premises-act-2025-notification-requirement/terrorism-protection-of-premises-act-2025-notification-requirement-accessible"
   },
   "tiers": {
     "scope_from": 200,
@@ -284,7 +300,25 @@
     "nc_off_6": "Intentionally pretending to be an authorised inspector.",
     "nc_no_claim": "The Act does not provide for a person to bring a compensation claim against a responsible person for qualifying premises or a qualifying event for lack of compliance with a statutory requirement under the Act.",
     "notify_764": "Those responsible for qualifying premises or qualifying events must notify the SIA when they become responsible and when they cease to be responsible.",
-    "notify_regs": "There will be specific timeframes for notifying the SIA and specified information that must be provided. The Secretary of State will set out the requirements in terms of timescales and information by way of regulations enacted in accordance with section 9(3) and section 9(6) of the Act."
+    "notify_regs": "There will be specific timeframes for notifying the SIA and specified information that must be provided. The Secretary of State will set out the requirements in terms of timescales and information by way of regulations enacted in accordance with section 9(3) and section 9(6) of the Act.",
+    "notify_three_months": "Those responsible for qualifying premises on the date that the notification requirement comes into force must notify the SIA within a period of three months from the day of commencement.",
+    "notify_28": "If any information provided in the notification becomes inaccurate, the responsible person must update that information and notify the SIA within 28 days of it becoming inaccurate.",
+    "notify_portal": "The portal will be available for use at GOV.UK when the requirement to notify is commenced",
+    "notify_charity": "If a responsible person is a registered company or a registered charity, their registered company or registered charity number.",
+    "notify_behalf": "A responsible person may authorise another person, such as an employee, agent or consultant, to submit a notification on their behalf.",
+    "notify_not_in_force": "At the time of publication of this guidance, the Act is not yet in force.",
+    "myth_fee": "No, the SIA will not charge fees for inspections, post-inspection advice, or notifications.",
+    "myth_hirer": "If the premises is mainly used as a hall or event space that is hired out, the person in control will usually be the premises operator, not the hirer.",
+    "myth_hirer_2": "responsibility under the Act does not pass to them.",
+    "myth_services": "can comply with the Act without needing to buy specialist services in respect of compliance.",
+    "myth_kits": "There is no specific requirement to provide medical treatment and associated equipment within the Act.",
+    "pu_rugby": "A community rugby club occupies a village hall in the standard tier which is used as the clubhouse.",
+    "pu_hall": "Consideration of the purpose and nature of the premises is sufficient to identify the principal use as a hall.",
+    "pu_worship": "Based on these considerations, the principal use is therefore as a place of worship.",
+    "pu_examples": "The examples contained in this document have been written to aid understanding and are not instructions.",
+    "act_club_members": "members or guests of a club, association or similar body",
+    "act_access_limited": "it is irrelevant that access to the premises may be limited",
+    "tool_no_send": "You do not need to send your completed document to us."
   },
   "in_our_words": {
     "_note": "Things the official pages say that are given here in the lab's words, with where each was read.",
@@ -303,7 +337,13 @@
     "events_page": "Statutory guidance chapter 5: paragraphs 5.2 (the six criteria), 5.8, 5.12 to 5.13, 5.19 to 5.20, 5.22 to 5.26 with the park run example, 5.34 with the football testimonial example, 5.35, 5.36; and 6.5 example 2 (all read on GOV.UK, 1 Dec 2026).",
     "enhanced_page": "Statutory guidance chapter 8: paragraph 8.1 and its list of four added duties, 8.18 to 8.19, the chapter 8 summary, 8.56 to 8.57, 8.66 to 8.67, 8.68 and 8.74; and chapter 6, paragraphs 6.8 to 6.9 (all read on GOV.UK, 1 Dec 2026). The examples of measures in figures 12 to 15 and the attack methods in figure 11 were looked at only as headings and are left out on purpose: the site points to the guidance and ProtectUK for them.",
     "penalties_page": "Statutory guidance chapter 9 in full: paragraphs 9.1 to 9.21, figure 16 (the offence column; the sentences column read but given only as 'up to two years' in prison on the most serious route) and the chapter 9 summary (read on GOV.UK, 1 Dec 2026).",
-    "start_page_notify": "Statutory guidance paragraph 7.64 (read on GOV.UK, 1 Dec 2026)."
+    "start_page_notify": "Statutory guidance paragraph 7.64 (read on GOV.UK, 1 Dec 2026).",
+    "notification_guidance": "Home Office guidance on the notification requirement under section 9 of the Act (published 14 July 2026), read on 1 Dec 2026 through the cloud page reader, which copied short pieces word for word. Those responsible for qualifying premises on the day the requirement starts must notify the SIA within three months of that day (paragraph 6). Someone who becomes responsible during those three months has until the end of them or 28 days, whichever is later (paragraph 8). After the three months, 28 days from becoming or ceasing to be responsible (paragraph 10). Changes within 28 days (paragraph 11). For a qualifying event, 14 days (paragraphs 14 to 16; which day the 14 days run from was read only in part). Notifications go through the SIA's online portal unless the SIA says otherwise (paragraphs 4 and 20). Figures 1 and 2 list what is asked for: each responsible person's name and contact details, a company or charity number, anyone else with some control of the premises, the postal address, whether the person is responsible for other premises or events, the greatest number of people reasonably expected at the same time, websites and social media, any alcohol or entertainment licence (what it is, its dates, who issued it), the Schedule 1 use, any seating in an area next to the premises, and the addresses of all the buildings. Knowingly or recklessly giving false or misleading information is an offence under section 25. Another person may be authorised to send the notification but the legal responsibility stays with the responsible person (paragraph 18). The page mentions no fee. The regulations themselves were not read.",
+    "myth_buster": "The myth buster on ProtectUK (a PDF with no date on it; who wrote it was not read, so call it 'the official myth buster on ProtectUK'), read on 1 Dec 2026, ten myths. It says the SIA will not charge fees for inspections, post-inspection advice or notifications; that the person in control of a hall that is hired out will usually be the operator, not the hirer; that a hire contract may ask things of a hirer but responsibility under the Act does not pass to them; that there is no specific requirement in the Act for medical kit; and that venues can comply without buying specialist services. It gives £330 a year for standard tier premises and £5,210 a year for enhanced tier premises; the reader reported the £330 as management and staff time, not cash, but that description was not copied word for word, so the figure is not on the site.",
+    "principal_use_guidance": "Home Office guidance on principal use (published 10 September 2026), read on 1 Dec 2026. Where premises have two or more Schedule 1 uses, first decide which use relates most closely to the purpose and nature of the premises (paragraph 7); if that does not settle it, weigh the factors in its Figures 1 and 2 case by case (paragraphs 8 and 9); look again if things change (paragraph 10); keeping a record of the reasoning is suggested (paragraph 11). Example 8: a village hall in the standard tier used by a community rugby club as its clubhouse has a principal use as a hall. Example 4: a place of worship that also holds regular concerts of 800 or more has a principal use as a place of worship, so only the standard tier applies. Its Annex A says places of worship include churches, mosques, synagogues, temples, gurdwaras and cathedrals.",
+    "schedule_1_paragraph_18": "Schedule 1, paragraph 18 ('References to visiting members of the public'), read on 1 Dec 2026 in plain view: when deciding whether premises are used by visiting members of the public it does not matter that access is limited to people who have paid, people with tickets or passes, or members or guests of a club, association or similar body. Paragraph 6 ('Halls etc') ends 'where the events, activities, exhibits or conferences are principally for the benefit of visiting members of the public.'",
+    "planning_tool_page": "The SIA's planning tool page (published 9 November 2026, updated 10 November 2026 to fix links and typing slips), read on 1 Dec 2026: one OpenDocument file of 54.9 KB. The page says the tool helps you work out how you will prepare for and respond to an attack and describe what you will do, and that the finished document does not need to be sent to the SIA. It does not say the tool is a draft and gives no closing date for comments. The file itself could not be opened by the cloud page reader.",
+    "protectuk_resources": "ProtectUK's Martyn's Law resources page (dated 19 November 2026), read on 1 Dec 2026: twenty items, among them a one-page leaflet, nine short videos, a premises infographic and an event infographic (the 'flowcharts' the regulator mentions), the myth buster, top tips, a responsible person sheet, and links to the Home Office's notification and principal use guidance. The two infographics were read as PDF text that came out jumbled: the premises one asks whether there is a building, whether the premises are wholly or mainly used for a Schedule 1 use, whether 200 people could reasonably be expected, whether the premises are excluded under Schedule 2, and how many people can be expected (1 to 199, 200 to 799, 800 or more), with a question on places of worship, childcare and education. Which answer leads to which box could not be told from the text."
   },
   "penalties": {
     "read_word_for_word": true,
@@ -317,17 +357,17 @@
   },
   "official_pages_do_not_say": [
     "The exact day the Act comes into force. The SIA says spring 2027 is expected and that it will confirm the date.",
-    "The day the SIA's online portal for notifying opens.",
-    "Any fee for notifying the SIA. None of the pages we read mentions one.",
-    "How many venues are expected to be in each tier.",
-    "How soon after becoming responsible the SIA must be told, and what must be sent: the guidance (paragraph 7.64) says regulations will set this out."
+    "The day the SIA's online portal for notifying opens. The Home Office's notification guidance says only that it will be available when the requirement to notify starts.",
+    "How many venues are expected to be in each tier."
   ],
   "still_to_read": [
     "Chapter 7 from paragraph 7.14, and chapter 8 beyond the paragraphs listed under in_our_words.enhanced_page, of the statutory guidance.",
-    "The SIA's standard tier planning tool itself, and ProtectUK's two scope flowcharts.",
     "Schedule 2 of the Act, word for word (read so far through the statutory guidance, paragraph 4.35).",
     "The SIA's final guidance and consultation report, which its page said were due in autumn 2026.",
     "Section 17 of the Act and Schedule 3 (how the SIA investigates and gives notices), and which penalty provisions are in force 'for specified purposes'.",
-    "Supplementary document A beyond its table of six methods (the table was read on 1 December 2026)."
+    "Supplementary document A beyond its table of six methods (the table was read on 1 December 2026).",
+    "The SIA's standard tier planning tool itself. It is an OpenDocument file (54.9 KB) that the cloud page reader cannot open: read it in the owner's browser, or with a small workflow that downloads it and prints its text. Until then say nothing about what is inside it beyond what its GOV.UK page says (in_our_words.planning_tool_page).",
+    "ProtectUK's premises and event infographics as pictures, in the owner's browser, to see which answer leads to which box (their questions are under in_our_words.protectuk_resources). Also its top tips and responsible person sheets, read once through the cloud reader on 1 Dec 2026 and not used on the site.",
+    "The regulations on notifying the SIA themselves (made under section 9 of the Act), and paragraphs 14 to 16 of the Home Office's notification guidance on qualifying events, word for word."
   ]
 }

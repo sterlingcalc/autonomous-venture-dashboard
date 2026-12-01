@@ -3726,7 +3726,7 @@ sp_body = f"""<h1>Tourist tax in Scotland: the visitor levy, council by council<
 <p>Each percentage is of the price of the accommodation before VAT. "Bookings count from" is the day from which a booking for a stay after the start day already carries the levy: each guide has a checker for it. Aberdeen's {AB["host_keeps_percent"]:g}% is the figure given by {a("visitorlevy_scot_schemes", "visitorlevy.scot")}, the national returns service. The council's own pages did not give one.</p>
 <p>These five are the councils on VisitScotland's {a("visitscotland", "list of approved schemes")} (last updated 9 September 2026). To work out the levy on a stay, use the <a href="../visitor-levy-calculator/">levy calculator</a>.</p>
 <h2 id="proposed">Four councils with a proposal and no decision</h2>
-<p>Nothing below is in force. Each council's own page says no decision has been made.</p>
+<p>Nothing below is in force. Each council's own page says no decision has been made. VisitScotland's page (last updated 9 September 2026) lists Dundee, Falkirk and Highland under "{e(SC["quotes"]["consultations_heading"])}". Fife's Cabinet Committee agreed to consult after that, on {day(FI["cabinet_agreed"])}.</p>
 <div class="tablewrap"><table>
 <thead><tr><th>Place</th><th>What is proposed</th><th>Where it stands</th><th>Earliest start the council gives</th></tr></thead>
 <tbody>
@@ -3748,7 +3748,7 @@ sp_body = f"""<h1>Tourist tax in Scotland: the visitor levy, council by council<
 </ul>
 <p>Some of those pages are a year or two old. The <a href="../#lookup">lookup on our home page</a> has the full answer for each, with the page we read.</p>
 <h2 id="elsewhere">Anywhere else in Scotland</h2>
-<p>A council that is not named on this page is not on VisitScotland's list of approved schemes. We have not read those councils' own pages, so we cannot say what each is doing. VisitScotland's page was last updated on 9 September 2026, and things move. Check your own council's website.</p>
+<p>A council that is not named on this page is on none of VisitScotland's three lists: approved schemes, consultations and early engagement. We have not read those councils' own pages, so we cannot say what each is doing. VisitScotland's page was last updated on 9 September 2026, and things move. Check your own council's website.</p>
 <p>What can be said for every council is the notice the law requires. The Scottish Government's page says: "{e(SC["quotes"]["notice_18_months"])}" So a council that has announced nothing cannot start a levy for at least 18 months.</p>
 <h2 id="law">What the law says</h2>
 <p>The {a("govscot_policy", "Scottish Government's page on the local visitor levy")} (modified 27 May 2026) says: "{e(SC["quotes"]["what_it_is"])}".</p>

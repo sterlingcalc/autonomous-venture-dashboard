@@ -28,7 +28,7 @@
       "name": "VisitScotland Business Support: Advice about Scotland's Visitor Levy",
       "page_date": "Last updated: 9 September 2026",
       "read": "2026-12-01",
-      "how_read": "read by the lab's page reader"
+      "how_read": "read by the lab's page reader; its lists of councils read again in the owner's browser"
     },
     "govscot_policy": {
       "url": "https://www.gov.scot/policies/taxes/local-visitor-levy/",
@@ -1020,7 +1020,8 @@
       "returns_by_stay_date": "requires that returns are based on the date of the stay, not the date the accommodation was sold",
       "records_and_returns": "You must keep accurate records of all levy charge transactions and submit returns as required to the local authority.",
       "early_engagement_heading": "Early engagement on possible visitor levy schemes",
-      "early_engagement_intro": "Those who have so far published information on the visitor levy include:"
+      "early_engagement_intro": "Those who have so far published information on the visitor levy include:",
+      "consultations_heading": "Live or forthcoming consultations on visitor levy schemes"
     },
     "amendment_act_2026": "The Scottish Government's page says the Visitor Levy (Amendment) (Scotland) Bill was passed by the Scottish Parliament on 24 March 2026 and received Royal Assent on 21 May 2026. It lets a council set the levy as a fixed amount.",
     "payment_platform": "visitorlevy.scot is the national online service hosts use to send returns and pay their council. It was built by the Improvement Service with the councils.",
@@ -1051,7 +1052,13 @@
     "official_pages_do_not_say": [
       "Argyll and Bute is not mentioned on the VisitScotland page."
     ],
-    "early_engagement_note": "Read again on 1 December 2026. VisitScotland's page (last updated 9 September 2026) names these eight councils under the heading quoted above, with no dates, rates or decisions. What each council's own page said on 1 December 2026 is under early_councils."
+    "early_engagement_note": "Read again on 1 December 2026. VisitScotland's page (last updated 9 September 2026) names these eight councils under the heading quoted above, with no dates, rates or decisions. What each council's own page said on 1 December 2026 is under early_councils.",
+    "consultations_on_visitscotland": [
+      "Dundee City",
+      "Falkirk",
+      "Highland"
+    ],
+    "consultations_note": "Read in the owner's browser on 1 December 2026 (page last updated 9 September 2026): under the heading quoted as consultations_heading, VisitScotland's page lists Dundee City Council, Falkirk Council and Highland Council. With the five approved schemes and the eight early engagement councils that makes sixteen councils named on the page."
   },
   "edinburgh": {
     "_read": "2026-12-01",

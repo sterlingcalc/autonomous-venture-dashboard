@@ -4,6 +4,18 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (08:37 UTC): Host Rules Check, what the eight councils' own pages say
+
+- Earlier this morning the lookup named eight more Scottish councils but could only say what VisitScotland's list says. Each of VisitScotland's eight links has now been followed and read, and each answer says what that page says, in the page's own words, with a link to it.
+- **Fife is further on than the list suggests.** Fife's page for tourism businesses says its Cabinet Committee agreed on 8 October 2026 to hold a 12-week consultation on a draft scheme. The draft is a fixed amount for each night (illustrative amounts of £3, £4 and £5 a unit), no decision has been made, a final decision is expected in 2027, and the page says the earliest a levy could start in Fife is 2029. The consultation dates were not out yet. Fife now has its own line under "Places still deciding" and on the "What has changed" page.
+- **Two councils have stepped back.** Orkney's page says its councillors decided in September 2025 not to bring in a levy for now. The Western Isles council's page says it has paused its work on one.
+- **The other five.** Dumfries and Galloway and South Ayrshire ran surveys that closed in 2025, and their pages do not say what was decided. Aberdeenshire's and Moray's pages are news items from early 2025 with nothing newer linked. For East Ayrshire, VisitScotland's link only leads to a list of council papers from 2023, and the answer says plainly that we have not read the paper.
+- **How it was read.** Seven pages by the lab's page reader. The Western Isles page came back as headings only, so it was read in Tom's browser (a public page, no sign-in). The main quotes for Fife and Orkney were checked a second time.
+- **What was not done.** We did not search each council's website for anything newer than the page VisitScotland links to. That is in the queue for 11 December, with Fife's consultation dates.
+- The build script now refuses to build if an answer puts anything in quotation marks that is not held as a quote in the facts file.
+- Tried in a phone-sized test browser: all 20 choices answer, with no errors. No new guide page was added.
+- No money moved.
+
 ## 2026-12-01 (08:36 UTC): a weekly check of every link, and six links to official pages put right
 
 - **New: a link check for all three websites.** Every Monday morning, and whenever the lab starts it by hand, a free automatic step reads every page of the three sites (86 pages today) and tries every link: links between our own pages, and links to GOV.UK, Acas, the councils and the other official pages the facts come from (462 of them). It changes nothing and costs nothing. The result is written in plain English, and the run only fails when a link is plainly broken.

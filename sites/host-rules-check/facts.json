@@ -400,6 +400,62 @@
       "page_date": "no date on the page",
       "read": "2026-12-01",
       "how_read": "read in a browser, word for word"
+    },
+    "aberdeenshire_news": {
+      "url": "https://www.aberdeenshire.gov.uk/news/2025/jan/council-to-engage-with-tourism-sector-over-proposed-aberdeenshire-visitor-levy",
+      "name": "Aberdeenshire Council news: Council to engage with tourism sector over proposed Aberdeenshire visitor levy",
+      "page_date": "17 January 2025",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader"
+    },
+    "cnes_latest": {
+      "url": "https://www.cne-siar.gov.uk/business/tourism/outer-hebrides-visitor-levy/latest-information",
+      "name": "Comhairle nan Eilean Siar: Outer Hebrides Visitor Levy, Latest Information",
+      "page_date": "no date shown",
+      "read": "2026-12-01",
+      "how_read": "read in a browser, word for word (the first part, 'Tourism Levy Update')"
+    },
+    "dg_levy": {
+      "url": "https://www.dumfriesandgalloway.gov.uk/visitorlevy",
+      "name": "Dumfries and Galloway Council: Visitor levy (early engagement survey)",
+      "page_date": "no date shown; survey closed 21 November 2025",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader"
+    },
+    "eastayrshire_agenda": {
+      "url": "https://www.east-ayrshire.gov.uk/MVC/Committees/Documents/Related/52314",
+      "name": "East Ayrshire Council: Cabinet, agenda papers for 23 August 2023",
+      "page_date": "23 August 2023",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader; the list of papers only, not the paper itself"
+    },
+    "fife_levy": {
+      "url": "https://industry.welcometofife.com/support/fife-transient-visitor-levy/",
+      "name": "Welcome to Fife for Industry: Fife Visitor Levy (the site gives Fife Council as its contact)",
+      "page_date": "no date shown; it reports the Cabinet Committee of 8 October 2026",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader"
+    },
+    "moray_news": {
+      "url": "https://newsroom.moray.gov.uk/news/moray-to-develop-visitor-levy-scheme-proposal",
+      "name": "Moray Council news: Moray to develop visitor levy scheme proposal",
+      "page_date": "19 February 2025",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader"
+    },
+    "orkney_levy": {
+      "url": "https://www.orkney.gov.uk/our-services/enterprise-and-economic-growth/tourism-development/orkney-visitor-levy/",
+      "name": "Orkney Islands Council: Tourism development, Visitor levy",
+      "page_date": "no date shown",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader"
+    },
+    "southayrshire_levy": {
+      "url": "https://south-ayrshire.gov.uk/visitor-levy",
+      "name": "South Ayrshire Council: Visitor levy (survey)",
+      "page_date": "no date shown; survey closed 9 May 2025",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader"
     }
   },
   "scotland_overall": {
@@ -449,7 +505,7 @@
     "official_pages_do_not_say": [
       "Argyll and Bute is not mentioned on the VisitScotland page."
     ],
-    "early_engagement_note": "Read again on 1 December 2026. VisitScotland's page (last updated 9 September 2026) names these eight councils under the heading quoted above. It gives no dates, rates or decisions for them. The lab has not read the eight councils' own pages."
+    "early_engagement_note": "Read again on 1 December 2026. VisitScotland's page (last updated 9 September 2026) names these eight councils under the heading quoted above, with no dates, rates or decisions. What each council's own page said on 1 December 2026 is under early_councils."
   },
   "edinburgh": {
     "_read": "2026-12-01",
@@ -1881,7 +1937,157 @@
         "what": "Cardiff Council's newsroom said the levy had been approved by Full Council.",
         "source": "cardiff_news_approved",
         "page": "cardiff-visitor-levy/"
+      },
+      {
+        "when": "2026-10-08",
+        "when_text": "8 October 2026",
+        "place": "Fife",
+        "what": "Fife's page for tourism businesses says the council's Cabinet Committee agreed on this day to hold a 12-week consultation on a draft scheme, with illustrative amounts of £3, £4 and £5 for each unit for each night. It says no decision has been made, and that the earliest a levy could start in Fife is 2029. Consultation dates were still to come when the page was read.",
+        "source": "fife_levy",
+        "page": ""
       }
     ]
+  },
+  "early_councils": {
+    "_about": "The eight councils VisitScotland's page lists under 'Early engagement on possible visitor levy schemes'. On 1 December 2026 the lab followed each of VisitScotland's eight links and read the page it leads to (for Comhairle nan Eilean Siar, the 'Latest Information' page one step on). 'quotes' holds only wording copied from that page. 'lines' are the answer shown in the lookup, in the lab's words with those quotes. None of the eight has an agreed levy. Several of the pages are old: the answer says how old.",
+    "order": [
+      "Aberdeenshire",
+      "Comhairle nan Eilean Siar",
+      "Dumfries and Galloway",
+      "East Ayrshire",
+      "Fife",
+      "Moray",
+      "Orkney",
+      "South Ayrshire"
+    ],
+    "Aberdeenshire": {
+      "shown": "Aberdeenshire",
+      "source": "aberdeenshire_news",
+      "big": "No levy agreed. In 2025 the council was looking into one",
+      "quotes": {
+        "investigate": "councillors agreed to investigate the potential implementation of an Aberdeenshire Visitor Levy"
+      },
+      "lines": [
+        "Aberdeenshire Council's news page of 17 January 2025 says \"councillors agreed to investigate the potential implementation of an Aberdeenshire Visitor Levy\", starting with talks with the tourism sector.",
+        "That page gives no rate and no start day. It is nearly two years old, and it links to nothing newer about the levy.",
+        "Aberdeenshire Council is a different council from Aberdeen City Council, whose levy starts on 1 April 2027. Each council decides for its own area.",
+        "Aberdeenshire is not on VisitScotland's list of approved schemes (last updated 9 September 2026). Check the council's website for what has happened since.",
+        "If a council does agree a scheme, the Scottish Government says at least 18 months must pass between announcing it and it coming into force."
+      ]
+    },
+    "Comhairle nan Eilean Siar": {
+      "shown": "Comhairle nan Eilean Siar (Western Isles)",
+      "source": "cnes_latest",
+      "big": "No levy. The council has paused its work on one",
+      "quotes": {
+        "paused": "the Comhairle has paused further detailed investigations into an accommodation-based Visitor Levy",
+        "why": "have highlighted challenges with such a model in island communities",
+        "still_exploring": "Comhairle nan Eilean Siar is continuing to explore options for sustainable tourism funding in the Outer Hebrides"
+      },
+      "lines": [
+        "The council's own page says \"the Comhairle has paused further detailed investigations into an accommodation-based Visitor Levy\".",
+        "It says feedback from local businesses and the pattern of tourism in the islands \"have highlighted challenges with such a model in island communities\".",
+        "The same page says the council is still looking at other ways to pay for tourism services. It shows no date. We read it on 1 December 2026.",
+        "If a council does agree a scheme, the Scottish Government says at least 18 months must pass between announcing it and it coming into force."
+      ]
+    },
+    "Dumfries and Galloway": {
+      "shown": "Dumfries and Galloway",
+      "source": "dg_levy",
+      "big": "No levy agreed. The council asked for views in 2025",
+      "quotes": {
+        "idea": "the idea of introducing a visitor levy in our region",
+        "next": "Councillors will review the findings and decide whether to move forward with a formal consultation or take no further action.",
+        "closed": "This survey will close at 11pm on Friday 21 November 2025."
+      },
+      "lines": [
+        "Dumfries and Galloway Council's page describes a survey on \"the idea of introducing a visitor levy in our region\". The survey closed on 21 November 2025.",
+        "The page says: \"Councillors will review the findings and decide whether to move forward with a formal consultation or take no further action.\" It does not say what they decided.",
+        "It gives no rate and no start day. Check the council's website for what has happened since.",
+        "If a council does agree a scheme, the Scottish Government says at least 18 months must pass between announcing it and it coming into force."
+      ]
+    },
+    "East Ayrshire": {
+      "shown": "East Ayrshire",
+      "source": "eastayrshire_agenda",
+      "big": "No approved levy on the national list",
+      "quotes": {
+        "paper_title": "Consultation on the Proposed Visitor Levy Scotland Bill"
+      },
+      "lines": [
+        "VisitScotland's page (last updated 9 September 2026) names East Ayrshire as a council that has published information on the levy. East Ayrshire is not on its list of approved schemes or its list of consultations.",
+        "The link VisitScotland gives leads to the papers for the council's Cabinet meeting of 23 August 2023. They list a paper called \"Consultation on the Proposed Visitor Levy Scotland Bill\".",
+        "We have not read that paper. The list it is on says nothing about a levy for East Ayrshire itself, so check the council's website for anything newer.",
+        "If a council does agree a scheme, the Scottish Government says at least 18 months must pass between announcing it and it coming into force."
+      ]
+    },
+    "Fife": {
+      "shown": "Fife",
+      "source": "fife_levy",
+      "big": "Not decided. A consultation on a draft scheme has been agreed",
+      "quotes": {
+        "agreed": "Following approval by Cabinet Committee on 8 October 2026, Fife Council will proceed with a 12-week statutory consultation on the draft Visitor Levy Scheme.",
+        "no_decision": "No decision has yet been made on whether to introduce a Visitor Levy in Fife or on the final design of any future scheme.",
+        "rates": "Illustrative levy rates of £3, £4 and £5 per accommodation unit per night.",
+        "model": "A fixed-rate levy model.",
+        "decision_2027": "Consultation results will then be taken to Cabinet Committee for a final decision on Visitor Levy in Fife in 2027.",
+        "earliest": "The earliest a levy scheme could be introduced in Fife would be in 2029.",
+        "dates_to_come": "Details of the consultation dates and how to participate will be published in due course."
+      },
+      "lines": [
+        "Fife's page for tourism businesses says the council's Cabinet Committee agreed on 8 October 2026 to hold a 12-week consultation on a draft scheme. The consultation dates had not been published when we read it.",
+        "The draft is a fixed amount for each night, not a percentage. The page gives \"Illustrative levy rates of £3, £4 and £5 per accommodation unit per night.\"",
+        "The page says: \"No decision has yet been made on whether to introduce a Visitor Levy in Fife or on the final design of any future scheme.\"",
+        "It says the results go back to councillors for a final decision in 2027, and: \"The earliest a levy scheme could be introduced in Fife would be in 2029.\""
+      ]
+    },
+    "Moray": {
+      "shown": "Moray",
+      "source": "moray_news",
+      "big": "No levy agreed. In 2025 the council was drawing up a proposal",
+      "quotes": {
+        "no_decision": "While there is no decision within council to introduce a levy at the moment",
+        "earliest": "The earliest any levy would be in operation in Moray would be August 2027",
+        "consultation": "A future consultation will inform any decisions on whether or not to progress a visitor levy scheme in Moray."
+      },
+      "lines": [
+        "Moray Council's news page of 19 February 2025 says a working group would draw up a proposal for a scheme, and that there was \"no decision within council to introduce a levy at the moment\".",
+        "It says: \"A future consultation will inform any decisions on whether or not to progress a visitor levy scheme in Moray.\" It gives no rate for Moray.",
+        "The same page says: \"The earliest any levy would be in operation in Moray would be August 2027\". That page is nearly two years old and links to nothing newer about the levy.",
+        "Moray is not on VisitScotland's list of approved schemes or its list of consultations (last updated 9 September 2026). Check the council's website for what has happened since.",
+        "If a council does agree a scheme, the Scottish Government says at least 18 months must pass between announcing it and it coming into force."
+      ]
+    },
+    "Orkney": {
+      "shown": "Orkney",
+      "source": "orkney_levy",
+      "big": "No levy. Councillors decided against one for now",
+      "quotes": {
+        "decided_not": "decided not to introduce an overnight visitor levy in Orkney at this time",
+        "other_models": "We continue to engage with the Scottish Government and other stakeholders on alternative levy models that may be better suited to island communities."
+      },
+      "lines": [
+        "Orkney Islands Council's page says that in September 2025 its Policy and Resources Committee \"decided not to introduce an overnight visitor levy in Orkney at this time\".",
+        "It adds: \"We continue to engage with the Scottish Government and other stakeholders on alternative levy models that may be better suited to island communities.\"",
+        "The page shows no date. We read it on 1 December 2026.",
+        "If a council does agree a scheme, the Scottish Government says at least 18 months must pass between announcing it and it coming into force."
+      ]
+    },
+    "South Ayrshire": {
+      "shown": "South Ayrshire",
+      "source": "southayrshire_levy",
+      "big": "No levy agreed. The council asked for views in 2025",
+      "quotes": {
+        "whether": "is seeking feedback from businesses and residents on whether a visitor levy should be considered",
+        "before": "before we initiate formal consultation on any proposal",
+        "closed": "This survey closed on Friday 9th May 2025."
+      },
+      "lines": [
+        "South Ayrshire Council's page describes a survey of businesses and residents \"on whether a visitor levy should be considered\". The survey closed on 9 May 2025.",
+        "The page says the survey came \"before we initiate formal consultation on any proposal\". It does not say what happened next.",
+        "It gives no rate and no start day. Check the council's website for what has happened since.",
+        "If a council does agree a scheme, the Scottish Government says at least 18 months must pass between announcing it and it coming into force."
+      ]
+    }
   }
 }

@@ -10,6 +10,7 @@ under "What the pages we read do not say" instead of guessed.
 import html
 import json
 import os
+import re
 
 # The site is on the shared free address until it has an address of its own (see CLAUDE.md, "Own website addresses").
 HOST = "sterlingcalc.github.io"
@@ -1005,19 +1006,18 @@ LOOK["Dundee"] = {"cls": "", "big": "Not decided", "lines": [
     "Dundee City Council consulted in autumn 2026 on two options: £5 a room a night, or 5% of the nightly room rate, both for at most 7 nights.",
     "The council said in June 2026 that, if agreed, a levy would not be introduced until the summer of 2028."], "link": "", "linkText": ""}
 # Eight more Scottish councils, named on VisitScotland's page as having published information on a levy.
-# Nothing is agreed in any of them, and the lab has not read their own pages: the answer says both.
-EARLY_SHOWN = {"Comhairle nan Eilean Siar": "Comhairle nan Eilean Siar (Western Isles)"}
-EARLY = [EARLY_SHOWN.get(n, n) for n in SC["early_engagement_on_visitscotland"]]
-assert len(EARLY) == 8
-for _n, _shown in zip(SC["early_engagement_on_visitscotland"], EARLY):
-    _lines = [
-        "VisitScotland's page (last updated 9 September 2026) names " + _n + " under the heading \"" + SC["quotes"]["early_engagement_heading"] + "\", as one of the councils that have published information on the visitor levy.",
-        _n + " is not on that page's list of approved schemes, and not on its list of consultations. The page gives no rate and no start day for it.",
-        "The Scottish Government says a council must allow at least 18 months between announcing a new scheme and it coming into force.",
-        "We have not read the council's own pages. Councils can decide at any time, so check its website for the latest."]
-    if _n == "Aberdeenshire":
-        _lines.insert(2, "Aberdeenshire Council is a different council from Aberdeen City Council, whose levy starts on " + day(AB["start"]) + ". Each council decides for its own area.")
-    LOOK[_shown] = {"cls": "", "big": "No levy agreed on the national list. Early discussions only", "lines": _lines, "link": "", "linkText": ""}
+# None has an agreed levy. Each answer is what that council's own page said when it was read (early_councils in facts.json).
+EC = facts["early_councils"]
+assert EC["order"] == SC["early_engagement_on_visitscotland"]
+EARLY = [EC[n]["shown"] for n in EC["order"]]
+for _n in EC["order"]:
+    _c = EC[_n]
+    # Anything shown in quotation marks must be wording held under that council's quotes.
+    for _l in _c["lines"]:
+        for _said in re.findall(r'"([^"]+)"', _l):
+            assert any(_said in _q for _q in _c["quotes"].values()), (_n, _said)
+    LOOK[_c["shown"]] = {"cls": "", "big": _c["big"], "lines": _c["lines"], "link": SOURCES[_c["source"]]["url"],
+                         "linkText": ("The page we read on " + CHECKED if SOURCES[_c["source"]]["page_date"].startswith("no date") else "The page we read, dated " + SOURCES[_c["source"]]["page_date"])}
 LOOK["Somewhere else in Scotland"] = {"cls": "", "big": "No approved levy on the national list", "lines": [
     "VisitScotland's list of approved schemes (last updated 9 September 2026) has five councils: Aberdeen, Edinburgh, Glasgow, Stirling and West Dunbartonshire.",
     "The Scottish Government says a council must allow at least 18 months between announcing a new scheme and it coming into force.",
@@ -1080,7 +1080,8 @@ home = f"""<h1>Does my place charge a visitor levy?</h1>
 <li><b>Highland:</b> consulting until 10 December 2026 on a fixed amount for each room for each night. Highland Council says: "{e(HQ["no_decision"])}" Its latest news page says councillors will consider the scheme in January 2027. See <a href="highland-visitor-levy/">our Highland page</a>.</li>
 <li><b>Falkirk:</b> the consultation on a draft scheme closed on 25 November 2026. Falkirk Council says: "{e(ND["falkirk"]["quotes"]["no_decision"])}"</li>
 <li><b>Dundee:</b> consulted in autumn 2026. Dundee City Council said in June 2026: "{e(ND["dundee"]["quotes"]["not_before"])}"</li>
-<li><b>Eight more Scottish councils:</b> VisitScotland's page (last updated 9 September 2026) lists {e(", ".join(EARLY[:-1]))} and {e(EARLY[-1])} under "{e(SC["quotes"]["early_engagement_heading"])}". It gives no rate or start day for any of them. Pick one in the box at the top of this page to see what that means.</li>
+<li><b>Fife:</b> not decided. Fife's page for tourism businesses says: "{e(EC["Fife"]["quotes"]["agreed"])}" The draft uses a fixed amount for each night. The page also says: "{e(EC["Fife"]["quotes"]["earliest"])}" See the {a("fife_levy", "Fife page")}.</li>
+<li><b>Seven more Scottish councils:</b> VisitScotland's page (last updated 9 September 2026) also names Aberdeenshire, Comhairle nan Eilean Siar (Western Isles), Dumfries and Galloway, East Ayrshire, Moray, Orkney and South Ayrshire as councils that have published information on a levy. None has agreed one. Orkney's own page says its councillors decided in September 2025 not to bring one in for now, and the Western Isles council says it has paused its work on one. Pick a council in the box at the top of this page to see what its own page said.</li>
 <li><b>England:</b> no levy law yet. The UK government says: "{e(EN["quotes"]["intention"])}" Its response to the consultation gives no start date. A register for short-term lets is planned too. See <a href="england-visitor-levy-and-register/">our England page</a>.</li>
 </ul>
 <h2 id="how">How a levy comes in</h2>
@@ -1090,7 +1091,7 @@ home = f"""<h1>Does my place charge a visitor levy?</h1>
 <p>People who let a holiday cottage, a flat, a spare room, a B&amp;B, a guest house, a glamping pod or a pitch, and want to know what a visitor levy means for their prices and paperwork. It is written for small hosts, not for hotel chains.</p>
 <p>Let a home to long-term tenants in England too? Our sister site <a href="https://fairnoticecheck.co.uk/">Fair Notice</a> has free checkers for eviction notices and rent increases. Employ staff? <a href="https://jobrightscheck.co.uk/">Job Rights Check</a> has a free checker for the unfair dismissal rule that changes on 1 January 2027.</p>
 <h2 id="sources">Official pages this page is based on</h2>
-<p>All read on {CHECKED}: {a("visitscotland", "VisitScotland's page on the visitor levy")}, the {a("govscot_policy", "Scottish Government's page")}, the {a("wales_steps", "Welsh Government's guide for accommodation providers")}, {a("highland_news_extended", "Highland Council")}, {a("falkirk_news", "Falkirk Council")}, {a("dundee_news", "Dundee City Council")} and the {a("eng_consultation", "UK government's page on a visitor levy in England")}. Each place's guide lists that council's own pages.</p>
+<p>All read on {CHECKED}: {a("visitscotland", "VisitScotland's page on the visitor levy")}, the {a("govscot_policy", "Scottish Government's page")}, the {a("wales_steps", "Welsh Government's guide for accommodation providers")}, {a("highland_news_extended", "Highland Council")}, {a("falkirk_news", "Falkirk Council")}, {a("dundee_news", "Dundee City Council")} and the {a("eng_consultation", "UK government's page on a visitor levy in England")}. Each place's guide lists that council's own pages. For the eight councils that VisitScotland names as having published information on a levy, the page we read is linked under each answer in the box at the top: {", ".join(a(EC[n]["source"], EC[n]["shown"]) for n in EC["order"])}.</p>
 """
 page("", "Does my place charge a visitor levy? Free lookup for UK holiday let hosts",
      "Free plain-English lookup for UK holiday let hosts: see whether your area has a visitor levy, the rate, the start day and which bookings already count. Edinburgh, Glasgow, Aberdeen, Stirling, Cardiff and more.",
@@ -2068,7 +2069,7 @@ _lc_dated = [k for k in SOURCES if not SOURCES[k]["page_date"].startswith("no da
 _lc_undated = len(SOURCES) - len(_lc_dated)
 _lc_list = "\n".join(f'<li><a href="{e(SOURCES[k]["url"])}" rel="noopener">{e(SOURCES[k]["name"])}</a>: {e(SOURCES[k]["page_date"])}</li>' for k in _lc_dated)
 lc_body = f"""<h1>What has changed: visitor levy news for hosts, newest first</h1>
-<p class="lead">Councils and governments are still publishing guidance on the visitor levy, and three more Scottish councils have consulted on one. This page lists what the official pages have said and when, newest first, so that you can see at a glance whether anything is new since you last looked. Read on {CHECKED}.</p>
+<p class="lead">Councils and governments are still publishing guidance on the visitor levy, three more Scottish councils have consulted on one, and Fife has agreed to consult. This page lists what the official pages have said and when, newest first, so that you can see at a glance whether anything is new since you last looked. Read on {CHECKED}.</p>
 <h2 id="changes">The news, newest first</h2>
 <p>Each date is the official page's own date, or the day the thing happened.</p>
 <div class="tablewrap"><table style="min-width:0">

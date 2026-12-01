@@ -4,6 +4,21 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (the lab's own advert account is started and waits for your "Submit", 02:31 UTC)
+
+- **One thing needed from you:** a Google Ads page is open in your Chrome, called "Confirm your account and payment settings". Check the card on it is the one you want, answer the yes or no question about a Google helper, and press "Submit". Then press "Mark as done" in the app or say so in Claude.
+- **How it got there.** You pressed "Mark as done" on the Google Ads item with the note "open in chrome and ill fill out the card details". The lab looked in your Chrome: your Google Ads sign-in only held your other businesses. A note typed in the app is not taken as a yes to a new account, because the app has no sign-in, so the lab asked you in Claude and you chose "Yes, make it now".
+- **What the lab did in your browser.** It pressed "New Google Ads account", took the sign-up that makes an account with no advert in it, and confirmed United Kingdom, UK time and pounds. It stopped at the payment page. Nothing was typed there and nothing was submitted. Your other businesses' advert accounts were not opened.
+- **What Google says on that page.** It puts a temporary £10 hold on the card, which it says is usually taken off within a week, and it bills on the 1st of each month or when a set amount is reached. The hold is not a cost.
+- **Nothing can be spent yet.** The new account has no advert in it. Once you have pressed "Submit", the lab adds the two tests below and names the account Autonomous Venture Lab.
+- **Both advert tests are written and ready.** One for the [Landlord Paperwork Pack](https://fairnoticecheck.co.uk/landlord-pack/), shown to people searching in England. One for the [Six-Month Rule Kit](https://jobrightscheck.co.uk/employer-kit/), shown in England, Scotland and Wales. Each has 8 search terms, 10 headlines and 4 lines of text, all taken from what the sales pages already say.
+- **The limit on each test: £35 of adverts over 7 days.** Google's help page says a campaign with a total budget is never charged more than that budget. Google adds a 2% fee for adverts shown in the UK, and may add VAT. So one test costs £42.84 at the very most and both cost £85.68, from the £230 advert pot. That is under the £50 limit for one test.
+- **Not confirmed:** whether Google adds VAT. Its tax help page showed nothing for the UK today, and the sign-up page says a business account is "responsible for assessing and reporting VAT". The sums assume VAT is added, to be safe. The first bill will show it.
+- **How the tests are judged:** on sales, not clicks. A test this small may bring no sale. About 30 to 60 clicks for £35 is a fair guess, and only a guess.
+- **Sales so far: none.** Both lab Stripe accounts were opened at about 02:26 UTC and neither shows a payment. The packs have been on sale for about an hour.
+- Where the advert plan is written: `browser_jobs` in `hq-state.json` (advert-test-1, "plan"). Read today on Google's help pages for fees, total budgets and daily budgets.
+- Nothing was bought. Lab capital left: £491.60. Growth budget: £0.00. Money earned so far: £0.00.
+
 ## 2026-12-01 (both packs are on sale: the buy buttons are switched on, 01:35 UTC)
 
 - **You can now be paid.** You pressed "Mark as done" on the Stripe item, so the hourly run looked in your browser. Both lab accounts, Fair Notice and Job Rights Check, show payments and payouts as active with nothing left to do.

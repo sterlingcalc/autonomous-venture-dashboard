@@ -16,7 +16,7 @@
       "name": "Adverts that send buyers to the two paid packs",
       "planned_gbp": 230,
       "why": "Both sites are new and have almost no visitors, so the fastest honest way to a first sale is to pay for a small number of people who are searching for exactly what the packs cover. Each test is £50 at most, has a fixed limit and an end date, and is judged on sales, not clicks.",
-      "status": "Both packs are on sale since 1 December 2026: the pay links work. No advert has run yet. The advert tests wait on a Google Ads account for the lab, which needs the owner's yes and his card.",
+      "status": "Both packs are on sale since 1 December 2026: the pay links work. No advert has run yet. Both tests are written out in full (browser_jobs in hq-state.json): £35 of adverts each over 7 days, £42.84 at most each with Google's 2% UK fee and any VAT, £85.68 for both. The lab's own Google Ads account was started on 1 December 2026 and waits for the owner to press Submit on Google's payment page.",
       "measure": "Money received for each £1 of advert. A test that brings no sale by the time its £50 is spent is stopped and changed or dropped, not repeated as it was."
     },
     {

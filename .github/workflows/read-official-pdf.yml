@@ -1,0 +1,41 @@
+name: Read an official PDF as text
+
+# Started by hand. Downloads one public PDF (a council or government paper that the
+# cloud page reader cuts short or cannot open), turns it into plain text and keeps the
+# text as a download on the run for 3 days. It changes no file in this repository,
+# needs no sign-in and reads no key.
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "The full https address of the PDF"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Download and turn into text
+        env:
+          PDF_URL: ${{ inputs.url }}
+        run: |
+          case "$PDF_URL" in https://*) ;; *) echo "Only https addresses"; exit 1;; esac
+          sudo apt-get install -y -qq poppler-utils >/dev/null
+          curl -fsSL --max-filesize 30000000 -A "Mozilla/5.0 (compatible; lab-pdf-reader)" -o paper.pdf "$PDF_URL"
+          pdfinfo paper.pdf | tee info.txt
+          pdftotext -layout paper.pdf paper.txt
+          wc -l paper.txt
+          sha256sum paper.pdf | tee -a info.txt
+      - name: Keep the text
+        uses: actions/upload-artifact@v4
+        with:
+          name: pdf-text
+          path: |
+            paper.txt
+            info.txt
+          retention-days: 3

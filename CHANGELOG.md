@@ -4,6 +4,16 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 18:33 UTC: the sites now tell Google their names
+
+- **What changed.** The home pages of [Fair Notice](https://fairnoticecheck.co.uk/), [Job Rights Check](https://jobrightscheck.co.uk/) and [Host Rules Check](https://hostrulescheck.co.uk/) now carry a small piece of data that tells search engines the site's name. Every page of all four sites also carries the name in the data used when a link is shared.
+- **Why.** Without it Google can show only the bare web address above a result. Two of the lab's pages are listed on Google so far, and the advert tests start on 2 December, so the name people see should be the site's own.
+- **Read on the day.** Google's own page "Site names in Google Search" says the data belongs on the home page of a domain, and that a site kept on a path of a shared address is not supported. So Venue Duty Check, which is still on the shared address, got the sharing line only.
+- **What did not change.** No wording, no price, no page added or removed, and the page lists are the same.
+- **Checked.** The rebuild added one line to each of 113 pages and one more to the three home pages, and removed nothing. Every link between the lab's own pages works.
+- **Honest note.** Google decides by itself whether and when to show a site's name, and it has to read each home page again first, so it can take a while. This is not a sale and brings no visitor by itself. The 7 December review looks at whether the names show.
+- Money: £0 spent.
+
 ## 2026-12-01 18:31 UTC: the hosts' book and kit now match the site (four more councils, and the site's own address)
 
 - **Why.** Earlier today the Host Rules Check site gained guides for Argyll and Bute and Perth and Kinross, and answers for East Lothian and Shetland, and it moved to its own address. Book 3 (the guide for holiday-let hosts) and the Visitor Levy Kit said nothing about those four councils, and the book still printed the old shared address. The book's drafts on Amazon can be made from 6 December, so this had to be put right before then.

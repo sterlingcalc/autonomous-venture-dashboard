@@ -13,6 +13,10 @@ import shop  # the paid pack: sales page, buy buttons and download page (tools/s
 # The site has had its own address since 30 November 2026. It is still built into sites/fair-notice/ in this
 # repository, and Cloudflare Pages shows that folder at the address below (see CLAUDE.md, "Own website addresses").
 BASE = "https://fairnoticecheck.co.uk/"
+# The site's name for search engines. Google reads this from WebSite data on the home page of a site that has an
+# address of its own (its page "Site names in Google Search", read 1 Dec 2026). It goes on the home page only.
+SITE_LD = ('<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "WebSite",
+           "name": "Fair Notice", "alternateName": ["Fair Notice Check", "fairnoticecheck.co.uk"], "url": BASE}, ensure_ascii=False) + "</script>\n")
 HOST = "fairnoticecheck.co.uk"
 # Where the same pages still sit on the free shared address. A visitor who lands there is sent on to BASE.
 OLD_HOST = "sterlingcalc.github.io"
@@ -55,6 +59,8 @@ def page(path, title, desc, body, depth, script="", head="", checked=None, not_f
     checked = checked or CHECKED
     up = BASE if not_found else "../" * depth
     url = BASE + path
+    if path == "" and not not_found:
+        head = SITE_LD + head   # the home page tells search engines the site's name
     doc = f"""<!doctype html>
 <html lang="en-GB">
 <head>
@@ -73,6 +79,7 @@ def page(path, title, desc, body, depth, script="", head="", checked=None, not_f
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Fair Notice: check a renting notice in England, free">
+<meta property="og:site_name" content="Fair Notice">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="{up}style.css">
 {head}</head>

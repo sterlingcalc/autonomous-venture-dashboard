@@ -64,6 +64,7 @@ def page(path, title, desc, body, depth, script="", head=""):
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Venue Duty Check: does Martyn's Law cover my venue?">
+<meta property="og:site_name" content="Venue Duty Check">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="{up}style.css">
 {head}</head>

@@ -17,6 +17,10 @@ import re
 HOST = "hostrulescheck.co.uk"
 SITE_PATH = "/"
 BASE = "https://" + HOST + SITE_PATH
+# The site's name for search engines. Google reads this from WebSite data on the home page of a site that has an
+# address of its own (its page "Site names in Google Search", read 1 Dec 2026). It goes on the home page only.
+SITE_LD = ('<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "WebSite",
+           "name": "Host Rules Check", "alternateName": ["hostrulescheck.co.uk"], "url": BASE}, ensure_ascii=False) + "</script>\n")
 # Where the same pages still sit on the free shared address. A visitor who lands there is sent on to BASE.
 OLD_HOST = "sterlingcalc.github.io"
 OLD_PATH = "/autonomous-venture-dashboard/sites/host-rules-check/"
@@ -57,6 +61,8 @@ def count_js(path):
 def page(path, title, desc, body, depth, script="", head="", not_found=False):
     up = BASE if not_found else "../" * depth
     url = BASE + path
+    if path == "" and not not_found:
+        head = SITE_LD + head   # the home page tells search engines the site's name
     doc = f"""<!doctype html>
 <html lang="en-GB">
 <head>
@@ -75,6 +81,7 @@ def page(path, title, desc, body, depth, script="", head="", not_found=False):
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Host Rules Check: does my place charge a visitor levy?">
+<meta property="og:site_name" content="Host Rules Check">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="{up}style.css">
 {head}</head>

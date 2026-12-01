@@ -3253,6 +3253,7 @@ gu_body = f"""<h1>The visitor levy on your bill: what it is, and who can claim i
 </tbody></table></div>
 <p>The Scottish percentages are on the accommodation only. Meals, drinks and parking that is charged separately are not part of the sum.</p>
 <p>Staying a long time? See <a href="../visitor-levy-long-stays-and-night-limits/">long stays and limits on nights</a>.</p>
+<p>Staying in a hotel in Manchester or Liverpool? The £1 or £2 a night on the bill there is a different kind of charge. See <a href="../tourist-tax-england-manchester-liverpool/">tourist tax in England</a>.</p>
 <p>Whether the levy applies to your stay also depends on the day you booked. Each place has a day from which bookings count. The guide for each place, linked in the table, has a "Does this booking count?" checker.</p>
 <h2 id="why">Why your host has to charge it</h2>
 <p>In Scotland the council looks to the host for the money, whether or not the guest pays. VisitScotland's {a("vs_faq_v2", "questions and answers for accommodation providers")} (version 2, August 2026) say: "{e(SL["quotes"]["faq_liable"])}" And: "{e(VS2Q["vs2_refusal"])}"</p>

@@ -1,6 +1,6 @@
 # Three things only you can do for visitors and sales
 
-Written 1 December 2026. Since that evening the lab works only in the cloud, so it can no longer open pages that need your sign-in. These three are the ones that bring visitors and sales to Fair Notice and Job Rights Check. Each takes a few minutes. Nothing here costs money beyond the advert tests you already agreed.
+**All three were done by the lab in your browser on 1 December 2026 at about 22:10 UTC, and the lab now does them itself whenever your browser is on. You do not need to do anything here.** This page is kept as a record of the steps, for a day when you would rather do one yourself.
 
 ## 1. Google Ads: see that both adverts are running (from 2 December)
 

@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 22:17 UTC: the three waiting jobs done in the owner's browser; rules changed to cloud first, his browser for signed-in pages
+
+The owner answered the list of three things waiting on him with "please do this" and "stop asking me to do things that you can do", and then changed the project instructions again (22:08 UTC): cloud by default, and his browser used automatically for signed-in dashboards when it is connected.
+
+- **Google Ads (the lab's own account).** Both campaigns are switched on and wait for their start day, 2 December. No advert is disapproved. Spent so far: £0.00, 0 clicks.
+- **Google Search Console.** The ten main pages of Fair Notice and Job Rights Check, both sales pages among them, are all on Google already, so none needed a request. The Job Rights Check discrimination guide was not known to Google; the request for it was refused ("Quota Exceeded", the day's limit was already used) and will be made again on 2 December.
+- **Bing Webmaster Tools (new, free).** Signed in with his Google account and imported the four lab sites from Google's record. Two sites of his older businesses were on the list and were left out. Google's permission for Bing is view-only.
+- **Rules.** `CLAUDE.md` "Focus rules" point 3 now reads: cloud first; when a step needs a signed-in dashboard and his browser is connected, the run does it itself and stops only at a sign-in, a code, a new account, payout details, an identity check or a prompt to approve spending. The "cloud only, never his browser" wording written at 21:57 UTC is withdrawn. The lab capital baseline in his instructions is now £487.40, the same as the ledger.
+- **Scheduled tasks.** The hourly and daily tasks were made again with this wording. The two made at 21:53 UTC had not run and were removed; the two older ones stay switched off with their history.
+- The three "Needs your input" items were taken off. Nothing waits on the owner. Nothing was bought and no money moved.
+
 ## 2026-12-01 22:30 UTC: Job Rights Check page on the disciplinary meeting invitation letter
 
 - **New page for small employers:** [Disciplinary meeting invitation letter: what to put in it](https://jobrightscheck.co.uk/disciplinary-meeting-invitation-letter/). What the Acas Code and Acas's step-by-step guide say the letter must cover, the right to bring someone and the 5 working days rule, what to do if the employee does not come, and our own suggested order for the letter (marked as ours).

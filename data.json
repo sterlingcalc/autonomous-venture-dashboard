@@ -1,6 +1,6 @@
 {
   "ui_version": 23,
-  "last_updated": "2026-12-01T04:30:00Z",
+  "last_updated": "2026-12-01T04:31:00Z",
   "total_profit_gbp": -8.4,
   "active_streams": 0,
   "working_on_now": "Working through the queue without stopping, under your five rules of 1 December. Both packs are on sale (£12 and £19). The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Google is still reviewing both adverts. No sale yet. Money earned so far: £0.00. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
@@ -882,7 +882,9 @@
   "queue": [
     "Advert tests: both run 2 to 8 December 2026. Whenever your laptop is on, the lab reads the clicks and the cost in Google Ads and the sales in Stripe, and after 8 December it writes up what each test cost and sold",
     "BLOCKED (needs you: say 'posts approved' in Claude, and sign in to Facebook in Chrome): the LinkedIn page for Job Rights Check is made. The Facebook Page for Fair Notice and the first posts wait for you",
-    "LinkedIn page for Job Rights Check: add a short 'About' text and a logo when your laptop is next on",
+    "LinkedIn page for Job Rights Check: add a logo (the 'About' text is done)",
+    "Job Rights Check: a page on carer's leave, checked against the government's and Acas's pages",
+    "Job Rights Check: a page on emergency time off for family (time off for dependants)",
     "WAITING until book 1 is on Amazon: order one printed proof copy, add the book business to this dashboard, and decide on a second book only when the first has a sale",
     "BLOCKED (needs you: sign in to Amazon KDP in Chrome on your laptop): publish book 1 on Amazon. The book is written and its files are ready",
     "WAITING until 15 December: Job Rights Check, read the Acas and government pages again (the time limit pages too), and add a 'fire and rehire' page once the government gives a date",

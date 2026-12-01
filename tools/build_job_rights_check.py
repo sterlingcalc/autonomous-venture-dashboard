@@ -11,6 +11,7 @@ import json
 import os
 
 import shop  # the paid kit: sales page, buy buttons and download page (tools/shop.py)
+import books  # the lab's books on Amazon: one box on the pages named in tools/books.config.json (tools/books.py)
 
 # The site has had its own address since 30 November 2026. It is still built into sites/job-rights-check/ in this
 # repository, and Cloudflare Pages shows that folder at the address below (see CLAUDE.md, "Own website addresses").
@@ -89,7 +90,7 @@ def page(path, title, desc, body, depth, script="", head="", checked=None, not_f
 <nav><a href="{up}unfair-dismissal-checker/">Checker</a><a href="{up or "./"}#guides">Guides</a><a href="{up or "./"}#changes">What is changing</a>{shop.nav(SITE_ID, up)}</nav>
 </div></header>
 <main class="wrap">
-{body}
+{body}{books.at(SITE_ID, path, not_found)}
 {shop.cta(SITE_ID, up, path)}
 </main>
 <footer><div class="wrap">

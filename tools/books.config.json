@@ -1,0 +1,42 @@
+{
+ "_note": "The lab's books on Amazon (the business 'Fair Notice Guides'), and where each one is linked from on the lab's websites. tools/books.py reads this and the three site build scripts call it. While a book's 'amazon_link' is empty nothing about that book is shown anywhere. The day Amazon shows a book as live: open its page on Amazon.co.uk, check the title and the prices there, put the page's plain address into 'amazon_link' (https://www.amazon.co.uk/dp/ and the book's ten-letter code, nothing after it, never a referral or tracking tag), put the date into 'live_since' and the prices seen on Amazon into 'ebook_gbp' and 'paperback_gbp' (0 for a format that is not on sale), then run the build script of that book's site. This file is public: never put an account detail here. See CLAUDE.md, 'Books on Amazon'.",
+ "publisher": "Fair Notice Guides",
+ "books": [
+  {
+   "id": "landlord-guide",
+   "site": "fair-notice",
+   "title": "The Landlord's Plain-English Guide to the New Renting Rules in England",
+   "who": "For landlords",
+   "line": "The same rules as this site, in one short book to read from start to finish: notices, rent increases, pets, arrears and the landlord register.",
+   "ebook_gbp": 4.99,
+   "paperback_gbp": 7.99,
+   "pages": ["", "landlord-checklist-renters-rights-act/", "rent-arrears-steps-for-landlords/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"],
+   "amazon_link": "",
+   "live_since": ""
+  },
+  {
+   "id": "employer-guide",
+   "site": "job-rights-check",
+   "title": "The Small Employer's Plain-English Guide to the Six-Month Rule",
+   "who": "For employers",
+   "line": "Unfair dismissal after 6 months, probation and a fair process, in one short book to read from start to finish.",
+   "ebook_gbp": 5.99,
+   "paperback_gbp": 8.99,
+   "pages": ["", "employers-unfair-dismissal-2027/"],
+   "amazon_link": "",
+   "live_since": ""
+  },
+  {
+   "id": "host-guide",
+   "site": "host-rules-check",
+   "title": "The Holiday-Let Host's Plain-English Guide to the Visitor Levy",
+   "who": "For hosts",
+   "line": "Scotland and Wales council by council, and England's plans, in one short book to read from start to finish.",
+   "ebook_gbp": 0,
+   "paperback_gbp": 0,
+   "pages": [""],
+   "amazon_link": "",
+   "live_since": ""
+  }
+ ]
+}

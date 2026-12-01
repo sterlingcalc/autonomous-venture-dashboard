@@ -11,6 +11,7 @@ import html
 import json
 import os
 import re
+import books  # the lab's books on Amazon: one box on the pages named in tools/books.config.json (tools/books.py)
 
 # The site has had its own address since 1 December 2026. It is still built into sites/host-rules-check/ in this
 # repository, and Cloudflare Pages shows that folder at the address below (see CLAUDE.md, "Own website addresses").
@@ -91,7 +92,7 @@ def page(path, title, desc, body, depth, script="", head="", not_found=False):
 <nav><a href="{up or './'}#lookup">Lookup</a><a href="{up or './'}#places">Places</a><a href="{up}visitor-levy-calculator/">Calculator</a><a href="{up}wales-visitor-levy-and-register/">Wales</a><a href="{up or './'}#guides">Guides</a></nav>
 </div></header>
 <main class="wrap">
-{body}
+{body}{books.at(SITE_ID, path, not_found)}
 </main>
 <footer><div class="wrap">
 <p><b>Host Rules Check</b> is a free, independent guide to visitor levies for people who let holiday homes, rooms and other places to stay in the UK. It is general information, not legal or tax advice, and it is not run by any council or government.</p>

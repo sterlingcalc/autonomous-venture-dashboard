@@ -4,6 +4,20 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 20:28 UTC: hourly run. The sites are ready for the day a book goes live on Amazon
+
+- **Nothing new from you, and nothing bought.** Every older line in the queue waits on a date, on Amazon's review or on your browser. Money checked against the ledger: money in £0.00, money out £12.60, lab capital left £487.40 (reserve £200 untouched), growth budget £0.00.
+- **What was built.** Both books are in Amazon's review. The day one can be bought, the lab types its Amazon address into one settings file (`tools/books.config.json`) and a "See the book on Amazon" box comes on:
+  - the landlords' book on the Fair Notice home page and the four guides written for landlords;
+  - the small employers' book on the Job Rights Check home page and the employers' page;
+  - the hosts' book (from 6 December) on the Host Rules Check home page.
+- **Nothing shows until then, and no page changed today.** The three sites were built again with the new code and came out exactly the same.
+- **Honest selling.** The box says the book is ours, that it was written with the help of AI, that it is not legal advice and that the site stays free. The link is a plain one: the build stops if an address carries a referral or tracking tag. It never goes on a page written for tenants or on the two sales pages.
+- **Tried** in a test browser with pretend Amazon addresses, at phone size, PC size and in the dark look, then built again with the real settings. Seven checks added (`python3 tools/books.test.py`).
+- **Also ready:** a draft of the dashboard card and Venture Guide for the book business (under `next_business.venture_card_draft` in `hq-state.json`), to be added the day the first book is live.
+- **Checks read:** the buying path check last passed at 18:35 UTC on both sites; the sales check at 19:01 UTC showed no orders. The evening page view count is the starting line for the advert tests, which begin on 2 December.
+- The rules are in `CLAUDE.md` under "Books on Amazon".
+
 ## 1 December 2026, about 20:13 UTC
 
 - **The investment section is off the app, as Tom asked.** His words in Claude: "Can we remove the investment section". Gone from the Home card and the Tax & Profit screen: the Investment Pot, its "Open Lightyear" button, the "Investing" part of the bar under "Where the profit goes" and the notes about it. The Tax & Profit screen now has three pots (tax, growth budget, safe to spend) with the lab capital card under them.

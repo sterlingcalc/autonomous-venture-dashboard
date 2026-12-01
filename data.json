@@ -1,10 +1,14 @@
 {
   "ui_version": 25,
-  "last_updated": "2026-12-01T20:13:14Z",
+  "last_updated": "2026-12-01T20:27:35Z",
   "total_profit_gbp": -12.6,
   "active_streams": 0,
   "working_on_now": "Morning review, 1 December. No sale yet: money earned so far £0.00, and Stripe shows no orders. Page views so far: Fair Notice 93, Job Rights Check 141. Nobody has pressed a buy button or taken a free sample yet. The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Nothing was bought today and the reserve is untouched. Today the lab stops piling new guides onto the two sites, makes the packs easier to find from the pages people do open, and starts a fourth site: Host Rules Check, which tells holiday-let hosts where a visitor levy applies and what they must do. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
+    {
+      "text": "Got the three websites ready for the day a book goes live on Amazon: a 'See the book on Amazon' box comes on by itself once the book can be bought. Nothing shows until then",
+      "time": "2026-12-01T20:27:35Z"
+    },
     {
       "text": "Took the investment section off the app, as you asked. The Tax & Profit screen now has three pots: tax, growth budget and safe to spend",
       "time": "2026-12-01T20:13:14Z"
@@ -998,7 +1002,7 @@
       "revenue_gbp": 0,
       "next_step": "No sale yet. 93 page views so far, 13 of them on the pack's sales page; the buy button has not been pressed. Next: a link to the free arrears letter on the landlord guides, then the first advert test, 2 to 8 December (£35 of Google search adverts in total).",
       "playbook": {
-        "updated": "2026-12-01T18:11:00Z",
+        "updated": "2026-12-01T20:27:35Z",
         "site": "https://fairnoticecheck.co.uk/",
         "what_it_does": "Fair Notice is a free website that helps people in England check an eviction notice or a rent increase against the renting rules that began on 1 May 2026. It is used by renters who have been handed a notice, and by landlords who want to get their dates right.",
         "how_it_makes_money": [
@@ -1139,7 +1143,8 @@
           "Sales: a buyer pays on Stripe's page and is sent to the download page, where the files unlock in their own browser. Nobody has to send anything. A sale is counted as money only once Stripe has paid it out to you. Since 1 December 2026 the sales check reads this site's Stripe account by itself every 15 minutes and shows paid sales on the dashboard.",
           "The advert test stops by itself: Google ends it at £35 of adverts or at the end of 8 December 2026, whichever comes first. The lab cannot see Google Ads from the cloud, so it reads the clicks and the cost in your browser whenever your laptop is on. A charge goes into the money record only once Google has really taken it.",
           "Every Monday a link check tries every link on the site. If an official page has gone or moved, the lab reads it at its new address and puts the link right.",
-          "A Facebook Page for Fair Notice (made 1 Dec 2026): one post on the landlord register is out, and four more go out by themselves on 3, 8, 10 and 15 December."
+          "A Facebook Page for Fair Notice (made 1 Dec 2026): one post on the landlord register is out, and four more go out by themselves on 3, 8, 10 and 15 December.",
+          "The landlords' book is in Amazon's review (sent 1 December 2026). The day it can be bought, a 'See the book on Amazon' box comes on by itself on the home page and four landlord guides. Nothing has been earned from the book."
         ],
         "what_you_need_to_do": [
           "Sign in to Facebook in Chrome on your laptop, so the lab can make this site's Facebook Page. It was still signed out when the lab looked at about 04:40 on 1 December. Then press 'Mark as done'.",
@@ -1207,7 +1212,7 @@
       "revenue_gbp": 0,
       "next_step": "No sale yet. 141 page views so far, 10 of them on the kit's sales page; the buy button has not been pressed. Next: a link to the free sample letter under the checker's result, then the first advert test, 2 to 8 December (£35 of Google search adverts in total).",
       "playbook": {
-        "updated": "2026-12-01T18:11:00Z",
+        "updated": "2026-12-01T20:27:35Z",
         "site": "https://jobrightscheck.co.uk/",
         "what_it_does": "Job Rights Check is a free website with calculators and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, how probation periods fit with them, the steps for dismissing someone fairly, the time limit for making a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. It is used by people who have lost a job, are being made redundant, are off sick, are leaving a job, are having or adopting a child, want to check their holiday or their pay, or are in their first two years in a job, and by small employers who want to get their dates and sums right.",
         "how_it_makes_money": [
@@ -1418,7 +1423,8 @@
           "Sales: a buyer pays on Stripe's page and is sent to the download page, where the files unlock in their own browser. Nobody has to send anything. A sale is counted as money only once Stripe has paid it out to you. Since 1 December 2026 the sales check reads this site's Stripe account by itself every 15 minutes and shows paid sales on the dashboard.",
           "The advert test stops by itself: Google ends it at £35 of adverts or at the end of 8 December 2026, whichever comes first. The lab cannot see Google Ads from the cloud, so it reads the clicks and the cost in your browser whenever your laptop is on. A charge goes into the money record only once Google has really taken it.",
           "LinkedIn: posts you have approved are lined up in LinkedIn's own scheduler, so they go out even when your laptop is off. New posts are shown to you first.",
-          "Every Monday a link check tries every link on the site. If an official page has gone or moved, the lab reads it at its new address and puts the link right."
+          "Every Monday a link check tries every link on the site. If an official page has gone or moved, the lab reads it at its new address and puts the link right.",
+          "The small employers' book is in Amazon's review (sent 1 December 2026). The day it can be bought, a 'See the book on Amazon' box comes on by itself on the home page and the employers' page. Nothing has been earned from the book."
         ],
         "what_you_need_to_do": [
           "If a buyer replies to their receipt asking for their money back within 14 days, refund it in Stripe, or ask the lab to do it in your browser.",
@@ -1486,7 +1492,7 @@
       "revenue_gbp": 0,
       "next_step": "Live at https://hostrulescheck.co.uk/ since 1 December 2026, with 33 pages. Nothing to sell yet, on purpose: first see whether hosts read it.",
       "playbook": {
-        "updated": "2026-12-01T19:39:43Z",
+        "updated": "2026-12-01T20:27:35Z",
         "site": "https://hostrulescheck.co.uk/",
         "what_it_does": "Host Rules Check is a free website that tells people who let holiday accommodation whether their area charges a visitor levy, when it starts, which bookings count and what they must do. It is used by owners of holiday cottages, flats, spare rooms, B&Bs, guest houses and campsites in Scotland and Wales, where the first levies have started or start in 2027.",
         "how_it_makes_money": [
@@ -1646,7 +1652,8 @@
           "Google has been given the list of pages and asked to list the home page and the Glasgow guide (1 December 2026). Neither was on Google yet.",
           "Every Monday a link check tries every link on the site. If an official page has gone or moved, the lab reads it at its new address and puts the link right.",
           "Shown at its own address, hostrulescheck.co.uk, by Cloudflare Pages (free plan, in your Cloudflare account). Each change to the site is uploaded there by itself. A visitor on the old shared address is sent on to the same page at the new one.",
-          "On 18 December the lab reads the Argyll and Bute and Perth and Kinross pages again, because both councils are due to look at their consultations in December."
+          "On 18 December the lab reads the Argyll and Bute and Perth and Kinross pages again, because both councils are due to look at their consultations in December.",
+          "A book for hosts is written and goes to Amazon from 6 December 2026. The day it can be bought, a 'See the book on Amazon' box comes on by itself on the home page. Nothing has been earned from the book."
         ],
         "what_you_need_to_do": [
           "Nothing right now."
@@ -1789,13 +1796,13 @@
     }
   ],
   "queue": [
-    "WAITING for Amazon's review (up to 72 hours): both books, e-book and paperback, were sent to Amazon for publishing on 1 December. Once they are live, the lab links to them from the Fair Notice and Job Rights Check sites. Book 3 follows from 6 December (Amazon's weekly limit).",
+    "WAITING for Amazon's review (up to 72 hours): both books, e-book and paperback, were sent to Amazon for publishing on 1 December. Once they are live, the lab links to them from the Fair Notice and Job Rights Check sites. Book 3 follows from 6 December (Amazon's weekly limit). The link on the sites is ready and switched off: it comes on the day a book can be bought.",
     "WAITING until 18 December: Host Rules Check: read the Argyll and Bute and Perth and Kinross pages again, because both councils are due to look at their consultations in December. Twelve more Scottish councils are still to be read",
     "WAITING until 11 December: Host Rules Check: read Fife's page again for its consultation dates, and look for newer news from four other councils",
     "WAITING until your browser is free: Host Rules Check, read Highland's independent Economic Impact Assessment (it only opens in a real browser) and add what it found to the Highland guide before the consultation closes on 10 December.",
     "WAITING until the 7 December review: Job Rights Check: a page on whistleblowing at work",
     "WAITING until the 7 December review: Job Rights Check: read four more Acas pages and add them to the bullying and harassment guide",
-    "Venue Duty Check: next pages, one at a time: village halls, churches, pubs and clubs, and big one-off events",
+    "WAITING until the 7 December review: Venue Duty Check: no more new pages until the review shows whether the site is being read (the pages for village halls, churches and events are out)",
     "WAITING until 5 January 2027: Venue Duty Check: read the regulator's page again for the exact start day",
     "WAITING until 28 February 2027: Venue Duty Check: are its pages being read? If not, stop adding pages",
     "Advert tests: both run 2 to 8 December 2026. Whenever your laptop is on, the lab reads the clicks and the cost in Google Ads and the sales in Stripe, and after 8 December it writes up what each test cost and sold",

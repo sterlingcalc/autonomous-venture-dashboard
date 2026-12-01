@@ -924,12 +924,6 @@
   ],
   "needs_input": [
     {
-      "id": "kdp-sign-in",
-      "title": "Sign in to Amazon KDP in Chrome on your laptop, so the lab can load the first book",
-      "detail": "Thank you for making the KDP account. When the lab opened KDP in your Chrome it showed Amazon's sign-in page, so the lab could not go further. Open the link in Chrome on the laptop and sign in, and finish Amazon's name, tax and bank pages if it asks: those are yours to type. Then press 'Mark as done' and the lab loads the books the next time your laptop is on. Three are ready now: for landlords, for small employers and for holiday-let hosts.",
-      "link": "https://kdp.amazon.com/"
-    },
-    {
       "id": "facebook-sign-in-2",
       "title": "Facebook is still signed out in Chrome on your laptop",
       "detail": "The lab opened Facebook in your Chrome at about 04:40 on 1 December and it still showed the sign-in page, so the Fair Notice page is not made yet. On your question: yes, as far as the lab knows one personal Facebook account can look after several Pages, one for each business, and each Page shows its own name, not yours. Open the link in Chrome on the laptop and sign in, then press 'Mark as done'. If you would rather not use Facebook for this, say so in Claude and the lab will pick another place.",

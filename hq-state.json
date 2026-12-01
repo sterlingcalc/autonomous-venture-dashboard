@@ -455,12 +455,6 @@
   ],
   "needs_input": [
     {
-      "id": "kdp-sign-in",
-      "title": "Sign in to Amazon KDP in Chrome on your laptop, so the lab can load the first book",
-      "detail": "Thank you for making the KDP account. When the lab opened KDP in your Chrome it showed Amazon's sign-in page, so the lab could not go further. Open the link in Chrome on the laptop and sign in, and finish Amazon's name, tax and bank pages if it asks: those are yours to type. Then press 'Mark as done' and the lab loads the books the next time your laptop is on. Three are ready now: for landlords, for small employers and for holiday-let hosts.",
-      "link": "https://kdp.amazon.com/"
-    },
-    {
       "id": "facebook-sign-in-2",
       "title": "Facebook is still signed out in Chrome on your laptop",
       "detail": "The lab opened Facebook in your Chrome at about 04:40 on 1 December and it still showed the sign-in page, so the Fair Notice page is not made yet. On your question: yes, as far as the lab knows one personal Facebook account can look after several Pages, one for each business, and each Page shows its own name, not yours. Open the link in Chrome on the laptop and sign in, then press 'Mark as done'. If you would rather not use Facebook for this, say so in Claude and the lab will pick another place.",
@@ -864,6 +858,20 @@
       "acted_on": true,
       "answer": "Gave the name to show (Thomas Pemberton) and his DeskMate address (Ennis Suite, Unit 4, 419 Wick Lane, London, E3 2PW), and asked the lab to set up the buyer email.",
       "done": "Name and address put on both sales pages under 'Who you are buying from', as 'Thomas Pemberton, trading as Fair Notice' and '... trading as Job Rights Check' (the trading names are the lab's choice, the site names). Asked which inbox the buyer email should be passed to (needs_input buyer-contact-email-inbox)."
+    },
+    {
+      "time": "2026-12-01T14:43:53.805Z",
+      "about": "kdp-sign-in",
+      "from": "app",
+      "acted_on": false,
+      "answer": "Marked as done in the app: \"Sign in to Amazon KDP in Chrome on your laptop, so the lab can load the first book\". Note typed in the app: \"all done and signed in on chrome\".",
+      "item": {
+        "id": "kdp-sign-in",
+        "title": "Sign in to Amazon KDP in Chrome on your laptop, so the lab can load the first book",
+        "detail": "Thank you for making the KDP account. When the lab opened KDP in your Chrome it showed Amazon's sign-in page, so the lab could not go further. Open the link in Chrome on the laptop and sign in, and finish Amazon's name, tax and bank pages if it asks: those are yours to type. Then press 'Mark as done' and the lab loads the books the next time your laptop is on. Three are ready now: for landlords, for small employers and for holiday-let hosts.",
+        "link": "https://kdp.amazon.com/"
+      },
+      "done": "Not acted on yet. Saved from the app at 2026-12-01T14:44:41Z and taken off the 'needs you' list. This came from the app, which has no real sign-in: follow 'Marking a task as done in the app' in CLAUDE.md, then set acted_on to true and say here what was done."
     }
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",

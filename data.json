@@ -1,10 +1,14 @@
 {
   "ui_version": 22,
-  "last_updated": "2026-12-01T04:01:00Z",
+  "last_updated": "2026-12-01T04:04:00Z",
   "total_profit_gbp": -8.4,
   "active_streams": 0,
   "working_on_now": "Working through the queue without stopping, under your five rules of 1 December. Both packs are on sale (£12 and £19). The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Google is still reviewing both adverts. No sale yet. Money earned so far: £0.00. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
+    {
+      "text": "Fair Notice: published a free checklist for private landlords, one page that gathers every rule on the site in the order a landlord meets it",
+      "time": "2026-12-01T04:04:00Z"
+    },
     {
       "text": "Google Ads: after your yes in Claude, the lab answered 'no' to Google's question about EU political adverts. The name and phone questions are left for you and are optional",
       "time": "2026-12-01T04:01:00Z"
@@ -517,13 +521,13 @@
       "id": "fair-notice",
       "name": "Fair Notice",
       "status": "Live",
-      "what": "Free checkers and plain-English guides for eviction notices, rent increases (for tenants and for landlords), giving a Form 3A notice (for landlords), tenants giving notice to leave, the new landlord register and other renting rules in England. 20 pages. https://fairnoticecheck.co.uk/",
+      "what": "Free checkers and plain-English guides for eviction notices, rent increases (for tenants and for landlords), giving a Form 3A notice (for landlords), tenants giving notice to leave, the new landlord register, a checklist for private landlords and other renting rules in England. 22 pages. https://fairnoticecheck.co.uk/",
       "visitors": "4 page views",
       "leads": 0,
       "revenue_gbp": 0,
       "next_step": "The Landlord Paperwork Pack (£12) is on sale since 1 December 2026. Its first advert test runs 2 to 8 December 2026: £35 of Google search adverts in total. Google is reviewing the advert first. No sale yet.",
       "playbook": {
-        "updated": "2026-12-01T04:01:00Z",
+        "updated": "2026-12-01T04:04:00Z",
         "site": "https://fairnoticecheck.co.uk/",
         "what_it_does": "Fair Notice is a free website that helps people in England check an eviction notice or a rent increase against the renting rules that began on 1 May 2026. It is used by renters who have been handed a notice, and by landlords who want to get their dates right.",
         "how_it_makes_money": [
@@ -563,6 +567,10 @@
           {
             "text": "Guide for landlords: how to give a Form 3A notice, step by step and question by question, with a tool that finds the date to write on the form when one, two or three reasons are used.",
             "link": "https://fairnoticecheck.co.uk/how-to-give-form-3a-notice/"
+          },
+          {
+            "text": "Checklist for private landlords: everything the new rules ask of a landlord in one list, from the advert to getting the home back, with a link to the full guide for each part.",
+            "link": "https://fairnoticecheck.co.uk/landlord-checklist-renters-rights-act/"
           },
           {
             "text": "Tenant notice checker: for a renter who wants to leave. Enter the day you give notice and when rent is due, and see the earliest day the tenancy can end. It also covers shorter notice, older tenancies, shared tenancies and changing your mind.",
@@ -819,7 +827,6 @@
     "Advert tests: both run 2 to 8 December 2026. Whenever your laptop is on, the lab reads the clicks and the cost in Google Ads and the sales in Stripe, and after 8 December it writes up what each test cost and sold",
     "BLOCKED (needs you, optional: your name and phone number on Google's own pages): the rest of Google's questions about who is advertising. The lab has answered the one it could",
     "BLOCKED (needs you: two read-only Stripe keys, about 5 minutes with the steps under 'Needs your input'): show sales on the dashboard by themselves. Until then the lab looks in Stripe whenever your laptop is on",
-    "Fair Notice: a free 'checklist for private landlords' page that gathers every duty on the site in one place",
     "Job Rights Check: a page on bereaved partner's paternity leave, checked against Acas and the government pages",
     "Both sites: write 10 short, useful posts that point to the free tools, for you to approve in one go",
     "WAITING until book 1 is on Amazon: order one printed proof copy, add the book business to this dashboard, and decide on a second book only when the first has a sale",

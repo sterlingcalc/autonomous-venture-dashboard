@@ -1952,6 +1952,162 @@ $('advgo').addEventListener('click',function(){
         "sources": [(SRC_BIDDING, "Rental bidding"),
                     (SRC_TENANTS, "Renters' Rights Act: overview for tenants")],
     },
+    {
+        "path": "landlord-checklist-renters-rights-act/",
+        "short": "Checklist for private landlords",
+        "card": "Everything the new renting rules ask of a private landlord, in the order you meet it, from the advert to getting the home back. Each part links to its full guide.",
+        "title": "Renters' Rights Act checklist for private landlords in England",
+        "desc": "A plain-English checklist of what the renting rules that began on 1 May 2026 ask of a private landlord in England: adverts, money up front, the register, pets, rent increases, arrears and getting a home back.",
+        "h1": "Renters' Rights Act: a checklist for private landlords",
+        "lead": "The renting rules in England changed on 1 May 2026. This page puts what they ask of a private landlord into one list, in the order you meet it, from advertising the home to getting it back. Each part links to the full guide.",
+        "checked": "30 November and 1 December 2026",
+        "checked_iso": "2026-12-01",
+        "facts": [("Adverts", "One exact rent, and no offers above it"),
+                  ("Rent increases", "Form 4A, once a year at most, 2 months' notice"),
+                  ("Getting a home back", "Form 3A with a legal reason, then a court"),
+                  ("Landlord register", "Opens 15 December 2026, one region at a time")],
+        "tool": "",
+        "js": "",
+        "body": f"""
+<p>Nothing on this page is new. Every line comes from one of the guides on this site, and each guide links to the GOV.UK page it was checked against. Use this page as a list to work down, and open the guide when a line applies to you.</p>
+
+<h2>1. When you advertise the home</h2>
+<ul>
+<li><b>Put one exact rent on every written advert.</b> That includes online listings and social media posts. A price range is not allowed.</li>
+<li><b>Turn down any offer above the advertised rent</b>, even if the person offers without being asked. Do not ask for more, and do not tell people that other offers have come in.</li>
+<li><b>Make sure your letting agent does the same.</b> The rule covers them too.</li>
+<li><b>Keep a copy of the advert</b> and of the signed tenancy agreement, in case the council asks.</li>
+<li>The local council can fine a landlord up to £7,000 for a first offence.</li>
+</ul>
+<p>Full guide: <a href="../rental-bidding-ban/">the ban on rental bidding</a>.</p>
+
+<h2>2. Money before the tenant moves in</h2>
+<ul>
+<li><b>Take no rent before the tenancy agreement is signed</b> by you and the tenant. This covers your letting agent too.</li>
+<li><b>After signing, ask for no more than one month's rent</b> before the tenancy starts, or 28 days' rent if rent is not paid monthly. The government's guide gives two exceptions, both for council-arranged, social or supported housing.</li>
+<li><b>A holding deposit</b> can be up to one week's rent.</li>
+<li><b>A tenancy deposit</b> can be up to 5 weeks' rent, or up to 6 weeks' rent if the rent for the year is £50,000 or more.</li>
+<li><b>Protect the tenancy deposit</b> in a government-approved scheme. This matters later too: for most reasons, a court only makes a possession order if the deposit has been dealt with properly.</li>
+</ul>
+<p>Full guide, with a tool that works out the limits for your rent: <a href="../rent-in-advance-rules/">rent in advance and deposits</a>.</p>
+
+<h2>3. The tenancy itself</h2>
+<ul>
+<li><b>Tenancies no longer have an end date.</b> There is no fixed term. Older tenancies became assured periodic tenancies on 1 May 2026.</li>
+<li><b>A tenant can leave by giving 2 months' notice in writing.</b> The most notice you can ask a tenant for is 2 months.</li>
+<li><b>You cannot tell the tenant how to give notice.</b> A letter, email or text is enough.</li>
+<li><b>A shorter notice period, or an earlier end, has to be agreed in writing.</b></li>
+<li><b>If the tenant changes their mind</b> after giving notice, they can stay only if you agree in writing.</li>
+<li>For a tenancy that began before 1 May 2026, the notice a tenant gives can depend on what the old agreement says. The guide below sets out each case.</li>
+</ul>
+<p>Full guide: <a href="../tenant-notice-to-leave/">a tenant giving notice to leave</a>.</p>
+
+<h2>4. The landlord register</h2>
+<ul>
+<li><b>Find your region's dates.</b> The "Register your rental property" service opens on 15 December 2026 in the West Midlands, then one region at a time. Each region has a 3-month window. The region depends on the council area the rented home is in, not where you live.</li>
+<li><b>Every private landlord must be registered from 15 November 2027.</b></li>
+<li><b>Budget for the fee.</b> £65 a year for each property, with a smaller first payment during the roll-out. Registering yourself as a landlord is free.</li>
+<li><b>Get the paperwork together:</b> evidence of the gas safety certificate if the home has gas, of the electrical safety certificate and of the Energy Performance Certificate, information about the tenancy including the rent, and any licences. You can give these when you register or within 28 days afterwards.</li>
+<li><b>Start the registration yourself</b>, even if you use a letting agent. You are responsible for it.</li>
+<li>The penalty for not registering is up to £7,000. For knowingly or recklessly giving false or misleading information it is up to £40,000.</li>
+</ul>
+<p>Full guide, with a tool that finds your sign-up dates and first fee: <a href="../landlord-register/">the landlord register</a>.</p>
+
+<h2>5. If a tenant asks to keep a pet</h2>
+<ul>
+<li><b>Answer in writing within 28 days</b>, even if the answer is no.</li>
+<li><b>Need to know more about the pet?</b> Ask within the 28 days. Once the tenant has sent the details, you have the rest of the 28 days or 7 more days, whichever is later.</li>
+<li><b>You cannot say no without a fair reason.</b> If you refuse, give your reason, and make sure it is about this pet and this home. The guide lists reasons that may be fair and reasons that usually are not.</li>
+<li><b>Check your own lease.</b> If you are a leaseholder you may need the freeholder's permission.</li>
+<li><b>A yes cannot be taken back.</b></li>
+<li>The government's guide does not mention any extra deposit for a pet. You can keep money from the deposit to cover repairs for pet damage, but you cannot claim twice for the same damage.</li>
+</ul>
+<p>Full guide: <a href="../can-landlord-refuse-pet/">pet requests</a>.</p>
+
+<h2>6. If you want to put the rent up</h2>
+<ul>
+<li><b>Talk to your tenant first.</b> GOV.UK says you should discuss any increase with them.</li>
+<li><b>Always use Form 4A</b>, even if you and the tenant have already agreed the new rent.</li>
+<li><b>Once a year at most</b>, and not in the first 52 weeks of the tenancy.</li>
+<li><b>Give at least 2 months' notice.</b> The new rent has to start at the beginning of a rent period.</li>
+<li><b>Choose a rent you can back up.</b> A tenant who thinks it is above the market rent can ask the First-tier Tribunal to decide. Keep a note of rents for similar homes nearby.</li>
+<li><b>Keep proof</b> of how and when the tenant got the form.</li>
+<li><b>Agreed an increase under a rent review clause before 1 May 2026?</b> GOV.UK says that if it takes effect after 1 May 2026 it will not apply. Use Form 4A instead.</li>
+</ul>
+<p>Full guide, with a tool that finds the earliest start date: <a href="../how-to-increase-rent-form-4a/">how to put the rent up with Form 4A</a>. For the tenant's side, see <a href="../challenge-rent-increase/">challenging a rent increase</a>.</p>
+
+<h2>7. If the rent is not paid</h2>
+<ul>
+<li><b>Try a managed payment first.</b> If the tenant gets Universal Credit you can ask the Department for Work and Pensions to pay the rent part straight to you. For Housing Benefit, ask the local council.</li>
+<li><b>Know the three reasons.</b> Ground 8 needs at least 3 months' rent to be owed (13 weeks' if rent is paid weekly or fortnightly), both on the day the notice is given and on the day of the court hearing. Ground 10 covers any rent that is owed and Ground 11 covers rent that is often paid late: for these two the court decides whether an order is reasonable. Each of the three needs at least 4 weeks' notice.</li>
+<li><b>Universal Credit delays do not count.</b> Rent owed only because a Universal Credit payment has not arrived does not count towards Ground 8.</li>
+<li><b>Keep proof of the rent owed</b>, such as bank statements.</li>
+<li><b>Breathing space.</b> If you have been told that your tenant is in a breathing space (a legal pause on debts), the form's guidance says not to use Form 3A for rent arrears unless a court has given you permission.</li>
+</ul>
+<p>Full guide, with a check of the 3 months' rent test: <a href="../rent-arrears-eviction/">eviction for rent arrears</a>.</p>
+
+<h2>8. If you want the home back</h2>
+<ul>
+<li><b>A section 21 "no-fault" notice can no longer be given</b>, even if the tenancy agreement says it can.</li>
+<li><b>Use Form 3A and name a legal reason.</b> There are {len(grounds)} reasons, called grounds, each with its own notice period, from none to 4 months.</li>
+<li><b>Selling or moving in</b> (Grounds 1A and 1) needs at least 4 months' notice and cannot be used until 12 months after the tenancy started.</li>
+<li><b>Some reasons only work if the tenant was told in advance</b> that the reason might be used. The government's guide names Grounds 2ZA, 2ZB, 4A and 5C.</li>
+<li><b>Copy the full legal wording of each ground</b> into question 4.2, and explain in question 4.3 why you can use it.</li>
+<li><b>Using more than one reason?</b> Wait until the longest notice period has run out.</li>
+<li><b>Give a copy to each tenant</b> named in the tenancy agreement, and record how and when you served it.</li>
+</ul>
+<p>Full guides: <a href="../how-to-give-form-3a-notice/">how to give a Form 3A notice</a>, with a tool that finds the date for question 2.1, and the <a href="../eviction-notice-checker/">notice period for every reason</a>. See also <a href="../landlord-selling-eviction/">selling</a>, <a href="../landlord-moving-in-eviction/">moving in</a> and <a href="../section-21-notice-still-valid/">old section 21 notices</a>.</p>
+
+<h2>9. After the notice</h2>
+<ul>
+<li><b>The tenant does not have to leave</b> during the notice period, or when it ends. If they stay, you have to apply to a court for a possession order.</li>
+<li><b>Never remove a tenant yourself.</b> GOV.UK says illegal eviction is a criminal offence that can lead to a prison sentence.</li>
+<li><b>Apply to court in time.</b> The notice normally lasts 12 months from the day it was served.</li>
+<li><b>Bring your proof.</b> The court needs a copy of the notice, and you have to show that you gave it correctly.</li>
+<li><b>Have the deposit in order.</b> For most reasons, a court only makes a possession order if a deposit you took has been protected with the required information given to the tenant, or has been returned, or a dispute about it has been settled. This does not apply to Grounds 7A and 14.</li>
+</ul>
+<p>Full guide: <a href="../how-to-give-form-3a-notice/">step 7 of the Form 3A guide</a>, which also gives the court fees we read on GOV.UK.</p>
+
+<h2>Papers worth keeping from day one</h2>
+<p>Our tip, not a rule: the guides above keep coming back to the same few papers. Keeping them in one place saves time later.</p>
+<ul>
+<li>the advert, and the signed tenancy agreement</li>
+<li>the tenancy deposit's protection details</li>
+<li>a pet request and your written answer</li>
+<li>a note of rents for similar homes, each time you propose a new rent</li>
+<li>a record of how and when you gave each form or notice</li>
+<li>bank statements or other proof, if rent is owed</li>
+<li>the certificates the register asks for evidence of: gas safety if the home has gas, electrical safety and the Energy Performance Certificate</li>
+</ul>
+
+<h2>What this checklist does not cover</h2>
+<ul>
+<li>It only covers the subjects this site has guides on. A landlord has other legal duties that are not on this page.</li>
+<li>It is for private renting in England. The rules are different in Wales, Scotland and Northern Ireland, and for social housing.</li>
+<li>It is general information, not legal advice. If a lot is at stake, speak to a solicitor or a landlord association.</li>
+</ul>
+""",
+        "faq": [("Can a landlord still give a section 21 notice?",
+                 "No. Since 1 May 2026 a private landlord in England cannot give a section 21 notice, even if the tenancy agreement says they can. A landlord who wants a home back has to use Form 3A and name a legal reason."),
+                ("How often can a landlord put the rent up?",
+                 "Once a year at most, and not in the first 52 weeks of a tenancy. The landlord has to use Form 4A and the tenant must have it at least 2 months before the new rent starts."),
+                ("How much rent in advance can a landlord ask for?",
+                 "None before the tenancy agreement is signed. After it is signed, usually no more than one month's rent before the tenancy starts, or 28 days' rent if rent is not paid monthly."),
+                ("When does a landlord have to join the register?",
+                 "The Register your rental property service opens on 15 December 2026 in the West Midlands and then one region at a time, with a 3-month window for each region. Every private landlord must be registered from 15 November 2027."),
+                ("Can a landlord refuse a pet?",
+                 "Not without a fair reason. The tenant has to ask in writing, and the landlord has 28 days to answer in writing. If the answer is no, the landlord should explain why.")],
+        "sources": [(SRC_BIDDING, "Rental bidding"),
+                    (SRC_ADVANCE, "Rent in advance and deposits"),
+                    (SRC_LEAVE, "If your tenant wants to leave"),
+                    (SRC_REGISTER, "Register your rental property service: guidance for landlords"),
+                    (SRC_PETS, "If a tenant wants a pet to live with them"),
+                    (SRC_L_RENT, "Rent increases: a guide for landlords"),
+                    (SRC_FORMS_PAGE, "Assured tenancy forms"),
+                    (SRC_REPOSSESS, "Repossessing your privately rented property after 1 May 2026"),
+                    (SRC_GROUNDS, "Grounds for possession: guidance for landlords and letting agents"),
+                    (SRC_NOTICE, "Giving notice to evict tenants")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -1998,6 +2154,7 @@ home = f"""
 {('<h2 id="landlords">For landlords</h2>' + chr(10) + '<div class="tools">' + chr(10) + shop.home_card(SITE_ID) + chr(10) + '</div>' + chr(10)) if shop.on_sale(SITE_ID) else ""}
 <h2>Who is this for?</h2>
 <p>Private tenants who have had a notice and want to know where they stand, and landlords who want to get their dates right before sending one. It covers private renting in England only.</p>
+<p>Landlords: start with the <a href="landlord-checklist-renters-rights-act/">checklist for private landlords</a>, which puts every rule on this site in one list.</p>
 <p>Worried about your job? Our sister site <a href="https://jobrightscheck.co.uk/">Job Rights Check</a> has a free checker for the unfair dismissal rule that changes on 1 January 2027.</p>
 """
 page("", "Fair Notice: free eviction notice and rent increase checkers for England",

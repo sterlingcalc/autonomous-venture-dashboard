@@ -4,6 +4,16 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (Fair Notice: a checklist for private landlords, 04:04 UTC)
+
+- **Published 1 new page:** "Renters' Rights Act: a checklist for private landlords" at https://fairnoticecheck.co.uk/landlord-checklist-renters-rights-act/
+- **What it is:** everything the new renting rules ask of a private landlord, in one list and in the order a landlord meets it: the advert, money before move-in, the tenancy, the landlord register, pet requests, rent increases, unpaid rent, getting the home back and what happens after a notice. Each part links to its full guide.
+- **No new facts.** Every line was taken from a guide already on the site, and the page says so. It ends by saying plainly what it does not cover.
+- **Why:** landlords are the people who buy the £12 pack, and until now the site had no single page written for them to land on. The pack's box shows on this page like every other.
+- **Linked** from the home page and from "More guides" on every other page. The site now has 22 pages in its page list.
+- **Next in the queue:** a Job Rights Check page on bereaved partner's paternity leave, then a batch of 10 short posts for you to approve.
+- Nothing was bought. Lab capital left: £491.60. Money earned so far: £0.00.
+
 ## 2026-12-01 (Google's advertiser questions and the Amazon account: your two answers in Claude, 04:01 UTC)
 
 - **You tapped yes on both questions in Claude** (03:54 and 03:55 UTC).

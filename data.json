@@ -950,7 +950,7 @@
       "name": "Fair Notice",
       "status": "Live",
       "what": "Free checkers and plain-English guides for eviction notices, rent increases (for tenants and for landlords), giving a Form 3A notice (for landlords), tenants giving notice to leave, the new landlord register, a checklist for private landlords, protecting a tenancy deposit and other renting rules in England. 24 pages. https://fairnoticecheck.co.uk/",
-      "visitors": "104 page views",
+      "visitors": "106 page views",
       "leads": 0,
       "revenue_gbp": 0,
       "next_step": "No sale yet. 93 page views so far, 13 of them on the pack's sales page; the buy button has not been pressed. Next: a link to the free arrears letter on the landlord guides, then the first advert test, 2 to 8 December (£35 of Google search adverts in total).",
@@ -1106,16 +1106,16 @@
         ]
       },
       "page_views": {
-        "updated": "2026-12-01T12:42:45Z",
-        "total": 104,
+        "updated": "2026-12-01T14:47:43Z",
+        "total": 106,
         "top": [
           {
             "page": "home",
-            "views": 22
+            "views": 23
           },
           {
             "page": "landlord-pack",
-            "views": 16
+            "views": 17
           },
           {
             "page": "eviction-notice-checker",
@@ -1373,14 +1373,14 @@
           "Later: when there are enough visitors for adverts, you will be asked to sign in to an advert account and add your payout details. The request will show under 'Needs your input'."
         ]
       },
-      "visitors": "179 page views",
+      "visitors": "184 page views",
       "page_views": {
-        "updated": "2026-12-01T12:43:42Z",
-        "total": 179,
+        "updated": "2026-12-01T14:48:26Z",
+        "total": 184,
         "top": [
           {
             "page": "home",
-            "views": 37
+            "views": 39
           },
           {
             "page": "unfair-dismissal-checker",
@@ -1396,7 +1396,7 @@
           },
           {
             "page": "employment-tribunal-time-limit-calculator",
-            "views": 6
+            "views": 7
           }
         ],
         "note": "Page views since counting began on 30 November 2026. These are pages opened, not people, and some search engine robots are counted too.",
@@ -1656,11 +1656,28 @@
           "Nothing right now."
         ]
       },
-      "visitors": "0 page views",
+      "visitors": "12 page views",
       "page_views": {
-        "updated": "2026-12-01T12:44:23Z",
-        "total": 0,
-        "top": [],
+        "updated": "2026-12-01T14:49:05Z",
+        "total": 12,
+        "top": [
+          {
+            "page": "home",
+            "views": 4
+          },
+          {
+            "page": "martyns-law-how-to-count-people",
+            "views": 3
+          },
+          {
+            "page": "martyns-law-standard-tier-what-to-do",
+            "views": 3
+          },
+          {
+            "page": "martyns-law-start-date",
+            "views": 2
+          }
+        ],
         "note": "Page views since counting began on 30 November 2026. These are pages opened, not people, and some search engine robots are counted too."
       }
     }

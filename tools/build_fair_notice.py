@@ -203,7 +203,7 @@ GUIDES = [
 
 <h2>If you are a landlord</h2>
 <ul>
-<li><b>Try a managed payment first.</b> If the tenant gets Universal Credit you can ask the Department for Work and Pensions to pay the rent part straight to you. For Housing Benefit, ask the local council.</li>
+<li><b>Try a managed payment first.</b> If the tenant gets Universal Credit you can ask the Department for Work and Pensions to pay the rent part straight to you: see <a href="../universal-credit-rent-arrears/">Universal Credit and rent arrears</a>. For Housing Benefit, ask the local council.</li>
 <li><b><a href="../how-to-give-form-3a-notice/">Use Form 3A</a></b> and name every reason you are relying on. A notice can list more than one. Remember that Ground 8 falls away if the arrears drop below the level before the hearing.</li>
 <li><b>Keep proof</b> of the rent owed, such as bank statements, and proof of how and when you gave the notice.</li>
 {DEPOSIT}
@@ -702,6 +702,9 @@ SRC_RTR_GUIDE = "https://www.gov.uk/government/publications/landlords-guide-to-r
 SRC_RTR = "https://www.gov.uk/check-tenant-right-to-rent-documents"  # no date shown, read 1 December 2026
 SRC_RTR_HOW = "https://www.gov.uk/check-tenant-right-to-rent-documents/how-to-check"
 SRC_RTR_FURTHER = "https://www.gov.uk/check-tenant-right-to-rent-documents/further-checks"
+SRC_UC_LL = "https://www.gov.uk/government/publications/universal-credit-and-landlords/universal-credit-and-rented-housing-guide-for-landlords"  # updated 10 June 2026, read 1 December 2026
+SRC_UC_APA = "https://www.gov.uk/government/publications/universal-credit-alternative-payment-arrangements/alternative-payment-arrangements"  # updated 3 December 2025, read 1 December 2026
+SRC_UC_DRP = "https://directpayment.universal-credit.service.gov.uk/"  # the Apply for a Direct Rent Payment service, as linked from the guide
 
 # Landlord register: the 9 regions and their 3-month sign-up windows, read from the GOV.UK guidance
 # (table "region registration periods") on the CHECKED date. Each row: region, first day, last day.
@@ -2276,7 +2279,7 @@ $('depgo').addEventListener('click',function(){
 
 <h2>7. If the rent is not paid</h2>
 <ul>
-<li><b>Try a managed payment first.</b> If the tenant gets Universal Credit you can ask the Department for Work and Pensions to pay the rent part straight to you. For Housing Benefit, ask the local council.</li>
+<li><b>Try a managed payment first.</b> If the tenant gets Universal Credit you can ask the Department for Work and Pensions to pay the rent part straight to you: see <a href="../universal-credit-rent-arrears/">Universal Credit and rent arrears</a>. For Housing Benefit, ask the local council.</li>
 <li><b>Know the three reasons.</b> Ground 8 needs at least 3 months' rent to be owed (13 weeks' if rent is paid weekly or fortnightly), both on the day the notice is given and on the day of the court hearing. Ground 10 covers any rent that is owed and Ground 11 covers rent that is often paid late: for these two the court decides whether an order is reasonable. Each of the three needs at least 4 weeks' notice.</li>
 <li><b>Universal Credit delays do not count.</b> Rent owed only because a Universal Credit payment has not arrived does not count towards Ground 8.</li>
 <li><b>Keep proof of the rent owed</b>, such as bank statements.</li>
@@ -4067,6 +4070,120 @@ $('rtgo2').addEventListener('click',function(){
                     (SRC_RTR_HOW, "Check your tenant's right to rent: how to do a check"),
                     (SRC_RTR_FURTHER, "Check your tenant's right to rent: further checks")],
     },
+    {
+        "path": "universal-credit-rent-arrears/",
+        "short": "Universal Credit and rent arrears",
+        "card": "For landlords: when you can ask for the rent to be paid to you direct, the 2-month and 1-month arrears rules, deductions of up to 15%, consent, and timing. With an arrears tool.",
+        "title": "Rent arrears and Universal Credit: getting the rent paid to you direct",
+        "desc": "For private landlords: what the DWP's guide for landlords says about Universal Credit, managed payments to the landlord, rent arrears deductions of up to 15%, the 2-month and 1-month arrears rules, consent and timing. With an arrears tool.",
+        "h1": "Rent arrears and Universal Credit: what a landlord can ask for",
+        "lead": "Universal Credit pays housing costs to the tenant, not the landlord. If rent is not being paid, the DWP's guide for landlords says you can ask for a managed payment straight to you, or a deduction for the arrears. This page sets out what it says, with a tool for the arrears rules.",
+        "checked": "1 December 2026",
+        "checked_iso": "2026-12-01",
+        "facts": [("Paid to", "The tenant, monthly, in arrears"),
+                  ("2 months behind", "Ask for a managed payment or an arrears deduction"),
+                  ("Deductions", "Up to 15% of the standard allowance"),
+                  ("Timing", "Ask within 7 days of the tenant's payment")],
+        "tool": """
+<h2>Check the arrears rules</h2>
+<div class="card">
+<label for="ucrent">Monthly rent (£)</label>
+<input type="number" id="ucrent" min="0" step="0.01" inputmode="decimal">
+<label for="ucowed">Rent owed now (£)</label>
+<input type="number" id="ucowed" min="0" step="0.01" inputmode="decimal">
+<label for="ucpay">The tenant's last Universal Credit payment day, if you know it (optional)</label>
+<input type="date" id="ucpay">
+<button id="ucgo" type="button">Show what you can ask for</button>
+</div>
+<div id="ucout" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+function nice(x){return x.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});}
+$('ucgo').addEventListener('click',function(){
+  var r=parseFloat($('ucrent').value),o=parseFloat($('ucowed').value),p=$('ucpay').value,out=$('ucout'),h='',big;
+  if(!(r>0)||!(o>=0)){out.innerHTML='<div class="result warn"><div class="big">Please enter the rent and the amount owed.</div></div>';return;}
+  var m=o/r;
+  if(m>=2){big='About '+m.toFixed(1)+' months owed: you can ask';h+='<li>The guide says that with arrears of 2 months or more you can request a managed payment or a rent arrears deduction.</li>';}
+  else if(m>=1){big='About '+m.toFixed(1)+' months owed';h+='<li>The guide says that with arrears of 1 month built up by underpaying over a period of time, you can request a managed payment. Below 2 months it does not list a deduction.</li>';}
+  else{big='Under 1 month owed';h+='<li>The guide links these requests to arrears of 1 month (by underpaying over time) or 2 months. The DWP can also set up a managed payment for other reasons, such as the tenant needing support.</li>';}
+  if(p){var d=new Date(p+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+7);h+='<li>The guide says to make your request within 7 days of the tenant\\'s payment to avoid delays: by about <b>'+nice(d)+'</b>.</li>';}
+  h+='<li>Our own sums from the rules below. The DWP decides.</li>';
+  out.innerHTML='<div class="result"><div class="big">'+big+'</div><ul>'+h+'</ul></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>How Universal Credit pays the rent</h2>
+<ul>
+<li>The DWP's guide for landlords says: "Universal Credit is a single, monthly payment which is paid in arrears directly into the claimant's bank account."</li>
+<li>Housing costs are part of that one payment, so the rent reaches you only if the tenant pays it, unless a managed payment is set up.</li>
+</ul>
+
+<h2>Managed payment to you (rent paid direct)</h2>
+<ul>
+<li><b>Who can ask.</b> The guide says the tenant, their landlord or their work coach can apply for a managed payment to landlord.</li>
+<li><b>When.</b> It says that if the arrears are 2 months or more you can request a managed payment or a rent arrears deduction, and that with arrears of 1 month built up by underpaying over a period of time you can request a managed payment.</li>
+<li><b>Other reasons.</b> The DWP's guidance on alternative payment arrangements says a managed payment can also be set up where the tenant needs support, for example because of addiction, mental health problems or past homelessness.</li>
+<li><b>How.</b> The guide says you can apply at any time using the <a href="{SRC_UC_DRP}" rel="noopener">Apply for a Direct Rent Payment service</a>.</li>
+<li><b>When to send it.</b> It says: "To avoid payment delays, make your request within 7 days of the tenant's Universal Credit payment."</li>
+</ul>
+
+<h2>Deductions for arrears</h2>
+<ul>
+<li>The guide says: "The maximum rate at which deductions for rent arrears can be made is 15% of their Universal Credit standard allowance."</li>
+<li>It says only the tenant can ask for that rate to be changed, by contacting Universal Credit.</li>
+</ul>
+
+<h2>What happens after you ask</h2>
+<ul>
+<li><b>The tenant can object.</b> The guide says the tenant will usually be given 14 days to respond with evidence if they want to object. The DWP's guidance on alternative payment arrangements gives 7 days to object and a further 7 days to send evidence. The two pages put it differently.</li>
+<li><b>Payments pause.</b> The guide says the tenant's Universal Credit payments will stop until a decision is made on the deduction.</li>
+<li><b>The decision.</b> It says the decision is made by Universal Credit, and "We will tell you the decision as soon as it is made." The guidance on alternative payment arrangements says the DWP will not tell you why a request was turned down.</li>
+</ul>
+
+<h2>Consent and what you will be told</h2>
+<ul>
+<li>The guide says the DWP does not have legislation to allow it to tell private landlords that a tenant is claiming Universal Credit.</li>
+<li>It says the tenant must give explicit consent for their information to be shared with their landlord, and that a landlord must not ask the tenant for their log-in details.</li>
+</ul>
+
+<h2>Your part once it is in place</h2>
+<ul>
+<li>The guide says landlords are equally responsible for telling the DWP of any changes they could reasonably know might affect the tenant's payment.</li>
+<li>It says that if the tenant moves home and you need to end a managed payment, contact the service centre straight away. The number is on the guide.</li>
+</ul>
+
+<h2>Our own tips</h2>
+<ul>
+<li>Keep a running record of rent due and paid, so the months owed are easy to show.</li>
+<li>Talk to the tenant first: they can ask for a managed payment themselves.</li>
+<li>A managed payment does not stop you using the usual steps for arrears: see <a href="../rent-arrears-steps-for-landlords/">rent arrears: the steps for landlords</a> and <a href="../rent-arrears-repayment-plan/">a repayment plan</a>.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "The DWP's guide links a request to the months of rent owed, so the writing that helps is a clear record of what was due and paid, letters with dates and figures, and a plan in writing if you agree one. The pack has no Universal Credit form: requests go through the DWP's own service.", ["Arrears log in Excel that works out the 3 months' rent test for you", "Three letters, from a friendly reminder to the last one before a notice", "Repayment plan agreement"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li>Whether a landlord must tell the DWP when arrears are cleared.</li>
+<li>Which of the two objection periods applies: the guide and the guidance on alternative payment arrangements differ.</li>
+</ul>
+""",
+        "faq": [("Can a landlord get Universal Credit paid direct?",
+                 "The DWP's guide says the tenant, the landlord or the work coach can apply for a managed payment to landlord, and that a landlord can request one with arrears of 2 months or more, or 1 month built up by underpaying over time."),
+                ("How much can be taken for rent arrears from Universal Credit?",
+                 "The guide says the most is 15% of the tenant's Universal Credit standard allowance, and only the tenant can ask to change the rate."),
+                ("How does a landlord apply for a managed payment?",
+                 "The guide says you can apply at any time using the Apply for a Direct Rent Payment service, ideally within 7 days of the tenant's Universal Credit payment."),
+                ("Will the DWP tell me if my tenant is on Universal Credit?",
+                 "The guide says the DWP does not have legislation to allow it to tell private landlords, and the tenant must give explicit consent for their information to be shared."),
+                ("Can the tenant object?",
+                 "Yes. The guide says the tenant will usually be given 14 days to object with evidence. The guidance on alternative payment arrangements gives 7 days to object and a further 7 for evidence.")],
+        "sources": [(SRC_UC_LL, "Universal Credit and rented housing: guide for landlords (updated 10 June 2026)"),
+                    (SRC_UC_APA, "Alternative Payment Arrangements (updated 3 December 2025)")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -4403,7 +4520,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

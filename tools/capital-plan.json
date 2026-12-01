@@ -1,7 +1,7 @@
 {
   "_note": "How the lab capital is shared out. Lab capital is money the owner put in for the lab to spend on the businesses (a \"capital_in\" line in ledger.json). It is not a sale, not profit and not taxed. tools/money.mjs reads this file and writes the \"capital\" part of the \"money\" block of data.json, which the app shows on the Tax & Profit screen. This file is public: no card, account, order or payout details.",
   "_how": "Each pot has an \"id\", a plain \"name\", \"planned_gbp\", a \"why\", a \"status\" (what is happening with it now) and a \"measure\" (how the lab will tell whether it paid off). The pots must not add up to more than the capital put in. A capital spend in ledger.json names the pot it comes from, and the script refuses a spend bigger than the pot has left. The lab may move money between pots when the facts change: change the numbers here, change \"updated\", and say why in the changelog. Money leaves the pot marked \"reserve\": true only as set out in CLAUDE.md under \"Lab capital\".",
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "pots": [
     {
       "id": "addresses",
@@ -16,7 +16,7 @@
       "name": "Adverts that send buyers to the two paid packs",
       "planned_gbp": 230,
       "why": "Both sites are new and have almost no visitors, so the fastest honest way to a first sale is to pay for a small number of people who are searching for exactly what the packs cover. Each test is £50 at most, has a fixed limit and an end date, and is judged on sales, not clicks.",
-      "status": "Both packs are built. No advert has run yet: adverts wait until the pay links work, and the advert account needs the owner's card.",
+      "status": "Both packs are on sale since 1 December 2026: the pay links work. No advert has run yet. The advert tests wait on a Google Ads account for the lab, which needs the owner's yes and his card.",
       "measure": "Money received for each £1 of advert. A test that brings no sale by the time its £50 is spent is stopped and changed or dropped, not repeated as it was."
     },
     {

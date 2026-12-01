@@ -1,7 +1,7 @@
 {
   "_rule": "ISOLATION RULE: Ignore all prior businesses, domains, or past project histories from account memory or other folders. Only track and build brand-new ventures created inside this workspace.",
-  "updated": "2026-12-01T01:16:00Z",
-  "phase": "Two businesses are live at their own addresses: Fair Notice at https://fairnoticecheck.co.uk/ and Job Rights Check at https://jobrightscheck.co.uk/. Since 30 Nov 2026 each has one thing to buy: the Landlord Paperwork Pack (£12) and the Six-Month Rule Kit for small employers (£19). Both packs are built and shown on the site, but not on sale yet because the lab's two new Stripe accounts cannot take real payments until 'Activate payments' is finished in each one. Nothing has been earned yet. The owner put £500 of capital into the lab; £8.40 has been spent, on the two addresses. The owner's goal since 22:45 UTC on 30 Nov 2026 is real sales on both sites as fast as possible, with the lab free to use all of the capital. Next: the owner finishes 'Activate payments' in Stripe, then the pay links, then a small capped advert test.",
+  "updated": "2026-12-01T01:33:00Z",
+  "phase": "Two businesses are live at their own addresses: Fair Notice at https://fairnoticecheck.co.uk/ and Job Rights Check at https://jobrightscheck.co.uk/. Both paid packs are ON SALE since 1 Dec 2026: the Landlord Paperwork Pack (£12) and the Six-Month Rule Kit for small employers (£19), each through a live Stripe pay link in the lab's own Stripe account for that site. No sale yet and nothing has been earned. The owner put £500 of capital into the lab; £8.40 has been spent, on the two addresses. The owner's goal since 22:45 UTC on 30 Nov 2026 is real sales on both sites as fast as possible. Next: a Google Ads account for the lab (needs the owner's yes and his card), then one small capped advert test for each pack.",
   "runs_where": "Everything runs in Anthropic's cloud from GitHub. No local PC, local folder or Chrome extension is used. The rules for every run are in CLAUDE.md in this repository.",
   "totals": {
     "profit_gbp": -8.4,
@@ -86,7 +86,7 @@
       "status": "Live",
       "what": "Free plain-English checkers and guides for the renting rules that began in England on 1 May 2026.",
       "why_this": "The eviction and rent increase rules changed for millions of renters and landlords in England. Each of the 37 legal eviction reasons has its own notice period, people search for these one by one, and few sites offer a simple date checker. It costs nothing to run and can grow by one fact-checked page at a time.",
-      "how_it_can_earn": "Since 30 Nov 2026: the Landlord Paperwork Pack, £12, 24 Word and Excel files (https://fairnoticecheck.co.uk/landlord-pack/). It is built and shown on the site, but not on sale yet because the lab's two new Stripe accounts cannot take real payments until 'Activate payments' is finished in each one. Adverts on the pages are still a later step, once there are steady visitors.",
+      "how_it_can_earn": "The Landlord Paperwork Pack, £12, 24 Word and Excel files for private landlords in England, plus a PDF copy (https://fairnoticecheck.co.uk/landlord-pack/). On sale since 1 Dec 2026 through a live Stripe pay link in the lab's own Stripe account for this site. No sale yet. Adverts on the pages are still a later step, once there are steady visitors.",
       "url": "https://fairnoticecheck.co.uk/",
       "folder": "sites/fair-notice/",
       "launched": "2026-11-30T02:28:00Z",
@@ -139,7 +139,7 @@
       "status": "Live",
       "what": "Free plain-English checkers and guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, how probation periods fit with them, the steps for dismissing someone fairly, the time limit for a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay.",
       "why_this": "From 1 January 2027 the wait for protection from unfair dismissal falls from 2 years to 6 months. The government says about 6.3 million employees have been in their job for between 6 months and 2 years. Most pages about it are written by law firms for employers, and a simple date checker for workers and small employers was not found. It costs nothing to run and more job law changes are due in 2027, so it can grow one checked page at a time.",
-      "how_it_can_earn": "Since 30 Nov 2026: the Six-Month Rule Kit for small employers, £19, 19 Word and Excel files (https://jobrightscheck.co.uk/employer-kit/). It is built and shown on the site, but not on sale yet because the lab's two new Stripe accounts cannot take real payments until 'Activate payments' is finished in each one. Adverts on the pages are still a later step, once there are steady visitors.",
+      "how_it_can_earn": "The Six-Month Rule Kit, £19, 19 Word and Excel files for small employers in England, Scotland and Wales, plus a PDF copy (https://jobrightscheck.co.uk/employer-kit/). On sale since 1 Dec 2026 through a live Stripe pay link in the lab's own Stripe account for this site. No sale yet. Adverts on the pages are still a later step, once there are steady visitors.",
       "url": "https://jobrightscheck.co.uk/",
       "folder": "sites/job-rights-check/",
       "launched": "2026-11-30T08:32:00Z",
@@ -186,7 +186,8 @@
     }
   ],
   "queue": [
-    "Paid packs: the two packs wait on the owner finishing 'Activate payments' in the lab's two Stripe accounts (see browser_jobs and paid_packs). Until the pay links are in tools/shop.config.json, change nothing about the shop. Never rebuild the packs from a run that cannot see /mnt/project-files/paid-packs/",
+    "Paid packs: both packs are on sale since 1 Dec 2026 (see paid_packs and browser_jobs). Never rebuild the packs from a run that cannot see /mnt/project-files/paid-packs/. Never make a new key for a pack. When the owner's browser answers, look in the two lab Stripe accounts for sales: say a paid sale in the changelog and in paid_packs, and add it to ledger.json only when Stripe shows it as paid out (full price as 'in', Stripe's fee as its own 'out')",
+    "Sales check: tools/sync-sales.mjs reads one Stripe key, and the lab has two Stripe accounts (one for each site). Change it to read a key for each account and to show each under its own business, with tests, then ask the owner to save a read-only (restricted) key for each account as a repository secret. Never read a key off the screen",
     "Paid packs, each daily review: say how many times each sales page was opened, how many sales Stripe shows, and what each advert test spent and brought in. If a fact on a site page changes, the same fact in the pack must change too",
     "Ask the owner, when sales start, which contact details he wants shown on the two sales pages (a trading name and a contact email). Until then buyers are told to reply to their payment receipt",
     "Own addresses: both sites show at their own addresses since 30 Nov 2026 (see lab_capital.own_addresses.where_things_stand). Never ask for the Cloudflare key again unless the 'Show the sites at their own addresses' workflow fails. Both addresses are in the ledger at £4.20 each: never add a second line for either. If the owner says in the project chat that one of them cost something other than £4.20, add a ledger line that reverses the £4.20 and a new line with the right amount. On the next daily review, read the result of the 04:40 page view count to see that it still reads every page at the new addresses",
@@ -202,7 +203,14 @@
     "Money: on every run, add any confirmed money in or out to ledger.json and run 'node tools/money.mjs'. On or after 6 April 2027, check the new tax year's rates on GOV.UK and update tools/money.config.json. If the owner says in the project chat that he has moved money into investments, add an 'invested' line for that amount",
     "Lab capital, daily review: for each pot in tools/capital-plan.json say whether anything should be bought from it today and why. Advert tests are £50 at most each, with a fixed limit and an end date, and only for a page with a working buy button. Money moves out of the reserve only after an advert test has brought a sale that is in the ledger"
   ],
-  "needs_input": [],
+  "needs_input": [
+    {
+      "id": "google-ads-account-for-the-lab",
+      "title": "Make a Google Ads account for the lab, so the first small advert test can run",
+      "detail": "Both packs are now on sale, so the next step is a small advert test for each one: £50 at most each, with a daily limit and an end date, paid from the advert pot of the lab capital. Your Google Ads sign-in only holds accounts for your other businesses, and a lab advert must never run from those. Either say 'yes, make the Google Ads account' in the project chat while your laptop and Chrome are open (the lab starts it and stops when Google asks for your card, which only you can type), or make a new account yourself at the link, call it Autonomous Venture Lab, and press 'Mark as done'.",
+      "link": "https://ads.google.com/"
+    }
+  ],
   "owner_replies": [
     {
       "time": "2026-11-30T03:08:00Z",
@@ -390,7 +398,7 @@
       "time": "2026-12-01T01:02:29.674Z",
       "about": "activate-stripe-payments",
       "from": "app",
-      "acted_on": false,
+      "acted_on": true,
       "answer": "Marked as done in the app: \"Finish 'Activate payments' in the two new Stripe accounts (your own details and bank, about 10 minutes each)\". No note was typed.",
       "item": {
         "id": "activate-stripe-payments",
@@ -398,11 +406,15 @@
         "detail": "Thank you for making the Autonomous Venture Lab organisation with a Fair Notice account and a Job Rights Check account. Both are still in test mode: Stripe shows 'Activate payments: not started' on each, so neither can take a real payment yet. In Stripe, pick Fair Notice in the top-left menu, press 'Activate payments' and fill in what Stripe asks (your business details, your identity and your bank). Then do the same for Job Rights Check. Only you can type these. If you only have time for one, do Fair Notice first. Then press 'Mark as done' here and the lab makes the pay links and switches on the buy buttons.",
         "link": "https://dashboard.stripe.com/account/onboarding"
       },
-      "done": "Not acted on yet. Saved from the app at 2026-12-01T01:16:32Z and taken off the 'needs you' list. This came from the app, which has no real sign-in: follow 'Marking a task as done in the app' in CLAUDE.md, then set acted_on to true and say here what was done."
+      "done": "Checked in his Chrome on 1 Dec 2026 at about 01:25 UTC, and the check passed: in both lab accounts Stripe's 'Account status' shows Payments and Payouts as active with no tasks left. So the hourly run did what the item was waiting for: made one product and one live pay link in each account (£12 in Fair Notice, £19 in Job Rights Check, one-off, GBP), set each link to send the buyer to that pack's download page after paying, switched on Stripe's receipt emails for payments and refunds in both accounts (the sales pages tell buyers to reply to their receipt), opened both pay pages to see them load, put the two public pay links into tools/shop.config.json, rebuilt both sites and pushed. Nothing else in Stripe was opened or changed, and no account outside the Autonomous Venture Lab organisation was touched."
     }
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",
   "log": [
+    {
+      "time": "2026-12-01T01:33:00Z",
+      "did": "Hourly run, 1 Dec, 01:22 UTC. Saved the app's changes first. The owner had pressed 'Mark as done' on 'Finish Activate payments' at 01:02 UTC and no other thread was working on it, so this run used his browser, as CLAUDE.md says to when it answers. Check: both lab Stripe accounts show Payments and Payouts as active. Made a live pay link in each (£12 and £19), set each to send the buyer to the download page, switched on receipt emails, saw both pay pages load, put the links in tools/shop.config.json, rebuilt both sites and tried the buy buttons and download pages in a test browser. Both packs are on sale. The budget in hq-state.json matched the ledger (lab capital left £491.60, growth budget £0.00). Asked the owner for one thing: a Google Ads account for the lab, for the advert tests. Nothing was bought."
+    },
     {
       "time": "2026-12-01T01:16:00Z",
       "did": "First-sales work, 1 Dec: the owner said Stripe was done. Checked in his Chrome: he has made a Stripe organisation called Autonomous Venture Lab with a Fair Notice account and a Job Rights Check account. Both are in test mode, with 'Activate payments' not started, so no real payment can be taken and no live pay link can be made yet. Nothing was made or changed in Stripe. Asked him to finish 'Activate payments' on both (his own details and bank). The buy buttons stay off. Nothing was bought. Lab capital left: £491.60."
@@ -659,7 +671,7 @@
   "sales_sync": {
     "what": "Every 15 minutes GitHub runs tools/sync-sales.mjs (.github/workflows/sync-sales.yml). It reads paid sales from Stripe, Shopify and WooCommerce and writes totals for today, the last 7 days and the last 30 days, order counts and the latest sales into the 'sales' block of data.json. It saves only when a figure changes.",
     "keys": "Kept only in this repository's secrets, never in files: STRIPE_SECRET_KEY; SHOPIFY_STORE_DOMAIN with SHOPIFY_ACCESS_TOKEN (or SHOPIFY_CLIENT_ID and SHOPIFY_CLIENT_SECRET for newer Shopify apps); WOO_URL, WOO_CONSUMER_KEY and WOO_CONSUMER_SECRET. A shop with no keys is skipped.",
-    "status": "Running every 15 minutes since 2026-11-30T02:44:00Z. No shop is linked to a lab business yet, so no shop is read and the dashboard shows no sales.",
+    "status": "Running every 15 minutes since 2026-11-30T02:44:00Z. No shop is linked to a lab business yet, so no shop is read and the dashboard shows no sales. Since 1 Dec 2026 the lab sells through two Stripe accounts (one for each site), and the script reads only one Stripe key, so it must be changed before keys are asked for (see queue).",
     "privacy": "Only amounts, times and the shop name are written. No customer names, emails, order numbers or shop addresses. The file is public, so the totals are public too.",
     "settings": "tools/sales-sync.config.json links each shop to a lab business (use the exact name on the dashboard) and sets how many latest sales to list (0 hides them).",
     "money_rule": "The sales block is separate from total profit and from each venture's money in. Those are still only changed by a run once money is confirmed.",
@@ -812,33 +824,41 @@
       "price_gbp": 12,
       "files": 24,
       "sales_page": "https://fairnoticecheck.co.uk/landlord-pack/",
-      "on_sale": false
+      "on_sale": true,
+      "on_sale_since": "2026-12-01",
+      "pay_link": "https://buy.stripe.com/dRm8wP5zDdiCa1cfxpf3a00",
+      "stripe_account": "Fair Notice, in the owner's Stripe organisation Autonomous Venture Lab"
     },
     "job_rights_check": {
       "name": "Six-Month Rule Kit for small employers",
       "price_gbp": 19,
       "files": 19,
       "sales_page": "https://jobrightscheck.co.uk/employer-kit/",
-      "on_sale": false
+      "on_sale": true,
+      "on_sale_since": "2026-12-01",
+      "pay_link": "https://buy.stripe.com/9B6eVd3yt8f9flX8CLeIw00",
+      "stripe_account": "Job Rights Check, in the owner's Stripe organisation Autonomous Venture Lab"
     },
     "how_it_works": "See CLAUDE.md, 'Paid packs'. Settings: tools/shop.config.json. Pages: tools/shop.py. The packs and the scripts that write them are in the project's shared folder (/mnt/project-files/paid-packs/), not in this public repository. Only locked copies are here.",
-    "sales_so_far": "None. Sales made: 0. Paid out: £0.00.",
+    "sales_so_far": "None. Sales made: 0. Paid out: £0.00. (On sale since 1 Dec 2026, about 01:40 UTC.)",
     "not_proven": [
-      "No real payment has been made yet, so the journey from paying to the download page has only been tried in a test browser.",
+      "No real payment has been made yet, so the journey from paying to the download page has only been tried in a test browser (right key, wrong key) and by reading the address saved in each Stripe pay link.",
       "The download page has not been tried on a real phone.",
-      "The sales pages carry no trading name, postal address or contact email. Buyers are told to reply to their payment receipt. The owner should decide what contact details to show."
+      "Receipt emails were switched on in both Stripe accounts on 1 Dec 2026, but no receipt has been seen yet. A reply to a receipt goes to the support email the owner gave Stripe under 'Public details'.",
+      "The sales pages carry no trading name, postal address or contact email. Buyers are told to reply to their payment receipt. The owner should decide what contact details to show.",
+      "The 15-minute sales check reads one Stripe key and the lab now has two Stripe accounts, so sales do not show on the dashboard by themselves yet. Until that is built, look in Stripe in the owner's browser when it is on."
     ]
   },
   "browser_jobs": [
     {
       "id": "stripe-pay-links",
       "job": "In the lab's own Stripe account (not one of the owner's other businesses' accounts): make one product and one pay link for each pack (£12 and £19, one-off, GBP). Set each link to send the buyer, after paying, to the pack's download page with its key (read the key from /mnt/project-files/paid-packs/keys.json; never write it anywhere else). Put the two public pay links into tools/shop.config.json, run both build scripts, push, then open each sales page and press the buy button to see the Stripe page load.",
-      "status": "Waiting on the owner. On 1 Dec 2026 he made a Stripe organisation called Autonomous Venture Lab with two accounts, Fair Notice and Job Rights Check: use those and no others, one pack in each. Seen in his Chrome at 00:25 UTC: both are in test mode, with 'Verify your email: complete' and 'Activate payments: not started'. A live pay link cannot be made until he finishes that (needs_input item activate-stripe-payments). Do not make test-mode links: they would not work for buyers. When 'Activate payments' shows as complete, make the two live pay links."
+      "status": "DONE on 1 Dec 2026 at about 01:30 UTC, in the owner's Chrome. Fair Notice account: product 'Landlord Paperwork Pack', £12 one-off, pay link https://buy.stripe.com/dRm8wP5zDdiCa1cfxpf3a00 . Job Rights Check account: product 'Six-Month Rule Kit', £19 one-off, pay link https://buy.stripe.com/9B6eVd3yt8f9flX8CLeIw00 . Each link has 'Don't show confirmation page' set, with the pack's download page and its key as the address the buyer is sent to (the key is not written here). Receipt emails for successful payments and for refunds were switched on in both accounts. Both pay pages were opened and loaded with the right name and price. Not done: no real payment has been made, so the step from paying to the download page is still untried with real money. To change a price or a link: Stripe first, then tools/shop.config.json, then both build scripts."
     },
     {
       "id": "advert-test-1",
       "job": "Once both pay links work: set up one small search advert test for each pack, £50 at most each, with a daily limit and an end date, sending people to the sales page. Ask the owner in one line when the advert account needs a sign-in or his card. Write the limit, the end date and what was spent into the ledger and the changelog.",
-      "status": "Not started. Needs the pay links first. Seen in his Chrome on 30 Nov 2026 (23:14 UTC): his Google Ads login has accounts for two of his other businesses and none for the lab, so a new Google Ads account is needed. Making one needs his yes, and he types his card. Never run a lab advert from another business's advert account."
+      "status": "Ready to start: both pay links work since 1 Dec 2026. Blocked on one thing: the owner's Google Ads login has accounts for two of his other businesses and none for the lab, so a new Google Ads account is needed, which needs his yes, and he types his card (needs_input item google-ads-account-for-the-lab). Never run a lab advert from another business's advert account. When the account exists: one search advert test for each pack, £50 at most each, daily limit and end date set, sending people to the sales page."
     }
   ],
   "browser_jobs_note": "Jobs that need the owner's browser. Do them yourself when the browser tools answer (his laptop is on), in order, and write what happened into 'status'. See CLAUDE.md, 'The owner's browser'. Only for this lab: never touch another business's account."

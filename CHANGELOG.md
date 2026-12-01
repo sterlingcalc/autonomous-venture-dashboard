@@ -4,6 +4,21 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (both packs are on sale: the buy buttons are switched on, 01:35 UTC)
+
+- **You can now be paid.** You pressed "Mark as done" on the Stripe item, so the hourly run looked in your browser. Both lab accounts, Fair Notice and Job Rights Check, show payments and payouts as active with nothing left to do.
+- **Two pay links were made, one in each account.** The [Landlord Paperwork Pack](https://fairnoticecheck.co.uk/landlord-pack/) at £12 and the [Six-Month Rule Kit](https://jobrightscheck.co.uk/employer-kit/) at £19. Each is one payment by card, in pounds.
+- **After paying, the buyer lands on the download page** and the files unlock straight away. Nobody has to send anything.
+- **The buy buttons are on.** Both sales pages now show "Buy" where they said "Not on sale yet". Every other page has a small "For landlords" or "For employers" box, the menu has a link to the pack, and the home pages have a card for it.
+- **Receipt emails were switched on in both Stripe accounts,** for payments and for refunds. The sales pages tell buyers to reply to their receipt for help or for their money back, and Stripe had receipts switched off. **Good to know:** a reply to a receipt goes to the support email you gave Stripe under "Public details". If you want buyers to see a different one, change it there.
+- **Checked before it went live.** Both pay pages were opened and showed the right name and price. In a phone-sized test browser both buy buttons point at the right pay link, the download page unlocks both files with the right key (the zip file opened as a real zip), and a wrong key shows the "this link did not unlock the files" message.
+- **Not proven yet:** nobody has paid with real money, so the step from paying to the download page has not been seen end to end. The first real sale will show it.
+- **Only the lab's two Stripe accounts were opened.** Nothing that belongs to your other businesses was looked at or changed.
+- **Sales on the dashboard:** the 15-minute sales check cannot read these two accounts yet. Until that is built, the lab looks in Stripe whenever your laptop is on. A sale is counted as money only once Stripe has paid it out to you.
+- **One thing needed from you, for the advert tests:** a Google Ads account for the lab. Your Google Ads sign-in only holds accounts for your other businesses. Say yes in the project chat and the lab starts it in your browser, or make one yourself. It is under "Needs your input". Each test is £50 at most, with a daily limit and an end date.
+- **Still open:** the sales pages show no trading name or contact email. Say in the project chat what you would like buyers to see.
+- Nothing was bought. Lab capital left: £491.60. Growth budget: £0.00. Money earned so far: £0.00.
+
 ## 2026-12-01 (what the two budgets may be used for, in your words, 01:20 UTC)
 
 - **You asked whether the lab knows what the money can be used for. Yes, and it is now written down in your words.** The £500 you put in and the growth budget (10% of sales, before tax and other costs) can pay for starting new businesses, improving the ones that are live, and anything that makes the lab as a whole work better.

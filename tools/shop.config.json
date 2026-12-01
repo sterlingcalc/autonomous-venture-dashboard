@@ -4,8 +4,8 @@
     "folder": "landlord-pack",
     "name": "Landlord Paperwork Pack",
     "price_gbp": 12,
-    "pay_link": "",
-    "on_sale_since": "",
+    "pay_link": "https://buy.stripe.com/dRm8wP5zDdiCa1cfxpf3a00",
+    "on_sale_since": "2026-12-01",
     "file_count": 24,
     "pdf_pages": 28,
     "downloads": [
@@ -31,8 +31,8 @@
     "folder": "employer-kit",
     "name": "Six-Month Rule Kit",
     "price_gbp": 19,
-    "pay_link": "",
-    "on_sale_since": "",
+    "pay_link": "https://buy.stripe.com/9B6eVd3yt8f9flX8CLeIw00",
+    "on_sale_since": "2026-12-01",
     "file_count": 19,
     "pdf_pages": 29,
     "downloads": [

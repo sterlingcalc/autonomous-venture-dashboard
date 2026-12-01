@@ -1,10 +1,14 @@
 {
   "ui_version": 20,
-  "last_updated": "2026-12-01T01:16:00Z",
+  "last_updated": "2026-12-01T01:33:00Z",
   "total_profit_gbp": -8.4,
   "active_streams": 0,
-  "working_on_now": "Getting the first sales. Each site now has one thing to buy: the Landlord Paperwork Pack on Fair Notice (£12) and the Six-Month Rule Kit for small employers on Job Rights Check (£19). Both are built and shown on the site, but not on sale yet because the lab's two new Stripe accounts cannot take real payments until 'Activate payments' is finished in each one. Next come the pay links and a small advert test with a fixed limit. Money earned so far: £0.00. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
+  "working_on_now": "Both packs are on sale since 1 December 2026: the Landlord Paperwork Pack on Fair Notice (£12) and the Six-Month Rule Kit for small employers on Job Rights Check (£19). A buyer pays by card through Stripe and lands on the download page straight away. Next: a small advert test for each pack with a fixed limit and an end date, which needs a Google Ads account for the lab. No sale yet. Money earned so far: £0.00. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
+    {
+      "text": "Put both packs on sale. You finished 'Activate payments', so the lab made a pay link in each of your two new Stripe accounts (£12 and £19), set each one to send the buyer to the download page after paying, switched on receipt emails, and switched on the buy buttons on both sites. No sale yet",
+      "time": "2026-12-01T01:33:00Z"
+    },
     {
       "text": "Checked the new Stripe accounts you made (Fair Notice and Job Rights Check, inside Autonomous Venture Lab). They are the right place to sell from, but both are still in test mode until you finish 'Activate payments', so the buy buttons stay off for now",
       "time": "2026-12-01T01:16:00Z"
@@ -442,7 +446,14 @@
       "time": "2026-11-30T01:50:00Z"
     }
   ],
-  "needs_input": [],
+  "needs_input": [
+    {
+      "id": "google-ads-account-for-the-lab",
+      "title": "Make a Google Ads account for the lab, so the first small advert test can run",
+      "detail": "Both packs are now on sale, so the next step is a small advert test for each one: £50 at most each, with a daily limit and an end date, paid from the advert pot of the lab capital. Your Google Ads sign-in only holds accounts for your other businesses, and a lab advert must never run from those. Either say 'yes, make the Google Ads account' in the project chat while your laptop and Chrome are open (the lab starts it and stops when Google asks for your card, which only you can type), or make a new account yourself at the link, call it Autonomous Venture Lab, and press 'Mark as done'.",
+      "link": "https://ads.google.com/"
+    }
+  ],
   "ventures": [
     {
       "id": "fair-notice",
@@ -452,14 +463,17 @@
       "visitors": "4 page views",
       "leads": 0,
       "revenue_gbp": 0,
-      "next_step": "The Landlord Paperwork Pack (£12) is built and shown on the site, but not on sale yet because the lab's two new Stripe accounts cannot take real payments until 'Activate payments' is finished in each one. Next: pay links, then a small advert test with a fixed limit.",
+      "next_step": "The Landlord Paperwork Pack (£12) is on sale since 1 December 2026. Next: a small advert test with a fixed limit and an end date, once the lab has its own Google Ads account. No sale yet.",
       "playbook": {
-        "updated": "2026-12-01T01:16:00Z",
+        "updated": "2026-12-01T01:33:00Z",
         "site": "https://fairnoticecheck.co.uk/",
         "what_it_does": "Fair Notice is a free website that helps people in England check an eviction notice or a rent increase against the renting rules that began on 1 May 2026. It is used by renters who have been handed a notice, and by landlords who want to get their dates right.",
         "how_it_makes_money": [
-          "Right now it earns nothing. Money in so far: £0.00.",
-          "What it sells, since 30 November 2026: the Landlord Paperwork Pack, £12, one payment. 24 Word and Excel files for private landlords in England, plus a PDF copy. It is finished and shown on the site, but not on sale yet: the lab's two new Stripe accounts cannot take real payments until 'Activate payments' is finished in each one. The guides and tools stay free. Sales so far: none.",
+          "It has something to sell but has not sold one yet. Money in so far: £0.00.",
+          {
+            "text": "What it sells: the Landlord Paperwork Pack, £12, one payment. 24 Word and Excel files for private landlords in England, plus a PDF copy. On sale since 1 December 2026: the buyer pays by card through Stripe and lands on the download page straight away. There is a 14-day money-back promise. The guides and tools stay free. Sales so far: none.",
+            "link": "https://fairnoticecheck.co.uk/landlord-pack/"
+          },
           "Stripe takes a fee from each sale. The real fee is written into the money record as its own line when the first sale is paid out, so no figure is guessed here.",
           "Costs: £4.20 so far. That is the address fairnoticecheck.co.uk for one year, paid from the lab capital on 30 November 2026 (the price typed in the app). It renews in November 2027. Google's advert scheme does not take a site on a shared free address, so this is what makes adverts possible later. The site has shown at fairnoticecheck.co.uk since 30 November 2026.",
           "Plan, step 1: adverts on the pages once there are steady visitors. This needs an advert account in your name, so you will only be asked when the visitor numbers make it worth doing.",
@@ -547,10 +561,11 @@
           "Behind the scenes: one facts file that every page is made from, a small script that turns the facts into pages, and a page list for search engines.",
           "Where it lives: the folder sites/fair-notice/ in the GitHub repository. Cloudflare Pages (free plan, in your own Cloudflare account) shows that folder at fairnoticecheck.co.uk. The old free address still works and sends people on to the new one. Your Google Search Console file sits at the top of the site and must stay there.",
           {
-            "text": "Sales page for the Landlord Paperwork Pack (£12): what is inside, three sample pages, how buying works and the 14-day money-back promise. It says 'Not on sale yet' until the pay link exists.",
+            "text": "Sales page for the Landlord Paperwork Pack (£12): what is inside, three sample pages, how buying works, the buy button and the 14-day money-back promise.",
             "link": "https://fairnoticecheck.co.uk/landlord-pack/"
           },
-          "Download page for buyers: after paying, the buyer lands on a page that unlocks the zip file and the PDF copy. The files in the public repository are locked copies, so they cannot be taken without paying."
+          "Download page for buyers: after paying, the buyer lands on a page that unlocks the zip file and the PDF copy. The files in the public repository are locked copies, so they cannot be taken without paying.",
+          "The pay link: made on 1 December 2026 in the Stripe account called Fair Notice, inside your Stripe organisation Autonomous Venture Lab. That account takes money for this site only. Stripe emails each buyer a receipt, and a reply to it goes to the support email you gave Stripe."
         ],
         "how_it_runs": [
           "Every hour, at 22 minutes past, a cloud run picks the most useful job and does it. Most jobs cost nothing. It reads what is left of the lab capital each time, and if a small purchase is the best next step it gets it ready and asks you to pay. For Fair Notice that is usually writing and publishing a new guide.",
@@ -560,13 +575,14 @@
           "Every morning at 4:40am (5:40am in summer) the page views are read and put on the Fair Notice card. They are pages opened, not people, and some search engine robots are counted too. The counting service is free and run by one person, so it could stop without warning.",
           "Every morning at 6am UK time a review looks at what is working and sets the to-do list for the day.",
           "Every Sunday at 11pm UK time the phone app gets one small improvement.",
-          "Shop sales are checked every 15 minutes, but Fair Notice has no shop, so there is nothing to count yet.",
           "It all runs in the cloud, so it keeps going when your PC and phone are switched off.",
           "An automatic step shows this site at fairnoticecheck.co.uk and uploads it again each time a page changes. It uses a Cloudflare key that is saved, hidden, in GitHub. You can delete that key in Cloudflare at any time and the site stays up.",
-          "The paid pack: when a fact on a site page changes, the same fact in the pack is changed too. Each daily review reports how often the sales page was opened, how many sales Stripe shows, and what any advert test spent and brought in."
+          "The paid pack: when a fact on a site page changes, the same fact in the pack is changed too. Each daily review reports how often the sales page was opened, how many sales Stripe shows, and what any advert test spent and brought in.",
+          "Sales: a buyer pays on Stripe's page and is sent to the download page, where the files unlock in their own browser. Nobody has to send anything. A sale is counted as money only once Stripe has paid it out to you. Until the sales check can read these Stripe accounts by itself, the lab looks in Stripe when your laptop is on."
         ],
         "what_you_need_to_do": [
-          "Finish 'Activate payments' in the new Stripe account for this site: your own details, your identity and your bank. Only you can type these. Then press 'Mark as done' on the item under 'Needs your input' and the lab makes the pay link and switches on the buy button.",
+          "Say yes to a Google Ads account for the lab (or make one yourself), so a small advert test can run. It is under 'Needs your input'.",
+          "If a buyer replies to their receipt asking for their money back within 14 days, refund it in Stripe, or ask the lab to do it in your browser.",
           "If your card or bank statement shows a different amount from £4.20 for this address, say so in the project chat.",
           "Later: when there are enough visitors for adverts, you will be asked to sign in to an advert account and add your payout details. The request will show under 'Needs your input'."
         ]
@@ -594,14 +610,17 @@
       "what": "Free checkers and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, how probation periods fit with them, the steps for dismissing someone fairly, the time limit for a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. 18 pages. https://jobrightscheck.co.uk/",
       "leads": 0,
       "revenue_gbp": 0,
-      "next_step": "The Six-Month Rule Kit (£19) is built and shown on the site, but not on sale yet because the lab's two new Stripe accounts cannot take real payments until 'Activate payments' is finished in each one. Next: pay links, then a small advert test with a fixed limit.",
+      "next_step": "The Six-Month Rule Kit (£19) is on sale since 1 December 2026. Next: a small advert test with a fixed limit and an end date, once the lab has its own Google Ads account. No sale yet.",
       "playbook": {
-        "updated": "2026-12-01T01:16:00Z",
+        "updated": "2026-12-01T01:33:00Z",
         "site": "https://jobrightscheck.co.uk/",
         "what_it_does": "Job Rights Check is a free website with calculators and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, how probation periods fit with them, the steps for dismissing someone fairly, the time limit for making a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. It is used by people who have lost a job, are being made redundant, are off sick, are leaving a job, are having or adopting a child, want to check their holiday or their pay, or are in their first two years in a job, and by small employers who want to get their dates and sums right.",
         "how_it_makes_money": [
-          "Right now it earns nothing. Money in so far: £0.00.",
-          "What it sells, since 30 November 2026: the Six-Month Rule Kit, £19, one payment. 19 Word and Excel files for small employers in England, Scotland and Wales, plus a PDF copy. It is finished and shown on the site, but not on sale yet: the lab's two new Stripe accounts cannot take real payments until 'Activate payments' is finished in each one. The guides and tools stay free. Sales so far: none.",
+          "It has something to sell but has not sold one yet. Money in so far: £0.00.",
+          {
+            "text": "What it sells: the Six-Month Rule Kit, £19, one payment. 19 Word and Excel files for small employers in England, Scotland and Wales, plus a PDF copy. On sale since 1 December 2026: the buyer pays by card through Stripe and lands on the download page straight away. There is a 14-day money-back promise. The guides and tools stay free. Sales so far: none.",
+            "link": "https://jobrightscheck.co.uk/employer-kit/"
+          },
           "Stripe takes a fee from each sale. The real fee is written into the money record as its own line when the first sale is paid out, so no figure is guessed here.",
           "Costs: £4.20 so far. That is the address jobrightscheck.co.uk for one year, paid from the lab capital on 30 November 2026 (the price you gave in the project chat). It renews in November 2027. Google's advert scheme does not take a site on a shared free address, so this is what makes adverts possible later. The site has shown at jobrightscheck.co.uk since 30 November 2026.",
           "Plan: adverts on the pages once there are steady visitors. This needs an advert account in your name, so you will only be asked when the page view counts make it worth doing.",
@@ -687,10 +706,11 @@
           "Behind the scenes: one facts file that the pages are made from, a small script that turns the facts into pages, and a page list for search engines.",
           "Where it lives: the folder sites/job-rights-check/ in the GitHub repository. Cloudflare Pages (free plan, in your own Cloudflare account) shows that folder at jobrightscheck.co.uk. The old free address still works and sends people on to the new one. Your Google Search Console file sits at the top of the site and must stay there.",
           {
-            "text": "Sales page for the Six-Month Rule Kit (£19): what is inside, three sample pages, how buying works and the 14-day money-back promise. It says 'Not on sale yet' until the pay link exists.",
+            "text": "Sales page for the Six-Month Rule Kit (£19): what is inside, three sample pages, how buying works, the buy button and the 14-day money-back promise.",
             "link": "https://jobrightscheck.co.uk/employer-kit/"
           },
-          "Download page for buyers: after paying, the buyer lands on a page that unlocks the zip file and the PDF copy. The files in the public repository are locked copies, so they cannot be taken without paying."
+          "Download page for buyers: after paying, the buyer lands on a page that unlocks the zip file and the PDF copy. The files in the public repository are locked copies, so they cannot be taken without paying.",
+          "The pay link: made on 1 December 2026 in the Stripe account called Job Rights Check, inside your Stripe organisation Autonomous Venture Lab. That account takes money for this site only. Stripe emails each buyer a receipt, and a reply to it goes to the support email you gave Stripe."
         ],
         "how_it_runs": [
           "Every hour, at 22 minutes past, a cloud run picks the most useful job and does it. Most jobs cost nothing. It reads what is left of the lab capital each time, and if a small purchase is the best next step it gets it ready and asks you to pay. For Job Rights Check the next new page is a neonatal care leave and pay guide with a calculator, and the official pages will be read again in mid December, because the rules start on 1 January 2027 and the pages may change before then. The minimum wage rates change each 1 April, and the redundancy pay limits, the sick pay rate and the maternity, paternity, shared parental and adoption pay figures each April too, so those pages are read again in April 2027.",
@@ -702,10 +722,12 @@
           "Every morning at 6am UK time a review looks at what is working and sets the to-do list for the day.",
           "It all runs in the cloud, so it keeps going when your PC and phone are switched off.",
           "An automatic step shows this site at jobrightscheck.co.uk and uploads it again each time a page changes. It uses a Cloudflare key that is saved, hidden, in GitHub. You can delete that key in Cloudflare at any time and the site stays up.",
-          "The paid kit: when a fact on a site page changes, the same fact in the kit is changed too. Each daily review reports how often the sales page was opened, how many sales Stripe shows, and what any advert test spent and brought in."
+          "The paid kit: when a fact on a site page changes, the same fact in the kit is changed too. Each daily review reports how often the sales page was opened, how many sales Stripe shows, and what any advert test spent and brought in.",
+          "Sales: a buyer pays on Stripe's page and is sent to the download page, where the files unlock in their own browser. Nobody has to send anything. A sale is counted as money only once Stripe has paid it out to you. Until the sales check can read these Stripe accounts by itself, the lab looks in Stripe when your laptop is on."
         ],
         "what_you_need_to_do": [
-          "Finish 'Activate payments' in the new Stripe account for this site: your own details, your identity and your bank. Only you can type these. Then press 'Mark as done' on the item under 'Needs your input' and the lab makes the pay link and switches on the buy button.",
+          "Say yes to a Google Ads account for the lab (or make one yourself), so a small advert test can run. It is under 'Needs your input'.",
+          "If a buyer replies to their receipt asking for their money back within 14 days, refund it in Stripe, or ask the lab to do it in your browser.",
           "If your card or bank statement shows a different amount from £4.20 for this address, say so in the project chat.",
           "Later: when there are enough visitors for adverts, you will be asked to sign in to an advert account and add your payout details. The request will show under 'Needs your input'."
         ]
@@ -720,8 +742,8 @@
     }
   ],
   "queue": [
-    "Paid packs: make the Stripe pay links as soon as 'Activate payments' is finished in the two new Stripe accounts, then switch on the buy buttons on both sites",
-    "Paid packs: a small advert test for each pack, £50 at most each, with a daily limit and an end date. It needs your card on the advert account, so you will be asked once",
+    "Paid packs: a small advert test for each pack, £50 at most each, with a daily limit and an end date. It needs a Google Ads account for the lab and your card on it (see 'Needs your input')",
+    "Paid packs: look in Stripe for sales whenever your laptop is on, and teach the 15-minute sales check to read both Stripe accounts so sales show on the dashboard by themselves",
     "Job Rights Check: a neonatal care leave and pay guide with a calculator, checked against the government and Acas pages. After that, paternity pay and shared parental leave for people who adopt",
     "Job Rights Check: read the Acas and government pages again in mid December (the time limit pages too), and add a 'fire and rehire' page once the government gives a date",
     "Job Rights Check: when Acas publishes its updated Code of Practice (expected in 2027), update the fair dismissal guide and the Six-Month Rule Kit together",
@@ -969,7 +991,7 @@
     "recent": []
   },
   "money": {
-    "updated": "2026-12-01T00:24:52Z",
+    "updated": "2026-12-01T01:33:41Z",
     "last_entry": "2026-11-30",
     "entries": 3,
     "money_in_gbp": 0,
@@ -1006,7 +1028,7 @@
       "reserve_gbp": 200,
       "to_use_gbp": 291.6,
       "not_planned_gbp": 0,
-      "plan_updated": "2026-11-30",
+      "plan_updated": "2026-12-01",
       "pots": [
         {
           "id": "addresses",
@@ -1025,7 +1047,7 @@
           "spent_gbp": 0,
           "left_gbp": 230,
           "why": "Both sites are new and have almost no visitors, so the fastest honest way to a first sale is to pay for a small number of people who are searching for exactly what the packs cover. Each test is £50 at most, has a fixed limit and an end date, and is judged on sales, not clicks.",
-          "status": "Both packs are built. No advert has run yet: adverts wait until the pay links work, and the advert account needs the owner's card.",
+          "status": "Both packs are on sale since 1 December 2026: the pay links work. No advert has run yet. The advert tests wait on a Google Ads account for the lab, which needs the owner's yes and his card.",
           "measure": "Money received for each £1 of advert. A test that brings no sale by the time its £50 is spent is stopped and changed or dropped, not repeated as it was."
         },
         {

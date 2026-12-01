@@ -520,6 +520,7 @@ ALL_PAGES = [
     ("right-to-be-accompanied/", "Right to be accompanied: bringing someone to a disciplinary or grievance meeting"),
     ("payslips-and-deductions-from-pay/", "Payslips and deductions from pay: what must be shown, and what an employer can take"),
     ("raise-a-grievance-at-work/", "Raising a grievance at work: the steps, and a letter you can use"),
+    ("working-hours-and-rest-breaks/", "Working hours and rest breaks: the 48-hour week, breaks, rest and night work"),
 ]
 
 # A short pointer to the neonatal care page, shown on the maternity, paternity, shared parental and adoption pages.
@@ -6888,6 +6889,237 @@ guide("raise-a-grievance-at-work/",
       "Plain-English guide to raising a grievance at work: talking first, the formal letter, the meeting, the decision, the appeal and mediation, as GOV.UK and Acas set them out. With a tool that writes your grievance letter.",
       g_gr, faq_gr, [], GR_JS, checked=GR_CHECKED, sources_html=GR_SOURCES)
 
+# ---------- Working hours and rest breaks ----------
+# How the tool counts (GOV.UK and Acas, see working_hours in facts.json):
+#  - Acas: add up the hours worked in a 17-week period and divide by 17. If fewer than 17 weeks have been worked, use the weeks worked.
+#  - The limit is an average of 48 hours a week. A longer period (up to 52 weeks) only applies if it has been agreed or in some jobs.
+#  - Under 18: hours cannot be averaged. No more than 8 hours a day or 40 a week.
+#  - The pages read do not say how a week of holiday or sickness changes the sum, and the result says so.
+WH = facts["working_hours"]
+WH_CHECKED = "1 December 2026"
+WH_NOT = "\n".join(f"<li>{e(x)}</li>" for x in WH["official_pages_do_not_say"])
+WH_DIFFER = "\n".join(f"<li>{e(x)}</li>" for x in WH["where_the_pages_differ"])
+WH_JS = """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var LIM=__LIM__,REF=__REF__,MAXREF=__MAXREF__,YD=__YD__,YW=__YW__,MIND=__MIND__,MAXM=__MAXM__;
+function box(cls,big,items){
+  var h='<div class="result '+cls+'"><div class="big">'+big+'</div>';
+  if(items&&items.length)h+='<ul>'+items.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>';
+  $('hout').innerHTML=h+'</div>';$('hout').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function num(x){return (Math.round(x*10)/10).toString();}
+$('hgo').addEventListener('click',function(){
+  var h=parseFloat($('hhours').value),w=parseInt($('hweeks').value,10),u=$('hunder').checked,o=$('hopt').checked,items=[];
+  if(u){box('warn','Under 18: your hours cannot be averaged',['GOV.UK says: "If you\\'re under 18, you cannot work more than '+YD+' hours a day or '+YW+' hours a week."','GOV.UK says your working hours cannot be averaged out if you are under 18, so this sum does not apply to you.','See "If you are under 18" below for your breaks and rest.']);return;}
+  if(!(h>0)){box('warn','Enter the hours you worked',['Add up your working time for the whole period. Leave out lunch breaks and holiday.']);return;}
+  if(!(w>=1&&w<=MAXREF)){box('warn','Enter the number of weeks, from 1 to '+MAXREF,['The usual period is '+REF+' weeks.']);return;}
+  var avg=h/w,over=avg>LIM;
+  var COUNT='<b>Count only working time.</b> See the two lists below. The pages we read do not say how a week of holiday or sickness changes the sum, so treat this as a guide.';
+  var PERIOD=w<REF?'Acas says that if you have worked for fewer than '+REF+' weeks, the weeks you have worked are used.':(w>REF?'The usual period is '+REF+' weeks. A longer one, up to '+MAXREF+' weeks, applies only if it has been agreed, for example by a trade union, or in some jobs.':'');
+  items.push('<b>'+num(h)+' hours over '+w+' weeks is an average of '+num(avg)+' hours a week.</b> GOV.UK says: "You cannot work more than '+LIM+' hours a week on average - normally averaged over '+REF+' weeks."');
+  if(PERIOD)items.push(PERIOD);
+  if(over&&o){
+    items.push('<b>You have opted out,</b> so you have chosen to work more than the '+LIM+'-hour average. GOV.UK says you can cancel an opt-out agreement whenever you want, with at least '+MIND+' days of notice, or up to '+MAXM+' months if your agreement says so.','Rest breaks and the limits for night workers are set out separately. See below.',COUNT);
+    box('warn','About '+num(avg)+' hours a week: over '+LIM+', with an opt-out',items);return;
+  }
+  if(over){
+    var cut=Math.ceil((h-LIM*w)*10)/10;
+    items.push('<b>That is '+num(cut)+' hours more than the limit allows over those '+w+' weeks.</b> You may work more than '+LIM+' hours in one week, as long as the average stays within the limit.','<b>Some jobs are outside the limit,</b> and you may have signed an opt-out agreement. Check the lists below and your contract.','<b>What to do:</b> talk to your employer first. Acas says that if the employer does not resolve it, the '+LIM+'-hour limit can be reported to the Health and Safety Executive or to the local authority.',COUNT);
+    box('bad','About '+num(avg)+' hours a week: over the '+LIM+'-hour average',items);return;
+  }
+  if(o)items.push('You have opted out, but on these figures you are within the average anyway.');
+  items.push('Night workers have a separate limit, and everyone has rights to rest breaks. See below.',COUNT);
+  box('','About '+num(avg)+' hours a week: within the '+LIM+'-hour average',items);
+});
+})();
+"""
+for a, b in (("__LIM__", "weekly_limit"), ("__REF__", "ref_weeks"), ("__MAXREF__", "max_ref_weeks"), ("__YD__", "young_day_hours"),
+             ("__YW__", "young_week_hours"), ("__MIND__", "optout_min_days"), ("__MAXM__", "optout_max_months")):
+    WH_JS = WH_JS.replace(a, str(WH[b]))
+g_wh = f"""
+<h1>Working hours and rest breaks: the 48-hour week, breaks, rest and night work</h1>
+<p class="lead">Most workers cannot be made to work more than {WH["weekly_limit"]} hours a week on average, and have a right to a break during the day, {WH["daily_rest_hours"]} hours of rest between working days and a day off each week. This page sets out the limits, how to opt out and back in, the rules for night workers and under-18s, and what to do if you are not getting your rest, in plain English.</p>
+<dl class="facts">
+<div><dt>Weekly limit</dt><dd>{WH["weekly_limit"]} hours on average, normally over {WH["ref_weeks"]} weeks</dd></div>
+<div><dt>Break at work</dt><dd>{WH["break_minutes"]} minutes if you work more than {WH["break_after_hours"]} hours</dd></div>
+<div><dt>Daily rest</dt><dd>{WH["daily_rest_hours"]} hours between working days</dd></div>
+<div><dt>Weekly rest</dt><dd>{WH["weekly_rest_hours"]} hours each week, or {WH["fortnight_rest_hours"]} hours each fortnight</dd></div>
+</dl>
+
+<div class="card" id="hours-tool">
+<h2 style="margin-top:0">Work out your average weekly hours</h2>
+<label for="hhours">Total hours you worked in the period<span class="hint">Add up every week. Count overtime. Leave out lunch breaks and holiday.</span></label>
+<input type="number" id="hhours" min="0" step="0.5" inputmode="decimal">
+<label for="hweeks">Number of weeks in the period<span class="hint">Normally {WH["ref_weeks"]}. Use fewer if you have not been in the job that long.</span></label>
+<input type="number" id="hweeks" min="1" max="{WH["max_ref_weeks"]}" step="1" value="{WH["ref_weeks"]}" inputmode="numeric">
+<label class="tick"><input type="checkbox" id="hopt"> <span>I have signed an opt-out agreement</span></label>
+<label class="tick"><input type="checkbox" id="hunder"> <span>I am under 18</span></label>
+<button id="hgo" type="button">Show my average</button>
+<div id="hout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h2>The {WH["weekly_limit"]}-hour week</h2>
+<ul>
+<li>GOV.UK says: "You cannot work more than {WH["weekly_limit"]} hours a week on average - normally averaged over {WH["ref_weeks"]} weeks."</li>
+<li><b>It is an average.</b> Acas says to add up the hours in a {WH["ref_weeks"]}-week period and divide by {WH["ref_weeks"]}. So a long week is allowed if other weeks bring the average down.</li>
+<li><b>A longer period.</b> GOV.UK says the {WH["ref_weeks"]} weeks can be extended to a maximum of {WH["max_ref_weeks"]} weeks if this is agreed, for example by a trade union.</li>
+<li><b>More than one job.</b> GOV.UK says: "Your combined working hours should not be more than {WH["weekly_limit"]} hours a week on average."</li>
+<li><b>Who is covered.</b> Acas says the rules include agency workers, apprentices, casual and seasonal workers, doctors in training and people on <a href="../zero-hours-contracts/">zero-hours contracts</a>. It says self-employed people are not covered.</li>
+</ul>
+<p>GOV.UK says you may have to work more than {WH["weekly_limit"]} hours a week on average in a job:</p>
+<ul>
+<li>where 24-hour staffing is required</li>
+<li>in the armed forces, emergency services or police</li>
+<li>in security and surveillance</li>
+<li>as a domestic servant in a private household</li>
+<li>as a seafarer, sea-fisherman or worker on vessels on inland waterways</li>
+<li>where working time is not measured and you are in control, for example a managing executive with control over your decisions</li>
+</ul>
+
+<h2>What counts as working time</h2>
+<p>GOV.UK says a working week includes:</p>
+<ul>
+<li>job-related training</li>
+<li>travel that is part of the job, and travel between home and work if you have no fixed place of work</li>
+<li>working lunches</li>
+<li>time spent working abroad</li>
+<li>paid overtime, and unpaid overtime you are asked to do</li>
+<li>time on call at the workplace</li>
+<li>any time treated as working time under your contract</li>
+</ul>
+<p>GOV.UK says it does not include:</p>
+<ul>
+<li>time on call away from the workplace</li>
+<li>breaks when no work is done, such as lunch breaks</li>
+<li>travelling outside normal working hours</li>
+<li>unpaid overtime you have volunteered for</li>
+<li>paid or unpaid holiday</li>
+<li>travel to and from work, if you have a fixed place of work</li>
+</ul>
+
+<h2 id="opt-out">Opting out, and opting back in</h2>
+<ul>
+<li>GOV.UK says: "You can choose to work more than {WH["weekly_limit"]} hours a week on average if you're over 18."</li>
+<li><b>It must be your choice.</b> GOV.UK says: "It must be voluntary and in writing."</li>
+<li><b>You can say no.</b> GOV.UK says: "Your employer can ask you to opt out, but you cannot be sacked or treated unfairly for refusing."</li>
+<li><b>You can change your mind.</b> GOV.UK says: "You can cancel your opt-out agreement whenever you want - even if it's part of your employment contract."</li>
+<li><b>Notice to cancel:</b> at least {WH["optout_min_days"]} days. GOV.UK says you may have to give up to {WH["optout_max_months"]} months, depending on what is in your agreement. Acas says the notice can never be more than {WH["optout_max_months"]} months.</li>
+</ul>
+<p>GOV.UK says these workers cannot opt out:</p>
+<ul>
+<li>airline staff</li>
+<li>a worker on ships or boats</li>
+<li>a worker in the road transport industry, for example delivery drivers. Drivers of vehicles under 3.5 tonnes using GB domestic drivers' hours rules are an exception</li>
+<li>other staff who travel in and operate vehicles covered by EU rules on drivers' hours, for example bus conductors</li>
+<li>a security guard on a vehicle carrying high-value goods</li>
+</ul>
+
+<h2 id="breaks">Rest breaks and rest</h2>
+<p>GOV.UK says workers over 18 are usually entitled to three types of break:</p>
+<ul>
+<li><b>A break at work.</b> "One uninterrupted {WH["break_minutes"]} minute rest break during their working day, if they work more than {WH["break_after_hours"]} hours a day." GOV.UK says this could be a tea or lunch break.</li>
+<li><b>Daily rest.</b> GOV.UK says: "Workers have the right to {WH["daily_rest_hours"]} hours rest between working days."</li>
+<li><b>Weekly rest.</b> Either an uninterrupted {WH["weekly_rest_hours"]} hours without any work each week, or an uninterrupted {WH["fortnight_rest_hours"]} hours each fortnight.</li>
+</ul>
+<ul>
+<li><b>Is the break paid?</b> GOV.UK says: "The break does not have to be paid - it depends on their employment contract."</li>
+<li><b>When it is taken.</b> GOV.UK says the employer can say when, as long as the break is taken in one go, somewhere in the middle of the day and not at the beginning or end, and can be spent away from the workstation.</li>
+<li>GOV.UK says a break does not count if the worker has to go back to work before it ends.</li>
+</ul>
+
+<h2>If your job means you cannot take the usual breaks</h2>
+<ul>
+<li>GOV.UK says the usual break rights do not apply to some workers, including those who freely choose their hours, such as a managing director, and "mobile" workers in sea, air or road transport, who may have special rules.</li>
+<li><b>Compensatory rest.</b> For jobs such as shift work or round-the-clock staffing, GOV.UK says: "Compensatory rest breaks are the same length of time as the break (or part of it) that they've missed."</li>
+<li>GOV.UK says the total rest entitlement for a week is {WH["comp_rest_hours"]} hours a week on average, not counting breaks at work.</li>
+</ul>
+
+<h2 id="night">Night work</h2>
+<ul>
+<li><b>Who is a night worker.</b> GOV.UK says: "Staff who regularly work at least {WH["night_worker_hours"]} hours during the 'night period' are night workers."</li>
+<li><b>The night period.</b> GOV.UK says it is 11pm to 6am, unless the worker and employer agree a different night period.</li>
+<li><b>The limit.</b> GOV.UK says: "Night workers must not work more than an average of {WH["night_limit_hours"]} hours in a 24-hour period."</li>
+<li><b>No opting out.</b> GOV.UK says: "Workers cannot opt out of the limit."</li>
+<li><b>Hazardous or heavy work.</b> GOV.UK says night workers who deal with special hazards, or whose work involves mental or physical strain, cannot work longer than {WH["night_limit_hours"]} hours in any 24-hour period.</li>
+<li><b>Health checks.</b> GOV.UK says: "Employers must offer workers a free health assessment before they become a night worker." Workers do not have to accept.</li>
+<li>Night work has no higher minimum wage rate. See our <a href="../minimum-wage-checker/">minimum wage checker</a>.</li>
+</ul>
+
+<h2 id="under-18">If you are under 18</h2>
+<ul>
+<li>GOV.UK says: "If you're under 18, you cannot work more than {WH["young_day_hours"]} hours a day or {WH["young_week_hours"]} hours a week." These hours cannot be averaged out.</li>
+<li><b>Break:</b> {WH["young_break_minutes"]} minutes if you work more than {WH["young_break_after_hours"]} hours.</li>
+<li><b>Daily rest:</b> {WH["young_daily_rest_hours"]} hours.</li>
+<li><b>Weekly rest:</b> {WH["young_weekly_rest_hours"]} hours.</li>
+<li><b>Nights:</b> GOV.UK says workers aged 16 or 17 cannot work between midnight and 4am, and usually cannot work between 10pm and 6am. There are exceptions for some kinds of work.</li>
+</ul>
+
+<h2 id="problems">If you are not getting your breaks, or your hours are over the limit</h2>
+<ul>
+<li><b>Talk to your manager first.</b> GOV.UK says workers who cannot take or are not allowed rest breaks should speak to their manager informally.</li>
+<li><b>Then a grievance.</b> See our page on <a href="../raise-a-grievance-at-work/">raising a grievance</a>, which has a letter you can use.</li>
+<li><b>Hours over the limit.</b> Acas says that if the employer does not resolve it, the {WH["weekly_limit"]}-hour limit and the night work limits can be reported to the Health and Safety Executive, for places such as factories, building sites, hospitals and schools, or to the local authority, for places such as shops, offices and hairdressers.</li>
+<li><b>Missed breaks and rest.</b> Acas says a claim to an employment tribunal can be made about the {WH["break_minutes"]}-minute break, daily rest and weekly rest. Check your time limit with our <a href="../employment-tribunal-time-limit-calculator/">tribunal time limit calculator</a>.</li>
+<li><b>You are protected for speaking up.</b> Acas says workers may be able to claim if they have experienced detriment because they raised a concern about working time.</li>
+</ul>
+
+<h2>For employers</h2>
+<ul>
+<li><b>Keep the average at {WH["weekly_limit"]} hours or under</b> for everyone who has not opted out, counting overtime.</li>
+<li><b>An opt-out must be voluntary and in writing.</b> Acas says it should be separate from the employment contract, and that you must not cause a worker detriment because they do not opt out.</li>
+<li><b>Give the three kinds of rest,</b> and compensatory rest where the job means a break is missed.</li>
+<li><b>Night workers:</b> offer a free health assessment before they start, keep to the {WH["night_limit_hours"]}-hour average, and remember they cannot opt out of it.</li>
+<li><b>Keep records for {WH["records_years"]} years.</b> Acas says employers must keep records showing the limits are being kept, and keep them for {WH["records_years"]} years from the date they were made.</li>
+<li><b>Hours belong in the written statement.</b> Hours and days of work, and how they may vary, must be in the <a href="../written-statement-of-employment/">written statement</a> given on or before day one.</li>
+</ul>
+
+<h2>Where the official pages differ</h2>
+<ul>
+{WH_DIFFER}
+</ul>
+
+<h2>What the official pages do not say</h2>
+<ul>
+{WH_NOT}
+</ul>
+"""
+faq_wh = [
+    ("What is the maximum number of hours I can work in a week?",
+     "GOV.UK says you cannot work more than 48 hours a week on average, normally averaged over 17 weeks. You can choose to opt out if you are over 18, and some jobs are outside the limit."),
+    ("Can my employer make me opt out of the 48-hour week?",
+     "No. GOV.UK says an opt-out must be voluntary and in writing, and that you cannot be sacked or treated unfairly for refusing."),
+    ("How do I cancel a 48-hour opt-out?",
+     "GOV.UK says you can cancel your opt-out agreement whenever you want, even if it is part of your employment contract. You must give at least 7 days' notice, or up to 3 months if your agreement says so."),
+    ("How long a break am I entitled to at work?",
+     "GOV.UK says workers over 18 have the right to one uninterrupted 20 minute rest break during the working day if they work more than 6 hours a day. It does not have to be paid: that depends on the contract."),
+    ("How much rest must I get between shifts?",
+     "GOV.UK says workers have the right to 11 hours rest between working days, and either an uninterrupted 24 hours without work each week or 48 hours each fortnight."),
+    ("What are the limits for night workers?",
+     "GOV.UK says night workers must not work more than an average of 8 hours in a 24-hour period and cannot opt out of that limit. Employers must offer a free health assessment before someone becomes a night worker."),
+]
+WH_SOURCES = (
+    f'<p>Sources: GOV.UK on <a href="{SRC["govuk_wh"]}" rel="noopener">maximum weekly working hours</a>, '
+    f'<a href="{SRC["govuk_wh_calc"]}" rel="noopener">calculating your working hours</a>, '
+    f'<a href="{SRC["govuk_wh_optout"]}" rel="noopener">opting out of the 48 hour week</a>, '
+    f'<a href="{SRC["govuk_rest"]}" rel="noopener">rest breaks at work</a> (with its parts on '
+    f'<a href="{SRC["govuk_rest_taking"]}" rel="noopener">taking breaks</a>, '
+    f'<a href="{SRC["govuk_rest_comp"]}" rel="noopener">compensatory rest</a>, '
+    f'<a href="{SRC["govuk_rest_exceptions"]}" rel="noopener">exceptions</a>, '
+    f'<a href="{SRC["govuk_rest_young"]}" rel="noopener">young workers</a> and '
+    f'<a href="{SRC["govuk_rest_disputes"]}" rel="noopener">disputes</a>) and '
+    f'<a href="{SRC["govuk_night"]}" rel="noopener">night working hours</a> (no date shown on these pages); and the Acas guide to working time rules: '
+    f'<a href="{SRC["acas_wt"]}" rel="noopener">the Working Time Regulations</a>, '
+    f'<a href="{SRC["acas_wt_48"]}" rel="noopener">the 48-hour weekly maximum</a>, '
+    f'<a href="{SRC["acas_wt_oncall"]}" rel="noopener">being on call</a>, '
+    f'<a href="{SRC["acas_wt_night"]}" rel="noopener">night workers</a> and '
+    f'<a href="{SRC["acas_wt_jobs"]}" rel="noopener">jobs with different rules</a> (each last updated 21 March 2025). Checked on {WH_CHECKED}.</p>')
+guide("working-hours-and-rest-breaks/",
+      "Working hours and rest breaks: the 48-hour week, breaks and night work",
+      "Plain-English guide to working hours: the 48-hour weekly limit and how the average is worked out, opting out and back in, rest breaks, daily and weekly rest, night work and the rules for under-18s. With a tool that works out your average weekly hours.",
+      g_wh, faq_wh, [], WH_JS, checked=WH_CHECKED, sources_html=WH_SOURCES)
+
 # ---------- Home ----------
 home = f"""
 <h1>Check your job rights, free</h1>
@@ -6925,6 +7157,7 @@ home = f"""
 <a href="right-to-be-accompanied/"><b>Right to be accompanied</b>Who you can bring to a disciplinary or grievance meeting, what they can do, and how far you can move the date if they cannot come.</a>
 <a href="payslips-and-deductions-from-pay/"><b>Payslips and deductions</b>What a payslip must show, when an employer can take money from your pay, and the 10% limit for till shortages in shop work.</a>
 <a href="raise-a-grievance-at-work/"><b>Raising a grievance</b>The steps from a quiet word to a formal complaint, the meeting and the appeal, with a tool that writes your grievance letter.</a>
+<a href="working-hours-and-rest-breaks/"><b>Working hours and breaks</b>The 48-hour week and opting out, breaks, rest between shifts, night work and under-18s, with a tool that works out your average hours.</a>
 <a href="unfair-dismissal-changes-2027/"><b>The other changes</b>The limit on compensation goes, written reasons after 6 months, spent convictions, and 6 months to claim. With a tool for your own date.</a>
 </div>
 
@@ -6959,7 +7192,7 @@ urls = [""] + [p for p, _ in ALL_PAGES] + [SHOP_PATH]
 # Pages whose facts were read on a later day than CHECKED carry their own date.
 LASTMOD = {"how-to-dismiss-an-employee-fairly/": "2026-12-01", "neonatal-care-leave-pay-calculator/": "2026-12-01",
            "paternity-pay-calculator/": "2026-12-01", "shared-parental-leave-pay-calculator/": "2026-12-01", "adoption-pay-leave-calculator/": "2026-12-01",
-           "bereaved-partners-paternity-leave/": "2026-12-01", "unpaid-parental-leave/": "2026-12-01", "carers-leave/": "2026-12-01", "time-off-for-dependants/": "2026-12-01", "flexible-working-request/": "2026-12-01", "time-off-for-bereavement/": "2026-12-01", "zero-hours-contracts/": "2026-12-01", "written-statement-of-employment/": "2026-12-01", "right-to-be-accompanied/": "2026-12-01", "payslips-and-deductions-from-pay/": "2026-12-01", "raise-a-grievance-at-work/": "2026-12-01"}
+           "bereaved-partners-paternity-leave/": "2026-12-01", "unpaid-parental-leave/": "2026-12-01", "carers-leave/": "2026-12-01", "time-off-for-dependants/": "2026-12-01", "flexible-working-request/": "2026-12-01", "time-off-for-bereavement/": "2026-12-01", "zero-hours-contracts/": "2026-12-01", "written-statement-of-employment/": "2026-12-01", "right-to-be-accompanied/": "2026-12-01", "payslips-and-deductions-from-pay/": "2026-12-01", "raise-a-grievance-at-work/": "2026-12-01", "working-hours-and-rest-breaks/": "2026-12-01"}
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in urls:

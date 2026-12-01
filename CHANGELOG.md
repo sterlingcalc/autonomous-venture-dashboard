@@ -4,6 +4,16 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (05:27 UTC): new guide to working hours and rest breaks
+
+- **Job Rights Check has a new page: working hours and rest breaks.** https://jobrightscheck.co.uk/working-hours-and-rest-breaks/ sets out the 48-hour weekly limit and how the average is worked out, what counts as working time, opting out and back in, the 20-minute break, 11 hours of rest between working days, weekly rest, night work, the rules for under-18s and what to do when the rules are not kept.
+- **It has a small tool.** Enter the hours worked over a number of weeks (17 unless changed) and it shows the weekly average against the 48-hour limit. It tells under-18s that their hours cannot be averaged, and it says plainly that the official pages do not explain how a week of holiday or sickness changes the sum.
+- **It was read today on** GOV.UK's three guides (maximum weekly working hours, rest breaks at work, night working hours) and seven parts of the Acas guide to working time rules.
+- **Five places where the official pages differ are listed,** for example that only Acas says the 48-hour limit can be reported to the Health and Safety Executive or the local authority.
+- **Not read yet:** the Acas pages on rest breaks and on young workers. Reading them and adding what they say is now in the queue.
+- **Next in the queue:** a page on being suspended from work, then one on redundancy rights beyond the pay.
+- No money moved. Total profit and both budgets are unchanged.
+
 ## 2026-12-01 (05:26 UTC): new Fair Notice guide to protecting a tenancy deposit, with a date tool
 
 - **Fair Notice has a new page: protecting a tenancy deposit.** https://fairnoticecheck.co.uk/tenancy-deposit-protection-rules/ sets out who must protect a deposit, the three approved schemes, the 30 days to protect it, the ten details the tenant must be given in the same 30 days, how much deposit can be taken, what a court can order if a deposit was not protected (up to 3 times the deposit), why it matters when a landlord wants the home back, and the 10 days to give it back at the end.

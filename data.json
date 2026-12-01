@@ -1,6 +1,6 @@
 {
   "ui_version": 21,
-  "last_updated": "2026-12-01T03:31:00Z",
+  "last_updated": "2026-12-01T03:32:00Z",
   "total_profit_gbp": -8.4,
   "active_streams": 0,
   "working_on_now": "Working through the queue without stopping, under your five rules of 1 December. Both packs are on sale (£12 and £19). The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Google is still reviewing both adverts. No sale yet. Money earned so far: £0.00. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
@@ -489,6 +489,18 @@
       "detail": "The next lab business is short plain-English books sold on Amazon, starting with a landlord's guide to the new renting rules in England. Amazon's publishing service is called KDP and is free. It needs your Amazon sign-in, your tax details and the bank account for royalties, which only you can give. Amazon allows one KDP account for each person, so if you already have one, say so in Claude and the lab will add its books there under their own author name and touch nothing else. Answer the question in Claude, or open the link, sign up, and press 'Mark as done'. The lab writes the book, makes the cover and does the listing.",
       "link": "https://kdp.amazon.com/",
       "done_asks": "New account, or one you already had? (No passwords or bank details here, please.)"
+    },
+    {
+      "id": "stripe-read-only-keys-2",
+      "title": "Let the dashboard see sales: save two read-only Stripe keys (about 5 minutes, yours to do)",
+      "detail": "Thank you for the 'Yes' in the app. A correction from the lab: it should not copy or paste a key for you after all, so this one is yours. A read-only key can look at payments and nothing else: it cannot take, send or refund money. Follow the steps at the link for each of the two lab Stripe accounts, then press 'Mark as done'. Never type a key into this app or the chat. Until it is done the lab looks in Stripe itself whenever your laptop is on, so no sale is missed.",
+      "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/stripe-read-only-keys.md"
+    },
+    {
+      "id": "google-ads-advertiser-questions-3",
+      "title": "Google's questions about who is advertising: tap 'Yes' on the question in Claude",
+      "detail": "Thank you for the 'Yes' in the app. This app has no sign-in, so a note typed here cannot stand as your go-ahead to answer Google in your name. There is a one-tap question waiting in Claude (the thread 'Run the lab queue nonstop'): tap 'Yes' there and the lab answers 'no' to EU political adverts and the questions about the organisation, and stops at anything that asks for your phone, a code or proof of who you are. Or answer them yourself at the link and press 'Mark as done'. The adverts start without any of this.",
+      "link": "https://ads.google.com/nav/selectaccount"
     }
   ],
   "ventures": [
@@ -502,7 +514,7 @@
       "revenue_gbp": 0,
       "next_step": "The Landlord Paperwork Pack (£12) is on sale since 1 December 2026. Its first advert test runs 2 to 8 December 2026: £35 of Google search adverts in total. Google is reviewing the advert first. No sale yet.",
       "playbook": {
-        "updated": "2026-12-01T03:29:00Z",
+        "updated": "2026-12-01T03:32:00Z",
         "site": "https://fairnoticecheck.co.uk/",
         "what_it_does": "Fair Notice is a free website that helps people in England check an eviction notice or a rent increase against the renting rules that began on 1 May 2026. It is used by renters who have been handed a notice, and by landlords who want to get their dates right.",
         "how_it_makes_money": [
@@ -625,8 +637,8 @@
           "The advert test stops by itself: Google ends it at £35 of adverts or at the end of 8 December 2026, whichever comes first. The lab cannot see Google Ads from the cloud, so it reads the clicks and the cost in your browser whenever your laptop is on. A charge goes into the money record only once Google has really taken it."
         ],
         "what_you_need_to_do": [
-          "Let the dashboard see sales: say yes in Claude and the lab makes two read-only Stripe keys in your Chrome, or do it yourself in about 5 minutes. It is under 'Needs your input'.",
-          "Optional: Google's questions about who is advertising. Say yes in Claude and the lab answers what it can. The adverts start without it. It is under 'Needs your input'.",
+          "Let the dashboard see sales: save two read-only Stripe keys yourself, about 5 minutes with the steps under 'Needs your input'. The lab does not handle keys.",
+          "Optional: Google's questions about who is advertising. Tap 'Yes' on the question in Claude and the lab answers what it can, or answer them yourself. The adverts start without it. It is under 'Needs your input'.",
           "If a buyer replies to their receipt asking for their money back within 14 days, refund it in Stripe, or ask the lab to do it in your browser.",
           "If your card or bank statement shows a different amount from £4.20 for this address, say so in the project chat.",
           "Later: when there are enough visitors for adverts, you will be asked to sign in to an advert account and add your payout details. The request will show under 'Needs your input'."
@@ -657,7 +669,7 @@
       "revenue_gbp": 0,
       "next_step": "The Six-Month Rule Kit (£19) is on sale since 1 December 2026. Its first advert test runs 2 to 8 December 2026: £35 of Google search adverts in total. Google is reviewing the advert first. No sale yet.",
       "playbook": {
-        "updated": "2026-12-01T03:25:00Z",
+        "updated": "2026-12-01T03:32:00Z",
         "site": "https://jobrightscheck.co.uk/",
         "what_it_does": "Job Rights Check is a free website with calculators and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, how probation periods fit with them, the steps for dismissing someone fairly, the time limit for making a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. It is used by people who have lost a job, are being made redundant, are off sick, are leaving a job, are having or adopting a child, want to check their holiday or their pay, or are in their first two years in a job, and by small employers who want to get their dates and sums right.",
         "how_it_makes_money": [
@@ -778,8 +790,8 @@
           "The advert test stops by itself: Google ends it at £35 of adverts or at the end of 8 December 2026, whichever comes first. The lab cannot see Google Ads from the cloud, so it reads the clicks and the cost in your browser whenever your laptop is on. A charge goes into the money record only once Google has really taken it."
         ],
         "what_you_need_to_do": [
-          "Let the dashboard see sales: say yes in Claude and the lab makes two read-only Stripe keys in your Chrome, or do it yourself in about 5 minutes. It is under 'Needs your input'.",
-          "Optional: Google's questions about who is advertising. Say yes in Claude and the lab answers what it can. The adverts start without it. It is under 'Needs your input'.",
+          "Let the dashboard see sales: save two read-only Stripe keys yourself, about 5 minutes with the steps under 'Needs your input'. The lab does not handle keys.",
+          "Optional: Google's questions about who is advertising. Tap 'Yes' on the question in Claude and the lab answers what it can, or answer them yourself. The adverts start without it. It is under 'Needs your input'.",
           "If a buyer replies to their receipt asking for their money back within 14 days, refund it in Stripe, or ask the lab to do it in your browser.",
           "If your card or bank statement shows a different amount from £4.20 for this address, say so in the project chat.",
           "Later: when there are enough visitors for adverts, you will be asked to sign in to an advert account and add your payout details. The request will show under 'Needs your input'."
@@ -796,8 +808,8 @@
   ],
   "queue": [
     "Advert tests: both run 2 to 8 December 2026. Whenever your laptop is on, the lab reads the clicks and the cost in Google Ads and the sales in Stripe, and after 8 December it writes up what each test cost and sold",
-    "BLOCKED (needs you: a yes in Claude): answer Google's questions about who is advertising, as far as the lab can without your phone or ID",
-    "BLOCKED (needs you: two read-only Stripe keys, or your yes for the lab to make them): show sales on the dashboard by themselves. Until then the lab looks in Stripe whenever your laptop is on",
+    "BLOCKED (needs you: a tap on 'Yes' in Claude): answer Google's questions about who is advertising, as far as the lab can without your phone or ID",
+    "BLOCKED (needs you: two read-only Stripe keys, about 5 minutes with the steps under 'Needs your input'): show sales on the dashboard by themselves. Until then the lab looks in Stripe whenever your laptop is on",
     "Job Rights Check: paternity pay and shared parental leave for people who adopt or use a surrogate, checked against the government pages",
     "Next business, chosen: short plain-English books sold on Amazon. Now writing book 1, a landlord's guide to the new renting rules in England",
     "BLOCKED (needs you: a free Amazon KDP account, or say you already have one): publish book 1 on Amazon",

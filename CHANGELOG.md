@@ -4,6 +4,15 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (two "Yes" notes from the app, and a correction from the lab, 03:33 UTC)
+
+- **What you did:** at 03:24 UTC you pressed "Mark as done" in the app on the Stripe keys and on Google's advertiser questions, each with the note "Yes".
+- **What the lab did with them: nothing yet, on purpose.** The app has no sign-in, so a note typed there cannot stand as your go-ahead for work done in your name. That needs a tap on the question in Claude, or your own words in the chat.
+- **A correction.** The lab offered to make the two read-only Stripe keys for you in your browser. On a second look it should not copy or paste a key at all, even with a copy button, so that offer is withdrawn. Saving the two keys is yours to do: about 5 minutes, steps in `owner-steps/stripe-read-only-keys.md` (the page has been corrected). Until then the lab reads Stripe itself whenever your laptop is on, so no sale is missed.
+- **Google's questions:** there is a new one-tap question in Claude. Tap "Yes" and the lab answers what it can and stops at your phone, a code or proof of who you are. The adverts start without it.
+- Both items are back under "Needs your input" with new wording. The rule about keys is now written into `CLAUDE.md`.
+- Nothing was bought, and nothing was changed in Stripe or Google Ads. Lab capital left: £491.60. Money earned so far: £0.00.
+
 ## 2026-12-01 (the next business is chosen: short books sold on Amazon, 03:29 UTC)
 
 - **The choice:** "Fair Notice Guides", short plain-English books sold on Amazon as Kindle e-books and paperbacks printed to order. Book 1 is a landlord's guide to the renting rules that began in England on 1 May 2026. If it sells, book 2 is a small employer's guide to the 6-month unfair dismissal rule.

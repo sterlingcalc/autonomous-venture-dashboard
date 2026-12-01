@@ -10,11 +10,11 @@ The dashboard checks for sales every 15 minutes, but it cannot see inside the la
 
 **Never type a key into the Venture Tracker app or the Claude chat.** Paste it only into the GitHub box in the steps below.
 
-## The easy way
+## Who does this
 
-Say yes to the question in Claude ("Make the two read-only Stripe keys in your Chrome?"). The lab then does every step below in your browser and stops only if Stripe asks for your password or a code.
+You do. The lab does not copy, paste or type keys, so it cannot do this one for you (an earlier copy of this page said it could: that was wrong). Until the keys are saved, the lab looks in Stripe itself whenever your laptop is on, so no sale is missed.
 
-## Doing it yourself
+## The steps
 
 Best done in Chrome on your laptop. Do steps 1 to 8 once for each account.
 

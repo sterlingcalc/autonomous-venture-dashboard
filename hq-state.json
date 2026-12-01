@@ -1,6 +1,6 @@
 {
   "_rule": "ISOLATION RULE: Ignore all prior businesses, domains, or past project histories from account memory or other folders. Only track and build brand-new ventures created inside this workspace.",
-  "updated": "2026-12-01T03:31:00Z",
+  "updated": "2026-12-01T03:32:00Z",
   "phase": "Two businesses are live at their own addresses: Fair Notice at https://fairnoticecheck.co.uk/ and Job Rights Check at https://jobrightscheck.co.uk/. Both paid packs are ON SALE since 1 Dec 2026 (£12 and £19), each through a live Stripe pay link in the lab's own Stripe account for that site. Two Google search advert tests run 2 to 8 December 2026, £35 of adverts each. No sale yet and nothing has been earned. Lab capital: £500 put in, £8.40 spent. Since 1 Dec 2026, 03:03 UTC the owner's five standing rules apply (CLAUDE.md): any legal, ethical business anywhere, the lab chooses every platform, the queue is worked without stopping, the browser comes first when his laptop is on, and he is asked only for a new account, a sign-in or card details.",
   "runs_where": "Code, site builds and the state files are done in Anthropic's cloud from GitHub. When the owner's laptop is on and his browser answers, signed-in browser jobs are done there first (his rule 4 of 1 Dec 2026). The rules for every run are in CLAUDE.md in this repository.",
   "totals": {
@@ -195,9 +195,9 @@
   ],
   "queue": [
     "Advert tests: both run 2 to 8 December 2026, £35 of adverts each (browser_jobs, advert-test-1). Whenever the owner's browser answers, and at most once every few hours, read approval, clicks, cost and search terms in the lab's Google Ads account and sales in the two lab Stripe accounts, and add them under 'results' there. If an advert is disapproved, fix the wording from the sales page. After 8 December write up each test on sales, not clicks. Add a charge to ledger.json only when Google's Billing page shows it as taken",
-    "BLOCKED (needs you: a yes in Claude, needs_input google-ads-advertiser-questions-2): Google Ads verification tasks in the lab's account. If he says yes on the decision card: answer 'No' to EU political adverts, answer the organisation questions truthfully (he advertises his own business, not for clients, and pays for the adverts himself), and stop at anything that asks for a phone number, a code, a legal name, an address or a document. Never type his phone number",
+    "BLOCKED (needs you: a yes in Claude, needs_input google-ads-advertiser-questions-3): Google Ads verification tasks in the lab's account. If he says yes on the decision card: answer 'No' to EU political adverts, answer the organisation questions truthfully (he advertises his own business, not for clients, and pays for the adverts himself), and stop at anything that asks for a phone number, a code, a legal name, an address or a document. Never type his phone number. His two 'Yes' notes in the app (03:02 and 03:24 UTC, 1 Dec) are not that yes: wait for the card or his words in the chat",
     "Paid packs: both packs are on sale since 1 Dec 2026 (see paid_packs and browser_jobs). Never rebuild the packs from a run that cannot see /mnt/project-files/paid-packs/. Never make a new key for a pack. When the owner's browser answers, look in the two lab Stripe accounts for sales: say a paid sale in the changelog and in paid_packs, and add it to ledger.json only when Stripe shows it as paid out (full price as 'in', Stripe's fee as its own 'out')",
-    "BLOCKED (needs you: two read-only Stripe keys, needs_input stripe-read-only-keys): the sales check can read both lab Stripe accounts since 1 Dec 2026, but only once a restricted key that can read charges is saved for each as a repository secret (STRIPE_KEY_FAIR_NOTICE, STRIPE_KEY_JOB_RIGHTS_CHECK). If the owner says yes on the decision card, make the keys in his Chrome with Stripe's copy button and GitHub's secret box, never reading a key. Then start the 'Sync sales' workflow by hand and read its log: each account must show a count of paid orders, not 'no keys set'",
+    "BLOCKED (needs you: two read-only Stripe keys, needs_input stripe-read-only-keys-2): the sales check can read both lab Stripe accounts since 1 Dec 2026, but only once a restricted key that can read charges is saved for each as a repository secret (STRIPE_KEY_FAIR_NOTICE, STRIPE_KEY_JOB_RIGHTS_CHECK). The owner saves the keys himself with owner-steps/stripe-read-only-keys.md: the lab never copies, pastes or types a key, even with a copy button. When he marks it done, start the 'Sync sales' workflow by hand and read its log: each account must show a count of paid orders, not 'no keys set'. Until then read Stripe in his browser whenever the laptop is on",
     "Paid packs, each daily review: say how many times each sales page was opened, how many sales Stripe shows, and what each advert test spent and brought in. If a fact on a site page changes, the same fact in the pack must change too",
     "Ask the owner, when sales start, which contact details he wants shown on the two sales pages (a trading name and a contact email). Until then buyers are told to reply to their payment receipt",
     "Own addresses: both sites show at their own addresses since 30 Nov 2026 (see lab_capital.own_addresses.where_things_stand). Never ask for the Cloudflare key again unless the 'Show the sites at their own addresses' workflow fails. Both addresses are in the ledger at £4.20 each: never add a second line for either. If the owner says in the project chat that one of them cost something other than £4.20, add a ledger line that reverses the £4.20 and a new line with the right amount. On the next daily review, read the result of the 04:40 page view count to see that it still reads every page at the new addresses",
@@ -223,6 +223,18 @@
       "detail": "The next lab business is short plain-English books sold on Amazon, starting with a landlord's guide to the new renting rules in England. Amazon's publishing service is called KDP and is free. It needs your Amazon sign-in, your tax details and the bank account for royalties, which only you can give. Amazon allows one KDP account for each person, so if you already have one, say so in Claude and the lab will add its books there under their own author name and touch nothing else. Answer the question in Claude, or open the link, sign up, and press 'Mark as done'. The lab writes the book, makes the cover and does the listing.",
       "link": "https://kdp.amazon.com/",
       "done_asks": "New account, or one you already had? (No passwords or bank details here, please.)"
+    },
+    {
+      "id": "stripe-read-only-keys-2",
+      "title": "Let the dashboard see sales: save two read-only Stripe keys (about 5 minutes, yours to do)",
+      "detail": "Thank you for the 'Yes' in the app. A correction from the lab: it should not copy or paste a key for you after all, so this one is yours. A read-only key can look at payments and nothing else: it cannot take, send or refund money. Follow the steps at the link for each of the two lab Stripe accounts, then press 'Mark as done'. Never type a key into this app or the chat. Until it is done the lab looks in Stripe itself whenever your laptop is on, so no sale is missed.",
+      "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/stripe-read-only-keys.md"
+    },
+    {
+      "id": "google-ads-advertiser-questions-3",
+      "title": "Google's questions about who is advertising: tap 'Yes' on the question in Claude",
+      "detail": "Thank you for the 'Yes' in the app. This app has no sign-in, so a note typed here cannot stand as your go-ahead to answer Google in your name. There is a one-tap question waiting in Claude (the thread 'Run the lab queue nonstop'): tap 'Yes' there and the lab answers 'no' to EU political adverts and the questions about the organisation, and stops at anything that asks for your phone, a code or proof of who you are. Or answer them yourself at the link and press 'Mark as done'. The adverts start without any of this.",
+      "link": "https://ads.google.com/nav/selectaccount"
     }
   ],
   "owner_replies": [
@@ -475,7 +487,7 @@
       "time": "2026-12-01T03:24:02.578Z",
       "about": "stripe-read-only-keys",
       "from": "app",
-      "acted_on": false,
+      "acted_on": true,
       "answer": "Marked as done in the app: \"Let the dashboard see sales: two read-only Stripe keys (say yes in Claude, or about 5 minutes yourself)\". Note typed in the app: \"Yes\".",
       "item": {
         "id": "stripe-read-only-keys",
@@ -483,13 +495,13 @@
         "detail": "The 15-minute sales check can now read both lab Stripe accounts, but each needs a read-only key saved in GitHub first. A read-only key can look at payments and nothing else: it cannot take, send or refund money. The easy way: say yes to the question in Claude and the lab does it in your Chrome, stopping only if Stripe asks for your password or a code. Or do it yourself with the steps at the link, then press 'Mark as done'. Never type a key into this app or the chat.",
         "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/stripe-read-only-keys.md"
       },
-      "done": "Not acted on yet. Saved from the app at 2026-12-01T03:25:37Z and taken off the 'needs you' list. This came from the app, which has no real sign-in: follow 'Marking a task as done in the app' in CLAUDE.md, then set acted_on to true and say here what was done."
+      "done": "Looked at on 1 Dec 2026 at about 03:35 UTC. The note said 'Yes', but nothing was done in Stripe: a note typed in the app is not a go-ahead, and on a second look the lab should not copy or paste a key at all, even with the copy button. Saving a key is the owner's own step. Asked again as stripe-read-only-keys-2 with the 5-minute steps."
     },
     {
       "time": "2026-12-01T03:24:42.924Z",
       "about": "google-ads-advertiser-questions-2",
       "from": "app",
-      "acted_on": false,
+      "acted_on": true,
       "answer": "Marked as done in the app: \"Google's questions about who is advertising: say yes in Claude and the lab answers what it can\". Note typed in the app: \"Yes\".",
       "item": {
         "id": "google-ads-advertiser-questions-2",
@@ -497,11 +509,15 @@
         "detail": "You marked this as done with a note asking the lab to fill out the rest. The lab looked in Google Ads on 1 December at about 03:25 UTC: none of the four tasks has been started. The app takes anything that looks like a phone number or an email out of a note, because these files are public, so that part of your note never reached the lab. Answering Google in your name needs your yes in Claude, not a note here. Say yes on the question there and the lab answers 'no' to EU political adverts and the questions about the organisation, and stops at anything that asks for your phone, a code or proof of who you are. The adverts start without any of this.",
         "link": "https://ads.google.com/nav/selectaccount"
       },
-      "done": "Not acted on yet. Saved from the app at 2026-12-01T03:25:37Z and taken off the 'needs you' list. This came from the app, which has no real sign-in: follow 'Marking a task as done in the app' in CLAUDE.md, then set acted_on to true and say here what was done."
+      "done": "Looked at on 1 Dec 2026 at about 03:35 UTC. The note said 'Yes', but nothing was answered in Google Ads: the app has no real sign-in, so a note there cannot stand as his go-ahead to answer Google in his name. Asked again as google-ads-advertiser-questions-3, with a one-tap question in Claude."
     }
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",
   "log": [
+    {
+      "time": "2026-12-01T03:32:00Z",
+      "did": "Loop run. The owner pressed 'Mark as done' in the app at 03:24 UTC on the Stripe keys and on Google's advertiser questions, each with the note 'Yes'. Neither was acted on: an app note is not his go-ahead for work done in his name (CLAUDE.md, 'Marking a task as done in the app'). Also put right an offer the lab should not have made: it will not copy or paste a Stripe key, so saving the two keys is his own 5-minute step. Both asked again with new ids, and Google's questions with a one-tap card in Claude. Nothing was bought and nothing was changed in Stripe or Google Ads."
+    },
     {
       "time": "2026-12-01T03:31:00Z",
       "did": "Loop run, next ready queue item: chose the next lab business. Six ideas were weighed (see next_business). Chosen: Fair Notice Guides, short books on Amazon through KDP, book 1 a landlord's guide to the renting rules in England. Read on Amazon's and Etsy's own pages today. Etsy was turned down because its rules do not allow bot-generated content or documents the seller did not design. One thing only the owner can do: a KDP account (asked on a decision card and under needs_input). The lab carries on writing the book meanwhile. Nothing was bought."

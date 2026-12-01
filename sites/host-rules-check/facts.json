@@ -456,6 +456,27 @@
       "page_date": "no date shown; survey closed 9 May 2025",
       "read": "2026-12-01",
       "how_read": "read by the lab's page reader"
+    },
+    "fife_draft_scheme": {
+      "url": "https://industry.welcometofife.com/wp-content/uploads/2026/10/FIFE-DRAFT-VISITOR-LEVY-SCHEME-Final-Copy.pdf",
+      "name": "Fife Draft Visitor Levy Scheme (PDF, linked from the Fife Visitor Levy page)",
+      "page_date": "no date printed; put online in October 2026",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader, in full; the quotes checked a second time"
+    },
+    "fife_faq": {
+      "url": "https://industry.welcometofife.com/wp-content/uploads/2026/09/FAQ.pdf",
+      "name": "Fife Visitor Levy Draft Scheme: Frequently Asked Questions (PDF)",
+      "page_date": "no date printed",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader, in full; the quotes checked a second time"
+    },
+    "fife_council_page": {
+      "url": "https://www.fife.gov.uk/have-your-say/fife-visitor-levy",
+      "name": "Fife Council: Fife Visitor Levy (the early engagement that closed on 31 January 2026)",
+      "page_date": "no date shown",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader"
     }
   },
   "scotland_overall": {
@@ -1452,6 +1473,101 @@
       "official_pages_do_not_say": [
         "Whether councillors have decided since the consultation closed. The council page read is dated 2 June 2026. Look again before a page mentions Dundee."
       ]
+    },
+    "fife": {
+      "_read": "2026-12-01. The Fife Visitor Levy page on the Welcome to Fife for Industry site (VisitScotland links to it; the site gives Fife Council as its contact), the draft scheme PDF and the FAQ PDF it links to, and Fife Council's own older 'Have your say' page. Everything here is a proposal: nothing is agreed.",
+      "sources": [
+        "fife_levy",
+        "fife_draft_scheme",
+        "fife_faq",
+        "fife_council_page"
+      ],
+      "status": "Cabinet Committee agreed on 8 October 2026 to a 12-week statutory consultation on a draft scheme; consultation dates not published on 1 December 2026; no decision",
+      "cabinet_agreed": "2026-10-08",
+      "proposed_gbp": {
+        "options": [
+          3,
+          4,
+          5
+        ],
+        "reference_point": 4,
+        "for_each": "unit, each night"
+      },
+      "host_keeps_percent_proposed": 5,
+      "earliest_start": "early 2029",
+      "quotes": {
+        "agreed": "Following approval by Cabinet Committee on 8 October 2026, Fife Council will proceed with a 12-week statutory consultation on the draft Visitor Levy Scheme.",
+        "no_decision": "No decision has yet been made on whether to introduce a Visitor Levy in Fife or on the final design of any future scheme.",
+        "faq_decided": "No. Fife Council is seeking views on a draft scheme through statutory 12 week consultation.",
+        "rates": "Statutory consultation will consider options of a fixed rate levy at a rate of £3, £4 or £5 per unit per night, with no tiered rate structure.",
+        "reference_point": "a fixed-rate levy of £4 per night is identified as the Council’s initial reference point for consultation.",
+        "faq_reference_point": "The £4 rate has been identified as an initial reference point for consultation, but no decision has been made.",
+        "unit": "A unit refers to the accommodation being booked, such as a hotel room, self-catering property,",
+        "per_person": "This is not an option that is available to us under the legislation.",
+        "area_and_months": "The levy would apply across the whole of Fife and operate year-round",
+        "no_cap": "with no maximum night cap",
+        "faq_cap": "Yes. Stakeholders are invited to provide views during consultation.",
+        "small_hosts": "including accommodation providers whose annual turnover falls below the VAT registration threshold.",
+        "vat": "the Visitor Levy is expected to form part of the VAT-able value of accommodation where the accommodation provider is VAT registered.",
+        "bookings": "Accommodation bookings made on or after the date of formal scheme adoption would be liable for the levy on stays taking place from the commencement date.",
+        "earliest": "the earliest anticipated implementation date would be early 2029.",
+        "page_earliest": "The earliest a levy scheme could be introduced in Fife would be in 2029.",
+        "decision_2027": "Consultation results will then be taken to Cabinet Committee for a final decision on Visitor Levy in Fife in 2027.",
+        "dates_to_come": "Details of the consultation dates and how to participate will be published in due course.",
+        "no_residents": "There will be no exemption in place for residents of the Fife Council boundary area.",
+        "exemptions_minimum": "The draft scheme therefore proposes keeping exemptions to a minimum.",
+        "pay_then_claim": "Individuals who are exempt or excluded will need to pay a visitor levy to the accommodation provider and request reimbursement from Fife Council",
+        "vat_not_back": "the VAT element applied to the levy is not recoverable and will not be reimbursed by the Council.",
+        "tent_pitches": "Tent pitches on camping sites.",
+        "seasonal_pitches": "Seasonal pitches on caravan sites, unless the pitch or accommodation unit is sub-let to another visitor for an overnight stay.",
+        "keep": "5% of levy for all businesses with no cap",
+        "pay_with_return": "Levy payments would be remitted to the Council at the same time as each quarterly return.",
+        "penalties": "The size of these penalties is to be set by the Local Authority.",
+        "review": "would undertake a formal review of the Scheme every three years",
+        "council_page_2028": "The earliest a levy scheme could be introduced in Fife would be in 2028.",
+        "page_percentage": "The charge is calculated as a percentage of the accommodation cost."
+      },
+      "covered_in_our_words": [
+        "Hotels, hostels, guest houses and bed and breakfasts.",
+        "Self-catering places and short-term lets, including lodges, cabins, chalets, pods, shepherd's huts, safari tents and treehouses.",
+        "Static caravans that are let out, privately or through a caravan park.",
+        "Timeshares when they are rented out, and a vehicle or boat that stays in one place and is let as somewhere to stay."
+      ],
+      "left_out_in_our_words": [
+        "A vehicle or boat on a journey with one or more overnight stops, such as a motorhome or campervan. The draft says this includes stops in registered motorhome, campervan, caravan and camping sites.",
+        "Tent pitches on camping sites.",
+        "Seasonal pitches on caravan sites, unless the pitch or the unit on it is sub-let to another visitor for an overnight stay."
+      ],
+      "spending_objectives_in_our_words": [
+        "The visitor experience and what draws people to Fife.",
+        "Sustainable tourism and the things visitors use, such as paths, toilets and transport.",
+        "Looking after natural, built and cultural places.",
+        "The visitor economy and helping tourism businesses cope.",
+        "Communities that host visitors."
+      ],
+      "open_to_change": [
+        "Whether a levy should be brought in at all",
+        "The amount",
+        "A fixed amount or a percentage",
+        "The exemptions",
+        "A limit on nights",
+        "How it would be overseen, and what the money should go on"
+      ],
+      "official_pages_do_not_say": [
+        "The opening and closing dates of the consultation, or where to send a response. The Fife page says these will be published.",
+        "Which of £3, £4 or £5 would be charged. That is one of the things being consulted on.",
+        "A start day. The draft gives only 'early 2029' as the earliest, and only if councillors decide to go ahead.",
+        "The day from which bookings would count. The draft ties it to the day the scheme is formally adopted, which has not happened.",
+        "The dates returns would be due, beyond 'quarterly', and how long records must be kept.",
+        "The size of any penalty.",
+        "How a guest who is exempt would claim the levy back. The draft says the council will publish a process.",
+        "The date of the draft scheme and of the FAQs. Neither document prints one."
+      ],
+      "where_the_pages_differ": [
+        "Fife Council's own 'Have your say' page describes the early engagement that closed on 31 January 2026. It says \"The earliest a levy scheme could be introduced in Fife would be in 2028.\" The newer Fife Visitor Levy page says 2029, and the draft scheme says early 2029. We have used the newer ones.",
+        "The Fife Visitor Levy page says in its general part \"The charge is calculated as a percentage of the accommodation cost.\" Its part on the draft scheme, and the draft scheme itself, describe a fixed amount for each unit for each night. We have used the draft scheme.",
+        "The FAQs ask why 'motorhome, touring caravan and tent pitches' are proposed as exempt. The draft scheme's own list names tent pitches, seasonal caravan pitches and vehicles on a journey, and does not name touring caravan pitches as an item of their own. If you let touring pitches, ask the council how they would be treated."
+      ]
     }
   },
   "not_read_yet": [
@@ -1944,7 +2060,7 @@
         "place": "Fife",
         "what": "Fife's page for tourism businesses says the council's Cabinet Committee agreed on this day to hold a 12-week consultation on a draft scheme, with illustrative amounts of £3, £4 and £5 for each unit for each night. It says no decision has been made, and that the earliest a levy could start in Fife is 2029. Consultation dates were still to come when the page was read.",
         "source": "fife_levy",
-        "page": ""
+        "page": "fife-visitor-levy/"
       }
     ]
   },
@@ -2039,7 +2155,8 @@
         "The draft is a fixed amount for each night, not a percentage. The page gives \"Illustrative levy rates of £3, £4 and £5 per accommodation unit per night.\"",
         "The page says: \"No decision has yet been made on whether to introduce a Visitor Levy in Fife or on the final design of any future scheme.\"",
         "It says the results go back to councillors for a final decision in 2027, and: \"The earliest a levy scheme could be introduced in Fife would be in 2029.\""
-      ]
+      ],
+      "guide": "fife-visitor-levy/"
     },
     "Moray": {
       "shown": "Moray",

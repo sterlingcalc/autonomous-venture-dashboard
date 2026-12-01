@@ -194,6 +194,7 @@ ALL_PAGES = [
     ("visitor-levy-calculator/", "Visitor levy calculator: work out the levy on one stay"),
     ("england-visitor-levy-and-register/", "England: the planned visitor levy and the short-term lets register"),
     ("highland-visitor-levy/", "Highland visitor levy: what is proposed, and how to have your say by 10 December 2026"),
+    ("fife-visitor-levy/", "Fife visitor levy: what the draft scheme proposes for hosts"),
     ("showing-the-visitor-levy-in-your-prices/", "Showing the visitor levy in your prices, on booking sites and on the bill"),
     ("visitor-levy-exemptions-and-refunds/", "Visitor levy exemptions and refunds: who does not pay, place by place"),
     ("visitor-levy-records-and-returns/", "Visitor levy records and returns: what to keep and when to send it"),
@@ -1016,8 +1017,8 @@ for _n in EC["order"]:
     for _l in _c["lines"]:
         for _said in re.findall(r'"([^"]+)"', _l):
             assert any(_said in _q for _q in _c["quotes"].values()), (_n, _said)
-    LOOK[_c["shown"]] = {"cls": "", "big": _c["big"], "lines": _c["lines"], "link": SOURCES[_c["source"]]["url"],
-                         "linkText": ("The page we read on " + CHECKED if SOURCES[_c["source"]]["page_date"].startswith("no date") else "The page we read, dated " + SOURCES[_c["source"]]["page_date"])}
+    LOOK[_c["shown"]] = {"cls": "", "big": _c["big"], "lines": _c["lines"], "link": _c.get("guide") or SOURCES[_c["source"]]["url"],
+                         "linkText": "Read our guide to what is proposed" if _c.get("guide") else ("The page we read on " + CHECKED if SOURCES[_c["source"]]["page_date"].startswith("no date") else "The page we read, dated " + SOURCES[_c["source"]]["page_date"])}
 LOOK["Somewhere else in Scotland"] = {"cls": "", "big": "No approved levy on the national list", "lines": [
     "VisitScotland's list of approved schemes (last updated 9 September 2026) has five councils: Aberdeen, Edinburgh, Glasgow, Stirling and West Dunbartonshire.",
     "The Scottish Government says a council must allow at least 18 months between announcing a new scheme and it coming into force.",
@@ -1060,6 +1061,7 @@ home = f"""<h1>Does my place charge a visitor levy?</h1>
 {cards}
 <a href="wales-visitor-levy-and-register/"><b>All of Wales</b>Every host must register by {day(WA["register_by"])}, levy or not.</a>
 <a href="highland-visitor-levy/"><b>Highland</b>Not decided. A levy of £5 or £2 a room a night is proposed. Have your say by 10 December 2026.</a>
+<a href="fife-visitor-levy/"><b>Fife</b>Not decided. A draft scheme of £3, £4 or £5 a unit a night is going out to consultation.</a>
 <a href="england-visitor-levy-and-register/"><b>England</b>No levy yet. A levy and a register for short-term lets are both planned.</a>
 <a href="visitor-levy-calculator/"><b>Levy calculator</b>Put in the nightly price and the nights, and see the levy on one stay.</a>
 <a href="visitor-levy-exemptions-and-refunds/"><b>Exemptions and refunds</b>Who does not pay, who pays first and claims it back, place by place.</a>
@@ -1080,7 +1082,7 @@ home = f"""<h1>Does my place charge a visitor levy?</h1>
 <li><b>Highland:</b> consulting until 10 December 2026 on a fixed amount for each room for each night. Highland Council says: "{e(HQ["no_decision"])}" Its latest news page says councillors will consider the scheme in January 2027. See <a href="highland-visitor-levy/">our Highland page</a>.</li>
 <li><b>Falkirk:</b> the consultation on a draft scheme closed on 25 November 2026. Falkirk Council says: "{e(ND["falkirk"]["quotes"]["no_decision"])}"</li>
 <li><b>Dundee:</b> consulted in autumn 2026. Dundee City Council said in June 2026: "{e(ND["dundee"]["quotes"]["not_before"])}"</li>
-<li><b>Fife:</b> not decided. Fife's page for tourism businesses says: "{e(EC["Fife"]["quotes"]["agreed"])}" The draft uses a fixed amount for each night. The page also says: "{e(EC["Fife"]["quotes"]["earliest"])}" See the {a("fife_levy", "Fife page")}.</li>
+<li><b>Fife:</b> not decided. Fife's page for tourism businesses says: "{e(EC["Fife"]["quotes"]["agreed"])}" The draft uses a fixed amount for each night. The page also says: "{e(EC["Fife"]["quotes"]["earliest"])}" See <a href="fife-visitor-levy/">our Fife page</a>.</li>
 <li><b>Seven more Scottish councils:</b> VisitScotland's page (last updated 9 September 2026) also names Aberdeenshire, Comhairle nan Eilean Siar (Western Isles), Dumfries and Galloway, East Ayrshire, Moray, Orkney and South Ayrshire as councils that have published information on a levy. None has agreed one. Orkney's own page says its councillors decided in September 2025 not to bring one in for now, and the Western Isles council says it has paused its work on one. Pick a council in the box at the top of this page to see what its own page said.</li>
 <li><b>England:</b> no levy law yet. The UK government says: "{e(EN["quotes"]["intention"])}" Its response to the consultation gives no start date. A register for short-term lets is planned too. See <a href="england-visitor-levy-and-register/">our England page</a>.</li>
 </ul>
@@ -1171,6 +1173,106 @@ hl_faq = [
 guide("highland-visitor-levy/", "Highland visitor levy: what is proposed, and how to respond by 10 December 2026",
       "Plain guide for Highland hosts and short-term let owners: the proposed visitor levy of £5 or £2 a room a night, the nine months it would cover, when councillors decide and how to respond to the consultation.",
       hl_body, hl_faq, HL["sources"], HL_JS)
+
+# ---------- Fife: a draft scheme going to consultation, not a levy ----------
+# Nothing is decided in Fife. Every line says "proposed", "draft" or "would". The small sum uses the three amounts being consulted on.
+FI = ND["fife"]
+FIQ = FI["quotes"]
+FD = "The draft scheme says"
+FI_JS = """
+function fsum(){
+  var u=parseInt(document.getElementById('fu').value,10),n=parseInt(document.getElementById('fn').value,10),o=document.getElementById('fout');
+  if(!(u>=1)||u>500||!(n>=1)||n>366){o.innerHTML='<div class="result warn"><div class="big">Put in the units and the nights</div><ul><li>Use whole numbers, 1 or more.</li></ul></div>';return;}
+  var a=__OPTS__,h='<div class="result"><div class="big">Under the draft: £'+(u*n*a[0]).toFixed(2)+' to £'+(u*n*a[a.length-1]).toFixed(2)+'</div><ul>';
+  for(var i=0;i<a.length;i++){var t=u*n*a[i];h+='<li>At £'+a[i]+' a unit a night: £'+t.toFixed(2)+(a[i]===__REF__?' (the amount the draft calls its reference point)':'')+'. The host would keep £'+(Math.round(t*__KEEP__)/100).toFixed(2)+'.</li>';}
+  h+='<li>'+u+(u===1?' unit':' units')+' for '+n+(n===1?' night':' nights')+'. The draft has no limit on nights.</li>'
+   +'<li>This is a draft only. No levy has been agreed in Fife, and the amounts could change.</li></ul></div>';o.innerHTML=h;
+}
+document.getElementById('fgo').addEventListener('click',fsum);
+""".replace("__OPTS__", json.dumps(FI["proposed_gbp"]["options"])).replace("__REF__", str(FI["proposed_gbp"]["reference_point"])).replace("__KEEP__", str(FI["host_keeps_percent_proposed"]))
+fi_body = f"""<h1>Fife visitor levy: what the draft scheme proposes</h1>
+<p class="lead">There is no visitor levy in Fife, and none has been agreed. On {day(FI["cabinet_agreed"])} Fife Council's Cabinet Committee agreed to consult on a draft scheme. This page sets out what the draft scheme and Fife's own pages said on {CHECKED}.</p>
+{facts_dl([("Decided?", "No. A consultation has been agreed"), ("Consultation", "12 weeks. Dates not yet published"), ("Proposed amount", "£3, £4 or £5 for each unit, each night"), ("Months proposed", "All year"), ("Limit on nights", "None proposed"), ("Host would keep", "5% of the levy"), ("Earliest start", "Early 2029")])}
+<div class="note"><b>If you let a place to stay in Fife, watch for the consultation.</b> It will run for 12 weeks. The Fife page says: "{e(FIQ["dates_to_come"])}" We look at {a("fife_levy", "that page")} again each time we update this one.</div>
+<h2 id="decided">Has anything been decided?</h2>
+<p>No. The Fife page says: "{e(FIQ["agreed"])}"</p>
+<p>It also says: "{e(FIQ["no_decision"])}"</p>
+<p>The council's questions and answers ask "Has Fife Council decided to introduce a Visitor Levy?" and reply: "{e(FIQ["faq_decided"])}"</p>
+<h2 id="amounts">What is proposed</h2>
+<p>The draft is a fixed amount, not a percentage. {FD}: "{e(FIQ["rates"])}"</p>
+<ul>
+<li><b>£4 is the starting point, not the answer.</b> The draft says "{e(FIQ["reference_point"])}" The questions and answers add: "{e(FIQ["faq_reference_point"])}"</li>
+<li><b>For each unit, not each person.</b> The questions and answers begin: "{e(FIQ["unit"])}" and go on to say that it means the place booked, not the number of people staying in it. Asked why the levy cannot be for each person, they say: "{e(FIQ["per_person"])}"</li>
+<li><b>All of Fife, all year.</b> {FD}: "{e(FIQ["area_and_months"])}".</li>
+<li><b>No limit on nights.</b> The draft proposes the same amount for every night of a stay, "{e(FIQ["no_cap"])}". Asked whether a limit could still be brought in, the questions and answers say: "{e(FIQ["faq_cap"])}"</li>
+<li><b>Small hosts are inside it.</b> The draft says the levy would apply to all paid overnight accommodation in Fife, "{e(FIQ["small_hosts"].rstrip("."))}".</li>
+<li><b>VAT.</b> {FD} "{e(FIQ["vat"].rstrip("."))}". It also says this has been the subject of discussion and that any change would be for the UK government.</li>
+</ul>
+<p>That is a different design from the schemes agreed so far in Scotland, which are a percentage of the price: 5% in Edinburgh, Glasgow and West Dunbartonshire, 7% in Aberdeen and 3% in Stirling. Highland's proposal is also a fixed amount. See <a href="../#table">the side-by-side table</a> and <a href="../highland-visitor-levy/">our Highland page</a>.</p>
+<div class="card" id="fife-sum">
+<h2 style="margin-top:0">What would the draft add to a stay?</h2>
+<p>This uses the three amounts being consulted on. Nothing is charged today.</p>
+<label for="fu">Units let (rooms, cottages, pods and so on)</label>
+<input type="number" id="fu" min="1" max="500" inputmode="numeric" value="1">
+<label for="fn">Number of nights</label>
+<input type="number" id="fn" min="1" max="366" inputmode="numeric" value="3">
+<button type="button" id="fgo">Work it out</button>
+<div id="fout" aria-live="polite"></div>
+</div>
+<h2 id="covered">Which places to stay would be covered</h2>
+<p>In our words, from the draft scheme's list:</p>
+{ul(FI["covered_in_our_words"])}
+<p>The draft says the levy would <b>not</b> apply to:</p>
+{ul(FI["left_out_in_our_words"])}
+<p>The questions and answers say of exemptions: "{e(FIQ["exemptions_minimum"])}"</p>
+<h2 id="bookings">Which bookings would count</h2>
+<p>{FD}: "{e(FIQ["bookings"])}"</p>
+<p>So, as in the schemes already agreed elsewhere, bookings would start to count before the levy itself starts: from the day the council formally adopts a scheme. That day has not come, and may not. Nothing you take a booking for today is inside a Fife levy.</p>
+<h2 id="exempt">Who would not pay</h2>
+<p>The law itself leaves some people out, such as people who get certain disability benefits and people with no usual home of their own. Under the draft they would pay first and claim it back: "{e(FIQ["pay_then_claim"])}", unless the council arranged and paid for the stay itself.</p>
+<ul>
+<li><b>No exemption for people who live in Fife.</b> "{e(FIQ["no_residents"])}"</li>
+<li><b>No exemption for medical stays</b> is proposed. The questions and answers say it would add complexity to the scheme.</li>
+<li><b>The VAT part would not come back.</b> The draft says "{e(FIQ["vat_not_back"])}"</li>
+<li><b>Charities and education.</b> The draft includes an exemption the council could choose to give to a site run by a charity, or to stays that are wholly or mainly for charitable or educational purposes, such as summer schools.</li>
+</ul>
+<p>See how the agreed schemes handle this on <a href="../visitor-levy-exemptions-and-refunds/">our exemptions and refunds page</a>.</p>
+<h2 id="host">What a host would have to do</h2>
+<ul>
+<li><b>Collect the levy</b> from the guest for the council.</li>
+<li><b>Send a return every 3 months</b> through visitorlevy.scot, the national service the other Scottish councils use, showing the accommodation charges the levy applies to and the levy collected.</li>
+<li><b>Pay with each return.</b> "{e(FIQ["pay_with_return"])}"</li>
+<li><b>Keep records</b> of bookings, transactions and levy payments.</li>
+<li><b>Keep a share for your costs.</b> The draft lists "{e(FIQ["keep"])}".</li>
+</ul>
+<p>The draft says providers who do not comply may face penalties and enforcement, and: "{e(FIQ["penalties"])}" It gives no amounts.</p>
+<h2 id="when">When it could start</h2>
+<p>No start day has been given. Three things would have to happen first.</p>
+<ul>
+<li><b>The consultation,</b> for 12 weeks. Its dates were not published on {CHECKED}.</li>
+<li><b>Councillors decide.</b> "{e(FIQ["decision_2027"])}"</li>
+<li><b>Then at least 18 months.</b> The law makes a council wait at least 18 months between announcing a scheme and starting it. {FD} that, if a decision is taken to go ahead, "{e(FIQ["earliest"].rstrip("."))}".</li>
+</ul>
+<h2 id="respond">How to have your say</h2>
+<p>The consultation had not opened when we read the pages. The Fife page says: "{e(FIQ["dates_to_come"])}" The council's questions and answers list these as things that could change after the consultation:</p>
+{ul(FI["open_to_change"])}
+<p>If you want to be heard on the amount, the limit on nights or the exemptions, this consultation is the time. We will add the dates here when Fife publishes them.</p>
+<h2 id="money">What the money would be for</h2>
+<p>The law says levy money must go on things that visitors use or that benefit them. The draft sets out five aims, in our words:</p>
+{ul(FI["spending_objectives_in_our_words"])}
+<p>The draft says the money would be kept in separate accounts with a public report each year, that a Fife Visitor Levy Forum of accommodation providers, tourism bodies and communities would advise the council, and that the council "{e(FIQ["review"])}".</p>
+{not_said(FI, "Fife's pages and papers")}"""
+fi_faq = [
+    ("Is there a visitor levy in Fife?", f"No. On {CHECKED} Fife's own page said no decision had been made on whether to introduce a visitor levy in Fife. The council's Cabinet Committee agreed on {day(FI['cabinet_agreed'])} to hold a 12-week consultation on a draft scheme."),
+    ("How much would the Fife visitor levy be?", "The draft scheme proposes a fixed amount for each unit for each night, and the consultation will consider £3, £4 or £5. The draft calls £4 the council's initial reference point. No amount has been decided."),
+    ("When would a Fife visitor levy start?", "No start day has been given. Fife's page says the results of the consultation go to councillors for a final decision in 2027, and the draft scheme says the earliest it could start would be early 2029."),
+    ("Would there be a limit on the number of nights?", "Not under the draft. It proposes the same amount for every night of a stay, with no maximum. The council's questions and answers say people can give their views on a limit during the consultation."),
+    ("Would tents, motorhomes and seasonal pitches pay the Fife levy?", "The draft scheme says the levy would not apply to tent pitches on camping sites, to seasonal pitches on caravan sites unless sub-let for an overnight stay, or to vehicles such as motorhomes and campervans on a journey with overnight stops."),
+    ("Would hosts keep any of the levy?", "Under the draft, yes. It lists 5% of the levy for all businesses, with no cap, to help with the cost of collecting it."),
+]
+guide("fife-visitor-levy/", "Fife visitor levy: what the draft scheme proposes, and when it could start",
+      "Plain guide for Fife hosts and short-term let owners: the draft visitor levy of £3, £4 or £5 a unit a night, who would be exempt, what a host would have to do, and why it could not start before 2029.",
+      fi_body, fi_faq, FI["sources"], FI_JS)
 
 # ---------- England: what is planned ----------
 # Nothing here is in force. Every line says "planned", "expected" or "intends", as the government's own pages do.
@@ -2025,6 +2127,7 @@ dt_body = f"""<h1>Visitor levy dates for hosts: every start day and return date,
 <li>The exact days for West Dunbartonshire's first returns, and the day its registration opens. The council's timeline gives the months.</li>
 <li>The day the national service opens for Stirling hosts to sign up.</li>
 <li>Any start day for Highland, Falkirk or Dundee. Highland and Falkirk say no decision has been made, and we have seen no decision from Dundee, whose page says a levy would not be brought in until the summer of 2028.</li>
+<li>The dates of Fife's consultation on its draft scheme, and any start day for Fife. Fife's draft scheme gives early 2029 as the earliest.</li>
 <li>The day the register for short-term lets in England opens. GOV.UK says it is expected to begin in March 2027.</li>
 </ul>
 <p>The Edinburgh dates on this page run as far as the return for stays from July to September 2027. Edinburgh's returns carry on every 3 months after that.</p>"""

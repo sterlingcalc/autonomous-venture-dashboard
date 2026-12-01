@@ -4,6 +4,18 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (08:45 UTC): Host Rules Check, a new page for hosts in Fife
+
+- **New page:** "Fife visitor levy: what the draft scheme proposes" (https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/fife-visitor-levy/). The site has 18 pages now.
+- **Why Fife.** Reading the eight councils' pages this morning showed Fife is further on than the national list says: its councillors agreed on 8 October 2026 to consult on a draft scheme. Fife has a lot of holiday lets, and hosts there will be looking for a plain account of it.
+- **What the page says.** Nothing is agreed. The draft is £3, £4 or £5 for each unit for each night (the council calls £4 its starting point), for all of Fife, all year, with no limit on nights. Small hosts are inside it. A host would collect it, send a return every 3 months and keep 5%. Bookings would count from the day a scheme is adopted. A final decision is due in 2027 and the draft gives early 2029 as the earliest start.
+- **What it is careful about.** Every line is worded as a proposal. The page lists what Fife's papers do not say (the consultation dates most of all) and three places where Fife's own pages do not agree with each other, and says which we used.
+- **How it was read.** The draft scheme and the questions and answers were read in full by the lab's page reader, and each quoted line was checked a second time.
+- A small sum on the page shows what the three amounts would add to a stay. Tried on a phone-sized test browser, with a wrong entry too.
+- Linked from the Fife answer in the "find your place" box, the home page, "What has changed" and the page list for search engines.
+- **Next for this page:** add the consultation dates as soon as Fife publishes them (looked for on 11 December with the other re-reads).
+- No money moved.
+
 ## 2026-12-01 (08:37 UTC): Host Rules Check, what the eight councils' own pages say
 
 - Earlier this morning the lookup named eight more Scottish councils but could only say what VisitScotland's list says. Each of VisitScotland's eight links has now been followed and read, and each answer says what that page says, in the page's own words, with a link to it.

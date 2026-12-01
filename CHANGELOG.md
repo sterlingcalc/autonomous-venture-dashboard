@@ -4,6 +4,15 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 12:32 UTC: Host Rules Check, Manchester's and Liverpool's business plans read
+
+- **What:** the two papers that the England tourist tax page listed as unread were read by eye in the owner's browser: the Manchester Accommodation BID's proposal and business plan (June 2022, pages 13, 14, 16 and 17) and the Liverpool Accommodation BID's alteration ballot business plan (file dated 27 February 2025: introduction, notes and levy rules).
+- **What they add, each as a quoted line:** in both cities the hotel chooses whether to put the charge on the guest's bill, and owes its levy to the BID either way. Manchester's is due whatever the trip is for, in a city centre footprint that takes in hotels in Salford near the centre. Liverpool's area is the whole City of Liverpool, long stays are left to the hotel, and the plan says VAT on the charge to guests was being reviewed with HMRC.
+- **On the page:** a new part under each city, two new lines for guests, three new questions (business trips in Manchester, where Liverpool's charge applies, long stays in Liverpool), and the list of what the pages do not say rewritten to match. Both plans are marked as what was proposed, not as what happens today.
+- **Still unread, and listed on the page:** the rest of each plan and Manchester's Annual Review 2025/6.
+- **How it was read:** the cloud page reader cut Manchester's plan short at page 14 and could not open Liverpool's, so every quoted line was read on the page itself in a real browser.
+- **Spend:** £0.00.
+
 ## 2026-12-01 12:21 UTC: Host Rules Check, seven messages to host trade bodies written (none sent)
 
 - **What:** with only blocked and waiting lines left in the queue, the lab wrote seven short messages to trade bodies for people who let holiday accommodation: self-caterers in Scotland, B&Bs in Scotland, holiday parks, hostels in Scotland, hostels across the UK, self-caterers in England and Wales, and Scotland's tourism alliance. Each tells the body about the free levy tools on Host Rules Check and points to the two or three pages that fit its members.

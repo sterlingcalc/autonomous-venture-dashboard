@@ -674,6 +674,7 @@ SRC_UC_LANDLORDS = "https://www.gov.uk/government/publications/universal-credit-
 SRC_UC_APPLY = "https://directpayment.universal-credit.service.gov.uk/"  # the address GOV.UK gives for "Apply for a Direct Rent Payment"
 SRC_BREATHING = "https://www.gov.uk/government/publications/debt-respite-scheme-breathing-space-guidance/debt-respite-scheme-breathing-space-guidance-for-creditors"  # shown as updated 9 June 2023
 SRC_PR_ARREARS = "https://www.gov.uk/private-renting/rent-arrears"
+SRC_N215 = "https://www.gov.uk/government/publications/form-n215-certificate-of-service"  # shown as last updated 24 July 2026
 
 # Landlord register: the 9 regions and their 3-month sign-up windows, read from the GOV.UK guidance
 # (table "region registration periods") on the CHECKED date. Each row: region, first day, last day.
@@ -1216,7 +1217,7 @@ $('f3go').addEventListener('click',function(){
 <li>If it does not, the guidance lists: <b>give it to the tenant in person</b>, which it calls the most reliable method; <b>deliver it to the property yourself</b>, posting it through the letterbox if the tenant is not there; or send it by <b>registered post</b> to the property.</li>
 <li><b>Email</b> only if the written tenancy agreement is clear that email is an agreed way to serve a notice.</li>
 <li>Give a copy to <b>each tenant</b> named in the tenancy agreement, and keep the original.</li>
-<li><b>Record how and when you served it.</b> Either fill in the court's certificate of service, form N215, or write "served by [your name] on [the date]" on the notice.</li>
+<li><b>Record how and when you served it.</b> Either fill in the court's certificate of service, form N215, or write "served by [your name] on [the date]" on the notice. More on <a href="../proof-of-serving-a-notice/">proof you gave a notice</a>.</li>
 <li>The documents we read do not say which day a posted notice counts as received. If you post it, leave extra days before the date in question 2.1.</li>
 </ul>
 
@@ -2722,6 +2723,93 @@ $('depgo').addEventListener('click',function(){
                  "No. GOV.UK says once you agree to your tenant having a pet, you cannot change your mind or change the tenancy agreement.")],
         "sources": [(SRC_PETS, "If a tenant wants a pet to live with them: a guide for landlords")],
     },
+    {
+        "path": "proof-of-serving-a-notice/",
+        "short": "Proof you gave a notice",
+        "card": "For landlords: how to give Form 3A or Form 4A, and how to keep a record that shows when and how the tenant got it, including the court's form N215.",
+        "title": "Proof of serving a notice on a tenant: Form 3A, Form 4A and N215",
+        "desc": "For private landlords in England: how to serve a Form 3A or Form 4A notice and keep proof. The ways the guidance lists, the N215 certificate of service, joint tenants and what the court needs.",
+        "h1": "Proof you gave a notice: a guide for landlords",
+        "lead": "A Form 3A or Form 4A notice is only as good as your proof that the tenant got it. Form 4A says you need to be able to show that you served it, and the government's guidance on Form 3A says it is important that you can evidence that you served it correctly. This guide sets out how to give each notice, and what record to keep.",
+        "checked": "1 December 2026",
+        "checked_iso": "2026-12-01",
+        "facts": [("Best way", "In person, the guidance says"),
+                  ("Email", "Only if the tenancy agreement is clear it is agreed"),
+                  ("Record", "Form N215, or 'served by' on the notice"),
+                  ("Copies", "One for each tenant; keep the original")],
+        "tool": "",
+        "js": "",
+        "body": f"""
+<p>This guide is written for landlords. If you are a tenant who has been given a notice, start with the <a href="../eviction-notice-checker/">eviction notice checker</a> or the <a href="../rent-increase-checker/">rent increase checker</a>.</p>
+
+<h2>Ways to give Form 3A</h2>
+<p>The government's guidance for private landlords on Form 3A says:</p>
+<ul>
+<li><b>Follow your tenancy agreement first.</b> If it includes an agreement on how to serve the notice, follow that method.</li>
+<li><b>In person,</b> which the guidance calls the most reliable method.</li>
+<li><b>Deliver it to the property yourself.</b> If the tenant is not there, you can post it through the letterbox.</li>
+<li><b>Registered post</b> to the property.</li>
+<li><b>Email only</b> if the written tenancy agreement is clear that email is an agreed method of service.</li>
+</ul>
+<p>The notice period begins on the day the notice is served on the tenant or tenants. The guidance does not say which day a posted notice counts as served, so leave extra days if you post it. The full steps are in <a href="../how-to-give-form-3a-notice/">how to give a Form 3A notice</a>.</p>
+
+<h2>Ways to give Form 4A</h2>
+<ul>
+<li>Form 4A says: if your written tenancy agreement names agreed ways to serve a notice, use one of those. If it does not, you can hand it to the tenant in person, leave it at the tenant's address or send it by registered post.</li>
+<li>The GOV.UK guide for landlords on rent increases lists in person, by post, and by email if that is allowed in the tenancy agreement.</li>
+<li>Form 4A says you need to be able to show that you served the notice on your tenant. See <a href="../how-to-increase-rent-form-4a/">how to put the rent up with Form 4A</a>.</li>
+</ul>
+
+<h2>The record to keep</h2>
+<ul>
+<li><b>How and when.</b> The Form 3A guidance says you should keep a record of how and when the notice was served.</li>
+<li><b>Two ways to record it.</b> It says to fill in the certificate of service, form N215, or write "served by [your name] on [the date]" on the notice.</li>
+<li><b>Copies.</b> It says to keep the original form for your records and give a copy to each tenant named in the tenancy agreement.</li>
+<li><b>What N215 is.</b> GOV.UK describes form N215 as the form to tell the civil court which documents you served and who you served them on.</li>
+</ul>
+
+<h2>Our own suggestions for the record</h2>
+<p>The official pages ask for a record of how and when. These extra details are our own suggestions, not requirements:</p>
+<ol>
+<li>Which notice it was (Form 3A or Form 4A), and the dates written on it.</li>
+<li>The name of each tenant it was given to.</li>
+<li>The method, and the address or email address it went to.</li>
+<li>The date and time, and who delivered it.</li>
+<li>For registered post, keep the receipt and the tracking record.</li>
+<li>A dated copy of exactly what was sent, including any cover letter.</li>
+</ol>
+
+<h2>What the court needs</h2>
+<ul>
+<li>The government's guide on repossessing a privately rented home says you need to provide a copy of the notice you gave your tenant to the court as part of your application.</li>
+<li>It says you need to show the court that you gave the notice correctly and gave the right amount of notice.</li>
+<li>It says you can also include a certificate of service (N215) giving details of who you served notice on and how and when. If the tenancy is in joint names, you need to provide an extra copy for each person.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "The guidance on Form 3A asks you to keep a record of how and when the notice was served, and Form 4A says you need to be able to show you served it. If a case reaches court, you have to show you gave the notice correctly. So the writing that matters is a record made on the day, and a copy of everything you sent.", ["A record of how and when you gave a notice", "Checklist before you give Form 3A", "Cover letter to send with Form 3A", "Cover letter to send with Form 4A"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li>Which day a posted notice counts as served.</li>
+<li>Whether photos or a witness are needed. They ask only for a record of how and when.</li>
+<li>Whether ordinary first or second class post is enough for Form 3A. The guidance lists registered post.</li>
+</ul>
+""",
+        "faq": [("How do I prove I served a Form 3A notice?",
+                 "The government's guidance on Form 3A says to keep a record of how and when the notice was served, either by filling in the certificate of service, form N215, or by writing 'served by [your name] on [the date]' on the notice. Keep the original and give a copy to each tenant."),
+                ("What is the best way to serve a notice on a tenant?",
+                 "The Form 3A guidance says to follow any method agreed in the written tenancy agreement. Otherwise it lists in person, which it calls the most reliable method, delivering it to the property yourself, or registered post."),
+                ("Can I serve a notice by email?",
+                 "For Form 3A, the guidance says only if the written tenancy agreement is clear that email is an agreed method of service. For a rent increase, the GOV.UK guide lists email only if that is allowed in the tenancy agreement."),
+                ("What is form N215?",
+                 "GOV.UK describes form N215, the certificate of service, as the form to tell the civil court which documents you served and who you served them on."),
+                ("Do I need to serve each joint tenant?",
+                 "The Form 3A guidance says to give a copy to each tenant named in the tenancy agreement. If a court claim follows, the government's guide says to provide an extra copy for each person on a joint tenancy.")],
+        "sources": [(SRC_FORMS_PAGE, "Assured tenancy forms (Form 3A, Form 4A and the Form 3A guidance for private landlords)"),
+                    (SRC_REPOSSESS, "Repossessing your privately rented property after 1 May 2026"),
+                    (SRC_N215, "Certificate of service in civil cases: Form N215"),
+                    (SRC_L_RENT, "Rent increases: a guide for landlords")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -3058,7 +3146,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"landlord-checklist-renters-rights-act/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"landlord-checklist-renters-rights-act/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

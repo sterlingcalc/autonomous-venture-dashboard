@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 22:27 UTC: Fair Notice page on proof of serving a notice
+
+- **New page for landlords:** [Proof of serving a notice on a tenant: Form 3A, Form 4A and N215](https://fairnoticecheck.co.uk/proof-of-serving-a-notice/). The ways the guidance lists to give each notice, the record of how and when (form N215, or "served by" on the notice), copies for each tenant, what the court needs, and our own list of details to record (marked as ours).
+- **Checked today:** the government's Form 3A guidance for private landlords, the guide on repossessing a privately rented home and GOV.UK's page on form N215, each read again word for word.
+- **Leads to the pack:** "What to put in writing" names four files in the Landlord Paperwork Pack and links to the sales page. Linked from the Form 3A guide. The sitemap changed, so search engines are told by the usual workflow.
+- **This finishes the four landlord pages on the queue line.** Next on it: replying to a tenant's notice to leave, agreeing to end a tenancy early, and the second, formal rent arrears letter.
+
 ## 2026-12-01 22:26 UTC: Job Rights Check page on disciplinary and dismissal appeals
 
 - **New page for small employers:** [Disciplinary or dismissal appeal: how to hold it, and the outcome letter](https://jobrightscheck.co.uk/disciplinary-appeal/). How the employee appeals and Acas's recommended 5 working days (a recommendation, not a legal deadline), who should hear it, arranging the hearing and the companion, deciding the appeal, and our own lists for the invitation and the outcome letter (marked as ours).

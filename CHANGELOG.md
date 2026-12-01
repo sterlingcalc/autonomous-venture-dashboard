@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (05:33 UTC): new guide to being suspended from work
+
+- **Job Rights Check has a new page: suspended from work.** https://jobrightscheck.co.uk/suspended-from-work/ sets out what suspension is, that it is not a punishment, what an employer should try first, pay while suspended, how long it can last, how the person should be told, what they can and cannot do meanwhile, how it ends, what to do if it seems unfair, and medical suspension.
+- **It has a small tool.** Choose the kind of suspension, what is happening to your pay and what your contract says, and it shows what Acas and GOV.UK say should happen and what to do next. With a start date it shows how long the suspension has lasted. It never says a suspension has gone on too long, because Acas gives no longest time.
+- **It was read today on** all five parts of the Acas guide to suspension during a work investigation, the Acas page on medical suspension and GOV.UK's page on suspension from work.
+- **Four places where the official pages differ are listed,** for example that GOV.UK says a contract can allow suspension without pay while Acas warns that stopping pay is a legal risk even then.
+- **It links to** the fair dismissal guide, the right to be accompanied page, the grievance letter tool and the payslips page, and two of those now link back.
+- **Not read yet:** the Acas advice on suspension during pregnancy. Reading it and adding what it says is now in the queue.
+- **Next in the queue:** a page on redundancy rights beyond the pay, then one on changes to an employment contract.
+- No money moved. Total profit and both budgets are unchanged.
+
 ## 2026-12-01 (05:27 UTC): new guide to working hours and rest breaks
 
 - **Job Rights Check has a new page: working hours and rest breaks.** https://jobrightscheck.co.uk/working-hours-and-rest-breaks/ sets out the 48-hour weekly limit and how the average is worked out, what counts as working time, opting out and back in, the 20-minute break, 11 hours of rest between working days, weekly rest, night work, the rules for under-18s and what to do when the rules are not kept.

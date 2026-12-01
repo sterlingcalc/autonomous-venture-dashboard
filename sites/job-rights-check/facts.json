@@ -1454,6 +1454,41 @@
       "url": "https://www.acas.org.uk/working-time-rules/changes-that-can-be-agreed-on-working-time",
       "name": "Acas: Working time rules, agreeing a change",
       "page_date": "Last updated 21 March 2025"
+    },
+    "acas_susp": {
+      "url": "https://www.acas.org.uk/suspension-during-an-investigation",
+      "name": "Acas: Suspension during a work investigation, deciding to suspend",
+      "page_date": "Last updated 6 February 2025"
+    },
+    "acas_susp_process": {
+      "url": "https://www.acas.org.uk/suspension-during-an-investigation/the-process-for-suspending-someone",
+      "name": "Acas: Suspension during a work investigation, the process",
+      "page_date": "Last updated 6 February 2025"
+    },
+    "acas_susp_health": {
+      "url": "https://www.acas.org.uk/suspension-during-an-investigation/supporting-an-employees-mental-health",
+      "name": "Acas: Suspension during a work investigation, supporting mental health",
+      "page_date": "Last updated 6 February 2025"
+    },
+    "acas_susp_pay": {
+      "url": "https://www.acas.org.uk/suspension-during-an-investigation/pay-and-holiday",
+      "name": "Acas: Suspension during a work investigation, pay and holiday",
+      "page_date": "Last updated 6 February 2025"
+    },
+    "acas_susp_end": {
+      "url": "https://www.acas.org.uk/suspension-during-an-investigation/when-the-investigation-ends",
+      "name": "Acas: Suspension during a work investigation, ending the investigation",
+      "page_date": "Last updated 6 February 2025"
+    },
+    "acas_medical_susp": {
+      "url": "https://www.acas.org.uk/medical-suspension",
+      "name": "Acas: Medical suspension from work",
+      "page_date": "Last updated 6 February 2025"
+    },
+    "govuk_susp": {
+      "url": "https://www.gov.uk/disciplinary-procedures-and-action-at-work/suspension-from-work",
+      "name": "GOV.UK: Disciplinary procedures and action against you at work, suspension from work",
+      "page_date": "No date shown on the page"
     }
   },
   "unfair_dismissal": {
@@ -2741,6 +2776,39 @@
       "How many hours a day an adult can be asked to work. The pages read give a weekly average and rest periods, not a daily limit for day workers.",
       "Any planned change. None is mentioned on the pages read.",
       "The rules in Northern Ireland. Acas says the Regulations apply to England, Scotland and Wales."
+    ]
+  },
+  "suspension": {
+    "_read": "Read on 1 December 2026 through a page-reading helper: all five parts of the Acas guide 'Suspension during a work investigation' and the Acas page 'Medical suspension from work' (each last updated 6 February 2025), and GOV.UK's page 'Suspension from work' in its guide to disciplinary procedures (no date shown on the page). Short phrases in quote marks are the pages' own words; the rest is what the helper reported the pages say. The Acas letter template and the Acas advice on suspension during pregnancy are linked from those pages but were not read.",
+    "medical_pay_weeks": 26,
+    "medical_min_months": 1,
+    "quotes": {
+      "what": "Acas: 'Suspension is when an employer tells an employee to temporarily stop carrying out work.' 'Suspension does not mean an employee has done anything wrong, and should not be used to discipline someone.' 'you should not use suspension automatically.' 'You should only consider suspension if you reasonably believe it would protect any of the following:' the investigation, the business, other staff, the person under investigation. Suspension 'will only be appropriate in some situations'. If the decision is not reasonable, 'there's a risk you could be breaching the employment contract.' GOV.UK: suspension 'does not happen very often'.",
+      "alternatives": "Acas: 'it's usually best to avoid suspension if possible'. The person could temporarily: change shifts; work in a different part of the organisation; work from home; work from a different office or site; stop doing part of their job; work with different customers or away from customers; stop using a specific system or tool. Where two people are involved the employer may move both, one or neither; moving the person who complained 'could lead to a legal claim if it's seen as a punishment'. An outside body (police, a regulator) being involved does not automatically mean suspension. Mental health part: 'only suspend someone if there's no other option'.",
+      "process": "Acas: once decided, 'let them know as soon as you can.' 'You should tell the person face to face if possible.' If not, 'you could tell them on a phone or video call.' 'There's no legal requirement to give written notice for suspension.' But 'it's best to put it in writing to avoid misunderstandings.' It 'could be in a letter or email.' Points to cover when telling the person: the reason; that it does not mean they are judged to have done wrong; that their view will be heard before decisions; next steps; that pay and benefits continue; what they can and cannot do; a copy of the suspension policy if there is one; contact details including an emergency contact; a named person to contact ('for example their manager or someone in HR'); the support available. 'By law, there are no rules on how much to tell someone about the reason for the suspension or investigation.'",
+      "while_suspended": "Acas: the person 'will not usually have access to the workplace or work systems', though some access may be right, for example for an investigation meeting. 'The employee should make sure they're available to return to work.' 'It's common for an employer to ask the suspended person not to talk to others at work about the investigation.' Talking to people at work 'for another reason' is 'usually reasonable'. GOV.UK: if told not to talk to employees, customers or suppliers and this stops the person defending themselves, they could appeal; breaking the instruction 'might' lead to further disciplinary action.",
+      "length": "Acas: 'There is no minimum or maximum amount of time you should suspend someone for.' Keep it 'as short a time as possible while you investigate.' 'You should review the suspension regularly to make sure it's still needed.' A longer suspension risks harm to health, becoming unreasonable and a breakdown of trust. Acas Code, paragraph 8 (read earlier for the fair dismissal guide): a period of suspension with pay should be as brief as possible and kept under review, and it should be made clear it is not a disciplinary action.",
+      "pay": "Acas: the person 'should continue to get' their pay and 'any benefits in their contract, for example a bonus or gym membership'. If pay is reduced or stopped, 'the employee could take legal action', and the risk remains even if the contract appears to allow it; Acas suggests legal advice before withholding pay. 'Check the contract to see what it says about pay during suspension.' A contract giving 'full pay during suspension' 'might apply even if they are sick'. GOV.UK: suspension 'should normally be with pay'. Unpaid suspension only 'if your employment contract says your employer can do this, but they must be acting reasonably.' If the contract is silent, suspension 'will normally be on full pay'.",
+      "holiday": "Acas: 'An employee can take holiday during suspension if their employer agrees.' The employer 'can refuse or cancel' holiday and 'must give the employee the correct notice' when cancelling.",
+      "rights": "GOV.UK: 'You keep your employment rights while suspended.' If not paid the right amount, the person may be able to claim to an employment tribunal for 'unlawful deduction from wages'. Acas: 'There's no legal right to be accompanied to an investigation meeting.' It is 'good practice to allow it if they ask'.",
+      "support": "Acas: the employer has 'a legal 'duty of care'' to support the person and look out for their wellbeing: regular contact, saying when the investigation is likely to end, and making sure 'the suspension only lasts for as long as it needs to'. Sources of support named: an employee assistance programme, a mental health champion or network, a trade union, mental health helplines, Citizens Advice, the Acas helpline.",
+      "ending": "Acas: with no further action, 'the employer should end the suspension as soon as possible.' Talk through the return date, what to tell colleagues, any concerns and support. Good practice to confirm in writing that no further action is being taken. If a disciplinary procedure is needed, 'the employer should decide whether to continue the suspension.'",
+      "disagree": "Acas: raise it informally first by 'talking with your employer'. If not resolved, 'you can raise a grievance'. A trade union representative may help. 'it's up to your employer to decide whether the suspension will continue.' Problems with pay: raise them with the employer first.",
+      "medical": "Acas: 'By law, medical suspension is when an employer tells an employee to stop working because there are health and safety issues working with' dangerous chemicals, lead or radiation. Only for people with 'the legal status of employee'; agency, casual and zero-hours workers are 'not likely' to be employees. First the employer should consider changes to the workplace and 'suitable alternative work – with the same pay and terms and conditions'. Pay: 'usual pay (including bonuses) for up to 26 weeks', if 'employed for a month or more'. No pay if the person is not available for suitable alternative work when reasonably asked, refuses suitable work without good reason, or is an independent contractor. The page links to separate advice on 'suspension and health and safety during pregnancy'."
+    },
+    "where_the_pages_differ": [
+      "Pay when the contract allows no pay. GOV.UK says your employer can suspend you without pay 'if your employment contract says your employer can do this, but they must be acting reasonably'. Acas says the person 'should continue to get' their pay, and that an employee could take legal action over reduced or stopped pay even where the contract appears to allow it.",
+      "How much each page covers. GOV.UK has one short page, written for the person suspended. Acas has a five-part guide, written mostly for employers, with the steps, alternatives and support.",
+      "What you can do about it. GOV.UK names a tribunal claim for 'unlawful deduction from wages' if you are not paid the right amount. Acas says to talk to your employer and then raise a grievance, and says it is up to the employer whether the suspension goes on.",
+      "Talking to people at work. Acas says it is common to be asked not to talk to others at work about the investigation, and that talking to them for another reason is usually reasonable. GOV.UK says that if you are told not to talk to employees, customers or suppliers and that stops you defending yourself, you could appeal."
+    ],
+    "official_pages_do_not_say": [
+      "A longest time for a suspension. Acas says there is 'no minimum or maximum amount of time'. Neither page gives a number of days or weeks.",
+      "What 'full pay' covers when your pay changes from week to week, such as overtime or commission. Acas mentions benefits in the contract, for example a bonus.",
+      "Whether a long or unreasonable suspension lets you resign and claim. Acas says an unreasonable decision risks 'breaching the employment contract', but the pages read do not set out a claim for that.",
+      "The time limit for a tribunal claim about pay. Our payslips page shows what Acas says about that.",
+      "The rules on suspension during pregnancy. Acas links to separate advice, which we have not read for this page.",
+      "Which countries the pages cover, and any planned change. None is mentioned on the pages read."
     ]
   }
 }

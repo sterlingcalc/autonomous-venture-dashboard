@@ -521,6 +521,7 @@ ALL_PAGES = [
     ("payslips-and-deductions-from-pay/", "Payslips and deductions from pay: what must be shown, and what an employer can take"),
     ("raise-a-grievance-at-work/", "Raising a grievance at work: the steps, and a letter you can use"),
     ("working-hours-and-rest-breaks/", "Working hours and rest breaks: the 48-hour week, breaks, rest and night work"),
+    ("suspended-from-work/", "Suspended from work: pay, how long it can last and your rights"),
 ]
 
 # A short pointer to the neonatal care page, shown on the maternity, paternity, shared parental and adoption pages.
@@ -4193,7 +4194,7 @@ g_fd = f"""
 <li>The Code says to carry out any necessary investigations, without unreasonable delay, to establish the facts of the case.</li>
 <li><b>Two people if you can.</b> The Code says that in misconduct cases, where practicable, different people should carry out the investigation and the disciplinary hearing.</li>
 <li>The Code says a meeting held only to investigate should not by itself result in any disciplinary action.</li>
-<li><b>Suspension.</b> The Code says a period of suspension with pay should be as brief as possible and kept under review, and it should be made clear that it is not a disciplinary action. GOV.UK says you can suspend without pay only if the contract says so.</li>
+<li><b>Suspension.</b> The Code says a period of suspension with pay should be as brief as possible and kept under review, and it should be made clear that it is not a disciplinary action. GOV.UK says you can suspend without pay only if the contract says so. See our page on <a href="../suspended-from-work/">suspension from work</a>.</li>
 </ul>
 <h3>2. Tell the employee in writing</h3>
 <ul>
@@ -6373,6 +6374,7 @@ g_ra = f"""
 <li><b>Appeals.</b> Acas says an employee or worker can bring a companion "to both disciplinary and grievance appeal hearings".</li>
 <li>See also our page on <a href="../raise-a-grievance-at-work/">raising a grievance at work</a>.</li>
 <li><b>Not a disciplinary investigation meeting.</b> Acas says: "In a disciplinary investigation meeting, there is no legal right to be accompanied. But it's good practice for employers to allow it."</li>
+<li><b>If you have been suspended</b> while your employer investigates, see our page on <a href="../suspended-from-work/">being suspended from work</a>.</li>
 <li>The Acas Code says such a right "may be allowed under an employer's own procedure". Read your employer's procedure, and ask.</li>
 </ul>
 
@@ -7120,6 +7122,245 @@ guide("working-hours-and-rest-breaks/",
       "Plain-English guide to working hours: the 48-hour weekly limit and how the average is worked out, opting out and back in, rest breaks, daily and weekly rest, night work and the rules for under-18s. With a tool that works out your average weekly hours.",
       g_wh, faq_wh, [], WH_JS, checked=WH_CHECKED, sources_html=WH_SOURCES)
 
+# ---------- Being suspended from work ----------
+# How the tool counts (see suspension in facts.json):
+#  - Days suspended so far: today less the start date. Acas gives no minimum or maximum, so the tool never says a suspension is too long.
+#  - Medical suspension: Acas says usual pay for up to 26 weeks. The tool shows the last day of 26 weeks counted from the start date.
+SU = facts["suspension"]
+SU_CHECKED = "1 December 2026"
+SU_NOT = "\n".join(f"<li>{e(x)}</li>" for x in SU["official_pages_do_not_say"])
+SU_DIFFER = "\n".join(f"<li>{e(x)}</li>" for x in SU["where_the_pages_differ"])
+SU_JS = DATE_JS + """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var WEEKS=__WEEKS__;
+function box(cls,big,items){
+  var h='<div class="result '+cls+'"><div class="big">'+big+'</div>';
+  if(items&&items.length)h+='<ul>'+items.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>';
+  $('sout').innerHTML=h+'</div>';$('sout').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+var NEXT='<b>If you disagree, or it drags on:</b> Acas says to talk to your employer first, then raise a grievance. Our page on <a href="../raise-a-grievance-at-work/">raising a grievance</a> writes the letter for you.';
+$('sgo').addEventListener('click',function(){
+  var k=$('skind').value,pay=$('spay').value,con=$('scontract').value,d=parseDay($('sstart').value),t=todayDay(),items=[];
+  if(d&&d>t){box('warn','Check the date',['The start date is in the future. Enter the day the suspension began, or leave it empty.']);return;}
+  var n=d?Math.round((t-d)/86400000):null;
+  var sofar=d?('<b>You have been suspended for '+(n===0?'less than a day':(n+(n===1?' day':' days')))+', since '+nice(d)+'.</b> '):'';
+  if(k==='medical'){
+    var cls='',big='Usual pay for up to '+WEEKS+' weeks, if you qualify';
+    items.push('Acas says the pay on medical suspension is "usual pay (including bonuses) for up to '+WEEKS+' weeks", for an employee who has been employed for a month or more.');
+    if(d){var l=addDays(d,WEEKS*7-1);items.push(sofar+'By our count, '+WEEKS+' weeks from that day end on <b>'+nice(l)+'</b>.');}
+    if(pay!=='full'){cls='warn';big='Check why your pay has changed';items.push('<b>When Acas says pay is not due:</b> if you are not available for suitable alternative work when reasonably asked, if you refuse suitable alternative work without good reason, or if you are an independent contractor.');items.push('<b>If none of those fits,</b> raise it with your employer in writing. Our page on <a href="../payslips-and-deductions-from-pay/">payslips and deductions from pay</a> covers what to do when pay is short.');}
+    items.push('<b>Medical suspension has a narrow meaning.</b> Acas says it is for health and safety issues working with dangerous chemicals, lead or radiation, and applies only to people with the legal status of employee.');
+    items.push('<b>Before suspending,</b> Acas says the employer should look at changes to the workplace and at suitable alternative work on the same pay and terms.');
+    box(cls,big,items);return;
+  }
+  if(pay==='full'){
+    items.push('GOV.UK says suspension "should normally be with pay". Acas says you should continue to get your pay and any benefits in your contract.');
+    items.push('<b>It is not a punishment.</b> Acas says: "Suspension does not mean an employee has done anything wrong, and should not be used to discipline someone."');
+    items.push(sofar+'Acas says there is no minimum or maximum time, but that it should be for as short a time as possible and reviewed regularly.');
+    items.push('<b>What to do now:</b> ask for the suspension in writing, ask who your contact is and how often they will be in touch, and stay available to go back to work.');
+    items.push(NEXT);
+    box('','Suspension on full pay is the usual position',items);return;
+  }
+  var what=pay==='none'?'stopped':'cut';
+  if(con==='yes'){
+    items.push('GOV.UK says you can be suspended without pay "if your employment contract says your employer can do this, but they must be acting reasonably."');
+    items.push('Acas says an employee could take legal action if pay is reduced or stopped, and that the risk for the employer remains even where the contract appears to allow it.');
+    items.push('<b>Read the exact words in your contract</b> and ask your employer, in writing, which clause it is relying on and why no pay is reasonable in your case.');
+    if(sofar)items.push(sofar+'Acas says a suspension should be for as short a time as possible and reviewed regularly.');
+    items.push(NEXT);
+    box('warn','Your contract may allow it, but your employer must act reasonably',items);return;
+  }
+  items.push('GOV.UK says that if your contract does not say your employer can suspend you without pay, suspension will normally be on full pay.');
+  items.push('Acas says the person should continue to get their pay and any benefits in their contract, and that an employee could take legal action if pay is reduced or stopped.');
+  if(con==='notsure')items.push('<b>Check your contract and any staff handbook.</b> GOV.UK says unpaid suspension is only possible if the contract says the employer can do it, and even then the employer must act reasonably.');
+  items.push('<b>Raise it with your employer first.</b> Ask in writing why your pay has been '+what+' and ask for it to be put right.');
+  items.push('<b>If that does not work,</b> GOV.UK says you may be able to make a claim to an employment tribunal for "unlawful deduction from wages". Our page on <a href="../payslips-and-deductions-from-pay/">payslips and deductions from pay</a> covers that, and the <a href="../employment-tribunal-time-limit-calculator/">tribunal time limit calculator</a> shows the usual deadline.');
+  if(sofar)items.push(sofar+'Keep a note of each pay day and what you were paid.');
+  items.push(NEXT);
+  box('bad','Your pay should normally continue',items);
+});
+})();
+"""
+SU_JS = SU_JS.replace("__WEEKS__", str(SU["medical_pay_weeks"]))
+g_su = f"""
+<h1>Suspended from work: your pay, how long it can last and what to do</h1>
+<p class="lead">Being suspended means your employer has told you to stop working for a while, usually during an investigation. It is not a punishment and does not mean you have done anything wrong. Your pay should normally carry on. This page sets out what Acas and GOV.UK say about pay, how long it can last, what you can and cannot do while suspended, and what to do if you think it is unfair, in plain English.</p>
+<dl class="facts">
+<div><dt>What it is</dt><dd>Being told to stop work for a time, usually during an investigation</dd></div>
+<div><dt>Pay</dt><dd>Normally full pay, unless your contract says otherwise</dd></div>
+<div><dt>How long</dt><dd>No set limit. As short as possible, and reviewed regularly</dd></div>
+<div><dt>If you disagree</dt><dd>Talk to your employer, then raise a grievance</dd></div>
+</dl>
+
+<div class="card" id="suspension-tool">
+<h2 style="margin-top:0">Check your pay while suspended</h2>
+<label for="skind">Why have you been suspended?</label>
+<select id="skind">
+<option value="investigation">During an investigation at work</option>
+<option value="medical">Medical suspension (dangerous chemicals, lead or radiation)</option>
+</select>
+<label for="spay">What is happening to your pay?</label>
+<select id="spay">
+<option value="full">I am getting my full pay</option>
+<option value="less">I am getting less than usual</option>
+<option value="none">I am not being paid</option>
+</select>
+<label for="scontract">Does your contract say you can be suspended without pay?<span class="hint">Only matters if your pay has been cut or stopped during an investigation.</span></label>
+<select id="scontract">
+<option value="notsure">I am not sure</option>
+<option value="no">No</option>
+<option value="yes">Yes</option>
+</select>
+<label for="sstart">Date the suspension began<span class="hint">Optional. Shows how long it has lasted so far.</span></label>
+<input type="date" id="sstart">
+<button id="sgo" type="button">Show my answer</button>
+<div id="sout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h2>What suspension is, and is not</h2>
+<ul>
+<li>Acas says: "Suspension is when an employer tells an employee to temporarily stop carrying out work."</li>
+<li><b>It is not a punishment.</b> Acas says: "Suspension does not mean an employee has done anything wrong, and should not be used to discipline someone."</li>
+<li>The Acas Code of Practice says it should be made clear that a suspension is not considered a disciplinary action.</li>
+<li><b>It should not be automatic.</b> Acas tells employers: "you should not use suspension automatically."</li>
+<li><b>When Acas says to consider it:</b> only if the employer reasonably believes it would protect the investigation, the business, other staff or the person being investigated.</li>
+<li>GOV.UK says suspension during a disciplinary procedure "does not happen very often".</li>
+</ul>
+
+<h2 id="alternatives">What an employer should try first</h2>
+<p>Acas says "it's usually best to avoid suspension if possible". It lists temporary changes an employer could make instead. The person could:</p>
+<ul>
+<li>change shifts</li>
+<li>work in a different part of the organisation</li>
+<li>work from home, or from a different office or site</li>
+<li>stop doing part of their job</li>
+<li>work with different customers, or away from customers</li>
+<li>stop using a specific system or tool</li>
+</ul>
+<p>If you have been suspended and one of these would have worked, you can say so to your employer.</p>
+
+<h2 id="pay">Pay while you are suspended</h2>
+<ul>
+<li>GOV.UK says suspension "should normally be with pay".</li>
+<li>Acas says the person should continue to get their pay and "any benefits in their contract, for example a bonus or gym membership".</li>
+<li><b>Suspension without pay.</b> GOV.UK says you can be suspended without pay "if your employment contract says your employer can do this, but they must be acting reasonably."</li>
+<li><b>If the contract says nothing about it,</b> GOV.UK says suspension will normally be on full pay.</li>
+<li><b>If pay is cut or stopped,</b> Acas says "the employee could take legal action". It says that risk remains even where the contract appears to allow it.</li>
+<li><b>If you are not paid the right amount,</b> GOV.UK says you may be able to make a claim to an employment tribunal for "unlawful deduction from wages". See our page on <a href="../payslips-and-deductions-from-pay/">payslips and deductions from pay</a>.</li>
+<li><b>If you are off sick while suspended,</b> Acas says to check what the contract says about pay during suspension. It gives the example of a contract that promises full pay during suspension, which might apply even if the person is sick.</li>
+</ul>
+
+<h2 id="how-long">How long it can last</h2>
+<ul>
+<li>Acas says: "There is no minimum or maximum amount of time you should suspend someone for."</li>
+<li><b>As short as possible.</b> Acas says to keep it for as short a time as possible while the employer investigates.</li>
+<li><b>Reviewed regularly.</b> Acas says: "You should review the suspension regularly to make sure it's still needed."</li>
+<li>The Acas Code of Practice says a period of suspension with pay should be as brief as possible and kept under review.</li>
+<li>Acas warns employers that a longer suspension risks harm to the person's health and a breakdown of trust.</li>
+</ul>
+
+<h2 id="told">How you should be told</h2>
+<ul>
+<li>Acas says the employer should tell the person as soon as it can, "face to face if possible", or on a phone or video call if not.</li>
+<li><b>In writing.</b> Acas says: "There's no legal requirement to give written notice for suspension." But it says it is best to put it in writing, in a letter or an email, to avoid misunderstandings.</li>
+<li><b>What Acas says the employer should cover:</b> the reason; that it does not mean you are judged to have done anything wrong; that your side will be heard before any decision; what happens next; that your pay and benefits carry on; what you can and cannot do; who you can contact; and what support there is.</li>
+<li><b>How much you are told.</b> Acas says that by law there are no rules on how much to tell someone about the reason for the suspension or investigation. It recommends telling the person as much as possible.</li>
+</ul>
+
+<h2 id="while">While you are suspended</h2>
+<ul>
+<li><b>Stay available.</b> Acas says: "The employee should make sure they're available to return to work."</li>
+<li><b>Access.</b> Acas says a suspended person will not usually have access to the workplace or work systems.</li>
+<li><b>Talking to people at work.</b> Acas says it is common for an employer to ask a suspended person not to talk to others at work about the investigation, and that talking to them for another reason is usually reasonable.</li>
+<li>GOV.UK says that if you are told not to talk to employees, customers or suppliers and that stops you defending yourself, you could appeal. It says breaking the instruction might lead to further disciplinary action.</li>
+<li><b>Your rights carry on.</b> GOV.UK says: "You keep your employment rights while suspended."</li>
+<li><b>Holiday.</b> Acas says: "An employee can take holiday during suspension if their employer agrees." It says the employer can refuse or cancel holiday, and must give the correct notice to cancel it.</li>
+<li><b>Support.</b> Acas says the employer has a legal duty of care to support you and look out for your wellbeing. It names an employee assistance programme, a trade union, mental health helplines, Citizens Advice and the Acas helpline as places to turn.</li>
+</ul>
+
+<h2 id="meetings">Meetings while you are suspended</h2>
+<ul>
+<li><b>Investigation meetings.</b> Acas says: "There's no legal right to be accompanied to an investigation meeting." It says it is good practice for the employer to allow it if you ask.</li>
+<li><b>A disciplinary hearing is different.</b> There the law lets you bring a companion. See our page on <a href="../right-to-be-accompanied/">the right to be accompanied</a>.</li>
+</ul>
+
+<h2 id="ends">When it ends</h2>
+<ul>
+<li><b>No further action.</b> Acas says "the employer should end the suspension as soon as possible."</li>
+<li>Acas says the employer should talk through your return date, what colleagues will be told, any worries you have and what support there is. It says it is good practice to confirm in writing that no further action is being taken.</li>
+<li><b>If it goes to a disciplinary procedure,</b> Acas says the employer should decide whether to continue the suspension. Our guide to <a href="../how-to-dismiss-an-employee-fairly/">the steps an employer must follow</a> shows what a fair process looks like.</li>
+</ul>
+
+<h2 id="unfair">If you think your suspension is unfair</h2>
+<ol>
+<li><b>Talk to your employer.</b> Acas says to raise it informally first, whether you disagree with being suspended or with how it is being handled.</li>
+<li><b>Raise a grievance.</b> Acas says that if it is not resolved, "you can raise a grievance". Our page on <a href="../raise-a-grievance-at-work/">raising a grievance</a> has a tool that writes the letter.</li>
+<li><b>Get help.</b> Acas says a trade union representative may be able to help.</li>
+<li><b>Pay.</b> If you are not paid the right amount, GOV.UK says you may be able to claim for "unlawful deduction from wages".</li>
+</ol>
+<p>Acas says "it's up to your employer to decide whether the suspension will continue."</p>
+
+<h2 id="medical">Medical suspension</h2>
+<ul>
+<li>Acas says that by law, medical suspension is when an employer tells an employee to stop working because there are health and safety issues working with dangerous chemicals, lead or radiation.</li>
+<li><b>Employees only.</b> Acas says it applies to people with the legal status of employee, and that agency, casual and zero-hours workers are not likely to be employees.</li>
+<li><b>First, other options.</b> Acas says the employer should look at changes to the workplace, and at "suitable alternative work" with the same pay and terms.</li>
+<li><b>Pay.</b> Acas says the pay is "usual pay (including bonuses) for up to {SU["medical_pay_weeks"]} weeks", for an employee who has been employed for a month or more.</li>
+<li><b>When pay is not due.</b> Acas says there is no right to this pay if the person is not available for suitable alternative work when reasonably asked, or refuses suitable alternative work without good reason.</li>
+</ul>
+
+<h2>For employers</h2>
+<ul>
+<li><b>Do not suspend automatically.</b> Find out first what happened, who is involved and how serious it might be.</li>
+<li><b>Try a temporary change first,</b> such as different shifts, a different site or working from home.</li>
+<li><b>Two people involved?</b> Acas says moving the person who complained "could lead to a legal claim if it's seen as a punishment".</li>
+<li><b>Keep paying.</b> Acas suggests getting legal advice before withholding pay, even if the contract appears to allow it.</li>
+<li><b>Tell the person face to face if you can, and put it in writing.</b> Say it is not a punishment and name a contact.</li>
+<li><b>Keep it short and review it regularly.</b> Keep in touch, and say when the investigation is likely to end.</li>
+<li><b>End it as soon as you can</b> if there is no further action, and confirm that in writing.</li>
+</ul>
+
+<h2>Where the official pages differ</h2>
+<ul>
+{SU_DIFFER}
+</ul>
+
+<h2>What the official pages do not say</h2>
+<ul>
+{SU_NOT}
+</ul>
+"""
+faq_su = [
+    ("Do I get paid if I am suspended from work?",
+     "GOV.UK says suspension should normally be with pay. It says you can be suspended without pay if your employment contract says your employer can do this, but the employer must be acting reasonably. Acas says the person should continue to get their pay and any benefits in their contract."),
+    ("How long can I be suspended from work?",
+     "Acas says there is no minimum or maximum amount of time. It says a suspension should be for as short a time as possible and that the employer should review it regularly to make sure it is still needed."),
+    ("Does being suspended mean I have done something wrong?",
+     "No. Acas says suspension does not mean an employee has done anything wrong, and should not be used to discipline someone. The Acas Code of Practice says it should be made clear that suspension is not considered a disciplinary action."),
+    ("Can I talk to my colleagues while I am suspended?",
+     "Acas says it is common for an employer to ask a suspended person not to talk to others at work about the investigation, and that talking to them for another reason is usually reasonable. GOV.UK says that if the instruction stops you defending yourself, you could appeal."),
+    ("What can I do if I think my suspension is unfair?",
+     "Acas says to raise it informally with your employer first and, if it is not resolved, to raise a grievance. GOV.UK says that if you are not paid the right amount you may be able to claim to an employment tribunal for unlawful deduction from wages."),
+    ("What is medical suspension and is it paid?",
+     "Acas says medical suspension is when an employer tells an employee to stop working because of health and safety issues working with dangerous chemicals, lead or radiation. It says the pay is usual pay, including bonuses, for up to 26 weeks, for an employee who has been employed for a month or more."),
+]
+SU_SOURCES = (
+    f'<p>Sources: the Acas guide "Suspension during a work investigation": '
+    f'<a href="{SRC["acas_susp"]}" rel="noopener">deciding to suspend</a>, '
+    f'<a href="{SRC["acas_susp_process"]}" rel="noopener">the process</a>, '
+    f'<a href="{SRC["acas_susp_health"]}" rel="noopener">supporting mental health</a>, '
+    f'<a href="{SRC["acas_susp_pay"]}" rel="noopener">pay and holiday</a> and '
+    f'<a href="{SRC["acas_susp_end"]}" rel="noopener">ending the investigation</a> (each last updated 6 February 2025); Acas on '
+    f'<a href="{SRC["acas_medical_susp"]}" rel="noopener">medical suspension</a> (6 February 2025); the '
+    f'<a href="{SRC["acas_code"]}" rel="noopener">Acas Code of Practice</a> (published 11 March 2015); and GOV.UK on '
+    f'<a href="{SRC["govuk_susp"]}" rel="noopener">suspension from work</a> (no date shown). Checked on {SU_CHECKED}.</p>')
+guide("suspended-from-work/",
+      "Suspended from work: pay, how long it can last and your rights",
+      "Plain-English guide to being suspended from work: whether you are paid, how long a suspension can last, what you can do while suspended, medical suspension, and what to do if it is unfair. With a tool that checks your pay.",
+      g_su, faq_su, [], SU_JS, checked=SU_CHECKED, sources_html=SU_SOURCES)
+
 # ---------- Home ----------
 home = f"""
 <h1>Check your job rights, free</h1>
@@ -7158,6 +7399,7 @@ home = f"""
 <a href="payslips-and-deductions-from-pay/"><b>Payslips and deductions</b>What a payslip must show, when an employer can take money from your pay, and the 10% limit for till shortages in shop work.</a>
 <a href="raise-a-grievance-at-work/"><b>Raising a grievance</b>The steps from a quiet word to a formal complaint, the meeting and the appeal, with a tool that writes your grievance letter.</a>
 <a href="working-hours-and-rest-breaks/"><b>Working hours and breaks</b>The 48-hour week and opting out, breaks, rest between shifts, night work and under-18s, with a tool that works out your average hours.</a>
+<a href="suspended-from-work/"><b>Suspended from work</b>Whether you are paid, how long it can last, what you can do while suspended and what to do if it is unfair, with a tool that checks your pay.</a>
 <a href="unfair-dismissal-changes-2027/"><b>The other changes</b>The limit on compensation goes, written reasons after 6 months, spent convictions, and 6 months to claim. With a tool for your own date.</a>
 </div>
 
@@ -7192,7 +7434,7 @@ urls = [""] + [p for p, _ in ALL_PAGES] + [SHOP_PATH]
 # Pages whose facts were read on a later day than CHECKED carry their own date.
 LASTMOD = {"how-to-dismiss-an-employee-fairly/": "2026-12-01", "neonatal-care-leave-pay-calculator/": "2026-12-01",
            "paternity-pay-calculator/": "2026-12-01", "shared-parental-leave-pay-calculator/": "2026-12-01", "adoption-pay-leave-calculator/": "2026-12-01",
-           "bereaved-partners-paternity-leave/": "2026-12-01", "unpaid-parental-leave/": "2026-12-01", "carers-leave/": "2026-12-01", "time-off-for-dependants/": "2026-12-01", "flexible-working-request/": "2026-12-01", "time-off-for-bereavement/": "2026-12-01", "zero-hours-contracts/": "2026-12-01", "written-statement-of-employment/": "2026-12-01", "right-to-be-accompanied/": "2026-12-01", "payslips-and-deductions-from-pay/": "2026-12-01", "raise-a-grievance-at-work/": "2026-12-01", "working-hours-and-rest-breaks/": "2026-12-01"}
+           "bereaved-partners-paternity-leave/": "2026-12-01", "unpaid-parental-leave/": "2026-12-01", "carers-leave/": "2026-12-01", "time-off-for-dependants/": "2026-12-01", "flexible-working-request/": "2026-12-01", "time-off-for-bereavement/": "2026-12-01", "zero-hours-contracts/": "2026-12-01", "written-statement-of-employment/": "2026-12-01", "right-to-be-accompanied/": "2026-12-01", "payslips-and-deductions-from-pay/": "2026-12-01", "raise-a-grievance-at-work/": "2026-12-01", "working-hours-and-rest-breaks/": "2026-12-01", "suspended-from-work/": "2026-12-01"}
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in urls:

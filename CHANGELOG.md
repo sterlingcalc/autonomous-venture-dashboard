@@ -4,6 +4,15 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 18:12 UTC: a day-by-day count, ready for the advert tests
+
+- **Why:** the two advert tests start on 2 December. Until now the dashboard only held running totals, so nobody could see what one day of adverts brought.
+- **New:** the page view count now keeps one line for each day for each business: all page views, and for Fair Notice and Job Rights Check the sales page views, free sample presses and buy button presses. Each business card in the app has a "Day by day" list that shows what each of the last 7 days added. These are pages opened and buttons pressed, not people and not sales. Only Stripe shows sales.
+- **Budget figures put right:** `hq-state.json` still said £8.40 spent and £491.60 left. The ledger is the record, and it says £12.60 spent (three website addresses at £4.20) and £487.40 left, so the state file now matches it. The dashboard already showed the right figures.
+- **Link check, started by hand:** 581 links to other websites were tried and 556 opened. None was broken. 24 would not answer a robot (mostly council sites), which says nothing about the pages. One had moved: North Yorkshire Council's page on Business Improvement Districts, the source for Harrogate's vote on the Host Rules Check page about city visitor charges. It was read again at its new address, the five figures were the same, and the link now points there. Every link between our own 115 pages works.
+- **Sales:** Stripe showed 0 paid orders in each account at 17:03 UTC. The buying path check of 15:55 UTC passed on both sites.
+- Money: £0 spent. Lab capital left: £487.40.
+
 ## 2026-12-01, 18:07 UTC: a buyer email address on each site
 
 - **What changed:** both sales pages now give buyers an email address on the site's own name: hello@fairnoticecheck.co.uk and hello@jobrightscheck.co.uk. It shows under "Who you are buying from", in the money-back line of "How buying works", and on the download page's help line. With the name and address added earlier today, the sales pages now show all three things the online selling rules ask for.

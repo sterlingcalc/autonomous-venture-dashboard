@@ -90,6 +90,8 @@ test("each sales page counts presses under the names the settings file lists", a
   const config = JSON.parse(await readFile(new URL("./page-views.config.json", import.meta.url), "utf8"));
   const shop = JSON.parse(await readFile(new URL("./shop.config.json", import.meta.url), "utf8"));
   for (const [id, site] of Object.entries(config.sites)) {
+    // A site with nothing to sell has no sales page and must list no press counters.
+    if (!shop[id]) { assert.equal(Object.keys(site.presses || {}).length, 0, id); continue; }
     const html = await readFile(new URL(`../sites/${id}/${shop[id].folder}/index.html`, import.meta.url), "utf8");
     const keys = Object.keys(site.presses || {});
     assert.equal(keys.length, 2, id);

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aberdeen visitor levy for hosts: 7% from 1 April 2027, and the deposit rule</title>
+<meta name="description" content="Plain guide for Aberdeen hosts and short-term let owners: the 7% visitor levy from 1 April 2027, the rule on bookings and deposits taken before 1 October 2026, and return dates. Free booking checker.">
+<link rel="canonical" href="https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/aberdeen-visitor-levy/">
+<meta property="og:title" content="Aberdeen visitor levy for hosts: 7% from 1 April 2027, and the deposit rule">
+<meta property="og:description" content="Plain guide for Aberdeen hosts and short-term let owners: the 7% visitor levy from 1 April 2027, the rule on bookings and deposits taken before 1 October 2026, and return dates. Free booking checker.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/aberdeen-visitor-levy/">
+<meta property="og:locale" content="en_GB">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "When does the Aberdeen visitor levy start?", "acceptedAnswer": {"@type": "Answer", "text": "On 1 April 2027. Aberdeen City Council says bookings made on or after 1 October 2026 for stays from 1 April 2027 will be subject to the levy, unless an exemption applies."}}, {"@type": "Question", "name": "How much is the Aberdeen visitor levy?", "acceptedAnswer": {"@type": "Answer", "text": "The council says it is 7% of the accommodation cost before VAT, charged for every night the accommodation is occupied, at the same rate throughout the year."}}, {"@type": "Question", "name": "I took a booking before 1 October 2026. Does the levy apply?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on payment. The council says the levy does not apply where the booking was agreed and a payment of any amount, including a deposit, was received before 1 October 2026. Bookings agreed before then with no payment received before that date are not protected."}}, {"@type": "Question", "name": "How often do I send a return in Aberdeen?", "acceptedAnswer": {"@type": "Answer", "text": "The council says the first return and payment are due in July 2027, covering stays in April, May and June 2027, and after that every three months, in July, October, January and April."}}, {"@type": "Question", "name": "Do I send a return if I had no guests?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The council says that if you have had no stays you must still submit a return showing no stays, known as a nil return."}}, {"@type": "Question", "name": "Does the levy apply if I am not registered for VAT?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The council says the levy applies whether or not the accommodation provider is registered for VAT."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../">Host Rules <span>Check</span></a>
+<nav><a href="../#lookup">Lookup</a><a href="../#places">Places</a><a href="../wales-visitor-levy-and-register/">Wales</a></nav>
+</div></header>
+<main class="wrap">
+<h1>Aberdeen visitor levy: what hosts must do before 1 April 2027</h1>
+<p class="lead">Aberdeen's visitor levy starts on 1 April 2027. At 7% of the accommodation cost before VAT it is the highest of the five rates on VisitScotland's list of approved schemes, and it is charged for every night. Bookings taken since 1 October 2026 for stays after the start day already count.</p>
+<dl class="facts">
+<div><dt>Rate</dt><dd>7% of the accommodation cost, before VAT</dd></div>
+<div><dt>Starts</dt><dd>1 April 2027</dd></div>
+<div><dt>Bookings that count</dt><dd>Made on or after 1 October 2026, and earlier ones with nothing paid before then</dd></div>
+<div><dt>Limit on nights</dt><dd>None: every night</dd></div>
+<div><dt>Returns</dt><dd>Every 3 months, within 30 days</dd></div>
+<div><dt>First return</dt><dd>July 2027</dd></div>
+</dl>
+<div class="card" id="booking-check">
+<h2 style="margin-top:0">Does this booking count?</h2>
+<p>Put in one booking to see whether the Aberdeen levy applies to it, going by the published rules.</p>
+<label for="bk">The day the booking was made</label>
+<input type="date" id="bk">
+<label for="fn">The first night of the stay</label>
+<input type="date" id="fn">
+<label for="nn">Number of nights</label>
+<input type="number" id="nn" min="1" max="366" inputmode="numeric" value="2">
+<label for="pd">Did you, or your agent, receive any payment for it before 1 October 2026? A deposit counts.</label>
+<select id="pd"><option value="unsure">Not sure</option><option value="yes">Yes</option><option value="no">No</option></select>
+<button type="button" id="bgo">Check this booking</button>
+<div id="bout" aria-live="polite"></div>
+</div>
+<h2 id="summary">The levy in the council's words</h2>
+<p class="q">Aberdeen City Council says: "The visitor levy is a charge on paid overnight accommodation in Aberdeen. From 1 April 2027, it will be 7% of the accommodation cost before VAT. It will not apply to extras such as meals, drinks, parking or transport."</p>
+<p class="q">On nights: "The levy is 7% of the accommodation cost before VAT. It is charged for every night the accommodation is occupied, at the same rate throughout the year."</p>
+<p class="q">The council approved it in 2025: "the Finance and Resources Committee approved Aberdeen&#x27;s 7% visitor levy on 6 August 2025, with a start date of 1 April 2027."</p>
+<h2 id="which-bookings">Which bookings count</h2>
+<p class="q">Aberdeen City Council says: "Bookings made on or after 1 October 2026 for stays from 1 April 2027 will be subject to the levy, unless an exemption applies."</p>
+<p>Older bookings are protected only if money changed hands in time:</p>
+<p class="q">The council says: "The levy does not apply where the booking contract was agreed and the accommodation provider or its agent received a payment of any amount, including a deposit, before 1 October 2026."</p>
+<p class="q">And: "Bookings agreed before 1 October 2026 without any payment received before that date are not protected by this transitional arrangement."</p>
+<p>So for each booking made before 1 October 2026 for a stay from 1 April 2027, check whether a deposit or any other payment was received before 1 October 2026.</p>
+<h2 id="covered">Which places to stay are covered</h2>
+<ul>
+<li>hotels</li>
+<li>self-catering apartments</li>
+<li>aparthotels</li>
+<li>bed and breakfasts</li>
+<li>guest houses</li>
+<li>hostels</li>
+<li>student accommodation (only when let to paying visitors and not used as a primary residence)</li>
+<li>vehicles or boats which mostly stay in one place</li>
+<li>holiday or short-term lets, including home sharing, home letting and secondary homes</li>
+<li>caravan and camp sites</li>
+</ul>
+<p class="q">Small hosts are not left out: "The levy applies whether or not the accommodation provider is registered for VAT."</p>
+<h2 id="what-to-do">What you must do as a host</h2>
+<ul>
+<li><b>Show the full price when the guest books.</b> "The total price shown or agreed when you book must include the visitor levy."</li>
+<li><b>Send your first return and payment in July 2027.</b> "Accommodation providers must submit their first levy return and payment through the national digital service in July 2027. This covers overnight stays in April, May and June 2027."</li>
+<li><b>Then every 3 months.</b> "After that, providers must submit a return and payment every three months, in July, October, January and April, covering the previous three months."</li>
+<li><b>Send a return even with no stays.</b> "If you have had no stays, you must still submit a return showing no stays, known as a nil return."</li>
+<li><b>Send it within 30 days.</b> "You must submit your return within the statutory 30-day period following the end of each reporting period."</li>
+</ul>
+<p>More is coming from the council. It says: "We will update this page before 1 April 2027 with up-to-date guidance to help accommodation providers understand their responsibilities under Aberdeen&#x27;s Visitor Levy Scheme."</p>
+<h2 id="who-does-not-pay">Who does not pay</h2>
+<p>The council says some visitors and stays are exempt, and that its information for visitors explains which and how to claim a refund. We have not read that page yet, so the list is not given here. The council's <a href="https://www.aberdeencity.gov.uk/Council-Services/business-and-investment/aberdeen-visitor-levy" rel="noopener">visitor levy page</a> links to it.</p>
+<h2 id="not-said">What the pages we read do not say</h2>
+<p>The council's pages did not give these on 1 December 2026. We have not guessed them.</p>
+<ul>
+<li>The share a host may keep for costs. VisitScotland&#x27;s page says Aberdeen hosts keep a percentage but gives no figure.</li>
+<li>The exact return deadlines. The council says it will publish them before the first return is due.</li>
+<li>How long records must be kept.</li>
+<li>Penalties.</li>
+</ul>
+<p>Official documents we have not been through yet, which may answer some of these:</p>
+<ul>
+<li>The council&#x27;s information for visitors, which lists who is exempt and how a refund is claimed.</li>
+<li>The council&#x27;s &#x27;Guide to the Aberdeen Visitor Levy&#x27; (a PDF dated October 2026) and its questions and answers of 14 September 2026.</li>
+</ul>
+<h2 id="questions">Common questions</h2>
+<h3>When does the Aberdeen visitor levy start?</h3>
+<p>On 1 April 2027. Aberdeen City Council says bookings made on or after 1 October 2026 for stays from 1 April 2027 will be subject to the levy, unless an exemption applies.</p>
+<h3>How much is the Aberdeen visitor levy?</h3>
+<p>The council says it is 7% of the accommodation cost before VAT, charged for every night the accommodation is occupied, at the same rate throughout the year.</p>
+<h3>I took a booking before 1 October 2026. Does the levy apply?</h3>
+<p>It depends on payment. The council says the levy does not apply where the booking was agreed and a payment of any amount, including a deposit, was received before 1 October 2026. Bookings agreed before then with no payment received before that date are not protected.</p>
+<h3>How often do I send a return in Aberdeen?</h3>
+<p>The council says the first return and payment are due in July 2027, covering stays in April, May and June 2027, and after that every three months, in July, October, January and April.</p>
+<h3>Do I send a return if I had no guests?</h3>
+<p>Yes. The council says that if you have had no stays you must still submit a return showing no stays, known as a nil return.</p>
+<h3>Does the levy apply if I am not registered for VAT?</h3>
+<p>Yes. The council says the levy applies whether or not the accommodation provider is registered for VAT.</p>
+<h2>More from Host Rules Check</h2>
+<ul>
+<li><a href="../">Does my place charge a visitor levy? The lookup</a></li>
+<li><a href="../edinburgh-visitor-levy/">Edinburgh visitor levy: what hosts must do</a></li>
+<li><a href="../glasgow-visitor-levy/">Glasgow visitor levy: what hosts must do before 25 January 2027</a></li>
+<li><a href="../stirling-visitor-levy/">Stirling visitor levy: what hosts must do before 14 June 2027</a></li>
+<li><a href="../west-dunbartonshire-visitor-levy/">West Dunbartonshire visitor levy: what hosts must do before 1 July 2027</a></li>
+<li><a href="../cardiff-visitor-levy/">Cardiff visitor levy: what hosts must do before 1 April 2027</a></li>
+<li><a href="../wales-visitor-levy-and-register/">Wales: the visitor levy and the register every host must join by 31 March 2027</a></li>
+</ul>
+<div class="note"><b>Important:</b> this is general information, not legal or tax advice. The council or government page is the one that counts. If a booking or a return is not clear cut, ask the council or an accountant before you rely on this page.</div>
+<h2 id="sources">Official pages this guide is based on</h2>
+<p>All read on 1 December 2026.</p>
+<ul>
+<li><a href="https://www.aberdeencity.gov.uk/Council-Services/business-and-investment/aberdeen-visitor-levy" rel="noopener">Aberdeen City Council: Aberdeen Visitor Levy</a></li>
+<li><a href="https://www.aberdeencity.gov.uk/Council-Services/business-and-investment/aberdeen-visitor-levy/information/aberdeen-visitor-levy-timeline/" rel="noopener">Aberdeen City Council: Aberdeen Visitor Levy Timeline</a></li>
+<li><a href="https://support.visitscotland.org/advice-support/start-your-business/legislation/visitor-levy" rel="noopener">VisitScotland Business Support: Advice about Scotland&#x27;s Visitor Levy</a> (Last updated: 9 September 2026)</li>
+</ul>
+</main>
+<footer><div class="wrap">
+<p><b>Host Rules Check</b> is a free, independent guide to visitor levies for people who let holiday homes, rooms and other places to stay in the UK. It is general information, not legal or tax advice, and it is not run by any council or government.</p>
+<p>Facts last read on the councils' and governments' own pages on 1 December 2026. Dates and rates can change. Check the official page, linked at the bottom of each guide, before you rely on a figure.</p>
+<p>This site counts how many times each page is opened, using a free counting service. It uses no cookies and collects no names or other personal details. Nothing you type into a checker leaves your phone or computer.</p>
+</div></footer>
+<script>
+
+function parseDay(v){if(!v)return null;var p=v.split('-');var d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));return isNaN(d)?null:d;}
+function addDays(d,n){return new Date(d.getTime()+n*86400000);}
+function nice(d){return d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+var P={"name": "Aberdeen", "live": false, "start": "2027-04-01", "from": "2026-10-01", "cap": null, "capLine": "", "rateLine": "The levy is 7% of the accommodation cost before VAT, for every night the accommodation is occupied.", "ask": "If a booking is not clear cut, ask Aberdeen City Council.", "early": {"yes": ["", "No levy on this booking", ["Aberdeen City Council says the levy does not apply where the booking contract was agreed and the accommodation provider or its agent received a payment of any amount, including a deposit, before 1 October 2026."]], "no": ["warn", "Yes, the levy applies to this booking", ["Aberdeen City Council says bookings agreed before 1 October 2026 without any payment received before that date are not protected.", "The levy is 7% of the accommodation cost before VAT, for every night the accommodation is occupied."]], "unsure": ["warn", "It depends on whether any payment was received before 1 October 2026", ["If a payment of any amount, including a deposit, was received before 1 October 2026, the council says the levy does not apply.", "If nothing was received before that day, the council says the booking is not protected and the levy applies."]], "none": ["warn", "Ask the council about this one", []]}};
+function show(cls,big,lines){var h='<div class="result'+(cls?' '+cls:'')+'"><div class="big">'+esc(big)+'</div><ul>';
+  for(var i=0;i<lines.length;i++)h+='<li>'+esc(lines[i])+'</li>';
+  document.getElementById('bout').innerHTML=h+'</ul><p class="hint">This is a guide to the published rules, not a ruling. '+esc(P.ask)+'</p></div>';}
+function plural(n,w){return n+' '+w+(n===1?'':'s');}
+function checkBooking(){
+  var bk=parseDay(document.getElementById('bk').value),fn=parseDay(document.getElementById('fn').value);
+  var nn=parseInt(document.getElementById('nn').value,10);
+  if(!bk||!fn||!(nn>=1)||nn>366){show('warn','Fill in both dates and the number of nights',['Use the day the booking was made, the first night of the stay, and how many nights it is for.']);return;}
+  if(bk>fn){show('warn','Check the dates',['The day the booking was made is after the first night of the stay.']);return;}
+  var start=parseDay(P.start),from=parseDay(P.from),last=addDays(fn,nn-1);
+  if(last<start){show('','No levy on this stay',['Every night is before '+nice(start)+', the day the levy '+(P.live?'started':'starts')+' in '+P.name+'.']);return;}
+  if(P.longStay&&nn>=P.longStay){show('','No levy on this stay',[P.longStayLine]);return;}
+  var after=fn>=start?nn:Math.round((last-start)/86400000)+1;
+  var liable=P.cap?Math.min(after,P.cap):after;
+  if(bk>=from){
+    var lines=['It was booked on or after '+nice(from)+', and it includes nights on or after '+nice(start)+'.'];
+    if(fn<start)lines.push('Only nights from '+nice(start)+' count. That is '+plural(after,'night')+' of this stay.');
+    if(P.cap&&after>P.cap)lines.push(P.capRefund?P.capLine.replace('{n}',after):'The levy is charged on '+plural(P.cap,'night')+', not all '+after+': '+P.capLine);
+    else lines.push('The levy is charged on '+plural(liable,'night')+'.');
+    if(P.cap&&fn<start)lines.push('This stay begins before the levy does. Ask the council how the limit on nights is counted for it.');
+    lines.push(P.rateLine);
+    show('warn','Yes, the levy applies to this booking',lines);return;
+  }
+  var pd=document.getElementById('pd'),ans=pd?pd.value:'none';
+  var r=P.early[ans]||P.early.none;
+  show(r[0],r[1],r[2]);
+}
+document.getElementById('bgo').addEventListener('click',checkBooking);
+</script>
+<script>(function(){try{var l=location;if(l.hostname!=='sterlingcalc.github.io'||l.pathname.indexOf('/autonomous-venture-dashboard/sites/host-rules-check/')!==0||navigator.webdriver)return;fetch('https://abacus.jasoncameron.dev/hit/hostrulescheck-uk/aberdeen-visitor-levy',{mode:'no-cors',credentials:'omit',keepalive:true}).catch(function(){});}catch(e){}})();</script>
+</body>
+</html>

@@ -163,6 +163,17 @@ Since 30 Nov 2026 each site has one thing to buy. The guides and tools stay free
 - **Changing a price or a pay link:** change it in Stripe first, then in `tools/shop.config.json`, then run both build scripts.
 - **After changing `tools/shop.py`,** run both build scripts and open the sales page and the download page in a test browser. The download page was tried on 30 Nov 2026 with a right key, a wrong key and no key.
 
+## Host Rules Check (the third website, since 1 Dec 2026)
+
+A free site for people who let holiday accommodation: which places charge a visitor levy, the rate, the start day, which bookings count and what the host must do. Live at https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/ (the shared free address, until it has its own). Nothing is sold on it yet.
+
+- **Facts first.** `sites/host-rules-check/facts.json` holds what each council's or government's own page said on the day it was read: figures, the quoted wording, the page's address and date, `official_pages_do_not_say` (shown on the page), `still_to_read` (shown on the page) and `where_the_pages_differ`. Wording under `quotes` is copied from the page: never put anything there that was not read word for word. `tools/build_host_rules_check.py` builds every page from that file. Change the facts, then run the script.
+- **Scotland, Wales and England each have their own law.** Read each on its own official source. A place with no decision is shown as "not decided", never as a date.
+- **Some council sites do not open for the cloud page reader** (Glasgow, Aberdeen, Stirling, Cardiff, Dundee). Read them in the owner's browser when the laptop is on. They are public pages and need no sign-in. If the laptop is off, leave the gap in `still_to_read` rather than guess.
+- **Read every place's pages again before its start day and when a council decides** (the queue has the dates). Change `CHECKED` in the build script when the facts are read again.
+- **After changing the build script,** run it, proofread each changed page as plain text, and try the booking checker in a test browser.
+- When it gets an address of its own: change `HOST`, `SITE_PATH` and `BASE` in the build script, add the address under `sites` in `tools/page-views.config.json`, add a line to `connect-own-addresses.yml`, and move the search engine key file with the site (see "Own website addresses").
+
 ## Installing on iPhone and Windows
 
 Owner's request, 30 Nov 2026: the dashboard can be added to an iPhone or iPad home screen (Safari, Share, "Add to Home Screen") and installed on a Windows PC (Chrome or Edge), with no app store and nothing to pay. The steps are shown inside the app, from "Install this app" on the lock screen and "Install" in Settings.

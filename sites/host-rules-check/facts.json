@@ -246,6 +246,20 @@
       "page_date": "02/06/26",
       "read": "2026-12-01",
       "how_read": "read in a browser, word for word"
+    },
+    "eng_consultation": {
+      "url": "https://www.gov.uk/government/consultations/overnight-visitor-levy-in-england",
+      "name": "GOV.UK: Visitor levy in England (consultation and government response)",
+      "page_date": "Published 26 November 2025, last updated 10 September 2026",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader"
+    },
+    "eng_response": {
+      "url": "https://assets.publishing.service.gov.uk/media/6aa2980c5f6e942efe37f0c9/Visitor_Levy_in_England_-_government_response.pdf",
+      "name": "UK government: Visitor Levy Consultation, Government Response (PDF)",
+      "page_date": "added to GOV.UK on 10 September 2026",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader (sections 1 to 5.3 word for word; the rest not yet)"
     }
   },
   "scotland_overall": {
@@ -384,8 +398,10 @@
       "The council's exemptions page says the groups listed are not liable to pay the levy. Its guide for accommodation providers says people on the listed benefits must pay first and claim the money back. The guide is the fuller account of how it works."
     ],
     "official_pages_do_not_say": [
-      "The penalty amounts. The guide says a penalty framework was approved on 26 May 2026 and is on the council's website. That page has not been read yet.",
       "A deadline for signing up to visitorlevy.scot."
+    ],
+    "still_to_read": [
+      "The council's penalty framework, approved on 26 May 2026, which sets the penalty amounts. The council's guide says the agreed penalties are on the council's website."
     ]
   },
   "glasgow": {
@@ -439,8 +455,10 @@
     "official_pages_do_not_say": [
       "How often returns are due after the first one, and the deadlines.",
       "How long records must be kept.",
-      "Penalties.",
-      "The council's 'User Guide for Accommodation Providers' (a PDF linked from the main page) could not be opened by the lab's reader on 1 December 2026. Read it before the Glasgow page is built."
+      "Penalties."
+    ],
+    "still_to_read": [
+      "The council's 'User Guide for Accommodation Providers', a PDF linked from its main visitor levy page."
     ]
   },
   "aberdeen": {
@@ -490,11 +508,13 @@
     ],
     "official_pages_do_not_say": [
       "The share a host may keep for costs. VisitScotland's page says Aberdeen hosts keep a percentage but gives no figure.",
-      "Who is exempt and how a refund is claimed: that is on the council's 'information for visitors' page, which has not been read yet.",
-      "The exact return deadlines: the council says it will publish them before the first return is due.",
+      "The exact return deadlines. The council says it will publish them before the first return is due.",
       "How long records must be kept.",
-      "Penalties.",
-      "The council's 'Guide to the Aberdeen Visitor Levy' (a PDF dated October 2026) and its questions-and-answers PDF of 14 September 2026 have not been read yet."
+      "Penalties."
+    ],
+    "still_to_read": [
+      "The council's information for visitors, which lists who is exempt and how a refund is claimed.",
+      "The council's 'Guide to the Aberdeen Visitor Levy' (a PDF dated October 2026) and its questions and answers of 14 September 2026."
     ]
   },
   "stirling": {
@@ -549,15 +569,19 @@
       "nights after the first 7 of a stay (added by Stirling)"
     ],
     "charity_exemption": "The council has approved a site exemption for charities and educational establishments where the main purpose of a trip is charitable or educational.",
-    "scheme_document": "The page links to 'Final Visitor Levy Scheme Amended 11 December 2025' (a PDF), which has not been read yet.",
     "where_the_pages_differ": [
       "The page (last updated 26 October 2026) still says details of the charity exemption 'will be published here during the first half of 2026'. They were not on the page."
     ],
     "official_pages_do_not_say": [
+      "Whether a host collects the levy for nights after the first 7 and the guest claims it back, or does not collect it for those nights at all. The 7-night rule sits in the council's list of exemptions, and the council says exemptions are handled by refund.",
       "The share a host may keep for costs.",
       "How often returns are due, and the deadlines.",
       "How to register.",
       "Penalty amounts: the council says its policy will be published before the scheme starts."
+    ],
+    "still_to_read": [
+      "'Final Visitor Levy Scheme Amended 11 December 2025', a PDF linked from the council's page.",
+      "The council's 'Information on Exemptions' page."
     ]
   },
   "west_dunbartonshire": {
@@ -721,13 +745,15 @@
     "who_is_a_provider": "Someone who owns or leases visitor accommodation and takes any bookings for 31 nights or less.",
     "visitor_refunds": "A visitor can apply to the Welsh Revenue Authority for a refund if they were staying as a carer looking after a disabled person, were temporarily homeless, or were fleeing harm or domestic violence.",
     "councils_can_start_on": "1 April or 1 October of any year, after consulting and announcing the levy a year in advance.",
-    "registering": "The register is run by the Welsh Revenue Authority and is open now. Sign-in is through GOV.UK One Login.",
+    "registering": "The register is run by the Welsh Revenue Authority and was open for registration on 1 December 2026. Sign-in is through GOV.UK One Login.",
     "official_pages_do_not_say": [
       "Whether registering costs anything.",
-      "The penalty for not registering (it is on a linked page that has not been read yet).",
       "Penalty amounts and interest for late returns.",
       "Whether a council can add to the rate.",
       "Whether the levy must be shown on the guest's bill."
+    ],
+    "still_to_read": [
+      "The Welsh Government's linked pages on penalties and on failing to register, update or deregister."
     ]
   },
   "cardiff": {
@@ -739,7 +765,10 @@
       "cardiff_news_approved",
       "wales_cardiff_checklist",
       "wales_check",
-      "wales_before"
+      "wales_before",
+      "wales_who_pays",
+      "wales_how_much",
+      "wales_file_pay"
     ],
     "start": "2027-04-01",
     "bookings_from": "2026-09-28",
@@ -828,6 +857,40 @@
     "Aberdeen's 'Guide to the Aberdeen Visitor Levy' (PDF), its questions-and-answers PDF and its information for visitors.",
     "Stirling's 'Final Visitor Levy Scheme Amended 11 December 2025' (PDF) and its 'Information on Exemptions' page.",
     "The Welsh Government's pages on penalties and on failing to register.",
-    "England: nothing was read for this file. The planned register for short-term lets and the planned levy power for mayors are to be read on GOV.UK in step 3, on the day."
-  ]
+    "England: the planned register for short-term lets (GOV.UK) is to be read in step 3, on the day. The later sections of the government's levy response too."
+  ],
+  "england": {
+    "_read": "2026-12-01",
+    "status": "planned, no law yet",
+    "country": "England",
+    "sources": [
+      "eng_consultation",
+      "eng_response"
+    ],
+    "consultation": "26 November 2025 to 18 February 2026",
+    "response_added": "2026-09-10",
+    "quotes": {
+      "power": "The government is giving Mayoral Strategic Authorities in England the power to create local overnight visitor levies.",
+      "intention": "The government has already announced its intention to legislate for an Overnight Visitor Levy during the current Parliamentary session.",
+      "who": "All mayoral and foundation strategic authorities (FSAs) will have Overnight Visitor Levy powers.",
+      "percentage": "The levy will be set as a percentage of the accommodation cost,",
+      "covers": "The levy will apply to all short-term, visitor accommodation, bar certain national exemptions and discretionary local exemptions.",
+      "meals": "Non-accommodation costs, such as meals, should be excluded.",
+      "host_liable": "Accommodation providers will be the persons liable for the levy.",
+      "self_assess": "Providers will calculate and declare levy liabilities through a self-assessment process",
+      "no_notice_rule": "the government has decided not to proceed with the proposal to prescribe a minimum national notice period.",
+      "march_2028": "Subject to Parliamentary approval, we expect local leaders to be able to set out plans for how revenues will be invested by March 2028.",
+      "small_hosts": "a de minimis threshold below which providers will not be liable for the levy, with the intention that this exempts only occasional, informal providers",
+      "friends": "The levy will not be payable where the accommodation is not commercially let to visitors,"
+    },
+    "official_pages_do_not_say": [
+      "A start date for any place in England.",
+      "A rate. Each mayor's authority would set its own.",
+      "Whether hosts will have to register. The response says this is still being looked at.",
+      "The size of the threshold for very small hosts."
+    ],
+    "still_to_read": [
+      "Sections 5.3 onwards of the government's response to the consultation."
+    ]
+  }
 }

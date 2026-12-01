@@ -17,6 +17,9 @@
         "employer-kit-buy-press": "Buy button pressed on the sales page",
         "employer-kit-free-sample": "Free sample downloaded"
       }
+    },
+    "host-rules-check": {
+      "space": "hostrulescheck-uk"
     }
   }
 }

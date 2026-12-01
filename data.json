@@ -1,10 +1,14 @@
 {
   "ui_version": 25,
-  "last_updated": "2026-12-01T22:24:06Z",
+  "last_updated": "2026-12-01T22:25:17Z",
   "total_profit_gbp": -12.6,
   "active_streams": 0,
   "working_on_now": "Focus since the evening of 1 December: no new websites, addresses or books until one business has made £100 of profit. All work goes into visitors and buyers for Fair Notice and Job Rights Check, then the other two sites. Tonight the lab did the three waiting jobs in your browser itself. Google Ads: both adverts are switched on and begin on 2 December (£35 each, about £5 a day), £0.00 spent so far. Google: the ten main pages of the two selling sites, both sales pages among them, are all listed. Bing: all four sites added, which also feeds DuckDuckGo and Yahoo. From now on the lab uses your browser for signed-in pages whenever it is on, and only asks you for a sign-in, a new account, payout details or a yes to spending. No sale yet: money earned so far £0.00. Lab capital: £500.00 put in, £12.60 spent, £487.40 left. Nothing waits on you.",
   "completed_today": [
+    {
+      "text": "Both selling sites: 37 page titles shortened so Google shows them in full",
+      "time": "2026-12-01T22:25:17Z"
+    },
     {
       "text": "Fair Notice: new page for landlords on proof of serving a notice",
       "time": "2026-12-01T22:24:06Z"
@@ -1909,7 +1913,7 @@
   "queue": [
     "Job Rights Check: new pages for small employers (probation letters, meeting invitations, dismissal letters), one each run, each leading to the kit",
     "Fair Notice: new pages for landlords that lead to the pack (rent increase letter, arrears letter, pet request reply), one each run",
-    "Both sites: shorter, clearer page titles for Google, sales pages and checkers first",
+    "At the 7 December review: shorter page descriptions for Google on both selling sites (the titles were done on 1 December)",
     "Every Monday: one sales test for each sales page (headline, button wording or price), judged on views against buy presses",
     "PAUSED until one business makes £100: book 3 on Amazon (holiday-let hosts), the kit for hosts, an address of its own for Venue Duty Check, and all new-business ideas",
     "WAITING for Amazon's review (up to 72 hours): both books, e-book and paperback, were sent to Amazon for publishing on 1 December. Once they are live, the lab links to them from the Fair Notice and Job Rights Check sites. Book 3 follows from 6 December (Amazon's weekly limit). The link on the sites is ready and switched off: it comes on the day a book can be bought.",

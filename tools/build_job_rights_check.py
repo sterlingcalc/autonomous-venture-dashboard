@@ -842,7 +842,7 @@ faq3 = [
      "The government says the qualifying period for protection against unfair dismissal for reason of spent convictions will be removed from 1 January 2027. The official pages give no more detail."),
 ]
 guide("unfair-dismissal-changes-2027/",
-      "Unfair dismissal compensation cap removed, written reasons and time limits (2027)",
+      "Unfair dismissal 2027: compensation cap removed, time limits",
       "The other unfair dismissal changes in England, Scotland and Wales: the compensation cap is removed from 1 January 2027, written reasons after 6 months, and 6 months to claim. With a date tool.",
       g3, faq3,
       ["employee", "employer", "factsheet", "govuk_dismissal", "govuk_what_to_do", "govuk_eligibility", "acas", "acas_time_limits", "acas_era"],
@@ -3567,7 +3567,7 @@ faq13 = [
      "Acas says someone who is self-employed is not eligible for shared parental leave or pay. But if they pass the employment and earnings test, their partner could get it, as long as the partner is not also self-employed."),
 ]
 guide("shared-parental-leave-pay-calculator/",
-      "Shared parental leave and pay calculator UK: how many weeks can we share?",
+      "Shared parental leave and pay calculator UK: weeks to share",
       f"Free UK shared parental leave and pay calculator. Enter the weeks of maternity leave and pay taken to see the weeks left to share, and the pay: {SH_RATE} a week or 90% of average pay. With who qualifies and the notice to give.",
       g13, faq13,
       ["govuk_spl", "govuk_spl_get", "govuk_spl_birth", "govuk_spl_start", "govuk_spl_blocks", "govuk_spl_apply",
@@ -3912,7 +3912,7 @@ faq14 = [
      "GOV.UK says that if you get adoption leave, you can also get paid time off work to attend 5 adoption appointments after you have been matched with a child. Acas says a partner can take unpaid time off for 2."),
 ]
 guide("adoption-pay-leave-calculator/",
-      "Adoption pay and leave calculator UK: how much statutory adoption pay will I get?",
+      "Adoption pay and leave calculator UK: how much will I get?",
       f"Free UK statutory adoption pay (SAP) calculator. Enter your pay and dates to see your adoption pay: 90% of average pay for 6 weeks, then {AD_RATE} a week for 33 weeks. With leave dates and the notice to give.",
       g14, faq14,
       ["govuk_adoption", "govuk_adoption_leave", "govuk_adoption_pay", "govuk_adoption_eligibility", "govuk_adoption_claim",
@@ -5253,7 +5253,7 @@ NC_SOURCES = (
     f'<a href="{SRC["acas_ncl_pay"]}" rel="noopener">pay</a>, <a href="{SRC["acas_ncl_rights"]}" rel="noopener">rights during and after leave</a>). '
     f'Checked on {NC_CHECKED}.</p>')
 guide("neonatal-care-leave-pay-calculator/",
-      "Neonatal care leave and pay calculator UK: how many weeks, how much pay?",
+      "Neonatal care leave and pay calculator UK: weeks and pay",
       f"Free UK neonatal care leave and pay calculator. Enter the dates your baby was in neonatal care to see the weeks of leave built up (up to 12), the pay ({NC_RATE} a week or 90% of pay) and the last day to take it.",
       g_nc, faq_nc, [], NEONATAL_JS, checked=NC_CHECKED, sources_html=NC_SOURCES)
 
@@ -5511,7 +5511,7 @@ BP_SOURCES = (
     f'<a href="{SRC["acas_bppl_kit"]}" rel="noopener">keeping in touch</a>, <a href="{SRC["acas_bppl_return"]}" rel="noopener">returning to work</a>). '
     f'Checked on {BP_CHECKED}.</p>')
 guide("bereaved-partners-paternity-leave/",
-      "Bereaved partner's paternity leave UK: up to 52 weeks off if your child's other parent dies",
+      "Bereaved partner's paternity leave UK: up to 52 weeks off",
       "Plain-English guide to bereaved partner's paternity leave in England, Scotland and Wales: who can take it, up to 52 weeks' unpaid leave from day one, how to tell your employer, and a tool for the dates.",
       g_bp, faq_bp, [], BEREAVED_JS, checked=BP_CHECKED, sources_html=BP_SOURCES)
 
@@ -5728,7 +5728,7 @@ PL_SOURCES = (
     f'<a href="{SRC["govuk_paternity_factsheet"]}" rel="noopener">factsheet on bereavement, paternity and unpaid parental leave</a>. '
     f'Checked on {PL_CHECKED}.</p>')
 guide("unpaid-parental-leave/",
-      "Unpaid parental leave: 18 weeks for each child, 4 weeks a year and 21 days' notice",
+      "Unpaid parental leave: 18 weeks for each child, 4 weeks a year",
       "Plain-English guide to unpaid parental leave: who can take it, 18 weeks for each child up to age 18, the 4 weeks a year limit, the 21 days' notice, when an employer can postpone it, and a tool for the weeks left and the dates.",
       g_pl, faq_pl, [], PARENTAL_JS, checked=PL_CHECKED, sources_html=PL_SOURCES)
 
@@ -5949,7 +5949,7 @@ CL_SOURCES = (
     f'Acas on <a href="{SRC["acas_carers_leave"]}" rel="noopener">carer\'s leave</a> (last updated 5 April 2024). '
     f'Checked on {CL_CHECKED}.</p>')
 guide("carers-leave/",
-      "Carer's leave: a week of unpaid leave a year, the notice to give and your rights",
+      "Carer's leave: a week of unpaid leave a year and your rights",
       "Plain-English guide to carer's leave: who can take it, who counts as a dependant, one week every 12 months, 3 days' notice for a day, when an employer can ask you to move it, and a tool for the notice and the days left.",
       g_cl, faq_cl, [], CARERS_JS, checked=CL_CHECKED, sources_html=CL_SOURCES)
 
@@ -6135,7 +6135,7 @@ TD_SOURCES = (
     f'<a href="{SRC["govuk_tofd_problems"]}" rel="noopener">problems when you take time off</a>) and Acas on '
     f'<a href="{SRC["acas_tofd"]}" rel="noopener">time off for dependants</a> (last updated 13 March 2025). Checked on {TD_CHECKED}.</p>')
 guide("time-off-for-dependants/",
-      "Time off for dependants: emergency time off for family, what counts and whether it is paid",
+      "Time off for dependants: what counts and whether it is paid",
       "Plain-English guide to time off for dependants: who counts as a dependant, what counts as an emergency, how much time is reasonable, whether it is paid, what to tell your employer, and a picker that shows what the official pages say.",
       g_td, faq_td, [], DEPENDANTS_JS, checked=TD_CHECKED, sources_html=TD_SOURCES)
 
@@ -6353,7 +6353,7 @@ FW_SOURCES = (
     f'<a href="{SRC["govuk_fw_response"]}" rel="noopener">response to the consultation</a>; and Acas on the '
     f'<a href="{SRC["acas_era"]}" rel="noopener">Employment Rights Act 2025</a> (last updated 25 November 2026). Checked on {FW_CHECKED}.</p>')
 guide("flexible-working-request/",
-      "Flexible working requests: how to ask, the 2-month limit and the 8 reasons to refuse",
+      "Flexible working request: how to ask and the 8 reasons to refuse",
       "Plain-English guide to flexible working requests: a right to ask from day one, 2 requests a year, what a request must include, the 2-month limit, the 8 business reasons for refusal, what is planned to change in autumn 2027, and a tool for the dates.",
       g_fw, faq_fw, [], FLEX_JS, checked=FW_CHECKED, sources_html=FW_SOURCES)
 
@@ -6559,7 +6559,7 @@ BV_SOURCES = (
     f'<a href="{SRC["govuk_paternity_factsheet"]}" rel="noopener">factsheet on bereavement, paternity and unpaid parental leave</a> (updated 23 November 2026); and Acas on the '
     f'<a href="{SRC["acas_era"]}" rel="noopener">Employment Rights Act 2025</a> (last updated 25 November 2026). Checked on {BV_CHECKED}.</p>')
 guide("time-off-for-bereavement/",
-      "Time off work for bereavement: your rights now, parental bereavement leave and the 2027 change",
+      "Time off work for bereavement: your rights and the 2027 change",
       "Plain-English guide to time off work when someone dies: time off for a dependant, 2 weeks of parental bereavement leave and pay, miscarriage and stillbirth, the new bereavement leave due in April 2027, and a tool for the dates.",
       g_bv, faq_bv, [], BEREAVE_JS, checked=BV_CHECKED, sources_html=BV_SOURCES)
 
@@ -6682,7 +6682,7 @@ ZH_SOURCES = (
     f'<a href="{SRC["govuk_zh_factsheet"]}" rel="noopener">factsheet on zero hours and similar contracts</a> (updated 23 November 2026); and Acas on the '
     f'<a href="{SRC["acas_era"]}" rel="noopener">Employment Rights Act 2025</a> (last updated 25 November 2026). Checked on {ZH_CHECKED}.</p>')
 guide("zero-hours-contracts/",
-      "Zero-hours contracts: your rights now and the planned right to guaranteed hours",
+      "Zero-hours contracts: your rights and planned guaranteed hours",
       "Plain-English guide to zero-hours contracts: the rights you have now, the ban on clauses that stop you working elsewhere, and the planned rights to guaranteed hours, notice of shifts and payment for cancelled shifts, which are not in force yet.",
       g_zh, faq_zh, [], "", checked=ZH_CHECKED, sources_html=ZH_SOURCES)
 
@@ -6891,7 +6891,7 @@ WS_SOURCES = (
     f'<a href="{SRC["acas_ws_changing"]}" rel="noopener">changing written terms</a> (each last updated 24 July 2025); and Acas on the '
     f'<a href="{SRC["acas_era"]}" rel="noopener">Employment Rights Act 2025</a> (last updated 25 November 2026). Checked on {WS_CHECKED}.</p>')
 guide("written-statement-of-employment/",
-      "Written statement of employment particulars: what you must get on day one",
+      "Written statement of employment: what you must get on day one",
       "Plain-English guide to the written statement of employment particulars: who must get one, what must be in it on the first day, what can follow within 2 months, changes, and what to do if you do not get one. With a tool that works out the dates.",
       g_ws, faq_ws, [], WS_JS, checked=WS_CHECKED, sources_html=WS_SOURCES)
 
@@ -7086,7 +7086,7 @@ RA_SOURCES = (
     f'<a href="{SRC["govuk_disc_hearings"]}" rel="noopener">disciplinary hearings</a> and '
     f'<a href="{SRC["govuk_disc_how"]}" rel="noopener">how disciplinary procedures work</a> (no date shown). Checked on {RA_CHECKED}.</p>')
 guide("right-to-be-accompanied/",
-      "Right to be accompanied at a disciplinary or grievance meeting: who can come",
+      "Right to be accompanied at a disciplinary or grievance meeting",
       "Plain-English guide to the right to be accompanied: which meetings it covers, who your companion can be, what they can do, moving the date by up to 5 working days, and what happens if an employer says no. With a tool that works out the last day.",
       g_ra, faq_ra, [], RA_JS, checked=RA_CHECKED, sources_html=RA_SOURCES)
 
@@ -7297,7 +7297,7 @@ PS_SOURCES = (
     f'<a href="{SRC["acas_overpayments"]}" rel="noopener">handling overpayments</a> (each last updated 1 October 2026), and '
     f'<a href="{SRC["acas_time_limits"]}" rel="noopener">employment tribunal time limits</a> (last updated 16 November 2026). Checked on {PS_CHECKED}.</p>')
 guide("payslips-and-deductions-from-pay/",
-      "Payslips and deductions from pay: what must be shown and what can be taken",
+      "Payslips and deductions from pay: what must be shown",
       "Plain-English guide to payslips and deductions from wages: who must get a payslip, what it must show, when an employer can take money from pay, the 10% limit for till shortages in shop work, overpayments, and what to do if a deduction is wrong.",
       g_ps, faq_ps, [], PS_JS, checked=PS_CHECKED, sources_html=PS_SOURCES)
 
@@ -7500,7 +7500,7 @@ GR_SOURCES = (
     f'<a href="{SRC["acas_grievance_template"]}" rel="noopener">grievance letter template</a> (last updated 6 February 2025); and Acas on '
     f'<a href="{SRC["acas_time_limits"]}" rel="noopener">employment tribunal time limits</a>. Checked on {GR_CHECKED}.</p>')
 guide("raise-a-grievance-at-work/",
-      "Raising a grievance at work: the steps and a grievance letter you can use",
+      "Raising a grievance at work: the steps and a letter to use",
       "Plain-English guide to raising a grievance at work: talking first, the formal letter, the meeting, the decision, the appeal and mediation, as GOV.UK and Acas set them out. With a tool that writes your grievance letter.",
       g_gr, faq_gr, [], GR_JS, checked=GR_CHECKED, sources_html=GR_SOURCES)
 
@@ -8263,7 +8263,7 @@ RR_SOURCES = (
     f'<a href="{SRC["acas_cc_how"]}" rel="noopener">how to hold it</a> and '
     f'<a href="{SRC["acas_cc_fail"]}" rel="noopener">failure to consult</a> (30 October 2026). Checked on {RR_CHECKED}.</p>')
 guide("redundancy-rights/",
-      "Redundancy rights: consultation, fair selection, another job and time off",
+      "Redundancy rights: consultation, fair selection and time off",
       "Plain-English guide to your rights in a redundancy beyond the pay: consultation, the 30 and 45 day rules, fair selection, suitable alternative work and the 4-week trial, time off to look for work, and what to do if it is unfair. With a tool.",
       g_rr, faq_rr, [], RR_JS, checked=RR_CHECKED, sources_html=RR_SOURCES)
 
@@ -8483,7 +8483,7 @@ CT_SOURCES = (
     f'<a href="{SRC["acas_contract_fire"]}" rel="noopener">fire and rehire</a> and '
     f'<a href="{SRC["acas_contract_proposing"]}" rel="noopener">proposing changes to your employer</a> (each last updated 27 October 2026). Checked on {CT_CHECKED}.</p>')
 guide("changes-to-employment-contract/",
-      "Changes to your employment contract: can my employer change my pay or hours?",
+      "Can my employer change my employment contract, pay or hours?",
       "Plain-English guide to contract changes at work: when an employer can change pay, hours or place of work, flexibility clauses, what to do if you do not agree, working under protest, and fire and rehire. With a tool that writes the letter.",
       g_ct, faq_ct, [], CT_JS, checked=CT_CHECKED, sources_html=CT_SOURCES)
 
@@ -8882,7 +8882,7 @@ PW_SOURCES = (
     f'<a href="{SRC["acas_preg_sickness"]}" rel="noopener">sickness and difficult pregnancies</a> and '
     f'<a href="{SRC["acas_preg_ivf"]}" rel="noopener">IVF treatment</a> (each last updated 2 March 2026). Checked on {PW_CHECKED}.</p>')
 guide("pregnancy-at-work/",
-      "Pregnancy at work: your rights, antenatal appointments and telling your employer",
+      "Pregnancy at work: your rights and antenatal appointments",
       "Plain-English guide to your rights at work when pregnant: when to tell your employer, paid time off for antenatal appointments, the health and safety check, sickness, IVF, and protection from dismissal. With a tool for the dates.",
       g_pw, faq_pw, [], PW_JS, checked=PW_CHECKED, sources_html=PW_SOURCES)
 
@@ -9065,7 +9065,7 @@ CD_SOURCES = (
     f'The change on 1 January 2027 is from the government\'s <a href="{SRC["employee"]}" rel="noopener">guide for employees</a>, and the way the time limit is counted is from the Acas page on '
     f'<a href="{SRC["acas_time_limits"]}" rel="noopener">tribunal time limits</a>, both checked on 30 November 2026.</p>')
 guide("constructive-dismissal/",
-      "Constructive dismissal: what counts, what to do first and the time limit",
+      "Constructive dismissal: what counts, what to do, time limit",
       "Plain-English guide to constructive dismissal: what Acas and GOV.UK say counts as a serious breach, what to do before you resign, when to leave, who can claim and the time limit. With a tool for the dates.",
       g_cd, faq_cd, [], CD_JS, checked=CD_CHECKED, sources_html=CD_SOURCES)
 
@@ -9305,7 +9305,7 @@ DW_SOURCES = (
     f'<a href="{SRC["acas_discrim_if"]}" rel="noopener">what to do if you have been discriminated against at work</a> (1 October 2026). Checked on {DW_CHECKED}. '
     f'The 6-month time limit is from the Acas page on <a href="{SRC["acas_time_limits"]}" rel="noopener">tribunal time limits</a>, checked on 30 November 2026.</p>')
 guide("discrimination-at-work/",
-      "Discrimination at work: protected characteristics, the four kinds and what to do",
+      "Discrimination at work: the four kinds and what to do",
       "Plain-English guide to discrimination at work: the 9 protected characteristics, direct and indirect discrimination, harassment and victimisation, who is protected, what to do and the time limit. With a tool that keeps a record and shows the dates.",
       g_dw, faq_dw, [], DW_JS, checked=DW_CHECKED, sources_html=DW_SOURCES)
 

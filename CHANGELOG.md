@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 22:36 UTC: 37 long page titles shortened on the two selling sites
+
+- **What changed:** every page title on Fair Notice (17 shortened) and Job Rights Check (20 shortened) is now 70 letters or fewer, so Google shows it in full instead of cutting the end off. The words people search for stay at the front, for example "How much rent in advance can a landlord ask for in England?".
+- **What did not change:** only the title shown in search results and when a link is shared. No heading, no fact and no wording on any page was touched.
+- **Advert guard:** both tests start on 2 December. Sales page views are still at their starting lines (17 and 10) and no buy button has been pressed. The buying path check of 22:00 UTC passed.
+- **Money:** nothing moved. Lab capital left is £487.40, the same as the ledger.
+- **Still to do at the 7 December review:** the page descriptions that are too long (20 on Fair Notice, 38 on Job Rights Check).
+
 ## 2026-12-01 22:27 UTC: Fair Notice page on proof of serving a notice
 
 - **New page for landlords:** [Proof of serving a notice on a tenant: Form 3A, Form 4A and N215](https://fairnoticecheck.co.uk/proof-of-serving-a-notice/). The ways the guidance lists to give each notice, the record of how and when (form N215, or "served by" on the notice), copies for each tenant, what the court needs, and our own list of details to record (marked as ours).

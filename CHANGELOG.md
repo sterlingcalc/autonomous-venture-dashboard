@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (08:25 UTC): Host Rules Check gets a "What has changed" page
+
+- **New page: "What has changed: visitor levy news for hosts, newest first".** It lists what the councils' and governments' own pages have said and when, so a host who comes back can see at a glance whether anything is new.
+- It starts with 18 dated lines, from Cardiff's approval in March 2026 to Highland's consultation being extended on 26 November 2026, each with a link to the official page.
+- It also shows what is expected next, and the date printed on each official page, so a host can tell whether their council's page has changed since we read it.
+- **No new facts.** Every line was already on the site. A new line is added each time the official pages are read again and something is new.
+- The home page has a card for it and the site map lists it. The site has 17 pages now.
+- Proofread as plain text and tried in a phone-sized test browser.
+- **Next in the queue:** one line on each of the three home pages pointing to the other sites, so Google finds the new site sooner.
+- No money moved.
+
 ## 2026-12-01 (08:21 UTC): a kit for holiday-let hosts is written and put by
 
 - **Written, not on sale.** A "Visitor Levy Kit" of 15 Word and Excel files for hosts in Edinburgh, Glasgow, Aberdeen, Stirling, West Dunbartonshire and Cardiff: a booking record that works out the levy, a returns and payment tracker, which older bookings count, wording for listings, booking terms and bills, a note for guests, replies to a guest who says they are exempt, a receipt for a claim, what to do about cancellations, a start-day checklist, and questions to ask a booking site, the council and an accountant.

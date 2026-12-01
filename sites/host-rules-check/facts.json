@@ -1731,5 +1731,154 @@
       "Confirm the correct contact point at the local authority before submitting any request",
       "Seek professional advice if required"
     ]
+  },
+  "latest_changes": {
+    "_about": "Shown on the page visitor-levy-latest-changes/, newest first. Add a line each time a re-read of an official page finds something new: the date is the official page's own date (or the day of the event), 'what' is in our words from what that page says, 'source' is a key under sources, 'page' is the guide on this site it belongs to. A month with no day ends in -00. Never add a line that says what changed on a page unless the page itself says so.",
+    "items": [
+      {
+        "when": "2026-12-01",
+        "when_text": "1 December 2026",
+        "place": "This site",
+        "what": "Host Rules Check went live. Every official page listed on it was read on this day.",
+        "source": null,
+        "page": ""
+      },
+      {
+        "when": "2026-11-26",
+        "when_text": "26 November 2026",
+        "place": "Highland",
+        "what": "The council's news page says the consultation on its proposed levy now runs until Thursday 10 December 2026, and that councillors will consider the scheme in January 2027. An earlier page spoke of a council meeting on 10 December.",
+        "source": "highland_news_extended",
+        "page": "highland-visitor-levy/"
+      },
+      {
+        "when": "2026-11-09",
+        "when_text": "9 November 2026",
+        "place": "Falkirk",
+        "what": "The council's news page says its consultation closes on 25 November 2026, that no final decision has been made, and that the council is expected to consider the answers in January 2027.",
+        "source": "falkirk_news",
+        "page": ""
+      },
+      {
+        "when": "2026-10-02",
+        "when_text": "2 October 2026",
+        "place": "England",
+        "what": "GOV.UK's guide to letting out a holiday home in England shows this as the day it was last updated. Its update note says the mandatory national registration scheme for short-term lets is now expected to begin in March 2027. It is planned, and not in force.",
+        "source": "eng_lets_guidance",
+        "page": "england-visitor-levy-and-register/"
+      },
+      {
+        "when": "2026-10-01",
+        "when_text": "1 October 2026",
+        "place": "Aberdeen",
+        "what": "Bookings made from this day count towards Aberdeen's levy, for stays from 1 April 2027. So do older bookings with nothing paid before this day.",
+        "source": "aberdeen_main",
+        "page": "aberdeen-visitor-levy/"
+      },
+      {
+        "when": "2026-10-01",
+        "when_text": "1 October 2026",
+        "place": "West Dunbartonshire",
+        "what": "Bookings made from this day count towards West Dunbartonshire's levy, for stays from 1 July 2027.",
+        "source": "wdc_main",
+        "page": "west-dunbartonshire-visitor-levy/"
+      },
+      {
+        "when": "2026-10-01",
+        "when_text": "1 October 2026",
+        "place": "Wales",
+        "what": "The Welsh Revenue Authority published its page on what happens if a host fails to register, update their details or deregister.",
+        "source": "wales_fail_register",
+        "page": "wales-visitor-levy-and-register/"
+      },
+      {
+        "when": "2026-09-28",
+        "when_text": "28 September 2026",
+        "place": "Cardiff",
+        "what": "Bookings made from this day count towards Cardiff's levy, for stays from 1 April 2027.",
+        "source": "cardiff_council",
+        "page": "cardiff-visitor-levy/"
+      },
+      {
+        "when": "2026-09-15",
+        "when_text": "15 September 2026",
+        "place": "Wales",
+        "what": "The Welsh Government published two pages for hosts: one on covering the cost of the levy and refunding guests, and one on applying VAT to the levy.",
+        "source": "wales_covering",
+        "page": "showing-the-visitor-levy-in-your-prices/"
+      },
+      {
+        "when": "2026-09-14",
+        "when_text": "14 September 2026",
+        "place": "Aberdeen",
+        "what": "The council's questions and answers on the levy show this as the day they were last updated.",
+        "source": "aberdeen_faq",
+        "page": "aberdeen-visitor-levy/"
+      },
+      {
+        "when": "2026-09-10",
+        "when_text": "10 September 2026",
+        "place": "England",
+        "what": "The UK government's response to its consultation on a visitor levy in England was added to GOV.UK. It says the government is giving Mayoral Strategic Authorities in England the power to create local overnight visitor levies, set as a percentage of the accommodation cost. There was no law and no start date when it was read.",
+        "source": "eng_response",
+        "page": "england-visitor-levy-and-register/"
+      },
+      {
+        "when": "2026-09-07",
+        "when_text": "7 September 2026",
+        "place": "Highland",
+        "what": "The council opened a consultation on a proposed levy of a fixed amount: £5 or £2 for each room or area for each night. Nothing has been decided.",
+        "source": "highland_news_open",
+        "page": "highland-visitor-levy/"
+      },
+      {
+        "when": "2026-08-00",
+        "when_text": "August 2026",
+        "place": "Scotland",
+        "what": "VisitScotland's questions and answers for accommodation providers are at version 2, dated August 2026. The pages here quote version 2.",
+        "source": "vs_faq_v2",
+        "page": "showing-the-visitor-levy-in-your-prices/"
+      },
+      {
+        "when": "2026-07-24",
+        "when_text": "24 July 2026",
+        "place": "Edinburgh",
+        "what": "Edinburgh's levy started: 5% of the accommodation price, for stays from this day that were booked on or after 1 October 2025.",
+        "source": "edin_news_start",
+        "page": "edinburgh-visitor-levy/"
+      },
+      {
+        "when": "2026-07-00",
+        "when_text": "July 2026",
+        "place": "Stirling",
+        "what": "Stirling Council's Information for Accommodation Providers is at version 2, dated July 2026.",
+        "source": "stirling_providers_pdf",
+        "page": "stirling-visitor-levy/"
+      },
+      {
+        "when": "2026-06-02",
+        "when_text": "2 June 2026",
+        "place": "Dundee",
+        "what": "The council's news page says a further report would be considered later in the year before any decision is taken, and that a levy, if agreed, would not be introduced until the summer of 2028.",
+        "source": "dundee_news",
+        "page": ""
+      },
+      {
+        "when": "2026-05-21",
+        "when_text": "21 May 2026",
+        "place": "Scotland",
+        "what": "The Scottish Government's page says the Visitor Levy (Amendment) (Scotland) Bill received Royal Assent on this day. It lets a council set the levy as a fixed amount.",
+        "source": "govscot_policy",
+        "page": ""
+      },
+      {
+        "when": "2026-03-26",
+        "when_text": "26 March 2026",
+        "place": "Cardiff",
+        "what": "Cardiff Council's newsroom said the levy had been approved by Full Council.",
+        "source": "cardiff_news_approved",
+        "page": "cardiff-visitor-levy/"
+      }
+    ]
   }
 }

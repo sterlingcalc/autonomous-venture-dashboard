@@ -198,6 +198,7 @@ ALL_PAGES = [
     ("visitor-levy-records-and-returns/", "Visitor levy records and returns: what to keep and when to send it"),
     ("visitor-levy-explained-for-guests/", "The visitor levy on your bill: a page for guests"),
     ("visitor-levy-dates/", "Visitor levy dates: every start day and return date, in order"),
+    ("visitor-levy-latest-changes/", "What has changed: visitor levy news for hosts, newest first"),
 ]
 
 
@@ -1052,6 +1053,7 @@ home = f"""<h1>Does my place charge a visitor levy?</h1>
 <a href="showing-the-visitor-levy-in-your-prices/"><b>Showing the levy in your prices</b>What the price a guest sees must include, on your site, on booking sites and on the bill.</a>
 <a href="visitor-levy-explained-for-guests/"><b>A page for your guests</b>Send it to a guest who asks why the levy is on the bill and whether they can claim it back.</a>
 <a href="visitor-levy-dates/"><b>Dates for your diary</b>Every start day and return date in order, with a calendar file for your phone.</a>
+<a href="visitor-levy-latest-changes/"><b>What has changed</b>The newest news from the councils and governments, with dates.</a>
 </div>
 <h2 id="table">Side by side</h2>
 <div class="tablewrap"><table>
@@ -2032,6 +2034,60 @@ DT_SOURCES = ["edin_guide", "glasgow_main", "glasgow_timeline", "glasgow_user_gu
 guide("visitor-levy-dates/", "Visitor levy dates for hosts: start days, return dates and a free calendar file",
       "Every visitor levy date for hosts in one list: start days, the days bookings count from, and return and payment dates for Edinburgh, Glasgow, Aberdeen, Stirling, West Dunbartonshire and Cardiff. Free calendar file.",
       dt_body, dt_faq, DT_SOURCES, DT_JS)
+
+# ---------- What has changed: the newest official news, with dates ----------
+# The list is latest_changes in facts.json. Add a line there each time a re-read finds something new, then run this script.
+LC = sorted(facts["latest_changes"]["items"], key=lambda x: x["when"], reverse=True)
+
+
+def _lc_row(x):
+    links = []
+    if x.get("page"): links.append(f'<a href="../{x["page"]}">Our guide</a>')
+    if x.get("source"): links.append(f'<a href="{e(SOURCES[x["source"]]["url"])}" rel="noopener">The official page</a>')
+    tail = (" " + " · ".join(links)) if links else ""
+    return f'<tr><td style="width:34%"><b>{e(x["when_text"])}</b></td><td><b>{e(x["place"])}.</b> {e(x["what"])}{tail}</td></tr>'
+
+
+_lc_dated = [k for k in SOURCES if not SOURCES[k]["page_date"].startswith("no date")]
+_lc_undated = len(SOURCES) - len(_lc_dated)
+_lc_list = "\n".join(f'<li><a href="{e(SOURCES[k]["url"])}" rel="noopener">{e(SOURCES[k]["name"])}</a>: {e(SOURCES[k]["page_date"])}</li>' for k in _lc_dated)
+lc_body = f"""<h1>What has changed: visitor levy news for hosts, newest first</h1>
+<p class="lead">Councils and governments are still publishing guidance on the visitor levy, and three more Scottish councils have consulted on one. This page lists what the official pages have said and when, newest first, so that you can see at a glance whether anything is new since you last looked. Read on {CHECKED}.</p>
+<h2 id="changes">The news, newest first</h2>
+<p>Each date is the official page's own date, or the day the thing happened.</p>
+<div class="tablewrap"><table style="min-width:0">
+<thead><tr><th>When</th><th>Where and what</th></tr></thead>
+<tbody>
+{chr(10).join(_lc_row(x) for x in LC)}
+</tbody></table></div>
+<h2 id="next">What is expected next</h2>
+<ul>
+<li><b>{day(facts["not_decided"]["highland"]["consultation_closes"])}:</b> Highland's consultation closes.</li>
+<li><b>January 2027:</b> Highland's councillors are due to consider its scheme, and Falkirk's council is expected to consider the answers to its consultation.</li>
+<li><b>{day(GL["start"])}:</b> Glasgow's levy starts.</li>
+<li><b>March 2027:</b> the register for short-term lets in England is expected to begin. It is planned, and not in force.</li>
+<li><b>{day(WA["register_by"])}:</b> the last day for hosts in Wales to register.</li>
+</ul>
+<p>Every date for hosts is on the <a href="../visitor-levy-dates/">dates page</a>, with a calendar file.</p>
+<h2 id="updated">The date on each official page</h2>
+<p>These are the dates printed on the official pages and papers when we read them on {CHECKED}. If your council's page now shows a later date than the one here, something on it has changed since we read it.</p>
+<ul>
+{_lc_list}
+</ul>
+<p>{_lc_undated} of the official pages we read show no date at all, so the page itself cannot tell you when it last changed. They are listed, with links, at the foot of each guide.</p>
+<div class="note"><b>How this page is kept.</b> We add a line here each time we read the official pages again and find something new. We only say what changed on a page when the page itself says so. The date at the top of this page is the day the official pages were last read.</div>"""
+_lc_new = [x for x in LC if x.get("source")][0]
+lc_faq = [
+    ("What is the newest news on the visitor levy for hosts?", f"The newest official item on {CHECKED} was dated {_lc_new['when_text']}: {_lc_new['place']}. {_lc_new['what']}"),
+    ("Which councils have still to decide on a visitor levy?", "Of the councils this site follows, Highland and Falkirk have consulted and say no decision has been made, and we have seen no decision from Dundee. Edinburgh, Glasgow, Aberdeen, Stirling, West Dunbartonshire and Cardiff have agreed a levy."),
+    ("How do I know if my council's page has changed since you read it?", "Look at the date printed on the council's page and compare it with the date in the list on this page. If the council's date is later, something on its page has changed since we read it. Some official pages show no date."),
+]
+LC_SOURCES = []
+for x in LC:
+    if x.get("source") and x["source"] not in LC_SOURCES: LC_SOURCES.append(x["source"])
+guide("visitor-levy-latest-changes/", "What has changed: visitor levy news for hosts, newest first",
+      "The newest official news on the visitor levy for holiday-let hosts in Scotland, Wales and England, with dates: what each council and government page has said, and when each was last changed.",
+      lc_body, lc_faq, LC_SOURCES)
 
 # ---------- Sitemap ----------
 urls = [""] + [p for p, _ in ALL_PAGES]

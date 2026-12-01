@@ -4,6 +4,11 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 15:51 UTC: Venue Duty Check, a page for places of worship
+
+- **New page:** "Martyn's Law for churches, mosques, synagogues, temples and gurdwaras". It covers the rule that keeps places of worship in the standard tier however large they are, the guidance's example of a 1,000-person concert in a synagogue (not a qualifying event, and the governing body stays responsible), and the point that the rule only applies where worship is the main use.
+- Every quote was checked word for word on the Act's page and the statutory guidance today. The site has six pages now, and nothing is sold on it. Money: £0 spent.
+
 ## 2026-12-01 15:48 UTC: Venue Duty Check, a page for village halls
 
 - **New page:** "Martyn's Law for village halls and community centres". It covers the Home Office's two worked examples (a village hall that is not covered and a community centre that is), how to work out the number of people, who is responsible when the hall is hired out, and the rare very large ticketed event.

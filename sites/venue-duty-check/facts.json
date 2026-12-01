@@ -174,7 +174,23 @@
     "doc_a_history": "Information such as records taken from previous years which reflect actual usage at peak times.",
     "doc_a_fire": "Maximum number of individuals that can be reasonably accommodated in a building for fire safety purposes.",
     "doc_a_tickets": "The maximum number of tickets that can be issued or the number of individuals that can register prior to entry can be used to establish an upper limit on attendance.",
-    "doc_a_other": "Other means can be used to assess numbers, together with a justification and supporting evidence."
+    "doc_a_other": "Other means can be used to assess numbers, together with a justification and supporting evidence.",
+    "act_worship_a": "communal worship",
+    "act_worship_b": "other communal religious practice",
+    "act_worship_tenets": "in accordance with the tenets of a particular religion or religious denomination.",
+    "w_fig": "This includes churches, mosques, synagogues, temples, gurdwaras, cathedrals and other places of worship.",
+    "w437": "Places of worship that can reasonably expect 200 or more individuals (including staff) to be present on the premises at the same time, from time to time, will be in scope of the standard tier, even if that number of expected individuals is 800 or more.",
+    "w529e": "An event at one of these types of premises will not be a qualifying event and so will not fall in scope of enhanced duty requirements.",
+    "w529c": "For example, a music concert which expects 800 or more attendees held at a church would not be a qualifying event.",
+    "syn_gov": "The responsible person is the primary governing body with control of the synagogue.",
+    "syn_ex": "An events company hires the premises for a fundraising concert and reasonably expects there to be a maximum of 1,000 individuals (including staff) present at some point, at the same time.",
+    "syn_resp": "Therefore, the responsible person for this event remains the governing body of the synagogue.",
+    "syn_cl": "While responsibility cannot be delegated under the Act, the hiring agreement may contain clauses binding the events organisation to undertake public protection duties.",
+    "w530": "The different threshold for places of worship applies only where the principal use of the premises is as a place of worship.",
+    "w530th": "for example, premises wholly or mainly used as a town hall",
+    "w514": "The responsible person for the premises will continue to be the person in control of the premises and control will not transfer to the organiser of the private event.",
+    "w730": "it is important to recognise that a large number of individuals being present at these premises may influence the appropriateness of public protection procedures.",
+    "w734": "it needs to be clear which procedures are in place for fire safety, and which are to respond to a terrorist attack."
   },
   "in_our_words": {
     "_note": "Things the official pages say that are given here in the lab's words, with where each was read.",
@@ -188,7 +204,8 @@
     "higher_education": "Statutory guidance, paragraph 4.39: higher education can fall within the enhanced tier.",
     "events_six": "Home Office factsheet and section 3 of the Act: a qualifying event is open to the public, has 800 or more individuals present at the same time at some point, has checks on entry (payment, a ticket or pass, or club membership or guests), is not at premises that are already enhanced tier, and is not excluded. Events at places of worship, childcare premises, schools and further education colleges are excluded (Schedule 2, as summarised to us; statutory guidance paragraph 5.28).",
     "correction": "The guidance's correction slip of 6 August 2026 says example 3 in paragraph 6.3 should say the tenant of a pub is the responsible person, not the brewery, because the tenant is in control.",
-    "halls_page": "Statutory guidance: Figure 3 ('Halls etc.' row), paragraph 4.34 and its village hall example, paragraph 5.30's community centre example, paragraphs 6.13 to 6.15 on hiring, and paragraph 6.5 example 2. Supplementary document A's table of six methods. Supplementary document B (read 1 Dec 2026) has no village hall or community centre example: its nearest are an exhibition hall and events on hired land."
+    "halls_page": "Statutory guidance: Figure 3 ('Halls etc.' row), paragraph 4.34 and its village hall example, paragraph 5.30's community centre example, paragraphs 6.13 to 6.15 on hiring, and paragraph 6.5 example 2. Supplementary document A's table of six methods. Supplementary document B (read 1 Dec 2026) has no village hall or community centre example: its nearest are an exhibition hall and events on hired land.",
+    "worship_page": "Act, Schedule 1 paragraph 9 (read on legislation.gov.uk, 1 Dec 2026). Statutory guidance: Figure 3 ('Places of worship' row), paragraphs 4.28, 4.36, 4.37, 5.14, 5.29 and its synagogue example, 5.30, 7.30, 7.31 and 7.34 (all read in full on GOV.UK, 1 Dec 2026)."
   },
   "penalties": {
     "read_word_for_word": true,

@@ -118,6 +118,7 @@ ALL_PAGES = [
     ("martyns-law-how-to-count-people/", "Martyn's Law: how to work out how many people your venue holds"),
     ("martyns-law-start-date/", "When does Martyn's Law start? The date, and what to do before it"),
     ("martyns-law-village-halls-and-community-centres/", "Martyn's Law for village halls and community centres"),
+    ("martyns-law-churches-and-places-of-worship/", "Martyn's Law for churches, mosques, synagogues, temples and gurdwaras"),
 ]
 
 NOTE = ('<div class="note"><b>Important:</b> this is general information, not legal or security advice. The law is not in force yet. '
@@ -252,6 +253,7 @@ home_body = f"""<h1>Does Martyn's Law cover my venue?</h1>
 <a href="martyns-law-standard-tier-what-to-do/"><b>Standard tier: what to do</b>The two duties, the four procedures in plain words, who is responsible when a hall is hired out, and the largest penalties.</a>
 <a href="martyns-law-how-to-count-people/"><b>How to count people</b>Who counts, which days count, beer gardens and land outside, and what "from time to time" means.</a>
 <a href="martyns-law-village-halls-and-community-centres/"><b>Village halls and community centres</b>The Home Office's two hall examples, how to count, and who is responsible when the hall is hired out.</a>
+<a href="martyns-law-churches-and-places-of-worship/"><b>Churches and places of worship</b>Always the standard tier, however large. Hired concerts, and who is responsible.</a>
 <a href="martyns-law-start-date/"><b>When it starts</b>What the regulator has said about the date, and what can be done before it.</a>
 </div>
 <h2 id="free">What is free from the government</h2>
@@ -530,6 +532,67 @@ vh_faq = [
 guide("martyns-law-village-halls-and-community-centres/", "Martyn's Law for village halls and community centres",
       f"Is your village hall or community centre covered by Martyn's Law? The Home Office's two hall examples, how to count, and who is responsible when the hall is hired out.",
       vh_body, vh_faq, ["guidance", "guidance_doc_a", "guidance_doc_b", "act_schedule_1", "ho_factsheet", "sia_tools_news"])
+
+# ---------- Churches and places of worship ----------
+PW_FACTS = facts_dl([("The use in the Act", "Communal worship or other communal religious practice"), ("Covered from", f"{LO} people at the same time, from time to time"),
+                     ("Tier", f"Always the standard tier, even at {HI} or more"), ("Who is responsible", "Whoever controls the building, usually its governing body (our reading)"),
+                     ("Starts", f"Expected {EXPECTED}. No exact day yet")])
+pw_body = f"""<h1>Martyn's Law for churches, mosques, synagogues, temples and gurdwaras</h1>
+<p class="lead">Places of worship have a rule of their own in Martyn's Law. Like other venues, they are covered once {LO} or more people can be expected at the same time. Unlike other venues, they stay in the lighter standard tier however large they are. This page sets out what the Act and the Home Office's guidance say, including what happens when the building is hired for a concert. Read on {CHECKED}.</p>
+{PW_FACTS}
+<div class="note"><b>Not in force yet.</b> Nothing on this page has to be done today. The law is expected to start in {e(EXPECTED)}.</div>
+<h2 id="counts">Which buildings count</h2>
+<p>Schedule 1 to the Act lists use for "{e(Q["act_worship_a"])}" or "{e(Q["act_worship_b"])}", "{e(Q["act_worship_tenets"])}"</p>
+{says("The statutory guidance's table of uses says", "w_fig")}
+<h2 id="tier">Always the standard tier</h2>
+{says("The guidance says (paragraph 4.37)", "w437")}
+<p>The Act itself says that where the use is worship, "{e(Q["act_always_standard"])}" So a cathedral or a large mosque that can expect well over {HI} people is still in the standard tier. A place of worship that never expects {LO} people at the same time, staff and volunteers included, is not covered at all.</p>
+<p>The guidance's paragraph 7.30 adds that, although there is no legal requirement for such premises to consider the enhanced tier requirements, "{e(Q["w730"])}"</p>
+<h2 id="principal">Only where worship is the main use</h2>
+{says("The guidance says (paragraph 5.30)", "w530")}
+<p>It gives as an example of where the special rule does not apply a religious event held at other premises, "{e(Q["w530th"])}". Our reading of its community centre example is the same: a centre whose hall is also used as an overspill space for Friday prayers is in the standard tier because of its numbers, as a hall. See our <a href="../martyns-law-village-halls-and-community-centres/">village halls and community centres</a> page.</p>
+<p>Our reading: a church hall that is mainly let out for events is likely to be looked at as a hall, and the church itself as a place of worship. We have not found an official example of a church hall.</p>
+<h2 id="hire">Concerts and other hired events</h2>
+<p>For other venues, a ticketed event with {T["event_from"]} or more people can be a "qualifying event" with its own responsible person. Not at a place of worship.</p>
+{says("The guidance says (paragraph 5.29)", "w529e")}
+{says("It goes on", "w529c")}
+<p>Its worked example is a synagogue. "{e(Q["syn_gov"])}" "{e(Q["syn_ex"])}"</p>
+{says("The guidance concludes", "syn_resp")}
+{says("And it adds", "syn_cl")}
+<p>For an event that is not open to the public, held at a place of worship that is already covered, paragraph 5.14 says: "{e(Q["w514"])}"</p>
+<p>And when the building is hired out more generally, the guidance's rule for all premises applies:</p>
+{says("The guidance says (paragraph 6.13)", "guidance_hired")}
+<h2 id="todo">What the standard tier asks</h2>
+<p>Once the law starts, a covered place of worship will have to tell the regulator who is responsible, and have simple procedures ready for evacuating people, moving them to a safer place inside, stopping people entering or leaving, and telling people what is happening. Our <a href="../martyns-law-standard-tier-what-to-do/">standard tier page</a> sets these out from the government's own pages.</p>
+<p>On fire drills, the guidance's paragraph 7.34 says many premises already have fire evacuation plans, but "{e(Q["w734"])}" Its own example is a standard tier church. For what such procedures should contain, use the free official material below and ProtectUK, not this site.</p>
+<h2 id="start">A simple way to start</h2>
+<p>Nothing is required yet. This list is ours, not the government's:</p>
+<ol>
+<li>Think about your busiest services and festivals in a normal year, and write down how many people (with volunteers and staff) are there at the same time. Keep the note with the date.</li>
+<li>If that reaches {LO} at the busiest times you can reasonably expect, you are likely to be in the standard tier. If it never does, keep the note and look at it again if things change.</li>
+<li>Agree who in your governing body will look after it.</li>
+<li>Look at the terms you use when the building is hired for concerts or other events, in the light of the synagogue example above.</li>
+<li>Try the regulator's free planning tool. You do not need to pay anyone to get ready.</li>
+</ol>
+<h2 id="free">Free official help</h2>
+{FREE_HELP}
+{says("The Home Office's factsheet says", "ho_consultants")}
+<h2 id="notsaid">What we have not found</h2>
+<ul>
+<li>An official example of a church hall, a churchyard or a building shared by two congregations.</li>
+<li>Any special rule on numbers for worship beyond the ones above. Counting works the same way as for any venue: see <a href="../martyns-law-how-to-count-people/">how to count people</a>.</li>
+<li>We have not read the regulator's planning tool or ProtectUK's flowcharts themselves.</li>
+</ul>"""
+pw_faq = [
+    ("Does Martyn's Law apply to churches?", f"Yes, if {LO} or more people, staff and volunteers included, can reasonably be expected there at the same time, from time to time. A church that never expects {LO} is not covered."),
+    ("Is a large cathedral or mosque in the enhanced tier?", f"No. The Act says premises used for worship are standard duty premises regardless of how they would otherwise be treated, and the guidance says places of worship are in the standard tier even if {HI} or more people are expected."),
+    ("Is a big concert in a church a qualifying event?", f"No. The guidance says an event at a place of worship will not be a qualifying event, and gives the example of a concert for {HI} or more people at a church. The church stays in the standard tier and its responsible person stays the same."),
+    ("Who is responsible when a church is hired for a concert?", "In the guidance's synagogue example, the governing body stays the responsible person for the event. The guidance says the hiring agreement may contain clauses binding the events organisation to carry out public protection duties, but responsibility cannot be delegated."),
+    ("Does the special rule cover prayers held in a community hall?", "No. The guidance says the different threshold for places of worship applies only where the principal use of the premises is as a place of worship."),
+]
+guide("martyns-law-churches-and-places-of-worship/", "Martyn's Law for churches, mosques, synagogues, temples and gurdwaras",
+      f"Places of worship are covered by Martyn's Law from {LO} people and always stay in the standard tier. What the guidance says about size, hired concerts and who is responsible.",
+      pw_body, pw_faq, ["act_schedule_1", "guidance", "ho_factsheet", "sia_tools_news"])
 
 # ---------- Sitemap ----------
 urls = [""] + [p for p, _ in ALL_PAGES]

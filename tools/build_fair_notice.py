@@ -711,6 +711,8 @@ SRC_ALARMS = "https://www.gov.uk/government/publications/smoke-and-carbon-monoxi
 SRC_HMO = "https://www.gov.uk/find-licences/house-in-multiple-occupation-licence"  # moved from /house-in-multiple-occupation-licence; read again at the new address 1 December 2026
 SRC_HMO_GUIDE = "https://www.gov.uk/government/publications/houses-in-multiple-occupation-and-residential-property-licensing-reform-guidance-for-local-housing-authorities"  # last updated 9 October 2019
 SRC_HMO_PDF = "https://assets.publishing.service.gov.uk/media/5f7f254ad3bf7f01936c0bb3/HMOs_and_residential_property_licensing_reforms_guidance.pdf"  # read in full through the read-official-pdf workflow, 1 December 2026
+SRC_RRA_GUIDE = "https://www.gov.uk/government/publications/guide-to-the-renters-rights-act/guide-to-the-renters-rights-act"  # published 6 November 2025, read 1 December 2026
+SRC_RRA_ROADMAP = "https://www.gov.uk/government/publications/renters-rights-act-2025-implementation-roadmap/implementing-the-renters-rights-act-2025-our-roadmap-for-reforming-the-private-rented-sector"  # published 13 November 2025
 
 # Landlord register: the 9 regions and their 3-month sign-up windows, read from the GOV.UK guidance
 # (table "region registration periods") on the CHECKED date. Each row: region, first day, last day.
@@ -4506,6 +4508,99 @@ $('hmgo').addEventListener('click',function(){
                     (SRC_HMO_GUIDE, "Houses in multiple occupation and residential property licensing reform: guidance for local housing authorities (last updated 9 October 2019)"),
                     (SRC_HMO_PDF, "The same guidance as a PDF")],
     },
+    {
+        "path": "rent-repayment-orders/",
+        "short": "Rent repayment orders",
+        "card": "For landlords: what a rent repayment order is, the offences that can lead to one, up to 24 months' rent, superior landlords, repeat offenders and the time to apply. With a sum tool.",
+        "title": "Rent repayment orders: what landlords risk under the Renters' Rights Act (England)",
+        "desc": "For landlords in England: what the government's guide to the Renters' Rights Act says about rent repayment orders, the offences that can lead to one, the maximum doubling to 24 months' rent, superior landlords and company directors, repeat offenders and the time to apply. With a sum tool.",
+        "h1": "Rent repayment orders: what a landlord can be made to pay back",
+        "lead": "If a landlord commits certain offences, a tenant or council can ask a tribunal to order rent to be paid back. The Renters' Rights Act made these orders wider and bigger. This page sets out what the government's guide and roadmap say, with a tool to see what is at stake.",
+        "checked": "1 December 2026",
+        "checked_iso": "2026-12-01",
+        "facts": [("Who decides", "The First-tier Tribunal"),
+                  ("The most", "Up to 24 months' rent, doubled from 12"),
+                  ("Time to apply", "Up to 24 months after the offence, from 12"),
+                  ("Started", "1 May 2026, says the roadmap")],
+        "tool": """
+<h2>See what is at stake</h2>
+<div class="card">
+<label for="rrrent">Monthly rent (£)</label>
+<input type="number" id="rrrent" min="0" step="0.01" inputmode="decimal">
+<label for="rrday">The day of the offence, if there was one (optional)</label>
+<input type="date" id="rrday">
+<button id="rrgo" type="button">Show the figures</button>
+</div>
+<div id="rrout" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+function nice(x){return x.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});}
+$('rrgo').addEventListener('click',function(){
+  var r=parseFloat($('rrrent').value),d=$('rrday').value,out=$('rrout'),h='';
+  if(!(r>0)){out.innerHTML='<div class="result warn"><div class="big">Please enter the monthly rent.</div></div>';return;}
+  h+='<li>The guide says the most a landlord can be ordered to pay will double from 12 to 24 months of rent: up to <b>£'+(r*24).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2})+'</b> here, against £'+(r*12).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2})+' before.</li>';
+  h+='<li>It says landlords who have had enforcement action for an offence before must pay the maximum if they commit that offence again.</li>';
+  if(d){var x=new Date(d+'T00:00:00Z');x.setUTCMonth(x.getUTCMonth()+24);h+='<li>The guide says a tenant or council will have 24 months after the offence to apply: until about <b>'+nice(x)+'</b>.</li>';}
+  h+='<li>Our own sums. The tribunal decides the amount, and the pages we read do not say how offences before 1 May 2026 are treated.</li>';
+  out.innerHTML='<div class="result warn"><div class="big">Up to 24 months of rent</div><ul>'+h+'</ul></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>What a rent repayment order is</h2>
+<ul>
+<li>The government's guide to the Renters' Rights Act says tenants of a landlord who has committed one of the listed offences "can apply to the First-tier Tribunal for a rent repayment order."</li>
+<li>It says: "If the Tribunal is satisfied beyond reasonable doubt that the landlord has committed one of the listed offences", it can order the landlord to repay an amount of rent.</li>
+<li><b>Councils too.</b> It says: "Local authorities can also pursue rent repayment orders where the rent has been paid by Housing Benefit or Universal Credit."</li>
+</ul>
+
+<h2>The offences</h2>
+<ul>
+<li><b>Already covered,</b> the guide lists: violence for securing entry, eviction and harassment of occupiers; failure to comply with an improvement notice; control or management of an unlicensed house or HMO; and breach of a banning order. See <a href="../hmo-licence-landlords/">HMO licences</a>.</li>
+<li><b>Added by the Act,</b> it lists knowingly or recklessly misusing a possession ground, breaching a restriction on letting or marketing a home, giving false information to the private rented sector database, and continuing breaches after a fine under the tenancy rules, the landlord redress scheme or the database.</li>
+<li>It also says tenants will be able to seek an order if a landlord persistently fails to join the new ombudsman, and that under the planned Decent Homes Standard a tenant or council can apply too.</li>
+</ul>
+
+<h2>What changed</h2>
+<ul>
+<li><b>Bigger.</b> The guide says: "The maximum amount of rent a landlord can be ordered to pay will double from 12 to 24 months".</li>
+<li><b>Longer to apply.</b> It says the time a tenant or council has to apply after the offence goes from 12 to 24 months.</li>
+<li><b>Wider.</b> It says: "We are extending rent repayment orders to superior landlords and company directors".</li>
+<li><b>Repeat offenders.</b> It says landlords who have had enforcement action for an offence will have to pay the maximum if they commit that offence again.</li>
+<li><b>When.</b> The government's roadmap puts these changes in its first phase and says: "These measures will all take effect on 1 May 2026."</li>
+</ul>
+
+<h2>Our own tips</h2>
+<ul>
+<li>Never use a possession ground you cannot show is true: see <a href="../how-to-give-form-3a-notice/">how to give a Form 3A notice</a>.</li>
+<li>Check whether your property needs a licence, and keep proof of every safety check.</li>
+<li>Never change the locks or remove belongings to make a tenant leave.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "Misusing a possession ground is one of the new offences that can lead to an order. The writing that helps is clear evidence for the reason you give, and a record of how and when the notice was given. The pack's checklists and records are built for that.", ["Checklist before you give Form 3A", "A record of how and when you gave a notice", "The new rules at a glance: every key number and date on two pages"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>How offences before 1 May 2026</b> are treated under the new limits.</li>
+<li><b>How the tribunal sets the amount</b> below the maximum. We have not read the tribunal's own guidance.</li>
+</ul>
+""",
+        "faq": [("What is a rent repayment order?",
+                 "An order by the First-tier Tribunal that a landlord repay rent, where the tribunal is satisfied beyond reasonable doubt that the landlord committed one of the listed offences. Tenants can apply, and councils where rent was paid by Housing Benefit or Universal Credit."),
+                ("How much can a rent repayment order be for?",
+                 "The government's guide says the maximum doubles from 12 to 24 months of rent, and repeat offenders must pay the maximum."),
+                ("Which offences can lead to a rent repayment order?",
+                 "The guide lists illegal eviction and harassment, failing to comply with an improvement notice, an unlicensed HMO or house, breach of a banning order, and new offences such as misusing a possession ground."),
+                ("How long does a tenant have to apply?",
+                 "The guide says the time to apply after the offence goes from 12 to 24 months."),
+                ("When did the changes start?",
+                 "The government's roadmap says its first phase of measures, including the stronger rent repayment orders, takes effect on 1 May 2026.")],
+        "sources": [(SRC_RRA_GUIDE, "Guide to the Renters' Rights Act (published 6 November 2025)"),
+                    (SRC_RRA_ROADMAP, "Implementing the Renters' Rights Act 2025: our roadmap (published 13 November 2025)")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -4842,7 +4937,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

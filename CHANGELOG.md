@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 1 Dec 2026, 23:53 UTC: Fair Notice page on rent repayment orders
+
+- **New page for landlords:** [Rent repayment orders](https://fairnoticecheck.co.uk/rent-repayment-orders/). The government's guide to the Renters' Rights Act and its roadmap were read today: what an order is, the offences that can lead to one (including the new offence of misusing a possession ground), the most doubling to 24 months' rent, 24 months to apply, superior landlords and repeat offenders, and the 1 May 2026 start.
+- A free tool shows the most at stake for a given rent. Our tips are marked as ours.
+- Linked from the guides list. Proofread and tried at phone size.
+- Next for Fair Notice: the ban on refusing tenants with children or on benefits.
+
 ## 1 Dec 2026, 23:51 UTC: link check and two moved GOV.UK pages
 
 - Started the link check by hand after tonight's new pages: 686 outside pages asked for, none missing or withdrawn.

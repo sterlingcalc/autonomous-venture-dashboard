@@ -114,7 +114,7 @@
 </table></div>
 <ul>
 <li><b>It does not have to be in writing.</b> GOV.UK says: "The request does not have to be in writing." We think a short message is worth sending anyway, so there is a record of the day you asked: that is our tip, not a rule.</li>
-<li><b>Cannot give that much notice?</b> Acas says you could take time off for dependants instead. That is a separate right for emergencies, with no set notice. See <a href="https://www.gov.uk/time-off-for-dependants" rel="noopener">GOV.UK's page on time off for dependants</a>.</li>
+<li><b>Cannot give that much notice?</b> Acas says you could take time off for dependants instead. That is a separate right for emergencies, with no set notice. See <a href="../time-off-for-dependants/">our guide to time off for dependants</a>.</li>
 <li><b>Plans changed?</b> Acas says to tell your employer as soon as possible if you no longer need the leave. The employer does not have to agree to cancel it, though Acas says it is good practice to consider it.</li>
 </ul>
 
@@ -137,7 +137,7 @@
 
 <h2>Other kinds of time off</h2>
 <ul>
-<li><b>An emergency:</b> GOV.UK says that if you need to look after someone in an emergency, you can take time off for this without giving a notice period. See <a href="https://www.gov.uk/time-off-for-dependants" rel="noopener">GOV.UK's page on time off for dependants</a>.</li>
+<li><b>An emergency:</b> GOV.UK says that if you need to look after someone in an emergency, you can take time off for this without giving a notice period. See <a href="../time-off-for-dependants/">our guide to time off for dependants</a>.</li>
 <li><b>Parents:</b> GOV.UK says a parent can take up to 18 weeks' leave to look after their child, and that this is separate from carer's leave. See our <a href="../unpaid-parental-leave/">guide to unpaid parental leave</a>.</li>
 <li><b>Holiday or special leave:</b> Acas says other choices are paid holiday, but only if the employee wants to use it, and any special or compassionate leave the employer offers.</li>
 </ul>
@@ -211,6 +211,7 @@
 <li><a href="../neonatal-care-leave-pay-calculator/">Neonatal care leave and pay calculator: how many weeks can I take?</a></li>
 <li><a href="../bereaved-partners-paternity-leave/">Bereaved partner&#x27;s paternity leave: time off if your child&#x27;s other parent dies</a></li>
 <li><a href="../unpaid-parental-leave/">Unpaid parental leave: 18 weeks for each child, and how to ask for it</a></li>
+<li><a href="../time-off-for-dependants/">Time off for dependants: emergency time off for family, and what counts</a></li>
 </ul>
 <div class="note"><b>Important:</b> this is general information, not legal advice. If you have lost your job, or you are about to dismiss someone, get advice from <a href="https://www.acas.org.uk/dismissals/unfair-dismissal" rel="noopener">Acas</a> or <a href="https://www.citizensadvice.org.uk/work/" rel="noopener">Citizens Advice</a>.</div>
 <p>Sources: GOV.UK on <a href="https://www.gov.uk/carers-leave" rel="noopener">unpaid carer's leave</a> and Acas on <a href="https://www.acas.org.uk/carers-leave" rel="noopener">carer's leave</a> (last updated 5 April 2024). Checked on 1 December 2026.</p>
@@ -245,7 +246,7 @@ $('cgo').addEventListener('click',function(){
   if(isNaN(want)||want<=0||isNaN(week)||week<=0||week>7||isNaN(used)||used<0){box('warn','Check the numbers',['Days you want to take off must be more than 0. Days you usually work in a week must be between half a day and 7. Days already taken must be 0 or more.']);return;}
   if((want*2)%1!==0||(used*2)%1!==0||(week*2)%1!==0){box('warn','Use whole days or half days',['Acas says half a day is the smallest amount of carer\'s leave that can be taken. Enter days in steps of half a day, such as 0.5, 1 or 1.5.']);return;}
   var left=week-used;
-  if(left<=0){box('bad','You have used your week of carer\'s leave',['GOV.UK says employees can take up to one week of this leave every 12 months, and a week is the time you usually work over 7 days. You said you usually work '+dy(week)+' a week and have taken '+dy(used)+' in the last 12 months.','The official pages do not say how the 12 months is counted. Ask your employer when your next week begins.','In an emergency, there is a separate right to time off for dependants, with no set notice. See <a href="https://www.gov.uk/time-off-for-dependants" rel="noopener">GOV.UK\'s page on time off for dependants</a>.']);return;}
+  if(left<=0){box('bad','You have used your week of carer\'s leave',['GOV.UK says employees can take up to one week of this leave every 12 months, and a week is the time you usually work over 7 days. You said you usually work '+dy(week)+' a week and have taken '+dy(used)+' in the last 12 months.','The official pages do not say how the 12 months is counted. Ask your employer when your next week begins.','In an emergency, there is a separate right to time off for dependants, with no set notice. See <a href="../time-off-for-dependants/">our guide to time off for dependants</a>.']);return;}
   var take=Math.min(want,left),items=[],cls='';
   if(want>left){cls='warn';items.push('<b>You asked about '+dy(want)+', but only '+dy(left)+' of your week is left.</b> The rest of this answer uses '+dy(take)+'.');}
   var notice=take<=1?SHORT:Math.ceil(take)*TIMES;

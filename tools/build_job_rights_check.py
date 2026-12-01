@@ -512,6 +512,7 @@ ALL_PAGES = [
     ("bereaved-partners-paternity-leave/", "Bereaved partner's paternity leave: time off if your child's other parent dies"),
     ("unpaid-parental-leave/", "Unpaid parental leave: 18 weeks for each child, and how to ask for it"),
     ("carers-leave/", "Carer's leave: a week off a year to care for someone, and how to ask for it"),
+    ("time-off-for-dependants/", "Time off for dependants: emergency time off for family, and what counts"),
 ]
 
 # A short pointer to the neonatal care page, shown on the maternity, paternity, shared parental and adoption pages.
@@ -4989,6 +4990,7 @@ g_pl = f"""
 <li><b>It is unpaid.</b> GOV.UK says: "Parental leave is unpaid." Acas says some employers might offer pay, and that this should be written in the employment contract.</li>
 <li>It is separate from maternity, paternity, adoption and shared parental leave. See our <a href="../maternity-pay-calculator/">maternity</a>, <a href="../paternity-pay-calculator/">paternity</a>, <a href="../adoption-pay-leave-calculator/">adoption</a> and <a href="../shared-parental-leave-pay-calculator/">shared parental leave</a> pages for those.</li>
 <li>Caring for someone with a long-term illness, a disability or needs that come with old age? There is a separate week of leave each year. See our <a href="../carers-leave/">guide to carer's leave</a>.</li>
+<li>A sudden emergency, such as a child falling ill? See our <a href="../time-off-for-dependants/">guide to time off for dependants</a>.</li>
 </ul>
 
 <h2>Who can take it</h2>
@@ -5122,7 +5124,6 @@ CL = facts["carers_leave"]
 CL_CHECKED = "1 December 2026"
 CL_NOT = "\n".join(f"<li>{e(x)}</li>" for x in CL["official_pages_do_not_say"])
 CL_DIFFER = "\n".join(f"<li>{e(x)}</li>" for x in CL["where_the_pages_differ"])
-CL_DEPENDANTS = "https://www.gov.uk/time-off-for-dependants"
 CARERS_JS = DATE_JS + """
 (function(){
 var $=function(i){return document.getElementById(i);};
@@ -5139,7 +5140,7 @@ $('cgo').addEventListener('click',function(){
   if(isNaN(want)||want<=0||isNaN(week)||week<=0||week>7||isNaN(used)||used<0){box('warn','Check the numbers',['Days you want to take off must be more than 0. Days you usually work in a week must be between half a day and 7. Days already taken must be 0 or more.']);return;}
   if((want*2)%1!==0||(used*2)%1!==0||(week*2)%1!==0){box('warn','Use whole days or half days',['Acas says half a day is the smallest amount of carer\\'s leave that can be taken. Enter days in steps of half a day, such as 0.5, 1 or 1.5.']);return;}
   var left=week-used;
-  if(left<=0){box('bad','You have used your week of carer\\'s leave',['GOV.UK says employees can take up to one week of this leave every 12 months, and a week is the time you usually work over 7 days. You said you usually work '+dy(week)+' a week and have taken '+dy(used)+' in the last 12 months.','The official pages do not say how the 12 months is counted. Ask your employer when your next week begins.','In an emergency, there is a separate right to time off for dependants, with no set notice. See <a href="__DEP__" rel="noopener">GOV.UK\\'s page on time off for dependants</a>.']);return;}
+  if(left<=0){box('bad','You have used your week of carer\\'s leave',['GOV.UK says employees can take up to one week of this leave every 12 months, and a week is the time you usually work over 7 days. You said you usually work '+dy(week)+' a week and have taken '+dy(used)+' in the last 12 months.','The official pages do not say how the 12 months is counted. Ask your employer when your next week begins.','In an emergency, there is a separate right to time off for dependants, with no set notice. See <a href="../time-off-for-dependants/">our guide to time off for dependants</a>.']);return;}
   var take=Math.min(want,left),items=[],cls='';
   if(want>left){cls='warn';items.push('<b>You asked about '+dy(want)+', but only '+dy(left)+' of your week is left.</b> The rest of this answer uses '+dy(take)+'.');}
   var notice=take<=1?SHORT:Math.ceil(take)*TIMES;
@@ -5161,8 +5162,7 @@ $('cgo').addEventListener('click',function(){
 })();
 """
 CARERS_JS = (CARERS_JS.replace("__SHORT__", str(CL["short_notice_days"])).replace("__TIMES__", str(CL["notice_times"]))
-             .replace("__DELAY__", str(CL["delay_months"])).replace("__REPLY__", str(CL["employer_reply_days"]))
-             .replace("__DEP__", CL_DEPENDANTS))
+             .replace("__DELAY__", str(CL["delay_months"])).replace("__REPLY__", str(CL["employer_reply_days"])))
 g_cl = f"""
 <h1>Carer's leave: a week off a year to care for someone, and how to ask for it</h1>
 <p class="lead">Employees who look after someone with a long-term care need can take up to one week of leave every {CL["every_months"]} months to give or arrange that care. It is unpaid by law, it can be taken as half days, days or a whole week, and it is a right from the first day in a job. This page sets out who can take it, how much notice to give and what an employer can and cannot do, in plain English.</p>
@@ -5256,7 +5256,7 @@ g_cl = f"""
 </table></div>
 <ul>
 <li><b>It does not have to be in writing.</b> GOV.UK says: "The request does not have to be in writing." We think a short message is worth sending anyway, so there is a record of the day you asked: that is our tip, not a rule.</li>
-<li><b>Cannot give that much notice?</b> Acas says you could take time off for dependants instead. That is a separate right for emergencies, with no set notice. See <a href="{CL_DEPENDANTS}" rel="noopener">GOV.UK's page on time off for dependants</a>.</li>
+<li><b>Cannot give that much notice?</b> Acas says you could take time off for dependants instead. That is a separate right for emergencies, with no set notice. See <a href="../time-off-for-dependants/">our guide to time off for dependants</a>.</li>
 <li><b>Plans changed?</b> Acas says to tell your employer as soon as possible if you no longer need the leave. The employer does not have to agree to cancel it, though Acas says it is good practice to consider it.</li>
 </ul>
 
@@ -5279,7 +5279,7 @@ g_cl = f"""
 
 <h2>Other kinds of time off</h2>
 <ul>
-<li><b>An emergency:</b> GOV.UK says that if you need to look after someone in an emergency, you can take time off for this without giving a notice period. See <a href="{CL_DEPENDANTS}" rel="noopener">GOV.UK's page on time off for dependants</a>.</li>
+<li><b>An emergency:</b> GOV.UK says that if you need to look after someone in an emergency, you can take time off for this without giving a notice period. See <a href="../time-off-for-dependants/">our guide to time off for dependants</a>.</li>
 <li><b>Parents:</b> GOV.UK says a parent can take up to 18 weeks' leave to look after their child, and that this is separate from carer's leave. See our <a href="../unpaid-parental-leave/">guide to unpaid parental leave</a>.</li>
 <li><b>Holiday or special leave:</b> Acas says other choices are paid holiday, but only if the employee wants to use it, and any special or compassionate leave the employer offers.</li>
 </ul>
@@ -5332,6 +5332,192 @@ guide("carers-leave/",
       "Plain-English guide to carer's leave: who can take it, who counts as a dependant, one week every 12 months, 3 days' notice for a day, when an employer can ask you to move it, and a tool for the notice and the days left.",
       g_cl, faq_cl, [], CARERS_JS, checked=CL_CHECKED, sources_html=CL_SOURCES)
 
+# ---------- Time off for dependants ----------
+# The picker on this page only repeats what GOV.UK's guide and the Acas page say about each situation
+# (see dependants_leave in facts.json). It works out no dates and no amounts.
+TD = facts["dependants_leave"]
+TD_CHECKED = "1 December 2026"
+TD_NOT = "\n".join(f"<li>{e(x)}</li>" for x in TD["official_pages_do_not_say"])
+TD_DIFFER = "\n".join(f"<li>{e(x)}</li>" for x in TD["where_the_pages_differ"])
+DEPENDANTS_JS = """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var TELL='<b>Tell your employer as soon as you can,</b> and say how long you expect to be away. GOV.UK says you do not have to do this in writing or give written proof.';
+var PAY='<b>Pay:</b> your employer may pay you for this time off but does not have to. Check your contract or staff handbook.';
+var A={
+ ill:['','This is the kind of emergency the right covers',['GOV.UK lists illness, injury or assault. It says the illness can be mental or physical and does not have to be life-threatening or need full-time care, and that an existing condition that has got worse counts too.','GOV.UK\\'s example: if a dependant is mugged without being physically hurt, you could take time off to comfort or help them.','<b>How long:</b> a reasonable amount of time to deal with the emergency. GOV.UK\\'s example is time to go to the doctor and make care arrangements.',TELL,PAY]],
+ care:['','This is the kind of emergency the right covers',['GOV.UK lists "disruption of care arrangements": a child minder or carer does not turn up, or a nursing home or nursery closes unexpectedly.','<b>How long:</b> a reasonable amount of time to deal with the emergency, for example to sort out other care.',TELL,PAY]],
+ school:['','This is the kind of emergency the right covers',['GOV.UK lists a child being involved in an incident during school time: in a fight, injured on a school trip, or suspended from school.','Acas also gives the example of a child\\'s school closing unexpectedly.',TELL,PAY]],
+ labour:['','Covered, if the labour is unexpected and they rely on you',['GOV.UK says you could take time off if a dependant goes into labour unexpectedly and they rely on you to take them to the hospital.','<b>After the birth:</b> GOV.UK says you cannot use this time off to care for the child after the birth, unless it is an emergency, and that you could be entitled to paternity or parental leave. See our <a href="../paternity-pay-calculator/">paternity</a> and <a href="../unpaid-parental-leave/">unpaid parental leave</a> pages.',TELL,PAY]],
+ died:['warn','The two official pages differ on this',['Acas gives "a dependant dies" as an example of when time off for dependants can be used.','GOV.UK\\'s list of emergencies does not mention a death. It says an employer may allow compassionate leave, which can be paid or unpaid.','Acas has a separate page on <a href="__BER__" rel="noopener">time off work for bereavement</a>. Check your contract or staff handbook too.','If your child\\'s other parent has died in the child\\'s first year, see our <a href="../bereaved-partners-paternity-leave/">guide to bereaved partner\\'s paternity leave</a>.',TELL]],
+ planned:['bad','Not covered: you knew about it beforehand',['GOV.UK says: "You cannot have time off if you knew about a situation beforehand." Its example is taking your child to hospital for an appointment.','<b>If the person has a long-term care need,</b> carer\\'s leave may fit: up to a week a year, with notice. See our <a href="../carers-leave/">guide to carer\\'s leave</a>.','<b>If it is your child,</b> see our <a href="../unpaid-parental-leave/">guide to unpaid parental leave</a>.','Acas says other choices are paid holiday, if you want to use it, or any compassionate or special leave your employer offers.']],
+ arrange:['','GOV.UK says this is covered',['GOV.UK says: "You can also take time off to arrange longer term care for a dependant."','The time off is to make the arrangements, not to give the care yourself over a long time. For that, see our <a href="../carers-leave/">guide to carer\\'s leave</a>.',TELL,PAY]],
+ longer:['warn','The right covers dealing with the emergency, not a long stay at home',['GOV.UK\\'s example: if your child falls ill you could take time off to go to the doctor and make care arrangements. It says your employer may then ask you to take annual leave or parental leave if you want to look after your child for longer.','Neither page gives a number of days. Acas says the employer should be as flexible as it can be, depending on your circumstances.','See our <a href="../unpaid-parental-leave/">unpaid parental leave</a> and <a href="../carers-leave/">carer\\'s leave</a> guides.']],
+ other:['bad','The right is only for a dependant',['A dependant could be a spouse, partner, child, grandchild, parent, or someone who depends on you for care (GOV.UK). Acas adds a person who lives in your household, but not a tenant, lodger or employee.','Acas says an employer may offer compassionate leave or unpaid special leave when the person is not a dependant. Check your contract or staff handbook, or ask.']]
+};
+$('dgo').addEventListener('click',function(){
+  var a=A[$('dwhat').value];
+  if(!a){$('dout').innerHTML='<div class="result warn"><div class="big">Pick what has happened</div></div>';return;}
+  $('dout').innerHTML='<div class="result '+a[0]+'"><div class="big">'+a[1]+'</div><ul>'+a[2].map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul></div>';
+  $('dout').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""".replace("__BER__", SRC["acas_bereavement"])
+g_td = f"""
+<h1>Time off for dependants: emergency time off for family, and what counts</h1>
+<p class="lead">Employees are allowed time off work to deal with an emergency involving someone who depends on them: a child who falls ill, a carer who does not turn up, a partner who is hurt. There is no set number of days, there is no limit on how many times, and an employer does not have to pay for it. This page sets out what counts, what does not, and what to tell your employer, in plain English.</p>
+<dl class="facts">
+<div><dt>For</dt><dd>An emergency involving a dependant</dd></div>
+<div><dt>How long</dt><dd>A "reasonable" amount of time. No set number of days</dd></div>
+<div><dt>Pay</dt><dd>An employer may pay but does not have to</dd></div>
+<div><dt>Notice</dt><dd>None set. Tell your employer as soon as possible</dd></div>
+</dl>
+
+<div class="card" id="dependants-tool">
+<h2 style="margin-top:0">Does this count?</h2>
+<label for="dwhat">What has happened?</label>
+<select id="dwhat">
+<option value="">Choose one</option>
+<option value="ill">A dependant is ill, injured or has been assaulted</option>
+<option value="care">A child minder, carer, nursery or care home has let us down without warning</option>
+<option value="school">Something has happened at my child's school</option>
+<option value="labour">A dependant has gone into labour unexpectedly</option>
+<option value="died">A dependant has died</option>
+<option value="planned">An appointment or something else I knew about in advance</option>
+<option value="arrange">I need to arrange longer-term care for a dependant</option>
+<option value="longer">I want to stay off to look after them for a while</option>
+<option value="other">The person is not one of my dependants</option>
+</select>
+<button id="dgo" type="button">Show what the official pages say</button>
+<div id="dout" aria-live="polite"></div>
+</div>
+<p>Nothing you choose leaves your phone or computer.</p>
+
+<h2>What it is</h2>
+<ul>
+<li>GOV.UK says: "As an employee you're allowed time off to deal with an emergency involving a dependant."</li>
+<li>Acas says anyone legally classed as an employee can take time off to help a dependant with an emergency, and that the law is the Employment Rights Act 1996.</li>
+<li>It is for the unexpected. For care you can plan ahead, see <a href="../carers-leave/">carer's leave</a> and <a href="../unpaid-parental-leave/">unpaid parental leave</a>.</li>
+</ul>
+
+<h2>Who counts as a dependant</h2>
+<ul>
+<li>GOV.UK says: "A dependant could be a spouse, partner, child, grandchild, parent, or someone who depends on you for care."</li>
+<li>Acas's list: your husband, wife, civil partner or partner, your child, your parent, a person who lives in your household (not a tenant, lodger or employee), or a person who relies on you, such as an elderly neighbour.</li>
+</ul>
+
+<h2>What counts as an emergency</h2>
+<p>GOV.UK gives four kinds:</p>
+<ul>
+<li><b>Illness, injury or assault.</b> This includes mental or physical illnesses "that do not have to be life-threatening or need full-time care", and an existing condition that has got worse. GOV.UK's example: if a dependant is mugged without being physically hurt, you could take time off to comfort or help them.</li>
+<li><b>Having a baby.</b> You could take time off if a dependant goes into labour unexpectedly and relies on you to take them to hospital. You cannot use it after the birth to care for the child, unless it is an emergency.</li>
+<li><b>Care that falls through.</b> A child minder or carer does not turn up, or a nursing home or nursery closes unexpectedly.</li>
+<li><b>An incident at school.</b> Your child is involved in a fight, injured on a school trip or suspended from school.</li>
+</ul>
+<ul>
+<li>GOV.UK adds: "You can also take time off to arrange longer term care for a dependant."</li>
+<li>Acas also gives the examples of a child's school closing unexpectedly, and a dependant dying.</li>
+</ul>
+
+<h2>What does not count</h2>
+<ul>
+<li><b>Anything you knew about beforehand.</b> GOV.UK says: "You cannot have time off if you knew about a situation beforehand." Its example: you would not be covered if you wanted to take your child to hospital for an appointment.</li>
+<li><b>Caring for a new baby after the birth,</b> unless it is an emergency. GOV.UK says you could be entitled to paternity or parental leave instead. See our <a href="../paternity-pay-calculator/">paternity</a> and <a href="../unpaid-parental-leave/">unpaid parental leave</a> pages.</li>
+<li><b>Someone who is not a dependant.</b> Acas says an employer may offer compassionate leave or unpaid special leave in that case.</li>
+</ul>
+
+<h2>How much time off</h2>
+<ul>
+<li><b>A reasonable amount.</b> GOV.UK says: "You're allowed a reasonable amount of time off to deal with the emergency, but there's no set amount of time as it depends on the situation."</li>
+<li>GOV.UK's example: "If your child falls ill you could take time off to go to the doctor and make care arrangements." It says your employer may then ask you to take annual leave or parental leave if you want to look after your child for longer.</li>
+<li><b>No limit on how many times.</b> GOV.UK says: "There are no limits on how many times you can take time off for dependants."</li>
+<li>Acas says the employer should be as flexible as it can be, depending on the employee's circumstances.</li>
+</ul>
+
+<h2>Is it paid?</h2>
+<ul>
+<li>GOV.UK says: "Your employer may pay you for time off to look after dependants but they do not have to."</li>
+<li>Acas says to check your organisation's policy if there is one, check your contract, and talk to your employer.</li>
+</ul>
+
+<h2>Telling your employer</h2>
+<ul>
+<li><b>As soon as possible.</b> GOV.UK says that in an emergency you may not be able to tell your employer before you leave work, but you should let them know as soon as possible.</li>
+<li><b>Before your start time if you can.</b> Acas says: "Where possible, the employee should tell their employer before they are due to start work."</li>
+<li><b>Say why, and for how long.</b> Acas says to give the reason and how long you expect to be away. GOV.UK says to tell your employer how much time you will need "so it can be agreed".</li>
+<li><b>Not in writing, and no written proof.</b> GOV.UK says: "You do not have to do this in writing or give written proof."</li>
+<li>Acas suggests saying that the absence is covered by your statutory right to time off for dependants.</li>
+</ul>
+
+<h2>What an employer must not do</h2>
+<p>GOV.UK says your employer must not:</p>
+<ul>
+<li>treat you unfairly for taking time off, for example refusing you training or promotion</li>
+<li>dismiss you or choose you for redundancy because you asked for time off for a dependant</li>
+<li>refuse you reasonable time off</li>
+</ul>
+<ul>
+<li>Acas says: "It is automatically unfair to be dismissed or selected for redundancy for taking or asking to take time off for dependants." It says you do not need a minimum length of service to make that claim.</li>
+<li><b>If it happens:</b> GOV.UK says to get advice from your staff or trade union representative or Acas, and that you may be able to take a case to an employment tribunal. Acas says to raise it informally first, then as a formal grievance.</li>
+<li>Time limits apply to tribunal claims. See our <a href="../employment-tribunal-time-limit-calculator/">tribunal time limit calculator</a>.</li>
+</ul>
+
+<h2>Other kinds of time off</h2>
+<ul>
+<li><b>Carer's leave:</b> up to a week a year to care for someone with a long-term need, with notice. Acas lists it as a choice "if they can give their employer notice". See our <a href="../carers-leave/">guide to carer's leave</a>.</li>
+<li><b>Unpaid parental leave:</b> up to 18 weeks for each child. See our <a href="../unpaid-parental-leave/">guide to unpaid parental leave</a>.</li>
+<li><b>Compassionate leave:</b> GOV.UK says an employer may allow it, and that it can be paid or unpaid. It is up to the employer.</li>
+<li><b>Holiday or sick leave:</b> Acas says an employee could use holiday, if they want to, or take sick leave if they are not well enough to work themselves.</li>
+</ul>
+
+<h2>For employers</h2>
+<ul>
+<li><b>You cannot refuse reasonable time off</b> for an emergency involving a dependant. GOV.UK says the employee does not have to tell you in writing or give written proof.</li>
+<li><b>There is no fixed number of days and no limit on how many times.</b> Decide each case on what is reasonable for that emergency.</li>
+<li><b>You do not have to pay for it.</b> If you do, say so in your handbook so everyone is treated the same.</li>
+<li><b>Dismissing someone, or choosing them for redundancy, over this time off is automatically unfair,</b> Acas says, however short a time they have been in the job.</li>
+<li><b>If the need goes on,</b> talk about carer's leave, parental leave, holiday or any special leave you offer.</li>
+<li>Thinking about the changes to dismissal rules? See <a href="../employers-unfair-dismissal-2027/">what small employers should do before 1 January 2027</a>.</li>
+</ul>
+
+<h2>Where the official pages differ</h2>
+<ul>
+{TD_DIFFER}
+</ul>
+
+<h2>What the official pages do not say</h2>
+<ul>
+{TD_NOT}
+</ul>
+"""
+faq_td = [
+    ("What is time off for dependants?",
+     "GOV.UK says that as an employee you are allowed time off to deal with an emergency involving a dependant. Acas says the law is the Employment Rights Act 1996."),
+    ("How many days can I take off for a family emergency?",
+     "There is no set number. GOV.UK says you are allowed a reasonable amount of time off to deal with the emergency, and that there is no set amount of time as it depends on the situation. It also says there are no limits on how many times you can take it."),
+    ("Is time off for dependants paid?",
+     "Not by law. GOV.UK says your employer may pay you for time off to look after dependants but does not have to. Check your contract or staff handbook."),
+    ("Who counts as a dependant?",
+     "GOV.UK says a dependant could be a spouse, partner, child, grandchild, parent, or someone who depends on you for care. Acas adds a person who lives in your household, but not a tenant, lodger or employee."),
+    ("Can I take time off for dependants for a hospital appointment?",
+     "No. GOV.UK says you cannot have time off if you knew about a situation beforehand, and gives the example of taking your child to hospital for an appointment. Carer's leave, parental leave or holiday may fit instead."),
+    ("Do I have to give proof to my employer?",
+     "GOV.UK says you should tell your employer as soon as possible, and that you do not have to do this in writing or give written proof."),
+    ("Can I be sacked for taking time off for a dependant?",
+     "GOV.UK says your employer must not dismiss you or choose you for redundancy because you asked for time off for a dependant. Acas says such a dismissal is automatically unfair, and that you do not need a minimum length of service to make a claim."),
+    ("My child is ill. Can I stay off until they are better?",
+     "GOV.UK's example is that you could take time off to go to the doctor and make care arrangements. It says your employer may then ask you to take annual leave or parental leave if you want to look after your child for longer."),
+]
+TD_SOURCES = (
+    f'<p>Sources: the GOV.UK guide to time off for family and dependants (<a href="{SRC["govuk_tofd"]}" rel="noopener">your rights</a>, '
+    f'<a href="{SRC["govuk_tofd_emergency"]}" rel="noopener">what\'s an emergency?</a>, <a href="{SRC["govuk_tofd_taking"]}" rel="noopener">taking time off</a>, '
+    f'<a href="{SRC["govuk_tofd_problems"]}" rel="noopener">problems when you take time off</a>) and Acas on '
+    f'<a href="{SRC["acas_tofd"]}" rel="noopener">time off for dependants</a> (last updated 13 March 2025). Checked on {TD_CHECKED}.</p>')
+guide("time-off-for-dependants/",
+      "Time off for dependants: emergency time off for family, what counts and whether it is paid",
+      "Plain-English guide to time off for dependants: who counts as a dependant, what counts as an emergency, how much time is reasonable, whether it is paid, what to tell your employer, and a picker that shows what the official pages say.",
+      g_td, faq_td, [], DEPENDANTS_JS, checked=TD_CHECKED, sources_html=TD_SOURCES)
+
 # ---------- Home ----------
 home = f"""
 <h1>Check your job rights, free</h1>
@@ -5361,6 +5547,7 @@ home = f"""
 <a href="bereaved-partners-paternity-leave/"><b>Bereaved partner's paternity leave</b>Up to 52 weeks of leave to care for a child if the child's mother or main adopter dies in the first year. Who can take it, how to tell an employer, and a tool for the dates.</a>
 <a href="unpaid-parental-leave/"><b>Unpaid parental leave</b>Up to 18 weeks off for each child before they turn 18, a right from the first day in a job. Who can take it, the 4 weeks a year limit, the 21 days' notice, and a tool for the weeks left.</a>
 <a href="carers-leave/"><b>Carer's leave</b>Up to a week of unpaid leave every 12 months to care for someone with a long-term need, a right from the first day in a job. Who counts, the notice to give, and a tool for the dates.</a>
+<a href="time-off-for-dependants/"><b>Time off for dependants</b>Emergency time off when someone who depends on you is ill, hurt or left without care. What counts, how much time is reasonable, whether it is paid, and what to tell your employer.</a>
 <a href="unfair-dismissal-changes-2027/"><b>The other changes</b>The limit on compensation goes, written reasons after 6 months, spent convictions, and 6 months to claim. With a tool for your own date.</a>
 </div>
 
@@ -5395,7 +5582,7 @@ urls = [""] + [p for p, _ in ALL_PAGES] + [SHOP_PATH]
 # Pages whose facts were read on a later day than CHECKED carry their own date.
 LASTMOD = {"how-to-dismiss-an-employee-fairly/": "2026-12-01", "neonatal-care-leave-pay-calculator/": "2026-12-01",
            "paternity-pay-calculator/": "2026-12-01", "shared-parental-leave-pay-calculator/": "2026-12-01", "adoption-pay-leave-calculator/": "2026-12-01",
-           "bereaved-partners-paternity-leave/": "2026-12-01", "unpaid-parental-leave/": "2026-12-01", "carers-leave/": "2026-12-01"}
+           "bereaved-partners-paternity-leave/": "2026-12-01", "unpaid-parental-leave/": "2026-12-01", "carers-leave/": "2026-12-01", "time-off-for-dependants/": "2026-12-01"}
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in urls:

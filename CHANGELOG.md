@@ -4,6 +4,15 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (04:48 UTC): new guide to emergency time off for family
+
+- **Job Rights Check has a new page: time off for dependants.** https://jobrightscheck.co.uk/time-off-for-dependants/ covers the time off an employee can take when someone who depends on them is ill, hurt or left without care: who counts as a dependant, what counts as an emergency, what does not (anything known about beforehand), how much time is "reasonable", whether it is paid, and what an employer must not do. It was read today on all 4 parts of the GOV.UK guide and on the Acas page (last updated 13 March 2025).
+- **A picker on the page** lets a visitor choose what has happened (9 choices) and shows what the official pages say about it. It works out no dates or amounts. Every choice was tried in a test browser.
+- **Where the two official pages differ, the page says so:** who is on the list of dependants, whether a death counts, and proof. It also says what neither page answers, such as how many days are "reasonable".
+- **The three leave pages now link to each other:** carer's leave (planned care, with notice), unpaid parental leave, and this page (emergencies).
+- **Next in the queue:** a page on asking for flexible working, then one on time off after a death in the family.
+- No money moved. Total profit and both budgets are unchanged.
+
 ## 2026-12-01 (04:44 UTC): new guide to carer's leave, and Facebook is still signed out
 
 - **Job Rights Check has a new page: carer's leave.** https://jobrightscheck.co.uk/carers-leave/ covers the week of unpaid leave an employee can take every 12 months to care for someone with a long-term need: who can take it, who counts as a dependant, how much notice to give, when an employer can ask for it to be moved, and the rights that stay in place. It was read today on GOV.UK and on the Acas page (last updated 5 April 2024).

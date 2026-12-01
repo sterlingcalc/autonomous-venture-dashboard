@@ -686,6 +686,8 @@ SRC_TFA_TENANTS = "https://www.gov.uk/guidance/tenant-fees-act-2019-guidance-for
 SRC_REPAIRS = "https://www.gov.uk/private-renting/repairs"  # changed 20 October 2026
 SRC_RIGHTS = "https://www.gov.uk/private-renting/your-rights-and-responsibilities"  # changed 20 October 2026
 SRC_AWAAB_PRS = "https://www.gov.uk/government/consultations/extending-awaabs-law-to-private-rented-tenancies-and-to-licences/extending-awaabs-law-to-private-rented-tenancies-and-to-licences"  # published 9 October 2026, open to 18 December 2026
+SRC_ELEC = "https://www.gov.uk/government/publications/electrical-safety-standards-in-the-private-and-social-rented-sectors-guidance/electrical-safety-standards-in-the-private-and-social-rented-sectors-guidance"  # updated 30 November 2026
+SRC_SAFETY = "https://www.gov.uk/private-renting/your-landlords-safety-responsibilities"  # changed 20 October 2026
 
 # Landlord register: the 9 regions and their 3-month sign-up windows, read from the GOV.UK guidance
 # (table "region registration periods") on the CHECKED date. Each row: region, first day, last day.
@@ -3121,7 +3123,7 @@ $('depgo').addEventListener('click',function(){
 <li><b>Prior notice of certain grounds,</b> if you may use them: grounds 2ZA to 2ZD, 4, 4A, 5 to 5H or 18. The guidance says that without it you may be fined up to £7,000, and that ground 4A (student lets) cannot be used at all.</li>
 <li><b>Fitness for human habitation:</b> that section 9A of the Landlord and Tenant Act 1985 requires you to keep the home fit for human habitation.</li>
 <li><b>Repairs:</b> that section 11 of the same Act requires you to keep the structure and outside in repair, and the water, gas, electricity, sanitation and heating installations in repair and working. See <a href="../tenant-repair-request/">when a tenant asks for a repair</a>.</li>
-<li><b>Electrical safety:</b> that the 2020 regulations require you to meet the standards, have the electrics inspected and tested by a qualified person at least every five years, and give the tenant a copy of the report.</li>
+<li><b>Electrical safety:</b> that the 2020 regulations require you to meet the standards, have the electrics inspected and tested by a qualified person at least every five years, and give the tenant a copy of the report. See <a href="../landlord-gas-and-electrical-safety/">gas and electrical safety</a>.</li>
 <li><b>Gas safety,</b> if there is a gas fitting: that the 1998 regulations require you to keep gas fittings and flues safe, have them checked, and give each tenant a copy of the report.</li>
 <li><b>Disability adaptations:</b> that section 190 of the Equality Act 2010 stops you unreasonably refusing a disabled tenant's request to make an improvement, where it applies, and where the definitions are.</li>
 <li><b>Pets:</b> that the tenant can keep a pet if they ask under section 16A of the Housing Act 1988 and you consent, and that you cannot unreasonably refuse. See <a href="../reply-to-tenant-pet-request/">replying to a pet request</a>.</li>
@@ -3364,6 +3366,114 @@ $('hdgo').addEventListener('click',function(){
                     (SRC_RIGHTS, "Private renting: your rights and responsibilities"),
                     (SRC_WI_PDF, "Written information that must be given to tenants: guidance for landlords and agents (PDF)"),
                     (SRC_AWAAB_PRS, "Extending Awaab's Law to private rented tenancies and to licences (consultation)")],
+    },
+    {
+        "path": "landlord-gas-and-electrical-safety/",
+        "short": "Gas and electrical safety",
+        "card": "For landlords: the yearly gas safety check, the 5-yearly electrical report, the 28-day and 7-day deadlines for copies, repairs the report asks for, alarms, and fines. With a date tool.",
+        "title": "Landlord gas and electrical safety: checks, copies and deadlines (England)",
+        "desc": "For private landlords in England: the annual gas safety check, the electrical inspection at least every 5 years, when tenants and the council must get copies, remedial work within 28 days, alarms and the £40,000 penalty. With a date tool.",
+        "h1": "Gas and electrical safety: the checks, the copies and the deadlines",
+        "lead": "Two safety checks run on a timetable set in law: a gas safety check every year, and an electrical inspection at least every 5 years. Each comes with deadlines for giving copies to tenants. This page sets out what GOV.UK says, with a tool that works out the next dates.",
+        "checked": "1 December 2026",
+        "checked_iso": "2026-12-01",
+        "facts": [("Gas safety check", "Every year, by a Gas Safe registered engineer"),
+                  ("Electrical inspection", "At least every 5 years, by a qualified person"),
+                  ("Copies to tenants", "Within 28 days of the check, or before they move in"),
+                  ("Electrical penalty", "Up to £40,000")],
+        "tool": """
+<h2>Work out the next dates</h2>
+<div class="card">
+<label for="gsgas">Date of the last gas safety check (leave empty if there is no gas)</label>
+<input type="date" id="gsgas">
+<label for="gselec">Date of the last electrical inspection and test</label>
+<input type="date" id="gselec">
+<button id="gsgo" type="button">Show the dates</button>
+</div>
+<div id="gsout" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+function d(v){return new Date(v+'T00:00:00Z');}
+function addD(x,n){var y=new Date(x.getTime());y.setUTCDate(y.getUTCDate()+n);return y;}
+function addM(x,m){var y=new Date(x.getTime());var day=y.getUTCDate();y.setUTCDate(1);y.setUTCMonth(y.getUTCMonth()+m);var last=new Date(Date.UTC(y.getUTCFullYear(),y.getUTCMonth()+1,0)).getUTCDate();y.setUTCDate(Math.min(day,last));return y;}
+function nice(x){return x.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});}
+$('gsgo').addEventListener('click',function(){
+  var g=$('gsgas').value,e=$('gselec').value,out=$('gsout'),h='';
+  if(!g&&!e){out.innerHTML='<div class="result warn"><div class="big">Please pick at least one date.</div></div>';return;}
+  if(g){var gd=d(g);h+='<li><b>Gas:</b> next check due by about <b>'+nice(addM(gd,12))+'</b>. A check done from about '+nice(addM(gd,10))+' keeps that date. Copy to the tenant within 28 days of each check: by '+nice(addD(gd,28))+' for the last one, if they had not had it.</li>';}
+  if(e){var ed=d(e);h+='<li><b>Electrics:</b> next inspection due by <b>'+nice(addM(ed,60))+'</b> at the latest, or sooner if the last report says so. Copy to the existing tenant within 28 days of the inspection: by '+nice(addD(ed,28))+'.</li>';}
+  out.innerHTML='<div class="result"><div class="big">Your next dates</div><ul>'+h+'<li>Our own count from the rules below. Check each report for an earlier date.</li></ul></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>Gas safety</h2>
+<ul>
+<li><b>Installed and maintained safely.</b> GOV.UK says the landlord must make sure gas equipment they supply is safely installed and maintained by a Gas Safe registered engineer.</li>
+<li><b>Every year.</b> It says the landlord must have a registered engineer do an annual gas safety check on each appliance and flue.</li>
+<li><b>A copy for the tenant.</b> It says the landlord must give the tenant a copy of the gas safety check record before they move in, or within 28 days of the check.</li>
+<li><b>Checking early.</b> The government's guidance on the written information for tenants says a check can be carried out at any time from 10 to 12 months after the last one without affecting the original expected expiry date.</li>
+</ul>
+
+<h2>Electrical safety</h2>
+<ul>
+<li><b>At least every 5 years.</b> The government's guidance says the electrical installations must be inspected and tested by a qualified person at least every 5 years.</li>
+<li><b>Copies of the report.</b> It says the landlord must give a copy:
+<ul>
+<li>to the existing tenant within 28 days of the inspection and test</li>
+<li>to a new tenant before they occupy the premises</li>
+<li>to any prospective tenant within 28 days of receiving a request for it</li>
+<li>to the local council within 7 days of receiving a request for it</li>
+<li>to the person who will do the next inspection and test</li>
+</ul></li>
+<li><b>Keep a copy</b> until the next inspection and test is required, it says.</li>
+<li><b>Work the report asks for.</b> It says that where remedial work or further investigation is needed, the landlord must complete it within 28 days, or any shorter period the report specifies, and within 28 days of finishing give the tenant and the council written confirmation from the qualified person who did the work.</li>
+<li><b>The penalty.</b> It says local councils may impose a financial penalty of up to £40,000.</li>
+<li><b>If a tenant will not allow access,</b> it says the landlord will not be in breach just because they have not taken legal action to get in, and advises keeping copies of all communications about arranging access.</li>
+</ul>
+
+<h2>Alarms and fire safety</h2>
+<ul>
+<li>GOV.UK says the landlord must provide a smoke alarm on each storey, and a carbon monoxide alarm in any room with a solid fuel burning appliance, for example a coal fire or wood burning stove.</li>
+<li>It also says the landlord must make sure furniture and furnishings they supply are fire safe, and provide fire alarms and extinguishers if the property is a large house in multiple occupation.</li>
+</ul>
+
+<h2>In the written information and on the register</h2>
+<ul>
+<li>Since 1 May 2026 the key terms you give a new tenant must explain your gas and electrical safety duties. See <a href="../written-information-for-new-tenants/">written information for a new tenant</a>.</li>
+<li>The new landlord register asks for evidence of the gas safety certificate (if the home has gas) and of the electrical safety certificate. See <a href="../landlord-register/">the landlord register</a>.</li>
+</ul>
+
+<h2>Our own tips</h2>
+<ul>
+<li>Book the gas check from the 10-month point so the date does not slip.</li>
+<li>Keep the date each copy went to each tenant, and how you sent it.</li>
+<li>Read the electrical report the day it arrives for any work it asks for, and its date for the next test.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "Gas and electrical safety run to dates: a yearly gas check, an electrical test at least every 5 years, and 28 days to give tenants their copies. So the writing that helps is a tracker of every check and every copy, and the register checklist that asks for the same evidence.", ["Key dates tracker for all your tenancies, in Excel", "Checklist with every region's opening and closing dates"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li>A set way to send the copies. Keep a record of how you did.</li>
+</ul>
+""",
+        "faq": [("How often does a landlord need a gas safety check?",
+                 "GOV.UK says every year: the landlord must have a Gas Safe registered engineer do an annual gas safety check on each appliance and flue, and give the tenant a copy of the record before they move in, or within 28 days of the check."),
+                ("How often is an electrical safety check needed for a rented home?",
+                 "The government's guidance says at least every 5 years, by a qualified person, and sooner if the last report says so."),
+                ("When must tenants get the electrical report?",
+                 "Existing tenants within 28 days of the inspection and test, new tenants before they occupy the home, and a prospective tenant within 28 days of asking. The council gets a copy within 7 days of asking."),
+                ("What is the fine for breaking the electrical safety rules?",
+                 "The government's guidance says local councils may impose a financial penalty of up to £40,000."),
+                ("Which alarms must a landlord provide?",
+                 "GOV.UK says a smoke alarm on each storey, and a carbon monoxide alarm in any room with a solid fuel burning appliance, for example a coal fire or wood burning stove.")],
+        "sources": [(SRC_SAFETY, "Private renting: your landlord's safety responsibilities"),
+                    (SRC_ELEC, "Electrical safety standards in the private and social rented sectors: guidance"),
+                    (SRC_WI_PDF, "Written information that must be given to tenants: guidance for landlords and agents (PDF)")],
     },
 ]
 
@@ -3701,7 +3811,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

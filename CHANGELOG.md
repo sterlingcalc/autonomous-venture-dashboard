@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 22:58 UTC: Fair Notice page on gas and electrical safety, with a date tool
+
+- **New page for landlords:** [Gas and electrical safety: the checks, the copies and the deadlines](https://fairnoticecheck.co.uk/landlord-gas-and-electrical-safety/). The yearly gas safety check and its record (before move-in or within 28 days), the 10 to 12 month window, the electrical inspection at least every 5 years, who gets a copy of the report and by when (28 days for tenants, 7 days for the council), remedial work within 28 days, the £40,000 penalty, access, and alarms. A small tool works out the next dates (our own count, and it says so).
+- **Checked today:** the government's electrical safety standards guidance (updated 30 November 2026), GOV.UK "Your landlord's safety responsibilities", and the written information guidance for landlords.
+- **Leads to the pack:** "What to put in writing" names the Landlord Paperwork Pack's key dates tracker and register checklist, and links to the sales page. Linked from the written information page. The sitemap changed, so search engines are told by the usual workflow.
+- **Next on this line:** the energy certificate (EPC) for a rented home, and the landlord's side of a rent tribunal challenge.
+
 ## 2026-12-01 22:56 UTC: Job Rights Check page on the dismissal letter
 
 - **New page for small employers:** [Dismissal letter with notice: what to put in it](https://jobrightscheck.co.uk/dismissal-letter-with-notice/). Who decides, the four things Acas says to tell the employee in writing (reasons, end date, notice, right of appeal), the legal minimum and contract notice, when notice starts, pay in lieu, gross misconduct, the appeal, and our own list for the letter (marked as ours).

@@ -516,6 +516,7 @@ ALL_PAGES = [
     ("flexible-working-request/", "Flexible working requests: your right to ask, and what an employer must do"),
     ("time-off-for-bereavement/", "Time off work when someone dies: what the law gives you, and what is changing"),
     ("zero-hours-contracts/", "Zero-hours contracts: your rights now, and the guaranteed hours that are planned"),
+    ("written-statement-of-employment/", "Written statement of employment particulars: what you must get in writing on day one"),
 ]
 
 # A short pointer to the neonatal care page, shown on the maternity, paternity, shared parental and adoption pages.
@@ -3946,7 +3947,7 @@ g_pb = f"""
 <ul>
 <li><b>No legal requirement.</b> Acas says there is no legal requirement to have a probation period, and they can be any length of time.</li>
 <li><b>What it is for.</b> Acas says probation can help to identify an employee's training needs and give them the support they need to do the job well.</li>
-<li><b>The terms must be written down.</b> Acas says employers must set out the terms and conditions of probation in the employee's written statement of employment particulars, or in the contract if there is one. They should also be in any relevant policy.</li>
+<li><b>The terms must be written down.</b> Acas says employers must set out the terms and conditions of probation in the employee's written statement of employment particulars, or in the contract if there is one. They should also be in any relevant policy. Our page on the <a href="../written-statement-of-employment/">written statement</a> sets out what else must be in it.</li>
 <li><b>Say what passing looks like.</b> Acas says employers should set out expectations for successfully completing probation. Its examples:
 <ul>
 {PB_EXPECT}
@@ -5975,6 +5976,7 @@ g_zh = f"""
 <li><b>Worker or employee?</b> GOV.UK says someone on a zero hours contract could be a "worker" or an "employee", and that this could affect certain other rights. It gives redundancy pay as something an employee builds up.</li>
 <li>Our pages set out some of the main rights: the <a href="../minimum-wage-checker/">minimum wage</a>, <a href="../holiday-entitlement-calculator/">paid holiday</a> when hours change from week to week, <a href="../holiday-pay-calculator/">holiday pay</a> and <a href="../statutory-sick-pay-calculator/">statutory sick pay</a>.</li>
 <li>If you are an employee, see our <a href="../unfair-dismissal-checker/">unfair dismissal checker</a> for how long you need in the job.</li>
+<li><b>Your terms in writing.</b> GOV.UK says an employer must give employees and workers a written statement of the main conditions of the job when they start work. See our page on the <a href="../written-statement-of-employment/">written statement</a>.</li>
 </ul>
 
 <h2>Working for someone else as well</h2>
@@ -6068,6 +6070,214 @@ guide("zero-hours-contracts/",
       "Plain-English guide to zero-hours contracts: the rights you have now, the ban on clauses that stop you working elsewhere, and the planned rights to guaranteed hours, notice of shifts and payment for cancelled shifts, which are not in force yet.",
       g_zh, faq_zh, [], "", checked=ZH_CHECKED, sources_html=ZH_SOURCES)
 
+# ---------- Written statement of employment particulars ----------
+# How the tool counts (rules from GOV.UK and the Acas guide, see written_statement in facts.json):
+#  - The main statement is due on or before the first day of work.
+#  - The rest is due within 2 months of the start, counted to the same day of the month.
+#  - A change must be put in writing within 1 month of the change, counted the same way.
+#  - Acas: a worker who started before 6 April 2020 does not have the right; an employee who started before then can ask,
+#    and the employer then has 1 month.
+#  - The official pages do not say how these periods are counted to the day, and the result says so.
+WS = facts["written_statement"]
+WS_CHECKED = "1 December 2026"
+WS_NOT = "\n".join(f"<li>{e(x)}</li>" for x in WS["official_pages_do_not_say"])
+WS_DIFFER = "\n".join(f"<li>{e(x)}</li>" for x in WS["where_the_pages_differ"])
+WS_JS = DATE_JS + """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var REST=__REST__,CHG=__CHG__,ASK=__ASK__,LEFT=__LEFT__,CUT=parseDay('__CUT__');
+function box(cls,big,items){
+  var h='<div class="result '+cls+'"><div class="big">'+big+'</div>';
+  if(items&&items.length)h+='<ul>'+items.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>';
+  $('wout').innerHTML=h+'</div>';$('wout').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+var COUNT='These dates are by our count, to the same day of the month. The official pages do not say how the periods are counted to the day, so leave a few days to spare.';
+$('wgo').addEventListener('click',function(){
+  var st=parseDay($('wstart').value),who=$('wwho').value,ch=parseDay($('wchange').value),t=todayDay(),items=[];
+  if(!st){box('warn','Enter the start date',['Use the first day of work in this job.']);return;}
+  if(ch&&ch<st){box('warn','Check the date of the change',['A change to the terms cannot be before the start date.']);return;}
+  var chLine=ch?'<b>The change of '+nice(ch)+' must be put in writing by '+nice(addMonths(ch,CHG))+', by our count.</b> Acas says the employer must put a change in writing within 1 month of the change, for example in a letter or email.':'';
+  var EMP='<b>If you are an employee,</b> Acas says you can ask your employer for a written statement that meets the new requirements. The employer must then provide it within '+ASK+' month. You must still be working for the employer, or be within '+LEFT+' months of your leaving date.';
+  var WKR='<b>If you are a worker,</b> Acas says workers do not have the right to a written statement if they started the job before 6 April 2020. Workers who started a new contract after 6 April 2020 do have the right.';
+  if(st<CUT){
+    if(who==='employee'){items.push(EMP);if(chLine)items.push(chLine,COUNT);box('','You can ask for an up-to-date written statement',items);return;}
+    if(who==='worker'){items.push(WKR,'Not sure whether you are a worker or an employee? GOV.UK has a guide to employment status, linked below.');box('warn','A job that started before 6 April 2020: workers do not have this right',items);return;}
+    items.push('This job started before 6 April 2020. Acas sets out different rules for those jobs.',EMP,WKR);if(chLine)items.push(chLine,COUNT);
+    box('warn','It depends whether you are an employee or a worker',items);return;
+  }
+  var rest=addMonths(st,REST);
+  items.push('<b>The main statement is due on or before '+nice(st)+'.</b> GOV.UK says the employer must provide it on the first day of employment. Acas says on or before the first day of work.');
+  items.push('<b>Also due that day:</b> information about sick pay and procedures, other paid leave and notice periods. GOV.UK says this can be in the main statement or in a separate document you can get to.');
+  items.push('<b>The rest is due by '+nice(rest)+', by our count.</b> That is '+REST+' months from the start. It covers pensions, collective agreements, training that is not compulsory, and disciplinary and grievance procedures.');
+  if(t>rest)items.push('<b>Both dates have passed.</b> If you have not had the statement, see "If you do not get one, or it is wrong" below.');
+  else if(t>st)items.push('<b>The first day has passed.</b> If you have not had the main statement, Acas says it is a good idea to raise it informally first by talking with your employer.');
+  if(chLine)items.push(chLine);
+  items.push(COUNT);
+  box('','Main statement due on or before '+nice(st),items);
+});
+})();
+"""
+WS_JS = (WS_JS.replace("__REST__", str(WS["rest_months"])).replace("__CHG__", str(WS["change_months"]))
+         .replace("__ASK__", str(WS["ask_months"])).replace("__LEFT__", str(WS["left_months"])).replace("__CUT__", WS["worker_cut_off"]))
+g_ws = f"""
+<h1>Written statement of employment particulars: what you must get in writing on day one</h1>
+<p class="lead">An employer must give employees and workers a written statement of the main terms of the job. The main part is due on or before the first day of work, and the rest within {WS["rest_months"]} months. This page sets out what must be in it, when each part is due and what to do if you do not get one, in plain English.</p>
+<dl class="facts">
+<div><dt>Who</dt><dd>Employees and workers</dd></div>
+<div><dt>Main statement</dt><dd>On or before the first day of work</dd></div>
+<div><dt>The rest</dt><dd>Within {WS["rest_months"]} months of the start</dd></div>
+<div><dt>A change</dt><dd>In writing within {WS["change_months"]} month</dd></div>
+</dl>
+
+<div class="card" id="statement-tool">
+<h2 style="margin-top:0">Work out when each part is due</h2>
+<label for="wstart">First day of work in this job</label>
+<input type="date" id="wstart">
+<label for="wwho">Are you an employee or a worker?<span class="hint">This only matters for a job that started before 6 April 2020.</span></label>
+<select id="wwho"><option value="notsure">Not sure</option><option value="employee">Employee</option><option value="worker">Worker</option></select>
+<label for="wchange">Date a term of the job changed<span class="hint">Optional. For example, the day a pay rise or new hours started.</span></label>
+<input type="date" id="wchange">
+<button id="wgo" type="button">Show the dates</button>
+<div id="wout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h2>Who must get one</h2>
+<ul>
+<li>GOV.UK says: "An employer must give employees and workers a document stating the main conditions of employment when they start work."</li>
+<li><b>Its name.</b> GOV.UK says this is known as a "written statement of employment particulars".</li>
+<li><b>Short jobs too.</b> Acas says: "Employers must provide a written statement no matter how long someone is employed for."</li>
+<li><b>Agency workers.</b> Acas says agency workers have the same right to a written statement as other workers and employees.</li>
+<li><b>Jobs that started before 6 April 2020.</b> Acas says workers who started before that date do not have the right. Employees who started before it can ask for a statement that meets the new requirements, and the employer must then provide it within {WS["ask_months"]} month. They must still be working for the employer or be within {WS["left_months"]} months of their leaving date.</li>
+<li>Not sure whether you are an employee or a worker? GOV.UK has a guide to <a href="{SRC["govuk_employment_status"]}" rel="noopener">employment status</a>.</li>
+</ul>
+
+<h2>What must be in the main statement</h2>
+<p>GOV.UK calls the main document the "principal statement". It says the employer must provide it on the first day of employment, and that it must include at least:</p>
+<ul>
+<li>the employer's name</li>
+<li>your name, your job title or a description of the work, and your start date</li>
+<li>how much you will be paid, and how often</li>
+<li>your hours and days of work, and if and how they may vary. That includes whether you will have to work on Sundays, at night or do overtime</li>
+<li>your holiday entitlement, and whether it includes public holidays</li>
+<li>where you will work, and whether you might have to relocate</li>
+<li>if you work in different places, where they are and what the employer's address is</li>
+<li>how long the job is expected to last, and the end date if it is a fixed-term contract</li>
+<li>how long any probation period is, and what its conditions are</li>
+<li>any other benefits. GOV.UK's examples are childcare vouchers and lunch</li>
+<li>training you must do, whether or not the employer pays for it</li>
+<li><b>for employees only:</b> the date a previous job started, if it counts towards a period of continuous employment</li>
+</ul>
+<p>The Acas list is worded a little differently. It also names the employer's address, when you are paid as well as how often, how holiday pay is worked out if you leave, and benefits the employer may give but can choose not to.</p>
+<p>Our pages can help you check some of these: <a href="../holiday-entitlement-calculator/">holiday entitlement</a>, the <a href="../minimum-wage-checker/">minimum wage</a>, <a href="../probation-period-rules/">probation periods</a> and <a href="../zero-hours-contracts/">zero-hours contracts</a>.</p>
+
+<h2>Also due on the first day</h2>
+<p>GOV.UK says that on the first day the employer must also give information about:</p>
+<ul>
+<li>sick pay and procedures</li>
+<li>other paid leave, for example maternity leave and paternity leave</li>
+<li>notice periods</li>
+</ul>
+<p>GOV.UK says the employer can put this in the main statement or in a separate document. A separate document must be something you have "reasonable access to, such as on the employer's intranet". Acas says that if sick leave and pay or other paid leave are not in the document, the employer must state where to find them.</p>
+<p>See our <a href="../statutory-sick-pay-calculator/">statutory sick pay calculator</a> and <a href="../notice-period-calculator/">notice period calculator</a> for the legal minimums.</p>
+
+<h2>What can follow within {WS["rest_months"]} months</h2>
+<p>GOV.UK calls this the "wider written statement". It must be given within {WS["rest_months"]} months of the start of employment, and must include information about:</p>
+<ul>
+<li>pensions and pension schemes</li>
+<li>collective agreements. Acas describes these as terms and conditions that apply to other employees too</li>
+<li>any other right to training that is not compulsory</li>
+<li>disciplinary and grievance procedures</li>
+</ul>
+<p>Acas says employers can give these terms in "instalments", which do not have to be given at the same time, but all of them must be provided no later than {WS["rest_months"]} months after the start.</p>
+
+<h2>If you will work outside the UK</h2>
+<p>GOV.UK says that if you have to work outside the UK for more than a month, the main statement must also include:</p>
+<ul>
+<li>how long you will be abroad</li>
+<li>what currency you will be paid in</li>
+<li>what additional pay or benefits you will get</li>
+<li>terms relating to your return to the UK</li>
+</ul>
+
+<h2>It is not the whole contract</h2>
+<ul>
+<li>GOV.UK says of the written statement: "It is not an employment contract."</li>
+<li>Acas says: "Many people think this document is the employment contract. However legally the contract is much broader than the written statement."</li>
+<li>Acas says a written statement summarises the main terms of employment, such as pay and working hours.</li>
+</ul>
+
+<h2>When something changes</h2>
+<ul>
+<li>GOV.UK says employers must tell employees or workers about any changes to the written statement, and: "They must do this within one month of making the change."</li>
+<li>Acas says: "By law, the employer must put a change in writing within 1 month of the change."</li>
+<li><b>How:</b> Acas says, for example, they might send a letter or email. The employer might choose to update and resend the whole statement, but does not have to.</li>
+</ul>
+
+<h2 id="problems">If you do not get one, or it is wrong</h2>
+<ul>
+<li><b>Talk to your employer first.</b> GOV.UK's first step is to try to solve the problem with the employer informally. Acas says it is a good idea to do this by talking with your employer.</li>
+<li><b>Then a grievance.</b> Both say the next step is a grievance, which Acas describes as a formal complaint to your employer.</li>
+<li><b>A tribunal as a last resort.</b> GOV.UK says: "The tribunal will decide what the employment particulars in the statement should have been."</li>
+<li><b>Compensation only comes with another claim.</b> GOV.UK says that if someone wins a case about another issue, the tribunal may award compensation if there has been a problem with their written statement as well. Acas gives unfair dismissal as an example of the other claim.</li>
+<li><b>How much:</b> GOV.UK says: "Compensation can be up to {WS["max_weeks_pay"]} weeks' pay although there's a limit on how much a tribunal will award for a week's pay."</li>
+<li>Neither page gives a time limit for this kind of claim. Our <a href="../employment-tribunal-time-limit-calculator/">tribunal time limit calculator</a> works out the usual time limit for most tribunal claims.</li>
+</ul>
+
+<h2 id="planned">What is planned</h2>
+<ul>
+<li>Neither guide to written statements mentions a planned change.</li>
+<li>Separately, Acas's page on the Employment Rights Act 2025 says that from 1 January 2027 employers will have a duty to tell workers about their right to join a trade union. That is planned, not in force today, and the pages we read do not say how employers will have to do it.</li>
+</ul>
+
+<h2>For employers</h2>
+<ul>
+<li><b>Have the main statement ready before the first day.</b> It is due on or before the day someone starts, for workers as well as employees, however short the job.</li>
+<li><b>Say where the rest is.</b> If sick pay, other paid leave, pensions or training are set out somewhere else, the statement must say where to find them.</li>
+<li><b>Send the rest within {WS["rest_months"]} months.</b> It can go in instalments.</li>
+<li><b>Write the probation terms into it.</b> The statement must say how long any probation period is and what its conditions are. See <a href="../probation-period-rules/">probation periods</a> and <a href="../employers-unfair-dismissal-2027/">what small employers should do before 1 January 2027</a>.</li>
+<li><b>Put every change in writing within {WS["change_months"]} month.</b> Acas gives a letter or an email as examples.</li>
+<li><b>Getting it wrong can add to a tribunal award.</b> Where a person wins another claim, GOV.UK says compensation for a problem with the statement can be up to {WS["max_weeks_pay"]} weeks' pay.</li>
+<li>The disciplinary and grievance procedures must be in it within {WS["rest_months"]} months. Our guide to <a href="../how-to-dismiss-an-employee-fairly/">dismissing an employee fairly</a> sets out the steps in the Acas Code.</li>
+</ul>
+
+<h2>Where the official pages differ</h2>
+<ul>
+{WS_DIFFER}
+</ul>
+
+<h2>What the official pages do not say</h2>
+<ul>
+{WS_NOT}
+</ul>
+"""
+faq_ws = [
+    ("What is a written statement of employment particulars?",
+     "GOV.UK says it is a document stating the main conditions of employment, which an employer must give employees and workers when they start work. GOV.UK says it is not an employment contract."),
+    ("When must my employer give me a written statement?",
+     "GOV.UK says the employer must provide the main part, the principal statement, on the first day of employment, and the wider written statement within 2 months of the start. Acas says the principal statement is due on or before the first day of work."),
+    ("Do workers get a written statement, or only employees?",
+     "Both. GOV.UK says an employer must give it to employees and workers. Acas says workers who started their job before 6 April 2020 do not have the right, and that agency workers have the same right as other workers and employees."),
+    ("What must a written statement include?",
+     "GOV.UK says the principal statement must include at least the employer's name, your name, job title or a description of the work and start date, pay and how often it is paid, hours and days of work, holiday entitlement, where you will work, how long the job is expected to last, any probation period, other benefits and training you must do."),
+    ("What if my employer changes my terms?",
+     "GOV.UK says employers must tell employees or workers about any changes to the written statement within one month of making the change. Acas says the employer must put a change in writing within 1 month, for example in a letter or email."),
+    ("What can I do if I have not been given a written statement?",
+     "GOV.UK says to try to solve it with the employer informally first, then raise a grievance, and take a case to an employment tribunal as a last resort. It says compensation can be up to 4 weeks' pay, and that it may be awarded where the person wins a case about another issue as well."),
+]
+WS_SOURCES = (
+    f'<p>Sources: GOV.UK on the <a href="{SRC["govuk_ws"]}" rel="noopener">written statement of employment particulars</a> and '
+    f'<a href="{SRC["govuk_ws_problems"]}" rel="noopener">problems with a written statement</a> (no date shown on either page); '
+    f'the Acas guide to written statements: <a href="{SRC["acas_ws"]}" rel="noopener">the right to a written statement</a>, '
+    f'<a href="{SRC["acas_ws_when"]}" rel="noopener">when someone must get their statement</a>, '
+    f'<a href="{SRC["acas_ws_include"]}" rel="noopener">what must be included</a> and '
+    f'<a href="{SRC["acas_ws_changing"]}" rel="noopener">changing written terms</a> (each last updated 24 July 2025); and Acas on the '
+    f'<a href="{SRC["acas_era"]}" rel="noopener">Employment Rights Act 2025</a> (last updated 25 November 2026). Checked on {WS_CHECKED}.</p>')
+guide("written-statement-of-employment/",
+      "Written statement of employment particulars: what you must get on day one",
+      "Plain-English guide to the written statement of employment particulars: who must get one, what must be in it on the first day, what can follow within 2 months, changes, and what to do if you do not get one. With a tool that works out the dates.",
+      g_ws, faq_ws, [], WS_JS, checked=WS_CHECKED, sources_html=WS_SOURCES)
+
 # ---------- Home ----------
 home = f"""
 <h1>Check your job rights, free</h1>
@@ -6101,6 +6311,7 @@ home = f"""
 <a href="flexible-working-request/"><b>Flexible working requests</b>Your right to ask to change your hours, days or place of work from day one. What a request must include, the 2-month limit, the 8 reasons an employer can say no, and a tool for the dates.</a>
 <a href="time-off-for-bereavement/"><b>Time off for bereavement</b>What the law gives you when someone dies: time off for a dependant, 2 weeks of parental bereavement leave and pay, and the new bereavement leave due in April 2027. With a tool for the dates.</a>
 <a href="zero-hours-contracts/"><b>Zero-hours contracts</b>The rights you have now, the ban on clauses that stop you working elsewhere, and the planned rights to guaranteed hours and to payment for cancelled shifts.</a>
+<a href="written-statement-of-employment/"><b>Written statement</b>What an employer must give you in writing on or before your first day, what can follow within 2 months, and a tool that works out the dates.</a>
 <a href="unfair-dismissal-changes-2027/"><b>The other changes</b>The limit on compensation goes, written reasons after 6 months, spent convictions, and 6 months to claim. With a tool for your own date.</a>
 </div>
 
@@ -6135,7 +6346,7 @@ urls = [""] + [p for p, _ in ALL_PAGES] + [SHOP_PATH]
 # Pages whose facts were read on a later day than CHECKED carry their own date.
 LASTMOD = {"how-to-dismiss-an-employee-fairly/": "2026-12-01", "neonatal-care-leave-pay-calculator/": "2026-12-01",
            "paternity-pay-calculator/": "2026-12-01", "shared-parental-leave-pay-calculator/": "2026-12-01", "adoption-pay-leave-calculator/": "2026-12-01",
-           "bereaved-partners-paternity-leave/": "2026-12-01", "unpaid-parental-leave/": "2026-12-01", "carers-leave/": "2026-12-01", "time-off-for-dependants/": "2026-12-01", "flexible-working-request/": "2026-12-01", "time-off-for-bereavement/": "2026-12-01", "zero-hours-contracts/": "2026-12-01"}
+           "bereaved-partners-paternity-leave/": "2026-12-01", "unpaid-parental-leave/": "2026-12-01", "carers-leave/": "2026-12-01", "time-off-for-dependants/": "2026-12-01", "flexible-working-request/": "2026-12-01", "time-off-for-bereavement/": "2026-12-01", "zero-hours-contracts/": "2026-12-01", "written-statement-of-employment/": "2026-12-01"}
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in urls:

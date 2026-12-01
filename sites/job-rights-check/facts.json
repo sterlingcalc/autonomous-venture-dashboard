@@ -1209,6 +1209,41 @@
       "url": "https://www.gov.uk/government/publications/employment-rights-bill-factsheets/zero-hours-and-similar-contracts",
       "name": "GOV.UK: Employment Rights Act factsheet, zero hours and similar contracts",
       "page_date": "Updated 23 November 2026"
+    },
+    "govuk_ws": {
+      "url": "https://www.gov.uk/employment-contracts-and-conditions/written-statement-of-employment-particulars",
+      "name": "GOV.UK: Employment contracts, written statement of employment particulars",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_ws_problems": {
+      "url": "https://www.gov.uk/employment-contracts-and-conditions/problems-with-a-written-statement",
+      "name": "GOV.UK: Employment contracts, problems with a written statement",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_employment_status": {
+      "url": "https://www.gov.uk/employment-status",
+      "name": "GOV.UK: Employment status",
+      "page_date": "Linked from the written statement page; not read for facts"
+    },
+    "acas_ws": {
+      "url": "https://www.acas.org.uk/what-must-be-written-in-an-employment-contract",
+      "name": "Acas: Written statements, the right to a written statement",
+      "page_date": "Last updated 24 July 2025"
+    },
+    "acas_ws_when": {
+      "url": "https://www.acas.org.uk/what-must-be-written-in-an-employment-contract/when-an-employee-must-get-their-written-statement",
+      "name": "Acas: Written statements, when someone must get their statement",
+      "page_date": "Last updated 24 July 2025"
+    },
+    "acas_ws_include": {
+      "url": "https://www.acas.org.uk/what-must-be-written-in-an-employment-contract/what-the-written-statement-must-include",
+      "name": "Acas: Written statements, what must be included",
+      "page_date": "Last updated 24 July 2025"
+    },
+    "acas_ws_changing": {
+      "url": "https://www.acas.org.uk/what-must-be-written-in-an-employment-contract/changing-written-terms",
+      "name": "Acas: Written statements, changing written terms",
+      "page_date": "Last updated 24 July 2025"
     }
   },
   "unfair_dismissal": {
@@ -2295,6 +2330,46 @@
       "How much notice of a shift counts as reasonable, how short 'short notice' is, or how much the payment for a cancelled shift will be. All are to be set in regulations.",
       "Which countries the changes cover. Neither page says. This site covers England, Scotland and Wales.",
       "A list of each right a zero-hours worker has today. GOV.UK's guidance says only that everyone on a zero hours contract should get statutory employment rights, with no exceptions."
+    ]
+  },
+  "written_statement": {
+    "_read": "Read on 1 December 2026 through page-reading helpers: the GOV.UK pages 'Written statement of employment particulars' and 'Problems with a written statement' (no date shown on either), and all four parts of the Acas guide 'Written statements' (each last updated 24 July 2025). The line on telling workers about the right to join a trade union comes from the Acas page on the Employment Rights Act 2025, read earlier (see also_in_2027).",
+    "rest_months": 2,
+    "change_months": 1,
+    "ask_months": 1,
+    "left_months": 3,
+    "worker_cut_off": "2020-04-06",
+    "max_weeks_pay": 4,
+    "quotes": {
+      "who": "GOV.UK: 'An employer must give employees and workers a document stating the main conditions of employment when they start work.' 'This is known as a 'written statement of employment particulars'.' 'It is not an employment contract.' Acas: 'By law, employers must provide a 'written statement of employment particulars' to:' 'anyone with the legal status of employee' and 'anyone with the legal status of worker, unless they started their job before 6 April 2020'. 'Agency workers have the same right to a written statement as other workers and employees.' 'Employers must provide a written statement no matter how long someone is employed for.'",
+      "before_2020": "Acas: 'Workers do not have the right to a written statement if they started the job before 6 April 2020.' 'Workers who started a new contract after 6 April 2020 have the right to a written statement.' 'Employees who started their job before 6 April 2020 can ask their employer for a written statement that meets the new requirements.' 'They must still be working with the employer or be within 3 months of their leaving date.' The employer must then provide it 'within 1 month'.",
+      "when": "GOV.UK: 'The employer must provide the principal statement on the first day of employment' 'and the wider written statement within 2 months of the start of employment.' Acas: 'Employers must provide a 'principal statement' on or before the first day of work.' 'Employers can provide some terms in 'instalments', separate to the principal statement. However, they must provide them no later than 2 months after the start of the employment.' 'Instalments do not have to be given at the same time.'",
+      "principal": "GOV.UK: 'The principal statement must include at least:' 'the employer's name'; 'the employee's or worker's name, job title or a description of work and start date'; 'how much and how often an employee or worker will get paid'; 'hours and days of work and if and how they may vary (also if employees or workers will have to work' 'on Sundays, during the 'night period' or take overtime)'; 'holiday entitlement' '(and if that includes public holidays)'; 'where an employee or worker will be working and whether they might have to relocate'; 'if an employee or worker works in different places, where these will be and what the employer's address is'; 'how long a job is expected to last (and what the end date is if it's a fixed-term contract)'; 'how long any probation period is and what its conditions are'; 'any other benefits (for example, childcare vouchers and lunch)'; 'obligatory training, whether or not this is paid for by the employer'. 'For employees, it must also include the date that a previous job started' 'if it counts towards a period of continuous employment.'",
+      "principal_acas": "Acas, 'The following must all be included in the principal statement:' includes 'the employer's address'; 'pay, including how often and when (for example, £1,000 per month, paid on the last Friday of the calendar month)'; 'holiday and holiday pay, including an explanation of how its calculated if the employee or worker leaves'; 'the amount of sick leave and pay (if this information is not included in the document, the employer must state where to find it)'; 'any other paid leave (if this information is not included in the document, the employer must state where to find it)'; 'any contractual benefits – these are benefits the employer must provide'; 'any non-contractual benefits – these are benefits the employer may provide but can choose not to'; 'the notice period either side must give when employment ends'; 'any probation period, including its conditions and how long it is'; 'if the employee will work abroad, and any terms that apply'; 'training that must be completed by the employee or worker, including training the employer does not pay for'.",
+      "abroad": "GOV.UK: 'If an employee or worker has to work outside the UK for more than a month, the principal statement must also include:' 'how long they'll be abroad'; 'what currency they'll be paid in'; 'what additional pay or benefits they'll get'; 'terms relating to their return to the UK'.",
+      "day_one_other": "GOV.UK: 'On the first day of employment the employer must also provide the employee or worker with information about:' 'sick pay and procedures'; 'other paid leave (for example, maternity leave and paternity leave)'; 'notice periods'. 'The employer can choose whether to include this information in the principal statement or provide it in a separate document.' 'If they provide it in a separate document, this must be something that the employee or worker has' 'reasonable access to, such as on the employer's intranet.'",
+      "wider": "GOV.UK: 'Employers must give employees and workers a wider written statement within 2 months of the start of employment.' It must include information about 'pensions and pension schemes'; 'collective agreements'; 'any other right to non-compulsory training provided by the employer'; 'disciplinary and grievance procedures'. Acas: pension arrangements; 'any 'collective agreements' (terms and conditions that apply to other employees too)'; 'details of any training provided by the employer that is not compulsory'; 'disciplinary rules and disciplinary and grievance procedures'. Example: 'For example, the first instalment might provide details of pension arrangements. The second instalment might provide details of any disciplinary rules.'",
+      "changes": "GOV.UK: 'Employers must tell employees or workers about any changes to the written statement.' 'They must do this within one month of making the change.' Acas: 'By law, the employer must put a change in writing within 1 month of the change.' 'For example, they might send the employee a letter or email.' 'The employer might choose to update and resend the 'written statement of employment particulars'. But they do not have to.'",
+      "problems": "GOV.UK steps: 'Try to solve the problem with their employer informally.' 'If this does not work, take out a grievance against their employer' 'Take a case to an employment tribunal as a last resort.' 'The tribunal will decide what the employment particulars in the statement should have been.' 'If an employee or worker wins a case about another issue (for example, unauthorised deductions from their wage slip),' 'the tribunal may award compensation if there's been a problem with their written statement as well.' 'Compensation can be up to 4 weeks' pay although there's a limit on how much a tribunal will award for a week's pay.' Acas: 'You can raise the issue with your employer if you've not received the written statement by the time it's due.' 'It's a good idea to do this informally at first by talking with your employer.' 'you can also make a formal 'subject access request'.' 'you can raise a grievance. This is where you make a formal complaint to your employer.' 'you might be able to make a claim to an employment tribunal.' 'You could get compensation. This would only happen if the tribunal upholds your claim alongside another one, for example unfair dismissal.'",
+      "not_the_contract": "Acas: 'Many people think this document is the employment contract. However legally the contract is much broader than the written statement.' 'A written statement summarises the main terms of employment, such as pay and working hours.'",
+      "agency": "GOV.UK's page says there are special rules for agencies on the documents they give agency workers, and links to its page on what agency workers should receive. That page was not read."
+    },
+    "where_the_pages_differ": [
+      "The day the main statement is due. GOV.UK says 'on the first day of employment'. Acas says 'on or before the first day of work'.",
+      "Notice periods. GOV.UK says notice periods can go in the main statement or in a separate document the person has reasonable access to. Acas lists the notice period among the things that must be in the main statement, with no other place given.",
+      "The employer's address. Acas lists 'the employer's address' for everyone. GOV.UK mentions it only where someone works in different places.",
+      "Holiday. GOV.UK says holiday entitlement, and whether that includes public holidays. Acas says 'holiday and holiday pay', including how it is worked out if the person leaves.",
+      "Working abroad. GOV.UK lists four extra things when someone has to work outside the UK for more than a month. Acas says only 'if the employee will work abroad, and any terms that apply'.",
+      "Workers who started before 6 April 2020. Acas says they do not have the right. GOV.UK's page does not mention the date.",
+      "Compensation. GOV.UK says it 'can be up to 4 weeks' pay'. Acas says 'You could get compensation' and gives no figure."
+    ],
+    "official_pages_do_not_say": [
+      "How the 2 months, or the 1 month for a change, is counted to the day. The dates in the tool are our own count, to the same day of the month.",
+      "The time limit for a tribunal claim about a written statement. Neither page gives one.",
+      "The limit on a week's pay. GOV.UK says there is one but does not give the figure on that page.",
+      "Any planned change to written statements. Neither guide mentions the Employment Rights Act 2025.",
+      "Which countries the rules cover. Neither guide says. This site covers England, Scotland and Wales.",
+      "What agencies must give agency workers. GOV.UK says there are special rules and has a separate page on them, which we have not covered here."
     ]
   }
 }

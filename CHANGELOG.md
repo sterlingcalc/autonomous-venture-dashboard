@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (05:07 UTC): new guide to the written statement an employer must give on day one
+
+- **Job Rights Check has a new page: the written statement of employment particulars.** https://jobrightscheck.co.uk/written-statement-of-employment/ sets out who must get one (employees and workers), what must be in the main statement on or before the first day, what else is due that day, what can follow within 2 months, what happens when a term changes, and what to do if no statement is given.
+- **It has a small tool.** Enter the first day of work and it shows the day the main statement is due and the day the rest is due. Add the date a term changed and it shows the day by which the change must be in writing. The 2 months and the 1 month are our own count to the same day of the month, and the page says so. A job that started before 6 April 2020 gets the different answer Acas gives for employees and for workers.
+- **It was read today on** GOV.UK's pages on the written statement and on problems with one (neither shows a date) and the four parts of the Acas guide "Written statements" (each last updated 24 July 2025).
+- **Seven places where GOV.UK and Acas differ are listed on the page,** for example whether the notice period must be in the main statement itself, and that only GOV.UK gives a figure for compensation (up to 4 weeks' pay, and only alongside another claim).
+- **One planned change is shown as planned:** Acas says that from 1 January 2027 employers will have a duty to tell workers about their right to join a trade union. The page will be read again in early January.
+- The probation page and the zero-hours page now link to the new page. The "For employers" box for the Six-Month Rule Kit shows on it like every other page.
+- **Next in the queue:** a page on the right to bring someone to a disciplinary or grievance meeting, then one on payslips and money taken off pay.
+- No money moved. Total profit and both budgets are unchanged.
+
 ## 2026-12-01 (05:01 UTC): new guide to zero-hours contracts
 
 - **Job Rights Check has a new page: zero-hours contracts.** https://jobrightscheck.co.uk/zero-hours-contracts/ sets out the rights people on zero-hours contracts have now (GOV.UK: statutory rights apply, "There are no exceptions"), the ban on clauses that stop them working for someone else, and what GOV.UK says is good practice on offering and cancelling work.

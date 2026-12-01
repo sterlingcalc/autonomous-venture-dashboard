@@ -138,6 +138,10 @@ async function checkSite(browser, site, c) {
           ids: b ? Array.from(b.children).map((x) => x.tagName.toLowerCase() + (x.id ? '#' + x.id : '') + '(' + x.querySelectorAll('*').length + ')').slice(0, 10).join(' ') : '',
           wd: navigator.webdriver, ua: navigator.userAgent.replace(/[0-9.]+/g, 'N') };
       }).catch(() => null);
+      const html = await pay.content().catch(() => '');
+      note('Words in the page code: ' + ['is_active', '"active"', 'inactive', 'livemode', 'unit_amount', 'amount', 'gbp', 'captcha', 'error', c.name].map((w) => w + ' x' + (html.split(w).length - 1)).join(', '));
+      const fake = await ctx.request.get('https://buy.stripe.com/thislinkdoesnotexist000000', { timeout: 30000 }).then((r) => r.status()).catch(() => 0);
+      note(`For comparison, a made-up pay link gives reply ${fake}.`);
       if (dom) note(`Inside the page: ${dom.els} parts, body shown as ${dom.vis}, ${dom.tc} characters of hidden or shown text, top parts: ${dom.ids}; test browser flag ${dom.wd}; browser ${dom.ua}`);
     }
     await payCtx.close();

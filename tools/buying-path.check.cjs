@@ -131,6 +131,14 @@ async function checkSite(browser, site, c) {
       note(`Buttons on it: ${await pay.$$eval('button', (bs) => bs.map((b) => (b.innerText || b.getAttribute('aria-label') || '').trim().slice(0, 30)).filter(Boolean).slice(0, 12).join(' | ')).catch(() => '')}`);
       note(`Frames on it: ${pay.frames().map((f) => { try { return new URL(f.url()).hostname; } catch (err) { return ''; } }).filter(Boolean).join(', ')}`);
       for (const t of trouble) note(t);
+      const dom = await pay.evaluate(() => {
+        const b = document.body; const cs = b ? getComputedStyle(b) : null;
+        const tc = b ? (b.textContent || '').replace(/<[^>]*>/g, ' ') : '';
+        return { els: b ? b.querySelectorAll('*').length : 0, vis: cs ? cs.visibility + '/' + cs.display + '/' + cs.opacity : '', tc: tc.length,
+          ids: b ? Array.from(b.children).map((x) => x.tagName.toLowerCase() + (x.id ? '#' + x.id : '') + '(' + x.querySelectorAll('*').length + ')').slice(0, 10).join(' ') : '',
+          wd: navigator.webdriver, ua: navigator.userAgent.replace(/[0-9.]+/g, 'N') };
+      }).catch(() => null);
+      if (dom) note(`Inside the page: ${dom.els} parts, body shown as ${dom.vis}, ${dom.tc} characters of hidden or shown text, top parts: ${dom.ids}; test browser flag ${dom.wd}; browser ${dom.ua}`);
     }
     await payCtx.close();
   } finally {

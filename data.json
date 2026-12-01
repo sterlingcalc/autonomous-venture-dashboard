@@ -1,10 +1,14 @@
 {
   "ui_version": 25,
-  "last_updated": "2026-12-01T22:04:59Z",
+  "last_updated": "2026-12-01T22:06:37Z",
   "total_profit_gbp": -12.6,
   "active_streams": 0,
   "working_on_now": "New focus since the evening of 1 December: no new websites, addresses or books until one business has made £100 of profit. All work now goes into bringing visitors and buyers to Fair Notice and Job Rights Check, then the other two sites. Paused until then: the third book, the kit for holiday-let hosts, and every new-business idea. The lab now works only in the cloud and no longer uses your laptop or browser, so three things wait on you under 'Needs your input': check the two Google adverts (they begin on 2 December, £35 each, about £5 a day), ask Google to list ten pages, and add both sites to Bing. No sale yet: money earned so far £0.00. Lab capital: £500.00 put in, £12.60 spent, £487.40 left.",
   "completed_today": [
+    {
+      "text": "Fair Notice: new page for landlords on what to put in a first rent arrears letter, with the free letter",
+      "time": "2026-12-01T22:06:37Z"
+    },
     {
       "text": "Job Rights Check: new page for employers on what to put in a probation review meeting letter, with the free letter",
       "time": "2026-12-01T22:04:59Z"
@@ -1043,7 +1047,7 @@
       "revenue_gbp": 0,
       "next_step": "No sale yet. 93 page views so far, 13 of them on the pack's sales page; the buy button has not been pressed. Next: a link to the free arrears letter on the landlord guides, then the first advert test, 2 to 8 December (£35 of Google search adverts in total).",
       "playbook": {
-        "updated": "2026-12-01T22:00:31Z",
+        "updated": "2026-12-01T22:06:37Z",
         "site": "https://fairnoticecheck.co.uk/",
         "what_it_does": "Fair Notice is a free website that helps people in England check an eviction notice or a rent increase against the renting rules that began on 1 May 2026. It is used by renters who have been handed a notice, and by landlords who want to get their dates right.",
         "how_it_makes_money": [
@@ -1093,6 +1097,10 @@
           {
             "text": "Guide for landlords: what to do when rent is not paid, step by step, from the first letter and Universal Credit paid straight to the landlord, through breathing space and a repayment plan, to the notice and the court.",
             "link": "https://fairnoticecheck.co.uk/rent-arrears-steps-for-landlords/"
+          },
+          {
+            "text": "Guide for landlords: what to put in a first rent arrears letter, what it must not say and the breathing space check, with the free letter and the pack's arrears files.",
+            "link": "https://fairnoticecheck.co.uk/rent-arrears-letter-to-tenant/"
           },
           {
             "text": "Guide: protecting a tenancy deposit. The 30 days a landlord has to put a deposit in an approved scheme and to give the tenant ten details, what a court can order if they do not (up to 3 times the deposit), and why it matters when a landlord wants the home back. It has a tool that shows the last day.",

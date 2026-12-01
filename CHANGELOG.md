@@ -4,6 +4,10 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 22:06 UTC: new Fair Notice page, the first rent arrears letter
+
+- **Fair Notice: new page for landlords, "Rent arrears letter to a tenant: what to say in the first letter"** (https://fairnoticecheck.co.uk/rent-arrears-letter-to-tenant/). It uses only facts already on the site, read on GOV.UK, DWP and the breathing space guidance on 30 November and 1 December. It covers the breathing space check before writing, our own list of what to put in a first letter (marked as ours), what a letter must never say, keeping a rent statement, and what comes next. The free arrears letter sits near the top and the page ends with the three arrears files from the Landlord Paperwork Pack (£12). Linked from the home page and the step-by-step arrears guide, and search engines are told through the page list. Nothing was spent.
+
 ## 2026-12-01 22:04 UTC: new Job Rights Check page, the probation review meeting letter
 
 - **Job Rights Check: new page for small employers, "Probation review meeting letter: what to say, and what Acas expects"** (https://jobrightscheck.co.uk/probation-review-meeting-letter/). The Acas pages on probation reviews and dismissal were read again today. The page sets out what Acas says about review meetings, bringing someone and what to do afterwards, plus our own list of what to put in the invitation (marked as ours). It offers the free review meeting letter near the top and ends with the four files from the Six-Month Rule Kit (£19) that fit. Linked from the home page and the probation page, and search engines are told through the page list. Nothing was spent.

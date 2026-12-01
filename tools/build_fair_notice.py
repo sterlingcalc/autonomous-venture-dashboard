@@ -2336,7 +2336,7 @@ $('depgo').addEventListener('click',function(){
 <h2>Step 1: get the figures straight and get in touch early</h2>
 <ul>
 <li><b>Keep a rent statement from day one:</b> each amount due, each amount received and the balance. If a case ever reaches court, GOV.UK says the court needs a statement showing the rent owed, and the online claim service asks for proof of payments due and received for up to two years.</li>
-<li><b>Write to the tenant as soon as a payment is missed.</b> The government's guides for landlords do not set out steps to take before a notice, so this is our suggestion, not a rule. Say what was due, what arrived and what is owed, and ask the tenant to get in touch.</li>
+<li><b>Write to the tenant as soon as a payment is missed.</b> The government's guides for landlords do not set out steps to take before a notice, so this is our suggestion, not a rule. Say what was due, what arrived and what is owed, and ask the tenant to get in touch. See <a href="../rent-arrears-letter-to-tenant/">what to put in a first rent arrears letter</a>.</li>
 <li><b>Point the tenant to help.</b> GOV.UK tells tenants in arrears that they can speak to a debt adviser, MoneyHelper, Shelter or Citizens Advice, and that they can apply to the council for a Discretionary Housing Payment to help with rent.</li>
 <li><b>Keep every letter calm and factual.</b> A letter cannot tell a tenant to be out by a date: only a court can order a tenant to leave. Form 3A itself tells tenants that it is illegal for a landlord to try to force them out, for example by changing the locks or harassing them.</li>
 </ul>
@@ -2445,6 +2445,91 @@ $('depgo').addEventListener('click',function(){
                     (SRC_GROUNDS, "Grounds for possession: guidance for landlords and letting agents"),
                     (SRC_FORMS_PAGE, "Assured tenancy forms"),
                     (SRC_NOTICE, "Giving notice to evict tenants")],
+    },
+    {
+        "path": "rent-arrears-letter-to-tenant/",
+        "short": "First rent arrears letter",
+        "card": "What to put in the first letter when rent is missed, what a letter must never say, and the one check to make before you write. With a free letter to edit.",
+        "title": "Rent arrears letter to a tenant: what to say in the first letter (England)",
+        "desc": "For private landlords in England: what to put in a first letter about unpaid rent, what it must not say, the breathing space check before you write, and what comes next. With a free Word letter.",
+        "h1": "Rent arrears letter to a tenant: what to say first",
+        "lead": "When a rent payment is missed, a calm letter is a sensible first step, long before any notice. No official page says what it has to contain, so this guide gives our suggestions, the rules that do apply to what a landlord may say, and a free letter you can edit.",
+        "checked": "1 December 2026",
+        "checked_iso": "2026-12-01",
+        "facts": [("Required wording", "None: no official page sets it"),
+                  ("Check first", "Is the tenant in a breathing space?"),
+                  ("Never say", "That they must leave by a date"),
+                  ("Keep", "A rent statement and a copy of each letter")],
+        "tool": "",
+        "js": "",
+        "body": f"""
+<p>This guide is written for landlords. If you are a tenant who owes rent, start with <a href="../rent-arrears-eviction/">eviction for rent arrears</a>, and get free advice from Shelter or Citizens Advice as soon as you can.</p>
+
+<h2>Before you write: the breathing space check</h2>
+<p>A breathing space is a legal pause on debts in England and Wales, set up by a debt adviser. If you have been told your tenant is in one, the government's guidance for creditors says that, for rent owed up to the day it started, you must not contact the tenant to ask for that rent, or add interest, fees or charges to it, unless a court gives permission. It says action taken against the rules is "null and void".</p>
+<ul>
+<li><b>Rent that falls due during the breathing space is different.</b> The guidance says the tenant needs to keep paying it if they can, and you can contact them about it.</li>
+<li><b>You can still</b> answer a question from the tenant, talk about the debt if they ask you to, and accept payments.</li>
+<li>More on what it stops: <a href="../rent-arrears-steps-for-landlords/">unpaid rent, step by step</a>.</li>
+</ul>
+
+<h2>What to put in a first letter</h2>
+<p>The government's guides for landlords do not say what a letter about unpaid rent has to say, or that you must send one. This is our own list. It is not a legal requirement.</p>
+<ol>
+<li><b>The figures:</b> the rent that was due and the date, what you received, and the amount now owed.</li>
+<li><b>A friendly opening.</b> A missed payment may be a bank or benefits delay, so ask before you assume.</li>
+<li><b>How to pay,</b> and by when you would like to hear from them.</li>
+<li><b>An offer to talk,</b> including about a plan to pay off what is owed over time.</li>
+<li><b>Where to get help.</b> GOV.UK tells tenants in arrears that they can speak to a debt adviser, MoneyHelper, Shelter or Citizens Advice, and that they can apply to the council for a Discretionary Housing Payment to help with rent.</li>
+<li><b>Universal Credit.</b> If they get it, say you can ask for the housing part to be paid to you. DWP's guide for landlords says a landlord can ask for a managed payment once 2 months' rent or more is owed, or at 1 month's rent owed if it built up by underpaying over time.</li>
+<li><b>Your contact details,</b> and keep a copy of the letter with the date you sent it.</li>
+</ol>
+
+<h2>What a letter must not do</h2>
+<ul>
+<li><b>Tell the tenant to be out by a date.</b> Only a court can order a tenant to leave. A notice for rent arrears is given on Form 3A, with at least 4 weeks' notice, and the tenant does not have to leave when it ends.</li>
+<li><b>Threaten to change the locks or remove the tenant.</b> GOV.UK says illegal eviction is a criminal offence, and Form 3A itself tells tenants that it is illegal for a landlord to try to force them out, for example by changing the locks or harassing them.</li>
+<li><b>Chase old arrears during a breathing space,</b> as above.</li>
+</ul>
+
+<h2>Keep the paperwork from day one</h2>
+<ul>
+<li><b>A rent statement:</b> each amount due, each amount received and the balance. If a case ever reaches court, GOV.UK says the court needs a statement showing the rent owed, and the online claim service asks for proof of payments due and received for up to two years.</li>
+<li><b>A copy of every letter,</b> with how and when you sent it.</li>
+</ul>
+
+<h2>If the rent is still not paid</h2>
+<ul>
+<li><b>A repayment plan in writing:</b> the amount owed, the extra amount to be paid, the dates, and that the normal rent is still due. This is our suggestion: GOV.UK says that, where less than 3 months' rent is owed, a court can refuse eviction on conditions such as regular payments to clear the arrears.</li>
+<li><b>The three reasons for a notice:</b> Ground 8 (at least 3 months' rent owed if paid monthly, or 13 weeks' rent if paid weekly or fortnightly, both when the notice is given and at the hearing), Ground 10 (some rent owed) and Ground 11 (rent often paid late). All need at least 4 weeks' notice on Form 3A. See <a href="../rent-arrears-eviction/">eviction for rent arrears</a>.</li>
+<li>Every step in order, from the first letter to the court: <a href="../rent-arrears-steps-for-landlords/">unpaid rent, step by step</a>.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "No official page says what a letter about unpaid rent must contain, but GOV.UK does say a court needs a statement showing the rent owed. So the writing that matters is plain: each letter with its date and figures, a written plan if you agree one, and a running record of what was due and what was paid.", ["Three letters, from a friendly reminder to the last one before a notice", "Repayment plan agreement", "Arrears log in Excel that works out the 3 months' rent test for you"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li>What a letter about unpaid rent has to say, or that a landlord must send one.</li>
+<li>How long to wait after a missed payment before writing.</li>
+<li>Any steps a private landlord must take before giving a notice for rent arrears.</li>
+</ul>
+""",
+        "faq": [("Does a landlord have to send a letter before giving notice for rent arrears?",
+                 "The government's guides for private landlords do not say so, and no official page sets out what such a letter must say. A calm first letter is our suggestion. A notice for rent arrears is given on Form 3A, with at least 4 weeks' notice."),
+                ("What should a first rent arrears letter say?",
+                 "Our suggestion: the rent that was due, what was received and what is owed, how to pay, an offer to talk about a plan, and where the tenant can get help. GOV.UK tells tenants in arrears they can speak to a debt adviser, MoneyHelper, Shelter or Citizens Advice, and apply to the council for a Discretionary Housing Payment."),
+                ("Can a letter tell the tenant to leave?",
+                 "A letter cannot make a tenant leave. Only a court can order a tenant to leave, and GOV.UK says illegal eviction is a criminal offence. A notice for rent arrears must be given on Form 3A."),
+                ("Can I write to a tenant about arrears during a breathing space?",
+                 "Not to ask for rent owed up to the day the breathing space started, unless a court gives permission. The government's guidance for creditors says you can still contact the tenant about rent that falls due during the breathing space, and accept payments."),
+                ("Can I get Universal Credit paid straight to me?",
+                 "DWP's guide for landlords says a landlord can ask for a managed payment to landlord once 2 months' rent or more is owed, or at 1 month's rent owed if it built up by underpaying over time. The request is made online.")],
+        "sources": [(SRC_PR_ARREARS, "Private renting: rent arrears"),
+                    (SRC_BREATHING, "Debt Respite Scheme (Breathing Space) guidance for creditors"),
+                    (SRC_UC_LANDLORDS, "Universal Credit and rented housing: guide for landlords"),
+                    (SRC_REPOSSESS, "Repossessing your privately rented property after 1 May 2026"),
+                    (SRC_GROUNDS, "Grounds for possession: guidance for landlords and letting agents"),
+                    (SRC_FORMS_PAGE, "Assured tenancy forms")],
     },
 ]
 
@@ -2782,7 +2867,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"landlord-checklist-renters-rights-act/", "rent-arrears-steps-for-landlords/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"landlord-checklist-renters-rights-act/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

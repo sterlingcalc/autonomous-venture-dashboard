@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 1 Dec 2026, 23:20 UTC: Fair Notice page on damp and mould for landlords
+
+- **New page for landlords:** [Damp and mould: what a landlord should do](https://fairnoticecheck.co.uk/damp-and-mould-landlord-duties/). Read today: the government's damp and mould guidance (updated 1 April 2026, written for private landlords too) says to respond with urgency, fix the cause, never blame lifestyle, not wait for medical evidence, and inspect again at least 6 weeks after the work. The page also covers the duties already in law and where Awaab's Law stands for private renting (a consultation open to 18 December 2026, worded as proposals).
+- A free tool shows the date to check again. Our tips are marked as ours, and the pack box says plainly that the pack has no damp letter.
+- Linked from the guides list and the repair request page. Proofread and tried at phone size.
+- Next for Fair Notice: a tenant's request to sublet or take in a lodger.
+
 ## 1 Dec 2026, 23:17 UTC: Job Rights Check page on how long a written warning lasts
 
 - **New page:** [How long does a written warning last?](https://jobrightscheck.co.uk/how-long-does-a-warning-last/) Acas's guide "Discipline and grievances at work" (dated July 2020) was read in full as text today: the period is set in your procedure and stated in the warning, its examples are up to six months for a first written warning and 12 months for a final one, and an expired warning is kept on record but disregarded.

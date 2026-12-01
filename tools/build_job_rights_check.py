@@ -524,6 +524,7 @@ ALL_PAGES = [
     ("probation-passed-letter/", "Probation passed letter: confirming it, and the new terms"),
     ("probation-plan-for-new-starter/", "Probation plan for a new starter: what to set out on day one"),
     ("continuous-employment-six-months/", "When the 6 months starts: continuous employment explained"),
+    ("written-reasons-for-dismissal-letter/", "Written reasons for dismissal: the employer's letter and the 14 days"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -4545,6 +4546,83 @@ guide("continuous-employment-six-months/",
                     f'the <a href="{SRC["acas_era"]}" rel="noopener">Employment Rights Act 2025</a> and <a href="{SRC["acas_probation"]}" rel="noopener">probation periods</a>; '
                     f'and the government\'s <a href="{SRC["factsheet"]}" rel="noopener">unfair dismissal factsheet</a>. Checked on {CE_CHECKED}.</p>'))
 
+# ----- Guide: an employer's letter of written reasons for a dismissal -----
+# Facts: Employment Rights Act 1996 sections 92 and 93 on legislation.gov.uk and GOV.UK "Dismissal: your rights",
+# read at about 22:50 UTC on 1 December 2026, with the fall to 6 months from business.gov.uk (read 30 November 2026).
+# The letter's order and the tips are the site's own.
+WR_CHECKED = "1 December 2026"
+g_wr = f"""
+<h1>Written reasons for dismissal: the employer's letter</h1>
+<p class="lead">An employee you dismiss can ask you for a written statement of the reasons, and you then have 14 days to give it. From 1 January 2027 the time in the job needed to ask is due to fall from 2 years to 6 months. This page sets out what the law and GOV.UK say, and our own suggestions for the letter. For employers in England, Scotland and Wales.</p>
+<dl class="facts">
+<div><dt>Deadline</dt><dd>14 days from the request</dd></div>
+<div><dt>Who can ask</dt><dd>2 years in the job, 6 months from 2027</dd></div>
+<div><dt>Pregnant or on maternity leave</dt><dd>Must be given, even if not asked</dd></div>
+<div><dt>If you fail</dt><dd>A tribunal awards 2 weeks' pay</dd></div>
+</dl>
+{shop.try_line(SITE_ID, "../")}
+
+<h2>What the law says</h2>
+<ul>
+<li><b>When it applies.</b> Section 92 of the Employment Rights Act 1996 gives an employee the right to a written statement of the reasons for their dismissal when the employer gives notice, ends the contract without notice, or lets a fixed-term contract end without renewing it.</li>
+<li><b>On request, within 14 days.</b> It says the employee is entitled to the statement only if they ask for one, and that it must be provided within fourteen days of the request. GOV.UK says the same.</li>
+<li><b>Time in the job.</b> Today the Act says the employee must have been continuously employed for at least two years by the effective date of termination. The government says this falls to 6 months from 1 January 2027, and legislation.gov.uk lists that change as not yet made. {NOT_YET} See <a href="../continuous-employment-six-months/">when the 6 months starts</a>.</li>
+<li><b>Without being asked.</b> The Act says an employee dismissed while pregnant, or after childbirth where the dismissal ends her maternity leave period, is entitled to the statement without asking and whatever her length of service. It says the same for an employee dismissed during an adoption leave period that ends because of the dismissal.</li>
+<li><b>It can be used as evidence.</b> The Act says the written statement is admissible in evidence in any proceedings.</li>
+</ul>
+
+<h2>If the statement is not given, or is wrong</h2>
+<ul>
+<li><b>A tribunal claim.</b> Section 93 says an employee can complain to an employment tribunal that the employer unreasonably failed to provide the statement, or that the reasons given are inadequate or untrue.</li>
+<li><b>What the tribunal does.</b> If the complaint is well-founded, it may declare what it finds the employer's reasons were, and must award the employee two weeks' pay.</li>
+<li><b>The time limit</b> is the same as for an unfair dismissal claim about that dismissal. See the <a href="../employment-tribunal-time-limit-calculator/">tribunal time limit calculator</a>.</li>
+</ul>
+
+<h2>What to put in the letter: our own list</h2>
+<p>No official page gives set wording. This order is our own suggestion.</p>
+<ol>
+<li><b>That it is the written statement of reasons</b> they asked for, and the date they asked.</li>
+<li><b>The date employment ended,</b> or will end.</li>
+<li><b>The reason, stated plainly</b> and the same as the one you gave at the time, for example in the dismissal letter. Section 93 lets a tribunal act where the reasons given are inadequate or untrue.</li>
+<li><b>The main facts behind it,</b> briefly: the meetings, warnings or reviews, with their dates.</li>
+<li><b>Any appeal,</b> and its outcome if it has happened.</li>
+<li><b>Your name, role and the date,</b> with a copy kept on file and a note of when and how it was sent.</li>
+</ol>
+
+<h2>Our own tips</h2>
+<ul>
+<li>Put the date of the request in your diary with the 14-day deadline the day it arrives.</li>
+<li>Give reasons even when the employee does not qualify yet, if you are unsure of their dates. It costs little, and the Acas Code already says the reasons should be given as soon as possible: see <a href="../how-to-dismiss-an-employee-fairly/">how to dismiss an employee fairly</a>.</li>
+<li>Keep it factual and calm. It may be read by a tribunal.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "The law gives 14 days to answer a request, says the statement can be used as evidence, and a tribunal awards two weeks' pay if it is unreasonably refused or untrue. So the reasons you give must match your records: the dismissal letter, the meeting notes and the statement itself.", ["Letter: written reasons for dismissal", "Letter: dismissal with notice", "Formal meeting notes", "Fair dismissal checklist to tick through before any decision"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>Set wording or a length</b> for the statement.</li>
+<li><b>Whether email is enough.</b> The Act says "written".</li>
+<li><b>That the 14 days change</b> in 2027. Only the time in the job is due to change.</li>
+</ul>
+"""
+faq_wr = [
+    ("How long does an employer have to give written reasons for dismissal?",
+     "Section 92 of the Employment Rights Act 1996 says the statement must be provided within fourteen days of the employee's request. GOV.UK says the same."),
+    ("Who can ask for written reasons for a dismissal?",
+     "Today, an employee with at least two years' continuous employment. The government says this falls to 6 months from 1 January 2027. An employee dismissed while pregnant, or where the dismissal ends maternity or adoption leave, must be given one without asking, whatever their length of service."),
+    ("What happens if an employer does not give written reasons?",
+     "Section 93 says the employee can complain to an employment tribunal. If the employer unreasonably failed to provide it, or the reasons were inadequate or untrue, the tribunal may declare the real reasons and must award two weeks' pay."),
+    ("Can the written reasons be used in a tribunal?",
+     "Yes. The Act says a written statement of reasons is admissible in evidence in any proceedings."),
+]
+guide("written-reasons-for-dismissal-letter/",
+      "Written reasons for dismissal: the employer's letter and the 14 days",
+      "For employers: when an employee can ask for written reasons for a dismissal, the 14-day deadline, the pregnancy and maternity rule, two weeks' pay if you fail, and what to put in the letter.",
+      g_wr, faq_wr, [], "", checked=WR_CHECKED,
+      sources_html=(f'<p>Sources: the Employment Rights Act 1996 on legislation.gov.uk, <a href="{SRC["leg_era1996_s92"]}" rel="noopener">section 92</a> and '
+                    f'<a href="{SRC["leg_era1996_s93"]}" rel="noopener">section 93</a>, and GOV.UK <a href="{SRC["govuk_dismissal"]}" rel="noopener">Dismissal: your rights</a>. Checked on {WR_CHECKED}. '
+                    f'The fall to 6 months is on <a href="{SRC["employer"]}" rel="noopener">business.gov.uk</a>, checked on {CHECKED}.</p>'))
+
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
 # procedures, three parts of the Acas step-by-step guide, the Acas pages about the updated Code, and four GOV.UK pages.
@@ -4747,7 +4825,7 @@ g_fd = f"""
 </ul>
 <ul>
 <li><b>Notice.</b> GOV.UK says an employee must be given at least the notice in their contract or the legal minimum, whichever is longer. Our <a href="../notice-period-calculator/">notice period calculator</a> shows the legal minimum.</li>
-<li><b>Written reasons.</b> GOV.UK says an employee with 2 years' service has the right to ask for a written statement of reasons, and the employer must supply it within {FD_DAYS} days of being asked. The government says the 2 years is due to fall to 6 months on 1 January 2027.</li>
+<li><b>Written reasons.</b> GOV.UK says an employee with 2 years' service has the right to ask for a written statement of reasons, and the employer must supply it within {FD_DAYS} days of being asked. The government says the 2 years is due to fall to 6 months on 1 January 2027. See <a href="../written-reasons-for-dismissal-letter/">written reasons for dismissal</a>.</li>
 <li><b>Maternity leave.</b> GOV.UK says an employee dismissed while on Statutory Maternity Leave must be given written reasons even if they have not asked, however long they have worked for the employer.</li>
 <li><b>Keep a record.</b> The Code says employers would be well advised to keep a written record of any disciplinary case they deal with.</li>
 </ul>
@@ -4968,7 +5046,7 @@ g_pdl = f"""
 <h2>Appeals and written reasons</h2>
 <ul>
 <li><b>Appeals.</b> The Code says appeals should be heard without unreasonable delay and, wherever possible, by a manager who has not previously been involved, with the result given in writing as soon as possible. Acas says a probation policy should include how to appeal the final probation outcome.</li>
-<li><b>Written reasons, if asked.</b> GOV.UK says an employee with 2 years' service has the right to ask for a written statement of reasons, and the employer must supply it within {FD_DAYS} days of being asked. The government says the 2 years is due to fall to 6 months on 1 January 2027.</li>
+<li><b>Written reasons, if asked.</b> GOV.UK says an employee with 2 years' service has the right to ask for a written statement of reasons, and the employer must supply it within {FD_DAYS} days of being asked. The government says the 2 years is due to fall to 6 months on 1 January 2027. See <a href="../written-reasons-for-dismissal-letter/">written reasons for dismissal</a>.</li>
 <li><b>Maternity leave.</b> GOV.UK says an employee dismissed while on Statutory Maternity Leave must be given written reasons even if they have not asked, however long they have worked for the employer.</li>
 <li><b>Keep a record.</b> The Code says employers would be well advised to keep a written record of any disciplinary case they deal with.</li>
 </ul>
@@ -9977,6 +10055,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="written-reasons-for-dismissal-letter/"><b>Written reasons for dismissal</b>For employers: who can ask, the 14 days, the pregnancy and maternity rule, two weeks' pay if you fail, and what to put in the letter. With the kit's letter.</a>
 <a href="continuous-employment-six-months/"><b>When the 6 months starts</b>For employers: when continuous employment starts, which weeks count, and how statutory notice can move the end date. With the kit's start dates tracker.</a>
 <a href="probation-plan-for-new-starter/"><b>Probation plan for a new starter</b>For employers: what Acas says to set out on day one, what the written statement must say, and our own suggested plan. With the kit's plan.</a>
 <a href="probation-passed-letter/"><b>Probation passed letter</b>For employers: confirming it in writing, the new terms, what might change, and why the 6-month rule is a separate date. With the kit's letter.</a>

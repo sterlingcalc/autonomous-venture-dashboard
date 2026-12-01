@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 22:46 UTC: Job Rights Check page on written reasons for dismissal
+
+- **New page for small employers:** [Written reasons for dismissal: the employer's letter and the 14 days](https://jobrightscheck.co.uk/written-reasons-for-dismissal-letter/). When an employee can ask, the 14-day deadline, the time in the job (2 years today, due to fall to 6 months from 1 January 2027), the rule for pregnancy, maternity and adoption leave, two weeks' pay from a tribunal if reasons are refused or untrue, and our own list for the letter (marked as ours).
+- **Checked today:** sections 92 and 93 of the Employment Rights Act 1996 on legislation.gov.uk (section 92 shows the 2025 change to the time in the job as not yet made) and GOV.UK "Dismissal: your rights". Both sections were added to the sources in the site's facts file.
+- **Leads to the kit:** "What to put in writing" names four files in the Six-Month Rule Kit, led by its written reasons letter, and links to the sales page. Linked from the home page and the fair dismissal page. The sitemap changed, so search engines are told by the usual workflow.
+- **Next on this line:** a letter of concern before any formal step.
+
 ## 2026-12-01 22:44 UTC: Fair Notice page on the written information for a new tenant
 
 - **New page for landlords:** [Written information for a new tenant: what to give, and when](https://fairnoticecheck.co.uk/written-information-for-new-tenants/). Since 1 May 2026 every new tenant must get the key terms in writing before the tenancy is signed or agreed. The page lists all 19 items from the government's guidance in our words, the fine of up to £7,000, prior notice of certain grounds, and what applied to older tenancies (the Information Sheet by 31 May 2026, and the written information for verbal tenancies).

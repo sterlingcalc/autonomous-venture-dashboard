@@ -523,6 +523,7 @@ ALL_PAGES = [
     ("extend-probation-period/", "Extending a probation period: the rules, the timing and the letter"),
     ("probation-passed-letter/", "Probation passed letter: confirming it, and the new terms"),
     ("probation-plan-for-new-starter/", "Probation plan for a new starter: what to set out on day one"),
+    ("continuous-employment-six-months/", "When the 6 months starts: continuous employment explained"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -4030,6 +4031,7 @@ g_pb = f"""
 <li><b>Off sick on the day?</b> Acas says the employer should rearrange the review.</li>
 <li><b>Inviting someone to a review?</b> See <a href="../probation-review-meeting-letter/">what to put in a probation review meeting letter</a>.</li>
 <li><b>Starting someone new?</b> See <a href="../probation-plan-for-new-starter/">what to set out in a probation plan</a>.</li>
+<li><b>Counting the 6 months?</b> See <a href="../continuous-employment-six-months/">when continuous employment starts and which weeks count</a>.</li>
 </ul>
 <p>Acas says a review is a chance to:</p>
 <ul>
@@ -4458,6 +4460,90 @@ guide("probation-plan-for-new-starter/",
                     f'<a href="{SRC["acas_probation_process"]}" rel="noopener">following a fair process</a>, and on '
                     f'<a href="{SRC["acas_ws_include"]}" rel="noopener">what the written statement must include</a>. Checked on {PNP_CHECKED}. '
                     f'The change on 1 January 2027 is also on <a href="{SRC["employer"]}" rel="noopener">business.gov.uk</a>, checked on {CHECKED}.</p>'))
+
+# ----- Guide: when the 6 months starts, and what counts as continuous employment -----
+# Facts: Employment Rights Act 1996 sections 211, 212 and 97 on legislation.gov.uk, Acas "What the written statement
+# must include" (24 July 2025) and "Employment Rights Act 2025" (25 November 2026), read at about 22:42 UTC on
+# 1 December 2026, and the government's unfair dismissal factsheet (read the same day). The plain-English readings of
+# the Act and the tracker list are the site's own, and the page says so.
+CE_CHECKED = "1 December 2026"
+g_ce = f"""
+<h1>When the 6 months starts: counting time in the job</h1>
+<p class="lead">From 1 January 2027, protection from unfair dismissal is due to start after 6 months in a job. So the date that matters is when someone's continuous employment began, not when their probation ends. This page sets out what the law and Acas say about the start date, which weeks count, and how notice can move the end date. For employers in England, Scotland and Wales.</p>
+<dl class="facts">
+<div><dt>It starts</dt><dd>The day the employee starts work</dd></div>
+<div><dt>In writing</dt><dd>Start date and continuous employment date, by day one</dd></div>
+<div><dt>Protection from 2027</dt><dd>After 6 months in the job</dd></div>
+<div><dt>Notice</dt><dd>Statutory notice counts as time in the job</dd></div>
+</dl>
+{shop.try_line(SITE_ID, "../")}
+
+<h2>The start date</h2>
+<ul>
+<li><b>The law.</b> Section 211 of the Employment Rights Act 1996 says a period of continuous employment begins with the day on which the employee starts work. (The section also says that some weeks which do not count push the start date back. The Act sets out which.)</li>
+<li><b>Write it down on day one.</b> Acas says the written statement, given on or before the first day of work, must include the start date and the date that continuous employment started. Acas describes continuous employment as working for the same employer without a significant break. See our page on the <a href="../written-statement-of-employment/">written statement of employment</a>.</li>
+<li><b>They can be different dates.</b> That is why the statement asks for both. If someone worked for you before, check with an adviser whether the earlier time counts. This is our own note.</li>
+</ul>
+
+<h2>Which weeks count</h2>
+<ul>
+<li><b>Every week of the contract.</b> Section 212 says any week during the whole or part of which an employee's relations with the employer are governed by a contract of employment counts.</li>
+<li><b>Some weeks with no contract still count.</b> The same section counts a week, with no contract in place, when the employee is incapable of work because of sickness or injury, absent because of a temporary cessation of work, or absent where, by arrangement or custom, they are regarded as continuing in the employment.</li>
+<li><b>A limit for sickness.</b> It says not more than 26 weeks count under the sickness rule.</li>
+<li>These rules are detailed and depend on the facts. If there was a gap, take advice before relying on a date. This is our own note, not official wording.</li>
+</ul>
+
+<h2>The end date, and why notice matters</h2>
+<ul>
+<li><b>Notice can count as time worked.</b> The government says statutory notice periods are regarded as service, whether or not the employer gave them. For someone who has worked there between 1 month and 2 years, the statutory notice period is 1 week. See the <a href="../notice-period-calculator/">notice period calculator</a>.</li>
+<li><b>In the Act.</b> Section 97 says that where the employer ends the contract and the notice it had to give under section 86 would end later than the actual end date, that later date is the effective date of termination for the qualifying period.</li>
+<li><b>So a dismissal just before 6 months</b> can fall after it once statutory notice is added. Count it before you act. This is our own reading of the two sources above.</li>
+</ul>
+
+<h2>The 6-month rule from 2027</h2>
+<ul>
+<li><b>What changes.</b> Acas says that from 1 January 2027 employees will have the right to claim unfair dismissal after 6 months of being in a job, instead of 2 years, and that the limit on compensation for unfair dismissal will be removed. {NOT_YET}</li>
+<li><b>Probation is a separate date.</b> Acas says the Employment Rights Act 2025 does not affect probation periods. See the <a href="../probation-plan-for-new-starter/">probation plan for a new starter</a>.</li>
+<li><b>No shortcut.</b> Acas says employers might want probation to end before someone gets protection from unfair dismissal, but that this does not avoid legal risks. Being protected does not mean someone cannot be dismissed: it means a fair reason and a fair process. See <a href="../how-to-dismiss-an-employee-fairly/">how to dismiss an employee fairly</a>.</li>
+<li>The tool on our <a href="../probation-period-rules/">probation page</a> shows the 6-month date for one person.</li>
+</ul>
+
+<h2>What to keep for each person: our own list</h2>
+<ol>
+<li>The start date, and the continuous employment date if it is different, as in the written statement.</li>
+<li>The date 6 months is reached.</li>
+<li>The probation end date, and any extension.</li>
+<li>Any gap or long absence, with dates, and what was agreed about it.</li>
+<li>Notice given or received, with the date it ends.</li>
+</ol>
+
+{shop.writing(SITE_ID, "../", "Acas says the written statement must give the start date and the date continuous employment started, and the government says statutory notice counts as time in the job. So the writing that helps is one list of everyone's dates, kept up to date, and a check before any dismissal.", ["Staff start dates tracker in Excel: who is protected, and from when", "What changes on 1 January 2027, in plain English", "Fair dismissal checklist to tick through before any decision"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>A plain-English list of every case.</b> The Act has more rules than this page covers, for example on strikes and on changes of employer.</li>
+<li><b>How many days to allow for in your own planning.</b> The pages give the rules, not a margin.</li>
+</ul>
+"""
+faq_ce = [
+    ("When does continuous employment start?",
+     "Section 211 of the Employment Rights Act 1996 says it begins with the day on which the employee starts work. Acas says the written statement must give the start date and the date continuous employment started."),
+    ("Does time off sick break continuous employment?",
+     "Not while the contract continues: section 212 counts every week the contract governs the relationship. With no contract in place, it still counts up to 26 weeks when the employee is incapable of work because of sickness or injury. Take advice if there was a gap."),
+    ("Does notice count towards the 6 months?",
+     "The government says statutory notice periods are regarded as service, whether or not the employer gave them, and section 97 of the Act treats the date statutory notice would have ended as the effective date of termination for the qualifying period."),
+    ("When does the 6-month unfair dismissal rule start?",
+     "Acas says from 1 January 2027 employees will have the right to claim unfair dismissal after 6 months of being in a job, instead of 2 years. It is not in force yet."),
+]
+guide("continuous-employment-six-months/",
+      "When the 6 months starts: continuous employment explained",
+      "For employers: when continuous employment starts, which weeks count, how statutory notice can move the end date, and the 6-month unfair dismissal rule due from 1 January 2027.",
+      g_ce, faq_ce, [], "", checked=CE_CHECKED,
+      sources_html=(f'<p>Sources: the Employment Rights Act 1996 on legislation.gov.uk, <a href="{SRC["leg_era1996_s211"]}" rel="noopener">section 211</a>, '
+                    f'<a href="{SRC["leg_era1996_s212"]}" rel="noopener">section 212</a> and <a href="{SRC["leg_era1996_s97"]}" rel="noopener">section 97</a>; '
+                    f'Acas on <a href="{SRC["acas_ws_include"]}" rel="noopener">what the written statement must include</a>, '
+                    f'the <a href="{SRC["acas_era"]}" rel="noopener">Employment Rights Act 2025</a> and <a href="{SRC["acas_probation"]}" rel="noopener">probation periods</a>; '
+                    f'and the government\'s <a href="{SRC["factsheet"]}" rel="noopener">unfair dismissal factsheet</a>. Checked on {CE_CHECKED}.</p>'))
 
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
@@ -9891,6 +9977,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="continuous-employment-six-months/"><b>When the 6 months starts</b>For employers: when continuous employment starts, which weeks count, and how statutory notice can move the end date. With the kit's start dates tracker.</a>
 <a href="probation-plan-for-new-starter/"><b>Probation plan for a new starter</b>For employers: what Acas says to set out on day one, what the written statement must say, and our own suggested plan. With the kit's plan.</a>
 <a href="probation-passed-letter/"><b>Probation passed letter</b>For employers: confirming it in writing, the new terms, what might change, and why the 6-month rule is a separate date. With the kit's letter.</a>
 <a href="disciplinary-meeting-invitation-letter/"><b>Disciplinary meeting invitation letter</b>For employers: what the Acas Code says the letter must cover, the right to bring someone, the 5 working days rule, and what to do if they do not come. With the kit's letter.</a>

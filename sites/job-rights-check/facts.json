@@ -1884,6 +1884,21 @@
       "url": "https://www.gov.uk/fixed-term-contracts/employees-rights",
       "name": "GOV.UK: fixed-term contracts, employees' rights",
       "page_date": "changed 18 November 2026 (read on 1 December 2026 at about 22:31 UTC)"
+    },
+    "leg_era1996_s211": {
+      "url": "https://www.legislation.gov.uk/ukpga/1996/18/section/211",
+      "name": "Employment Rights Act 1996, section 211 (period of continuous employment)",
+      "page_date": "Up to date with changes known to be in force on or before 27 November 2026 (read on 1 December 2026 at about 22:42 UTC)"
+    },
+    "leg_era1996_s212": {
+      "url": "https://www.legislation.gov.uk/ukpga/1996/18/section/212",
+      "name": "Employment Rights Act 1996, section 212 (weeks counting in computing period)",
+      "page_date": "Up to date with changes known to be in force on or before 26 November 2026 (read on 1 December 2026 at about 22:42 UTC)"
+    },
+    "leg_era1996_s97": {
+      "url": "https://www.legislation.gov.uk/ukpga/1996/18/section/97",
+      "name": "Employment Rights Act 1996, section 97 (effective date of termination)",
+      "page_date": "Up to date with changes known to be in force on or before 26 November 2026 (read on 1 December 2026 at about 22:42 UTC)"
     }
   },
   "unfair_dismissal": {

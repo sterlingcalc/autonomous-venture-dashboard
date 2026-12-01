@@ -13,7 +13,7 @@ All money figures in GBP. Newest first.
 - **Each council's own line** is shown, and the page says Wales works differently (an amount per person per night).
 - **Other pages changed to match:** the home page, the levy calculator and the booking sites page point to it.
 - **Checked:** read through as plain text, tried at phone width, no broken links between our own pages.
-- **Queue:** the rest of VisitScotland's FAQs (returns, the national system, enforcement) can now be read the same way, and is a new line in the queue.
+- **Queue:** a line to read the later pages of VisitScotland's FAQs was added and then taken off: the records and returns page already holds wording from those sections.
 - **Spend:** £0.00.
 
 ## 2026-12-01 10:13 UTC: Host Rules Check, a new page on Airbnb, Booking.com and Vrbo

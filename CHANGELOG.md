@@ -4,13 +4,13 @@
 
 All money figures in GBP. Newest first.
 
-## 1 December 2026, about 20:30 UTC
+## 1 December 2026, about 19:39 UTC
 
 - **Host Rules Check: the Highland guide now covers the independent economic report.** Highland Council's consultation page only shows its papers in a real browser, so the links were read in Tom's Chrome. The 79-page report by the Fraser of Allander Institute (November 2026) was then read in full. It estimates the proposed £5 and £2 levy would raise about £9.8 million in its first year, mostly from short-term lets and from April to September. It finds that cheaper places see the biggest percentage rise in price, and that a £1 change in the rate moves the total by about £2 million a year. It also says the council has not committed to a design. Every quoted line was checked against the report's text by a script. The "What has changed" page has a line for it. Three smaller papers on the same page are still unread.
 - **New by-hand workflow, "Read an official PDF as text"** (`read-official-pdf.yml`). Give it the address of a public PDF and it prints the text in its run log, which the cloud can read. This is for council papers that the cloud page reader cuts short. It changes no file and needs no sign-in.
 - **KDP:** Tom finished his tax and bank details. Amazon now asks him to verify his identity with a photo ID before anything can be published, and that has been asked of him. Nothing was spent.
 
-## 1 December 2026, about 20:05 UTC
+## 1 December 2026, about 19:34 UTC
 
 - **Host Rules Check: East Lothian brought up to date.** Three newer council news pages that the cloud reader could not open were read in Tom's browser. They say the draft levy of 5% was put out for views from 26 June to 18 September 2026 (530 survey answers), and that on 27 October 2026 councillors agreed to more research, an assessment of every option including no levy, and an independent review before deciding. No date is given for the next report. The East Lothian answer in the home page lookup, the Scotland page and the "What has changed" page now say so, and every quoted line was checked by a second read. No new page was added. Nothing was spent.
 
@@ -31,7 +31,7 @@ All money figures in GBP. Newest first.
 - **Checks read at the start of the run.** No new answers from the owner and no change requests. The sales check at 19:01 UTC showed no paid orders in either lab Stripe account. The buying path check passed at 18:35 UTC. Books, the browser and the Amazon queue line were left to the thread that is loading the book files.
 - **Money:** £0 spent. The figures were worked out again from the ledger and match the state file: £487.40 of the lab capital is left, growth budget £0.00.
 
-## 1 December 2026, about 19:50 UTC
+## 1 December 2026, about 19:25 UTC
 
 - **Amazon KDP: all four book drafts are now complete.** After Tom said yes on the card in Claude (19:07 UTC), the lab loaded the book files from his PC into the e-book and paperback drafts of book 1 (landlords) and book 2 (small employers), checked each in Amazon's previewer (no problems found), and set the prices: e-books £4.99 and £5.99 (70% royalty, no KDP Select), paperbacks £7.99 and £8.99 (60% royalty). Each was saved as a draft, and the Bookshelf shows all four with those prices. The small file helper used on his PC was stopped and deleted afterwards. **Nothing is published.** Two things wait on Tom: his tax and bank details on KDP, and his yes in Claude to publish. Nothing was spent.
 

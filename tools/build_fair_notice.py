@@ -688,6 +688,11 @@ SRC_RIGHTS = "https://www.gov.uk/private-renting/your-rights-and-responsibilitie
 SRC_AWAAB_PRS = "https://www.gov.uk/government/consultations/extending-awaabs-law-to-private-rented-tenancies-and-to-licences/extending-awaabs-law-to-private-rented-tenancies-and-to-licences"  # published 9 October 2026, open to 18 December 2026
 SRC_ELEC = "https://www.gov.uk/government/publications/electrical-safety-standards-in-the-private-and-social-rented-sectors-guidance/electrical-safety-standards-in-the-private-and-social-rented-sectors-guidance"  # updated 30 November 2026
 SRC_SAFETY = "https://www.gov.uk/private-renting/your-landlords-safety-responsibilities"  # changed 20 October 2026
+SRC_MEES = "https://www.gov.uk/guidance/domestic-private-rented-property-minimum-energy-efficiency-standard-landlord-guidance"  # last updated 5 May 2026
+SRC_EPC = "https://www.gov.uk/buy-sell-your-home/energy-performance-certificates"  # no date shown on the page, read 1 December 2026
+SRC_EPC_FIND = "https://www.gov.uk/find-energy-certificate"
+SRC_PRS_2030 = "https://www.gov.uk/government/consultations/improving-the-energy-performance-of-privately-rented-homes-2025-update"  # government response published 21 January 2026
+SRC_PRS_2030_PDF = "https://assets.publishing.service.gov.uk/media/69722b193f2908a349040547/prs-homes-energy-performance-government-response.pdf"  # DESNZ, 2026
 
 # Landlord register: the 9 regions and their 3-month sign-up windows, read from the GOV.UK guidance
 # (table "region registration periods") on the CHECKED date. Each row: region, first day, last day.
@@ -1559,7 +1564,7 @@ $('lrgo').addEventListener('click',function(){
 <li><b>Contact details</b> for any managing agent, superior landlord and freeholder.</li>
 <li>Evidence of the <b>gas safety certificate</b>, if the home has a gas supply.</li>
 <li>Evidence of the <b>electrical safety certificate</b>.</li>
-<li>Evidence of the <b>Energy Performance Certificate</b>.</li>
+<li>Evidence of the <b>Energy Performance Certificate</b>. See <a href="../energy-performance-certificate-rented-home/">the EPC for a rented home</a>.</li>
 <li><b>Information about the tenancy</b>, including the rent.</li>
 <li>Any <b>licences</b>, such as a house in multiple occupation (HMO) licence.</li>
 </ul>
@@ -3445,6 +3450,7 @@ $('gsgo').addEventListener('click',function(){
 <ul>
 <li>Since 1 May 2026 the key terms you give a new tenant must explain your gas and electrical safety duties. See <a href="../written-information-for-new-tenants/">written information for a new tenant</a>.</li>
 <li>The new landlord register asks for evidence of the gas safety certificate (if the home has gas) and of the electrical safety certificate. See <a href="../landlord-register/">the landlord register</a>.</li>
+<li>The register also asks for evidence of the Energy Performance Certificate. See <a href="../energy-performance-certificate-rented-home/">the EPC for a rented home</a>.</li>
 </ul>
 
 <h2>Our own tips</h2>
@@ -3474,6 +3480,122 @@ $('gsgo').addEventListener('click',function(){
         "sources": [(SRC_SAFETY, "Private renting: your landlord's safety responsibilities"),
                     (SRC_ELEC, "Electrical safety standards in the private and social rented sectors: guidance"),
                     (SRC_WI_PDF, "Written information that must be given to tenants: guidance for landlords and agents (PDF)")],
+    },
+    {
+        "path": "energy-performance-certificate-rented-home/",
+        "short": "Energy certificate (EPC)",
+        "card": "For landlords: the EPC a rented home needs, today's minimum rating of E, the £3,500 cap and exemptions, fines, and the plan for a higher standard by 1 October 2030. With a quick check.",
+        "title": "EPC for a rented home: the minimum rating and the 2030 plan (England)",
+        "desc": "For private landlords in England and Wales: when you need an Energy Performance Certificate, the minimum E rating, exemptions and the £3,500 cap, fines of up to £5,000, and the government's plan for a higher standard by 1 October 2030. With a quick check.",
+        "h1": "The energy certificate (EPC) for a rented home",
+        "lead": "A rented home needs an Energy Performance Certificate, and today it must be rated E or above unless an exemption is registered. The government has also decided to raise the standard by 1 October 2030. This page sets out what GOV.UK says, with a quick check of your certificate.",
+        "checked": "1 December 2026",
+        "checked_iso": "2026-12-01",
+        "facts": [("Lowest rating to let", "E, unless an exemption is registered"),
+                  ("A certificate lasts", "10 years"),
+                  ("Fine today", "Up to £5,000 per property"),
+                  ("Higher standard planned", "By 1 October 2030, for all tenancies")],
+        "tool": """
+<h2>Check your certificate</h2>
+<div class="card">
+<label for="epcband">The rating on the certificate</label>
+<select id="epcband"><option value="">Choose</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select>
+<label for="epcdate">The date on the certificate</label>
+<input type="date" id="epcdate">
+<button id="epcgo" type="button">Check it</button>
+</div>
+<div id="epcout" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+function d(v){return new Date(v+'T00:00:00Z');}
+function addY(x,n){var y=new Date(x.getTime());y.setUTCFullYear(y.getUTCFullYear()+n);if(y.getUTCDate()!==x.getUTCDate())y.setUTCDate(0);return y;}
+function nice(x){return x.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});}
+var ORDER='ABCDEFG',CUT=d('2029-10-01');
+$('epcgo').addEventListener('click',function(){
+  var b=$('epcband').value,v=$('epcdate').value,out=$('epcout');
+  if(!b||!v){out.innerHTML='<div class="result warn"><div class="big">Please choose the rating and the date.</div></div>';return;}
+  var r=ORDER.indexOf(b),dt=d(v),ends=addY(dt,10),t=new Date(),today=new Date(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())),h='',big,cls='result';
+  if(r<=4){big='Rated '+b+': meets today\\'s minimum of E';}
+  else{big='Rated '+b+': below today\\'s minimum of E';cls='result warn';h+='<li>GOV.UK says you cannot let the home, or go on letting it, unless a valid exemption is registered on the PRS Exemptions Register.</li>';}
+  h+='<li>A certificate is valid for 10 years, so this one runs to about <b>'+nice(ends)+'</b>'+(ends<today?'. <b>It has run out.</b> GOV.UK says you must have an EPC before you market a home to rent.':'.')+'</li>';
+  if(r<=2&&dt<CUT){h+='<li><b>The 2030 plan:</b> the government response says a home graded C or above on a certificate from before 1 October 2029 will count as meeting the higher standard until that certificate expires.'+(ends<d('2030-10-01')?' <b>This one expires before 1 October 2030</b>, so it will not carry the home past that date.':'')+'</li>';}
+  else if(r<=2){h+='<li><b>The 2030 plan:</b> the C rule in the government response is for certificates from before 1 October 2029. Later certificates are judged on the new measures it describes.</li>';}
+  else{h+='<li><b>The 2030 plan:</b> the government response says all tenancies must meet a higher standard by 1 October 2030, with work of up to £10,000 per property, or 10% of the home\\'s value if that is lower. Plan ahead.</li>';}
+  h+='<li>The 2030 rules are a plan, not yet law. Our own check from the rules below.</li>';
+  out.innerHTML='<div class="'+cls+'"><div class="big">'+big+'</div><ul>'+h+'</ul></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>When you need a certificate</h2>
+<ul>
+<li><b>Before you advertise.</b> GOV.UK says: "You must order an EPC for potential buyers and tenants before you market your property to sell or rent."</li>
+<li><b>Show it to tenants.</b> It says the landlord or the letting agent must show the EPC to someone renting the home. GOV.UK's renting guide lists, among a tenant's rights, to "see an Energy Performance Certificate for the property."</li>
+<li><b>How long it lasts.</b> It says an EPC rates a home from A (best) to G (worst) and is valid for 10 years.</li>
+<li><b>A fine.</b> It says you can be fined if you do not get an EPC when you need one. The page gives no amount.</li>
+<li><b>Finding one.</b> You can check whether a home already has a valid EPC, and download it for free, on GOV.UK's <a href="{SRC_EPC_FIND}" rel="noopener">find an energy certificate</a> service. A new one must be paid for, from an accredited assessor.</li>
+</ul>
+
+<h2>The minimum rating today: E</h2>
+<ul>
+<li><b>Applies to England and Wales.</b> The government's guidance says that since 1 April 2020 landlords cannot let, or continue to let, a home covered by the rules with a rating below E, unless they have a valid exemption in place.</li>
+<li><b>Which homes.</b> It says the rules apply to private rented homes let on an assured tenancy, a regulated tenancy or a domestic agricultural tenancy.</li>
+<li><b>The cost cap.</b> It says landlords are not currently required to spend more than £3,500 (including VAT) on energy efficiency improvements.</li>
+<li><b>Exemptions.</b> It says that once an exemption is registered on the PRS Exemptions Register, the home can be let.</li>
+<li><b>Fines.</b> It says: "The maximum amount you can be fined per property is £5,000 in total." Its examples include up to £4,000 for renting out a home that does not meet the rules for 3 months or more.</li>
+</ul>
+
+<h2>The plan for 2030</h2>
+<p>The government published its response to the consultation on 21 January 2026. It plans to bring in the rules by a statutory instrument, aiming for it to come into force in 2027, so none of this is law yet.</p>
+<ul>
+<li><b>One date for everyone.</b> The response says: "Private landlords of all tenancies will be required to comply with the higher standard by 1 October 2030." Until then the E minimum stays.</li>
+<li><b>A higher cost cap.</b> It says landlords will be required to invest up to £10,000 per property, over a 10-year period, including VAT. For cheaper homes, an affordability exemption sets the cap at £10,000 or 10% of the value of the house, whichever is lower.</li>
+<li><b>New measures.</b> It describes a main standard set on the fabric of the home, then a second standard on either smart readiness or the heating system, chosen by the landlord, all measured on new EPCs.</li>
+<li><b>Homes already at C.</b> It says homes graded C or above on certificates from before 1 October 2029 will count as meeting the higher standard until the certificate expires.</li>
+<li><b>Exemptions and fines.</b> It says the new exemptions will last 10 years, and it gives a maximum fine of £30,000 per property per breach under the new rules.</li>
+<li><b>Short-term lets</b> are not included, it says.</li>
+</ul>
+
+<h2>On the register and in the paperwork</h2>
+<ul>
+<li>The new landlord register asks for evidence of the Energy Performance Certificate. See <a href="../landlord-register/">the landlord register</a>.</li>
+<li>For the other certificates on a timetable, see <a href="../landlord-gas-and-electrical-safety/">gas and electrical safety</a>, and for what a new tenant must be given in writing, see <a href="../written-information-for-new-tenants/">written information for a new tenant</a>.</li>
+</ul>
+
+<h2>Our own tips</h2>
+<ul>
+<li>Look up each home on the official register and note the rating and the date it runs out.</li>
+<li>If a home is rated C or above, keep the certificate safe: under the plan, one from before 1 October 2029 can carry you past 2030 until it expires.</li>
+<li>If a home is D or lower, ask the assessor which improvements the certificate recommends, and start planning the cost now rather than in 2030.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "An EPC lasts 10 years, the landlord register asks for evidence of it, and the plan sets 1 October 2030 as the date for a higher standard. So the writing that helps is a record of each home's certificate date and rating, kept with your other key dates.", ["Key dates tracker for all your tenancies, in Excel", "Checklist with every region's opening and closing dates"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li>A fixed amount for the fine for not having an EPC when you need one.</li>
+<li>When a tenant must be given a copy, beyond being shown it.</li>
+<li>The final wording of the 2030 rules, which are not yet law.</li>
+</ul>
+""",
+        "faq": [("What is the minimum EPC rating to rent out a home?",
+                 "The government's guidance says that since 1 April 2020 landlords in England and Wales cannot let, or continue to let, a home covered by the rules with a rating below E, unless they have a valid exemption registered."),
+                ("Will rented homes need an EPC C rating by 2030?",
+                 "The government's response of 21 January 2026 says all private tenancies will have to meet a higher standard by 1 October 2030, judged on new measures. Homes graded C or above on certificates from before 1 October 2029 will count as meeting it until the certificate expires. It is a plan, not yet law."),
+                ("How much will landlords have to spend?",
+                 "Today the cap is £3,500 including VAT. Under the 2030 plan it rises to £10,000 per property, or 10% of the value of the house if that is lower."),
+                ("How long does an EPC last?",
+                 "GOV.UK says an EPC is valid for 10 years. You can find and download an existing one for free on GOV.UK's find an energy certificate service."),
+                ("What is the fine for letting a home below E?",
+                 "The government's guidance says the maximum fine is £5,000 in total per property. The 2030 plan gives a maximum of £30,000 per property per breach under the new rules.")],
+        "sources": [(SRC_MEES, "Domestic private rented property: minimum energy efficiency standard, landlord guidance"),
+                    (SRC_EPC, "GOV.UK: energy performance certificates"),
+                    (SRC_RIGHTS, "Private renting: your rights and responsibilities"),
+                    (SRC_PRS_2030, "Improving the energy performance of privately rented homes: 2025 update (government response, 21 January 2026)"),
+                    (SRC_PRS_2030_PDF, "Government response (PDF)")],
     },
 ]
 
@@ -3811,7 +3933,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

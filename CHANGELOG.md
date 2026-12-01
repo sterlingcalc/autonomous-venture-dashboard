@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 1 Dec 2026, 23:05 UTC: Fair Notice page on the energy certificate (EPC)
+
+- **New page for landlords:** [The energy certificate (EPC) for a rented home](https://fairnoticecheck.co.uk/energy-performance-certificate-rented-home/). Read today on GOV.UK: an EPC is needed before a home is advertised, it lasts 10 years, a home must be rated E or above unless an exemption is registered, the cap is £3,500, and fines go up to £5,000 per property.
+- **The 2030 plan** from the government response of 21 January 2026: all tenancies to meet a higher standard by 1 October 2030, a cap of £10,000 (or 10% of the home's value if lower), and certificates at C from before 1 October 2029 counting until they expire. Every line says it is a plan, not yet law.
+- A free quick check takes the rating and date on a certificate and shows where the home stands today and under the plan.
+- Linked from the guides list, the gas and electrical safety page and the landlord register page. Proofread and tried at phone size.
+- Next for Fair Notice: the landlord's side of a rent tribunal challenge.
+
 ## 1 Dec 2026, 23:02 UTC: Job Rights Check page on responding to a grievance
 
 - **New page for small employers:** [Responding to an employee's grievance](https://jobrightscheck.co.uk/responding-to-a-grievance/). Acas's grievance steps 3 to 5 and the Acas Code were read today: look into it, keep it private, meet without unreasonable delay (Acas says ideally within 5 working days), the right to a companion, the decision and any appeal in writing, and what to do if a grievance comes in during a disciplinary.

@@ -4,6 +4,16 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (05:13 UTC): new guide to bringing someone to a disciplinary or grievance meeting
+
+- **Job Rights Check has a new page: the right to be accompanied.** https://jobrightscheck.co.uk/right-to-be-accompanied/ sets out who can bring a companion (employees and workers, including agency workers), to which meetings, who the companion can be, what they can and cannot do, protection for both of them, and what happens if an employer says no.
+- **It has a small tool.** Pick the kind of meeting and it says whether the legal right covers it. Add the date the employer has set and it shows the last day the meeting can be moved to if the companion cannot come: 5 working days, counted from the first working day after the date set. It counts Monday to Friday and leaves out Christmas Day, and says that a bank holiday or Good Friday makes the last day later.
+- **It was read today on** four Acas pages (the disciplinary hearing, the grievance meeting, investigation meetings and appeal hearings), the Acas Code of Practice, GOV.UK's pages on disciplinary hearings, and the Employment Relations Act 1999 itself on legislation.gov.uk. The Act gives the time limit for a complaint as 6 months since 1 October 2026 and compensation of up to two weeks' pay.
+- **Six places where the official pages differ are listed,** and the page says what was not read: the long Acas guide came back only partly as text, so the page does not say whether a colleague can refuse to be a companion or whether their time off is paid.
+- The fair dismissal guide and the probation page now link to the new page.
+- **Next in the queue:** a page on payslips and money taken off pay, then one on raising a grievance at work.
+- No money moved. Total profit and both budgets are unchanged.
+
 ## 2026-12-01 (05:07 UTC): new guide to the written statement an employer must give on day one
 
 - **Job Rights Check has a new page: the written statement of employment particulars.** https://jobrightscheck.co.uk/written-statement-of-employment/ sets out who must get one (employees and workers), what must be in the main statement on or before the first day, what else is due that day, what can follow within 2 months, what happens when a term changes, and what to do if no statement is given.

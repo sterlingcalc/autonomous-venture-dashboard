@@ -517,6 +517,7 @@ ALL_PAGES = [
     ("time-off-for-bereavement/", "Time off work when someone dies: what the law gives you, and what is changing"),
     ("zero-hours-contracts/", "Zero-hours contracts: your rights now, and the guaranteed hours that are planned"),
     ("written-statement-of-employment/", "Written statement of employment particulars: what you must get in writing on day one"),
+    ("right-to-be-accompanied/", "Right to be accompanied: bringing someone to a disciplinary or grievance meeting"),
 ]
 
 # A short pointer to the neonatal care page, shown on the maternity, paternity, shared parental and adoption pages.
@@ -4007,7 +4008,7 @@ g_pb = f"""
 <li><b>A last resort.</b> Acas says dismissing an employee during probation should be a last resort. It also says that if an employee still fails their probation, they are likely to be dismissed.</li>
 <li><b>Notice.</b> Acas says the employer must give the correct notice.</li>
 <li><b>Process and reasons.</b> Acas says the employer should follow a fair procedure and give the reasons in writing, for example in a letter or email.</li>
-<li><b>Someone with you.</b> Acas says employees have a right to ask to be accompanied to meetings that could result in dismissal. It says this right might not apply to some or all probation review meetings, but employers can offer it if they want to.</li>
+<li><b>Someone with you.</b> Acas says employees have a right to ask to be accompanied to meetings that could result in dismissal. It says this right might not apply to some or all probation review meetings, but employers can offer it if they want to. See our page on the <a href="../right-to-be-accompanied/">right to be accompanied</a>.</li>
 <li><b>Disabled employees.</b> Acas says employers must make reasonable adjustments, which might include allowing an employee to be accompanied to review meetings.</li>
 <li><b>Appeals.</b> Acas says a probation policy should include how to appeal decisions, including probation reviews and the final outcome.</li>
 <li><b>The steps of a fair process.</b> Our guide to <a href="../how-to-dismiss-an-employee-fairly/">dismissing an employee fairly</a> sets out what the Acas Code of Practice says, with a list to tick through.</li>
@@ -4215,6 +4216,7 @@ g_fd = f"""
 <li>The Code says employers must agree to a worker's reasonable request to be accompanied.</li>
 <li><b>What the companion can do.</b> The Code says the companion can put and sum up the worker's case, respond for the worker, and confer with them during the hearing.</li>
 <li><b>If the companion cannot come.</b> The Code says the employer must postpone the hearing to a reasonable time, not more than {FD_COMP_DAYS} working days after the date first proposed.</li>
+<li>Our page on the <a href="../right-to-be-accompanied/">right to be accompanied</a> has the detail, with a tool that works out the last day.</li>
 </ul>
 <h3>5. Decide, and put it in writing</h3>
 <ul>
@@ -6278,6 +6280,199 @@ guide("written-statement-of-employment/",
       "Plain-English guide to the written statement of employment particulars: who must get one, what must be in it on the first day, what can follow within 2 months, changes, and what to do if you do not get one. With a tool that works out the dates.",
       g_ws, faq_ws, [], WS_JS, checked=WS_CHECKED, sources_html=WS_SOURCES)
 
+# ---------- The right to be accompanied ----------
+# How the tool counts (Employment Relations Act 1999, sections 10 and 13, see accompanied in facts.json):
+#  - If the chosen companion cannot make the time the employer proposed, the worker can propose another time, which must be
+#    reasonable and fall before the end of 5 working days beginning with the first working day after the day proposed.
+#  - A working day is not a Saturday, a Sunday, Christmas Day, Good Friday or a bank holiday. The tool leaves out weekends and
+#    Christmas Day only, and says so: a bank holiday or Good Friday in the period makes the last day later, never earlier.
+RA = facts["accompanied"]
+RA_CHECKED = "1 December 2026"
+RA_NOT = "\n".join(f"<li>{e(x)}</li>" for x in RA["official_pages_do_not_say"])
+RA_DIFFER = "\n".join(f"<li>{e(x)}</li>" for x in RA["where_the_pages_differ"])
+RA_JS = DATE_JS + """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var DAYS=__DAYS__;
+function box(cls,big,items){
+  var h='<div class="result '+cls+'"><div class="big">'+big+'</div>';
+  if(items&&items.length)h+='<ul>'+items.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>';
+  $('aout').innerHTML=h+'</div>';$('aout').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function isWork(d){var w=d.getUTCDay();if(w===0||w===6)return false;return !(d.getUTCMonth()===11&&d.getUTCDate()===25);}
+function lastDay(d){var n=0,x=d;while(n<DAYS){x=addDays(x,1);if(isWork(x))n++;}return x;}
+var WHO='<b>Who can come:</b> someone you work with, a trade union representative your union has certified, or an official employed by a trade union. Your employer must agree to a companion from that list.';
+var ASK='<b>Ask first.</b> Tell your employer who your companion is and give enough notice. The Acas Code says a request does not have to be in writing.';
+var DO='<b>What they can do:</b> put your case, sum it up, respond for you to views expressed, and talk with you during the meeting. The employer does not have to let them answer questions for you.';
+$('ago').addEventListener('click',function(){
+  var k=$('akind').value,d=parseDay($('adate').value),items=[];
+  if(k==='investigation'){box('warn','No legal right at a disciplinary investigation meeting',['Acas says: "In a disciplinary investigation meeting, there is no legal right to be accompanied. But it\\'s good practice for employers to allow it."','The Acas Code says such a right may be allowed under an employer\\'s own procedure, so check yours and ask.','If the matter goes on to a formal hearing, the legal right applies there.']);return;}
+  if(k==='probation'){box('warn','It depends on what the meeting could lead to',['Acas says employees have a right to ask to be accompanied to meetings that could result in dismissal.','Acas says the right might not apply to some or all probation review meetings, but employers can offer it if they want to.','See our page on <a href="../probation-period-rules/">probation periods</a>.']);return;}
+  if(k==='flexible'){box('warn','No legal right at a flexible working meeting',['Acas says: "There\\'s no legal right to be accompanied to a flexible working request meeting." It says an employer should allow it if the employee makes a reasonable request.','See our page on <a href="../flexible-working-request/">flexible working requests</a>.']);return;}
+  if(k==='informal'){box('warn','The legal right is tied to formal hearings',['The law covers a hearing that could result in a formal warning or some other action by your employer.','The Acas guide says that if it becomes apparent that formal disciplinary action may be needed, this should be dealt with at a formal hearing, where the right to be accompanied applies.','You can still ask. An employer can agree to a companion at any meeting.']);return;}
+  var big='Yes, you can bring a companion';
+  if(k==='hearing')items.push('<b>The law covers this.</b> A disciplinary hearing is one that could result in a formal warning or some other action by your employer.');
+  if(k==='appeal')items.push('<b>The law covers this.</b> Acas says an employee or worker can bring a companion to both disciplinary and grievance appeal hearings.');
+  if(k==='grievance'||k==='gappeal'){big='Yes, if the grievance is about a duty your employer owes you';items.push('<b>The law covers a grievance hearing about a duty your employer owes you.</b> Acas says the right applies when the grievance is about an employer breaching a legal or contractual duty.','If the employer is unsure whether the right applies, Acas says it is good practice to allow a companion.');}
+  items.push(WHO,ASK,DO);
+  if(d){var l=lastDay(d);
+    items.push('<b>If your companion cannot make '+nice(d)+', you can propose another time up to the end of '+nice(l)+', by our count.</b> The law says the employer must then postpone to the time you propose, if it is reasonable and falls within '+DAYS+' working days beginning with the first working day after the day the employer proposed.');
+    items.push('We counted Monday to Friday and left out Christmas Day. Good Friday and bank holidays are not working days either, so if one falls in that time the last day is later than the one shown.');}
+  else items.push('<b>If your companion cannot make the date,</b> enter the date above to see how far you can ask to move the meeting.');
+  box('',big,items);
+});
+})();
+"""
+RA_JS = RA_JS.replace("__DAYS__", str(RA["working_days"]))
+g_ra = f"""
+<h1>Right to be accompanied: bringing someone to a disciplinary or grievance meeting</h1>
+<p class="lead">If your employer calls you to a disciplinary hearing or a grievance hearing, the law lets you bring a companion: someone you work with, or a trade union representative or official. If they cannot make the date, you can ask to move the meeting by up to {RA["working_days"]} working days. This page sets out who can come, what they can do and what happens if your employer says no, in plain English.</p>
+<dl class="facts">
+<div><dt>Who</dt><dd>Employees and workers, including agency workers</dd></div>
+<div><dt>Which meetings</dt><dd>Disciplinary and grievance hearings, and appeals</dd></div>
+<div><dt>Companion</dt><dd>A colleague, or a trade union representative or official</dd></div>
+<div><dt>Moving the date</dt><dd>Up to {RA["working_days"]} working days if your companion cannot come</dd></div>
+</dl>
+
+<div class="card" id="companion-tool">
+<h2 style="margin-top:0">Can I bring someone, and can I move the date?</h2>
+<label for="akind">What kind of meeting is it?</label>
+<select id="akind">
+<option value="hearing">Disciplinary hearing</option>
+<option value="appeal">Appeal against a disciplinary decision</option>
+<option value="grievance">Grievance meeting</option>
+<option value="gappeal">Appeal against a grievance decision</option>
+<option value="investigation">Disciplinary investigation meeting</option>
+<option value="probation">Probation review meeting</option>
+<option value="flexible">Meeting about a flexible working request</option>
+<option value="informal">Informal chat with a manager</option>
+</select>
+<label for="adate">Date your employer has set for the meeting<span class="hint">Optional. Shows how far you can ask to move it if your companion cannot come.</span></label>
+<input type="date" id="adate">
+<button id="ago" type="button">Show my answer</button>
+<div id="aout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h2>Who has the right</h2>
+<ul>
+<li>Acas says: "By law, an employee or worker has 'the right to be accompanied' at a disciplinary hearing."</li>
+<li>GOV.UK says: "You have the right to take someone with you to a disciplinary hearing, but you must tell your employer about this first."</li>
+<li><b>Agency workers and home workers too.</b> The Employment Relations Act 1999 says "worker" includes an agency worker and a home worker.</li>
+<li><b>From day one.</b> The Act does not set a minimum time in the job for this right.</li>
+<li><b>Not covered:</b> the Act leaves out members of the armed forces and people employed by the security and intelligence services.</li>
+</ul>
+
+<h2>Which meetings</h2>
+<ul>
+<li><b>A disciplinary hearing.</b> The Act defines this as a hearing that could result in a formal warning, in "some other action" by the employer, or in a warning or other action being confirmed.</li>
+<li><b>A grievance hearing.</b> The Act defines this as a hearing "which concerns the performance of a duty by an employer in relation to a worker". Acas says the right applies when the grievance is about an employer breaching a legal or contractual duty.</li>
+<li><b>Appeals.</b> Acas says an employee or worker can bring a companion "to both disciplinary and grievance appeal hearings".</li>
+<li><b>Not a disciplinary investigation meeting.</b> Acas says: "In a disciplinary investigation meeting, there is no legal right to be accompanied. But it's good practice for employers to allow it."</li>
+<li>The Acas Code says such a right "may be allowed under an employer's own procedure". Read your employer's procedure, and ask.</li>
+</ul>
+
+<h2>Who your companion can be</h2>
+<ul>
+<li><b>Someone you work with.</b> The Act says "another of the employer's workers".</li>
+<li><b>A trade union representative.</b> The Act says the union must have certified in writing that they have experience of, or training in, acting as a companion.</li>
+<li><b>An official employed by a trade union.</b></li>
+<li><b>You choose.</b> The Act says the employer must permit one companion "chosen by the worker". The Acas Code says employers must agree to a companion from one of these categories.</li>
+<li><b>Someone else, if the employer agrees.</b> GOV.UK says that if a colleague cannot go with you and you are not in the union, you can ask to bring a family member or a Citizens Advice worker, but: "your employer does not have to agree to this unless your employment contract says they must". Acas gives a partner or a legal representative as examples an employer might allow.</li>
+<li><b>If you are disabled.</b> Acas says the employer must make reasonable adjustments. Its examples are a support worker, or someone with knowledge of the disability and its effects.</li>
+</ul>
+
+<h2>How to ask</h2>
+<ul>
+<li>The right depends on a reasonable request. The Act says it applies where a worker "reasonably requests to be accompanied at the hearing".</li>
+<li>Acas says to tell the employer the companion's name, and whether they are someone you work with or a trade union representative.</li>
+<li><b>It does not have to be in writing.</b> The Acas Code says a request "does not have to be in writing or within a certain time frame", but the worker should give the employer enough time to deal with the companion's attendance.</li>
+<li>For an appeal, Acas says to tell your employer "as soon as possible who you want to be your companion".</li>
+</ul>
+
+<h2>What a companion can and cannot do</h2>
+<ul>
+<li><b>Can:</b> the Act says the employer must let the companion put the worker's case, sum up that case, respond on the worker's behalf to any view expressed, and confer with the worker during the hearing.</li>
+<li>Acas says the companion can also take notes.</li>
+<li><b>Answering questions for you:</b> the Act says the employer does not have to let the companion answer questions on the worker's behalf. Acas says the employer might agree to it, but "this is not a legal requirement".</li>
+<li><b>Cannot:</b> speak at the hearing if you say you do not want them to, or stop the employer from explaining its case.</li>
+</ul>
+
+<h2 id="moving">If your companion cannot make the date</h2>
+<ul>
+<li>The Act says that if your chosen companion will not be available at the time the employer proposes, and you propose another time, the employer "must postpone the hearing to the time proposed by the worker".</li>
+<li><b>Two conditions.</b> The time you propose must be reasonable, and it must fall before the end of {RA["working_days"]} working days, beginning with the first working day after the day the employer proposed.</li>
+<li><b>Working days.</b> The Act does not count Saturdays, Sundays, Christmas Day, Good Friday or bank holidays.</li>
+<li>The tool above works out the last day for you.</li>
+</ul>
+
+<h2>Protection for you and your companion</h2>
+<ul>
+<li><b>No punishment for asking.</b> The Act gives a worker the right "not to be subjected to any detriment" for using, or trying to use, the right to be accompanied.</li>
+<li><b>The companion is protected too.</b> The same goes for a worker who accompanies, or tries to accompany, another worker. GOV.UK says: "Your companion cannot be disciplined for supporting you."</li>
+<li><b>Dismissal for this reason is unfair,</b> and the Act says the qualifying period does not apply. So it does not matter how long you have been in the job. For other dismissals, see our <a href="../unfair-dismissal-checker/">unfair dismissal checker</a>.</li>
+<li><b>Time off for a colleague.</b> The Act says the employer must let a worker take time off during working hours to accompany another of the employer's workers.</li>
+</ul>
+
+<h2 id="refused">If your employer says no</h2>
+<ul>
+<li>The Act says a worker can complain to an employment tribunal that the employer "has failed, or threatened to fail," to allow a companion, to let them take part, or to postpone the hearing.</li>
+<li><b>Time limit.</b> The Act says the complaint must be made within {RA["claim_months"]} months, beginning with the date of the failure or threat. That has been the wording since 1 October 2026. Our <a href="../employment-tribunal-time-limit-calculator/">tribunal time limit calculator</a> covers telling Acas before a claim.</li>
+<li><b>Compensation.</b> If the complaint succeeds, the tribunal must order compensation "of an amount not exceeding two weeks' pay". There is a legal cap on a week's pay.</li>
+<li><b>It can also count in another claim.</b> The Acas Code says tribunals take the Code into account, and can adjust awards by up to {RA["code_uplift_percent"]} per cent where someone has unreasonably failed to follow it.</li>
+</ul>
+
+<h2>For employers</h2>
+<ul>
+<li><b>Say it in the invitation.</b> The Acas guide says the notice of a meeting should "advise of the right to be accompanied at the meeting".</li>
+<li><b>Agree to a companion from the three categories.</b> You cannot pick the companion for the worker.</li>
+<li><b>Move the meeting if the companion cannot come</b> and the worker proposes a reasonable time within {RA["working_days"]} working days.</li>
+<li><b>Let the companion take part:</b> put the case, sum up, respond to views expressed and confer with the worker.</li>
+<li><b>Let a colleague have the time off</b> during working hours to act as a companion.</li>
+<li><b>Never treat anyone worse for asking, or for being a companion.</b> A dismissal for that reason is unfair from the first day in the job.</li>
+<li><b>Investigation meetings:</b> there is no legal right, but Acas says it is good practice to allow a companion.</li>
+<li>Our guide to <a href="../how-to-dismiss-an-employee-fairly/">dismissing an employee fairly</a> sets out the rest of the steps in the Acas Code. If you have new starters, see <a href="../employers-unfair-dismissal-2027/">what small employers should do before 1 January 2027</a>.</li>
+</ul>
+
+<h2>Where the official pages differ</h2>
+<ul>
+{RA_DIFFER}
+</ul>
+
+<h2>What the official pages do not say</h2>
+<ul>
+{RA_NOT}
+</ul>
+"""
+faq_ra = [
+    ("Can I bring someone to a disciplinary hearing?",
+     "Yes. Acas says that by law an employee or worker has the right to be accompanied at a disciplinary hearing. GOV.UK says you must tell your employer about this first."),
+    ("Who can I bring to a disciplinary or grievance meeting?",
+     "The Employment Relations Act 1999 lists another of the employer's workers, a trade union official certified by the union as a companion, or an official employed by a trade union. GOV.UK says you can ask to bring a family member or a Citizens Advice worker, but the employer does not have to agree unless your contract says they must."),
+    ("Can my companion speak for me?",
+     "Partly. The Act says the employer must let the companion put your case, sum it up, respond on your behalf to any view expressed and confer with you. It does not have to let them answer questions on your behalf."),
+    ("What if my companion cannot come on the day?",
+     "The Act says the employer must postpone the hearing to a time you propose, if that time is reasonable and falls within 5 working days beginning with the first working day after the day the employer proposed."),
+    ("Do I have the right to be accompanied at an investigation meeting?",
+     "Acas says there is no legal right to be accompanied in a disciplinary investigation meeting, but that it is good practice for employers to allow it. The Acas Code says an employer's own procedure may allow it."),
+    ("What can I do if my employer refuses to let me bring a companion?",
+     "The Act says a worker can complain to an employment tribunal within 6 months of the failure or threat. If the complaint succeeds, the tribunal must order compensation of an amount not exceeding two weeks' pay."),
+]
+RA_SOURCES = (
+    f'<p>Sources: the <a href="{SRC["leg_era1999_hearings"]}" rel="noopener">Employment Relations Act 1999, sections 10 to 15</a> (latest revised version on legislation.gov.uk); '
+    f'Acas on <a href="{SRC["acas_disc_hearing"]}" rel="noopener">the disciplinary hearing</a> (last updated 4 December 2025), '
+    f'<a href="{SRC["acas_grievance_meeting"]}" rel="noopener">the grievance meeting</a> (21 May 2024), '
+    f'<a href="{SRC["acas_investigation_meetings"]}" rel="noopener">investigation meetings</a> (24 June 2026) and '
+    f'<a href="{SRC["acas_appeal_hearing"]}" rel="noopener">preparing for an appeal hearing</a> (14 August 2024); the '
+    f'<a href="{SRC["acas_code"]}" rel="noopener">Acas Code of Practice</a> (published 11 March 2015); the Acas guide '
+    f'<a href="{SRC["acas_guide_pdf"]}" rel="noopener">Discipline and grievances at work</a> (July 2020, first 21 pages); and GOV.UK on '
+    f'<a href="{SRC["govuk_disc_hearings"]}" rel="noopener">disciplinary hearings</a> and '
+    f'<a href="{SRC["govuk_disc_how"]}" rel="noopener">how disciplinary procedures work</a> (no date shown). Checked on {RA_CHECKED}.</p>')
+guide("right-to-be-accompanied/",
+      "Right to be accompanied at a disciplinary or grievance meeting: who can come",
+      "Plain-English guide to the right to be accompanied: which meetings it covers, who your companion can be, what they can do, moving the date by up to 5 working days, and what happens if an employer says no. With a tool that works out the last day.",
+      g_ra, faq_ra, [], RA_JS, checked=RA_CHECKED, sources_html=RA_SOURCES)
+
 # ---------- Home ----------
 home = f"""
 <h1>Check your job rights, free</h1>
@@ -6312,6 +6507,7 @@ home = f"""
 <a href="time-off-for-bereavement/"><b>Time off for bereavement</b>What the law gives you when someone dies: time off for a dependant, 2 weeks of parental bereavement leave and pay, and the new bereavement leave due in April 2027. With a tool for the dates.</a>
 <a href="zero-hours-contracts/"><b>Zero-hours contracts</b>The rights you have now, the ban on clauses that stop you working elsewhere, and the planned rights to guaranteed hours and to payment for cancelled shifts.</a>
 <a href="written-statement-of-employment/"><b>Written statement</b>What an employer must give you in writing on or before your first day, what can follow within 2 months, and a tool that works out the dates.</a>
+<a href="right-to-be-accompanied/"><b>Right to be accompanied</b>Who you can bring to a disciplinary or grievance meeting, what they can do, and how far you can move the date if they cannot come.</a>
 <a href="unfair-dismissal-changes-2027/"><b>The other changes</b>The limit on compensation goes, written reasons after 6 months, spent convictions, and 6 months to claim. With a tool for your own date.</a>
 </div>
 
@@ -6346,7 +6542,7 @@ urls = [""] + [p for p, _ in ALL_PAGES] + [SHOP_PATH]
 # Pages whose facts were read on a later day than CHECKED carry their own date.
 LASTMOD = {"how-to-dismiss-an-employee-fairly/": "2026-12-01", "neonatal-care-leave-pay-calculator/": "2026-12-01",
            "paternity-pay-calculator/": "2026-12-01", "shared-parental-leave-pay-calculator/": "2026-12-01", "adoption-pay-leave-calculator/": "2026-12-01",
-           "bereaved-partners-paternity-leave/": "2026-12-01", "unpaid-parental-leave/": "2026-12-01", "carers-leave/": "2026-12-01", "time-off-for-dependants/": "2026-12-01", "flexible-working-request/": "2026-12-01", "time-off-for-bereavement/": "2026-12-01", "zero-hours-contracts/": "2026-12-01", "written-statement-of-employment/": "2026-12-01"}
+           "bereaved-partners-paternity-leave/": "2026-12-01", "unpaid-parental-leave/": "2026-12-01", "carers-leave/": "2026-12-01", "time-off-for-dependants/": "2026-12-01", "flexible-working-request/": "2026-12-01", "time-off-for-bereavement/": "2026-12-01", "zero-hours-contracts/": "2026-12-01", "written-statement-of-employment/": "2026-12-01", "right-to-be-accompanied/": "2026-12-01"}
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in urls:

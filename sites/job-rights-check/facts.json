@@ -1244,6 +1244,41 @@
       "url": "https://www.acas.org.uk/what-must-be-written-in-an-employment-contract/changing-written-terms",
       "name": "Acas: Written statements, changing written terms",
       "page_date": "Last updated 24 July 2025"
+    },
+    "acas_grievance_meeting": {
+      "url": "https://www.acas.org.uk/grievance-procedure-step-by-step/step-4-the-grievance-meeting",
+      "name": "Acas: formal grievance procedure, step 4, the grievance meeting",
+      "page_date": "Last updated 21 May 2024"
+    },
+    "acas_investigation_meetings": {
+      "url": "https://www.acas.org.uk/investigations-for-discipline-and-grievance-step-by-step/step-4-holding-investigation-meetings",
+      "name": "Acas: investigations at work, step 4, holding investigation meetings",
+      "page_date": "Last updated 24 June 2026"
+    },
+    "acas_appeal_hearing": {
+      "url": "https://www.acas.org.uk/appealing-a-disciplinary-or-grievance-outcome/getting-ready-for-an-appeal-hearing",
+      "name": "Acas: appealing a disciplinary or grievance, preparing for a hearing",
+      "page_date": "Last updated 14 August 2024"
+    },
+    "acas_guide_pdf": {
+      "url": "https://www.acas.org.uk/sites/default/files/2024-08/discipline-and-grievances-at-work-the-acas-guide.pdf",
+      "name": "Acas guide: Discipline and grievances at work",
+      "page_date": "Cover date July 2020"
+    },
+    "govuk_disc_hearings": {
+      "url": "https://www.gov.uk/disciplinary-procedures-and-action-at-work/disciplinary-hearings",
+      "name": "GOV.UK: Disciplinary procedures and action against you at work, disciplinary hearings",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_disc_how": {
+      "url": "https://www.gov.uk/disciplinary-procedures-and-action-at-work/how-disciplinary-procedures-work",
+      "name": "GOV.UK: Disciplinary procedures and action against you at work, how disciplinary procedures work",
+      "page_date": "No date shown on the page"
+    },
+    "leg_era1999_hearings": {
+      "url": "https://www.legislation.gov.uk/ukpga/1999/26/crossheading/disciplinary-and-grievance-hearings",
+      "name": "legislation.gov.uk: Employment Relations Act 1999, sections 10 to 15, disciplinary and grievance hearings",
+      "page_date": "Latest available (revised) version, read 1 December 2026"
     }
   },
   "unfair_dismissal": {
@@ -2370,6 +2405,43 @@
       "Any planned change to written statements. Neither guide mentions the Employment Rights Act 2025.",
       "Which countries the rules cover. Neither guide says. This site covers England, Scotland and Wales.",
       "What agencies must give agency workers. GOV.UK says there are special rules and has a separate page on them, which we have not covered here."
+    ]
+  },
+  "accompanied": {
+    "_read": "Read on 1 December 2026 through page-reading helpers: the Acas pages on the disciplinary hearing (last updated 4 December 2025), the grievance meeting (21 May 2024), investigation meetings (24 June 2026) and preparing for an appeal hearing (14 August 2024); the two sections of the Acas Code of Practice on being accompanied (published 11 March 2015); GOV.UK's pages on disciplinary hearings and how disciplinary procedures work (no date shown); and sections 10 to 15 of the Employment Relations Act 1999 on legislation.gov.uk (latest revised version, 'no known outstanding effects'). The Acas guide 'Discipline and grievances at work' (cover date July 2020) was read word for word only as far as its page 21: its own section on being accompanied and its grievance part came back as a summary, so nothing on the page rests on those parts.",
+    "working_days": 5,
+    "max_weeks_pay": 2,
+    "claim_months": 6,
+    "code_uplift_percent": 25,
+    "quotes": {
+      "who": "Acas: 'By law, an employee or worker has 'the right to be accompanied' at a disciplinary hearing.' GOV.UK: 'You have the right to take someone with you to a disciplinary hearing, but you must tell your employer about this first.' The Act, section 10(1): the right applies where a worker 'is required or invited by his employer to attend a disciplinary or grievance hearing' and 'reasonably requests to be accompanied at the hearing.' Section 13: 'worker' includes 'an agency worker' and 'a home worker'. Section 15: sections 10 to 13 'shall not apply' to people employed by the Security Service, the Secret Intelligence Service or GCHQ. Section 13(1)(d) leaves out members of the naval, military, air or reserve forces.",
+      "which_meetings": "The Act, section 13(4): a disciplinary hearing is a hearing 'which could result in' 'the administration of a formal warning to a worker by his employer', 'the taking of some other action in respect of a worker by his employer', or the confirmation of a warning issued or other action taken. Section 13(5): a grievance hearing is 'a hearing which concerns the performance of a duty by an employer in relation to a worker.' Acas, grievance meeting: the right 'applies when the grievance is about an employer breaching a legal or contractual duty.' If the employer is unsure, 'it's good practice to allow the employee to be accompanied.' Acas, appeals: 'an employee or worker can bring a 'companion' (relevant person) with them to both disciplinary and grievance appeal hearings.'",
+      "investigation": "Acas: 'In a disciplinary investigation meeting, there is no legal right to be accompanied. But it's good practice for employers to allow it.' Code, paragraph 7: 'Although there is no statutory right for an employee to be accompanied at a formal investigatory meeting, such a right may be allowed under an employer's own procedure.' Acas guide (read word for word): 'If it becomes apparent that formal disciplinary action may be needed then this should be dealt with at a formal hearing at which the statutory right to be accompanied will apply.' 'Be careful that any informal action does not turn into formal disciplinary action, as this may unintentionally deny certain rights, such as the right to be accompanied.'",
+      "companion": "The Act, section 10(3): a person employed by a trade union of which he is an official; an official of a union that has 'reasonably certified in writing' him as having experience of, or training in, acting as a worker's companion; or 'another of the employer's workers.' Section 10(2A): the employer 'must permit the worker to be accompanied at the hearing by one companion who' is 'chosen by the worker'. Code, paragraphs 14 and 36: 'Employers must agree to a worker's request to be accompanied by any companion from one of these categories'. GOV.UK: 'Your companion can be either:' 'a colleague', 'a trade union representative', 'a trade union official'.",
+      "others": "GOV.UK: 'If a colleague cannot go with you and you're not in the union' 'you can ask to bring a family member or a Citizens Advice worker.' 'However, your employer does not have to agree to this unless your employment contract says they must.' Acas, disciplinary hearing: employers 'might allow' others, 'For example, a partner or legal representative.' Acas pages say the employer must make reasonable adjustments for a disabled person, with examples of a support worker or someone with knowledge of the disability and its effects. Acas, grievance meeting: 'arrange for an interpreter if the employee has difficulty speaking English.'",
+      "asking": "Acas, disciplinary hearing: they 'must make a 'reasonable request''; tell the employer the companion's name and whether they are someone they work with or a trade union representative, and give enough notice. Acas, appeals: tell the employer 'as soon as possible who you want to be your companion'. Code, paragraphs 15 and 37: a request 'does not have to be in writing or within a certain time frame', but the worker 'should provide enough time for the employer to deal with the companion's attendance.' Acas guide (word for word): the notification should 'advise of the right to be accompanied at the meeting'.",
+      "can_do": "The Act, section 10(2B): the employer must permit the companion to address the hearing to put the worker's case, sum up that case, or respond on the worker's behalf to any view expressed, and to confer with the worker during the hearing. Section 10(2C): the employer does not have to permit the companion to answer questions on the worker's behalf, to address the hearing if the worker says he does not want that, or to use those powers in a way that prevents the employer explaining its case or others making their contribution. Code: 'put and sum up the worker's case', 'respond on behalf of the worker to any views expressed', 'confer with the worker during the hearing'; not 'answer questions on the worker's behalf', 'address the hearing if the worker does not wish it' or 'prevent the employer from explaining their case'. Acas, disciplinary hearing and appeals: the employer 'might agree' to the companion answering questions, but 'this is not a legal requirement.' Acas pages: the companion can take notes. GOV.UK: 'present and/or sum up your case and say things to support your case'; 'speak to you during the hearing'; 'Your companion cannot answer questions on your behalf.'",
+      "postpone": "The Act, section 10(4): if the chosen companion 'will not be available at the time proposed for the hearing by the employer' and the worker proposes an alternative time, the employer 'must postpone the hearing to the time proposed by the worker.' Section 10(5): the alternative time must be 'reasonable' and 'fall before the end of the period of five working days' 'beginning with the first working day after the day proposed by the employer.' Section 13(6): a working day excludes Saturday, Sunday, Christmas Day, Good Friday and bank holidays. Code, paragraphs 16 and 38: the alternative time must be 'both reasonable and not more than five working days after the date originally proposed.' Acas guide (word for word): 'The employee may offer a reasonable alternative time, normally within five working days of the original date, if their chosen companion cannot attend.'",
+      "time_off": "The Act, section 10(6): the employer 'shall permit a worker to take time off during working hours' to accompany another of the employer's workers. Section 10(7) applies parts of the Trade Union and Labour Relations (Consolidation) Act 1992 to that time off. Those parts were not read, so the page does not say whether the time off is paid.",
+      "protection": "The Act, section 12: a worker has the right 'not to be subjected to any detriment' on the ground that he exercised or sought to exercise the right, or accompanied or sought to accompany another worker. A worker dismissed for that reason is treated as unfairly dismissed, and section 12(4) says the qualifying period 'shall not apply.' GOV.UK: 'Your companion cannot be disciplined for supporting you.'",
+      "refused": "The Act, section 11: a worker may complain to an employment tribunal that the employer 'has failed, or threatened to fail,' to comply. Time limit: 'before the end of the period of six months beginning with the date of the failure or threat' (the word 'six' in force from 1 October 2026). If the complaint is well-founded the tribunal 'shall order the employer to pay compensation to the worker of an amount not exceeding two weeks' pay.' A week's pay is subject to the statutory cap. Code foreword: tribunals 'will take the Code into account' and can 'adjust any awards ... by up to 25 per cent' for an unreasonable failure to follow it. GOV.UK: 'Your employer does not have to follow the Acas (Advisory, Conciliation and Arbitration Service) code.' 'However, if they do not and you win an employment tribunal against them, you could get a larger payout.'",
+      "countries": "legislation.gov.uk marks sections 10 to 15 'E+W+S' (England, Wales and Scotland). GOV.UK: 'Northern Ireland has different ways of solving workplace disputes.'"
+    },
+    "where_the_pages_differ": [
+      "Grievance meetings. The Acas page on investigations says the right covers 'any meetings' in a grievance procedure. The Acas page on the grievance meeting and the Code say it applies when the grievance is about a duty the employer owes the worker.",
+      "Union representatives. GOV.UK lists 'a trade union representative' and 'a trade union official'. The Act and the Code say a representative who is not employed by the union must be certified by the union as having experience or training to act as a companion.",
+      "Answering questions for you. GOV.UK says: 'Your companion cannot answer questions on your behalf.' Acas says the employer might agree to it, but 'this is not a legal requirement.'",
+      "Who else might come. GOV.UK names a family member or a Citizens Advice worker. Acas names a partner or a legal representative. Both say it is up to the employer.",
+      "Counting the 5 working days. The Code says 'not more than five working days after the date originally proposed'. The Act counts 5 working days beginning with the first working day after the day the employer proposed. The Acas guide of July 2020 says 'normally within five working days of the original date'.",
+      "What GOV.UK covers. The GOV.UK pages we read are about disciplinary hearings and say nothing about grievance meetings."
+    ],
+    "official_pages_do_not_say": [
+      "Whether a colleague is paid for the time. The Act gives a colleague the right to time off during working hours to be a companion, and points to other legislation for the rest, which we did not read.",
+      "Whether a colleague or union representative has to say yes. The pages we read in full do not say.",
+      "What makes a request 'reasonable'. The Act and the Code use the word without a list.",
+      "The bank holidays to leave out when counting working days. The Act only says bank holidays do not count, so our tool counts Monday to Friday and leaves out Christmas Day.",
+      "When the updated Acas Code will start. Acas consulted on an updated Code in 2026 and said it expected it to come into effect in 2027. This page uses the Code in force today.",
+      "The rules in Northern Ireland. GOV.UK says Northern Ireland has different ways of solving workplace disputes."
     ]
   }
 }

@@ -115,6 +115,7 @@ def sources_html(keys):
 
 ALL_PAGES = [
     ("martyns-law-standard-tier-what-to-do/", "Martyn's Law standard tier: what a venue for 200 to 799 people will have to do"),
+    ("martyns-law-enhanced-tier-what-to-do/", "Martyn's Law enhanced tier: what venues and events for 800 or more people will have to do"),
     ("martyns-law-how-to-count-people/", "Martyn's Law: how to work out how many people your venue holds"),
     ("martyns-law-start-date/", "When does Martyn's Law start? The date, and what to do before it"),
     ("martyns-law-village-halls-and-community-centres/", "Martyn's Law for village halls and community centres"),
@@ -252,6 +253,7 @@ home_body = f"""<h1>Does Martyn's Law cover my venue?</h1>
 <h2 id="guides">Guides</h2>
 <div class="tools">
 <a href="martyns-law-standard-tier-what-to-do/"><b>Standard tier: what to do</b>The two duties, the four procedures in plain words, who is responsible when a hall is hired out, and the largest penalties.</a>
+<a href="martyns-law-enhanced-tier-what-to-do/"><b>Enhanced tier: what to do</b>For 800 or more: the four added duties, the compliance document, the senior individual and the largest penalties.</a>
 <a href="martyns-law-how-to-count-people/"><b>How to count people</b>Who counts, which days count, beer gardens and land outside, and what "from time to time" means.</a>
 <a href="martyns-law-village-halls-and-community-centres/"><b>Village halls and community centres</b>The Home Office's two hall examples, how to count, and who is responsible when the hall is hired out.</a>
 <a href="martyns-law-churches-and-places-of-worship/"><b>Churches and places of worship</b>Always the standard tier, however large. Hired concerts, and who is responsible.</a>
@@ -641,7 +643,7 @@ ev_body = f"""<h1>Martyn's Law for events: fetes, fairs, concerts and festivals<
 <h2 id="who">Who is responsible for a qualifying event</h2>
 <p>The guidance's paragraph 5.35 says "{e(Q["e_rp"])}"</p>
 <p>In its village hall example (paragraph 6.5), a private company hires the hall for a one-off ticketed fundraiser that meets all the tests. "{e(Q["e_enhanced_do"])}" The hall's management committee stays responsible for the hall outside the event. Places of worship are different: an event there is never a qualifying event. See our <a href="../martyns-law-churches-and-places-of-worship/">places of worship</a> page.</p>
-<p>We have not yet read the guidance's chapters on what the enhanced duties ask in detail, so they are not described here.</p>
+<p>What the enhanced duties add is set out on our <a href="../martyns-law-enhanced-tier-what-to-do/">enhanced tier</a> page.</p>
 <h2 id="start">A simple way to check your event</h2>
 <p>This list is ours, not the government's:</p>
 <ol>
@@ -663,6 +665,96 @@ ev_faq = [
 guide("martyns-law-events-fetes-fairs-concerts-and-festivals/", "Martyn's Law for events: fetes, fairs, concerts and festivals",
       f"Is your fete, fair, concert or festival covered by Martyn's Law? The six tests for events: {T['event_from']} at the same time, open to the public, and a check on entry.",
       ev_body, ev_faq, ["guidance", "ho_factsheet", "sia_tools_news"])
+
+# ---------- Enhanced tier ----------
+EN_FACTS = facts_dl([("Who it is for", f"Premises where {HI} or more people may be present, and qualifying events"), ("On top of", "Everything the standard tier asks"),
+                     ("Largest penalty", f"£{PEN['enhanced_max_gbp'] // 1000000} million, or {PEN['enhanced_percent']}% of worldwide revenue if that is more"),
+                     ("Starts", f"Expected {EXPECTED}. No exact day yet")])
+en_body = f"""<h1>Martyn's Law enhanced tier: what venues and events for {HI} or more people will have to do</h1>
+<p class="lead">Premises where {HI} or more people may be present, and big ticketed events, are in Martyn's Law's enhanced tier. They have everything the standard tier asks, and four more duties. This page sets those out in plain words from the Home Office's statutory guidance, chapter 8. Read on {CHECKED}.</p>
+{EN_FACTS}
+<div class="note"><b>Not in force yet.</b> Nothing on this page has to be done today. The law is expected to start in {e(EXPECTED)}. Places of worship, childcare, schools and further education colleges stay in the standard tier however large they are.</div>
+<h2 id="who">Who is in the enhanced tier</h2>
+<ul>
+<li><b>Premises</b> where {HI} or more people may be present at the same time, if they have one of the uses listed in the Act and are not one of the four kinds that always stay standard. See <a href="../martyns-law-how-to-count-people/">how to count people</a> and the <a href="../">checker</a>.</li>
+<li><b>Qualifying events</b>: events that meet the six tests, including {T["event_from"]} or more people at the same time and a check on entry. See our <a href="../martyns-law-events-fetes-fairs-concerts-and-festivals/">events</a> page.</li>
+</ul>
+<h2 id="first">The standard tier duties come first</h2>
+{says("The statutory guidance says (paragraph 8.1)", "en_must_meet")}
+<p>Chapter 7 is the standard tier: telling the regulator, and having procedures in place. See our <a href="../martyns-law-standard-tier-what-to-do/">standard tier</a> page.</p>
+<h2 id="added">The four added duties</h2>
+<p>The guidance (paragraph 8.1) says "{e(Q["en_additionally"])}"</p>
+<ol>
+<li>"{e(Q["en_list_measures"])}"</li>
+<li>"{e(Q["en_list_document"])}"</li>
+<li>"{e(Q["en_list_senior"])}"</li>
+<li>"{e(Q["en_list_cooperate"])}"</li>
+</ol>
+<h2 id="measures">1. Public protection measures, in four areas</h2>
+<p>The guidance's summary of chapter 8 says those responsible "{e(Q["en_rp"])}"</p>
+{says("It goes on", "en_four")}
+<ul>
+<li><b>Monitoring.</b> "{e(Q["en_monitor"])}"</li>
+<li><b>Movement.</b> "{e(Q["en_movement"])}"</li>
+<li><b>Physical safety and security.</b> "{e(Q["en_physical"])}"</li>
+<li><b>Security of information.</b> "{e(Q["en_info"])}"</li>
+</ul>
+<p>The guidance gives examples for each area. We do not repeat them here: read them in {a("guidance", "the statutory guidance itself")} (chapter 8), and use the free material on <a href="{e(LINKS["protectuk_resources"])}" rel="noopener">ProtectUK</a>.</p>
+<h3>"Appropriate" and "reasonably practicable"</h3>
+{says("The guidance says (paragraph 8.18)", "en_appropriate")}
+{says("And (paragraph 8.19)", "en_proportionate")}
+<p>Our reading: the law does not ask every large venue for the same list. It asks for what suits that place, as far as is proportionate to its circumstances and the resources it has.</p>
+{says("The summary also says", "en_training")}
+<h2 id="document">2. A compliance document, sent to the regulator</h2>
+<p>The guidance (paragraph 8.57) says the responsible person "{e(Q["en_doc_record"])}"</p>
+<ul>
+<li>"{e(Q["en_doc_1"])}"</li>
+<li>"{e(Q["en_doc_2"])}"</li>
+<li>"{e(Q["en_doc_3"])}"</li>
+</ul>
+<p>The regulator is the Security Industry Authority (SIA). On the form this document takes, the guidance (paragraph 8.56) says: "{e(Q["en_doc_guidance"])}" We had not seen that guidance on {CHECKED}.</p>
+{says("Paragraph 8.66 says", "en_review")}
+<p>It lists points when a review could happen:</p>
+<ul>
+<li>"{e(Q["en_rev_1"])}"</li>
+<li>"{e(Q["en_rev_2"])}"</li>
+<li>"{e(Q["en_rev_3"])}"</li>
+<li>"{e(Q["en_rev_4"])}"</li>
+</ul>
+<p>Paragraph 8.67 says "{e(Q["en_secure"])}", so that it does not help anyone planning harm.</p>
+<h2 id="senior">3. A senior individual, where the responsible person is an organisation</h2>
+<p>Where the responsible person is a company or organisation rather than one person, the guidance (paragraph 6.8) says "{e(Q["en_senior"])}"</p>
+{says("Paragraph 6.9 says", "en_delegate")}
+{says("It adds", "en_same")}
+<p>On what that means for the senior individual, paragraph 8.74 says "{e(Q["en_liability"])}". But where a company or organisation commits an offence under the Act, it says "{e(Q["en_prosecute"])}"</p>
+<h2 id="cooperate">4. Others who control part of the place must help</h2>
+{says("The guidance says (paragraph 8.68)", "en_cooperate")}
+<p>Our reading: a landlord, a caterer or a company that runs part of a site may have to play its part, even though it is not the responsible person.</p>
+<h2 id="penalties">The largest penalties</h2>
+<p>The Act sets the largest penalty for enhanced duty premises or a qualifying event at £{PEN["enhanced_max_gbp"] // 1000000} million, or {PEN["enhanced_percent"]}% of qualifying worldwide revenue if that is more (section 18). The largest daily penalty is {money(PEN["enhanced_daily_max_gbp"])} (section 19). For comparison, the standard tier's largest penalty is {money(PEN["standard_max_gbp"])}.</p>
+<h2 id="start">What to do before it starts</h2>
+<p>This list is ours, not the government's:</p>
+<ol>
+<li>Check that the place really is in the enhanced tier: count the most people who may be there at the same time, as the guidance asks, with the <a href="../">checker</a> and the <a href="../martyns-law-how-to-count-people/">counting guide</a>.</li>
+<li>Work out who the responsible person is, and if that is an organisation, who would be its senior individual.</li>
+<li>List anyone else who controls part of the place, such as a landlord or a company that runs part of the site.</li>
+<li>Read chapter 8 of the statutory guidance in full, and watch for the regulator's guidance on the compliance document.</li>
+<li>Get the standard tier steps right first: they apply to the enhanced tier too.</li>
+</ol>
+<h2 id="free">Free official help</h2>
+{FREE_HELP}
+{says("The Home Office's factsheet says", "ho_consultants")}"""
+en_faq = [
+    ("What is the enhanced tier of Martyn's Law?", f"The tier for premises where {HI} or more people may be present, and for qualifying events. On top of the standard tier duties, the responsible person must put appropriate public protection measures in place, so far as is reasonably practicable, keep a compliance document and send it to the regulator, and, if the responsible person is an organisation, name a senior individual."),
+    ("Do churches with 800 or more people have to meet the enhanced tier?", "No. Places of worship, childcare, schools and further education colleges stay in the standard tier however many people they hold."),
+    ("What are the four public protection measures?", "The statutory guidance says they are in relation to monitoring, movement, physical safety and security, and security of information."),
+    ("What goes in the compliance document?", "A statement of the procedures in place, a statement of the measures in place or planned, and an assessment of how they are expected to reduce harm and vulnerability. The guidance says the SIA will publish specific guidance on it."),
+    ("Is the senior individual personally fined?", "The statutory guidance says the senior individual is not personally liable for a penalty notice for the responsible person's failure. But where an organisation commits a criminal offence under the Act, senior people may also be prosecuted if it was committed with their consent or connivance, or because of their neglect."),
+    ("What is the largest fine in the enhanced tier?", f"The Act sets it at £{PEN['enhanced_max_gbp'] // 1000000} million, or {PEN['enhanced_percent']}% of qualifying worldwide revenue if that is more, with a largest daily penalty of {money(PEN['enhanced_daily_max_gbp'])}."),
+]
+guide("martyns-law-enhanced-tier-what-to-do/", f"Martyn's Law enhanced tier: what venues and events for {HI} or more people will have to do",
+      f"What Martyn's Law's enhanced tier adds for venues of {HI} or more and big events: the four added duties, the compliance document, the senior individual and the largest penalties.",
+      en_body, en_faq, ["guidance", "act_s18", "act_s19", "sia_role", "ho_factsheet"])
 
 # ---------- Sitemap ----------
 urls = [""] + [p for p, _ in ALL_PAGES]

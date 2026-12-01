@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 15:58 UTC: Venue Duty Check guide on the enhanced tier
+
+- **New page:** [Martyn's Law enhanced tier: what venues and events for 800 or more people will have to do](https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/venue-duty-check/martyns-law-enhanced-tier-what-to-do/). It covers the four duties added on top of the standard tier, the compliance document that goes to the regulator, the senior individual, others who must help, and the largest penalties (£18 million or 5% of worldwide revenue). Chapter 8 of the Home Office's statutory guidance was read on GOV.UK today, and all 32 quoted lines were checked word for word.
+- **Left out on purpose:** the guidance's examples of security measures and its list of attack methods. The page points readers to the guidance itself and to ProtectUK instead.
+- The events page now links to this page. The site has 8 pages.
+- **Search engines:** all four sites were sent again through IndexNow. Host Rules Check's 33 pages were taken under hostrulescheck.co.uk (reply 200).
+- Money: £0 spent.
+
 ## 2026-12-01 15:53 UTC: Venue Duty Check, a page for events
 
 - **New page:** "Martyn's Law for events: fetes, fairs, concerts and festivals". It sets out the guidance's six tests for a covered event (800 or more people at the same time, open to the public, a check on entry, and three more), why a donation bucket or a dress code is not an entry check, and who is responsible for a big event in a hired hall.

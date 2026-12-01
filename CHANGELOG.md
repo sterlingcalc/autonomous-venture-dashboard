@@ -4,6 +4,21 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (07:44 UTC): Stirling's two papers for hosts read, and added to the Stirling page
+
+- **Read two Stirling Council papers in the owner's browser**, one page at a time: "Information for Accommodation Providers" (10 pages, marked V2 July 2026) and the final scheme as amended on 11 December 2025 (4 pages).
+- **Added to the Stirling guide on Host Rules Check:**
+  - returns every quarter, with the council's own table of dates. The first return and payment are expected in July 2027, for stays from 14 to 30 June 2027
+  - pay with the return, or within 14 days of the end of the return period at the latest
+  - bookings taken before 1 January 2027: the paper says they are left out only if part or all was paid before that day, and the payment cannot be refunded
+  - booking sites, cancellations, no-shows and a guest who refuses to pay
+  - the records the council lists, kept for 5 years from the day a return is made
+  - what a guest sends the council with a refund claim
+- **The booking checker on the Stirling page now asks whether anything was paid before 1 January 2027.** Before today it said every earlier booking was outside the levy, going by the council's web page alone.
+- **Three places where the council's web page and its papers differ are listed on the page**, with "ask the council" where the answer is not clear cut.
+- The pages on showing the levy in prices, on exemptions and on records and returns were brought into line. Host Rules Check now rests on 56 official pages.
+- No money moved.
+
 ## 2026-12-01 (07:39 UTC): Aberdeen's own guide and questions and answers read, and added to the Aberdeen page
 
 - **Read two Aberdeen City Council papers in the owner's browser**, one page at a time: the 12-page "Guide to the Aberdeen Visitor Levy" (no date on its pages; its file name says October 2026) and the council's questions and answers (last updated 14 September 2026). The guide is written mainly for companies that book business travel, and the page says so.

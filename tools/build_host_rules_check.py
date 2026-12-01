@@ -501,15 +501,29 @@ ST_P = {
     "name": "Stirling", "live": False, "start": ST["start"], "from": ST["bookings_from"], "cap": None, "capLine": "",
     "rateLine": "The levy is 3%, charged before VAT, and you collect it for every night. Stirling Council says providers cannot apply exemptions when the guest books or pays: a guest who is exempt, or who has paid for 7 nights of a longer booking, claims a refund from the council.",
     "ask": "If a booking is not clear cut, ask Stirling Council.",
-    "early": {"none": ["", "No levy on this booking, going by the council's wording", ["Stirling Council says the levy will apply for overnight stays on or after 14 June 2027 for bookings made on or after 1 January 2027. This one was made before that day.", "The council's page does not say more about earlier bookings."]]}}
+    "paidQ": "Was any payment for it, in part or in full, made before 1 January 2027?",
+    "early": {
+        "yes": ["", "No levy on this booking, going by the council's paper for hosts", ["Stirling Council's Information for Accommodation Providers (V2, July 2026) says bookings paid for in part or in full before 1 January 2027, for stays on or after 14 June 2027, are exempt from the levy.", "It says the booking must give specific dates, a precise number of rooms and a stated room price per night, and the payment must be a tangible amount, directly attributable to the accommodation and non-refundable. Keep the proof: the council says it may ask for it."]],
+        "no": ["warn", "Ask the council about this one", ["The council's web page says the levy applies to bookings made on or after 1 January 2027. This one was made before that day.", "But its Information for Accommodation Providers (V2, July 2026) says bookings made before 1 January 2027 are not liable provided payment in full or part has been made. Nothing was paid on this one before that day, so the two do not give the same answer."]],
+        "unsure": ["warn", "It depends on whether a payment was made before 1 January 2027", ["The council's Information for Accommodation Providers (V2, July 2026) says bookings made before 1 January 2027 are not liable provided payment in full or part has been made, and that the payment must be non-refundable.", "If nothing was paid before that day, ask the council."]],
+        "none": ["warn", "Ask the council about this one", []]}}
 st_body = f"""<h1>Stirling visitor levy: what hosts must do before {day(ST["start"])}</h1>
 <p class="lead">Stirling's visitor levy starts on {day(ST["start"])}. At {ST["rate_percent"]}% before VAT it is the lowest of the five rates on VisitScotland's list of approved schemes. You collect it for every night, and a guest on a long booking can claim it back from the council after {ST["refund_after_paid_nights"]} paid nights. Bookings made from {day(ST["bookings_from"])} count.</p>
-{facts_dl([("Rate", "3%, charged before VAT"), ("Starts", day(ST["start"])), ("Bookings that count", "Made on or after " + day(ST["bookings_from"])), ("Long stays", "Guests can claim back after 7 paid nights"), ("What you keep", "3% of the levy, towards your costs"), ("Records", "Keep for 5 years")])}
+{facts_dl([("Rate", "3%, charged before VAT"), ("Starts", day(ST["start"])), ("Bookings that count", "Made on or after " + day(ST["bookings_from"]) + ". For earlier ones, see below"), ("Long stays", "Guests can claim back after 7 paid nights"), ("What you keep", "3% of the levy, towards your costs"), ("Returns", "Every quarter, the first in July 2027"), ("Records", "Keep for 5 years")])}
 {booking_tool(ST_P)}
 <h2 id="when">When it starts and which bookings count</h2>
 {says(ST_C, SQ["start_rule"])}
+<p>The council has also put out two papers, both read for this page on {CHECKED}: its {a("stirling_providers_pdf", "Information for Accommodation Providers")} (a 10-page PDF marked V2 July 2026) and the {a("stirling_scheme_pdf", "final scheme")} as amended on 11 December 2025 (a 4-page PDF). The first says of itself: "{e(SQ["ip_not_advice"])}"</p>
+<h3 id="early-bookings">Bookings taken before {day(ST["bookings_from"])}</h3>
+<p>The Information for Accommodation Providers says: "{e(SQ["ip_early"])}"</p>
+<p>Under "Advance Bookings and reservations" it says: "{e(SQ["ip_advance"])}" It says the booking or contract must specify:</p>
+{ul(ST["advance_booking_must_specify"])}
+<p>And that the payment or deposit must be:</p>
+{ul(ST["advance_payment_must_be"])}
+<div class="note"><b>Not clear cut:</b> an early booking with nothing paid before {day(ST["bookings_from"])}, or with only a deposit the guest can have back. The council's web page and its paper for hosts do not give the same answer (see <a href="#differ">where the official pages differ</a>). Ask the council.</div>
 <h2 id="charged-on">What the 3% is charged on</h2>
 {says(ST_C, SQ["rate"])}
+<p>The Information for Accommodation Providers adds: "{e(SQ["ip_vat"])}"</p>
 <p>{e(ST["council_example"])}</p>
 <p>The council says the levy applies to the accommodation only, and not to:</p>
 {ul(ST["left_out_of_the_sum"])}
@@ -517,6 +531,9 @@ st_body = f"""<h1>Stirling visitor levy: what hosts must do before {day(ST["star
 <p>The council says the levy cannot vary by type of accommodation, so it applies to all kinds, including:</p>
 {ul(ST["covered"])}
 {says(ST_C, SQ["whole_area"])}
+<p>Small hosts are covered. The Information for Accommodation Providers says: "{e(SQ["ip_small"])}"</p>
+<p><b>Caravan sites.</b> The final scheme says: "{e(SQ["sc_pitches"])}"</p>
+<p><b>If you do not charge for the stay.</b> The final scheme says: "{e(SQ["sc_no_charge"])}"</p>
 <h2 id="who-does-not-pay">Who does not pay, and how they get it back</h2>
 <p><b>You do not decide who is exempt.</b> {ST_C}: "{e(SQ["no_host_exemptions"])}" It adds: "{e(SQ["host_pays_if_not_charged"])}"</p>
 <p>The council's exemptions page says the levy is not charged at all for:</p>
@@ -528,18 +545,50 @@ st_body = f"""<h1>Stirling visitor levy: what hosts must do before {day(ST["star
 {ul(ST["long_stay_conditions"])}
 <p>It gives the example of a worker who books Monday to Thursday each week for 6 weeks in one booking. It says separate bookings, stays across more than one property and large gaps between stays do not count.</p>
 <p>{e(ST["refund_appeal"])}</p>
+<h3>What the guest sends the council</h3>
+<p>The final scheme lists the evidence a guest must send with a claim:</p>
+{ul(ST["refund_evidence"])}
+<p>It says: "{e(SQ["sc_refund_time"])}" The Information for Accommodation Providers adds: "{e(SQ["ip_carer"])}"</p>
+<p>The final scheme gives one case that works differently: "{e(SQ["sc_council_paid"])}"</p>
+<p>On why hosts are kept out of it, the council says: "{e(SQ["ip_policy"])}"</p>
 <p>{e(ST["charity_exemption"])}</p>
 <h2 id="what-to-do">What you must do as a host</h2>
 <ul>
 <li><b>Put the levy in the advertised price.</b> "{e(SQ["price_shown"])}"</li>
-<li><b>Collect it when the guest books or pays, for every night.</b> "{e(SQ["collect"])}"</li>
+<li><b>Collect it when the guest books or pays, for every night.</b> "{e(SQ["collect"])}" On the timing, the Information for Accommodation Providers says: "{e(SQ["ip_when"])}" It lists these choices: {"; ".join(x.lower() for x in ST["when_to_charge_options"])}. Whichever you choose: "{e(SQ["ip_price"])}"</li>
 <li><b>Keep your 3%.</b> "{e(SQ["keep"])}" The council's example: "{e(SQ["keep_example"])}" It says the national service works this out for you.</li>
-<li><b>Report and pay through the national service.</b> The council says hosts will use the national platform built by the Improvement Service to report the levy and pay it over, and that the platform works out the amount due.</li>
+<li><b>Report and pay through the national service, every quarter.</b> The council says hosts will use the national platform built by the Improvement Service to report the levy and pay it over, and that the platform works out the amount due. The dates are <a href="#returns">below</a>.</li>
 <li><b>Keep records for 5 years.</b> "{e(SQ["records"])}" The council lists details of the chargeable transactions, and records of payments and receipts for them.</li>
 </ul>
+<h2 id="returns">Returns and payment</h2>
+<p>The Information for Accommodation Providers says: "{e(SQ["ip_returns"])}". And: "{e(SQ["ip_free"])}"</p>
+<div class="tablewrap"><table style="min-width:0">
+<thead><tr><th>For stays between</th><th>Send the return</th></tr></thead>
+<tbody>
+{"".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in r) + "</tr>" for r in ST["submission_periods"]["rows"])}
+</tbody></table></div>
+<p>"{e(SQ["ip_first"])}"</p>
+<p><b>Paying.</b> "{e(SQ["ip_pay"])}" The final scheme puts it more tightly: "{e(SQ["sc_returns"])}" So plan to pay when you send the return.</p>
+<p><b>Signing up.</b> "{e(SQ["ip_signup"])}"</p>
+<h2 id="booking-sites">Booking sites, and selling direct</h2>
+<p>The Information for Accommodation Providers says: "{e(SQ["ip_ota"])}"</p>
+<p>And: "{e(SQ["ip_direct"])}"</p>
+<h2 id="cancellations">Cancellations, no-shows and a guest who will not pay</h2>
+<p>"{e(SQ["ip_due"])}"</p>
+<ul>
+<li><b>A cancelled booking or a no-show.</b> "{e(SQ["ip_cancel"])}"</li>
+<li><b>A guest who refuses to pay the levy.</b> "{e(SQ["ip_refusal"])}"</li>
+</ul>
+<h2 id="records">Records</h2>
+<p>The Information for Accommodation Providers says: "{e(SQ["ip_records"])}" It gives the period as "{e(SQ["ip_records_from"])}", and lists:</p>
+{ul(ST["records_to_keep"])}
+<p>If a booking site or agent collects the levy and sends returns for you: "{e(SQ["ip_third_party"])}"</p>
 <h2 id="penalties">Penalties</h2>
 {says(ST_C, SQ["penalties"])}
-{not_said(ST, "The council's page")}"""
+<p>The Information for Accommodation Providers says: "{e(SQ["ip_penalties"])}"</p>
+<h2 id="changes">If the scheme changes</h2>
+<p>The final scheme says the council will review the scheme every three years, and: "{e(SQ["sc_review"])}" It counts a bigger area, a higher rate or the removal of an exemption as significant.</p>
+{not_said(ST, "The council's pages and its two papers")}"""
 st_faq = [
     ("When does the Stirling visitor levy start?", f"Stirling Council says it will apply for overnight stays on or after {day(ST['start'])}, for bookings made on or after {day(ST['bookings_from'])}, and all year round from then."),
     ("How much is the Stirling visitor levy?", "The council has approved a 3% levy, charged before VAT. The levy itself is treated as income and so is liable for VAT."),
@@ -548,10 +597,13 @@ st_faq = [
     ("Can I leave the levy off for a guest who says they are exempt?", "No. The council says accommodation providers cannot apply exemptions at the point of booking or payment, and that a provider who does not charge the levy will have to pay it themselves and will not be refunded."),
     ("Can I keep any of the levy?", "Yes. The council says accommodation providers can retain 3% of the collected levy for transaction costs and administration."),
     ("Can I add the levy at check-out?", "Not as a surprise. The council says the levy must be included in the final price advertised to customers and cannot be added afterwards. It is up to you whether to show it as a separate line on the bill."),
-    ("How long must I keep records?", "The council says accommodation providers should retain records for 5 years."),
+    ("How long must I keep records?", "The council says accommodation providers should retain records for 5 years. Its Information for Accommodation Providers gives this as 5 years from the date on which a return is made."),
+    ("When is the first Stirling visitor levy return due?", "Stirling Council's Information for Accommodation Providers (V2, July 2026) says the council expects the first return and payment to be made in July 2027, for stays from 14 June to 30 June 2027. After that returns are quarterly."),
+    ("I took a Stirling booking before 1 January 2027. Does the levy apply?", "The council's Information for Accommodation Providers says bookings made before 1 January 2027 are not liable provided payment in full or part has been made, and that the payment must be a tangible amount, directly attributable to the accommodation and non-refundable. If nothing was paid before that day, ask the council."),
+    ("What happens to the levy if a Stirling guest cancels or does not turn up?", "The council's Information for Accommodation Providers says that where a cancellation occurs on a booking that is pre-paid in advance, the business should refund the levy to the visitor and not remit it to the council, and that no-shows should be treated in the same way."),
 ]
 guide("stirling-visitor-levy/", "Stirling visitor levy for hosts: 3% from 14 June 2027, exemptions and refunds",
-      "Plain guide for Stirling hosts and short-term let owners: the 3% visitor levy from 14 June 2027, bookings from 1 January 2027, refunds after 7 nights, local exemptions and the 3% you keep. Free booking checker.",
+      "Plain guide for Stirling hosts and short-term let owners: the 3% visitor levy from 14 June 2027, bookings from 1 January 2027, return dates, refunds after 7 nights, local exemptions and the 3% you keep. Free booking checker.",
       st_body, st_faq, ST["sources"], booking_js(ST_P))
 
 # ---------- West Dunbartonshire ----------
@@ -1208,7 +1260,7 @@ sl_body = f"""<h1>Showing the visitor levy in your prices, on booking sites and 
 <tr><td><a href="../edinburgh-visitor-levy/">Edinburgh</a></td><td>The council's guide repeats the national wording: "{e(EQ["price_shown"])}". It also says: "{e(EQ["no_billing_rules"])}"</td></tr>
 <tr><td><a href="../glasgow-visitor-levy/">Glasgow</a></td><td>The council's User Guide (October 2025) says: "{e(GQ["ug_advise"])}" It gives no layout for a bill.</td></tr>
 <tr><td><a href="../aberdeen-visitor-levy/">Aberdeen</a></td><td>"{e(AQ["price_shown"])}" The council's {a("aberdeen_faq", "questions and answers")} (14 September 2026) add: "{e(AQ["faq_shown"])}" On bills: "{e(AQ["faq_invoice"])}"</td></tr>
-<tr><td><a href="../stirling-visitor-levy/">Stirling</a></td><td>"{e(SQ["price_shown"])}"</td></tr>
+<tr><td><a href="../stirling-visitor-levy/">Stirling</a></td><td>"{e(SQ["price_shown"])}" The council's {a("stirling_providers_pdf", "Information for Accommodation Providers")} (V2, July 2026) adds: "{e(SQ["ip_direct"])}"</td></tr>
 <tr><td><a href="../west-dunbartonshire-visitor-levy/">West Dunbartonshire</a></td><td>The council's main page and its page for businesses do not say. The page for businesses points hosts to VisitScotland's FAQs.</td></tr>
 <tr><td><a href="../cardiff-visitor-levy/">Cardiff</a></td><td>Wales has its own rules. See the next section.</td></tr>
 </tbody></table></div>
@@ -1241,6 +1293,7 @@ sl_body = f"""<h1>Showing the visitor levy in your prices, on booking sites and 
 </ul>
 <p>Edinburgh's guide notes that "{e(EQ["ota_calc"])}". So look at each site's settings, and check the price a guest is shown there.</p>
 <p>Aberdeen's {a("aberdeen_guide", "Guide to the Aberdeen Visitor Levy")} is plain on commission: "{e(AQ["g_commission"])}"</p>
+<p>Stirling Council describes how it expects booking sites to work: "{e(SQ["ip_ota"])}"</p>
 <p><b>Wales.</b> {WG2}: "{e(WAQ["platform"])}" "{e(WAQ["platform_check"])}"</p>
 <h2 id="vat">VAT and the bill</h2>
 <p><b>Scotland.</b> For a VAT-registered host, {VS}: "{e(SLQ["faq_vat"])}" For a host who is not VAT-registered they add: "{e(SLQ["faq_turnover"])}"</p>
@@ -1252,6 +1305,7 @@ sl_body = f"""<h1>Showing the visitor levy in your prices, on booking sites and 
 <li><b>Scotland.</b> {VS}: "{e(SLQ["faq_refund_vat"])}" They also say: "{e(SLQ["faq_duplicate"])}"</li>
 <li><b>Aberdeen.</b> The council's {a("aberdeen_faq", "questions and answers")} (14 September 2026) say: "{e(AQ["faq_cancel"])}"</li>
 <li><b>Glasgow.</b> The council's User Guide (October 2025) says: "{e(GQ["ug_cancel"])}"</li>
+<li><b>Stirling.</b> The council's Information for Accommodation Providers (V2, July 2026) says: "{e(SQ["ip_cancel"])}"</li>
 </ul>
 <h2 id="example">One price, shown two ways</h2>
 <p>A made-up example. A host in Edinburgh who is not VAT-registered lets a flat for 2 nights at £100 a night. The levy is 5% of £200, which is £10. Either of these shows the guest the full price when they book:</p>
@@ -1286,7 +1340,7 @@ guide("showing-the-visitor-levy-in-your-prices/", "Showing the visitor levy in y
 
 # ---------- Exemptions and refunds, side by side ----------
 # Built only from what each place's own section of facts.json already holds. No new facts live here.
-EX_SOURCES = ["edin_exemptions", "edin_guide", "glasgow_visitors", "glasgow_user_guide", "aberdeen_main", "aberdeen_guide", "aberdeen_faq", "stirling_exemptions", "wdc_scheme", "wdc_visitors",
+EX_SOURCES = ["edin_exemptions", "edin_guide", "glasgow_visitors", "glasgow_user_guide", "aberdeen_main", "aberdeen_guide", "aberdeen_faq", "stirling_exemptions", "stirling_providers_pdf", "stirling_scheme_pdf", "wdc_scheme", "wdc_visitors",
               "wales_who_pays", "wales_check", "cardiff_council"]
 five = ", ".join(GL["benefits_that_get_it_back"][:-1]) + " or " + GL["benefits_that_get_it_back"][-1]
 ex_body = f"""<h1>Visitor levy exemptions and refunds: who does not pay, place by place</h1>
@@ -1338,6 +1392,9 @@ ex_body = f"""<h1>Visitor levy exemptions and refunds: who does not pay, place b
 <p>The council's exemptions page says a guest can apply for a refund after 7 paid nights if:</p>
 {ul(ST["long_stay_conditions"])}
 <p>{e(ST["refund_appeal"])}</p>
+<p>The council's {a("stirling_scheme_pdf", "final scheme")} (a PDF, as amended on 11 December 2025) lists what a guest sends with a claim:</p>
+{ul(ST["refund_evidence"])}
+<p>It says: "{e(SQ["sc_refund_time"])}" The council's {a("stirling_providers_pdf", "Information for Accommodation Providers")} (V2, July 2026) adds: "{e(SQ["ip_carer"])}"</p>
 <p>{e(ST["charity_exemption"])}</p>
 <h2 id="west-dunbartonshire">West Dunbartonshire</h2>
 <p>The council's scheme lists these people as exempt:</p>
@@ -1491,7 +1548,7 @@ rr_cols = "\n".join(f'<tr><td class="n">{e(c)}</td><td>{e(n)}</td></tr>' for c, 
 NOT_ON = "Not on the pages we read"
 rr_body = f"""<h1>Visitor levy records and returns: what to keep and when to send it</h1>
 <p class="lead">Charging the levy is half the job. The other half is the paperwork: a record of each stay, and a return to the council or the Welsh Revenue Authority on time. This page puts each place's rules side by side, from the official pages read on {CHECKED}, with a blank record sheet you can use today.</p>
-{facts_dl([("Edinburgh", "A return every 3 months. Keep records 5 years"), ("Glasgow", "A return every quarter, the first in April 2027. Keep records 5 years"), ("Aberdeen", "First return in July 2027. Keep records 5 years"), ("Stirling", "Keep records 5 years"), ("West Dunbartonshire", "First returns in October 2027"), ("Wales", "Keep records 6 years")])}
+{facts_dl([("Edinburgh", "A return every 3 months. Keep records 5 years"), ("Glasgow", "A return every quarter, the first in April 2027. Keep records 5 years"), ("Aberdeen", "First return in July 2027. Keep records 5 years"), ("Stirling", "A return every quarter, the first in July 2027. Keep records 5 years"), ("West Dunbartonshire", "First returns in October 2027"), ("Wales", "Keep records 6 years")])}
 <h2 id="side-by-side">Side by side</h2>
 <div class="tablewrap"><table>
 <thead><tr><th>Place</th><th>How often</th><th>First return</th><th>Time to send it</th><th>Keep records for</th></tr></thead>
@@ -1499,7 +1556,7 @@ rr_body = f"""<h1>Visitor levy records and returns: what to keep and when to sen
 <tr><td class="n"><a href="../edinburgh-visitor-levy/">Edinburgh</a></td><td>Every 3 months, after the period ends</td><td>October 2026, for stays from 24 July to 30 September 2026</td><td>{ED["return_window_days"]} days after the period ends</td><td>{ED["records_years"]} years from the day the return is sent</td></tr>
 <tr><td class="n"><a href="../glasgow-visitor-levy/">Glasgow</a></td><td>Every quarter</td><td>{e(GL["first_return"])}, for stays from {e(GL["first_quarter"]["stays"])}</td><td>{GL["return_window_days"]} days after the period ends, then {GL["payment_window_days"]} days to pay (first quarter, from the council's User Guide)</td><td>{GL["records_years"]} years from the day the return is sent</td></tr>
 <tr><td class="n"><a href="../aberdeen-visitor-levy/">Aberdeen</a></td><td>Every 3 months: July, October, January and April</td><td>{e(AB["first_return"])}, for stays in April, May and June 2027</td><td>{AB["return_window_days"]} days after the period ends</td><td>{AB["records_years"]} years from the day the return is made</td></tr>
-<tr><td class="n"><a href="../stirling-visitor-levy/">Stirling</a></td><td>{NOT_ON}</td><td>{NOT_ON}</td><td>{NOT_ON}</td><td>{ST["records_years"]} years</td></tr>
+<tr><td class="n"><a href="../stirling-visitor-levy/#returns">Stirling</a></td><td>Every quarter</td><td>{e(ST["first_return"])}, for stays from 14 to 30 June 2027</td><td>The month after the quarter ends. Pay with the return, or within {ST["payment_window_days"]} days of the end of that month at the latest</td><td>{ST["records_years"]} years from the day the return is made</td></tr>
 <tr><td class="n"><a href="../west-dunbartonshire-visitor-levy/">West Dunbartonshire</a></td><td>Every 3 months</td><td>{e(WD["first_return"])}</td><td>{NOT_ON}. The levy is paid with the return</td><td>{NOT_ON}</td></tr>
 <tr><td class="n"><a href="../wales-visitor-levy-and-register/">Wales</a>, with <a href="../cardiff-visitor-levy/">Cardiff</a></td><td>Once a year, or every 3 months if the return is over £{WA["yearly_choice_up_to_gbp"]:,}</td><td>By 31 May 2028 for 1 April 2027 to 31 March 2028, if you file once a year</td><td>By {e(WA["yearly_return_by"])} each year, or {WA["quarterly_window_days"]} days after each 3-month period</td><td>{WA["records_years"]} years after you send the return</td></tr>
 </tbody></table></div>
@@ -1525,7 +1582,8 @@ rr_body = f"""<h1>Visitor levy records and returns: what to keep and when to sen
 {ul(RR["edinburgh_records_list"])}
 <p>For a booking made before 1 October 2025 for a stay on or after 24 July 2026, the guide says "{e(RQ["edin_old_bookings"])}" And: "{e(RQ["edin_evidence"])}"</p>
 <p><b>Aberdeen.</b> {AB_C}: "{e(AQ["evidence"])}" Its {a("aberdeen_faq", "questions and answers")} (a PDF last updated 14 September 2026) say: "{e(AQ["faq_records"])}"</p>
-<p><b>Stirling.</b> {ST_C}: "{e(SQ["records"])}"</p>
+<p><b>Stirling.</b> {ST_C}: "{e(SQ["records"])}" Its {a("stirling_providers_pdf", "Information for Accommodation Providers")} (a PDF marked V2 July 2026) says: "{e(SQ["ip_records"])}" It gives the period as "{e(SQ["ip_records_from"])}", and lists:</p>
+{ul(ST["records_to_keep"])}
 <p><b>West Dunbartonshire.</b> {WD_C}: "{e(WQ["records"])}"</p>
 <p><b>Glasgow.</b> The council's {a("glasgow_user_guide", "User Guide for Accommodation Providers")} (a PDF dated October 2025) says: "{e(GQ["ug_records"])}" It lists:</p>
 {ul(GL["records_to_keep"])}
@@ -1560,7 +1618,7 @@ rr_body = f"""<h1>Visitor levy records and returns: what to keep and when to sen
 <li><b>Glasgow.</b> {GL_C}: "{e(GQ["first_return"])}" Its User Guide (October 2025) says: "{e(GQ["ug_quarterly"])}" For the first quarter it gives stays from {e(GL["first_quarter"]["stays"])}, figures sent {e(GL["first_quarter"]["send_figures"])} and payment {e(GL["first_quarter"]["pay"])}, as an indication, and says more will follow once the system design is finalised.</li>
 <li><b>Aberdeen.</b> {AB_C}: "{e(AQ["first_return"])}" Then: "{e(AQ["returns"])}" And: "{e(AQ["window"])}"</li>
 <li><b>West Dunbartonshire.</b> {WD_C}: "{e(WQ["returns"])}" And: "{e(WQ["pay"])}" Its timeline puts the first returns in {e(WD["first_return"])}.</li>
-<li><b>Stirling.</b> The council's pages we read do not give return dates yet.</li>
+<li><b>Stirling.</b> The council's Information for Accommodation Providers (V2, July 2026) says: "{e(SQ["ip_first"])}" After that the return for each quarter is sent in the month that follows it: October, January and April. On paying: "{e(SQ["ip_pay"])}"</li>
 </ul>
 <h2 id="wales">Wales: what to keep</h2>
 <p>{WRK}: "{e(RQ["wales_all_stays"])}" It goes on: "{e(RQ["wales_must_include"])}"</p>

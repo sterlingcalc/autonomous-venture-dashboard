@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 22:44 UTC: Fair Notice page on the written information for a new tenant
+
+- **New page for landlords:** [Written information for a new tenant: what to give, and when](https://fairnoticecheck.co.uk/written-information-for-new-tenants/). Since 1 May 2026 every new tenant must get the key terms in writing before the tenancy is signed or agreed. The page lists all 19 items from the government's guidance in our words, the fine of up to £7,000, prior notice of certain grounds, and what applied to older tenancies (the Information Sheet by 31 May 2026, and the written information for verbal tenancies).
+- **Checked today:** GOV.UK's "Tenancy agreements: written information for your tenant" (published 1 May 2026), the Information Sheet page (updated 8 June 2026), the landlords' guide part on written information, and the 10-page guidance PDF for landlords and agents, read in full with the "Read an official PDF as text" workflow.
+- **Honest about the pack:** it says the Landlord Paperwork Pack has no tenancy agreement or written statement, and names the three files that help at the start of a tenancy. Linked from the landlord checklist. The sitemap changed, so search engines are told by the usual workflow.
+- **Next on this line:** a holding deposit (when it must be repaid and when it can be kept), and the landlord's side of a rent tribunal challenge.
+
 ## 2026-12-01 22:41 UTC: Job Rights Check page on when the 6 months starts
 
 - **New page for small employers:** [When the 6 months starts: continuous employment explained](https://jobrightscheck.co.uk/continuous-employment-six-months/). The start date, which weeks count (including the 26-week limit for sickness with no contract in place), how statutory notice can move the end date past the 6-month point, the rule due from 1 January 2027, and our own list of dates to keep for each person (marked as ours).

@@ -678,6 +678,9 @@ SRC_N215 = "https://www.gov.uk/government/publications/form-n215-certificate-of-
 SRC_ORDERS = "https://www.gov.uk/evicting-tenants/possession-hearings-and-orders"  # changed 20 October 2026
 SRC_ORDER_BROKEN = "https://www.gov.uk/evicting-tenants/if-tenants-do-not-follow-a-possession-order"  # changed 20 November 2026
 SRC_TENANT_NOTICES = "https://www.gov.uk/guidance/notices-of-possession-served-from-1-may-2026-a-guide-for-tenants-who-are-renting-from-a-private-landlord"  # published 7 April 2026
+SRC_WRITTEN_INFO = "https://www.gov.uk/guidance/tenancy-agreements-written-information-for-your-tenant"  # published 1 May 2026
+SRC_WI_PDF = "https://assets.publishing.service.gov.uk/media/69f21946b0c3a4023e5d6e75/Written_information_that_must_be_given_to_tenants-_landlord_guidance.pdf"  # 10 pages, file dated 29 April 2026
+SRC_INFO_SHEET = "https://www.gov.uk/government/publications/the-renters-rights-act-information-sheet-2026"  # last updated 8 June 2026
 
 # Landlord register: the 9 regions and their 3-month sign-up windows, read from the GOV.UK guidance
 # (table "region registration periods") on the CHECKED date. Each row: region, first day, last day.
@@ -2205,6 +2208,7 @@ $('depgo').addEventListener('click',function(){
 
 <h2>3. The tenancy itself</h2>
 <ul>
+<li><b>Give the key terms in writing before the tenancy is agreed.</b> The fine for not doing so is up to £7,000. See <a href="../written-information-for-new-tenants/">the written information for a new tenant</a>.</li>
 <li><b>Tenancies no longer have an end date.</b> There is no fixed term. Older tenancies became assured periodic tenancies on 1 May 2026.</li>
 <li><b>A tenant can leave by giving 2 months' notice in writing.</b> The most notice you can ask a tenant for is 2 months.</li>
 <li><b>You cannot tell the tenant how to give notice.</b> A letter, email or text is enough.</li>
@@ -3068,6 +3072,95 @@ $('depgo').addEventListener('click',function(){
                     (SRC_ORDER_BROKEN, "Evicting tenants: if tenants do not follow a possession order"),
                     (SRC_BREATHING, "Debt Respite Scheme (Breathing Space) guidance for creditors")],
     },
+    {
+        "path": "written-information-for-new-tenants/",
+        "short": "Written information for a new tenant",
+        "card": "For landlords: the key terms you must give a new tenant in writing before the tenancy is agreed, item by item, the £7,000 fine, and the Information Sheet for older tenancies.",
+        "title": "Written information landlords must give a new tenant (England, 2026)",
+        "desc": "For private landlords in England: the written information about key terms you must give a new tenant before agreeing a tenancy since 1 May 2026, item by item from the government's guidance, the fine, and the Information Sheet.",
+        "h1": "Written information for a new tenant: what to give, and when",
+        "lead": "Since 1 May 2026, a private landlord in England must give every new tenant written information about the key terms of the tenancy, before the tenancy is signed or agreed. This page lists what the government's guidance says it must cover, in plain English, and what applied to tenancies that began before then.",
+        "checked": "1 December 2026",
+        "checked_iso": "2026-12-01",
+        "facts": [("When", "Before you sign or agree the tenancy"),
+                  ("Where", "In the tenancy agreement, or separately"),
+                  ("Fine if you do not", "Up to £7,000"),
+                  ("Older tenancies", "Information Sheet, by 31 May 2026")],
+        "tool": "",
+        "js": "",
+        "body": f"""
+<p>This guide is written for landlords. If you are a tenant, the same list tells you what your landlord should have given you.</p>
+
+<h2>When you must give it</h2>
+<ul>
+<li><b>Every new tenancy since 1 May 2026.</b> GOV.UK says you need to give this information when you create a new tenancy on or after 1 May 2026, before you sign a tenancy agreement or otherwise agree the tenancy, for example before you agree it verbally.</li>
+<li><b>In the agreement or on its own.</b> GOV.UK says you may include it in a written tenancy agreement, but you can give it separately. The guidance says you do not need to use the exact wording in the law, but the information must be covered.</li>
+<li><b>It is the minimum.</b> The guidance says the list is the minimum you must give. You can add other terms, as long as they comply with the law.</li>
+<li><b>The fine.</b> GOV.UK says that if you do not, your tenant could complain to the local council, and you could receive a fine of up to £7,000.</li>
+</ul>
+
+<h2>What it must cover</h2>
+<p>From the government's guidance for landlords and agents, in our words. Some items only apply in certain cases, and the guidance says when.</p>
+<ol>
+<li><b>Your name,</b> and any joint landlords.</li>
+<li><b>A postal address in England or Wales</b> where the tenant can send legal notices. It need not be your home, but you must be able to receive post there. A phone number and email address are optional.</li>
+<li><b>The names of all tenants,</b> including joint tenants.</li>
+<li><b>The address</b> of the home.</li>
+<li><b>The start date:</b> the first day the tenant is allowed to move in.</li>
+<li><b>The rent and when it is due.</b></li>
+<li><b>Rent increases:</b> a statement that you will serve a notice under section 13 of the Housing Act 1988 to propose a new rent. See <a href="../how-to-increase-rent-form-4a/">putting the rent up with Form 4A</a>.</li>
+<li><b>Bills:</b> which bills the rent covers, and for any bills paid to you separately, what they cover, how much and when.</li>
+<li><b>The deposit amount,</b> if you take one. The deposit scheme information has its own 30-day rule. See <a href="../tenancy-deposit-protection-rules/">protecting a tenancy deposit</a>.</li>
+<li><b>The notice the tenant must give to leave,</b> which cannot be more than two months. If you leave it out, it is two months. See <a href="../tenant-notice-to-leave/">a tenant's notice to leave</a>.</li>
+<li><b>How you can end the tenancy:</b> that in most cases only with a court's possession order, usually after a possession notice on the correct form naming the ground or grounds, with notice that depends on the ground. See <a href="../how-to-give-form-3a-notice/">how to give a Form 3A notice</a>.</li>
+<li><b>Prior notice of certain grounds,</b> if you may use them: grounds 2ZA to 2ZD, 4, 4A, 5 to 5H or 18. The guidance says that without it you may be fined up to £7,000, and that ground 4A (student lets) cannot be used at all.</li>
+<li><b>Fitness for human habitation:</b> that section 9A of the Landlord and Tenant Act 1985 requires you to keep the home fit for human habitation.</li>
+<li><b>Repairs:</b> that section 11 of the same Act requires you to keep the structure and outside in repair, and the water, gas, electricity, sanitation and heating installations in repair and working.</li>
+<li><b>Electrical safety:</b> that the 2020 regulations require you to meet the standards, have the electrics inspected and tested by a qualified person at least every five years, and give the tenant a copy of the report.</li>
+<li><b>Gas safety,</b> if there is a gas fitting: that the 1998 regulations require you to keep gas fittings and flues safe, have them checked, and give each tenant a copy of the report.</li>
+<li><b>Disability adaptations:</b> that section 190 of the Equality Act 2010 stops you unreasonably refusing a disabled tenant's request to make an improvement, where it applies, and where the definitions are.</li>
+<li><b>Pets:</b> that the tenant can keep a pet if they ask under section 16A of the Housing Act 1988 and you consent, and that you cannot unreasonably refuse. See <a href="../reply-to-tenant-pet-request/">replying to a pet request</a>.</li>
+<li><b>Supported accommodation,</b> only if the tenancy is for that purpose.</li>
+</ol>
+
+<h2>Tenancies that began before 1 May 2026</h2>
+<ul>
+<li><b>With a written agreement or record:</b> GOV.UK says you did not need to give this information. Instead you had to give every tenant named on the agreement the Renters' Rights Act Information Sheet 2026 by 31 May 2026.</li>
+<li><b>The exact PDF.</b> GOV.UK says you must give the exact PDF from its page, on paper or attached to an email or text, and must not email or text a link to it, as that will not be valid. It says you do not need to give it to lodgers.</li>
+<li><b>A verbal tenancy with nothing in writing:</b> GOV.UK says you cannot give the Information Sheet, and had to give the written information about key terms instead, by 31 May 2026.</li>
+<li><b>The fine</b> for not giving the Information Sheet is also up to £7,000, GOV.UK says.</li>
+<li><b>If you missed it,</b> GOV.UK's pages give the deadline but say nothing about giving it late. Get advice on your own case.</li>
+</ul>
+
+<h2>Our own tips</h2>
+<ul>
+<li>Check your tenancy agreement against the list above before the next tenancy, item by item. Many agreements already cover most of it.</li>
+<li>Keep a record of when and how you gave it to each tenant, as you would for a notice. See <a href="../proof-of-serving-a-notice/">proof you gave a notice</a>.</li>
+<li>Give each joint tenant their own copy.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "The written information has to be given before the tenancy is agreed, and there is a fine of up to £7,000 if it is not. The Landlord Paperwork Pack does not include a tenancy agreement or a written statement. It has the paperwork around the start of a tenancy: what you can take before move-in, every key rule and date in short, and a tracker for your tenancies' dates.", ["Money before move-in: what you can and cannot take", "The new rules at a glance: every key number and date on two pages", "Key dates tracker for all your tenancies, in Excel"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li>A government template or model wording for the written information.</li>
+<li>Whether email is enough for a new tenant's written information. (For the Information Sheet, GOV.UK allows the PDF attached to an email.)</li>
+</ul>
+""",
+        "faq": [("What written information must a landlord give a new tenant?",
+                 "Since 1 May 2026, the key terms of the tenancy: who the landlord is and an address for notices, the tenants, the address, the start date, the rent and when it is due, rent increases, bills, the deposit, notice to leave, how the landlord can end the tenancy, and the landlord's duties on fitness, repairs, electrical and gas safety, disability adaptations and pets. The government's guidance gives the full list."),
+                ("When must the written information be given?",
+                 "GOV.UK says before you sign a tenancy agreement or otherwise agree the tenancy, for every new tenancy created on or after 1 May 2026. It can be in the tenancy agreement or given separately."),
+                ("What is the fine for not giving it?",
+                 "GOV.UK says the tenant could complain to the local council, and the landlord could receive a fine of up to £7,000."),
+                ("Do existing tenants need the written information?",
+                 "Not if there was a written agreement or record. Those tenants had to be given the Renters' Rights Act Information Sheet 2026 by 31 May 2026. Tenants with only a verbal agreement had to be given the written information instead, by the same date."),
+                ("Can I email the Information Sheet?",
+                 "GOV.UK says you can attach the exact PDF to an email or text, or give a printed copy, but must not email or text a link to it, as that will not be valid.")],
+        "sources": [(SRC_WRITTEN_INFO, "Tenancy agreements: written information for your tenant"),
+                    (SRC_WI_PDF, "Written information that must be given to tenants: guidance for landlords and agents (PDF)"),
+                    (SRC_INFO_SHEET, "The Renters' Rights Act Information Sheet 2026")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -3404,7 +3497,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

@@ -957,11 +957,50 @@
         "high": "A levy of £5 per room/area per night could apply to hotels, guest houses, B&Bs,",
         "low": "A levy of £2 per room/area per night could apply to hostels, campsites and caravan parks.",
         "january": "The Visitor Levy Scheme will be considered by Members in January 2027.",
-        "eighteen_months": "Should Members decide to proceed, an 18-month implementation period would then be required before a Visitor Levy Scheme could be implemented in Highland."
+        "eighteen_months": "Should Members decide to proceed, an 18-month implementation period would then be required before a Visitor Levy Scheme could be implemented in Highland.",
+        "high_full": "A levy of £5 per room/area per night could apply to hotels, guest houses, B&Bs, rooms in houses, short-term lets and similar accommodation.",
+        "basis": "charged per room or area per night, rather than as a percentage of accommodation costs",
+        "months": "It is proposed that the levy would apply for nine months of the year, excluding December, January and February.",
+        "keep": "Accommodation providers would retain 5% of the levy collected to help cover administration costs.",
+        "area": "The levy would apply across the whole Highland Council area.",
+        "open_until": "The Visitor Levy statutory public consultation is open until Thursday 10 December 2026",
+        "how": "people are encouraged to take part by completing the online consultation by visiting the Engage Highland platform",
+        "implementation": "a statutory implementation period of 18 months would then apply before the Visitor Levy scheme could begin.",
+        "revenue": "A Visitor Levy has the potential to provide a new source of funding of around £9 million per year,",
+        "spend": "the net revenue generated would be used only for purposes that support, develop or sustain facilities or services",
+        "eia": "The independently prepared Economic Impact Assessment (EIA) is not a statutory requirement",
+        "sessions": "A programme of online and in-person engagement sessions will take place across Highland during the 12-week period"
       },
       "proposed": "A fixed amount for each room or area for each night: £5 for hotels, guest houses, B&Bs, short-term lets and similar; £2 for hostels, campsites and caravan parks. Nine months of the year, leaving out December, January and February. Hosts would keep 5% of what they collect.",
       "where_the_pages_differ": [
         "The September news page spoke of a council meeting on 10 December 2026. The news page of 26 November 2026 says the consultation now runs until Thursday 10 December 2026 and councillors will consider the scheme in January 2027. The later page is the one to follow."
+      ],
+      "_read": "2026-12-01 (read twice: for the home page, and again in full for the Highland page)",
+      "consultation_closes": "2026-12-10",
+      "proposed_gbp": {
+        "higher": 5,
+        "lower": 2,
+        "for_each": "room or area, each night"
+      },
+      "host_keeps_percent_proposed": 5,
+      "indicative_spending": [
+        "50% for visitor management, infrastructure and services",
+        "15% for community-led projects and initiatives that help communities benefit from tourism",
+        "20% for culture, heritage and events",
+        "15% for business development, skills and workforce support"
+      ],
+      "engage_address": "https://engage.highland.gov.uk/en-GB/",
+      "official_pages_do_not_say": [
+        "A start date. Nothing has been decided.",
+        "Who would not pay, or could claim the levy back. The council's page says the proposal must set this out, but the three pages we read give no list.",
+        "Whether there would be a limit on the number of nights.",
+        "How 'room/area' would be counted for a whole house, a cottage with several bedrooms or a single pitch.",
+        "What the Economic Impact Assessment found. The news page names it but gives no figures.",
+        "The time of day the consultation closes on 10 December 2026."
+      ],
+      "still_to_read": [
+        "The consultation papers on the council's Engage Highland platform: the draft scheme, the impact assessments and the council's questions and answers.",
+        "The council's page on its earlier consultation on a percentage-based scheme (2024 to 2025)."
       ]
     },
     "falkirk": {

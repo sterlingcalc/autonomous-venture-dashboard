@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (06:52 UTC): Host Rules Check: a page on Highland's proposed visitor levy, while hosts can still respond
+
+- **New page** (https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/highland-visitor-levy/). The Highlands have no visitor levy and none is agreed. Highland Council is consulting until Thursday 10 December 2026, so this is the week a host there would look it up.
+- **What the page says, all from the council's own pages read today and worded as proposed:** £5 for each room or area each night for hotels, B&Bs, short-term lets and similar, and £2 for hostels, campsites and caravan parks. Nine months of the year, not December, January or February. Hosts would keep 5%. Councillors consider it in January 2027, and 18 months must pass after a yes.
+- **A small sum on the page** shows what the proposal would add to a stay, and says each time that nothing is charged today.
+- **It links to the council's own consultation site**, so a host can respond.
+- **Not on the council's pages, and listed as such:** who would be exempt, any limit on nights, and how a whole house would be counted.
+- **Queue:** on 11 December the page changes to say the consultation has closed.
+- **Also:** a square logo for each site, for the picture of a social media page.
+- The site now has 11 pages. No money moved.
+
 ## 2026-12-01 (06:49 UTC): A share picture for each site, so posted links show a picture
 
 - **What changed:** until now a link to any lab site posted on Facebook, LinkedIn or WhatsApp showed text only. Each site now has one picture for link cards: the site's name, one plain line on what it is, and its address. No claims and no prices.

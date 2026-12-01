@@ -52,8 +52,8 @@ ADVICE = (f'<a href="{SRC["acas"]}" rel="noopener">Acas</a> or '
           '<a href="https://www.citizensadvice.org.uk/work/" rel="noopener">Citizens Advice</a>')
 
 
-def page(path, title, desc, body, depth, script="", head="", checked=None):
-    up = "../" * depth
+def page(path, title, desc, body, depth, script="", head="", checked=None, not_found=False):
+    up = BASE if not_found else "../" * depth
     url = BASE + path
     doc = f"""<!doctype html>
 <html lang="en-GB">
@@ -96,6 +96,15 @@ def page(path, title, desc, body, depth, script="", head="", checked=None):
 </html>
 """
     full = os.path.join(OUT, path, "index.html")
+    if not_found:
+        # The "page not found" page. Cloudflare Pages shows 404.html for any address that does not exist, at that
+        # address, so every link on it is a full address (up is BASE). Without this file Cloudflare shows the home
+        # page for every wrong address, as if it were a real page. It is kept out of search engines and is not counted.
+        doc = doc.replace(f'<link rel="canonical" href="{url}">\n', '<meta name="robots" content="noindex">\n')
+        doc = doc.replace(f'<meta property="og:url" content="{url}">\n', "")
+        doc = doc.replace(f"<script>{count_js(path)}</script>\n", "")
+        assert 'rel="canonical"' not in doc and "abacus" not in doc and 'content="noindex"' in doc
+        full = os.path.join(OUT, "404.html")
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", encoding="utf-8") as f:
         f.write(doc)
@@ -9022,4 +9031,20 @@ with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     for u in urls:
         f.write(f"  <url><loc>{BASE}{u}</loc><lastmod>{LASTMOD.get(u, CHECKED_ISO)}</lastmod></url>\n")
     f.write("</urlset>\n")
+# ---------- The "page not found" page (404.html) ----------
+page("", "Page not found | Job Rights Check",
+     "That page is not on Job Rights Check. Here are the free checker and the guides to job rights in England, Scotland and Wales.",
+     f"""<h1>We could not find that page</h1>
+<p class="lead">The address may have been typed wrongly, or the page may have moved. Everything on Job Rights Check is one press away from here.</p>
+<h2>Free checker</h2>
+<div class="tools">
+<a href="{BASE}unfair-dismissal-checker/"><b>Unfair dismissal checker</b>Enter the day you started and, if the job is ending, your last day. See whether the 2-year or the 6-month rule applies and where you stand.</a>
+</div>
+<h2>Guides</h2>
+<p>Every guide and calculator is listed on the <a href="{BASE}#guides">home page</a>, with <a href="{BASE}#changes">what is changing</a> and when.</p>
+""", 0, not_found=True)
+
+# ---------- robots.txt: tells search engines that every page may be read, and where the page list is ----------
+with open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8") as f:
+    f.write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n")
 print("built", len(urls), "pages")

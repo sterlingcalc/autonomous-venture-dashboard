@@ -51,9 +51,9 @@ def count_js(path):
             "{mode:'no-cors',credentials:'omit',keepalive:true}).catch(function(){});}catch(e){}})();")
 
 
-def page(path, title, desc, body, depth, script="", head="", checked=None):
+def page(path, title, desc, body, depth, script="", head="", checked=None, not_found=False):
     checked = checked or CHECKED
-    up = "../" * depth
+    up = BASE if not_found else "../" * depth
     url = BASE + path
     doc = f"""<!doctype html>
 <html lang="en-GB">
@@ -96,6 +96,15 @@ def page(path, title, desc, body, depth, script="", head="", checked=None):
 </html>
 """
     full = os.path.join(OUT, path, "index.html")
+    if not_found:
+        # The "page not found" page. Cloudflare Pages shows 404.html for any address that does not exist, at that
+        # address, so every link on it is a full address (up is BASE). Without this file Cloudflare shows the home
+        # page for every wrong address, as if it were a real page. It is kept out of search engines and is not counted.
+        doc = doc.replace(f'<link rel="canonical" href="{url}">\n', '<meta name="robots" content="noindex">\n')
+        doc = doc.replace(f'<meta property="og:url" content="{url}">\n', "")
+        doc = doc.replace(f"<script>{count_js(path)}</script>\n", "")
+        assert 'rel="canonical"' not in doc and "abacus" not in doc and 'content="noindex"' in doc
+        full = os.path.join(OUT, "404.html")
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", encoding="utf-8") as f:
         f.write(doc)
@@ -2807,4 +2816,21 @@ with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     for u in urls:
         f.write(f"  <url><loc>{BASE}{u}</loc><lastmod>{own_date.get(u, CHECKED_ISO)}</lastmod></url>\n")
     f.write("</urlset>\n")
+# ---------- The "page not found" page (404.html) ----------
+page("", "Page not found | Fair Notice",
+     "That page is not on Fair Notice. Here are the free checkers and guides for the renting rules in England.",
+     f"""<h1>We could not find that page</h1>
+<p class="lead">The address may have been typed wrongly, or the page may have moved. Everything on Fair Notice is one press away from here.</p>
+<h2>Free checkers</h2>
+<div class="tools">
+<a href="{BASE}eviction-notice-checker/"><b>Eviction notice checker</b>Pick the reason on the notice and the date it was given. See how much notice the landlord must give and the earliest day they can go to court.</a>
+<a href="{BASE}rent-increase-checker/"><b>Rent increase checker</b>Enter a few dates to see the earliest day a new rent can start, and whether a proposed date is too soon.</a>
+</div>
+<h2>Guides</h2>
+<p>Every guide is listed on the <a href="{BASE}#guides">home page</a>, for tenants and for landlords.</p>
+""", 0, not_found=True)
+
+# ---------- robots.txt: tells search engines that every page may be read, and where the page list is ----------
+with open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8") as f:
+    f.write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n")
 print("built", len(urls), "pages,", len(grounds), "grounds")

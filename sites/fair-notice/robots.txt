@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fairnoticecheck.co.uk/sitemap.xml

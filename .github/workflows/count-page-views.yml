@@ -50,9 +50,14 @@ jobs:
           set -eu
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # Another run may save to the repository at the same moment, so try up to three times.
-          for attempt in 1 2 3; do
-            node tools/page-views.mjs
+          # Count once (about two minutes), and keep the result outside the repository folder.
+          # Another run may save to the repository at the same moment. When that happens, take the newest
+          # copy and put the same count onto it, which takes a second or two, up to eight times.
+          # (Until 1 Dec 2026 each try counted again for two minutes, and on a busy evening all three tries lost.)
+          KEPT="$RUNNER_TEMP/page-view-count.json"
+          node tools/page-views.mjs --check --keep "$KEPT"
+          for attempt in 1 2 3 4 5 6 7 8; do
+            node tools/page-views.mjs --from "$KEPT"
             if git diff --quiet -- data.json; then
               exit 0
             fi
@@ -63,8 +68,9 @@ jobs:
               exit 0
             fi
             echo "Someone else saved first. Fetching their changes and trying again."
+            sleep $((attempt * 2))
             git fetch -q origin main
             git reset -q --hard origin/main
           done
-          echo "::error::Could not save the page view counts after three tries."
+          echo "::error::Could not save the page view counts after eight tries."
           exit 1

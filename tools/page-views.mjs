@@ -170,8 +170,19 @@ async function main() {
   // The sales page of each business that sells something, by its folder name in tools/shop.config.json.
   let shop = {};
   try { shop = JSON.parse(await readFile(SHOP_FILE, "utf8")); } catch { shop = {}; }
-  const summaries = {};
-  for (const [id, site] of Object.entries(config.sites || {})) {
+  // "--keep <file>" also writes what was counted into that file, and "--from <file>" puts an earlier count
+  // onto data.json without asking the counting service again. The workflow counts once (about two minutes)
+  // and, if another run saved to the repository meanwhile, puts the same count onto the fresh data.json in
+  // a second or two. Before 1 Dec 2026 it counted again for each try and lost the race three times running.
+  const arg = (name) => { const i = process.argv.indexOf(name); return i > -1 ? process.argv[i + 1] || "" : ""; };
+  const keep = arg("--keep");
+  const from = arg("--from");
+  let summaries = {};
+  if (from) {
+    summaries = JSON.parse(await readFile(from, "utf8"));
+    console.log("Using the count already made in this run.");
+  }
+  for (const [id, site] of from ? [] : Object.entries(config.sites || {})) {
     if (!(data.ventures || []).some((v) => v.id === id)) { console.log(`${id}: not a business on the dashboard, skipped.`); continue; }
     const xml = await readFile(path.join(ROOT, "sites", id, "sitemap.xml"), "utf8");
     const counts = {};
@@ -190,6 +201,7 @@ async function main() {
     for (const p of summaries[id].page_views.top) console.log(`  ${p.page}: ${p.views}`);
     for (const p of presses) console.log(`  ${p.what}: ${p.count}`);
   }
+  if (keep) await writeFile(keep, JSON.stringify(summaries));
   if (check) { console.log("Check only: nothing saved."); return; }
   if (!applyToData(data, summaries)) { console.log("No figure changed, so data.json was left alone."); return; }
   await writeFile(DATA_FILE, JSON.stringify(data, null, 2) + (text.endsWith("\n") ? "\n" : ""));

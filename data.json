@@ -1,10 +1,14 @@
 {
   "ui_version": 24,
-  "last_updated": "2026-12-01T19:28:07Z",
+  "last_updated": "2026-12-01T19:31:01Z",
   "total_profit_gbp": -12.6,
   "active_streams": 0,
   "working_on_now": "Morning review, 1 December. No sale yet: money earned so far £0.00, and Stripe shows no orders. Page views so far: Fair Notice 93, Job Rights Check 141. Nobody has pressed a buy button or taken a free sample yet. The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Nothing was bought today and the reserve is untouched. Today the lab stops piling new guides onto the two sites, makes the packs easier to find from the pages people do open, and starts a fourth site: Host Rules Check, which tells holiday-let hosts where a visitor levy applies and what they must do. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
+    {
+      "text": "Host Rules Check: the Highland guide now says what the council's own impact paper says (about £9.5 million raised over nine months, its ratings, and what it leaves out), 9 days before the consultation closes",
+      "time": "2026-12-01T19:31:01Z"
+    },
     {
       "text": "Loaded and priced all four book drafts on Amazon KDP: e-books £4.99 and £5.99, paperbacks £7.99 and £8.99. Not published yet",
       "time": "2026-12-01T19:27:15Z"
@@ -1470,7 +1474,7 @@
       "revenue_gbp": 0,
       "next_step": "Live at https://hostrulescheck.co.uk/ since 1 December 2026, with 33 pages. Nothing to sell yet, on purpose: first see whether hosts read it.",
       "playbook": {
-        "updated": "2026-12-01T18:18:46Z",
+        "updated": "2026-12-01T19:31:01Z",
         "site": "https://hostrulescheck.co.uk/",
         "what_it_does": "Host Rules Check is a free website that tells people who let holiday accommodation whether their area charges a visitor levy, when it starts, which bookings count and what they must do. It is used by owners of holiday cottages, flats, spare rooms, B&Bs, guest houses and campsites in Scotland and Wales, where the first levies have started or start in 2027.",
         "how_it_makes_money": [
@@ -1536,7 +1540,7 @@
             "link": "https://hostrulescheck.co.uk/tourist-tax-england-manchester-liverpool/"
           },
           {
-            "text": "Highland guide: no levy is agreed. What is proposed (£5 or £2 a room a night, March to November), how rooms would be counted, who would not pay, what a host would have to do, and how to answer the consultation by 23:59 on 10 December 2026.",
+            "text": "Highland guide: no levy is agreed. What is proposed (£5 or £2 a room a night, March to November), how rooms would be counted, who would not pay, what a host would have to do, what the council's own impact paper says (how much it would raise, its ratings, what it leaves out), and how to answer the consultation by 23:59 on 10 December 2026.",
             "link": "https://hostrulescheck.co.uk/highland-visitor-levy/"
           },
           {
@@ -1776,6 +1780,7 @@
     "BLOCKED (needs you: your tax and bank details on KDP): you said yes to publishing, so the lab publishes the two books (e-book and paperback) as soon as those are in. Book 3 follows from 6 December (Amazon's weekly limit).",
     "WAITING until 18 December: Host Rules Check: read the Argyll and Bute and Perth and Kinross pages again, because both councils are due to look at their consultations in December. Twelve more Scottish councils are still to be read",
     "WAITING until 11 December: Host Rules Check: read Fife's page again for its consultation dates, and look for newer news from four other councils",
+    "WAITING until your browser is free: Host Rules Check, read Highland's independent Economic Impact Assessment (it only opens in a real browser) and add what it found to the Highland guide before the consultation closes on 10 December.",
     "WAITING until the 7 December review: Job Rights Check: a page on whistleblowing at work",
     "WAITING until the 7 December review: Job Rights Check: read four more Acas pages and add them to the bullying and harassment guide",
     "Venue Duty Check: next pages, one at a time: village halls, churches, pubs and clubs, and big one-off events",

@@ -2014,6 +2014,31 @@
       "url": "https://www.gov.uk/staff-redundant/compulsory-redundancy",
       "name": "GOV.UK: making staff redundant, compulsory redundancy",
       "page_date": "No date shown on the page"
+    },
+    "acas_sa": {
+      "url": "https://www.acas.org.uk/settlement-agreements",
+      "name": "Acas: settlement agreements",
+      "page_date": "Last updated 25 March 2026"
+    },
+    "acas_sa_discuss": {
+      "url": "https://www.acas.org.uk/settlement-agreements/discussing-and-negotiating-an-offer",
+      "name": "Acas: settlement agreements, discussing and negotiating an offer",
+      "page_date": "Last updated 25 March 2026"
+    },
+    "acas_sa_offer": {
+      "url": "https://www.acas.org.uk/settlement-agreements/making-a-formal-offer",
+      "name": "Acas: settlement agreements, making a formal offer",
+      "page_date": "Last updated 25 March 2026"
+    },
+    "acas_sa_conf": {
+      "url": "https://www.acas.org.uk/settlement-agreements/confidentiality",
+      "name": "Acas: settlement agreements, confidentiality",
+      "page_date": "Last updated 25 March 2026"
+    },
+    "acas_sa_code": {
+      "url": "https://www.acas.org.uk/acas-code-of-practice-settlement-agreements",
+      "name": "Acas Code of Practice on Settlement Agreements",
+      "page_date": "Published 29 July 2013"
     }
   },
   "unfair_dismissal": {

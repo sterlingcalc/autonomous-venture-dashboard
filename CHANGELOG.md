@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 1 Dec 2026, 23:55 UTC: Job Rights Check page on settlement agreements
+
+- **New page for small employers:** [Settlement agreements and protected conversations](https://jobrightscheck.co.uk/settlement-agreements/). Four Acas pages and the Acas Code's page were read today: what makes an agreement binding (in writing, specific claims, a named, insured independent adviser), paying for advice, at least 10 days to consider, protected conversations and what loses that protection, the meeting, confidentiality and tax.
+- A free tool shows when the 10 days end. The full text of the Code was not read, and the page says so. Our checklist is marked as ours, and the kit box says plainly that the kit has no settlement agreement.
+- Linked from the home page and every page's list. Proofread and tried at phone size.
+- Next for Job Rights Check: references for a former employee.
+
 ## 1 Dec 2026, 23:45 UTC: Fair Notice page on Universal Credit and rent arrears
 
 - **New page for landlords:** [Rent arrears and Universal Credit](https://fairnoticecheck.co.uk/universal-credit-rent-arrears/). The DWP's guide for landlords and its guidance on alternative payment arrangements were read today: when a landlord can ask for the rent to be paid direct (2 months owed, or 1 month by underpaying), the online service to apply, deductions of up to 15%, consent, and what happens after a request.

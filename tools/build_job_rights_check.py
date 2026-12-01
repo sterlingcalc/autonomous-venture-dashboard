@@ -533,6 +533,7 @@ ALL_PAGES = [
     ("how-long-does-a-warning-last/", "How long does a written warning last? What Acas says, with a date tool"),
     ("managing-long-term-sickness-absence/", "Managing long-term sickness absence: the steps for employers"),
     ("fair-redundancy-process/", "A fair redundancy process: the steps for small employers"),
+    ("settlement-agreements/", "Settlement agreements and protected conversations: a guide for small employers"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -5507,6 +5508,140 @@ guide("fair-redundancy-process/",
                     f'and GOV.UK on <a href="{SRC["govuk_sr"]}" rel="noopener">making staff redundant</a>, <a href="{SRC["govuk_sr_consult"]}" rel="noopener">consultations</a>, '
                     f'<a href="{SRC["govuk_sr_compulsory"]}" rel="noopener">compulsory redundancy</a>, <a href="{SRC["govuk_staff_notice"]}" rel="noopener">notice</a> and '
                     f'<a href="{SRC["govuk_staff_redundancy_pay"]}" rel="noopener">redundancy pay</a>. Checked on {FR_CHECKED}.</p>'))
+
+
+# ----- Guide: settlement agreements and protected conversations for small employers -----
+# Facts: the Acas pages on settlement agreements (four pages, each last updated 25 March 2026) and the Acas Code of
+# Practice on Settlement Agreements landing page (published 29 July 2013), read at about 23:50 UTC on 1 December 2026.
+# The full text of the Code was not read. The tool adds 10 days to the day the written offer is given. Our list is ours.
+SA_CHECKED = "1 December 2026"
+SA_JS = DATE_JS + """
+(function(){
+var $=function(i){return document.getElementById(i);};
+$('sago').addEventListener('click',function(){
+  var d=parseDay($('sadate').value),out=$('saout');
+  if(!d){out.innerHTML='<div class="result warn"><div class="big">Please enter the date.</div></div>';return;}
+  out.innerHTML='<div class="result"><div class="big">Allow until at least '+nice(addDays(d,10))+'</div><ul>'+
+   '<li>That is 10 days after the day the written offer was given. Acas says its Code recommends at least 10 days to consider it, and that what is reasonable depends on the situation.</li>'+
+   '<li>Acas says employers must make reasonable adjustments for someone who is disabled, which may mean more time.</li>'+
+   '<li>Our own count. The pages we read do not say from which day the 10 days run.</li></ul></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+"""
+g_sa = f"""
+<h1>Settlement agreements and protected conversations: a guide for small employers</h1>
+<p class="lead">A settlement agreement is a written deal to end a dispute, often when someone leaves, in return for the worker giving up claims. It is only legally binding if it meets set conditions. This page sets out what Acas says, with a tool for the 10 days to consider an offer. For employers in England, Scotland and Wales.</p>
+<dl class="facts">
+<div><dt>What it is</dt><dd>A written, voluntary deal that settles an employment dispute</dd></div>
+<div><dt>To be binding</dt><dd>Specific claims named, and advice from a named, insured independent adviser</dd></div>
+<div><dt>Time to think</dt><dd>At least 10 days, recommended by the Acas Code</dd></div>
+<div><dt>Talks</dt><dd>Usually confidential, unless there is improper behaviour</dd></div>
+</dl>
+{shop.try_line(SITE_ID, "../")}
+
+<h2>What a settlement agreement is</h2>
+<ul>
+<li>Acas says: "A settlement agreement is a document that sets out the terms and conditions for settling an employment dispute."</li>
+<li>It says the agreement is voluntary, legally binding and reached through discussion and negotiation.</li>
+<li>Acas says that if the terms are broken it is a breach of contract.</li>
+</ul>
+
+<h2>What makes it legally binding</h2>
+<p>Acas says the agreement must:</p>
+<ul>
+<li>be in writing;</li>
+<li>relate to a specific complaint or claim at an employment tribunal or another court;</li>
+<li>come after the worker has had advice from a relevant independent adviser, who must be insured;</li>
+<li>name the adviser;</li>
+<li>say that all of these legal conditions have been met, and list the specific legal claims it covers.</li>
+</ul>
+<p>Acas gives the example that a general line settling "all claims" on its own would not be valid. It says the adviser "must not be employed or acting on behalf of the employer."</p>
+
+<h2>Paying for the advice</h2>
+<ul>
+<li>Acas says: "The employer should consider offering to pay the cost of any independent advice. They do not have to do this."</li>
+</ul>
+
+<h2>Time to consider the offer</h2>
+<ul>
+<li>Acas says its Code of Practice on settlement agreements "recommends allowing at least 10 days to consider a settlement agreement." It says what is reasonable will depend on the situation.</li>
+<li>It says employers must make reasonable adjustments for someone who is disabled.</li>
+</ul>
+
+<div class="card" id="sa-tool">
+<h2 style="margin-top:0">When the 10 days end</h2>
+<label for="sadate">The day you gave the written offer</label>
+<input type="date" id="sadate">
+<button id="sago" type="button">Show the date</button>
+<div id="saout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h2>Protected conversations</h2>
+<ul>
+<li><b>What they are.</b> Acas says settlement discussions are confidential and are "sometimes called 'protected conversations'." It says they usually cannot be used as evidence in an employment tribunal or another court.</li>
+<li><b>No dispute needed, but only some claims.</b> Acas says this protection, under section 111A of the Employment Rights Act 1996, applies to unfair dismissal and constructive dismissal claims and does not need an existing dispute. It says it does not apply to other claims, such as discrimination or wrongful dismissal, or to dismissal for an automatically unfair reason, such as whistleblowing.</li>
+<li><b>Improper behaviour.</b> Acas lists examples such as harassment, bullying and intimidation, victimisation, discrimination and threats, and says improper behaviour also includes putting undue pressure on someone. If there has been improper behaviour, it says the discussions could be used as evidence.</li>
+<li><b>Without prejudice.</b> Acas says the older "without prejudice" rule needs an existing dispute, where a claim has been made or might reasonably be considered.</li>
+</ul>
+
+<h2>The meeting</h2>
+<ul>
+<li>Acas says: "There's no legal right to be accompanied to a settlement agreement meeting." It says it is good practice to let the worker bring a colleague, a certified trade union representative or a trade union official. See <a href="../right-to-be-accompanied/">the right to be accompanied</a>.</li>
+<li>A settlement offer does not replace a fair process. If talks fail, see <a href="../how-to-dismiss-an-employee-fairly/">how to dismiss an employee fairly</a>.</li>
+</ul>
+
+<h2>Confidentiality clauses</h2>
+<ul>
+<li>Acas says employers cannot use a confidentiality clause to stop a worker whistleblowing or reporting a crime to the police.</li>
+</ul>
+
+<h2>Tax on the payment</h2>
+<ul>
+<li>Acas says tax and National Insurance are not usually paid on the first combined £30,000 of compensation for giving up the right to make a tribunal claim and redundancy pay. It calls this a complex area and says to contact a tax adviser or HMRC if you are not sure.</li>
+</ul>
+
+<h2>Our own checklist</h2>
+<p>No official page gives these steps in this order. They are our own suggestions.</p>
+<ol>
+<li>Make the offer in writing, and say the talks are without pressure.</li>
+<li>Give at least 10 days, and offer to pay towards the worker's advice.</li>
+<li>List the specific claims, name the adviser, and confirm the conditions are met.</li>
+<li>Keep notes of each meeting, and never threaten or rush.</li>
+<li>If it is not agreed, carry on with a fair process.</li>
+</ol>
+
+{shop.writing(SITE_ID, "../", "Acas says the agreement must be in writing and drafted to meet set conditions, and a worker's own adviser must sign it off. The kit has no settlement agreement: that is a legal document for a solicitor. Its meeting notes and fair dismissal checklist help if the talks do not end in a deal.", ["Formal meeting notes", "Fair dismissal checklist to tick through before any decision", "Letter: dismissal with notice"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>Whether not following the Code</b> changes a tribunal award. We read the Code's Acas page, not its full text.</li>
+<li><b>From which day</b> the 10 days are counted.</li>
+<li><b>Acas early conciliation.</b> Acas says the Code does not apply to a settlement made through early conciliation. We have not read that process.</li>
+</ul>
+"""
+faq_sa = [
+    ("What makes a settlement agreement legally binding?",
+     "Acas says it must be in writing, relate to specific claims, follow advice from a relevant independent adviser who is insured and named in it, and say that these conditions have been met."),
+    ("How long should an employee get to consider a settlement agreement?",
+     "Acas says its Code of Practice recommends at least 10 days, and that what is reasonable depends on the situation."),
+    ("Does the employer have to pay for the employee's legal advice?",
+     "No. Acas says the employer should consider offering to pay, but does not have to."),
+    ("What is a protected conversation?",
+     "Acas says settlement discussions are confidential and sometimes called protected conversations, and usually cannot be used as evidence. The protection covers unfair dismissal claims, not discrimination, and is lost if there is improper behaviour such as undue pressure."),
+    ("Can an employee bring someone to a settlement meeting?",
+     "Acas says there is no legal right to be accompanied, but it is good practice to allow a colleague or trade union representative."),
+]
+guide("settlement-agreements/",
+      "Settlement agreements and protected conversations: a guide for small employers",
+      "For small employers: what Acas says about settlement agreements, what makes one legally binding, independent advice, the 10 days to consider, protected conversations and improper behaviour, confidentiality and tax. With a date tool.",
+      g_sa, faq_sa, [], SA_JS, checked=SA_CHECKED,
+      sources_html=(f'<p>Sources: Acas on <a href="{SRC["acas_sa"]}" rel="noopener">settlement agreements</a>, '
+                    f'<a href="{SRC["acas_sa_discuss"]}" rel="noopener">discussing and negotiating an offer</a>, '
+                    f'<a href="{SRC["acas_sa_offer"]}" rel="noopener">making a formal offer</a> and '
+                    f'<a href="{SRC["acas_sa_conf"]}" rel="noopener">confidentiality</a> (each last updated 25 March 2026), and the '
+                    f'<a href="{SRC["acas_sa_code"]}" rel="noopener">Acas Code of Practice on Settlement Agreements</a> (published 29 July 2013). Checked on {SA_CHECKED}.</p>'))
 
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
@@ -10940,6 +11075,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="settlement-agreements/"><b>Settlement agreements</b>For small employers: what makes one binding, independent advice, the 10 days to consider, and protected conversations. With a tool.</a>
 <a href="fair-redundancy-process/"><b>A fair redundancy process</b>For small employers: consultation, selection pools and criteria, other work and the 4-week trial, notice, pay and appeals. With a tool.</a>
 <a href="managing-long-term-sickness-absence/"><b>Long-term sickness absence</b>For employers: keeping in touch, a doctor's report with consent, trigger points, disability, a phased return and dismissal only as a last resort.</a>
 <a href="how-long-does-a-warning-last/"><b>How long a warning lasts</b>Acas's examples of six and 12 months, setting periods in your procedure, and what happens when a warning expires. With a date tool.</a>

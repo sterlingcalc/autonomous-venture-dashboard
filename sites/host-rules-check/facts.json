@@ -259,7 +259,7 @@
       "name": "UK government: Visitor Levy Consultation, Government Response (PDF)",
       "page_date": "added to GOV.UK on 10 September 2026",
       "read": "2026-12-01",
-      "how_read": "read by the lab's page reader (sections 1 to 5.3 word for word; the rest not yet)"
+      "how_read": "read by the lab's page reader (the whole document)"
     },
     "stirling_exemptions": {
       "url": "https://www.stirling.gov.uk/about-the-council/stirling-visitor-levy-scheme/information-on-exemptions/",
@@ -300,6 +300,20 @@
       "url": "https://www.edinburgh.gov.uk/business/scheme-edinburgh-visitor-levy/2",
       "name": "City of Edinburgh Council: The Scheme for the Edinburgh Visitor Levy, scheme area, start date and duration",
       "page_date": "no date on the page",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader"
+    },
+    "eng_lets_guidance": {
+      "url": "https://www.gov.uk/guidance/letting-out-a-self-catering-holiday-home-in-england-rules-and-regulations",
+      "name": "GOV.UK: Letting out a self-catering holiday home in England, rules and regulations",
+      "page_date": "Published 25 March 2026, last updated 2 October 2026",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader"
+    },
+    "eng_register_2024": {
+      "url": "https://www.gov.uk/guidance/delivering-a-registration-scheme-for-short-term-lets",
+      "name": "GOV.UK: Delivering a registration scheme for short-term lets",
+      "page_date": "Published 19 February 2024",
       "read": "2026-12-01",
       "how_read": "read by the lab's page reader"
     }
@@ -984,8 +998,8 @@
     "Edinburgh's penalty framework page.",
     "Glasgow's 'User Guide for Accommodation Providers' (PDF).",
     "Aberdeen's 'Guide to the Aberdeen Visitor Levy' (PDF), its questions-and-answers PDF and its information for visitors.",
-    "England: the planned register for short-term lets (GOV.UK) is to be read in step 3, on the day. The later sections of the government's levy response too.",
-    "Stirling's final scheme PDF and its information-for-providers PDF."
+    "Stirling's final scheme PDF and its information-for-providers PDF.",
+    "England: the House of Commons debate of 13 April 2026 on registering short-term holiday lets (Hansard would not open for the lab's reader)."
   ],
   "england": {
     "_read": "2026-12-01",
@@ -993,7 +1007,9 @@
     "country": "England",
     "sources": [
       "eng_consultation",
-      "eng_response"
+      "eng_response",
+      "eng_lets_guidance",
+      "eng_register_2024"
     ],
     "consultation": "26 November 2025 to 18 February 2026",
     "response_added": "2026-09-10",
@@ -1009,16 +1025,77 @@
       "no_notice_rule": "the government has decided not to proceed with the proposal to prescribe a minimum national notice period.",
       "march_2028": "Subject to Parliamentary approval, we expect local leaders to be able to set out plans for how revenues will be invested by March 2028.",
       "small_hosts": "a de minimis threshold below which providers will not be liable for the levy, with the intention that this exempts only occasional, informal providers",
-      "friends": "The levy will not be payable where the accommodation is not commercially let to visitors,"
+      "friends": "The levy will not be payable where the accommodation is not commercially let to visitors,",
+      "no_night_cap": "The government does not intend to allow local leaders to place a cap on the number of nights",
+      "no_rate_cap": "The government does not intend to set a cap on the visitor levy rate",
+      "rate_local": "strategic authorities will be empowered to determine the appropriate rate for their area",
+      "temporary": "The levy will also not apply to dedicated Temporary Accommodation",
+      "traveller_sites": "The levy will also not apply to registered gypsy and traveller sites.",
+      "refuge": "charitable accommodation for shelter or refuge will be exempt nationally",
+      "by_type": "Exemptions will only be based on accommodation type, rather than visitor characteristics",
+      "local_exempt": "Strategic authorities will have the power to exempt certain types of visitor accommodation in their area",
+      "local_examples": "tent pitches, touring caravan pitches, hostels and potentially other similar types of accommodation",
+      "tax_authorities": "The government will designate strategic authorities as tax authorities responsible for the administration of the levy.",
+      "notify": "Accommodation providers will need to notify the relevant authority of their liability to pay the levy",
+      "register_considering": "The government is considering whether a duty to register should be a mandatory part of the levy",
+      "returns_to": "Accommodation providers send tax returns to the strategic authority.",
+      "penalties": "powers to charge interest and penalties where obligations are not met",
+      "appeals": "accommodation providers should have access to a clear and accessible appeals process",
+      "platforms": "whether booking platforms may be able to take a role in supporting the collection and remittance of the levy",
+      "local_notice": "strategic authorities will, necessarily, need to notify businesses of the date the levy will come into effect",
+      "bookings_from": "The levy becomes live for bookings made on or after a specific date."
     },
     "official_pages_do_not_say": [
       "A start date for any place in England.",
-      "A rate. Each mayor's authority would set its own.",
-      "Whether hosts will have to register. The response says this is still being looked at.",
-      "The size of the threshold for very small hosts."
+      "A rate. Each authority would set its own, and the government says it does not intend to cap it.",
+      "Whether hosts will have to register for the levy. The response says this is still being considered.",
+      "The size of the threshold for very small hosts.",
+      "How often returns would be due, and what records to keep and for how long.",
+      "Whether a host could keep a share of the levy for costs, as hosts can in Scotland.",
+      "How VAT would apply, and whether the levy must be shown separately on the bill.",
+      "Penalty amounts.",
+      "What happens to bookings taken before a levy starts."
+    ]
+  },
+  "england_register": {
+    "_read": "2026-12-01",
+    "status": "planned, not yet in force",
+    "country": "England",
+    "sources": [
+      "eng_lets_guidance",
+      "eng_register_2024"
     ],
-    "still_to_read": [
-      "Sections 5.3 onwards of the government's response to the consultation."
+    "expected": "March 2027",
+    "quotes": {
+      "heading": "Register your property (not yet in force)",
+      "mandatory": "The UK government is introducing a mandatory national registration scheme for short‑term lets in England.",
+      "expected": "It is expected to begin in March 2027.",
+      "update_note": "Updated 'Register your property (not yet in force)' section to state that the mandatory national registration scheme is now expected to begin in March 2027.",
+      "ask_council_1": "how registration will work in your area",
+      "ask_council_2": "what documentation you must provide",
+      "not_hotels_2024": "the planning changes and the register will not affect hotels, hostels or B&Bs.",
+      "aim_2024": "light touch, low cost and simple to use",
+      "law_2024": "legislating to deliver the legal framework for a registration scheme through the Levelling Up and Regeneration Act 2023.",
+      "threshold_2024": "We will continue to consider the case for the potential application of a threshold in finalising the register."
+    },
+    "guidance_also_covers": [
+      "planning permission",
+      "business rates",
+      "paying tax",
+      "fire safety",
+      "gas and carbon monoxide safety",
+      "electrical safety",
+      "media licensing",
+      "energy performance certificates",
+      "insurance"
+    ],
+    "official_pages_do_not_say": [
+      "The exact day the register opens, or a deadline for joining it.",
+      "Exactly who must register.",
+      "Whether there is a fee, and how much.",
+      "Which documents or safety checks are needed.",
+      "The penalty for not registering.",
+      "Who will run the register."
     ]
   }
 }

@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (06:46 UTC): Host Rules Check: a levy calculator and a page on England. The site now has 10 pages
+
+- **Levy calculator** (https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/visitor-levy-calculator/). A host picks the place, puts in the nightly price before VAT and the number of nights, and sees the levy on that stay, what they may keep for their costs and what they pay over. It knows Edinburgh's limit of 5 nights in a row. For Cardiff it asks for the number of adults and children and the type of place instead, because the Welsh levy is an amount for each person for each night. It was tried with 17 cases in a phone-sized test browser.
+- **England page** (https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/england-visitor-levy-and-register/). One page for both things planned in England, each shown as planned and not in force:
+  - **The register for short-term lets.** GOV.UK's guide (last updated 2 October 2026) says a mandatory national registration scheme is being introduced and is expected to begin in March 2027. The fee, the documents, the deadline and the penalty have not been published, and the page says so plainly.
+  - **The visitor levy.** From the whole of the government's response to its consultation, read today: a percentage of the accommodation cost, set by each mayor's or strategic authority, owed by the host, with no national limit on the rate or the nights. No law yet and no start date.
+- **Home page:** the lookup's answer for England now mentions the register and links to the new page, and both new pages have a card.
+- **Not read:** the House of Commons debate of 13 April 2026 on registering short-term lets would not open for the cloud reader. It is on the list to try in the owner's browser.
+- **Next:** an address of its own for the site, and reading GOV.UK again by March 2027.
+- No money moved. Total profit and both budgets are unchanged.
+
 ## 2026-12-01 (06:40 UTC): Host Rules Check: gaps filled from six more official pages, and the Stirling guide put right
 
 - **Stirling, corrected.** The first version of the guide said the levy was charged on the first 7 nights only. Stirling Council's own exemptions page (updated 21 October 2026, read today in the owner's browser) says otherwise: the host charges the levy on every night and cannot apply any exemption. A guest who is exempt, or who has paid 7 nights of one longer booking, claims a refund from the council. A host who leaves the levy off has to pay it. The guide, its questions and its booking checker now say this. The page had been live for under an hour.

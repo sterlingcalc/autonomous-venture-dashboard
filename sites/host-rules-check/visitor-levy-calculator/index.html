@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visitor levy calculator for hosts: Edinburgh, Glasgow, Aberdeen, Stirling, Cardiff</title>
+<meta name="description" content="Free visitor levy calculator for holiday let hosts. Put in the nightly price and the nights (or the guests, in Wales) and see the levy, using each council&#x27;s own published rate.">
+<link rel="canonical" href="https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/visitor-levy-calculator/">
+<meta property="og:title" content="Visitor levy calculator for hosts: Edinburgh, Glasgow, Aberdeen, Stirling, Cardiff">
+<meta property="og:description" content="Free visitor levy calculator for holiday let hosts. Put in the nightly price and the nights (or the guests, in Wales) and see the levy, using each council&#x27;s own published rate.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/visitor-levy-calculator/">
+<meta property="og:locale" content="en_GB">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I work out the visitor levy on a booking in Scotland?", "acceptedAnswer": {"@type": "Answer", "text": "Take the price of the accommodation only, before VAT, and multiply it by the council's rate: 5% in Edinburgh, 5% in Glasgow from 25 January 2027, 7% in Aberdeen from 1 April 2027, 3% in Stirling from 14 June 2027 and 5% in West Dunbartonshire from 1 July 2027. In Edinburgh the levy is payable for a maximum of 5 consecutive nights for each booking."}}, {"@type": "Question", "name": "Is the levy worked out on the price with VAT or without?", "acceptedAnswer": {"@type": "Answer", "text": "Without. Edinburgh and Glasgow say their levy is charged net of VAT, and Aberdeen, Stirling and West Dunbartonshire say it is charged before VAT."}}, {"@type": "Question", "name": "How is the visitor levy worked out in Wales?", "acceptedAnswer": {"@type": "Answer", "text": "It is a fixed amount for each person for each night: £1.30 for guests of all ages in most accommodation, and 75 pence for adults staying in a tent on a camping pitch or a shared room in a hostel, bunkhouse, bothy or dormitory. So far only Cardiff will charge it, from 1 April 2027."}}, {"@type": "Question", "name": "Can I keep part of the levy for my costs?", "acceptedAnswer": {"@type": "Answer", "text": "In Scotland, yes, in four of the five schemes we have read: 2% of the levy in Edinburgh, 1.5% in Glasgow, 3% in Stirling and 1.5% in West Dunbartonshire. Aberdeen's pages did not give a figure on 1 December 2026."}}, {"@type": "Question", "name": "Does the levy apply to meals, parking or other extras?", "acceptedAnswer": {"@type": "Answer", "text": "No. Each of the five Scottish councils says the levy is on the accommodation only. Aberdeen, for example, says it will not apply to extras such as meals, drinks, parking or transport."}}, {"@type": "Question", "name": "Does the calculator tell me whether a booking counts?", "acceptedAnswer": {"@type": "Answer", "text": "No. It works out the amount only. Each place has a day from which bookings count, so use the booking checker on that place's guide first."}}]}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../">Host Rules <span>Check</span></a>
+<nav><a href="../#lookup">Lookup</a><a href="../#places">Places</a><a href="../visitor-levy-calculator/">Calculator</a><a href="../wales-visitor-levy-and-register/">Wales</a></nav>
+</div></header>
+<main class="wrap">
+<h1>Visitor levy calculator for hosts</h1>
+<p class="lead">Work out the visitor levy on one stay in Edinburgh, Glasgow, Aberdeen, Stirling, West Dunbartonshire or Cardiff, using the rate on that council's own page. It is free, and nothing you type leaves your phone or computer.</p>
+<div class="card" id="calc">
+<label for="cp" style="margin-top:0">Where is the place to stay?</label>
+<select id="cp"><option value="">Choose a place</option><option value="Edinburgh">Edinburgh</option><option value="Glasgow">Glasgow</option><option value="Aberdeen">Aberdeen</option><option value="Stirling">Stirling</option><option value="West Dunbartonshire">West Dunbartonshire</option><option value="Cardiff">Cardiff</option></select>
+<div id="pct">
+<label for="pr">Price of the accommodation for one night, before VAT (£)</label>
+<input type="number" id="pr" min="0" step="0.01" inputmode="decimal" placeholder="For example 120">
+<span class="hint">Leave out meals, drinks, parking and other extras.</span>
+</div>
+<div id="pp" hidden>
+<label for="ty">Type of place</label>
+<select id="ty"><option value="hi">Hotel, B&amp;B, guest house, self-catering let, caravan, glamping or anything else</option><option value="lo">A tent on a camping pitch, or a shared room in a hostel, bunkhouse, bothy or dormitory</option></select>
+<label for="ad">Adults (18 and over)</label>
+<input type="number" id="ad" min="0" max="500" inputmode="numeric" value="2">
+<label for="ch">Children under 18</label>
+<input type="number" id="ch" min="0" max="500" inputmode="numeric" value="0">
+</div>
+<label for="cn">Number of nights</label>
+<input type="number" id="cn" min="1" max="366" inputmode="numeric" value="2">
+<button type="button" id="cgo">Work out the levy</button>
+<div id="cout" aria-live="polite"></div>
+</div>
+<div class="note"><b>The calculator works out the amount, not whether a booking counts.</b> Each place has a cut-off day for bookings. Use the "Does this booking count?" checker on that place's guide first.</div>
+<h2 id="how">How the sum works in each place</h2>
+<div class="tablewrap"><table>
+<tr><th>Place</th><th>Rate</th><th>Charged on</th><th>Nights</th><th>What the host keeps</th></tr>
+<tr><td class="n"><a href="../edinburgh-visitor-levy/">Edinburgh</a></td><td>5%</td><td>The accommodation price, before VAT</td><td>At most 5 nights in a row for each booking</td><td>2% of the levy</td></tr>
+<tr><td class="n"><a href="../glasgow-visitor-levy/">Glasgow</a></td><td>5%</td><td>The accommodation price, before VAT</td><td>Every night</td><td>1.5% of the levy</td></tr>
+<tr><td class="n"><a href="../aberdeen-visitor-levy/">Aberdeen</a></td><td>7%</td><td>The accommodation cost, before VAT</td><td>Every night</td><td>Not given on the pages we read</td></tr>
+<tr><td class="n"><a href="../stirling-visitor-levy/">Stirling</a></td><td>3%</td><td>The price before VAT</td><td>Every night. Guests can claim back after 7 paid nights</td><td>3% of the levy</td></tr>
+<tr><td class="n"><a href="../west-dunbartonshire-visitor-levy/">West Dunbartonshire</a></td><td>5%</td><td>The price before VAT</td><td>No limit given</td><td>1.5% of the levy</td></tr>
+<tr><td class="n"><a href="../cardiff-visitor-levy/">Cardiff</a></td><td>£1.30 or 75p</td><td>Each person, each night</td><td>None on stays of 32 nights or more from one booking</td><td>Not a percentage scheme</td></tr>
+</table></div>
+<p>Each figure is from that council's or government's own page, read on 1 December 2026. The guide for each place quotes the wording and links to the page.</p>
+<h2 id="scotland">Scotland: a percentage of the price</h2>
+<p>In the five Scottish schemes we have read, the levy is a percentage of the price of the accommodation before VAT.</p>
+<p class="q">The City of Edinburgh Council's guide says: "the levy is 5% of the accommodation only portion of the transaction, net of VAT."</p>
+<p class="q">Glasgow City Council says: "The visitor levy will be charged at 5% of the overnight accommodation portion of the transaction, net of VAT."</p>
+<p class="q">Aberdeen City Council says: "The levy is 7% of the accommodation cost before VAT. It is charged for every night the accommodation is occupied, at the same rate throughout the year."</p>
+<p class="q">Stirling Council says: "Stirling Council have approved a Visitor Levy Scheme which will apply a 3% levy, charged before VAT. The Levy itself is treated as income and thus liable for VAT."</p>
+<p>West Dunbartonshire Council says: "The levy rate will be 5% and will apply year-round." and "The levy will be charged before VAT".</p>
+<p><b>Leave the extras out.</b> Each council says the levy is on the accommodation only. Meals, drinks, parking charged separately and transport are not part of the sum.</p>
+<p><b>Stirling's own example:</b> "If the room costs £100 per night, The Visitor levy would be £3, and the retained amount would be 9p."</p>
+<h2 id="wales">Wales: an amount for each person for each night</h2>
+<p>Wales does not use a percentage. The Welsh Government's guide says: "There are two rates of Visitor Levy."</p>
+<ul>
+<li>"£1.30 per person per night for guests of all ages (including babies) staying in" hotels, B&amp;Bs, guest houses, self-catering lets and most other places.</li>
+<li>"75 pence per person per night for adults (aged 18 and over) staying in" a tent on a camping pitch, or a shared room in a hostel, bunkhouse, bothy or dormitory.</li>
+</ul>
+<p>So far only Cardiff will charge it, from 1 April 2027. And in Wales it is the host who owes the levy: "You can choose to pass the levy costs on to your guests. But you are still responsible for paying the levy. Even if your guests refuse to pay it."</p>
+<h2 id="vat">VAT</h2>
+<p>The Scottish rates are worked out on the price before VAT. What happens to VAT on the levy itself is a separate question:</p>
+<ul>
+<li>Stirling Council says: "The Levy itself is treated as income and thus liable for VAT."</li>
+<li>Cardiff Council says: "If an accommodation provider is VAT-registered, they must apply standard rate VAT (20% in the UK) to any amount collected for the levy."</li>
+</ul>
+<p>Ask HMRC or an accountant how VAT applies to you.</p>
+<h2 id="questions">Common questions</h2>
+<h3>How do I work out the visitor levy on a booking in Scotland?</h3>
+<p>Take the price of the accommodation only, before VAT, and multiply it by the council&#x27;s rate: 5% in Edinburgh, 5% in Glasgow from 25 January 2027, 7% in Aberdeen from 1 April 2027, 3% in Stirling from 14 June 2027 and 5% in West Dunbartonshire from 1 July 2027. In Edinburgh the levy is payable for a maximum of 5 consecutive nights for each booking.</p>
+<h3>Is the levy worked out on the price with VAT or without?</h3>
+<p>Without. Edinburgh and Glasgow say their levy is charged net of VAT, and Aberdeen, Stirling and West Dunbartonshire say it is charged before VAT.</p>
+<h3>How is the visitor levy worked out in Wales?</h3>
+<p>It is a fixed amount for each person for each night: £1.30 for guests of all ages in most accommodation, and 75 pence for adults staying in a tent on a camping pitch or a shared room in a hostel, bunkhouse, bothy or dormitory. So far only Cardiff will charge it, from 1 April 2027.</p>
+<h3>Can I keep part of the levy for my costs?</h3>
+<p>In Scotland, yes, in four of the five schemes we have read: 2% of the levy in Edinburgh, 1.5% in Glasgow, 3% in Stirling and 1.5% in West Dunbartonshire. Aberdeen&#x27;s pages did not give a figure on 1 December 2026.</p>
+<h3>Does the levy apply to meals, parking or other extras?</h3>
+<p>No. Each of the five Scottish councils says the levy is on the accommodation only. Aberdeen, for example, says it will not apply to extras such as meals, drinks, parking or transport.</p>
+<h3>Does the calculator tell me whether a booking counts?</h3>
+<p>No. It works out the amount only. Each place has a day from which bookings count, so use the booking checker on that place&#x27;s guide first.</p>
+<h2>More from Host Rules Check</h2>
+<ul>
+<li><a href="../">Does my place charge a visitor levy? The lookup</a></li>
+<li><a href="../edinburgh-visitor-levy/">Edinburgh visitor levy: what hosts must do</a></li>
+<li><a href="../glasgow-visitor-levy/">Glasgow visitor levy: what hosts must do before 25 January 2027</a></li>
+<li><a href="../aberdeen-visitor-levy/">Aberdeen visitor levy: what hosts must do before 1 April 2027</a></li>
+<li><a href="../stirling-visitor-levy/">Stirling visitor levy: what hosts must do before 14 June 2027</a></li>
+<li><a href="../west-dunbartonshire-visitor-levy/">West Dunbartonshire visitor levy: what hosts must do before 1 July 2027</a></li>
+<li><a href="../cardiff-visitor-levy/">Cardiff visitor levy: what hosts must do before 1 April 2027</a></li>
+<li><a href="../wales-visitor-levy-and-register/">Wales: the visitor levy and the register every host must join by 31 March 2027</a></li>
+<li><a href="../england-visitor-levy-and-register/">England: the planned visitor levy and the short-term lets register</a></li>
+</ul>
+<div class="note"><b>Important:</b> this is general information, not legal or tax advice. The council or government page is the one that counts. If a booking or a return is not clear cut, ask the council or an accountant before you rely on this page.</div>
+<h2 id="sources">Official pages this guide is based on</h2>
+<p>All read on 1 December 2026.</p>
+<ul>
+<li><a href="https://www.edinburgh.gov.uk/visitorlevyinformation" rel="noopener">City of Edinburgh Council: Edinburgh Visitor Levy Scheme, information for accommodation providers (PDF)</a> (Version 2.1: September 2026)</li>
+<li><a href="https://www.glasgow.gov.uk/article/14799/Glasgow-s-Visitor-Levy" rel="noopener">Glasgow City Council: Glasgow&#x27;s Visitor Levy</a> (Last modified on 03 November 2026)</li>
+<li><a href="https://www.aberdeencity.gov.uk/Council-Services/business-and-investment/aberdeen-visitor-levy" rel="noopener">Aberdeen City Council: Aberdeen Visitor Levy</a></li>
+<li><a href="https://www.stirling.gov.uk/about-the-council/stirling-visitor-levy-scheme/details-about-stirlings-visitor-levy-scheme" rel="noopener">Stirling Council: Details about Stirling&#x27;s Visitor Levy scheme</a> (Last updated 26 Oct 2026)</li>
+<li><a href="https://www.stirling.gov.uk/about-the-council/stirling-visitor-levy-scheme/information-for-accommodation-providers/" rel="noopener">Stirling Council: Information for Accommodation Providers</a> (Last updated 26 Oct 2026)</li>
+<li><a href="https://www.west-dunbarton.gov.uk/business/visitor-levy/" rel="noopener">West Dunbartonshire Council: Visitor Levy</a></li>
+<li><a href="https://www.gov.wales/visitor-levy-accommodation-providers-steps/how-much" rel="noopener">Welsh Government guide: Visitor Levy rates and how much you must pay in Wales</a></li>
+<li><a href="https://www.cardiff.gov.uk/visitorlevy" rel="noopener">Cardiff Council: Visitor Levy</a></li>
+</ul>
+</main>
+<footer><div class="wrap">
+<p><b>Host Rules Check</b> is a free, independent guide to visitor levies for people who let holiday homes, rooms and other places to stay in the UK. It is general information, not legal or tax advice, and it is not run by any council or government.</p>
+<p>Facts last read on the councils' and governments' own pages on 1 December 2026. Dates and rates can change. Check the official page, linked at the bottom of each guide, before you rely on a figure.</p>
+<p>This site counts how many times each page is opened, using a free counting service. It uses no cookies and collects no names or other personal details. Nothing you type into a checker leaves your phone or computer.</p>
+</div></footer>
+<script>
+
+var C={"Edinburgh": {"kind": "pct", "rate": 5, "cap": 5, "keep": 2, "path": "../edinburgh-visitor-levy/", "when": "Edinburgh's levy has been running since 24 July 2026, for stays booked on or after 1 October 2025.", "capLine": "The City of Edinburgh Council's guide says the levy is payable for a maximum of 5 consecutive nights for each booking, so 5 nights are charged here.", "extra": []}, "Glasgow": {"kind": "pct", "rate": 5, "cap": null, "keep": 1.5, "path": "../glasgow-visitor-levy/", "when": "Glasgow's levy starts on 25 January 2027. It is charged for every night of the stay.", "extra": []}, "Aberdeen": {"kind": "pct", "rate": 7, "cap": null, "keep": null, "path": "../aberdeen-visitor-levy/", "when": "Aberdeen's levy starts on 1 April 2027. It is charged for every night the accommodation is occupied.", "keepLine": "The council's pages did not say on 1 December 2026 what share a host may keep for costs.", "extra": []}, "Stirling": {"kind": "pct", "rate": 3, "cap": null, "keep": 3, "path": "../stirling-visitor-levy/", "when": "Stirling's levy starts on 14 June 2027. You collect it for every night.", "extra": ["Stirling Council says a guest on one booking of more than 7 nights can apply to the council for a refund after 7 paid nights. That does not change what you collect.", "If you charge VAT: the council says the levy itself is treated as income and so is liable for VAT."]}, "West Dunbartonshire": {"kind": "pct", "rate": 5, "cap": null, "keep": 1.5, "path": "../west-dunbartonshire-visitor-levy/", "when": "West Dunbartonshire's levy starts on 1 July 2027 and applies all year round.", "extra": []}, "Cardiff": {"kind": "pp", "hi": 130, "lo": 75, "longStay": 32, "path": "../cardiff-visitor-levy/", "when": "Cardiff's levy starts on 1 April 2027.", "longStayLine": "The Welsh Government's guide says you do not pay the levy on stays for 32 nights or more from 1 booking.", "extra": ["In Wales the host is the one who owes the levy. The Welsh Government's guide says you can choose to pass the cost on to your guests, but you are still responsible for paying it.", "If you are VAT-registered: Cardiff Council says you must apply standard rate VAT to any amount collected for the levy."]}};
+function $(i){return document.getElementById(i);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function money(p){return '£'+(p/100).toFixed(2);}
+function coin(p){return p<100?p+'p':money(p);}
+function plural(n,w,ws){return n+' '+(n===1?w:(ws||w+'s'));}
+function show(cls,big,lines,c){var h='<div class="result'+(cls?' '+cls:'')+'"><div class="big">'+esc(big)+'</div><ul>';
+  for(var i=0;i<lines.length;i++)h+='<li>'+esc(lines[i])+'</li>';
+  h+='</ul>';
+  if(c)h+='<p class="hint">This works out the amount only. To see whether a booking counts at all, use the checker on <a href="'+esc(c.path)+'#booking-check">our '+esc($('cp').value)+' guide</a>. The council or government page is the one that counts.</p>';
+  $('cout').innerHTML=h+'</div>';}
+function pick(){var c=C[$('cp').value];$('pct').hidden=!c||c.kind!=='pct';$('pp').hidden=!c||c.kind!=='pp';$('cout').innerHTML='';}
+function calc(){
+  var c=C[$('cp').value];
+  if(!c){show('warn','Choose a place first',['Pick where the place to stay is.']);return;}
+  var n=parseInt($('cn').value,10);
+  if(!(n>=1)||n>366){show('warn','Put in the number of nights',['Use a whole number from 1 to 366.']);return;}
+  var lines=[c.when],levy;
+  if(c.kind==='pct'){
+    var price=parseFloat($('pr').value);
+    if(!(price>0)||price>100000){show('warn','Put in the price for one night',['Use the price of the accommodation only, before VAT, in pounds.']);return;}
+    var nights=c.cap?Math.min(n,c.cap):n;
+    levy=Math.round(price*nights*c.rate);
+    lines.push(c.rate+'% of '+money(Math.round(price*100))+' a night for '+plural(nights,'night')+' comes to '+money(levy)+'.');
+    if(c.cap&&n>c.cap)lines.push(c.capLine);
+    if(c.keep){var k=Math.round(levy*c.keep/100);lines.push('You may keep '+money(k)+' ('+c.keep+'% of the levy) towards your costs, and pay over '+money(levy-k)+'.');}
+    else lines.push(c.keepLine);
+  }else{
+    var ad=parseInt($('ad').value,10),ch=parseInt($('ch').value,10);if(isNaN(ch))ch=0;
+    if(!(ad>=0)||!(ch>=0)||ad+ch<1||ad+ch>500){show('warn','Put in the number of guests',['Use whole numbers. There must be at least one guest.']);return;}
+    if(n>=c.longStay){show('','No levy on this stay',[c.longStayLine],c);return;}
+    var low=$('ty').value==='lo',people=low?ad:ad+ch,rate=low?c.lo:c.hi;
+    levy=people*n*rate;
+    lines.push(coin(rate)+' for each of '+plural(people,'person','people')+' for each of '+plural(n,'night')+' comes to '+money(levy)+'.');
+    if(low&&ch>0)lines.push('Children under 18 are not counted at the 75p rate, so only the adults are in the sum.');
+    if(!low&&ch>0)lines.push('At the £1.30 rate guests of all ages count, including babies.');
+  }
+  for(var i=0;i<c.extra.length;i++)lines.push(c.extra[i]);
+  lines.push('Amounts are rounded to the nearest penny here. Your return is what counts.');
+  show('warn','Levy on this stay: '+money(levy),lines,c);
+}
+$('cp').addEventListener('change',pick);$('cgo').addEventListener('click',calc);pick();
+</script>
+<script>(function(){try{var l=location;if(l.hostname!=='sterlingcalc.github.io'||l.pathname.indexOf('/autonomous-venture-dashboard/sites/host-rules-check/')!==0||navigator.webdriver)return;fetch('https://abacus.jasoncameron.dev/hit/hostrulescheck-uk/visitor-levy-calculator',{mode:'no-cors',credentials:'omit',keepalive:true}).catch(function(){});}catch(e){}})();</script>
+</body>
+</html>

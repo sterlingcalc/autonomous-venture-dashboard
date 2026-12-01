@@ -173,6 +173,8 @@ A free site for people who let holiday accommodation: which places charge a visi
 - **Some council sites do not open for the cloud page reader** (Glasgow, Aberdeen, Stirling, Cardiff, Dundee). Read them in the owner's browser when the laptop is on. They are public pages and need no sign-in. If the laptop is off, leave the gap in `still_to_read` rather than guess.
 - **Read every place's pages again before its start day and when a council decides** (the queue has the dates). Change `CHECKED` in the build script when the facts are read again.
 - **After changing the build script,** run it, proofread each changed page as plain text, and try the booking checker in a test browser.
+- **The levy calculator** (`visitor-levy-calculator/`, `CALC_C` in the build script) takes its rates, night limits and the host's share from `facts.json`. When a rate or a rule changes, try the calculator in a test browser too. It works out an amount only, and must keep pointing people to the booking checker.
+- **The England page** (`england-visitor-levy-and-register/`) covers two things that are planned and not in force: the visitor levy (`england` in `facts.json`) and the national register for short-term lets (`england_register`). Keep every line worded as planned or expected until the official page says it is in force.
 - When it gets an address of its own: change `HOST`, `SITE_PATH` and `BASE` in the build script, add the address under `sites` in `tools/page-views.config.json`, add a line to `connect-own-addresses.yml`, and move the search engine key file with the site (see "Own website addresses").
 
 ## Installing on iPhone and Windows

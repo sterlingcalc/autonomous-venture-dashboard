@@ -68,7 +68,7 @@ def page(path, title, desc, body, depth, script="", head=""):
 <body>
 <header class="site"><div class="wrap">
 <a class="logo" href="{up or './'}">Host Rules <span>Check</span></a>
-<nav><a href="{up or './'}#lookup">Lookup</a><a href="{up or './'}#places">Places</a><a href="{up}wales-visitor-levy-and-register/">Wales</a></nav>
+<nav><a href="{up or './'}#lookup">Lookup</a><a href="{up or './'}#places">Places</a><a href="{up}visitor-levy-calculator/">Calculator</a><a href="{up}wales-visitor-levy-and-register/">Wales</a></nav>
 </div></header>
 <main class="wrap">
 {body}
@@ -185,6 +185,8 @@ ALL_PAGES = [
     ("west-dunbartonshire-visitor-levy/", "West Dunbartonshire visitor levy: what hosts must do before 1 July 2027"),
     ("cardiff-visitor-levy/", "Cardiff visitor levy: what hosts must do before 1 April 2027"),
     ("wales-visitor-levy-and-register/", "Wales: the visitor levy and the register every host must join by 31 March 2027"),
+    ("visitor-levy-calculator/", "Visitor levy calculator: work out the levy on one stay"),
+    ("england-visitor-levy-and-register/", "England: the planned visitor levy and the short-term lets register"),
 ]
 
 
@@ -656,6 +658,160 @@ guide("wales-visitor-levy-and-register/", "Wales visitor levy and the accommodat
       "Plain guide for hosts in Wales: the free register every visitor accommodation provider must join by 31 March 2027, the penalties for not registering, the £1.30 and 75p levy rates, returns and records.",
       wa_body, wa_faq, WA["sources"])
 
+# ---------- Levy calculator ----------
+# Works out the amount on one stay from each place's published rate. It does not decide whether a booking counts:
+# the booking checker on each place's guide does that. Every line it shows is written from facts.json.
+def keep_line(P):
+    return None if P.get("host_keeps_percent") is None else P["host_keeps_percent"]
+
+
+CALC_C = {
+    "Edinburgh": {"kind": "pct", "rate": ED["rate_percent"], "cap": ED["night_cap"], "keep": keep_line(ED), "path": "../edinburgh-visitor-levy/",
+                  "when": f"Edinburgh's levy has been running since {day(ED['start'])}, for stays booked on or after {day(ED['bookings_from'])}.",
+                  "capLine": f"The City of Edinburgh Council's guide says the levy is payable for a maximum of {ED['night_cap']} consecutive nights for each booking, so {ED['night_cap']} nights are charged here.",
+                  "extra": []},
+    "Glasgow": {"kind": "pct", "rate": GL["rate_percent"], "cap": None, "keep": keep_line(GL), "path": "../glasgow-visitor-levy/",
+                "when": f"Glasgow's levy starts on {day(GL['start'])}. It is charged for every night of the stay.", "extra": []},
+    "Aberdeen": {"kind": "pct", "rate": AB["rate_percent"], "cap": None, "keep": keep_line(AB), "path": "../aberdeen-visitor-levy/",
+                 "when": f"Aberdeen's levy starts on {day(AB['start'])}. It is charged for every night the accommodation is occupied.",
+                 "keepLine": f"The council's pages did not say on {CHECKED} what share a host may keep for costs.", "extra": []},
+    "Stirling": {"kind": "pct", "rate": ST["rate_percent"], "cap": None, "keep": keep_line(ST), "path": "../stirling-visitor-levy/",
+                 "when": f"Stirling's levy starts on {day(ST['start'])}. You collect it for every night.",
+                 "extra": ["Stirling Council says a guest on one booking of more than 7 nights can apply to the council for a refund after 7 paid nights. That does not change what you collect.",
+                           "If you charge VAT: the council says the levy itself is treated as income and so is liable for VAT."]},
+    "West Dunbartonshire": {"kind": "pct", "rate": WD["rate_percent"], "cap": None, "keep": keep_line(WD), "path": "../west-dunbartonshire-visitor-levy/",
+                            "when": f"West Dunbartonshire's levy starts on {day(WD['start'])} and applies all year round.", "extra": []},
+    "Cardiff": {"kind": "pp", "hi": WA["higher_rate_pence"], "lo": WA["lower_rate_pence"], "longStay": WA["long_stay_nights"], "path": "../cardiff-visitor-levy/",
+                "when": f"Cardiff's levy starts on {day(CA['start'])}.",
+                "longStayLine": CA_P["longStayLine"],
+                "extra": ["In Wales the host is the one who owes the levy. The Welsh Government's guide says you can choose to pass the cost on to your guests, but you are still responsible for paying it.",
+                          "If you are VAT-registered: Cardiff Council says you must apply standard rate VAT to any amount collected for the levy."]},
+}
+CALC_JS = """
+var C=__C__;
+function $(i){return document.getElementById(i);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function money(p){return '£'+(p/100).toFixed(2);}
+function coin(p){return p<100?p+'p':money(p);}
+function plural(n,w,ws){return n+' '+(n===1?w:(ws||w+'s'));}
+function show(cls,big,lines,c){var h='<div class="result'+(cls?' '+cls:'')+'"><div class="big">'+esc(big)+'</div><ul>';
+  for(var i=0;i<lines.length;i++)h+='<li>'+esc(lines[i])+'</li>';
+  h+='</ul>';
+  if(c)h+='<p class="hint">This works out the amount only. To see whether a booking counts at all, use the checker on <a href="'+esc(c.path)+'#booking-check">our '+esc($('cp').value)+' guide</a>. The council or government page is the one that counts.</p>';
+  $('cout').innerHTML=h+'</div>';}
+function pick(){var c=C[$('cp').value];$('pct').hidden=!c||c.kind!=='pct';$('pp').hidden=!c||c.kind!=='pp';$('cout').innerHTML='';}
+function calc(){
+  var c=C[$('cp').value];
+  if(!c){show('warn','Choose a place first',['Pick where the place to stay is.']);return;}
+  var n=parseInt($('cn').value,10);
+  if(!(n>=1)||n>366){show('warn','Put in the number of nights',['Use a whole number from 1 to 366.']);return;}
+  var lines=[c.when],levy;
+  if(c.kind==='pct'){
+    var price=parseFloat($('pr').value);
+    if(!(price>0)||price>100000){show('warn','Put in the price for one night',['Use the price of the accommodation only, before VAT, in pounds.']);return;}
+    var nights=c.cap?Math.min(n,c.cap):n;
+    levy=Math.round(price*nights*c.rate);
+    lines.push(c.rate+'% of '+money(Math.round(price*100))+' a night for '+plural(nights,'night')+' comes to '+money(levy)+'.');
+    if(c.cap&&n>c.cap)lines.push(c.capLine);
+    if(c.keep){var k=Math.round(levy*c.keep/100);lines.push('You may keep '+money(k)+' ('+c.keep+'% of the levy) towards your costs, and pay over '+money(levy-k)+'.');}
+    else lines.push(c.keepLine);
+  }else{
+    var ad=parseInt($('ad').value,10),ch=parseInt($('ch').value,10);if(isNaN(ch))ch=0;
+    if(!(ad>=0)||!(ch>=0)||ad+ch<1||ad+ch>500){show('warn','Put in the number of guests',['Use whole numbers. There must be at least one guest.']);return;}
+    if(n>=c.longStay){show('','No levy on this stay',[c.longStayLine],c);return;}
+    var low=$('ty').value==='lo',people=low?ad:ad+ch,rate=low?c.lo:c.hi;
+    levy=people*n*rate;
+    lines.push(coin(rate)+' for each of '+plural(people,'person','people')+' for each of '+plural(n,'night')+' comes to '+money(levy)+'.');
+    if(low&&ch>0)lines.push('Children under 18 are not counted at the 75p rate, so only the adults are in the sum.');
+    if(!low&&ch>0)lines.push('At the £1.30 rate guests of all ages count, including babies.');
+  }
+  for(var i=0;i<c.extra.length;i++)lines.push(c.extra[i]);
+  lines.push('Amounts are rounded to the nearest penny here. Your return is what counts.');
+  show('warn','Levy on this stay: '+money(levy),lines,c);
+}
+$('cp').addEventListener('change',pick);$('cgo').addEventListener('click',calc);pick();
+""".replace("__C__", json.dumps(CALC_C, ensure_ascii=False).replace("</", "<\\/"))
+calc_options = "".join(f'<option value="{e(n)}">{e(n)}</option>' for n in CALC_C)
+
+
+def keep_cell(P):
+    k = P.get("host_keeps_percent")
+    return "Not given on the pages we read" if k is None else f"{k:g}% of the levy"
+
+
+calc_rows = "\n".join(f'<tr><td class="n"><a href="{p}">{e(n)}</a></td><td>{e(r)}</td><td>{e(on)}</td><td>{e(nights)}</td><td>{e(keep)}</td></tr>' for n, p, r, on, nights, keep in [
+    ("Edinburgh", "../edinburgh-visitor-levy/", "5%", "The accommodation price, before VAT", "At most 5 nights in a row for each booking", keep_cell(ED)),
+    ("Glasgow", "../glasgow-visitor-levy/", "5%", "The accommodation price, before VAT", "Every night", keep_cell(GL)),
+    ("Aberdeen", "../aberdeen-visitor-levy/", "7%", "The accommodation cost, before VAT", "Every night", keep_cell(AB)),
+    ("Stirling", "../stirling-visitor-levy/", "3%", "The price before VAT", "Every night. Guests can claim back after 7 paid nights", keep_cell(ST)),
+    ("West Dunbartonshire", "../west-dunbartonshire-visitor-levy/", "5%", "The price before VAT", "No limit given", keep_cell(WD)),
+    ("Cardiff", "../cardiff-visitor-levy/", "£1.30 or 75p", "Each person, each night", "None on stays of 32 nights or more from one booking", "Not a percentage scheme"),
+])
+calc_body = f"""<h1>Visitor levy calculator for hosts</h1>
+<p class="lead">Work out the visitor levy on one stay in Edinburgh, Glasgow, Aberdeen, Stirling, West Dunbartonshire or Cardiff, using the rate on that council's own page. It is free, and nothing you type leaves your phone or computer.</p>
+<div class="card" id="calc">
+<label for="cp" style="margin-top:0">Where is the place to stay?</label>
+<select id="cp"><option value="">Choose a place</option>{calc_options}</select>
+<div id="pct">
+<label for="pr">Price of the accommodation for one night, before VAT (£)</label>
+<input type="number" id="pr" min="0" step="0.01" inputmode="decimal" placeholder="For example 120">
+<span class="hint">Leave out meals, drinks, parking and other extras.</span>
+</div>
+<div id="pp" hidden>
+<label for="ty">Type of place</label>
+<select id="ty"><option value="hi">Hotel, B&amp;B, guest house, self-catering let, caravan, glamping or anything else</option><option value="lo">A tent on a camping pitch, or a shared room in a hostel, bunkhouse, bothy or dormitory</option></select>
+<label for="ad">Adults (18 and over)</label>
+<input type="number" id="ad" min="0" max="500" inputmode="numeric" value="2">
+<label for="ch">Children under 18</label>
+<input type="number" id="ch" min="0" max="500" inputmode="numeric" value="0">
+</div>
+<label for="cn">Number of nights</label>
+<input type="number" id="cn" min="1" max="366" inputmode="numeric" value="2">
+<button type="button" id="cgo">Work out the levy</button>
+<div id="cout" aria-live="polite"></div>
+</div>
+<div class="note"><b>The calculator works out the amount, not whether a booking counts.</b> Each place has a cut-off day for bookings. Use the "Does this booking count?" checker on that place's guide first.</div>
+<h2 id="how">How the sum works in each place</h2>
+<div class="tablewrap"><table>
+<tr><th>Place</th><th>Rate</th><th>Charged on</th><th>Nights</th><th>What the host keeps</th></tr>
+{calc_rows}
+</table></div>
+<p>Each figure is from that council's or government's own page, read on {CHECKED}. The guide for each place quotes the wording and links to the page.</p>
+<h2 id="scotland">Scotland: a percentage of the price</h2>
+<p>In the five Scottish schemes we have read, the levy is a percentage of the price of the accommodation before VAT.</p>
+{says("The City of Edinburgh Council's guide says", EQ["rate"])}
+{says("Glasgow City Council says", GQ["rate"])}
+{says("Aberdeen City Council says", AQ["every_night"])}
+{says("Stirling Council says", SQ["rate"])}
+<p>West Dunbartonshire Council says: "{e(WQ["rate"])}" and "{e(WQ["before_vat"])}".</p>
+<p><b>Leave the extras out.</b> Each council says the levy is on the accommodation only. Meals, drinks, parking charged separately and transport are not part of the sum.</p>
+<p><b>Stirling's own example:</b> "{e(SQ["keep_example"])}"</p>
+<h2 id="wales">Wales: an amount for each person for each night</h2>
+<p>Wales does not use a percentage. {WG}: "{e(WAQ["two_rates"])}"</p>
+<ul>
+<li>"{e(WAQ["higher_rate"].rstrip(":"))}" hotels, B&amp;Bs, guest houses, self-catering lets and most other places.</li>
+<li>"{e(WAQ["lower_rate"].rstrip(":"))}" a tent on a camping pitch, or a shared room in a hostel, bunkhouse, bothy or dormitory.</li>
+</ul>
+<p>So far only Cardiff will charge it, from {day(CA["start"])}. And in Wales it is the host who owes the levy: "{e(WAQ["pass_on"])}"</p>
+<h2 id="vat">VAT</h2>
+<p>The Scottish rates are worked out on the price before VAT. What happens to VAT on the levy itself is a separate question:</p>
+<ul>
+<li>Stirling Council says: "{e(SQ["rate"].split(". ", 1)[1])}"</li>
+<li>Cardiff Council says: "{e(CQ["vat"])}"</li>
+</ul>
+<p>{SCOT_VAT_NOTE}</p>"""
+calc_faq = [
+    ("How do I work out the visitor levy on a booking in Scotland?", "Take the price of the accommodation only, before VAT, and multiply it by the council's rate: 5% in Edinburgh, 5% in Glasgow from 25 January 2027, 7% in Aberdeen from 1 April 2027, 3% in Stirling from 14 June 2027 and 5% in West Dunbartonshire from 1 July 2027. In Edinburgh the levy is payable for a maximum of 5 consecutive nights for each booking."),
+    ("Is the levy worked out on the price with VAT or without?", "Without. Edinburgh and Glasgow say their levy is charged net of VAT, and Aberdeen, Stirling and West Dunbartonshire say it is charged before VAT."),
+    ("How is the visitor levy worked out in Wales?", "It is a fixed amount for each person for each night: £1.30 for guests of all ages in most accommodation, and 75 pence for adults staying in a tent on a camping pitch or a shared room in a hostel, bunkhouse, bothy or dormitory. So far only Cardiff will charge it, from 1 April 2027."),
+    ("Can I keep part of the levy for my costs?", f"In Scotland, yes, in four of the five schemes we have read: 2% of the levy in Edinburgh, 1.5% in Glasgow, 3% in Stirling and 1.5% in West Dunbartonshire. Aberdeen's pages did not give a figure on {CHECKED}."),
+    ("Does the levy apply to meals, parking or other extras?", "No. Each of the five Scottish councils says the levy is on the accommodation only. Aberdeen, for example, says it will not apply to extras such as meals, drinks, parking or transport."),
+    ("Does the calculator tell me whether a booking counts?", "No. It works out the amount only. Each place has a day from which bookings count, so use the booking checker on that place's guide first."),
+]
+guide("visitor-levy-calculator/", "Visitor levy calculator for hosts: Edinburgh, Glasgow, Aberdeen, Stirling, Cardiff",
+      "Free visitor levy calculator for holiday let hosts. Put in the nightly price and the nights (or the guests, in Wales) and see the levy, using each council's own published rate.",
+      calc_body, calc_faq, ["edin_guide", "glasgow_main", "aberdeen_main", "stirling_details", "stirling_providers", "wdc_main", "wales_how_much", "cardiff_council"], CALC_JS)
+
 # ---------- Home: the lookup ----------
 SC = facts["scotland_overall"]
 ND = facts["not_decided"]
@@ -702,7 +858,8 @@ LOOK["Somewhere else in Wales"] = {"cls": "warn", "big": "No levy, but you must 
 LOOK["England"] = {"cls": "", "big": "No visitor levy law yet. One is planned", "lines": [
     "The UK government said in September 2026 that it intends to pass a law giving mayoral and foundation strategic authorities the power to charge an overnight visitor levy.",
     "It would be a percentage of the accommodation cost, and the host would be the one who owes it.",
-    "The government's response gives no start date and no rate. Each authority would decide."], "link": "", "linkText": ""}
+    "The government's response gives no start date and no rate. Each authority would decide.",
+    "A national register for short-term lets is also planned. GOV.UK says it is expected to begin in March 2027."], "link": "england-visitor-levy-and-register/", "linkText": "Read the England guide"}
 ORDER = ["Edinburgh", "Glasgow", "Aberdeen", "Stirling", "West Dunbartonshire", "Highland", "Falkirk", "Dundee", "Somewhere else in Scotland",
          "Cardiff", "Somewhere else in Wales", "England"]
 assert set(ORDER) == set(LOOK)
@@ -731,6 +888,8 @@ home = f"""<h1>Does my place charge a visitor levy?</h1>
 <div class="tools">
 {cards}
 <a href="wales-visitor-levy-and-register/"><b>All of Wales</b>Every host must register by {day(WA["register_by"])}, levy or not.</a>
+<a href="england-visitor-levy-and-register/"><b>England</b>No levy yet. A levy and a register for short-term lets are both planned.</a>
+<a href="visitor-levy-calculator/"><b>Levy calculator</b>Put in the nightly price and the nights, and see the levy on one stay.</a>
 </div>
 <h2 id="table">Side by side</h2>
 <div class="tablewrap"><table>
@@ -743,7 +902,7 @@ home = f"""<h1>Does my place charge a visitor levy?</h1>
 <li><b>Highland:</b> consulting until 10 December 2026 on a fixed amount for each room for each night. Highland Council says: "{e(HQ["no_decision"])}" Its latest news page says councillors will consider the scheme in January 2027.</li>
 <li><b>Falkirk:</b> the consultation on a draft scheme closed on 25 November 2026. Falkirk Council says: "{e(ND["falkirk"]["quotes"]["no_decision"])}"</li>
 <li><b>Dundee:</b> consulted in autumn 2026. Dundee City Council said in June 2026: "{e(ND["dundee"]["quotes"]["not_before"])}"</li>
-<li><b>England:</b> no levy law yet. The UK government says: "{e(EN["quotes"]["intention"])}" Its response to the consultation gives no start date.</li>
+<li><b>England:</b> no levy law yet. The UK government says: "{e(EN["quotes"]["intention"])}" Its response to the consultation gives no start date. A register for short-term lets is planned too. See <a href="england-visitor-levy-and-register/">our England page</a>.</li>
 </ul>
 <h2 id="how">How a levy comes in</h2>
 <p><b>Scotland.</b> Each council decides for itself. The Scottish Government says: "{e(SC["quotes"]["notice_18_months"])}" Hosts report and pay through one national service, visitorlevy.scot.</p>
@@ -756,6 +915,100 @@ home = f"""<h1>Does my place charge a visitor levy?</h1>
 page("", "Does my place charge a visitor levy? Free lookup for UK holiday let hosts",
      "Free plain-English lookup for UK holiday let hosts: see whether your area has a visitor levy, the rate, the start day and which bookings already count. Edinburgh, Glasgow, Aberdeen, Stirling, Cardiff and more.",
      home, 0, "<script>\n" + LOOK_JS + "</script>")
+
+# ---------- England: what is planned ----------
+# Nothing here is in force. Every line says "planned", "expected" or "intends", as the government's own pages do.
+ER = facts["england_register"]
+ERQ = ER["quotes"]
+ENQ = EN["quotes"]
+GOVT = "The government's response says"
+en_body = f"""<h1>England: the planned visitor levy and the short-term lets register</h1>
+<p class="lead">England has no visitor levy and no register for short-term lets in force yet. Both are planned. This page sets out what the UK government's own pages said on {CHECKED}, and what they leave open.</p>
+{facts_dl([("Visitor levy", "Planned. No law yet"), ("Levy start date", "None given"), ("Who would set it", "Mayors' and other strategic authorities"), ("How it would be worked out", "A percentage of the accommodation cost"), ("Register for short-term lets", "Planned. Expected to begin in March 2027"), ("Register fee", "Not published")])}
+<div class="note"><b>Nothing on this page is in force.</b> You do not have to charge a visitor levy or join a national register in England today. Plans like these can change before they become law.</div>
+<h2 id="register">The register for short-term lets</h2>
+<p>GOV.UK's {a("eng_lets_guidance", "guide to letting out a self-catering holiday home in England")} has a section headed "{e(ERQ["heading"])}". It says:</p>
+<p class="q">"{e(ERQ["mandatory"])}"</p>
+<p class="q">"{e(ERQ["expected"])}"</p>
+<p>That date is recent. The page's list of updates for 2 October 2026 reads: "{e(ERQ["update_note"])}"</p>
+<p>The same page tells hosts to contact their local council to find out "{e(ERQ["ask_council_1"])}" and "{e(ERQ["ask_council_2"])}".</p>
+<h3>What an older government statement said</h3>
+<p>The page links to a {a("eng_register_2024", "statement on delivering the scheme")} that was published on 19 February 2024. It is nearly three years old and gives no start date, so treat it as background:</p>
+<ul>
+<li>It said "{e(ERQ["not_hotels_2024"])}"</li>
+<li>It said the scheme should be "{e(ERQ["aim_2024"])}".</li>
+<li>It said the government was "{e(ERQ["law_2024"])}"</li>
+<li>On people who let their home only now and then: "{e(ERQ["threshold_2024"])}"</li>
+</ul>
+<h3>What the pages do not say about the register</h3>
+<p>GOV.UK's pages did not give these on {CHECKED}. We have not guessed them.</p>
+{ul(ER["official_pages_do_not_say"])}
+<h2 id="levy">The visitor levy</h2>
+{says("The UK government says", ENQ["power"])}
+{says("Its response to the consultation says", ENQ["intention"])}
+<p>The consultation ran from {e(EN["consultation"])}. The government's {a("eng_response", "response")} was added to GOV.UK on {day(EN["response_added"])}. It sets out what the government has decided so far.</p>
+<h3>Who could charge it</h3>
+{says(GOVT, ENQ["who"])}
+<p>So it would be a decision for each area, as it is in Scotland and Wales. A levy would not start everywhere at once.</p>
+<h3>How it would be worked out</h3>
+<ul>
+<li><b>A percentage, not a fixed amount.</b> "{e(ENQ["percentage"].rstrip(","))}"</li>
+<li><b>Each area sets its own rate.</b> The response says "{e(ENQ["rate_local"])}", and "{e(ENQ["no_rate_cap"])}".</li>
+<li><b>No limit on nights.</b> "{e(ENQ["no_night_cap"])}". That is different from Edinburgh, where the levy stops after 5 nights in a row.</li>
+<li><b>On the accommodation only.</b> "{e(ENQ["meals"])}"</li>
+</ul>
+<h3>Who would owe it</h3>
+{says(GOVT, ENQ["host_liable"])}
+<p>That is the host, as in Wales. The response says "{e(ENQ["self_assess"])}", and that returns go to the area's own authority: "{e(ENQ["returns_to"])}"</p>
+<h3>Which places to stay would be covered</h3>
+{says(GOVT, ENQ["covers"])}
+<p>The response lists these as left out everywhere:</p>
+<ul>
+<li>"{e(ENQ["friends"].rstrip(","))}"</li>
+<li>"{e(ENQ["temporary"])}"</li>
+<li>"{e(ENQ["traveller_sites"])}"</li>
+<li>"{e(ENQ["refuge"])}"</li>
+</ul>
+<p>It adds: "{e(ENQ["by_type"])}". So the plan has no exemption based on who the guest is, unlike the benefit-based refunds in the Scottish schemes.</p>
+<p><b>Local choices.</b> "{e(ENQ["local_exempt"])}". The examples it gives are "{e(ENQ["local_examples"])}".</p>
+<p><b>Very small hosts.</b> The response says there will be "{e(ENQ["small_hosts"])}". It does not give the figure.</p>
+<h3>Registering, penalties and appeals</h3>
+<ul>
+<li>"{e(ENQ["notify"])}"</li>
+<li>"{e(ENQ["register_considering"])}"</li>
+<li>Authorities would have "{e(ENQ["penalties"])}". No amounts are given.</li>
+<li>The response says "{e(ENQ["appeals"])}".</li>
+<li>Still being looked at: "{e(ENQ["platforms"])}".</li>
+</ul>
+<h3>When</h3>
+<p>The response gives no start date. It says "{e(ENQ["no_notice_rule"].rstrip("."))}", and that "{e(ENQ["local_notice"])}".</p>
+<p>The one date it does give is about spending plans, not about the levy starting: "{e(ENQ["march_2028"])}"</p>
+<p>On bookings, a step-by-step outline in an annex to the response says: "{e(ENQ["bookings_from"])}" It does not say how long before the start that day would be.</p>
+<h3>What the pages do not say about the levy</h3>
+<p>The government's pages did not give these on {CHECKED}. We have not guessed them.</p>
+{ul(EN["official_pages_do_not_say"])}
+<h2 id="now">What hosts in England must do today</h2>
+<p>For the levy and the national register: nothing yet. The rules that already apply to a holiday let in England are a different matter. GOV.UK's {a("eng_lets_guidance", "guide")} covers {e(", ".join(ER["guidance_also_covers"][:-1]))} and {e(ER["guidance_also_covers"][-1])}.</p>
+<p>We will read these pages again and change this page when a date, a rate or a fee is published.</p>
+<h2 id="compare">How England's plan compares</h2>
+<div class="tablewrap"><table>
+<tr><th></th><th>Scotland</th><th>Wales</th><th>England (planned)</th></tr>
+<tr><td class="n">Who decides</td><td>Each council</td><td>Each council</td><td>Each mayoral or foundation strategic authority</td></tr>
+<tr><td class="n">How it is worked out</td><td>A percentage of the price before VAT</td><td>£1.30 or 75p a person a night</td><td>A percentage of the accommodation cost</td></tr>
+<tr><td class="n">In force</td><td>Edinburgh since {day(ED["start"])}</td><td>Cardiff from {day(CA["start"])}</td><td>No law yet</td></tr>
+<tr><td class="n">Register of hosts</td><td>Hosts sign up to visitorlevy.scot where there is a levy</td><td>Every host, by {day(WA["register_by"])}</td><td>Planned for short-term lets, expected to begin in March 2027</td></tr>
+</table></div>"""
+en_faq = [
+    ("Is there a tourist tax in England?", f"No. On {CHECKED} England had no visitor levy law. The UK government says it is giving mayoral strategic authorities the power to create local overnight visitor levies and intends to legislate in the current session of Parliament."),
+    ("When will a visitor levy start in England?", "No start date has been given. The government's response to its consultation says it has decided not to set a minimum national notice period, and that each authority will need to notify businesses of the date its levy comes into effect."),
+    ("Do I have to register my holiday let in England?", "Not yet. GOV.UK says the UK government is introducing a mandatory national registration scheme for short-term lets in England, under a heading marked 'not yet in force', and that it is expected to begin in March 2027."),
+    ("How much will it cost to register a short-term let in England?", f"The GOV.UK pages we read on {CHECKED} did not give a fee."),
+    ("Would the levy in England be a percentage or a fixed amount?", "A percentage. The government's response says the levy will be set as a percentage of the accommodation cost, that each strategic authority will set the rate for its area, and that the government does not intend to cap the rate."),
+    ("Who would pay the levy in England, the guest or the host?", "The host would owe it. The government's response says accommodation providers will be the persons liable for the levy."),
+]
+guide("england-visitor-levy-and-register/", "England: visitor levy plans and the short-term lets register, what is known so far",
+      "Plain guide for holiday let hosts in England: the planned visitor levy (no law or start date yet) and the register for short-term lets, expected to begin in March 2027. What is decided and what is not.",
+      en_body, en_faq, EN["sources"])
 
 # ---------- Sitemap ----------
 urls = [""] + [p for p, _ in ALL_PAGES]

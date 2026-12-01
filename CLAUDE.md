@@ -260,6 +260,13 @@ Owner's request, 30 Nov 2026: **"In the app when I have completed a task give me
 - If the service cannot be read, the script saves nothing. Never fill in a guess. The service is free and run by one person, so it could stop: if the workflow keeps failing, say so in the changelog and look for another free counter.
 - A new website needs its own `COUNT_SPACE` and `count_js` in its build script, and a line under `sites` in `tools/page-views.config.json`. After changing `tools/page-views.mjs`, run `node --test tools/page-views.test.mjs`.
 
+## Checking the links on the websites
+
+- `.github/workflows/check-links.yml` runs `tools/check-links.mjs` every Monday at 06:20 UTC and by hand (since 1 Dec 2026). It reads every built page under `sites/`. Inside links are checked against the files in this repository. Each outside link (a council, GOV.UK, Acas and so on) is asked for once, slowly, from GitHub's machines. It changes no file, and the result is the run's summary.
+- The run fails only when an inside link points at nothing or an outside page is plainly gone (reply 404 or 410). A site that refuses robots, is slow or has a fault is listed under "Could not tell" and does not fail the run: several council sites refuse robots, so open those by hand (Web Fetch, or the owner's browser when the laptop is on) before changing anything.
+- **Read its newest run at each daily review.** For a page that is gone, find where the council or government moved it, read the new page, and change the address in the site's facts or build script. Never swap in an address that has not been opened and read.
+- To check the inside links only, with no internet: `node tools/check-links.mjs --inside`. Run that after adding a page to any site.
+
 ## Venture Guide (a "playbook" on every business)
 
 Owner's rule, 30 Nov 2026: **every time a business is launched or updated, write or refresh its plain-English `playbook` in `data.json` in the same run.** The dashboard shows it as a fold-out "Venture Guide" on the business card, with a "Download Printable Guide" button that saves it as a PDF. A business with no `playbook` shows no guide, so never launch one without it.

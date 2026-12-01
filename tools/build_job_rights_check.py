@@ -528,6 +528,7 @@ ALL_PAGES = [
     ("informal-warning-letter-of-concern/", "Letter of concern: raising a problem informally before a warning"),
     ("dismissal-letter-with-notice/", "Dismissal letter with notice: what Acas says it should include"),
     ("responding-to-a-grievance/", "Responding to an employee's grievance: the steps for employers"),
+    ("disciplinary-investigation/", "Investigating before a disciplinary: the steps for employers"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -4927,6 +4928,122 @@ guide("responding-to-a-grievance/",
                     f'<a href="{SRC["acas_grievance_meeting"]}" rel="noopener">step 4, the meeting</a> and <a href="{SRC["acas_grievance_step5"]}" rel="noopener">step 5, deciding the outcome</a> (each last updated 21 May 2024), '
                     f'and the <a href="{SRC["acas_code"]}" rel="noopener">Acas Code of Practice on disciplinary and grievance procedures</a> (published 11 March 2015; its foreword and paragraphs 33 to 36, 40, 42 to 46). Checked on {RG_CHECKED}.</p>'))
 
+
+# ----- Guide: investigating before a disciplinary (the employer's side) -----
+# Facts: the Acas guide "Investigations at work", steps 1 to 6 (each last updated 24 June 2026), and the Acas Code
+# (published 11 March 2015), paragraphs 5 to 9, read at about 23:15 UTC on 1 December 2026. The checklist and tips
+# are the site's own.
+INV_CHECKED = "1 December 2026"
+g_inv = f"""
+<h1>Investigating before a disciplinary: the steps for employers</h1>
+<p class="lead">Before any disciplinary hearing, the Acas Code expects the employer to find out the facts. Acas says that without a reasonable investigation, any decision is likely to be unfair. This page sets out what Acas and the Code say about who investigates, the meetings, witnesses, the report and what comes next. For employers in England, Scotland and Wales.</p>
+<dl class="facts">
+<div><dt>Who investigates</dt><dd>Someone not involved, and not the person at the hearing where possible</dd></div>
+<div><dt>A companion</dt><dd>No legal right at an investigation meeting, but good practice</dd></div>
+<div><dt>How long</dt><dd>As quickly as possible, but thorough and fair</dd></div>
+<div><dt>The result</dt><dd>No action, informal action or a hearing</dd></div>
+</dl>
+{shop.try_line(SITE_ID, "../")}
+
+<h2>Why it matters</h2>
+<ul>
+<li>Acas says: "When there is a possible disciplinary or grievance issue at work, the employer should carry out an 'investigation'."</li>
+<li>It says that if the employer does not carry out a reasonable investigation, any decisions they make are likely to be unfair.</li>
+<li>The Acas Code says to carry out necessary investigations without unreasonable delay to establish the facts of the case. In some cases, it says, this will mean an investigatory meeting with the employee.</li>
+<li>From 1 January 2027 the time in a job for unfair dismissal protection is due to fall to 6 months, so more staff will be covered. See <a href="../employers-unfair-dismissal-2027/">what the change means for employers</a>.</li>
+</ul>
+
+<h2>Before you start</h2>
+<ul>
+<li><b>Pick someone not involved.</b> Acas says: "The employer should get somebody who's not involved in the case to carry out the investigation". Its examples are another manager or HR.</li>
+<li><b>A different person for each step.</b> Acas says that, where possible, a different person should handle the investigation, the hearing and outcome, and the appeal. The Code says the same for the investigation and the hearing in misconduct cases, where practicable.</li>
+<li><b>Serious cases.</b> For things like possible gross misconduct, discrimination or bullying, Acas says it might be best to appoint someone more senior or experienced.</li>
+<li><b>Write down the job.</b> Acas says the investigator's role should be set out in "terms of reference": what to look into, whether recommendations are expected, how to set out the findings and who they go to.</li>
+<li><b>Keep it private.</b> Acas says: "An investigation should usually be kept confidential."</li>
+<li><b>Tell the employee.</b> Acas says the employer should tell them as soon as it decides to start an investigation, unless there is a risk they might tamper with evidence or influence witnesses. It says to explain that the meeting is only to establish the facts and is not a disciplinary meeting.</li>
+<li><b>Suspension only if needed.</b> Acas says suspension will only be needed in some situations. The Code says a suspension with pay should be as brief as possible, kept under review, and made clear it is not a disciplinary action. See <a href="../suspended-from-work/">suspension from work</a>.</li>
+</ul>
+
+<h2>Gathering the facts</h2>
+<ul>
+<li><b>Evidence.</b> Acas lists things like emails, paperwork, receipts, computer and phone records, CCTV, attendance records and vehicle trackers.</li>
+<li><b>Keep a note of how.</b> Acas says the investigator should keep a written record of how and why they got any evidence.</li>
+<li><b>Both sides.</b> Acas says the investigator should not try to prove guilt, but get evidence from both sides.</li>
+<li><b>How long.</b> Acas says: "While an investigation should be completed as quickly as possible, it always needs to be thorough and fair." Its examples are a day for a simple case and several weeks for a more complicated one.</li>
+</ul>
+
+<h2>Investigation meetings</h2>
+<ul>
+<li><b>In writing, with notice.</b> Acas says to let the person know in writing, give reasonable notice and book a private room.</li>
+<li><b>A companion.</b> Acas says: "In a disciplinary investigation meeting, there is no legal right to be accompanied." It says it is good practice to allow it, and the Code says an employer's own procedure may allow it. See the <a href="../right-to-be-accompanied/">right to be accompanied</a>.</li>
+<li><b>Not a hearing.</b> The Code says an investigatory meeting should not by itself result in any disciplinary action.</li>
+<li><b>Questions.</b> Acas says to ask questions in a neutral, non-confrontational way, and to record replies and any refusals to reply.</li>
+<li><b>At the end,</b> Acas says to ask if there are other witnesses to speak to, and to give the person a copy of their statement to check.</li>
+<li><b>Recording.</b> Acas says recording a meeting needs everyone's agreement, and a secret recording might be treated as misconduct.</li>
+</ul>
+
+<h2>Witnesses</h2>
+<ul>
+<li>Acas says: "A witness statement is usually a signed copy of the notes from an investigation meeting."</li>
+<li>It says a statement should give the witness's name and job title, what they saw, heard or know, how they came to know it, and the date, and be signed.</li>
+</ul>
+
+<h2>The report</h2>
+<ul>
+<li>Acas says the report should include which facts were established, which were not, and whether there were any mitigating circumstances.</li>
+<li>It says: "If any information is left out, it could make the investigation unfair."</li>
+<li>If the terms of reference ask for recommendations, Acas says the investigator may recommend formal action, informal action or no further action. It says the investigator should not discuss what the sanctions might be.</li>
+<li>At any hearing, Acas says the investigator is there to give facts, not to give an opinion or present the case against the worker.</li>
+</ul>
+
+<h2>What happens next</h2>
+<ul>
+<li><b>No case.</b> Acas says that if there is no evidence, the employer should end the procedure and tell the worker there will be no further action.</li>
+<li><b>Informal.</b> Acas says to check again whether it can be resolved informally, for example with training, coaching or mediation. See <a href="../informal-warning-letter-of-concern/">a letter of concern</a>.</li>
+<li><b>A hearing.</b> Otherwise, Acas says to follow the next steps in the procedure. The Code says it would normally be appropriate to send copies of any written evidence with the letter calling the employee to the hearing. See the <a href="../disciplinary-meeting-invitation-letter/">disciplinary meeting invitation letter</a> and <a href="../how-to-dismiss-an-employee-fairly/">a fair disciplinary process</a>.</li>
+</ul>
+
+<h2>Our own checklist</h2>
+<p>No official page gives these steps in this order. They are our own suggestions.</p>
+<ol>
+<li><b>Name the investigator</b> and write a one-page terms of reference.</li>
+<li><b>Tell the employee</b> what is being looked into, unless there is a real risk to the evidence.</li>
+<li><b>Gather documents first,</b> then hold the meetings, starting with witnesses.</li>
+<li><b>Meet the employee,</b> with notes they can check and sign.</li>
+<li><b>Write the report</b>: facts found, facts not found, anything in their favour.</li>
+<li><b>Decide the next step</b> with someone other than the investigator, where you can.</li>
+</ol>
+
+{shop.writing(SITE_ID, "../", "Acas says the investigator should keep a written record of how and why they got any evidence, and that a witness statement is usually a signed copy of the notes from a meeting. If the facts point to a hearing, the Code says it would normally be appropriate to send copies of any written evidence with the invitation.", ["Formal meeting notes", "Letter: invitation to a formal meeting, with the right to be accompanied", "Fair dismissal checklist to tick through before any decision"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>A fixed number of days</b> for an investigation.</li>
+<li><b>Set wording</b> for the terms of reference or the report.</li>
+</ul>
+"""
+faq_inv = [
+    ("Do I have to investigate before a disciplinary?",
+     "The Acas Code says to carry out necessary investigations without unreasonable delay to establish the facts. Acas says that if the employer does not carry out a reasonable investigation, any decisions are likely to be unfair."),
+    ("Who should carry out the investigation?",
+     "Acas says someone not involved in the case, such as another manager or HR, and that where possible a different person should handle the investigation, the hearing and the appeal."),
+    ("Can the employee bring someone to an investigation meeting?",
+     "Acas says there is no legal right to be accompanied in a disciplinary investigation meeting, but that it is good practice to allow it. The Code says an employer's own procedure may allow it."),
+    ("How long should an investigation take?",
+     "Acas says as quickly as possible, but it must be thorough and fair. Its examples are a day for a simple case and several weeks for a more complicated one."),
+    ("What goes in an investigation report?",
+     "Acas says which facts were established, which were not, and whether there were any mitigating circumstances. It says leaving information out could make the investigation unfair."),
+]
+guide("disciplinary-investigation/",
+      "Investigating before a disciplinary: the steps for employers",
+      "For employers: what Acas and the Acas Code say about investigating before a disciplinary hearing, who investigates, meetings, witnesses, the report and what comes next, with our own checklist.",
+      g_inv, faq_inv, [], "", checked=INV_CHECKED,
+      sources_html=(f'<p>Sources: the Acas guide "Investigations at work": <a href="{SRC["acas_invest_1"]}" rel="noopener">step 1</a>, '
+                    f'<a href="{SRC["acas_invest_2"]}" rel="noopener">step 2</a>, <a href="{SRC["acas_invest_3"]}" rel="noopener">step 3</a>, '
+                    f'<a href="{SRC["acas_investigation_meetings"]}" rel="noopener">step 4</a>, <a href="{SRC["acas_invest_5"]}" rel="noopener">step 5</a> and '
+                    f'<a href="{SRC["acas_invest_6"]}" rel="noopener">step 6</a> (each last updated 24 June 2026), and the '
+                    f'<a href="{SRC["acas_code"]}" rel="noopener">Acas Code of Practice on disciplinary and grievance procedures</a> (published 11 March 2015; paragraphs 5 to 9). Checked on {INV_CHECKED}.</p>'))
+
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
 # procedures, three parts of the Acas step-by-step guide, the Acas pages about the updated Code, and four GOV.UK pages.
@@ -5051,7 +5168,7 @@ g_fd = f"""
 <p>This is our own short version of the disciplinary part of the Code. The words after "The Code says" are what it says.</p>
 <h3>1. Establish the facts</h3>
 <ul>
-<li>The Code says to carry out any necessary investigations, without unreasonable delay, to establish the facts of the case.</li>
+<li>The Code says to carry out any necessary investigations, without unreasonable delay, to establish the facts of the case. See <a href="../disciplinary-investigation/">investigating before a disciplinary</a>.</li>
 <li><b>Two people if you can.</b> The Code says that in misconduct cases, where practicable, different people should carry out the investigation and the disciplinary hearing.</li>
 <li>The Code says a meeting held only to investigate should not by itself result in any disciplinary action.</li>
 <li><b>Suspension.</b> The Code says a period of suspension with pay should be as brief as possible and kept under review, and it should be made clear that it is not a disciplinary action. GOV.UK says you can suspend without pay only if the contract says so. See our page on <a href="../suspended-from-work/">suspension from work</a>.</li>
@@ -10360,6 +10477,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="disciplinary-investigation/"><b>Investigating before a disciplinary</b>For employers: who investigates, meetings, witnesses, the report and what comes next, from the Acas guide and Code.</a>
 <a href="responding-to-a-grievance/"><b>Responding to a grievance</b>For employers: the meeting within 5 working days, the right to a companion, the written decision and the appeal, with a date tool.</a>
 <a href="dismissal-letter-with-notice/"><b>Dismissal letter with notice</b>For employers: the reasons, end date, notice and right of appeal Acas says to give in writing, the legal minimum notice and pay in lieu. With the kit's letter.</a>
 <a href="informal-warning-letter-of-concern/"><b>Letter of concern</b>For employers: raising conduct or performance informally first, how it differs from a formal warning, and what to put in the letter. With the kit's letter.</a>

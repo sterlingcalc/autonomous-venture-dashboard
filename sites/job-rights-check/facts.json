@@ -1909,6 +1909,31 @@
       "url": "https://www.legislation.gov.uk/ukpga/1996/18/section/93",
       "name": "Employment Rights Act 1996, section 93 (complaints to employment tribunal)",
       "page_date": "Up to date with changes known to be in force on or before 9 November 2026 (read on 1 December 2026 at about 22:50 UTC)"
+    },
+    "acas_invest_1": {
+      "url": "https://www.acas.org.uk/investigations-for-discipline-and-grievance-step-by-step",
+      "name": "Acas: investigations at work, step 1, deciding to investigate",
+      "page_date": "Last updated 24 June 2026"
+    },
+    "acas_invest_2": {
+      "url": "https://www.acas.org.uk/investigations-for-discipline-and-grievance-step-by-step/step-2-preparing-for-an-investigation",
+      "name": "Acas: investigations at work, step 2, preparing to investigate",
+      "page_date": "Last updated 24 June 2026"
+    },
+    "acas_invest_3": {
+      "url": "https://www.acas.org.uk/investigations-for-discipline-and-grievance-step-by-step/step-3-carrying-out-an-investigation",
+      "name": "Acas: investigations at work, step 3, carrying out an investigation",
+      "page_date": "Last updated 24 June 2026"
+    },
+    "acas_invest_5": {
+      "url": "https://www.acas.org.uk/investigations-for-discipline-and-grievance-step-by-step/step-5-if-there-are-witnesses",
+      "name": "Acas: investigations at work, step 5, if there are witnesses",
+      "page_date": "Last updated 24 June 2026"
+    },
+    "acas_invest_6": {
+      "url": "https://www.acas.org.uk/investigations-for-discipline-and-grievance-step-by-step/step-6-what-happens-after-an-investigation",
+      "name": "Acas: investigations at work, step 6, after an investigation",
+      "page_date": "Last updated 24 June 2026"
     }
   },
   "unfair_dismissal": {

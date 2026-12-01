@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 1 Dec 2026, 23:07 UTC: Job Rights Check page on investigating before a disciplinary
+
+- **New page for small employers:** [Investigating before a disciplinary](https://jobrightscheck.co.uk/disciplinary-investigation/). Acas's six-step guide to investigations (last updated 24 June 2026) and the Acas Code were read today: who investigates, keeping it private, telling the employee, suspension, evidence, how long it should take, investigation meetings (no legal right to a companion, but good practice), witness statements, the report and what comes next.
+- Our own checklist is marked as ours. It ends with three kit files.
+- Linked from the home page, every page's list and the fair dismissal page. Proofread and tried at phone size.
+- Next for Job Rights Check: gross misconduct, for employers.
+
 ## 1 Dec 2026, 23:05 UTC: Fair Notice page on the energy certificate (EPC)
 
 - **New page for landlords:** [The energy certificate (EPC) for a rented home](https://fairnoticecheck.co.uk/energy-performance-certificate-rented-home/). Read today on GOV.UK: an EPC is needed before a home is advertised, it lasts 10 years, a home must be rated E or above unless an exemption is registered, the cap is £3,500, and fines go up to £5,000 per property.

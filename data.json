@@ -968,7 +968,7 @@
       "name": "Fair Notice",
       "status": "Live",
       "what": "Free checkers and plain-English guides for eviction notices, rent increases (for tenants and for landlords), giving a Form 3A notice (for landlords), tenants giving notice to leave, the new landlord register, a checklist for private landlords, protecting a tenancy deposit and other renting rules in England. 24 pages. https://fairnoticecheck.co.uk/",
-      "visitors": "106 page views",
+      "visitors": "114 page views",
       "leads": 0,
       "revenue_gbp": 0,
       "next_step": "No sale yet. 93 page views so far, 13 of them on the pack's sales page; the buy button has not been pressed. Next: a link to the free arrears letter on the landlord guides, then the first advert test, 2 to 8 December (£35 of Google search adverts in total).",
@@ -1125,12 +1125,12 @@
         ]
       },
       "page_views": {
-        "updated": "2026-12-01T14:47:43Z",
-        "total": 106,
+        "updated": "2026-12-01T18:12:48Z",
+        "total": 114,
         "top": [
           {
             "page": "home",
-            "views": 23
+            "views": 25
           },
           {
             "page": "landlord-pack",
@@ -1138,14 +1138,14 @@
           },
           {
             "page": "eviction-notice-checker",
-            "views": 7
+            "views": 8
+          },
+          {
+            "page": "section-21-notice-still-valid",
+            "views": 5
           },
           {
             "page": "antisocial-behaviour-eviction",
-            "views": 4
-          },
-          {
-            "page": "mortgage-lender-repossession",
             "views": 4
           }
         ],
@@ -1160,7 +1160,17 @@
             "count": 0
           }
         ],
-        "presses_note": "Button presses on the sales page since counting began on 1 December 2026. One press is counted for each page visit. A press of the buy button is not a sale: only Stripe shows sales."
+        "presses_note": "Button presses on the sales page since counting began on 1 December 2026. One press is counted for each page visit. A press of the buy button is not a sale: only Stripe shows sales.",
+        "by_day": [
+          {
+            "date": "2026-12-01",
+            "total": 114,
+            "sales_page": 17,
+            "buy": 0,
+            "sample": 0
+          }
+        ],
+        "by_day_note": "One line for each day the count ran: the running totals at the last count of that day (UTC), so the rise from one line to the next is roughly what that day brought. 'total' is all page views; 'sales_page', 'sample' and 'buy' are the sales page, the free sample and the buy button. Pages opened and buttons pressed, not people and not sales."
       }
     },
     {
@@ -1392,14 +1402,14 @@
           "Buyer emails to hello@jobrightscheck.co.uk arrive in your own inbox. Reply from there, or ask the lab to help with an answer."
         ]
       },
-      "visitors": "184 page views",
+      "visitors": "189 page views",
       "page_views": {
-        "updated": "2026-12-01T14:48:26Z",
-        "total": 184,
+        "updated": "2026-12-01T18:13:32Z",
+        "total": 189,
         "top": [
           {
             "page": "home",
-            "views": 39
+            "views": 43
           },
           {
             "page": "unfair-dismissal-checker",
@@ -1429,7 +1439,17 @@
             "count": 0
           }
         ],
-        "presses_note": "Button presses on the sales page since counting began on 1 December 2026. One press is counted for each page visit. A press of the buy button is not a sale: only Stripe shows sales."
+        "presses_note": "Button presses on the sales page since counting began on 1 December 2026. One press is counted for each page visit. A press of the buy button is not a sale: only Stripe shows sales.",
+        "by_day": [
+          {
+            "date": "2026-12-01",
+            "total": 189,
+            "sales_page": 10,
+            "buy": 0,
+            "sample": 0
+          }
+        ],
+        "by_day_note": "One line for each day the count ran: the running totals at the last count of that day (UTC), so the rise from one line to the next is roughly what that day brought. 'total' is all page views; 'sales_page', 'sample' and 'buy' are the sales page, the free sample and the buy button. Pages opened and buttons pressed, not people and not sales."
       }
     },
     {
@@ -1598,33 +1618,40 @@
           "Nothing right now."
         ]
       },
-      "visitors": "44 page views",
+      "visitors": "111 page views",
       "page_views": {
-        "updated": "2026-12-01T12:44:20Z",
-        "total": 44,
+        "updated": "2026-12-01T18:14:21Z",
+        "total": 111,
         "top": [
           {
-            "page": "airbnb-booking-com-vrbo-visitor-levy",
-            "views": 5
-          },
-          {
-            "page": "glasgow-visitor-levy",
-            "views": 5
-          },
-          {
             "page": "home",
-            "views": 5
+            "views": 18
           },
           {
-            "page": "register-holiday-let-wales",
-            "views": 5
+            "page": "airbnb-booking-com-vrbo-visitor-levy",
+            "views": 8
           },
           {
             "page": "cardiff-visitor-levy",
-            "views": 4
+            "views": 6
+          },
+          {
+            "page": "edinburgh-visitor-levy",
+            "views": 6
+          },
+          {
+            "page": "glasgow-visitor-levy",
+            "views": 6
           }
         ],
-        "note": "Page views since counting began on 30 November 2026. These are pages opened, not people, and some search engine robots are counted too."
+        "note": "Page views since counting began on 30 November 2026. These are pages opened, not people, and some search engine robots are counted too.",
+        "by_day": [
+          {
+            "date": "2026-12-01",
+            "total": 111
+          }
+        ],
+        "by_day_note": "One line for each day the count ran: the running totals at the last count of that day (UTC), so the rise from one line to the next is roughly what that day brought. 'total' is all page views; 'sales_page', 'sample' and 'buy' are the sales page, the free sample and the buy button. Pages opened and buttons pressed, not people and not sales."
       }
     },
     {
@@ -1694,14 +1721,14 @@
           "Nothing right now."
         ]
       },
-      "visitors": "12 page views",
+      "visitors": "13 page views",
       "page_views": {
-        "updated": "2026-12-01T14:49:05Z",
-        "total": 12,
+        "updated": "2026-12-01T18:14:27Z",
+        "total": 13,
         "top": [
           {
             "page": "home",
-            "views": 4
+            "views": 5
           },
           {
             "page": "martyns-law-how-to-count-people",
@@ -1716,7 +1743,14 @@
             "views": 2
           }
         ],
-        "note": "Page views since counting began on 30 November 2026. These are pages opened, not people, and some search engine robots are counted too."
+        "note": "Page views since counting began on 30 November 2026. These are pages opened, not people, and some search engine robots are counted too.",
+        "by_day": [
+          {
+            "date": "2026-12-01",
+            "total": 13
+          }
+        ],
+        "by_day_note": "One line for each day the count ran: the running totals at the last count of that day (UTC), so the rise from one line to the next is roughly what that day brought. 'total' is all page views; 'sales_page', 'sample' and 'buy' are the sales page, the free sample and the buy button. Pages opened and buttons pressed, not people and not sales."
       }
     }
   ],

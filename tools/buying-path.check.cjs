@@ -116,6 +116,14 @@ async function checkSite(browser, site, c) {
     say(!broken, 'Payment page shows no "not available" message' + (broken ? ` (it says "${broken[0]}")` : ''));
     const button = await pay.$$eval('button[type="submit"], [data-testid="hosted-payment-submit-button"]', (bs) => bs.length).catch(() => 0);
     say(button >= 1, 'Payment page has a pay button');
+    if (!payText.includes(want) || button < 1) {
+      // Say what the page did show, so the fault can be found from the log. Anything that looks like an email
+      // address is left out, because this log is public.
+      const shown = payText.replace(/\S+@\S+/g, '[email left out]').replace(/\s+/g, ' ').trim().slice(0, 500);
+      note(`The payment page's title was "${(await pay.title().catch(() => '')).slice(0, 80)}" and it showed ${payText.length} characters of text` + (shown ? `, starting: ${shown}` : '.'));
+      note(`Buttons on it: ${await pay.$$eval('button', (bs) => bs.map((b) => (b.innerText || b.getAttribute('aria-label') || '').trim().slice(0, 30)).filter(Boolean).slice(0, 12).join(' | ')).catch(() => '')}`);
+      note(`Frames on it: ${pay.frames().map((f) => { try { return new URL(f.url()).hostname; } catch (err) { return ''; } }).filter(Boolean).join(', ')}`);
+    }
     await pay.close();
   } finally {
     await ctx.close();

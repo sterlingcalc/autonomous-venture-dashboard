@@ -2522,8 +2522,9 @@
     "reviews": "Probation reviews should always involve meeting with an employee to discuss their progress. The meeting should be one-to-one. Employers should decide how many reviews to have and when to have them. Acas describes regular formal reviews during the probation period and a final review to discuss the outcome of probation, and says employees should also have regular informal check-ins (Acas, reviews).",
     "review_covers": [
       "check the employee's progress and performance",
-      "discuss the employee's wellbeing",
+      "discuss the employee's wellbeing and how they're feeling in their role",
       "give constructive feedback",
+      "let the employee ask questions or share concerns",
       "talk about what the employee needs to perform well at work"
     ],
     "review_records": "Managers should keep records of probation reviews and share the records with the employee after each review meeting. If an employee is off sick for their probation review, their employer should rearrange it (Acas, reviews).",
@@ -2547,7 +2548,14 @@
       "<b>Whether notice can be shorter during probation.</b> Acas says only that the correct notice must be given: the legal minimum or what the contract says.",
       "<b>How the 6 months is counted to the day.</b> Our tool counts to the same day of the month. Within a week or so of a date, get advice."
     ],
-    "our_own": "The tool's comparison of the probation end date with the day protection begins, and the short list for employers, are the site's own work built from the official points, and the page says so."
+    "our_own": "The tool's comparison of the probation end date with the day protection begins, and the short list for employers, are the site's own work built from the official points, and the page says so.",
+    "reviews_reread": "The reviews and dismissal pages were read again at about 22:05 UTC on 1 December 2026 for the probation review meeting letter page, both still showing 'Last updated 7 October 2026'. The list of what a review is a chance to do has five items (four were held before; the wording here is now word for word). Nothing else had changed.",
+    "reviews_formal": "Acas calls probation reviews 'formal checkpoints'. It describes regular formal reviews during the probation period and a final review to discuss the outcome of probation (Acas, reviews).",
+    "reviews_prepare": "Managers should share information with the employee before the review meeting, so the employee can prepare things they want to discuss: the probation expectations, the work done so far, feedback received and performance information (Acas, reviews, 'Being prepared'; the list is in our words, the sentence 'Managers should share this information with the employee before the review meeting' is word for word).",
+    "reviews_records_more": "Employers must keep records in line with UK GDPR. Records can help prevent disputes if there are any disagreements (Acas, reviews).",
+    "reviews_long_absence": "If an employee has a long-term absence, the employer should consider whether it is related to a disability and whether reasonable adjustments might help, and whether extending probation is appropriate (Acas, reviews; in our words).",
+    "reviews_disability": "Employers must make reasonable adjustments for disabled employees. Someone does not have to share with their employer if they are disabled. Managers should help employees feel safe and comfortable to talk about disability, for example by explaining that they can make reasonable adjustments and giving examples (Acas, reviews).",
+    "reviews_invitation_not_said": "The Acas reviews page does not say how much notice of a review meeting to give, or that the invitation must be in writing (checked 1 December 2026)."
   },
   "fair_dismissal": {
     "_read": "Read at about 00:35 UTC on 1 December 2026 for the fair dismissal page: the whole Acas Code of Practice on disciplinary and grievance procedures (the web copy, 'Published 11 March 2015'), three parts of the Acas step-by-step guide to disciplinary procedures (steps 2, 4 and 5), the Acas news item, blog and consultation page about an updated Code, the Acas discipline and grievance page, and four GOV.UK pages (dismissing staff: conduct or performance, and fair dismissals; dismissal, your rights: overview, and reasons you can be dismissed). Not read: steps 1, 3 and 6 of the Acas guide, the GOV.UK pages 'Dismissals due to illness' and 'How to dismiss someone', the draft of the updated Code, the law itself, and any Northern Ireland page. The helper that reads pages quotes short pieces only, so longer rules are in our own words. Read again when Acas publishes the final updated Code (expected to take effect in 2027), and with the other unfair dismissal pages in mid and late December 2026.",

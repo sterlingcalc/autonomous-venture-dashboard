@@ -519,6 +519,7 @@ ALL_PAGES = [
     ("first-six-months-in-a-job/", "Your rights in the first 6 months of a job"),
     ("employers-unfair-dismissal-2027/", "Small employers: what to do before 1 January 2027"),
     ("probation-period-rules/", "Probation periods: the rules, and how they fit the 6-month rule"),
+    ("probation-review-meeting-letter/", "Probation review meeting letter: what to say, and what Acas expects"),
     ("how-to-dismiss-an-employee-fairly/", "How to dismiss an employee fairly: the steps in the Acas Code"),
     ("unfair-dismissal-changes-2027/", "Compensation limit, written reasons and time limits: the other changes"),
     ("employment-tribunal-time-limit-calculator/", "Employment tribunal time limit calculator"),
@@ -4018,6 +4019,7 @@ g_pb = f"""
 <li>Acas says employees should also have regular informal check-ins throughout probation.</li>
 <li><b>Keep a record.</b> Acas says managers should keep records of probation reviews and share them with the employee after each meeting.</li>
 <li><b>Off sick on the day?</b> Acas says the employer should rearrange the review.</li>
+<li><b>Inviting someone to a review?</b> See <a href="../probation-review-meeting-letter/">what to put in a probation review meeting letter</a>.</li>
 </ul>
 <p>Acas says a review is a chance to:</p>
 <ul>
@@ -4106,6 +4108,93 @@ guide("probation-period-rules/",
       ["acas_probation", "acas_probation_process", "acas_probation_reviews", "acas_probation_extension", "acas_probation_dismissal",
        "acas", "employer", "factsheet", "acas_notice_dismissal"],
       PROBATION_JS)
+
+# ----- Guide: probation review meeting letter (what to say), for small employers -----
+# Facts: facts.json "probation" (Acas reviews and dismissal pages read again on 1 December 2026, see reviews_reread).
+# The list of what to put in the invitation is the site's own and the page says so. Leads to the free sample letter
+# and to the kit (shop.try_line and shop.writing).
+PRM_CHECKED = "1 December 2026"
+g_prm = f"""
+<h1>Probation review meeting letter: what to say, and what Acas expects</h1>
+<p class="lead">If you have a new starter on probation, Acas says each review should be a one-to-one meeting, and that the employee should get the facts beforehand so they can prepare. A short letter or email inviting them is an easy way to do both. This page sets out what Acas says about probation reviews, what we suggest putting in the invitation, and what to do after the meeting. For employers in England, Scotland and Wales.</p>
+<dl class="facts">
+<div><dt>A meeting?</dt><dd>Always, one-to-one</dd></div>
+<div><dt>How many reviews?</dt><dd>The employer decides</dd></div>
+<div><dt>Notes of the meeting</dt><dd>Keep them and share them after</dd></div>
+<div><dt>Bringing someone</dt><dd>May not apply, but you can offer it</dd></div>
+</dl>
+{shop.try_line(SITE_ID, "../")}
+
+<h2>What Acas says about review meetings</h2>
+<ul>
+<li><b>Always a meeting.</b> Acas says probation reviews "should always involve meeting with an employee to discuss their progress", and that the meeting should be one-to-one.</li>
+<li><b>How many, and when, is up to you.</b> Acas says employers should decide how many reviews to have and when to have them. It describes regular formal reviews during the probation and a final review to discuss the outcome.</li>
+<li><b>Informal check-ins too.</b> Acas says employees should also have regular informal check-ins throughout their probation.</li>
+<li><b>Share the facts before the meeting.</b> Acas says: "Managers should share this information with the employee before the review meeting." It means the probation expectations, the work done so far, feedback received and performance information, so the employee can prepare what they want to discuss.</li>
+<li><b>Off sick on the day?</b> Acas says the employer should rearrange the review. After a long absence, it says to consider whether it is linked to a disability, whether reasonable adjustments might help, and whether extending the probation is right.</li>
+</ul>
+<p>Acas says a review is a chance to:</p>
+<ul>
+{PB_COVERS}
+</ul>
+
+<h2>Can the employee bring someone?</h2>
+<ul>
+<li>Acas says employees have a right to ask to be accompanied to meetings that could result in dismissal.</li>
+<li>It says that right "might not apply for some or all" probation review meetings, but employers can offer it if they want to.</li>
+<li><b>Disabled employees.</b> Acas says employers must make reasonable adjustments for disabled employees, and that this might include allowing them to be accompanied to review meetings. Someone does not have to tell you they are disabled, so it helps to say in the letter that you can make adjustments.</li>
+<li>If the meeting could lead to dismissal, see our page on the <a href="../right-to-be-accompanied/">right to be accompanied</a>.</li>
+</ul>
+
+<h2>What to put in the invitation</h2>
+<p>Acas does not say the invitation must be in writing, or how much notice to give. This is our own list, built from what Acas asks for above. It is not a legal requirement.</p>
+<ol>
+<li><b>The day, time and place,</b> and that it is a one-to-one meeting.</li>
+<li><b>Which review it is,</b> for example the 3-month review of a 6-month probation, or the final review.</li>
+<li><b>What you will talk about:</b> progress against the expectations set for the probation, feedback, wellbeing, and what they need to do the job well.</li>
+<li><b>The information you are sharing in advance,</b> such as their targets and any performance figures, so they can prepare.</li>
+<li><b>That they can ask questions or raise concerns</b> at the meeting.</li>
+<li><b>Whether they may bring someone,</b> if you choose to offer it, and that they can ask for any adjustments they need.</li>
+<li><b>What happens after:</b> you will write up the meeting and give them a copy.</li>
+<li><b>Enough time.</b> Send it far enough ahead for them to prepare. Acas gives no set number of days.</li>
+</ol>
+
+<h2>After the meeting</h2>
+<ul>
+<li><b>Write it up and share it.</b> Acas says managers should keep records of probation reviews and share them with the employee after each review meeting. It says employers must keep records in line with UK GDPR, and that records can help prevent disputes.</li>
+<li><b>A pass.</b> Acas says to confirm it in writing, for example in a letter or email, and to give the employee their new terms of employment.</li>
+<li><b>An extension.</b> Acas says to tell the employee in writing, and to confirm it before the original probation period ends: failing to do this "could be a breach of contract". Our <a href="../probation-period-rules/">guide to probation periods</a> has the rest.</li>
+<li><b>If it is not working out.</b> Acas says dismissing during probation should be a last resort, with the correct notice, a fair procedure and the reasons in writing. See <a href="../how-to-dismiss-an-employee-fairly/">dismissing an employee fairly</a>.</li>
+<li><b>The 6-month point.</b> From 1 January 2027 protection from unfair dismissal is due to begin after 6 months in a job, whatever the probation wording says. The tool on our <a href="../probation-period-rules/">probation page</a> shows both dates for one person.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "Acas says a review should always be a one-to-one meeting, that managers should share the expectations, the work done so far and any feedback with the employee before it, and that the record of each review should be shared with the employee afterwards. So each review has two pieces of writing: the invitation that lets the employee prepare, and the record you give them after.", ["Letter: probation review meeting", "Probation review record", "Probation plan for a new starter", "Letter: probation passed"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>How much notice of a review to give,</b> or that the invitation must be in writing. The Acas reviews page does not say.</li>
+<li><b>How many reviews to hold.</b> Acas leaves it to the employer.</li>
+<li><b>A usual length for a probation.</b> Acas says only that it can be any length.</li>
+</ul>
+"""
+faq_prm = [
+    ("Does a probation review have to be a meeting?",
+     "Acas says probation reviews should always involve meeting with the employee to discuss their progress, and that the meeting should be one-to-one."),
+    ("Do I have to invite the employee in writing?",
+     "The Acas reviews page does not say so. It does say managers should share information such as the probation expectations, the work done so far and feedback with the employee before the review meeting, so they can prepare. A short letter or email is an easy way to do both."),
+    ("Can the employee bring someone to a probation review?",
+     "Acas says the right to be accompanied might not apply for some or all probation review meetings, but employers can offer it. It says employers must make reasonable adjustments for disabled employees, which might include allowing them to be accompanied to review meetings."),
+    ("What should I do after a probation review?",
+     "Acas says managers should keep records of probation reviews and share the records with the employee after each review meeting. A pass should be confirmed in writing, and an extension confirmed in writing before the original probation period ends."),
+    ("What if the employee is off sick on the day?",
+     "Acas says the employer should rearrange the review."),
+]
+guide("probation-review-meeting-letter/",
+      "Probation review meeting letter: what to say, and what Acas expects",
+      "For small employers in England, Scotland and Wales: what Acas says about probation review meetings, what to put in the invitation letter, bringing someone, and what to do after. With a free letter to edit.",
+      g_prm, faq_prm,
+      ["acas_probation_reviews", "acas_probation_dismissal", "acas_probation_process", "acas_probation_extension", "employer"],
+      "", checked=PRM_CHECKED)
 
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
@@ -8967,6 +9056,7 @@ home = f"""
 <div class="tools">
 <a href="first-six-months-in-a-job/"><b>Your first 6 months in a job</b>The rights you have from day one, the notice you must get, what probation does and does not change, and the day your protection begins.</a>
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
+<a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="how-to-dismiss-an-employee-fairly/"><b>How to dismiss an employee fairly</b>The steps in the Acas Code of Practice: the facts, the letter, the meeting, the right to a companion, warnings and appeals. With a list to tick through.</a>
 <a href="employers-unfair-dismissal-2027/"><b>Small employers: before 1 January 2027</b>Which staff are covered on the day, December dismissals, probation, fair reasons and a short list to work through.</a>
 <a href="employment-tribunal-time-limit-calculator/"><b>Tribunal time limit calculator</b>The limit for most claims went from 3 months to 6 months on 1 October 2026. Pick the kind of claim, enter the date and see the last day to tell Acas.</a>

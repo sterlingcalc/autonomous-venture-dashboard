@@ -4,6 +4,10 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 22:04 UTC: new Job Rights Check page, the probation review meeting letter
+
+- **Job Rights Check: new page for small employers, "Probation review meeting letter: what to say, and what Acas expects"** (https://jobrightscheck.co.uk/probation-review-meeting-letter/). The Acas pages on probation reviews and dismissal were read again today. The page sets out what Acas says about review meetings, bringing someone and what to do afterwards, plus our own list of what to put in the invitation (marked as ours). It offers the free review meeting letter near the top and ends with the four files from the Six-Month Rule Kit (£19) that fit. Linked from the home page and the probation page, and search engines are told through the page list. Nothing was spent.
+
 ## 2026-12-01 22:02 UTC: Job Rights Check employers' pages say what to put in writing
 
 - **Job Rights Check: the three pages for employers now end with "What to put in writing".** On the pages for small employers before 1 January 2027, probation periods and dismissing fairly, one paragraph stays free and uses only facts already on that page (GOV.UK and Acas). Under it, a box names the four files from the Six-Month Rule Kit (£19) that do that writing, with a button to the sales page. The button goes to the sales page rather than straight to Stripe, so buyers see who is selling, how buying works and the money-back promise. Tried at phone size. Nothing was spent.

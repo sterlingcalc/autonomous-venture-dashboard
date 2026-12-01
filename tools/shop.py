@@ -9,6 +9,7 @@ See CLAUDE.md, "Paid packs".
 import html
 import json
 import os
+import struct
 
 e = html.escape
 CFG = json.load(open(os.path.join(os.path.dirname(__file__), "shop.config.json"), encoding="utf-8"))
@@ -132,7 +133,8 @@ a.buy:hover{filter:brightness(1.08)}
 .shop b.who{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--ok-bg);margin-bottom:6px}
 .shop p{margin:4px 0 10px}
 .shop a.buy{font-size:16px;padding:10px 18px}
-.previews{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:16px 0}
+.previews{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start;margin:16px 0}
+.previews a{display:block}
 .previews figure{margin:0}
 .previews img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff;display:block}
 .previews figcaption{font-size:14px;color:var(--soft);margin-top:6px}
@@ -268,6 +270,13 @@ crypto.subtle.importKey('raw',hex(k),'AES-GCM',false,['decrypt']).then(function(
 """
 
 
+def _png_size(path):
+    """Width and height of a PNG picture, read from the first bytes of the file."""
+    with open(path, "rb") as f:
+        head = f.read(24)
+    return struct.unpack(">II", head[16:24])
+
+
 def build(site, page, base, checked):
     """Writes the sales page and the download page with the site's own page() function. Returns the sales page path."""
     c = CFG[site]
@@ -277,8 +286,12 @@ def build(site, page, base, checked):
     inside = ""
     for head, items in t["inside"]:
         inside += f"<h3>{e(head)}</h3>\n<ul>\n" + "\n".join(f"<li>{e(i)}</li>" for i in items) + "\n</ul>\n"
+    # The three pictures are made by the pack build script (kept outside this repository): page 1 of three files,
+    # sharp enough to read on a phone, with the empty paper cut off. Each one opens full size when pressed.
+    shots = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "sites", site, c["folder"], "preview")
     previews = "\n".join(
-        f'<figure><img src="preview/page-{i}.png" alt="{e(cap)}" loading="lazy" width="661" height="935"><figcaption>{e(cap)}</figcaption></figure>'
+        '<figure><a href="preview/page-{i}.png" target="_blank" rel="noopener"><img src="preview/page-{i}.png" alt="{cap}" loading="lazy" width="{w}" height="{h}"></a><figcaption>{cap}</figcaption></figure>'.format(
+            i=i, cap=e(cap), w=_png_size(os.path.join(shots, f"page-{i}.png"))[0], h=_png_size(os.path.join(shots, f"page-{i}.png"))[1])
         for i, cap in enumerate(t["previews"], start=1))
     faq = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in t["faq"])
     label = f"Buy the {'kit' if 'Kit' in c['name'] else 'pack'} for {pr}"
@@ -299,6 +312,7 @@ def build(site, page, base, checked):
 {inside}</div>
 
 <h2>A look inside</h2>
+<p>The first page of three of the {c["file_count"]} files, as they come in the {"kit" if "Kit" in c["name"] else "pack"}. The parts you fill in are marked in yellow. Press a picture to see it full size.</p>
 <div class="previews">
 {previews}
 </div>

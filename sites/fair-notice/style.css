@@ -53,7 +53,8 @@ a.buy:hover{filter:brightness(1.08)}
 .shop b.who{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--ok-bg);margin-bottom:6px}
 .shop p{margin:4px 0 10px}
 .shop a.buy{font-size:16px;padding:10px 18px}
-.previews{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:16px 0}
+.previews{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start;margin:16px 0}
+.previews a{display:block}
 .previews figure{margin:0}
 .previews img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff;display:block}
 .previews figcaption{font-size:14px;color:var(--soft);margin-top:6px}

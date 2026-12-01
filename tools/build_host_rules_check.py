@@ -204,6 +204,7 @@ ALL_PAGES = [
     ("what-the-visitor-levy-is-charged-on/", "What the visitor levy is charged on: breakfast, cleaning, parking and commission"),
     ("vat-and-the-visitor-levy/", "VAT and the visitor levy: is there VAT on it, and does it count towards the threshold?"),
     ("visitor-levy-exemptions-and-refunds/", "Visitor levy exemptions and refunds: who does not pay, place by place"),
+    ("visitor-levy-long-stays-and-night-limits/", "Long stays and the visitor levy: limits on nights, place by place"),
     ("visitor-levy-records-and-returns/", "Visitor levy records and returns: what to keep and when to send it"),
     ("registering-for-the-visitor-levy/", "Registering for the visitor levy: where, when and how, place by place"),
     ("visitor-levy-wording-for-hosts/", "Visitor levy wording for your listing, booking confirmation and receipt"),
@@ -274,6 +275,7 @@ ed_body = f"""<h1>Edinburgh visitor levy: what hosts must do</h1>
 {says(ED_C, EQ["start_rule"])}
 {says("It also says", EQ["paid_before"])}
 {says("On long stays, it says", EQ["cap"])}
+<p>Our page on <a href="../visitor-levy-long-stays-and-night-limits/">long stays and limits on nights</a> sets this beside the other places.</p>
 <p><b>Take bookings through Airbnb, Booking.com or Vrbo?</b> None of them pays the council for you. Our page <a href="../airbnb-booking-com-vrbo-visitor-levy/">Airbnb, Booking.com and Vrbo: who pays the levy?</a> sets out what each company's own help page says.</p>
 <h2 id="covered">Which places to stay are covered</h2>
 {ul(ED["covered"])}
@@ -468,7 +470,7 @@ ab_body = f"""<h1>Aberdeen visitor levy: what hosts must do before {day(AB["star
 <p>The council has also put out two papers, both read for this page on {CHECKED}: a {a("aberdeen_guide", "Guide to the Aberdeen Visitor Levy")} (a 12-page PDF with no date on its pages; its file name says October 2026) and a set of {a("aberdeen_faq", "questions and answers")} (a PDF last updated 14 September 2026). The guide is written mainly for companies that book business travel. It says of itself: "{e(AQ["g_pack"])}" The council says it will update its web page before 1 April 2027, so check that page too before you rely on either paper.</p>
 <h2 id="charged-on">What the 7% is charged on</h2>
 <p>The guide says: "{e(AQ["g_calc"])}" The questions and answers explain the part that counts: "{e(AQ["faq_portion"])}"</p>
-<p>On long stays they say: "{e(AQ["faq_long"])}"</p>
+<p>On long stays they say: "{e(AQ["faq_long"])}" Our page on <a href="../visitor-levy-long-stays-and-night-limits/">long stays and limits on nights</a> sets this beside the other places.</p>
 <p>The guide's own worked example:</p>
 <div class="tablewrap"><table style="min-width:0">
 <thead><tr><th>Item</th><th>Before VAT</th><th>VAT (20%)</th><th>Total</th></tr></thead>
@@ -607,6 +609,7 @@ st_body = f"""<h1>Stirling visitor levy: what hosts must do before {day(ST["star
 {ul(ST["long_stay_conditions"])}
 <p>It gives the example of a worker who books Monday to Thursday each week for 6 weeks in one booking. It says separate bookings, stays across more than one property and large gaps between stays do not count.</p>
 <p>{e(ST["refund_appeal"])}</p>
+<p>Our page on <a href="../visitor-levy-long-stays-and-night-limits/">long stays and limits on nights</a> sets Stirling's rule beside the other places.</p>
 <h3>What the guest sends the council</h3>
 <p>The final scheme lists the evidence a guest must send with a claim:</p>
 {ul(ST["refund_evidence"])}
@@ -1484,6 +1487,7 @@ home = f"""<h1>Does my place charge a visitor levy?</h1>
 <a href="vat-and-the-visitor-levy/"><b>VAT and the levy</b>Is there VAT on the levy, and can the levy push a small host over the £90,000 VAT threshold? The official wording, the councils' examples and a sum.</a>
 <a href="airbnb-booking-com-vrbo-visitor-levy/"><b>Airbnb, Booking.com and Vrbo</b>What each company's own help page says it does about the levy, and what you must still do yourself.</a>
 <a href="visitor-levy-exemptions-and-refunds/"><b>Exemptions and refunds</b>Who does not pay, who pays first and claims it back, place by place.</a>
+<a href="visitor-levy-long-stays-and-night-limits/"><b>Long stays and limits on nights</b>Where the levy stops after a number of nights, where it runs for the whole stay, and the 31-night rule in Wales.</a>
 <a href="registering-for-the-visitor-levy/"><b>Registering, place by place</b>Where a host signs up, when each council opens registration, which sign-in to use and what happens next.</a>
 <a href="visitor-levy-records-and-returns/"><b>Records and returns</b>What to keep, how long, and when each return is due. With a free record sheet.</a>
 <a href="visitor-levy-penalties/"><b>Penalties, place by place</b>What each council and the Welsh Revenue Authority say happens if you register late, miss a return or get the levy wrong.</a>
@@ -2886,6 +2890,96 @@ wt_faq = [
 guide("visitor-levy-wording-for-hosts/", "Visitor levy wording for hosts: listing, confirmation, receipt",
       "A free tool that writes visitor levy wording for your listing, booking confirmation and receipt, with the rate and start day for Edinburgh, Glasgow, Aberdeen, Stirling, West Dunbartonshire or Cardiff.",
       wt_body, wt_faq, WT["sources"], WT_JS)
+
+# ---------- Long stays and limits on nights ----------
+# Nothing new is read for this page: every line is held under its own place.
+LS = facts["long_stays"]
+assert all(k in SOURCES for k in LS["sources"])
+_ls_n = LS["our_sums"]["nights"]; _ls_p = LS["our_sums"]["price_per_night_before_vat"]
+_ls_tot = _ls_n * _ls_p
+def _ls_gbp(x):
+    return "£" + (f"{x:,.0f}" if float(x).is_integer() else f"{x:,.2f}")
+_ls_ed = ED["night_cap"] * _ls_p * ED["rate_percent"] / 100
+_ls_gl = _ls_tot * GL["rate_percent"] / 100
+_ls_ab = _ls_tot * AB["rate_percent"] / 100
+_ls_st = _ls_tot * ST["rate_percent"] / 100
+_ls_beyond = [r for r in facts["records_and_returns"]["edinburgh_return_asks_each_quarter"] if "beyond 5 nights" in r["asks"]][0]
+ls_body = f"""<h1>Long stays and the visitor levy: limits on nights, place by place</h1>
+<p class="lead">A weekend break is simple. A contractor who books three weeks, or a family who take a month, is where the places differ. One council stops charging after five nights. Others charge every night. One charges every night and lets the guest claim some back. In Wales a long enough booking is outside the levy altogether. This page sets them side by side, from the official pages read on {CHECKED}.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Place</th><th>Limit on nights</th><th>On a long booking</th></tr></thead>
+<tbody>
+<tr><td class="n"><a href="../edinburgh-visitor-levy/">Edinburgh</a></td><td>{ED["night_cap"]} nights in a row for each booking</td><td>Levy on the first {ED["night_cap"]} nights only</td></tr>
+<tr><td class="n"><a href="../glasgow-visitor-levy/">Glasgow</a></td><td>None</td><td>Levy on every night</td></tr>
+<tr><td class="n"><a href="../aberdeen-visitor-levy/">Aberdeen</a></td><td>None</td><td>Levy on every night</td></tr>
+<tr><td class="n"><a href="../stirling-visitor-levy/">Stirling</a></td><td>None for the host</td><td>Levy on every night. The guest can apply to the council for a refund after {ST["refund_after_paid_nights"]} paid nights</td></tr>
+<tr><td class="n"><a href="../west-dunbartonshire-visitor-levy/">West Dunbartonshire</a></td><td>Not given</td><td>The pages we read did not say</td></tr>
+<tr><td class="n"><a href="../cardiff-visitor-levy/">Cardiff</a> and the rest of Wales</td><td>No levy where one booking allows more than {WA["long_stay_nights"] - 1} nights</td><td>No levy on any night of that booking</td></tr>
+</tbody></table></div>
+<p>Only Edinburgh's levy was in force on {CHECKED}. The others have been agreed and start in 2027.</p>
+<h2 id="edinburgh">Edinburgh: five nights in a row</h2>
+{says(ED_C, EQ["cap"])}
+<p>So the limit belongs to the booking. A guest who stays ten nights on one booking is charged the levy on five.</p>
+<p><b>The return still asks about the other nights.</b> Edinburgh's quarterly return has a line for "{e(_ls_beyond["asks"])}". That is the total taken for the accommodation alone from the 6th night onwards, on stays of 6 nights in a row or more. Keep that figure as you go: see <a href="../visitor-levy-records-and-returns/">records and returns</a>.</p>
+<h2 id="glasgow">Glasgow: every night</h2>
+{says(GL_C, GQ["no_cap"])}
+<h2 id="aberdeen">Aberdeen: every night</h2>
+{says(AB_C, AQ["every_night"])}
+<p>The council's {a("aberdeen_faq", "questions and answers")} (14 September 2026) say: "{e(AQ["faq_long"])}"</p>
+<h2 id="stirling">Stirling: every night, then the guest can claim</h2>
+<p>You collect the levy for every night. The council's exemptions page says a guest can apply to the council for a refund after {ST["refund_after_paid_nights"]} paid nights if:</p>
+{ul(ST["long_stay_conditions"])}
+<p>It gives the example of a worker who books Monday to Thursday each week for 6 weeks in one booking. It says separate bookings, stays across more than one property and large gaps between stays do not count.</p>
+<p>The council's Information for Visitors page words it a little differently. It lists among those who can claim: "{e(SQ["vis_long"])}" The exemptions page, which is the fuller of the two, says the nights need not be in a row.</p>
+<p>The host takes no part in the claim. {ST_C}: "{e(SQ["no_host_exemptions"])}"</p>
+<h2 id="west-dunbartonshire">West Dunbartonshire: not given</h2>
+<p>The council's pages gave no limit on nights when we read them on {CHECKED}. Ask the council before you quote for a long booking from {day(WD["start"])}.</p>
+<h2 id="wales">Wales: a booking for more than {WA["long_stay_nights"] - 1} nights is outside the levy</h2>
+<p>Welsh law works differently. A stay under a booking that allows more than {WA["long_stay_nights"] - 1} nights is not counted for the levy at all. Cardiff Council says a visitor will not pay the levy if "{e(CQ["long_stay"].rstrip(", or"))}".</p>
+<p>The Welsh Revenue Authority's technical guidance gives examples:</p>
+<ul>
+<li><b>One contract, many trips.</b> One contract for 12 trips of 5 nights each, 60 nights in all, is outside the levy. "{e(WAQ["lt_one_contract"])}"</li>
+<li><b>A seasonal pitch.</b> A caravan owner's agreement lets him keep his tourer on a pitch all season and stay when he likes. "{e(WAQ["lt_seasonal"])}"</li>
+<li><b>Only long lets.</b> Of a park owner with static caravans: "{e(WAQ["lt_only_long"])}"</li>
+</ul>
+<p>What counts is what the one contract allows. The guidance stresses that there must be one single contract. A host who takes any bookings for {WA["long_stay_nights"] - 1} nights or less must still join the register: see the <a href="../register-holiday-let-wales/">Welsh register checker</a>.</p>
+<h2 id="sums">The same ten nights in four places</h2>
+<p>These sums are our own, to show the difference. One booking of {_ls_n} nights in a row at {_ls_gbp(_ls_p)} a night before VAT, {_ls_gbp(_ls_tot)} in all, with no extras:</p>
+<div class="tablewrap"><table style="min-width:0">
+<thead><tr><th>Place</th><th>Nights charged</th><th>Levy</th></tr></thead>
+<tbody>
+<tr><td class="n">Edinburgh, {ED["rate_percent"]}%</td><td>{ED["night_cap"]}</td><td>{_ls_gbp(_ls_ed)}</td></tr>
+<tr><td class="n">Glasgow, {GL["rate_percent"]}%</td><td>{_ls_n}</td><td>{_ls_gbp(_ls_gl)}</td></tr>
+<tr><td class="n">Aberdeen, {AB["rate_percent"]}%</td><td>{_ls_n}</td><td>{_ls_gbp(_ls_ab)}</td></tr>
+<tr><td class="n">Stirling, {ST["rate_percent"]}%</td><td>{_ls_n}</td><td>{_ls_gbp(_ls_st)}. The guest may then apply to the council for a refund</td></tr>
+</tbody></table></div>
+<p>VAT is left out of these sums. If you are registered for VAT, see <a href="../vat-and-the-visitor-levy/">VAT and the levy</a>. For your own figures, use the <a href="../visitor-levy-calculator/">levy calculator</a>.</p>
+<h2 id="proposed">Places that have not decided</h2>
+<p>Nothing here is in force. Each is a draft or an option that went to consultation.</p>
+<ul>
+<li><b><a href="../highland-visitor-levy/">Highland</a>.</b> The draft scheme and the council's questions and answers give no limit on nights.</li>
+<li><b><a href="../fife-visitor-levy/">Fife</a>.</b> The draft proposes the same amount for every night, "{e(FIQ["no_cap"])}". The council lists a limit on nights among the things it is asking about.</li>
+<li><b><a href="../falkirk-visitor-levy/">Falkirk</a>.</b> The draft scheme says: "{e(FKQ["no_cap"])}"</li>
+<li><b><a href="../dundee-visitor-levy/">Dundee</a>.</b> The consultation papers say of both options: "{e(DUQ["seven_nights"])}"</li>
+<li><b><a href="../england-visitor-levy-and-register/">England</a>.</b> The government's response to its consultation says: "{e(ENQ["no_night_cap"])}"</li>
+</ul>
+<h2 id="what-to-do">What to do about long bookings</h2>
+<p>These are our own suggestions. No council has approved them.</p>
+{ul(LS["what_to_do"])}
+<h2 id="not-said">What the pages we read do not say</h2>
+<p>The official pages did not give these on {CHECKED}. We have not guessed them.</p>
+{ul(LS["pages_do_not_say"])}"""
+ls_faq = [
+    ("Is there a limit on the number of nights the visitor levy is charged?", f"It depends on the place. Edinburgh's levy is payable for a maximum of {ED['night_cap']} consecutive nights for each booking. Glasgow and Aberdeen charge every night. Stirling charges every night, and a guest can apply to the council for a refund after {ST['refund_after_paid_nights']} paid nights. West Dunbartonshire's pages gave no limit when we read them."),
+    ("Does the Edinburgh visitor levy stop after 5 nights?", "Yes, for one booking. The City of Edinburgh Council's guide says the levy is payable for a maximum of 5 consecutive nights in respect of each chargeable transaction."),
+    ("Do contractors and people working away pay the visitor levy?", "None of the exemption lists we read for the five Scottish schemes names people who are working away, so the levy is charged as for any other stay. In Stirling a guest on one booking of more than 7 nights can apply to the council for a refund after 7 paid nights, and the council's example is a worker who books Monday to Thursday each week for 6 weeks in one booking."),
+    ("Is there a visitor levy on a stay of more than a month in Wales?", "No, where one booking allows a stay of more than 31 nights. Cardiff Council says a visitor will not pay the levy if the booking allows them to stay for more than 31 nights. The Welsh Revenue Authority's guidance says the nights do not need to be consecutive, but there must be one single contract."),
+    ("Does Glasgow's visitor levy have a cap on nights?", "No. Glasgow City Council says the levy will apply for the entire duration of the stay."),
+    ("Does Aberdeen's visitor levy have a cap on nights?", "No. The council's questions and answers say Aberdeen has not adopted a cap on the number of chargeable nights."),
+]
+guide("visitor-levy-long-stays-and-night-limits/", "Long stays and the visitor levy: Edinburgh's 5 nights, Stirling's 7, Wales's 31",
+      "How the visitor levy treats long bookings, place by place: Edinburgh's limit of 5 nights in a row, every night in Glasgow and Aberdeen, Stirling's refund after 7 paid nights and the 31-night rule in Wales.",
+      ls_body, ls_faq, LS["sources"])
 
 # ---------- Registering, place by place ----------
 # Nothing new is read for this page except Aberdeen's timeline (read again 1 Dec 2026): every line is held under its own place.

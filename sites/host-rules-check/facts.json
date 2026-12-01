@@ -1557,7 +1557,8 @@
       "vis_receipt": "The Visitor Levy will be clearly identified during the booking process and in most cases shown as a separate item on your accommodation invoice or receipt.",
       "vis_cancel": "If your stay does not take place, any Visitor Levy paid should be refunded by the accommodation provider.",
       "vis_refund": "If you are eligible for an exemption, you will pay the levy to your accommodation provider and then apply to Stirling Council for a refund.",
-      "vis_refund_when": "Applications for exemption refunds can be submitted online on the Stirling Council Visitor Levy website after 14 June 2027. The process will be simple and straightforward, but supporting evidence will be required."
+      "vis_refund_when": "Applications for exemption refunds can be submitted online on the Stirling Council Visitor Levy website after 14 June 2027. The process will be simple and straightforward, but supporting evidence will be required.",
+      "vis_long": "Visitors staying longer than seven consecutive nights after 7 nights have been paid. Allowances will be made for business travelers returning home at weekends."
     },
     "council_example": "The council's own example: a £100 room with a 3% levy is £103, plus VAT of £20.60, making £123.60.",
     "covered": [
@@ -1582,7 +1583,8 @@
       "The return window. The Information for Accommodation Providers heads its table 'Submission Period (30 days after stay)', and the table itself gives whole months, such as 1 July to 31 July 2027.",
       "The council's details page names two extra disability benefits added by Stirling. Its exemptions page (updated 21 October 2026) names three: Adult Disability Payment, Pension Age Disability Payment and Scottish Adult Disability Living Allowance.",
       "How long to keep records. The council's web page says 5 years. Its Information for Accommodation Providers says 5 years from the date on which a return is made. Its Business Levy Leaflet says 5 years plus the current year. Keeping them for the longest of the three covers all of them.",
-      "When hosts can sign up. The Business Levy Leaflet (listed by the council as 14 September 2026) says providers will be required to register from January 2027. The council's timeline picture is older (last updated 14 July 2026): read by eye, its marker for the collection platform opening for registrations sits at about February 2027."
+      "When hosts can sign up. The Business Levy Leaflet (listed by the council as 14 September 2026) says providers will be required to register from January 2027. The council's timeline picture is older (last updated 14 July 2026): read by eye, its marker for the collection platform opening for registrations sits at about February 2027.",
+      "Long stays. The council's exemptions page says the nights may be non-consecutive. Its Information for Visitors page lists 'Visitors staying longer than seven consecutive nights after 7 nights have been paid', and adds that allowances will be made for business travellers returning home at weekends. The exemptions page is the fuller of the two."
     ],
     "official_pages_do_not_say": [
       "The exact day the national service opens for Stirling hosts to sign up. The council's Business Levy Leaflet says providers will be required to register on visitorlevy.scot from January 2027, and the council says it will tell hosts when the platform is available.",
@@ -3846,6 +3848,45 @@
       "The exact day registration opens for Stirling hosts. The council's leaflet says providers will be required to register from January 2027.",
       "The day registration opens in West Dunbartonshire, or a deadline for it. The council's timeline gives April 2027.",
       "What details the service asks for when you register. visitorlevy.scot says more guides become available once you have signed in. We have not signed in."
+    ]
+  },
+  "long_stays": {
+    "_read": "2026-12-01",
+    "_about": "The side by side page on long stays and limits on nights. Every quoted line is held under the place it belongs to (edinburgh, glasgow, aberdeen, stirling, west_dunbartonshire, wales, cardiff, not_decided, england, records_and_returns). Nothing new was read for this page. 'our_sums' and 'what_to_do' are the lab's own and must stay marked as that.",
+    "sources": [
+      "edin_guide",
+      "glasgow_main",
+      "glasgow_user_guide",
+      "aberdeen_main",
+      "aberdeen_faq",
+      "stirling_exemptions",
+      "stirling_visitors",
+      "wdc_main",
+      "cardiff_council",
+      "wales_levy_technical",
+      "highland_draft_scheme",
+      "highland_faq",
+      "fife_draft_scheme",
+      "fife_faq",
+      "falkirk_draft_scheme",
+      "dundee_consultation",
+      "dundee_faq",
+      "eng_response"
+    ],
+    "our_sums": {
+      "nights": 10,
+      "price_per_night_before_vat": 100
+    },
+    "what_to_do": [
+      "Find your place in the table before you quote for a long booking. The same ten nights carry a different levy in each place.",
+      "In Edinburgh, count nights in a row on one booking. The limit is for each booking.",
+      "In Stirling, charge every night and tell a long-stay guest that the claim goes to the council, not to you.",
+      "In Wales, look at what the contract allows, not how many nights the guest ends up staying.",
+      "Keep the booking and the dates on file. A long stay is the kind of booking a council may ask about."
+    ],
+    "pages_do_not_say": [
+      "West Dunbartonshire: any cap on the number of nights.",
+      "Highland: a limit on the number of nights. Neither the draft scheme nor the questions and answers gives one."
     ]
   }
 }

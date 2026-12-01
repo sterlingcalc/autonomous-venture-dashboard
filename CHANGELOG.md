@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 11:31 UTC: Host Rules Check, new page on long stays
+
+- **Published "Long stays and the visitor levy: limits on nights, place by place"** (page 30): https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/visitor-levy-long-stays-and-night-limits/
+- Side by side: Edinburgh stops after 5 nights in a row on one booking, Glasgow and Aberdeen charge every night, Stirling charges every night and the guest can claim back after 7 paid nights, West Dunbartonshire gives no limit, and in Wales a booking that allows more than 31 nights is outside the levy.
+- It works out the same ten-night booking in four places (£25, £50, £70 and £30). The sums and the list "What to do about long bookings" are the lab's own and are marked as that.
+- Every line was already held in the facts file. The Stirling guide also now shows one more place where the council's own pages differ (nights in a row or not).
+- Linked from the home page and the Edinburgh, Aberdeen and Stirling guides. Tried at phone width in a test browser. Spend: £0.00.
+
 ## 2026-12-01 11:30 UTC: hourly run. Both sales pages: buying set out step by step, and one thing needed from you
 
 - **One thing for you** (under "Needs your input", answered in Claude): **what name, postal address and contact email should buyers see on the two sales pages?** The official rules on selling online, read today on legislation.gov.uk and GOV.UK, say a seller's website must show the seller's name, the address they are based at and an email address. The pages show none of them yet, and the adverts start tomorrow. These are your own details, so the lab cannot pick them. A box headed "Who you are buying from" is built on both pages and stays hidden until you answer. This is what the official pages say, not legal advice.

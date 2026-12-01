@@ -499,12 +499,6 @@
       "title": "Let the dashboard see sales: save two read-only Stripe keys (about 5 minutes, yours to do)",
       "detail": "Thank you for the 'Yes' in the app. A correction from the lab: it should not copy or paste a key for you after all, so this one is yours. A read-only key can look at payments and nothing else: it cannot take, send or refund money. Follow the steps at the link for each of the two lab Stripe accounts, then press 'Mark as done'. Never type a key into this app or the chat. Until it is done the lab looks in Stripe itself whenever your laptop is on, so no sale is missed.",
       "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/stripe-read-only-keys.md"
-    },
-    {
-      "id": "google-ads-advertiser-questions-3",
-      "title": "Google's questions about who is advertising: tap 'Yes' on the question in Claude",
-      "detail": "Thank you for the 'Yes' in the app. This app has no sign-in, so a note typed here cannot stand as your go-ahead to answer Google in your name. There is a one-tap question waiting in Claude (the thread 'Run the lab queue nonstop'): tap 'Yes' there and the lab answers 'no' to EU political adverts and the questions about the organisation, and stops at anything that asks for your phone, a code or proof of who you are. Or answer them yourself at the link and press 'Mark as done'. The adverts start without any of this.",
-      "link": "https://ads.google.com/nav/selectaccount"
     }
   ],
   "ventures": [

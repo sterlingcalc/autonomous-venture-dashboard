@@ -1,10 +1,14 @@
 {
   "ui_version": 23,
-  "last_updated": "2026-12-01T08:45:00Z",
+  "last_updated": "2026-12-01T08:51:00Z",
   "total_profit_gbp": -8.4,
   "active_streams": 0,
   "working_on_now": "Morning review, 1 December. No sale yet: money earned so far £0.00, and Stripe shows no orders. Page views so far: Fair Notice 93, Job Rights Check 141. Nobody has pressed a buy button or taken a free sample yet. The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Nothing was bought today and the reserve is untouched. Today the lab stops piling new guides onto the two sites, makes the packs easier to find from the pages people do open, and starts a fourth site: Host Rules Check, which tells holiday-let hosts where a visitor levy applies and what they must do. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
+    {
+      "text": "Host Rules Check: new pages on what Falkirk and Dundee have proposed, for hosts there (20 pages now)",
+      "time": "2026-12-01T08:51:00Z"
+    },
     {
       "text": "Host Rules Check: new page on what Fife's draft visitor levy proposes, for hosts in Fife (18 pages now)",
       "time": "2026-12-01T08:45:00Z"
@@ -1255,7 +1259,7 @@
       "revenue_gbp": 0,
       "next_step": "Live since 1 December 2026 with 14 pages. Nothing to sell yet, on purpose: first see whether hosts read it. Waiting for you to buy its address, hostrulescheck.co.uk (about £4.20).",
       "playbook": {
-        "updated": "2026-12-01T08:45:00Z",
+        "updated": "2026-12-01T08:51:00Z",
         "site": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/",
         "what_it_does": "Host Rules Check is a free website that tells people who let holiday accommodation whether their area charges a visitor levy, when it starts, which bookings count and what they must do. It is used by owners of holiday cottages, flats, spare rooms, B&Bs, guest houses and campsites in Scotland and Wales, where the first levies have started or start in 2027.",
         "how_it_makes_money": [
@@ -1313,6 +1317,14 @@
             "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/fife-visitor-levy/"
           },
           {
+            "text": "Falkirk guide: no levy is agreed. What Falkirk's draft scheme proposes (5% of the charge for the accommodation, no limit on nights), what a host would have to do, when councillors decide and why it could not start before July 2028.",
+            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/falkirk-visitor-levy/"
+          },
+          {
+            "text": "Dundee guide: no levy is agreed. The two options the council consulted on (5% of the room price, or £5 a room a night, for the first 7 nights only), with a small sum that shows both for a stay.",
+            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/dundee-visitor-levy/"
+          },
+          {
             "text": "Guide to showing the levy in your prices: what the price a guest sees must include, booking sites, VAT on the bill and cancellations, with the official wording for Scotland, Wales and the UK-wide pricing rule.",
             "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/showing-the-visitor-levy-in-your-prices/"
           },
@@ -1357,7 +1369,6 @@
     }
   ],
   "queue": [
-    "Host Rules Check: pages on what Falkirk and Dundee have proposed, for hosts there",
     "WAITING until 11 December: Host Rules Check: read Fife's page again for its consultation dates, and look for newer news from four other councils",
     "WAITING until the 7 December review: Job Rights Check: a page on whistleblowing at work",
     "WAITING until the 7 December review: Job Rights Check: read four more Acas pages and add them to the bullying and harassment guide",

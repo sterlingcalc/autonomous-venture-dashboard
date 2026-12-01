@@ -477,6 +477,34 @@
       "page_date": "no date shown",
       "read": "2026-12-01",
       "how_read": "read by the lab's page reader"
+    },
+    "falkirk_consultation": {
+      "url": "https://participateplus.falkirk.gov.uk/en-GB/projects/consultation-visitor-levy",
+      "name": "Falkirk Council, Participate+: Draft Visitor Levy Scheme: Consultation",
+      "page_date": "no date shown; consultation closed 25 November 2026",
+      "read": "2026-12-01",
+      "how_read": "read in a browser, word for word"
+    },
+    "falkirk_draft_scheme": {
+      "url": "https://participateplus.falkirk.gov.uk/uploads/3aafddfb-3bec-490e-88c6-ead1f94d0036/files/file/content/9e382514-0b2f-4129-8680-bffe17c71aa3/Falkirk_Council_-_Draft_Visitor_Levy_Scheme.pdf",
+      "name": "Falkirk Council: Draft Visitor Levy Scheme (PDF)",
+      "page_date": "no date printed",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader, in full; the quotes checked a second time"
+    },
+    "dundee_consultation": {
+      "url": "https://www.dundeecity.gov.uk/consultations-and-surveys/visitor-levy-have-your-say",
+      "name": "Dundee City Council: Visitor Levy: Have Your Say",
+      "page_date": "31/08/2026 - 27/11/2026",
+      "read": "2026-12-01",
+      "how_read": "read in a browser, word for word"
+    },
+    "dundee_faq": {
+      "url": "https://urbanforesight.com/wp-content/uploads/2026/09/Dundee_Visitor_Levy_Phase-2_FAQs_SEP26.pdf",
+      "name": "Dundee Visitor Levy: FAQs, assessment of impacts and statement of proposed scheme objectives (PDF, linked from the council's page)",
+      "page_date": "no date printed; the text says 'As of September 2026'",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader, in full; the quotes checked a second time"
     }
   },
   "scotland_overall": {
@@ -1448,30 +1476,130 @@
     },
     "falkirk": {
       "sources": [
+        "falkirk_consultation",
+        "falkirk_draft_scheme",
         "falkirk_news"
       ],
       "status": "consultation closed on 25 November 2026; no decision",
       "quotes": {
         "no_decision": "No final decision has been made.",
         "closed": "The consultation closes at 11.59pm on Wednesday 25 November 2026.",
-        "january": "The Council is expected to consider these in January 2027 when deciding whether to introduce a scheme."
+        "january": "The Council is expected to consider these in January 2027 when deciding whether to introduce a scheme.",
+        "full_council": "Your feedback will help inform a decision on whether a visitor levy should be introduced, which is expected to be considered by Full Council in early 2027.",
+        "rate": "visitor levy rate: 5% of the amount charged for overnight accommodation.",
+        "area": "The Draft Visitor Levy Scheme area is the entire Falkirk Council boundary.",
+        "no_cap": "chargeable nights: there is no cap on the maximum number of chargeable nights.",
+        "all_year": "a visitor levy will apply throughout the year with no seasonal variation.",
+        "small_hosts": "including accommodation providers whose annual turnover falls below the VAT registration threshold.",
+        "subject_to": "Subject to approval by Falkirk Council in January 2027 and formal notification to Scottish Ministers,",
+        "earliest": "the earliest start date for a Falkirk Visitor Levy Scheme would be July 2028.",
+        "pay_with_return": "Visitor levy payments will be remitted at the same time as returns are submitted.",
+        "keep": "the proposed 2% that accommodation providers could keep as a contribution towards their costs",
+        "penalties": "Accommodation providers who fail to comply may be subject to penalties in accordance with the 2024 Act.",
+        "last_resort": "The use of penalties will be a last resort and only used after other compliance activity has failed.",
+        "forum": "The Visitor Levy Forum will have an advisory role and will not have any decision-making powers.",
+        "review": "Falkirk Council will undertake the first review within three years of the Visitor Levy Scheme coming into force."
       },
       "official_pages_do_not_say": [
-        "The proposed rate and start date are not on the news page."
+        "Whether councillors will go ahead. The decision is expected early in 2027.",
+        "A start day. The draft gives July 2028 as the earliest, and only if the council approves a scheme in January 2027.",
+        "The day from which bookings would count. The draft does not give a rule for bookings taken before the start.",
+        "Whether the 5% would be worked out on the price before or after VAT.",
+        "The dates returns would be due, beyond 'quarterly', and how long records must be kept.",
+        "How a host would register.",
+        "How a guest who is exempt would claim the levy back. The draft says the council will publish a process.",
+        "The date of the draft scheme. The document prints none."
+      ],
+      "_read": "2026-12-01. The news page (first read), then the consultation page on Participate+ (in a browser) and the draft scheme PDF in full. Everything here is a proposal: nothing is agreed.",
+      "consultation_closed": "2026-11-25",
+      "proposed_percent": 5,
+      "host_keeps_percent_proposed": 2,
+      "earliest_start": "July 2028",
+      "left_out_of_the_sum_in_our_words": "Meals, parking, laundry, entertainment, leisure facilities and transport, where they are charged separately.",
+      "covered_in_our_words": [
+        "Hotels, hostels, guest houses and bed and breakfasts.",
+        "Self-catering places, including short-term lets.",
+        "Paid pitches on caravan sites and campsites.",
+        "A vehicle or boat that stays wholly or mainly in one place and is let as somewhere to stay."
+      ],
+      "outside_in_our_words": [
+        "A gypsy or traveller site run by a council or a registered social landlord.",
+        "A cabin on a ferry or cruise ship, unless the ship is permanently moored.",
+        "A cabin on an overnight sleeper train.",
+        "A campervan or motorhome stopping overnight informally during a journey."
+      ],
+      "spending_in_our_words": [
+        "Visitor facilities and public spaces.",
+        "Travel for visitors and getting around.",
+        "Attractions, things to do and activity all year round.",
+        "Making Falkirk better known as a place to visit."
+      ],
+      "where_the_pages_differ": [
+        "When councillors decide. The council's news page of 9 November 2026 says the answers are expected to be considered in January 2027, and the draft scheme speaks of approval in January 2027. The consultation page says 'early 2027'. Its own timetable shows the answers being studied until 24 January 2027."
       ]
     },
     "dundee": {
       "sources": [
-        "dundee_news",
-        "visitscotland"
+        "dundee_consultation",
+        "dundee_faq",
+        "dundee_news"
       ],
-      "status": "consultation ran from 31 August to 27 November 2026 (dates from VisitScotland's page); no decision seen",
+      "status": "consultation ran from 31 August to 27 November 2026 (the council's own page); no decision seen",
       "quotes": {
         "options": "Options recommended for feedback involve either a flat rate of £5 per room per night or a levy based on 5% of the nightly room rate, both with a cap of 7 nights.",
-        "not_before": "A further report would be considered later this year before any decision about introducing a levy is taken. If it is agreed, a levy would not be introduced until the summer of 2028."
+        "not_before": "A further report would be considered later this year before any decision about introducing a levy is taken. If it is agreed, a levy would not be introduced until the summer of 2028.",
+        "asking": "Dundee City Council is asking for your views on whether the city should introduce a visitor levy. The consultation closes on 27 November 2026.",
+        "approach_percent": "Approach 1 — a percentage of the accommodation cost, proposed at 5% of the room price per night.",
+        "approach_fixed": "Approach 2 — a fixed amount per night, proposed at £5 per room per night.",
+        "next": "Your views will be reported to elected members. They will help decide whether to proceed at all, and if so, which approach to take and how the scheme should be designed.",
+        "earliest_page": "If the Council decided to go ahead, the law requires at least 18 months' notice before a levy could start. The earliest it could apply is 2028/29.",
+        "not_budget_gaps": "It cannot be used to plug general Council budget gaps, and it is not intended to replace existing spending.",
+        "no_decision": "No decision has been taken yet.",
+        "example": "for a two-night stay in a room costing £100 per night, both approaches would add £10 to the bill.",
+        "seven_nights": "It would be charged for the first seven nights of a stay only. Nights after the first seven would not be charged.",
+        "whole_area": "Under the proposal being consulted on, the levy would apply across the whole Dundee City Council area.",
+        "all_year": "The proposal being consulted on is for the levy to apply all year round.",
+        "pitches": "The legislation counts rooms or areas, so pitches fall within scope.",
+        "cruise_motorhomes": "The survey and current proposal do not include cruise ships or motorhomes",
+        "every_three_months": "They would then pass the money to Dundee City Council every three months.",
+        "keep": "accommodation businesses would receive 2% of the amount they collect.",
+        "earliest_faq": "the earliest a visitor levy could apply in Dundee is 2028/29."
       },
       "official_pages_do_not_say": [
-        "Whether councillors have decided since the consultation closed. The council page read is dated 2 June 2026. Look again before a page mentions Dundee."
+        "Whether councillors have decided, or the day they will. The consultation closed on 27 November 2026.",
+        "Which of the two options would be used, or the final rate.",
+        "A start day. The papers give only 2028/29 as the earliest.",
+        "The day from which bookings would count.",
+        "Whether the 5% would be worked out on the price before or after VAT.",
+        "Any penalty.",
+        "How people other than those on disability benefits would claim the levy back.",
+        "Whether the national service for returns can take a fixed amount. The document says this has not been confirmed."
+      ],
+      "_read": "2026-12-01. The news page of 2 June 2026 (first read), then the consultation page (in a browser) and the FAQ document in full. Everything here is a proposal: nothing is agreed.",
+      "consultation_closed": "2026-11-27",
+      "options": {
+        "percent": 5,
+        "fixed_gbp": 5,
+        "nights_charged_at_most": 7
+      },
+      "host_keeps_percent_proposed": 2,
+      "earliest_start": "2028/29",
+      "exempt_in_our_words": [
+        "People who get certain disability benefits.",
+        "People who are homeless or at risk of being homeless.",
+        "Asylum seekers and refugees.",
+        "Members of Gypsy/Traveller communities staying on dedicated sites."
+      ],
+      "spending_in_our_words": [
+        "Keeping up and improving the facilities and services visitors use.",
+        "Cultural events and festivals.",
+        "Business and conference tourism.",
+        "Promoting Dundee as a place to visit.",
+        "Responsible tourism that everyone can take part in."
+      ],
+      "where_the_pages_differ": [
+        "The names of the two options. The council's page calls the percentage 'Approach 1' and the fixed amount 'Approach 2'. The FAQ document calls the fixed amount 'Option A' and the percentage 'Option B'. This page calls them 'the percentage' and 'the fixed amount'.",
+        "The earliest start. The council's news page of 2 June 2026 says a levy would not be introduced until the summer of 2028. The consultation page and the FAQ document say the earliest is 2028/29."
       ]
     },
     "fife": {
@@ -1932,7 +2060,7 @@
         "place": "Falkirk",
         "what": "The council's news page says its consultation closes on 25 November 2026, that no final decision has been made, and that the council is expected to consider the answers in January 2027.",
         "source": "falkirk_news",
-        "page": ""
+        "page": "falkirk-visitor-levy/"
       },
       {
         "when": "2026-10-02",
@@ -2036,7 +2164,7 @@
         "place": "Dundee",
         "what": "The council's news page says a further report would be considered later in the year before any decision is taken, and that a levy, if agreed, would not be introduced until the summer of 2028.",
         "source": "dundee_news",
-        "page": ""
+        "page": "dundee-visitor-levy/"
       },
       {
         "when": "2026-05-21",
@@ -2061,6 +2189,14 @@
         "what": "Fife's page for tourism businesses says the council's Cabinet Committee agreed on this day to hold a 12-week consultation on a draft scheme, with illustrative amounts of £3, £4 and £5 for each unit for each night. It says no decision has been made, and that the earliest a levy could start in Fife is 2029. Consultation dates were still to come when the page was read.",
         "source": "fife_levy",
         "page": "fife-visitor-levy/"
+      },
+      {
+        "when": "2026-11-27",
+        "when_text": "27 November 2026",
+        "place": "Dundee",
+        "what": "The council's consultation on two options, 5% of the room price or £5 a room a night, closed on this day. Its page says the answers go to councillors, who will decide whether to go ahead at all. No decision day is given.",
+        "source": "dundee_consultation",
+        "page": "dundee-visitor-levy/"
       }
     ]
   },

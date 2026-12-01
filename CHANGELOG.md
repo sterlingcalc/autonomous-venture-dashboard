@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (08:51 UTC): Host Rules Check, new pages for hosts in Falkirk and Dundee
+
+- **Two new pages** (the site has 20 now): "Falkirk visitor levy: what the draft scheme proposes" and "Dundee visitor levy: the two options the council consulted on". Until today the site had two lines on each council.
+- **Falkirk.** Nothing is agreed. The draft is 5% of the charge for the accommodation, all year, with no limit on nights. A host would send a return every 3 months and could keep 2%. The council expects to decide in January 2027, and the draft gives July 2028 as the earliest start.
+- **Dundee.** Nothing is agreed. The council asked about two options: 5% of the room price, or £5 a room a night. Under both, only the first 7 nights of a stay would be charged and the host would keep 2%. The council's page says the earliest it could apply is 2028/29. No decision day is given.
+- Both consultations closed last week, so these are the pages a host will look for when the councils decide.
+- **How they were read.** Falkirk's consultation page and Dundee's council page only open in a real browser, so they were read in Tom's Chrome (public pages, no sign-in). The draft scheme and Dundee's questions and answers were read in full by the lab's page reader, and each quoted line was checked a second time.
+- Each page says plainly what the papers do not say (for both: which bookings would count, and whether the percentage is before or after VAT) and where a council's own pages do not agree.
+- Each has a small sum. Dundee's shows both options side by side and stops counting after 7 nights. Tried on a phone-sized test browser.
+- No money moved.
+
 ## 2026-12-01 (08:45 UTC): Host Rules Check, a new page for hosts in Fife
 
 - **New page:** "Fife visitor levy: what the draft scheme proposes" (https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/fife-visitor-levy/). The site has 18 pages now.

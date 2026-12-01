@@ -195,6 +195,8 @@ ALL_PAGES = [
     ("england-visitor-levy-and-register/", "England: the planned visitor levy and the short-term lets register"),
     ("highland-visitor-levy/", "Highland visitor levy: what is proposed, and how to have your say by 10 December 2026"),
     ("fife-visitor-levy/", "Fife visitor levy: what the draft scheme proposes for hosts"),
+    ("falkirk-visitor-levy/", "Falkirk visitor levy: what the draft scheme proposes for hosts"),
+    ("dundee-visitor-levy/", "Dundee visitor levy: the two options the council consulted on"),
     ("showing-the-visitor-levy-in-your-prices/", "Showing the visitor levy in your prices, on booking sites and on the bill"),
     ("visitor-levy-exemptions-and-refunds/", "Visitor levy exemptions and refunds: who does not pay, place by place"),
     ("visitor-levy-records-and-returns/", "Visitor levy records and returns: what to keep and when to send it"),
@@ -1000,12 +1002,15 @@ LOOK["Highland"] = {"cls": "", "big": "Not decided", "lines": [
     "Highland Council is consulting until 10 December 2026 on a levy of a fixed amount for each room for each night.",
     "The council says no decision has been made, and that councillors will consider the scheme in January 2027.",
     "If they go ahead, the council says 18 months must pass before a levy could begin."], "link": "highland-visitor-levy/", "linkText": "Read the Highland guide"}
-LOOK["Falkirk"] = {"cls": "", "big": "Not decided", "lines": [
+LOOK["Falkirk"] = {"cls": "", "big": "Not decided. A draft scheme of 5% has been consulted on", "lines": [
     "Falkirk Council's consultation on a draft scheme closed on 25 November 2026.",
-    "The council says no final decision has been made, and that it expects to consider the responses in January 2027."], "link": "", "linkText": ""}
-LOOK["Dundee"] = {"cls": "", "big": "Not decided", "lines": [
-    "Dundee City Council consulted in autumn 2026 on two options: £5 a room a night, or 5% of the nightly room rate, both for at most 7 nights.",
-    "The council said in June 2026 that, if agreed, a levy would not be introduced until the summer of 2028."], "link": "", "linkText": ""}
+    "The draft is 5% of the charge for the accommodation, all year, with no limit on nights. The host would keep 2%.",
+    "The council says no final decision has been made, and that it expects to consider the responses in January 2027.",
+    "The draft says the earliest a levy could start is July 2028."], "link": "falkirk-visitor-levy/", "linkText": "Read the Falkirk guide"}
+LOOK["Dundee"] = {"cls": "", "big": "Not decided. Two options have been consulted on", "lines": [
+    "Dundee City Council's consultation closed on 27 November 2026. It asked about two options: 5% of the room price, or £5 a room a night.",
+    "Under both, only the first 7 nights of a stay would be charged, and the host would keep 2%.",
+    "The council's papers say no decision has been taken, and that the earliest a levy could apply is 2028/29."], "link": "dundee-visitor-levy/", "linkText": "Read the Dundee guide"}
 # Eight more Scottish councils, named on VisitScotland's page as having published information on a levy.
 # None has an agreed levy. Each answer is what that council's own page said when it was read (early_councils in facts.json).
 EC = facts["early_councils"]
@@ -1061,6 +1066,8 @@ home = f"""<h1>Does my place charge a visitor levy?</h1>
 {cards}
 <a href="wales-visitor-levy-and-register/"><b>All of Wales</b>Every host must register by {day(WA["register_by"])}, levy or not.</a>
 <a href="highland-visitor-levy/"><b>Highland</b>Not decided. A levy of £5 or £2 a room a night is proposed. Have your say by 10 December 2026.</a>
+<a href="falkirk-visitor-levy/"><b>Falkirk</b>Not decided. A draft scheme of 5% has been consulted on. Councillors are due to decide early in 2027.</a>
+<a href="dundee-visitor-levy/"><b>Dundee</b>Not decided. The council consulted on 5% or £5 a room a night, for the first 7 nights.</a>
 <a href="fife-visitor-levy/"><b>Fife</b>Not decided. A draft scheme of £3, £4 or £5 a unit a night is going out to consultation.</a>
 <a href="england-visitor-levy-and-register/"><b>England</b>No levy yet. A levy and a register for short-term lets are both planned.</a>
 <a href="visitor-levy-calculator/"><b>Levy calculator</b>Put in the nightly price and the nights, and see the levy on one stay.</a>
@@ -1080,8 +1087,8 @@ home = f"""<h1>Does my place charge a visitor levy?</h1>
 <h2 id="deciding">Places still deciding</h2>
 <ul>
 <li><b>Highland:</b> consulting until 10 December 2026 on a fixed amount for each room for each night. Highland Council says: "{e(HQ["no_decision"])}" Its latest news page says councillors will consider the scheme in January 2027. See <a href="highland-visitor-levy/">our Highland page</a>.</li>
-<li><b>Falkirk:</b> the consultation on a draft scheme closed on 25 November 2026. Falkirk Council says: "{e(ND["falkirk"]["quotes"]["no_decision"])}"</li>
-<li><b>Dundee:</b> consulted in autumn 2026. Dundee City Council said in June 2026: "{e(ND["dundee"]["quotes"]["not_before"])}"</li>
+<li><b>Falkirk:</b> the consultation on a draft scheme closed on 25 November 2026. Falkirk Council says: "{e(ND["falkirk"]["quotes"]["no_decision"])}" The draft is 5%. See <a href="falkirk-visitor-levy/">our Falkirk page</a>.</li>
+<li><b>Dundee:</b> consulted until 27 November 2026 on two options, 5% of the room price or £5 a room a night. Dundee City Council said in June 2026: "{e(ND["dundee"]["quotes"]["not_before"])}" See <a href="dundee-visitor-levy/">our Dundee page</a>.</li>
 <li><b>Fife:</b> not decided. Fife's page for tourism businesses says: "{e(EC["Fife"]["quotes"]["agreed"])}" The draft uses a fixed amount for each night. The page also says: "{e(EC["Fife"]["quotes"]["earliest"])}" See <a href="fife-visitor-levy/">our Fife page</a>.</li>
 <li><b>Seven more Scottish councils:</b> VisitScotland's page (last updated 9 September 2026) also names Aberdeenshire, Comhairle nan Eilean Siar (Western Isles), Dumfries and Galloway, East Ayrshire, Moray, Orkney and South Ayrshire as councils that have published information on a levy. None has agreed one. Orkney's own page says its councillors decided in September 2025 not to bring one in for now, and the Western Isles council says it has paused its work on one. Pick a council in the box at the top of this page to see what its own page said.</li>
 <li><b>England:</b> no levy law yet. The UK government says: "{e(EN["quotes"]["intention"])}" Its response to the consultation gives no start date. A register for short-term lets is planned too. See <a href="england-visitor-levy-and-register/">our England page</a>.</li>
@@ -1273,6 +1280,178 @@ fi_faq = [
 guide("fife-visitor-levy/", "Fife visitor levy: what the draft scheme proposes, and when it could start",
       "Plain guide for Fife hosts and short-term let owners: the draft visitor levy of £3, £4 or £5 a unit a night, who would be exempt, what a host would have to do, and why it could not start before 2029.",
       fi_body, fi_faq, FI["sources"], FI_JS)
+
+# ---------- Falkirk: a draft scheme that has been consulted on, not a levy ----------
+# Nothing is decided in Falkirk. Every line says "proposed", "draft" or "would".
+FK = ND["falkirk"]
+FKQ = FK["quotes"]
+FKD = "The draft scheme says"
+FK_JS = """
+function ksum(){
+  var p=parseFloat(document.getElementById('kp').value),n=parseInt(document.getElementById('kn').value,10),o=document.getElementById('kout');
+  if(!(p>0)||p>100000||!(n>=1)||n>366){o.innerHTML='<div class="result warn"><div class="big">Put in the price and the nights</div><ul><li>The price for one night, in pounds, and a whole number of nights.</li></ul></div>';return;}
+  var levy=Math.round(p*n*__RATE__)/100,keep=Math.round(levy*__KEEP__)/100;
+  o.innerHTML='<div class="result"><div class="big">Under the draft: £'+levy.toFixed(2)+'</div><ul>'
+   +'<li>__RATE__% of £'+(p*n).toFixed(2)+' for the accommodation ('+n+(n===1?' night':' nights')+' at £'+p.toFixed(2)+').</li>'
+   +'<li>The draft would let the host keep __KEEP__% of that, £'+keep.toFixed(2)+', towards the cost of collecting it.</li>'
+   +'<li>The draft has no limit on nights. It does not say whether the price is taken before or after VAT.</li>'
+   +'<li>This is a draft only. No levy has been agreed in Falkirk, and the rate could change.</li></ul></div>';
+}
+document.getElementById('kgo').addEventListener('click',ksum);
+""".replace("__RATE__", str(FK["proposed_percent"])).replace("__KEEP__", str(FK["host_keeps_percent_proposed"]))
+fk_body = f"""<h1>Falkirk visitor levy: what the draft scheme proposes</h1>
+<p class="lead">There is no visitor levy in the Falkirk area, and none has been agreed. Falkirk Council's consultation on a draft scheme closed on {day(FK["consultation_closed"])}, and councillors are expected to decide early in 2027. This page sets out what the draft scheme and the council's own pages said on {CHECKED}.</p>
+{facts_dl([("Decided?", "No. Consultation closed"), ("Consultation closed", day(FK["consultation_closed"])), ("Proposed rate", "5% of the charge for the accommodation"), ("Months proposed", "All year"), ("Limit on nights", "None proposed"), ("Host would keep", "2% of the levy (proposed)"), ("Councillors decide", "Expected January 2027"), ("Earliest start", "July 2028")])}
+<h2 id="decided">Has anything been decided?</h2>
+{says("Falkirk Council's news page says", FKQ["no_decision"])}
+<p>The consultation page says: "{e(FKQ["full_council"])}"</p>
+<p>The news page of 9 November 2026 says of the answers: "{e(FKQ["january"])}"</p>
+<h2 id="amounts">What is proposed</h2>
+<p>The draft is a percentage of the price, like the five schemes agreed so far in Scotland. Its list of the main points gives:</p>
+<ul>
+<li><b>5%.</b> "{e(FKQ["rate"])}"</li>
+<li><b>On the accommodation only.</b> The draft says extras that are charged separately are not part of the levy, such as meals, parking, laundry, entertainment, leisure facilities and transport.</li>
+<li><b>All of the Falkirk Council area.</b> "{e(FKQ["area"])}"</li>
+<li><b>All year.</b> The draft says "{e(FKQ["all_year"])}"</li>
+<li><b>No limit on nights.</b> "{e(FKQ["no_cap"])}"</li>
+<li><b>Small hosts are inside it.</b> The draft says the levy would apply to all paid overnight accommodation in the area, "{e(FKQ["small_hosts"].rstrip("."))}".</li>
+</ul>
+<p>For comparison, the agreed rates are 5% in Edinburgh, Glasgow and West Dunbartonshire, 7% in Aberdeen and 3% in Stirling. See <a href="../#table">the side-by-side table</a>.</p>
+<div class="card" id="falkirk-sum">
+<h2 style="margin-top:0">What would the draft add to a stay?</h2>
+<p>This uses the 5% in the draft. Nothing is charged today.</p>
+<label for="kp">Price for one night, for the accommodation only (£)</label>
+<input type="number" id="kp" min="1" step="0.01" inputmode="decimal" value="100">
+<label for="kn">Number of nights</label>
+<input type="number" id="kn" min="1" max="366" inputmode="numeric" value="3">
+<button type="button" id="kgo">Work it out</button>
+<div id="kout" aria-live="polite"></div>
+</div>
+<h2 id="covered">Which places to stay would be covered</h2>
+<p>In our words, from the draft scheme's list:</p>
+{ul(FK["covered_in_our_words"])}
+<p>The draft lists these as outside the law altogether:</p>
+{ul(FK["outside_in_our_words"])}
+<h2 id="exempt">Who would not pay</h2>
+<p>The law leaves some people out, such as people who get certain disability benefits and people with no usual home of their own. Under the draft they would pay the host first and then ask Falkirk Council for the money back, unless the council arranged and paid for the stay itself. The draft says the council will publish how to claim, that proof of the exemption and of payment will be needed, and that there will be a way to claim for people who cannot go online.</p>
+<p>See how the agreed schemes handle this on <a href="../visitor-levy-exemptions-and-refunds/">our exemptions and refunds page</a>.</p>
+<h2 id="host">What a host would have to do</h2>
+<ul>
+<li><b>Collect the levy</b> from the guest.</li>
+<li><b>Send a return every 3 months</b> through the national service, visitorlevy.scot. The draft says this would be free of charge.</li>
+<li><b>Pay with each return.</b> "{e(FKQ["pay_with_return"])}"</li>
+<li><b>Keep accurate records</b> of every transaction the levy applies to.</li>
+<li><b>Keep a share for your costs.</b> The draft speaks of "{e(FKQ["keep"])}".</li>
+</ul>
+<p>On enforcement the draft says: "{e(FKQ["penalties"])}" It adds: "{e(FKQ["last_resort"])}"</p>
+<h2 id="when">When it could start</h2>
+<p>No start day has been given. The draft says: "{e(FKQ["subject_to"])} {e(FKQ["earliest"])}"</p>
+<p>That fits the law, which makes a council wait at least 18 months between announcing a scheme and starting it. The draft says the council would set the start day after looking at the answers to the consultation. It does not give a rule for bookings taken before the start day, so nothing you take a booking for today is inside a Falkirk levy.</p>
+<h2 id="respond">Can I still have a say?</h2>
+<p>The consultation has closed. Falkirk Council's news page says: "{e(FKQ["closed"])}" The next thing to watch for is the council's decision, expected early in 2027. We will change this page when it is made.</p>
+<h2 id="money">What the money would be for</h2>
+<p>After the costs of running the scheme and the hosts' share, the draft says the money would go on four things, in our words:</p>
+{ul(FK["spending_in_our_words"])}
+<p>A Visitor Levy Forum would be set up within six months of a scheme being announced. The draft says: "{e(FKQ["forum"])}" It also says: "{e(FKQ["review"])}"</p>
+{not_said(FK, "Falkirk Council's pages and draft scheme")}"""
+fk_faq = [
+    ("Is there a visitor levy in Falkirk?", f"No. On {CHECKED} Falkirk Council's page said no final decision had been made. Its consultation on a draft scheme closed on {day(FK['consultation_closed'])}, and councillors are expected to consider it early in 2027."),
+    ("How much would the Falkirk visitor levy be?", "The draft scheme proposes 5% of the amount charged for overnight accommodation. Extras charged separately, such as meals and parking, would be left out. Nothing has been decided."),
+    ("When would a Falkirk visitor levy start?", "No start day has been given. The draft scheme says that, subject to approval by the council in January 2027, the earliest start date would be July 2028."),
+    ("Would there be a limit on the number of nights?", "Not under the draft. It says there is no cap on the maximum number of chargeable nights."),
+    ("Would hosts keep any of the levy?", "Under the draft, yes. It proposes that accommodation providers could keep 2% as a contribution towards their costs."),
+    ("Can I still respond to the Falkirk consultation?", f"No. The council says it closed at 11.59pm on {day(FK['consultation_closed'])}."),
+]
+guide("falkirk-visitor-levy/", "Falkirk visitor levy: what the draft scheme proposes, and when councillors decide",
+      "Plain guide for Falkirk hosts and short-term let owners: the draft visitor levy of 5%, what it would cover, what a host would have to do, and why it could not start before July 2028.",
+      fk_body, fk_faq, FK["sources"], FK_JS)
+
+# ---------- Dundee: two options that have been consulted on, not a levy ----------
+# Nothing is decided in Dundee. Every line says "proposed", "option" or "would".
+DU = ND["dundee"]
+DUQ = DU["quotes"]
+DU_JS = """
+function dsum(){
+  var p=parseFloat(document.getElementById('dp').value),r=parseInt(document.getElementById('dr').value,10),n=parseInt(document.getElementById('dn').value,10),o=document.getElementById('dout');
+  if(!(p>0)||p>100000||!(r>=1)||r>500||!(n>=1)||n>366){o.innerHTML='<div class="result warn"><div class="big">Put in the price, the rooms and the nights</div><ul><li>The price of one room for one night, in pounds, and whole numbers of rooms and nights.</li></ul></div>';return;}
+  var c=Math.min(n,__CAP__),pc=Math.round(p*r*c*__PC__)/100,fx=r*c*__FX__;
+  o.innerHTML='<div class="result"><div class="big">The percentage: £'+pc.toFixed(2)+'. The fixed amount: £'+fx.toFixed(2)+'</div><ul>'
+   +'<li>__PC__% of £'+(p*r*c).toFixed(2)+' ('+r+(r===1?' room':' rooms')+', '+c+(c===1?' night':' nights')+' at £'+p.toFixed(2)+') is £'+pc.toFixed(2)+'.</li>'
+   +'<li>£__FX__ for each room for each night is £'+fx.toFixed(2)+'.</li>'
+   +(n>c?'<li>Only the first __CAP__ nights are counted. The other '+(n-c)+' would not be charged.</li>':'')
+   +'<li>Under both, the host would keep __KEEP__%: £'+(Math.round(pc*__KEEP__)/100).toFixed(2)+' or £'+(Math.round(fx*__KEEP__)/100).toFixed(2)+'.</li>'
+   +'<li>These are options only. No levy has been agreed in Dundee. The papers do not say whether the price is taken before or after VAT.</li></ul></div>';
+}
+document.getElementById('dgo').addEventListener('click',dsum);
+""".replace("__CAP__", str(DU["options"]["nights_charged_at_most"])).replace("__PC__", str(DU["options"]["percent"])).replace("__FX__", str(DU["options"]["fixed_gbp"])).replace("__KEEP__", str(DU["host_keeps_percent_proposed"]))
+du_body = f"""<h1>Dundee visitor levy: the two options the council consulted on</h1>
+<p class="lead">There is no visitor levy in Dundee, and none has been agreed. Dundee City Council asked for views on two ways of charging one, and that consultation closed on {day(DU["consultation_closed"])}. This page sets out what the council's own page and its consultation papers (the questions and answers and the assessment that page links to) said on {CHECKED}.</p>
+{facts_dl([("Decided?", "No. Consultation closed"), ("Consultation closed", day(DU["consultation_closed"])), ("Option: a percentage", "5% of the room price, each night"), ("Option: a fixed amount", "£5 for each room, each night"), ("Limit on nights", "First 7 nights only, in both"), ("Months proposed", "All year"), ("Host would keep", "2% of the levy"), ("Earliest start", "2028/29")])}
+<h2 id="decided">Has anything been decided?</h2>
+<p>No. The council's papers say: "{e(DUQ["no_decision"])}"</p>
+<p>The council's page says of the answers to the consultation: "{e(DUQ["next"])}"</p>
+<h2 id="options">The two options</h2>
+<p>The council's page sets them out like this:</p>
+<ul>
+<li>"{e(DUQ["approach_percent"])}"</li>
+<li>"{e(DUQ["approach_fixed"])}"</li>
+</ul>
+<p>The council's papers give an example: "{e(DUQ["example"])}" By our own sum, on a room under £100 a night the fixed amount would be the bigger of the two, and on a room over £100 the percentage would be.</p>
+<ul>
+<li><b>First 7 nights only.</b> "{e(DUQ["seven_nights"])}"</li>
+<li><b>All of Dundee.</b> "{e(DUQ["whole_area"])}"</li>
+<li><b>All year.</b> "{e(DUQ["all_year"])}" The papers say views were also asked for on charging only in some seasons.</li>
+<li><b>Hosts of every size.</b> The papers say the levy would apply to providers of all sizes, including small independent B&amp;Bs and short-term lets.</li>
+</ul>
+<div class="card" id="dundee-sum">
+<h2 style="margin-top:0">What would each option add to a stay?</h2>
+<p>This uses the two options consulted on. Nothing is charged today.</p>
+<label for="dp">Price of one room for one night (£)</label>
+<input type="number" id="dp" min="1" step="0.01" inputmode="decimal" value="100">
+<label for="dr">Rooms</label>
+<input type="number" id="dr" min="1" max="500" inputmode="numeric" value="1">
+<label for="dn">Number of nights</label>
+<input type="number" id="dn" min="1" max="366" inputmode="numeric" value="2">
+<button type="button" id="dgo">Work it out</button>
+<div id="dout" aria-live="polite"></div>
+</div>
+<h2 id="covered">Which places to stay would be covered</h2>
+<p>The council's page lists hotels, guest houses, B&amp;Bs, hostels, self-catering properties and short-term lets. The papers add: "{e(DUQ["pitches"])}"</p>
+<p>They also say the "{e(DUQ["cruise_motorhomes"][4:])}" among the kinds of accommodation the levy would apply to.</p>
+<h2 id="exempt">Who would not pay</h2>
+<p>The papers list these groups, in our words:</p>
+{ul(DU["exempt_in_our_words"])}
+<p>They say that where an exemption cannot be checked at the time of booking, which they expect to be common for disability benefits, the levy would be charged and then claimed back, with proof of the benefit. The consultation also asked whether other groups should be exempt.</p>
+<p>See how the agreed schemes handle this on <a href="../visitor-levy-exemptions-and-refunds/">our exemptions and refunds page</a>.</p>
+<h2 id="host">What a host would have to do</h2>
+<ul>
+<li><b>Collect the levy</b> from visitors as part of the cost of their stay, however the booking was made, including through a booking site.</li>
+<li><b>Pay it over every 3 months.</b> "{e(DUQ["every_three_months"])}"</li>
+<li><b>Keep records and send a return</b> each quarter.</li>
+<li><b>Keep a share for your costs.</b> The papers say "{e(DUQ["keep"])}"</li>
+</ul>
+<p>The papers say the national service for returns was built for percentage schemes, and that changing it to take a fixed amount has not yet been confirmed.</p>
+<h2 id="when">When it could start</h2>
+<p>No start day has been given. The council's page says: "{e(DUQ["earliest_page"])}"</p>
+<p>The council's news page of 2 June 2026 said: "{e(DUQ["not_before"])}"</p>
+<h2 id="respond">Can I still have a say?</h2>
+<p>The consultation has closed. The council's page says: "{e(DUQ["asking"])}" The next thing to watch for is a report to councillors. We will change this page when a decision is made.</p>
+<h2 id="money">What the money would be for</h2>
+<p>The council's page says the money must be kept in a separate account and reported on every year, and: "{e(DUQ["not_budget_gaps"])}"</p>
+<p>The papers put forward five aims, which they call proposed and not fixed. In our words:</p>
+{ul(DU["spending_in_our_words"])}
+{not_said(DU, "Dundee City Council's page and papers")}"""
+du_faq = [
+    ("Is there a visitor levy in Dundee?", f"No. Dundee City Council's papers say no decision has been taken. Its consultation on two options closed on {day(DU['consultation_closed'])}."),
+    ("How much would the Dundee visitor levy be?", "Two options were consulted on: 5% of the room price for each night, or a fixed £5 for each room for each night. Neither has been chosen, and the council may decide not to have a levy at all."),
+    ("Would there be a limit on the number of nights?", "Yes, under both options. The council's papers say the levy would be charged for the first seven nights of a stay only."),
+    ("When would a Dundee visitor levy start?", "No start day has been given. The council's page says the law requires at least 18 months' notice and that the earliest it could apply is 2028/29."),
+    ("Would hosts keep any of the levy?", "Under the proposal, yes. The council's papers say accommodation businesses would receive 2% of the amount they collect."),
+    ("Can I still respond to the Dundee consultation?", f"No. The council's page says it closed on {day(DU['consultation_closed'])}."),
+]
+guide("dundee-visitor-levy/", "Dundee visitor levy: 5% or £5 a room a night, the two options consulted on",
+      "Plain guide for Dundee hosts and short-term let owners: the two visitor levy options the council consulted on (5% or £5 a room a night, first 7 nights only), what a host would have to do, and the earliest it could start.",
+      du_body, du_faq, DU["sources"], DU_JS)
 
 # ---------- England: what is planned ----------
 # Nothing here is in force. Every line says "planned", "expected" or "intends", as the government's own pages do.

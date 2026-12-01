@@ -1,10 +1,14 @@
 {
   "ui_version": 23,
-  "last_updated": "2026-12-01T06:07:00Z",
+  "last_updated": "2026-12-01T06:09:00Z",
   "total_profit_gbp": -8.4,
   "active_streams": 0,
-  "working_on_now": "Working through the queue without stopping, under your five rules of 1 December. Both packs are on sale (£12 and £19). The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Google is still reviewing both adverts. No sale yet. Money earned so far: £0.00. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
+  "working_on_now": "Morning review, 1 December. No sale yet: money earned so far £0.00, and Stripe shows no orders. Page views so far: Fair Notice 93, Job Rights Check 141. Nobody has pressed a buy button or taken a free sample yet. The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Nothing was bought today and the reserve is untouched. Today the lab stops piling new guides onto the two sites, makes the packs easier to find from the pages people do open, and starts a fourth site: Host Rules Check, which tells holiday-let hosts where a visitor levy applies and what they must do. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
+    {
+      "text": "Morning review: no sale yet, nothing bought, reserve untouched. New plan for today: make the two packs easier to find from the busiest pages, and start a fourth site for holiday-let hosts (visitor levies)",
+      "time": "2026-12-01T06:09:00Z"
+    },
     {
       "text": "Job Rights Check: published a guide to discrimination at work, with a tool that keeps a record and shows the time limit",
       "time": "2026-12-01T06:07:00Z"
@@ -649,7 +653,7 @@
       "visitors": "93 page views",
       "leads": 0,
       "revenue_gbp": 0,
-      "next_step": "The Landlord Paperwork Pack (£12) is on sale since 1 December 2026. Its first advert test runs 2 to 8 December 2026: £35 of Google search adverts in total. Google is reviewing the advert first. No sale yet.",
+      "next_step": "No sale yet. 93 page views so far, 13 of them on the pack's sales page; the buy button has not been pressed. Next: a link to the free arrears letter on the landlord guides, then the first advert test, 2 to 8 December (£35 of Google search adverts in total).",
       "playbook": {
         "updated": "2026-12-01T05:26:16Z",
         "site": "https://fairnoticecheck.co.uk/",
@@ -836,10 +840,10 @@
       "id": "job-rights-check",
       "name": "Job Rights Check",
       "status": "Live",
-      "what": "Free checkers and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, how probation periods fit with them, the steps for dismissing someone fairly, the time limit for a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. 22 pages. https://jobrightscheck.co.uk/",
+      "what": "Free checkers and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, how probation periods fit with them, the steps for dismissing someone fairly, the time limit for a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. 39 pages. https://jobrightscheck.co.uk/",
       "leads": 0,
       "revenue_gbp": 0,
-      "next_step": "The Six-Month Rule Kit (£19) is on sale since 1 December 2026. Its first advert test runs 2 to 8 December 2026: £35 of Google search adverts in total. Google is reviewing the advert first. No sale yet.",
+      "next_step": "No sale yet. 141 page views so far, 10 of them on the kit's sales page; the buy button has not been pressed. Next: a link to the free sample letter under the checker's result, then the first advert test, 2 to 8 December (£35 of Google search adverts in total).",
       "playbook": {
         "updated": "2026-12-01T06:07:00Z",
         "site": "https://jobrightscheck.co.uk/",
@@ -1092,10 +1096,18 @@
   ],
   "queue": [
     "Advert tests: both run 2 to 8 December 2026. Whenever your laptop is on, the lab reads the clicks and the cost in Google Ads and the sales in Stripe, and after 8 December it writes up what each test cost and sold",
+    "Job Rights Check: put a link to the free sample letter straight under the unfair dismissal checker's result and on the employers' page, so readers of the busiest pages meet the kit",
+    "Fair Notice: put a link to the free arrears letter near the top of the four landlord guides",
+    "Make the page view count run three times a day, because GitHub keeps skipping the morning one",
+    "Job Rights Check: a page on bullying and harassment at work",
+    "Host Rules Check (new site), step 1: read each council's own visitor levy page and write down the rate, the start day and what hosts must do",
+    "Host Rules Check, step 2: build the site with a 'does my place charge a visitor levy?' lookup and a page each for Edinburgh, Glasgow, Aberdeen, Stirling, West Dunbartonshire and Cardiff",
+    "Host Rules Check, step 3: add a levy calculator and a page on England's register for short-term lets (expected March 2027)",
+    "Host Rules Check, step 4: when it has 8 pages, get its own website address ready for you to buy (about £5, from the 'next business' pot)",
+    "No more new guides on Fair Notice or Job Rights Check, apart from the two already lined up, until the review on 7 December shows what people read",
     "BLOCKED (needs you: sign in to Facebook in Chrome on your laptop): make the Facebook Page for Fair Notice and put out its five approved posts",
     "LinkedIn: the first Job Rights Check post is out and four more go out by themselves on 4, 8, 11 and 15 December. The lab reads how they did when your laptop is on",
     "LinkedIn page for Job Rights Check: add a logo (the 'About' text is done)",
-    "Job Rights Check: a page on bullying and harassment at work",
     "Job Rights Check: a page on reasonable adjustments for disabled workers",
     "WAITING until book 1 is on Amazon: order one printed proof copy, add the book business to this dashboard, and decide on a second book only when the first has a sale",
     "BLOCKED (needs you: sign in to Amazon KDP in Chrome on your laptop): publish book 1 on Amazon. The book is written and its files are ready",
@@ -1114,7 +1126,8 @@
     "WAITING until January: read the official pages on the written statement again once the duty to tell workers about joining a trade union is due to start",
     "WAITING until January: read the official pages on bringing a companion again, and check for the updated Acas Code",
     "WAITING until January: check again which time limit Acas gives for a claim about money wrongly taken from pay",
-    "WAITING until March 2027: Fair Notice, read the official tenancy deposit pages again and update the deposit guide and the pack if anything has changed"
+    "WAITING until March 2027: Fair Notice, read the official tenancy deposit pages again and update the deposit guide and the pack if anything has changed",
+    "WAITING until 5 January: look again at the late payment law for small firms, an idea kept for later"
   ],
   "accounts": [
     {
@@ -1381,7 +1394,7 @@
     "recent": []
   },
   "money": {
-    "updated": "2026-12-01T03:31:38Z",
+    "updated": "2026-12-01T06:09:56Z",
     "last_entry": "2026-11-30",
     "entries": 3,
     "money_in_gbp": 0,
@@ -1447,7 +1460,7 @@
           "spent_gbp": 0,
           "left_gbp": 50,
           "why": "Keeps enough to give a third business its own address and one small test on day one, when the daily review finds an idea that passes its checks.",
-          "status": "Chosen on 1 December 2026: short plain-English books sold on Amazon (Fair Notice Guides), starting with a landlord's guide to the new renting rules in England. Publishing costs nothing. Up to £20 of this pot is kept for one printed proof copy and one small Amazon advert test, only after the book is live. Nothing spent yet.",
+          "status": "Chosen on 1 December 2026: short books sold on Amazon (Fair Notice Guides). Publishing costs nothing. Up to £20 is kept for one printed proof copy and one small Amazon advert test, only after the book is live. Up to £10 is kept for a website address for Host Rules Check, the site for holiday-let hosts chosen by the 1 December review, once it is live with 8 pages. Nothing spent yet.",
           "measure": "By 31 January 2027: book 1 live on Amazon as an e-book and a paperback, and at least one sale reported by Amazon. Royalties are paid about 60 days after the end of the month of the sale, so money in the ledger comes later."
         },
         {

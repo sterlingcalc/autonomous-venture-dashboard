@@ -585,9 +585,9 @@
     },
     "wales_levy_technical": {
       "url": "https://www.gov.wales/visitor-levy-for-visitor-accommodation-providers-technical-guidance",
-      "name": "Welsh Revenue Authority: Technical Visitor Levy guidance for visitor accommodation providers (five of its 19 parts read)",
+      "name": "Welsh Revenue Authority: Technical Visitor Levy guidance for visitor accommodation providers (fourteen of its 19 parts read)",
       "page_date": "First published 2 April 2026; each part read says last updated 6 October 2026",
-      "how_read": "found by the lab's page reader; five parts then read word for word in the owner's browser",
+      "how_read": "found by the lab's page reader; fourteen parts then read word for word in the owner's browser",
       "read": "2026-12-01"
     },
     "wales_levy_tech_transitional": {
@@ -680,6 +680,69 @@
       "page_date": "First published and last updated 1 October 2026",
       "read": "2026-12-01",
       "how_read": "read word for word in the owner's browser"
+    },
+    "wales_levy_tech_accommodation": {
+      "url": "https://www.gov.wales/visitor-levy-for-visitor-accommodation-providers-technical-guidance-meaning-visitor-accommodation-html",
+      "name": "Technical guidance on the levy: What is visitor accommodation",
+      "page_date": "First published 2 April 2026, last updated 6 October 2026",
+      "how_read": "read word for word in the owner's browser",
+      "read": "2026-12-01"
+    },
+    "wales_levy_tech_provider": {
+      "url": "https://www.gov.wales/visitor-levy-for-visitor-accommodation-providers-technical-guidance-meaning-visitor-accommodation-provider-html",
+      "name": "Technical guidance on the levy: What is a visitor accommodation provider",
+      "page_date": "First published 2 April 2026, last updated 6 October 2026",
+      "how_read": "read word for word in the owner's browser",
+      "read": "2026-12-01"
+    },
+    "wales_levy_tech_overnight": {
+      "url": "https://www.gov.wales/visitor-levy-for-visitor-accommodation-providers-technical-guidance-meaning-overnight-stays-html",
+      "name": "Technical guidance on the levy: What are overnight stays in visitor accommodation",
+      "page_date": "First published 2 April 2026, last updated 6 October 2026",
+      "how_read": "read word for word in the owner's browser",
+      "read": "2026-12-01"
+    },
+    "wales_levy_tech_rates": {
+      "url": "https://www.gov.wales/visitor-levy-for-visitor-accommodation-providers-technical-guidance-rates-levy-html",
+      "name": "Technical guidance on the levy: Levy rates",
+      "page_date": "First published 2 April 2026, last updated 6 October 2026",
+      "how_read": "read word for word in the owner's browser",
+      "read": "2026-12-01"
+    },
+    "wales_levy_tech_records": {
+      "url": "https://www.gov.wales/visitor-levy-for-visitor-accommodation-providers-technical-guidance-record-keeping-html",
+      "name": "Technical guidance on the levy: Keeping Visitor Levy records",
+      "page_date": "First published 2 April 2026, last updated 6 October 2026",
+      "how_read": "read word for word in the owner's browser",
+      "read": "2026-12-01"
+    },
+    "wales_levy_tech_two_areas": {
+      "url": "https://www.gov.wales/visitor-levy-for-visitor-accommodation-providers-technical-guidance-premises-more-than-one-area-html",
+      "name": "Technical guidance on the levy: Visitor accommodation premises in more than one area",
+      "page_date": "First published 2 April 2026, last updated 6 October 2026",
+      "how_read": "read word for word in the owner's browser",
+      "read": "2026-12-01"
+    },
+    "wales_levy_tech_third_party": {
+      "url": "https://www.gov.wales/visitor-levy-for-visitor-accommodation-providers-technical-guidance-third-party-arrangements-html",
+      "name": "Technical guidance on the levy: Third-party arrangements and Visitor Levy",
+      "page_date": "First published 2 April 2026, last updated 6 October 2026",
+      "how_read": "read word for word in the owner's browser",
+      "read": "2026-12-01"
+    },
+    "wales_levy_tech_partnerships": {
+      "url": "https://www.gov.wales/visitor-levy-for-visitor-accommodation-providers-technical-guidance-partnerships-unincorporated-bodies-html",
+      "name": "Technical guidance on the levy: Partnerships and unincorporated bodies filing and paying the levy",
+      "page_date": "First published 2 April 2026, last updated 6 October 2026",
+      "how_read": "read word for word in the owner's browser",
+      "read": "2026-12-01"
+    },
+    "wales_levy_tech_ceasing": {
+      "url": "https://www.gov.wales/visitor-levy-for-visitor-accommodation-providers-technical-guidance-ceasing-be-VAP-html",
+      "name": "Technical guidance on the levy: Ceasing to be a visitor accommodation provider",
+      "page_date": "First published 2 April 2026, last updated 6 October 2026",
+      "how_read": "read word for word in the owner's browser",
+      "read": "2026-12-01"
     }
   },
   "scotland_overall": {
@@ -1476,7 +1539,16 @@
       "wales_levy_tech_who_pays",
       "wales_levy_tech_calculating",
       "wales_levy_tech_refunds",
-      "wales_levy_tech_returns"
+      "wales_levy_tech_returns",
+      "wales_levy_tech_accommodation",
+      "wales_levy_tech_provider",
+      "wales_levy_tech_overnight",
+      "wales_levy_tech_rates",
+      "wales_levy_tech_records",
+      "wales_levy_tech_two_areas",
+      "wales_levy_tech_third_party",
+      "wales_levy_tech_partnerships",
+      "wales_levy_tech_ceasing"
     ],
     "lower_rate_pence": 75,
     "higher_rate_pence": 130,
@@ -1592,7 +1664,35 @@
       "lt_repay_only": "it will be for the levy element only, so £0.75 or £1.30 depending on the rate for the visitor accommodation the person stayed in or at.",
       "lt_more_refunds": "The WRA will be carrying out more work on refunds and repayments before any levy is introduced.",
       "lt_add_rate": "Principal councils will only be able to add an amount to the existing rates of the levy if the Welsh Ministers make regulations giving principal councils the power to do so.",
-      "lt_12_months": "Subject to future regulations being made, principal councils will not be able to take steps to change the levy within the first 12 months of the levy being introduced in their area."
+      "lt_12_months": "Subject to future regulations being made, principal councils will not be able to take steps to change the levy within the first 12 months of the levy being introduced in their area.",
+      "lt_tent_pitch": "The lower rate applies to tent pitches used for camping but does not include pitches or areas provided for mobiles homes, such as caravans and campervans.",
+      "lt_motorhome_pitch": "The higher rate of the levy will apply to pitches or areas provided for motorhomes, or similar accommodation.",
+      "lt_annexed": "Where the mobile home has a tent annexed to it, or near it, the higher rate will continue to apply as the contract is for the pitch or area on the basis that a mobile home will be stationed.",
+      "lt_private_room": "Private rooms that are available in hostels or similar accommodation year-round would not be lower rated as the booking and contract will be for the entire room.",
+      "lt_group_books": "However, where a visitor accommodation premise is normally lower rated, but a club, association or other group book out the entire visitor accommodation, then it will remain lower rated.",
+      "lt_glamping": "The higher rate of the levy will apply where the contract for the overnight stay is in a self-catering premise that is provided by a visitor accommodation provider, such as a glamping pod, shepherds hut, yurt or similar accommodation type.",
+      "lt_under18_first": "A person aged under 18 on the first night that they are entitled to stay in or at visitor accommodation where the lower rate of the levy applies, should be disregarded when calculating the amount of levy payable in respect of that contract.",
+      "lt_both_rates_records": "Visitor accommodation providers who have premises where both the lower rate and higher rate of the levy could apply will need to ensure they keep sufficient records relating to each of the rates, so that they can accurately calculate their levy position.",
+      "lt_records_include": "Records include both paper or digital records, and supporting documentation such as accounts, books, deeds, contracts, vouchers and receipts.",
+      "lt_platform_check": "Visitor accommodation providers may need to check whether their platform will be adapting for any Visitor Levy in Wales.",
+      "lt_third_rely": "Visitor accommodation providers cannot solely rely on third parties to meet their levy obligations, the responsibility for complying with the levy still lies with the visitor accommodation provider.",
+      "lt_self_assessed": "Visitor Levy is a self-assessed tax. It is the responsibility of the visitor accommodation provider to account for and comply with the levy.",
+      "lt_agent_occupier": "An agent or management company who act on behalf of the visitor accommodation provider is unlikely to be an occupier of the premises.",
+      "lt_occupier_might": "An occupier might be, for example, a legal owner of the premises, a tenant under a lease, or a person with a right to occupy the premises under a licence to occupy.",
+      "lt_offering": "If a person is willing to accept future bookings, they too are offering to provide visitor accommodation.",
+      "lt_seasonal": "This is because his contract entitles him to stay at the park for more than 31 nights (and they do not need to be consecutive nights for the rule to apply) so there are no overnight stays for Visitor Levy purposes.",
+      "lt_private_caravans": "The privately owned static caravans which are permanently at the park are not within the scope of the levy, unless they are sub-let on a short-term basis for business, leisure or educational trips.",
+      "lt_sublet": "If a private caravan is sub-let, the visitor accommodation provider responsible for that caravan will need to ensure they meet their registration and levy requirements.",
+      "lt_only_long": "If Julia was to only take bookings for her static caravans for stays of more than 31 nights, the levy would not apply to those bookings.",
+      "lt_one_contract": "The 32 overnight stays do not need to be taken in any set period, and the nights do not need to be consecutive, however the requirement for there to be one single contract for the particular individual or individuals still applies.",
+      "lt_teachers": "It does not matter that the teachers are allowed to stay for free, and the overnight stays by the teachers count when determining the total amount of levy payable for the school trip.",
+      "lt_one_enters": "Where more than one person is entitled under a contract to reside at visitor accommodation, the overnight stay can take place even if only one person entitled under that contract takes entry into the accommodation.",
+      "lt_keep_no_levy": "As part of record keeping requirements, visitor accommodation providers should keep records relating to stays where the levy does not apply.",
+      "lt_cease": "A person who ceases to be a visitor accommodation provider will still need to comply with their Visitor Levy obligations for the accounting period.",
+      "lt_seasonal_close": "Visitor accommodation providers who close for maintenance, refurbishment or seasonally will still be Visitor accommodation providers, if they continue offering to provide visitor accommodation.",
+      "lt_two_areas": "If a visitor accommodation provider has visitor accommodation premises that lie across more than one principal council area, then it is treated for Visitor Levy as being situated in the area where the greater part, or greatest parts, of the premises are located.",
+      "lt_joint": "Partners in a partnership and managing members of an unincorporated association are jointly and severally liable for payment of Visitor Levy, penalties and any interest to the WRA.",
+      "lt_one_partner": "Whilst partners are jointly responsible for meeting the levy obligations, anything required or permitted to be done by them can be carried out by one partner only."
     },
     "lower_rate_places": [
       "a tent on a camping pitch (including temporary ones for events and festivals)",
@@ -1638,12 +1738,11 @@
       "Penalty amounts and interest for late levy returns. The guide says guidance on penalties and fines is being prepared.",
       "How to fill in a levy return, or how to correct one already sent. The part of the technical guidance on returns says guidance on completing a return will come 'in due course'.",
       "How to claim a repayment of the levy from the Welsh Revenue Authority, and what proof is needed. The technical guidance says more will be published on refunds and repayments.",
-      "How several pitches on one site, or several rooms in one house, are counted. The pages give only the example of a barn and a cottage at one address.",
       "The day the online service will open for changing your details. The pages say 'early next year'."
     ],
     "still_to_read": [
       "Four parts of the technical guidance on the register: its overview, notices requesting information, death, incapacity and insolvency, and review of the Act.",
-      "Fourteen of the 19 parts of the Welsh Revenue Authority's technical guidance on the levy. We read the parts on bookings made before the levy, who pays, working out the levy, refunds and returns.",
+      "Five of the 19 parts of the Welsh Revenue Authority's technical guidance on the levy: its overview, the part on introducing, changing and abolishing the levy, death, incapacity and insolvency, how the levy can be used, and reviewing the Act.",
       "Its pages on appealing to the tribunal and on paying during a review or appeal."
     ],
     "register_cost": "free",
@@ -2882,7 +2981,9 @@
       "wales_fail_register",
       "wales_reg_tech_when",
       "wales_reg_tech_penalties",
-      "wales_public_register"
+      "wales_public_register",
+      "wales_levy_tech_provider",
+      "wales_levy_tech_accommodation"
     ],
     "quotes": {
       "responsible": "The visitor accommodation provider is responsible for registering.",
@@ -2988,7 +3089,7 @@
       "How long the form takes to fill in. None of the pages we read gives a time.",
       "Whether the registration number must be shown in adverts or listings. The overview only says you can use the number to show your accommodation is registered, and to contact the Welsh Revenue Authority.",
       "The day from which the 30 days of daily penalties are counted. The page on failing to register says 'for up to next 30 days' and gives no start day.",
-      "Whether an agent who acts for an owner counts as 'responsible for the accommodation'. The overview gives 'act for the owner' as an example of being responsible, and also says agents and management companies are not responsible for registering."
+      "Exactly where the line falls between an agent and someone who is 'responsible for the accommodation'. The overview gives 'act for the owner' as an example of being responsible, and also says agents and management companies are not responsible for registering. The technical guidance on the levy says an agent or management company is 'unlikely to be an occupier of the premises'."
     ]
   }
 }

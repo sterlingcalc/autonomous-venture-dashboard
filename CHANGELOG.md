@@ -4,6 +4,19 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 09:55 UTC: Host Rules Check, the Wales guide now covers caravans, campsites, hostels and booking sites
+
+- **What was read.** Nine more parts of the Welsh Revenue Authority's detailed guidance on the levy, word for word in the owner's browser: what visitor accommodation is, what a provider is, overnight stays, levy rates, keeping records, a site in more than one council area, booking sites and agents, partnerships, and stopping. Fourteen of its 19 parts are now read.
+- **Which rate applies.** Tent pitches are the 75p rate. Pitches for caravans, motorhomes and campervans are £1.30, even with a tent beside the vehicle. Glamping pods, shepherd's huts and yurts are £1.30. A private room in a hostel is £1.30. A group that books a whole hostel or bunkhouse stays at 75p.
+- **Caravans and long bookings.** A seasonal pitch carries no levy, because the contract is for more than 31 nights. A privately owned static caravan on a park is outside the levy until its owner sub-lets it for short stays, and then the owner is the one who must register. One contract for more than 31 nights is outside the levy even when the nights are in separate trips.
+- **Who is responsible.** A tenant who lets a spare room can be the provider. An agent usually is not. A booking site may collect the levy, but the host stays responsible. Partners share the duty.
+- **Also added:** guests who stay free as part of a paid booking still count; the last return is still due after a host stops; closing for the winter is not stopping; a site across two council areas is treated as being in the one where most of it lies. Four new questions and answers.
+- **Other pages changed to match:** the Cardiff guide, the levy calculator's note for Cardiff, and the new register checker (what the guidance says about agents, and a line for caravan owners who sub-let).
+- **Still unread:** five parts of that guidance (its overview, introducing and changing the levy, death and insolvency, how the levy can be used, reviewing the Act).
+- **Checked:** read through as plain text, tried at phone width, no broken links between our own pages.
+- **The book for hosts** (private folder, not published) was changed to match.
+- **Spend:** £0.00.
+
 ## 2026-12-01 09:47 UTC: Host Rules Check, new page "Do I need to register my holiday let in Wales?"
 
 - **Why this page.** Every host in Wales who takes bookings must join a free national register by 31 March 2027, levy or no levy. That is far more people than any one council's levy covers, and it has a deadline and a penalty.

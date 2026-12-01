@@ -740,6 +740,7 @@ ca_body = f"""<h1>Cardiff visitor levy: what hosts must do before {day(CA["start
 <li>"{e(CQ["rate_low"])}"</li>
 </ul>
 <p>The higher rate is for every guest, whatever their age. {WG} it is "{e(WAQ["higher_rate"].rstrip(":"))}" hotels, bed and breakfasts, guesthouses, self-catering lets and any other type of accommodation not on the lower-rate list.</p>
+<p><b>Not sure which rate?</b> The Welsh Revenue Authority's technical guidance says glamping pods, pitches for caravans and campervans and private rooms in hostels are the higher rate, and tent pitches and beds in shared rooms are the lower rate. See <a href="../wales-visitor-levy-and-register/#which-rate">which rate applies to your place</a>, and <a href="../wales-visitor-levy-and-register/#caravans">caravans, seasonal pitches and long bookings</a>.</p>
 {says("On VAT, Cardiff Council says", CQ["vat"])}
 <h2 id="who-does-not-pay">When no levy is due</h2>
 <p>Cardiff Council says a visitor will not pay the levy if:</p>
@@ -751,7 +752,7 @@ ca_body = f"""<h1>Cardiff visitor levy: what hosts must do before {day(CA["start
 <p>The Welsh Government's guide adds stays that are cancelled or where the visitors do not show up, and your own staff staying as part of their job.</p>
 <h2 id="what-to-do">What you must do as a host</h2>
 <ul>
-<li><b>Register your accommodation.</b> "{e(CQ["checklist_register"])}" This is on the national register run by the Welsh Revenue Authority. See <a href="../wales-visitor-levy-and-register/">our Wales page</a> for how.</li>
+<li><b>Register your accommodation.</b> "{e(CQ["checklist_register"])}" This is on the national register run by the Welsh Revenue Authority. Our <a href="../register-holiday-let-wales/">Wales register checker</a> goes through the form step by step.</li>
 <li><b>Count bookings made since {day(CA["bookings_from"])}.</b> "{e(CQ["account_from"])}"</li>
 <li><b>Decide how to cover it.</b> {WG}: "{e(WAQ["pass_on"])}"</li>
 <li><b>Keep records of every stay.</b> The Cardiff checklist says: "{e(CQ["records"])}"</li>
@@ -856,12 +857,34 @@ wa_body = f"""<h1>Wales: the visitor levy, and the register every host must join
 {says("And", WAQ["pass_on"])}
 <p>The technical guidance, in its part on {a("wales_levy_tech_who_pays", "who pays the levy")}, says a host who passes the levy on may collect it {", ".join(WA["collect_when_in_our_words"][:-1])} or {WA["collect_when_in_our_words"][-1]}. On the price: "{e(WAQ["lt_upfront"])}" And on showing it as its own line: "{e(WAQ["lt_itemised"])}"</p>
 <p>On a guest who will not pay: "{e(WAQ["lt_civil"])}"</p>
+<h3 id="provider">Who counts as the provider</h3>
+<p>The technical guidance, in its part on {a("wales_levy_tech_provider", "what a visitor accommodation provider is")}, says: "{e(WAQ["lt_self_assessed"])}" The provider is the one who offers the accommodation and occupies the premises. "{e(WAQ["lt_occupier_might"])}"</p>
+<ul>
+<li><b>A tenant who lets a spare room.</b> The guidance's example is someone who rents a flat in Cardiff and, with her landlord's permission, advertises her spare room most weekends. It says she is the occupier, and so the provider.</li>
+<li><b>An agent is not usually the provider.</b> "{e(WAQ["lt_agent_occupier"])}"</li>
+<li><b>Taking bookings for later counts.</b> "{e(WAQ["lt_offering"])}"</li>
+<li><b>A partnership or a club.</b> Everyone shares the duty: "{e(WAQ["lt_joint"])}" But one of them can do the paperwork: "{e(WAQ["lt_one_partner"])}" That is from the part on {a("wales_levy_tech_partnerships", "partnerships and unincorporated bodies")}.</li>
+</ul>
+<h3 id="platforms">Booking sites and agents</h3>
+<p>The guidance, in its part on {a("wales_levy_tech_third_party", "third-party arrangements")}, says a host may arrange for a booking platform, an online travel agent or someone else to collect the levy, to send returns or payments, or to make repayments. But: "{e(WAQ["lt_third_rely"])}"</p>
+<p>Its part on {a("wales_levy_tech_records", "keeping records")} adds that a platform may work out and collect the levy on each booking and send the host the details. It says: "{e(WAQ["lt_platform_check"])}"</p>
 <h2 id="rates">The two rates</h2>
 <p>"{e(WAQ["two_rates"])}"</p>
 <p><b>"{e(WAQ["lower_rate"].rstrip(":"))}"</b></p>
 {ul(WA["lower_rate_places"])}
 <p><b>"{e(WAQ["higher_rate"].rstrip(":"))}"</b></p>
 {ul(WA["higher_rate_places"])}
+<h3 id="which-rate">Which rate applies to your place</h3>
+<p>The technical guidance has a part on {a("wales_levy_tech_rates", "levy rates")} that settles the cases hosts ask about most.</p>
+<ul>
+<li><b>Tent pitches are the lower rate. Pitches for caravans, motorhomes and campervans are the higher rate.</b> "{e(WAQ["lt_tent_pitch"])}" "{e(WAQ["lt_motorhome_pitch"])}"</li>
+<li><b>A tent next to a campervan does not change it.</b> "{e(WAQ["lt_annexed"])}"</li>
+<li><b>Glamping pods, shepherd's huts and yurts are the higher rate,</b> even beside a camping field. "{e(WAQ["lt_glamping"])}"</li>
+<li><b>A private room in a hostel is the higher rate.</b> "{e(WAQ["lt_private_room"])}"</li>
+<li><b>A group that books a whole hostel or bunkhouse stays at the lower rate.</b> "{e(WAQ["lt_group_books"])}"</li>
+<li><b>Under 18 at the lower rate goes by the first night.</b> "{e(WAQ["lt_under18_first"])}"</li>
+<li><b>If you have both kinds, keep records for each.</b> "{e(WAQ["lt_both_rates_records"])}"</li>
+</ul>
 <p><b>Can a council charge more than these?</b> Only if the Welsh Ministers allow it. The technical guidance says: "{e(WAQ["lt_add_rate"])}" It adds: "{e(WAQ["lt_12_months"])}"</p>
 <h2 id="working-out">Working out the levy on a booking</h2>
 <p>The levy goes by the people and nights the booking allows. The technical guidance, in its part on {a("wales_levy_tech_calculating", "calculating the levy")}, says: "{e(WAQ["lt_entitled"])}" You add up the nights each person is entitled to stay and multiply by the rate. Our <a href="../visitor-levy-calculator/">levy calculator</a> does the sum.</p>
@@ -875,6 +898,23 @@ wa_body = f"""<h1>Wales: the visitor levy, and the register every host must join
 <h2 id="no-levy">When no levy is due</h2>
 {ul(WA["no_levy_on"])}
 <p>{e(WA["visitor_refunds"])} "{e(WAQ["refund_guidance"])}"</p>
+<h3 id="caravans">Caravans, seasonal pitches and long bookings</h3>
+<p>The technical guidance, in its parts on {a("wales_levy_tech_accommodation", "what visitor accommodation is")} and {a("wales_levy_tech_overnight", "what an overnight stay is")}, works through these with examples. In our words:</p>
+<ul>
+<li><b>A touring pitch booked for a few nights carries the levy.</b> The guidance's example is a campervan on a caravan park pitch for 5 nights. It says the provider is liable for the levy on that stay.</li>
+<li><b>A seasonal pitch does not.</b> Its example is a caravan owner whose agreement lets him keep his tourer on a pitch all season and stay when he likes. "{e(WAQ["lt_seasonal"])}"</li>
+<li><b>A privately owned static caravan on a park is outside the levy until it is sub-let.</b> "{e(WAQ["lt_private_caravans"])}" "{e(WAQ["lt_sublet"])}" In its example of an owner who sub-lets his own caravan on a seasonal pitch, the owner is the provider and must register.</li>
+<li><b>Family using your caravan is not a booking.</b> The guidance says no levy applies where an owner lets family use a caravan, because there is no contract with them and the owner is not a provider.</li>
+<li><b>Only long lets.</b> Of a park owner with static caravans, the guidance says: "{e(WAQ["lt_only_long"])}"</li>
+<li><b>One contract for more than {WA["long_stay_nights"] - 1} nights, even in separate trips.</b> Its example is one contract for 12 trips of 5 nights each, 60 nights in all, which is outside the levy. "{e(WAQ["lt_one_contract"])}"</li>
+</ul>
+<h3 id="counts">Stays that do count</h3>
+<ul>
+<li><b>Guests who stay free as part of a paid booking.</b> The guidance's example is a school trip where the teachers stay free. "{e(WAQ["lt_teachers"])}"</li>
+<li><b>A booking for two where only one turns up.</b> "{e(WAQ["lt_one_enters"])}" The amount still goes by the people the booking allows, as set out under <a href="#working-out">working out the levy</a>.</li>
+</ul>
+<p><b>A builder or a member of staff staying to do a job is not a booking.</b> The guidance says a contract of employment, of apprenticeship or for services does not count, and gives the example of a builder who stays at a cottage while repairing it.</p>
+<p><b>Keep a note of the stays with no levy too.</b> "{e(WAQ["lt_keep_no_levy"])}"</p>
 <h3 id="cancelled">If you took the levy up front and the booking is cancelled</h3>
 <p>The technical guidance, in its part on {a("wales_levy_tech_refunds", "refunding Visitor Levy")}, says that where a host collected an amount for the levy before the stay, "{e(WAQ["lt_cancel_refund"])}"</p>
 <h3 id="repayments">Repayments from the Welsh Revenue Authority</h3>
@@ -902,10 +942,14 @@ wa_body = f"""<h1>Wales: the visitor levy, and the register every host must join
 <li><b>You can only switch at the start of a year.</b> "{e(WAQ["lt_change_freq"])}" "{e(WAQ["lt_points"])}"</li>
 <li><b>A return is due even with no guests.</b> "{e(WAQ["lt_nil"])}"</li>
 <li><b>A stay that runs across two periods goes in the later one.</b> Where a stay starts in one period and ends in the next, "{e(WAQ["lt_two_periods"])}"</li>
+<li><b>If you stop, you still send the last return.</b> "{e(WAQ["lt_cease"])}" The guidance's {a("wales_levy_tech_ceasing", "example")} is a host on yearly returns who stops trading on 6 September 2028: the return for the year to 31 March 2029 is still due, with any payment, by 31 May 2029.</li>
+<li><b>Closing for the winter is not stopping.</b> "{e(WAQ["lt_seasonal_close"])}"</li>
+<li><b>A site that sits across two council areas is treated as being in one.</b> "{e(WAQ["lt_two_areas"])}" The guidance's {a("wales_levy_tech_two_areas", "example")} is a campsite with most of its land in a council area that has a levy: the levy then covers stays on all of its fields.</li>
 </ul>
 <p>How to fill in a return has not been published: "{e(WAQ["lt_return_guidance"])}"</p>
 <h2 id="records">Records</h2>
 {says(WG, WAQ["records"])}
+<p>The technical guidance, in its part on {a("wales_levy_tech_records", "keeping records")}, says: "{e(WAQ["lt_records_include"])}" Its part on overnight stays adds that a host must keep copies of contracts, booking confirmations or other documents that show how the levy on each booking was worked out.</p>
 <h2 id="penalties">Penalties for late levy returns</h2>
 <p>{WG}: "{e(WAQ["late"])}" It also says: "{e(WAQ["penalty_guidance"])}" The penalties for not registering are set out <a href="#register-penalties">above</a>.</p>
 {not_said(WA, "The Welsh Government's pages")}"""
@@ -924,6 +968,10 @@ wa_faq = [
     ("Do I file a visitor levy return in Wales if I had no guests?", "Yes. The Welsh Revenue Authority's technical guidance says that even where a visitor accommodation provider has no Visitor Levy to pay, because they had no overnight stays for that accounting period, they must still file a return."),
     ("What if a guest arrives late or leaves early?", "The Welsh Revenue Authority's technical guidance says the levy payable will be based on the entitlement under the contract, even though the visitors actually stay for a shorter time. If you and the guest change the booking, the levy is worked out on the changed booking."),
     ("Does the levy have to be a separate line on the bill in Wales?", "No. The Welsh Revenue Authority's technical guidance says the levy does not need to be separately itemised, though providers and visitors may find it helpful for transparency. It says providers need to be upfront about the total price a customer will pay."),
+    ("Is a glamping pod the lower or the higher rate of the visitor levy in Wales?", "The higher rate, £1.30. The Welsh Revenue Authority's technical guidance says the higher rate applies where the contract is for a stay in a self-catering premise provided by the host, such as a glamping pod, shepherd's hut or yurt. The lower rate, 75 pence, applies only to tent pitches for camping and to shared dormitory-style accommodation."),
+    ("Is a campervan or caravan pitch the lower rate in Wales?", "No. The technical guidance says the lower rate applies to tent pitches used for camping but does not include pitches or areas provided for mobile homes, such as caravans and campervans. Those are the higher rate, even where a tent is put up beside the vehicle."),
+    ("Does the levy apply to a seasonal caravan pitch in Wales?", "Not on the guidance's own example. Where one contract entitles someone to stay for more than 31 nights, whether or not the nights are in a row, the guidance says there are no overnight stays for Visitor Levy purposes. A touring pitch booked for a few nights does carry the levy."),
+    ("If a booking site collects the levy, am I still responsible for it?", "Yes. The technical guidance says providers may arrange for third parties such as booking platforms to collect the levy or make returns, but cannot solely rely on them: the responsibility for complying with the levy still lies with the visitor accommodation provider."),
     ("Can a council in Wales charge more than £1.30?", "Only if the Welsh Ministers allow it. The Welsh Revenue Authority's technical guidance says councils will only be able to add an amount to the rates if the Welsh Ministers make regulations giving them the power to do so."),
 ]
 guide("wales-visitor-levy-and-register/", "Wales visitor levy and the accommodation register: what every host must do by 31 March 2027",
@@ -949,7 +997,7 @@ function wcheck(){
   if(b==='free'){o.innerHTML=box('','On the published tests, you do not have to register',['The Welsh Revenue Authority says you do not have to register if you do not take bookings for the accommodation, such as friends or family staying for free.','If you start taking bookings, even for one night, the tests apply from then.']);return;}
   if(b==='stopped'){o.innerHTML=box('warn','You do not have to register a place you no longer take bookings for',['The Welsh Revenue Authority says you do not have to register if you are no longer taking bookings for overnight stays.','If the place is already on the register, you must take it off within __UPD__ days after you stop taking bookings and have no more guests staying. There is a penalty of £__P1__ for each address for not doing so.']);return;}
   if(l==='long'){o.innerHTML=box('warn','Probably not, on the published tests',['The third test is that your bookings are for 31 nights or less. You say every booking is for 32 nights or more.','One shorter booking changes the answer. The overview\'s example is a caravan owner who must register because some of her bookings are for 31 nights or less.','If you are not sure, ask the Welsh Revenue Authority before the deadline.']);return;}
-  if(r==='agent'){o.innerHTML=box('warn','The owner is the one who must register. You can do it for them',['The overview says: "Agents or management companies are not responsible for registering, but they can register on your behalf."','The same page gives "act for the owner" as an example of being responsible for the accommodation. If you are not sure which side of that line you are on, ask the Welsh Revenue Authority.','Either way, make sure one of you has done it. '+leftLine()],go);return;}
+  if(r==='agent'){o.innerHTML=box('warn','The owner is the one who must register. You can do it for them',['The overview says: "Agents or management companies are not responsible for registering, but they can register on your behalf."','The same page gives "act for the owner" as an example of being responsible for the accommodation. The technical guidance on the levy says an agent or management company is "unlikely to be an occupier of the premises". If you are not sure which side of the line you are on, ask the Welsh Revenue Authority.','Either way, make sure one of you has done it. '+leftLine()],go);return;}
   var lines=[];
   if(b==='plan'){lines.push('If the place opens for bookings before __PENFROM__, register it by __DEADLINE__. If it opens on or after __PENFROM__, the Welsh Revenue Authority says: "You must register your accommodation before you open it for bookings."');lines.push('Its technical guidance says the form can be filled in up to 30 days before you start.');}
   else{lines.push('You meet all three of the Welsh Revenue Authority\'s tests: you take bookings for overnight stays in Wales, you are responsible for the place, and bookings are for 31 nights or less.');lines.push(leftLine());}
@@ -1008,6 +1056,7 @@ wr_body = f"""<h1>Do I need to register my holiday let in Wales?</h1>
 <p><b>Even if only some bookings are short.</b> Its other example is a static caravan let in the summer: "{e(WHQ["some_bookings"])}"</p>
 <p>And it says you do not have to register if:</p>
 {ul(WA["no_need_to_register"])}
+<p><b>If you own a caravan on someone else's park and sub-let it.</b> The Welsh Revenue Authority's technical guidance on the levy, in its part on {a("wales_levy_tech_accommodation", "what visitor accommodation is")}, says of privately owned static caravans on a park: "{e(WAQ["lt_sublet"])}" On its examples, an owner who sub-lets a caravan for short stays is the provider for that caravan.</p>
 <h2 id="addresses">Count your addresses first</h2>
 <p>The register, and the penalties, go by what the official pages call "premises". The Welsh Revenue Authority's {a("wales_fail_register", "page on failing to register")} says: "{e(WAQ["premises"])}"</p>
 <ul>
@@ -1107,7 +1156,8 @@ CALC_C = {
                 "when": f"Cardiff's levy starts on {day(CA['start'])}.",
                 "longStayLine": CA_P["longStayLine"],
                 "extra": ["In Wales the host is the one who owes the levy. The Welsh Government's guide says you can choose to pass the cost on to your guests, but you are still responsible for paying it.",
-                          "If you are VAT-registered: Cardiff Council says you must apply standard rate VAT to any amount collected for the levy."]},
+                          "If you are VAT-registered: Cardiff Council says you must apply standard rate VAT to any amount collected for the levy.",
+                          "Which rate? The Welsh Revenue Authority's technical guidance says tent pitches and beds in shared hostel rooms are the lower rate. Glamping pods, pitches for caravans and campervans, and private rooms in hostels are the higher rate."]},
 }
 CALC_JS = """
 var C=__C__;

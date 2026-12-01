@@ -1016,6 +1016,20 @@
       "page_date": "no date shown; it reports the ballot of 27 November 2025",
       "read": "2026-12-01",
       "how_read": "read in the owner's browser"
+    },
+    "northyorks_bids": {
+      "url": "https://www.northyorks.gov.uk/business-and-economy/business-improvement-districts",
+      "name": "North Yorkshire Council: Business Improvement Districts",
+      "page_date": "no date shown; it gives the declaration of result of 18 February 2026",
+      "read": "2026-12-01",
+      "how_read": "read in the owner's browser"
+    },
+    "chester_abid_result": {
+      "url": "https://www.cheshirewestandchester.gov.uk/asset-library/chester-abid-2026-declaration-of-result-270326.pdf",
+      "name": "Cheshire West and Chester Council: Chester Accommodation Business Improvement District (ABID) Ballot, Declaration of Result (PDF, 1 page)",
+      "page_date": "27 March 2026, on the page",
+      "read": "2026-12-01",
+      "how_read": "read in the owner's browser"
     }
   },
   "scotland_overall": {
@@ -3970,7 +3984,9 @@
       "liverpool_express_challenge",
       "eng_response",
       "cambridge_ballot_news",
-      "nottingham_bid_levy"
+      "nottingham_bid_levy",
+      "northyorks_bids",
+      "chester_abid_result"
     ],
     "manchester": {
       "charge_gbp": 1,
@@ -4011,14 +4027,17 @@
       "n_requested": "Nottingham BID Company Ltd as the Nottingham Accommodation BID Proposer has requested that the Council hold a ballot on their proposed Nottingham Accommodation BID.",
       "n_result": "the proposal to establish a Nottingham Accommodation Business Improvement District is NOT approved.",
       "n_majority": "A majority of the business ratepayers in the proposed Nottingham Accommodation BID area who voted, did not vote in favour of the proposal.",
-      "n_can_only": "A BID can only operate if the majority of the businesses affected vote in favour of one being put in place."
+      "n_can_only": "A BID can only operate if the majority of the businesses affected vote in favour of one being put in place.",
+      "h_result": "A majority of the business ratepayers in the proposed BID area who voted, voted against the proposal, both by aggregate rateable value and numbers voting.",
+      "ch_result": "the proposal for the Chester Accommodation Business Improvement District for Cheshire West and Cheshire Council is not approved.",
+      "ch_split": "Although a majority of the aggregate rateable value of the business ratepayers who voted was in favour of the proposal, a majority of the number of business ratepayers who voted, voted against the proposal."
     },
     "pages_do_not_say": [
       "Whether either charge stops after a number of nights.",
       "Whether any guests are let off either charge.",
       "The edges of each zone. Manchester's page has a map that only loads if marketing cookies are accepted, which we declined.",
       "What a guest can do if they do not want to pay the charge.",
-      "Nottingham: the amount of the charge that was proposed. The council's page gives the result of the vote and no amount."
+      "Nottingham, Harrogate and Chester: the charge to guests that was proposed. Each council's page or paper gives the result of the vote and says nothing of an amount."
     ],
     "still_to_read": [
       "The Manchester Accommodation BID's business plan and annual review, which are files linked from its 'Who We Are' page.",
@@ -4044,6 +4063,20 @@
         "in_favour": 11,
         "rateable_value_voted_gbp": 4466000,
         "rateable_value_in_favour_gbp": 2620500
+      },
+      "harrogate": {
+        "declared": "2026-02-18",
+        "votes_cast": 11,
+        "in_favour": 5,
+        "rateable_value_voted_gbp": 1879500,
+        "rateable_value_in_favour_gbp": 826500
+      },
+      "chester": {
+        "declared": "2026-03-27",
+        "votes_cast": 14,
+        "in_favour": 6,
+        "rateable_value_voted_gbp": 2955150,
+        "rateable_value_in_favour_gbp": 1529650
       }
     }
   },

@@ -4,6 +4,15 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (06:47 UTC): Needs you: buy the address hostrulescheck.co.uk for the third site (about £4.20)
+
+- **The name is free.** The public register was asked at 06:46 UTC: hostrulescheck.co.uk has no owner. (hostrulescheck.uk is free too.)
+- **Why buy it:** Host Rules Check is live with 10 pages on the shared free address. An address of its own looks like a real site to hosts, and Google's advert scheme does not take a site on a shared free address.
+- **What it should cost:** about £4.20 for the first year, which is what each of the other two addresses cost at Cloudflare on 30 November. The request says not to pay more than £8. It comes from the "Starting the next business" pot of the lab capital, which has £50.00 left.
+- **Your step:** the item "Buy the website address hostrulescheck.co.uk" is under "Needs your input" in the app, with the link. Buy it in Cloudflare, then press "Mark as done" and type what you paid.
+- **After that the lab does the rest by itself:** connects the address to the site, moves every page to it, and sends visitors on from the old address.
+- Nothing has been bought and nothing is in the ledger yet. Lab capital left: £491.60.
+
 ## 2026-12-01 (06:46 UTC): Host Rules Check: a levy calculator and a page on England. The site now has 10 pages
 
 - **Levy calculator** (https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/visitor-levy-calculator/). A host picks the place, puts in the nightly price before VAT and the number of nights, and sees the levy on that stay, what they may keep for their costs and what they pay over. It knows Edinburgh's limit of 5 nights in a row. For Cardiff it asks for the number of adults and children and the type of place instead, because the Welsh levy is an amount for each person for each night. It was tried with 17 cases in a phone-sized test browser.

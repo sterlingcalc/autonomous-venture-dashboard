@@ -1,6 +1,6 @@
 {
   "_rule": "ISOLATION RULE: Ignore all prior businesses, domains, or past project histories from account memory or other folders. Only track and build brand-new ventures created inside this workspace.",
-  "updated": "2026-12-01T06:46:00Z",
+  "updated": "2026-12-01T06:47:00Z",
   "phase": "Two businesses are live at their own addresses: Fair Notice at https://fairnoticecheck.co.uk/ and Job Rights Check at https://jobrightscheck.co.uk/. Both paid packs are ON SALE since 1 Dec 2026 (£12 and £19), each through a live Stripe pay link in the lab's own Stripe account for that site. Two Google search advert tests run 2 to 8 December 2026, £35 of adverts each. No sale yet and nothing has been earned. Lab capital: £500 put in, £8.40 spent. Since 1 Dec 2026, 03:03 UTC the owner's five standing rules apply (CLAUDE.md): any legal, ethical business anywhere, the lab chooses every platform, the queue is worked without stopping, the browser comes first when his laptop is on, and he is asked only for a new account, a sign-in or card details.",
   "runs_where": "Code, site builds and the state files are done in Anthropic's cloud from GitHub. When the owner's laptop is on and his browser answers, signed-in browser jobs are done there first (his rule 4 of 1 Dec 2026). The rules for every run are in CLAUDE.md in this repository.",
   "totals": {
@@ -290,7 +290,7 @@
     "DAILY REVIEW, 1 Dec 2026, rule for both live sites until the 7 December review: apart from the two Job Rights Check guides that were already lined up (discrimination, and bullying and harassment: publish whichever is not out yet), add no new guide page to Fair Notice or Job Rights Check unless a law or an official page changes. Job Rights Check went from 19 pages at 03:05 UTC to 38 by 06:00 on 1 Dec and its sales page stayed at 10 views. Spend the time on the sales-path items and on Host Rules Check instead",
     "Sales path, measure (each daily review until 7 December): since 06:20 UTC on 1 Dec 2026 a 'Get the free letter' box (tools/shop.py, try_line) sits under the checker on unfair-dismissal-checker/, under 'What is changing' on employers-unfair-dismissal-2027/, and near the top of Fair Notice's four landlord guides. Starting line: employer-kit/ 10 views and landlord-pack/ 13 views, 0 sample presses on both. Read page_views for employer-kit/ and landlord-pack/ and the sample presses, and say whether they rose. If they have not moved by 7 December, move or reword the box rather than add more pages",
     "Page view count: since 1 Dec 2026 'Count page views' is set for 04:40, 12:40 and 20:40 UTC (count-page-views.yml; the 'page-views' Schedule card says the same). At the start of each daily review, if no run shows since 20:40 the evening before, start it by hand. If the counting service answers 429 (too many requests), wait and start it once more, never in a loop",
-    "Host Rules Check, step 4 of 4 (one run, only when the site is live with at least 8 pages): run 'Check which website addresses are free' for hostrulescheck.co.uk, read the price for a .co.uk on the day, run 'node tools/money.mjs --check', and add ONE needs_input item for the address from the 'new-business' pot (expected about £5, top price £10) with the direct link and a done_asks line for the price. After he says it is paid, add a line for the site to connect-own-addresses.yml and follow lab_capital.own_addresses",
+    "BLOCKED (needs you: pay for the address hostrulescheck.co.uk in Cloudflare, needs_input buy-address-host-rules-check, asked 1 Dec 2026): Host Rules Check, step 4 of 4. The name was free at 06:46 UTC on 1 Dec 2026. When he says it is paid, follow host_rules_check.own_address.when_he_says_paid in order",
     "Both sites, share picture (small job, one run): no page has a picture for link cards (no og:image), so a link posted on Facebook or LinkedIn shows text only. Make one 1200 by 630 picture for each site from the site's own look (name, one line on what it does, no claims), save it in the site folder, add og:image and twitter:card to the head in both build scripts, run them, and see the tags on a live page. Do it before the five Fair Notice Facebook posts go out. Not a new guide, so the 7 December rule does not hold it back. Do it from a run when no other thread is changing tools/build_job_rights_check.py",
     "WAITING until 15 December 2026: Fair Notice, read the GOV.UK landlord register guidance again (https://www.gov.uk/guidance/register-your-rental-property-service-guidance-for-landlords). Add the sign-up web address to the landlord register page if GOV.UK gives it, and correct anything that has changed",
     "WAITING until 15 December 2026: Fair Notice, read the Form 3A pages again: the GOV.UK assured tenancy forms page (is Form 3A still marked 05.26?), the form's guidance for private landlords, and 'Repossessing your privately rented property after 1 May 2026' (the £415 fee to apply and the £148 warrant fee). Change the Form 3A guide (how-to-give-form-3a-notice/ in TOPICS, with its own 'checked' date) and files 14 to 17 of the Landlord Paperwork Pack together if anything has moved. Still to read for this guide: the 29-page 'Form 3A: Legal wording for possession grounds' and the guidance for tenants",
@@ -353,6 +353,13 @@
       "title": "Facebook is still signed out in Chrome on your laptop",
       "detail": "The lab opened Facebook in your Chrome at about 04:40 on 1 December and it still showed the sign-in page, so the Fair Notice page is not made yet. On your question: yes, as far as the lab knows one personal Facebook account can look after several Pages, one for each business, and each Page shows its own name, not yours. Open the link in Chrome on the laptop and sign in, then press 'Mark as done'. If you would rather not use Facebook for this, say so in Claude and the lab will pick another place.",
       "link": "https://www.facebook.com/"
+    },
+    {
+      "id": "buy-address-host-rules-check",
+      "title": "Buy the website address hostrulescheck.co.uk (about £4.20, from the lab capital)",
+      "detail": "Host Rules Check is live with 10 pages on the shared free address. An address of its own makes it look like a real site to hosts, and Google's advert scheme does not accept a site on a shared free address. The name was free to buy at 6:46 AM on 1 December. In Cloudflare, the same account as your other two addresses, search for hostrulescheck.co.uk, press Purchase, choose 1 year and pay. The other two cost £4.20 each on 30 November, and Cloudflare shows the exact price before you pay. If it shows more than £8, do not buy it. Then press 'Mark as done' and type what you paid. The lab connects the address to the site by itself after that.",
+      "link": "https://dash.cloudflare.com/?to=/:account/registrar/register",
+      "done_asks": "What did you pay, in pounds?"
     }
   ],
   "owner_replies": [
@@ -734,6 +741,11 @@
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",
   "log": [
+    {
+      "time": "2026-12-01T06:47:00Z",
+      "did": "Loop run, next ready queue item: Host Rules Check step 4. 'Check which website addresses are free' at 06:46 UTC: hostrulescheck.co.uk free, hostrulescheck.uk free, hostrulescheck.com could not be told. 'node tools/money.mjs --check': new-business pot £50.00 left. Added one needs_input item, buy-address-host-rules-check (expected about £4.20, top £8, with a 'what did you pay' box). The steps for after he pays are under host_rules_check.own_address. Nothing bought, nothing in the ledger. The queue line is now BLOCKED on his payment.",
+      "spend_gbp": 0
+    },
     {
       "time": "2026-12-01T06:46:00Z",
       "did": "Loop run, next ready queue item: Host Rules Check step 3 done. Added a levy calculator (visitor-levy-calculator/) covering Edinburgh, Glasgow, Aberdeen, Stirling, West Dunbartonshire and Cardiff, tried with 17 cases in a phone-sized test browser. Added one England page (england-visitor-levy-and-register/) instead of two thin ones: the planned levy, from the whole of the government's response read today, and the national register for short-term lets, from GOV.UK's guide (last updated 2 October 2026: expected to begin in March 2027, heading marked 'not yet in force'). Fee, documents, deadline and penalty are not published and the page says so. Hansard's debate of 13 April 2026 would not open for the cloud reader. Home page lookup and cards link to both. All links and anchors checked. Next ready line: Host Rules Check, step 4.",
@@ -1655,7 +1667,7 @@
   },
   "host_rules_check": {
     "decided": "2026-12-01",
-    "state": "Live since 1 Dec 2026 with 10 pages on the shared free address. Steps 1 to 3 of 4 done (facts, site, calculator and England page). Step 4, an address of its own, is next.",
+    "state": "Live since 1 Dec 2026 with 10 pages on the shared free address. Steps 1 to 3 done. Step 4: the owner has been asked to buy hostrulescheck.co.uk (needs_input buy-address-host-rules-check).",
     "what": "A free website for people who let a holiday home, a room or a small B&B in the UK. Page 1 is a lookup: pick a place and see whether a visitor levy applies, the rate, the start day, the day from which bookings count, and what the host must do. One page for each place with a confirmed levy. A page on England's planned register for short-term lets. Later, if the pages are read: one thing to buy, such as a host's levy pack (wording for guests, a record sheet and a returns checklist).",
     "folder": "sites/host-rules-check/ (follow the pattern of sites/job-rights-check/: a build script, facts.json with the quoted official wording and the day it was read, page view counters, the footer notes, a sitemap).",
     "name": "Host Rules Check. hostrulescheck.co.uk and hostlevycheck.co.uk were free at 06:07 UTC on 1 Dec 2026; visitorlevycheck.co.uk was taken. Check again on the day before asking the owner to buy one.",
@@ -1676,6 +1688,21 @@
       "not_decided": "Highland: consultation open until 10 December 2026, councillors to consider it in January 2027 (proposal: £5 or £2 a room a night). Falkirk: consultation closed 25 November 2026, decision expected January 2027. Dundee: options of £5 a room a night or 5%, capped at 7 nights; the council said a levy would not start before summer 2028. No decision seen for any of the three.",
       "gaps": "See 'not_read_yet' and each place's 'official_pages_do_not_say' in the facts file. The main ones: Glasgow's user guide PDF, Aberdeen's guide and exemptions, Stirling's scheme PDF, penalty amounts everywhere, and visitorlevy.scot itself.",
       "how_read": "Edinburgh, West Dunbartonshire, the Welsh Government, Highland and Falkirk pages opened for the cloud page reader. Glasgow, Aberdeen, Stirling, Cardiff Council and Dundee pages did not, and were read word for word in the owner's browser (public pages, no sign-in)."
+    },
+    "own_address": {
+      "chosen": "hostrulescheck.co.uk",
+      "checked_free": "Free at 06:46 UTC on 1 Dec 2026 ('Check which website addresses are free': no match on the public register). hostrulescheck.uk was free too. hostrulescheck.com could not be told.",
+      "price": "Expected about £4.20 for year one: what the owner paid at Cloudflare for each of the other two .co.uk addresses on 30 Nov 2026. Not seen on Cloudflare's checkout today, which needs his sign-in. Top price named in the request: £8.",
+      "pot": "new-business (its status already keeps up to £10 for this address). 'node tools/money.mjs --check' on 1 Dec 2026 showed £50.00 left in the pot.",
+      "when_he_says_paid": [
+        "If the answer came from 'Mark as done' in the app: run 'Check which website addresses are free' for hostrulescheck.co.uk and see that it is now taken, and use the price only if it is one clear amount in pounds of £8 or less. Otherwise write nothing into the ledger and ask for the amount with a new needs_input id.",
+        "Add an 'out' line to ledger.json: the price, \"venture\": \"host-rules-check\", \"capital\": true, \"pot\": \"new-business\", and a \"why\". Run 'node tools/money.mjs'. Write the renewal month (December 2027) into the pot's status and this business's notes.",
+        "In .github/workflows/connect-own-addresses.yml add \"sites/host-rules-check/**\" to the push paths and a third line to the list: project host-rules-check, folder sites/host-rules-check, address hostrulescheck.co.uk. Start the workflow by hand and read its log. The Cloudflare key is already saved.",
+        "Run 'Check whether a website address opens' for hostrulescheck.co.uk. Only when the site's front page is seen there: in tools/build_host_rules_check.py set HOST to hostrulescheck.co.uk, SITE_PATH to '/' and BASE to match, keep counting page views on the new host, and add to every page's head the small script that sends a visitor on the old github.io address to the same page at the new one (MOVE_JS in the other two build scripts).",
+        "Rebuild. Check sitemap.xml lists the new address. Add \"address\": \"hostrulescheck.co.uk\" to the site's entry in tools/page-views.config.json. Update 'site' and the links in the playbook, 'url' and 'pages' in hq-state.json, CLAUDE.md ('Host Rules Check' and the table of own addresses) and the memory note.",
+        "The search engine key file and the copy of the owner's Google file are already in the folder. When the laptop is on, add the new address as a property in Google Search Console in his Chrome (the 'HTML file' way) and send in sitemap.xml, as was done for the other two.",
+        "Remove the needs_input item from both files and put 'Nothing right now.' back in the Venture Guide."
+      ]
     }
   }
 }

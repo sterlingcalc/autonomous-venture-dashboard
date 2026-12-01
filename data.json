@@ -1,10 +1,14 @@
 {
   "ui_version": 23,
-  "last_updated": "2026-12-01T06:46:00Z",
+  "last_updated": "2026-12-01T06:47:00Z",
   "total_profit_gbp": -8.4,
   "active_streams": 0,
   "working_on_now": "Morning review, 1 December. No sale yet: money earned so far £0.00, and Stripe shows no orders. Page views so far: Fair Notice 93, Job Rights Check 141. Nobody has pressed a buy button or taken a free sample yet. The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Nothing was bought today and the reserve is untouched. Today the lab stops piling new guides onto the two sites, makes the packs easier to find from the pages people do open, and starts a fourth site: Host Rules Check, which tells holiday-let hosts where a visitor levy applies and what they must do. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
+    {
+      "text": "Checked that hostrulescheck.co.uk is free to buy and asked you to buy it (about £4.20 from the lab capital)",
+      "time": "2026-12-01T06:47:00Z"
+    },
     {
       "text": "Host Rules Check: added a levy calculator and a page on England's planned levy and short-term lets register. The site now has 10 pages",
       "time": "2026-12-01T06:46:00Z"
@@ -674,6 +678,13 @@
       "title": "Facebook is still signed out in Chrome on your laptop",
       "detail": "The lab opened Facebook in your Chrome at about 04:40 on 1 December and it still showed the sign-in page, so the Fair Notice page is not made yet. On your question: yes, as far as the lab knows one personal Facebook account can look after several Pages, one for each business, and each Page shows its own name, not yours. Open the link in Chrome on the laptop and sign in, then press 'Mark as done'. If you would rather not use Facebook for this, say so in Claude and the lab will pick another place.",
       "link": "https://www.facebook.com/"
+    },
+    {
+      "id": "buy-address-host-rules-check",
+      "title": "Buy the website address hostrulescheck.co.uk (about £4.20, from the lab capital)",
+      "detail": "Host Rules Check is live with 10 pages on the shared free address. An address of its own makes it look like a real site to hosts, and Google's advert scheme does not accept a site on a shared free address. The name was free to buy at 6:46 AM on 1 December. In Cloudflare, the same account as your other two addresses, search for hostrulescheck.co.uk, press Purchase, choose 1 year and pay. The other two cost £4.20 each on 30 November, and Cloudflare shows the exact price before you pay. If it shows more than £8, do not buy it. Then press 'Mark as done' and type what you paid. The lab connects the address to the site by itself after that.",
+      "link": "https://dash.cloudflare.com/?to=/:account/registrar/register",
+      "done_asks": "What did you pay, in pounds?"
     }
   ],
   "ventures": [
@@ -1140,9 +1151,9 @@
       "what": "Free plain-English guides for people who let a holiday home, a room or a small B&B: which places in the UK charge a visitor levy, the rate, the start day, which bookings already count and what the host must do. 10 pages, with a levy calculator. https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/",
       "leads": 0,
       "revenue_gbp": 0,
-      "next_step": "Live since 1 December 2026 with 10 pages. Nothing to sell yet, on purpose: first see whether hosts read it. Next: an address of its own (about £5, you will be asked to pay).",
+      "next_step": "Live since 1 December 2026 with 10 pages. Nothing to sell yet, on purpose: first see whether hosts read it. Waiting for you to buy its address, hostrulescheck.co.uk (about £4.20).",
       "playbook": {
-        "updated": "2026-12-01T06:46:00Z",
+        "updated": "2026-12-01T06:47:00Z",
         "site": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/",
         "what_it_does": "Host Rules Check is a free website that tells people who let holiday accommodation whether their area charges a visitor levy, when it starts, which bookings count and what they must do. It is used by owners of holiday cottages, flats, spare rooms, B&Bs, guest houses and campsites in Scotland and Wales, where the first levies have started or start in 2027.",
         "how_it_makes_money": [
@@ -1200,8 +1211,11 @@
           "Page views are counted three times a day and shown on this card. They are pages opened, not people."
         ],
         "what_you_need_to_do": [
-          "Nothing right now.",
-          "Later: when the site has shown some readers, you will be asked to buy it an address of its own (about £5 for a year, from the lab capital). The request will show under 'Needs your input'."
+          {
+            "text": "Buy the address hostrulescheck.co.uk in Cloudflare (about £4.20 for a year, from the lab capital; not more than £8). Then press 'Mark as done' on the item under 'Needs your input' and type what you paid.",
+            "link": "https://dash.cloudflare.com/?to=/:account/registrar/register"
+          },
+          "After that the lab connects the address to the site by itself. Nothing else is needed from you."
         ]
       }
     }
@@ -1212,7 +1226,7 @@
     "Advert tests: both run 2 to 8 December 2026. Whenever your laptop is on, the lab reads the clicks and the cost in Google Ads and the sales in Stripe, and after 8 December it writes up what each test cost and sold",
     "Both sites: three times a day a check walks the buying path, from the sales page to the Stripe payment page. If a step fails, the lab puts it right, and pauses the adverts if a pay link has stopped",
     "Both sites: at each daily review, see whether the new 'Get the free letter' boxes bring more people to the two sales pages",
-    "Host Rules Check, step 4: when it has 8 pages, get its own website address ready for you to buy (about £5, from the 'next business' pot)",
+    "BLOCKED (needs you): Host Rules Check needs you to buy its address, hostrulescheck.co.uk (about £4.20). The lab connects it after that",
     "No more new guides on Fair Notice or Job Rights Check, apart from the two already lined up, until the review on 7 December shows what people read",
     "BLOCKED (needs you: sign in to Facebook in Chrome on your laptop): make the Facebook Page for Fair Notice and put out its five approved posts",
     "LinkedIn: the first Job Rights Check post is out and four more go out by themselves on 4, 8, 11 and 15 December. The lab reads how they did when your laptop is on",

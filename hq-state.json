@@ -1,6 +1,6 @@
 {
   "_rule": "ISOLATION RULE: Ignore all prior businesses, domains, or past project histories from account memory or other folders. Only track and build brand-new ventures created inside this workspace.",
-  "updated": "2026-12-01T04:33:00Z",
+  "updated": "2026-12-01T04:37:00Z",
   "phase": "Two businesses are live at their own addresses: Fair Notice at https://fairnoticecheck.co.uk/ and Job Rights Check at https://jobrightscheck.co.uk/. Both paid packs are ON SALE since 1 Dec 2026 (£12 and £19), each through a live Stripe pay link in the lab's own Stripe account for that site. Two Google search advert tests run 2 to 8 December 2026, £35 of adverts each. No sale yet and nothing has been earned. Lab capital: £500 put in, £8.40 spent. Since 1 Dec 2026, 03:03 UTC the owner's five standing rules apply (CLAUDE.md): any legal, ethical business anywhere, the lab chooses every platform, the queue is worked without stopping, the browser comes first when his laptop is on, and he is asked only for a new account, a sign-in or card details.",
   "runs_where": "Code, site builds and the state files are done in Anthropic's cloud from GitHub. When the owner's laptop is on and his browser answers, signed-in browser jobs are done there first (his rule 4 of 1 Dec 2026). The rules for every run are in CLAUDE.md in this repository.",
   "totals": {
@@ -216,7 +216,8 @@
     "WAITING until 1 March 2027: Fair Notice, read again the four pages behind the guide 'Unpaid rent: steps for landlords' (rent-arrears-steps-for-landlords/ in TOPICS): DWP's 'Universal Credit and rented housing: guide for landlords' (was 'updated 10 June 2026': the 2 months and 1 month rules, the 15% limit, the 7 days and 14 days), the breathing space guidance for creditors, GOV.UK 'Private renting: rent arrears' and 'Repossessing your privately rented property after 1 May 2026' (the £415 fee). Change files 09 to 13 of the Landlord Paperwork Pack in the same piece of work if a fact in them has moved",
     "WAITING until 15 December 2026: Job Rights Check, around 15 December 2026 and again in the last week of December: read the pages listed in sites/job-rights-check/facts.json again (most of all the two business.gov.uk pages, the Acas unfair dismissal page and the Acas Employment Rights Act 2025 page). Update the site if the start date, the wording 'not yet law' or the time limit wording has changed, and change CHECKED. Add a 'fire and rehire' page only once the government gives an exact date. Read the pages under time_limits in facts.json again too (most of all the Acas time limits page and the Acas 'notify' page, which still said '3 months minus 1 day' on 30 Nov). Read the pages under notice_periods in facts.json again too",
     "WAITING until 15 December 2026: Job Rights Check, fair dismissal guide: in mid December and the last week of December 2026, and whenever Acas news mentions it, read the pages under fair_dismissal in facts.json again (most of all the Acas consultation page and the Acas Code page). When the final updated Code is published, rewrite the guide's six steps from it, change FD_CHECKED, and change the Six-Month Rule Kit in the same piece of work (files 01, 09 to 16 and 18 use the Code), from a thread that can see /mnt/project-files/paid-packs/. Also still to read for this guide: steps 1, 3 and 6 of the Acas disciplinary guide, and GOV.UK 'Dismissals due to illness' and 'How to dismiss someone'",
-    "BLOCKED (needs you: 'posts approved' in Claude, needs_input posts-approval; and a Facebook sign-in in Chrome, needs_input facebook-sign-in): he said yes to both pages on the card (1 Dec 2026, 04:24 UTC). Done: the LinkedIn company page 'Job Rights Check' is made (https://www.linkedin.com/company/job-rights-check/), nothing posted. Not done: the Facebook Page 'Fair Notice', because Facebook showed its sign-in page. The 10 posts are in the document shown in the thread, with a copy in /mnt/project-files/outreach/ten-posts-2026-12-01.md. When he says 'posts approved', post only those, one or two a week for each site, Job Rights Check posts 6 to 9 on the LinkedIn page first, post 10 (bereavement) by itself. When Facebook is signed in, make the page (name 'Fair Notice', never his own name on it), stop at any code, and start with post 4 (the register opens 15 Dec 2026). Check a group's rules on links before posting in it. Never send anyone a message. If a fact on a site page changes, change the post first",
+    "BLOCKED (needs you: a Facebook sign-in in Chrome, needs_input facebook-sign-in): the five Fair Notice posts. He approved all ten posts in the thread (1 Dec 2026, 04:32 UTC). When Facebook is signed in, make the page (name 'Fair Notice', never his own name on it), stop at any code, and post the approved posts 1 to 5 from /mnt/project-files/outreach/ten-posts-2026-12-01.md, post 4 first (the register opens 15 Dec 2026), then one or two a week, using Facebook's own scheduler if it has one. Check a group's rules on links before posting in it. Never send anyone a message. If a fact on a site page changes, change the post first",
+    "LinkedIn posts for Job Rights Check: post 6 went out on 1 Dec 2026 and posts 7 to 10 are in LinkedIn's scheduler for 08:00 on 4, 8, 11 and 15 Dec 2026 (see browser_jobs, social-pages). On each browser run after one of those days, open the page's posts and write what LinkedIn shows (views, clicks) into browser_jobs. If a fact in a waiting post changes on the site first, change or pull that post. New posts need the owner's yes before they go out: write the next batch, show it to him, and wait",
     "LinkedIn page for Job Rights Check, logo: the 'About' text was added on 1 Dec 2026 (taken from the site's own words). Still to add: a square logo, 300 by 300, made from the site's own look. It has to be uploaded from a file on the owner's laptop or with the browser tool that uploads a picture, so do it on a browser run when nothing else is waiting. No posts until he says 'posts approved'",
     "Job Rights Check, next page: carer's leave (a week of unpaid leave a year to care for a dependant with a long-term care need). Read GOV.UK and Acas on the day, then write the page with a small tool for the notice to give",
     "Job Rights Check, page after that: time off for dependants (emergency time off for family), read on GOV.UK and Acas on the day. Link it with the carer's leave and unpaid parental leave pages",
@@ -234,13 +235,6 @@
     "WAITING until 6 April 2027: Job Rights Check, in the first week of April 2027 read the 7 pages under parental_leave in facts.json again (the 5 parts of the GOV.UK guide to unpaid parental leave, the Acas page on ordinary parental leave and the government's factsheet), and see whether GOV.UK's guide now mentions the first-day right and whether GOV.UK and Acas agree on when an employer cannot postpone"
   ],
   "needs_input": [
-    {
-      "id": "posts-approval",
-      "title": "Read the ten posts and say 'posts approved' in Claude",
-      "detail": "The LinkedIn page for Job Rights Check is made and is empty. Nothing is posted until you say so. Press 'Answer in Claude', read the ten short posts in the document in that thread, and type 'posts approved', or say which ones to change or drop.",
-      "link": "https://claude.ai/code/project/chan_019pdrgzt1rr1PCqrTiWBUZH?thread=cmsg_019pdrgzt1rr1PCqrTiWBUZHLaRkH7QjjfYbRWL4LtR4t6",
-      "answer_in": "claude"
-    },
     {
       "id": "facebook-sign-in",
       "title": "Sign in to Facebook in Chrome on your laptop, so the lab can make the Fair Notice page",
@@ -607,10 +601,22 @@
       "acted_on": true,
       "answer": "Tapped 'Yes, set both up' on the question in Claude: 'Set up a Facebook Page and a LinkedIn page for the two sites?'",
       "done": "Done at about 04:31 UTC in his Chrome: made the LinkedIn company page 'Job Rights Check' (https://www.linkedin.com/company/job-rights-check/), with the site's address, 'Information Services', 0 to 1 employees, sole proprietorship and a one-line description. To make any page LinkedIn asks for a tick that says the person is an authorised representative of the organisation and agrees to its Pages terms: the lab ticked it as part of making the page he said yes to, and told him. Nothing was posted. Facebook showed its sign-in page, so the Fair Notice page is not made: asked with facebook-sign-in. The posts still wait for his 'posts approved'."
+    },
+    {
+      "time": "2026-12-01T04:32:05Z",
+      "about": "posts-approval",
+      "from": "claude-chat",
+      "acted_on": true,
+      "answer": "In the Claude thread: \"Posts apporved\" (taken as 'posts approved', for all ten posts as written).",
+      "done": "Done from 04:40 UTC in his Chrome, on the Job Rights Check LinkedIn page only, posting as the page: post 6 (the 6-month rule for small employers) published straight away, and posts 7, 8, 9 and 10 lined up in LinkedIn's own scheduler for 08:00 on Fri 4 Dec, Tue 8 Dec, Fri 11 Dec and Tue 15 Dec 2026. LinkedIn showed 'Post successful' once and 'Post scheduled' four times. The words are the longer versions from the document, unchanged. The five Fair Notice posts wait for the Facebook Page (needs_input facebook-sign-in)."
     }
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",
   "log": [
+    {
+      "time": "2026-12-01T04:37:00Z",
+      "did": "Loop run with the owner's browser. He wrote 'Posts apporved' in the thread at 04:32 UTC. On the Job Rights Check LinkedIn page: post 6 published, posts 7 to 10 scheduled for 4, 8, 11 and 15 Dec at 08:00. Fair Notice posts wait for the Facebook sign-in. Started reading for the next page (carer's leave): GOV.UK read, Acas still to read."
+    },
     {
       "time": "2026-12-01T04:33:00Z",
       "did": "Hourly run (cloud), third job: the 'Count page views' workflow failed when started by hand at 04:31 UTC (the counting service replied 429, too many requests, on its 31st counter). The last good count was 30 Nov at 08:30 UTC, when the sites had few pages; with 45 pages and 4 press counters every run would have failed. tools/page-views.mjs now reads a little slower (0.7 s apart) and, on a 429, waits 12 seconds and asks again, up to 5 times for one counter (readCounterPatiently, with a test; 9 of 9 pass). Started again at 04:32 UTC: success. Fair Notice 86 page views across 23 pages, Job Rights Check 96 across 22, buy presses 0 and sample presses 0 on both (the counters began minutes earlier). These totals include the lab's own visits in the owner's browser (the counter only skips test browsers), Google's advert reviewers and search engine robots, so they are a starting line for the advert tests, not a sign of real readers. No scheduled run of this workflow has happened yet (every run so far was started by hand): the daily review should look for one after 04:40 UTC and start it by hand if GitHub skipped it."
@@ -1316,7 +1322,7 @@
     {
       "id": "social-pages",
       "job": "Make a Facebook Page for Fair Notice and a LinkedIn page for Job Rights Check, and post only the posts the owner has approved",
-      "status": "LinkedIn page made on 1 Dec 2026, nothing posted. Facebook waits for his sign-in. Posts wait for his 'posts approved'.",
+      "status": "LinkedIn page made and its first post is out (1 Dec 2026); four more posts are scheduled. Facebook waits for his sign-in.",
       "results": [
         {
           "time": "2026-12-01T04:31:00Z",
@@ -1325,6 +1331,10 @@
         {
           "time": "2026-12-01T04:31:00Z",
           "what": "LinkedIn: added the 'About' text to the Job Rights Check page (what the site covers, that every page links to its official source, that it is not legal advice, and that one paid pack is sold). LinkedIn showed 'Changes saved'. Turned down its paid Premium offer. The page's public address opens. No logo yet. Nothing posted."
+        },
+        {
+          "time": "2026-12-01T04:37:00Z",
+          "what": "LinkedIn, after his 'posts approved' in the thread: published post 6 as the page (it shows the link's preview), and scheduled post 7 for Fri 4 Dec, post 8 for Tue 8 Dec, post 9 for Fri 11 Dec and post 10 for Tue 15 Dec 2026, all at 08:00 UK time. Each time LinkedIn showed 'Post scheduled'. Closed its paid offers without taking any. The scheduled list could not be opened by its address (it went back to the dashboard): look at it through 'View all scheduled posts' in the post box next time."
         }
       ]
     }

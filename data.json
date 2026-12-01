@@ -1,10 +1,14 @@
 {
   "ui_version": 23,
-  "last_updated": "2026-12-01T04:33:00Z",
+  "last_updated": "2026-12-01T04:37:00Z",
   "total_profit_gbp": -8.4,
   "active_streams": 0,
   "working_on_now": "Working through the queue without stopping, under your five rules of 1 December. Both packs are on sale (£12 and £19). The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Google is still reviewing both adverts. No sale yet. Money earned so far: £0.00. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
+    {
+      "text": "LinkedIn: put out the first Job Rights Check post after your approval, and lined up four more for 4, 8, 11 and 15 December",
+      "time": "2026-12-01T04:37:00Z"
+    },
     {
       "text": "Fixed the morning page view count, which would have failed: the counting service says 'too many requests' now that the sites have 45 pages. It now waits and asks again. First full count: 86 page views on Fair Notice and 96 on Job Rights Check, which include the lab's own checks and search engine robots",
       "time": "2026-12-01T04:33:00Z"
@@ -540,13 +544,6 @@
   ],
   "needs_input": [
     {
-      "id": "posts-approval",
-      "title": "Read the ten posts and say 'posts approved' in Claude",
-      "detail": "The LinkedIn page for Job Rights Check is made and is empty. Nothing is posted until you say so. Press 'Answer in Claude', read the ten short posts in the document in that thread, and type 'posts approved', or say which ones to change or drop.",
-      "link": "https://claude.ai/code/project/chan_019pdrgzt1rr1PCqrTiWBUZH?thread=cmsg_019pdrgzt1rr1PCqrTiWBUZHLaRkH7QjjfYbRWL4LtR4t6",
-      "answer_in": "claude"
-    },
-    {
       "id": "facebook-sign-in",
       "title": "Sign in to Facebook in Chrome on your laptop, so the lab can make the Fair Notice page",
       "detail": "You said yes to a Facebook Page for Fair Notice. When the lab opened Facebook in your Chrome it showed the sign-in page, and the lab never types a sign-in. Open the link in Chrome on the laptop and sign in. If you do not have a Facebook account, or would rather not use it, say so in Claude and the lab will pick another place. Then press 'Mark as done'.",
@@ -570,7 +567,7 @@
       "revenue_gbp": 0,
       "next_step": "The Landlord Paperwork Pack (£12) is on sale since 1 December 2026. Its first advert test runs 2 to 8 December 2026: £35 of Google search adverts in total. Google is reviewing the advert first. No sale yet.",
       "playbook": {
-        "updated": "2026-12-01T04:29:00Z",
+        "updated": "2026-12-01T04:37:00Z",
         "site": "https://fairnoticecheck.co.uk/",
         "what_it_does": "Fair Notice is a free website that helps people in England check an eviction notice or a rent increase against the renting rules that began on 1 May 2026. It is used by renters who have been handed a notice, and by landlords who want to get their dates right.",
         "how_it_makes_money": [
@@ -702,7 +699,6 @@
           "The advert test stops by itself: Google ends it at £35 of adverts or at the end of 8 December 2026, whichever comes first. The lab cannot see Google Ads from the cloud, so it reads the clicks and the cost in your browser whenever your laptop is on. A charge goes into the money record only once Google has really taken it."
         ],
         "what_you_need_to_do": [
-          "Read the ten posts in Claude and say 'posts approved'. Press 'Answer in Claude' on the item under 'Needs your input'.",
           "Sign in to Facebook in Chrome on your laptop, so the lab can make this site's Facebook Page. Then press 'Mark as done'.",
           "If a buyer replies to their receipt asking for their money back within 14 days, refund it in Stripe, or ask the lab to do it in your browser.",
           "If your card or bank statement shows a different amount from £4.20 for this address, say so in the project chat.",
@@ -757,7 +753,7 @@
       "revenue_gbp": 0,
       "next_step": "The Six-Month Rule Kit (£19) is on sale since 1 December 2026. Its first advert test runs 2 to 8 December 2026: £35 of Google search adverts in total. Google is reviewing the advert first. No sale yet.",
       "playbook": {
-        "updated": "2026-12-01T04:29:00Z",
+        "updated": "2026-12-01T04:37:00Z",
         "site": "https://jobrightscheck.co.uk/",
         "what_it_does": "Job Rights Check is a free website with calculators and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, how probation periods fit with them, the steps for dismissing someone fairly, the time limit for making a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. It is used by people who have lost a job, are being made redundant, are off sick, are leaving a job, are having or adopting a child, want to check their holiday or their pay, or are in their first two years in a job, and by small employers who want to get their dates and sums right.",
         "how_it_makes_money": [
@@ -870,7 +866,7 @@
           "Download page for buyers: after paying, the buyer lands on a page that unlocks the zip file and the PDF copy. The files in the public repository are locked copies, so they cannot be taken without paying.",
           "The pay link: made on 1 December 2026 in the Stripe account called Job Rights Check, inside your Stripe organisation Autonomous Venture Lab. That account takes money for this site only. Stripe emails each buyer a receipt, and a reply to it goes to the support email you gave Stripe.",
           {
-            "text": "LinkedIn page for the site, made on 1 December 2026. It is empty: nothing is posted until you approve the posts.",
+            "text": "LinkedIn page for the site, made on 1 December 2026. The first post went out that day and four more are set to go out by themselves on 4, 8, 11 and 15 December. Only posts you approved are used.",
             "link": "https://www.linkedin.com/company/job-rights-check/"
           }
         ],
@@ -888,10 +884,10 @@
           "An automatic step shows this site at jobrightscheck.co.uk and uploads it again each time a page changes. It uses a Cloudflare key that is saved, hidden, in GitHub. You can delete that key in Cloudflare at any time and the site stays up.",
           "The paid kit: when a fact on a site page changes, the same fact in the kit is changed too. Each daily review reports how often the sales page was opened, how many sales Stripe shows, and what any advert test spent and brought in.",
           "Sales: a buyer pays on Stripe's page and is sent to the download page, where the files unlock in their own browser. Nobody has to send anything. A sale is counted as money only once Stripe has paid it out to you. Since 1 December 2026 the sales check reads this site's Stripe account by itself every 15 minutes and shows paid sales on the dashboard.",
-          "The advert test stops by itself: Google ends it at £35 of adverts or at the end of 8 December 2026, whichever comes first. The lab cannot see Google Ads from the cloud, so it reads the clicks and the cost in your browser whenever your laptop is on. A charge goes into the money record only once Google has really taken it."
+          "The advert test stops by itself: Google ends it at £35 of adverts or at the end of 8 December 2026, whichever comes first. The lab cannot see Google Ads from the cloud, so it reads the clicks and the cost in your browser whenever your laptop is on. A charge goes into the money record only once Google has really taken it.",
+          "LinkedIn: posts you have approved are lined up in LinkedIn's own scheduler, so they go out even when your laptop is off. New posts are shown to you first."
         ],
         "what_you_need_to_do": [
-          "Read the ten posts in Claude and say 'posts approved'. Press 'Answer in Claude' on the item under 'Needs your input'.",
           "If a buyer replies to their receipt asking for their money back within 14 days, refund it in Stripe, or ask the lab to do it in your browser.",
           "If your card or bank statement shows a different amount from £4.20 for this address, say so in the project chat.",
           "Later: when there are enough visitors for adverts, you will be asked to sign in to an advert account and add your payout details. The request will show under 'Needs your input'."
@@ -940,7 +936,8 @@
   ],
   "queue": [
     "Advert tests: both run 2 to 8 December 2026. Whenever your laptop is on, the lab reads the clicks and the cost in Google Ads and the sales in Stripe, and after 8 December it writes up what each test cost and sold",
-    "BLOCKED (needs you: say 'posts approved' in Claude, and sign in to Facebook in Chrome): the LinkedIn page for Job Rights Check is made. The Facebook Page for Fair Notice and the first posts wait for you",
+    "BLOCKED (needs you: sign in to Facebook in Chrome on your laptop): make the Facebook Page for Fair Notice and put out its five approved posts",
+    "LinkedIn: the first Job Rights Check post is out and four more go out by themselves on 4, 8, 11 and 15 December. The lab reads how they did when your laptop is on",
     "LinkedIn page for Job Rights Check: add a logo (the 'About' text is done)",
     "Job Rights Check: a page on carer's leave, checked against the government's and Acas's pages",
     "Job Rights Check: a page on emergency time off for family (time off for dependants)",

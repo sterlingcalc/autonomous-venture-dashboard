@@ -4,6 +4,15 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (First LinkedIn post is out, four more lined up, 04:37 UTC)
+
+- **You approved the ten posts** in Claude (04:32 UTC).
+- **The first Job Rights Check post is out** on its LinkedIn page: the 6-month unfair dismissal rule for small employers, with a link to the free guide.
+- **Four more go out by themselves** at 8 in the morning on Friday 4, Tuesday 8, Friday 11 and Tuesday 15 December: the checker for employees, tribunal time limits, sick pay, and bereaved partner's leave (by itself, last). They sit in LinkedIn's own scheduler, so they go out even when your laptop is off.
+- **The words are exactly the ones you approved.** Any new post is shown to you first.
+- **The five Fair Notice posts wait for the Facebook Page**, which waits for your Facebook sign-in.
+- Nothing was bought. LinkedIn's paid offers were closed without taking any. Lab capital left: £491.60. Money earned so far: £0.00.
+
 ## 2026-12-01 (the morning page view count was about to fail: fixed, 04:33 UTC)
 
 - **What was found:** the lab started the page view count by hand to try the new button counters, and it failed. The free counting service answers "too many requests" once more than about 30 counters are read in a row. The sites now have 45 pages, so every morning count from today would have failed and the cards would have gone on showing yesterday's figures.

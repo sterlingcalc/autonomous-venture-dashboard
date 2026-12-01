@@ -1,6 +1,6 @@
 {
   "_rule": "ISOLATION RULE: Ignore all prior businesses, domains, or past project histories from account memory or other folders. Only track and build brand-new ventures created inside this workspace.",
-  "updated": "2026-12-01T19:39:43Z",
+  "updated": "2026-12-01T19:40:59Z",
   "phase": "Two businesses are live at their own addresses: Fair Notice at https://fairnoticecheck.co.uk/ and Job Rights Check at https://jobrightscheck.co.uk/. Both paid packs are ON SALE since 1 Dec 2026 (£12 and £19), each through a live Stripe pay link in the lab's own Stripe account for that site. Two Google search advert tests run 2 to 8 December 2026, £35 of adverts each. No sale yet and nothing has been earned. Lab capital: £500 put in, £8.40 spent. Since 1 Dec 2026, 03:03 UTC the owner's five standing rules apply (CLAUDE.md): any legal, ethical business anywhere, the lab chooses every platform, the queue is worked without stopping, the browser comes first when his laptop is on, and he is asked only for a new account, a sign-in or card details.",
   "runs_where": "Code, site builds and the state files are done in Anthropic's cloud from GitHub. When the owner's laptop is on and his browser answers, signed-in browser jobs are done there first (his rule 4 of 1 Dec 2026). The rules for every run are in CLAUDE.md in this repository.",
   "totals": {
@@ -937,6 +937,11 @@
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",
   "log": [
+    {
+      "time": "2026-12-01T19:40:59Z",
+      "did": "Sent one test email from the owner's inbox to hello@fairnoticecheck.co.uk and one to hello@jobrightscheck.co.uk (his go-ahead in Claude). Cloudflare's activity log shows both as 'Forwarded' to his inbox.",
+      "spend_gbp": 0
+    },
     {
       "time": "2026-12-01T19:39:43Z",
       "did": "Host Rules Check, laptop on: read Highland Council's independent economic report (Fraser of Allander Institute, November 2026, 79 pages) in full. The consultation page only shows its links in a real browser; the PDF was turned into text by a new by-hand workflow, 'Read an official PDF as text', which prints a public PDF's text in its run log. The Highland guide now has a part 'What the independent economic report says': about £9.8 million in the first year, mostly from short-term lets and April to September, cheaper places see the biggest percentage rise (rooms in houses 6.2% to 7.6%), a £1 change in the rate moves the total by about £2 million, and the council has not committed to a design. Every quoted line was checked against the text by a script. The 'What has changed' page has a line for it. No new page.",
@@ -2186,7 +2191,7 @@
       "The download page has not been tried on a real phone.",
       "Receipt emails were switched on in both Stripe accounts on 1 Dec 2026, but no receipt has been seen yet. A reply to a receipt goes to the support email the owner gave Stripe under 'Public details'.",
       "The 15-minute sales check can read both Stripe accounts since 1 Dec 2026 (tools/sync-sales.mjs, 'stripe_accounts'), tried with made-up Stripe replies only. It reads nothing until a read-only key for each account is saved as a repository secret (needs_input stripe-read-only-keys). Until then, look in Stripe in the owner's browser when it is on.",
-      "The hello@ addresses on both sites pass mail to the owner's inbox since 1 Dec 2026, but no email to them has been seen arriving yet. A reply from him goes out from his own inbox, not from hello@."
+      "Replies to buyers go out from the owner's own inbox, not from hello@ (not set up)."
     ],
     "free_sample": "Since 1 Dec 2026 each sales page gives one file away free (Word and PDF, in the pack's 'sample' folder): rent arrears letter 1 for the landlord pack, the probation review meeting letter for the employer kit. See 'sample' in tools/shop.config.json. The other 23 and 18 files stay locked. If free samples are taken but nobody presses buy, look at the price and the page before spending more on adverts. Since the evening of 1 Dec 2026 the free copy is the pack's file with one more box at the end ('FREE SAMPLE. Delete this box before sending'): which pack it is from, what the other files include, and a link to the sales page. No price is given in the file, because a downloaded file cannot be changed when a price changes. Made by 'python3 make_packs.py <repository> --samples-only' in /mnt/project-files/paid-packs/build/, which builds the two samples and nothing else (the locked packs, keys and page pictures are untouched). If a pack's file count, name or sales page address changes, make the samples again.",
     "press_counts": "Since 1 Dec 2026 each sales page counts presses of the buy button and of the free sample (page_views.presses of the business in data.json, read each morning at 04:40 UTC, or start the 'Count page views' workflow by hand). One press is counted for each visit. A buy press is not a sale: only Stripe shows sales.",
@@ -2228,7 +2233,8 @@
         },
         "how": "Cloudflare Email Routing (free) in the owner's own Cloudflare account. Each address has one rule, 'Send to an email', passing mail on to the inbox the owner chose in Claude on 1 Dec 2026. That inbox is never written into this repository. The catch-all rule is left off, so mail to any other name at these addresses is not passed on.",
         "shown_where": "'Who you are buying from', the money-back line in 'How buying works' and the help line on each download page ('email' under each site in tools/shop.config.json, drawn by _email(site) in tools/shop.py).",
-        "not_proven": "No email has been sent to either address yet, so delivery to his inbox is not seen. Replying from the hello@ address is not set up: a reply goes out from his own inbox and shows that address to the buyer."
+        "not_proven": "Replying from the hello@ address is not set up: a reply goes out from his own inbox and shows that address to the buyer.",
+        "tested": "1 Dec 2026, 19:37 UTC, on the owner's word in Claude ('you should just do it'): one test email sent from his inbox to each hello@ address. Cloudflare's activity log shows both as 'Forwarded'. Gmail does not show a copy in the inbox when the mail started from the same inbox, so the inbox side is seen only in Cloudflare's log."
       }
     },
     "keys_checked": "1 Dec 2026, about 11:30 UTC, from a cloud run that can see the private folder: the key saved for each pack opened both locked files of that pack as they are on main (landlord pack: a zip of 25 files and a PDF; employer kit: a zip of 20 files and a PDF; each the size the download page states). The keys were not shown or written anywhere. GitHub's history shows the locked files have not changed since they were first published on 30 Nov 2026 at 23:12 UTC. Run the same check after any rebuild of a pack. It does not prove that the address saved in each Stripe pay link carries the same key: that was read in the owner's browser when the links were made.",
@@ -2609,6 +2615,10 @@
     "a_run_that_stalled": "The hourly run of 13:22 UTC on 1 Dec 2026 was cut off for four and a half hours with a village halls page half built. Another run built that page in the meantime, so the stalled run threw its own copy away and kept only the facts the live pages did not have."
   },
   "completed_today": [
+    {
+      "text": "Tested both buyer email addresses: Cloudflare passed both test emails on to your inbox",
+      "time": "2026-12-01T19:40:59Z"
+    },
     {
       "text": "Host Rules Check: Highland guide now covers the independent economic report",
       "time": "2026-12-01T19:39:43Z"

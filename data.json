@@ -1,10 +1,14 @@
 {
   "ui_version": 23,
-  "last_updated": "2026-12-01T10:36:00Z",
+  "last_updated": "2026-12-01T10:45:00Z",
   "total_profit_gbp": -8.4,
   "active_streams": 0,
   "working_on_now": "Morning review, 1 December. No sale yet: money earned so far £0.00, and Stripe shows no orders. Page views so far: Fair Notice 93, Job Rights Check 141. Nobody has pressed a buy button or taken a free sample yet. The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Nothing was bought today and the reserve is untouched. Today the lab stops piling new guides onto the two sites, makes the packs easier to find from the pages people do open, and starts a fourth site: Host Rules Check, which tells holiday-let hosts where a visitor levy applies and what they must do. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
+    {
+      "text": "Host Rules Check: new page, Wales council by council (what Anglesey, Conwy, Gwynedd, Pembrokeshire and Powys have said about a visitor levy), and the five councils added to the lookup",
+      "time": "2026-12-01T10:45:00Z"
+    },
     {
       "text": "A proper 'page not found' page for mistyped addresses on Host Rules Check and the dashboard's free address",
       "time": "2026-12-01T10:36:00Z"
@@ -1323,9 +1327,9 @@
       "what": "Free plain-English guides for people who let a holiday home, a room or a small B&B: which places in the UK charge a visitor levy, the rate, the start day, which bookings already count and what the host must do. 14 pages, with a levy calculator and a free record sheet. https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/",
       "leads": 0,
       "revenue_gbp": 0,
-      "next_step": "Live since 1 December 2026 with 24 pages. Nothing to sell yet, on purpose: first see whether hosts read it. Waiting for you to buy its address, hostrulescheck.co.uk (about £4.20).",
+      "next_step": "Live since 1 December 2026 with 25 pages. Nothing to sell yet, on purpose: first see whether hosts read it. Waiting for you to buy its address, hostrulescheck.co.uk (about £4.20).",
       "playbook": {
-        "updated": "2026-12-01T10:34:00Z",
+        "updated": "2026-12-01T10:45:00Z",
         "site": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/",
         "what_it_does": "Host Rules Check is a free website that tells people who let holiday accommodation whether their area charges a visitor levy, when it starts, which bookings count and what they must do. It is used by owners of holiday cottages, flats, spare rooms, B&Bs, guest houses and campsites in Scotland and Wales, where the first levies have started or start in 2027.",
         "how_it_makes_money": [
@@ -1369,6 +1373,10 @@
           {
             "text": "Wales register checker: four questions to see whether you must register a holiday let in Wales by 31 March 2027, what to have ready, the form step by step, and what being late costs for each address.",
             "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/register-holiday-let-wales/"
+          },
+          {
+            "text": "Wales, council by council: only Cardiff has agreed a levy. What Anglesey, Conwy, Gwynedd, Pembrokeshire and Powys have said on their own websites, and the 12 months' notice a council must give.",
+            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/wales-visitor-levy-council-by-council/"
           },
           {
             "text": "Levy calculator: put in the nightly price and the nights (or the guests, for Cardiff) and see the levy on one stay, what a host may keep and what is paid over.",
@@ -1483,7 +1491,7 @@
     "WAITING until the 7 December review: Job Rights Check: a page on whistleblowing at work",
     "WAITING until the 7 December review: Job Rights Check: read four more Acas pages and add them to the bullying and harassment guide",
     "Advert tests: both run 2 to 8 December 2026. Whenever your laptop is on, the lab reads the clicks and the cost in Google Ads and the sales in Stripe, and after 8 December it writes up what each test cost and sold",
-    "Host Rules Check: Wales, council by council. What each Welsh council has said about a visitor levy (in hand)",
+    "Host Rules Check: look at the other 16 Welsh councils' websites for anything they have said about a visitor levy, and add it to the Wales, council by council page",
     "Both sites: three times a day a check walks the buying path, from the sales page to the Stripe payment page. If a step fails, the lab puts it right, and pauses the adverts if a pay link has stopped",
     "All three websites: every Monday a check tries every link to an official page. If one has gone or moved, the lab reads the page at its new address and puts the link right",
     "Both sites: at each daily review, see whether the new 'Get the free letter' boxes bring more people to the two sales pages",

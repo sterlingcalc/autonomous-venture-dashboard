@@ -4,6 +4,22 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 10:45 UTC: Host Rules Check, Wales council by council
+
+- **New page:** "Wales visitor levy, council by council". It is page 25 of the site. People search by the name of their own council, and until now the site only said "only Cardiff".
+- **What each council's own website says** (read today):
+  - **Isle of Anglesey:** decided on 24 September 2026 not to bring in a levy at present.
+  - **Gwynedd:** consulted from 20 May to 26 July 2026 and has not decided.
+  - **Conwy:** consulted from 20 May to 17 July 2026. A council press release said the report would recommend putting a levy off. The pages read do not give the outcome of the 24 September meeting, and the page says so.
+  - **Powys:** not at this stage, and 2028 at the earliest.
+  - **Pembrokeshire:** a statement of 2 April 2025 says it will not take a levy forward during this administration. The page says the statement is more than a year old.
+- **The notice rule,** from the Welsh Revenue Authority's guidance: a council must publish a notice at least 12 months before a levy starts, and a levy can only start on 1 April or 1 October.
+- **The lookup on the home page** now has the five councils. The "What has changed" page has two new dated lines (Anglesey and Gwynedd).
+- **The other 16 Welsh councils** have not been read. The page names them and says so, and reading them is a new line in the queue.
+- **News reports were used only to find the councils' own pages,** never as a source.
+- **Checked:** read through as plain text, the lookup tried at phone width, no broken links between our own pages.
+- **Spend:** £0.00.
+
 ## 2026-12-01 10:36 UTC: a proper "page not found" page for the free address
 
 - **What was wrong.** A mistyped address under the shared free address, such as a wrong Host Rules Check page, showed GitHub's own bare error page with no way back to the site.

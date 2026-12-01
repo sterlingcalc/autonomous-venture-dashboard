@@ -192,6 +192,7 @@ ALL_PAGES = [
     ("cardiff-visitor-levy/", "Cardiff visitor levy: what hosts must do before 1 April 2027"),
     ("wales-visitor-levy-and-register/", "Wales: the visitor levy and the register every host must join by 31 March 2027"),
     ("register-holiday-let-wales/", "Do I need to register my holiday let in Wales? A checker, and the form step by step"),
+    ("wales-visitor-levy-council-by-council/", "Wales visitor levy, council by council: Anglesey, Conwy, Gwynedd, Pembrokeshire, Powys"),
     ("visitor-levy-calculator/", "Visitor levy calculator: work out the levy on one stay"),
     ("england-visitor-levy-and-register/", "England: the planned visitor levy and the short-term lets register"),
     ("highland-visitor-levy/", "Highland visitor levy: what is proposed, and how to have your say by 10 December 2026"),
@@ -854,6 +855,7 @@ wa_body = f"""<h1>Wales: the visitor levy, and the register every host must join
 <h2 id="where">Where a levy is charged</h2>
 <p>The Welsh Government's guide lists the councils that will charge the levy. On {CHECKED} the list had one name, Cardiff, and under "Councils consulting on the levy" it said "None."</p>
 <p>The guide says a council can start a levy on {e(WA["councils_can_start_on"].split(",")[0])}, and must consult and announce it a year ahead. {WG}: "{e(WAQ["six_months"])}" In Cardiff the levy was approved in March 2026, bookings counted from {day(CA["bookings_from"])}, and the levy itself starts on {day(CA["start"])}.</p>
+<p>What other Welsh councils have said so far, and the notice a council must give, is on our page <a href="../wales-visitor-levy-council-by-council/">Wales, council by council</a>.</p>
 <p>In Cardiff? See <a href="../cardiff-visitor-levy/">our Cardiff page</a>, which has a booking checker.</p>
 <h3 id="old-bookings">An older booking that is changed later</h3>
 <p>A booking made before the day bookings start to count has no levy on it. The Welsh Revenue Authority's technical guidance on the levy, in its part on {a("wales_levy_tech_transitional", "transitional provisions")}, says what happens if that booking is changed after that day:</p>
@@ -1346,12 +1348,23 @@ for _n in EC["order"]:
             assert any(_said in _q for _q in _c["quotes"].values()), (_n, _said)
     LOOK[_c["shown"]] = {"cls": "", "big": _c["big"], "lines": _c["lines"], "link": _c.get("guide") or SOURCES[_c["source"]]["url"],
                          "linkText": "Read our guide to what is proposed" if _c.get("guide") else ("The page we read on " + CHECKED if SOURCES[_c["source"]]["page_date"].startswith("no date") else "The page we read, dated " + SOURCES[_c["source"]]["page_date"])}
+# Welsh councils other than Cardiff that have said something on their own pages (wales_councils in facts.json). None has an agreed levy.
+WC = facts["wales_councils"]
+WELSH = [WC[n]["shown"] for n in WC["order"]]
+for _n in WC["order"]:
+    _c = WC[_n]
+    for _l in _c["lines"]:
+        for _said in re.findall(r'"([^"]+)"', _l):
+            assert any(_said in _q for _q in _c["quotes"].values()), (_n, _said)
+    LOOK[_c["shown"]] = {"cls": "", "big": _c["big"], "lines": _c["lines"], "link": "wales-visitor-levy-council-by-council/#" + _c["id"],
+                         "linkText": "Wales, council by council"}
 LOOK["Somewhere else in Scotland"] = {"cls": "", "big": "No approved levy on the national list", "lines": [
     "VisitScotland's list of approved schemes (last updated 9 September 2026) has five councils: Aberdeen, Edinburgh, Glasgow, Stirling and West Dunbartonshire.",
     "The Scottish Government says a council must allow at least 18 months between announcing a new scheme and it coming into force.",
     "Councils can decide at any time, so check your own council's website too."], "link": "", "linkText": ""}
 LOOK["Somewhere else in Wales"] = {"cls": "warn", "big": "No levy, but you must register by 31 March 2027", "lines": [
     "On 1 December 2026 the Welsh Government listed Cardiff as the only council that will charge a levy, and no councils consulting.",
+    "We have not read a levy page from your council. A council must publish a notice at least 12 months before a levy starts.",
     "Every host in Wales must still register their visitor accommodation by 31 March 2027, even where no levy is charged."],
     "link": "register-holiday-let-wales/", "linkText": "Check whether you must register"}
 LOOK["England"] = {"cls": "", "big": "No visitor levy law yet. One is planned", "lines": [
@@ -1360,7 +1373,7 @@ LOOK["England"] = {"cls": "", "big": "No visitor levy law yet. One is planned", 
     "The government's response gives no start date and no rate. Each authority would decide.",
     "A national register for short-term lets is also planned. GOV.UK says it is expected to begin in March 2027."], "link": "england-visitor-levy-and-register/", "linkText": "Read the England guide"}
 ORDER = ["Edinburgh", "Glasgow", "Aberdeen", "Stirling", "West Dunbartonshire", "Highland", "Falkirk", "Dundee"] + EARLY + ["Somewhere else in Scotland",
-         "Cardiff", "Somewhere else in Wales", "England"]
+         "Cardiff"] + WELSH + ["Somewhere else in Wales", "England"]
 assert set(ORDER) == set(LOOK)
 LOOK_JS = """
 var L=__L__;
@@ -1387,6 +1400,7 @@ home = f"""<h1>Does my place charge a visitor levy?</h1>
 <div class="tools">
 {cards}
 <a href="wales-visitor-levy-and-register/"><b>All of Wales</b>Every host must register by {day(WA["register_by"])}, levy or not.</a>
+<a href="wales-visitor-levy-council-by-council/"><b>Wales, council by council</b>Only Cardiff has agreed a levy. What Anglesey, Conwy, Gwynedd, Pembrokeshire and Powys have said, and how much warning a council must give.</a>
 <a href="register-holiday-let-wales/"><b>Wales register checker</b>Do you have to register? Four questions, the form step by step, and what being late costs.</a>
 <a href="highland-visitor-levy/"><b>Highland</b>Not decided. A levy of £5 or £2 a room a night is proposed. Have your say by 10 December 2026.</a>
 <a href="falkirk-visitor-levy/"><b>Falkirk</b>Not decided. A draft scheme of 5% has been consulted on. Councillors are due to decide early in 2027.</a>
@@ -2401,6 +2415,68 @@ vt_faq = [
 guide("vat-and-the-visitor-levy/", "VAT and the visitor levy: is there VAT on it? Does it count?",
       "Is VAT charged on the visitor levy, and does the levy count towards the VAT registration threshold? The official wording for Scotland and Wales, the councils' worked examples, and a free sum for small hosts.",
       vt_body, vt_faq, VT["sources"], VT_JS)
+
+# ---------- Wales, council by council ----------
+# Each council's answer is what its own page said when it was read (wales_councils in facts.json). None but Cardiff has an agreed levy.
+WCQ = WC["guidance_quotes"]
+
+
+def wc_block(n):
+    c = WC[n]
+    srcs = [c["source"]] + c.get("more_sources", [])
+    links = ", ".join(a(k, SOURCES[k]["name"].split(": ", 1)[1]) + (" (" + SOURCES[k]["page_date"] + ")" if not SOURCES[k]["page_date"].startswith("no date") else " (no date on the page)") for k in srcs)
+    return f'<h3 id="{c["id"]}">{e(c["shown"])}: {e(c["big"][0].lower() + c["big"][1:])}</h3>\n' + ul(c["lines"][:-1]) + f'\n<p class="hint">The council\'s own pages: {links}.</p>'
+
+
+wc_rows = "\n".join(f'<tr><td class="n"><a href="#{WC[n]["id"]}">{e(WC[n]["shown"])}</a></td><td>{e(WC[n]["big"])}</td></tr>' for n in WC["order"])
+wc_body = f"""<h1>Wales visitor levy, council by council</h1>
+<p class="lead">In Wales each council chooses whether to charge a visitor levy. On {CHECKED} only Cardiff had agreed one. This page sets out what other Welsh councils have said on their own websites, and how much warning a council must give before a levy can start.</p>
+{facts_dl([("Councils that will charge", "Cardiff, from " + day(CA["start"])), ("Councils consulting (Welsh Government list)", WA["councils_consulting"].rstrip(".")), ("Notice a council must give", "At least 12 months"), ("Days a levy can start", "1 April or 1 October"), ("Every host, levy or not", "Register by " + day(WA["register_by"]))])}
+<div class="tablewrap"><table style="min-width:0">
+<thead><tr><th>Council</th><th>Where it stands</th></tr></thead>
+<tbody>
+<tr><td class="n"><a href="../cardiff-visitor-levy/">Cardiff</a></td><td>Yes. The levy starts on {day(CA["start"])}, and bookings made on or after {day(CA["bookings_from"])} count</td></tr>
+{wc_rows}
+<tr><td class="n">The other 16 councils</td><td>Not on the Welsh Government's list as charging or consulting. We have not read a levy page from them</td></tr>
+</tbody></table></div>
+
+<h2 id="list">The Welsh Government's list</h2>
+<p>The Welsh Government keeps a page called {a("wales_check", "Check if your council charges the levy")}. On {CHECKED} it gave Cardiff under "Councils that will charge Visitor Levy" and "None." under "Councils consulting on the levy". It is the first place to look.</p>
+<p>If your place is in Cardiff, read our <a href="../cardiff-visitor-levy/">Cardiff guide</a>: bookings being taken now for stays from {day(CA["start"])} already count.</p>
+
+<h2 id="councils">What five other councils have said</h2>
+<p>None of these councils has agreed a levy. Each answer is from the council's own pages, read on {CHECKED}.</p>
+{chr(10).join(wc_block(n) for n in WC["order"])}
+
+<h2 id="notice">How much warning a council must give</h2>
+<p>The Welsh Revenue Authority's technical guidance, {a("wales_levy_tech_introducing", "Introducing, changing, and abolishing the levy")} (last updated 6 October 2026), says "{e(WCQ["notice_12"].rstrip("."))}".</p>
+{ul(WC["guidance_in_our_words"])}
+<p>{e(WC["earliest_in_our_words"])}</p>
+<p>The same guidance says a notice to change a levy must be published "{e(WCQ["change_6"].rstrip("."))}", and a notice to end one "{e(WCQ["abolish_12"].rstrip("."))}".</p>
+<p>So a levy cannot arrive overnight. But the work starts before the start day. {WG}: "{e(WAQ["six_months"])}" In Cardiff, bookings made on or after {day(CA["bookings_from"])} count for a levy that starts on {day(CA["start"])}. When your council publishes a notice, look for that earlier day first.</p>
+
+<h2 id="others">The other 16 councils</h2>
+<p>We have not read a levy page from these councils, so we say nothing about them beyond the Welsh Government's list: {e(", ".join(WC["not_read"]))}.</p>
+<p>If your council is one of them, look on its own website and on the Welsh Government's list.</p>
+
+<h2 id="register">Whatever your council decides, you must register</h2>
+<p>The register is separate from the levy and covers all of Wales. Every host who takes bookings for overnight stays must register their visitor accommodation by {day(WA["register_by"])}, levy or no levy. Our <a href="../register-holiday-let-wales/">register checker</a> asks four questions and takes you through the form, and our <a href="../wales-visitor-levy-and-register/">Wales guide</a> has the rest.</p>
+
+<h2 id="not-said">What the pages we read do not say</h2>
+{ul(WC["pages_do_not_say"])}
+"""
+wc_faq = [
+    ("Which councils in Wales charge a visitor levy?", f"On {CHECKED} the Welsh Government's list gave only Cardiff, starting on {day(CA['start'])}, and no councils consulting."),
+    ("Is there a visitor levy on Anglesey?", "No. Isle of Anglesey County Council's decision update of 24 September 2026 says Anglesey will not introduce a visitor levy at present because of the challenges already facing its tourism industry."),
+    ("Is Gwynedd bringing in a visitor levy?", "It has not decided. Cyngor Gwynedd consulted from 20 May to 26 July 2026, and its page, last updated on 26 October 2026, says no decision has yet been made."),
+    ("Is Conwy bringing in a visitor levy?", "Not so far. Conwy County Borough Council consulted from 20 May to 17 July 2026, and a council press release of 2 September 2026 said the report to councillors would recommend deferring a levy. The council pages we read do not give the outcome of the Full Council meeting of 24 September 2026."),
+    ("Will Powys or Pembrokeshire charge a visitor levy?", "Neither has agreed one. Powys County Council's page says it has agreed not to implement a levy at this stage and that the earliest one could be introduced would be 2028. A statement on Pembrokeshire County Council's news site dated 2 April 2025 says it is not its intention to take a levy forward during this administration."),
+    ("How much notice must a Welsh council give before a visitor levy starts?", "The Welsh Revenue Authority's technical guidance says the notice must be published at least 12 months before the levy is introduced, and that a levy can only start on 1 April or 1 October. It says a shorter period can be agreed by exception."),
+    ("Do I have to register if my council has no levy?", f"Yes. The register covers all of Wales. Every host who takes bookings for overnight stays must register their visitor accommodation by {day(WA['register_by'])}, levy or no levy."),
+]
+guide("wales-visitor-levy-council-by-council/", "Wales visitor levy by council: Anglesey, Gwynedd, Conwy, Powys",
+      "Which Welsh councils charge a visitor levy? Only Cardiff so far. What Anglesey, Conwy, Gwynedd, Pembrokeshire and Powys have said on their own websites, and the 12 months' notice a council must give.",
+      wc_body, wc_faq, WC["sources"])
 
 # ---------- Exemptions and refunds, side by side ----------
 # Built only from what each place's own section of facts.json already holds. No new facts live here.

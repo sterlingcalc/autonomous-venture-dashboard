@@ -799,6 +799,69 @@
       "page_date": "no date on the page",
       "read": "2026-12-01",
       "how_read": "read by the lab's page reader"
+    },
+    "anglesey_levy_consultation": {
+      "url": "https://www.anglesey.gov.wales/en/Have-your-say/Consultations/Previous-consultations/Visitor-levy-consultation.aspx",
+      "name": "Isle of Anglesey County Council: Visitor levy consultation",
+      "page_date": "Decision update 24 September 2026",
+      "read": "2026-12-01",
+      "how_read": "read in a browser, word for word"
+    },
+    "anglesey_news": {
+      "url": "https://www.anglesey.gov.wales/en/newsroom/news/anglesey-will-not-introduce-visitor-levy-at-present",
+      "name": "Isle of Anglesey County Council: Anglesey will not introduce visitor levy at present",
+      "page_date": "Posted on 24 September 2026",
+      "read": "2026-12-01",
+      "how_read": "read in a browser, word for word"
+    },
+    "gwynedd_levy": {
+      "url": "https://www.gwynedd.llyw.cymru/en-gb/businesses/tourism/tourism-levy-and-registration-of-visitor-accommodation",
+      "name": "Cyngor Gwynedd: Tourism Levy and Registration of Visitor Accommodation",
+      "page_date": "Last updated: 26 October 2026",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader"
+    },
+    "gwynedd_consultation": {
+      "url": "https://www.gwynedd.llyw.cymru/en-gb/have-your-say/live-consultations-and-surveys/gwynedd-visitor-levy-consultation",
+      "name": "Cyngor Gwynedd: Gwynedd visitor levy consultation",
+      "page_date": "no date on the page",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader"
+    },
+    "conwy_levy_consultation": {
+      "url": "https://www.conwy.gov.uk/en/Visitor/Visitor-levy-consultation-in-Conwy-County.aspx",
+      "name": "Conwy County Borough Council: Visitor levy consultation in Conwy County",
+      "page_date": "no date on the page",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader"
+    },
+    "conwy_press_september": {
+      "url": "https://www.conwy.gov.uk/en/Spotlight/Press-Releases/Councillors-to-discuss-Visitor-Levy.aspx",
+      "name": "Conwy County Borough Council: Councillors to discuss Visitor Levy",
+      "page_date": "Posted 2 September 2026",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader"
+    },
+    "powys_have_your_say": {
+      "url": "https://www.haveyoursaypowys.wales/visitor-levy",
+      "name": "Have Your Say Powys (Powys County Council): Visitor Levy (Tourism Tax), have your say",
+      "page_date": "no date on the page",
+      "read": "2026-12-01",
+      "how_read": "read in a browser, word for word"
+    },
+    "pembrokeshire_news": {
+      "url": "https://newsroom.pembrokeshire.gov.uk/news/welsh-government-visitor-accommodation-register-and-levy",
+      "name": "Pembrokeshire County Council newsroom: Welsh Government Visitor Accommodation (Register and Levy)",
+      "page_date": "2 April 2025",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader"
+    },
+    "wales_levy_tech_introducing": {
+      "url": "https://www.gov.wales/visitor-levy-for-visitor-accommodation-providers-technical-guidance-principal-introducing-changing-abolishing-levy-html",
+      "name": "Welsh Revenue Authority: technical guidance on the levy, Introducing, changing, and abolishing the levy",
+      "page_date": "First published 2 April 2026, last updated 6 October 2026",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader"
     }
   },
   "scotland_overall": {
@@ -1798,7 +1861,7 @@
     ],
     "still_to_read": [
       "Four parts of the technical guidance on the register: its overview, notices requesting information, death, incapacity and insolvency, and review of the Act.",
-      "Five of the 19 parts of the Welsh Revenue Authority's technical guidance on the levy: its overview, the part on introducing, changing and abolishing the levy, death, incapacity and insolvency, how the levy can be used, and reviewing the Act.",
+      "Four of the 19 parts of the Welsh Revenue Authority's technical guidance on the levy: its overview, death, incapacity and insolvency, how the levy can be used, and reviewing the Act.",
       "Its pages on appealing to the tribunal and on paying during a review or appeal."
     ],
     "register_cost": "free",
@@ -2878,6 +2941,22 @@
         "what": "The council's consultation on two options, 5% of the room price or £5 a room a night, closed on this day. Its page says the answers go to councillors, who will decide whether to go ahead at all. No decision day is given.",
         "source": "dundee_consultation",
         "page": "dundee-visitor-levy/"
+      },
+      {
+        "when": "2026-10-26",
+        "when_text": "26 October 2026",
+        "place": "Gwynedd",
+        "what": "Cyngor Gwynedd's page, updated on this day, says the council is considering a levy but no decision has yet been made. A report went to the Full Council on 24 September 2026, and the matter is to come back for a final decision once the consultation responses have been analysed.",
+        "source": "gwynedd_levy",
+        "page": "wales-visitor-levy-council-by-council/"
+      },
+      {
+        "when": "2026-09-24",
+        "when_text": "24 September 2026",
+        "place": "Isle of Anglesey",
+        "what": "The council's decision update says Anglesey will not introduce a visitor levy at present.",
+        "source": "anglesey_levy_consultation",
+        "page": "wales-visitor-levy-council-by-council/"
       }
     ]
   },
@@ -3304,6 +3383,158 @@
       "The VAT lines we hold do not mention the Flat Rate Scheme or the Tour Operators' Margin Scheme. We have not searched every document for them.",
       "The Welsh Government's page points to HMRC's guidance on VAT for hotels and holiday accommodation for the relief on long stays. We have not read that guidance for this page.",
       "The Welsh Government's page on VAT does not say what happens where a host bears the levy and does not charge the guest for it."
+    ]
+  },
+  "wales_councils": {
+    "_about": "What Welsh councils other than Cardiff have said on their own websites about a visitor levy. Each was read on 1 December 2026 (Anglesey and Powys in the owner's browser, the rest by the lab's page reader, which gives only short quotes). 'quotes' holds only wording copied from that council's page. 'lines' are the answer shown in the lookup and on the council-by-council page, in the lab's words with those quotes. None of these councils has agreed a levy. News reports were used only to find the councils' own pages, never as a source.",
+    "_read": "2026-12-01",
+    "sources": [
+      "wales_check",
+      "wales_levy_tech_introducing",
+      "anglesey_levy_consultation",
+      "anglesey_news",
+      "gwynedd_levy",
+      "gwynedd_consultation",
+      "conwy_levy_consultation",
+      "conwy_press_september",
+      "powys_have_your_say",
+      "pembrokeshire_news"
+    ],
+    "order": [
+      "Isle of Anglesey",
+      "Conwy",
+      "Gwynedd",
+      "Pembrokeshire",
+      "Powys"
+    ],
+    "guidance_quotes": {
+      "notice_12": "the notice must be published at least 12 months before the levy is to be introduced in the council's area.",
+      "change_6": "at least 6 months before the change is to be introduced.",
+      "abolish_12": "at least 12 months before the levy is to be abolished."
+    },
+    "guidance_in_our_words": [
+      "A council must consult first, then decide, then publish a notice on its website giving the start date and the rates.",
+      "A levy can only start on 1 April or 1 October.",
+      "The last day to publish the notice is 31 March for a start on 1 April of the next year, and 30 September for a start on 1 October of the next year.",
+      "The guidance says a shorter period can be agreed between the Welsh Revenue Authority and the council by exception.",
+      "Its own example is a notice published on 10 September 2026 for a levy starting on 1 October 2027."
+    ],
+    "earliest_in_our_words": "Our own working from those rules, not a date from an official page: a council that publishes its notice between now and 31 March 2027 could start on 1 April 2028 at the earliest, unless a shorter period is agreed by exception.",
+    "not_read": [
+      "Blaenau Gwent",
+      "Bridgend",
+      "Caerphilly",
+      "Carmarthenshire",
+      "Ceredigion",
+      "Denbighshire",
+      "Flintshire",
+      "Merthyr Tydfil",
+      "Monmouthshire",
+      "Neath Port Talbot",
+      "Newport",
+      "Rhondda Cynon Taf",
+      "Swansea",
+      "Torfaen",
+      "Vale of Glamorgan",
+      "Wrexham"
+    ],
+    "Isle of Anglesey": {
+      "shown": "Isle of Anglesey",
+      "id": "anglesey",
+      "source": "anglesey_levy_consultation",
+      "more_sources": [
+        "anglesey_news"
+      ],
+      "big": "No levy. The council decided against one for now",
+      "quotes": {
+        "not_introduce": "Anglesey will not introduce a visitor levy at present because of the challenges already facing its tourism industry.",
+        "ended": "This consultation ended on 13 July 2026",
+        "full_council": "A report presented to the Full Council earlier today (Thursday, 24 September) highlighted the pressures facing the tourism sector, together with the findings of an economic impact assessment and a recent public consultation.",
+        "leader": "the evidence indicates that now is not the right time to introduce one on Anglesey.",
+        "monitor": "It will also continue to monitor the implementation of visitor levies elsewhere in Wales, alongside any future changes in legislation, policy or economic conditions that may affect the tourism sector."
+      },
+      "lines": [
+        "Isle of Anglesey County Council's consultation page has a decision update dated 24 September 2026: \"Anglesey will not introduce a visitor levy at present because of the challenges already facing its tourism industry.\"",
+        "The council's news release of the same day says the report went to the Full Council that day, after a consultation with more than 2,000 responses. The consultation ended on 13 July 2026.",
+        "The words are \"at present\". The council says: \"It will also continue to monitor the implementation of visitor levies elsewhere in Wales, alongside any future changes in legislation, policy or economic conditions that may affect the tourism sector.\"",
+        "Whatever the council decides, every host in Wales must register their visitor accommodation by 31 March 2027."
+      ]
+    },
+    "Conwy": {
+      "shown": "Conwy",
+      "id": "conwy",
+      "source": "conwy_levy_consultation",
+      "more_sources": [
+        "conwy_press_september"
+      ],
+      "big": "Not decided. A report recommended putting it off",
+      "quotes": {
+        "closed": "The Visitor Levy consultation in Conwy is now closed.",
+        "recommend": "will recommend that councillors agree to defer introducing a Visitor Levy"
+      },
+      "lines": [
+        "Conwy County Borough Council consulted from 20 May to 17 July 2026. Its consultation page says: \"The Visitor Levy consultation in Conwy is now closed.\"",
+        "A council press release of 2 September 2026 said the report to councillors \"will recommend that councillors agree to defer introducing a Visitor Levy\", and that the Full Council would decide on 24 September 2026.",
+        "The council pages we read on 1 December 2026 do not give the outcome of that meeting. They show no agreed levy and no start date.",
+        "Whatever the council decides, every host in Wales must register their visitor accommodation by 31 March 2027."
+      ]
+    },
+    "Gwynedd": {
+      "shown": "Gwynedd",
+      "id": "gwynedd",
+      "source": "gwynedd_levy",
+      "more_sources": [
+        "gwynedd_consultation"
+      ],
+      "big": "Not decided. The council consulted in 2026",
+      "quotes": {
+        "considering": "Cyngor Gwynedd is currently considering the potential introduction of a levy locally, but no decision has yet been made."
+      },
+      "lines": [
+        "Cyngor Gwynedd's page (last updated 26 October 2026) says: \"Cyngor Gwynedd is currently considering the potential introduction of a levy locally, but no decision has yet been made.\"",
+        "The council consulted from 20 May to 26 July 2026. Its page says a report went to the Full Council on 24 September 2026, and that members agreed the matter should come back to the Full Council for a final decision once the consultation responses have been analysed. It gives no date for that.",
+        "The page says 12 months' notice is required before a levy comes into effect locally.",
+        "Whatever the council decides, every host in Wales must register their visitor accommodation by 31 March 2027."
+      ]
+    },
+    "Pembrokeshire": {
+      "shown": "Pembrokeshire",
+      "id": "pembrokeshire",
+      "source": "pembrokeshire_news",
+      "big": "No levy planned, the council said in 2025",
+      "quotes": {
+        "not_intention": "not our intention to take forward the option of a visitor levy in Pembrokeshire during this administration"
+      },
+      "lines": [
+        "A statement by the council's Deputy Leader on Pembrokeshire County Council's news site, dated 2 April 2025, says it is \"not our intention to take forward the option of a visitor levy in Pembrokeshire during this administration\".",
+        "That statement is more than a year old. We have not read a newer one from the council.",
+        "Whatever the council decides, every host in Wales must register their visitor accommodation by 31 March 2027."
+      ]
+    },
+    "Powys": {
+      "shown": "Powys",
+      "id": "powys",
+      "source": "powys_have_your_say",
+      "big": "No levy for now. The earliest would be 2028",
+      "quotes": {
+        "cautious": "We have agreed a cautious approach: not to implement a levy at this stage.",
+        "earliest": "If we were to introduce a visitor levy, there would need to be a further formal consultation process, and the earliest that the levy could be introduced would be 2028.",
+        "closing": "The closing date for responses is: 30th September 2026.",
+        "latest": "The responses are being analysed and will be put into a report to be reviewed."
+      },
+      "lines": [
+        "Powys County Council asked for views in a survey that closed on 30 September 2026. Its page says: \"We have agreed a cautious approach: not to implement a levy at this stage.\"",
+        "It adds: \"If we were to introduce a visitor levy, there would need to be a further formal consultation process, and the earliest that the levy could be introduced would be 2028.\"",
+        "The latest news on the page, read on 1 December 2026: \"The responses are being analysed and will be put into a report to be reviewed.\" The page shows no date.",
+        "Whatever the council decides, every host in Wales must register their visitor accommodation by 31 March 2027."
+      ]
+    },
+    "pages_do_not_say": [
+      "Conwy County Borough Council's pages that we read do not give the outcome of its Full Council meeting of 24 September 2026.",
+      "Cyngor Gwynedd's page gives no date for its final decision.",
+      "Powys County Council's page does not say when its report will be considered.",
+      "The Welsh Government's list has no section for councils that have decided against a levy. It lists councils that will charge and councils consulting.",
+      "We have not read a levy page from the other 16 Welsh councils, so we say nothing about them beyond the Welsh Government's list."
     ]
   }
 }

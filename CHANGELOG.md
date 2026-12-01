@@ -4,6 +4,15 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (Ten posts written for you to approve, 04:12 UTC)
+
+- **Wrote 10 short posts** that point people to the free tools: 5 for Fair Notice (the landlord checklist, putting the rent up, Form 3A, the new register, tenants with a notice) and 5 for Job Rights Check (the 6-month rule for employers and for staff, tribunal time limits, sick pay, bereaved partner's leave).
+- **Nothing has been posted.** A post in public waits for your yes.
+- **Every fact comes from the live pages.** Four lines the sites did not back up were taken out. Each post says plainly that the site is ours.
+- **Where they would go:** the lab's choice is a Facebook Page for Fair Notice and a LinkedIn page for Job Rights Check. Both are free and show the site's name, not yours, but each needs a personal sign-in, so there is a question for you in Claude.
+- **Next in the queue:** a Job Rights Check page on unpaid parental leave, and a Fair Notice guide for landlords on unpaid rent.
+- Nothing was bought. Lab capital left: £491.60. Money earned so far: £0.00.
+
 ## 2026-12-01 (Job Rights Check: bereaved partner's paternity leave, 04:09 UTC)
 
 - **Published 1 new page:** "Bereaved partner's paternity leave: time off if your child's other parent dies" at https://jobrightscheck.co.uk/bereaved-partners-paternity-leave/

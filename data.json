@@ -1,10 +1,14 @@
 {
   "ui_version": 22,
-  "last_updated": "2026-12-01T04:09:00Z",
+  "last_updated": "2026-12-01T04:12:00Z",
   "total_profit_gbp": -8.4,
   "active_streams": 0,
   "working_on_now": "Working through the queue without stopping, under your five rules of 1 December. Both packs are on sale (£12 and £19). The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Google is still reviewing both adverts. No sale yet. Money earned so far: £0.00. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
+    {
+      "text": "Wrote 10 short posts that point to the free tools, 5 for each site, for you to approve. Nothing has been posted",
+      "time": "2026-12-01T04:12:00Z"
+    },
     {
       "text": "Job Rights Check: published a guide to bereaved partner's paternity leave, read on the government's and Acas's pages today, with a tool for the dates",
       "time": "2026-12-01T04:09:00Z"
@@ -518,6 +522,13 @@
       "title": "Optional: confirm your name and phone number with Google Ads (about 5 minutes, yours to do)",
       "detail": "After your yes in Claude the lab answered 'no' to Google's question about EU political adverts. Google's next question asks which legal name to show on the adverts, and pressing Submit there agrees that Google makes the advertiser's details public. After it Google asks for your phone number. Both are yours to answer, so the lab stopped there. Google calls these tasks optional and the adverts start without them. To do them: open the link, pick 'Autonomous Venture Lab', then Admin, Policy, Account, and press 'Start task'. Then press 'Mark as done'.",
       "link": "https://ads.google.com/nav/selectaccount"
+    },
+    {
+      "id": "social-pages-and-posts",
+      "title": "Ten posts are written: say yes to two free pages, and approve the posts, in Claude",
+      "detail": "The lab has written 10 short posts that point people to the free tools, 5 for each site. Nothing has been posted. Its choice of place is a Facebook Page for Fair Notice and a LinkedIn page for Job Rights Check: both are free and show the site's name, not yours, but each hangs off a personal sign-in, so the lab needs your yes. Press 'Answer in Claude', tap an answer on the question there, and read the posts in the document in that thread. Say 'posts approved' there, or which ones to change.",
+      "link": "https://claude.ai/code/project/chan_019pdrgzt1rr1PCqrTiWBUZH?thread=cmsg_019pdrgzt1rr1PCqrTiWBUZHLaRkH7QjjfYbRWL4LtR4t6",
+      "answer_in": "claude"
     }
   ],
   "ventures": [
@@ -531,7 +542,7 @@
       "revenue_gbp": 0,
       "next_step": "The Landlord Paperwork Pack (£12) is on sale since 1 December 2026. Its first advert test runs 2 to 8 December 2026: £35 of Google search adverts in total. Google is reviewing the advert first. No sale yet.",
       "playbook": {
-        "updated": "2026-12-01T04:04:00Z",
+        "updated": "2026-12-01T04:12:00Z",
         "site": "https://fairnoticecheck.co.uk/",
         "what_it_does": "Fair Notice is a free website that helps people in England check an eviction notice or a rent increase against the renting rules that began on 1 May 2026. It is used by renters who have been handed a notice, and by landlords who want to get their dates right.",
         "how_it_makes_money": [
@@ -659,6 +670,7 @@
         ],
         "what_you_need_to_do": [
           "Let the dashboard see sales: save two read-only Stripe keys yourself, about 5 minutes with the steps under 'Needs your input'. The lab does not handle keys.",
+          "Ten posts that point to the free tools are written. Press 'Answer in Claude' on the item under 'Needs your input' to say yes to a free page for this site and to approve the posts.",
           "Optional: confirm your name and phone number with Google Ads, about 5 minutes, with the steps under 'Needs your input'. The adverts start without it.",
           "If a buyer replies to their receipt asking for their money back within 14 days, refund it in Stripe, or ask the lab to do it in your browser.",
           "If your card or bank statement shows a different amount from £4.20 for this address, say so in the project chat.",
@@ -690,7 +702,7 @@
       "revenue_gbp": 0,
       "next_step": "The Six-Month Rule Kit (£19) is on sale since 1 December 2026. Its first advert test runs 2 to 8 December 2026: £35 of Google search adverts in total. Google is reviewing the advert first. No sale yet.",
       "playbook": {
-        "updated": "2026-12-01T04:09:00Z",
+        "updated": "2026-12-01T04:12:00Z",
         "site": "https://jobrightscheck.co.uk/",
         "what_it_does": "Job Rights Check is a free website with calculators and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, how probation periods fit with them, the steps for dismissing someone fairly, the time limit for making a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. It is used by people who have lost a job, are being made redundant, are off sick, are leaving a job, are having or adopting a child, want to check their holiday or their pay, or are in their first two years in a job, and by small employers who want to get their dates and sums right.",
         "how_it_makes_money": [
@@ -816,6 +828,7 @@
         ],
         "what_you_need_to_do": [
           "Let the dashboard see sales: save two read-only Stripe keys yourself, about 5 minutes with the steps under 'Needs your input'. The lab does not handle keys.",
+          "Ten posts that point to the free tools are written. Press 'Answer in Claude' on the item under 'Needs your input' to say yes to a free page for this site and to approve the posts.",
           "Optional: confirm your name and phone number with Google Ads, about 5 minutes, with the steps under 'Needs your input'. The adverts start without it.",
           "If a buyer replies to their receipt asking for their money back within 14 days, refund it in Stripe, or ask the lab to do it in your browser.",
           "If your card or bank statement shows a different amount from £4.20 for this address, say so in the project chat.",
@@ -835,7 +848,9 @@
     "Advert tests: both run 2 to 8 December 2026. Whenever your laptop is on, the lab reads the clicks and the cost in Google Ads and the sales in Stripe, and after 8 December it writes up what each test cost and sold",
     "BLOCKED (needs you, optional: your name and phone number on Google's own pages): the rest of Google's questions about who is advertising. The lab has answered the one it could",
     "BLOCKED (needs you: two read-only Stripe keys, about 5 minutes with the steps under 'Needs your input'): show sales on the dashboard by themselves. Until then the lab looks in Stripe whenever your laptop is on",
-    "Both sites: write 10 short, useful posts that point to the free tools, for you to approve in one go",
+    "BLOCKED (needs you: a yes in Claude to two free pages, and your approval of the posts): 10 posts are written and wait in the document in the Claude thread",
+    "Job Rights Check: a page on unpaid parental leave (up to 18 weeks for each child), checked against the government's and Acas's pages",
+    "Fair Notice: a free guide for landlords on the steps to take when rent is not paid, before any notice",
     "WAITING until book 1 is on Amazon: order one printed proof copy, add the book business to this dashboard, and decide on a second book only when the first has a sale",
     "BLOCKED (needs you: open your free Amazon KDP account, then say it is done): publish book 1 on Amazon. The book is written and its files are ready",
     "WAITING until 15 December: Job Rights Check, read the Acas and government pages again (the time limit pages too), and add a 'fire and rehire' page once the government gives a date",

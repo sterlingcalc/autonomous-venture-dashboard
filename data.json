@@ -952,7 +952,7 @@
       "name": "Fair Notice",
       "status": "Live",
       "what": "Free checkers and plain-English guides for eviction notices, rent increases (for tenants and for landlords), giving a Form 3A notice (for landlords), tenants giving notice to leave, the new landlord register, a checklist for private landlords, protecting a tenancy deposit and other renting rules in England. 24 pages. https://fairnoticecheck.co.uk/",
-      "visitors": "100 page views",
+      "visitors": "104 page views",
       "leads": 0,
       "revenue_gbp": 0,
       "next_step": "No sale yet. 93 page views so far, 13 of them on the pack's sales page; the buy button has not been pressed. Next: a link to the free arrears letter on the landlord guides, then the first advert test, 2 to 8 December (£35 of Google search adverts in total).",
@@ -1108,16 +1108,16 @@
         ]
       },
       "page_views": {
-        "updated": "2026-12-01T10:02:33Z",
-        "total": 100,
+        "updated": "2026-12-01T12:42:45Z",
+        "total": 104,
         "top": [
           {
             "page": "home",
-            "views": 21
+            "views": 22
           },
           {
             "page": "landlord-pack",
-            "views": 14
+            "views": 16
           },
           {
             "page": "eviction-notice-checker",
@@ -1375,10 +1375,10 @@
           "Later: when there are enough visitors for adverts, you will be asked to sign in to an advert account and add your payout details. The request will show under 'Needs your input'."
         ]
       },
-      "visitors": "176 page views",
+      "visitors": "179 page views",
       "page_views": {
-        "updated": "2026-12-01T10:03:30Z",
-        "total": 176,
+        "updated": "2026-12-01T12:43:42Z",
+        "total": 179,
         "top": [
           {
             "page": "home",
@@ -1583,11 +1583,15 @@
           "After that the lab connects the address to the site by itself. Nothing else is needed from you."
         ]
       },
-      "visitors": "20 page views",
+      "visitors": "44 page views",
       "page_views": {
-        "updated": "2026-12-01T10:03:46Z",
-        "total": 20,
+        "updated": "2026-12-01T12:44:20Z",
+        "total": 44,
         "top": [
+          {
+            "page": "airbnb-booking-com-vrbo-visitor-levy",
+            "views": 5
+          },
           {
             "page": "glasgow-visitor-levy",
             "views": 5
@@ -1601,12 +1605,8 @@
             "views": 5
           },
           {
-            "page": "wales-visitor-levy-and-register",
-            "views": 3
-          },
-          {
-            "page": "highland-visitor-levy",
-            "views": 1
+            "page": "cardiff-visitor-levy",
+            "views": 4
           }
         ],
         "note": "Page views since counting began on 30 November 2026. These are pages opened, not people, and some search engine robots are counted too."
@@ -1657,6 +1657,13 @@
         "what_you_need_to_do": [
           "Nothing right now."
         ]
+      },
+      "visitors": "0 page views",
+      "page_views": {
+        "updated": "2026-12-01T12:44:23Z",
+        "total": 0,
+        "top": [],
+        "note": "Page views since counting began on 30 November 2026. These are pages opened, not people, and some search engine robots are counted too."
       }
     }
   ],

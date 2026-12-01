@@ -233,6 +233,8 @@ TOURIST_TAX = {
     "highland-visitor-levy/": ("", "Is there a tourist tax in the Highlands?", _TT_NOT_YET + "There was none in Highland on 1 December 2026. The Highland Council is asking for views on a proposal until 10 December 2026, and its page says no decision has been made."),
     "falkirk-visitor-levy/": ("", "Is there a tourist tax in Falkirk?", _TT_NOT_YET + "There was none in Falkirk on 1 December 2026. Falkirk Council asked for views on a proposal until 25 November 2026, and its page says no final decision has been made."),
     "fife-visitor-levy/": ("", "Is there a tourist tax in Fife?", _TT_NOT_YET + "There was none in Fife on 1 December 2026. Fife Council has agreed to consult on a draft scheme, and its page says no decision has yet been made."),
+    "visitor-levy-calculator/": ("Many people call the levy a tourist tax.", "Is this a tourist tax calculator?", "Yes. Tourist tax is the everyday name for a visitor levy. Pick the place and the calculator works out the levy on one stay, from the rate set for that place."),
+    "visitor-levy-explained-for-guests/": ("Many people call it a tourist tax.", "Is the visitor levy a tourist tax?", "Yes. Tourist tax is the everyday name. In Scotland and Wales the law calls it a visitor levy. The £1 or £2 a night that some hotels in Manchester and Liverpool add is a different kind of charge."),
     "dundee-visitor-levy/": ("", "Is there a tourist tax in Dundee?", _TT_NOT_YET + "There was none in Dundee on 1 December 2026. Dundee City Council asked for views on two options until 27 November 2026, and its page says no decision has been taken yet."),
 }
 

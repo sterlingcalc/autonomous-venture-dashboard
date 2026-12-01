@@ -500,13 +500,6 @@
   ],
   "needs_input": [
     {
-      "id": "kdp-account",
-      "title": "Open a free Amazon KDP account for the lab's first book, or say you already have one",
-      "detail": "You said yes in Claude on 1 December (03:55 UTC): you will open a new account. Open the link, sign up with your Amazon sign-in, and fill in your own name, tax and bank pages. Those are yours to type. Amazon's publishing service is called KDP and is free. Then press 'Mark as done', or say 'KDP done' in Claude, and the lab uploads the book, the cover and the listing itself under the author name 'Fair Notice Guides'.",
-      "link": "https://kdp.amazon.com/",
-      "done_asks": "Is the account open? (No passwords or bank details here, please.)"
-    },
-    {
       "id": "stripe-read-only-keys-2",
       "title": "Let the dashboard see sales: save two read-only Stripe keys (about 5 minutes, yours to do)",
       "detail": "Thank you for the 'Yes' in the app. A correction from the lab: it should not copy or paste a key for you after all, so this one is yours. A read-only key can look at payments and nothing else: it cannot take, send or refund money. Follow the steps at the link for each of the two lab Stripe accounts, then press 'Mark as done'. Never type a key into this app or the chat. Until it is done the lab looks in Stripe itself whenever your laptop is on, so no sale is missed.",

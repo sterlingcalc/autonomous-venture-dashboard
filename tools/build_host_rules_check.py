@@ -193,6 +193,7 @@ ALL_PAGES = [
     ("visitor-levy-calculator/", "Visitor levy calculator: work out the levy on one stay"),
     ("england-visitor-levy-and-register/", "England: the planned visitor levy and the short-term lets register"),
     ("highland-visitor-levy/", "Highland visitor levy: what is proposed, and how to have your say by 10 December 2026"),
+    ("showing-the-visitor-levy-in-your-prices/", "Showing the visitor levy in your prices, on booking sites and on the bill"),
 ]
 
 
@@ -897,6 +898,7 @@ home = f"""<h1>Does my place charge a visitor levy?</h1>
 <a href="highland-visitor-levy/"><b>Highland</b>Not decided. A levy of £5 or £2 a room a night is proposed. Have your say by 10 December 2026.</a>
 <a href="england-visitor-levy-and-register/"><b>England</b>No levy yet. A levy and a register for short-term lets are both planned.</a>
 <a href="visitor-levy-calculator/"><b>Levy calculator</b>Put in the nightly price and the nights, and see the levy on one stay.</a>
+<a href="showing-the-visitor-levy-in-your-prices/"><b>Showing the levy in your prices</b>What the price a guest sees must include, on your site, on booking sites and on the bill.</a>
 </div>
 <h2 id="table">Side by side</h2>
 <div class="tablewrap"><table>
@@ -1091,6 +1093,108 @@ en_faq = [
 guide("england-visitor-levy-and-register/", "England: visitor levy plans and the short-term lets register, what is known so far",
       "Plain guide for holiday let hosts in England: the planned visitor levy (no law or start date yet) and the register for short-term lets, expected to begin in March 2027. What is decided and what is not.",
       en_body, en_faq, EN["sources"])
+
+# ---------- Showing the levy in prices, bookings and bills ----------
+# Every rule on this page is a quoted line from an official page. The "simple way to do it" list is marked as our own suggestions.
+SL = facts["showing_the_levy"]
+SLQ = SL["quotes"]
+VS = "VisitScotland's FAQs say"
+WG2 = "The Welsh Government says"
+sl_body = f"""<h1>Showing the visitor levy in your prices, on booking sites and on the bill</h1>
+<p class="lead">The price a guest sees when they book should already have the levy in it. You may show the levy as its own line, but you should not spring it on a guest later. This page sets out what the official pages said on {CHECKED}, place by place.</p>
+{facts_dl([("Price shown when the guest books", "Must include the levy (Scotland)"), ("Own line for the levy", "Your choice in Scotland"), ("Adding it after booking", "Stirling: it cannot be added afterwards"), ("Booked through a booking site", "The host still owes the levy"), ("VAT", "Applies to the levy if you are VAT-registered"), ("Wales", "Bookings should show the levy fees and the total")])}
+<h2 id="scotland">Scotland: the price at booking must include the levy</h2>
+<p>VisitScotland, the national tourism body, publishes questions and answers for accommodation providers ({a("vs_faq_v2", "version 2, August 2026")}). On prices it says:</p>
+<p class="q">"{e(SLQ["faq_legally"])}"</p>
+<p class="q">"{e(SLQ["faq_total"])}"</p>
+<p class="q">"{e(SLQ["faq_separate"])}"</p>
+<p class="q">"{e(SLQ["faq_format"])}"</p>
+<p>So in Scotland you have two honest ways to show a price: one total that includes the levy, or the price of the stay, the levy and the total together. What you cannot do is show a price without the levy and add it later.</p>
+<p>The same FAQs give two pieces of good practice:</p>
+<ul>
+<li>"{e(SLQ["faq_update"])}"</li>
+<li>"{e(SLQ["faq_terms"])}"</li>
+</ul>
+<p>VisitScotland's {a("vs_la_guidance", "guidance for councils")} (October 2025) says of bills: "{e(SLQ["la_no_billing_rules"])}"</p>
+<h2 id="councils">What each council says</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Place</th><th>What its own pages say about showing the levy</th></tr></thead>
+<tbody>
+<tr><td><a href="../edinburgh-visitor-levy/">Edinburgh</a></td><td>The council's guide repeats the national wording: "{e(EQ["price_shown"])}". It also says: "{e(EQ["no_billing_rules"])}"</td></tr>
+<tr><td><a href="../glasgow-visitor-levy/">Glasgow</a></td><td>The council's page for accommodation providers does not say. It points to a User Guide, a PDF we have not read yet.</td></tr>
+<tr><td><a href="../aberdeen-visitor-levy/">Aberdeen</a></td><td>"{e(AQ["price_shown"])}"</td></tr>
+<tr><td><a href="../stirling-visitor-levy/">Stirling</a></td><td>"{e(SQ["price_shown"])}"</td></tr>
+<tr><td><a href="../west-dunbartonshire-visitor-levy/">West Dunbartonshire</a></td><td>The council's main page and its page for businesses do not say. The page for businesses points hosts to VisitScotland's FAQs.</td></tr>
+<tr><td><a href="../cardiff-visitor-levy/">Cardiff</a></td><td>Wales has its own rules. See the next section.</td></tr>
+</tbody></table></div>
+<h2 id="wales">Wales: say that you charge it, and show the total</h2>
+<p>In Wales the host owes the levy and chooses how to cover it. The Welsh Government's page on {a("wales_covering", "covering Visitor Levy costs")} gives three choices: raise your prices, add levy fees, or absorb it.</p>
+<ul>
+<li><b>If you add levy fees:</b> "{e(WAQ["advertise"])}"</li>
+<li><b>What a booking should show.</b> "{e(WAQ["bookings_show_intro"])}" {", ".join(WA["bookings_should_show"][:-1])} and {WA["bookings_should_show"][-1]}.</li>
+<li><b>If you raise prices instead:</b> "{e(WAQ["raise_prices"])}"</li>
+<li><b>If you absorb it:</b> "{e(WAQ["absorb_intro"])}" {" and ".join(WA["if_you_absorb"])}. "{e(WAQ["still_responsible"])}"</li>
+</ul>
+<p>The page uses the word "should" for these, not "must". Only Cardiff has decided to charge the levy so far, from {day(CA["start"])}.</p>
+<h2 id="uk-law">The UK-wide rule on prices</h2>
+<p>Separately from any levy, UK consumer law has rules on how prices are shown. The Competition and Markets Authority (the CMA) publishes guidance on them, and its {a("cma_summary", "summary for businesses")} says:</p>
+<p class="q">"{e(SLQ["cma_invitation"])}"</p>
+<p class="q">"{e(SLQ["cma_total"])}"</p>
+<p class="q">"{e(SLQ["cma_mandatory"])}"</p>
+<p class="q">"{e(SLQ["cma_local"])}"</p>
+<p>About charges a customer has to pay, it adds: "{e(SLQ["cma_separately"])}" So give the total as well as any breakdown. Where part of the price is paid locally, it tells businesses to "{e(SLQ["cma_pay_locally"])}".</p>
+<p>The CMA's full guidance (the copy dated 18 November 2025) lists, among charges a customer must pay, "{e(SLQ["cma_list_fragment"])}". The parts we read do not use the words "visitor levy", and we could not open the chapter on local charges and taxes. VisitScotland's guidance for councils does make the link: it says "{e(SLQ["la_dmcc"])}".</p>
+<p>The CMA says of its own guidance: "{e(SLQ["cma_not_law"])}". And: "{e(SLQ["cma_doubt"])}"</p>
+<h2 id="booking-sites">If a booking site takes the booking</h2>
+<p><b>Scotland.</b> {VS}:</p>
+<ul>
+<li>"{e(SLQ["faq_liable"])}"</li>
+<li>"{e(SLQ["faq_informed"])}"</li>
+<li>"{e(SLQ["faq_collect_later"])}"</li>
+<li>On deal and discount sites: "{e(SLQ["faq_listings"])}"</li>
+<li>On the site's commission: "{e(SLQ["faq_commission"])}". Check your council's guide before you work out the levy on a booking that carries commission.</li>
+</ul>
+<p>Edinburgh's guide notes that "{e(EQ["ota_calc"])}". So look at each site's settings, and check the price a guest is shown there.</p>
+<p><b>Wales.</b> {WG2}: "{e(WAQ["platform"])}" "{e(WAQ["platform_check"])}"</p>
+<h2 id="vat">VAT and the bill</h2>
+<p><b>Scotland.</b> For a VAT-registered host, {VS}: "{e(SLQ["faq_vat"])}" For a host who is not VAT-registered they add: "{e(SLQ["faq_turnover"])}"</p>
+<p><b>Wales.</b> The Welsh Government's page on {a("wales_vat", "applying VAT to Visitor Levy")} says: "{e(WAQ["vat_total"])}" "{e(WAQ["vat_includes"])}" It also says: "{e(WAQ["vat_returns"])}"</p>
+<p>{SCOT_VAT_NOTE}</p>
+<h2 id="cancel">If a guest cancels or does not turn up</h2>
+<ul>
+<li><b>Wales.</b> "{e(WAQ["refund_intro"])}" {" or ".join(WA["refund_if"])}. "{e(WAQ["no_refund_after"])}"</li>
+<li><b>Scotland.</b> {VS}: "{e(SLQ["faq_refund_vat"])}" They also say: "{e(SLQ["faq_duplicate"])}"</li>
+</ul>
+<h2 id="example">One price, shown two ways</h2>
+<p>A made-up example. A host in Edinburgh who is not VAT-registered lets a flat for 2 nights at £100 a night. The levy is 5% of £200, which is £10. Either of these shows the guest the full price when they book:</p>
+<div class="tablewrap"><table style="min-width:0">
+<thead><tr><th>One total</th><th>With the levy as its own line</th></tr></thead>
+<tbody>
+<tr><td>2 nights: £210<br>The price includes the Edinburgh visitor levy.</td><td>2 nights: £200<br>Edinburgh visitor levy (5%): £10<br>Total: £210</td></tr>
+</tbody></table></div>
+<p>For your own figures, and for a VAT-registered host, use the <a href="../visitor-levy-calculator/">levy calculator</a> and your council's guide.</p>
+<h2 id="simple">A simple way to do it</h2>
+<p>These are our own suggestions, drawn from the pages above. They are not rules.</p>
+<ol>
+<li>Put the levy into every price you show: your own website, each booking site and any quote you give by email or phone.</li>
+<li>Say in the listing that the price includes the visitor levy.</li>
+<li>Decide whether to show the levy as its own line. If you do, show the price of the stay, the levy and the total together.</li>
+<li>Give every guest a receipt that shows the address, the dates and the levy. In Glasgow, for example, a guest who claims the levy back has to give the council proof of the overnight stay.</li>
+<li>If a booking site takes the money, look at the price it shows the guest and find out whether it collects the levy or you do.</li>
+<li>Write down, for each booking, the price of the accommodation and the levy. It makes the return to the council easier.</li>
+</ol>
+{not_said(SL, "The pages we read")}"""
+sl_faq = [
+    ("Do I have to show the visitor levy as a separate line on the bill?", "In Scotland, no. VisitScotland's FAQs for accommodation providers (version 2, August 2026) say you are not required to display the levy as a separate item, but you may choose to do so. Stirling Council says it is up to accommodation providers whether to list the levy as a separate line, but that it must be included in the final price advertised and cannot be added afterwards."),
+    ("Does the advertised price have to include the visitor levy?", "In Scotland, yes. VisitScotland's FAQs say that, legally, the total price shown to visitors at the time of booking must always include the visitor levy. In Wales, the Welsh Government says you should update your advertising to show you charge levy fees, and that bookings should show the added levy fees, the price of the stay and the total booking cost."),
+    ("Does the price on Airbnb or Booking.com have to include the levy?", "In Scotland, VisitScotland's FAQs say visitors must be clearly informed at the point of booking that the total price includes the visitor levy, and that the accommodation provider always remains the liable person even when a third-party platform is involved. In Wales, the Welsh Government says your booking platform may help you add levy fees on your bookings, and to check with them for details."),
+    ("Is VAT charged on the visitor levy?", "For a VAT-registered host in Scotland, VisitScotland's FAQs say the levy itself is subject to VAT and the VAT element must be shown clearly on invoices and receipts. In Wales, the Welsh Government says VAT applies to the total amount guests pay for their stay, including Visitor Levy if you pass its costs on. Ask HMRC or an accountant about your own case."),
+    ("Can I absorb the levy instead of charging the guest?", "Yes, but you still owe it. Edinburgh's guide says whether or not to pass on the amount is a matter for accommodation providers to decide. The Welsh Government says that if you absorb the levy you keep the same prices and do not add any levy fees, but you are still responsible for paying the levy."),
+    ("Do I refund the levy if a guest cancels?", "In Wales, the Welsh Government says that if you charge the levy in advance you should refund your visitors if they cancel their booking or do not show up. In Scotland, VisitScotland's FAQs say that if you refund the levy in full, including VAT, because of a cancellation or no-show, you do not need to pay VAT to HMRC on the refunded amount."),
+]
+guide("showing-the-visitor-levy-in-your-prices/", "Showing the visitor levy in your prices, on booking sites and on the bill",
+      "Plain guide for holiday let hosts in Scotland and Wales: how the visitor levy must be shown in the price a guest sees when booking, on booking sites and on the bill, with the official wording.",
+      sl_body, sl_faq, SL["sources"])
 
 # ---------- Sitemap ----------
 urls = [""] + [p for p, _ in ALL_PAGES]

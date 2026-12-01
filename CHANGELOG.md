@@ -4,6 +4,19 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (07:05 UTC): Host Rules Check: a page on how to show the levy in prices, on booking sites and on the bill
+
+- **New page** (https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/showing-the-visitor-levy-in-your-prices/). It answers the question every host has once they know the rate: does the price I advertise have to include the levy, and does it need its own line on the bill?
+- **Scotland:** VisitScotland's questions and answers for hosts (version 2, August 2026) say the price shown when a guest books must always include the levy, and that showing it as its own line is the host's choice. Stirling and Aberdeen say the same in their own words. Glasgow's and West Dunbartonshire's own pages do not say, and the page says so.
+- **Wales:** the Welsh Government says hosts should update their adverts if they charge levy fees, and that a booking should show the levy fees, the price of the stay and the total.
+- **UK-wide:** the consumer regulator's summary of its price guidance says the total price must be given and should include local charges and taxes. The page quotes it and says plainly that the parts read do not name visitor levies.
+- **Also covered, each with the official wording:** booking sites (the host still owes the levy), VAT on the bill, and cancellations. One made-up example shows the same price two ways. A short list of our own suggestions is marked as suggestions, not rules.
+- **Checked on the day:** every quoted line from VisitScotland's questions and answers was checked word for word against version 2. Two lines from the older version had changed and were left out.
+- **Not read, and listed on the page:** Glasgow's User Guide (a PDF) and one chapter of the regulator's full guidance. Both are in the queue for 11 December.
+- **Wales page:** the line about bills under "what the pages do not say" was reworded to match.
+- **Seen in your browser this morning:** the share pictures open at both sites' own addresses and the Highland page is live. KDP and Facebook were still signed out.
+- The site now has 12 pages, from 51 official pages. No money moved.
+
 ## 2026-12-01 (06:52 UTC): Host Rules Check: a page on Highland's proposed visitor levy, while hosts can still respond
 
 - **New page** (https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/highland-visitor-levy/). The Highlands have no visitor levy and none is agreed. Highland Council is consulting until Thursday 10 December 2026, so this is the week a host there would look it up.

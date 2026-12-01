@@ -316,6 +316,48 @@
       "page_date": "Published 19 February 2024",
       "read": "2026-12-01",
       "how_read": "read by the lab's page reader"
+    },
+    "wales_covering": {
+      "url": "https://www.gov.wales/covering-visitor-levy-costs-and-refunding-your-guests",
+      "name": "Welsh Government: Covering Visitor Levy costs and refunding your guests",
+      "page_date": "First published 15 September 2026, last updated 15 September 2026",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader"
+    },
+    "wales_vat": {
+      "url": "https://www.gov.wales/applying-vat-visitor-levy",
+      "name": "Welsh Government: Applying VAT to Visitor Levy",
+      "page_date": "First published 15 September 2026, last updated 15 September 2026",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader"
+    },
+    "vs_faq_v2": {
+      "url": "https://support.visitscotland.org/binaries/content/assets/bsh/2026/09/visitor-levy-faqs-version-2-aug-2026.pdf",
+      "name": "VisitScotland: Visitor Levy FAQs for Accommodation Providers (PDF)",
+      "page_date": "Version 2, August 2026",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader"
+    },
+    "vs_la_guidance": {
+      "url": "https://www.visitscotland.org/binaries/content/assets/dot-org/pdf/tourism-and-events-industry/visitor-levy-guidance.pdf",
+      "name": "VisitScotland: Guidance on the Visitor Levy for Local Authorities (PDF)",
+      "page_date": "October 2025",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader"
+    },
+    "cma_summary": {
+      "url": "https://www.gov.uk/government/publications/price-transparency-cma209/providing-clear-and-accurate-information-about-prices-summary",
+      "name": "Competition and Markets Authority: Providing clear and accurate information about prices, summary",
+      "page_date": "Updated 7 January 2026",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader"
+    },
+    "cma_209": {
+      "url": "https://www.gov.uk/government/publications/price-transparency-cma209",
+      "name": "Competition and Markets Authority: Price transparency guidance (CMA209), where the full guidance is published",
+      "page_date": "Published 18 November 2025, last updated 7 January 2026",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader"
     }
   },
   "scotland_overall": {
@@ -398,7 +440,15 @@
       "refund_route": "these individuals must still pay the levy upfront and reclaim the levy from the Council.",
       "platform": "The levy will be reported and remitted via visitorlevy.scot, which accommodation providers can sign up to now.",
       "not_legal_advice": "does not constitute legal advice and does not have legal status.",
-      "penalties": "Accommodation providers who fail to comply may be subject to penalties."
+      "penalties": "Accommodation providers who fail to comply may be subject to penalties.",
+      "no_billing_rules": "At the time of publication no regulations on billing have been made.",
+      "consumer_law": "Businesses should also consider relevant consumer legislation.",
+      "ota_calc": "some Online Travel Agents (OTAs) also provide levy calculation as part of their services",
+      "liable_fragment": "remains the liable person",
+      "absorb_option": "Not charge the visitor and pay on their behalf",
+      "cancel_refund": "the business should refund the visitor levy to the visitor and not remit it to the local authority",
+      "ota_no_agreement": "there is no agreement in place to allow the OTA to pay the visitor levy directly to the local authority",
+      "ota_commission": "commission or service charges often apply"
     },
     "covered": [
       "hotels",
@@ -460,7 +510,8 @@
     ],
     "still_to_read": [
       "The council's penalty framework, approved on 26 May 2026, which sets the penalty amounts. The council's guide says the agreed penalties are on the council's website."
-    ]
+    ],
+    "price_shown_note": "The council's guide gives this wording as VisitScotland's guidance, not as a rule of its own."
   },
   "glasgow": {
     "_read": "2026-12-01",
@@ -517,7 +568,8 @@
     ],
     "still_to_read": [
       "The council's 'User Guide for Accommodation Providers', a PDF linked from its main visitor levy page."
-    ]
+    ],
+    "price_display": "not stated on the council's page for accommodation providers, read again in a browser on 2026-12-01 for this point; the page points to a User Guide (PDF) not yet read"
   },
   "aberdeen": {
     "_read": "2026-12-01",
@@ -726,7 +778,8 @@
       "keep": "In West Dunbartonshire 1.5% of levy funds collected will be reimbursed to accommodation providers.",
       "refund_route": "Individuals in these categories will need to pay the levy and request reimbursement from the Council.",
       "penalties": "Accommodation providers who fail to comply may be subject to penalties.",
-      "decided": "A Council committee decision was taken to introduce a West Dunbartonshire Visitor Levy on 12 November 2025."
+      "decided": "A Council committee decision was taken to introduce a West Dunbartonshire Visitor Levy on 12 November 2025.",
+      "before_vat_full": "The levy will be charged before VAT and will not be charged on extras like parking, meals, drinks or transport"
     },
     "timeline": [
       {
@@ -762,7 +815,8 @@
       "A deadline for registering.",
       "How long records must be kept.",
       "Penalty amounts."
-    ]
+    ],
+    "price_display": "not stated on the council's main page or its page for businesses, both read again on 2026-12-01 for this point"
   },
   "wales": {
     "_read": "2026-12-01",
@@ -779,7 +833,9 @@
       "wales_overview",
       "wales_register",
       "wales_register_overview",
-      "wales_fail_register"
+      "wales_fail_register",
+      "wales_covering",
+      "wales_vat"
     ],
     "lower_rate_pence": 75,
     "higher_rate_pence": 130,
@@ -829,7 +885,20 @@
       "daily_sum": "£10 × 3 premises × 30 days = £900 penalty to pay",
       "further": "If you fail to register within those 30 days, you’ll get a further £1000 penalty per premises.",
       "example_total": "In total, Leopold now must pay a £4200 penalty (£300 + £900 + £3000 = £4200).",
-      "pay_penalty": "You must pay your penalty within 30 days."
+      "pay_penalty": "You must pay your penalty within 30 days.",
+      "advertise": "You should update your advertising to show you charge levy fees.",
+      "bookings_show_intro": "Your bookings should show the:",
+      "absorb_intro": "If you absorb the levy, you:",
+      "still_responsible": "But you are still responsible for paying the levy.",
+      "raise_prices": "You can raise your prices to cover the levy you must pay.",
+      "platform": "Your booking platform, such as Airbnb or Booking.com, may help you add levy fees on your bookings.",
+      "platform_check": "Check with them for more details.",
+      "vat_turnover": "The levy counts towards your taxable turnover for VAT.",
+      "vat_total": "VAT applies to the total amount guests pay for their stay.",
+      "vat_includes": "This includes Visitor Levy if you pass its costs on to your guests.",
+      "vat_returns": "You must not include your VAT (Value Added Tax) on your Visitor Levy returns.",
+      "refund_intro": "If you charge the levy in advance, you should refund your visitors if they:",
+      "no_refund_after": "If the stay has happened, you do not have to refund your guests."
     },
     "lower_rate_places": [
       "a tent on a camping pitch (including temporary ones for events and festivals)",
@@ -874,7 +943,7 @@
     "official_pages_do_not_say": [
       "Penalty amounts and interest for late levy returns. The guide says guidance on penalties and fines is being prepared.",
       "Whether a council can add to the rate.",
-      "Whether the levy must be shown on the guest's bill.",
+      "Whether the levy must be its own line on the guest's bill or receipt. The Welsh Government page says what a booking should show, which is on our page about showing the levy in your prices.",
       "Which details you are asked for when you register."
     ],
     "still_to_read": [
@@ -897,6 +966,19 @@
     "no_need_to_register": [
       "you do not take bookings for the accommodation (such as friends or family staying for free)",
       "you're no longer taking bookings for overnight stays"
+    ],
+    "bookings_should_show": [
+      "added levy fees",
+      "price of the stay",
+      "total booking cost"
+    ],
+    "if_you_absorb": [
+      "keep the same prices",
+      "do not add any levy fees"
+    ],
+    "refund_if": [
+      "cancel their booking",
+      "do not show up"
     ]
   },
   "cardiff": {
@@ -1135,6 +1217,65 @@
       "Which documents or safety checks are needed.",
       "The penalty for not registering.",
       "Who will run the register."
+    ]
+  },
+  "showing_the_levy": {
+    "_read": "2026-12-01. The VisitScotland FAQs were read in version 2 (August 2026); each line under quotes was checked word for word against that version. The CMA's summary page was read in full; of the full guidance (the copy dated 18 November 2025) only the parts up to chapter 4 could be opened.",
+    "sources": [
+      "vs_faq_v2",
+      "vs_la_guidance",
+      "visitscotland",
+      "edin_guide",
+      "glasgow_providers",
+      "aberdeen_main",
+      "stirling_details",
+      "stirling_providers",
+      "wdc_main",
+      "wdc_businesses",
+      "wales_covering",
+      "wales_vat",
+      "cma_summary",
+      "cma_209"
+    ],
+    "quotes": {
+      "faq_total": "The total price, inclusive of the levy, must always be shown at the point of booking.",
+      "faq_format": "The legislation does not prescribe a specific format for displaying the levy.",
+      "faq_legally": "Legally, the total price shown to visitors at the time of booking must always include the visitor levy.",
+      "faq_separate": "You are not required to display the levy as a separate item, but you may choose to do so.",
+      "faq_terms": "Your terms and conditions, invoices, and receipts should make clear that the levy is included in the total price.",
+      "faq_update": "Update your website, advertising, and promotional materials to indicate that the levy applies.",
+      "faq_vat": "This means the levy itself is subject to VAT, and the VAT element must be shown clearly on invoices and receipts.",
+      "faq_turnover": "However, the levy still counts towards your taxable turnover.",
+      "faq_liable": "The accommodation provider always remains the liable person for the visitor levy, even when a third-party platform (such as Airbnb, Booking.com, or Vrbo) is involved.",
+      "faq_informed": "In all cases, visitors must be clearly informed at the point of booking that the total price includes the visitor levy.",
+      "faq_third_party_price": "The total price shown to the visitor at the time of booking must always include the levy.",
+      "faq_collect_later": "Where the third party does not include the levy in the overall package cost, the accommodation provider can collect the levy at check-in or check-out.",
+      "faq_commission": "The Act does not stipulate whether commission is included, and therefore commission may or may not be included in the accommodation portion",
+      "faq_listings": "Listings should clearly state whether the levy is included in the advertised price or if it will be collected separately (at booking or on arrival).",
+      "faq_refund_vat": "If you refund the levy to the visitor in full (including VAT) because of a cancellation or no-show, you do not need to pay VAT to HMRC on the refunded amount.",
+      "faq_duplicate": "If a visitor pays the levy more than once, the duplicate payment should be refunded.",
+      "la_dmcc": "consideration must be given to the interplay with the Digital Markets, Competition and Consumers Act 2024",
+      "la_no_billing_rules": "At the time of publication no regulations on billing have been made.",
+      "cma_total": "In the invitation to purchase, you must give the customer the total price of the product.",
+      "cma_invitation": "When you tell a customer about a product and its price, this will normally be an ‘invitation to purchase’.",
+      "cma_mandatory": "The total price should normally include any unavoidable or ‘mandatory’ charges.",
+      "cma_separately": "Providing them separately will not normally be enough to comply with the law.",
+      "cma_local": "Always include mandatory local charges (like resort fees) and taxes in the invitation to purchase.",
+      "cma_pay_locally": "give them clear ‘pay now’ / ‘pay locally’ amounts in addition to the overall total",
+      "cma_list_fragment": "local taxes, resort fees and other unavoidable charges that become payable on arrival or departure at hotels",
+      "cma_not_law": "This Guidance is not intended to be a substitute for, or definitive interpretation of, the law",
+      "cma_doubt": "If you are in any doubt about what you need to do, read the full guidance or seek independent legal advice."
+    },
+    "official_pages_do_not_say": [
+      "Whether the levy must be its own line on a bill or receipt in Wales. The Welsh Government page says what a booking should show.",
+      "What Glasgow City Council and West Dunbartonshire Council themselves ask for. Neither council's web page for businesses says how to show the levy in a price.",
+      "Whether the CMA's guidance names visitor levies. The parts we read speak of local taxes and local charges, and do not use the words visitor levy.",
+      "Any rule about a sign or notice at the property.",
+      "How VAT works when an exempt guest gets the levy back. VisitScotland's FAQs say details will come in a later version."
+    ],
+    "still_to_read": [
+      "Glasgow City Council's User Guide for Accommodation Providers, a PDF linked from its page for accommodation providers.",
+      "The chapter of the CMA's full guidance on local charges and taxes. It would not open for our page reader."
     ]
   }
 }

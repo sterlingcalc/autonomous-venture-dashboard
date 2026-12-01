@@ -206,6 +206,7 @@ ALL_PAGES = [
     ("vat-and-the-visitor-levy/", "VAT and the visitor levy: is there VAT on it, and does it count towards the threshold?"),
     ("visitor-levy-exemptions-and-refunds/", "Visitor levy exemptions and refunds: who does not pay, place by place"),
     ("visitor-levy-long-stays-and-night-limits/", "Long stays and the visitor levy: limits on nights, place by place"),
+    ("visitor-levy-cancellations-no-shows-and-refunds/", "Cancelled bookings, no-shows and guests who will not pay the visitor levy"),
     ("visitor-levy-records-and-returns/", "Visitor levy records and returns: what to keep and when to send it"),
     ("registering-for-the-visitor-levy/", "Registering for the visitor levy: where, when and how, place by place"),
     ("visitor-levy-wording-for-hosts/", "Visitor levy wording for your listing, booking confirmation and receipt"),
@@ -1514,6 +1515,7 @@ home = f"""<h1>Does my place charge a visitor levy?</h1>
 <a href="airbnb-booking-com-vrbo-visitor-levy/"><b>Airbnb, Booking.com and Vrbo</b>What each company's own help page says it does about the levy, and what you must still do yourself.</a>
 <a href="visitor-levy-exemptions-and-refunds/"><b>Exemptions and refunds</b>Who does not pay, who pays first and claims it back, place by place.</a>
 <a href="visitor-levy-long-stays-and-night-limits/"><b>Long stays and limits on nights</b>Where the levy stops after a number of nights, where it runs for the whole stay, and the 31-night rule in Wales.</a>
+<a href="visitor-levy-cancellations-no-shows-and-refunds/"><b>Cancellations, no-shows and refusals</b>What happens to the levy when a booking is cancelled, a guest does not turn up, or a guest will not pay it.</a>
 <a href="registering-for-the-visitor-levy/"><b>Registering, place by place</b>Where a host signs up, when each council opens registration, which sign-in to use and what happens next.</a>
 <a href="visitor-levy-records-and-returns/"><b>Records and returns</b>What to keep, how long, and when each return is due. With a free record sheet.</a>
 <a href="visitor-levy-penalties/"><b>Penalties, place by place</b>What each council and the Welsh Revenue Authority say happens if you register late, miss a return or get the levy wrong.</a>
@@ -3524,7 +3526,7 @@ rr_body = f"""<h1>Visitor levy records and returns: what to keep and when to sen
 <p><b>If there were no stays.</b> {VSF}: "{e(RQ["vs2_nil"])}" {AB_C} the same: "{e(AQ["nil_return"])}"</p>
 <p><b>If you are shut for a season.</b> {VSF}: "{e(RQ["vs2_closed"])}"</p>
 <p><b>If a guest does not turn up.</b> {VSF}: "{e(RQ["vs_faq_no_show"])}" And: "{e(RQ["vs2_cancel_return"])}" Edinburgh's guide says: "{e(RQ["edin_not_payable"])}"</p>
-<p><b>If a guest stays and will not pay the levy.</b> {VSF}: "{e(RQ["vs2_refusal"])}"</p>
+<p><b>If a guest stays and will not pay the levy.</b> {VSF}: "{e(RQ["vs2_refusal"])}" There is more on <a href="../visitor-levy-cancellations-no-shows-and-refunds/">cancelled bookings, no-shows and guests who will not pay</a>.</p>
 <p><b>Signing up.</b> The FAQs say registering on the national service asks for:</p>
 {ul(RR["vs_registration_asks_for"])}
 <p><b>If you own a holiday home on a park and sublet it.</b> {VSF}: "{e(RQ["vs2_park_owner"])}"</p>
@@ -3625,6 +3627,79 @@ rr_faq = [
 guide("visitor-levy-records-and-returns/", "Visitor levy records and returns: what hosts must keep and send, place by place",
       "What records a holiday let host must keep for the visitor levy, how long to keep them and when returns are due in Edinburgh, Glasgow, Aberdeen, Stirling, West Dunbartonshire and Wales. Free record sheet.",
       rr_body, rr_faq, RR["sources"], RR_JS)
+
+# ---------- Cancelled bookings, no-shows and guests who will not pay ----------
+# Nothing new is read for this page: every quoted line is held under its own place or under VisitScotland's FAQs.
+CN = facts["cancellations"]
+assert all(k in SOURCES for k in CN["sources"])
+_vsq = a("vs_faq_v2", "questions and answers for accommodation providers")
+cn_body = f"""<h1>Cancelled bookings, no-shows and guests who will not pay: what happens to the visitor levy</h1>
+<p class="lead">The visitor levy is on a stay that takes place. So a booking that is cancelled, or a guest who never arrives, leaves no levy to pay, and any levy you took in advance goes back to the guest. A guest who stays and then will not pay is a different matter: the council still looks to you. This page gathers what the official pages say, as read on {CHECKED}.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>What happened</th><th>Scotland</th><th>Wales</th></tr></thead>
+<tbody>
+<tr><td><b>Cancelled or no-show, and you had taken the levy</b></td><td>Give the levy back to the guest. Do not pay it to the council</td><td>Give back what you collected for the levy</td></tr>
+<tr><td><b>Cancelled or no-show, and no levy was taken</b></td><td>Nothing to do</td><td>No levy on the stay</td></tr>
+<tr><td><b>The guest stayed and will not pay the levy</b></td><td>You still owe it to the council</td><td>You still owe it</td></tr>
+<tr><td><b>The guest stayed, and you later give them money back</b></td><td>Glasgow says the levy still applies. Ask your own council</td><td>You do not have to give the levy back</td></tr>
+</tbody></table></div>
+<p>The table is our summary. The official wording is below, place by place. Only Edinburgh's levy was in force on {CHECKED}.</p>
+<h2 id="scotland">Scotland: a booking that is cancelled, or a guest who does not turn up</h2>
+<p>VisitScotland's {_vsq} (version 2, August 2026) say: "{e(RQ["vs_faq_no_show"])}"</p>
+<p>They also say: "{e(RQ["vs2_cancel_return"])}"</p>
+<ul>
+<li><b><a href="../edinburgh-visitor-levy/">Edinburgh</a>.</b> The City of Edinburgh Council's {a("edin_guide", "guide for accommodation providers")} repeats VisitScotland's guidance for a booking paid in advance that is then cancelled: "{e(EQ["cancel_refund"])}".</li>
+<li><b><a href="../glasgow-visitor-levy/">Glasgow</a>.</b> The council's {a("glasgow_user_guide", "User Guide")} (October 2025) says: "{e(GQ["ug_cancel"])}" And: "{e(GQ["ug_cancel_unpaid"])}"</li>
+<li><b><a href="../aberdeen-visitor-levy/">Aberdeen</a>.</b> The council's {a("aberdeen_faq", "questions and answers")} (14 September 2026) say: "{e(AQ["faq_cancel"])}"</li>
+<li><b><a href="../stirling-visitor-levy/">Stirling</a>.</b> The council's {a("stirling_providers_pdf", "Information for Accommodation Providers")} (V2, July 2026) says: "{e(SQ["ip_cancel"])}" Its {a("stirling_visitors", "Information for Visitors")} page tells guests the same: "{e(SQ["vis_cancel"])}"</li>
+<li><b><a href="../west-dunbartonshire-visitor-levy/">West Dunbartonshire</a>.</b> We hold no line from the council on cancelled bookings. Go by VisitScotland's questions and answers above, and ask the council before {day(WD["start"])}.</li>
+</ul>
+<h2 id="wales">Wales: a booking that is cancelled, or a guest who does not turn up</h2>
+<p>The Welsh Government's page on {a("wales_covering", "covering Visitor Levy costs and refunding your guests")} says: "{e(WAQ["refund_intro"])}" {e(WA["refund_if"][0])} or {e(WA["refund_if"][1])}.</p>
+<p>The Welsh Revenue Authority's technical guidance, in its part on {a("wales_levy_tech_refunds", "refunding Visitor Levy")}, says that where a host collected an amount for the levy before the stay and the stay does not happen, "{e(WAQ["lt_cancel_refund"])}"</p>
+<p>Cardiff's levy starts on {day(CA["start"])}. No Welsh council was charging a levy on {CHECKED}.</p>
+<h2 id="non-refundable">A booking that is not refundable</h2>
+<p>Many hosts sell a cheaper rate that is not refundable, or keep a deposit when a guest cancels late. The levy is treated apart from the rest.</p>
+<p><b>Wales says so in terms.</b> The line above ends "whether or not other elements of the booking are partially or non-refundable". So the amount collected for the levy goes back even where you keep the rest.</p>
+<p><b>Scotland.</b> None of the lines above makes an exception for a booking that is not refundable. Stirling's says no levy is due "if the visitor has not stayed overnight", and Glasgow's gives as its reason that "the guest has not resided in the accommodation". As we read those lines, the levy part goes back to the guest even where your terms let you keep the price of the room. That is our reading and not a council's ruling: ask your own council if a case is not clear.</p>
+<h2 id="will-not-pay">A guest who stays and will not pay the levy</h2>
+<p>In Scotland the council looks to the host. VisitScotland's questions and answers say: "{e(RQ["vs2_refusal"])}"</p>
+<ul>
+<li><b>Glasgow.</b> The User Guide says a refusal may happen where someone tries to buy a stay at the door and not in advance: "{e(GQ["ug_refusal"])}"</li>
+<li><b>Stirling.</b> The council's Information for Accommodation Providers says: "{e(SQ["ip_refusal"])}" {ST_C} too: "{e(SQ["host_pays_if_not_charged"])}"</li>
+<li><b>Wales.</b> There the host owes the levy from the start and chooses whether to pass it on. {WG}: "{e(WAQ["pass_on"])}" The technical guidance, in its part on {a("wales_levy_tech_who_pays", "who pays the levy")}, says: "{e(WAQ["lt_civil"])}"</li>
+</ul>
+<p>So the choice those pages give you is the same in each: turn the booking away before the stay, or let the guest stay and pay the levy yourself. A page you can send to a guest who asks why it is on the bill is here: <a href="../visitor-levy-explained-for-guests/">the visitor levy on your bill</a>.</p>
+<h2 id="refund-after-stay">A guest who stayed, and gets money back afterwards</h2>
+<p>A guest complains about the heating and you give back a night's money. Does the levy come back too?</p>
+<ul>
+<li><b>Glasgow.</b> The User Guide says: "{e(GQ["ug_refund_stay"])}"</li>
+<li><b>Aberdeen.</b> The council's questions and answers say: "{e(AQ["faq_refund_later"])}"</li>
+<li><b>Wales.</b> The Welsh Government's page says: "{e(WAQ["no_refund_after"])}"</li>
+</ul>
+<p>We hold no line on this from Edinburgh, Stirling or West Dunbartonshire. Ask the council.</p>
+<h2 id="paid-twice">A guest who paid the levy twice</h2>
+<p>It can happen when a booking site takes the levy and the guest is asked for it again on arrival. VisitScotland's questions and answers say: "{e(SLQ["faq_duplicate"])}" See <a href="../airbnb-booking-com-vrbo-visitor-levy/">Airbnb, Booking.com and Vrbo</a> for who collects what.</p>
+<h2 id="returns-and-vat">Your return, and VAT</h2>
+<p><b>The return.</b> A levy that was given back, or never collected because the stay did not happen, is left out: see the VisitScotland line near the top of this page. Edinburgh's guide says: "{e(RQ["edin_not_payable"])}" There is more on <a href="../visitor-levy-records-and-returns/">records and returns</a>.</p>
+<p><b>VAT in Scotland.</b> VisitScotland's questions and answers say: "{e(SLQ["faq_refund_vat"])}" This page is not tax advice. See <a href="../vat-and-the-visitor-levy/">VAT and the visitor levy</a>.</p>
+<h2 id="what-to-do">What to do</h2>
+<p>These are our own suggestions. No council has approved them.</p>
+{ul(CN["what_to_do"])}
+<h2 id="not-said">What the pages we read do not say</h2>
+<p>The official pages did not give these on {CHECKED}. We have not guessed them.</p>
+{ul(CN["pages_do_not_say"])}"""
+cn_faq = [
+    ("Do I pay the visitor levy on a cancelled booking?", "No. The levy is on a stay that takes place. Glasgow City Council's User Guide says that where a booking paid in advance is cancelled, the accommodation provider should refund the levy to the guest and not remit it to the council. Aberdeen's and Stirling's pages say the same, and so does the Welsh guidance."),
+    ("Is the visitor levy due if a guest does not turn up?", "No. Stirling Council's Information for Accommodation Providers says no-shows should be treated in the same way as cancellations, as no visitor levy is due if the visitor has not stayed overnight. VisitScotland's questions and answers say that if the visitor does not stay and no levy payment has been received, you do not need to take any action."),
+    ("Do I have to refund the visitor levy on a non-refundable booking?", "In Wales, yes: the technical guidance says the host must refund any levy amounts collected whether or not other elements of the booking are partially or non-refundable. In Scotland none of the council lines we read makes an exception for a non-refundable booking, so as we read them the levy part goes back to the guest. Ask your council if a case is not clear."),
+    ("What if a guest refuses to pay the visitor levy?", "If the stay takes place you still owe it. VisitScotland's questions and answers say the levy must always be paid to the local authority, regardless of the visitor's refusal to pay. Glasgow's User Guide says the provider could choose to cancel the booking or absorb the cost. In Wales the host owes the levy whether or not the guest pays."),
+    ("Do I put cancelled bookings on my visitor levy return?", "No. VisitScotland's questions and answers say that if the levy is refunded in full, or not collected because of a cancellation or no-show, you do not need to include it in your levy return."),
+    ("If I refund a guest who stayed, do I get the visitor levy back?", "Not in Glasgow: the council's User Guide says that if a visitor has stayed but is given a refund for the stay, the levy charge would still apply. Aberdeen's questions and answers say to keep clear records and follow its guidance once published. In Wales the Welsh Government's page says that if the stay has happened you do not have to refund your guests."),
+]
+guide("visitor-levy-cancellations-no-shows-and-refunds/", "Visitor levy on cancelled bookings, no-shows and refusals to pay",
+      "What happens to the visitor levy when a booking is cancelled, a guest does not turn up, a booking is non-refundable, or a guest will not pay: what each council's pages and the Welsh guidance say.",
+      cn_body, cn_faq, CN["sources"])
 
 # ---------- Dates page, with a calendar file for each place ----------
 # Every date here is taken from facts.json. A date goes into a calendar file only when an official page gives it as a day.

@@ -15,7 +15,9 @@ All money figures in GBP. Newest first.
 - **Honest selling.** The box says the book is ours, that it was written with the help of AI, that it is not legal advice and that the site stays free. The link is a plain one: the build stops if an address carries a referral or tracking tag. It never goes on a page written for tenants or on the two sales pages.
 - **Tried** in a test browser with pretend Amazon addresses, at phone size, PC size and in the dark look, then built again with the real settings. Seven checks added (`python3 tools/books.test.py`).
 - **Also ready:** a draft of the dashboard card and Venture Guide for the book business (under `next_business.venture_card_draft` in `hq-state.json`), to be added the day the first book is live.
-- **Checks read:** the buying path check last passed at 18:35 UTC on both sites; the sales check at 19:01 UTC showed no orders. The evening page view count is the starting line for the advert tests, which begin on 2 December.
+- **Checks read:** the buying path check last passed at 18:35 UTC on both sites. The sales check, started by hand at 20:40 UTC, showed no orders in either Stripe account.
+- **Starting figures before the adverts begin on 2 December.** GitHub skipped the 20:40 UTC page view count, so it was started by hand (about 20:48 UTC). Pages opened so far, not people: Fair Notice 114 (17 on its sales page), Job Rights Check 189 (10 on its sales page), Host Rules Check 125, Venue Duty Check 13. Buy button and free sample: 0 presses on both sales pages.
+- **Home screen.** The summary at the top still gave the morning's figures, with the lab capital as it was before the third website address was bought. It now gives tonight's: £500.00 put in, £12.60 spent, £487.40 left.
 - The rules are in `CLAUDE.md` under "Books on Amazon".
 
 ## 1 December 2026, about 20:13 UTC

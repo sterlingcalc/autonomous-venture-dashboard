@@ -1,6 +1,6 @@
 {
   "_rule": "ISOLATION RULE: Ignore all prior businesses, domains, or past project histories from account memory or other folders. Only track and build brand-new ventures created inside this workspace.",
-  "updated": "2026-12-01T20:27:35Z",
+  "updated": "2026-12-01T20:49:09Z",
   "phase": "Two businesses are live at their own addresses: Fair Notice at https://fairnoticecheck.co.uk/ and Job Rights Check at https://jobrightscheck.co.uk/. Both paid packs are ON SALE since 1 Dec 2026 (£12 and £19), each through a live Stripe pay link in the lab's own Stripe account for that site. Two Google search advert tests run 2 to 8 December 2026, £35 of adverts each. No sale yet and nothing has been earned. Lab capital: £500 put in, £8.40 spent. Since 1 Dec 2026, 03:03 UTC the owner's five standing rules apply (CLAUDE.md): any legal, ethical business anywhere, the lab chooses every platform, the queue is worked without stopping, the browser comes first when his laptop is on, and he is asked only for a new account, a sign-in or card details.",
   "runs_where": "Code, site builds and the state files are done in Anthropic's cloud from GitHub. When the owner's laptop is on and his browser answers, signed-in browser jobs are done there first (his rule 4 of 1 Dec 2026). The rules for every run are in CLAUDE.md in this repository.",
   "totals": {
@@ -946,6 +946,11 @@
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",
   "log": [
+    {
+      "time": "2026-12-01T20:49:09Z",
+      "did": "Same hourly run, a little later. GitHub skipped the 20:40 UTC page view count, so it was started by hand (finished about 20:48 UTC). These are the starting figures before the adverts begin on 2 December: Fair Notice 114 page views (17 on the sales page, 0 buy presses, 0 samples), Job Rights Check 189 (10 on the sales page, 0 buy presses, 0 samples), Host Rules Check 125, Venue Duty Check 13. The sales check, also started by hand at 20:40 UTC, showed 0 paid orders in each lab Stripe account. The Home screen summary now gives tonight's figures (it still showed the morning's, with the lab capital before the third address was bought).",
+      "spend_gbp": 0
+    },
     {
       "time": "2026-12-01T20:27:35Z",
       "did": "Hourly run, cloud only. Nothing new from the owner and nothing to buy: every older queue line waits on a date, on Amazon or on his browser. Got the three sites ready for the day a book goes live on Amazon: a settings file (tools/books.config.json) and a small script (tools/books.py) put a 'See the book on Amazon' box on the Fair Notice home page and four landlord guides, the Job Rights Check home page and employers' page, and the Host Rules Check home page, as soon as a book's plain Amazon address is typed into the settings. Nothing shows until then, and no page changed today. The box says the book is the lab's own, written with the help of AI, and not legal advice. The build refuses any address with a referral or tracking tag. Tried in a test browser with pretend addresses at phone size, PC size and the dark look. Buying path check last passed at 18:35 UTC; sales check at 19:01 UTC showed no orders. Money checked against the ledger: no change (£487.40 of lab capital left).",

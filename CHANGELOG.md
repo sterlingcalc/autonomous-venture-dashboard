@@ -4,6 +4,16 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 11:30 UTC: hourly run. Both sales pages: buying set out step by step, and one thing needed from you
+
+- **One thing for you** (under "Needs your input", answered in Claude): **what name, postal address and contact email should buyers see on the two sales pages?** The official rules on selling online, read today on legislation.gov.uk and GOV.UK, say a seller's website must show the seller's name, the address they are based at and an email address. The pages show none of them yet, and the adverts start tomorrow. These are your own details, so the lab cannot pick them. A box headed "Who you are buying from" is built on both pages and stays hidden until you answer. This is what the official pages say, not legal advice.
+- **If you would rather not show a home address,** say so. The lab will price a business address to pay for from the lab capital. The pages read today did not say whether such an address meets the rule, so the lab will not tell you that it does.
+- **Changed on both sales pages, before the adverts start:** "How buying works" now lists the three steps of buying (press the button, pay on Stripe's page, download), says that £12 or £19 is the whole price with nothing added for tax or delivery, and says you do not have to give a reason to get your money back within 14 days. GOV.UK asks online sellers to list the steps of an order and to give the total price. The 14-day promise itself has not changed.
+- **Checked: the saved keys still open both packs.** The locked files were built again this morning. From the cloud, without showing the keys, each saved key opened its pack as it is on the site: the landlord pack (24 files and the PDF copy) and the employer kit (19 files and the PDF copy). Still not proven: a real payment going through to the download page.
+- **Automatic checks read:** 0 sales in either lab Stripe account at 10:34 UTC. The buying path check passed at 10:29 UTC, and again here on a local copy after the change. Link check and page view count passed. GitHub ran the sales check at 07:45 and 10:34, not every 15 minutes, so a first sale could take two or three hours to show on the dashboard.
+- **Budget:** read from the ledger at the start. £491.60 of lab capital left (£200 in reserve), growth budget £0.00. The state file agreed. Spend this run: £0.00.
+- No new replies from you. The laptop's browser and Host Rules Check were left to the thread that is running the queue.
+
 ## 2026-12-01 11:26 UTC: Host Rules Check, new page on registering
 
 - **Published "Registering for the visitor levy: where, when and how, place by place"** (page 29): https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/registering-for-the-visitor-levy/

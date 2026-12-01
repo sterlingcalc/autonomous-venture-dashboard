@@ -226,6 +226,13 @@ def _sample(site):
 """
 
 
+def _email(site):
+    """The contact address buyers write to. Each site has its own ('email' under the site in
+    tools/shop.config.json), made for buyers in the owner's own Cloudflare account and passed on to his inbox
+    (1 Dec 2026). Never his private address. Falls back to '_seller.email', then to nothing."""
+    return str(CFG[site].get("email") or (CFG.get("_seller") or {}).get("email") or "").strip()
+
+
 def _seller(site):
     """Who the buyer is paying: the seller's name, the address they are based at and a contact email address.
     The rules on selling online ask for all three (read on 1 Dec 2026: regulation 6 of the Electronic Commerce
@@ -234,7 +241,8 @@ def _seller(site):
     the project chat: '_seller' in tools/shop.config.json. 'trading_as' on each site is the name the site sells
     under. Never guess them, and never put his private email address there. Empty means nothing is shown."""
     s = CFG.get("_seller") or {}
-    name, address, email = (str(s.get(k) or "").strip() for k in ("name", "address", "email"))
+    name, address = (str(s.get(k) or "").strip() for k in ("name", "address"))
+    email = _email(site)
     if not (name or address or email):
         return ""
     trading = str(CFG[site].get("trading_as") or "").strip()
@@ -268,7 +276,7 @@ var F=__FILES__,STORE='__STORE__',box=document.getElementById('dl');
 function show(h){box.innerHTML=h;}
 function hex(h){var a=new Uint8Array(h.length/2);for(var i=0;i<a.length;i++)a[i]=parseInt(h.substr(i*2,2),16);return a;}
 function size(n){return n>1048576?(n/1048576).toFixed(1)+' MB':Math.round(n/1024)+' KB';}
-var HELP='<p>If you have paid and cannot get your files, reply to the receipt email from your payment and we will put it right or give you your money back.</p>';
+var HELP='<p>If you have paid and cannot get your files, __HELPWHO__ and we will put it right or give you your money back.</p>';
 var m=/[?&#]k=([0-9a-fA-F]{64})(?![0-9a-fA-F])/.exec(location.search+location.hash),k=m?m[1].toLowerCase():null,fresh=!!k;
 try{if(!k)k=localStorage.getItem(STORE);}catch(x){}
 if(!k){show('<div class="result warn"><p class="big">This page opens after you pay</p><p>You are sent here straight after paying, by a link that unlocks your files. This visit did not come from that link.</p>'+HELP+'<p><a href="../">See what is in the pack</a></p></div>');return;}
@@ -320,6 +328,9 @@ def build(site, page, base, checked):
     faq = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in t["faq"])
     kind = "kit" if "Kit" in c["name"] else "pack"
     label = f"Buy the {kind} for {pr}"
+    em = _email(site)
+    ask = (f'Email <a href="mailto:{e(em)}">{e(em)}</a> or reply to your payment receipt and ask.' if em else
+           "Reply to your payment receipt and ask.")
     body = f"""
 <h1>{e(t["h1"])}</h1>
 <p class="lead">{e(t["lead"].format(price=pr))}</p>
@@ -361,7 +372,7 @@ def build(site, page, base, checked):
 </ol>
 <ul>
 <li><b>{pr} is the whole price.</b> One payment. Nothing is added for tax or delivery, and nothing renews.</li>
-<li><b>Money back within 14 days</b> if it is not useful to you. Reply to your payment receipt and ask. You do not have to give a reason.</li>
+<li><b>Money back within 14 days</b> if it is not useful to you. {ask} You do not have to give a reason.</li>
 <li><b>Use it across your own {"lettings" if site == "fair-notice" else "business"}</b>, as often as you like. Please do not sell it on or share it publicly.</li>
 <li>This page and the files are in English.</li>
 </ul>
@@ -387,7 +398,10 @@ def build(site, page, base, checked):
 
     files = [{"file": "../" + d["file"], "name": d["name"], "type": d["type"], "bytes": d["bytes"], "label": d["label"], "hint": d["hint"]}
              for d in c["downloads"]]
-    js = DOWNLOAD_JS.replace("__FILES__", json.dumps(files)).replace("__STORE__", "shop-" + site)
+    em = _email(site)
+    who = (f'email <a href="mailto:{e(em)}">{e(em)}</a> or reply to your payment receipt' if em else
+           "reply to the receipt email from your payment")
+    js = DOWNLOAD_JS.replace("__FILES__", json.dumps(files)).replace("__STORE__", "shop-" + site).replace("__HELPWHO__", who)
     dbody = f"""
 <h1>Your {e(c["name"])}</h1>
 <div id="dl"><p>Getting your files ready.</p></div>

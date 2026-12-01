@@ -2059,6 +2059,36 @@
       "url": "https://www.acas.org.uk/providing-a-job-reference/if-you-get-a-bad-reference",
       "name": "Acas: if you get a bad reference",
       "page_date": "Last updated 1 October 2026"
+    },
+    "govuk_hol_booking": {
+      "url": "https://www.gov.uk/holiday-entitlement-rights/booking-time-off",
+      "name": "GOV.UK: holiday entitlement, booking time off",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_hol_leaving": {
+      "url": "https://www.gov.uk/holiday-entitlement-rights/taking-holiday-before-leaving-a-job",
+      "name": "GOV.UK: holiday entitlement, taking holiday before leaving a job",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_hol_pay": {
+      "url": "https://www.gov.uk/holiday-entitlement-rights/holiday-pay",
+      "name": "GOV.UK: holiday entitlement, holiday pay",
+      "page_date": "No date shown on the page"
+    },
+    "acas_hol_asking": {
+      "url": "https://www.acas.org.uk/checking-holiday-entitlement/asking-for-and-taking-holiday",
+      "name": "Acas: asking for and taking holiday",
+      "page_date": "Last updated 1 October 2026"
+    },
+    "acas_hol_carry": {
+      "url": "https://www.acas.org.uk/checking-holiday-entitlement/carrying-over-holiday",
+      "name": "Acas: carrying over holiday",
+      "page_date": "Last updated 1 October 2026"
+    },
+    "acas_hol_bank": {
+      "url": "https://www.acas.org.uk/checking-holiday-entitlement/bank-holidays-and-christmas",
+      "name": "Acas: bank holidays and Christmas",
+      "page_date": "Last updated 1 October 2026"
     }
   },
   "unfair_dismissal": {

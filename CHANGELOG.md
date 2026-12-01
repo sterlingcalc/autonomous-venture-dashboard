@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 1 Dec 2026, 23:43 UTC: Job Rights Check page on staff holiday requests
+
+- **New page for small employers:** [Managing staff holiday requests](https://jobrightscheck.co.uk/managing-staff-holiday-requests/). GOV.UK's and Acas's holiday pages were read today: the notice to ask for holiday, to refuse it and to set it at times such as Christmas, carrying over, bank holidays and paying untaken holiday when someone leaves.
+- A free tool shows the dates by which a worker should ask and an employer must refuse. GOV.UK adds one extra day to the notice rules and Acas does not: the page says so, and the tool uses the longer count. Our checklist is marked as ours.
+- Linked from the home page and every page's list. Proofread and tried at phone size.
+- Next for Job Rights Check: lay-offs and short-time working for small employers.
+
 ## 1 Dec 2026, 23:41 UTC: Fair Notice page on smoke and carbon monoxide alarms
 
 - **New page for landlords:** [Smoke and carbon monoxide alarms](https://fairnoticecheck.co.uk/smoke-and-carbon-monoxide-alarms/). The government's guidance on the alarm rules was read today: a smoke alarm on each storey, carbon monoxide alarms in living rooms with a fixed combustion appliance (not gas cookers) since 1 October 2022, the check on day one, records, repairs and the fine of up to £5,000.

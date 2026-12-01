@@ -535,6 +535,7 @@ ALL_PAGES = [
     ("fair-redundancy-process/", "A fair redundancy process: the steps for small employers"),
     ("settlement-agreements/", "Settlement agreements and protected conversations: a guide for small employers"),
     ("employee-references/", "Giving a reference for a former employee: what small employers can say"),
+    ("managing-staff-holiday-requests/", "Managing staff holiday requests: notice, refusing and carrying over"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -5755,6 +5756,120 @@ guide("employee-references/",
                     f'<a href="{SRC["acas_ref_say"]}" rel="noopener">what employers can say</a>, '
                     f'<a href="{SRC["acas_ref_cannot"]}" rel="noopener">if you cannot get a reference</a> and '
                     f'<a href="{SRC["acas_ref_bad"]}" rel="noopener">if you get a bad reference</a> (each last updated 1 October 2026). Checked on {RF_CHECKED}.</p>'))
+
+
+# ----- Guide: managing staff holiday requests -----
+# Facts: GOV.UK "Holiday entitlement" (booking time off, taking holiday before leaving a job, holiday pay) and Acas
+# "Checking holiday entitlement" (asking for and taking holiday, carrying over, bank holidays; each last updated
+# 1 October 2026), read at about 23:45 UTC on 1 December 2026. GOV.UK adds "plus 1 day" to the notice rules and Acas
+# does not: the tool uses GOV.UK's longer count and the page says so. Our list is ours.
+HR_CHECKED = "1 December 2026"
+HR_JS = DATE_JS + """
+(function(){
+var $=function(i){return document.getElementById(i);};
+$('hrgo').addEventListener('click',function(){
+  var d=parseDay($('hrdate').value),n=parseInt($('hrdays').value,10),out=$('hrout');
+  if(!d||!(n>0)){out.innerHTML='<div class="result warn"><div class="big">Please enter the first day off and how many days.</div></div>';return;}
+  out.innerHTML='<div class="result"><div class="big">The worker should ask by '+nice(addDays(d,-(2*n+1)))+'</div><ul>'+
+   '<li>That is '+(2*n+1)+' days before the first day off: twice the '+n+' day'+(n>1?'s':'')+' of leave, plus 1 day, as GOV.UK puts it.</li>'+
+   '<li>To refuse, GOV.UK says the employer must give as much notice as the leave asked for, plus 1 day: by <b>'+nice(addDays(d,-(n+1)))+'</b>.</li>'+
+   '<li>Acas gives the same rules without the extra day. A contract can set different notice.</li>'+
+   '<li>Our own count, in calendar days. For asking and refusing, the pages we read do not say whether to count working days or calendar days.</li></ul></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+"""
+g_hr = f"""
+<h1>Managing staff holiday requests: notice, refusing and carrying over</h1>
+<p class="lead">The law sets default notice rules for asking for holiday, refusing it and telling staff when to take it, unless a contract says otherwise. This page sets out what GOV.UK and Acas say, with a tool for the dates. For employers in England, Scotland and Wales. To work out how much holiday someone gets, use the <a href="../holiday-entitlement-calculator/">holiday entitlement calculator</a>.</p>
+<dl class="facts">
+<div><dt>Asking</dt><dd>At least twice the length of the leave</dd></div>
+<div><dt>Refusing</dt><dd>At least the length of the leave asked for</dd></div>
+<div><dt>Set times</dt><dd>Twice the length of the leave you require</dd></div>
+<div><dt>Contract</dt><dd>Can set different notice rules</dd></div>
+</dl>
+{shop.try_line(SITE_ID, "../")}
+
+<h2>The notice rules</h2>
+<ul>
+<li><b>Asking.</b> GOV.UK says the notice a worker gives should be "at least twice as long as the amount of leave a worker wants to take, plus 1 day". Acas says workers must ask "at least twice the number of days before as the amount they want to take off."</li>
+<li><b>Refusing.</b> GOV.UK says an employer that refuses must give "as much notice as the amount of leave requested, plus 1 day". Acas says the same without the extra day, and adds: "An employer should have a good business reason to refuse or cancel a holiday request."</li>
+<li><b>Setting when holiday is taken,</b> for example over Christmas. GOV.UK says the notice is "at least twice as long as the leave they want their staff to take", and the employer must tell the worker before that notice period begins.</li>
+<li><b>Contracts.</b> GOV.UK and Acas both say a contract, or what Acas calls a "relevant agreement", can set different notice.</li>
+<li><b>The two pages differ</b> on the extra day. Our tool uses GOV.UK's longer count, so it is on the safe side for both.</li>
+</ul>
+
+<div class="card" id="hr-tool">
+<h2 style="margin-top:0">Work out the notice dates</h2>
+<label for="hrdate">First day of the holiday</label>
+<input type="date" id="hrdate">
+<label for="hrdays">How many days of holiday</label>
+<input type="number" id="hrdays" min="1" step="1" inputmode="numeric">
+<button id="hrgo" type="button">Show the dates</button>
+<div id="hrout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h2>Carrying holiday over</h2>
+<ul>
+<li>Acas says: "If there's no relevant agreement, workers must take the 5.6 weeks' holiday entitlement during the leave year."</li>
+<li><b>Long-term sickness.</b> Acas says a worker on long-term sick leave can carry over up to 4 weeks, to be used within 18 months from the end of the leave year it was built up in.</li>
+<li><b>If you stopped them taking it,</b> Acas says they can carry over up to 4 weeks. After statutory leave, such as maternity leave, it says they must be allowed to carry holiday over.</li>
+<li><b>Irregular hours and part-year workers.</b> Acas says they can carry over up to 5.6 weeks in these cases.</li>
+<li>Acas suggests a policy that sets out clearly that workers will lose holiday they do not take.</li>
+</ul>
+
+<h2>Bank holidays</h2>
+<ul>
+<li>GOV.UK says: "Bank or public holidays do not have to be given as paid leave." Acas says an employer can include them in the 5.6 weeks' paid holiday.</li>
+</ul>
+
+<h2>When someone leaves</h2>
+<ul>
+<li>GOV.UK says: "Employers must pay for untaken statutory leave, even if the worker is dismissed for gross misconduct." It says this is the only time someone can be paid in place of taking statutory leave.</li>
+<li>Acas says the employer might ask the worker to take the holiday before they leave, during their notice.</li>
+<li><b>Rolled-up holiday pay.</b> GOV.UK says employers can use it for irregular-hours and part-year workers, but not for regular-hours workers. See the <a href="../holiday-pay-calculator/">holiday pay calculator</a>.</li>
+</ul>
+
+<h2>Our own checklist</h2>
+<p>No official page gives these steps. They are our own suggestions.</p>
+<ol>
+<li>Write a short holiday policy: how to ask, how much notice, busy times and carry-over.</li>
+<li>Tell staff early about any days you need them to take, such as Christmas.</li>
+<li>Answer each request in writing, with a reason if you refuse.</li>
+<li>Keep a record of what each person has booked and taken.</li>
+</ol>
+
+{shop.writing(SITE_ID, "../", "Acas says to follow your policy and tell staff early and clearly about holiday rules. The kit has no holiday policy or request form, but its staff tracker keeps each person's start date in one place, which is where holiday years and leaving dates begin.", ["Staff start dates tracker in Excel: who is protected, and from when"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>Whether to count</b> working days or calendar days when asking for or refusing holiday. For setting when holiday is taken, Acas says calendar days.</li>
+<li><b>Why GOV.UK and Acas differ</b> on the extra day. We have not read the regulations themselves.</li>
+</ul>
+"""
+faq_hr = [
+    ("How much notice must an employee give for holiday?",
+     "GOV.UK says at least twice as long as the leave they want, plus 1 day. Acas says twice the number of days. A contract can set different notice."),
+    ("Can an employer refuse a holiday request?",
+     "Yes. GOV.UK says the employer must give as much notice as the leave requested, plus 1 day. Acas says the employer should have a good business reason."),
+    ("Can an employer make staff take holiday at Christmas?",
+     "GOV.UK says an employer can, with notice at least twice as long as the leave it wants staff to take, given before that notice period begins."),
+    ("Can employees carry over holiday?",
+     "Acas says that without a relevant agreement the 5.6 weeks must be taken in the leave year, with exceptions such as long-term sickness (up to 4 weeks, used within 18 months) and statutory leave."),
+    ("Must untaken holiday be paid when someone leaves?",
+     "GOV.UK says employers must pay for untaken statutory leave, even if the worker is dismissed for gross misconduct."),
+]
+guide("managing-staff-holiday-requests/",
+      "Managing staff holiday requests: notice, refusing and carrying over",
+      "For small employers: what GOV.UK and Acas say about holiday notice, refusing a request, setting when holiday is taken, carrying over, bank holidays and holiday when someone leaves. With a notice date tool.",
+      g_hr, faq_hr, [], HR_JS, checked=HR_CHECKED,
+      sources_html=(f'<p>Sources: GOV.UK on <a href="{SRC["govuk_hol_booking"]}" rel="noopener">booking time off</a>, '
+                    f'<a href="{SRC["govuk_hol_leaving"]}" rel="noopener">taking holiday before leaving a job</a> and '
+                    f'<a href="{SRC["govuk_hol_pay"]}" rel="noopener">holiday pay</a>; and Acas on '
+                    f'<a href="{SRC["acas_hol_asking"]}" rel="noopener">asking for and taking holiday</a>, '
+                    f'<a href="{SRC["acas_hol_carry"]}" rel="noopener">carrying over holiday</a> and '
+                    f'<a href="{SRC["acas_hol_bank"]}" rel="noopener">bank holidays</a> (each last updated 1 October 2026). Checked on {HR_CHECKED}.</p>'))
 
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
@@ -11188,6 +11303,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="managing-staff-holiday-requests/"><b>Staff holiday requests</b>For small employers: notice to ask and to refuse, setting holiday at Christmas, carrying over and leaving. With a tool.</a>
 <a href="employee-references/"><b>Giving a reference</b>For small employers: whether you must, what it must be, sickness, discipline and discrimination. With a tick list.</a>
 <a href="settlement-agreements/"><b>Settlement agreements</b>For small employers: what makes one binding, independent advice, the 10 days to consider, and protected conversations. With a tool.</a>
 <a href="fair-redundancy-process/"><b>A fair redundancy process</b>For small employers: consultation, selection pools and criteria, other work and the 4-week trial, notice, pay and appeals. With a tool.</a>

@@ -525,6 +525,7 @@ ALL_PAGES = [
     ("redundancy-rights/", "Redundancy rights: consultation, fair selection, another job and time off"),
     ("changes-to-employment-contract/", "Changes to your employment contract: can my employer change my pay or hours?"),
     ("sick-leave-and-fit-notes/", "Sick leave and fit notes: when you need one and going back to work"),
+    ("pregnancy-at-work/", "Pregnancy at work: your rights, antenatal appointments and telling your employer"),
 ]
 
 # A short pointer to the neonatal care page, shown on the maternity, paternity, shared parental and adoption pages.
@@ -2517,6 +2518,7 @@ g10 = f"""
 <h2>When to tell your employer</h2>
 <ul>
 <li><b>At least 15 weeks before your due date,</b> GOV.UK says to tell your employer when the baby is due and when you want to start your maternity leave. They can ask for this in writing.</li>
+<li>For your rights before the leave starts, such as paid time off for antenatal appointments, see our page on <a href="../pregnancy-at-work/">pregnancy at work</a>.</li>
 <li>Your employer must write to you within 28 days confirming your start and end dates.</li>
 <li><b>For the pay,</b> you must give at least 28 days' notice of the day you want it to start, in writing if they ask, and proof that you are pregnant.</li>
 <li>Your employer must confirm within 28 days how much you will get and when it will start and stop.</li>
@@ -7348,6 +7350,7 @@ g_su = f"""
 <li><b>When pay can stop.</b> Acas says that if an employee refuses suitable alternative work without a valid reason, the employer could suspend them without pay.</li>
 <li><b>Workers.</b> Acas says: "Employers should consider suspending someone with the legal status of worker on full pay."</li>
 <li><b>Agency workers.</b> Acas says that after the 12-week qualifying period the agency must offer suitable alternative work if possible, and if there is none it must suspend the agency worker on full pay for the length of the original assignment.</li>
+<li>For your other rights while pregnant, see our page on <a href="../pregnancy-at-work/">pregnancy at work</a>.</li>
 </ul>
 
 <h2>For employers</h2>
@@ -8063,6 +8066,194 @@ guide("sick-leave-and-fit-notes/",
       "Plain-English guide to sick leave: self-certifying for 7 days, when you need a fit note and who can give one, what may be fit for work means, going back to work, holiday while off sick and long-term sickness. With a tool for the dates.",
       g_sl, faq_sl, [], SL_JS, checked=SL_CHECKED, sources_html=SL_SOURCES)
 
+# ---------- Pregnancy at work ----------
+# How the tool counts (see pregnancy_at_work in facts.json, and the maternity pay calculator above for the same weeks):
+#  - The week the baby is due runs Sunday to Saturday. 15 weeks before the Sunday is the start of the 15th week before.
+#  - GOV.UK: tell the employer at least 15 weeks before the beginning of the week the baby is due (on or before that Sunday).
+#    Acas: no later than the 15th week before (which ends on the Saturday). The tool shows both and says work to the earlier.
+#  - 4 weeks before the Sunday is the start of the time when pregnancy-related sickness starts maternity leave.
+PW = facts["pregnancy_at_work"]
+PW_CHECKED = "1 December 2026"
+PW_NOT = "\n".join(f"<li>{e(x)}</li>" for x in PW["official_pages_do_not_say"])
+PW_DIFFER = "\n".join(f"<li>{e(x)}</li>" for x in PW["where_the_pages_differ"])
+PW_JS = DATE_JS + """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var TELL=__TELL__,SICK=__SICK__;
+function box(cls,big,items){
+  var h='<div class="result '+cls+'"><div class="big">'+big+'</div>';
+  if(items&&items.length)h+='<ul>'+items.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>';
+  $('pwout').innerHTML=h+'</div>';$('pwout').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+$('pwgo').addEventListener('click',function(){
+  var due=parseDay($('pwdue').value),t=todayDay(),items=[];
+  if(!due){box('warn','Enter the date your baby is due',[]);return;}
+  var ewc=addDays(due,-due.getUTCDay()),tell=addDays(ewc,-TELL*7),tellEnd=addDays(tell,6),four=addDays(ewc,-SICK*7);
+  var cls='',big='Tell your employer by '+nice(tell);
+  if(t>tellEnd){cls='warn';big='Tell your employer as soon as you can';}
+  items.push('<b>The week your baby is due</b> starts on '+nice(ewc)+'.');
+  items.push('<b>GOV.UK\\'s deadline:</b> at least '+TELL+' weeks before the beginning of that week, which is on or before '+nice(tell)+'.');
+  items.push('<b>Acas\\'s wording:</b> no later than the '+TELL+'th week before the baby is due. By our count that week ends on '+nice(tellEnd)+'. Work to the earlier date.');
+  if(t>tellEnd)items.push('<b>That time has passed.</b> GOV.UK says that if it was not possible, for example because you did not know you were pregnant, the employer must be told as soon as possible.');
+  items.push('<b>Antenatal appointments:</b> GOV.UK says you cannot take time off for them until you have told your employer about the pregnancy. Once you have, the time off is paid.');
+  items.push('<b>From '+nice(four)+',</b> '+SICK+' weeks before the week the baby is due, being off with a pregnancy-related illness starts your maternity leave automatically. Acas says it starts the day after your first day off sick.');
+  items.push('<b>Pay and leave dates:</b> our <a href="../maternity-pay-calculator/">maternity pay calculator</a> works out your pay week by week.');
+  box(cls,big,items);
+});
+})();
+"""
+PW_JS = PW_JS.replace("__TELL__", str(PW["tell_weeks"])).replace("__SICK__", str(PW["sick_weeks"]))
+g_pw = f"""
+<h1>Pregnancy at work: telling your employer, paid time off for appointments and your protection</h1>
+<p class="lead">If you are pregnant and an employee, you have the right to paid time off for antenatal care, to a health and safety check of your job, to maternity leave and pay, and to protection from unfair treatment and dismissal. This page sets out what GOV.UK and Acas say about each, and when you need to tell your employer, in plain English.</p>
+<dl class="facts">
+<div><dt>Tell your employer</dt><dd>At least {PW["tell_weeks"]} weeks before the week the baby is due</dd></div>
+<div><dt>Antenatal care</dt><dd>Paid time off for employees, from day one in the job</dd></div>
+<div><dt>Safety</dt><dd>A risk assessment, and full pay if you must be suspended</dd></div>
+<div><dt>Dismissal for pregnancy</dt><dd>Automatically unfair, however long you have worked there</dd></div>
+</dl>
+
+<div class="card" id="pregnancy-tool">
+<h2 style="margin-top:0">When do I need to tell my employer?</h2>
+<label for="pwdue">Date your baby is due</label>
+<input type="date" id="pwdue">
+<button id="pwgo" type="button">Show my dates</button>
+<div id="pwout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h2 id="rights">Your four main rights</h2>
+<p>GOV.UK says: "Pregnant employees have 4 main legal rights:"</p>
+<ul>
+<li>paid time off for antenatal care</li>
+<li>maternity leave</li>
+<li>maternity pay or maternity allowance</li>
+<li>protection against unfair treatment, discrimination or dismissal</li>
+</ul>
+
+<h2 id="telling">Telling your employer</h2>
+<ul>
+<li>GOV.UK says: "Employees must tell their employer about the pregnancy at least 15 weeks before the beginning of the week the baby is due."</li>
+<li><b>If you did not know in time,</b> GOV.UK says the employer must be told as soon as possible.</li>
+<li><b>In writing.</b> Acas says: "they should do it in writing. For example in a letter or email." It says an employer must respond in writing to an employee who is entitled to maternity leave.</li>
+<li><b>Not entitled to maternity leave?</b> Acas says you should still tell your employer, so that it can check your job is safe.</li>
+<li><b>You may want to tell them sooner.</b> GOV.UK says: "Employees cannot take time off for antenatal appointments until they have told the employer about the pregnancy."</li>
+</ul>
+
+<h2 id="antenatal">Paid time off for antenatal care</h2>
+<ul>
+<li>GOV.UK says: "Employers must give pregnant employees time off for antenatal care and pay their normal rate for this time off."</li>
+<li><b>From day one.</b> Acas says: "An employee has this right from their first day of starting a job."</li>
+<li><b>What counts.</b> GOV.UK says antenatal care is not just medical appointments, and can include antenatal or parenting classes if a doctor or midwife has recommended them. Acas also lists scans, classes for pregnancy-related health, fitness or relaxation, and sessions for mental health and wellbeing.</li>
+<li><b>How much time.</b> Acas says: "The law does not say how much time can be taken off, only that it must be a 'reasonable' amount." It says there are usually up to {PW["first_baby_appointments"]} appointments for a first baby and around {PW["later_baby_appointments"]} for a later one.</li>
+<li><b>Travel counts.</b> Acas says a reasonable amount of time includes travel to and from the appointment or class.</li>
+<li><b>No making up the time.</b> Acas says an employer cannot unreasonably refuse time off during working hours, or expect you to make up the time later.</li>
+<li><b>Proof.</b> Acas says an employer can ask for an appointment card or other evidence, but: "They can only ask for proof of appointments after the first appointment."</li>
+<li><b>Agency workers.</b> Acas says they get paid time off once they have completed the {PW["agency_weeks"]}-week qualifying period.</li>
+<li><b>Casual and zero-hours workers.</b> Acas says there is no legal requirement to give paid time off, but that it is good practice. See our page on <a href="../zero-hours-contracts/">zero-hours contracts</a>.</li>
+</ul>
+
+<h2 id="partner">If your partner is pregnant</h2>
+<ul>
+<li>GOV.UK says: "The father or pregnant woman's partner has the right to unpaid time off work to go to 2 antenatal appointments."</li>
+<li>Acas says the time off is usually unpaid and is for a maximum of {PW["partner_hours"]} hours for each appointment.</li>
+<li>For leave and pay after the birth, see our <a href="../paternity-pay-calculator/">paternity pay calculator</a>.</li>
+</ul>
+
+<h2 id="safety">Health and safety</h2>
+<ul>
+<li>GOV.UK says that when an employee tells the employer she is pregnant, the employer should assess the risks to her and her baby.</li>
+<li><b>Risks GOV.UK lists:</b> heavy lifting or carrying, standing or sitting for long periods without adequate breaks, exposure to toxic substances, and long working hours.</li>
+<li><b>What the employer should do.</b> GOV.UK says to take reasonable steps to remove the risks, for example by offering different work or changing your hours.</li>
+<li><b>If the risk cannot be removed.</b> GOV.UK says: "The employer should suspend the employee on full pay if they cannot remove any risks." Our page on <a href="../suspended-from-work/#pregnancy">suspension during pregnancy</a> sets out the steps.</li>
+<li><b>If your employer does not agree there is a risk,</b> GOV.UK says to talk to your health and safety or trade union representative. If the employer still refuses, it says to talk to your doctor or contact the Health and Safety Executive.</li>
+</ul>
+
+<h2 id="sickness">Sickness during pregnancy</h2>
+<ul>
+<li>Acas says to report in sick in the usual way, and that you get your usual sick pay. Our <a href="../statutory-sick-pay-calculator/">statutory sick pay calculator</a> works out the legal minimum.</li>
+<li><b>It must be kept apart from other absence.</b> Acas says: "Employers should record pregnancy-related absence separately from other sickness absence. They should not count them towards any review or trigger points in the absence policy."</li>
+<li><b>The last {PW["sick_weeks"]} weeks.</b> Acas says maternity leave starts automatically if you are off work with a pregnancy-related sickness during the {PW["sick_weeks"]} weeks before the week the baby is due. It says: "Maternity leave starts the day after someone's first day off sick."</li>
+<li>GOV.UK says the same of Statutory Maternity Pay, and adds: "it does not matter what has been previously agreed."</li>
+</ul>
+
+<h2 id="ivf">IVF</h2>
+<ul>
+<li>Acas says: "When a worker reaches the 'embryo transfer' stage, they have the same rights as a pregnant worker."</li>
+<li><b>If the treatment does not work,</b> Acas says: "They are protected by law for 2 weeks after finding out."</li>
+<li><b>Appointments.</b> Acas says: "There's no legal right to paid time off for IVF appointments." It says employers should treat them the same as any other medical appointment.</li>
+</ul>
+
+<h2 id="loss">Miscarriage and stillbirth</h2>
+<ul>
+<li>Acas says: "A worker does not have to tell their employer they've had a miscarriage. But if they feel able to tell them, the employer can offer support. This could include time off."</li>
+<li><b>After {PW["stillbirth_weeks"]} weeks.</b> Acas says that if someone has a stillbirth or the baby dies after {PW["stillbirth_weeks"]} weeks, they should tell their employer, and may be entitled to maternity leave or pay.</li>
+<li>Our page on <a href="../time-off-for-bereavement/">time off work when someone dies</a> sets out the leave the law gives, and what is planned.</li>
+</ul>
+
+<h2 id="protection">Protection from unfair treatment</h2>
+<ul>
+<li>Acas says: "It's against the law to treat someone unfavourably because they are pregnant. The law is the Equality Act 2010."</li>
+<li><b>Dismissal.</b> Acas says: "Pregnancy is never a valid reason to dismiss someone. If an employee is dismissed because they are pregnant it is 'automatically unfair'." It says this applies however long you have worked for your employer.</li>
+<li><b>Your contract.</b> GOV.UK says: "Employers cannot change a pregnant employee's contract terms and conditions without agreement". See our page on <a href="../changes-to-employment-contract/">changes to your employment contract</a>.</li>
+<li><b>Redundancy.</b> GOV.UK says pregnant employees have the right to be offered a suitable alternative job, if one is available, if they are selected for redundancy. Our page on <a href="../redundancy-rights/#protection">redundancy rights</a> shows how long that protection lasts.</li>
+<li><b>If you are not an employee.</b> Acas says agency, casual and zero-hours workers who are not employees can claim only for discrimination.</li>
+<li><b>If it happens to you:</b> our page on <a href="../raise-a-grievance-at-work/">raising a grievance</a> has a letter you can use, and the <a href="../employment-tribunal-time-limit-calculator/">tribunal time limit calculator</a> shows the usual deadline for a claim.</li>
+</ul>
+
+<h2 id="leave">Maternity leave and pay</h2>
+<ul>
+<li>Our <a href="../maternity-pay-calculator/">maternity pay calculator</a> works out the pay week by week and the dates that matter.</li>
+<li><b>Time off after the birth is compulsory.</b> GOV.UK says that an employee who is not taking Statutory Maternity Leave must take {PW["compulsory_weeks"]} weeks off after the baby is born, or {PW["factory_weeks"]} weeks if she works in a factory.</li>
+</ul>
+
+<h2>For employers</h2>
+<ul>
+<li><b>Reply in writing</b> when an employee who is entitled to maternity leave tells you she is pregnant.</li>
+<li><b>Do the risk assessment as soon as possible,</b> and act on it: remove the risk, change the work or hours, offer other suitable work, and suspend on full pay only if none of that is possible.</li>
+<li><b>Give paid time off for antenatal care,</b> including travel. Do not ask for proof of the first appointment, and do not ask for the time to be made up.</li>
+<li><b>Record pregnancy-related sickness separately</b> and leave it out of any absence trigger points.</li>
+<li><b>Never dismiss, or choose someone for redundancy, because of pregnancy.</b> It is automatically unfair from the first day in the job. If you have new starters, see <a href="../employers-unfair-dismissal-2027/">what small employers should do before 1 January 2027</a>.</li>
+<li><b>In a redundancy,</b> offer any suitable vacancy to a pregnant employee first.</li>
+</ul>
+
+<h2>Where the official pages differ</h2>
+<ul>
+{PW_DIFFER}
+</ul>
+
+<h2>What the official pages do not say</h2>
+<ul>
+{PW_NOT}
+</ul>
+"""
+faq_pw = [
+    ("When do I have to tell my employer I am pregnant?",
+     "GOV.UK says employees must tell their employer about the pregnancy at least 15 weeks before the beginning of the week the baby is due. If that is not possible, for example because you did not know you were pregnant, the employer must be told as soon as possible."),
+    ("Do I get paid time off for antenatal appointments?",
+     "GOV.UK says employers must give pregnant employees time off for antenatal care and pay their normal rate for this time off. Acas says an employee has this right from the first day of starting a job, and that a reasonable amount of time includes travel."),
+    ("Can my partner have time off to come to antenatal appointments?",
+     "GOV.UK says the father or the pregnant woman's partner has the right to unpaid time off work to go to 2 antenatal appointments. Acas says the time off is for a maximum of 6.5 hours for each appointment."),
+    ("Can I be sacked for being pregnant?",
+     "Acas says pregnancy is never a valid reason to dismiss someone, and that if an employee is dismissed because they are pregnant it is automatically unfair, regardless of how long they have worked for their employer."),
+    ("What happens if I am off sick while pregnant?",
+     "Acas says you report in sick in the usual way and get your usual sick pay, and that employers should record pregnancy-related absence separately. If you are off with a pregnancy-related sickness in the 4 weeks before the week the baby is due, maternity leave starts automatically."),
+    ("Does my employer have to do a risk assessment when I am pregnant?",
+     "GOV.UK says that when the employee tells the employer they are pregnant, the employer should assess the risks to the employee and their baby, and should suspend the employee on full pay if it cannot remove any risks."),
+]
+PW_SOURCES = (
+    f'<p>Sources: GOV.UK on <a href="{SRC["govuk_pregnant_rights"]}" rel="noopener">pregnant employees\' rights</a> (no date shown); and the Acas guide "Pregnancy at work": '
+    f'<a href="{SRC["acas_preg_telling"]}" rel="noopener">telling an employer</a>, '
+    f'<a href="{SRC["acas_preg_rights"]}" rel="noopener">rights during pregnancy</a>, '
+    f'<a href="{SRC["acas_preg_antenatal"]}" rel="noopener">antenatal appointments</a>, '
+    f'<a href="{SRC["acas_pregnancy_hs"]}" rel="noopener">health and safety during pregnancy</a>, '
+    f'<a href="{SRC["acas_preg_sickness"]}" rel="noopener">sickness and difficult pregnancies</a> and '
+    f'<a href="{SRC["acas_preg_ivf"]}" rel="noopener">IVF treatment</a> (each last updated 2 March 2026). Checked on {PW_CHECKED}.</p>')
+guide("pregnancy-at-work/",
+      "Pregnancy at work: your rights, antenatal appointments and telling your employer",
+      "Plain-English guide to your rights at work when pregnant: when to tell your employer, paid time off for antenatal appointments, the health and safety check, sickness, IVF, and protection from dismissal. With a tool for the dates.",
+      g_pw, faq_pw, [], PW_JS, checked=PW_CHECKED, sources_html=PW_SOURCES)
+
 # ---------- Home ----------
 home = f"""
 <h1>Check your job rights, free</h1>
@@ -8105,6 +8296,7 @@ home = f"""
 <a href="redundancy-rights/"><b>Redundancy rights</b>Consultation, fair selection, another job with a 4-week trial and time off to look for work, with a tool for the consultation period and time off pay.</a>
 <a href="changes-to-employment-contract/"><b>Changes to your contract</b>When an employer can change your pay, hours or place of work, what to do if you do not agree, and fire and rehire, with a tool that writes a "working under protest" letter.</a>
 <a href="sick-leave-and-fit-notes/"><b>Sick leave and fit notes</b>Self-certifying for 7 days, when you need a fit note, what it says, going back to work and holiday while off sick, with a tool for the dates.</a>
+<a href="pregnancy-at-work/"><b>Pregnancy at work</b>When to tell your employer, paid time off for antenatal appointments, the safety check of your job, sickness and protection from dismissal, with a tool for the dates.</a>
 <a href="unfair-dismissal-changes-2027/"><b>The other changes</b>The limit on compensation goes, written reasons after 6 months, spent convictions, and 6 months to claim. With a tool for your own date.</a>
 </div>
 
@@ -8139,7 +8331,7 @@ urls = [""] + [p for p, _ in ALL_PAGES] + [SHOP_PATH]
 # Pages whose facts were read on a later day than CHECKED carry their own date.
 LASTMOD = {"how-to-dismiss-an-employee-fairly/": "2026-12-01", "neonatal-care-leave-pay-calculator/": "2026-12-01",
            "paternity-pay-calculator/": "2026-12-01", "shared-parental-leave-pay-calculator/": "2026-12-01", "adoption-pay-leave-calculator/": "2026-12-01",
-           "bereaved-partners-paternity-leave/": "2026-12-01", "unpaid-parental-leave/": "2026-12-01", "carers-leave/": "2026-12-01", "time-off-for-dependants/": "2026-12-01", "flexible-working-request/": "2026-12-01", "time-off-for-bereavement/": "2026-12-01", "zero-hours-contracts/": "2026-12-01", "written-statement-of-employment/": "2026-12-01", "right-to-be-accompanied/": "2026-12-01", "payslips-and-deductions-from-pay/": "2026-12-01", "raise-a-grievance-at-work/": "2026-12-01", "working-hours-and-rest-breaks/": "2026-12-01", "suspended-from-work/": "2026-12-01", "redundancy-rights/": "2026-12-01", "changes-to-employment-contract/": "2026-12-01", "sick-leave-and-fit-notes/": "2026-12-01"}
+           "bereaved-partners-paternity-leave/": "2026-12-01", "unpaid-parental-leave/": "2026-12-01", "carers-leave/": "2026-12-01", "time-off-for-dependants/": "2026-12-01", "flexible-working-request/": "2026-12-01", "time-off-for-bereavement/": "2026-12-01", "zero-hours-contracts/": "2026-12-01", "written-statement-of-employment/": "2026-12-01", "right-to-be-accompanied/": "2026-12-01", "payslips-and-deductions-from-pay/": "2026-12-01", "raise-a-grievance-at-work/": "2026-12-01", "working-hours-and-rest-breaks/": "2026-12-01", "suspended-from-work/": "2026-12-01", "redundancy-rights/": "2026-12-01", "changes-to-employment-contract/": "2026-12-01", "sick-leave-and-fit-notes/": "2026-12-01", "pregnancy-at-work/": "2026-12-01"}
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in urls:

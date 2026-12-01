@@ -1689,6 +1689,36 @@
       "url": "https://www.acas.org.uk/sick-leave/sickness-and-ending-employment",
       "name": "Acas: Sick leave, sickness and ending employment",
       "page_date": "Last updated 21 November 2024"
+    },
+    "govuk_pregnant_rights": {
+      "url": "https://www.gov.uk/working-when-pregnant-your-rights",
+      "name": "GOV.UK: Pregnant employees' rights",
+      "page_date": "No date shown on the page"
+    },
+    "acas_preg_telling": {
+      "url": "https://www.acas.org.uk/pregnancy-at-work",
+      "name": "Acas: Pregnancy at work, telling an employer",
+      "page_date": "Last updated 2 March 2026"
+    },
+    "acas_preg_rights": {
+      "url": "https://www.acas.org.uk/pregnancy-at-work/rights-during-pregnancy",
+      "name": "Acas: Pregnancy at work, rights during pregnancy",
+      "page_date": "Last updated 2 March 2026"
+    },
+    "acas_preg_antenatal": {
+      "url": "https://www.acas.org.uk/pregnancy-at-work/antenatal-appointments",
+      "name": "Acas: Pregnancy at work, antenatal appointments",
+      "page_date": "Last updated 2 March 2026"
+    },
+    "acas_preg_sickness": {
+      "url": "https://www.acas.org.uk/pregnancy-at-work/sickness-and-difficult-pregnancies",
+      "name": "Acas: Pregnancy at work, sickness and difficult pregnancies",
+      "page_date": "Last updated 2 March 2026"
+    },
+    "acas_preg_ivf": {
+      "url": "https://www.acas.org.uk/pregnancy-at-work/ivf-treatment",
+      "name": "Acas: Pregnancy at work, IVF treatment",
+      "page_date": "Last updated 2 March 2026"
     }
   },
   "unfair_dismissal": {
@@ -3132,6 +3162,46 @@
       "What to do if you disagree with what your fit note says.",
       "How many absences an employer may count before it takes action. The pages read give no figure.",
       "Which countries the pages cover, and any planned change. None is mentioned on the pages read."
+    ]
+  },
+  "pregnancy_at_work": {
+    "_read": "Read on 1 December 2026 through page-reading helpers: GOV.UK's page 'Pregnant employees' rights' (no date shown) and five parts of the Acas guide 'Pregnancy at work' (each last updated 2 March 2026); the sixth part, on health and safety, was read earlier the same day for the suspension page. Short phrases in quote marks are the pages' own words; the rest is what the helpers reported the pages say. Not read: the Acas guide to pregnancy and maternity discrimination and the Acas page on time off after a stillbirth or miscarriage.",
+    "tell_weeks": 15,
+    "sick_weeks": 4,
+    "partner_appointments": 2,
+    "partner_hours": 6.5,
+    "ivf_weeks": 2,
+    "compulsory_weeks": 2,
+    "factory_weeks": 4,
+    "agency_weeks": 12,
+    "first_baby_appointments": 10,
+    "later_baby_appointments": 7,
+    "stillbirth_weeks": 24,
+    "quotes": {
+      "four_rights": "GOV.UK: 'Pregnant employees have 4 main legal rights:' 'paid time off for antenatal care'; 'maternity leave'; 'maternity pay or maternity allowance'; 'protection against unfair treatment, discrimination or dismissal'.",
+      "telling": "GOV.UK: 'Employees must tell their employer about the pregnancy at least 15 weeks before the beginning of the week the baby is due.' 'If this is not possible (for example because they did not know they were pregnant)' 'the employer must be told as soon as possible.' 'Employees cannot take time off for antenatal appointments until they have told the employer about the pregnancy.' Acas: 'They must tell their employer they're pregnant no later than the 15th week before the baby is due.' (where entitled to maternity leave); someone not entitled 'should still tell their employer they're pregnant'. 'they should do it in writing. For example in a letter or email.' 'the employer must respond in writing'. The employer 'must do a health and safety risk assessment as soon as possible.'",
+      "antenatal": "GOV.UK: 'Employers must give pregnant employees time off for antenatal care and pay their normal rate for this time off.' ''Antenatal care' is not just medical appointments' 'it can also include antenatal or parenting classes if they have been recommended by a doctor or midwife.' 'The father or pregnant woman's partner has the right to unpaid time off work to go to 2 antenatal appointments.' Acas: 'Anyone who has the legal status of employee is entitled to reasonable time off for antenatal appointments. The time off is with full pay.' 'An employee has this right from their first day of starting a job.' Agency workers get paid time off 'if they have completed their 12-week qualifying period.' Casual and zero-hours workers: 'There's no legal requirement to do this but it's good practice.' 'The law does not say how much time can be taken off, only that it must be a 'reasonable' amount.' Usually 'up to 10 antenatal appointments if it's their first baby' and 'around 7' for a later baby. Time includes 'the length of the appointment or class' and 'travel to and from the appointment or class'. An employer cannot 'unreasonably refuse an employee time off during working hours for these appointments' or 'expect an employee to make up the time later'. 'An employer can ask someone to provide an appointment card or other evidence. They can only ask for proof of appointments after the first appointment.' A partner 'might have the right to time off work to go to 2 antenatal appointments with them. This time off is usually unpaid and is for a maximum of 6.5 hours for each appointment.'",
+      "health_safety": "GOV.UK: 'When the employee tells their employer they're pregnant, the employer should assess the risks to the employee and their baby.' Risks listed: 'heavy lifting or carrying'; 'standing or sitting for long periods without adequate breaks'; 'exposure to toxic substances'; 'long working hours'. 'Where there are risks, the employer should take reasonable steps to remove them.' 'The employer should suspend the employee on full pay if they cannot remove any risks.' If the employer disagrees there is a risk: 'talk to their health and safety or trade union representative.' If the employer still refuses: 'talk to your doctor or contact the Health and Safety Executive.'",
+      "sickness": "Acas: 'report in sick in the usual way' and 'get their usual sick pay'. 'Employers should record pregnancy-related absence separately from other sickness absence. They should not count them towards any review or trigger points in the absence policy.' 'Maternity leave starts automatically if someone is off work because of a pregnancy-related sickness. This will happen if they are off work during the 4 weeks before the week the baby is due.' 'Maternity leave starts the day after someone's first day off sick.' GOV.UK: 'Maternity leave and Statutory Maternity Pay will start automatically if the employee is off work for a pregnancy-related illness in the 4 weeks before the baby is due' 'it does not matter what has been previously agreed.'",
+      "ivf": "Acas: 'When a worker reaches the 'embryo transfer' stage, they have the same rights as a pregnant worker.' If the treatment does not work: 'They are protected by law for 2 weeks after finding out.' 'There's no legal right to paid time off for IVF appointments.' Employers should treat IVF appointments the same as any other medical appointment. 'If an employer knows a worker might be pregnant, the worker is protected against discrimination.'",
+      "loss": "Acas: 'A worker does not have to tell their employer they've had a miscarriage. But if they feel able to tell them, the employer can offer support. This could include time off.' 'If someone has a stillbirth or the baby dies after 24 weeks, they should tell their employer. They may be entitled to maternity leave or pay.'",
+      "protection": "GOV.UK: 'It is against the law to discriminate against anyone because of being pregnant.' 'Employers cannot change a pregnant employee's contract terms and conditions without agreement' 'if they do they are in breach of contract.' 'Pregnant employees have the right to be offered a suitable alternative job (if one is available) if they're selected for redundancy.' Acas: 'It's against the law to treat someone unfavourably because they are pregnant. The law is the Equality Act 2010.' 'Pregnancy is never a valid reason to dismiss someone. If an employee is dismissed because they are pregnant it is 'automatically unfair'.' This applies 'regardless of how long they've worked for their employer.' Agency, casual and zero-hours workers who are not employees can claim only for discrimination.",
+      "compulsory": "GOV.UK: 'If the employee is not taking Statutory Maternity Leave, they must take 2 weeks off after the baby is born' 'or 4 weeks if they work in a factory.'"
+    },
+    "where_the_pages_differ": [
+      "The deadline for telling your employer. GOV.UK says 'at least 15 weeks before the beginning of the week the baby is due'. Acas says 'no later than the 15th week before the baby is due'. By our count the Acas wording gives up to 6 more days.",
+      "A partner's time off for appointments. GOV.UK says the partner 'has the right to unpaid time off work to go to 2 antenatal appointments'. Acas says the partner 'might have the right', that it is 'usually unpaid', and gives a maximum of 6.5 hours for each appointment.",
+      "Which classes count. GOV.UK says antenatal or parenting classes count 'if they have been recommended by a doctor or midwife'. Acas lists courses, parentcraft classes, classes for fitness or relaxation and sessions for mental health and wellbeing.",
+      "Proof of appointments. Acas says an employer can ask for an appointment card, but only after the first appointment. GOV.UK's page does not mention proof.",
+      "The risk assessment. GOV.UK says the employer 'should assess the risks' when told about the pregnancy. Acas says employers 'must' carry out an individual risk assessment when told in writing.",
+      "If the employer will not act on a risk. GOV.UK says to talk to a health and safety or trade union representative, then a doctor or the Health and Safety Executive. The Acas page gives no steps."
+    ],
+    "official_pages_do_not_say": [
+      "How many antenatal appointments are 'reasonable'. Acas gives usual numbers, not a limit.",
+      "Whether there is any legal right to unpaid time off for IVF appointments. Acas says there is no legal right to paid time off.",
+      "The time limit for a claim about pregnancy discrimination. Our tribunal time limit calculator covers the usual one.",
+      "What leave there is after a miscarriage. Acas has a separate page on it, which we have not read for this guide. Our page on time off when someone dies covers what we have read.",
+      "Any planned change, and which countries the pages cover. Neither is mentioned on the pages read."
     ]
   }
 }

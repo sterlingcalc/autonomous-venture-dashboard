@@ -4,6 +4,16 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (05:53 UTC): new guide to pregnancy at work
+
+- **Job Rights Check has a new page: pregnancy at work.** https://jobrightscheck.co.uk/pregnancy-at-work/ sets out the four main rights, when to tell an employer, paid time off for antenatal care (and a partner's unpaid time off for 2 appointments), the health and safety check, sickness during pregnancy, IVF, miscarriage and stillbirth, and protection from unfair treatment and dismissal.
+- **It has a small tool.** Enter the due date and it shows the day to tell your employer by, and the day from which a pregnancy-related illness starts maternity leave by itself. GOV.UK and Acas word the deadline differently, so the tool shows both dates and says to work to the earlier one.
+- **It was read today on** GOV.UK's page on pregnant employees' rights and five parts of the Acas guide to pregnancy at work.
+- **Six places where the official pages differ are listed.**
+- **It links to** the maternity pay calculator, the suspension guide, the redundancy rights guide and the contract changes guide. The maternity pay calculator and the suspension guide link back.
+- **Next in the queue:** a page on constructive dismissal, then three more Acas pages for the sick leave guide, then a page on discrimination at work.
+- No money moved. Total profit and both budgets are unchanged.
+
 ## 2026-12-01 (05:49 UTC): new guide to sick leave and fit notes
 
 - **Job Rights Check has a new page: sick leave and fit notes.** https://jobrightscheck.co.uk/sick-leave-and-fit-notes/ sets out self-certifying for the first 7 days, when a fit note is needed and who can give one, what "may be fit for work" means, how long a fit note lasts, going back early, keeping in touch, the return to work meeting, holiday while off sick, and long-term sickness.

@@ -743,6 +743,48 @@
       "page_date": "First published 2 April 2026, last updated 6 October 2026",
       "how_read": "read word for word in the owner's browser",
       "read": "2026-12-01"
+    },
+    "co_airbnb_edinburgh": {
+      "url": "https://www.airbnb.co.uk/help/article/4105",
+      "name": "Airbnb Help Centre: Frequently asked questions about the Edinburgh Visitor Levy",
+      "page_date": "no date shown",
+      "read": "2026-12-01",
+      "how_read": "read word for word in the owner's browser"
+    },
+    "co_airbnb_taxes": {
+      "url": "https://www.airbnb.co.uk/help/article/2523",
+      "name": "Airbnb Help Centre: Adding taxes to a home listing",
+      "page_date": "no date shown",
+      "read": "2026-12-01",
+      "how_read": "read word for word in the owner's browser"
+    },
+    "co_booking_glasgow": {
+      "url": "https://partner.booking.com/en-us/compliance/tax-remittance-management/glasgow-visitor-levy",
+      "name": "Booking.com for Partners: The Glasgow Visitor Levy",
+      "page_date": "no date shown: the page said 'Updated 5 months ago' on 1 December 2026",
+      "read": "2026-12-01",
+      "how_read": "read word for word in the owner's browser"
+    },
+    "co_booking_aberdeen": {
+      "url": "https://partner.booking.com/en-us/compliance/tax-remittance-management/aberdeen-visitor-levy",
+      "name": "Booking.com for Partners: The Aberdeen Visitor Levy",
+      "page_date": "no date shown: the page said 'Updated 1 month ago' on 1 December 2026",
+      "read": "2026-12-01",
+      "how_read": "read word for word in the owner's browser"
+    },
+    "co_booking_wdc": {
+      "url": "https://partner.booking.com/en-us/compliance/tax-remittance-management/west-dunbartonshire-visitor-levy",
+      "name": "Booking.com for Partners: The West Dunbartonshire Visitor Levy",
+      "page_date": "no date shown: the page said 'Updated 1 month ago' on 1 December 2026",
+      "read": "2026-12-01",
+      "how_read": "read word for word in the owner's browser"
+    },
+    "co_vrbo_edinburgh": {
+      "url": "https://help.vrbo.com/articles/About-the-Edinburgh-Visitor-Levy",
+      "name": "Vrbo Help: About the Edinburgh Visitor Levy",
+      "page_date": "no date shown",
+      "read": "2026-12-01",
+      "how_read": "read word for word in the owner's browser"
     }
   },
   "scotland_overall": {
@@ -3090,6 +3132,76 @@
       "Whether the registration number must be shown in adverts or listings. The overview only says you can use the number to show your accommodation is registered, and to contact the Welsh Revenue Authority.",
       "The day from which the 30 days of daily penalties are counted. The page on failing to register says 'for up to next 30 days' and gives no start day.",
       "Exactly where the line falls between an agent and someone who is 'responsible for the accommodation'. The overview gives 'act for the owner' as an example of being responsible, and also says agents and management companies are not responsible for registering. The technical guidance on the levy says an agent or management company is 'unlikely to be an occupier of the premises'."
+    ]
+  },
+  "booking_sites": {
+    "_read": "2026-12-01",
+    "_about": "What three booking companies' own public help pages say about the visitor levy, next to the official wording. The company pages are not official and are listed apart from the official sources. Quotes from them are kept short and are word for word, with the page's own American date style left as it is.",
+    "company_sources": [
+      "co_airbnb_edinburgh",
+      "co_airbnb_taxes",
+      "co_booking_glasgow",
+      "co_booking_aberdeen",
+      "co_booking_wdc",
+      "co_vrbo_edinburgh"
+    ],
+    "sources": [
+      "vs_faq_v2",
+      "aberdeen_guide",
+      "aberdeen_faq",
+      "stirling_providers_pdf",
+      "wdc_main",
+      "wales_covering",
+      "wales_levy_tech_third_party"
+    ],
+    "quotes": {
+      "airbnb_obligation": "The obligation is on the host to collect the visitor levy and remit it to the City of Edinburgh Council.",
+      "airbnb_no_system": "there are no systems in place that would allow Airbnb to automatically pay it on your behalf",
+      "airbnb_calendar": "you will need to ensure that you include the tax in the night price by setting different pricing in your calendar",
+      "airbnb_tool": "We will offer a tool that hosts can use to set up custom taxes and collect the visitor levy on bookings made in Edinburgh after July 24, 2026.",
+      "airbnb_not_separately": "You should not ask the guest for additional money to cover the visitor levy on top of what they have already paid for their stay.",
+      "airbnb_fees": "The 5% levy is applied to all fees that you charge the guest, such as night price, cleaning fees, etc.",
+      "airbnb_tool_sent": "The custom taxes will be charged to guests and sent to you to submit to the tax authorities.",
+      "booking_must_include": "The price shown on our platform and charged to guests must include the Visitor Levy",
+      "booking_higher": "This means the Visitor Levy we calculate may be higher than what you actually owe",
+      "booking_responsible": "You're responsible for paying the correct Visitor Levy calculated on your room-only price.",
+      "booking_commission": "Exclude the Visitor Levy when checking how commission is calculated.",
+      "vrbo_update": "you must update your rates in the Vrbo owner dashboard to include the levy",
+      "vrbo_recognize": "Vrbo systems will automatically recognize that 5% of the rate is attributed to the Edinburgh Visitor Levy.",
+      "vrbo_cover": "If you don’t include the levy in your rates, your property may be responsible for covering the cost.",
+      "vs_routinely": "it is expected that services routinely included in the room or unit price should be counted as part of the accommodation cost",
+      "vs_not_optional": "This means that any services which are not optional can typically count as part of the accommodation cost.",
+      "vs_cleaning": "Standard cleaning between visitors",
+      "vs_optional": "It is expected that in most cases optional extras (such as towel hire, early check-in, or anything a visitor chooses to add on) would not be considered part of the accommodation portion.",
+      "vs_commission_full": "The Act does not stipulate whether commission is included, and therefore commission may or may not be included in the accommodation portion on which the visitor levy is calculated, and it is for the accommodation provider to be able to evidence the approach taken.",
+      "vs_agency": "Accommodation providers may choose whether to include or exclude agency fees, provided their approach is applied consistently and can be clearly evidenced."
+    },
+    "booking_com_pages_in_our_words": [
+      {
+        "place": "Glasgow",
+        "source": "co_booking_glasgow",
+        "rate": "5%",
+        "says": "From 1 April 2026 it counts 5% of the nightly rate as visitor levy for every Glasgow property. The levy applies to stays from 25 January 2027."
+      },
+      {
+        "place": "Aberdeen",
+        "source": "co_booking_aberdeen",
+        "rate": "7%",
+        "says": "From 1 October 2026 it counts 7% of the nightly rate as visitor levy, for stays from 1 April 2027."
+      },
+      {
+        "place": "West Dunbartonshire",
+        "source": "co_booking_wdc",
+        "rate": "5%",
+        "says": "From 1 July 2027 it counts 5% of the nightly rate as visitor levy. The page gives no earlier day for bookings."
+      }
+    ],
+    "pages_do_not_say": [
+      "Booking.com: its Partner Hub search for 'visitor levy' on 1 December 2026 gave pages for Glasgow, Aberdeen and West Dunbartonshire only. We found no Booking.com page for Edinburgh, Stirling or Cardiff.",
+      "Airbnb and Vrbo: a web search on 1 December 2026 found a page from each for Edinburgh only, and none for Glasgow, Aberdeen, Stirling, West Dunbartonshire or Wales. That does not mean none exists.",
+      "Airbnb's Edinburgh page does not say whether its tool for adding taxes is now open to Edinburgh hosts. It says a tool will be offered.",
+      "Booking.com's pages for Aberdeen and West Dunbartonshire say hosts should leave the levy out when checking how commission is worked out, but do not show the sum. Its Glasgow page does not mention commission.",
+      "None of the company pages we read mentions the Welsh register or the Welsh levy."
     ]
   }
 }

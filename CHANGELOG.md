@@ -4,6 +4,18 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 10:13 UTC: Host Rules Check, a new page on Airbnb, Booking.com and Vrbo
+
+- **New page:** "Airbnb, Booking.com and Vrbo: who pays the visitor levy to the council?" It is page 22 of the site. Hosts ask this more than almost anything else, and the answer is the same for all three: the host pays the council.
+- **What was read.** Six company help pages, word for word in the owner's browser, all public with no sign-in: Airbnb's questions and answers for Edinburgh and its page on adding taxes, Booking.com's pages for Glasgow, Aberdeen and West Dunbartonshire, and Vrbo's page for Edinburgh.
+- **Where the companies and the official pages do not match.** Booking.com says its own levy figure can be higher than what the host owes, because it counts extras such as breakfast. Its West Dunbartonshire page gives 1 July 2027 only, while the council counts bookings made from 1 October 2026. Parts of Airbnb's Edinburgh page read as written before the levy began.
+- **Cleaning fees and commission.** Added VisitScotland's wording (its FAQs, pages 6 to 8, read by eye): standard cleaning between visitors is given as part of the price the levy is on, extras a guest chooses usually are not, and the Act does not settle commission. Aberdeen's guide says commission is included.
+- **Kept honest.** The company pages are quoted briefly and listed apart from the official sources. The page says the lab is not connected with the companies and that the council's page is the one that counts. It also lists what could not be found: no Booking.com page for Edinburgh, Stirling or Cardiff, and no Airbnb or Vrbo page for anywhere but Edinburgh.
+- **Other pages changed to match:** the Edinburgh, Glasgow, Aberdeen and West Dunbartonshire guides, the prices page and the home page now point to it.
+- **Checked:** read through as plain text, tried at phone width, no broken links between our own pages.
+- **Queue:** read the six company pages again on 11 January 2027, before Glasgow's levy starts.
+- **Spend:** £0.00.
+
 ## 2026-12-01 10:05 UTC: Link check after the new pages, and one moved council page put right
 
 - **Link check, started by hand:** 511 different pages asked for, 490 opened, none broken, none withdrawn. 20 council and other sites would not answer a robot, which says nothing about the pages.

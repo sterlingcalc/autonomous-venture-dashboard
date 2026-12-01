@@ -199,6 +199,7 @@ ALL_PAGES = [
     ("falkirk-visitor-levy/", "Falkirk visitor levy: what the draft scheme proposes for hosts"),
     ("dundee-visitor-levy/", "Dundee visitor levy: the two options the council consulted on"),
     ("showing-the-visitor-levy-in-your-prices/", "Showing the visitor levy in your prices, on booking sites and on the bill"),
+    ("airbnb-booking-com-vrbo-visitor-levy/", "Airbnb, Booking.com and Vrbo: who pays the visitor levy to the council?"),
     ("visitor-levy-exemptions-and-refunds/", "Visitor levy exemptions and refunds: who does not pay, place by place"),
     ("visitor-levy-records-and-returns/", "Visitor levy records and returns: what to keep and when to send it"),
     ("visitor-levy-explained-for-guests/", "The visitor levy on your bill: a page for guests"),
@@ -265,6 +266,7 @@ ed_body = f"""<h1>Edinburgh visitor levy: what hosts must do</h1>
 {says(ED_C, EQ["start_rule"])}
 {says("It also says", EQ["paid_before"])}
 {says("On long stays, it says", EQ["cap"])}
+<p><b>Take bookings through Airbnb, Booking.com or Vrbo?</b> None of them pays the council for you. Our page <a href="../airbnb-booking-com-vrbo-visitor-levy/">Airbnb, Booking.com and Vrbo: who pays the levy?</a> sets out what each company's own help page says.</p>
 <h2 id="covered">Which places to stay are covered</h2>
 {ul(ED["covered"])}
 <h2 id="who-does-not-pay">Who does not pay, and how they get it back</h2>
@@ -408,7 +410,7 @@ gl_body = f"""<h1>Glasgow visitor levy: what hosts must do before {day(GL["start
 <li><b>Look for your registration code.</b> "{e(GQ["codes"])}" "{e(GQ["register"])}"</li>
 <li><b>Register on visitorlevy.scot.</b> "{e(GQ["account"])}" The council says to check the details it holds about your accommodation before the scheme goes live.</li>
 <li><b>No code?</b> The council says to check your junk or spam folder first, then contact its Visitor Levy Team. The contact details are on its {a("glasgow_providers", "page for accommodation providers")}.</li>
-<li><b>Tell guests about the levy when they book.</b> "{e(GQ["ug_advise"])}" Our page on <a href="../showing-the-visitor-levy-in-your-prices/">showing the levy in your prices</a> has more.</li>
+<li><b>Tell guests about the levy when they book.</b> "{e(GQ["ug_advise"])}" Our page on <a href="../showing-the-visitor-levy-in-your-prices/">showing the levy in your prices</a> has more, and <a href="../airbnb-booking-com-vrbo-visitor-levy/">Airbnb, Booking.com and Vrbo</a> sets out what Booking.com's own page for Glasgow says.</li>
 <li><b>Send your first return in April 2027.</b> "{e(GQ["first_return"])}" See <a href="#returns">returns and paying the council</a>.</li>
 <li><b>Keep your records for 5 years.</b> See <a href="#records">records, inspections and penalties</a>.</li>
 <li><b>Keep your 1.5%.</b> "{e(GQ["keep"])}"</li>
@@ -491,6 +493,7 @@ ab_body = f"""<h1>Aberdeen visitor levy: what hosts must do before {day(AB["star
 <p><b>Commission.</b> The guide says: "{e(AQ["g_commission"])}" The questions and answers put it this way: "{e(AQ["faq_agent"])}"</p>
 <p><b>If you sell rooms to a company that sells them on.</b> "{e(AQ["faq_resale"])}"</p>
 <p><b>Can a booking site send the levy in for you?</b> "{e(AQ["faq_third_party"])}" They add that this does not take away the host's own legal responsibility.</p>
+<p>Booking.com has its own page for Aberdeen. What it says, and where its figure can differ from yours, is on <a href="../airbnb-booking-com-vrbo-visitor-levy/">Airbnb, Booking.com and Vrbo: who pays the levy?</a></p>
 <h2 id="cancellations">Cancellations, no-shows and refunds</h2>
 <p>The questions and answers say: "{e(AQ["faq_payable"])}"</p>
 <ul>
@@ -672,6 +675,7 @@ wd_body = f"""<h1>West Dunbartonshire visitor levy: what hosts must do before {d
 {says(WD_C, WQ["bookings_rule"])}
 {says("And", WQ["paid_before"])}
 {says("The council decided in 2025", WQ["decided"])}
+<p><b>Take bookings through Booking.com?</b> Its own page for West Dunbartonshire gives 1 July 2027 only, not the October day above. See <a href="../airbnb-booking-com-vrbo-visitor-levy/">Airbnb, Booking.com and Vrbo: who pays the levy?</a></p>
 <h2 id="charged-on">What the 5% is charged on</h2>
 <p>{WD_C}: "{e(WQ["rate"])}" "{e(WQ["before_vat"])}" and it "{e(WQ["extras"])}"</p>
 {says("Small hosts are not left out", WQ["small_hosts"])}
@@ -1386,6 +1390,7 @@ home = f"""<h1>Does my place charge a visitor levy?</h1>
 <a href="visitor-levy-exemptions-and-refunds/"><b>Exemptions and refunds</b>Who does not pay, who pays first and claims it back, place by place.</a>
 <a href="visitor-levy-records-and-returns/"><b>Records and returns</b>What to keep, how long, and when each return is due. With a free record sheet.</a>
 <a href="showing-the-visitor-levy-in-your-prices/"><b>Showing the levy in your prices</b>What the price a guest sees must include, on your site, on booking sites and on the bill.</a>
+<a href="airbnb-booking-com-vrbo-visitor-levy/"><b>Airbnb, Booking.com and Vrbo</b>What each company's own help page says it does about the levy, and what you must still do yourself.</a>
 <a href="visitor-levy-explained-for-guests/"><b>A page for your guests</b>Send it to a guest who asks why the levy is on the bill and whether they can claim it back.</a>
 <a href="visitor-levy-dates/"><b>Dates for your diary</b>Every start day and return date in order, with a calendar file for your phone.</a>
 <a href="visitor-levy-latest-changes/"><b>What has changed</b>The newest news from the councils and governments, with dates.</a>
@@ -1965,6 +1970,7 @@ sl_body = f"""<h1>Showing the visitor levy in your prices, on booking sites and 
 <p>Aberdeen's {a("aberdeen_guide", "Guide to the Aberdeen Visitor Levy")} is plain on commission: "{e(AQ["g_commission"])}"</p>
 <p>Stirling Council describes how it expects booking sites to work: "{e(SQ["ip_ota"])}"</p>
 <p><b>Wales.</b> {WG2}: "{e(WAQ["platform"])}" "{e(WAQ["platform_check"])}"</p>
+<p>What Airbnb, Booking.com and Vrbo each say they do is on its own page: <a href="../airbnb-booking-com-vrbo-visitor-levy/">Airbnb, Booking.com and Vrbo: who pays the levy to the council?</a></p>
 <h2 id="vat">VAT and the bill</h2>
 <p><b>Scotland.</b> For a VAT-registered host, {VS}: "{e(SLQ["faq_vat"])}" For a host who is not VAT-registered they add: "{e(SLQ["faq_turnover"])}"</p>
 <p><b>Wales.</b> The Welsh Government's page on {a("wales_vat", "applying VAT to Visitor Levy")} says: "{e(WAQ["vat_total"])}" "{e(WAQ["vat_includes"])}" It also says: "{e(WAQ["vat_returns"])}"</p>
@@ -2007,6 +2013,122 @@ sl_faq = [
 guide("showing-the-visitor-levy-in-your-prices/", "Showing the visitor levy in your prices, on booking sites and on the bill",
       "Plain guide for holiday let hosts in Scotland and Wales: how the visitor levy must be shown in the price a guest sees when booking, on booking sites and on the bill, with the official wording.",
       sl_body, sl_faq, SL["sources"])
+
+# ---------- Airbnb, Booking.com and Vrbo ----------
+# The company pages are NOT official pages. They are quoted briefly, listed apart from the official sources, and every
+# line about them says whose page it is. Read each company page again when the place's own pages are read again.
+BK = facts["booking_sites"]
+BKQ = BK["quotes"]
+def co(key, text):
+    return a(key, text)
+bk_rows = "\n".join(f'<tr><td>{e(r["place"])}</td><td>{e(r["rate"])}</td><td>{e(r["says"])} ({co(r["source"], "Booking.com's page")})</td></tr>' for r in BK["booking_com_pages_in_our_words"])
+bk_company = "\n".join(
+    f'<li><a href="{e(SOURCES[k]["url"])}" rel="noopener">{e(SOURCES[k]["name"])}</a>' +
+    ("" if SOURCES[k]["page_date"] == "no date shown" else " (" + e(SOURCES[k]["page_date"].replace("no date shown: ", "")) + ")") + "</li>"
+    for k in BK["company_sources"])
+bk_body = f"""<h1>Airbnb, Booking.com and Vrbo: who pays the visitor levy to the council?</h1>
+<p class="lead">You do. None of the three sends the levy to the council for you. Each company's own help page says the host must put the levy into the price and pay the council. This page sets out what each company says it does, next to what the official pages say, and where the two do not match.</p>
+{facts_dl([("Who pays the council", "You, the host, whichever site took the booking"), ("Airbnb (Edinburgh)", "Says it has no system to pay the council for you"), ("Booking.com", "Counts part of your rate as levy. You still pay the council"), ("Vrbo (Edinburgh)", "Says to put the levy into your rates"), ("Cleaning between guests", "VisitScotland: can count as part of the price the levy is on"), ("Commission", "Check your council. Aberdeen says it is included")])}
+<div class="note"><b>These are company pages, not official ones.</b> Host Rules Check is not connected with Airbnb, Booking.com or Vrbo. We read each company's public help page on {CHECKED}. A company can change its page or its system at any time, so look at your own account as well. Where a company page and your council's page differ, the council's page is the one that counts.</div>
+
+<h2 id="official">First, what the official pages say</h2>
+<ul>
+<li>VisitScotland's FAQs for accommodation providers: "{e(SLQ["faq_liable"])}"</li>
+<li>Aberdeen City Council's questions and answers: "{e(AQ["faq_responsible"])}"</li>
+<li>Stirling Council's paper for hosts, on the duty to send returns and pay: "{e(SQ["ip_third_party"])}"</li>
+<li>The Welsh Revenue Authority's guidance: "{e(WAQ["lt_third_rely"])}"</li>
+</ul>
+<p>So a booking site may help with the sum or the price, but the return and the payment to the council are yours.</p>
+
+<h2 id="airbnb">Airbnb</h2>
+<p>Airbnb has a help page for Edinburgh: {co("co_airbnb_edinburgh", "Frequently asked questions about the Edinburgh Visitor Levy")}. It shows no date.</p>
+<ul>
+<li><b>Who pays the council.</b> "{e(BKQ["airbnb_obligation"])}" It adds that "{e(BKQ["airbnb_no_system"])}".</li>
+<li><b>Bookings made before the start day.</b> For stays on or after 24 July 2026 that were booked from 1 October 2025 to 23 July 2026, the page says "{e(BKQ["airbnb_calendar"])}".</li>
+<li><b>Bookings made from the start day.</b> "{e(BKQ["airbnb_tool"])}" The page says more details will follow. It does not say whether the tool is now open to Edinburgh hosts.</li>
+<li><b>Asking the guest for the levy later.</b> "{e(BKQ["airbnb_not_separately"])}" The page says the levy has to come out of what you receive for the booking.</li>
+<li><b>What the 5% is charged on.</b> "{e(BKQ["airbnb_fees"])}" See <a href="#cleaning">cleaning fees</a> below.</li>
+</ul>
+<p>Airbnb's general page, {co("co_airbnb_taxes", "Adding taxes to a home listing")}, describes a tool that lets a host add a tax to a listing as a percentage or a fixed amount. Of taxes added this way it says: "{e(BKQ["airbnb_tool_sent"])}" It also says your total price goes up after you add a tax, so if the tax was already inside your nightly price you will have to adjust that price. That page is written for hosts everywhere and does not mention Edinburgh.</p>
+
+<h2 id="booking-com">Booking.com</h2>
+<p>Booking.com has a page for each of three places. Each says the same three things: it counts a share of your nightly rate as visitor levy, the price must include the levy, and you pay the council.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Place</th><th>Share of the rate</th><th>What its page says</th></tr></thead>
+<tbody>
+{bk_rows}
+</tbody></table></div>
+<ul>
+<li><b>The price.</b> "{e(BKQ["booking_must_include"])}", whether you take the payment or Booking.com does.</li>
+<li><b>Its figure can be too high.</b> The pages say its system joins your room rate and any extras, such as breakfast or parking, into one nightly price, and works out the levy on the whole of it. "{e(BKQ["booking_higher"])}", unless you do not charge for extras separately.</li>
+<li><b>The right figure is yours to work out.</b> "{e(BKQ["booking_responsible"])}"</li>
+<li><b>Commission.</b> The Aberdeen and West Dunbartonshire pages list this among their main points: "{e(BKQ["booking_commission"])}" They do not show the sum.</li>
+</ul>
+
+<h2 id="vrbo">Vrbo</h2>
+<p>Vrbo has a help page for Edinburgh: {co("co_vrbo_edinburgh", "About the Edinburgh Visitor Levy")}. It shows no date.</p>
+<ul>
+<li>For properties in Edinburgh, "{e(BKQ["vrbo_update"])}".</li>
+<li>"{e(BKQ["vrbo_recognize"])}"</li>
+<li>"{e(BKQ["vrbo_cover"])}"</li>
+</ul>
+<p>The page does not say that Vrbo pays the council. It points hosts to the council's own pages.</p>
+
+<h2 id="differ">Where the company pages and the official pages do not match</h2>
+<ul>
+<li><b>Collecting the levy from the guest on arrival.</b> Airbnb's page says not to ask the guest for more money after they have paid. VisitScotland's FAQs say: "{e(SLQ["faq_collect_later"])}" Both agree on the main point, in VisitScotland's words: "{e(SLQ["faq_third_party_price"])}" The safe course on any site is to put the levy into the price before the guest books.</li>
+<li><b>Booking.com's figure and the figure you owe.</b> Booking.com says its own figure may be higher than what you owe, because it includes extras. The levy is due on the accommodation only. Keep your own sum for each booking and use that on your return. Our <a href="../visitor-levy-calculator/">levy calculator</a> works out one stay.</li>
+<li><b>West Dunbartonshire: the day bookings start to count.</b> Booking.com's page gives 1 July 2027 only. {WD_C}: "{e(WQ["bookings_rule"])}" So a booking you take now for July 2027 is already inside the levy, whatever a booking site shows. Our <a href="../west-dunbartonshire-visitor-levy/">West Dunbartonshire guide</a> has a checker for this.</li>
+<li><b>Old wording on Airbnb's page.</b> Parts of Airbnb's Edinburgh page read as if written before the levy began: it says a tool will be offered and that the council would publish more about its payment system in March 2026. Returns and payments now go through visitorlevy.scot. Our <a href="../edinburgh-visitor-levy/">Edinburgh guide</a> has the dates.</li>
+</ul>
+
+<h2 id="cleaning">Is the levy charged on a cleaning fee?</h2>
+<p>Airbnb's Edinburgh page says the 5% applies to all the fees you charge the guest and names cleaning fees.</p>
+<p>VisitScotland's FAQs (version 2, August 2026) say the Act does not define this, but "{e(BKQ["vs_routinely"])}". "{e(BKQ["vs_not_optional"])}" The first example they give is "{e(BKQ["vs_cleaning"])}".</p>
+<p>Extras a guest chooses are different: "{e(BKQ["vs_optional"])}"</p>
+<p>So a cleaning charge that every guest has to pay is likely to be part of the price the levy is worked out on, and an extra a guest chooses to add is likely not to be. These are VisitScotland's words for Scotland as a whole, not a ruling by your council. If your cleaning charge is unusual, ask the council.</p>
+
+<h2 id="commission">Is the levy charged on the booking site's commission?</h2>
+<p>VisitScotland's FAQs: "{e(BKQ["vs_commission_full"])}" On agency fees they say: "{e(BKQ["vs_agency"])}"</p>
+<p>Aberdeen is firmer. The council's {a("aberdeen_guide", "Guide to the Aberdeen Visitor Levy")} says: "{e(AQ["g_commission"])}"</p>
+<p>So in Aberdeen work out the levy on the price the guest paid for the accommodation, not on what reaches you after commission. Elsewhere in Scotland, look for a line on commission in your council's guide. If there is none, pick one way, use it for every booking and keep a note of why.</p>
+
+<h2 id="wales">Wales</h2>
+<p>None of the company pages we read mentions the Welsh levy or the Welsh register. {WG2}: "{e(WAQ["platform"])}" "{e(WAQ["platform_check"])}" The Welsh Revenue Authority's guidance says: "{e(WAQ["lt_platform_check"])}"</p>
+<p>Registering with the Welsh Revenue Authority by 31 March 2027 is the host's job on every site. Our <a href="../register-holiday-let-wales/">Wales register checker</a> goes through it.</p>
+
+<h2 id="do">What to do, site by site</h2>
+<p>These are our own suggestions, drawn from the pages above. They are not rules.</p>
+<ol>
+<li>On each site, open a test booking as a guest would see it, for a date after your start day. Check that the total includes the levy.</li>
+<li>Find out from your own account whether the site adds the levy as its own line or expects it inside your nightly rate. Do not have it in both.</li>
+<li>For every booking, write down the price of the accommodation alone, before VAT, and your own levy sum. Use your figure on the return, not the site's.</li>
+<li>If you charge every guest for cleaning, treat it as part of the accommodation price unless your council tells you otherwise.</li>
+<li>Check bookings already taken for stays after your start day. Our place guides each have a "Does this booking count?" checker.</li>
+<li>Keep the site's payout statements with your levy records.</li>
+</ol>
+
+<h2 id="not-said">What we could not find</h2>
+{ul(BK["pages_do_not_say"])}
+
+<h2 id="company-pages">The company pages we read</h2>
+<p>All read on {CHECKED}. They are the companies' own help pages, not official pages.</p>
+<ul>
+{bk_company}
+</ul>
+"""
+bk_faq = [
+    ("Does Airbnb pay the Edinburgh visitor levy to the council for me?", "No. Airbnb's own help page for Edinburgh says the obligation is on the host to collect the levy and pay it to the City of Edinburgh Council, and that there are no systems in place that would allow Airbnb to pay it automatically on the host's behalf."),
+    ("Does Booking.com collect the Glasgow visitor levy?", "It does not pay the council for you. Booking.com's page says that from 1 April 2026 it counts 5% of the nightly rate for Glasgow properties as visitor levy, and that the price shown to guests must include the levy. It says the host is responsible for updating rates to include the levy and for paying it to the council."),
+    ("Booking.com's levy figure is higher than mine. Which do I use?", "Yours, if it is worked out on the accommodation alone. Booking.com's pages say its system works out the levy on the whole nightly price including extras such as breakfast or parking, so its figure may be higher than what you owe, and that you are responsible for paying the correct levy on your room-only price."),
+    ("Is the visitor levy charged on my cleaning fee?", "In Scotland, VisitScotland's FAQs say services routinely included in the price should be counted as part of the accommodation cost, and give standard cleaning between visitors as an example. Extras a guest chooses to add would not usually count. Ask your council if your charge is unusual."),
+    ("Is the levy worked out before or after the booking site's commission?", "VisitScotland's FAQs say the Act does not say whether commission is included, and that it is for the host to be able to show the approach taken. Aberdeen's guide says the levy is worked out on the accommodation price including any commission that forms part of it. Check your own council's guide."),
+    ("Can I ask an Airbnb guest to pay the levy when they arrive?", "Airbnb's Edinburgh page says you should not ask the guest for more money to cover the levy on top of what they have paid. VisitScotland's FAQs say the total price shown at the time of booking must always include the levy. Put the levy into the price before the guest books."),
+    ("Does Vrbo add the Edinburgh levy for me?", "Vrbo's help page says hosts with properties in Edinburgh must update their rates in the Vrbo owner dashboard to include the levy, and that its systems treat 5% of the rate as the levy. It says that if you do not include the levy in your rates you may have to cover the cost yourself."),
+]
+guide("airbnb-booking-com-vrbo-visitor-levy/", "Airbnb, Booking.com and Vrbo: who pays the visitor levy?",
+      "What Airbnb, Booking.com and Vrbo each say they do about the visitor levy in Edinburgh, Glasgow, Aberdeen and West Dunbartonshire, and what the host must still do: pay the council, check the figure, cleaning fees and commission.",
+      bk_body, bk_faq, BK["sources"])
 
 # ---------- Exemptions and refunds, side by side ----------
 # Built only from what each place's own section of facts.json already holds. No new facts live here.

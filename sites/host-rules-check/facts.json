@@ -1149,6 +1149,13 @@
       "page_date": "19 March 2025",
       "read": "2026-12-01",
       "how_read": "read by the lab's page reader; every quote checked a second time by a fresh read"
+    },
+    "highland_impact_statement": {
+      "url": "https://engage.highland.gov.uk/uploads/fb4258bf-5c34-403a-a7f2-bfe47de28e76/files/file/content/0935632c-48c0-494f-9767-3374ee0375a7/Visitor_Levy_Impact_Assessment.pdf",
+      "name": "Highland Council: Highland Visitor Levy, Impact Assessment and Evidence Statement for Statutory Consultation (PDF, 15 pages, on the consultation page)",
+      "page_date": "dated 2026 on its cover, with no day or month",
+      "read": "2026-12-01",
+      "how_read": "read by the lab's page reader, twice, as text taken from the PDF; every quoted line was given the same way by both reads. Punctuation marks could not be checked against the printed page, and the layout of its tables did not come through, so only the total in Table 3 is used."
     }
   },
   "scotland_overall": {
@@ -2377,7 +2384,8 @@
         "highland_news_extended",
         "highland_engage",
         "highland_draft_scheme",
-        "highland_faq"
+        "highland_faq",
+        "highland_impact_statement"
       ],
       "status": "consultation open until 10 December 2026; no decision",
       "quotes": {
@@ -2424,7 +2432,23 @@
         "forward": "including when liability for forward bookings made before the implementation date would commence,",
         "review": "At least every 3 years a review of the Scheme will be undertaken",
         "faq_cover": "was last updated on 02 November 2026.",
-        "faq_runs": "out for consultation in Highland from September - November 2026:"
+        "faq_runs": "out for consultation in Highland from September - November 2026:",
+        "impact_net": "is estimated to generate net revenue of approximately £9.5 million",
+        "impact_nine": "applying over a nine month period (March to November inclusive)",
+        "impact_fifteen": "we reduce the gross yield by 15%",
+        "impact_demand": "accommodation demand could be around 3.75% lower than it otherwise would have been under a 5% percentage-based levy",
+        "impact_scale": "the existing evidence does not suggest impacts of a scale that would fundamentally alter",
+        "impact_keep": "A further 5% of levy monies collected will be retained by those collecting the levy.",
+        "impact_allowance": "The retention allowance is not intended to reimburse every cost incurred by every operator.",
+        "impact_commissioned": "This work has been commissioned and will be completed prior to any final decision on implementation.",
+        "impact_visitors": "Visitor numbers increased by 2.7% to 9.65 million",
+        "impact_jobs": "Direct tourism employment increased by 11.8% to approximately 31,000 full-time equivalent jobs.",
+        "impact_months": "The levy will only be payable during March to November",
+        "impact_rating_demand": "Assessment: Low to Moderate Impact",
+        "impact_rating_admin": "Assessment: Positive mitigation measure.",
+        "impact_rating_seasons": "Assessment: Low to Moderate Positive and Negative Impact",
+        "impact_rating_residents": "Assessment: Moderate Negative Impact",
+        "impact_rating_benefits": "Assessment: High Positive Impact"
       },
       "proposed": "A fixed amount for each room or area for each night: £5 for hotels, guest houses, B&Bs, short-term lets and similar; £2 for hostels, campsites and caravan parks. Nine months of the year, leaving out December, January and February. Hosts would keep 5% of what they collect.",
       "where_the_pages_differ": [
@@ -2432,9 +2456,10 @@
         "Hostels. The draft scheme gives £2 for 'accommodation on Campsites and Caravan Parks' and £5 for 'all other accommodation types'. It does not name hostels at £2. The council's own levy page and its questions and answers (last updated 2 November 2026) both give £2 for hostels, campsites and caravan parks.",
         "The consultation page still says a report will go to the December 2026 full Council meeting. The council's news page of 26 November 2026 says councillors will consider the scheme in January 2027.",
         "The cover of the questions and answers says the proposal is out for consultation from September to November 2026. The consultation page and the news page of 26 November 2026 both give 10 December 2026.",
-        "The council's levy page says hosts 'would retain 5%'. The draft scheme says 'a maximum of 5%'."
+        "The council's levy page says hosts 'would retain 5%'. The draft scheme says 'a maximum of 5%'.",
+        "How much it would raise. The council's news page quotes its convener on 'around £9 million per year'. The council's impact paper gives 'approximately £9.5 million' after its allowance for the hosts' 5%, refunds and levy not paid."
       ],
-      "_read": "2026-12-01 (the council's pages read twice; the consultation page read in a browser, and the draft scheme and the questions and answers read in full the same day)",
+      "_read": "2026-12-01 (the council's pages read twice; the consultation page read in a browser, and the draft scheme and the questions and answers read in full the same day; the council's Impact Assessment and Evidence Statement read twice in the evening)",
       "consultation_closes": "2026-12-10",
       "proposed_gbp": {
         "higher": 5,
@@ -2455,10 +2480,10 @@
         "Which bookings would count. The questions and answers say hosts would have to be told when bookings made before the start day begin to count, and give no day.",
         "Payment days, how long records would have to be kept, and penalties.",
         "How a guest would claim the levy back, beyond showing evidence to the council.",
-        "What the Economic Impact Assessment found. The news page names it but gives no figures, and we have not read the report itself."
+        "What the independent Economic Impact Assessment found. The council's news page of 26 November 2026 names it but gives no figures, and we have not read the report itself. The council's own impact paper, which we have read, is set out above."
       ],
       "still_to_read": [
-        "The other papers on the consultation page: the two impact assessments, the Reinvestment Framework, the webinar slides and the Economic Analysis Report.",
+        "The independent Economic Impact Assessment the council published in November 2026, and the other papers on the consultation page: the Integrated Impact Assessment, the Reinvestment Framework and the webinar slides. The consultation page does not open for our page reader, so these need a browser.",
         "The council's page on its earlier consultation on a percentage-based scheme (2024 to 2025)."
       ],
       "closes_at": "23:59",
@@ -2480,7 +2505,48 @@
         "Collect the levy from guests.",
         "Send a return every three months and pay through visitorlevy.scot, the online service used across Scotland.",
         "Keep up to 5% of the levy on each booking towards the cost of collecting it."
-      ]
+      ],
+      "impact_statement": {
+        "_read": "2026-12-01, twice, by the lab's page reader. It is the council's own paper. It is not the independent Economic Impact Assessment the council published in November 2026, which has not been read.",
+        "table_3_total_revenue_gbp": 9573622,
+        "table_3_years": [
+          "2028/29",
+          "2029/30",
+          "2030/31"
+        ],
+        "earlier_study": "The Fraser of Allander Institute Economic Impact Assessment (November 2025), which looked at a 5% percentage levy, not the fixed amounts now proposed",
+        "ratings": [
+          [
+            "Visitor demand",
+            "impact_rating_demand"
+          ],
+          [
+            "Business performance and competitiveness",
+            "impact_rating_demand"
+          ],
+          [
+            "Administrative burden and scheme design",
+            "impact_rating_admin"
+          ],
+          [
+            "Seasonality",
+            "impact_rating_seasons"
+          ],
+          [
+            "Impact on Highland residents",
+            "impact_rating_residents"
+          ],
+          [
+            "Community, infrastructure and visitor economy benefits",
+            "impact_rating_benefits"
+          ]
+        ],
+        "not_in_it": [
+          "A figure for how the proposed £5 and £2 amounts would change bookings. Its one figure on demand comes from earlier work on a 5% levy.",
+          "What collecting the levy would cost a host, or how many hosts in Highland would have to collect it. We found no figure for either.",
+          "Anything on hosts below the VAT threshold. The word VAT did not appear in the text we were given."
+        ]
+      }
     },
     "falkirk": {
       "sources": [

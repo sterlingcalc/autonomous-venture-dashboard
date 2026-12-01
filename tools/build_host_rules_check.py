@@ -205,6 +205,7 @@ ALL_PAGES = [
     ("vat-and-the-visitor-levy/", "VAT and the visitor levy: is there VAT on it, and does it count towards the threshold?"),
     ("visitor-levy-exemptions-and-refunds/", "Visitor levy exemptions and refunds: who does not pay, place by place"),
     ("visitor-levy-records-and-returns/", "Visitor levy records and returns: what to keep and when to send it"),
+    ("registering-for-the-visitor-levy/", "Registering for the visitor levy: where, when and how, place by place"),
     ("visitor-levy-wording-for-hosts/", "Visitor levy wording for your listing, booking confirmation and receipt"),
     ("visitor-levy-penalties/", "Visitor levy penalties: what happens if you are late or get it wrong"),
     ("visitor-levy-campsites-caravans-glamping-hostels/", "Campsites, caravan parks, glamping and hostels: does the visitor levy apply?"),
@@ -283,7 +284,7 @@ ed_body = f"""<h1>Edinburgh visitor levy: what hosts must do</h1>
 <p>{e(ED["charity_exemption"])}</p>
 <h2 id="what-to-do">What you must do as a host</h2>
 <ul>
-<li><b>Sign up to the national service.</b> {ED_C}: "{e(EQ["platform"])}"</li>
+<li><b>Sign up to the national service.</b> {ED_C}: "{e(EQ["platform"])}" Which sign-in to use is on our page about <a href="../registering-for-the-visitor-levy/">registering</a>.</li>
 <li><b>Show the full price when the guest books.</b> "{e(EQ["price_shown"])}"</li>
 <li><b>Decide whether to pass it on.</b> "{e(EQ["pass_on"])}"</li>
 <li><b>Send a return every 3 months.</b> "{e(EQ["returns"])}" The time to send each one is the 30 days after the 3 months end.</li>
@@ -418,7 +419,7 @@ gl_body = f"""<h1>Glasgow visitor levy: what hosts must do before {day(GL["start
 <h2 id="what-to-do">What you must do as a host</h2>
 <ul>
 <li><b>Look for your registration code.</b> "{e(GQ["codes"])}" "{e(GQ["register"])}"</li>
-<li><b>Register on visitorlevy.scot.</b> "{e(GQ["account"])}" The council says to check the details it holds about your accommodation before the scheme goes live.</li>
+<li><b>Register on visitorlevy.scot.</b> "{e(GQ["account"])}" The council says to check the details it holds about your accommodation before the scheme goes live. Which of the two sign-ins fits you is on our page about <a href="../registering-for-the-visitor-levy/">registering</a>.</li>
 <li><b>No code?</b> The council says to check your junk or spam folder first, then contact its Visitor Levy Team. The contact details are on its {a("glasgow_providers", "page for accommodation providers")}.</li>
 <li><b>Tell guests about the levy when they book.</b> "{e(GQ["ug_advise"])}" Our page on <a href="../showing-the-visitor-levy-in-your-prices/">showing the levy in your prices</a> has more, and <a href="../airbnb-booking-com-vrbo-visitor-levy/">Airbnb, Booking.com and Vrbo</a> sets out what Booking.com's own page for Glasgow says.</li>
 <li><b>Send your first return in April 2027.</b> "{e(GQ["first_return"])}" See <a href="#returns">returns and paying the council</a>.</li>
@@ -649,7 +650,7 @@ st_body = f"""<h1>Stirling visitor levy: what hosts must do before {day(ST["star
 </tbody></table></div>
 <p>"{e(SQ["ip_first"])}"</p>
 <p><b>Paying.</b> "{e(SQ["ip_pay"])}" The final scheme puts it more tightly: "{e(SQ["sc_returns"])}" So plan to pay when you send the return.</p>
-<p><b>Signing up.</b> The Business Levy Leaflet says: "{e(SQ["lf_register"])}" The Information for Accommodation Providers says: "{e(SQ["ip_signup"])}" The council's timeline picture is older than the leaflet and, read by eye, places "{e(SQ["tl_register"])}" at about February 2027 (see <a href="#differ">where the official pages differ</a>). No page we read gave the day.</p>
+<p><b>Signing up.</b> The Business Levy Leaflet says: "{e(SQ["lf_register"])}" The Information for Accommodation Providers says: "{e(SQ["ip_signup"])}" The council's timeline picture is older than the leaflet and, read by eye, places "{e(SQ["tl_register"])}" at about February 2027 (see <a href="#differ">where the official pages differ</a>). No page we read gave the day. Our page about <a href="../registering-for-the-visitor-levy/">registering</a> has which sign-in to use and what happens next.</p>
 <h2 id="booking-sites">Booking sites, and selling direct</h2>
 <p>The Information for Accommodation Providers says: "{e(SQ["ip_ota"])}"</p>
 <p>And: "{e(SQ["ip_direct"])}"</p>
@@ -1483,6 +1484,7 @@ home = f"""<h1>Does my place charge a visitor levy?</h1>
 <a href="vat-and-the-visitor-levy/"><b>VAT and the levy</b>Is there VAT on the levy, and can the levy push a small host over the £90,000 VAT threshold? The official wording, the councils' examples and a sum.</a>
 <a href="airbnb-booking-com-vrbo-visitor-levy/"><b>Airbnb, Booking.com and Vrbo</b>What each company's own help page says it does about the levy, and what you must still do yourself.</a>
 <a href="visitor-levy-exemptions-and-refunds/"><b>Exemptions and refunds</b>Who does not pay, who pays first and claims it back, place by place.</a>
+<a href="registering-for-the-visitor-levy/"><b>Registering, place by place</b>Where a host signs up, when each council opens registration, which sign-in to use and what happens next.</a>
 <a href="visitor-levy-records-and-returns/"><b>Records and returns</b>What to keep, how long, and when each return is due. With a free record sheet.</a>
 <a href="visitor-levy-penalties/"><b>Penalties, place by place</b>What each council and the Welsh Revenue Authority say happens if you register late, miss a return or get the levy wrong.</a>
 <a href="visitor-levy-campsites-caravans-glamping-hostels/"><b>Campsites, caravan parks, glamping and hostels</b>Which kinds of place each levy covers, the lower Welsh rate for tents and shared rooms, and what is said about seasonal pitches and motorhomes.</a>
@@ -2884,6 +2886,82 @@ wt_faq = [
 guide("visitor-levy-wording-for-hosts/", "Visitor levy wording for hosts: listing, confirmation, receipt",
       "A free tool that writes visitor levy wording for your listing, booking confirmation and receipt, with the rate and start day for Edinburgh, Glasgow, Aberdeen, Stirling, West Dunbartonshire or Cardiff.",
       wt_body, wt_faq, WT["sources"], WT_JS)
+
+# ---------- Registering, place by place ----------
+# Nothing new is read for this page except Aberdeen's timeline (read again 1 Dec 2026): every line is held under its own place.
+RG = facts["registering"]
+RGV = facts["records_and_returns"]["quotes"]
+RGW = facts["wales_register_how"]["quotes"]
+assert all(k in SOURCES for k in RG["sources"])
+_wd_reg = [r for r in WD["timeline"] if "registration" in r["what"].lower()][0]
+rg_body = f"""<h1>Registering for the visitor levy: where, when and how, place by place</h1>
+<p class="lead">Before a host can send a return, the host has to be registered. In Scotland that is done on one national website, visitorlevy.scot, and each council opens it for its own hosts at its own time. In Wales every host registers with the Welsh Revenue Authority, levy or no levy. This page sets out what the official pages said on {CHECKED}.</p>
+{facts_dl([("Edinburgh", "Open now, on visitorlevy.scot"), ("Glasgow", "Codes sent to hosts from October 2026"), ("Aberdeen", "No day given yet"), ("Stirling", "From January 2027"), ("West Dunbartonshire", e(_wd_reg["when"])), ("Wales, every host", "By " + day("2027-03-31") + ", with the Welsh Revenue Authority"), ("England", "A register is planned, not open")])}
+<h2 id="scotland">Scotland: one website for every council</h2>
+<p>The service says of itself: "{e(RGV["vl_operated"])}" It is the same website whichever council your place is in.</p>
+<p><b>You cannot sign up before your council opens it.</b> The service says: "{e(RGV["vl_notify"])}" And: "{e(RGV["vl_too_early"])}"</p>
+<p><b>It is free.</b> Glasgow's User Guide says: "{e(GQ["ug_no_cost"])}" Stirling's Information for Accommodation Providers says: "{e(SQ["ip_free"])}"</p>
+<h2 id="sign-in">Which sign-in you need</h2>
+<p>You sign in to the service with one of two Scottish public-service accounts. The service says:</p>
+<ul>
+<li>"{e(RGV["vl_bis"])}"</li>
+<li>"{e(RGV["vl_mygov"])}"</li>
+</ul>
+<p>It asks for a second security step: "{e(RGV["vl_2fa"])}"</p>
+<p>One login covers all your properties: "{e(RGV["vl_one_login"])}"</p>
+<h2 id="after">After you add a property</h2>
+<p>The service says: "{e(RGV["vl_pending"])}" And: "{e(RGV["vl_pending_returns"])}"</p>
+<p>So do not leave registering until the week your first return is due.</p>
+<p>The service also says: "{e(RGV["vl_more_guides"])}" We have not signed in, so those guides are not covered here.</p>
+<h2 id="place-by-place">Place by place</h2>
+<h3 id="edinburgh">Edinburgh</h3>
+<p>The levy has applied since {day(ED["start"])}. {ED_C}: "{e(EQ["platform"])}" The pages we read gave no deadline for signing up. If you take bookings in Edinburgh and have not signed up, do it now. See the <a href="../edinburgh-visitor-levy/">Edinburgh guide</a>.</p>
+<h3 id="glasgow">Glasgow</h3>
+<p>The levy starts on {day(GL["start"])}. {GL_C}: "{e(GQ["codes"])}" And: "{e(GQ["register"])}"</p>
+<p>"{e(GQ["account"])}"</p>
+<p>The council says a host with no code should check the junk or spam folder first, then contact its Visitor Levy Team. The contact details are on its {a("glasgow_providers", "page for accommodation providers")}. See the <a href="../glasgow-visitor-levy/">Glasgow guide</a>.</p>
+<h3 id="aberdeen">Aberdeen</h3>
+<p>The levy starts on {day(AB["start"])}, and the first return is due in July 2027. The council's {a("aberdeen_timeline", "timeline page")} gave no day for registration when we read it again on {CHECKED}. It says: "{e(AQ["tl_training"])}"</p>
+<p>And: "{e(AQ["tl_service"])}"</p>
+<p>Watch that page. See the <a href="../aberdeen-visitor-levy/">Aberdeen guide</a>.</p>
+<h3 id="stirling">Stirling</h3>
+<p>The levy starts on {day(ST["start"])}. The council's {a("stirling_leaflet", "Business Levy Leaflet")} says: "{e(SQ["lf_register"])}"</p>
+<p>Its Information for Accommodation Providers says: "{e(SQ["ip_signup"])}" No page we read gave the day, and the council's older timeline picture points a little later (see the <a href="../stirling-visitor-levy/#differ">Stirling guide</a>).</p>
+<h3 id="west-dunbartonshire">West Dunbartonshire</h3>
+<p>The levy starts on {day(WD["start"])}. The council's {a("wdc_timeline", "timeline")} gives {e(_wd_reg["when"])} for this step: "{e(_wd_reg["what"])}" The pages we read gave no day and no deadline. See the <a href="../west-dunbartonshire-visitor-levy/">West Dunbartonshire guide</a>.</p>
+<h2 id="wales">Wales: a different register, and it is for every host</h2>
+<p>Wales does not use visitorlevy.scot. Hosts register with the Welsh Revenue Authority, and the duty does not depend on whether the council charges a levy. {WG}: "{e(WAQ["register_even_if"])}"</p>
+<p>The Welsh Revenue Authority's pages say:</p>
+<ul>
+<li><b>Who registers.</b> "{e(RGW["responsible"])}"</li>
+<li><b>How you sign in.</b> "{e(RGW["one_login"])}"</li>
+<li><b>If you cannot use the online service.</b> "{e(RGW["helpdesk"])}"</li>
+<li><b>What you get.</b> "{e(RGW["confirmation"])}"</li>
+<li><b>If you miss it.</b> "{e(WAQ["reg_penalty"])}"</li>
+</ul>
+<p>Our <a href="../register-holiday-let-wales/">Welsh register checker</a> asks a few questions to see whether you must register, and goes through the form step by step. The <a href="../wales-visitor-levy-and-register/">Wales guide</a> has the rest.</p>
+<h2 id="england">England</h2>
+<p>There is nothing to register for yet. GOV.UK says: "{e(ERQ["mandatory"])}" "{e(ERQ["expected"])}" That is planned, and not in force. See the <a href="../england-visitor-levy-and-register/">England page</a>.</p>
+<h2 id="before">Before you register: a short list</h2>
+<p>These are our own suggestions, drawn from the pages above. No council has approved them.</p>
+{ul(RG["before_you_register"])}
+<h2 id="next">What comes after registering</h2>
+<p>Once you are registered, the regular jobs start: showing the levy in your prices, keeping records and sending returns. See <a href="../showing-the-visitor-levy-in-your-prices/">showing the levy in your prices</a>, <a href="../visitor-levy-records-and-returns/">records and returns</a>, <a href="../visitor-levy-dates/">the dates page</a> and <a href="../visitor-levy-penalties/">penalties</a>.</p>
+<h2 id="not-said">What the pages we read do not say</h2>
+<p>The official pages did not give these on {CHECKED}. We have not guessed them.</p>
+{ul(RG["pages_do_not_say"])}"""
+rg_faq = [
+    ("Where do I register for the visitor levy in Scotland?", "On visitorlevy.scot, the national online portal run by the Improvement Service for Scottish councils. Each council tells the hosts in its area when they can start to register."),
+    ("Can I register on visitorlevy.scot before my council opens it?", "No. The service says that if you try to register too early you will be unable to register your property. Each council will notify providers when they can start, and may issue a code."),
+    ("Do I use bisaccount or myaccount for visitorlevy.scot?", "The service says a provider who pays non-domestic rates on a business property in a levy area should sign in through bisaccount.scot, and a provider who does not pay them but operates a short-term let should sign in through mygovscot myaccount."),
+    ("When can Stirling hosts register for the visitor levy?", "Stirling Council's Business Levy Leaflet says providers will be required to register on visitorlevy.scot from January 2027. No page we read on 1 December 2026 gave the day."),
+    ("When can Aberdeen hosts register for the visitor levy?", "Aberdeen City Council's timeline page gave no day when we read it on 1 December 2026. It says training on the national digital service is being planned for 2027 and that more information will be published."),
+    ("How long does it take for a property to be approved on visitorlevy.scot?", "The service says a property is shown as pending until the local authority approves the verification request, and to allow up to 5 working days. You cannot submit a return until it is approved."),
+    ("Do I have to register in Wales if my council has no visitor levy?", "Yes. The Welsh Government's guide says you must register by 31 March 2027, even if your local council does not introduce the visitor levy. Registration is with the Welsh Revenue Authority."),
+]
+guide("registering-for-the-visitor-levy/", "Registering for the visitor levy: visitorlevy.scot and the Welsh register, place by place",
+      "Where and when a holiday let host registers for the visitor levy: visitorlevy.scot for Edinburgh, Glasgow, Aberdeen, Stirling and West Dunbartonshire, which sign-in to use, and the Welsh register by 31 March 2027.",
+      rg_body, rg_faq, RG["sources"])
 
 # ---------- Exemptions and refunds, side by side ----------
 # Built only from what each place's own section of facts.json already holds. No new facts live here.

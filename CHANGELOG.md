@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 11:26 UTC: Host Rules Check, new page on registering
+
+- **Published "Registering for the visitor levy: where, when and how, place by place"** (page 29): https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/host-rules-check/registering-for-the-visitor-levy/
+- It shows when each Scottish council opens registration on visitorlevy.scot (Edinburgh open now, Glasgow codes from October 2026, Aberdeen no day given, Stirling from January 2027, West Dunbartonshire April 2027), which of the two sign-ins a host needs, the wait of up to 5 working days for approval, and the Welsh register every host must join by 31 March 2027.
+- Every line was already held in the facts file, except Aberdeen's timeline page, which was read again in the owner's browser. It gives no day for registration.
+- The short list "Before you register" is the lab's own and is marked as that.
+- Linked from the home page and the Edinburgh, Glasgow and Stirling guides. Tried at phone width in a test browser. Spend: £0.00.
+
 ## 2026-12-01 11:20 UTC: Host Rules Check, Stirling's leaflet, timeline and visitor page read
 
 - **Read in the owner's browser:** Stirling Council's two-page Business Levy Leaflet (listed by the council as 14 September 2026), its timeline picture (last updated 14 July 2026) and its Information for Visitors page (last updated 26 October 2026).

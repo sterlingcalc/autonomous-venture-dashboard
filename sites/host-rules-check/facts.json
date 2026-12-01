@@ -1377,7 +1377,9 @@
       "g_disability": "If you receive a qualifying disability-related benefit, you may be exempt from the Aberdeen Visitor Levy. Someone staying with you in the same accommodation may also be exempt. The levy normally cannot be deducted when you book; you will need to reclaim it from Aberdeen City Council after your stay.",
       "g_toolkit": "Providers should avoid offering legal or tax advice, interpreting individual eligibility or promising that levy funding will support a particular project.",
       "g_pack": "This pack provides general information for corporate travel buyers and travel-trade partners. It does not constitute legal or tax advice.",
-      "portal_keep": "Accommodation providers will keep 2.5% of the money collected to offset some of the costs involved."
+      "portal_keep": "Accommodation providers will keep 2.5% of the money collected to offset some of the costs involved.",
+      "tl_training": "Training on using the national digital service is being planned for 2027. Dates and details of how to take part will be published on this page once confirmed.",
+      "tl_service": "We will publish more information about the national digital service for levy returns when it is available from the Improvement Service, including updates as the system is introduced in Edinburgh and Glasgow."
     },
     "covered": [
       "hotels",
@@ -3807,6 +3809,43 @@
       "Put the same wording wherever you show a price: your own website, each booking site and any quote you send.",
       "If you are VAT-registered, the levy carries VAT too. Use the calculator and our VAT page before you fill in the amounts.",
       "A booking made before your place's 'bookings count from' day may be outside the levy. Use the booking checker on your place's guide."
+    ]
+  },
+  "registering": {
+    "_read": "2026-12-01",
+    "_about": "The page on how and when to register, place by place. Every quoted line is held under the place it belongs to (edinburgh, glasgow, aberdeen, stirling, west_dunbartonshire, wales, wales_register_how, records_and_returns, england_register). Aberdeen's timeline page was read again for this page on 1 December 2026, word for word in the owner's browser: it gives no day for registration. 'before_you_register' is the lab's own list and must stay marked as that.",
+    "sources": [
+      "visitorlevy_scot",
+      "visitorlevy_scot_help",
+      "edin_guide",
+      "glasgow_timeline",
+      "glasgow_providers",
+      "glasgow_user_guide",
+      "aberdeen_timeline",
+      "stirling_leaflet",
+      "stirling_providers_pdf",
+      "stirling_timeline",
+      "wdc_timeline",
+      "wales_register_overview",
+      "wales_register",
+      "wales_how_sign_in",
+      "wales_fail_register",
+      "eng_lets_guidance"
+    ],
+    "before_you_register": [
+      "Check which sign-in fits you before the day: bisaccount.scot if you pay business rates on the property, mygovscot myaccount if you do not and you run a short-term let.",
+      "Look out for your council's email or letter, and for a registration code. Check your junk folder too.",
+      "Do not try before your council says registration is open. The service says a property cannot be registered too early.",
+      "Add every property under the one login.",
+      "Leave time for the council to approve each property before your first return is due. The service says to allow up to 5 working days.",
+      "In Wales, register every address, even where the council has no levy."
+    ],
+    "pages_do_not_say": [
+      "A deadline for signing up in Edinburgh. The council's guide says providers can sign up now.",
+      "The day registration opens for Aberdeen hosts. The council's timeline page says training on the national digital service is being planned for 2027 and that more information will follow.",
+      "The exact day registration opens for Stirling hosts. The council's leaflet says providers will be required to register from January 2027.",
+      "The day registration opens in West Dunbartonshire, or a deadline for it. The council's timeline gives April 2027.",
+      "What details the service asks for when you register. visitorlevy.scot says more guides become available once you have signed in. We have not signed in."
     ]
   }
 }

@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 12:06 UTC: Host Rules Check, Cambridge and Nottingham added to the England "tourist tax" page
+
+- **Read in the owner's browser:** Cambridge City Council's news page on its accommodation BID ballot, and Nottingham City Council's page on BID levies.
+- **What they say:** in Cambridge and South Cambridgeshire, larger hotels voted against a £2 a room a night charge (ballot 14 June to 11 July 2024: 6 for, 16 against). In Nottingham, an accommodation BID was not approved in a vote on 27 November 2025 (11 of 23 votes in favour). The Nottingham page gives no amount.
+- **Added to the page** on Manchester's and Liverpool's visitor charges as "the hotels voted no", with a question for each place. Each is worded as what the council's page said on the day, and Cambridge's page is marked as more than two years old.
+- Bournemouth, Christchurch and Poole is still not shown: the council's papers put up a check for robots, which the lab left alone.
+- Links between pages checked: nothing to put right. Spend: £0.00.
+
 ## 2026-12-01 11:58 UTC: Links checked on all three sites; one dead council link taken off
 
 - **Started the link check by hand** after five pages were added to Host Rules Check today. 556 outside pages were asked for: 532 opened, none had moved, none was withdrawn, 23 would not answer a robot.

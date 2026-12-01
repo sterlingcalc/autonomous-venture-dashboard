@@ -2030,6 +2030,7 @@ guide("england-visitor-levy-and-register/", "England: visitor levy plans and the
 CC = facts["england_city_charges"]
 CCQ = CC["quotes"]
 CCM = CC["manchester"]; CCL = CC["liverpool"]
+CCN = CC["voted_no"]; CCC = CCN["cambridge"]; CCT = CCN["nottingham"]
 assert all(k in SOURCES for k in CC["sources"])
 cc_body = f"""<h1>Tourist tax in England: Manchester's and Liverpool's visitor charges, and the levy that is planned</h1>
 <p class="lead">England has no visitor levy in law. But a guest in a city centre hotel in Manchester or Liverpool already finds a small nightly charge on the bill, and the newspapers call it a tourist tax. It is a different thing from the levies in Scotland and Wales: hotels voted for it themselves, and it applies only to larger places to stay, such as big hotels and serviced apartments. This page sets out what the official pages said on {CHECKED}, and what it means for a small host.</p>
@@ -2038,9 +2039,11 @@ cc_body = f"""<h1>Tourist tax in England: Manchester's and Liverpool's visitor c
 <tbody>
 <tr><td class="n">Manchester (the Accommodation BID zone)</td><td>£{CCM["charge_gbp"]} a room or unit a night, plus VAT where it applies</td><td>{e(CCM["since"])}</td><td>Paid accommodation in the zone with a rateable value of £{CCM["rateable_value_from_gbp"]:,} or more</td></tr>
 <tr><td class="n">Liverpool (the Accommodation BID area)</td><td>£{CCL["charge_gbp"]} a room or unit a night, plus VAT where it applies</td><td>{day(CCL["since"])}</td><td>Hotels and serviced accommodation with a rateable value of £{CCL["rateable_value_from_gbp"]:,} or more</td></tr>
+<tr><td class="n">Cambridge and South Cambridgeshire</td><td colspan="3">Larger hotels voted against a £{CCC["proposed_gbp"]} charge in {day(CCC["ballot_to"]).split(" ", 1)[1]}</td></tr>
+<tr><td class="n">Nottingham</td><td colspan="3">An accommodation BID was not approved in a vote on {day(CCT["ballot"])}</td></tr>
 <tr><td class="n">The rest of England</td><td colspan="3">No visitor levy. One is planned, with no law and no start date yet. See <a href="../england-visitor-levy-and-register/">our England page</a></td></tr>
 </tbody></table></div>
-<p>These are the two places we read on their own official pages. Other places may have a charge of this kind: see <a href="#not-said">what we have not read</a>.</p>
+<p>These are the four places we read on their own official pages: two with a charge, and two where the hotels voted against one. Other places may have a charge of this kind: see <a href="#not-said">what we have not read</a>.</p>
 <h2 id="what-it-is">What kind of charge this is</h2>
 <p>Each charge comes from a Business Improvement District, or BID: an area where businesses vote to pay a levy into a shared pot and decide together how it is spent. An accommodation BID is one for businesses that provide places to stay.</p>
 <p>The Manchester Accommodation BID explains how the money moves: "{e(CCQ["m_levy"])}" So the hotel owes the BID levy. The line on the guest's bill is how the hotel covers it.</p>
@@ -2068,6 +2071,11 @@ cc_body = f"""<h1>Tourist tax in England: Manchester's and Liverpool's visitor c
 <p>As we read that, a hotel's bill from the BID in Liverpool is worked out from average occupancy figures for the city, not from a count of its own guests.</p>
 <p><b>The vote was challenged, and the challenge failed.</b> The council's news site said on 3 June 2025 that a request had been made to the Secretary of State for the ballot result to be voided, and that the levy stayed in force in the meantime. The Liverpool BID Company's {a("liverpool_abid_decision", "news page of 25 November 2025")} is headed: "{e(CCQ["l_appeal"])}" It adds: "{e(CCQ["l_held"])}"</p>
 <p>By our own sum, where VAT applies at 20% the charge comes to £{CCL["charge_gbp"] * 1.2:.2f} a room a night.</p>
+<h2 id="voted-no">Cambridge and Nottingham: the hotels voted no</h2>
+<p>A charge of this kind only starts if the businesses that would pay the BID levy vote for it. {a("nottingham_bid_levy", "Nottingham City Council's page on BID levies")} says: "{e(CCQ["n_can_only"])}" In two places we read, they did not.</p>
+<p><b>Cambridge and South Cambridgeshire.</b> {a("cambridge_ballot_news", "Cambridge City Council's news page")} of 12 July 2024 says larger hotels were balloted from {day(CCC["ballot_from"])} to {day(CCC["ballot_to"])} on a proposal by the Cambridge BID. Had it passed, "{e(CCQ["c_would"])}". The result: "{e(CCQ["c_result"])}" The page gives {CCC["yes"]} votes for, {CCC["no"]} against and {CCC["invalid"]} invalid.</p>
+<p><b>Nottingham.</b> The council's page says: "{e(CCQ["n_requested"])}" The ballot was on {day(CCT["ballot"])}. The declaration on the page says "{e(CCQ["n_result"])}" And: "{e(CCQ["n_majority"])}" It gives {CCT["votes_cast"]} votes cast, {CCT["in_favour"]} of them in favour. The page does not give the amount of the charge that was proposed.</p>
+<p>So neither place had a charge of this kind on the pages we read on {CHECKED}. Cambridge's page is more than two years old and a new vote can be held later, so check the council's website for anything newer.</p>
 <h2 id="small-hosts">If you let a holiday home, a flat or rooms there</h2>
 <p>Going by the wording above, the places that collect these charges are the ones inside the zone with a rateable value at or over the line: £{CCM["rateable_value_from_gbp"]:,} in Manchester, £{CCL["rateable_value_from_gbp"]:,} in Liverpool. Liverpool's is worded for hotels and serviced accommodation. In our view a single holiday let will normally be well below those figures.</p>
 <p>If you are near the line, or you run serviced apartments, ask the BID. It will know whether your property is in.</p>
@@ -2092,6 +2100,8 @@ cc_faq = [
     ("How much is the Manchester tourist tax?", "The Manchester Accommodation BID says its City Visitor Charge is a supplementary £1, plus VAT where applicable, per room or unit per night, added to accommodation costs. It has been in place since April 2023."),
     ("How much is the Liverpool tourist tax?", "The Liverpool BID Company says the Liverpool ABID Charge is a fee of £2 per room or unit per night added to the final bill, plus VAT where applicable. Liverpool City Council says the revised levy took effect from 1 June 2025."),
     ("Do holiday lets and Airbnb hosts in Manchester have to charge the City Visitor Charge?", "The Manchester Accommodation BID says any paid accommodation establishment within its zone that has a rateable value of £75,000 or more currently collects the charge. A place below that figure, or outside the zone, is not one of those. If you are near the line, ask the BID."),
+    ("Is there a tourist tax in Cambridge?", "Not on the council page we read. Cambridge City Council's news page of 12 July 2024 says larger hotels in Cambridge and South Cambridgeshire were balloted on an accommodation Business Improvement District with a £2 visitor levy per room per night, and that the majority of those who voted, voted against the proposal. Check the council's website for anything newer."),
+    ("Is there a tourist tax in Nottingham?", "Not on the council page we read on 1 December 2026. Nottingham City Council's page says a ballot on a Nottingham Accommodation Business Improvement District was held on 27 November 2025 and that the proposal was not approved."),
     ("Who has to pay Liverpool's £2 charge to the BID?", "Liverpool City Council says the levy is only payable in respect of hotel or serviced accommodation with a rateable value of £45,000 or more."),
     ("Is the Manchester or Liverpool charge the same as the visitor levy in Scotland?", "No. In Scotland a council brings in a visitor levy under the Visitor Levy (Scotland) Act and it covers small hosts as well as hotels. The Manchester and Liverpool charges are levies on larger hotels and serviced apartments under Business Improvement District law, voted for by those businesses."),
 ]

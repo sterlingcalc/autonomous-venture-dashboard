@@ -1002,6 +1002,20 @@
       "page_date": "3 June 2025",
       "read": "2026-12-01",
       "how_read": "read word for word in the owner's browser"
+    },
+    "cambridge_ballot_news": {
+      "url": "https://cambridge.gov.uk/news/2024/07/12/update-on-the-ballot-for-the-establishment-of-a-business-improvement-district-for-accommodation-providers-in-cambridge-and-south-cambridgeshire",
+      "name": "Cambridge City Council: Update on the ballot for an accommodation Business Improvement District in Cambridge and South Cambridgeshire",
+      "page_date": "12 July 2024, in the page's address",
+      "read": "2026-12-01",
+      "how_read": "read in the owner's browser"
+    },
+    "nottingham_bid_levy": {
+      "url": "https://www.nottinghamcity.gov.uk/information-for-business/business-information-and-support/business-rates/business-improvement-district-bid-levy",
+      "name": "Nottingham City Council: Business Improvement District (BID) Levy",
+      "page_date": "no date shown; it reports the ballot of 27 November 2025",
+      "read": "2026-12-01",
+      "how_read": "read in the owner's browser"
     }
   },
   "scotland_overall": {
@@ -3954,7 +3968,9 @@
       "liverpool_abid_decision",
       "liverpool_council_ballot",
       "liverpool_express_challenge",
-      "eng_response"
+      "eng_response",
+      "cambridge_ballot_news",
+      "nottingham_bid_levy"
     ],
     "manchester": {
       "charge_gbp": 1,
@@ -3989,20 +4005,47 @@
       "l_threshold": "The levy would continue to only be payable in respect of hotel or serviced accommodation with a rateable value of £45,000 or more.",
       "l_from": "As the proposed alteration was approved in the ballot, the revised BID levy will now take effect from 1st June 2025.",
       "l_appeal": "Appeal to void the ballot is rejected by Secretary of State.",
-      "l_held": "Since June 2025, when the overnight levy was introduced, the collected levy has been held by the local authority. It will now be released to be invested in accordance with the agreed business plan, as published by the Accommodation BID during the successful ballot."
+      "l_held": "Since June 2025, when the overnight levy was introduced, the collected levy has been held by the local authority. It will now be released to be invested in accordance with the agreed business plan, as published by the Accommodation BID during the successful ballot.",
+      "c_would": "from 1 January 2025 visitors staying in large hotels in the area would pay a £2 visitor levy per room per night",
+      "c_result": "the majority of the Business ratepayers in the proposed BID area who voted, voted against the proposal, both by aggregate rateable value and numbers voting.",
+      "n_requested": "Nottingham BID Company Ltd as the Nottingham Accommodation BID Proposer has requested that the Council hold a ballot on their proposed Nottingham Accommodation BID.",
+      "n_result": "the proposal to establish a Nottingham Accommodation Business Improvement District is NOT approved.",
+      "n_majority": "A majority of the business ratepayers in the proposed Nottingham Accommodation BID area who voted, did not vote in favour of the proposal.",
+      "n_can_only": "A BID can only operate if the majority of the businesses affected vote in favour of one being put in place."
     },
     "pages_do_not_say": [
       "Whether either charge stops after a number of nights.",
       "Whether any guests are let off either charge.",
       "The edges of each zone. Manchester's page has a map that only loads if marketing cookies are accepted, which we declined.",
-      "What a guest can do if they do not want to pay the charge."
+      "What a guest can do if they do not want to pay the charge.",
+      "Nottingham: the amount of the charge that was proposed. The council's page gives the result of the vote and no amount."
     ],
     "still_to_read": [
       "The Manchester Accommodation BID's business plan and annual review, which are files linked from its 'Who We Are' page.",
       "The Liverpool Accommodation BID's alteration business plan, linked from its statement of 4 June 2025.",
-      "Bournemouth, Christchurch and Poole Council's page on a ballot for an accommodation BID there. It would not open when we tried on 1 December 2026, so nothing about that area is shown here.",
-      "Any other town or city in England with a charge of this kind. We have shown only the two we read on their own pages."
-    ]
+      "Bournemouth, Christchurch and Poole Council's pages and papers on an accommodation BID there. Neither the council's page nor its committee papers would open for us on 1 December 2026, so nothing about that area is shown here.",
+      "Any other town or city in England with a charge of this kind, or a vote on one. We have shown only the places we read on their own official pages."
+    ],
+    "voted_no": {
+      "_about": "Places where hotels were balloted on an accommodation BID with a nightly visitor charge and the proposal was not approved. Each from the council's own page, read in the owner's browser on 1 December 2026. The pages name the ballot holder: no names are held.",
+      "cambridge": {
+        "proposed_gbp": 2,
+        "would_have_started": "2025-01-01",
+        "ballot_from": "2024-06-14",
+        "ballot_to": "2024-07-11",
+        "yes": 6,
+        "no": 16,
+        "invalid": 1,
+        "total": 23
+      },
+      "nottingham": {
+        "ballot": "2025-11-27",
+        "votes_cast": 23,
+        "in_favour": 11,
+        "rateable_value_voted_gbp": 4466000,
+        "rateable_value_in_favour_gbp": 2620500
+      }
+    }
   },
   "cancellations": {
     "_about": "Nothing new is read for this page. Every quoted line is held under the place it belongs to, or under showing_the_levy or records_and_returns for VisitScotland's FAQs. what_to_do is the lab's own list.",

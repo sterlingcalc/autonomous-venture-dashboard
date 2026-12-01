@@ -522,6 +522,7 @@ ALL_PAGES = [
     ("probation-review-meeting-letter/", "Probation review meeting letter: what to say, and what Acas expects"),
     ("extend-probation-period/", "Extending a probation period: the rules, the timing and the letter"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
+    ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("how-to-dismiss-an-employee-fairly/", "How to dismiss an employee fairly: the steps in the Acas Code"),
     ("unfair-dismissal-changes-2027/", "Compensation limit, written reasons and time limits: the other changes"),
     ("employment-tribunal-time-limit-calculator/", "Employment tribunal time limit calculator"),
@@ -4167,7 +4168,7 @@ g_prm = f"""
 <li><b>Write it up and share it.</b> Acas says managers should keep records of probation reviews and share them with the employee after each review meeting. It says employers must keep records in line with UK GDPR, and that records can help prevent disputes.</li>
 <li><b>A pass.</b> Acas says to confirm it in writing, for example in a letter or email, and to give the employee their new terms of employment.</li>
 <li><b>An extension.</b> Acas says to tell the employee in writing, and to confirm it before the original probation period ends: failing to do this "could be a breach of contract". Our <a href="../probation-period-rules/">guide to probation periods</a> has the rest.</li>
-<li><b>If it is not working out.</b> Acas says dismissing during probation should be a last resort, with the correct notice, a fair procedure and the reasons in writing. See <a href="../how-to-dismiss-an-employee-fairly/">dismissing an employee fairly</a>.</li>
+<li><b>If it is not working out.</b> Acas says dismissing during probation should be a last resort, with the correct notice, a fair procedure and the reasons in writing. See the <a href="../probation-dismissal-letter/">probation dismissal letter</a> and <a href="../how-to-dismiss-an-employee-fairly/">dismissing an employee fairly</a>.</li>
 <li><b>The 6-month point.</b> From 1 January 2027 protection from unfair dismissal is due to begin after 6 months in a job, whatever the probation wording says. The tool on our <a href="../probation-period-rules/">probation page</a> shows both dates for one person.</li>
 </ul>
 
@@ -4476,7 +4477,7 @@ g_fd = f"""
 
 {shop.writing(SITE_ID, "../", "The Acas Code and Acas's own guide ask for writing at almost every step: rules and procedures set down in writing; a letter telling the employee what the problem is and what could happen, with copies of any written evidence; notes taken at the meeting; the decision in writing; and the result of any appeal in writing. The Code also says employers would be well advised to keep a written record of any disciplinary case.", ["Letter: invitation to a formal meeting, with the right to be accompanied", "Formal meeting notes", "Letter: written warning", "Letter: dismissal with notice"])}
 <h2>When you dismiss</h2>
-<p>The Code says the employee should be told as soon as possible:</p>
+<p>For a new starter, see also the <a href="../probation-dismissal-letter/">probation dismissal letter</a>. The Code says the employee should be told as soon as possible:</p>
 <ul>
 {FD_TELL}
 </ul>
@@ -4641,6 +4642,104 @@ guide("disciplinary-meeting-invitation-letter/",
                     f'the Acas step-by-step guide on <a href="{SRC["acas_disc_hearing"]}" rel="noopener">the hearing</a> (read again on {DMI_CHECKED}) '
                     f'and <a href="{SRC["acas_disc_fair"]}" rel="noopener">a fair procedure</a>, and Acas on <a href="{SRC["acas_code_blog"]}" rel="noopener">the updated Code</a>. '
                     f'Checked on {DMI_CHECKED}. The change on 1 January 2027 is from <a href="{SRC["employer"]}" rel="noopener">business.gov.uk</a>, checked on {CHECKED}.</p>'))
+
+# ----- Guide: dismissal letter during probation or the first months of a job, for small employers -----
+# Facts: the Acas probation dismissal page and the Acas notice page, read again at about 22:20 UTC on 1 December 2026
+# ("Last updated 7 October 2026" and "Last updated 24 November 2025"); facts.json "fair_dismissal" (the Code, GOV.UK,
+# read on 1 December 2026) and "unfair_dismissal" (automatically unfair reasons). The order of the letter is the site's own.
+PDL_CHECKED = "1 December 2026"
+g_pdl = f"""
+<h1>Probation dismissal letter: what to put in it, and the 6-month rule</h1>
+<p class="lead">If a new starter is not working out, Acas says dismissing during probation should be a last resort, with the correct notice, a fair procedure and the reasons in writing. This page sets out what the official pages say, what we suggest a dismissal letter covers, and why the first 6 months of a job matter more from 1 January 2027. For employers in England, Scotland and Wales.</p>
+<dl class="facts">
+<div><dt>Reasons in writing?</dt><dd>Yes, Acas says so</dd></div>
+<div><dt>Legal minimum notice</dt><dd>1 week, after 1 month in the job</dd></div>
+<div><dt>Unfair dismissal protection</dt><dd>Due after 6 months from 1 January 2027</dd></div>
+<div><dt>No minimum time</dt><dd>Discrimination and "automatically unfair" reasons</dd></div>
+</dl>
+{shop.try_line(SITE_ID, "../")}
+
+<h2>Before you write it</h2>
+<ul>
+<li><b>A last resort.</b> Acas says dismissing an employee during probation should be a last resort. It says employers should first take steps to avoid it, such as managing performance to help the employee improve, or extending the probation. See <a href="../extend-probation-period/">extending a probation period</a>.</li>
+<li><b>A fair procedure.</b> Acas says an employer who dismisses someone should follow a fair procedure and give the reasons in writing, for example in a letter or email.</li>
+<li><b>A meeting first.</b> Acas says employees have a right to request to be accompanied to meetings that could result in dismissal. Our page on the <a href="../disciplinary-meeting-invitation-letter/">invitation to a formal meeting</a> covers that letter.</li>
+<li><b>Disabled employees.</b> Acas says employers must make reasonable adjustments for disabled employees.</li>
+</ul>
+
+<h2>Why the first 6 months matter from 2027</h2>
+<ul>
+<li><b>6 months, not 2 years.</b> Staff are due to be protected from unfair dismissal after 6 months in a job, not 2 years. {NOT_YET}</li>
+<li><b>Probation wording does not change it.</b> Time in the job is what counts. Acas says employers might want probation to end before someone gets protection from unfair dismissal, but that this "does not avoid legal risks".</li>
+<li><b>Some protection from day one.</b> No minimum time in the job is needed for protection from discrimination, or from dismissal for an "automatically unfair" reason. Acas says these include:</li>
+</ul>
+<ul>
+{AUTO}
+</ul>
+<p>Our <a href="../probation-period-rules/">probation page</a> has a tool that shows, for one person, when their probation ends and when protection from unfair dismissal is due to start.</p>
+
+<h2>Notice</h2>
+<ul>
+<li><b>The correct notice.</b> Acas says the employer must give the correct notice: the legal minimum or the notice in the contract. It says an employer can give more notice than the legal minimum, but not less.</li>
+<li><b>The legal minimum.</b> Acas says it applies once someone has worked for the employer for at least a month, and is 1 week for 1 month to 2 years in the job.</li>
+<li><b>Probation notice in the contract.</b> Acas says contractual notice can be in the contract, the written statement of employment particulars or a staff policy. Check what yours says for probation.</li>
+<li>Our <a href="../notice-period-calculator/">notice period calculator</a> shows the legal minimum for any length of service.</li>
+</ul>
+
+<h2>What to put in the letter</h2>
+<p>For a dismissal for conduct or performance, the Acas Code says the employee should be told as soon as possible:</p>
+<ul>
+{FD_TELL}
+</ul>
+<p>The Code also says a decision to dismiss should only be taken by a manager who has the authority to do so. Building on that, this is our own list for the letter. It is not official wording.</p>
+<ol>
+<li><b>The decision,</b> plainly, and the date of the meeting where it was discussed.</li>
+<li><b>The reasons,</b> in plain words: what was expected, what happened, and what support or chances to improve were given.</li>
+<li><b>The notice:</b> how long it is, the last day of work, and whether they are asked to work it.</li>
+<li><b>Final pay:</b> pay for work done and any holiday they have built up and not taken.</li>
+<li><b>The right to appeal:</b> who to write to, and by when.</li>
+<li><b>Returning property,</b> and a name to contact.</li>
+</ol>
+
+<h2>Appeals and written reasons</h2>
+<ul>
+<li><b>Appeals.</b> The Code says appeals should be heard without unreasonable delay and, wherever possible, by a manager who has not previously been involved, with the result given in writing as soon as possible. Acas says a probation policy should include how to appeal the final probation outcome.</li>
+<li><b>Written reasons, if asked.</b> GOV.UK says an employee with 2 years' service has the right to ask for a written statement of reasons, and the employer must supply it within {FD_DAYS} days of being asked. The government says the 2 years is due to fall to 6 months on 1 January 2027.</li>
+<li><b>Maternity leave.</b> GOV.UK says an employee dismissed while on Statutory Maternity Leave must be given written reasons even if they have not asked, however long they have worked for the employer.</li>
+<li><b>Keep a record.</b> The Code says employers would be well advised to keep a written record of any disciplinary case they deal with.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "Acas says that when an employer dismisses someone during probation, they should give the reasons in writing. The Acas Code adds the date the contract ends, the notice period and the right of appeal, and says the appeal result should be in writing too. So a dismissal is a few short letters, each sent at the right time, and a check that every step came before them.", ["Letter: dismissal with notice", "Letter: appeal meeting", "Letter: written reasons for dismissal", "Fair dismissal checklist to tick through before any decision"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>Wording that must be used</b> in a dismissal letter. The Acas probation page asks for the reasons in writing, and the Code says what the employee should be told.</li>
+<li><b>A shorter notice period just because it is probation.</b> The Acas pages we read give the legal minimum and the contract; they say nothing special for probation.</li>
+<li><b>How long to give for an appeal.</b> No number of days is given.</li>
+</ul>
+"""
+faq_pdl = [
+    ("Do I have to give reasons when dismissing someone during probation?",
+     "Acas says that when an employer dismisses someone they should follow a fair procedure and give the reasons in writing, for example in a letter or email."),
+    ("How much notice do I give someone on probation?",
+     "Acas says the employer must give the correct notice: the legal minimum or the notice in the contract, and never less than the legal minimum. The legal minimum is 1 week for someone who has worked there for 1 month to 2 years."),
+    ("Can someone on probation claim unfair dismissal?",
+     "Not usually until they have enough time in the job. That is 2 years now, and is due to fall to 6 months on 1 January 2027. No minimum time is needed for a claim of discrimination or for dismissal for an automatically unfair reason."),
+    ("Does ending probation before 6 months avoid the new rule?",
+     "Acas says employers might want probation to end before someone gets protection from unfair dismissal, but that this does not avoid legal risks. Time in the job is what counts, whatever the probation wording says."),
+    ("What should a dismissal letter say?",
+     "The Acas Code says the employee should be told the reasons for the dismissal, the date the employment contract will end, the notice period and their right of appeal."),
+]
+guide("probation-dismissal-letter/",
+      "Probation dismissal letter: what to put in it, and the 6-month rule",
+      "What Acas says about dismissing during probation: last resort, a fair procedure, reasons in writing, notice and appeal, and why the first 6 months matter from 1 January 2027.",
+      g_pdl, faq_pdl, [], "", checked=PDL_CHECKED,
+      sources_html=(f'<p>Sources: Acas on <a href="{SRC["acas_probation_dismissal"]}" rel="noopener">dismissal during probation</a> and '
+                    f'<a href="{SRC["acas_notice_dismissal"]}" rel="noopener">notice when being dismissed</a> (both read again on {PDL_CHECKED}), '
+                    f'the <a href="{SRC["acas_code"]}" rel="noopener">Acas Code of Practice on disciplinary and grievance procedures</a>, '
+                    f'Acas on <a href="{SRC["acas_probation_process"]}" rel="noopener">a fair probation process</a>, and GOV.UK on '
+                    f'<a href="{SRC["govuk_dismissal"]}" rel="noopener">dismissal rights</a>. Checked on {PDL_CHECKED}. '
+                    f'The change on 1 January 2027 is from <a href="{SRC["employer"]}" rel="noopener">business.gov.uk</a>, checked on {CHECKED}.</p>'))
 
 # ---------- Guide: neonatal care leave and pay ----------
 # How the calculator counts (see "neonatal" in facts.json):
@@ -9241,6 +9340,7 @@ home = f"""
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
 <a href="disciplinary-meeting-invitation-letter/"><b>Disciplinary meeting invitation letter</b>For employers: what the Acas Code says the letter must cover, the right to bring someone, the 5 working days rule, and what to do if they do not come. With the kit's letter.</a>
+<a href="probation-dismissal-letter/"><b>Probation dismissal letter</b>For employers: dismissing in the first months of a job, the notice, what to put in the letter, appeals, and why the first 6 months matter from 2027. With the kit's letters.</a>
 <a href="how-to-dismiss-an-employee-fairly/"><b>How to dismiss an employee fairly</b>The steps in the Acas Code of Practice: the facts, the letter, the meeting, the right to a companion, warnings and appeals. With a list to tick through.</a>
 <a href="employers-unfair-dismissal-2027/"><b>Small employers: before 1 January 2027</b>Which staff are covered on the day, December dismissals, probation, fair reasons and a short list to work through.</a>
 <a href="employment-tribunal-time-limit-calculator/"><b>Tribunal time limit calculator</b>The limit for most claims went from 3 months to 6 months on 1 October 2026. Pick the kind of claim, enter the date and see the last day to tell Acas.</a>

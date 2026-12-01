@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 22:17 UTC: Job Rights Check page on the probation dismissal letter
+
+- **New page for small employers:** [Probation dismissal letter: what to put in it, and the 6-month rule](https://jobrightscheck.co.uk/probation-dismissal-letter/). Acas's last resort rule, the fair procedure, notice and the 1-week legal minimum, what the Acas Code says a dismissal must tell the employee, appeals and written reasons, why the first 6 months matter from 1 January 2027, and our own list for the letter (marked as ours).
+- **Checked today:** the Acas pages on dismissal during probation and on notice when being dismissed, both read again word for word.
+- **Leads to the kit:** "What to put in writing" names four files in the Six-Month Rule Kit and links to the sales page. Linked from the home page, the probation review letter page and the fair dismissal guide. The sitemap changed, so search engines are told by the usual workflow.
+- **Next on this line:** a written warning letter, a dismissal appeal, and confirming probation passed, one page each run.
+- Two earlier headings in this file were put right to the times the work was really published (22:12 and 22:14 UTC).
+
 ## 2026-12-01 22:17 UTC: the three waiting jobs done in the owner's browser; rules changed to cloud first, his browser for signed-in pages
 
 The owner answered the list of three things waiting on him with "please do this" and "stop asking me to do things that you can do", and then changed the project instructions again (22:08 UTC): cloud by default, and his browser used automatically for signed-in dashboards when it is connected.
@@ -15,14 +23,14 @@ The owner answered the list of three things waiting on him with "please do this"
 - **Scheduled tasks.** The hourly and daily tasks were made again with this wording. The two made at 21:53 UTC had not run and were removed; the two older ones stay switched off with their history.
 - The three "Needs your input" items were taken off. Nothing waits on the owner. Nothing was bought and no money moved.
 
-## 2026-12-01 22:30 UTC: Job Rights Check page on the disciplinary meeting invitation letter
+## 2026-12-01 22:14 UTC: Job Rights Check page on the disciplinary meeting invitation letter
 
 - **New page for small employers:** [Disciplinary meeting invitation letter: what to put in it](https://jobrightscheck.co.uk/disciplinary-meeting-invitation-letter/). What the Acas Code and Acas's step-by-step guide say the letter must cover, the right to bring someone and the 5 working days rule, what to do if the employee does not come, and our own suggested order for the letter (marked as ours).
 - **Checked today:** the Acas page on the disciplinary hearing, read again word for word (still "Last updated 4 December 2025"), and the Acas Code, read this morning.
 - **Leads to the kit:** "What to put in writing" names four files in the Six-Month Rule Kit and links to the sales page. Linked from the home page and the fair dismissal guide. The sitemap changed, so search engines are told by the usual workflow.
 - Next on this line: a dismissal letter during the first six months.
 
-## 2026-12-01 22:20 UTC: Fair Notice page on the rent increase letter
+## 2026-12-01 22:12 UTC: Fair Notice page on the rent increase letter
 
 - **New page for landlords:** [Rent increase letter to a tenant: what to send with Form 4A](https://fairnoticecheck.co.uk/rent-increase-letter-to-tenant/). It says plainly that a letter cannot put the rent up on its own, gives our own suggestions for a letter before the form and a cover letter with it (marked as ours), what a letter must not do, and how to back the figure with evidence.
 - **Checked today:** the GOV.UK rent increases guide for landlords, read again quote by quote. Form 4A every time, at least 2 months, once a year and not in the first year, talk it over first, and rent review clauses agreed before 1 May 2026.

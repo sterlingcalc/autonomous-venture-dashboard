@@ -2060,6 +2060,17 @@ cc_body = f"""<h1>Tourist tax in England: Manchester's and Liverpool's visitor c
 <li><b>How it began.</b> The BID says of itself: "{e(CCQ["m_ballot"])}". Its page speaks of a {CCM["term_years"]}-year term.</li>
 </ul>
 <p>By our own sum, where VAT applies at 20% the charge comes to £{CCM["charge_gbp"] * 1.2:.2f} a room a night.</p>
+<h3>What the BID's business plan adds</h3>
+<p>The {a("manchester_abid_plan", "proposal and business plan")} that hotels voted on is dated June 2022. It calls the charge a "City Tourism Charge". The BID's pages today call it the City Visitor Charge. We read its pages 13, 14, 16 and 17.</p>
+<ul>
+<li><b>Every night, whatever the trip is for.</b> "{e(CCQ["mp_rate"])}"</li>
+<li><b>The hotel chooses whether to put it on the bill.</b> "{e(CCQ["mp_opt"])}"</li>
+<li><b>The hotel owes its levy either way.</b> "{e(CCQ["mp_compulsory"])}"</li>
+<li><b>How the hotel's levy is worked out.</b> "{e(CCQ["mp_formula"])}" As we read that, it is the average for the city, not a count of the hotel's own guests.</li>
+<li><b>Where.</b> The plan describes a city centre footprint made up of: "{e(CCQ["mp_footprint_1"])}" "{e(CCQ["mp_footprint_2"])}" "{e(CCQ["mp_footprint_3"])}" It has a map and a list of streets. The key to the map says: "{e(CCQ["mp_perimeter"])}"</li>
+<li><b>For how long.</b> "{e(CCQ["mp_term"])}"</li>
+</ul>
+<p>A plan is what was proposed. For what happens today, go by the BID's own pages quoted above, or ask the hotel.</p>
 <h2 id="liverpool">Liverpool: the ABID Charge</h2>
 <p>The Liverpool BID Company says: "{e(CCQ["l_charge"])}"</p>
 <p>Its statement of 4 June 2025 says: "{e(CCQ["l_vat"])}"</p>
@@ -2073,6 +2084,18 @@ cc_body = f"""<h1>Tourist tax in England: Manchester's and Liverpool's visitor c
 <p>As we read that, a hotel's bill from the BID in Liverpool is worked out from average occupancy figures for the city, not from a count of its own guests.</p>
 <p><b>The vote was challenged, and the challenge failed.</b> The council's news site said on 3 June 2025 that a request had been made to the Secretary of State for the ballot result to be voided, and that the levy stayed in force in the meantime. The Liverpool BID Company's {a("liverpool_abid_decision", "news page of 25 November 2025")} is headed: "{e(CCQ["l_appeal"])}" It adds: "{e(CCQ["l_held"])}"</p>
 <p>By our own sum, where VAT applies at 20% the charge comes to £{CCL["charge_gbp"] * 1.2:.2f} a room a night.</p>
+<h3>What the BID's business plan adds</h3>
+<p>The {a("liverpool_abid_plan", "alteration ballot business plan")} is the paper hotels voted on in spring 2025. The file's own title gives version 6, 27 February 2025. We read its introduction, its notes and its levy rules.</p>
+<ul>
+<li><b>The hotel chooses whether to put it on the bill.</b> "{e(CCQ["lp_recharge"])}"</li>
+<li><b>Where.</b> "{e(CCQ["lp_boundary"])}"</li>
+<li><b>How the hotel's levy is worked out.</b> The formula is: "{e(CCQ["lp_formula"])}"</li>
+<li><b>Long stays.</b> "{e(CCQ["lp_long"])}"</li>
+<li><b>VAT.</b> "{e(CCQ["lp_vat"])}" We have not read anything newer on this.</li>
+<li><b>Exemptions for the businesses that pay.</b> "{e(CCQ["lp_exemptions"])}"</li>
+<li><b>When hotels are billed.</b> "{e(CCQ["lp_day"])}"</li>
+</ul>
+<p>A plan is what was proposed. For what happens today, go by the pages quoted above, or ask the hotel.</p>
 <h2 id="voted-no">Cambridge, Nottingham, Harrogate and Chester: the vote was no</h2>
 <p>A charge of this kind only starts if the businesses that would pay the BID levy vote for it. {a("nottingham_bid_levy", "Nottingham City Council's page on BID levies")} says: "{e(CCQ["n_can_only"])}" In four places we read, they did not.</p>
 <p><b>Cambridge and South Cambridgeshire.</b> {a("cambridge_ballot_news", "Cambridge City Council's news page")} of 12 July 2024 says larger hotels were balloted from {day(CCC["ballot_from"])} to {day(CCC["ballot_to"])} on a proposal by the Cambridge BID. Had it passed, "{e(CCQ["c_would"])}". The result: "{e(CCQ["c_result"])}" The page gives {CCC["yes"]} votes for, {CCC["no"]} against and {CCC["invalid"]} invalid.</p>
@@ -2093,6 +2116,8 @@ cc_body = f"""<h1>Tourist tax in England: Manchester's and Liverpool's visitor c
 <ul>
 <li>In Manchester and Liverpool the charge is for each room or unit for each night, not for each person.</li>
 <li>It is added by the place you stay in, if that place is one of those in the BID.</li>
+<li>Both BIDs' business plans leave it to the hotel whether to put the charge on your bill. The hotel owes its levy to the BID either way.</li>
+<li>Manchester's 2022 plan says the charge is due whatever the trip is for. Liverpool's plan leaves long stays to the hotel. If you are staying a long time, ask the hotel before you book.</li>
 <li>In Scotland and Wales the rules are different: see our <a href="../visitor-levy-explained-for-guests/">page for guests</a>.</li>
 </ul>
 <h2 id="not-said">What the pages we read do not say</h2>
@@ -2109,6 +2134,9 @@ cc_faq = [
     ("Is there a tourist tax in Nottingham?", "Not on the council page we read on 1 December 2026. Nottingham City Council's page says a ballot on a Nottingham Accommodation Business Improvement District was held on 27 November 2025 and that the proposal was not approved."),
     ("Is there a tourist tax in Chester?", "Not on the council paper we read on 1 December 2026. The declaration of result on Cheshire West and Chester Council's website, dated 27 March 2026, says the proposal for a Chester Accommodation Business Improvement District is not approved: a majority by rateable value was in favour, but a majority of the number of business ratepayers who voted, voted against."),
     ("Is there a tourist tax in Harrogate?", "Not on the council page we read on 1 December 2026. North Yorkshire Council's page gives the declaration of result of 18 February 2026 for a proposed Harrogate Accommodation Business Improvement District and says a majority of those who voted, voted against the proposal."),
+    ("Does the Manchester City Visitor Charge apply to business trips?", "The Manchester Accommodation BID's proposal and business plan of June 2022 says the charge will be due from every room or unit occupied, regardless of the trip purpose. It also says hotels can opt to collect it from guests, so ask the hotel."),
+    ("Where does the Liverpool charge apply?", "The Liverpool Accommodation BID's alteration ballot business plan says the BID area is the City of Liverpool and includes all Liverpool postcodes. Liverpool City Council says the levy is only payable in respect of hotel or serviced accommodation with a rateable value of £45,000 or more."),
+    ("Is the Liverpool charge added on a long stay?", "The Liverpool Accommodation BID's alteration ballot business plan says it is at the hotel provider's discretion how they approach long term stays. Ask the hotel before you book."),
     ("Who has to pay Liverpool's £2 charge to the BID?", "Liverpool City Council says the levy is only payable in respect of hotel or serviced accommodation with a rateable value of £45,000 or more."),
     ("Is the Manchester or Liverpool charge the same as the visitor levy in Scotland?", "No. In Scotland a council brings in a visitor levy under the Visitor Levy (Scotland) Act and it covers small hosts as well as hotels. The Manchester and Liverpool charges are levies on larger hotels and serviced apartments under Business Improvement District law, voted for by those businesses."),
 ]

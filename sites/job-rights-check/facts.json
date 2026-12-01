@@ -836,6 +836,84 @@
       "url": "https://www.gov.uk/dismissal/reasons-you-can-be-dismissed",
       "name": "GOV.UK: dismissal, reasons you can be dismissed",
       "page_date": "changed 5 October 2026"
+    },
+    "govuk_ncl": {
+      "url": "https://www.gov.uk/neonatal-care-pay-leave",
+      "name": "GOV.UK: Neonatal Care Pay and Leave, overview"
+    },
+    "govuk_ncl_get": {
+      "url": "https://www.gov.uk/neonatal-care-pay-leave/what-you-get",
+      "name": "GOV.UK: Neonatal Care Pay and Leave, what you can get"
+    },
+    "govuk_ncl_eligible": {
+      "url": "https://www.gov.uk/neonatal-care-pay-leave/check-eligible",
+      "name": "GOV.UK: Neonatal Care Pay and Leave, check if you're eligible"
+    },
+    "govuk_ncl_claim": {
+      "url": "https://www.gov.uk/neonatal-care-pay-leave/how-to-claim",
+      "name": "GOV.UK: Neonatal Care Pay and Leave, how to claim"
+    },
+    "govuk_ncl_cancel": {
+      "url": "https://www.gov.uk/neonatal-care-pay-leave/cancelling",
+      "name": "GOV.UK: Neonatal Care Pay and Leave, cancelling your leave or pay"
+    },
+    "govuk_employers_ncl": {
+      "url": "https://www.gov.uk/employers-neonatal-care-pay-leave",
+      "name": "GOV.UK: Statutory Neonatal Care Pay and Leave, employer guide, overview"
+    },
+    "govuk_employers_ncl_eligibility": {
+      "url": "https://www.gov.uk/employers-neonatal-care-pay-leave/eligibility",
+      "name": "GOV.UK: employer guide, eligibility"
+    },
+    "govuk_employers_ncl_notice": {
+      "url": "https://www.gov.uk/employers-neonatal-care-pay-leave/notice",
+      "name": "GOV.UK: employer guide, notice period"
+    },
+    "govuk_employers_ncl_records": {
+      "url": "https://www.gov.uk/employers-neonatal-care-pay-leave/record-keeping",
+      "name": "GOV.UK: employer guide, record keeping"
+    },
+    "govuk_employers_ncl_help": {
+      "url": "https://www.gov.uk/employers-neonatal-care-pay-leave/help-with-statutory-pay",
+      "name": "GOV.UK: employer guide, help with statutory pay"
+    },
+    "govuk_ncl_technical": {
+      "url": "https://assets.publishing.service.gov.uk/media/68a8562dbceafd8d0d96a105/neonatal-care-leave-and-pay-employers-technical-guide.pdf",
+      "name": "Government: Neonatal Care Leave and Pay, employers' technical guide (August 2025)"
+    },
+    "sncp_regs": {
+      "url": "https://www.legislation.gov.uk/uksi/2025/376/made",
+      "name": "The Statutory Neonatal Care Pay (General) Regulations 2025"
+    },
+    "acas_ncl": {
+      "url": "https://www.acas.org.uk/neonatal-care-leave-and-pay",
+      "name": "Acas: neonatal care leave and pay, what the law says",
+      "page_date": "Last updated 10 June 2026"
+    },
+    "acas_ncl_eligibility": {
+      "url": "https://www.acas.org.uk/neonatal-care-leave-and-pay/checking-eligibility-for-leave",
+      "name": "Acas: neonatal care leave and pay, checking eligibility for leave",
+      "page_date": "Last updated 10 June 2026"
+    },
+    "acas_ncl_telling": {
+      "url": "https://www.acas.org.uk/neonatal-care-leave-and-pay/telling-an-employer",
+      "name": "Acas: neonatal care leave and pay, telling an employer",
+      "page_date": "Last updated 10 June 2026"
+    },
+    "acas_ncl_managing": {
+      "url": "https://www.acas.org.uk/neonatal-care-leave-and-pay/managing-leave",
+      "name": "Acas: neonatal care leave and pay, managing leave",
+      "page_date": "Last updated 10 June 2026"
+    },
+    "acas_ncl_pay": {
+      "url": "https://www.acas.org.uk/neonatal-care-leave-and-pay/pay",
+      "name": "Acas: neonatal care leave and pay, pay",
+      "page_date": "Last updated 10 June 2026"
+    },
+    "acas_ncl_rights": {
+      "url": "https://www.acas.org.uk/neonatal-care-leave-and-pay/rights-during-and-after-leave",
+      "name": "Acas: neonatal care leave and pay, rights during and after leave",
+      "page_date": "Last updated 10 June 2026"
     }
   },
   "unfair_dismissal": {
@@ -1578,5 +1656,48 @@
       "The Code says the companion's role does not include answering questions for the worker. The Acas step-by-step guide says an employer can allow it, but it is not a legal requirement."
     ],
     "our_own": "The tick list tool and the six-step summary are the site's own short version of the Code, and the page says so."
+  },
+  "neonatal": {
+    "_read": "Read at about 03:35 to 03:50 UTC on 1 December 2026 for the neonatal care leave and pay page: all five parts of the GOV.UK guide for employees, all five parts of the GOV.UK guide for employers, all six pages of the Acas guide (each 'Last updated 10 June 2026'), the first half of the government's technical guide for employers (August 2025, to about page 17) and the first part of the Statutory Neonatal Care Pay (General) Regulations 2025 (regulations 1 to about 10). Not read word for word: the second half of the technical guide (its pages on tiers, the relevant week and earnings), regulations 23 and 24, the Neonatal Care (Leave and Pay) Act 2023 itself, the page on recovering statutory payments, and any Northern Ireland page. The helper that reads pages quotes short pieces only, so longer rules are in our own words. Read again in the first week of April 2027: the weekly figure and the lowest average pay change each April.",
+    "checked": "2026-12-01",
+    "standard_weekly_rate_gbp": 194.32,
+    "percent_of_average_weekly_earnings": 90,
+    "lowest_average_weekly_pay_gbp": 129,
+    "rate_year": "2026 to 2027",
+    "most_weeks": 12,
+    "full_days_for_one_week": 7,
+    "care_must_start_within_days_of_birth": 28,
+    "weeks_to_take_it_in": 68,
+    "babies_born_on_or_after": "2025-04-06",
+    "rate": "GOV.UK, employee guide: 'You'll get either £194.32 a week or 90% of your average weekly earnings (whichever is lower).' Employer guide: 'either £194.32 a week or 90% of their average weekly earnings, whichever is lower'. Acas lists the same two figures under 'whichever is lower'.",
+    "how_many_weeks": "GOV.UK: 'You can get one week's leave for every 7 full and continuous days your baby is in neonatal care, for up to 12 weeks.' Employer guide: 'one week of leave for every 7 consecutive full days the baby spends in neonatal care'. Acas: 1 week of leave for each full week, full weeks only; its examples are 3 full weeks gives 3 weeks and 17 days gives 2 weeks. Regulations, reg 7(2): the most pay is 12 weeks.",
+    "counting_the_days": "Technical guide, page 8: the first of the 7 days is 'the first full day after the baby is admitted into neonatal care', counted 'from midnight following the baby's admission'. Its example: admitted Sunday 20 April 2025, the 7 full days are completed at midnight on Sunday 27 April 2025, and the first day of leave is Monday 28 April. Page 6: 'If the baby is discharged at any point before midnight at the end of the 7th day, the employee will not accrue the entitlement'. Regulations, reg 7(5): 'the first period of 7 days begins with the day after the day on which the neonatal care starts'. So the calculator counts the days after the day care started and before the day it ended. 10 days in care is still one week (technical guide, page 14).",
+    "the_28_days": "Technical guide, page 8: 'The first day of the 28-day period should be counted as the first full day after the baby was born.' Acas: care must begin within 28 days of birth, starting from the day after birth. GOV.UK employer guide: the baby must 'enter neonatal care within 28 days of birth'.",
+    "the_68_weeks": "GOV.UK: 'You must take the leave within 68 weeks (just under 16 months) of your baby's birth date.' Regulations, reg 10(1): 'a period of 68 weeks beginning with the date of C's birth'.",
+    "tiers": "GOV.UK: tier 1 is while the baby is in neonatal care or up to a week after leaving; leave can be taken in separate blocks of at least one week. Tier 2 is more than a week after the baby leaves; leave must be one single continuous block. Regulations, reg 3: tier 1 is 'the period beginning with the day C starts receiving neonatal care and ending with the 7th day after the day C stops receiving neonatal care'.",
+    "who": "GOV.UK: baby born on or after 6 April 2025; '7 days or more in a row in neonatal care'; you are the baby's parent or the partner of the baby's mother, with caring responsibility; you are taking the leave to care for the baby. Leave: classed as an employee, no minimum length of service, employed in England, Scotland or Wales, and give notice. Adoption: the baby has been placed with you, or for an overseas adoption you have the 'official notification'. Surrogacy: the intended parent who will have a parental order within 6 months of the birth. Acas: a right 'from their first day of starting a job'; workers are 'not eligible to take statutory neonatal care leave'; each eligible parent gets a separate amount of leave.",
+    "what_counts_as_care": "GOV.UK: hospital care, medical care after leaving hospital (under a consultant, with ongoing visits or checks arranged by the hospital), and palliative or end of life care. Acas: it need not take place in a neonatal unit.",
+    "pay_conditions": "GOV.UK: 'earn on average £129 a week (before tax) or more, over an 8-week period'; at least 26 weeks' continuous employment up to the end of the 'qualifying week'; still employed up to the week before the pay starts. The qualifying week: if you get Maternity Pay or Paternity Pay, the 15th week before the baby is due; if you get Statutory Adoption Pay, the week you were told you had been matched; otherwise the week immediately before the baby enters neonatal care. Acas calls it the 'relevant week'.",
+    "notice": "GOV.UK. Tier 1 leave: tell your employer on the day you want leave to start, ideally before your usual start time or as soon as you can after; phone, voicemail or text is allowed; for more weeks, tell them again by the end of the previous week. Tier 2: 'If you're taking one week of leave and pay, you'll need to tell your employer 15 days before you want your leave and pay to start.' For 2 or more weeks, 28 days. In writing. Pay in tier 1: 'You can give notice to your employer for pay up to 28 days after your leave starts', in writing. Form NEO3 can be used.",
+    "cancelling": "GOV.UK: leave or pay due to start during neonatal care or the first week after cannot be cancelled. Otherwise in writing: at least 15 days before for one week, at least 28 days before for 2 or more weeks.",
+    "other_leave": "GOV.UK: if you are on Statutory Maternity Leave or Statutory Adoption Leave when the baby enters neonatal care, the Neonatal Care Leave is taken after that leave ends. Its example: a 56-day stay (8 weeks) is added to the end of 39 weeks of maternity leave. Acas: it is on top of maternity, paternity, adoption and shared parental leave; two kinds of leave cannot be taken at the same time; the first 7 days cannot be covered by neonatal care leave.",
+    "more_than_one_baby": "GOV.UK: if babies are in neonatal care at the same time, you can claim for only one, up to 12 weeks. If at separate times, you can claim for each, up to 12 weeks in total.",
+    "rights": "GOV.UK: employment rights are protected during Neonatal Care Leave, including the right to pay rises, to build up holiday and to return to work. Acas: 'Employees cannot be dismissed because they' planned to take or are taking the leave; protection from 'detriment'; after 6 consecutive weeks of the leave, extra redundancy protection for 18 months from the birth.",
+    "employers": "GOV.UK employer guide: if you think an employee is not eligible, 'you must tell them within 28 days of getting notice for pay', in writing or with 'form NEO1'. 'You must keep records for 3 years from the end of the tax year they relate to.' Form NEO2 may be used for records. You can 'reclaim payments' and 'apply for an advance if you cannot afford payments'. No percentage is given. Technical guide, page 5: 'small businesses can recover 108.5% of the statutory payment, and larger employers can recover 92%'. Technical guide, page 14: 'Employers can only pay for an entitlement already accrued and not in anticipation.'",
+    "where": "GOV.UK: employed in England, Scotland or Wales. Technical guide: 'This entitlement is only available to employees in England, Scotland and Wales' and 'The care of a baby must take place in Great Britain (not in Northern Ireland).'",
+    "where_the_pages_differ": [
+      "GOV.UK calls the week used for the 26-week test the \"qualifying week\". Acas calls it the \"relevant week\". The government's technical guide uses both.",
+      "The government's technical guide (August 2025) says small businesses can recover 108.5% of the statutory payment. HMRC's rates for 2026 to 2027, which we read on 30 November 2026 for our paternity pay page, give 109% for small employers. The GOV.UK guide for employers gives no percentage for neonatal care pay. Ask HMRC which applies to you.",
+      "GOV.UK's guide for employees says neonatal care \"starts in the first 28 days after birth\". Its guide for employers and Acas say the baby must go into neonatal care within 28 days of birth. The technical guide says day 1 of the 28 is the first full day after the birth.",
+      "For notice of leave during the care, GOV.UK says to tell your employer on the day, ideally before your usual start time. Acas says before you are due to start work on the first day of leave, or as soon as possible after."
+    ],
+    "official_pages_do_not_say": [
+      "How the 26 weeks in the job is counted to the day. This page gives the rule in words and no date.",
+      "Which 8 weeks of pay are used. GOV.UK says \"over an 8-week period\" and Acas says \"for 8 weeks before the relevant week\". Your employer works it out from your payslips.",
+      "How a monthly wage is turned into a weekly figure for this pay. The calculator uses 12 ÷ 52, the way HMRC tells employers to do it for maternity pay.",
+      "Whether an employer can ask for proof. The GOV.UK guide for employers does not say.",
+      "The weekly figure from 6 April 2027. £194.32 is the figure for 2026 to 2027 and it usually changes each April.",
+      "Anything for Northern Ireland. The pages we read cover England, Scotland and Wales only."
+    ]
   }
 }

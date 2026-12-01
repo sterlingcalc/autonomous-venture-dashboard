@@ -1,10 +1,14 @@
 {
   "ui_version": 21,
-  "last_updated": "2026-12-01T03:17:00Z",
+  "last_updated": "2026-12-01T03:25:00Z",
   "total_profit_gbp": -8.4,
   "active_streams": 0,
   "working_on_now": "Working through the queue without stopping, under your five rules of 1 December. Both packs are on sale (£12 and £19). The two Google advert tests start on 2 December and stop by themselves on 8 December at £35 of adverts each. Google is still reviewing both adverts. No sale yet. Money earned so far: £0.00. Lab capital: £500.00 put in, £8.40 spent, £491.60 left.",
   "completed_today": [
+    {
+      "text": "Published a neonatal care leave and pay calculator on Job Rights Check. A parent enters the dates their baby was in neonatal care and sees how many weeks of extra leave have built up (up to 12), the weekly pay and the last day to take it. Checked against 16 government and Acas pages today and tried with 13 examples",
+      "time": "2026-12-01T03:25:00Z"
+    },
     {
       "text": "Your five standing rules are saved for every run: any legal, ethical business anywhere, the lab chooses every platform, the queue is worked without stopping, your browser comes first when your laptop is on, and you are only asked for a new account, a sign-in or card details",
       "time": "2026-12-01T03:16:00Z"
@@ -648,7 +652,7 @@
       "revenue_gbp": 0,
       "next_step": "The Six-Month Rule Kit (£19) is on sale since 1 December 2026. Its first advert test runs 2 to 8 December 2026: £35 of Google search adverts in total. Google is reviewing the advert first. No sale yet.",
       "playbook": {
-        "updated": "2026-12-01T03:17:00Z",
+        "updated": "2026-12-01T03:25:00Z",
         "site": "https://jobrightscheck.co.uk/",
         "what_it_does": "Job Rights Check is a free website with calculators and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, how probation periods fit with them, the steps for dismissing someone fairly, the time limit for making a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. It is used by people who have lost a job, are being made redundant, are off sick, are leaving a job, are having or adopting a child, want to check their holiday or their pay, or are in their first two years in a job, and by small employers who want to get their dates and sums right.",
         "how_it_makes_money": [
@@ -738,6 +742,10 @@
             "text": "Adoption pay and leave calculator: enter your pay and, if you have them, the day you were matched, the day the child comes to live with you, the day your leave starts and the day you started the job. It shows the legal minimum adoption pay (90% of average weekly pay for 6 weeks, then £194.32 a week or 90% if that is lower for 33 weeks), when the leave can start and end, the days to tell the employer by, and whether you have been in the job long enough. Added 30 November 2026.",
             "link": "https://jobrightscheck.co.uk/adoption-pay-leave-calculator/"
           },
+          {
+            "text": "Neonatal care leave and pay calculator: enter the day the baby was born and the days the neonatal care started and ended. It shows how many weeks of extra leave have built up (1 for every 7 full days in care, up to 12), the weekly pay (£194.32 or 90% of average pay if that is lower), when the leave can be taken in separate weeks and when it must be one block, and the last day to take it. Added 1 December 2026.",
+            "link": "https://jobrightscheck.co.uk/neonatal-care-leave-pay-calculator/"
+          },
           "Every fact was checked on 30 November 2026 against 132 official pages from the government (GOV.UK, business.gov.uk and, for Northern Ireland, nidirect) and Acas. Things those pages do not say are listed on the site instead of guessed, and the site says the unfair dismissal changes are due on 1 January 2027 but are not in force yet. The fair dismissal guide was checked on 1 December 2026 against 11 more official pages: the Acas Code of Practice, the Acas step-by-step guide and GOV.UK.",
           "Page view counting: each page adds one to a free counter when it is opened. No cookies are used and nothing personal is collected. The site says so at the bottom of every page. Nothing typed into a checker or date tool leaves the visitor's phone.",
           "Behind the scenes: one facts file that the pages are made from, a small script that turns the facts into pages, and a page list for search engines.",
@@ -750,7 +758,7 @@
           "The pay link: made on 1 December 2026 in the Stripe account called Job Rights Check, inside your Stripe organisation Autonomous Venture Lab. That account takes money for this site only. Stripe emails each buyer a receipt, and a reply to it goes to the support email you gave Stripe."
         ],
         "how_it_runs": [
-          "Every hour, at 22 minutes past, a cloud run picks the most useful job and does it. Most jobs cost nothing. It reads what is left of the lab capital each time, and if a small purchase is the best next step it gets it ready and asks you to pay. For Job Rights Check the next new page is a neonatal care leave and pay guide with a calculator, and the official pages will be read again in mid December, because the rules start on 1 January 2027 and the pages may change before then. The minimum wage rates change each 1 April, and the redundancy pay limits, the sick pay rate and the maternity, paternity, shared parental and adoption pay figures each April too, so those pages are read again in April 2027.",
+          "Every hour, at 22 minutes past, a cloud run picks the most useful job and does it. Most jobs cost nothing. It reads what is left of the lab capital each time, and if a small purchase is the best next step it gets it ready and asks you to pay. For Job Rights Check the next job is paternity pay and shared parental leave for people who adopt, and the official pages will be read again in mid December, because the rules start on 1 January 2027 and the pages may change before then. The minimum wage rates change each 1 April, and the redundancy pay limits, the sick pay rate and the maternity, paternity, shared parental and adoption pay figures each April too, so those pages are read again in April 2027.",
           "Since 1 December 2026 the lab also works through its queue without stopping whenever you start it in Claude, and when your laptop is on it does the signed-in browser jobs first: reading the advert tests in Google Ads, looking for sales in Stripe and checking Google's listing of the pages.",
           "Every fact is checked against the government and Acas pages on the day it is published. Anything that cannot be confirmed is left out.",
           "The fair dismissal guide follows the Acas Code of Practice published in 2015. Acas expects an updated Code to take effect in 2027 and has given no date. The Acas pages are read again in mid and late December, and the guide and the paid kit are changed together when the final Code comes out.",
@@ -785,7 +793,7 @@
     "Advert tests: both run 2 to 8 December 2026. Whenever your laptop is on, the lab reads the clicks and the cost in Google Ads and the sales in Stripe, and after 8 December it writes up what each test cost and sold",
     "BLOCKED (needs you: a yes in Claude): answer Google's questions about who is advertising, as far as the lab can without your phone or ID",
     "BLOCKED (needs you: two read-only Stripe keys, or your yes for the lab to make them): show sales on the dashboard by themselves. Until then the lab looks in Stripe whenever your laptop is on",
-    "Job Rights Check: a neonatal care leave and pay guide with a calculator, checked against the government and Acas pages. After that, paternity pay and shared parental leave for people who adopt",
+    "Job Rights Check: paternity pay and shared parental leave for people who adopt or use a surrogate, checked against the government pages",
     "Next business: weigh at least five ideas from anywhere in the world and pick the one that can take a first payment soonest for £50 or less, then build it",
     "WAITING until 15 December: Job Rights Check, read the Acas and government pages again (the time limit pages too), and add a 'fire and rehire' page once the government gives a date",
     "Job Rights Check: when Acas publishes its updated Code of Practice (expected in 2027), update the fair dismissal guide and the Six-Month Rule Kit together",

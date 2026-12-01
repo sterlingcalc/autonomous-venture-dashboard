@@ -4,6 +4,19 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 (Job Rights Check: a neonatal care leave and pay calculator, 03:25 UTC)
+
+- **New page:** [Neonatal care leave and pay calculator](https://jobrightscheck.co.uk/neonatal-care-leave-pay-calculator/). A parent enters the day the baby was born and the days the neonatal care started and ended. It shows how many weeks of extra leave have built up (1 for every 7 full days in care, up to 12), the weekly pay (£194.32, or 90% of average pay if that is lower), when the leave can be taken a week at a time and when it must be one block, and the last day to take it.
+- **Why this page:** the right is new (babies born on or after 6 April 2025), parents look it up at a hard moment, and the official pages do not work the dates out for them. It also gives small employers the steps for refusing pay, keeping records and getting the money back.
+- **Read today, 1 December 2026:** all five parts of the GOV.UK guide for parents, all five parts of the GOV.UK guide for employers, six Acas pages, the first half of the government's technical guide for employers and the first part of the pay regulations.
+- **How the days are counted** follows the technical guide's own example: a baby admitted on Sunday 20 April 2025 completes 7 full days at midnight on Sunday 27 April, and the first day of leave is Monday 28 April. The calculator gives the same answer.
+- **Tried in a phone-sized test browser with 13 cases:** 6, 7, 10, 17, 56 and 110 full days, a baby still in care, care that began on day 28 and day 29, a baby born before 6 April 2025, low pay, monthly pay and wrong dates. No errors and nothing wider than the screen.
+- **Left out on purpose:** a date for the 26 weeks in the job that the pay needs. The second half of the technical guide and the Act itself did not come back word for word, so the page gives that rule in words. It also says where the official pages differ, for example 108.5% or 109% for small employers getting the money back.
+- **Linked from** the home page and the maternity, paternity, shared parental and adoption pages. The search engines are told automatically.
+- **The paid kit was not changed.** It uses none of these facts.
+- **Next in the queue:** choosing the next business from at least five ideas.
+- Nothing was bought. Lab capital left: £491.60. Growth budget: £0.00. Money earned so far: £0.00.
+
 ## 2026-12-01 (your five standing rules are saved, and the queue is being worked without stopping, 03:16 UTC)
 
 - **Your five rules are saved for every run,** word for word, in `CLAUDE.md` under "The owner's five standing rules": any legal, ethical business anywhere in the world (never weapons, gambling, alcohol or fossil fuels); the lab chooses every platform, tool and supplier; the queue is worked without stopping; your browser comes first when your laptop is on; and you are asked only for a new account, a sign-in or card details.

@@ -508,7 +508,15 @@ ALL_PAGES = [
     ("paternity-pay-calculator/", "Paternity pay calculator: how much statutory paternity pay will I get?"),
     ("shared-parental-leave-pay-calculator/", "Shared parental leave and pay calculator: how many weeks can we share?"),
     ("adoption-pay-leave-calculator/", "Adoption pay and leave calculator: how much statutory adoption pay will I get?"),
+    ("neonatal-care-leave-pay-calculator/", "Neonatal care leave and pay calculator: how many weeks can I take?"),
 ]
+
+# A short pointer to the neonatal care page, shown on the maternity, paternity, shared parental and adoption pages.
+NEO_LINK = ('<h2>If your baby needs neonatal care</h2>\n<ul>\n'
+            '<li>If a baby born on or after 6 April 2025 spends 7 full days or more in neonatal care, each parent can get extra leave: '
+            '1 week for every 7 full days in care, up to 12 weeks, on top of other leave. '
+            'Our <a href="../neonatal-care-leave-pay-calculator/">neonatal care leave and pay calculator</a> shows how many weeks have built up and what the pay is. '
+            'Checked on 1 December 2026.</li>\n</ul>\n')
 
 DAY_ONE = "\n".join(f"<li>{e(x)}</li>" for x in facts["first_months"]["day_one_rights"])
 
@@ -2538,6 +2546,7 @@ g10 = f"""
 <li><b>Adopting a child?</b> The weekly figures are the same, but the dates and the tests are different. See our <a href="../adoption-pay-leave-calculator/">adoption pay and leave calculator</a>.</li>
 </ul>
 
+{NEO_LINK}
 <h2>Extra pay from your employer</h2>
 <ul>
 <li>Acas says some employers offer more than statutory maternity pay. This can be called "enhanced" or "contractual" maternity pay. For example, 26 weeks of full pay followed by 13 weeks of statutory maternity pay.</li>
@@ -2848,6 +2857,7 @@ g11 = f"""
 <li><b>If the mother dies:</b> Acas describes "bereaved partner's paternity leave", which gives eligible fathers and partners up to 52 weeks' unpaid leave. We did not read its own page, so this page does not cover it. See <a href="{SRC["acas_paternity"]}" rel="noopener">Acas</a>.</li>
 </ul>
 
+{NEO_LINK}
 <h2>Extra pay from your employer</h2>
 <ul>
 <li>GOV.UK says you could get more pay if your employer has a company paternity scheme. They cannot offer you less than the statutory amounts.</li>
@@ -3406,6 +3416,7 @@ g13 = f"""
 <li>GOV.UK has <a href="{SH_PLANNER}" rel="noopener">a planning tool</a> for trying out different patterns of leave and pay.</li>
 </ul>
 
+{NEO_LINK}
 <h2>For employers</h2>
 <ul>
 <li>GOV.UK says the employee must give you at least 8 weeks' notice before a block of leave begins.</li>
@@ -3747,6 +3758,7 @@ g14 = f"""
 <li>The pages we read do not say what happens to the pay.</li>
 </ul>
 
+{NEO_LINK}
 <h2>For employers</h2>
 <ul>
 <li>GOV.UK says you cannot refuse adoption leave or change the amount of leave employees want to take off.</li>
@@ -4252,6 +4264,323 @@ guide("how-to-dismiss-an-employee-fairly/",
       "The steps the Acas Code of Practice and GOV.UK set out for a fair dismissal in England, Scotland and Wales: fair reasons, investigation, the meeting, the right to a companion, warnings and appeals. With a tick list.",
       g_fd, faq_fd, [], FAIRDIS_JS, checked=FD_CHECKED, sources_html=FD_SOURCES)
 
+# ---------- Guide: neonatal care leave and pay ----------
+# How the calculator counts (see "neonatal" in facts.json):
+#  - Full days in care are the days after the day care started and before the day it ended. The government's
+#    technical guide says the first of the 7 days is the first full day after admission, and that a baby discharged
+#    before midnight at the end of the 7th day builds up nothing. Its example: admitted Sunday 20 April 2025,
+#    the 7 full days are completed at midnight on Sunday 27 April, first day of leave Monday 28 April.
+#  - One week for every 7 full days in a row, 12 at most. Parts of a week do not count (10 days is 1 week).
+#  - Care must start within 28 days, counting the day after the birth as day 1.
+#  - The 68 weeks begin with the date of birth (regulation 10), so the last day is 475 days after the birth.
+#  - Tier 1 ends with the 7th day after the day care stops (regulation 3).
+#  - It handles one stretch of care, and gives the 26-week rule in words only.
+NC = facts["neonatal"]
+NC_CHECKED = "1 December 2026"
+NC_RATE = f'£{NC["standard_weekly_rate_gbp"]:,.2f}'
+NC_LEL = f'£{NC["lowest_average_weekly_pay_gbp"]}'
+NC_MAX = NC["most_weeks"]
+NC_TOP = f'£{NC["standard_weekly_rate_gbp"] * NC_MAX:,.2f}'
+NC_NOT = "\n".join(f"<li>{e(x)}</li>" for x in NC["official_pages_do_not_say"])
+NC_DIFFER = "\n".join(f"<li>{e(x)}</li>" for x in NC["where_the_pages_differ"])
+
+NEONATAL_JS = DATE_JS + """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var RATE=__RATE__,PCT=__PCT__,LEL=__LEL__,MAXW=__MAXW__,FROM=parseDay('__FROM__');
+function r2(n){return Math.round((n+1e-9)*100)/100;}
+function gbp(n){return '£'+r2(n).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function wk(n){return n+(n===1?' week':' weeks');}
+function box(cls,big,items){
+  var h='<div class="result '+cls+'"><div class="big">'+big+'</div>';
+  if(items&&items.length)h+='<ul>'+items.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>';
+  $('nout').innerHTML=h+'</div>';$('nout').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function hint(){
+  var m=$('nfreq').value==='month';
+  $('npayhint').textContent=m?'Your usual monthly pay before tax. Leave it empty to see the leave only.':'Your usual weekly pay before tax. Leave it empty to see the leave only.';
+  $('npay').placeholder=m?'e.g. 2000':'e.g. 450';
+}
+$('nfreq').addEventListener('change',hint);hint();
+$('ngo').addEventListener('click',function(){
+  var born=parseDay($('nborn').value),inn=parseDay($('nin').value),out=parseDay($('nend').value);
+  var month=$('nfreq').value==='month',payTxt=$('npay').value,pay=parseFloat(payTxt),today=todayDay();
+  if(!born){box('warn','Please enter the day the baby was born.');return;}
+  if(!inn){box('warn','Please enter the day the neonatal care started.');return;}
+  if($('nend').value&&!out){box('warn','Please check the day the care ended, or leave it empty if the baby is still in care.');return;}
+  if(payTxt!==''&&(isNaN(pay)||pay<0)){box('warn','Please check the pay, or leave it empty to see the leave only.');return;}
+  if(born>today||inn>today||(out&&out>today)){box('warn','One of the dates is in the future',['This page works from what has already happened. Weeks build up only after each 7 full days in care has passed.']);return;}
+  if(inn<born){box('warn','The care cannot start before the baby was born. Please check the dates.');return;}
+  if(out&&out<inn){box('warn','The care cannot end before it started. Please check the dates.');return;}
+  if(born<FROM){box('warn','Neonatal Care Leave and Pay is for babies born on or after 6 April 2025',['GOV.UK says the baby must be born on or after 6 April 2025.','Other kinds of leave may still apply, such as maternity, paternity or shared parental leave. '+ADV]);return;}
+  var gap=Math.round((inn-born)/86400000);
+  if(gap>28){box('warn','It looks like the care started more than 28 days after the birth',['The baby went into care '+gap+' days after the day of the birth, by our count.','The official pages say the baby must go into neonatal care within 28 days of birth. The government\\'s technical guide for employers counts the day after the birth as day 1.','If the baby was also in care earlier, enter the day that earlier care started.',ADV]);return;}
+  var stillIn=!out,end=out||today;
+  var full=Math.max(0,Math.round((end-inn)/86400000)-1);
+  var weeks=Math.min(MAXW,Math.floor(full/7));
+  var firstLeave=addDays(inn,8),lastDay=addDays(born,475),tierEnd=out?addDays(out,7):null;
+  var items=[];
+  items.push('<b>Full days in care, by our count: '+full+'.</b> The day the care started is not counted, and '+(stillIn?'today is not counted because it is not over yet.':'the day it ended is not counted.')+' That is how the government\\'s technical guide for employers counts.');
+  if(weeks===0){
+    var need=7-full;
+    if(stillIn){
+      items.push('<b>No week has built up yet.</b> One week builds up after 7 full days in care in a row. If the baby stays in care, the 7 full days are completed at the end of '+nice(addDays(inn,7))+', and leave could start on '+nice(firstLeave)+'.');
+      items.push('<b>For the first 7 days</b> this leave cannot be used. Acas says parents may be able to take time off for dependants, which is unpaid by law, and that some employers pay it as special leave. Maternity, paternity or adoption leave may also apply.');
+      box('warn','Not 7 full days in care yet: '+need+' more to go',items);return;
+    }
+    items.push('<b>No week built up.</b> The official pages say the baby must spend 7 full days in a row in neonatal care. The government\\'s technical guide for employers says that if the baby is discharged before midnight at the end of the 7th day, no leave builds up.');
+    items.push('<b>If the care carried on after leaving hospital,</b> it can still count. GOV.UK says neonatal care includes medical care after leaving hospital under a consultant, with ongoing visits or checks arranged by the hospital. If that applies, enter the day that care ended.');
+    items.push('<b>If the baby went back into care,</b> that stretch is counted by itself, and must have started within 28 days of the birth.');
+    box('warn','It looks like no Neonatal Care Leave has built up',items);return;
+  }
+  items.push('<b>Leave built up: '+wk(weeks)+'.</b> One week for every 7 full days in a row, and parts of a week do not count.'+(weeks===MAXW?' 12 weeks is the most anyone can get.':''));
+  if(stillIn&&weeks<MAXW)items.push('<b>The baby is still in care, so more can build up:</b> one more week after each further 7 full days, up to 12 weeks. The next week builds up at the end of '+nice(addDays(inn,(Math.floor(full/7)+1)*7))+'.');
+  var awe=null,week=null;
+  if(payTxt!==''&&pay>0){
+    awe=month?pay*12/52:pay;
+    if(month)items.push('<b>Your pay as a weekly figure: '+gbp(awe)+'.</b> That is '+gbp(pay)+' a month × 12 ÷ 52, the way HMRC tells employers to do it for maternity pay. The neonatal pages we read do not give the sum, so treat it as a guide.');
+    if(awe<LEL){
+      items.push('<b>Pay: it looks like you may not get Statutory Neonatal Care Pay.</b> GOV.UK says you must earn on average '+gbp(LEL)+' a week or more before tax. Yours is '+gbp(awe)+'. You can still take the leave if you are an employee. It is unpaid by law, so check your contract.');
+    }else{
+      var ninety=awe*PCT/100,flat=r2(ninety)>=RATE;week=flat?RATE:ninety;
+      if(flat)items.push('<b>Pay each week: '+gbp(RATE)+'.</b> 90% of your average weekly pay is '+gbp(ninety)+', which is more than '+gbp(RATE)+', and the law pays whichever is lower.');
+      else items.push('<b>Pay each week: '+gbp(ninety)+'.</b> That is 90% of your average weekly pay of '+gbp(awe)+'. It is lower than '+gbp(RATE)+', and the law pays whichever is lower.');
+      items.push('<b>'+wk(weeks)+' of pay is '+gbp(week*weeks)+' before tax,</b> if you meet the conditions for the pay below. Tax and National Insurance are taken off.');
+      items.push('<b>'+gbp(RATE)+' is the figure for 6 April 2026 to 5 April 2027.</b> Weeks paid before or after those dates use that year\\'s figure, which is a little different.');
+    }
+    items.push('<b>For the pay you also need 26 weeks in the job,</b> counted up to the end of the "qualifying week". If you get maternity or paternity pay for this baby, that is the 15th week before the baby was due. If you get adoption pay, it is the week you were told you had been matched. Otherwise it is the week before the baby went into neonatal care. The leave needs no time in the job at all.');
+  }else{
+    items.push('<b>Pay:</b> enter your pay above to see the weekly figure. It is '+gbp(RATE)+' a week, or 90% of your average weekly pay if that is lower, for those who qualify.');
+  }
+  items.push('<b>The earliest the leave could start was '+nice(firstLeave)+',</b> the day after the first 7 full days.');
+  if(tierEnd){
+    if(today<=tierEnd)items.push('<b>Until '+nice(tierEnd)+' you are in "tier 1":</b> you can take the leave in separate blocks of at least a week, and tell your employer on the day. After that it must be one single block, with 15 days\\' notice for 1 week or 28 days\\' notice for 2 or more weeks, in writing.');
+    else items.push('<b>"Tier 1" ended on '+nice(tierEnd)+',</b> 7 days after the care ended. Any leave not yet taken must now be one single block. Tell your employer in writing: 15 days before for 1 week, 28 days before for 2 or more weeks.');
+  }else{
+    items.push('<b>While the baby is in care, and for 7 days after, you are in "tier 1":</b> you can take the leave in separate blocks of at least a week, and tell your employer on the day, by phone or text if need be.');
+  }
+  if(today>lastDay)items.push('<b>The 68 weeks ended on '+nice(lastDay)+', by our count.</b> GOV.UK says you must take the leave within 68 weeks of the baby\\'s birth date. '+ADV);
+  else items.push('<b>Take all of it by '+nice(lastDay)+', by our count.</b> GOV.UK says you must take the leave within 68 weeks of the baby\\'s birth date. Do not leave it to the last week.');
+  items.push('<b>On maternity or adoption leave?</b> GOV.UK says the Neonatal Care Leave is then taken after that leave ends, so it is added on and not lost.');
+  items.push('<b>This is for one stretch of care.</b> If the baby was in care more than once, each stretch needs 7 full days in a row by itself, and the most is 12 weeks in total.');
+  items.push('<b>Your employer decides, not this page.</b> If you disagree about the pay, GOV.UK says to talk to your employer first, then contact HMRC\\'s Statutory Payments Dispute Team within 6 months of the decision.');
+  var big='Neonatal Care Leave built up: '+wk(weeks)+(stillIn&&weeks<MAXW?' so far':'');
+  if(week!==null)big+='<br><span style="font-size:17px;font-weight:600">'+gbp(week)+' a week, '+gbp(week*weeks)+' in all, before tax</span>';
+  box('',big,items);
+});
+var ADV='For advice, see <a href="__ACAS__" rel="noopener">Acas</a>.';
+})();
+"""
+NEONATAL_JS = (NEONATAL_JS.replace("__RATE__", str(NC["standard_weekly_rate_gbp"]))
+               .replace("__PCT__", str(NC["percent_of_average_weekly_earnings"]))
+               .replace("__LEL__", str(NC["lowest_average_weekly_pay_gbp"]))
+               .replace("__MAXW__", str(NC_MAX))
+               .replace("__FROM__", NC["babies_born_on_or_after"])
+               .replace("__ACAS__", SRC["acas_ncl"]))
+
+g_nc = f"""
+<h1>Neonatal care leave and pay calculator: how many weeks can I take?</h1>
+<p class="lead">If your baby spends 7 full days or more in neonatal care, you can get extra leave from work: up to 12 weeks, on top of maternity or paternity leave. Enter the dates to see how many weeks have built up, how much the pay is and the last day to take it. Free, in plain English, for parents and small employers in England, Scotland and Wales.</p>
+<dl class="facts">
+<div><dt>Leave</dt><dd>1 week for every 7 full days in care, up to {NC_MAX} weeks</dd></div>
+<div><dt>Pay each week</dt><dd>{NC_RATE}, or 90% of your average weekly pay if that is lower</dd></div>
+<div><dt>Time in the job</dt><dd>None for the leave. 26 weeks for the pay</dd></div>
+<div><dt>Take it within</dt><dd>68 weeks of the birth</dd></div>
+</dl>
+
+<div class="card" id="neonatal-tool">
+<h2 style="margin-top:0">Work out the leave and pay</h2>
+<label for="nborn">The day the baby was born</label>
+<input type="date" id="nborn">
+<label for="nin">The day the neonatal care started<span class="hint">The day the baby was admitted.</span></label>
+<input type="date" id="nin">
+<label for="nend">The day the care ended (leave empty if the baby is still in care)<span class="hint">If care carried on at home under a consultant, with visits or checks arranged by the hospital, use the day that ended.</span></label>
+<input type="date" id="nend">
+<label for="nfreq">How are you paid?</label>
+<select id="nfreq">
+<option value="week">Every week</option>
+<option value="month">Every month</option>
+</select>
+<label for="npay">Average pay before tax, in pounds (you can leave this empty)<span class="hint" id="npayhint">Your usual weekly pay before tax. Leave it empty to see the leave only.</span></label>
+<input type="number" id="npay" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 450">
+<button id="ngo" type="button">Show the leave and pay</button>
+<div id="nout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h2>What it is</h2>
+<ul>
+<li>Neonatal Care Leave and Pay began for babies <b>born on or after 6 April 2025</b>.</li>
+<li>GOV.UK says: "You can get one week's leave for every 7 full and continuous days your baby is in neonatal care, for up to 12 weeks."</li>
+<li>It is <b>on top of</b> other leave. Acas says it is in addition to maternity, paternity, adoption and shared parental leave.</li>
+<li>Acas says each eligible parent gets a separate amount of leave, including parents who work for the same employer.</li>
+<li>The leave is a right <b>from the first day in a job</b>. The pay has extra conditions.</li>
+</ul>
+
+<h2>What counts as neonatal care</h2>
+<p>GOV.UK says neonatal care starts in the first 28 days after birth and covers:</p>
+<ul>
+<li>care in hospital</li>
+<li>medical care after leaving hospital, under a consultant, with ongoing visits or checks arranged by the hospital</li>
+<li>palliative or end of life care</li>
+</ul>
+<ul>
+<li>Acas says it does not have to take place in a neonatal unit.</li>
+<li>The government's technical guide for employers says the care must take place in Great Britain.</li>
+</ul>
+
+<h2>How the days and weeks are counted</h2>
+<ul>
+<li>The baby must go into neonatal care <b>within 28 days of birth</b>. The government's technical guide for employers says day 1 of the 28 is the first full day after the baby was born.</li>
+<li>The baby must then spend <b>7 full days in a row</b> in care. The same guide says the first of the 7 days is "the first full day after the baby is admitted", counted from midnight following the admission.</li>
+<li><b>Its example:</b> a baby admitted on Sunday 20 April 2025 completes 7 full days at midnight on Sunday 27 April. The first day of leave is Monday 28 April.</li>
+<li>If the baby is discharged before midnight at the end of the 7th day, no leave builds up.</li>
+<li><b>Parts of a week do not count.</b> The technical guide says 10 days in care is still one week of leave and pay. Acas says 17 days gives 2 weeks.</li>
+<li>Weeks build up after they have happened. The technical guide says employers "can only pay for an entitlement already accrued and not in anticipation".</li>
+<li><b>The first 7 days are not covered.</b> Acas says parents may be able to take time off for dependants for those days, which is unpaid by law, and that an employer may choose to pay it as special leave.</li>
+<li><b>Back in care a second time?</b> In the technical guide's examples a second stay of 4 days added nothing, because it was less than 7 full days in a row, and a second stay that began more than 28 days after the birth added nothing either.</li>
+</ul>
+
+<h2>Who can get the leave</h2>
+<p>GOV.UK says you can get it if the baby was born on or after 6 April 2025, spends 7 days or more in a row in neonatal care, and you:</p>
+<ul>
+<li>are the baby's parent, or the partner of the baby's mother, with caring responsibility</li>
+<li>are taking the leave to care for the baby</li>
+<li>are classed as an employee. There is <b>no minimum length of service</b></li>
+<li>are employed in England, Scotland or Wales</li>
+<li>give notice</li>
+</ul>
+<ul>
+<li><b>Adoption:</b> GOV.UK says you are eligible if the baby has been placed with you, or for an overseas adoption you have the "official notification" that you are allowed to adopt.</li>
+<li><b>Surrogacy:</b> you are eligible if you are the intended parent responsible for the baby's care and will have a parental order within 6 months of the birth.</li>
+<li>Acas says the leave is for employees. Anyone with the legal status of "worker" is not eligible for the leave, though Acas says some workers may be eligible for the pay.</li>
+<li>Just started a job? Our guide to <a href="../first-six-months-in-a-job/">your rights in the first 6 months of a job</a> covers what else you have from day one.</li>
+</ul>
+
+<h2>How much the pay is, and who gets it</h2>
+<ul>
+<li>GOV.UK says: "You'll get either {NC_RATE} a week or 90% of your average weekly earnings (whichever is lower)."</li>
+<li>It is paid like your wages, with tax and National Insurance taken off.</li>
+<li>Acas says the pay is for up to 12 weeks and cannot be for less than a full week. At {NC_RATE} a week, 12 weeks is {NC_TOP} before tax.</li>
+<li><b>An example:</b> average weekly pay of £400. 90% is £360, which is more than {NC_RATE}, so each week is {NC_RATE}.</li>
+<li><b>An example on lower pay:</b> average weekly pay of £200. 90% is £180, which is lower than {NC_RATE}, so each week is £180.</li>
+</ul>
+<p>To get the pay, GOV.UK says you must also:</p>
+<ul>
+<li>earn on average <b>{NC_LEL} a week or more</b> before tax, over an 8-week period</li>
+<li>have at least <b>26 weeks</b> of continuous employment up to the end of the "qualifying week"</li>
+<li>still be employed up to the week before you want the pay to start</li>
+</ul>
+<p>The qualifying week depends on your other pay for this baby:</p>
+<ul>
+<li>if you get Maternity Pay or Paternity Pay, it is the 15th week before the baby is due. Our <a href="../maternity-pay-calculator/">maternity pay calculator</a> and <a href="../paternity-pay-calculator/">paternity pay calculator</a> show that week for your due date</li>
+<li>if you get Statutory Adoption Pay, it is the week you were told you had been matched with the baby</li>
+<li>otherwise, it is the week immediately before the baby enters neonatal care</li>
+</ul>
+<ul>
+<li>{NC_RATE} and {NC_LEL} are the figures for 2026 to 2027. They usually change each April.</li>
+<li>Acas says an employer can choose to pay more, which is called "enhanced" or "contractual" pay.</li>
+</ul>
+
+<h2>When you can take it: tier 1 and tier 2</h2>
+<ul>
+<li>GOV.UK says: "You must take the leave within 68 weeks (just under 16 months) of your baby's birth date."</li>
+<li><b>Tier 1</b> is while the baby is in neonatal care, and up to a week after. You can take the leave in separate blocks of at least one week at a time.</li>
+<li><b>Tier 2</b> is more than a week after the baby leaves neonatal care. The leave must be taken as one single continuous block.</li>
+<li><b>On maternity or adoption leave?</b> GOV.UK says the Neonatal Care Leave is taken after that leave ends. Its example: a 56-day stay, which is 8 weeks, is added to the end of 39 weeks of maternity leave rather than being lost.</li>
+<li>GOV.UK says you can take it before Paternity Leave or Shared Parental Leave, or between blocks of Shared Parental Leave booked before the baby went into care.</li>
+<li>Acas says two kinds of leave cannot be taken at the same time.</li>
+</ul>
+
+<h2>Telling your employer</h2>
+<ul>
+<li><b>In tier 1:</b> GOV.UK says to tell your employer on the day you want the leave to start, ideally before your usual start time, or as soon as you can after. A phone call, voicemail or text is allowed. For more weeks, tell them again by the end of the week before.</li>
+<li>Tell them the day the baby leaves neonatal care as soon as possible.</li>
+<li><b>In tier 2:</b> for one week of leave and pay, tell your employer 15 days before you want it to start. For 2 or more weeks, 28 days before. It must be in writing.</li>
+<li><b>For the pay in tier 1,</b> GOV.UK says you can give notice up to 28 days after your leave starts. It must be in writing.</li>
+<li><b>What to say:</b> your full name, the baby's date of birth (and the date placed with you if adopted), the dates the neonatal care started and ended, when you want the leave to begin and how many weeks you want.</li>
+<li>You also confirm that you will care for the baby during that time, and, the first time you claim, that you are the baby's parent or the mother's partner with caring responsibilities.</li>
+<li>GOV.UK has a declaration form, <b>NEO3</b>, that you can fill in online. An email, a letter or your employer's own form will also do.</li>
+<li><b>Cancelling:</b> leave or pay due to start during the care or the first week after cannot be cancelled. Later leave can be cancelled in writing: at least 15 days before for one week, at least 28 days before for 2 or more weeks.</li>
+</ul>
+
+<h2>Twins and more than one baby</h2>
+<ul>
+<li>GOV.UK says that if your babies are in neonatal care at the same time, you can claim for only one of them, up to 12 weeks.</li>
+<li>If they are in care at separate times, you can claim for each, up to 12 weeks in total.</li>
+</ul>
+
+<h2>Your rights while you are on leave</h2>
+<ul>
+<li>GOV.UK says your employment rights are protected during Neonatal Care Leave. That includes your right to pay rises, to build up holiday and to return to work. Our <a href="../holiday-entitlement-calculator/">holiday entitlement calculator</a> shows the legal minimum holiday.</li>
+<li>Acas says employees cannot be dismissed because they planned to take, or are taking, neonatal care leave, and must not be caused "detriment" for it.</li>
+<li>Acas says a job cannot be chosen for redundancy because the person took or plans to take the leave. After 6 weeks of the leave in a row, extra protection in a redundancy lasts for 18 months from the birth.</li>
+<li>If you have been dismissed, time limits apply. See our <a href="../employment-tribunal-time-limit-calculator/">tribunal time limit calculator</a>.</li>
+</ul>
+
+<h2>For employers</h2>
+<ul>
+<li>GOV.UK says an employee can take up to 12 weeks' Neonatal Care Leave from the first day of their employment. The 26 weeks and the {NC_LEL} a week apply to the pay only.</li>
+<li>The employee should give notice for pay and leave at the same time. You can agree to waive the notice for leave.</li>
+<li><b>Refusing pay:</b> if you think an employee is not eligible, you must tell them within 28 days of getting their notice for pay. You can write to them or use HMRC's <b>form NEO1</b>.</li>
+<li><b>Records:</b> keep them for 3 years from the end of the tax year they relate to: the weeks paid, the payments and their dates, any weeks claimed but not paid and why, the employee's written declaration, and the dates the care began and ended. HMRC's form NEO2 can be used.</li>
+<li><b>Getting the money back:</b> GOV.UK says you can reclaim payments and can apply for an advance if you cannot afford them. The government's technical guide of August 2025 says larger employers can recover 92% and small businesses 108.5%. See "Where the official pages differ" below.</li>
+<li>You pay for weeks that have already built up, not ahead of time.</li>
+<li>Thinking about the changes to dismissal rules? See <a href="../employers-unfair-dismissal-2027/">what small employers should do before 1 January 2027</a>.</li>
+</ul>
+
+<h2>Northern Ireland</h2>
+<ul>
+<li>GOV.UK says you must be employed in England, Scotland or Wales. The government's technical guide for employers says the entitlement is only available to employees there.</li>
+<li>We have not read a Northern Ireland page on this, so this page does not cover it.</li>
+</ul>
+
+<h2>Where the official pages differ</h2>
+<ul>
+{NC_DIFFER}
+</ul>
+
+<h2>What the official pages do not say</h2>
+<ul>
+{NC_NOT}
+</ul>
+"""
+faq_nc = [
+    ("How much neonatal care leave can I take?",
+     "GOV.UK says you can get one week's leave for every 7 full and continuous days your baby is in neonatal care, for up to 12 weeks. It is on top of maternity, paternity, adoption and shared parental leave."),
+    ("How much is statutory neonatal care pay in 2026 and 2027?",
+     f"GOV.UK says you get either {NC_RATE} a week or 90% of your average weekly earnings, whichever is lower. Acas says it is paid for up to 12 weeks. The figure usually changes each April."),
+    ("Do I need to have worked for 26 weeks to take neonatal care leave?",
+     f"Not for the leave. GOV.UK says there is no minimum length of service for Neonatal Care Leave. For the pay you need at least 26 weeks' continuous employment up to the end of the qualifying week, and average earnings of {NC_LEL} a week or more before tax."),
+    ("How are the 7 days in neonatal care counted?",
+     "The government's technical guide for employers says the first of the 7 days is the first full day after the baby is admitted, counted from midnight following the admission. In its example a baby admitted on Sunday 20 April 2025 completes 7 full days at midnight on Sunday 27 April."),
+    ("When do I have to take neonatal care leave by?",
+     "GOV.UK says you must take the leave within 68 weeks, which is just under 16 months, of your baby's birth date."),
+    ("Can I take neonatal care leave while on maternity leave?",
+     "GOV.UK says that if you are on Statutory Maternity Leave or Statutory Adoption Leave when the baby goes into neonatal care, the Neonatal Care Leave is taken after that leave ends. Acas says two kinds of leave cannot be taken at the same time."),
+    ("How much notice do I need to give for neonatal care leave?",
+     "While the baby is in care or in the first week after, GOV.UK says to tell your employer on the day you want the leave to start, and a phone call or text is allowed. Later than that, give 15 days' notice in writing for one week, or 28 days' notice for 2 or more weeks."),
+    ("Does it apply to babies born before April 2025?",
+     "No. GOV.UK says the baby must be born on or after 6 April 2025."),
+]
+NC_SOURCES = (
+    f'<p>Sources: the GOV.UK guide for parents (<a href="{SRC["govuk_ncl"]}" rel="noopener">overview</a>, '
+    f'<a href="{SRC["govuk_ncl_get"]}" rel="noopener">what you can get</a>, <a href="{SRC["govuk_ncl_eligible"]}" rel="noopener">who is eligible</a>, '
+    f'<a href="{SRC["govuk_ncl_claim"]}" rel="noopener">how to claim</a>, <a href="{SRC["govuk_ncl_cancel"]}" rel="noopener">cancelling</a>), '
+    f'the GOV.UK guide for employers (<a href="{SRC["govuk_employers_ncl"]}" rel="noopener">overview</a>, '
+    f'<a href="{SRC["govuk_employers_ncl_eligibility"]}" rel="noopener">eligibility</a>, <a href="{SRC["govuk_employers_ncl_notice"]}" rel="noopener">notice</a>, '
+    f'<a href="{SRC["govuk_employers_ncl_records"]}" rel="noopener">records</a>, <a href="{SRC["govuk_employers_ncl_help"]}" rel="noopener">help with statutory pay</a>), '
+    f'the government\'s <a href="{SRC["govuk_ncl_technical"]}" rel="noopener">technical guide for employers</a> (August 2025, its first half), '
+    f'the <a href="{SRC["sncp_regs"]}" rel="noopener">Statutory Neonatal Care Pay (General) Regulations 2025</a> (its first part), and Acas '
+    f'(<a href="{SRC["acas_ncl"]}" rel="noopener">what the law says</a>, <a href="{SRC["acas_ncl_eligibility"]}" rel="noopener">eligibility</a>, '
+    f'<a href="{SRC["acas_ncl_telling"]}" rel="noopener">telling an employer</a>, <a href="{SRC["acas_ncl_managing"]}" rel="noopener">managing leave</a>, '
+    f'<a href="{SRC["acas_ncl_pay"]}" rel="noopener">pay</a>, <a href="{SRC["acas_ncl_rights"]}" rel="noopener">rights during and after leave</a>). '
+    f'Checked on {NC_CHECKED}.</p>')
+guide("neonatal-care-leave-pay-calculator/",
+      "Neonatal care leave and pay calculator UK: how many weeks, how much pay?",
+      f"Free UK neonatal care leave and pay calculator. Enter the dates your baby was in neonatal care to see the weeks of leave built up (up to 12), the pay ({NC_RATE} a week or 90% of pay) and the last day to take it.",
+      g_nc, faq_nc, [], NEONATAL_JS, checked=NC_CHECKED, sources_html=NC_SOURCES)
+
 # ---------- Home ----------
 home = f"""
 <h1>Check your job rights, free</h1>
@@ -4277,6 +4606,7 @@ home = f"""
 <a href="paternity-pay-calculator/"><b>Paternity pay calculator</b>The legal minimum paternity pay for 1 or 2 weeks from the due date and your pay, whether you have been in the job long enough, and the leave you can take from your first day in a job.</a>
 <a href="shared-parental-leave-pay-calculator/"><b>Shared parental leave and pay calculator</b>How many weeks of leave and pay are left to share after maternity leave, how much the shared pay is, who qualifies and the notice to give your employer.</a>
 <a href="adoption-pay-leave-calculator/"><b>Adoption pay and leave calculator</b>The legal minimum adoption pay from your pay: 90% of average pay for 6 weeks, then a set weekly figure for 33 weeks. With when your leave can start and the days to tell your employer by.</a>
+<a href="neonatal-care-leave-pay-calculator/"><b>Neonatal care leave and pay calculator</b>Extra leave when a baby spends 7 full days or more in neonatal care: how many weeks have built up, up to 12, how much the pay is and the last day to take it.</a>
 <a href="unfair-dismissal-changes-2027/"><b>The other changes</b>The limit on compensation goes, written reasons after 6 months, spent convictions, and 6 months to claim. With a tool for your own date.</a>
 </div>
 
@@ -4309,7 +4639,7 @@ SHOP_PATH = shop.build(SITE_ID, page, BASE, CHECKED)
 # ---------- Sitemap ----------
 urls = [""] + [p for p, _ in ALL_PAGES] + [SHOP_PATH]
 # Pages whose facts were read on a later day than CHECKED carry their own date.
-LASTMOD = {"how-to-dismiss-an-employee-fairly/": "2026-12-01"}
+LASTMOD = {"how-to-dismiss-an-employee-fairly/": "2026-12-01", "neonatal-care-leave-pay-calculator/": "2026-12-01"}
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in urls:

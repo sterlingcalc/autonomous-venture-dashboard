@@ -730,6 +730,7 @@ ca_body = f"""<h1>Cardiff visitor levy: what hosts must do before {day(CA["start
 {says("Cardiff Council says", CQ["resolved"])}
 {says(WG, CQ["bookings_rule"])}
 <p>The Welsh Government's Cardiff checklist says that for stays from {day(CA["start"])} you must pay the levy on new bookings and on changes to bookings. {WG}: "{e(WAQ["changes"])}"</p>
+<p>The Welsh Revenue Authority's technical guidance on the levy says the same in its part on {a("wales_levy_tech_transitional", "transitional provisions")}: "{e(WAQ["lt_added_only"])}" If some of the dates are moved: "{e(WAQ["lt_moved"])}" There is more on <a href="../wales-visitor-levy-and-register/#old-bookings">our Wales page</a>.</p>
 <h2 id="rates">The two rates</h2>
 <p>Cardiff Council says the levy is set by Welsh law as:</p>
 <ul>
@@ -752,7 +753,8 @@ ca_body = f"""<h1>Cardiff visitor levy: what hosts must do before {day(CA["start
 <li><b>Count bookings made since {day(CA["bookings_from"])}.</b> "{e(CQ["account_from"])}"</li>
 <li><b>Decide how to cover it.</b> {WG}: "{e(WAQ["pass_on"])}"</li>
 <li><b>Keep records of every stay.</b> The Cardiff checklist says: "{e(CQ["records"])}"</li>
-<li><b>File and pay.</b> If you owe £1,000 or less in a year you can choose to do this once a year. Otherwise it is every 3 months. "{e(WAQ["pay"])}" The dates are on <a href="../wales-visitor-levy-and-register/#returns">our Wales page</a>.</li>
+<li><b>File and pay.</b> If you owe £1,000 or less in a year you can choose to do this once a year. Otherwise it is every 3 months. "{e(WAQ["pay"])}" The dates are on <a href="../wales-visitor-levy-and-register/#returns">our Wales page</a>. A return is due even for a period with no guests.</li>
+<li><b>Work the levy out from the booking.</b> It goes by the people and nights the booking allows, even if a guest arrives late or leaves early. See <a href="../wales-visitor-levy-and-register/#working-out">working out the levy</a>.</li>
 </ul>
 {not_said(CA, "Cardiff Council's and the Welsh Government's pages")}"""
 ca_faq = [
@@ -762,6 +764,7 @@ ca_faq = [
     ("Do children pay the Cardiff visitor levy?", "At the £1.30 rate, yes: the Welsh Government's guide says it is for guests of all ages, including babies. Children under 18 do not pay when staying in a tent on a camping pitch or in a shared room such as a hostel or dormitory."),
     ("Is there a levy on long stays?", "Cardiff Council says a visitor will not pay if the booking allows a stay of more than 31 nights. The Welsh Government's guide puts it as stays for 32 nights or more from 1 booking."),
     ("Do I add VAT to the levy?", "Cardiff Council says that if an accommodation provider is VAT-registered, they must apply standard rate VAT to any amount collected for the levy."),
+    ("A guest added a night to a booking made before 28 September 2026. Is there a levy?", "On the added night only. The Welsh Government's guide says you only pay for the added nights or guests for changes to bookings, and the Welsh Revenue Authority's technical guidance says the levy will only be calculated on the overnight stays by additional persons or nights added under the contract."),
 ]
 guide("cardiff-visitor-levy/", "Cardiff visitor levy for hosts: £1.30 a person a night from 1 April 2027",
       "Plain guide for Cardiff hosts, B&Bs and short-term let owners: the visitor levy from 1 April 2027, why bookings made since 28 September 2026 count, the two rates and registering. Free booking checker.",
@@ -837,18 +840,47 @@ wa_body = f"""<h1>Wales: the visitor levy, and the register every host must join
 <p>The Welsh Government's guide lists the councils that will charge the levy. On {CHECKED} the list had one name, Cardiff, and under "Councils consulting on the levy" it said "None."</p>
 <p>The guide says a council can start a levy on {e(WA["councils_can_start_on"].split(",")[0])}, and must consult and announce it a year ahead. {WG}: "{e(WAQ["six_months"])}" In Cardiff the levy was approved in March 2026, bookings counted from {day(CA["bookings_from"])}, and the levy itself starts on {day(CA["start"])}.</p>
 <p>In Cardiff? See <a href="../cardiff-visitor-levy/">our Cardiff page</a>, which has a booking checker.</p>
+<h3 id="old-bookings">An older booking that is changed later</h3>
+<p>A booking made before the day bookings start to count has no levy on it. The Welsh Revenue Authority's technical guidance on the levy, in its part on {a("wales_levy_tech_transitional", "transitional provisions")}, says what happens if that booking is changed after that day:</p>
+<ul>
+<li><b>A person or a night is added.</b> "{e(WAQ["lt_added_only"])}"</li>
+<li><b>All the dates are moved.</b> "{e(WAQ["lt_moved_all"])}"</li>
+<li><b>Some of the dates are moved.</b> "{e(WAQ["lt_moved"])}"</li>
+</ul>
+<p class="hint">{e(WA["guidance_example_bookings_from"])} Cardiff's own date is {day(CA["bookings_from"])}.</p>
 <h2 id="who-pays">Who pays it</h2>
 {says(WG, WAQ["who_pays"])}
 {says("And", WAQ["pass_on"])}
+<p>The technical guidance, in its part on {a("wales_levy_tech_who_pays", "who pays the levy")}, says a host who passes the levy on may collect it {", ".join(WA["collect_when_in_our_words"][:-1])} or {WA["collect_when_in_our_words"][-1]}. On the price: "{e(WAQ["lt_upfront"])}" And on showing it as its own line: "{e(WAQ["lt_itemised"])}"</p>
+<p>On a guest who will not pay: "{e(WAQ["lt_civil"])}"</p>
 <h2 id="rates">The two rates</h2>
 <p>"{e(WAQ["two_rates"])}"</p>
 <p><b>"{e(WAQ["lower_rate"].rstrip(":"))}"</b></p>
 {ul(WA["lower_rate_places"])}
 <p><b>"{e(WAQ["higher_rate"].rstrip(":"))}"</b></p>
 {ul(WA["higher_rate_places"])}
+<p><b>Can a council charge more than these?</b> Only if the Welsh Ministers allow it. The technical guidance says: "{e(WAQ["lt_add_rate"])}" It adds: "{e(WAQ["lt_12_months"])}"</p>
+<h2 id="working-out">Working out the levy on a booking</h2>
+<p>The levy goes by the people and nights the booking allows. The technical guidance, in its part on {a("wales_levy_tech_calculating", "calculating the levy")}, says: "{e(WAQ["lt_entitled"])}" You add up the nights each person is entitled to stay and multiply by the rate. Our <a href="../visitor-levy-calculator/">levy calculator</a> does the sum.</p>
+<ul>
+<li><b>A guest arrives late.</b> "{e(WAQ["lt_late"])}" The guidance says the same for a guest who leaves early.</li>
+<li><b>Unless you change the booking.</b> "{e(WAQ["lt_varied"])}" The guidance says it is for the host and the visitor to decide whether a booking has been changed.</li>
+<li><b>You do not have to count heads during the stay.</b> "{e(WAQ["lt_no_monitor"])}"</li>
+<li><b>But record how many people each booking is for.</b> Without that, the guidance says, "{e(WAQ["lt_full"])}"</li>
+<li><b>A guest who turns 18 during a stay at the lower rate.</b> "{e(WAQ["lt_turn18"])}"</li>
+</ul>
 <h2 id="no-levy">When no levy is due</h2>
 {ul(WA["no_levy_on"])}
 <p>{e(WA["visitor_refunds"])} "{e(WAQ["refund_guidance"])}"</p>
+<h3 id="cancelled">If you took the levy up front and the booking is cancelled</h3>
+<p>The technical guidance, in its part on {a("wales_levy_tech_refunds", "refunding Visitor Levy")}, says that where a host collected an amount for the levy before the stay, "{e(WAQ["lt_cancel_refund"])}"</p>
+<h3 id="repayments">Repayments from the Welsh Revenue Authority</h3>
+<p>For the three cases above, the guidance says an application must be made to the Welsh Revenue Authority:</p>
+<ul>
+<li>"{e(WAQ["lt_repay_by"].rstrip(", and"))}"</li>
+<li>"{e(WAQ["lt_repay_90"])}"</li>
+</ul>
+<p>It says the repayment is not the whole bill: "{e(WAQ["lt_repay_only"])}" How to claim has not been published: "{e(WAQ["lt_more_refunds"])}"</p>
 <h2 id="returns">Returns and paying</h2>
 <ul>
 <li><b>If you owe £1,000 or less in a year:</b> "{e(WAQ["small"])}"</li>
@@ -861,6 +893,14 @@ wa_body = f"""<h1>Wales: the visitor levy, and the register every host must join
 <tr><th>For stays between</th><th>File and pay by</th></tr>
 {wa_deadlines}
 </table></div>
+<p>The technical guidance, in its part on the {a("wales_levy_tech_returns", "duty to make returns")}, adds four things.</p>
+<ul>
+<li><b>Yearly returns have two tests, not one.</b> "{e(WAQ["lt_annual_if"])}" "{e(WAQ["lt_annual_1"].rstrip(", and"))}", and "{e(WAQ["lt_annual_2"])}". Its example says a new host has no previous year to consider.</li>
+<li><b>You can only switch at the start of a year.</b> "{e(WAQ["lt_change_freq"])}" "{e(WAQ["lt_points"])}"</li>
+<li><b>A return is due even with no guests.</b> "{e(WAQ["lt_nil"])}"</li>
+<li><b>A stay that runs across two periods goes in the later one.</b> Where a stay starts in one period and ends in the next, "{e(WAQ["lt_two_periods"])}"</li>
+</ul>
+<p>How to fill in a return has not been published: "{e(WAQ["lt_return_guidance"])}"</p>
 <h2 id="records">Records</h2>
 {says(WG, WAQ["records"])}
 <h2 id="penalties">Penalties for late levy returns</h2>
@@ -878,6 +918,10 @@ wa_faq = [
     ("Who is responsible for paying the levy?", "The accommodation provider. The Welsh Government's guide says you can choose to pass the levy costs on to your guests, but you are still responsible for paying it, even if your guests refuse to pay."),
     ("How often do I file a return?", "If you owe £1,000 or less in a year you can choose once a year or every 3 months. If you owe more than £1,000 in a year you must file and pay every 3 months."),
     ("How long must I keep records?", "The Welsh Government's guide says you must keep your records for 6 years after you submit your return."),
+    ("Do I file a visitor levy return in Wales if I had no guests?", "Yes. The Welsh Revenue Authority's technical guidance says that even where a visitor accommodation provider has no Visitor Levy to pay, because they had no overnight stays for that accounting period, they must still file a return."),
+    ("What if a guest arrives late or leaves early?", "The Welsh Revenue Authority's technical guidance says the levy payable will be based on the entitlement under the contract, even though the visitors actually stay for a shorter time. If you and the guest change the booking, the levy is worked out on the changed booking."),
+    ("Does the levy have to be a separate line on the bill in Wales?", "No. The Welsh Revenue Authority's technical guidance says the levy does not need to be separately itemised, though providers and visitors may find it helpful for transparency. It says providers need to be upfront about the total price a customer will pay."),
+    ("Can a council in Wales charge more than £1.30?", "Only if the Welsh Ministers allow it. The Welsh Revenue Authority's technical guidance says councils will only be able to add an amount to the rates if the Welsh Ministers make regulations giving them the power to do so."),
 ]
 guide("wales-visitor-levy-and-register/", "Wales visitor levy and the accommodation register: what every host must do by 31 March 2027",
       "Plain guide for hosts in Wales: the free register every visitor accommodation provider must join by 31 March 2027, the penalties for not registering, the £1.30 and 75p levy rates, returns and records.",
@@ -1648,7 +1692,7 @@ VS = "VisitScotland's FAQs say"
 WG2 = "The Welsh Government says"
 sl_body = f"""<h1>Showing the visitor levy in your prices, on booking sites and on the bill</h1>
 <p class="lead">The price a guest sees when they book should already have the levy in it. You may show the levy as its own line, but you should not spring it on a guest later. This page sets out what the official pages said on {CHECKED}, place by place.</p>
-{facts_dl([("Price shown when the guest books", "Must include the levy (Scotland)"), ("Own line for the levy", "Your choice in Scotland"), ("Adding it after booking", "Stirling: it cannot be added afterwards"), ("Booked through a booking site", "The host still owes the levy"), ("VAT", "Applies to the levy if you are VAT-registered"), ("Wales", "Bookings should show the levy fees and the total")])}
+{facts_dl([("Price shown when the guest books", "Must include the levy (Scotland)"), ("Own line for the levy", "Your choice in Scotland"), ("Adding it after booking", "Stirling: it cannot be added afterwards"), ("Booked through a booking site", "The host still owes the levy"), ("VAT", "Applies to the levy if you are VAT-registered"), ("Wales", "Be upfront about the total. An own line is not required")])}
 <h2 id="scotland">Scotland: the price at booking must include the levy</h2>
 <p>VisitScotland, the national tourism body, publishes questions and answers for accommodation providers ({a("vs_faq_v2", "version 2, August 2026")}). On prices it says:</p>
 <p class="q">"{e(SLQ["faq_legally"])}"</p>
@@ -1679,6 +1723,7 @@ sl_body = f"""<h1>Showing the visitor levy in your prices, on booking sites and 
 <li><b>If you add levy fees:</b> "{e(WAQ["advertise"])}"</li>
 <li><b>What a booking should show.</b> "{e(WAQ["bookings_show_intro"])}" {", ".join(WA["bookings_should_show"][:-1])} and {WA["bookings_should_show"][-1]}.</li>
 <li><b>If you raise prices instead:</b> "{e(WAQ["raise_prices"])}"</li>
+<li><b>Whether it needs its own line.</b> The Welsh Revenue Authority's technical guidance, in its part on {a("wales_levy_tech_who_pays", "who pays the levy")}, says: "{e(WAQ["lt_upfront"])}" And: "{e(WAQ["lt_itemised"])}"</li>
 <li><b>If you absorb it:</b> "{e(WAQ["absorb_intro"])}" {" and ".join(WA["if_you_absorb"])}. "{e(WAQ["still_responsible"])}"</li>
 </ul>
 <p>The page uses the word "should" for these, not "must". Only Cardiff has decided to charge the levy so far, from {day(CA["start"])}.</p>
@@ -1748,7 +1793,7 @@ sl_body = f"""<h1>Showing the visitor levy in your prices, on booking sites and 
 </ol>
 {not_said(SL, "The pages we read")}"""
 sl_faq = [
-    ("Do I have to show the visitor levy as a separate line on the bill?", "In Scotland, no. VisitScotland's FAQs for accommodation providers (version 2, August 2026) say you are not required to display the levy as a separate item, but you may choose to do so. Stirling Council says it is up to accommodation providers whether to list the levy as a separate line, but that it must be included in the final price advertised and cannot be added afterwards."),
+    ("Do I have to show the visitor levy as a separate line on the bill?", "In Scotland, no. VisitScotland's FAQs for accommodation providers (version 2, August 2026) say you are not required to display the levy as a separate item, but you may choose to do so. Stirling Council says it is up to accommodation providers whether to list the levy as a separate line, but that it must be included in the final price advertised and cannot be added afterwards. In Wales, the Welsh Revenue Authority's technical guidance says the levy does not need to be separately itemised, though it may be helpful for transparency."),
     ("Does the advertised price have to include the visitor levy?", "In Scotland, yes. VisitScotland's FAQs say that, legally, the total price shown to visitors at the time of booking must always include the visitor levy. In Wales, the Welsh Government says you should update your advertising to show you charge levy fees, and that bookings should show the added levy fees, the price of the stay and the total booking cost."),
     ("Does the price on Airbnb or Booking.com have to include the levy?", "In Scotland, VisitScotland's FAQs say visitors must be clearly informed at the point of booking that the total price includes the visitor levy, and that the accommodation provider always remains the liable person even when a third-party platform is involved. In Wales, the Welsh Government says your booking platform may help you add levy fees on your bookings, and to check with them for details."),
     ("Is VAT charged on the visitor levy?", "For a VAT-registered host in Scotland, VisitScotland's FAQs say the levy itself is subject to VAT and the VAT element must be shown clearly on invoices and receipts. In Wales, the Welsh Government says VAT applies to the total amount guests pay for their stay, including Visitor Levy if you pass its costs on. Ask HMRC or an accountant about your own case."),

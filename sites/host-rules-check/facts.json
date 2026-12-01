@@ -582,6 +582,48 @@
       "page_date": "no date printed",
       "read": "2026-12-01",
       "how_read": "read in a browser, word for word"
+    },
+    "wales_levy_technical": {
+      "url": "https://www.gov.wales/visitor-levy-for-visitor-accommodation-providers-technical-guidance",
+      "name": "Welsh Revenue Authority: Technical Visitor Levy guidance for visitor accommodation providers (five of its 19 parts read)",
+      "page_date": "First published 2 April 2026; each part read says last updated 6 October 2026",
+      "how_read": "found by the lab's page reader; five parts then read word for word in the owner's browser",
+      "read": "2026-12-01"
+    },
+    "wales_levy_tech_transitional": {
+      "url": "https://www.gov.wales/visitor-levy-for-visitor-accommodation-providers-technical-guidance-principal-transitional-provisions-html",
+      "name": "Technical guidance on the levy: Applying transitional provisions to Visitor Levy",
+      "page_date": "First published 2 April 2026, last updated 6 October 2026",
+      "how_read": "read word for word in the owner's browser",
+      "read": "2026-12-01"
+    },
+    "wales_levy_tech_who_pays": {
+      "url": "https://www.gov.wales/visitor-levy-for-visitor-accommodation-providers-technical-guidance-who-pays-levy-html",
+      "name": "Technical guidance on the levy: Who pays the levy",
+      "page_date": "First published 2 April 2026, last updated 6 October 2026",
+      "how_read": "read word for word in the owner's browser",
+      "read": "2026-12-01"
+    },
+    "wales_levy_tech_calculating": {
+      "url": "https://www.gov.wales/visitor-levy-for-visitor-accommodation-providers-technical-guidance-calculating-levy-html",
+      "name": "Technical guidance on the levy: Calculating the levy",
+      "page_date": "First published 2 April 2026, last updated 6 October 2026",
+      "how_read": "read word for word in the owner's browser",
+      "read": "2026-12-01"
+    },
+    "wales_levy_tech_refunds": {
+      "url": "https://www.gov.wales/visitor-levy-for-visitor-accommodation-providers-technical-guidance-refunds-repayments-html",
+      "name": "Technical guidance on the levy: Refunding Visitor Levy",
+      "page_date": "First published 2 April 2026, last updated 6 October 2026",
+      "how_read": "read word for word in the owner's browser",
+      "read": "2026-12-01"
+    },
+    "wales_levy_tech_returns": {
+      "url": "https://www.gov.wales/visitor-levy-for-visitor-accommodation-providers-technical-guidance-duty-to-make-returns-html",
+      "name": "Technical guidance on the levy: Duty to make Visitor Levy returns",
+      "page_date": "First published 2 April 2026, last updated 6 October 2026",
+      "how_read": "read word for word in the owner's browser",
+      "read": "2026-12-01"
     }
   },
   "scotland_overall": {
@@ -1344,7 +1386,7 @@
     "price_display": "not stated on the council's main page or its page for businesses, both read again on 2026-12-01 for this point"
   },
   "wales": {
-    "_read": "2026-12-01 (the technical guidance on the register and the review pages read later the same day)",
+    "_read": "2026-12-01 (the technical guidance on the register, the review pages and five parts of the technical guidance on the levy read later the same day)",
     "country": "Wales",
     "sources": [
       "wales_steps",
@@ -1367,7 +1409,13 @@
       "wales_reg_tech_penalties",
       "wales_reg_tech_reviews",
       "wales_public_register",
-      "wra_review"
+      "wra_review",
+      "wales_levy_technical",
+      "wales_levy_tech_transitional",
+      "wales_levy_tech_who_pays",
+      "wales_levy_tech_calculating",
+      "wales_levy_tech_refunds",
+      "wales_levy_tech_returns"
     ],
     "lower_rate_pence": 75,
     "higher_rate_pence": 130,
@@ -1456,7 +1504,34 @@
       "only_registration_now": "Our service is only open for registration now.",
       "updates_next_year": "We'll allow registration updates early next year.",
       "register_opens": "The register opens on 1 October 2026.",
-      "free_mandatory": "Registering does not cost anything but is a mandatory requirement for visitor accommodation providers."
+      "free_mandatory": "Registering does not cost anything but is a mandatory requirement for visitor accommodation providers.",
+      "lt_entitled": "The amount of Visitor Levy arising on an overnight stay is based on the number of nights that visitors are entitled to stay under a contract.",
+      "lt_late": "Where visitors arrive a day or more late to the visitor accommodation premises they have contracted to stay at, the levy payable under the contract will be based on the entitlement under the contract, notwithstanding that the visitors will actually stay for a shorter period of time.",
+      "lt_varied": "Where a contract is varied, then the total levy payable would be calculated based on the varied contract.",
+      "lt_full": "in the absence of detailed booking information, it is likely that full occupancy would be assumed for a booking to help WRA assess liability.",
+      "lt_no_monitor": "For Visitor Levy, there is no obligation for visitor accommodation providers to monitor visitor numbers that may change over the booking period.",
+      "lt_turn18": "When someone turns 18 during their stay in or at visitor accommodation where the lower rate of the levy applies, they will continue to be disregarded for the purposes of calculating the amount of levy payable for that contract.",
+      "lt_added_only": "Visitor Levy will only be calculated on the overnight stays by additional persons or nights added under the contract.",
+      "lt_moved": "Where dates are moved but there is still overlap between the original booking and new arrangement, it will only be the new nights that are within scope of the levy.",
+      "lt_moved_all": "Where the dates of a stay are moved, such as to a week or month later, then that variation of the contract for the overnight stays would be within the scope of the levy.",
+      "lt_annual_if": "Visitor accommodation providers may only file on an annual basis if they:",
+      "lt_annual_1": "expect that they will be liable to £1,000 or less of levy for the financial year, and",
+      "lt_annual_2": "were not liable to pay more than £1,000 of levy in the previous financial year",
+      "lt_change_freq": "Visitor accommodation providers may only change how often they file at the start of a financial year.",
+      "lt_points": "However, visitor accommodation providers will not be allowed to change how often they file returns where they have received one or more penalty points for failing to file their levy return on time.",
+      "lt_nil": "Even where a visitor accommodation provider has no Visitor Levy to pay to the WRA, because they had no overnight stays for that accounting period, they must still file a return with the WRA.",
+      "lt_two_periods": "the visitor accommodation provider will need to include those overnight stays in the accounting period where the stays have ended.",
+      "lt_return_guidance": "Further guidance will be made available on how to complete a Visitor Levy return in due course.",
+      "lt_itemised": "Whilst the levy does not need to be separately itemised in these situations, visitor accommodation providers and visitors may find it helpful to do so for transparency.",
+      "lt_upfront": "Visitor accommodation providers will need to be upfront about the total price a customer will pay for their booking, which will include the levy if it is passed on.",
+      "lt_civil": "If a visitor refuses to pay the levy, then it is a civil matter, and the visitor accommodation provider will need to decide whether they absorb the cost of the levy themselves or cancel the booking.",
+      "lt_cancel_refund": "then it will be the responsibility of the visitor accommodation provider to refund any levy amounts they collected back to the visitor, whether or not other elements of the booking are partially or non-refundable.",
+      "lt_repay_by": "by the person who, under the contract, provided consideration (such as payment) in respect of the overnight stay, and",
+      "lt_repay_90": "within 90 days of the entitlement under the contract to stay in or at the visitor accommodation premises ending",
+      "lt_repay_only": "it will be for the levy element only, so £0.75 or £1.30 depending on the rate for the visitor accommodation the person stayed in or at.",
+      "lt_more_refunds": "The WRA will be carrying out more work on refunds and repayments before any levy is introduced.",
+      "lt_add_rate": "Principal councils will only be able to add an amount to the existing rates of the levy if the Welsh Ministers make regulations giving principal councils the power to do so.",
+      "lt_12_months": "Subject to future regulations being made, principal councils will not be able to take steps to change the levy within the first 12 months of the levy being introduced in their area."
     },
     "lower_rate_places": [
       "a tent on a camping pitch (including temporary ones for events and festivals)",
@@ -1500,14 +1575,14 @@
     "registering": "The register is run by the Welsh Revenue Authority and was open for registration on 1 December 2026. Sign-in is through GOV.UK One Login.",
     "official_pages_do_not_say": [
       "Penalty amounts and interest for late levy returns. The guide says guidance on penalties and fines is being prepared.",
-      "Whether a council can add to the rate.",
-      "Whether the levy must be its own line on the guest's bill or receipt. The Welsh Government page says what a booking should show, which is on our page about showing the levy in your prices.",
+      "How to fill in a levy return, or how to correct one already sent. The part of the technical guidance on returns says guidance on completing a return will come 'in due course'.",
+      "How to claim a repayment of the levy from the Welsh Revenue Authority, and what proof is needed. The technical guidance says more will be published on refunds and repayments.",
       "How several pitches on one site, or several rooms in one house, are counted. The pages give only the example of a barn and a cottage at one address.",
       "The day the online service will open for changing your details. The pages say 'early next year'."
     ],
     "still_to_read": [
       "Four parts of the technical guidance on the register: its overview, notices requesting information, death, incapacity and insolvency, and review of the Act.",
-      "The Welsh Revenue Authority's technical guidance on the levy itself (first published 2 April 2026).",
+      "Fourteen of the 19 parts of the Welsh Revenue Authority's technical guidance on the levy. We read the parts on bookings made before the levy, who pays, working out the levy, refunds and returns.",
       "Its pages on appealing to the tribunal and on paying during a review or appeal."
     ],
     "register_cost": "free",
@@ -1581,7 +1656,16 @@
     ],
     "where_the_pages_differ": [
       "The page on failing to register says 'You must pay your penalty within 30 days.' The technical guidance says a penalty must be paid within 30 days 'unless the taxpayer requests a review or appeals to the tribunal in respect of that penalty'."
-    ]
+    ],
+    "collect_when_in_our_words": [
+      "when the guest books",
+      "when the balance is paid",
+      "at check-in",
+      "during the stay",
+      "at check-out"
+    ],
+    "repayment_days": 90,
+    "guidance_example_bookings_from": "The guidance's worked examples use a council that is not named: its notice is published on 31 March 2026, its levy starts on 1 April 2027 and bookings count from 1 October 2026."
   },
   "cardiff": {
     "_read": "2026-12-01",
@@ -1595,7 +1679,9 @@
       "wales_before",
       "wales_who_pays",
       "wales_how_much",
-      "wales_file_pay"
+      "wales_file_pay",
+      "wales_levy_technical",
+      "wales_levy_tech_transitional"
     ],
     "start": "2027-04-01",
     "bookings_from": "2026-09-28",
@@ -1619,7 +1705,8 @@
     "approved": "The council's newsroom said on 26 March 2026 that the levy had been approved by Full Council.",
     "where_the_pages_differ": [
       "The Welsh Government's main guide says register 'by 31 March 2027'. Its Cardiff checklist says 'before 31 March 2027'. The safe reading is to register before that day.",
-      "The Welsh Government's overview page says Cardiff 'has introduced' a levy. The levy does not start until 1 April 2027."
+      "The Welsh Government's overview page says Cardiff 'has introduced' a levy. The levy does not start until 1 April 2027.",
+      "The examples in the Welsh Revenue Authority's technical guidance use a council that is not named, whose bookings count from 1 October 2026. For Cardiff, the Welsh Government's guide gives 28 September 2026."
     ],
     "official_pages_do_not_say": [
       "The date of the council meeting that approved it.",
@@ -2089,7 +2176,8 @@
       "wales_covering",
       "wales_vat",
       "cma_summary",
-      "cma_209"
+      "cma_209",
+      "wales_levy_tech_who_pays"
     ],
     "quotes": {
       "faq_total": "The total price, inclusive of the levy, must always be shown at the point of booking.",
@@ -2133,7 +2221,6 @@
       "cma_fn63": "a trader will not be considered to have breached the requirement to provide a fully inclusive total price, provided that they had presented the total price including the local charges and taxes that were expected to apply to the booking at the time it was made."
     },
     "official_pages_do_not_say": [
-      "Whether the levy must be its own line on a bill or receipt in Wales. The Welsh Government page says what a booking should show.",
       "What West Dunbartonshire Council itself asks for. Its web page for businesses does not say how to show the levy in a price. Glasgow's User Guide says only that guests should be advised of the levy in line with price transparency law.",
       "Whether the CMA's guidance names visitor levies. Its section on local charges and taxes speaks of 'tourist taxes' and local taxes, and does not use the words visitor levy.",
       "Any rule about a sign or notice at the property.",

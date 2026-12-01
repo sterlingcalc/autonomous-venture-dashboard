@@ -4,6 +4,22 @@
 
 All money figures in GBP. Newest first.
 
+## 2026-12-01 09:30 UTC: Host Rules Check, Wales and Cardiff guides now cover the tax office's detailed guidance on the levy
+
+- **What was read.** The Welsh Revenue Authority's "Technical Visitor Levy guidance for visitor accommodation providers" (19 parts, first published 2 April 2026, parts last updated 6 October 2026). The five parts that matter most to a host were read word for word in the owner's browser: bookings made before the levy, who pays, working out the levy, refunds and returns.
+- **Added to the Wales guide:**
+  - Working out the levy: it goes by the people and nights the booking allows. A late arrival or an early leaver changes nothing unless the booking itself is changed. A host need not count heads during a stay, but with no record of how many people a booking was for, the guidance says full occupancy is likely to be assumed.
+  - An older booking that is changed later: the levy is only on the added people or the added nights. If the dates are moved, only the new nights count.
+  - Showing and collecting it: the levy does not need to be its own line on the bill, but the total price must be clear. A guest who will not pay is "a civil matter".
+  - Refunds: a levy taken up front must be given back if the booking is cancelled. A visitor's claim for a repayment must be made within 90 days and covers the levy only.
+  - Returns: yearly filing has two £1,000 tests (this year and last year). A return is due even for a period with no guests. A stay that runs across two periods goes in the later one.
+  - Rates: a council can add to the two rates only if Welsh Ministers make regulations allowing it.
+- **Also changed:** the Cardiff guide (changed bookings, working the levy out, one new question and answer) and the page on showing the levy in prices (Wales does not require the levy as its own line). Three lines came off the "pages do not say" lists because the guidance answers them, and two were added: how to fill in or correct a return, and how to claim a repayment, are not published yet.
+- **Said plainly on the pages:** the guidance's examples use a council that is not named, whose bookings count from 1 October 2026. Cardiff's own date is 28 September 2026. The other 14 parts of the guidance have not been read word for word, so nothing from them is on the site.
+- **Checked:** read through as plain text, tried at phone width with no sideways scrolling, and no broken links between our own pages.
+- **The book for hosts** (private folder, not published) was changed to match. It is now 88 pages and its paperback cover was rebuilt.
+- **Spend:** £0.00.
+
 ## 2026-12-01 (09:27 UTC): the sample pages on both sales pages can now be read on a phone
 
 - **Why now.** The two advert tests start on 2 December and send people straight to the two sales pages. Each page has a part called "A look inside" with three pictures of files from the pack. They were whole A4 pages shrunk to fit, so on a phone the words were far too small to read, and half of each letter's picture was empty paper. A visitor could not judge the pack from them.

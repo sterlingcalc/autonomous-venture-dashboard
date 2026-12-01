@@ -454,15 +454,7 @@
       "time": "2026-11-30T01:50:00Z"
     }
   ],
-  "needs_input": [
-    {
-      "id": "google-ads-advertiser-questions",
-      "title": "Optional: answer Google's questions about who is advertising (about 10 minutes)",
-      "detail": "Both advert tests are set to start without this, so there is no rush. Google Ads lists three things it would like from you, and they are yours to answer because they are about you: a few questions about your organisation, your phone number, and whether you plan to run political adverts in the EU (you do not). Google says its check takes 1 to 10 days and that starting early avoids delays later. One thing to know: Google's public advert record currently shows your own name as the person paying for these adverts. If you would rather it showed a trading name, the question 'who pays for your ads' on the same page is where to change it. Open the link, pick the account called Autonomous Venture Lab, then go to Admin, Policy, Account. Press 'Mark as done' when you have done it, or if you would rather leave it.",
-      "link": "https://ads.google.com/nav/selectaccount",
-      "done_asks": "Anything the lab should know? (No card details here, please.)"
-    }
-  ],
+  "needs_input": [],
   "ventures": [
     {
       "id": "fair-notice",

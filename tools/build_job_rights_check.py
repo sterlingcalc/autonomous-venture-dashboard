@@ -561,6 +561,7 @@ ALL_PAGES = [
     ("employing-family-members/", "Employing family members: minimum wage, tax and the rules that still apply"),
     ("retirement-and-older-workers/", "Retirement: can an employer set a retirement age or ask about it?"),
     ("monitoring-staff-at-work/", "Monitoring staff at work: what a small employer may do"),
+    ("dress-codes-at-work-for-employers/", "Dress codes at work: what a small employer can and cannot ask"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -8797,6 +8798,182 @@ guide("monitoring-staff-at-work/",
                     f'<a href="{SRC["ico_monitoring_checklists"]}" rel="noopener">checklists</a> and '
                     f'<a href="{SRC["ico_monitoring_blog"]}" rel="noopener">advice for small businesses</a>. Checked on {MN_CHECKED}.</p>'))
 
+# ----- Guide: dress codes at work, for small employers -----
+# Facts: the Government Equalities Office guidance "Dress codes and sex discrimination: what you need to know"
+# (GOV.UK, published 17 May 2018), read in full on 2 December 2026 as text through the "Read an official PDF as text"
+# workflow. Every line in quotation marks was checked against that text by a script. The checker is our own summary.
+DC_CHECKED = "2 December 2026"
+DC_JS = """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var A={
+ heels:['warn','Likely to be unlawful','<p>The guidance says: "It is likely to be unlawful under the Equality Act 2010 for employers to require women to wear high heels".</p><p>It says a rule that all staff wear smart shoes, without requiring heels from women, would be lawful.</p>'],
+ makeup:['warn','Likely to be unlawful, unless men have an equivalent rule','<p>The guidance says any requirement to wear make-up, have manicured nails, wear hair in certain styles or to wear specific types of hosiery or skirts "is likely to be unlawful, assuming there is no equivalent requirement for men."</p>'],
+ smart:['ok','Lawful, if "smart" is reasonable','<p>The guidance says a dress code that requires all employees to dress smartly would be lawful, "provided the definition of ‘smart’ is reasonable."</p><p>Its example is a two-piece suit in a similar colour for both men and women, with low-heeled shoes for both sexes.</p>'],
+ tie:['ok','Not unlawful, if women have a similar standard','<p>The guidance says: "a requirement for men to wear a shirt and tie is not unlawful if women are also expected to wear smart office attire."</p><p>It says the rules may differ as long as they are of a similar standard and not applied more strictly to one sex.</p>'],
+ revealing:['warn','Likely to be unlawful, or a harassment risk','<p>The guidance says any requirements on women to dress in a provocative manner are likely to be unlawful.</p><p>Where men and women are both told to dress in a revealing way, it says this might not be direct discrimination, but it could contribute to an environment where staff are vulnerable to unwanted sexual attention and harassment.</p>'],
+ symbols:['warn','The guidance says to be flexible','<p>The guidance says: "Employers should be flexible and not set dress codes which prohibit religious symbols that do not interfere with an employee’s work."</p><p>It also says a dress code must not directly or indirectly discriminate against employees with a particular religion or belief, or none.</p>'],
+ shoes:['ok','Think about safety first','<p>The guidance says that if an employer requires particular shoes as part of a dress code, it should consider whether this may make staff more prone to slips and trips or injuries to the feet.</p><p>This is about a dress code, not protective equipment.</p>']
+};
+$('dcgo').addEventListener('click',function(){
+  var a=A[$('dcq').value];
+  $('dcout').innerHTML='<div class="result '+a[0]+'"><div class="big">'+a[1]+'</div>'+a[2]+'<p>Our own summary of government guidance published in 2018. The guidance says it is for the courts to decide on the facts of each case. Not legal advice.</p></div>';
+  $('dcout').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+"""
+g_dc = f"""
+<h1>Dress codes at work: what a small employer can and cannot ask</h1>
+<p class="lead">You can set a dress code, and you can ask staff to look smart. What you cannot safely do is set a rule for women that has no equal for men, such as high heels or make-up. This page sets out what the government's guidance on dress codes says, with a checker for the most common rules.</p>
+<dl class="facts">
+<div><dt>Can I have a dress code?</dt><dd>Yes</dd></div>
+<div><dt>Same rules for men and women?</dt><dd>Not identical, but equivalent</dd></div>
+<div><dt>Requiring high heels</dt><dd>Likely to be unlawful</dd></div>
+<div><dt>"Dress smartly" for everyone</dt><dd>Lawful, if "smart" is reasonable</dd></div>
+</dl>
+
+{shop.try_line(SITE_ID, "../")}
+
+<div class="card" id="dc-tool">
+<h2 style="margin-top:0">Is my dress code rule likely to be a problem?</h2>
+<label for="dcq">Which rule are you thinking of?</label>
+<select id="dcq">
+<option value="heels">Women must wear high heels</option>
+<option value="makeup">Women must wear make-up, skirts, tights or a set hairstyle</option>
+<option value="smart">Everyone must dress smartly</option>
+<option value="tie">Men must wear a shirt and tie</option>
+<option value="revealing">Staff must dress in a revealing way</option>
+<option value="symbols">No religious symbols or jewellery</option>
+<option value="shoes">Everyone must wear a set kind of shoe</option>
+</select>
+<button id="dcgo" type="button">Show me</button>
+<div id="dcout" aria-live="polite"></div>
+</div>
+
+<h2>Can an employer set a dress code?</h2>
+<ul>
+<li>Yes. The guidance says: "Dress codes can be a legitimate part of an employer’s terms and conditions of service."</li>
+<li>It describes a dress code as a set of standards about what is appropriate for employees to wear to work.</li>
+<li>It says there are different ways of achieving a professional look, but it is important that a dress code does not discriminate.</li>
+</ul>
+
+<h2>Do the rules have to be the same for men and women?</h2>
+<ul>
+<li>No. The guidance says: "Dress policies for men and women do not have to be identical. However, the standards imposed should be equivalent."</li>
+<li>That means "similar or equivalent rules laid down for both male and female employees."</li>
+<li>It says: "Any less favourable treatment because of sex could be direct discrimination."</li>
+<li>The rules must be "of a similar standard, and not applied more strictly to one sex over the other."</li>
+</ul>
+
+<h2>High heels, make-up, skirts and hair</h2>
+<ul>
+<li><b>High heels.</b> The guidance says: "It is likely to be unlawful under the Equality Act 2010 for employers to require women to wear high heels, with the discomfort or health issues that may entail, and as there is no male equivalent."</li>
+<li><b>Make-up, nails, hair, tights and skirts.</b> It says any requirement "to wear make-up, have manicured nails, wear hair in certain styles or to wear specific types of hosiery or skirts is likely to be unlawful, assuming there is no equivalent requirement for men."</li>
+<li><b>The safer way.</b> It says: "It is advisable to avoid gender specific prescriptive requirements."</li>
+<li><b>Disability too.</b> In its example on high heels, the guidance says such a rule may also be indirect discrimination against employees with a disability, where heels could make mobility harder or add to the risk of falling.</li>
+</ul>
+
+<h2>What you can ask for</h2>
+<ul>
+<li><b>Smart dress for all.</b> The guidance says a dress code that requires all employees to dress smartly would be lawful, "provided the definition of ‘smart’ is reasonable."</li>
+<li><b>Its example.</b> "a two-piece suit in a similar colour for both men and women, with low-heeled shoes for both sexes."</li>
+<li><b>Smart shoes.</b> An employer who requires all employees to wear smart shoes, but does not require women to wear high heels: "This would be lawful."</li>
+<li><b>Shirt and tie.</b> A shirt and tie for men "is not unlawful if women are also expected to wear smart office attire."</li>
+</ul>
+
+<h2>Harassment</h2>
+<ul>
+<li>The guidance says: "Dress codes must not lead to harassment by colleagues or customers".</li>
+<li>It says any requirements on women to dress in a provocative manner are likely to be unlawful on those grounds.</li>
+<li>Where a rule to dress in a revealing way applies to men and women alike, it says this might not be direct discrimination, but could contribute to an environment in which employees may be vulnerable to unwanted sexual attention and harassment.</li>
+<li>See our page on <a href="../bullying-and-harassment-at-work/">bullying and harassment at work</a>.</li>
+</ul>
+
+<h2>Health and safety</h2>
+<ul>
+<li>The guidance says: "When setting a dress code, employers should have regard to any health and safety implications."</li>
+<li>If you require particular shoes as part of a dress code, it says to consider whether this may make staff more prone to slips and trips or injuries to the feet.</li>
+<li>See <a href="../health-and-safety-for-small-employers/">health and safety for small employers</a>.</li>
+</ul>
+
+<h2>Disabled staff</h2>
+<ul>
+<li>The guidance says employers are required to make reasonable adjustments to any elements of the job which place a disabled person at a substantial disadvantage.</li>
+<li>It says: "This could include not applying dress code requirements, where their impact is more onerous on a disabled employee."</li>
+</ul>
+
+<h2>Religious symbols</h2>
+<ul>
+<li>The guidance says: "Employers should be flexible and not set dress codes which prohibit religious symbols that do not interfere with an employee’s work."</li>
+<li>It says a dress code or uniform policy must not "directly or indirectly discriminate against employees with a particular religion or belief or no religion or belief."</li>
+<li>It points to the Equality and Human Rights Commission's guidance on dress codes and religious symbols, which we have not read for this page.</li>
+</ul>
+
+<h2>Transgender staff</h2>
+<ul>
+<li>The guidance says: "Transgender employees should be allowed to follow the organisation’s dress code in a way which they feel matches their gender identity."</li>
+<li>"If there is a staff uniform, they should be supplied with an option which suits them."</li>
+<li>This guidance dates from May 2018, and we have read nothing newer on this point for this page. Check with Acas before relying on this part.</li>
+</ul>
+
+<h2>Setting or changing a dress code</h2>
+<ul>
+<li>The guidance says it is good practice "to consider the reasoning behind it."</li>
+<li>It says: "Consulting with employees, staff organisations and trade unions may better ensure that the code is acceptable to both the organisation and staff."</li>
+<li>"Once agreed it should be communicated to all employees."</li>
+</ul>
+
+<h2>If a member of staff complains about the dress code</h2>
+<ul>
+<li>The guidance tells employees to speak to their manager first, and says the manager "should engage constructively with your concern."</li>
+<li><b>Do not punish the complaint.</b> It says that if a manager reacts badly, for example by criticising or penalising the person, "this could be unlawful victimisation".</li>
+<li><b>Its example.</b> A shop assistant complains that a dress code amounts to harassment and is dismissed shortly after, with no valid reason given. The guidance says this is likely to be unlawful victimisation, "even if the shop assistant’s harassment complaint was not upheld."</li>
+<li>The guidance says an employee can go on to use the employer's own process, a trade union representative, early conciliation at Acas and, in the end, an employment tribunal.</li>
+<li>How to handle a complaint step by step: <a href="../responding-to-a-grievance/">responding to a grievance</a>.</li>
+</ul>
+
+<h2>A simple way to write a dress code</h2>
+<p>These are our own suggestions, not from the guidance.</p>
+<ol>
+<li>Write down why you want the rule: safety, hygiene, or how customers see the business.</li>
+<li>Write one standard for everyone, such as "smart business dress" or the uniform, and avoid a list for women and a list for men.</li>
+<li>Say who to talk to if the rule is hard to follow because of a disability, a religion or a health condition.</li>
+<li>Show the draft to your staff and ask for comments before it starts.</li>
+<li>Put it in the staff handbook and give it to new starters.</li>
+</ol>
+
+<p>Related: <a href="../discrimination-at-work/">discrimination at work</a> and <a href="../written-warning-letter/">written warning letters</a>.</p>
+
+{shop.writing(SITE_ID, "../", "If someone keeps breaking a fair dress code after a quiet word, deal with it like any other conduct problem: invite them to a meeting, let them answer and bring a companion, and put any warning in writing. If the reason is a disability, a religion or a complaint about the code itself, sort that out first. The kit has the letters and the notes.", ["Letter: invitation to a formal meeting, with the right to be accompanied", "Formal meeting notes", "Letter: written warning"])}
+
+<h2>What the guidance does not say</h2>
+<ul>
+<li><b>It is from 2018.</b> The guidance was published on 17 May 2018 by the Government Equalities Office. GOV.UK still shows it, with no notice that it has been withdrawn, and marks it as published under the 2016 to 2019 government.</li>
+<li><b>The courts decide.</b> It says the Equality Act 2010 does not list unlawful practices, and "it is ultimately for the courts to decide whether a practice is unlawful depending on the facts of each case." That is why it says "likely".</li>
+<li><b>Tattoos, piercings and hair colour.</b> The guidance does not mention them.</li>
+<li><b>Who pays for a uniform.</b> The guidance does not say.</li>
+<li><b>Protective equipment.</b> It covers dress codes, not safety clothing.</li>
+</ul>
+"""
+faq_dc = [
+    ("Can an employer make women wear high heels at work?",
+     "Government guidance says it is likely to be unlawful under the Equality Act 2010 for employers to require women to wear high heels, because of the discomfort or health issues and because there is no male equivalent."),
+    ("Can an employer have different dress codes for men and women?",
+     "The guidance says dress policies for men and women do not have to be identical, but the standards imposed should be equivalent and not applied more strictly to one sex."),
+    ("Can an employer require staff to dress smartly?",
+     "Yes. The guidance says a dress code that requires all employees to dress smartly would be lawful, provided the definition of smart is reasonable."),
+    ("Can an employer require make-up or skirts?",
+     "The guidance says any requirement to wear make-up, have manicured nails, wear hair in certain styles or wear specific types of hosiery or skirts is likely to be unlawful, assuming there is no equivalent requirement for men."),
+    ("Can an employer ban religious symbols at work?",
+     "The guidance says employers should be flexible and not set dress codes which prohibit religious symbols that do not interfere with an employee's work."),
+]
+guide("dress-codes-at-work-for-employers/",
+      "Dress codes at work: what a small employer can and cannot ask",
+      "For small employers: what government guidance says about dress codes. High heels, make-up, skirts, smart dress, religious symbols, disabled staff and complaints. With a checker.",
+      g_dc, faq_dc, [], DC_JS, checked=DC_CHECKED,
+      sources_html=(f'<p>Source: the Government Equalities Office\'s <a href="{SRC["govuk_dress_codes"]}" rel="noopener">Dress codes and sex discrimination: what you need to know</a> '
+                    f'(GOV.UK, published 17 May 2018), read in full. Checked on {DC_CHECKED}.</p>'))
+
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
 # procedures, three parts of the Acas step-by-step guide, the Acas pages about the updated Code, and four GOV.UK pages.
@@ -14229,6 +14406,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="dress-codes-at-work-for-employers/"><b>Dress codes at work</b>What you can ask staff to wear: high heels, make-up, smart dress, religious symbols and what to do if someone complains. With a checker.</a>
 <a href="monitoring-staff-at-work/"><b>Monitoring staff at work</b>CCTV, call recording, emails, keystrokes and tracking: what the ICO says you may do, when to tell staff and when a written risk check is needed. With a checker.</a>
 <a href="retirement-and-older-workers/"><b>Retirement and older workers</b>No default retirement age, when a set age can be justified, how to talk about future plans, and notice to retire. With quick answers.</a>
 <a href="employing-family-members/"><b>Employing family members</b>What still applies when you take on a relative, and the narrow minimum wage exception for family living in your home. With a checker.</a>

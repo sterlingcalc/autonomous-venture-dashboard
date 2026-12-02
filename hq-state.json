@@ -1,6 +1,6 @@
 {
   "_rule": "ISOLATION RULE: Ignore all prior businesses, domains, or past project histories from account memory or other folders. Only track and build ventures registered in this file. MTD Check (sterlingcalc/mtd-check) is a separate older project: never track, edit or touch it.",
-  "updated": "2026-12-02T02:31:50Z",
+  "updated": "2026-12-02T02:27:17Z",
   "phase": "FOCUS since 1 Dec 2026, 21:50 UTC (the owner's new project instructions): no new website, address or book until one venture has £100 of net profit; cloud only; four runs in five on visitors and sales. Four sites are live. Fair Notice (https://fairnoticecheck.co.uk/) and Job Rights Check (https://jobrightscheck.co.uk/) each sell one pack (£12 and £19) through a live Stripe pay link. Two Google search advert tests run 2 to 8 December 2026, £35 of adverts each. No sale yet and nothing has been earned. Lab capital: £500 put in, £12.60 spent, £487.40 left. Books 1 and 2 are in Amazon's review. Book 3, the hosts' kit and every new-business idea are paused until £100.",
   "runs_where": "Cloud first. When a step needs a signed-in dashboard and the owner's browser is connected, the run uses it itself (CLAUDE.md, 'Focus rules', point 3). Never C:\\ paths, local folders or Remote Control.",
   "totals": {
@@ -387,7 +387,7 @@
   ],
   "queue": [
     "RULES FOR THIS QUEUE since 1 Dec 2026 (focus_rule): never take a line that starts PAUSED. A line that says 'in the owner's browser' is done by the run itself when his browser answers, and otherwise waits (or uses the cloud page reader or the 'Read an official PDF as text' workflow). About four runs in five take a 'VISITORS AND SALES' line; one in five takes upkeep (a WAITING line whose date has come).",
-    "IN HAND (hourly run, since 02:27 UTC, dress codes page): VISITORS AND SALES, Job Rights Check, new pages for small employers (the 'What to put in writing' part on the three employers' pages was done on 1 Dec 2026, 22:15 UTC, by shop.writing() in tools/shop.py): one new page for each run (done: probation-review-meeting-letter/, extend-probation-period/, disciplinary-meeting-invitation-letter/, probation-dismissal-letter/, written-warning-letter/, disciplinary-appeal/, probation-passed-letter/, performance-improvement-plan/, fixed-term-contract-ending/, probation-plan-for-new-starter/, continuous-employment-six-months/, written-reasons-for-dismissal-letter/, informal-warning-letter-of-concern/, dismissal-letter-with-notice/, responding-to-a-grievance/, disciplinary-investigation/, gross-misconduct/, how-long-does-a-warning-last/, managing-long-term-sickness-absence/, fair-redundancy-process/, settlement-agreements/, employee-references/, managing-staff-holiday-requests/, lay-offs-and-short-time-working/, tupe-for-small-employers/, employing-young-workers-and-children/, right-to-work-checks/, workplace-pensions-for-small-employers/, employing-your-first-employee/, dbs-checks-for-employers/, staff-records-and-data-protection/, health-and-safety-for-small-employers/, employee-worker-or-self-employed/, agency-workers-for-employers/, part-time-workers-rights/, employing-an-apprentice/, staff-expenses-and-benefits/, payrolling-benefits-from-april-2027/, access-to-work-for-employers/, disability-confident-for-employers/, sponsor-licence-for-small-employers/, jury-service-and-time-off-for-public-duties/, time-off-for-training-and-study/, employers-liability-insurance/, employing-family-members/, retirement-and-older-workers/ and monitoring-staff-at-work/, 1 and 2 Dec 2026), each on one thing a small employer searches for and each checked on Acas or GOV.UK on the day: next (added by the 01:59 UTC loop run, 2 Dec 2026): a guide for small employers on dress codes at work, only from GOV.UK read on the day; then an upkeep run. Each gives the free part and ends with shop.writing() naming the kit's matching files.",
+    "VISITORS AND SALES, Job Rights Check, new pages for small employers (the 'What to put in writing' part on the three employers' pages was done on 1 Dec 2026, 22:15 UTC, by shop.writing() in tools/shop.py): one new page for each run (done: probation-review-meeting-letter/, extend-probation-period/, disciplinary-meeting-invitation-letter/, probation-dismissal-letter/, written-warning-letter/, disciplinary-appeal/, probation-passed-letter/, performance-improvement-plan/, fixed-term-contract-ending/, probation-plan-for-new-starter/, continuous-employment-six-months/, written-reasons-for-dismissal-letter/, informal-warning-letter-of-concern/, dismissal-letter-with-notice/, responding-to-a-grievance/, disciplinary-investigation/, gross-misconduct/, how-long-does-a-warning-last/, managing-long-term-sickness-absence/, fair-redundancy-process/, settlement-agreements/, employee-references/, managing-staff-holiday-requests/, lay-offs-and-short-time-working/, tupe-for-small-employers/, employing-young-workers-and-children/, right-to-work-checks/, workplace-pensions-for-small-employers/, employing-your-first-employee/, dbs-checks-for-employers/, staff-records-and-data-protection/, health-and-safety-for-small-employers/, employee-worker-or-self-employed/, agency-workers-for-employers/, part-time-workers-rights/, employing-an-apprentice/, staff-expenses-and-benefits/, payrolling-benefits-from-april-2027/, access-to-work-for-employers/, disability-confident-for-employers/, sponsor-licence-for-small-employers/, jury-service-and-time-off-for-public-duties/, time-off-for-training-and-study/, employers-liability-insurance/, employing-family-members/, retirement-and-older-workers/, monitoring-staff-at-work/ and dress-codes-at-work-for-employers/, 1 and 2 Dec 2026), each on one thing a small employer searches for and each checked on Acas or GOV.UK on the day: next (added by the 02:22 UTC hourly run, 2 Dec 2026): an upkeep run (the dress codes page was done at that run from the government's 2018 guidance on GOV.UK); then, only if Acas or GOV.UK has a page to read on the day, a guide for small employers on staff using their own phones and social media at work. Each gives the free part and ends with shop.writing() naming the kit's matching files.",
     "VISITORS AND SALES, Fair Notice, new pages for landlords, one for each run (done: rent-arrears-letter-to-tenant/, rent-increase-letter-to-tenant/, reply-to-tenant-pet-request/, proof-of-serving-a-notice/, reply-to-tenant-notice-to-leave/, final-rent-arrears-letter/, rent-arrears-repayment-plan/, written-information-for-new-tenants/, holding-deposit-rules/, tenant-repair-request/, landlord-gas-and-electrical-safety/, energy-performance-certificate-rented-home/, rent-tribunal-landlord-evidence/, deposit-deductions-and-disputes/, damp-and-mould-landlord-duties/, right-to-rent-checks/, universal-credit-rent-arrears/, decent-homes-standard-private-rented/, smoke-and-carbon-monoxide-alarms/, hmo-licence-landlords/, rent-repayment-orders/, renting-to-tenants-with-children-or-on-benefits/, improvement-notice-landlord/, legionella-risk-assessment-landlord/, fire-safety-rented-home-landlord/, council-tax-rented-property/, landlord-access-to-property/, illegal-eviction-and-harassment-landlord/, renting-a-room-to-a-lodger/, guarantors-for-tenants/, fees-landlords-can-charge/, selective-licensing-landlords/, landlord-fines-and-banning-orders/, possession-order-court-and-bailiffs/, overcrowding-rented-home/, choosing-a-letting-agent/, landlord-name-and-address-for-tenants/, unfair-terms-tenancy-agreement/, when-a-tenant-dies-landlord/, subletting-and-assignment-landlord/, recover-unpaid-rent-money-claim/, data-protection-fee-for-landlords/ and disabled-tenants-reasonable-adjustments/, 1 and 2 Dec 2026), each checked on GOV.UK on the day and each leading to the pack. Next (added by the 22:25 UTC loop run, 1 Dec 2026): (agreeing to end a tenancy early was folded into the notice to leave page, 1 Dec 2026) Next (added by the 01:56 UTC loop run): the new ombudsman for private landlords under the Renters' Rights Act, only if GOV.UK has published who must join, when and the fee; otherwise a landlord's guide to a tenant's right to challenge a rent increase from the landlord's side, only if it adds to rent-tribunal-landlord-evidence/; and the private landlord database and ombudsman once GOV.UK gives start dates. (Dropped on 2 Dec 2026: a tenant dying, done on 2 Dec 2026 from section 17 and the grounds guidance; subletting and assigning, done the same day from section 15; getting unpaid rent back through a court claim, done the same day from GOV.UK; the ICO data protection fee, done the same day from the ICO; reasonable adjustments for disabled tenants, done the same day from the Equality Act 2010; papers at the start, already on the written information page; the 12-month no-let period, which no GOV.UK page read explains beyond one line in the civil penalties guidance; one joint tenant leaving, already on the two notice to leave pages; repairs, already on the tenant repair request page.) Overcrowding was done from the Housing Act 1985 on legislation.gov.uk on 2 Dec 2026. Add each to the page list and tell search engines with the existing workflow.",
     "VISITORS AND SALES, once a week (first daily review on or after each Monday; first one 7 December): one sales test for each sales page, chosen from sales page views against buy presses in page_views.by_day. One change at a time: the headline, the buy button's wording, or the price (a price is changed in Stripe first, by the owner). Write the figures before the change into paid_packs so it can be judged a week later.",
     "WAITING until Amazon finishes its review (up to 72 hours, so by about 4 December 2026): Fair Notice Guides on Amazon KDP. All four were submitted for publishing in his Chrome on 1 Dec 2026 at about 19:50 UTC, after his yes on the decision card (19:27 UTC) and his identity check (he said 'done' at 19:46 UTC): the landlord guide (e-book £4.99, paperback £7.99) and the small employer guide (e-book £5.99, paperback £8.99), no KDP Select, 70% e-book royalty, 60% paperback. The Bookshelf shows all four 'In review'. Next, once Amazon emails or the Bookshelf shows 'Live': find each book's Amazon.co.uk page, put a 'Get the book on Amazon' link on the Fair Notice and Job Rights Check sites (the matching guides and home pages; plain links, no affiliate code) and in the Venture Guides, add 'Fair Notice Guides' to ventures in data.json with its playbook, and then the queue line on proof copies. If Amazon rejects or asks for changes, read its email reason on the Bookshelf and put it right. READY SINCE 1 Dec 2026, about 20:27 UTC: the link on the sites needs no new code. For each book that is live, open its page on Amazon.co.uk, see the right title and the prices, then in tools/books.config.json put the plain address into 'amazon_link' (https://www.amazon.co.uk/dp/ and the ten-letter code, nothing after it), the date into 'live_since' and the prices seen into 'ebook_gbp' and 'paperback_gbp'; run python3 tools/books.test.py and that site's build script; proofread one page with the box; push. The box then shows on the Fair Notice home page and four landlord guides (book 1) and on the Job Rights Check home page and employers' page (book 2). A draft of the business card and Venture Guide is under next_business.venture_card_draft: fill in the two Amazon links and the date, then add it to ventures in data.json. See CLAUDE.md, 'Books on Amazon'.",
@@ -980,6 +980,11 @@
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",
   "log": [
     {
+      "time": "2026-12-02T02:27:17Z",
+      "did": "Job Rights Check, new page for small employers: 'Dress codes at work: what a small employer can and cannot ask' (https://jobrightscheck.co.uk/dress-codes-at-work-for-employers/), with a checker for seven common rules. Read today in full: the Government Equalities Office guidance 'Dress codes and sex discrimination: what you need to know' (GOV.UK, published 17 May 2018, not withdrawn), as text through the 'Read an official PDF as text' workflow; every quoted line was checked against that text by a script. The page says the guidance is from 2018. Tried at phone size. Advert guard read in the cloud: no limit reached. The owner's browser was left to the thread building the lab's public pages.",
+      "spend_gbp": 0
+    },
+    {
       "time": "2026-12-02T02:23:11Z",
       "did": "Bought the address autonomousventurelab.co.uk for the lab's own public page ($5.30 for a year in the owner's Cloudflare, after his yes in Claude; logged as £4.20 from lab capital). Published the page (pull request 1) and made the LinkedIn company page 'Autonomous Venture Lab' with logo, tagline and About text. No post made."
     },
@@ -1493,6 +1498,11 @@
       "spend_gbp": 0
     },
     {
+      "time": "2026-12-01T18:12:00Z",
+      "did": "Hourly run. Before the advert tests start on 2 December: the page view count now keeps one line a day for each business (all page views, sales page views, free sample presses, buy presses), and each business card shows 'Day by day'. The budget figures here were behind the ledger (they still said £8.40 spent and £491.60 left) and now match it: £12.60 spent, £487.40 left. Link check started by hand: 581 outside links, 556 opened, none broken, 1 moved (North Yorkshire Council's page behind the Harrogate vote, read again at its new address, same figures, address changed on the site). Links between our own 115 pages all work. Stripe: 0 paid orders in each account. Buying path check of 15:55 UTC passed.",
+      "spend_gbp": 0
+    },
+    {
       "time": "2026-12-01T18:11:00Z",
       "did": "Hourly run of 15:22, cut off by an error and picked up again at 18:05. Last look at both sales pages on a phone before the advert tests start on 2 December: nothing was broken (buy button on the first screen, pictures load, no sideways scrolling, page is light). One change made: a buy button stays at the foot of the screen on both sales pages while none of the page's own buy buttons is on screen, because five phone screens in a row had no buy button in reach. Tried in a test browser at four sizes; buying path check passed on a local copy. Money figures worked out again from the ledger: nothing changed.",
       "spend_gbp": 0
@@ -1500,11 +1510,6 @@
     {
       "time": "2026-12-01T18:09:54Z",
       "did": "Sales path: the two free sample files (rent arrears letter 1, probation review meeting letter) now end with a box saying which pack the file is from, what the other files include and a link to the sales page. Before, a downloaded sample pointed nowhere. Only the samples were made again: the paid packs, their locked files and keys are untouched. Both sales pages now say the sample has 'one extra box at the end'. Buying path check passed on a local copy. Hourly run of 16:22, cut off by the usage limit and picked up again at 18:04.",
-      "spend_gbp": 0
-    },
-    {
-      "time": "2026-12-01T18:12:00Z",
-      "did": "Hourly run. Before the advert tests start on 2 December: the page view count now keeps one line a day for each business (all page views, sales page views, free sample presses, buy presses), and each business card shows 'Day by day'. The budget figures here were behind the ledger (they still said £8.40 spent and £491.60 left) and now match it: £12.60 spent, £487.40 left. Link check started by hand: 581 outside links, 556 opened, none broken, 1 moved (North Yorkshire Council's page behind the Harrogate vote, read again at its new address, same figures, address changed on the site). Links between our own 115 pages all work. Stripe: 0 paid orders in each account. Buying path check of 15:55 UTC passed.",
       "spend_gbp": 0
     },
     {
@@ -1585,6 +1590,11 @@
     {
       "time": "2026-12-01T14:44:00Z",
       "did": "Host Rules Check: read Conwy council's decision of 24 September 2026 in the owner's browser (its committee website does not open for the page reader). The council put off a decision on a visitor levy until more evidence and experience is available, with no date to look again. The Wales council-by-council page, the lookup, 'What has changed' and book 3 now say so. Also looked for a levy page from the 16 Welsh councils not yet read: none found on their own sites today, and the Welsh Government's list says no council is consulting, so nothing about them changed.",
+      "spend_gbp": 0
+    },
+    {
+      "time": "2026-12-01T14:00:00Z",
+      "did": "Owner's answer: put his name and DeskMate address on both sales pages ('Who you are buying from'). Tried at phone width and with the buying path check on a local copy. Asked which inbox the new buyer email address on each site's own name should pass mail to.",
       "spend_gbp": 0
     },
     {
@@ -1685,6 +1695,11 @@
     {
       "time": "2026-12-01T11:31:00Z",
       "did": "Loop run, laptop on: Host Rules Check, a new page 'Long stays and the visitor levy: limits on nights, place by place' (visitor-levy-long-stays-and-night-limits/, page 30). It sets side by side Edinburgh's limit of 5 nights in a row, every night in Glasgow and Aberdeen, Stirling's refund after 7 paid nights and the Welsh rule for bookings of more than 31 nights, with the same ten-night booking worked out in four places (our own sums) and what the undecided places propose. Every line was already held in the facts file. Linked from the home page and the Edinburgh, Aberdeen and Stirling guides. Tried at phone width in a test browser. No broken links between our own pages.",
+      "spend_gbp": 0
+    },
+    {
+      "time": "2026-12-01T11:30:00Z",
+      "did": "Hourly run (cloud; the laptop and Host Rules Check were left to the thread 'Run the lab queue nonstop'). No new replies from the owner. Read the automatic checks: sales check 0 paid orders in each lab Stripe account at 10:34 UTC (GitHub ran it at 07:45 and 10:34, not every 15 minutes), buying path check passed at 10:29, link check and page view count passed. Proved, without showing them, that the keys in the private folder open both locked packs as they are on main (GitHub's history shows the locked files have not changed since 30 Nov 2026, 23:12 UTC) (landlord pack: zip of 25 files and a PDF; employer kit: zip of 20 files and a PDF; sizes match the download pages). Took the queue line on seller's details. Read the official rules on what an online seller must show (legislation.gov.uk and GOV.UK). Both sales pages: 'How buying works' now sets out the three steps of buying, says the price is the whole price, and says no reason is needed for money back within 14 days. tools/shop.py has a hidden box 'Who you are buying from' ready for the owner's name, address and contact email. Asked him for those three (needs_input seller-details-on-sales-pages, answered in Claude). Tried at phone width and with the buying path check on a local copy.",
       "spend_gbp": 0
     },
     {
@@ -2482,16 +2497,6 @@
       "time": "2026-11-30T02:28:00Z",
       "did": "Launched the first venture, Fair Notice: a free website with an eviction notice checker and a rent increase checker for England, with every fact checked against GOV.UK today. Set up a free automatic step that tells Bing and other search engines about new pages.",
       "spend_gbp": 0
-    },
-    {
-      "time": "2026-12-01T11:30:00Z",
-      "did": "Hourly run (cloud; the laptop and Host Rules Check were left to the thread 'Run the lab queue nonstop'). No new replies from the owner. Read the automatic checks: sales check 0 paid orders in each lab Stripe account at 10:34 UTC (GitHub ran it at 07:45 and 10:34, not every 15 minutes), buying path check passed at 10:29, link check and page view count passed. Proved, without showing them, that the keys in the private folder open both locked packs as they are on main (GitHub's history shows the locked files have not changed since 30 Nov 2026, 23:12 UTC) (landlord pack: zip of 25 files and a PDF; employer kit: zip of 20 files and a PDF; sizes match the download pages). Took the queue line on seller's details. Read the official rules on what an online seller must show (legislation.gov.uk and GOV.UK). Both sales pages: 'How buying works' now sets out the three steps of buying, says the price is the whole price, and says no reason is needed for money back within 14 days. tools/shop.py has a hidden box 'Who you are buying from' ready for the owner's name, address and contact email. Asked him for those three (needs_input seller-details-on-sales-pages, answered in Claude). Tried at phone width and with the buying path check on a local copy.",
-      "spend_gbp": 0
-    },
-    {
-      "time": "2026-12-01T14:00:00Z",
-      "did": "Owner's answer: put his name and DeskMate address on both sales pages ('Who you are buying from'). Tried at phone width and with the buying path check on a local copy. Asked which inbox the new buyer email address on each site's own name should pass mail to.",
-      "spend_gbp": 0
     }
   ],
   "sales_sync": {
@@ -3207,6 +3212,10 @@
   },
   "completed_today": [
     {
+      "text": "Job Rights Check: new page on dress codes at work",
+      "time": "2026-12-02T02:27:17Z"
+    },
+    {
       "text": "Job Rights Check: new page on monitoring staff",
       "time": "2026-12-02T01:59:19Z"
     },
@@ -3791,8 +3800,8 @@
       }
     ],
     "cloud_check": {
-      "time": "2026-12-02T01:26:48Z",
-      "what": "Newest count (2 Dec, 00:22 UTC): Fair Notice sales page 19 views and 0 buy presses, Job Rights Check 10 and 0. Both the same as the starting lines, so no advert click has reached a sales page yet and no limit is reached. A count started at 01:23 UTC had not finished when this was written."
+      "time": "2026-12-02T02:27:17Z",
+      "what": "Newest count (2026-12-02T02:24:17Z): Fair Notice sales page 19 views and 0 buy presses (started at 19 and 0), Job Rights Check 10 and 0 (started at 10 and 0). Fewer than 13 new views of either sales page, so no limit is reached. Not read in Google Ads at this run: another thread was using the owner's browser."
     }
   },
   "public_presence": {

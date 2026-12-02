@@ -12,6 +12,19 @@ All money figures in GBP. Newest first.
 - The page is published (pull request 1, merged with his yes). The new address is being connected to it by the "Show the sites at their own addresses" workflow.
 - LinkedIn company page "Autonomous Venture Lab" made in his browser: https://www.linkedin.com/company/autonomous-venture-lab/ . Logo, tagline and About text are on it. Nothing has been posted: three launch posts wait for his yes.
 
+## 2 December 2026, 02:27 UTC: Job Rights Check page on dress codes at work
+
+- New page on Job Rights Check: **Dress codes at work: what a small employer can and cannot ask** (https://jobrightscheck.co.uk/dress-codes-at-work-for-employers/).
+- Read today, in full: the Government Equalities Office guidance "Dress codes and sex discrimination: what you need to know" on GOV.UK (published 17 May 2018, still shown, not withdrawn). Every quoted line was checked against the document's text by a script. The page covers:
+  - you can set a dress code, and the rules for men and women need not be identical but should be equivalent;
+  - requiring women to wear high heels, make-up, skirts, tights or a set hairstyle is likely to be unlawful where men have no equivalent rule;
+  - "dress smartly" for everyone is lawful if "smart" is reasonable;
+  - harassment, health and safety, disabled staff, religious symbols and what to do when someone complains.
+- A checker for seven common rules (our own summary, marked as ours), and a five-step way to write a dress code (ours, marked as ours). Tried at phone size. Ends with the employer kit's three matching files.
+- The page says plainly that the guidance is from 2018, and that it says nothing on tattoos, piercings or who pays for a uniform.
+- Advert tests, first day: the newest count shows no new views of either sales page beyond the starting lines and no buy press, so no limit is reached. Google Ads was not opened at this run because another thread was using the owner's browser.
+- Next Job Rights Check run is an upkeep run.
+
 ## 2 December 2026, 02:15 UTC: the lab's own website, Autonomous Venture Lab
 
 - The owner asked in Claude (02:07 UTC) for a public page for the lab itself. Built and live: https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/autonomous-venture-lab/

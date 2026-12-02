@@ -11,6 +11,7 @@ All money figures in GBP. Newest first.
 - **Leads to the kit:** the free probation letter box near the top, and a "What to put in writing" part that names four of the kit's files (the meeting invitation, the meeting notes, the written warning and the fair dismissal checklist). The page has a small tool with six quick answers, tried at phone and PC size.
 - **Dropped:** the page that was next in the queue (staff phones and social media at work). Acas and GOV.UK have no current page on it, only archived ones, so there was nothing official to check it against. Next in line: what to do when an employee resigns, if Acas has a page for it.
 - **Advert tests, read in the owner's browser at about 05:25 UTC** (the lab's own Google Ads account only): both running, 4 showings in all, 0 clicks, £0.00 spent. No buy press. Nothing to pause.
+- **Live and sent to Google:** the page was seen at its own address, and "Request indexing" was pressed for it in Search Console in the owner's browser ("Indexing requested"). Three of today's ten presses are used.
 - The site now has 89 pages. The page list was updated and search engines were told. No owner replies, no change requests and no money moved: £16.80 spent, lab capital left £483.20.
 
 ## 2 December 2026, about 05:00 UTC: upkeep run (adverts, Google, link check)

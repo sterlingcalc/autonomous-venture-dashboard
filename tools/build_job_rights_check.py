@@ -544,6 +544,7 @@ ALL_PAGES = [
     ("employing-your-first-employee/", "Employing your first employee: the steps, the insurance and registering with HMRC"),
     ("dbs-checks-for-employers/", "DBS checks for small employers: which check you can ask for, the cost and the rules"),
     ("staff-records-and-data-protection/", "Staff records and data protection: what small employers must do"),
+    ("health-and-safety-for-small-employers/", "Health and safety for small employers: the basics HSE says you must cover"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -6573,6 +6574,7 @@ g_fe = f"""
 <li><a href="../minimum-wage-checker/">Minimum wage checker</a>: the rates by age.</li>
 <li><a href="../right-to-work-checks/">Right to work checks</a>: before the first day.</li>
 <li><a href="../dbs-checks-for-employers/">DBS checks</a>: which level you can ask for, if any.</li>
+<li><a href="../health-and-safety-for-small-employers/">Health and safety basics</a>: GOV.UK's step 2, making the workplace safe.</li>
 <li><a href="../written-statement-of-employment/">Written statement of employment particulars</a>: what to put in writing on day one.</li>
 <li><a href="../workplace-pensions-for-small-employers/">Workplace pensions</a>: automatic enrolment from day one.</li>
 <li><a href="../probation-plan-for-new-starter/">Probation plan for a new starter</a>: setting expectations.</li>
@@ -6848,6 +6850,124 @@ guide("staff-records-and-data-protection/",
                     f'<a href="{SRC["ico_emp_collect"]}" rel="noopener">collecting and keeping</a> and '
                     f'<a href="{SRC["ico_emp_using"]}" rel="noopener">using</a> records, and its page on '
                     f'<a href="{SRC["ico_sar_respond"]}" rel="noopener">responding to a request to see records</a>. Checked on {SR_CHECKED}.</p>'))
+
+# ----- Guide: health and safety basics for small employers -----
+# Facts: HSE's "Health and safety basics for your business" and its parts, and three RIDDOR pages, read on 2 December 2026.
+# The tool's count is our own.
+HS_CHECKED = "2 December 2026"
+HS_JS = """
+(function(){
+var $=function(i){return document.getElementById(i);};
+function nice(x){return x.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});}
+$('hsgo').addEventListener('click',function(){
+  var n=parseInt($('hsn').value,10),a=$('hsacc').value,out=$('hsout'),h=[];
+  if(!(n>=1)&&!a){out.innerHTML='<div class="result warn"><div class="big">Please enter the number of employees or a date.</div></div>';return;}
+  if(n>=1){
+    h.push('<b>For every employer:</b> a risk assessment, a competent person, consulting your employees, first aid (a kit, an appointed person and information for staff) and the law poster or leaflet, says HSE.');
+    h.push(n>=5?'<b>With '+n+' employees you must write down</b> your health and safety policy and the significant findings of your risk assessment, says HSE.':'<b>With fewer than 5 employees</b> HSE says you do not have to write the policy down, but it is useful to do so.');
+    if(n>10)h.push('<b>More than 10 employees:</b> HSE says you must keep an accident book under social security law.');
+  }
+  if(a){var x=new Date(a+'T00:00:00Z');x.setUTCDate(x.getUTCDate()+15);h.push('<b>If an injury keeps someone off work for more than 7 days in a row,</b> HSE says the report must be made within 15 days of the accident: by about '+nice(x)+'. Deaths and specified injuries must be reported without delay.');}
+  h.push('Our own summary of HSE\\'s pages.');
+  out.innerHTML='<div class="result"><ul><li>'+h.join('</li><li>')+'</li></ul></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+"""
+g_hs = f"""
+<h1>Health and safety for small employers: the basics HSE says you must cover</h1>
+<p class="lead">Health and safety law applies as soon as you take someone on. For a small business the basics are short: assess the risks, get help from someone competent, talk to your staff, sort out first aid, show the law poster, and report serious accidents. This page sets out what the Health and Safety Executive (HSE) says, with a checker.</p>
+<dl class="facts">
+<div><dt>Write it down</dt><dd>Policy and risk findings, once you have 5 or more employees</dd></div>
+<div><dt>First aid</dt><dd>A kit, an appointed person, information for staff</dd></div>
+<div><dt>Poster</dt><dd>Display it, or give each worker the leaflet</dd></div>
+<div><dt>Injuries over 7 days</dt><dd>Report within 15 days</dd></div>
+</dl>
+
+{shop.try_line(SITE_ID, "../")}
+
+<h2>Risk assessment</h2>
+<ul>
+<li>HSE says: "As an employer, you're required by law to protect your employees, and others, from harm."</li>
+<li>As a minimum it says you must identify what could cause injury or illness (the hazards), decide how likely it is that someone could be harmed and how seriously (the risk), and take action to remove the hazard or control the risk.</li>
+<li>It says: "If you employ 5 or more people, you must record your significant findings". It says to review the controls to make sure they are working.</li>
+</ul>
+
+<h2>Policy and help</h2>
+<ul>
+<li>HSE says: "If you have five or more employees, you must write your policy down." With fewer, it says you do not have to write anything down, but it is useful to do so.</li>
+<li>It says: "As an employer, you must appoint a competent person or people to help you meet your health and safety legal duties." That can be you, one of your workers, or someone from outside.</li>
+<li>It says: "You must consult all your employees on health and safety." A small business might do this directly.</li>
+</ul>
+
+<h2>First aid and the poster</h2>
+<ul>
+<li>HSE says: "Employers must make sure employees get immediate help if taken ill or injured at work."</li>
+<li>It says you must have a suitably stocked first aid kit, an appointed person to take charge of first aid arrangements, and information for all employees about the arrangements.</li>
+<li>It says that if you employ anyone, you must either display the health and safety law poster where workers can easily read it, or give each worker the equivalent leaflet.</li>
+</ul>
+
+<h2>Reporting accidents (RIDDOR)</h2>
+<ul>
+<li>HSE lists what must be reported: work-related deaths, specified injuries such as most fractures and amputations, injuries that keep someone off work for more than 7 days in a row, certain diseases, and dangerous occurrences.</li>
+<li><b>Over 7 days.</b> HSE says: "The report must be made within 15 days of the accident." It says the 7 days do not count the day of the accident, but do count weekends and rest days.</li>
+<li>For deaths, specified injuries and dangerous occurrences it says the enforcing authority must be told without delay.</li>
+<li>It says: "If you have more than 10 employees, you must keep an accident book under social security law."</li>
+</ul>
+
+<div class="card" id="hs-tool">
+<h2 style="margin-top:0">What applies to you?</h2>
+<label for="hsn">How many employees you have</label>
+<input type="number" id="hsn" min="1" max="999" inputmode="numeric">
+<label for="hsacc">The day of an accident (if you need the report date)</label>
+<input type="date" id="hsacc">
+<button id="hsgo" type="button">Show what applies</button>
+<div id="hsout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h2>Our own checklist</h2>
+<p>No official page gives these steps in this form. They are our own suggestions.</p>
+<ol>
+<li>Walk round the workplace with a member of staff and list the hazards.</li>
+<li>Put the first aid kit, the appointed person's name and the poster in one place everyone uses.</li>
+<li>Add health and safety to a new starter's first day, and to the probation plan.</li>
+<li>Look at the risk assessment again whenever something changes.</li>
+</ol>
+
+{shop.writing(SITE_ID, "../", "A new starter's first days are when to cover health and safety. The kit's probation plan sets out what to go through, and the staff tracker keeps each start date.", ["Probation plan for a new starter", "Staff start dates tracker in Excel: who is protected, and from when"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>Employers' liability insurance.</b> HSE's basics pages we read do not cover it. See our <a href="../employing-your-first-employee/">first employee guide</a>, which has GOV.UK's rules.</li>
+<li><b>Your own risks.</b> HSE has more pages for particular kinds of work.</li>
+</ul>
+"""
+faq_hs = [
+    ("Does a small business need a written risk assessment?",
+     "HSE says that if you employ 5 or more people you must record your significant findings. With fewer, you must still assess the risks."),
+    ("Do I need a written health and safety policy?",
+     "HSE says you must write your policy down if you have five or more employees. With fewer than five, you do not have to, but it is useful."),
+    ("What first aid must a small employer have?",
+     "HSE says a suitably stocked first aid kit, an appointed person to take charge of first aid arrangements, and information for all employees about the arrangements."),
+    ("Must I display the health and safety law poster?",
+     "HSE says that if you employ anyone, you must either display the poster where workers can easily read it or give each worker the equivalent leaflet."),
+    ("When must an over-7-day injury be reported?",
+     "HSE says the report must be made within 15 days of the accident."),
+]
+guide("health-and-safety-for-small-employers/",
+      "Health and safety for small employers: the basics HSE says you must cover",
+      "For small employers in Great Britain: what HSE says about risk assessment, a written policy at 5 employees, a competent person, consulting staff, first aid, the law poster and reporting accidents under RIDDOR. With a checker.",
+      g_hs, faq_hs, [], HS_JS, checked=HS_CHECKED,
+      sources_html=(f'<p>Sources: HSE\'s <a href="{SRC["hse_basics"]}" rel="noopener">health and safety basics for your business</a> and its pages on '
+                    f'<a href="{SRC["hse_policy"]}" rel="noopener">the policy</a>, '
+                    f'<a href="{SRC["hse_risk_steps"]}" rel="noopener">risk assessment</a>, '
+                    f'<a href="{SRC["hse_competent"]}" rel="noopener">a competent person</a>, '
+                    f'<a href="{SRC["hse_consult"]}" rel="noopener">consulting workers</a>, '
+                    f'<a href="{SRC["hse_firstaid"]}" rel="noopener">first aid</a>, '
+                    f'<a href="{SRC["hse_poster"]}" rel="noopener">the law poster</a>, '
+                    f'<a href="{SRC["hse_report"]}" rel="noopener">reporting accidents</a> and '
+                    f'<a href="{SRC["hse_riddor_types"]}" rel="noopener">reportable incidents</a>. Checked on {HS_CHECKED}.</p>'))
 
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
@@ -12281,6 +12401,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="health-and-safety-for-small-employers/"><b>Health and safety for small employers</b>Risk assessment, a written policy at 5 employees, first aid, the law poster and reporting accidents. With a checker.</a>
 <a href="staff-records-and-data-protection/"><b>Staff records and data protection</b>What to tell staff, how long to keep records, health records, and answering a request to see records within one month. With a date tool.</a>
 <a href="dbs-checks-for-employers/"><b>DBS checks for small employers</b>The four levels, who can ask for which, the costs, spent convictions and how long to keep a certificate. With a date tool.</a>
 <a href="employing-your-first-employee/"><b>Employing your first employee</b>GOV.UK's steps, employers' liability insurance, registering with HMRC before the first payday, and our guide for each step. With a date tool.</a>

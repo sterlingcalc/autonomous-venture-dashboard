@@ -2289,6 +2289,51 @@
       "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/right-of-access/what-should-we-consider-when-responding-to-a-request/",
       "name": "ICO: Right of access, what should we consider when responding to a request?",
       "page_date": "Latest update 8 December 2025; read 2 December 2026"
+    },
+    "hse_basics": {
+      "url": "https://www.hse.gov.uk/simple-health-safety/index.htm",
+      "name": "HSE: Health and safety basics for your business",
+      "page_date": "Updated 14 October 2025; read 2 December 2026"
+    },
+    "hse_policy": {
+      "url": "https://www.hse.gov.uk/simple-health-safety/policy/index.htm",
+      "name": "HSE: Prepare a health and safety policy",
+      "page_date": "Updated 28 March 2024; read 2 December 2026"
+    },
+    "hse_risk_steps": {
+      "url": "https://www.hse.gov.uk/simple-health-safety/risk/steps-needed-to-manage-risk.htm",
+      "name": "HSE: Risk assessment, steps needed to manage risk",
+      "page_date": "Updated 16 October 2026; read 2 December 2026"
+    },
+    "hse_consult": {
+      "url": "https://www.hse.gov.uk/simple-health-safety/consult.htm",
+      "name": "HSE: Consult your workers",
+      "page_date": "Updated 11 July 2024; read 2 December 2026"
+    },
+    "hse_firstaid": {
+      "url": "https://www.hse.gov.uk/simple-health-safety/firstaid/index.htm",
+      "name": "HSE: First aid in work",
+      "page_date": "Updated 24 March 2025; read 2 December 2026"
+    },
+    "hse_poster": {
+      "url": "https://www.hse.gov.uk/simple-health-safety/display.htm",
+      "name": "HSE: Display the health and safety law poster",
+      "page_date": "Updated 4 June 2024; read 2 December 2026"
+    },
+    "hse_competent": {
+      "url": "https://www.hse.gov.uk/simple-health-safety/gettinghelp/index.htm",
+      "name": "HSE: Appoint a competent person",
+      "page_date": "Updated 4 June 2024; read 2 December 2026"
+    },
+    "hse_report": {
+      "url": "https://www.hse.gov.uk/simple-health-safety/reporting-accidents-ill-health.htm",
+      "name": "HSE: Report accidents and illness",
+      "page_date": "Updated 11 February 2025; read 2 December 2026"
+    },
+    "hse_riddor_types": {
+      "url": "https://www.hse.gov.uk/riddor/types-of-reportable-incidents.htm",
+      "name": "HSE: Types of reportable incidents",
+      "page_date": "Updated 12 October 2026; read 2 December 2026"
     }
   },
   "unfair_dismissal": {

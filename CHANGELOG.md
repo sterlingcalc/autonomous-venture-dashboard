@@ -4,6 +4,12 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 00:39 UTC: Job Rights Check page on health and safety
+
+- New page for small employers: **Health and safety for small employers: the basics HSE says you must cover** (https://jobrightscheck.co.uk/health-and-safety-for-small-employers/).
+- Read today on HSE's site. The page covers risk assessment, writing things down once you have 5 or more employees, a competent person, consulting staff, first aid, the law poster, and reporting accidents (within 15 days for injuries that keep someone off for more than 7 days).
+- A checker shows what applies for the number of employees and gives a report date. It says it is our own summary. Tried at phone size, with no errors.
+
 ## 2 December 2026, 00:37 UTC: upkeep
 
 - Read the four newest pages through as plain text: nothing broken.

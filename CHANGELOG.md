@@ -4,6 +4,12 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 00:13 UTC: upkeep
+
+- Read the three newest pages through as plain text: nothing wrong found.
+- The live dashboard check passed. Search engines were told about the new pages automatically.
+- No new sales page views since the last count, so no advert needed pausing.
+
 ## 2 December 2026, 00:11 UTC: Fair Notice page on legionella
 
 - New page for landlords: **Legionella risk assessment for landlords: what HSE says** (https://fairnoticecheck.co.uk/legionella-risk-assessment-landlord/).

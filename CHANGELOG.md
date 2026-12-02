@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, about 15:50 UTC: new Job Rights Check page on final pay when an employee leaves
+
+- **New page:** https://jobrightscheck.co.uk/final-pay-when-an-employee-leaves/ , for small employers. It says what must go into the last pay (pay for holiday built up and not taken), what can be taken off and when (extra holiday taken and training costs, only if agreed in writing beforehand, and the minimum wage limit), notice pay, pay when someone is off sick or on leave during their notice, what to pay someone who leaves early, when to pay it, the payslip and the P45. A checker with seven answers gives a free answer at once.
+- **Leads to the kit, honestly.** The "What to put in writing" part says plainly that the kit has no final pay letter and no pay calculator, and names the three kit files for the end of a job (the dismissal letter with notice, the fair dismissal checklist and the written reasons letter).
+- **Checked on the day** in the owner's browser: all six parts of the Acas guide "Final pay when someone leaves a job" (each last updated 19 May 2026) and GOV.UK's "What to do when an employee leaves" (no date shown). All 34 Acas lines in quotation marks were checked against the pages' text by a script, and the three GOV.UK lines were read word for word. The page lists what the guide does not cover (no sum for holiday pay, no number of days, bonuses, other deductions, no method for notice pay when hours change). The order to do it in is marked as ours.
+- **Tried** at phone and PC size in a test browser with all seven answers: no errors and no sideways scrolling. Every link between our own pages works. The site now has 93 pages built.
+- **Advert guard:** read in the lab's own Google Ads account in the owner's browser at about 15:36 UTC. Fair Notice £2.37 (2 clicks), Job Rights Check £0.91 (1 click), £3.28 in all, the same as an hour before. No buy press counted. Far below the £15 limit, so nothing was paused.
+- **Money:** nothing moved. Ledger: £0.00 in, £16.80 out, lab capital left £483.20. The figures in `hq-state.json` matched the ledger.
+- **Nothing is needed from the owner.**
+- **Next for this line:** maternity leave and pay, what a small employer must do.
+
 ## 2 December 2026, about 14:35 UTC: new Fair Notice page for landlords on mice, rats and bed bugs in a rented home
 
 - **New page:** https://fairnoticecheck.co.uk/pests-in-rented-home-landlord/ , for landlords. It says what GOV.UK tells a landlord to do about pests (keep the home free of them unless the tenant's way of living caused them, keep the building in repair, give somewhere secure for rubbish), when it is down to the tenant, how long a landlord has (a reasonable time: no number of days is given), what the council can order for rats and mice, and shared houses. It has a checker with three questions.

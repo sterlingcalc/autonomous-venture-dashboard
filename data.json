@@ -1,10 +1,14 @@
 {
   "ui_version": 26,
-  "last_updated": "2026-12-02T14:33:00Z",
+  "last_updated": "2026-12-02T15:28:44Z",
   "total_profit_gbp": -16.8,
   "active_streams": 0,
   "working_on_now": "Morning review, 2 December. No sale yet: money earned £0.00, £16.80 spent on four website addresses, lab capital left £483.20. Pages opened so far: Fair Notice 279, Job Rights Check 261, Host Rules Check 173, Venue Duty Check 23. The two sales pages have been opened 24 and 14 times, mostly by the lab's own checks as far as can be told, and the buy button has not been pressed. The two Google adverts began today: shown 4 times by 6am, no clicks, £0.00 spent, nothing to pause. Google and Bing do not yet show which searches bring people, so the main gap is visitors, not the sales pages. Today's work: new pages for three things people search for (withdrawing a job offer, pay in lieu of notice, belongings a tenant leaves behind), and a clear 'start here' box for landlords and employers on the two home pages. Each selling site needs £104.20 more profit to reach £100, so no new ventures. Nothing waits on you.",
   "completed_today": [
+    {
+      "text": "Job Rights Check: new page for small employers on final pay when an employee leaves, with a checker, leading to the kit",
+      "time": "2026-12-02T15:28:44Z"
+    },
     {
       "text": "Fair Notice: new page for landlords on mice, rats and bed bugs in a rented home (who has to deal with them), with a checker, leading to the pack",
       "time": "2026-12-02T14:28:40Z"
@@ -1889,7 +1893,7 @@
       "revenue_gbp": 0,
       "next_step": "No sale yet. 278 page views so far, 14 of them on the kit's sales page; the buy button has not been pressed. The advert test runs until 8 December (£0.91 spent so far). Next: a page for employers on final pay when someone leaves.",
       "playbook": {
-        "updated": "2026-12-02T12:29:10Z",
+        "updated": "2026-12-02T15:28:44Z",
         "site": "https://jobrightscheck.co.uk/",
         "what_it_does": "Job Rights Check is a free website with calculators and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, how probation periods fit with them, the steps for dismissing someone fairly, the time limit for making a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. It is used by people who have lost a job, are being made redundant, are off sick, are leaving a job, are having or adopting a child, want to check their holiday or their pay, or are in their first two years in a job, and by small employers who want to get their dates and sums right.",
         "how_it_makes_money": [
@@ -2113,6 +2117,10 @@
           {
             "text": "Guide for small employers: what to do when an employee resigns (you cannot refuse it, notice, your reply in writing, a resignation said in anger, taking it back), with a checker. Added on 2 December 2026.",
             "link": "https://jobrightscheck.co.uk/employee-resigns-what-employers-should-do/"
+          },
+          {
+            "text": "Guide for small employers: final pay when an employee leaves (holiday not taken, what you can take off, notice pay, when to pay it and the P45), with a checker. Added on 2 December 2026.",
+            "link": "https://jobrightscheck.co.uk/final-pay-when-an-employee-leaves/"
           },
           {
             "text": "Guide for employers: disciplinary meeting invitation letter, what the Acas Code says it must cover, with the kit's matching files.",
@@ -2702,7 +2710,7 @@
   "queue": [
     "Fair Notice: next new page for landlords, on the new ombudsman for private landlords, only if GOV.UK has published who must join and when, leading to the pack",
     "On 4 December: if the adverts are hardly being shown, add wider search phrases inside the same £35 budget",
-    "Job Rights Check: new pages for small employers, one each run, each leading to the kit (next: final pay when someone leaves)",
+    "Job Rights Check: new pages for small employers, one each run, each leading to the kit (next: maternity leave and pay, what a small employer must do)",
     "Fair Notice: new pages for landlords that lead to the pack (rent increase letter, arrears letter, pet request reply), one each run",
     "At the 7 December review: shorter page descriptions for Google on both selling sites (the titles were done on 1 December)",
     "Every Monday: one sales test for each sales page (headline, button wording or price), judged on views against buy presses",

@@ -2704,6 +2704,36 @@
       "url": "https://www.gov.uk/handing-in-your-notice/garden-leave",
       "name": "GOV.UK: handing in your notice, garden leave",
       "page_date": "no date shown on the page; read in full 2 December 2026"
+    },
+    "acas_final_pay": {
+      "url": "https://www.acas.org.uk/final-pay-when-someone-leaves-a-job",
+      "name": "Acas: why final pay is different",
+      "page_date": "Last updated 19 May 2026"
+    },
+    "acas_final_holiday": {
+      "url": "https://www.acas.org.uk/final-pay-when-someone-leaves-a-job/how-holidays-affect-final-pay",
+      "name": "Acas: holidays and final pay",
+      "page_date": "Last updated 19 May 2026"
+    },
+    "acas_final_training": {
+      "url": "https://www.acas.org.uk/final-pay-when-someone-leaves-a-job/deductions-for-training-courses",
+      "name": "Acas: deductions for training courses",
+      "page_date": "Last updated 19 May 2026"
+    },
+    "acas_final_leave_early": {
+      "url": "https://www.acas.org.uk/final-pay-when-someone-leaves-a-job/if-someone-leaves-without-working-their-notice",
+      "name": "Acas: leaving without working notice",
+      "page_date": "Last updated 19 May 2026"
+    },
+    "acas_final_disagree": {
+      "url": "https://www.acas.org.uk/final-pay-when-someone-leaves-a-job/if-you-do-not-agree-with-your-final-pay",
+      "name": "Acas: if you do not agree with your pay",
+      "page_date": "Last updated 19 May 2026"
+    },
+    "govuk_employee_leaving": {
+      "url": "https://www.gov.uk/employee-leaving",
+      "name": "GOV.UK: what to do when an employee leaves",
+      "page_date": "No date shown"
     }
   },
   "unfair_dismissal": {

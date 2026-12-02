@@ -414,6 +414,9 @@ def src_line(keys):
         "acas_notice_not_work": "Acas on when an employee does not have to work notice",
         "acas_resign_respond": "Acas on responding to an employee's resignation", "acas_resign_how": "Acas on how to resign",
         "govuk_handling_resignations": "GOV.UK on handling staff resignations",
+        "acas_final_pay": "Acas on why final pay is different", "acas_final_holiday": "Acas on holidays and final pay",
+        "acas_final_training": "Acas on deductions for training courses", "acas_final_leave_early": "Acas on leaving without working notice",
+        "acas_final_disagree": "Acas on disagreeing with final pay", "govuk_employee_leaving": "GOV.UK on what to do when an employee leaves",
         "acas_notice_pay": "Acas on pay during the notice period",
         "govuk_redundancy_notice": "GOV.UK on redundancy notice periods",
         "govuk_staff_notice": "GOV.UK on giving staff notice", "govuk_resign_notice": "GOV.UK on handing in your notice",
@@ -568,6 +571,7 @@ ALL_PAGES = [
     ("withdrawing-a-job-offer/", "Withdrawing a job offer: what a small employer can and cannot do"),
     ("pay-in-lieu-of-notice-and-garden-leave/", "Pay in lieu of notice (PILON) and garden leave: a small employer's guide"),
     ("employee-resigns-what-employers-should-do/", "An employee resigns: what a small employer should do"),
+    ("final-pay-when-an-employee-leaves/", "Final pay when an employee leaves: what a small employer must pay"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -9736,6 +9740,195 @@ guide("employee-resigns-what-employers-should-do/",
                     f'<a href="{SRC["acas_notice_resign"]}" rel="noopener">Notice periods: resignation</a> (last updated 24 November 2025); '
                     f'GOV.UK, <a href="{SRC["govuk_handling_resignations"]}" rel="noopener">Handling staff resignations</a>. Each read in full and checked on {RS_CHECKED}.</p>'))
 
+# ----- Guide: final pay when an employee leaves (for small employers) -----
+# Read in full in a real browser on 2 December 2026: all six parts of the Acas guide "Final pay when someone leaves a job"
+# (each last updated 19 May 2026) and GOV.UK "What to do when an employee leaves" (no date shown). Every line in
+# quotation marks was checked against the pages' text by a script that day. The order to do it in is the site's own and says so.
+FP_CHECKED = "2 December 2026"
+FP_JS = """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var A={
+ holiday:['ok','You must pay for it in the final pay','<p>Acas says: "Employers must pay workers &#39;in lieu&#39; for any untaken statutory holiday entitlement they&#39;ve accrued when they leave."</p><p>If the contract gives more holiday than the legal least, Acas says to check the contract for the rules on pay for the extra. Our <a href="../holiday-entitlement-calculator/">holiday entitlement calculator</a> and <a href="../holiday-pay-calculator/">holiday pay calculator</a> help with the sums.</p>'],
+ over:['warn','You can take it back only if that was agreed beforehand','<p>Acas says employers can deduct money from final wages if both of these apply: "the person has taken more holiday than they built up" and "it&#39;s agreed in the contract or in writing beforehand".</p><p>So look for that line in the contract or written statement first. If it is not there, the Acas page gives you no right to take the money.</p>'],
+ training:['warn','Only with a written agreement made before the course','<p>Acas says: "Employers might be able to deduct money from final wages for training courses. This can only happen if it was agreed in the contract or in writing beforehand."</p><p>Acas also says: "Deductions for mandatory training must not reduce pay below the National Minimum Wage." A deduction can only take pay below it if they agreed in writing to pay back costs, the training was voluntary, and they chose to leave or were dismissed because of their conduct. Check the pay with our <a href="../minimum-wage-checker/">minimum wage checker</a>.</p>'],
+ early:['ok','Pay for the time worked, and the holiday built up','<p>Acas says: "If someone leaves early, the employer only has to pay them for the time that they&#39;ve worked. This includes any money owed for accrued but untaken holiday."</p><p>If you end up with extra costs, Acas says you might be able to make a deduction from any final wages "if the contract allows it", or make a court claim. See <a href="../employee-resigns-what-employers-should-do/">when an employee resigns</a>.</p>'],
+ off:['warn','It depends on the notice in the contract','<p>Acas says an employee who has been dismissed or made redundant is entitled to full normal pay while off during notice if their contractual notice is the same as statutory notice, or less than 1 week longer.</p><p>If the contractual notice is longer than statutory notice by one week or more, Acas says they are only entitled to the pay for the reason they are off, for example statutory sick pay. The rules for someone who resigned are different: see "Off work during the notice" below.</p>'],
+ gross:['bad','No notice pay, but holiday pay is still owed','<p>Acas says: "The employee is not entitled to any notice period if they are dismissed for gross misconduct."</p><p>The Acas guide makes no exception for holiday: employers must pay in lieu for untaken statutory holiday built up when someone leaves. See our guide to <a href="../gross-misconduct/">gross misconduct</a>.</p>'],
+ when:['ok','On their normal pay day, with a payslip and a P45','<p>Acas says: "A worker should get their final pay on the date they are normally paid."</p><p>Acas says it should be clear in the payslip what each payment or deduction is for. GOV.UK says: "You must give your employee a P45 when they leave."</p>']
+};
+$('fpgo').addEventListener('click',function(){
+  var a=A[$('fpq').value];
+  $('fpout').innerHTML='<div class="result '+a[0]+'"><div class="big">'+a[1]+'</div>'+a[2]+'<p>Our own summary of the Acas guide to final pay and one GOV.UK page. Not legal advice.</p></div>';
+  $('fpout').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+"""
+g_fp = f"""
+<h1>Final pay when an employee leaves: what a small employer must pay</h1>
+<p class="lead">Someone is leaving, and their last pay will not look like a normal month. This page sets out what Acas says must go into it, what you can and cannot take off, when to pay it and the P45, with a quick checker.</p>
+<dl class="facts">
+<div><dt>Holiday built up and not taken</dt><dd>Must be paid</dd></div>
+<div><dt>Taking money off</dt><dd>Only if agreed in writing beforehand</dd></div>
+<div><dt>When to pay</dt><dd>Their normal pay day</dd></div>
+<div><dt>P45</dt><dd>You must give one</dd></div>
+</dl>
+
+<div class="card" id="fp-tool">
+<h2 style="margin-top:0">What do you need to know?</h2>
+<label for="fpq">Pick the one that fits</label>
+<select id="fpq">
+<option value="holiday">They have holiday they have not taken</option>
+<option value="over">They have taken more holiday than they built up</option>
+<option value="training">I paid for a training course and want the cost back</option>
+<option value="early">They left without working their notice</option>
+<option value="off">They are off sick or on leave during their notice</option>
+<option value="gross">I dismissed them for gross misconduct</option>
+<option value="when">When do I pay it, and what paperwork goes with it?</option>
+</select>
+<button id="fpgo" type="button">Show me</button>
+<div id="fpout" aria-live="polite"></div>
+</div>
+
+<h2>Why the last pay is different</h2>
+<p>Acas says: "When someone leaves a job, their final pay will often be different from their usual weekly or monthly pay." It lists things that can change it:</p>
+<ul>
+<li>how much holiday they've taken</li>
+<li>money deducted for training courses</li>
+<li>redundancy pay included in final pay</li>
+<li>not needing to work their notice</li>
+<li>only working part of the week or month</li>
+<li>when the pay reference period starts</li>
+</ul>
+<p>Acas says: "A pay reference period is how often someone gets paid. For example, weekly or monthly."</p>
+
+<h2>Holiday they have not taken</h2>
+<ul>
+<li>Acas says: "Employers must pay workers 'in lieu' for any untaken statutory holiday entitlement they've accrued when they leave. This means the employer pays the worker holiday pay, instead of them taking the holiday."</li>
+<li><b>Extra holiday in the contract.</b> Acas says some contracts include more holiday than the statutory amount, and: "Check the contract for rules around pay for any additional amount."</li>
+</ul>
+<p>To work out how much holiday someone has built up part-way through the year, use our <a href="../holiday-entitlement-calculator/">holiday entitlement calculator</a>, then the <a href="../holiday-pay-calculator/">holiday pay calculator</a> for the amount.</p>
+
+<h2>If they have taken too much holiday</h2>
+<p>Acas says employers can deduct money from final wages if both of these apply:</p>
+<ul>
+<li>the person has taken more holiday than they built up</li>
+<li>it's agreed in the contract or in writing beforehand</li>
+</ul>
+<p>The word that matters is "beforehand". A line added after they hand in their notice is not what Acas describes.</p>
+
+<h2>Getting training costs back</h2>
+<ul>
+<li>Acas says: "Employers might be able to deduct money from final wages for training courses. This can only happen if it was agreed in the contract or in writing beforehand."</li>
+<li><b>Before the course starts.</b> Acas gives the example of asking someone to pay back training costs if they leave within 6 months, and says: "The agreement must be in writing before the training course starts."</li>
+<li><b>The minimum wage.</b> Acas says: "Deductions for mandatory training must not reduce pay below the National Minimum Wage."</li>
+</ul>
+<p>Acas says a deduction for training courses can only legally take someone's pay below the National Minimum Wage if all of the following apply:</p>
+<ul>
+<li>they agreed in writing to pay back costs, for example in a letter or email</li>
+<li>the training was voluntary</li>
+<li>they either chose to leave or were dismissed because of their conduct</li>
+</ul>
+<p>Acas asks employers to contact its helpline if they are making someone redundant, or if a deduction for training courses would take the pay below the National Minimum Wage. Our <a href="../minimum-wage-checker/">minimum wage checker</a> shows the rate for their age, and <a href="../payslips-and-deductions-from-pay/">payslips and deductions from pay</a> has the general rules on taking money from wages.</p>
+
+<h2>Pay for the notice period</h2>
+<ul>
+<li><b>Working the notice.</b> Acas says: "Anyone with the legal status of employee must be paid as normal for any time they work during their notice period."</li>
+<li><b>Fixed hours.</b> Acas says: "If an employee has fixed working hours and a consistent rate of pay, they must get their full normal pay during their notice period."</li>
+<li><b>Hours or pay that change.</b> Acas says: "If an employee's hours or pay change each week, notice pay can be harder to work out. Employers should get legal advice to make sure they pay the right amount."</li>
+<li><b>Pay in lieu.</b> Acas says an employee could be entitled to payment in lieu of notice (PILON): "This means they stop work straight away but still get paid for their notice period." See our guide to <a href="../pay-in-lieu-of-notice-and-garden-leave/">pay in lieu of notice and garden leave</a>.</li>
+<li><b>Gross misconduct.</b> Acas says: "The employee is not entitled to any notice period if they are dismissed for gross misconduct."</li>
+<li><b>Any other dismissal.</b> Acas says the employer can give more notice than the statutory minimum: "They cannot give them less." Our <a href="../notice-period-calculator/">notice period calculator</a> shows the least the law allows.</li>
+</ul>
+
+<h2>Off work during the notice</h2>
+<p>Acas says notice pay might be affected if an employee does not work during their notice because they are off sick, on holiday, off due to pregnancy or childbirth, on statutory family-related leave, or willing to work but asked not to by their employer. What they get depends on how the notice in the contract compares with the legal minimum ("statutory notice").</p>
+<h3>If you dismissed them or made them redundant</h3>
+<ul>
+<li><b>Full normal pay</b> if their contractual notice is the same as statutory notice, or less than 1 week longer. Acas's example: "Alex has been made redundant. They've worked for their employer for 7 years and have a contractual notice period of 7 weeks. They're off sick during the notice period. They get their full normal pay for the whole 7 weeks."</li>
+<li><b>Only the pay for the reason they are off</b> if their contractual notice is longer than statutory notice by one week or more. Acas's example: "Riley has been dismissed. They've worked for their employer for 7 years and have a contractual notice period of 8 weeks. They're off sick during the notice period and their contract only gives statutory sick pay. They will only be entitled to that."</li>
+<li><b>Possibly nothing.</b> Acas says an employee who has already been paid all their statutory entitlement, for example one who is "now on the unpaid part of their maternity leave", could be entitled to no pay during the notice if the contractual notice is longer than statutory by one week or more.</li>
+</ul>
+<h3>If they resigned</h3>
+<p>Acas says that even when an employee resigns, their notice pay rights depend on what their notice period for dismissal would be.</p>
+<ul>
+<li><b>If that is less than a week longer than the statutory notice period,</b> Acas says: "They're entitled to one week's full normal pay if they're off work during their notice period." For any remaining weeks off, they are only entitled to the type of pay for the reason they are off.</li>
+<li><b>If it is at least 1 week longer,</b> Acas says: "They're only entitled to be paid for the reason they're off during their notice period, for example statutory sick pay if they're off sick."</li>
+</ul>
+<p>Our <a href="../statutory-sick-pay-calculator/">statutory sick pay calculator</a> works out sick pay for those weeks.</p>
+
+<h2>If they leave without working their notice</h2>
+<ul>
+<li>Acas says: "If someone leaves early, the employer only has to pay them for the time that they've worked. This includes any money owed for accrued but untaken holiday."</li>
+<li><b>Extra costs.</b> Acas's example is having to spend more to hire someone else on a short-term contract. It says the employer might be able to make a deduction from any final wages "if the contract allows it", or make a court claim to get the money back from the person who left.</li>
+</ul>
+<p>More on this in <a href="../employee-resigns-what-employers-should-do/">when an employee resigns</a>.</p>
+
+<h2>When to pay it, the payslip and the P45</h2>
+<ul>
+<li><b>When.</b> Acas says: "A worker should get their final pay on the date they are normally paid." Its example is someone paid at the end of the month who leaves in the middle of the month: they will probably get their final pay at the end of the month.</li>
+<li><b>Explain it.</b> Acas says: "Employers should make sure the person leaving understands how their final pay was calculated. For example, it should be clear in the payslip what each payment or deduction is for."</li>
+<li><b>P45.</b> GOV.UK says: "You must give your employee a P45 when they leave."</li>
+<li><b>Tell HMRC.</b> GOV.UK says you need to tell HM Revenue and Customs when an employee leaves or retires, and to "put their leaving date on their payroll record when you last pay them" if they leave in the current tax year and you will not be paying them a pension.</li>
+<li><b>A payment after the P45.</b> GOV.UK says to use tax code 0T on a 'week 1' or 'month 1' basis, to give the employee written confirmation of the payment showing the gross amount and deductions, and: "You must not give the employee another P45."</li>
+</ul>
+
+<h2>If they say the final pay is wrong</h2>
+<p>Acas tells workers: "If you think your final pay is wrong, you should raise this with your employer. It's usually best to raise the problem informally first." It adds that someone who has tried all options might be able to make a claim to an employment tribunal. So answer a question about the last pay quickly and show the sum. Our guide to <a href="../responding-to-a-grievance/">responding to a grievance</a> covers a formal complaint.</p>
+
+<h2>A simple order to do it in</h2>
+<p>This list is our own, drawn from the Acas and GOV.UK pages above.</p>
+<ol>
+<li>Fix the last day of employment, and check the contract for the notice period.</li>
+<li>Work out pay up to the last day, and the notice pay if the notice is not being worked.</li>
+<li>Work out the holiday built up and not taken, and add pay for it.</li>
+<li>Check the contract before taking anything off: extra holiday taken, training costs, anything else. No written agreement beforehand, no deduction.</li>
+<li>Check that a deduction does not take the pay below the National Minimum Wage, unless Acas's three conditions for voluntary training are met.</li>
+<li>Pay it on the normal pay day, with a payslip that shows each payment and deduction.</li>
+<li>Put the leaving date on the payroll record and give them their P45.</li>
+</ol>
+
+{shop.writing(SITE_ID, "../", "Tell the person leaving in writing what the final pay will be and how you worked it out: pay up to the last day, notice pay, pay for holiday not taken, and each deduction with the line in the contract that allows it. Any agreement to pay back training costs has to be in writing before the course starts. The kit has no final pay letter and no pay calculator. What it holds for the end of a job is the dismissal letter, where the notice, the last day and what will be paid go, and the checklist to tick through before the decision.", ["Letter: dismissal with notice", "Fair dismissal checklist to tick through before any decision", "Letter: written reasons for dismissal"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>No sum for holiday pay.</b> The Acas guide to final pay does not show how to work out the holiday built up or the pay for it. Acas and GOV.UK have other pages for that.</li>
+<li><b>No number of days.</b> Acas gives the normal pay date, and says nothing about paying earlier or how late is too late.</li>
+<li><b>Other deductions.</b> The guide covers extra holiday taken, training courses and the cost of someone leaving early. It does not go through loans, uniform or equipment.</li>
+<li><b>Bonuses and commission.</b> The guide does not mention them.</li>
+<li><b>Redundancy pay.</b> It is on Acas's list of things that change final pay, and the guide says no more about it. See our <a href="../redundancy-pay-calculator/">redundancy pay calculator</a>.</li>
+<li><b>Notice pay when hours change.</b> Acas says it can be harder to work out and tells employers to get legal advice. It gives no method.</li>
+<li><b>The dates.</b> Each part of the Acas guide is marked "Last updated 19 May 2026". The GOV.UK page shows no date.</li>
+</ul>
+"""
+faq_fp = [
+    ("What must be included in an employee's final pay?",
+     "Acas says final pay can differ from usual pay because of holiday taken, money deducted for training courses, redundancy pay, not needing to work notice and only working part of the week or month. Employers must pay in lieu for any statutory holiday built up and not taken."),
+    ("When must final pay be paid?",
+     "Acas says a worker should get their final pay on the date they are normally paid. Someone paid at the end of the month who leaves in the middle of the month will probably get it at the end of the month."),
+    ("Do I have to pay for holiday an employee has not taken when they leave?",
+     "Yes. Acas says employers must pay workers in lieu for any untaken statutory holiday entitlement they have accrued when they leave. For extra holiday in the contract, Acas says to check the contract."),
+    ("Can I deduct holiday taken but not earned from final pay?",
+     "Acas says employers can deduct money from final wages if the person has taken more holiday than they built up and it is agreed in the contract or in writing beforehand. Both must apply."),
+    ("Can I deduct training costs from final pay?",
+     "Acas says this can only happen if it was agreed in the contract or in writing beforehand, and the agreement must be in writing before the training course starts. Deductions for mandatory training must not reduce pay below the National Minimum Wage."),
+    ("Do I have to pay notice pay after a gross misconduct dismissal?",
+     "Acas says the employee is not entitled to any notice period if they are dismissed for gross misconduct. Pay for work done and for statutory holiday built up and not taken is still owed."),
+    ("Do I have to give a P45 when an employee leaves?",
+     "Yes. GOV.UK says you must give your employee a P45 when they leave, and that you need to tell HM Revenue and Customs when an employee leaves or retires."),
+]
+guide("final-pay-when-an-employee-leaves/",
+      "Final pay when an employee leaves: what a small employer must pay",
+      "For small employers: what goes into an employee's final pay. Holiday not taken, deductions for holiday and training, notice pay, when to pay it and the P45. With a quick checker.",
+      g_fp, faq_fp, [], FP_JS, checked=FP_CHECKED,
+      sources_html=(f'<p>Sources: Acas, Final pay when someone leaves a job: <a href="{SRC["acas_final_pay"]}" rel="noopener">Why final pay is different</a>, '
+                    f'<a href="{SRC["acas_final_holiday"]}" rel="noopener">Holidays and final pay</a>, '
+                    f'<a href="{SRC["acas_final_training"]}" rel="noopener">Deductions for training courses</a>, '
+                    f'<a href="{SRC["acas_notice_pay"]}" rel="noopener">Pay during the notice period</a>, '
+                    f'<a href="{SRC["acas_final_leave_early"]}" rel="noopener">Leaving without working notice</a> and '
+                    f'<a href="{SRC["acas_final_disagree"]}" rel="noopener">If you do not agree with your pay</a> (each last updated 19 May 2026); '
+                    f'GOV.UK, <a href="{SRC["govuk_employee_leaving"]}" rel="noopener">What to do when an employee leaves</a>. Each read in full and checked on {FP_CHECKED}.</p>'))
+
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
 # procedures, three parts of the Acas step-by-step guide, the Acas pages about the updated Code, and four GOV.UK pages.
@@ -15169,6 +15362,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="final-pay-when-an-employee-leaves/"><b>Final pay when an employee leaves</b>For employers: holiday not taken, what you can take off for holiday and training, notice pay, when to pay it and the P45. With a quick checker.</a>
 <a href="employee-resigns-what-employers-should-do/"><b>When an employee resigns</b>For employers: you cannot refuse it. Notice, your reply in writing, a resignation said in anger, taking it back and leaving early. With a quick checker.</a>
 <a href="pay-in-lieu-of-notice-and-garden-leave/"><b>Pay in lieu of notice and garden leave</b>For employers: when you can pay in lieu of notice, what to do if it is not in the contract, how garden leave differs, and tax. With a quick checker.</a>
 <a href="withdrawing-a-job-offer/"><b>Withdrawing a job offer</b>For employers: when you can take a job offer back and when it could be a breach of contract. Conditions, references, discrimination and what to put in writing. With a checker.</a>
@@ -15286,7 +15480,7 @@ SHOP_PATH = shop.build(SITE_ID, page, BASE, CHECKED)
 # ---------- Sitemap ----------
 urls = [""] + [p for p, _ in ALL_PAGES] + [SHOP_PATH]
 # Pages whose facts were read on a later day than CHECKED carry their own date.
-LASTMOD = {"employee-resigns-what-employers-should-do/": "2026-12-02", "pay-in-lieu-of-notice-and-garden-leave/": "2026-12-02", "withdrawing-a-job-offer/": "2026-12-02", "employee-not-turning-up-for-work/": "2026-12-02", "how-to-dismiss-an-employee-fairly/": "2026-12-01", "neonatal-care-leave-pay-calculator/": "2026-12-01",
+LASTMOD = {"final-pay-when-an-employee-leaves/": "2026-12-02", "employee-resigns-what-employers-should-do/": "2026-12-02", "pay-in-lieu-of-notice-and-garden-leave/": "2026-12-02", "withdrawing-a-job-offer/": "2026-12-02", "employee-not-turning-up-for-work/": "2026-12-02", "how-to-dismiss-an-employee-fairly/": "2026-12-01", "neonatal-care-leave-pay-calculator/": "2026-12-01",
            "paternity-pay-calculator/": "2026-12-01", "shared-parental-leave-pay-calculator/": "2026-12-01", "adoption-pay-leave-calculator/": "2026-12-01",
            "bereaved-partners-paternity-leave/": "2026-12-01", "unpaid-parental-leave/": "2026-12-01", "carers-leave/": "2026-12-01", "time-off-for-dependants/": "2026-12-01", "flexible-working-request/": "2026-12-01", "time-off-for-bereavement/": "2026-12-01", "zero-hours-contracts/": "2026-12-01", "written-statement-of-employment/": "2026-12-01", "right-to-be-accompanied/": "2026-12-01", "payslips-and-deductions-from-pay/": "2026-12-01", "raise-a-grievance-at-work/": "2026-12-01", "working-hours-and-rest-breaks/": "2026-12-01", "suspended-from-work/": "2026-12-01", "redundancy-rights/": "2026-12-01", "changes-to-employment-contract/": "2026-12-01", "sick-leave-and-fit-notes/": "2026-12-01", "pregnancy-at-work/": "2026-12-01", "constructive-dismissal/": "2026-12-01", "discrimination-at-work/": "2026-12-01", "bullying-and-harassment-at-work/": "2026-12-01"}
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:

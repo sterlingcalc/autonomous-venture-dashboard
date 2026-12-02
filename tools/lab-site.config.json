@@ -29,12 +29,18 @@
       "what": "A free checker and guides to Martyn's Law: whether it is likely to cover a venue, and what to get ready.",
       "who": "For people who run halls, churches, clubs, pubs and other venues",
       "tag": "Venues"
+    },
+    "life-uk-coach": {
+      "what": "Free practice tests for the Life in the UK test, with a plain-English explanation for every answer.",
+      "who": "For people getting ready for settlement or British citizenship",
+      "tag": "Test practice"
     }
   },
   "colours": {
     "fair-notice": "#10b981",
     "job-rights-check": "#3b82f6",
     "host-rules-check": "#14b8a6",
-    "venue-duty-check": "#f97316"
+    "venue-duty-check": "#f97316",
+    "life-uk-coach": "#6366f1"
   }
 }

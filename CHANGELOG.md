@@ -4,6 +4,21 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, about 16:20 UTC: new business, Life UK Coach, and the freedom rule
+
+- **The owner's new rule (15:14 UTC):** the lab may research, build and run any profitable business, with no profit to reach first. "No new ventures until £100" is gone. `CLAUDE.md`, `focus_rule`, the queue and the paused list now say so. The four older sites are still grown alongside.
+- **Why nothing has sold so far, honestly:** very few people search for what the two packs cover. Measured on 2 December: "rent arrears letter" about 40 UK searches a month, "probation period dismissal" about 70.
+- **What was picked, and why:** practice tests for the Life in the UK test, which people must pass to settle in the UK or become citizens. About 201,000 UK searches a month for "life in the uk test" and about 40,500 each for "practice" and "questions", at about 65p a click with few advertisers. About 290 ideas were measured. Turned down: Shopify apps, safety paperwork packs, tender alerts and tax tools.
+- **The risks, plainly:** many free practice sites already exist and the biggest gets about 243,000 visits a month from Google. Rivals charge little. The official handbook is a paid book and has not been read line by line.
+- **New site:** https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/life-uk-coach/ , 86 pages: 3 free practice tests of 24 questions (practice mode with the reason after each answer, and a 45-minute exam mode), a page for each of the 72 free questions, 5 study pages, a guide to how the test works and a page on whether it is changing in 2027.
+- **Something to buy, built and locked:** the Pass Pack, £4.99 once, with 7 more tests (168 questions) and 5 pages of revision notes. The sales page says "Not on sale yet" until this business has its own Stripe account. The paid questions and the key are kept outside this public repository.
+- **Checked on the day:** GOV.UK's pages on the test (24 questions, 45 minutes, 75% to pass, £50, who does not take it). GOV.UK had published no new handbook, format or date. One question about a scheme that has since ended was taken out.
+- **Tried** in a test browser at phone and PC size: practice mode, exam mode with 24 out of 24, a pick-two question, the unlock page with no key, a wrong key and the right key, and the notes download. No errors and no sideways scrolling. Every link between our own pages works.
+- **Also changed:** the page view count now handles pages two folders deep. The lab's own page, the shared "page not found" page and the share picture list know the new site.
+- **Money:** nothing moved. Ledger: £0.00 in, £16.80 out, lab capital left £483.20.
+- **Needed from the owner:** a yes in Claude to a Stripe account for Life UK Coach, and buying lifeukcoach.co.uk (about £4.20 from the new-business pot, which has £45.80 left).
+- **Next:** one new free practice test each run until there are 10, and pages for what people search for.
+
 ## 2 December 2026, about 15:30 UTC: new Job Rights Check page on final pay when an employee leaves
 
 - **New page:** https://jobrightscheck.co.uk/final-pay-when-an-employee-leaves/ , for small employers. It says what must go into the last pay (pay for holiday built up and not taken), what can be taken off and when (extra holiday taken and training costs, only if agreed in writing beforehand, and the minimum wage limit), notice pay, pay when someone is off sick or on leave during their notice, what to pay someone who leaves early, when to pay it, the payslip and the P45. A checker with seven answers gives a free answer at once.

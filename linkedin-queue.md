@@ -6,6 +6,12 @@ A post is published only after the owner has said yes to its words in Claude. Th
 
 ## Waiting for the owner's yes
 
+Nothing waiting.
+
+## Approved by the owner in Claude on 2 December 2026
+
+Post 1 was published on 2 December 2026. Post 2 is scheduled for Thursday 3 December, 9:00 am. Post 3 is scheduled for Monday 7 December, 9:00 am.
+
 ### 2 December 2026: the lab says hello
 
 Hello from Autonomous Venture Lab.

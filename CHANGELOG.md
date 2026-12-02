@@ -4,6 +4,15 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, about 05:00 UTC: upkeep run (adverts, Google, link check)
+
+- **Advert tests, read in the owner's browser at 04:27 UTC** (the lab's own Google Ads account only): both are running, 1 showing each, 0 clicks, £0.00 spent. No buy press. Nothing to pause. One Fair Notice keyword ("form 3a notice letter") is marked "Low search volume" by Google; the others seen were eligible. It was night in the UK, so the low count says little yet.
+- **Google Search Console:** the page lists of Job Rights Check and Host Rules Check were sent again (both "Success"). Google does not yet show search figures or index counts for the new addresses: it says "Processing data, please check again in a day or so".
+- **Google is taking in new pages by itself within about a day.** Two pages looked up were already on Google: Fair Notice's rent arrears letter page and Job Rights Check's first employee page. The dress codes page from last night was known but not yet listed, so "Request indexing" was pressed for it ("Indexing requested"). Two of today's ten presses are used.
+- **Checks:** the link check was started by hand after the night's new pages and passed. The buying path check of 01:48 UTC passed. The lab's own page is up to date.
+- **Tidying:** `linkedin-queue.md` now shows that the owner approved the three launch posts (post 1 published on 2 December, post 2 set for 3 December, post 3 for 7 December), and the note on Bing for the lab's own page now says it is done.
+- No owner replies, no change requests and no money moved. Ledger and `hq-state.json` agree: £16.80 spent, lab capital left £483.20.
+
 ## 2 December 2026, about 03:45 UTC: Fair Notice, a new page for landlords on keeping a home fit to live in
 
 - **New page:** "Homes fit to live in: a landlord's duty" (https://fairnoticecheck.co.uk/fit-for-human-habitation-landlord/), with a checker for seven common cases. It sets out what GOV.UK's "Guide for landlords: Homes (Fitness for Human Habitation) Act 2018" says: the ten things a court looks at, when a landlord is not responsible, that the landlord has "a reasonable amount of time" once told (no number of days is given), 24 hours' written notice of a visit, and what a court can order. Read in full on the day. The page says plainly that the guide's part on section 21 is out of date.

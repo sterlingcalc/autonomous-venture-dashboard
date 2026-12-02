@@ -772,6 +772,9 @@ SRC_EQA_S20 = "https://www.legislation.gov.uk/ukpga/2010/15/section/20"  # read 
 SRC_EQA_SCH4 = "https://www.legislation.gov.uk/ukpga/2010/15/schedule/4"  # read 2 December 2026 (up to date to 27 November 2026)
 SRC_EQA_S190 = "https://www.legislation.gov.uk/ukpga/2010/15/section/190"  # read 2 December 2026 (up to date to 10 November 2026)
 SRC_FFHH = "https://www.gov.uk/government/publications/homes-fitness-for-human-habitation-act-2018/guide-for-landlords-homes-fitness-for-human-habitation-act-2018"  # read 2 December 2026 (published 6 March 2019, applies to England)
+SRC_HSE_GAS_FAQ = "https://www.hse.gov.uk/gas/domestic/faqlandlord.htm"  # HSE, read 2 December 2026
+SRC_HSE_GAS_TENANTS = "https://www.hse.gov.uk/gas/landlords/dealing.htm"  # HSE, read 2 December 2026
+SRC_GAS_REG_36 = "https://www.legislation.gov.uk/uksi/1998/2451/regulation/36"  # as amended in 2018, read 2 December 2026
 SRC_TIG_12 = "https://www.legislation.gov.uk/ukpga/1977/32/section/12"  # read 2 December 2026
 SRC_TIG_SCH1 = "https://www.legislation.gov.uk/ukpga/1977/32/schedule/1"  # read 2 December 2026
 SRC_TIG_13 = "https://www.legislation.gov.uk/ukpga/1977/32/section/13"  # read 2 December 2026
@@ -7268,6 +7271,149 @@ $('blgo').addEventListener('click',function(){
                     (SRC_TIG_SCH1, "legislation.gov.uk: Torts (Interference with Goods) Act 1977, Schedule 1"),
                     (SRC_TIG_13, "legislation.gov.uk: Torts (Interference with Goods) Act 1977, section 13")],
     },
+    {
+        "path": "tenant-refusing-access-gas-safety-check/",
+        "short": "Tenant will not let the gas engineer in",
+        "card": "For landlords: what HSE says to do when a tenant refuses access for the yearly gas safety check. No force, a notice, a letter, at least three attempts and a record of each. With a dates tool.",
+        "title": "Tenant refusing access for the gas safety check: what a landlord must do",
+        "desc": "For landlords in England: what the Health and Safety Executive says when a tenant will not let the gas engineer in. No forced entry, a notice left at the home, a letter, at least three attempts, and a record of every one. With a dates tool.",
+        "h1": "When a tenant will not let the gas engineer in",
+        "lead": "The yearly gas safety check is your duty, but you cannot do it if the tenant will not open the door. The Health and Safety Executive (HSE), which enforces the gas rules, says what it expects a landlord to do and what a landlord must never do. This page sets that out in HSE's own words, with a tool for the dates.",
+        "checked": "2 December 2026",
+        "checked_iso": "2026-12-02",
+        "facts": [("Force", "Never. HSE: you must not use force to enter"),
+                  ("What you must show", "That you took all reasonable steps"),
+                  ("Attempts", "HSE inspectors look for at least three"),
+                  ("Records", "HSE strongly advises keeping all correspondence")],
+        "tool": """
+<h2>Work out your dates</h2>
+<div class="card">
+<label for="gadate">Day of the last gas safety check</label>
+<input id="gadate" type="date">
+<label for="gatries">Attempts made so far to get in for this check</label>
+<select id="gatries">
+<option value="0">None yet</option>
+<option value="1">One</option>
+<option value="2">Two</option>
+<option value="3">Three or more</option>
+</select>
+<button id="gago" type="button">Show me</button>
+</div>
+<div id="gaout" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var M=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function add(y,m,d,n){m+=n;y+=Math.floor(m/12);m=((m%12)+12)%12;var last=new Date(y,m+1,0).getDate();if(d>last){d=last;}return [y,m,d];}
+function say(a){return a[2]+' '+M[a[1]]+' '+a[0];}
+$('gago').addEventListener('click',function(){
+  var v=$('gadate').value, n=+$('gatries').value, h='';
+  if(v){
+    var p=v.split('-'), due=add(+p[0],+p[1]-1,+p[2],12), open=add(due[0],due[1],due[2],-2);
+    var today=new Date(); today.setHours(0,0,0,0);
+    var dd=new Date(due[0],due[1],due[2]);
+    h+='<p>Twelve months from the last check is <b>'+say(due)+'</b>. The next check is due by then.</p>';
+    h+='<p>HSE says a check done up to 2 months before that day keeps the same deadline date. Two months before is <b>'+say(open)+'</b>, so starting to book visits from then leaves time for more than one try.</p>';
+    if(dd<today){h+='<p><b>That day has passed.</b> Keep trying, and keep the record of every attempt: it is what shows you took all reasonable steps.</p>';}
+  } else {
+    h+='<p>Add the day of the last check to see the dates.</p>';
+  }
+  if(n===0){h+='<p><b>Attempts: none yet.</b> Give notice of a visit in writing and keep a copy.</p>';}
+  else if(n===1){h+='<p><b>Attempts: one.</b> HSE recommends leaving a notice at the home saying an attempt was made, with your contact details, and writing to the tenant to explain that the check is a legal requirement and is for their own safety.</p>';}
+  else if(n===2){h+='<p><b>Attempts: two.</b> HSE says its inspectors will look for at least three attempts, including the notice and the letter. Offer the tenant the chance to arrange their own appointment.</p>';}
+  else {h+='<p><b>Attempts: three or more.</b> That is the number HSE says its inspectors will look for, as long as they include the notice and the letter. HSE says it would in the end be for a court to decide whether what you did was reasonable. Do not use force. Keep every record, and get legal advice on what to do next.</p>';}
+  h+='<p>The dates are our own sum from the 12 months and 2 months HSE gives. Not legal advice.</p>';
+  $('gaout').innerHTML='<div class="result">'+h+'</div>';
+  $('gaout').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>The duty stays yours</h2>
+<ul>
+<li>The Gas Safety (Installation and Use) Regulations 1998 say a landlord must have each gas appliance and flue checked for safety "at intervals of not more than 12 months since it was last checked for safety".</li>
+<li>HSE says the check must be done by a Gas Safe registered engineer.</li>
+<li>Regulation 36 says that nothing a tenant does or agrees to do counts when deciding whether the landlord has met the duty, "(except in so far as it relates to access to that gas fitting or flue for the purposes of such maintenance or checking)". So access is the one place where what the tenant does matters.</li>
+<li>For the full timetable of gas and electrical checks, see <a href="../landlord-gas-and-electrical-safety/">gas and electrical safety</a>.</li>
+</ul>
+
+<h2>What you must never do</h2>
+<ul>
+<li>HSE says: "You must not use force to enter the property."</li>
+<li>We read that as: no letting yourself in against the tenant's wishes and no changing locks to get the engineer in. See <a href="../landlord-access-to-property/">entering the home you let</a> and <a href="../illegal-eviction-and-harassment-landlord/">illegal eviction and harassment</a>.</li>
+</ul>
+
+<h2>What HSE expects you to do</h2>
+<p>HSE says: "A landlord has to show that they took all reasonable steps to comply with the law." It recommends these actions:</p>
+<ul>
+<li>"leave the tenant a notice stating that an attempt was made to complete the gas safety check" and give your contact details;</li>
+<li>"write to the tenant explaining that a safety check is a legal requirement" and that it is for the tenant's own safety;</li>
+<li>"Give the tenant the opportunity to arrange their own appointment".</li>
+</ul>
+<ul>
+<li><b>How many tries.</b> HSE's questions and answers for landlords say: "HSE inspectors will look for at least three attempts to complete the gas safety check, including the above suggestions". Its page on dealing with tenants says "repeated attempts" and gives no number.</li>
+<li><b>Keep a record.</b> HSE "strongly advises that a record be kept of all correspondence with the tenants".</li>
+<li><b>Who decides.</b> HSE says: "It would ultimately be for a court to decide if the action taken was reasonable depending upon the individual circumstances".</li>
+</ul>
+
+<h2>The tenancy agreement</h2>
+<ul>
+<li>HSE says: "The contract you make with your tenant should allow you access for any maintenance or safety check work that needs to be done."</li>
+<li>It also says: "It is a good idea to include arrangements for access in the tenancy agreement."</li>
+<li>A clause does not let you force your way in. HSE's line on force has no exception for what the agreement says.</li>
+</ul>
+
+<h2>Start early: the 2 months rule</h2>
+<ul>
+<li>HSE says that since 2018 a landlord can have the check carried out "up to 2 months before the date the check needs to be carried out but still retain the original deadline date".</li>
+<li>So booking the first visit about two months before the deadline costs nothing, and leaves room for a second and third try before the date passes. That is our own suggestion, not HSE's.</li>
+</ul>
+
+<h2>Once the check is done</h2>
+<ul>
+<li>HSE says you must "issue a copy to each existing tenant within 28 days of the check being completed" and "issue a copy to any new tenants before they move in".</li>
+<li>HSE says: "You must keep a record of the safety check for 2 years". The regulations put it another way: the record is kept "until there have been two further checks of the appliance or flue under this paragraph".</li>
+</ul>
+
+<h2>A simple way to do it</h2>
+<ul>
+<li>About two months before the deadline, write to the tenant with a day and a time, and offer to change it.</li>
+<li>If nobody is in, leave a dated note at the home with your phone number and take a photo of it.</li>
+<li>Write again. Say the check is a legal requirement and is for their safety, and ask them to ring the engineer to pick their own time.</li>
+<li>Try at least three times, on different days and at different times of day.</li>
+<li>Keep one list: the date of each letter, text, call and visit, what happened, and the engineer's own note of a missed visit.</li>
+<li>If you still cannot get in, do not force entry. Take legal advice.</li>
+</ul>
+<p>These steps are our own, built on what HSE recommends.</p>
+
+{shop.writing(SITE_ID, "../", "HSE recommends a notice left at the home, a letter to the tenant and a record of all correspondence, and its inspectors look for at least three attempts. The pack has no letter about gas access. Its record of how and when you gave a notice shows the kind of detail worth keeping for any notice or letter, and the key dates tracker holds the day each gas safety check is due for all your tenancies.", ["A record of how and when you gave a notice", "Key dates tracker for all your tenancies, in Excel"])}
+
+<h2>What the HSE pages do not say</h2>
+<ul>
+<li><b>What to do when every attempt fails.</b> They do not mention going to court for access, an injunction or cutting off the gas. They say only that a court would decide whether the landlord's actions were reasonable.</li>
+<li><b>A number of letters.</b> They give a number of attempts on one page (at least three) and none for letters or notices.</li>
+<li><b>How much notice to give for a visit.</b> For that, see <a href="../landlord-access-to-property/">entering the home you let</a>.</li>
+<li><b>A fixed penalty.</b> HSE's page says it gives gas safety a high priority and warns of "a substantial fine and/or a custodial sentence". It gives no figure.</li>
+<li><b>Ending the tenancy.</b> They say nothing about a tenant's refusal as a reason to ask for the home back. See <a href="../how-to-give-form-3a-notice/">how to give a Form 3A notice</a> for the reasons the law allows.</li>
+</ul>
+""",
+        "faq": [("Can a landlord force entry for a gas safety check?",
+                 "No. The Health and Safety Executive says a landlord must not use force to enter the property. It says the landlord has to show that they took all reasonable steps to comply with the law."),
+                ("How many times must a landlord try to get access for a gas safety check?",
+                 "HSE's questions and answers for landlords say its inspectors will look for at least three attempts to complete the gas safety check, including leaving a notice and writing to the tenant. It says it would ultimately be for a court to decide if the action taken was reasonable."),
+                ("What should a landlord do if a tenant refuses a gas safety check?",
+                 "HSE recommends leaving the tenant a notice that an attempt was made, with contact details, writing to explain that the check is a legal requirement and is for the tenant's own safety, and giving the tenant the opportunity to arrange their own appointment. It strongly advises keeping a record of all correspondence."),
+                ("Is the landlord still responsible if the tenant will not allow access?",
+                 "The duty to have the check done stays with the landlord. Regulation 36 of the Gas Safety (Installation and Use) Regulations 1998 says nothing done by a tenant counts in deciding whether the landlord has met the duty, except in so far as it relates to access for maintenance or checking."),
+                ("How early can a gas safety check be done?",
+                 "HSE says a landlord can have the yearly check carried out up to 2 months before the date it is due and still keep the original deadline date."),
+                ("Should the tenancy agreement mention access for gas checks?",
+                 "HSE says the contract with the tenant should allow access for any maintenance or safety check work, and that it is a good idea to include arrangements for access in the tenancy agreement.")],
+        "sources": [(SRC_HSE_GAS_FAQ, "HSE: Gas safety, landlords and letting agents (questions and answers)"),
+                    (SRC_HSE_GAS_TENANTS, "HSE: Dealing with tenants"),
+                    (SRC_GAS_REG_36, "legislation.gov.uk: Gas Safety (Installation and Use) Regulations 1998, regulation 36")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -7605,7 +7751,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"belongings-left-by-tenant/", "fit-for-human-habitation-landlord/", "disabled-tenants-reasonable-adjustments/", "data-protection-fee-for-landlords/", "recover-unpaid-rent-money-claim/", "subletting-and-assignment-landlord/", "when-a-tenant-dies-landlord/", "unfair-terms-tenancy-agreement/", "landlord-name-and-address-for-tenants/", "choosing-a-letting-agent/", "overcrowding-rented-home/", "possession-order-court-and-bailiffs/", "landlord-fines-and-banning-orders/", "selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"tenant-refusing-access-gas-safety-check/", "belongings-left-by-tenant/", "fit-for-human-habitation-landlord/", "disabled-tenants-reasonable-adjustments/", "data-protection-fee-for-landlords/", "recover-unpaid-rent-money-claim/", "subletting-and-assignment-landlord/", "when-a-tenant-dies-landlord/", "unfair-terms-tenancy-agreement/", "landlord-name-and-address-for-tenants/", "choosing-a-letting-agent/", "overcrowding-rented-home/", "possession-order-court-and-bailiffs/", "landlord-fines-and-banning-orders/", "selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

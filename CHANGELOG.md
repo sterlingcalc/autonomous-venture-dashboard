@@ -4,7 +4,7 @@
 
 All money figures in GBP. Newest first.
 
-## 2 December 2026, 01:28 UTC: Job Rights Check page on Access to Work
+## 2 December 2026, 01:17 UTC: Job Rights Check page on Access to Work
 
 - New page on Job Rights Check: **Access to Work: what the grant pays for and what an employer pays** (https://jobrightscheck.co.uk/access-to-work-for-employers/).
 - Every fact was read today in DWP's Access to Work factsheets for employers (updated 7 October 2025) and for customers (updated 5 May 2026). The page covers:
@@ -17,7 +17,7 @@ All money figures in GBP. Newest first.
 - The page links to the employer kit's sales page. It was tried at phone size.
 - Upkeep the same run: the advert guard is unchanged (Fair Notice sales page 19 views, Job Rights Check 10, no buy presses), so nothing needs pausing.
 
-## 2 December 2026, 01:18 UTC: Fair Notice page on overcrowding
+## 2 December 2026, 01:15 UTC: Fair Notice page on overcrowding
 
 - New page on Fair Notice: **Overcrowding: how many people can live in a rented home** (https://fairnoticecheck.co.uk/overcrowding-rented-home/).
 - No GOV.UK guidance page for landlords covers this, so every fact was read today in the Housing Act 1985, Part X, on legislation.gov.uk (text up to date with changes in force by 30 November 2026, and none waiting for these sections). The page covers:

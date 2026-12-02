@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 01:48 UTC: Job Rights Check page on employing family members
+
+- New page on Job Rights Check: **Employing family members: minimum wage, tax and the rules that still apply** (https://jobrightscheck.co.uk/employing-family-members/).
+- Read today on GOV.UK's "Employing family, young people and volunteers" and "Who gets the minimum wage", and on HMRC's manual page on family members (NMWM05160, updated 28 September 2026). The page covers:
+  - GOV.UK's five duties when you hire family: no special treatment, tax and National Insurance still paid, working time rules for younger relatives, insurance for young family members, and checking for a workplace pension;
+  - the minimum wage exception for family members living in the employer's home, in HMRC's words;
+  - that a limited company cannot use that exception, and that au pairs who are not family are entitled.
+- A checker says whether the minimum wage is likely due to a relative (our own reading, marked as ours).
+- Young workers were left out of this page because employing-young-workers-and-children/ already covers them.
+- The page links to the employer kit's sales page. It was tried at phone size.
+
 ## 2 December 2026, 01:46 UTC: Fair Notice page on getting unpaid rent back through the court
 
 - New page on Fair Notice: **Recovering unpaid rent: a court claim for money** (https://fairnoticecheck.co.uk/recover-unpaid-rent-money-claim/).

@@ -558,6 +558,7 @@ ALL_PAGES = [
     ("jury-service-and-time-off-for-public-duties/", "Jury service and public duties: what a small employer must allow"),
     ("time-off-for-training-and-study/", "Time off for training: who can ask, and what an employer must do"),
     ("employers-liability-insurance/", "Employers' liability insurance: what a small employer must have"),
+    ("employing-family-members/", "Employing family members: minimum wage, tax and the rules that still apply"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -8439,6 +8440,109 @@ guide("employers-liability-insurance/",
       sources_html=(f'<p>Sources: GOV.UK\'s <a href="{SRC["govuk_el"]}" rel="noopener">employers\' liability insurance</a> and '
                     f'<a href="{SRC["govuk_family_young"]}" rel="noopener">employing family, young people and volunteers</a>. Checked on {EL_CHECKED}.</p>'))
 
+# ----- Guide: employing family members, for small employers -----
+# Facts: GOV.UK's "Employing family, young people and volunteers", "Who gets the minimum wage" and
+# "Employers' liability insurance", and HMRC's manual page NMWM05160, read on 2 December 2026.
+# The checker is our own reading.
+FM_CHECKED = "2 December 2026"
+FM_JS = """
+(function(){
+var $=function(i){return document.getElementById(i);};
+$('fmgo').addEventListener('click',function(){
+  var co=$('fmco').value, home=$('fmhome').value, h;
+  if(co==='yes'){h='<p><b>Minimum wage: likely due.</b> HMRC\\'s manual says a limited company cannot be considered to have a family, to be a member of a family or to own a family home.</p>';}
+  else if(home==='no'){h='<p><b>Minimum wage: likely due.</b> GOV.UK\\'s list of people not entitled names family members of the employer living in the employer\\'s home. A relative who does not live with you is not in that group.</p>';}
+  else{h='<p><b>Minimum wage: may not be due.</b> GOV.UK lists family members of the employer living in the employer\\'s home as not entitled. HMRC\\'s manual says this covers a family member living at the family home and taking part in running the family business. If they do not share in family life, get advice.</p>';}
+  h+='<p><b>Either way</b>, GOV.UK says you must make sure tax and National Insurance are still paid, avoid special treatment in pay, promotion and working conditions, and check whether you need to give them a workplace pension.</p>';
+  h+='<p>Our own reading of GOV.UK and HMRC. Not legal or tax advice.</p>';
+  $('fmout').innerHTML='<div class="result">'+h+'</div>';
+  $('fmout').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+"""
+g_fm = f"""
+<h1>Employing family members: minimum wage, tax and the rules that still apply</h1>
+<p class="lead">Taking on a husband, wife, child or other relative does not take you outside employment law. GOV.UK lists what you must still do, and the minimum wage has one narrow exception for family members who live in your home. This page sets out what GOV.UK and HMRC say, with a checker.</p>
+<dl class="facts">
+<div><dt>Tax and National Insurance</dt><dd>Must still be paid</dd></div>
+<div><dt>Pay and conditions</dt><dd>No special treatment</dd></div>
+<div><dt>Minimum wage</dt><dd>Not for family living in your home, in some cases</dd></div>
+<div><dt>Limited company</dt><dd>Cannot use the family exception</dd></div>
+</dl>
+
+{shop.try_line(SITE_ID, "../")}
+
+<h2>What GOV.UK says you must do</h2>
+<p>GOV.UK says: "If you hire family members you must:"</p>
+<ul>
+<li>"avoid special treatment in terms of pay, promotion and working conditions"</li>
+<li>"make sure tax and National Insurance contributions are still paid"</li>
+<li>"follow working time regulations for younger family members" (see <a href="../employing-young-workers-and-children/">employing young workers and children</a>)</li>
+<li>"have employer’s liability insurance that covers any young family members" (see <a href="../employers-liability-insurance/">employers' liability insurance</a>)</li>
+<li>"check if you need to provide them with a workplace pension scheme" (see <a href="../workplace-pensions-for-small-employers/">workplace pensions</a>)</li>
+</ul>
+
+<h2>The minimum wage</h2>
+<ul>
+<li>GOV.UK's list of people "Not entitled to the minimum wage" includes "family members of the employer living in the employer’s home".</li>
+<li>HMRC's manual says: "A family member living at home as part of the family and helping out with family chores does not qualify for the minimum wage."</li>
+<li>It also says "work carried out by a family member, living at the family home of the employer and participating in the running of the family business, falls outside the National Minimum Wage provisions."</li>
+<li>It does not cover a company: "A limited company is a legal entity in its own right and cannot be considered to have a family, to be a member of a family or to own a family home."</li>
+<li>Someone who is not family but lives with you as one of the family is different: GOV.UK says they are entitled, "for example au pairs". See the <a href="../minimum-wage-checker/">minimum wage checker</a>.</li>
+</ul>
+
+<div class="card" id="fm-tool">
+<h2 style="margin-top:0">Is minimum wage due to my relative?</h2>
+<label for="fmco">Is the employer a limited company?</label>
+<select id="fmco"><option value="no">No, I employ them myself (sole trader or partnership)</option><option value="yes">Yes, a limited company employs them</option></select>
+<label for="fmhome">Does the relative live in your home?</label>
+<select id="fmhome"><option value="yes">Yes</option><option value="no">No</option></select>
+<button id="fmgo" type="button">Check</button>
+<div id="fmout" aria-live="polite"></div>
+</div>
+
+<h2>Employers' liability insurance</h2>
+<ul>
+<li>GOV.UK's insurance page says you do not need it if you only employ a family member. The family page above says you must have cover for any young family members. See <a href="../employers-liability-insurance/">employers' liability insurance</a> for both.</li>
+</ul>
+
+<h2>Our own tips</h2>
+<p>These are our own suggestions, not from an official page.</p>
+<ol>
+<li>Give a relative the same written terms you would give anyone else, with their start date.</li>
+<li>Pay through payroll like any other employee, and keep a record of hours.</li>
+<li>If you are unsure whether the minimum wage exception fits, pay at least the minimum wage.</li>
+</ol>
+
+{shop.writing(SITE_ID, "../", "A relative is still an employee, with the same start date rules as anyone else. The kit's start dates tracker and probation plan work for family members too.", ["Staff start dates tracker in Excel: who is protected, and from when", "Probation plan for a new starter"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>Which relatives count as family.</b> The pages we read do not list them for the minimum wage exception.</li>
+<li><b>Partnerships and families who do not share in family life.</b> HMRC's manual links to further pages on these, which we have not read.</li>
+</ul>
+"""
+faq_fm = [
+    ("Do I have to pay family members the minimum wage?",
+     "GOV.UK lists family members of the employer living in the employer's home as not entitled. A relative who does not live with you, or who is employed by a limited company, is not covered by that exception."),
+    ("Can a limited company use the family member exception?",
+     "No. HMRC's manual says a limited company cannot be considered to have a family, to be a member of a family or to own a family home."),
+    ("Do I need to pay tax and National Insurance for family members?",
+     "GOV.UK says that if you hire family members you must make sure tax and National Insurance contributions are still paid."),
+    ("Can I pay a family member more or give them better conditions?",
+     "GOV.UK says that if you hire family members you must avoid special treatment in terms of pay, promotion and working conditions."),
+    ("Do family members need a workplace pension?",
+     "GOV.UK says to check if you need to provide them with a workplace pension scheme."),
+]
+guide("employing-family-members/",
+      "Employing family members: minimum wage, tax and the rules that still apply",
+      "For small employers: what GOV.UK and HMRC say about employing family members: no special treatment, tax and National Insurance still paid, working time rules for younger relatives, insurance, pensions, and the narrow minimum wage exception for family living in your home that a limited company cannot use. With a checker.",
+      g_fm, faq_fm, [], FM_JS, checked=FM_CHECKED,
+      sources_html=(f'<p>Sources: GOV.UK\'s <a href="{SRC["govuk_family_young"]}" rel="noopener">employing family, young people and volunteers</a>, '
+                    f'<a href="{SRC["govuk_nmw_who"]}" rel="noopener">who gets the minimum wage</a> and '
+                    f'<a href="{SRC["govuk_el"]}" rel="noopener">employers\' liability insurance</a>, and HMRC\'s '
+                    f'<a href="{SRC["hmrc_nmwm05160"]}" rel="noopener">manual page on family members</a> (updated 28 September 2026). Checked on {FM_CHECKED}.</p>'))
+
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
 # procedures, three parts of the Acas step-by-step guide, the Acas pages about the updated Code, and four GOV.UK pages.
@@ -13871,6 +13975,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="employing-family-members/"><b>Employing family members</b>What still applies when you take on a relative, and the narrow minimum wage exception for family living in your home. With a checker.</a>
 <a href="employers-liability-insurance/"><b>Employers' liability insurance</b>Needed from your first employee: at least £5 million of cover, the £2,500 a day fine, the certificate, and the family exemption. With a checker.</a>
 <a href="time-off-for-training-and-study/"><b>Time off for training</b>Who has the right to ask (250 or more staff), the 28-day reply, the reasons to refuse, pay and appeals. With a checker.</a>
 <a href="jury-service-and-time-off-for-public-duties/"><b>Jury service and public duties</b>You must allow jury service but need not pay; the court's loss of earnings limits, and time off for magistrates and councillors. With a calculator.</a>

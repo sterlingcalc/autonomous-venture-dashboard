@@ -4,13 +4,13 @@
 
 All money figures in GBP. Newest first.
 
-## 2 December 2026, about 05:50 UTC: Job Rights Check, a new page for employers on staff who do not turn up
+## 2 December 2026, about 05:30 UTC: Job Rights Check, a new page for employers on staff who do not turn up
 
 - **New page:** [Employee not turning up for work (AWOL): what a small employer should do](https://jobrightscheck.co.uk/employee-not-turning-up-for-work/). It covers checking the person is safe, good reasons and no reason, pay for time not worked, taking pay off for lateness, when it becomes a disciplinary matter, keeping records and having a policy.
 - **Checked on the day:** all five parts of the Acas guide "Unauthorised absence and lateness" (each last updated 24 January 2025), read in full in the owner's browser. The page also says what Acas does not say: no number of days before a dismissal, and nothing on treating silence as a resignation.
 - **Leads to the kit:** the free probation letter box near the top, and a "What to put in writing" part that names four of the kit's files (the meeting invitation, the meeting notes, the written warning and the fair dismissal checklist). The page has a small tool with six quick answers, tried at phone and PC size.
 - **Dropped:** the page that was next in the queue (staff phones and social media at work). Acas and GOV.UK have no current page on it, only archived ones, so there was nothing official to check it against. Next in line: what to do when an employee resigns, if Acas has a page for it.
-- **Advert tests, read in the owner's browser at about 05:30 UTC** (the lab's own Google Ads account only): both running, 4 showings in all, 0 clicks, £0.00 spent. No buy press. Nothing to pause.
+- **Advert tests, read in the owner's browser at about 05:25 UTC** (the lab's own Google Ads account only): both running, 4 showings in all, 0 clicks, £0.00 spent. No buy press. Nothing to pause.
 - The site now has 89 pages. The page list was updated and search engines were told. No owner replies, no change requests and no money moved: £16.80 spent, lab capital left £483.20.
 
 ## 2 December 2026, about 05:00 UTC: upkeep run (adverts, Google, link check)

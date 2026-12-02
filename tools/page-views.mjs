@@ -196,7 +196,14 @@ async function main() {
       presses.push({ key, what: String(what), count: await readCounterPatiently(service, site.space, key) });
       await sleep(PAUSE_MS);
     }
-    const salesPage = shop[id] && typeof shop[id].folder === "string" && shop[id].pay_link ? shop[id].folder : "";
+    let salesPage = shop[id] && typeof shop[id].folder === "string" && shop[id].pay_link ? shop[id].folder : "";
+    // A business whose pack is not in tools/shop.config.json names its sales page and its own settings file
+    // in tools/page-views.config.json ("sales_page", "pack_settings"). It counts once that file has a pay link.
+    if (!salesPage && typeof site.sales_page === "string" && site.sales_page) {
+      let pack = {};
+      try { pack = JSON.parse(await readFile(path.join(ROOT, "tools", path.basename(String(site.pack_settings || ""))), "utf8")); } catch { pack = {}; }
+      if (pack.pay_link) salesPage = site.sales_page;
+    }
     summaries[id] = summarise(counts, new Date(), presses, salesPage);
     console.log(`${id}: ${summaries[id].visitors} across ${Object.keys(counts).length} pages.`);
     for (const p of summaries[id].page_views.top) console.log(`  ${p.page}: ${p.views}`);

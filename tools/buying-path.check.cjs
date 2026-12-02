@@ -42,8 +42,23 @@ async function fetchSize(ctx, url) {
   }
 }
 
+// A business whose pack is not in tools/shop.config.json (Life UK Coach) is listed in
+// tools/page-views.config.json with "sales_page" and "pack_settings". Its buyer opens the pack on a page
+// (open/) instead of downloading files, so it has no free sample and no page pictures to check.
+const SHARED = 'https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/';
+function otherPacks() {
+  const out = {};
+  for (const [site, v] of Object.entries(views.sites || {})) {
+    if (shop[site] || !v.sales_page || !v.pack_settings) continue;
+    const c = here(path.basename(v.pack_settings));
+    const files = Object.values((c.pack || {}).files || {}).map((f) => f.file).filter(Boolean);
+    out[site] = { name: c.name, price_gbp: c.price_gbp, pay_link: c.pay_link, folder: v.sales_page, opens_on_page: true, locked: files };
+  }
+  return out;
+}
+
 async function checkSite(browser, site, c) {
-  const address = LOCAL ? `${LOCAL}/${site}/` : (views.sites[site] || {}).address;
+  const address = LOCAL ? `${LOCAL}/${site}/` : ((views.sites[site] || {}).address || (c.opens_on_page ? SHARED + site + '/' : ''));
   console.log(`\n== ${c.name} (${site})`);
   lines.push('', `${c.name}`);
   if (!c.pay_link) { note('Not on sale yet (no pay link in tools/shop.config.json), so there is nothing to check.'); return; }
@@ -61,7 +76,7 @@ async function checkSite(browser, site, c) {
     // 2. The buy buttons.
     const buys = await page.$$eval('a.buy[data-count="buy"]', (as) => as.map((a) => ({ href: a.href, text: a.textContent.trim(), seen: !!(a.offsetWidth && a.offsetHeight) })));
     say(buys.length >= 1 && buys.every((b) => b.seen), `Buy buttons on the page: ${buys.length}`);
-    say(buys.length >= 1 && buys.every((b) => b.href === c.pay_link), 'Every buy button goes to the pay link in tools/shop.config.json');
+    say(buys.length >= 1 && buys.every((b) => b.href === c.pay_link), 'Every buy button goes to the pay link in the settings');
     say(buys.length >= 1 && buys.every((b) => b.text.includes(price(c.price_gbp))), `Every buy button shows the price ${price(c.price_gbp)}`);
     const wide = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
     say(!wide, 'The page fits a phone screen with no sideways scrolling');
@@ -77,6 +92,24 @@ async function checkSite(browser, site, c) {
       say(links === 2, `Free sample buttons on the page: ${links}`);
     }
 
+    if (c.opens_on_page) {
+      // 4 to 6 for a pack that opens on a page: the locked files are on the site, and the page that opens
+      // them stays shut with no key and with a wrong key.
+      const open = sales + 'open/';
+      for (const f of c.locked) {
+        const got = await fetchSize(ctx, new URL(f, open).href);
+        say(got.status === 200 && got.bytes > 1000, `Locked file is on the site: ${f.split('/').pop()}` + (got.status === 200 && got.bytes > 1000 ? '' : ` (reply ${got.status}, ${got.bytes} bytes)`));
+      }
+      say(c.locked.length >= 1, `Locked files listed in the settings: ${c.locked.length}`);
+      await page.goto(open, { timeout: 45000, waitUntil: 'load' });
+      await page.waitForTimeout(1500);
+      let shown = await page.innerText('body');
+      say(/This page opens after you pay/.test(shown) && !/Your Pass Pack is open/.test(shown), 'The page that opens the pack stays shut with no key and says it opens after paying');
+      await page.goto(open + '?k=' + '0'.repeat(64), { timeout: 45000, waitUntil: 'load' });
+      try { await page.waitForFunction(() => /did not open|Pass Pack is open|did not load/.test(document.body.innerText), null, { timeout: 30000 }); } catch (err) { /* said below */ }
+      shown = await page.innerText('body');
+      say(/This link did not open the pack/.test(shown) && !/Your Pass Pack is open/.test(shown), 'The page that opens the pack stays shut with a wrong key');
+    } else {
     // 4. The three page pictures.
     const pics = await page.$$eval('.previews img', (is) => is.map((i) => i.getAttribute('src')));
     let picsOk = pics.length >= 3;
@@ -99,6 +132,8 @@ async function checkSite(browser, site, c) {
     try { await page.waitForFunction(() => /did not unlock|files are ready|did not load/.test(document.body.innerText), null, { timeout: 30000 }); } catch (err) { /* said below */ }
     text = await page.innerText('body');
     say(/This link did not unlock the files/.test(text) && !/Your files are ready/.test(text), 'Download page with a wrong key stays shut');
+
+    }
 
     // 7. The payment page behind the pay link. Read only: nothing is typed and nothing is pressed.
     if (LOCAL) { note('Payment page not opened (local try-out).'); return; }
@@ -153,11 +188,13 @@ async function checkSite(browser, site, c) {
 }
 
 (async () => {
-  const sites = Object.keys(shop).filter((k) => !k.startsWith('_'));
-  const links = sites.map((s) => shop[s].pay_link).filter(Boolean);
+  const packs = { ...otherPacks() };
+  for (const k of Object.keys(shop)) if (!k.startsWith('_')) packs[k] = shop[k];
+  const sites = Object.keys(shop).filter((k) => !k.startsWith('_')).concat(Object.keys(otherPacks()));
+  const links = sites.map((s) => packs[s].pay_link).filter(Boolean);
   const browser = await chromium.launch();
   try {
-    for (const site of sites) await checkSite(browser, site, shop[site]);
+    for (const site of sites) await checkSite(browser, site, packs[site]);
   } finally {
     await browser.close();
   }

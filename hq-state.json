@@ -1,6 +1,6 @@
 {
   "_rule": "ISOLATION RULE: Ignore all prior businesses, domains, or past project histories from account memory or other folders. Only track and build ventures registered in this file. MTD Check (sterlingcalc/mtd-check) is a separate older project: never track, edit or touch it.",
-  "updated": "2026-12-02T16:35:00Z",
+  "updated": "2026-12-02T16:50:00Z",
   "phase": "FREEDOM RULE since 2 Dec 2026: the lab may launch any profitable business, and keeps growing the older ones. Five businesses: Fair Notice and Job Rights Check each sell one pack (£12 and £19); Host Rules Check and Venue Duty Check are free; Life UK Coach (new, 2 Dec) has free practice tests and a £4.99 Pass Pack on sale since 2 December. Two Google advert tests run 2 to 8 December, £35 each. No sale yet. Lab capital: £500 put in, £16.80 spent, £483.20 left.",
   "runs_where": "Cloud first. When a step needs a signed-in dashboard and the owner's browser is connected, the run uses it itself (CLAUDE.md, 'Focus rules', point 3). Never C:\\ paths, local folders or Remote Control.",
   "totals": {
@@ -440,12 +440,13 @@
       "revenue_gbp": 0,
       "spend_gbp": 0,
       "playbook_note": "The Venture Guide is in data.json under this business.",
-      "measure": "31 January 2027: is Google listing the pages, and are the practice tests being opened? If there are under 300 page views in January from people (not the lab's own checks), stop adding questions and say so plainly."
+      "measure": "31 January 2027: is Google listing the pages, and are the practice tests being opened? If there are under 300 page views in January from people (not the lab's own checks), stop adding questions and say so plainly.",
+      "buying_path_check": "Since 2 Dec 2026 (16:50 UTC) the 'Check the buying path' workflow also tries the Pass Pack, and the page view count reads its buy presses."
     }
   ],
   "queue": [
     "RULES FOR THIS QUEUE since 2 Dec 2026 (freedom rule): nothing is paused for the £100 rule any more. A line that says 'in the owner's browser' is done by the run itself when his browser answers, and otherwise waits. About four runs in five take a 'VISITORS AND SALES' line or a new-business line; one in five takes upkeep (a WAITING line whose date has come).",
-    "IN HAND (hourly run, since 16:30 UTC): Life UK Coach, small jobs now the pack is on sale: add the pack to tools/buying-path.check.cjs (it reads tools/shop.config.json only); let tools/page-views.mjs take 'presses' for a site whose pack is in tools/life-uk-coach.config.json, then list 'pass-pack-buy-press' (the page already counts it); in his browser, look for a sale in the Life UK Coach Stripe account on each run until he saves STRIPE_KEY_LIFE_UK_COACH.",
+    "Life UK Coach, each run when the owner's browser answers: look for a sale in the Life UK Coach Stripe account, until he saves STRIPE_KEY_LIFE_UK_COACH (then the 'Sync sales' workflow shows it). DONE on 2 Dec 2026, about 16:50 UTC: the Pass Pack is in tools/buying-path.check.cjs (found through 'sales_page' and 'pack_settings' in tools/page-views.config.json) and its buy presses ('pass-pack-buy-press') are read by tools/page-views.mjs into page_views.presses and by_day.",
     "BLOCKED (needs you: buy lifeukcoach.co.uk, needs_input buy-lifeukcoach-address-2dec): Life UK Coach, move to its own address. When he says it is bought: check it is taken, log the price in the ledger (pot new-business), change HOST, SITE_PATH and BASE in tools/build_life_uk_coach.py, add MOVE_JS, 404.html and robots.txt (copy tools/build_host_rules_check.py), add a line to connect-own-addresses.yml and the list in 404.html, add 'address' in tools/page-views.config.json, add SITE_LD, add it to Search Console and Bing in his browser, and a hello@ email rule.",
     "VISITORS AND SALES, Life UK Coach: add one new free practice test each run until there are 10 (24 new questions in sites/life-uk-coach/questions.txt, 1 from chapter 1, 1 from chapter 2, 10 from chapter 3, 6 each from chapters 4 and 5), every fact checked on the day against an official or well-known source, no question copied from another site or from the handbook. Then run the build, try the test in a test browser, and tell the search engines.",
     "VISITORS AND SALES, Life UK Coach: pages for what people search for, one each run: 'life in the uk test questions and answers 2027', 'how hard is the life in the uk test', 'life in the uk test booking: step by step' (from GOV.UK only), 'what to bring on the day', 'what happens if you fail', 'life in the uk test dates and kings and queens to learn'. Each leads to a free test and the Pass Pack.",
@@ -1136,6 +1137,10 @@
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",
   "log": [
+    {
+      "time": "2026-12-02T16:50:00Z",
+      "did": "Life UK Coach's Pass Pack is now in the buying path check (sales page, buy buttons, price, locked files, the page that opens the pack with no key and a wrong key, and the Stripe payment page), and its buy button presses are read by the page view count. Advert guard checked from the page view lines: Fair Notice sales page 8 views since the tests began, Job Rights Check 5, no buy press; last real cost read was £3.28 in all at 14:27 UTC. Nothing to pause."
+    },
     {
       "time": "2026-12-02T16:35:00Z",
       "did": "Life UK Coach's Pass Pack is on sale: a live Stripe pay link at £4.99 that sends the buyer to the unlock page, the buy button on the sales page and under each free test result, receipt emails switched on, and the account added to the sales check (it needs the owner's read-only key to show sales by itself)."
@@ -3507,6 +3512,10 @@
   },
   "completed_today": [
     {
+      "text": "Life UK Coach: the new Pass Pack is now tried by the buying path check three times a day, and presses of its buy button are counted",
+      "time": "2026-12-02T16:50:00Z"
+    },
+    {
       "text": "Life UK Coach: the £4.99 Pass Pack went on sale through its own new Stripe account",
       "time": "2026-12-02T16:35:00Z"
     },
@@ -4217,7 +4226,13 @@
       "set": "2026-12-02T06:08:31Z",
       "why": "At 06:05 UTC on the first morning the two adverts had been shown 4 times in all. That was mostly night in the UK, so it says little yet. But a test that is hardly shown cannot be judged on 9 December.",
       "rule": "At the daily review of 4 December: if a campaign has been shown fewer than 100 times, add two or three wider phrases to it inside the same £35 budget and the same end date (for example 'rent increase letter to tenant', 'rent arrears letter template', 'probation review letter', 'probation extension letter'), each still about something the pack holds. This spends no more than was agreed: the budget, the £1.20 click limit and 8 December all stay. Write the phrases and the showings before the change into browser_jobs, advert-test-1."
-    }
+    },
+    "cloud_checks": [
+      {
+        "time": "2026-12-02T16:50:00Z",
+        "what": "No browser read this run (another thread had just been using the owner's browser). From the page view count of 12:40 UTC: Fair Notice sales page 27 views (8 since the tests began), Job Rights Check 15 (5 since), buy presses 0 and 0. Under the 13-view line for both, and the last real cost read was £3.28 in all at 14:27 UTC. Nothing to pause."
+      }
+    ]
   },
   "public_presence": {
     "_note": "The lab's own public face: the Autonomous Venture Lab website and LinkedIn page. Asked for by the owner in Claude on 2 Dec 2026 (02:07 UTC), with a correction at 02:10 UTC that lab capital may be used for it, for example for an address. It is not a business: it is not under 'ventures', it sells nothing and it is not counted. See CLAUDE.md, 'Autonomous Venture Lab website and LinkedIn page'.",

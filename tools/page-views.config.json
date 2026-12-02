@@ -1,5 +1,5 @@
 {
-  "_note": "Which businesses have their page views counted, and the name of each one's set of counters on Abacus (abacus.jasoncameron.dev), a free counting service that needs no account. The name must match COUNT_SPACE in that site's build script. 'address' is the site's own website address, as its sitemap.xml lists the pages (leave it out for a site still on the shared free address). The counter names are public (they are in the page code), so anyone could add to them: treat the totals as a rough guide. 'presses' lists extra counters that are not pages: the buy button and the free sample on a sales page (tools/shop.py adds to them). They are shown apart and never added to the page views.",
+  "_note": "Which businesses have their page views counted, and the name of each one's set of counters on Abacus (abacus.jasoncameron.dev), a free counting service that needs no account. The name must match COUNT_SPACE in that site's build script. 'address' is the site's own website address, as its sitemap.xml lists the pages (leave it out for a site still on the shared free address). The counter names are public (they are in the page code), so anyone could add to them: treat the totals as a rough guide. 'presses' lists extra counters that are not pages: the buy button and the free sample on a sales page (tools/shop.py adds to them). They are shown apart and never added to the page views. A business whose pack is not in tools/shop.config.json (Life UK Coach) names its sales page folder in 'sales_page' and its own settings file in 'pack_settings'.",
   "service": "https://abacus.jasoncameron.dev",
   "sites": {
     "fair-notice": {
@@ -26,7 +26,12 @@
       "space": "venuedutycheck-uk"
     },
     "life-uk-coach": {
-      "space": "lifeukcoach-uk"
+      "space": "lifeukcoach-uk",
+      "sales_page": "pass-pack",
+      "pack_settings": "life-uk-coach.config.json",
+      "presses": {
+        "pass-pack-buy-press": "Buy button pressed on the sales page"
+      }
     }
   }
 }

@@ -129,6 +129,17 @@ test("each sales page counts presses under the names the settings file lists", a
   const shop = JSON.parse(await readFile(new URL("./shop.config.json", import.meta.url), "utf8"));
   for (const [id, site] of Object.entries(config.sites)) {
     // A site with nothing to sell has no sales page and must list no press counters.
+    if (!shop[id] && site.sales_page) {
+      // A pack that is not in tools/shop.config.json: its own sales page must count each press listed.
+      const page = await readFile(new URL(`../sites/${id}/${site.sales_page}/index.html`, import.meta.url), "utf8");
+      const listed = Object.keys(site.presses || {});
+      assert.ok(listed.length >= 1, id);
+      for (const key of listed) {
+        assert.match(key, /^[A-Za-z0-9_.-]{3,64}$/);
+        assert.ok(page.includes(`/hit/${site.space}/${key}'`), `${id}: the sales page does not count "${key}"`);
+      }
+      continue;
+    }
     if (!shop[id]) { assert.equal(Object.keys(site.presses || {}).length, 0, id); continue; }
     const html = await readFile(new URL(`../sites/${id}/${shop[id].folder}/index.html`, import.meta.url), "utf8");
     const keys = Object.keys(site.presses || {});

@@ -4,6 +4,15 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, about 16:35 UTC: the Life UK Coach Pass Pack is on sale
+
+- **On sale:** https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/life-uk-coach/pass-pack/ now has a buy button, £4.99, one payment. The free tests point to it after a result.
+- **How:** the owner said yes on a decision card to the run reading the pack's key. A live pay link was made in the new Life UK Coach Stripe account, set to send the buyer straight to the unlock page. The key is in that link's settings and the private project folder, and nowhere in this repository.
+- **Receipts:** emails for payments and refunds were switched on in the new account, because the pages tell buyers to reply to their receipt.
+- **Sales on the dashboard:** the account was added to the sales check under the secret name `STRIPE_KEY_LIFE_UK_COACH`. Until the owner saves that read-only key, the lab looks in Stripe when his laptop is on.
+- **Not proven:** no real payment has been made, so paying through to the unlock page is untried with real money. The buying path check does not cover this pack yet (it is in the queue).
+- **Money:** nothing moved. Ledger: £0.00 in, £16.80 out, lab capital left £483.20.
+
 ## 2 December 2026, about 16:25 UTC: Life UK Coach is live and has its Stripe account
 
 - **Live:** the owner said to go ahead, so pull request 8 was merged at 15:46 UTC. The site was seen live in his browser and the search engines were told about its pages.

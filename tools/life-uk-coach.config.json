@@ -2,7 +2,7 @@
   "_note": "Settings for Life UK Coach (tools/build_life_uk_coach.py). This file is public: never put a key here. 'pay_link' is the public Stripe pay link a buyer presses. While it is empty the sales page says the Pass Pack is not on sale yet and no buy button is shown. 'pack' is written by make_pass_pack.py, which is kept with the paid questions in the project's private folder (/mnt/project-files/life-uk-coach/build/). 'email' is the buyer contact address, once the site has an address of its own.",
   "name": "Pass Pack",
   "price_gbp": 4.99,
-  "pay_link": "",
+  "pay_link": "https://buy.stripe.com/cNi8wPbHV8lDexQdFU3Nm00",
   "email": "",
   "pack": {
     "tests": 7,

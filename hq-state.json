@@ -1,7 +1,7 @@
 {
   "_rule": "ISOLATION RULE: Ignore all prior businesses, domains, or past project histories from account memory or other folders. Only track and build ventures registered in this file. MTD Check (sterlingcalc/mtd-check) is a separate older project: never track, edit or touch it.",
-  "updated": "2026-12-02T16:25:00Z",
-  "phase": "FREEDOM RULE since 2 Dec 2026: the lab may launch any profitable business, and keeps growing the older ones. Five businesses: Fair Notice and Job Rights Check each sell one pack (£12 and £19); Host Rules Check and Venue Duty Check are free; Life UK Coach (new, 2 Dec) has free practice tests and a £4.99 Pass Pack that goes on sale when its Stripe account exists. Two Google advert tests run 2 to 8 December, £35 each. No sale yet. Lab capital: £500 put in, £16.80 spent, £483.20 left.",
+  "updated": "2026-12-02T16:35:00Z",
+  "phase": "FREEDOM RULE since 2 Dec 2026: the lab may launch any profitable business, and keeps growing the older ones. Five businesses: Fair Notice and Job Rights Check each sell one pack (£12 and £19); Host Rules Check and Venue Duty Check are free; Life UK Coach (new, 2 Dec) has free practice tests and a £4.99 Pass Pack on sale since 2 December. Two Google advert tests run 2 to 8 December, £35 each. No sale yet. Lab capital: £500 put in, £16.80 spent, £483.20 left.",
   "runs_where": "Cloud first. When a step needs a signed-in dashboard and the owner's browser is connected, the run uses it itself (CLAUDE.md, 'Focus rules', point 3). Never C:\\ paths, local folders or Remote Control.",
   "totals": {
     "profit_gbp": -16.8,
@@ -402,7 +402,7 @@
       "id": "life-uk-coach",
       "name": "Life UK Coach",
       "status": "Live",
-      "what": "Free practice tests for the Life in the UK test, which people must pass to settle in the UK or become British citizens. 86 pages: 3 full practice tests, 72 questions each with its own answer page, 5 study pages and 2 guides. A paid Pass Pack (£4.99, 7 more tests and 5 pages of revision notes) is built and locked, and goes on sale when its Stripe pay link exists. https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/life-uk-coach/",
+      "what": "Free practice tests for the Life in the UK test, which people must pass to settle in the UK or become British citizens. 86 pages: 3 full practice tests, 72 questions each with its own answer page, 5 study pages and 2 guides. A paid Pass Pack (£4.99, 7 more tests and 5 pages of revision notes) is on sale since 2 December 2026 through a Stripe pay link. https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/life-uk-coach/",
       "why_this": "Chosen on 2 Dec 2026 under the owner's freedom rule, after measuring demand for about 290 ideas (UK search counts and advert prices from DataForSEO). 'life in the uk test' has about 201,000 UK searches a month, 'life in the uk test practice' and '...questions' about 40,500 each, at about 65p a click with few advertisers. The lab's two packs are searched for 40 to 70 times a month, which is the plain reason they have no sale. About 3 in 4 people pass and each try costs £50, so people practise a lot. Turned down: Shopify apps (nobody finds a new one), safety paperwork packs (free and £10 AI rivals), tender alerts (about 50 searches a month), tax tools (the owner's older project's ground).",
       "risks": [
         "Many free practice sites already exist. The biggest gets about 243,000 visits a month from Google. Newer small ones (1,800 to 9,300 a month) do get listed.",
@@ -423,10 +423,13 @@
       "pack": {
         "name": "Pass Pack",
         "price_gbp": 4.99,
-        "on_sale": false,
-        "waiting_for": "The pay link. The Stripe account for Life UK Coach was made and activated in the owner's browser on 2 Dec 2026 (inside the lab's Stripe organisation, same owner details and payout bank as the other two, free fraud protection, no paid extras). The product 'Life UK Coach Pass Pack', £4.99 one-off, is in it. Still to do: a pay link whose after-payment address is the open page with the key. The run was not allowed to read the key out of keys.json, so the owner was asked.",
+        "on_sale": true,
+        "waiting_for": "Nothing. Stripe account made and activated on 2 Dec 2026 inside the lab's organisation; product 'Life UK Coach Pass Pack' £4.99 one-off; live pay link with 'Don't show confirmation page' sending the buyer to the open page with the key (the owner said yes on a decision card to the run reading the key); receipt emails for payments and refunds switched on; phone number not shown on receipts.",
         "private_folder": "/mnt/project-files/life-uk-coach/",
-        "key": "Under 'life-uk-coach' in /mnt/project-files/paid-packs/keys.json. Never anywhere else but the pay link's after-payment address in Stripe."
+        "key": "Under 'life-uk-coach' in /mnt/project-files/paid-packs/keys.json. Never anywhere else but the pay link's after-payment address in Stripe.",
+        "on_sale_since": "2026-12-02",
+        "pay_link": "https://buy.stripe.com/cNi8wPbHV8lDexQdFU3Nm00",
+        "not_proven": "No real payment yet, so paying through to the open page is untried with real money."
       },
       "own_address": {
         "name": "lifeukcoach.co.uk",
@@ -442,7 +445,7 @@
   ],
   "queue": [
     "RULES FOR THIS QUEUE since 2 Dec 2026 (freedom rule): nothing is paused for the £100 rule any more. A line that says 'in the owner's browser' is done by the run itself when his browser answers, and otherwise waits. About four runs in five take a 'VISITORS AND SALES' line or a new-business line; one in five takes upkeep (a WAITING line whose date has come).",
-    "BLOCKED (needs you: a yes in Claude to read the pack key, or paste it yourself): Life UK Coach, finish the pay link. The Stripe account and the £4.99 product exist. In his browser: Payment links, new link, product 'Life UK Coach Pass Pack', After payment, 'Don't show confirmation page', address = the open page with ?k= and the key from keys.json (never print the key). Then put the pay link into tools/life-uk-coach.config.json, run the build, add press counters, add the account to tools/sales-sync.config.json with a new secret name, try the unlock page, and add the pack to the buying path check.",
+    "Life UK Coach, small jobs now the pack is on sale: add the pack to tools/buying-path.check.cjs (it reads tools/shop.config.json only); let tools/page-views.mjs take 'presses' for a site whose pack is in tools/life-uk-coach.config.json, then list 'pass-pack-buy-press' (the page already counts it); in his browser, look for a sale in the Life UK Coach Stripe account on each run until he saves STRIPE_KEY_LIFE_UK_COACH.",
     "BLOCKED (needs you: buy lifeukcoach.co.uk, needs_input buy-lifeukcoach-address-2dec): Life UK Coach, move to its own address. When he says it is bought: check it is taken, log the price in the ledger (pot new-business), change HOST, SITE_PATH and BASE in tools/build_life_uk_coach.py, add MOVE_JS, 404.html and robots.txt (copy tools/build_host_rules_check.py), add a line to connect-own-addresses.yml and the list in 404.html, add 'address' in tools/page-views.config.json, add SITE_LD, add it to Search Console and Bing in his browser, and a hello@ email rule.",
     "VISITORS AND SALES, Life UK Coach: add one new free practice test each run until there are 10 (24 new questions in sites/life-uk-coach/questions.txt, 1 from chapter 1, 1 from chapter 2, 10 from chapter 3, 6 each from chapters 4 and 5), every fact checked on the day against an official or well-known source, no question copied from another site or from the handbook. Then run the build, try the test in a test browser, and tell the search engines.",
     "VISITORS AND SALES, Life UK Coach: pages for what people search for, one each run: 'life in the uk test questions and answers 2027', 'how hard is the life in the uk test', 'life in the uk test booking: step by step' (from GOV.UK only), 'what to bring on the day', 'what happens if you fail', 'life in the uk test dates and kings and queens to learn'. Each leads to a free test and the Pass Pack.",
@@ -1121,10 +1124,22 @@
       "answer": "again stopo asking me just get on with it",
       "acted_on": true,
       "done": "Stripe account for Life UK Coach made and activated in his browser; product made at £4.99."
+    },
+    {
+      "time": "2026-12-02T16:10:01Z",
+      "from": "claude",
+      "about": "life-uk-coach-read-pack-key",
+      "answer": "Chose 'Yes, read it and finish' on the decision card 'Allow me to read the Pass Pack unlock key and paste it into Stripe?'",
+      "acted_on": true,
+      "done": "Pay link made, buy button on."
     }
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",
   "log": [
+    {
+      "time": "2026-12-02T16:35:00Z",
+      "did": "Life UK Coach's Pass Pack is on sale: a live Stripe pay link at £4.99 that sends the buyer to the unlock page, the buy button on the sales page and under each free test result, receipt emails switched on, and the account added to the sales check (it needs the owner's read-only key to show sales by itself)."
+    },
     {
       "time": "2026-12-02T16:25:00Z",
       "did": "Life UK Coach went live (pull request 8 merged at 15:46 UTC, seen in the owner's browser, search engines told). A Stripe account for it was made and activated in his browser inside the lab's organisation, and the product 'Life UK Coach Pass Pack' (£4.99, one payment) was made. The pay link is not finished: the run was not allowed to read the pack key, so the buy button is still off."
@@ -3491,6 +3506,10 @@
     "a_run_that_stalled": "The hourly run of 13:22 UTC on 1 Dec 2026 was cut off for four and a half hours with a village halls page half built. Another run built that page in the meantime, so the stalled run threw its own copy away and kept only the facts the live pages did not have."
   },
   "completed_today": [
+    {
+      "text": "Life UK Coach: the £4.99 Pass Pack went on sale through its own new Stripe account",
+      "time": "2026-12-02T16:35:00Z"
+    },
     {
       "text": "New business launched: Life UK Coach, free practice tests for the Life in the UK test (86 pages), with a £4.99 Pass Pack built and waiting for a Stripe account",
       "time": "2026-12-02T16:20:00Z"

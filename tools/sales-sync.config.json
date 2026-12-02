@@ -15,6 +15,10 @@
     {
       "secret": "STRIPE_KEY_JOB_RIGHTS_CHECK",
       "venture": "Job Rights Check"
+    },
+    {
+      "secret": "STRIPE_KEY_LIFE_UK_COACH",
+      "venture": "Life UK Coach"
     }
   ]
 }

@@ -1,10 +1,14 @@
 {
   "ui_version": 26,
-  "last_updated": "2026-12-02T16:25:00Z",
+  "last_updated": "2026-12-02T16:35:00Z",
   "total_profit_gbp": -16.8,
   "active_streams": 0,
   "working_on_now": "New on 2 December: Life UK Coach, free practice tests for the Life in the UK test. It was picked because about 201,000 people a month search for the test in the UK, against 40 to 70 for what the two packs cover. A £4.99 Pass Pack is built and waits for a Stripe account. Morning review, 2 December. No sale yet: money earned £0.00, £16.80 spent on four website addresses, lab capital left £483.20. Pages opened so far: Fair Notice 279, Job Rights Check 261, Host Rules Check 173, Venue Duty Check 23. The two sales pages have been opened 24 and 14 times, mostly by the lab's own checks as far as can be told, and the buy button has not been pressed. The two Google adverts began today: shown 4 times by 6am, no clicks, £0.00 spent, nothing to pause. Google and Bing do not yet show which searches bring people, so the main gap is visitors, not the sales pages. Today's work: new pages for three things people search for (withdrawing a job offer, pay in lieu of notice, belongings a tenant leaves behind), and a clear 'start here' box for landlords and employers on the two home pages. Each selling site needs £104.20 more profit to reach £100, so no new ventures. Nothing waits on you.",
   "completed_today": [
+    {
+      "text": "Life UK Coach: the £4.99 Pass Pack went on sale through its own new Stripe account",
+      "time": "2026-12-02T16:35:00Z"
+    },
     {
       "text": "New business launched: Life UK Coach, free practice tests for the Life in the UK test (86 pages), with a £4.99 Pass Pack built and waiting for a Stripe account",
       "time": "2026-12-02T16:20:00Z"
@@ -2722,16 +2726,16 @@
       "id": "life-uk-coach",
       "name": "Life UK Coach",
       "status": "Live",
-      "what": "Free practice tests for the Life in the UK test, which people must pass to settle in the UK or become British citizens. 86 pages: 3 full practice tests, 72 questions each with its own answer page, 5 study pages and 2 guides. A paid Pass Pack (£4.99, 7 more tests and 5 pages of revision notes) is built and locked, and goes on sale when its Stripe pay link exists. https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/life-uk-coach/",
+      "what": "Free practice tests for the Life in the UK test, which people must pass to settle in the UK or become British citizens. 86 pages: 3 full practice tests, 72 questions each with its own answer page, 5 study pages and 2 guides. A paid Pass Pack (£4.99, 7 more tests and 5 pages of revision notes) is on sale since 2 December 2026 through a Stripe pay link. https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/life-uk-coach/",
       "leads": 0,
       "revenue_gbp": 0,
-      "next_step": "Live since 2 December 2026. Its Stripe account is made and working. Next: finish the pay link so the £4.99 Pass Pack can go on sale, an address of its own, and new free tests.",
+      "next_step": "On sale since 2 December 2026: the £4.99 Pass Pack through its own Stripe account. Next: an address of its own, new free tests and pages for what people search for.",
       "playbook": {
-        "updated": "2026-12-02T16:25:00Z",
+        "updated": "2026-12-02T16:35:00Z",
         "site": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/life-uk-coach/",
         "what_it_does": "Life UK Coach is a website of free practice tests for the Life in the UK test, with a plain explanation after every answer. It is for people applying to settle in the UK or to become British citizens, who must pass the test first.",
         "how_it_makes_money": [
-          "It has earned nothing yet. Money in so far: £0.00. Its Stripe account was made on 2 December and the £4.99 product is in it. The buy button goes on when the pay link is finished.",
+          "It has earned nothing yet. Money in so far: £0.00. The Pass Pack has been on sale since 2 December 2026 through its own Stripe account.",
           "The Pass Pack: £4.99, paid once, for 7 more practice tests (168 questions) and 5 pages of revision notes. No subscription. 14-day money-back promise.",
           "Why this was chosen: about 201,000 UK searches a month for 'life in the uk test' and about 40,500 each for 'practice' and 'questions' (measured 2 December 2026). The lab's other packs are searched for 40 to 70 times a month.",
           "The honest picture: many free practice sites already exist and the biggest gets about 243,000 visits a month from Google. A new site can take months to be listed well. Newer small sites do get listed.",
@@ -2768,7 +2772,7 @@
             "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/life-uk-coach/is-the-life-in-the-uk-test-changing-2027/"
           },
           {
-            "text": "Pass Pack sales page (says 'Not on sale yet' for now)",
+            "text": "Pass Pack sales page, with the buy button on",
             "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/life-uk-coach/pass-pack/"
           },
           "72 question pages, one for each free question, so each can be found in a search",
@@ -2783,13 +2787,13 @@
         ],
         "what_you_need_to_do": [
           "Buy the address lifeukcoach.co.uk (about £4.20), then press 'Mark as done' and type what you paid.",
-          "In Claude: one yes so the pay link can be finished (the lab may not read the pack's unlock key without it)."
+          "Optional: save a read-only Stripe key for Life UK Coach so its sales show here by themselves (the steps are in owner-steps/stripe-read-only-keys.md, secret name STRIPE_KEY_LIFE_UK_COACH). Until then the lab looks in Stripe when your laptop is on."
         ]
       }
     }
   ],
   "queue": [
-    "Life UK Coach (waiting for you): finish the pay link for the £4.99 Pass Pack. Its Stripe account and product are made",
+    "Life UK Coach: add the new pack to the buying path check and count its buy button presses on the dashboard",
     "Life UK Coach (waiting for you): move it to lifeukcoach.co.uk once the address is bought",
     "Life UK Coach: one new free practice test each run until there are 10",
     "Life UK Coach: new pages for what people search for (booking step by step, how hard the test is, what happens if you fail)",

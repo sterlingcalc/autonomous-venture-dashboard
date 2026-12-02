@@ -2614,6 +2614,26 @@
       "url": "https://www.gov.uk/tax-national-insurance-after-state-pension-age",
       "name": "GOV.UK: Tax and National Insurance after State Pension age",
       "page_date": "read 2 December 2026"
+    },
+    "ico_monitoring": {
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/employment/monitoring-workers/data-protection-and-monitoring-workers/",
+      "name": "ICO: Data protection and monitoring workers",
+      "page_date": "read 2 December 2026 (the ICO says this guidance is under review because of the Data (Use and Access) Act)"
+    },
+    "ico_monitoring_methods": {
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/employment/monitoring-workers/specific-data-protection-considerations-for-different-ways-or-methods-of-monitoring-workers",
+      "name": "ICO: Different ways or methods of monitoring workers",
+      "page_date": "read 2 December 2026 (the ICO says this guidance is under review because of the Data (Use and Access) Act)"
+    },
+    "ico_monitoring_checklists": {
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/employment/monitoring-workers/checklists/",
+      "name": "ICO: Monitoring workers, checklists",
+      "page_date": "read 2 December 2026 (the ICO says this guidance is under review because of the Data (Use and Access) Act)"
+    },
+    "ico_monitoring_blog": {
+      "url": "https://ico.org.uk/for-organisations/advice-for-small-organisations/news-blogs-and-events/blogs/employee-monitoring-is-it-right-for-your-business/",
+      "name": "ICO: Employee monitoring, is it right for your business?",
+      "page_date": "read 2 December 2026 (the ICO says this guidance is under review because of the Data (Use and Access) Act)"
     }
   },
   "unfair_dismissal": {

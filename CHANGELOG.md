@@ -4,6 +4,18 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 01:59 UTC: Job Rights Check page on monitoring staff at work
+
+- New page on Job Rights Check: **Monitoring staff at work: what a small employer may do** (https://jobrightscheck.co.uk/monitoring-staff-at-work/).
+- Read today on four pages of the Information Commissioner's Office. Each says it is under review because of the Data (Use and Access) Act, and the page says so too. It covers:
+  - monitoring is allowed if it is lawful and fair and uses the least intrusive means;
+  - workers must be told, apart from very exceptional cases;
+  - a written risk check (DPIA) before high-risk monitoring such as keystrokes or biometrics, and whenever emails and messages are monitored;
+  - consent is not usually the right lawful basis at work, and privacy expectations are higher at home;
+  - CCTV audio off by default, call recording, webcams, vehicle tracking and secret monitoring.
+- Only lines the page reader returned word for word are quoted. Parts of one long ICO page came back only in summary, so they are left out, and the page says so.
+- A checker gives the ICO's points for seven kinds of monitoring (our own summary, marked as ours). Tried at phone size; links to the employer kit's sales page.
+
 ## 2 December 2026, 01:56 UTC: Fair Notice page on reasonable adjustments for disabled tenants
 
 - New page on Fair Notice: **Disabled tenants: a landlord's duty to make reasonable adjustments** (https://fairnoticecheck.co.uk/disabled-tenants-reasonable-adjustments/).

@@ -560,6 +560,7 @@ ALL_PAGES = [
     ("employers-liability-insurance/", "Employers' liability insurance: what a small employer must have"),
     ("employing-family-members/", "Employing family members: minimum wage, tax and the rules that still apply"),
     ("retirement-and-older-workers/", "Retirement: can an employer set a retirement age or ask about it?"),
+    ("monitoring-staff-at-work/", "Monitoring staff at work: what a small employer may do"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -8672,6 +8673,130 @@ guide("retirement-and-older-workers/",
                     f'<a href="{SRC["govuk_plan_retirement_working"]}" rel="noopener">working past State Pension age</a> and '
                     f'<a href="{SRC["govuk_tax_ni_after_spa"]}" rel="noopener">tax and National Insurance after State Pension age</a>. Checked on {RT_CHECKED}.</p>'))
 
+# ----- Guide: monitoring staff at work, for small employers -----
+# Facts: four ICO pages on monitoring workers, read on 2 December 2026. Only lines the page reader
+# returned word for word are quoted. The checker is our own summary.
+MN_CHECKED = "2 December 2026"
+MN_JS = """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var A={
+ cctv:'<p><b>CCTV.</b> The ICO says you should switch off by default any capability to record audio, and you must tell workers about the extent and nature of the monitoring and why.</p>',
+ calls:'<p><b>Phone calls.</b> The ICO says it is not usually proportionate to monitor or record the content of calls in all cases. Tell workers in your privacy information, and tell callers you are recording and why.</p>',
+ email:'<p><b>Emails and messages.</b> The ICO says that if you are considering monitoring them, you must complete a DPIA (a written risk check). As with any monitoring, you must tell workers about it.</p>',
+ keys:'<p><b>Keystrokes, screenshots or webcams.</b> The ICO names keystroke monitoring as likely high risk, so a DPIA is needed first, and says you are particularly unlikely to be able to justify webcam shots or footage.</p>',
+ vehicle:'<p><b>Vehicle tracking.</b> The ICO says you must inform workers and passengers of any vehicle monitoring.</p>',
+ bio:'<p><b>Fingerprints or face scans.</b> The ICO says facial recognition needs a DPIA because it is high risk, and its checklist for biometrics includes telling workers.</p>',
+ covert:'<p><b>Secret monitoring.</b> The ICO says you are unlikely to be able to justify covert monitoring in usual circumstances. Get advice before you consider it.</p>'
+};
+$('mngo').addEventListener('click',function(){
+  $('mnout').innerHTML='<div class="result">'+A[$('mnq').value]+'<p>Our own summary of the ICO\\'s guidance, which it says is under review. Not legal advice.</p></div>';
+  $('mnout').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+"""
+g_mn = f"""
+<h1>Monitoring staff at work: what a small employer may do</h1>
+<p class="lead">You can keep an eye on work done for you, through CCTV, call recording, email checks or tracking a van, but data protection law sets the limits. This page sets out what the Information Commissioner's Office (ICO) says, with a checker for the most common kinds of monitoring.</p>
+<dl class="facts">
+<div><dt>Allowed?</dt><dd>Yes, if lawful and fair</dd></div>
+<div><dt>Tell staff</dt><dd>Yes, apart from very exceptional cases</dd></div>
+<div><dt>Written risk check (DPIA)</dt><dd>Required before high-risk monitoring</dd></div>
+<div><dt>Secret monitoring</dt><dd>Unlikely to be justified</dd></div>
+</dl>
+
+{shop.try_line(SITE_ID, "../")}
+
+<h2>Can I monitor my staff?</h2>
+<ul>
+<li>The ICO says: "Data protection law does not prevent you from monitoring workers".</li>
+<li>But "you must do this monitoring in a way that is lawful and fair to workers."</li>
+<li>"You must be clear about your purpose and select the least intrusive means to achieve it."</li>
+<li>Its advice for small businesses says: "You can monitor your staff as long as you can justify it and have a lawful basis."</li>
+</ul>
+
+<h2>Telling your staff</h2>
+<ul>
+<li>The ICO says: "Apart from in very exceptional circumstances where covert monitoring is justified", "you must inform workers about any monitoring."</li>
+<li>"For most small businesses, a simple explanation as part of your staff policy or privacy notice is enough."</li>
+<li>"you should only monitor workers in ways they would reasonably expect".</li>
+</ul>
+
+<h2>The written risk check (DPIA)</h2>
+<ul>
+<li>A DPIA is a data protection impact assessment: a written check of the risks before you start.</li>
+<li>The ICO says: "You must carry out a DPIA before undertaking any processing likely to cause high risk to workers’ and other people’s interests."</li>
+<li>Its examples of high risk include "keystroke monitoring of workers" and "processing biometric data of workers".</li>
+<li>"If you are considering monitoring emails and messages, you must complete a DPIA."</li>
+</ul>
+
+<h2>Choosing a lawful basis</h2>
+<ul>
+<li>The ICO says: "You must identify which lawful basis best fits the circumstances."</li>
+<li>It says "consent is not usually appropriate in the employment context".</li>
+</ul>
+
+<h2>Staff working from home</h2>
+<ul>
+<li>The ICO says homeworking is covered by its guidance, and that "workers’ expectations of privacy are likely to be higher at home than in the workplace."</li>
+</ul>
+
+<div class="card" id="mn-tool">
+<h2 style="margin-top:0">What does the ICO say about my kind of monitoring?</h2>
+<label for="mnq">What are you thinking of doing?</label>
+<select id="mnq">
+<option value="cctv">CCTV cameras</option>
+<option value="calls">Recording phone calls</option>
+<option value="email">Checking work emails or messages</option>
+<option value="keys">Tracking keystrokes, screenshots or webcams</option>
+<option value="vehicle">Tracking a work vehicle</option>
+<option value="bio">Fingerprint or face scans to get in</option>
+<option value="covert">Monitoring someone in secret</option>
+</select>
+<button id="mngo" type="button">Show me</button>
+<div id="mnout" aria-live="polite"></div>
+</div>
+
+<h2>Our own tips</h2>
+<p>These are our own suggestions, not from the ICO.</p>
+<ol>
+<li>Write down why you want to monitor and what you will do with what you find, before you buy any system.</li>
+<li>Put a short plain section on monitoring in your staff handbook or privacy notice, and point new starters to it.</li>
+<li>Keep recordings only as long as you need them, then delete them.</li>
+</ol>
+
+<p>Related: <a href="../staff-records-and-data-protection/">staff records and data protection</a> and <a href="../disciplinary-investigation/">disciplinary investigations</a>.</p>
+
+{shop.writing(SITE_ID, "../", "If monitoring shows a problem, deal with it through a fair process: invite the person to a meeting, let them answer, and write it down. The kit has the letter and the notes.", ["Letter: invitation to a formal meeting, with the right to be accompanied", "Formal meeting notes"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>Under review.</b> Each ICO page we read says it is under review because of the Data (Use and Access) Act, and may change.</li>
+<li><b>Secret monitoring in detail.</b> Our page reader could not return the ICO's full section on covert monitoring word for word, so we only quote the short lines above.</li>
+<li><b>Employment law.</b> These pages cover data protection only. They do not say how monitoring fits a disciplinary process.</li>
+</ul>
+"""
+faq_mn = [
+    ("Can an employer monitor employees in the UK?",
+     "The ICO says data protection law does not prevent you from monitoring workers, but you must do it in a way that is lawful and fair, and select the least intrusive means."),
+    ("Do I have to tell staff they are being monitored?",
+     "The ICO says that, apart from very exceptional circumstances where covert monitoring is justified, you must inform workers about any monitoring."),
+    ("Do I need a DPIA to monitor staff?",
+     "The ICO says you must carry out a DPIA before any monitoring likely to cause high risk, such as keystroke monitoring or biometrics, and must complete one if you are considering monitoring emails and messages."),
+    ("Can I record staff phone calls?",
+     "The ICO says it is not usually proportionate to monitor or record the content of calls in all cases, and you must tell workers and callers."),
+    ("Can I use CCTV with sound at work?",
+     "The ICO says you should switch off by default any capability to record audio."),
+]
+guide("monitoring-staff-at-work/",
+      "Monitoring staff at work: what a small employer may do",
+      "For small employers: what the ICO says about monitoring staff: allowed if lawful and fair, telling workers, when a DPIA is required, lawful basis, CCTV and audio, call recording, emails, keystrokes and webcams, vehicle tracking, biometrics and covert monitoring. With a checker.",
+      g_mn, faq_mn, [], MN_JS, checked=MN_CHECKED,
+      sources_html=(f'<p>Sources: the ICO\'s <a href="{SRC["ico_monitoring"]}" rel="noopener">data protection and monitoring workers</a>, '
+                    f'<a href="{SRC["ico_monitoring_methods"]}" rel="noopener">different ways of monitoring workers</a>, '
+                    f'<a href="{SRC["ico_monitoring_checklists"]}" rel="noopener">checklists</a> and '
+                    f'<a href="{SRC["ico_monitoring_blog"]}" rel="noopener">advice for small businesses</a>. Checked on {MN_CHECKED}.</p>'))
+
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
 # procedures, three parts of the Acas step-by-step guide, the Acas pages about the updated Code, and four GOV.UK pages.
@@ -14104,6 +14229,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="monitoring-staff-at-work/"><b>Monitoring staff at work</b>CCTV, call recording, emails, keystrokes and tracking: what the ICO says you may do, when to tell staff and when a written risk check is needed. With a checker.</a>
 <a href="retirement-and-older-workers/"><b>Retirement and older workers</b>No default retirement age, when a set age can be justified, how to talk about future plans, and notice to retire. With quick answers.</a>
 <a href="employing-family-members/"><b>Employing family members</b>What still applies when you take on a relative, and the narrow minimum wage exception for family living in your home. With a checker.</a>
 <a href="employers-liability-insurance/"><b>Employers' liability insurance</b>Needed from your first employee: at least £5 million of cover, the £2,500 a day fine, the certificate, and the family exemption. With a checker.</a>

@@ -1,10 +1,14 @@
 {
   "ui_version": 26,
-  "last_updated": "2026-12-02T12:32:27Z",
+  "last_updated": "2026-12-02T13:27:12Z",
   "total_profit_gbp": -16.8,
   "active_streams": 0,
   "working_on_now": "Morning review, 2 December. No sale yet: money earned £0.00, £16.80 spent on four website addresses, lab capital left £483.20. Pages opened so far: Fair Notice 279, Job Rights Check 261, Host Rules Check 173, Venue Duty Check 23. The two sales pages have been opened 24 and 14 times, mostly by the lab's own checks as far as can be told, and the buy button has not been pressed. The two Google adverts began today: shown 4 times by 6am, no clicks, £0.00 spent, nothing to pause. Google and Bing do not yet show which searches bring people, so the main gap is visitors, not the sales pages. Today's work: new pages for three things people search for (withdrawing a job offer, pay in lieu of notice, belongings a tenant leaves behind), and a clear 'start here' box for landlords and employers on the two home pages. Each selling site needs £104.20 more profit to reach £100, so no new ventures. Nothing waits on you.",
   "completed_today": [
+    {
+      "text": "Fair Notice: new page for landlords on a tenant in a debt 'Breathing Space', with a checker, leading to the pack",
+      "time": "2026-12-02T13:27:12Z"
+    },
     {
       "text": "Job Rights Check: new page for small employers on what to do when an employee resigns, with a checker, leading to the kit",
       "time": "2026-12-02T12:29:10Z"
@@ -1466,7 +1470,7 @@
       "revenue_gbp": 0,
       "next_step": "No sale yet. 279 page views so far, 24 of them on the pack's sales page; the buy button has not been pressed. The advert test runs until 8 December (shown 40 times so far, £2.37 spent). Next: a page for landlords on a tenant in a debt 'Breathing Space'.",
       "playbook": {
-        "updated": "2026-12-02T11:27:50Z",
+        "updated": "2026-12-02T13:27:12Z",
         "site": "https://fairnoticecheck.co.uk/",
         "what_it_does": "Fair Notice is a free website that helps people in England check an eviction notice or a rent increase against the renting rules that began on 1 May 2026. It is used by renters who have been handed a notice, and by landlords who want to get their dates right.",
         "how_it_makes_money": [
@@ -1776,6 +1780,10 @@
           {
             "text": "A page for landlords on a tenant who seems to have left without telling them: why the tenancy has not ended by itself, why there is no abandonment notice, why changing the locks is a risk, and the lawful ways to get the home back, with a checker. Added on 2 December 2026.",
             "link": "https://fairnoticecheck.co.uk/tenant-abandoned-property-landlord/"
+          },
+          {
+            "text": "A page for landlords on a tenant whose rent arrears are in a debt 'Breathing Space': what must stop (chasing, charges, a notice for those arrears), what can carry on, the rent that falls due meanwhile and what happens when it ends, with a checker. Added on 2 December 2026.",
+            "link": "https://fairnoticecheck.co.uk/tenant-in-breathing-space-landlord/"
           }
         ],
         "how_it_runs": [
@@ -2684,7 +2692,7 @@
     }
   ],
   "queue": [
-    "Fair Notice: next new page for landlords, on a tenant in a debt 'Breathing Space' and what a landlord must stop doing about arrears, leading to the pack",
+    "Fair Notice: next new page for landlords, on pests in a rented home (who has to deal with them), only if an official page covers it, leading to the pack",
     "On 4 December: if the adverts are hardly being shown, add wider search phrases inside the same £35 budget",
     "Job Rights Check: new pages for small employers, one each run, each leading to the kit (next: final pay when someone leaves)",
     "Fair Notice: new pages for landlords that lead to the pack (rent increase letter, arrears letter, pet request reply), one each run",

@@ -783,6 +783,7 @@ SRC_RRA_59 = "https://www.legislation.gov.uk/ukpga/2025/26/section/59"  # Renter
 SRC_TIG_12 = "https://www.legislation.gov.uk/ukpga/1977/32/section/12"  # read 2 December 2026
 SRC_TIG_SCH1 = "https://www.legislation.gov.uk/ukpga/1977/32/schedule/1"  # read 2 December 2026
 SRC_TIG_13 = "https://www.legislation.gov.uk/ukpga/1977/32/section/13"  # read 2 December 2026
+SRC_BREATHING_CRED = "https://www.gov.uk/government/publications/debt-respite-scheme-breathing-space-guidance/debt-respite-scheme-breathing-space-guidance-for-creditors"  # read 2 December 2026 in the owner's browser (page says: Updated 9 June 2023)
 
 # Landlord register: the 9 regions and their 3-month sign-up windows, read from the GOV.UK guidance
 # (table "region registration periods") on the CHECKED date. Each row: region, first day, last day.
@@ -7570,6 +7571,209 @@ $('abgo').addEventListener('click',function(){
                     (SRC_RRA_59, "legislation.gov.uk: Renters' Rights Act 2025, section 59"),
                     (SRC_LL_HARASS, "GOV.UK: Evicting tenants in England, harassment and illegal evictions")],
     },
+    {
+        "path": "tenant-in-breathing-space-landlord/",
+        "short": "Tenant in a debt 'Breathing Space'",
+        "card": "For landlords: what you must stop doing about rent arrears while a tenant's Breathing Space lasts, what can carry on, and what happens to the rent that falls due meanwhile. With a checker.",
+        "title": "Tenant in Breathing Space: what a landlord can and cannot do",
+        "desc": "For landlords in England: a notification says your tenant's rent arrears are in a Breathing Space. What you must stop (chasing, charges, notices for those arrears), what can carry on, how long it lasts and what happens after. With a free checker.",
+        "h1": "When a tenant's rent arrears go into a Breathing Space",
+        "lead": "A notification has arrived saying the rent your tenant owes is in a Breathing Space. For up to 60 days, and longer for a mental health crisis, you must stop chasing those arrears, stop adding charges to them and hold back any notice for them. The rent that falls due meanwhile is a different matter. This page sets out what the government's guidance for creditors says, with a checker for the step you have in mind.",
+        "checked": "2 December 2026",
+        "checked_iso": "2026-12-02",
+        "facts": [("How long", "Up to 60 days. A mental health crisis one lasts as long as the treatment, plus 30 days"),
+                  ("Arrears from before it started", "No chasing, no interest or charges, no notice or court step for them"),
+                  ("Rent due while it lasts", "The tenant should keep paying it. It is not part of the Breathing Space"),
+                  ("If you carry on anyway", "The guidance says the action is null and void, and you may have to pay the tenant's costs")],
+        "tool": """
+<h2>Check the step you have in mind</h2>
+<div class="card">
+<label for="bswhat">What do you want to do?</label>
+<select id="bswhat">
+<option value="chase">Write to or ring the tenant about the arrears from before it started</option>
+<option value="charge">Add interest or a charge to those arrears</option>
+<option value="notice">Give a Form 3A notice for those arrears</option>
+<option value="court">Carry on with a court case I had already started</option>
+<option value="enforce">Use a court order or bailiffs I already have</option>
+<option value="newrent">Ask for the rent that has fallen due since it started</option>
+<option value="other">Contact the tenant about something else (a repair, an inspection, the gas check)</option>
+<option value="pay">Accept a payment from the tenant</option>
+</select>
+<label for="bskind">Which kind of Breathing Space does the notification say it is?</label>
+<select id="bskind">
+<option value="std">Standard</option>
+<option value="mh">Mental health crisis</option>
+</select>
+<button id="bsgo" type="button">Show me</button>
+</div>
+<div id="bsout" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+$('bsgo').addEventListener('click',function(){
+  var w=$('bswhat').value,k=$('bskind').value,big='',h='',warn=true;
+  if(w==='chase'){
+    big='Stop until it ends';
+    h+='<li>The guidance says you must stop contacting the tenant to ask for repayment of a debt in the Breathing Space, unless a court has given permission.</li>';
+    h+='<li>That covers letters, texts, calls and anyone acting for you, such as a letting agent or a debt collector. You must tell them to stop.</li>';
+    h+='<li>You can talk to the tenant\\'s debt adviser about the arrears or about a way to clear them. Their details are in the notification.</li>';
+    h+='<li>If the tenant asks you to talk about the arrears, or sends you a question or a complaint, you can answer.</li>';
+  } else if(w==='charge'){
+    big='Not while it lasts, and not backdated afterwards';
+    h+='<li>The guidance says the tenant must not have to pay interest, fees, penalties or charges on that debt during the Breathing Space.</li>';
+    h+='<li>When it ends you can start again from the end date, but you cannot backdate what would have built up meanwhile unless a court allows it.</li>';
+    h+='<li>Separately, the rules on renting limit what a landlord can charge for late rent at all. See <a href="../fees-landlords-can-charge/">fees a landlord can charge</a>.</li>';
+  } else if(w==='notice'){
+    big='Do not give it until the Breathing Space ends';
+    h+='<li>The guidance lists this as enforcement action you must not take: serving a notice to take possession of a home let to the debtor "on the grounds of rent arrears due up to the start of the breathing space".</li>';
+    h+='<li>It also lists taking possession where such a notice was served before the Breathing Space started.</li>';
+    h+='<li>The guidance says action taken without applying the protections is null and void.</li>';
+    h+='<li>The guidance names notices for rent arrears. It does not speak about a notice for a different reason, such as selling. See "What the guidance does not say" below.</li>';
+  } else if(w==='court'){
+    big='Tell the court in writing straight away';
+    h+='<li>The guidance says that if you had already started action in a court or tribunal about a debt now in a Breathing Space, you must tell the court or tribunal in writing as soon as you get the notification.</li>';
+    h+='<li>It says court proceedings about the debt, other than enforcing a judgment or order, can continue until the court makes an order or judgment.</li>';
+    h+='<li>An order or judgment cannot then be enforced until the Breathing Space ends, unless the court gives permission.</li>';
+  } else if(w==='enforce'){
+    big='Not without the court\\'s permission';
+    h+='<li>The guidance says court orders and judgments for a Breathing Space debt made before it began cannot be enforced until it ends, unless the court or tribunal gives permission.</li>';
+    h+='<li>It lists obtaining a warrant or writ, and taking possession after an arrears notice, as enforcement action you must not take.</li>';
+    h+='<li>If a time limit for enforcing ran out during the Breathing Space, the guidance says it is extended to 8 weeks after it ends.</li>';
+  } else if(w==='newrent'){
+    warn=false;
+    big='The tenant should keep paying this rent';
+    h+='<li>The guidance calls rent for the tenant\\'s main home that falls due during a standard Breathing Space an "ongoing liability". Arrears from before the start are not part of that.</li>';
+    h+='<li>It says a creditor can contact the debtor about anything not related to the Breathing Space debt, "like ongoing liabilities".</li>';
+    h+='<li>Keep any message about this rent clearly apart from the older arrears. The guidance says contact should be minimal and must not read as asking for the protected debt.</li>';
+    if(k==='std'){h+='<li>If the tenant does not pay it, you can tell the debt adviser. The adviser might cancel the Breathing Space, but that is the adviser\\'s decision, and missed rent is not a ground for you to ask for a review.</li>';}
+    else{h+='<li>The guidance sets out the rule on paying ongoing liabilities for a standard Breathing Space, and says that obligation and review do not apply during a mental health crisis one.</li>';}
+    h+='<li>Our reading: before giving a notice that leans on rent missed since the start, get advice, because the guidance does not spell out how that works beside the protected arrears.</li>';
+  } else if(w==='other'){
+    warn=false;
+    big='You can';
+    h+='<li>The guidance says a creditor can contact the debtor about anything not related to the Breathing Space debt.</li>';
+    h+='<li>Repairs, inspections and safety checks are part of running the tenancy, not of collecting the arrears. That last line is our own reading.</li>';
+    h+='<li>Leave the arrears out of the message altogether.</li>';
+  } else {
+    warn=false;
+    big='Yes, you can accept it';
+    h+='<li>The guidance says: "A breathing space is not a payment holiday." The tenant is still legally required to pay, and you can keep accepting payments, including by an existing direct debit.</li>';
+    h+='<li>Write each payment into your rent record with its date, so you can show later what was owed before the start and what has been paid since.</li>';
+  }
+  if(k==='mh'&&w!=='newrent'){h+='<li>A mental health crisis Breathing Space lasts as long as the person\\'s crisis treatment, plus 30 days, however long the treatment lasts.</li>';}
+  if(k==='std'&&warn){h+='<li>A standard Breathing Space ends 60 days from the day it started, or earlier if the debt adviser or a court cancels it. You will be sent a notification when it ends.</li>';}
+  h+='<li>This is a general guide to the government\\'s guidance for creditors. It is not legal advice.</li>';
+  $('bsout').innerHTML='<div class="result'+(warn?' warn':'')+'"><div class="big">'+big+'</div><ul>'+h+'</ul></div>';
+  $('bsout').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>What a Breathing Space is</h2>
+<ul>
+<li>It is the everyday name for the Debt Respite Scheme. The guidance for creditors, published on GOV.UK by the Insolvency Service, says it gives "someone in problem debt the right to legal protections from their creditors". The guidance applies to England and Wales.</li>
+<li><b>A landlord who is owed rent is a creditor.</b> The guidance lists "mortgage or rent arrears" among the debts that usually qualify.</li>
+<li><b>Standard.</b> "It gives them legal protections from creditor action for up to 60 days."</li>
+<li><b>Mental health crisis.</b> For someone receiving mental health crisis treatment. "It lasts as long as the person's mental health crisis treatment, plus 30 days (no matter how long the crisis treatment lasts)."</li>
+<li><b>Only a debt adviser can start one.</b> The tenant cannot start it alone, and the adviser's details are in your notification.</li>
+</ul>
+
+<h2>How you find out, and from what day</h2>
+<ul>
+<li>You are sent a notification for each debt, by electronic message, by post or left at your address. It gives the start date.</li>
+<li>The guidance says: "A breathing space will start the day after the debtor's details are put onto the breathing space register."</li>
+<li>A posted notification is likely to arrive after the start. The guidance says you must apply the protections from the date set out in the notification.</li>
+<li>If your debt is added later, you apply them from the day you get that notification, or the day the regulations treat you as having got it: the day an electronic one was sent, or 4 business days after a posted one was posted.</li>
+<li>When you get the notification you must search your records for the debt, and for any other debt the tenant owes you, and tell the debt adviser about any other debt you find.</li>
+</ul>
+
+<h2>What you must stop</h2>
+<p>The guidance says: "As a creditor, if you're told that a debt owed to you is in a breathing space, you must stop all action related to that debt and apply the protections." For the arrears in the Breathing Space that means:</p>
+<ul>
+<li><b>No asking for payment.</b> You must stop "contacting the debtor to request repayment of that debt, unless you've got permission from the court".</li>
+<li><b>No interest, fees, penalties or charges</b> on that debt for the tenant to pay while it lasts.</li>
+<li><b>No notice for those arrears.</b> The list of enforcement action you must not take includes to "serve a notice to take possession of a property let to the debtor on the grounds of rent arrears due up to the start of the breathing space; or take possession of a property let to the debtor having served such a notice prior to the start of the breathing space".</li>
+<li><b>No new court claim.</b> The same list includes to "start any action or legal proceedings (including bankruptcy petitions) against the debtor" and to "make an application for a default judgment for a claim for money against the debtor".</li>
+<li><b>No enforcing an order you already have</b> without the court's permission, and no warrant or writ.</li>
+<li><b>No new request for deductions from benefits.</b> The list includes applying to the DWP "for a new third party deduction". The guidance says existing deductions from Universal Credit are not included in a Breathing Space, and that you should not tell the DWP about it where the deductions are from Universal Credit.</li>
+<li><b>Your agents must stop too.</b> You must tell any agent you have appointed to recover the debt. The guidance says that if you do not do so as soon as possible, you may be liable for losses the tenant or the agent have as a result.</li>
+<li><b>Joint tenants.</b> The guidance says a joint debt can be included even if only one person applies, and that you must then apply the enforcement protections to the other people who owe it.</li>
+</ul>
+
+<h2>What can carry on</h2>
+<ul>
+<li><b>The rent that falls due meanwhile.</b> During a standard Breathing Space the guidance counts as an ongoing liability any payment the debtor has to make for "a lease or rental agreement for the debtor's primary residence (this does not include arrears of rent for the property accrued up to the start of the breathing space)". It says the debtor "needs to keep paying these if they can".</li>
+<li><b>Taking payments.</b> "A breathing space is not a payment holiday." The guidance says the debtor "is still legally required to pay their debts and liabilities" and that you can keep accepting payments, including from existing direct debits.</li>
+<li><b>Contact about other things.</b> You can contact the tenant "about anything not related to the breathing space debt, like ongoing liabilities or an excluded debt", if the tenant asks you to talk about the debt, to answer a question or complaint from them, and about any action a court has allowed.</li>
+<li><b>Talking to the debt adviser.</b> You and the adviser may contact each other about the debt, a way to clear it, another debt you have found, a review, or "telling them the debtor is not meeting their obligations".</li>
+<li><b>A court case already running.</b> You must tell the court in writing. The guidance says proceedings other than enforcement "can continue until the court or tribunal makes an order or judgment".</li>
+<li><b>A short, careful note to the tenant.</b> The guidance says you can contact the debtor with information about how you will deal with their Breathing Space, and that anything you send "should be minimal and must be carefully drafted" so it cannot be read as asking them to pay what they owe.</li>
+</ul>
+
+<h2>If the tenant stops paying the rent during it</h2>
+<ul>
+<li>For a standard Breathing Space the guidance says: "Where a debtor does not pay an ongoing liability, the debt adviser might decide to cancel the standard breathing space."</li>
+<li>The adviser carries out a midway review between day 25 and day 35, and weighs whether cancelling would be unfair or unreasonable to the debtor.</li>
+<li>You can tell the adviser the rent is not being paid. But the guidance is clear on one point: "Non-payment of ongoing liabilities is not a ground for requesting a review."</li>
+<li>This duty to keep paying, and the midway review, do not apply during a mental health crisis Breathing Space.</li>
+<li>The guidance also says: "New debts incurred during a breathing space are not generally qualifying debts." And: "You can still start or continue any legal action relating to any debt that is not a breathing space debt, during a breathing space."</li>
+<li>Our reading: rent missed after the start is not protected in the way the older arrears are. But a notice that mixes the two is a risk, so keep the two sets of figures apart and get advice before you act on the newer rent alone.</li>
+</ul>
+
+<h2>If you think it should not apply</h2>
+<ul>
+<li>You can ask the debt adviser for a review only on four grounds: it unfairly prejudices your interests, the tenant does not meet the eligibility rules, a debt in it does not qualify, or the tenant has enough funds to repay their debts.</li>
+<li>You must ask within 20 days of the start date in your notification, in writing, with your reasons and any evidence.</li>
+<li>If the adviser says no, you can apply to a court, within 50 days of the Breathing Space starting.</li>
+</ul>
+
+<h2>When it ends</h2>
+<ul>
+<li>A standard Breathing Space ends 60 days from the date it started, the day after an adviser or a court cancels it, or the day after the debtor dies. You are sent a notification with the end date.</li>
+<li>After that the guidance says you can take action to enforce your debt, including contacting the debtor, and "start or continue any legal proceedings about your debt".</li>
+<li>You can charge interest and fees again from the end date, but "You cannot backdate" what built up or would have built up during it, unless a court allows it.</li>
+<li>You cannot take these steps if the tenant has gone into a debt solution, such as a debt relief order, bankruptcy or an individual voluntary arrangement. The guidance points to the Individual Insolvency Register to check.</li>
+<li>For the steps that follow, see <a href="../rent-arrears-steps-for-landlords/">unpaid rent: steps for landlords</a> and <a href="../how-to-give-form-3a-notice/">how to give a Form 3A notice</a>.</li>
+</ul>
+
+<h2>A simple way to handle it</h2>
+<ul>
+<li>Write down the day the notification came and the start date it gives.</li>
+<li>Rule a line in your rent record at the start date: what was owed before it, and what falls due after it.</li>
+<li>Tell your letting agent and anyone else chasing the rent for you to stop, the same day, in writing.</li>
+<li>Stop any reminder that goes out by itself, such as an automatic text or email about the balance.</li>
+<li>If a court case is running, write to the court.</li>
+<li>Put the end date in your diary (60 days from the start for a standard one) and wait for the end notification before you chase the older arrears again.</li>
+<li>Use the time: speak to the debt adviser about a plan to clear the arrears. A <a href="../rent-arrears-repayment-plan/">repayment plan</a> agreed through the adviser may get you paid sooner than a court would.</li>
+</ul>
+<p>These steps are our own, built on the guidance. They are not legal advice.</p>
+
+{shop.writing(SITE_ID, "../", "While a Breathing Space lasts, the writing that matters is a record: the start date, what was owed before it, and each payment since. Letters asking for the older arrears must wait until it ends. After that the usual route opens again: letters with dates and figures, a plan in writing if you agree one, and a log of every payment. The pack has no letter about Breathing Space. It has the arrears log, the repayment plan and the three arrears letters for when the Breathing Space has ended.", ["Arrears log in Excel that works out the 3 months' rent test for you", "Repayment plan agreement", "Three letters, from a friendly reminder to the last one before a notice"])}
+
+<h2>What the guidance does not say</h2>
+<ul>
+<li><b>A notice for a different reason.</b> The guidance names a notice "on the grounds of rent arrears". It does not speak about a notice for another reason, such as selling the home or moving in. We do not read anything into that either way.</li>
+<li><b>Form 3A and the Renters' Rights Act.</b> The guidance was last updated on 9 June 2023, before the renting rules changed on 1 May 2026. It does not mention Form 3A or the new notice periods.</li>
+<li><b>How the 3 months' rent test counts protected arrears.</b> The guidance does not say how arrears in a Breathing Space are counted for the rent arrears reason once it has ended.</li>
+<li><b>A person who guaranteed the rent.</b> The guidance says that where a guarantor loan is included, "the protections do not extend to the guarantor". It does not speak about a rent guarantor by name. See <a href="../guarantors-for-tenants/">guarantors for tenants</a>.</li>
+<li><b>The regulations themselves.</b> This page is built on the guidance, which says it is there to help creditors understand the Debt Respite Scheme regulations of 2020. We have not read the regulations for this page.</li>
+</ul>
+""",
+        "faq": [("Can a landlord evict a tenant who is in Breathing Space?",
+                 "Not for the rent arrears that are in it, while it lasts. The government's guidance for creditors lists serving a notice to take possession on the grounds of rent arrears due up to the start of the Breathing Space, and taking possession after such a notice, as enforcement action a creditor must not take. The guidance does not speak about a notice given for a different reason."),
+                ("Does a tenant still have to pay rent during Breathing Space?",
+                 "Yes. The guidance says a Breathing Space is not a payment holiday. Rent for the tenant's main home that falls due during a standard Breathing Space is an ongoing liability, which the tenant needs to keep paying if they can. If they do not, the debt adviser might cancel the Breathing Space."),
+                ("How long does a Breathing Space last?",
+                 "A standard Breathing Space lasts up to 60 days. A mental health crisis Breathing Space lasts as long as the person's mental health crisis treatment, plus 30 days."),
+                ("Can a landlord contact a tenant who is in Breathing Space?",
+                 "Not to ask for the arrears that are in it, unless a court has given permission. The guidance says a creditor can contact the debtor about anything not related to the Breathing Space debt, if the debtor asks to talk about the debt, or to answer a question or complaint from them. A creditor can also contact the tenant's debt adviser."),
+                ("What happens if a landlord ignores a Breathing Space?",
+                 "The guidance says that if a creditor does not apply the protections, any action they take is null and void and they may be liable for the debtor's costs. The debtor can complain to their debt adviser or to the creditor."),
+                ("Can a landlord challenge a tenant's Breathing Space?",
+                 "A creditor can ask the debt adviser for a review within 20 days of the start, on four grounds: unfair prejudice to the creditor, the debtor not being eligible, a debt not qualifying, or the debtor having enough funds to repay. A tenant not paying rent that falls due during it is not a ground for a review. After a review, a creditor can apply to a court within 50 days of the start.")],
+        "sources": [(SRC_BREATHING_CRED, "Debt Respite Scheme (Breathing Space) guidance for creditors, the Insolvency Service (updated 9 June 2023)")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -7907,7 +8111,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"tenant-abandoned-property-landlord/", "tenant-refusing-access-gas-safety-check/", "belongings-left-by-tenant/", "fit-for-human-habitation-landlord/", "disabled-tenants-reasonable-adjustments/", "data-protection-fee-for-landlords/", "recover-unpaid-rent-money-claim/", "subletting-and-assignment-landlord/", "when-a-tenant-dies-landlord/", "unfair-terms-tenancy-agreement/", "landlord-name-and-address-for-tenants/", "choosing-a-letting-agent/", "overcrowding-rented-home/", "possession-order-court-and-bailiffs/", "landlord-fines-and-banning-orders/", "selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"tenant-in-breathing-space-landlord/", "tenant-abandoned-property-landlord/", "tenant-refusing-access-gas-safety-check/", "belongings-left-by-tenant/", "fit-for-human-habitation-landlord/", "disabled-tenants-reasonable-adjustments/", "data-protection-fee-for-landlords/", "recover-unpaid-rent-money-claim/", "subletting-and-assignment-landlord/", "when-a-tenant-dies-landlord/", "unfair-terms-tenancy-agreement/", "landlord-name-and-address-for-tenants/", "choosing-a-letting-agent/", "overcrowding-rented-home/", "possession-order-court-and-bailiffs/", "landlord-fines-and-banning-orders/", "selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

@@ -35,6 +35,8 @@ COPY = {
         "try_who": "Are you the landlord?",
         "try_line": "Get our first rent arrears letter, a friendly reminder, free. It is a Word file you can edit, and one of the {n} files in the Landlord Paperwork Pack. There is nothing to sign up for.",
         "try_button": "Get the free letter",
+        "start": ("Landlord? Start here.", "landlord-checklist-renters-rights-act/",
+                  "The checklist for private landlords", "puts every rule on this site in one list."),
         "footer": "The guides and checkers are free. We also sell a paperwork pack for landlords.",
         "title": "Landlord Paperwork Pack: 24 letters and checklists",
         "desc": "24 Word and Excel letters, checklists and records for private landlords in England, written for the rules from 1 May 2026. One payment, instant download.",
@@ -82,6 +84,8 @@ COPY = {
         "try_who": "Do you employ people?",
         "try_line": "Get our letter inviting a new starter to a probation review, free. It is a Word file you can edit, and one of the {n} files in the Six-Month Rule Kit. There is nothing to sign up for.",
         "try_button": "Get the free letter",
+        "start": ("Employer? Start here.", "employers-unfair-dismissal-2027/",
+                  "The guide for small employers", "sets out what to do before 1 January 2027."),
         "footer": "The guides and calculators are free. We also sell a kit of letters and checklists for small employers.",
         "title": "Six-Month Rule Kit: probation and dismissal letters",
         "desc": "19 Word and Excel letters, forms and checklists for small employers, written for the 6-month unfair dismissal rule due on 1 January 2027. Instant download.",
@@ -250,6 +254,22 @@ def nav(site, up):
 
 def footer(site):
     return f"<p>{e(COPY[site]['footer'])}</p>\n" if on_sale(site) else ""
+
+
+def start_here(site):
+    """One short box near the top of the home page for the people the pack is for (since 2 Dec 2026). The home page
+    is the most opened page on each selling site and opens with words for tenants or workers, so a landlord or an
+    employer had no clear way in. It names one free guide written for them, the free sample file and the pack. It
+    leads to the sales page, never straight to Stripe. Without a pack on sale only the guide link is shown."""
+    t, c = COPY[site], CFG[site]
+    head, path, name, rest = t["start"]
+    h = f'<div class="sample"><p><b>{e(head)}</b> <a href="{path}">{e(name)}</a> {e(rest)}'
+    if not on_sale(site):
+        return h + '</p></div>'
+    kind = "kit" if "Kit" in c["name"] else "pack"
+    free = (f' Or try one of the {c["file_count"]} files in the {e(c["name"])} free.</p>'
+            f'<p><a class="try" href="{c["folder"]}/#sample">{e(t["try_button"])}</a> ' if c.get("sample") else '</p><p>')
+    return h + free + f'<a class="try" href="{c["folder"]}/">See the {kind}, {price(site)}</a></p></div>'
 
 
 def home_card(site):

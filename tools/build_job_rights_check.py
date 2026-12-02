@@ -14601,6 +14601,7 @@ guide("bullying-and-harassment-at-work/",
 home = f"""
 <h1>Check your job rights, free</h1>
 <p class="lead">The rules on unfair dismissal change on 1 January 2027. This free checker and its plain-English guides tell you whether you have been in your job long enough to be protected, the day your protection is due to begin, and what else is changing.</p>
+{shop.start_here(SITE_ID)}
 <div class="tools">
 <a href="unfair-dismissal-checker/"><b>Unfair dismissal checker</b>Enter the day you started and, if the job is ending, your last day. See whether the 2-year or the 6-month rule applies and where you stand.</a>
 </div>

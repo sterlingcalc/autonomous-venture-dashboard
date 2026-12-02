@@ -7117,6 +7117,7 @@ GUIDE_LINKS ="\n".join(f'<li><a href="../{g["path"]}">{e(g["short"])}</a>: {e(g[
 home = f"""
 <h1>Check a renting notice in England, free</h1>
 <p class="lead">The renting rules in England changed on 1 May 2026. These free checkers tell you, in plain English, whether the dates on an eviction notice or a rent increase follow the new rules.</p>
+{shop.start_here(SITE_ID)}
 <div class="tools">
 <a href="eviction-notice-checker/"><b>Eviction notice checker</b>Pick the reason on the notice and the date it was given. See how much notice the landlord must give and the earliest day they can go to court.</a>
 <a href="rent-increase-checker/"><b>Rent increase checker</b>Enter a few dates to see the earliest day a new rent can start, and whether a proposed date is too soon.</a>

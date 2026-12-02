@@ -1,10 +1,14 @@
 {
   "ui_version": 26,
-  "last_updated": "2026-12-02T09:29:24Z",
+  "last_updated": "2026-12-02T10:27:18Z",
   "total_profit_gbp": -16.8,
   "active_streams": 0,
   "working_on_now": "Morning review, 2 December. No sale yet: money earned £0.00, £16.80 spent on four website addresses, lab capital left £483.20. Pages opened so far: Fair Notice 279, Job Rights Check 261, Host Rules Check 173, Venue Duty Check 23. The two sales pages have been opened 24 and 14 times, mostly by the lab's own checks as far as can be told, and the buy button has not been pressed. The two Google adverts began today: shown 4 times by 6am, no clicks, £0.00 spent, nothing to pause. Google and Bing do not yet show which searches bring people, so the main gap is visitors, not the sales pages. Today's work: new pages for three things people search for (withdrawing a job offer, pay in lieu of notice, belongings a tenant leaves behind), and a clear 'start here' box for landlords and employers on the two home pages. Each selling site needs £104.20 more profit to reach £100, so no new ventures. Nothing waits on you.",
   "completed_today": [
+    {
+      "text": "Fair Notice: new page for landlords on a tenant refusing access for the gas safety check, with a dates tool, leading to the pack",
+      "time": "2026-12-02T10:27:18Z"
+    },
     {
       "text": "Fair Notice: new page for landlords on belongings a tenant leaves behind, with a checker, leading to the pack",
       "time": "2026-12-02T09:29:24Z"
@@ -1452,9 +1456,9 @@
       "visitors": "279 page views",
       "leads": 0,
       "revenue_gbp": 0,
-      "next_step": "No sale yet. 279 page views so far, 24 of them on the pack's sales page; the buy button has not been pressed. The advert test runs until 8 December (shown 3 times so far, £0.00 spent). Next: a page on belongings a tenant leaves behind, and a 'Landlord? Start here' box on the home page.",
+      "next_step": "No sale yet. 279 page views so far, 24 of them on the pack's sales page; the buy button has not been pressed. The advert test runs until 8 December (shown 3 times so far, £0.00 spent). Next: a page for landlords on a tenant who seems to have left without telling you.",
       "playbook": {
-        "updated": "2026-12-02T09:29:24Z",
+        "updated": "2026-12-02T10:27:18Z",
         "site": "https://fairnoticecheck.co.uk/",
         "what_it_does": "Fair Notice is a free website that helps people in England check an eviction notice or a rent increase against the renting rules that began on 1 May 2026. It is used by renters who have been handed a notice, and by landlords who want to get their dates right.",
         "how_it_makes_money": [
@@ -1756,7 +1760,11 @@
           "Download page for buyers: after paying, the buyer lands on a page that unlocks the zip file and the PDF copy. The files in the public repository are locked copies, so they cannot be taken without paying.",
           "The pay link: made on 1 December 2026 in the Stripe account called Fair Notice, inside your Stripe organisation Autonomous Venture Lab. That account takes money for this site only. Stripe emails each buyer a receipt, and a reply to it goes to the support email you gave Stripe.",
           "A 'page not found' page for mistyped addresses, with links to the free checkers and the pack, and a small file (robots.txt) that tells search engines where the list of pages is. Added on 1 December 2026.",
-          "A buyer email address, hello@fairnoticecheck.co.uk, shown on the sales page and passed on to your inbox (free, through Cloudflare)."
+          "A buyer email address, hello@fairnoticecheck.co.uk, shown on the sales page and passed on to your inbox (free, through Cloudflare).",
+          {
+            "text": "A page for landlords on a tenant who will not let the gas engineer in: what the Health and Safety Executive expects (no force, a notice, a letter, at least three tries, a record), with a dates tool. Added on 2 December 2026.",
+            "link": "https://fairnoticecheck.co.uk/tenant-refusing-access-gas-safety-check/"
+          }
         ],
         "how_it_runs": [
           "Every hour, at 22 minutes past, a cloud run does the one most useful job for visitors and sales, such as a new page that leads to the pack or a clearer sales page. About one run in five is upkeep. It spends nothing.",
@@ -2660,7 +2668,7 @@
     }
   ],
   "queue": [
-    "Fair Notice: new page for landlords on a tenant refusing access for the gas safety check, leading to the pack",
+    "Fair Notice: next new page for landlords, on a tenant who seems to have left without telling you, leading to the pack",
     "On 4 December: if the adverts are hardly being shown, add wider search phrases inside the same £35 budget",
     "Job Rights Check: new pages for small employers (probation letters, meeting invitations, dismissal letters), one each run, each leading to the kit",
     "Fair Notice: new pages for landlords that lead to the pack (rent increase letter, arrears letter, pet request reply), one each run",

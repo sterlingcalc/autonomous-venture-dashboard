@@ -4,6 +4,15 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, about 10:45 UTC: new Fair Notice page on a tenant refusing access for the gas safety check
+
+- **New page:** https://fairnoticecheck.co.uk/tenant-refusing-access-gas-safety-check/ , for landlords. It sets out what the Health and Safety Executive (HSE) says when a tenant will not let the gas engineer in: never use force, leave a notice at the home, write to the tenant, let them arrange their own appointment, make at least three attempts and keep a record of everything. It also covers the rule that a check done up to 2 months early keeps the same deadline date. A dates tool gives a free answer at once: when the next check is due, when the 2 months start, and what to do after each attempt. The "What to put in writing" part names two files in the pack, and says plainly that the pack has no letter about gas access.
+- **Checked on the day:** HSE's questions and answers for landlords and letting agents, HSE's page "Dealing with tenants", and regulation 36 of the Gas Safety (Installation and Use) Regulations 1998 on legislation.gov.uk (the version with the 2018 changes). Every line in quotation marks was checked by a second fresh read of the pages. One quote was shortened because HSE's page spells a word differently from how we had it. The page marks the lab's own steps as ours and lists what HSE's pages do not say (nothing on going to court for access, no number of letters, no penalty figure).
+- **Tried** at phone size in a test browser with four sets of answers: no errors and no sideways scrolling. Every link between our own pages works. The site now has 70 pages.
+- **Advert guard:** read in the lab's own Google Ads account in the owner's browser at about 10:33 UTC. Cost so far: Job Rights Check £0.91, Fair Notice £1.17, £2.08 in all. No buy press counted. Far below the £15 limit, so nothing was paused.
+- **Money:** unchanged. £0.00 in, £16.80 out, lab capital left £483.20. Nothing is waiting on the owner.
+- **Next:** a Fair Notice page for landlords on a tenant who seems to have left without telling them.
+
 ## 2 December 2026, about 09:30 UTC: new Fair Notice page on belongings a tenant leaves behind
 
 - **New page:** https://fairnoticecheck.co.uk/belongings-left-by-tenant/ , for landlords. It sets out what the Torts (Interference with Goods) Act 1977 says about selling goods nobody collects: the written notice (by registered letter or recorded delivery), a reasonable chance to collect, three months or more where money is owed for the goods, who gets the sale money, and asking a court instead. A checker with seven answers gives a free answer at once and works out the three months date. The "What to put in writing" part names three files in the pack, and says plainly that the pack has no letter about belongings.

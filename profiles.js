@@ -689,7 +689,7 @@
     var topic = MB.cleanTopic($("ntfy-topic").value);
     if (!topic) { msg.textContent = topic === null ? "That topic name will not work. Use only letters, numbers, - and _." : "Type or paste a topic name first."; return; }
     msg.textContent = "Sending a test alert…";
-    pushAlert("test", "Test alert from Venture Tracker", "Phone alerts are working.", ["white_check_mark"], topic).then(function (ok) {
+    pushAlert("test", "Test alert from Autonomous Venture Lab", "Phone alerts are working.", ["white_check_mark"], topic).then(function (ok) {
       msg.textContent = ok ? "Test alert sent. It should reach your phone in a few seconds if the ntfy app follows this exact topic name."
         : "The test alert could not be sent. Check your connection and try again.";
     });

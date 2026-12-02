@@ -1,4 +1,4 @@
-// Venture Tracker: reads data.json live, draws the cards, and keeps itself fresh.
+// The Autonomous Venture Lab app (first called Venture Tracker): reads data.json live, draws the cards, and keeps itself fresh.
 // It checks for new figures when opened, when pulled down, and every minute while open.
 // The saved copy on the phone is only shown when the internet cannot be reached.
 // Nothing is shown until someone picks a profile and enters their PIN (see profiles.js).
@@ -123,8 +123,9 @@
 
   // ---------- light or dark ----------
 
-  // Light is the usual look. The button in Settings goes light → dark → follow this device.
-  var themes = ["light", "dark", "auto"];
+  // Dark is the usual look since 2 Dec 2026 (the same studio style as the lab's website). The button in Settings
+  // goes dark → light → follow this device. A phone that had chosen a look before that day is moved to dark once.
+  var themes = ["dark", "light", "auto"];
   function applyTheme(t) {
     document.documentElement.setAttribute("data-theme", t);
     $("theme").textContent = t === "auto" ? "Follows this device" : t === "light" ? "Light" : "Dark";
@@ -135,8 +136,9 @@
       if (bg && meta) meta.setAttribute("content", bg);
     } catch (e) { /* the page still works without it */ }
   }
-  var theme = store.get("vt-theme") || "light";
-  if (themes.indexOf(theme) === -1) theme = "light";
+  if (!store.get("vt-studio-look")) { store.set("vt-theme", "dark"); store.set("vt-studio-look", "1"); }
+  var theme = store.get("vt-theme") || "dark";
+  if (themes.indexOf(theme) === -1) theme = "dark";
   applyTheme(theme);
   $("theme").addEventListener("click", function () {
     theme = themes[(themes.indexOf(theme) + 1) % themes.length];
@@ -1007,10 +1009,10 @@
     $("install-card-sub").textContent = asApp ? "Same app, same PIN" : "Free, no app store";
     $("install-title").textContent = asApp ? "Install on another device" : "Install this app";
     $("install-lead").textContent = justInstalled
-      ? "Installed. Look for Venture Tracker on your home screen, desktop or Start menu."
+      ? "Installed. Look for Autonomous Venture Lab on your home screen, desktop or Start menu."
       : asApp
         ? "This app is already installed here. To put it on another device, open the app's link there and follow the steps for that device."
-        : "Put Venture Tracker on your home screen or desktop. It is free, takes about a minute, and there is no app store.";
+        : "Put Autonomous Venture Lab on your home screen or desktop. It is free, takes about a minute, and there is no app store.";
     $("install-now-box").classList.toggle("hidden", !installOffer || asApp);
     // Put this device's steps first and unfold them.
     var steps = $("install-steps");

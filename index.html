@@ -3,20 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#eef1f6">
-<title>Venture Tracker</title>
+<meta name="theme-color" content="#09090B">
+<title>Autonomous Venture Lab</title>
 <!-- Lets the dashboard be added to an iPhone home screen or installed on a Windows PC, where it opens like an app. -->
-<meta name="application-name" content="Venture Tracker">
+<meta name="application-name" content="Autonomous Venture Lab">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Ventures">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Venture Lab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-  /* The look: light grey page, white rounded cards, dark navy for the big profit card and the buttons,
-     and green for anything good. Phones get tabs along the bottom; wide screens get a menu down the left. */
+  /* The look (since 2 Dec 2026): the same dark studio style as autonomousventurelab.co.uk. Obsidian page, glass-dark cards,
+     emerald for anything good, Space Grotesk for headings and figures, Inter for text, JetBrains Mono for small labels.
+     Dark is the usual look; light is a choice in Settings. Phones get tabs along the bottom; wide screens get a menu down the left. */
+  @font-face { font-family: "Space Grotesk"; src: url(fonts/space-grotesk.woff2) format("woff2"); font-weight: 300 700; font-display: swap; }
+  @font-face { font-family: "Inter"; src: url(fonts/inter.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+  @font-face { font-family: "JetBrains Mono"; src: url(fonts/jetbrains-mono.woff2) format("woff2"); font-weight: 100 800; font-display: swap; }
   :root {
     --bg: #eef1f6; --card: #ffffff; --text: #1a2040; --muted: #5f6781; --line: #e2e6ee; --side: #f6f8fb;
     --navy: #232b4f; --on-navy: #ffffff; --on-navy-soft: #b4bcd8;
@@ -26,28 +30,31 @@
     --shadow: 0 1px 2px rgba(26, 32, 64, .05), 0 8px 24px rgba(26, 32, 64, .07);
   }
   :root[data-theme="dark"] {
-    --bg: #0e1120; --card: #181c30; --text: #eef0f8; --muted: #9ba3bf; --line: #272c46; --side: #121627;
-    --navy: #222a4d; --on-navy: #ffffff; --on-navy-soft: #aab3d3;
-    --brand: #27b982; --brand-strong: #159a69; --good: #4cd9a0; --good-bg: #123226;
+    --bg: #09090B; --card: #131316; --text: #FAFAFA; --muted: #A1A1AA; --line: #26262B; --side: #0B0F17;
+    --navy: #0D1512; --on-navy: #FAFAFA; --on-navy-soft: #A1A1AA;
+    --brand: #34D399; --brand-strong: #10B981; --good: #34D399; --good-bg: #0F2A20;
     --warn: #ffb44d; --warn-bg: #2d2210; --alert: #ff6b76;
-    --accent: #c9d1f2; --accent-bg: #222846; --btn: #e9ecf7; --btn-text: #141833; --link: #4cd9a0; --grow: #c3a2ff; --grow-bg: #2a2046; --capital: #f2b866; --capital-bg: #38290f;
-    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+    --accent: #E4E4E7; --accent-bg: #1C1C21; --btn: #FAFAFA; --btn-text: #09090B; --link: #34D399; --grow: #c3a2ff; --grow-bg: #2a2046; --capital: #f2b866; --capital-bg: #38290f;
+    --shadow: 0 0 0 1px rgba(255, 255, 255, .07), 0 12px 32px rgba(0, 0, 0, .45);
   }
   @media (prefers-color-scheme: dark) {
     :root[data-theme="auto"] {
-      --bg: #0e1120; --card: #181c30; --text: #eef0f8; --muted: #9ba3bf; --line: #272c46; --side: #121627;
-      --navy: #222a4d; --on-navy: #ffffff; --on-navy-soft: #aab3d3;
-      --brand: #27b982; --brand-strong: #159a69; --good: #4cd9a0; --good-bg: #123226;
+      --bg: #09090B; --card: #131316; --text: #FAFAFA; --muted: #A1A1AA; --line: #26262B; --side: #0B0F17;
+      --navy: #0D1512; --on-navy: #FAFAFA; --on-navy-soft: #A1A1AA;
+      --brand: #34D399; --brand-strong: #10B981; --good: #34D399; --good-bg: #0F2A20;
       --warn: #ffb44d; --warn-bg: #2d2210; --alert: #ff6b76;
-      --accent: #c9d1f2; --accent-bg: #222846; --btn: #e9ecf7; --btn-text: #141833; --link: #4cd9a0; --grow: #c3a2ff; --grow-bg: #2a2046; --capital: #f2b866; --capital-bg: #38290f;
-      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+      --accent: #E4E4E7; --accent-bg: #1C1C21; --btn: #FAFAFA; --btn-text: #09090B; --link: #34D399; --grow: #c3a2ff; --grow-bg: #2a2046; --capital: #f2b866; --capital-bg: #38290f;
+      --shadow: 0 0 0 1px rgba(255, 255, 255, .07), 0 12px 32px rgba(0, 0, 0, .45);
     }
   }
 
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--text); }
   html { overscroll-behavior-y: contain; }
-  body { font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { font: 16px/1.45 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, .brand-name, .num { font-family: "Space Grotesk", "Inter", system-ui, sans-serif; letter-spacing: -0.02em; }
+  :root[data-theme="dark"] body { background: radial-gradient(520px 320px at 12% -4%, rgba(52, 211, 153, .13), transparent 70%), radial-gradient(560px 340px at 96% 0%, rgba(34, 211, 238, .09), transparent 70%), radial-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px) 0 0 / 26px 26px, var(--bg); background-attachment: fixed; }
+  @media (prefers-color-scheme: dark) { :root[data-theme="auto"] body { background: radial-gradient(520px 320px at 12% -4%, rgba(52, 211, 153, .13), transparent 70%), radial-gradient(560px 340px at 96% 0%, rgba(34, 211, 238, .09), transparent 70%), radial-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px) 0 0 / 26px 26px, var(--bg); background-attachment: fixed; } }
   button { font: inherit; color: inherit; cursor: pointer; }
   svg.i { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .hidden { display: none !important; }
@@ -58,7 +65,8 @@
   .side { display: none; }
   .top { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "brand btns" "quick quick" "status status"; align-items: center; gap: 12px 10px; margin-bottom: 16px; }
   .brand { grid-area: brand; display: flex; align-items: center; gap: 12px; min-width: 0; }
-  .logo { flex: none; width: 44px; height: 44px; border-radius: 12px; background: var(--brand); display: inline-flex; align-items: center; justify-content: center; }
+  .logo { flex: none; width: 44px; height: 44px; border-radius: 12px; background: #0B0F17; box-shadow: 0 0 0 1px rgba(255, 255, 255, .14); display: inline-flex; align-items: center; justify-content: center; overflow: hidden; }
+  .logo img { width: 100%; height: 100%; display: block; }
   .logo svg { width: 28px; height: 28px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
   .brand-name { font-size: 17px; font-weight: 800; line-height: 1.15; letter-spacing: .02em; text-transform: uppercase; }
   .top-btns { grid-area: btns; display: flex; gap: 8px; align-items: center; }
@@ -485,7 +493,7 @@
   <div class="lock" id="lock">
     <div class="lock-in">
       <div id="lock-pick">
-        <span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 22l7-7 5 5 8-10"/></svg></span>
+        <span class="logo"><img src="icon.svg" alt=""></span>
         <h1>Who's viewing?</h1>
         <p class="sub" id="lock-msg">Loading profiles…</p>
         <div class="tiles" id="lock-tiles"></div>
@@ -509,7 +517,7 @@
 
   <dialog id="install" aria-labelledby="install-title">
     <h2 id="install-title" tabindex="-1" autofocus>Install this app</h2>
-    <p id="install-lead">Put Venture Tracker on your home screen or desktop. It is free, takes about a minute, and there is no app store.</p>
+    <p id="install-lead">Put Autonomous Venture Lab on your home screen or desktop. It is free, takes about a minute, and there is no app store.</p>
     <div class="hidden" id="install-now-box">
       <button class="iconbtn primary" id="install-now" type="button">Install now</button>
     </div>
@@ -559,8 +567,8 @@
   <div id="app">
   <aside class="side">
     <div class="brand">
-      <span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 22l7-7 5 5 8-10"/></svg></span>
-      <span class="brand-name">Venture<br>Tracker</span>
+      <span class="logo"><img src="icon.svg" alt=""></span>
+      <span class="brand-name">Autonomous<br>Venture Lab</span>
     </div>
     <nav id="nav-side" aria-label="Main menu"></nav>
     <button class="side-profile" id="side-profile" type="button" data-open="menu"><span class="avatar small" id="side-avatar"></span><span id="side-who">Profile</span></button>
@@ -571,8 +579,8 @@
 
   <header class="top">
     <div class="brand">
-      <span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 22l7-7 5 5 8-10"/></svg></span>
-      <h1 class="brand-name" style="margin:0">Venture<br>Tracker</h1>
+      <span class="logo"><img src="icon.svg" alt=""></span>
+      <h1 class="brand-name" style="margin:0">Autonomous<br>Venture Lab</h1>
     </div>
     <div class="top-btns">
       <button class="roundbtn" id="refresh" type="button" aria-label="Refresh now" title="Refresh now"></button>
@@ -886,9 +894,9 @@
   </dialog>
   </div>
 
-  <script src="guide.js?v=25"></script>
-  <script src="mailbox.js?v=25"></script>
-  <script src="profiles.js?v=25"></script>
-  <script src="app.js?v=25"></script>
+  <script src="guide.js?v=26"></script>
+  <script src="mailbox.js?v=26"></script>
+  <script src="profiles.js?v=26"></script>
+  <script src="app.js?v=26"></script>
 </body>
 </html>

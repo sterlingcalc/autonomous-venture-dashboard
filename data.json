@@ -1495,7 +1495,7 @@
     {
       "id": "gmail-send-as-support-2026-12-02",
       "title": "Let Gmail send from the support@ addresses (about 10 minutes)",
-      "detail": "Customer emails to support@ at all five addresses now reach your Gmail inbox. For replies to go out from support@ and not your own Gmail address, Gmail needs an app password, which only you can make and type. The steps are on the linked page. Until then the hourly run does not reply to customers: it lists their emails here for you. Then press 'Mark as done'.",
+      "detail": "Fair Notice's support@ is set up and confirmed (2 Dec 2026, 20:10 UTC), and Gmail now replies from the address an email came to. Four left: Job Rights Check, Host Rules Check, Life UK Coach and Autonomous Venture Lab. For each, add the address in Gmail the same way and type the app password. Skip the confirming step: the lab presses the confirm link itself.",
       "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/gmail-send-as-support.md"
     }
   ],

@@ -752,6 +752,10 @@ SRC_LTA87_46 = "https://www.legislation.gov.uk/ukpga/1987/31/section/46"  # read
 SRC_LTA85_1 = "https://www.legislation.gov.uk/ukpga/1985/70/section/1"  # read 2 December 2026 (up to date to 1 December 2026)
 SRC_LTA85_3 = "https://www.legislation.gov.uk/ukpga/1985/70/section/3"  # read 2 December 2026
 SRC_LTA85_4 = "https://www.legislation.gov.uk/ukpga/1985/70/section/4"  # read 2 December 2026
+SRC_CRA_P2 = "https://www.legislation.gov.uk/ukpga/2015/15/part/2"  # read 2 December 2026 (up to date to 27 November 2026)
+SRC_CRA_S2 = "https://www.legislation.gov.uk/ukpga/2015/15/schedule/2"  # read 2 December 2026 (up to date to 26 November 2026)
+SRC_CMA_HOUSING = "https://www.gov.uk/government/publications/update-on-cmas-work-in-the-housing-sector/update-on-work-in-the-housing-sector"  # read 2 December 2026 (published 25 August 2023)
+SRC_CMA31 = "https://assets.publishing.service.gov.uk/media/5ed1201286650c76a4ca4399/Guidance_for_lettings_professionals_on_consumer_protection_law_0520_.pdf"  # read 2 December 2026 (dated 13 June 2014)
 
 # Landlord register: the 9 regions and their 3-month sign-up windows, read from the GOV.UK guidance
 # (table "region registration periods") on the CHECKED date. Each row: region, first day, last day.
@@ -6297,6 +6301,122 @@ $('nago').addEventListener('click',function(){
                     (SRC_LTA85_3, "legislation.gov.uk: Landlord and Tenant Act 1985, section 3"),
                     (SRC_LTA85_4, "legislation.gov.uk: Landlord and Tenant Act 1985, section 4")],
     },
+    {
+        "path": "unfair-terms-tenancy-agreement/",
+        "short": "Unfair terms",
+        "card": "When a term in a tenancy agreement can be unfair under the Consumer Rights Act 2015: the fairness test, plain words, the list of terms that may be unfair, and what happens to an unfair term. With a term checker.",
+        "title": "Unfair terms in a tenancy agreement: what landlords need to know",
+        "desc": "For landlords in England: what the Consumer Rights Act 2015 says about unfair terms, read on legislation.gov.uk: an unfair term does not bind the tenant, the fairness test, plain and intelligible wording, the meaning most favourable to the tenant, and the Schedule 2 list. Plus the CMA on repair terms. With a term checker.",
+        "h1": "Unfair terms in a tenancy agreement",
+        "lead": "A term in a tenancy agreement that is unfair does not bind the tenant, under the Consumer Rights Act 2015, and the rest of the agreement carries on without it. The Act sets a fairness test and gives a list of terms that may be unfair. This page sets out what the Act and the Competition and Markets Authority (CMA) say, with a term checker.",
+        "checked": "2 December 2026",
+        "checked_iso": "2026-12-02",
+        "facts": [("An unfair term", "Not binding on the tenant"),
+                  ("The rest of the agreement", "Continues without it"),
+                  ("Unclear wording", "The meaning best for the tenant wins"),
+                  ("Written terms", "Must be plain, intelligible and legible")],
+        "tool": """
+<h2>Term checker</h2>
+<div class="card">
+<label for="utsel">A term in your agreement says</label>
+<select id="utsel">
+<option value="rep">The tenant must pay for all repairs, including the structure, heating or wiring</option>
+<option value="alt">The landlord can change the terms at any time</option>
+<option value="pen">The tenant pays a large fixed sum for any breach</option>
+<option value="inj">The landlord is not liable for any injury to the tenant</option>
+<option value="dec">The landlord alone decides whether the home was left in good order</option>
+<option value="arb">Any dispute must go to an arbitrator the landlord chooses</option>
+</select>
+<button id="utgo" type="button">Show me</button>
+</div>
+<div id="utout" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var A={rep:'<b>May be unfair.</b> The CMA says terms may be unfair if they purport to make the tenant liable for repairs that it is the landlord\\'s legal responsibility to carry out. See also the section 11 repairs duties on our written information page.',
+alt:'<b>On the list.</b> Schedule 2, paragraph 11: enabling the trader to alter the terms of the contract unilaterally without a valid reason which is specified in the contract.',
+pen:'<b>On the list.</b> Schedule 2, paragraph 6: requiring a consumer who fails to fulfil his obligations to pay a disproportionately high sum in compensation. Fees a tenant can be charged are also limited: see our fees page.',
+inj:'<b>On the list.</b> Schedule 2, paragraph 1: excluding or limiting the trader\\'s liability in the event of the death of or personal injury to the consumer resulting from an act or omission of the trader.',
+dec:'<b>On the list.</b> Schedule 2, paragraph 16 covers giving the trader the right to decide whether what was supplied conforms with the contract, or the exclusive right to interpret any term.',
+arb:'<b>On the list.</b> Schedule 2, paragraph 20 covers excluding or hindering the consumer\\'s right to take legal action, for example by requiring disputes to go only to arbitration not covered by legal provisions.'};
+$('utgo').addEventListener('click',function(){
+  $('utout').innerHTML='<div class="result"><p>'+A[$('utsel').value]+'</p><p>Our own matching of common tenancy terms to the Act and the CMA. A term on the list may be unfair: it is not automatically unfair, and a court decides. Not legal advice.</p></div>';
+  $('utout').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>Does the Act apply to a landlord?</h2>
+<ul>
+<li>Section 61 says: "This Part applies to a contract between a trader and a consumer."</li>
+<li>The CMA's 2014 guidance for lettings professionals says "tenants of residential property are normally consumers and should generally be treated as such by both letting agents and landlords". It also says "the CMA considers it advisable for all landlords to comply with the requirements of consumer protection law" "whenever dealing with tenants of residential property". That guidance predates the 2015 Act, and the CMA said in 2023 it would revise it.</li>
+</ul>
+
+<h2>The fairness test</h2>
+<ul>
+<li>Section 62 says: "An unfair term of a consumer contract is not binding on the consumer." The tenant can still rely on it if they choose to.</li>
+<li>"A term is unfair if, contrary to the requirement of good faith," "it causes a significant imbalance in the parties' rights and obligations under the contract" "to the detriment of the consumer."</li>
+<li>Fairness is judged taking into account the subject matter of the contract, "all the circumstances existing when the term was agreed" and all the other terms.</li>
+<li>Section 67 says that where a term is not binding, "the contract continues, so far as practicable, to have effect in every other respect."</li>
+<li>Section 71 says a court "must consider whether the term is fair even if none of the parties to the proceedings" "has raised that issue", if it has enough material to do so.</li>
+</ul>
+
+<h2>Plain words</h2>
+<ul>
+<li>Section 68 says: "A trader must ensure that a written term of a consumer contract, or a consumer notice in writing, is transparent."</li>
+<li>A term is transparent "if it is expressed in plain and intelligible language" "and (in the case of a written term) is legible."</li>
+<li>Section 69 says: if a term "could have different meanings," "the meaning that is most favourable to the consumer is to prevail."</li>
+<li>Terms setting out the main subject matter or the price are not assessed for fairness only if they are transparent and prominent: brought to the tenant's attention "in such a way that an average consumer would be aware of the term."</li>
+</ul>
+
+<h2>Terms that may be unfair (Schedule 2)</h2>
+<p>Section 63 says Schedule 2 is "an indicative and non-exhaustive list of terms of consumer contracts" "that may be regarded as unfair". Those most likely to come up in a tenancy, in our choice:</p>
+<ul>
+<li>Paragraph 1: excluding or limiting liability for death or personal injury caused by the trader.</li>
+<li>Paragraph 6: "requiring a consumer who fails to fulfil his obligations under the contract to pay a disproportionately high sum in compensation."</li>
+<li>Paragraph 10: binding the consumer to terms they had "no real opportunity" "of becoming acquainted" with before signing.</li>
+<li>Paragraph 11: "enabling the trader to alter the terms of the contract unilaterally without a valid reason which is specified in the contract."</li>
+<li>Paragraph 16: giving the trader "the exclusive right to interpret any term of the contract."</li>
+<li>Paragraph 20: excluding or hindering the consumer's right to take legal action.</li>
+</ul>
+
+<h2>Repairs</h2>
+<ul>
+<li>The CMA said in 2023 that "terms in tenancy agreements may be unfair if they purport to make the tenant liable for repairs" "that it is the landlord's legal responsibility to carry out."</li>
+<li>Your repair duties under section 11 of the Landlord and Tenant Act 1985: see <a href="../written-information-for-new-tenants/">written information for a new tenant</a> and <a href="../tenant-repair-request/">tenant repair requests</a>.</li>
+</ul>
+
+<h2>Our own tips</h2>
+<ul>
+<li>Read your agreement as a tenant would. If a term could be read two ways, rewrite it.</li>
+<li>Take out any clause that says the tenant pays for repairs that are yours by law.</li>
+<li>Check every charge against <a href="../fees-landlords-can-charge/">the fees you can charge</a>.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "Clear letters help as much as clear terms: a reader who understands what you are asking is less likely to dispute it. The pack's letters use plain words throughout.", ["Three letters, from a friendly reminder to the last one before a notice", "Cover letter to send with Form 4A"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>Up to date CMA guidance on tenancy terms.</b> The CMA's lettings guidance we read is dated 13 June 2014, before the 2015 Act and the Renters' Rights Act 2025. In 2023 the CMA said it would revise it. We have not found a newer version.</li>
+<li><b>Whether a particular term is unfair.</b> Only a court decides that, looking at the whole agreement.</li>
+</ul>
+""",
+        "faq": [("Is an unfair term in a tenancy agreement binding?",
+                 "No. Section 62 of the Consumer Rights Act 2015 says an unfair term of a consumer contract is not binding on the consumer. The rest of the agreement continues."),
+                ("What makes a term unfair?",
+                 "Section 62 says a term is unfair if, contrary to the requirement of good faith, it causes a significant imbalance in the parties' rights and obligations to the detriment of the consumer."),
+                ("Can a tenancy agreement make the tenant pay for all repairs?",
+                 "The CMA said in 2023 that terms may be unfair if they purport to make the tenant liable for repairs that it is the landlord's legal responsibility to carry out."),
+                ("What if a term in my tenancy agreement is unclear?",
+                 "Section 69 says that if a term could have different meanings, the meaning that is most favourable to the consumer is to prevail."),
+                ("Does consumer law apply to private landlords?",
+                 "The Act applies to a contract between a trader and a consumer. The CMA's 2014 guidance advised all landlords to comply with consumer protection law when dealing with residential tenants.")],
+        "sources": [(SRC_CRA_P2, "legislation.gov.uk: Consumer Rights Act 2015, Part 2 (unfair terms)"),
+                    (SRC_CRA_S2, "legislation.gov.uk: Consumer Rights Act 2015, Schedule 2"),
+                    (SRC_CMA_HOUSING, "GOV.UK: CMA, update on work in the housing sector (25 August 2023)"),
+                    (SRC_CMA31, "CMA: Guidance for lettings professionals on consumer protection law (dated 13 June 2014)")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -6633,7 +6753,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"landlord-name-and-address-for-tenants/", "choosing-a-letting-agent/", "overcrowding-rented-home/", "possession-order-court-and-bailiffs/", "landlord-fines-and-banning-orders/", "selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"unfair-terms-tenancy-agreement/", "landlord-name-and-address-for-tenants/", "choosing-a-letting-agent/", "overcrowding-rented-home/", "possession-order-court-and-bailiffs/", "landlord-fines-and-banning-orders/", "selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

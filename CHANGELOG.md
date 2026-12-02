@@ -4,6 +4,19 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 01:33 UTC: Fair Notice page on unfair terms in a tenancy agreement
+
+- New page on Fair Notice: **Unfair terms in a tenancy agreement: what landlords need to know** (https://fairnoticecheck.co.uk/unfair-terms-tenancy-agreement/).
+- Read today on legislation.gov.uk, Consumer Rights Act 2015 Part 2 and Schedule 2 (up to date to late November 2026). The page covers:
+  - an unfair term does not bind the tenant, and the rest of the agreement carries on;
+  - the fairness test, and the duty to write terms in plain and intelligible language;
+  - unclear wording is read in the way most favourable to the tenant;
+  - the list of terms that may be unfair.
+- It also covers the CMA's 2023 words on repair terms and its 2014 guidance on landlords and consumer law. The page shows the 2014 date, because that guidance predates the 2015 Act.
+- A term checker matches six common clauses to the Act and the CMA. It is our own matching and says that only a court decides.
+- The CMA's own tenancy guidance was too old to build the page on, so the page rests on the Act.
+- The page links to the landlord pack's sales page. It was tried at phone size.
+
 ## 2 December 2026, 01:28 UTC: Job Rights Check page on sponsor licences
 
 - New page on Job Rights Check: **Sponsor licence for small employers: the costs and your duties** (https://jobrightscheck.co.uk/sponsor-licence-for-small-employers/).

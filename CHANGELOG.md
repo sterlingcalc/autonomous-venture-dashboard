@@ -11,6 +11,7 @@ All money figures in GBP. Newest first.
 - **Checked on the day** in the owner's browser: Acas "When an employee does not have to work notice" (last updated 24 November 2025), "Pay during the notice period" (19 May 2026) and "Dismissal or redundancy" (24 November 2025), and GOV.UK's pages on giving staff notice, payment during the notice period and garden leave. Every line in quotation marks is copied from those pages. Acas and GOV.UK differ on whether benefits are owed when pay in lieu is made, and the page shows both. It also lists what they do not say.
 - **Tried** at phone size in a test browser: all five answers show, no sideways scrolling (the comparison table scrolls inside its own box). Every link between our own pages works. The site now has 91 pages.
 - **Advert guard:** read in the lab's own Google Ads account at about 08:33 UTC. Job Rights Check: shown 3 times, 1 click, £0.91. Fair Notice: shown 9 times, 0 clicks, £0.00. No buy press counted. Far below the £15 limit, so nothing was paused.
+- **Seen live and sent to Google** at about 08:45 UTC, in the owner's browser: the page opens at its address, Google read the page list again (91 pages found), and 'Request indexing' was pressed for the new page and accepted.
 - **Nothing is waiting on the owner.** The figures in `hq-state.json` matched the ledger.
 - **Money:** nothing moved. £0.00 in, £16.80 out, lab capital left £483.20.
 

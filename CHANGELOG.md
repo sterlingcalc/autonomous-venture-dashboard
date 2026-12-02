@@ -12,6 +12,7 @@ All money figures in GBP. Newest first.
 - **Tried** at phone and PC size in a test browser with all six answers: no errors and no sideways scrolling. Every link between our own pages works. The site now has 92 pages built.
 - **Advert guard:** read in the lab's own Google Ads account in the owner's browser at about 12:26 UTC. Fair Notice £2.37, Job Rights Check £0.91, £3.28 in all, the same as an hour before. No buy press counted. Far below the £15 limit, so nothing was paused.
 - **Money:** nothing moved. Ledger: £0.00 in, £16.80 out, lab capital left £483.20.
+- **Live and sent to Google:** the page was seen live at its own address, the search engines were told by the usual workflow, and the site's page list was sent to Google again in Search Console. The 'Request indexing' press for this one page did not go through (the box would not take the address), so a later run will try again.
 - **Next for this line:** final pay when an employee leaves, from the Acas guide of that name.
 
 ## 2 December 2026, about 11:28 UTC: new Fair Notice page on a tenant who seems to have left without a word

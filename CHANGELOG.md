@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 02:23 UTC: address bought for the lab's own page, and its LinkedIn page made
+
+- **Spent: £4.20 from the lab capital** ("addresses" pot) on the address autonomousventurelab.co.uk for one year. Cloudflare charged $5.30 to the owner's saved card after his yes in Claude. £4.20 is what $5.30 came to for the last address: a correcting line follows if his statement differs. It renews each December at $5.30.
+- Why: a short address for the lab's public page, its LinkedIn page and a hello@ email. The owner said at 02:10 UTC that lab capital may be used for this.
+- Lab capital left: £483.20. Left in the "addresses" pot: £7.40.
+- The page is published (pull request 1, merged with his yes). The new address is being connected to it by the "Show the sites at their own addresses" workflow.
+- LinkedIn company page "Autonomous Venture Lab" made in his browser: https://www.linkedin.com/company/autonomous-venture-lab/ . Logo, tagline and About text are on it. Nothing has been posted: three launch posts wait for his yes.
+
 ## 2 December 2026, 02:15 UTC: the lab's own website, Autonomous Venture Lab
 
 - The owner asked in Claude (02:07 UTC) for a public page for the lab itself. Built and live: https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/autonomous-venture-lab/

@@ -67,6 +67,16 @@
       "capital": true,
       "pot": "new-business",
       "why": "An address of its own makes Host Rules Check look like a real site to hosts, and lets it apply for adverts later, which it cannot do on the free shared address."
+    },
+    {
+      "date": "2026-12-02",
+      "venture": "lab",
+      "type": "out",
+      "amount_gbp": 4.2,
+      "what": "Website address autonomousventurelab.co.uk for one year. Cloudflare charged $5.30; £4.20 is what $5.30 came to last time",
+      "capital": true,
+      "pot": "addresses",
+      "why": "A short address of its own for the lab's public page, for the LinkedIn page and for a hello@ email address, instead of a long free address."
     }
   ]
 }

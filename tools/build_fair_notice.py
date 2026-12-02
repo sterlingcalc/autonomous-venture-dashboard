@@ -775,6 +775,11 @@ SRC_FFHH = "https://www.gov.uk/government/publications/homes-fitness-for-human-h
 SRC_HSE_GAS_FAQ = "https://www.hse.gov.uk/gas/domestic/faqlandlord.htm"  # HSE, read 2 December 2026
 SRC_HSE_GAS_TENANTS = "https://www.hse.gov.uk/gas/landlords/dealing.htm"  # HSE, read 2 December 2026
 SRC_GAS_REG_36 = "https://www.legislation.gov.uk/uksi/1998/2451/regulation/36"  # as amended in 2018, read 2 December 2026
+SRC_PEA_1 = "https://www.legislation.gov.uk/ukpga/1977/43/section/1"  # Protection from Eviction Act 1977, section 1, read 2 December 2026
+SRC_HA88_5 = "https://www.legislation.gov.uk/ukpga/1988/50/section/5"  # Housing Act 1988, section 5, read 2 December 2026
+SRC_HPA16_P3 = "https://www.legislation.gov.uk/ukpga/2016/22/part/3"  # Housing and Planning Act 2016, Part 3 (omitted), read 2 December 2026
+SRC_HPA16_57 = "https://www.legislation.gov.uk/ukpga/2016/22/section/57/enacted"  # as first passed, read 2 December 2026
+SRC_RRA_59 = "https://www.legislation.gov.uk/ukpga/2025/26/section/59"  # Renters' Rights Act 2025, section 59, read 2 December 2026
 SRC_TIG_12 = "https://www.legislation.gov.uk/ukpga/1977/32/section/12"  # read 2 December 2026
 SRC_TIG_SCH1 = "https://www.legislation.gov.uk/ukpga/1977/32/schedule/1"  # read 2 December 2026
 SRC_TIG_13 = "https://www.legislation.gov.uk/ukpga/1977/32/section/13"  # read 2 December 2026
@@ -7414,6 +7419,157 @@ $('gago').addEventListener('click',function(){
                     (SRC_HSE_GAS_TENANTS, "HSE: Dealing with tenants"),
                     (SRC_GAS_REG_36, "legislation.gov.uk: Gas Safety (Installation and Use) Regulations 1998, regulation 36")],
     },
+    {
+        "path": "tenant-abandoned-property-landlord/",
+        "short": "Tenant seems to have left without telling you",
+        "card": "For landlords: is the tenancy over when a tenant disappears? What the law says about changing the locks, the 'abandonment notice' that never came into force, and the safe way to get the home back. With a checker.",
+        "title": "Tenant abandoned the property? What a landlord can do (England)",
+        "desc": "For landlords in England: a tenant has gone quiet and the home looks empty. Why the tenancy has not ended by itself, why changing the locks is a risk, and the lawful ways to get the home back. With a free checker.",
+        "h1": "When a tenant seems to have left without telling you",
+        "lead": "The rent has stopped, nobody answers and the home looks empty. It is tempting to change the locks and let it again. The law does not give a landlord that short cut: there is no abandonment notice in England, and taking a home back from someone who still lives there is a crime. This page sets out what the Acts say, with a checker for where you stand.",
+        "checked": "2 December 2026",
+        "checked_iso": "2026-12-02",
+        "facts": [("Does the tenancy end by itself?", "No. The Housing Act 1988 lists how a landlord can end it"),
+                  ("Abandonment notices", "Never came into force, and taken out of the law on 27 December 2025"),
+                  ("Changing the locks", "A crime if the tenant still lives there"),
+                  ("Safe routes", "The tenant agrees in writing, or a court order")],
+        "tool": """
+<h2>Check where you stand</h2>
+<div class="card">
+<label for="abword">What has the tenant told you?</label>
+<select id="abword">
+<option value="none">Nothing. I cannot reach them</option>
+<option value="said">They said they have left, by phone, text or through someone else</option>
+<option value="written">They have said in writing that they have left</option>
+</select>
+<label for="abkeys">Have you got the keys back?</label>
+<select id="abkeys">
+<option value="no">No</option>
+<option value="yes">Yes, all of them</option>
+</select>
+<label for="abrent">Is the rent being paid?</label>
+<select id="abrent">
+<option value="yes">Yes</option>
+<option value="no">No</option>
+</select>
+<button id="abgo" type="button">Show me</button>
+</div>
+<div id="about" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+$('abgo').addEventListener('click',function(){
+  var w=$('abword').value,k=$('abkeys').value,r=$('abrent').value,big='',h='',warn=false;
+  if(w==='written'&&k==='yes'){
+    big='The tenant has told you in writing and given the keys back';
+    h+='<li>This is the strongest position short of a court order: the tenant has acted to give the home up, and you can show it.</li>';
+    h+='<li>Keep the message or letter, note the day the keys came back and who handed them over, and take dated photos of the home.</li>';
+    h+='<li>If there is more than one tenant, check that every one of them has said so. Our reading: a home one joint tenant still lives in has not been given up.</li>';
+    h+='<li>A short agreement to end the tenancy, signed by you and every tenant, puts the end date beyond doubt.</li>';
+    h+='<li>Anything left behind is still theirs. See <a href="../belongings-left-by-tenant/">belongings a tenant leaves behind</a>.</li>';
+  } else if(w==='none'){
+    warn=true;
+    big='Do not change the locks';
+    h+='<li>The tenancy has not ended. The Housing Act 1988 says an assured tenancy cannot be brought to an end by the landlord except in the ways it lists, and an empty-looking home is not one of them.</li>';
+    h+='<li>If the tenant turns out to be away (in hospital, working away, in prison, with family), taking the home back is a crime under the Protection from Eviction Act 1977 unless you can prove you believed, and had reasonable cause to believe, they had stopped living there.</li>';
+    h+='<li>Try every way you have to reach them, and write down each try with its date.</li>';
+    if(r==='no'){h+='<li>The rent has stopped, so the rent arrears route is open: letters, then a Form 3A notice, then the court. See <a href="../rent-arrears-steps-for-landlords/">unpaid rent: steps for landlords</a>.</li>';}
+    else{h+='<li>The rent is still being paid. That points to a tenant who is away, not one who has gone. Our reading: there is nothing to do but keep trying to reach them.</li>';}
+    h+='<li>If you are worried about the home itself (a leak, gas, an open door), see <a href="../landlord-access-to-property/">entering the home you let</a>.</li>';
+  } else {
+    warn=true;
+    big=(w==='written')?'Get every key back before you take the home back':'Get it in writing before you take the home back';
+    if(w==='said'){h+='<li>A phone call or a message passed on by someone else is hard to prove later. Ask the tenant to confirm in writing that they have left for good and are giving the home up, and the date.</li>';}
+    else{h+='<li>You have it in writing, which helps. Now ask for every key back, and note the day they arrive.</li>';}
+    if(k==='yes'){h+='<li>You have the keys, which helps. Note the day they came back and who handed them over.</li>';}
+    else if(w==='said'){h+='<li>Ask for every key back as well.</li>';}
+    h+='<li>Until you have both, treat the tenancy as still running. Do not change the locks or let the home again.</li>';
+    h+='<li>A short agreement to end the tenancy, signed by you and every tenant, puts the end date beyond doubt.</li>';
+    if(r==='no'){h+='<li>If the tenant will not confirm and the rent stays unpaid, the rent arrears route is open. See <a href="../rent-arrears-steps-for-landlords/">unpaid rent: steps for landlords</a>.</li>';}
+  }
+  h+='<li>This is our own reading of the two Acts below, as a general guide. A court decides each case on its facts. Not legal advice.</li>';
+  $('about').innerHTML='<div class="result'+(warn?' warn':'')+'"><div class="big">'+big+'</div><ul>'+h+'</ul></div>';
+  $('about').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>The tenancy does not end by itself</h2>
+<ul>
+<li>Section 5 of the Housing Act 1988 says: "An assured tenancy cannot be brought to an end by the landlord except by" the ways it then lists. The main one is an order of the court for possession, carried out.</li>
+<li>It adds: "Where an order of the court for possession of the dwelling-house is obtained, the tenancy ends when the order is executed."</li>
+<li>A tenant going quiet, or the home looking empty, is not on that list. So the tenancy carries on. Our reading: the rent due under it carries on too.</li>
+<li>The same section says a landlord's notice to quit "is of no effect" for an assured tenancy. A letter from you saying the tenancy is over does not end it.</li>
+</ul>
+
+<h2>There is no abandonment notice</h2>
+<ul>
+<li>Part 3 of the Housing and Planning Act 2016, headed "Recovering abandoned premises in England", was passed in 2016. As first passed, its section 57 would have let a private landlord give a notice ending an assured shorthold tenancy, with no court order, where rent was unpaid, warning notices had been given and no tenant had answered them in writing.</li>
+<li>It was never brought into force. legislation.gov.uk still marks it "Prospective", which is its label for law that has not started.</li>
+<li>Section 59 of the Renters' Rights Act 2025 then removed it: "In the Housing and Planning Act 2016, omit Part 3 (recovering abandoned premises under assured shorthold tenancies)." legislation.gov.uk shows that section in force from 27 December 2025.</li>
+<li>So a notice stuck on the door saying the home will be taken back in so many days has no law behind it. At most it is a way of trying to reach the tenant and a record that you tried. That last line is our own reading.</li>
+</ul>
+
+<h2>Why changing the locks is a risk</h2>
+<ul>
+<li>Section 1 of the Protection from Eviction Act 1977 says: "If any person unlawfully deprives the residential occupier of any premises of his occupation of the premises or any part thereof, or attempts to do so, he shall be guilty of an offence unless he proves that he believed, and had reasonable cause to believe, that the residential occupier had ceased to reside in the premises."</li>
+<li><b>Read the last part with care.</b> It is the landlord who has to prove two things: that they believed the tenant had stopped living there, and that they had reasonable cause to believe it. A hunch is not enough, and a court decides.</li>
+<li><b>The penalties.</b> The section allows a fine or "imprisonment for a term not exceeding 6 months" or both in a magistrates' court, and a fine or "imprisonment for a term not exceeding 2 years" or both in the Crown Court.</li>
+<li><b>The tenant can also sue.</b> The section says: "Nothing in this section shall be taken to prejudice any liability or remedy to which a person guilty of an offence thereunder may be subject in civil proceedings."</li>
+<li>GOV.UK's page for landlords lists "changing the locks" as illegal eviction and says: "You may be prosecuted or given a fine of up to £40,000 if you harass or illegally evict your tenant." See <a href="../illegal-eviction-and-harassment-landlord/">harassment and illegal eviction</a>.</li>
+</ul>
+
+<h2>The lawful ways to get the home back</h2>
+<ul>
+<li><b>The tenant gives it up.</b> Section 5 mentions "a surrender or other action on the part of the tenant" as one way a tenancy comes to an end. The Act does not say what counts as a surrender. Our reading: the safe version is the tenant saying so in writing and handing every key back.</li>
+<li><b>The tenant gives notice.</b> See <a href="../reply-to-tenant-notice-to-leave/">replying to a tenant's notice to leave</a>, which also covers agreeing to end a tenancy early.</li>
+<li><b>A court order.</b> If the rent has stopped, the usual reason is rent arrears. See <a href="../rent-arrears-eviction/">eviction for rent arrears</a>, <a href="../how-to-give-form-3a-notice/">how to give a Form 3A notice</a> and <a href="../possession-order-court-and-bailiffs/">the possession order, court and bailiffs</a>.</li>
+</ul>
+
+<h2>A simple way to handle it</h2>
+<ul>
+<li>Ring, text, email and write to the tenant, at the home and at any other address you hold. Try the emergency contact, the guarantor and the employer named on the application, if you have them. Say only that you are trying to reach the tenant.</li>
+<li>Write down every try: the date, how, and what came back.</li>
+<li>Note what you can see from outside without going in: post piling up, bins not put out, what the neighbours say. Take dated photos.</li>
+<li>If you need to go in to check the home is safe, follow the rules on <a href="../landlord-access-to-property/">entering the home you let</a>. Do not remove anything, and lock up again with the same locks.</li>
+<li>If the tenant answers and has gone for good, get that in writing, signed by every tenant, and get the keys back.</li>
+<li>If nobody answers and the rent is unpaid, start the rent arrears letters and keep the arrears log up to date, then give notice and go to court.</li>
+<li>Keep the gas safety check and your other duties going while the tenancy runs. See <a href="../tenant-refusing-access-gas-safety-check/">when you cannot get in for the gas check</a>.</li>
+</ul>
+<p>These steps are our own, built on the two Acts above. They are not legal advice.</p>
+
+{shop.writing(SITE_ID, "../", "When a tenant has gone for good, the safe record is their own words in writing and every key back, and a short signed agreement puts the end date beyond doubt. When nobody answers and the rent is unpaid, the route is rent arrears letters, a notice and the court, with a record of every try to reach the tenant. The pack has no letter about a tenant who has disappeared. It has the agreement to end a tenancy early, the three arrears letters and the arrears log, and a record sheet that shows the kind of detail worth keeping.", ["Agreement to end the tenancy early", "Three letters, from a friendly reminder to the last one before a notice", "Arrears log in Excel that works out the 3 months' rent test for you", "A record of how and when you gave a notice"])}
+
+<h2>What the Acts do not say</h2>
+<ul>
+<li><b>What counts as reasonable cause to believe.</b> The 1977 Act gives no list of signs, no number of weeks and no number of letters. A court decides on the facts.</li>
+<li><b>The word "abandonment".</b> Neither section read for this page uses it.</li>
+<li><b>What counts as a surrender.</b> The 1988 Act names it and does not define it.</li>
+<li><b>How long to wait.</b> No Act read for this page gives a time after which an empty home may be taken back.</li>
+<li><b>The tenant's belongings.</b> A different Act covers them. See <a href="../belongings-left-by-tenant/">belongings a tenant leaves behind</a>.</li>
+<li><b>GOV.UK.</b> We found no GOV.UK guide for landlords on a tenant who disappears, so this page is built on the Acts themselves.</li>
+</ul>
+""",
+        "faq": [("Can a landlord change the locks if the tenant has abandoned the property?",
+                 "Not safely. Under section 1 of the Protection from Eviction Act 1977 it is an offence to unlawfully deprive a residential occupier of their home, unless the person proves they believed, and had reasonable cause to believe, that the occupier had ceased to reside there. The landlord has to prove that, and a court decides."),
+                ("Does a tenancy end when the tenant abandons the property?",
+                 "Not by itself. Section 5 of the Housing Act 1988 says an assured tenancy cannot be brought to an end by the landlord except in the ways it lists, the main one being a court order for possession that is carried out. The section also mentions a surrender or other action on the part of the tenant."),
+                ("Is there an abandonment notice for landlords in England?",
+                 "No. Part 3 of the Housing and Planning Act 2016, on recovering abandoned premises, was never brought into force, and section 59 of the Renters' Rights Act 2025 removed it from the law. legislation.gov.uk shows section 59 in force from 27 December 2025."),
+                ("What is the penalty for unlawfully evicting a tenant?",
+                 "Section 1 of the Protection from Eviction Act 1977 allows a fine or up to 6 months in prison or both in a magistrates' court, and a fine or up to 2 years in prison or both in the Crown Court. GOV.UK says a landlord may be prosecuted or given a fine of up to £40,000 for harassment or illegal eviction."),
+                ("What should a landlord do if a tenant has disappeared?",
+                 "Try every way of reaching the tenant and keep a dated record of each try. If the tenant confirms they have gone, get that in writing and get the keys back. If nobody answers and the rent is unpaid, use the rent arrears route: letters, a Form 3A notice and then the court. That is this site's own suggestion, not legal advice."),
+                ("Does the tenant still owe rent after leaving without notice?",
+                 "The tenancy carries on until it is ended in one of the ways the law allows. This site's reading is that rent keeps falling due under it until then. Whether and how to claim it is a separate question: see this site's page on recovering unpaid rent through a money claim.")],
+        "sources": [(SRC_PEA_1, "legislation.gov.uk: Protection from Eviction Act 1977, section 1"),
+                    (SRC_HA88_5, "legislation.gov.uk: Housing Act 1988, section 5"),
+                    (SRC_HPA16_P3, "legislation.gov.uk: Housing and Planning Act 2016, Part 3 (omitted)"),
+                    (SRC_HPA16_57, "legislation.gov.uk: Housing and Planning Act 2016, section 57 as first passed"),
+                    (SRC_RRA_59, "legislation.gov.uk: Renters' Rights Act 2025, section 59"),
+                    (SRC_LL_HARASS, "GOV.UK: Evicting tenants in England, harassment and illegal evictions")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -7751,7 +7907,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"tenant-refusing-access-gas-safety-check/", "belongings-left-by-tenant/", "fit-for-human-habitation-landlord/", "disabled-tenants-reasonable-adjustments/", "data-protection-fee-for-landlords/", "recover-unpaid-rent-money-claim/", "subletting-and-assignment-landlord/", "when-a-tenant-dies-landlord/", "unfair-terms-tenancy-agreement/", "landlord-name-and-address-for-tenants/", "choosing-a-letting-agent/", "overcrowding-rented-home/", "possession-order-court-and-bailiffs/", "landlord-fines-and-banning-orders/", "selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"tenant-abandoned-property-landlord/", "tenant-refusing-access-gas-safety-check/", "belongings-left-by-tenant/", "fit-for-human-habitation-landlord/", "disabled-tenants-reasonable-adjustments/", "data-protection-fee-for-landlords/", "recover-unpaid-rent-money-claim/", "subletting-and-assignment-landlord/", "when-a-tenant-dies-landlord/", "unfair-terms-tenancy-agreement/", "landlord-name-and-address-for-tenants/", "choosing-a-letting-agent/", "overcrowding-rented-home/", "possession-order-court-and-bailiffs/", "landlord-fines-and-banning-orders/", "selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

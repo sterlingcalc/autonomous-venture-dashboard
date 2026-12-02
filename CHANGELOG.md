@@ -4,6 +4,15 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, about 17:30 UTC: Life UK Coach has a fourth free practice test
+
+- **New:** practice test 4 at https://lifeukcoach.co.uk/life-in-the-uk-practice-test-4/ , 24 new questions written by the lab, each with a plain explanation and its own answer page. The site now has 4 free tests, 96 free questions and 111 pages.
+- **Checked:** eight of the facts were looked up on the day (the Huguenots, the Boer War, votes for women in 1918, Wimbledon 2013, driving without insurance on GOV.UK and others). The rest are long-settled facts, such as who wrote Harry Potter. No question repeats one in the paid Pass Pack, and none was copied from another site or from the handbook.
+- **Tried:** the new test was played through in a test browser at phone size and PC size, with no errors and no sideways scrolling. The three older tests hold the same questions as before, in a new order.
+- **Adverts (read in Google Ads at about 17:26 UTC):** Fair Notice shown 91 times, 3 clicks, £3.52. Job Rights Check shown 21 times, 1 click, £0.91. £4.43 in all, no press of a buy button yet. Well under the £15 limit, so nothing was paused.
+- **Money:** nothing spent this run. Money in £0.00, spent so far £21.00, lab capital left £479.00.
+- **Still waiting for a later run in the owner's browser:** Life UK Coach on Bing, its hello@ email for buyers, and the after-payment address in Stripe.
+
 ## 2 December 2026, about 17:00 UTC: Life UK Coach has its own address, lifeukcoach.co.uk
 
 - **Bought:** lifeukcoach.co.uk, in Cloudflare, after the owner said yes on a decision card. Cloudflare charged $5.30 for the first year, logged as £4.20 like the other addresses. It renews each December at about the same price.

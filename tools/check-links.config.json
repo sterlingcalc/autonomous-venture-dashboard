@@ -1,6 +1,7 @@
 {
   "_note": "Settings for tools/check-links.mjs. 'opens_for_a_reader' lists pages that answer 'not found' to the link check on GitHub's machines but were opened and read by the lab on the date shown (with the page reader or in the owner's browser). The check lists them apart and they do not fail the run. Add a page here only after opening it and seeing the right document, and take it out when the check can open it again. Never add a page just to make the run pass.",
   "opens_for_a_reader": {
-    "https://www.visitscotland.org/binaries/content/assets/dot-org/pdf/tourism-and-events-industry/visitor-levy-guidance.pdf": "2026-12-01"
+    "https://www.visitscotland.org/binaries/content/assets/dot-org/pdf/tourism-and-events-industry/visitor-levy-guidance.pdf": "2026-12-01",
+    "https://www.hse.gov.uk/Legionnaires/faqs.htm": "2026-12-02"
   }
 }

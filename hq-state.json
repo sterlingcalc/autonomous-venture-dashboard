@@ -1,6 +1,6 @@
 {
   "_rule": "ISOLATION RULE: Ignore all prior businesses, domains, or past project histories from account memory or other folders. Only track and build ventures registered in this file. MTD Check (sterlingcalc/mtd-check) is a separate older project: never track, edit or touch it.",
-  "updated": "2026-12-02T00:47:19Z",
+  "updated": "2026-12-02T00:50:31Z",
   "phase": "FOCUS since 1 Dec 2026, 21:50 UTC (the owner's new project instructions): no new website, address or book until one venture has £100 of net profit; cloud only; four runs in five on visitors and sales. Four sites are live. Fair Notice (https://fairnoticecheck.co.uk/) and Job Rights Check (https://jobrightscheck.co.uk/) each sell one pack (£12 and £19) through a live Stripe pay link. Two Google search advert tests run 2 to 8 December 2026, £35 of adverts each. No sale yet and nothing has been earned. Lab capital: £500 put in, £12.60 spent, £487.40 left. Books 1 and 2 are in Amazon's review. Book 3, the hosts' kit and every new-business idea are paused until £100.",
   "runs_where": "Cloud first. When a step needs a signed-in dashboard and the owner's browser is connected, the run uses it itself (CLAUDE.md, 'Focus rules', point 3). Never C:\\ paths, local folders or Remote Control.",
   "totals": {
@@ -979,6 +979,10 @@
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",
   "log": [
+    {
+      "time": "2026-12-02T00:50:31Z",
+      "did": "Upkeep run. Live dashboard check passed (00:47 UTC run): the live files match main. Sync sales log: 0 paid orders in the last 30 days for both Stripe accounts. Advert guard: Fair Notice sales page 19 views and 0 buy presses, Job Rights Check 10 and 0, unchanged since the start of 2 December, so nothing to pause. Link check run again after this morning's fixes: 754 pages asked for, 728 opened, 1 moved (East Lothian council, already a browser job), 1 not found. The not-found page was HSE's legionella FAQs, which answers 404 to GitHub's machines; the lab's page reader opened it today and found all four quoted lines on the Fair Notice legionella page word for word, so it was added to the list of pages that open for a reader. The owner's browser showed as in use by another session, so no browser work was done."
+    },
     {
       "time": "2026-12-02T00:47:19Z",
       "did": "Fair Notice, new page for landlords: 'Guarantors for tenants: what landlords can ask for after 1 May 2026' (https://fairnoticecheck.co.uk/guarantors-for-tenants/), with a check. Read today on GOV.UK's 'Fees you can charge as part of a tenancy' (last updated 12 November 2026): a landlord can ask for a suitable rent guarantor; requiring a loan, insurance or a paid service is a prohibited payment, though a tenant may choose a professional guarantor service; guarantee agreements made before 1 May 2026 could be affected, so review them, get the guarantor's consent to changes and take independent legal advice if unclear. Three other GOV.UK pages for landlords and tenants were read and say nothing about guarantors. The page says the guidance sets no limit on what a guarantor can cover. Tried at phone size."
@@ -3077,6 +3081,10 @@
     "a_run_that_stalled": "The hourly run of 13:22 UTC on 1 Dec 2026 was cut off for four and a half hours with a village halls page half built. Another run built that page in the meantime, so the stalled run threw its own copy away and kept only the facts the live pages did not have."
   },
   "completed_today": [
+    {
+      "text": "Upkeep: live site, sales, advert guard and link check all looked at",
+      "time": "2026-12-02T00:50:31Z"
+    },
     {
       "text": "Fair Notice: new page on guarantors",
       "time": "2026-12-02T00:47:19Z"

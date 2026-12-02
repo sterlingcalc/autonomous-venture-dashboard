@@ -4,6 +4,15 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 00:50 UTC: upkeep run
+
+- The live dashboard matches what was published (checked at 00:47 UTC).
+- Sales: Stripe shows 0 paid orders in the last 30 days for both Fair Notice and Job Rights Check.
+- Adverts: since the start of 2 December, Fair Notice's sales page has 19 views and Job Rights Check's has 10. Neither has a buy press yet. Nothing has reached the pause limit.
+- Link check run again: 754 outside pages asked for and 728 opened. Two pages still flagged:
+  - East Lothian council's page has moved. That is already waiting as a browser job.
+  - HSE's legionella questions page answered 404 to GitHub's machines. Our page reader opened it today and found all four lines quoted on the Fair Notice legionella page, word for word. It is now listed as a page that opens for a reader.
+
 ## 2 December 2026, 00:47 UTC: Fair Notice page on guarantors
 
 - New page on Fair Notice: **Guarantors for tenants: what landlords can ask for after 1 May 2026** (https://fairnoticecheck.co.uk/guarantors-for-tenants/).

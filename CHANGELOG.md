@@ -4,6 +4,11 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 00:37 UTC: upkeep
+
+- Read the four newest pages through as plain text: nothing broken.
+- Ran the link check by hand: 735 outside pages. Fixed the one that was not found (HSE's legionella questions page needs a capital L in its address) and pointed the first-time employer page at GOV.UK's new address for the same guide.
+
 ## 2 December 2026, 00:34 UTC: Fair Notice page on harassment and illegal eviction
 
 - New page for landlords: **Harassment and illegal eviction: what a landlord must not do (England)** (https://fairnoticecheck.co.uk/illegal-eviction-and-harassment-landlord/).

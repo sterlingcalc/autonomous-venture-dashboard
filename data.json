@@ -3106,7 +3106,7 @@
     }
   ],
   "sales": {
-    "last_updated": "2026-12-01T04:25:13Z",
+    "last_updated": "2026-12-02T16:55:50Z",
     "currency": "GBP",
     "today": {
       "total": 0,
@@ -3147,6 +3147,26 @@
         "name": "Stripe",
         "venture": "Job Rights Check",
         "status": "connected",
+        "note": "",
+        "today": {
+          "total": 0,
+          "orders": 0
+        },
+        "last_7_days": {
+          "total": 0,
+          "orders": 0
+        },
+        "last_30_days": {
+          "total": 0,
+          "orders": 0
+        },
+        "other_currencies": []
+      },
+      {
+        "id": "stripe-life-uk-coach",
+        "name": "Stripe",
+        "venture": "Life UK Coach",
+        "status": "not_set_up",
         "note": "",
         "today": {
           "total": 0,

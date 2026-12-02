@@ -334,7 +334,7 @@ def build():
 <li><b>Book only on GOV.UK.</b> It is the only official booking service. <a href="{GOV}" rel="noopener">Book the Life in the UK test on GOV.UK</a>.</li>
 <li><b>You are only tested on the official handbook.</b> Read it. Practice tests like ours help you check what you remember, but they do not replace the book.</li>
 </ul>
-<p><a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
+<p><a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
 <h2>Common questions</h2>
 """ + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in faq)
     page("", "Life in the UK Test Practice 2027: free tests with explanations | Life UK Coach",
@@ -433,7 +433,7 @@ def build():
 </ul>
 <h2>Book only on GOV.UK</h2>
 <p>GOV.UK says its page is "the only official government service for booking the Life in the UK Test". Do not pay any other website to book it for you. <a href="{GOV}" rel="noopener">Book the Life in the UK test on GOV.UK</a>.</p>
-<p>To book you need an email address, a debit or credit card and an accepted form of ID. The name on your booking must match the name on your ID exactly. GOV.UK lists which ID is accepted, and it changes from time to time, so read the list there before you book.</p>
+<p>To book you need an email address, a debit or credit card and an accepted form of ID. The name on your booking must match the name on your ID exactly. GOV.UK lists which ID is accepted, and it changes from time to time, so read the list there before you book. <a href="../how-to-book-the-life-in-the-uk-test/">How to book, step by step, with the ID list</a>.</p>
 <h2>What you are tested on</h2>
 <p>GOV.UK says: "You'll only be tested on information from the official Guide for New Residents." It is sold as a book, an eBook and in audio by <a href="{SHOP}" rel="noopener">the official Life in the UK Test shop</a>. Practice tests, including ours, are a way to check what you remember. They are not a replacement for reading it.</p>
 <h2>On the day</h2>
@@ -524,6 +524,69 @@ def build():
 <ul><li><a href="{GOV}" rel="noopener">Life in the UK Test, GOV.UK</a> (all three parts of the guide, read on {CHECKED})</li></ul>"""
     page("what-happens-if-you-fail-the-life-in-the-uk-test/", "What Happens If You Fail the Life in the UK Test? Retakes, cost and waiting time | Life UK Coach",
          "Failed the Life in the UK test? GOV.UK says you can rebook as many times as you need and pay £50 each time. How soon you can retake it and how to pass next time.", body)
+
+    # ----- How to book, step by step (added 2 Dec 2026, from GOV.UK's booking page only) -----
+    body = f"""<h1>How to book the Life in the UK test, step by step</h1>
+<p class="lead">You book online, on GOV.UK only, at least 3 days ahead, and it costs £50. Here is what to have ready and which ID is accepted. Every fact on this page was read on GOV.UK on {CHECKED}.</p>
+<p class="note"><b>We do not take bookings.</b> GOV.UK says its page is "the only official government service for booking the Life in the UK Test". Do not pay any other website to book for you. <a href="{GOV}" rel="noopener">Book the test on GOV.UK</a>.</p>
+<h2>Step 1: check that you need the test</h2>
+<p>GOV.UK says to check the guidance and the form for your own citizenship or settlement application. It says you do not need to take the test if you:</p>
+<ul>
+<li>are under 18</li>
+<li>are 65 or over</li>
+<li>have passed it before, for example as part of a settlement application</li>
+<li>have a long-term physical or mental condition. You must give either an exemption form or a letter from a doctor.</li>
+</ul>
+<h2>Step 2: get three things ready</h2>
+<p>GOV.UK says you need all of these to book:</p>
+<ul>
+<li>an email address</li>
+<li>a debit or credit card</li>
+<li>an accepted form of ID</li>
+</ul>
+<h2>Step 3: choose your ID</h2>
+<p><b>If you have an eVisa</b> (a digital record of your identity and immigration status), GOV.UK says you should use a <b>share code</b> to book. You get the share code by signing in to your UK Visas and Immigration (UKVI) account.</p>
+<p><b>If you do not have an eVisa, or cannot get into it</b>, GOV.UK lists these:</p>
+<ul>
+<li>a valid passport</li>
+<li>a valid ID card from the EU, Switzerland, Iceland, Liechtenstein or Norway</li>
+<li>a valid travel document with a photo. An emergency travel document is not accepted.</li>
+<li>a biometric residence permit (BRP) or biometric residence card (BRC). GOV.UK says: "your test must be no later than 24 months after the expiry date printed on the card or before 31 December 2026, whichever comes first".</li>
+</ul>
+<p>GOV.UK also says: "You must use ID with a photo that looks like you." If you have none of these documents, it says to contact UKVI for help.</p>
+<p class="note"><b>Booking with a BRP or BRC?</b> Look at the date in the line above. On {CHECKED} GOV.UK's list still said a test booked with one of these cards must be "before 31 December 2026". Read the list on GOV.UK on the day you book, because it changes.</p>
+<h2>Step 4: type your name exactly as it is on your ID</h2>
+<p>GOV.UK says: "The name you give on your test booking must be an exact match with the name on the ID you use to book the test." Copy it letter for letter, with every middle name, in the same order.</p>
+<h2>Step 5: pick a test centre and a day</h2>
+<p>GOV.UK says there are over 30 test centres in the UK and you choose where to take the test when you book. You must book at least 3 days in advance, so the soonest test is 3 days away. The booking service shows the days each centre has free.</p>
+<h2>Step 6: pay £50</h2>
+<p>The test costs £50, paid by card when you book. You pay the full £50 again for every new booking, so it is worth being ready before you pay.</p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">See if you are ready: free practice test</a></p>
+<h2>When should you book?</h2>
+<p>This part is our own suggestion, not GOV.UK's. Book when you are passing full practice tests comfortably, not when you are only just reaching 18 out of 24. The pass mark is 75%, which is 18 right answers out of 24. Our free tests have an exam mode with the same 45 minute timer.</p>
+{pack_box("../")}
+<h2>If you need extra help at the centre</h2>
+<p>GOV.UK says you can make special requests when you book, for example if you have a disability and need extra equipment or help getting into the centre.</p>
+<p>It also says to email the Home Office before you book if you have changed gender and do not want test centre staff to see your previous gender, or do not want it shown on your test result. The address is on <a href="{GOV}" rel="noopener">GOV.UK's booking page</a>.</p>
+<h2>If something goes wrong with your booking</h2>
+<p>We cannot see or change bookings. GOV.UK gives a Life in the UK Test Helpline for help with a booking: telephone 0800 015 4245, Monday to Friday, 8am to 8pm.</p>
+<h2>Changing or cancelling</h2>
+<p>GOV.UK says you get a refund if you cancel at least 3 days (72 hours) before the test, and none if you cancel or rearrange within 3 days.</p>
+<h2>Questions people ask</h2>
+<h3>Can I book the Life in the UK test by phone or in person?</h3>
+<p>GOV.UK says: "You must book your test online".</p>
+<h3>Can I book for tomorrow?</h3>
+<p>No. GOV.UK says you must book at least 3 days in advance.</p>
+<h3>Can someone else book for me?</h3>
+<p>GOV.UK's page does not say. Whoever types the booking, the name must match your ID exactly, and you must bring that same ID on the day.</p>
+<h3>Which ID do I bring on the day?</h3>
+<p>The same ID you used to book. <a href="../how-the-life-in-the-uk-test-works/">How the test works, and what happens on the day</a>.</p>
+<h3>What if I fail?</h3>
+<p>You can book again, and you pay again. <a href="../what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail</a>.</p>
+<h2 id="sources">Official page this guide is based on</h2>
+<ul><li><a href="{GOV}" rel="noopener">Life in the UK Test, GOV.UK</a> (the booking part of the guide, read on {CHECKED})</li></ul>"""
+    page("how-to-book-the-life-in-the-uk-test/", "How to Book the Life in the UK Test: step by step, ID and cost | Life UK Coach",
+         "Book the Life in the UK test on GOV.UK only: £50, at least 3 days ahead. What to have ready, which ID is accepted, the eVisa share code and the name rule.", body)
 
     # ----- Pass Pack sales page -----
     seller = SHOPCFG.get("_seller") or {}

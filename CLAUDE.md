@@ -53,6 +53,7 @@ Code, site builds and the state files are always done in Anthropic's cloud, thro
 | Installing on iPhone and Windows | `manifest.webmanifest`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`, `sw.js`, and the "Install this app" pop-up in `index.html` and `app.js` |
 | Venture Guide pages | `guide.js` (draws the guide, shared) and `guide.html` (the printable copy) in this repository |
 | The picture shown when a link to a site is shared | `sites/<short-name>/share.png` (1200 by 630), made by `tools/share-pictures.cjs`. Each build script names it in every page's head (`og:image`). A new site needs a line in that script and the same head lines. Name, one plain line and the address only: no claims |
+| The lab's own public page | `sites/autonomous-venture-lab/`, built by `tools/build_lab_site.py` (see "Autonomous Venture Lab website and LinkedIn page") |
 | New websites | a new folder `sites/<short-name>/` in this repository, live at https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/<short-name>/ (Fair Notice and Job Rights Check also have addresses of their own, see "Own website addresses") |
 
 This repository is the only one the lab may read from or change. Never use any other repository, even if one is attached to the project or appears in the account. If this repository is not already in the workspace, attach it with the `add_repo` tool (push access) and clone it. The cloud cannot create new GitHub repositories. If a venture needs its own address, keep building in the `sites/` folder and follow "Own website addresses" under "Lab capital": the owner buys the address and points it at the site's folder.
@@ -250,6 +251,20 @@ A free site about Martyn's Law (the Terrorism (Protection of Premises) Act 2025)
 - **The regulator's planning tool is an OpenDocument file** that the cloud page reader cannot open. Say nothing about what is inside it until it has been read (in the owner's browser, or with a small workflow that downloads it and prints its text).
 - **The measure** is 28 February 2027 (see `venue_duty_check` in `hq-state.json`). An address of its own is asked for only if that shows readers.
 - When it gets an address of its own: change `HOST`, `SITE_PATH` and `BASE` in the build script and add `MOVE_JS`, a `404.html` and a `robots.txt` (copy `tools/build_host_rules_check.py`), add the address under `sites` in `tools/page-views.config.json`, add a line to `connect-own-addresses.yml` and to the list at the top of `404.html`, and change any sister-site links to it (see "Own website addresses").
+
+## Autonomous Venture Lab website and LinkedIn page (since 2 Dec 2026)
+
+The owner asked in Claude (2 Dec 2026, 02:07 UTC) for a public face for the lab itself, kept up to date for good. It is **not a business**: it is not under `ventures`, it sells nothing, it is not counted and the "no new ventures until £100" rule is not broken by keeping it up. He trades as a **sole trader: never write "Ltd" or "Limited"** about the lab or any of its businesses.
+
+- **The site** is `sites/autonomous-venture-lab/`, live at the address in `address_of_site` in `tools/lab-site.config.json`. `tools/build_lab_site.py` writes every page from four files: `data.json` (the businesses and their addresses), `tools/shop.config.json` (what each sells), `tools/books.config.json` (books Amazon shows as live) and `tools/lab-site.config.json` (name, tagline, the owner's name and address for the footer, the contact email, one short line and a colour for each business).
+- **Keep it in step, every run.** After adding or changing a business, a pack, a price, a book link or a site's address, run `python3 tools/build_lab_site.py` and push the change with the rest. Give a new business its `lines` and `colours` entry in the settings first (without one it gets the first sentence of its Venture Guide). An upkeep run runs `python3 tools/build_lab_site.py --check`, which fails if a page is out of date.
+- **Look before changing the layout.** Open the live page at phone size and PC size in a test browser first, change one thing, and look again in light and dark before pushing. No sideways scrolling at phone size.
+- **The footer line must stay on every page:** "Autonomous Venture Lab is a trading name of <owner's name>", with the postal address. The name and address are the ones he gave in Claude for the sales pages. Change them only from his own words in Claude.
+- **The privacy page says the site sets no cookies, has no forms and counts nothing.** If any of that changes, change the page and `privacy_updated` in the same run. It also says in short what the business websites do (page view counts, Stripe): keep it true when those change.
+- **Pictures:** `logo.svg` is drawn by hand. `NODE_PATH=$(npm root -g) node tools/lab-brand.cjs` makes `logo-512.png`, `share.png` and `linkedin-banner.png` (1128 by 191) from it and the tagline. Run it when the name, tagline or logo changes.
+- **Honest wording.** No claims, no review quotes, no visitor or sales figures. It says the sites are built with the help of AI and are not legal advice: keep both.
+- **The LinkedIn page** is the lab's company page (its address is `linkedin` in the settings once made, and it then shows in the footer). In his browser, when it answers: keep its About text, website and logo in step with the site. **A post in public still waits for his yes**: write new posts in a batch and put them in front of him. Never message anyone. His LinkedIn sign-in also looks after pages of his other businesses: open only the lab's own pages.
+- What is done and what is waiting is under `public_presence` in `hq-state.json`.
 
 ## Installing on iPhone and Windows
 

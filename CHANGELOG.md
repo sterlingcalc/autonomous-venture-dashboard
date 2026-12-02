@@ -4,6 +4,16 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 02:15 UTC: the lab's own website, Autonomous Venture Lab
+
+- The owner asked in Claude (02:07 UTC) for a public page for the lab itself. Built and live: https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/autonomous-venture-lab/
+- It shows the four websites in one grid (with what each sells, read from the shop settings), how the lab works, a contact address and a privacy page.
+- Every page ends "Autonomous Venture Lab is a trading name of Thomas Pemberton, a sole trader in the United Kingdom". The build stops if the words Ltd or Limited ever appear.
+- It sets no cookies, has no forms and counts nothing. It is not a business: nothing is sold on it and it is not on the dashboard's list of businesses.
+- New files: `tools/build_lab_site.py`, `tools/lab-site.config.json`, `tools/lab-brand.cjs` (logo, share picture, LinkedIn banner 1128 by 191). A new business, pack or live book shows up on it the next time the build script is run.
+- Tried at phone size and PC size, light and dark. Links between pages checked.
+- The address autonomousventurelab.co.uk is free. It is in the owner's Cloudflare cart at $5.30 for a year and waits for his yes. **Nothing has been spent.** Lab capital is still £487.40.
+
 ## 2 December 2026, 01:59 UTC: Job Rights Check page on monitoring staff at work
 
 - New page on Job Rights Check: **Monitoring staff at work: what a small employer may do** (https://jobrightscheck.co.uk/monitoring-staff-at-work/).

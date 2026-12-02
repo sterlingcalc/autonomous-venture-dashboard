@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 00:58 UTC: upkeep run
+
+- Nothing is waiting on the owner: no new replies, no change requests and no open items.
+- No automatic job has failed since the link fix at 00:50 UTC.
+- The two newest pages were read through as plain text. Nothing was wrong.
+- Adverts: still no buy press. Fair Notice's sales page has 19 views and Job Rights Check's has 10 since 2 December began.
+- Google's daily limit on "Request indexing" is still used up. The next try is from 09:00 UTC.
+
 ## 2 December 2026, 00:57 UTC: Fair Notice page on selective licensing
 
 - New page on Fair Notice: **Selective licensing: when a council says your rented home needs a licence** (https://fairnoticecheck.co.uk/selective-licensing-landlords/).

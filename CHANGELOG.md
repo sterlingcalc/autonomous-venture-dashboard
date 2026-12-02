@@ -10,6 +10,8 @@ All money figures in GBP. Newest first.
 - **Where the facts come from:** the booking part of GOV.UK's guide to the test, read today. GOV.UK's list still says a test booked with a residence card (BRP or BRC) must be "before 31 December 2026", and the page says so and tells readers to check GOV.UK on the day they book.
 - **It leads to a sale:** a button to a free practice test and the Pass Pack box (£4.99). The home page and the "how the test works" page link to it.
 - **Adverts (read in Google Ads at about 19:24 UTC):** Fair Notice shown 104 times, £4.69 spent. Job Rights Check £0.91 spent. About £5.60 in all, no press of a buy button yet. Well under the £15 limit, so nothing was paused.
+- **Search engines:** told through the usual workflow, and Google was asked to list the new page in Search Console ("Indexing requested").
+- **Support inbox:** checked in the owner's browser. No unread customer emails, so nothing answered and nothing left for the owner.
 - **Money:** nothing spent this run. Money in £0.00, spent so far £21.00, lab capital left £479.00.
 
 ## 2 December 2026, about 18:50 UTC: customer service email set up on every business

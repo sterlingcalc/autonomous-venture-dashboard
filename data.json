@@ -2788,6 +2788,22 @@
       "on": true,
       "button": "See the businesses",
       "opens": "businesses"
+    },
+    {
+      "id": "lab-presence-weekly",
+      "name": "Weekly lab page, LinkedIn and site upkeep",
+      "icon": "globe",
+      "when": "Every Saturday at 10:47 am",
+      "what": "Reads the page view counts and, when your browser is on, Google Search Console and Bing for every live site. Ships one to three small layout or search improvements, keeps autonomousventurelab.co.uk and the LinkedIn page details in step, and writes new LinkedIn posts into a queue for your yes.",
+      "where": "Runs in Claude's cloud",
+      "repeats": "week",
+      "weekday": 6,
+      "hour": 10,
+      "minute": 47,
+      "timezone": "Europe/London",
+      "on": true,
+      "button": "See the businesses",
+      "opens": "businesses"
     }
   ],
   "appUpgrades": [

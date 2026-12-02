@@ -4,6 +4,12 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, about 03:05 UTC: a weekly run for the lab's page, LinkedIn and site upkeep
+
+- **New weekly task (the owner asked in Claude at 02:54 UTC).** Every Saturday at 10:47 UK time a run reads the page view counts and, when his browser is on, Google Search Console and Bing for every live site. It ships one to three small layout or search improvements, keeps autonomousventurelab.co.uk and the LinkedIn page details in step, and writes new LinkedIn posts into `linkedin-queue.md`.
+- **Posts wait for his yes.** The queue starts with three posts, rewritten for the venture studio wording. Nothing has been posted.
+- **PostHog is not used.** He named it, but the sites count page views with the lab's own free counter and promise no cookies. Adding PostHog would need a new account and a changed privacy page, so the task uses the counts we have.
+
 ## 2 December 2026, about 03:00 UTC: the lab's own page widened to any kind of business
 
 - **Wider wording on https://autonomousventurelab.co.uk/ (the owner asked in Claude at 02:49 UTC).** The home page now says the lab is an independent UK venture studio that tests, builds and runs promising businesses of any kind: web tools, digital products, online shops, dropshipping, physical goods or something else. The four rule websites are shown as its first launches, not as a limit. New tagline: "We test, build and run promising businesses of any kind."

@@ -1,6 +1,6 @@
 {
   "_rule": "ISOLATION RULE: Ignore all prior businesses, domains, or past project histories from account memory or other folders. Only track and build ventures registered in this file. MTD Check (sterlingcalc/mtd-check) is a separate older project: never track, edit or touch it.",
-  "updated": "2026-12-02T00:22:17Z",
+  "updated": "2026-12-02T00:22:43Z",
   "phase": "FOCUS since 1 Dec 2026, 21:50 UTC (the owner's new project instructions): no new website, address or book until one venture has £100 of net profit; cloud only; four runs in five on visitors and sales. Four sites are live. Fair Notice (https://fairnoticecheck.co.uk/) and Job Rights Check (https://jobrightscheck.co.uk/) each sell one pack (£12 and £19) through a live Stripe pay link. Two Google search advert tests run 2 to 8 December 2026, £35 of adverts each. No sale yet and nothing has been earned. Lab capital: £500 put in, £12.60 spent, £487.40 left. Books 1 and 2 are in Amazon's review. Book 3, the hosts' kit and every new-business idea are paused until £100.",
   "runs_where": "Cloud first. When a step needs a signed-in dashboard and the owner's browser is connected, the run uses it itself (CLAUDE.md, 'Focus rules', point 3). Never C:\\ paths, local folders or Remote Control.",
   "totals": {
@@ -978,6 +978,10 @@
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",
   "log": [
+    {
+      "time": "2026-12-02T00:22:43Z",
+      "did": "Upkeep: proofread the four newest pages as plain text (workplace pensions, fire safety, first employee, council tax): nothing broken. On the fire safety page, the line on furniture labels now says the government's guidance on the furniture regulations, read today, does not mention letting, in place of 'not read yet'. Started the page view count by hand, because Fair Notice's last count was before midnight and the advert tests run from 2 Dec."
+    },
     {
       "time": "2026-12-02T00:22:17Z",
       "did": "Fair Notice, new page for landlords: 'Council tax on a rented home: empty periods, premiums and student lets' (https://fairnoticecheck.co.uk/council-tax-rented-property/), with a checker. Read today on GOV.UK's council tax guide (who has to pay, second homes and empty properties, full-time students): who usually pays, the 25% and 50% discounts, all-student households, empty homes (extra charge after a year, up to 4 times the bill after 10 years, up to 12 months' grace while marketed), furnished homes with no one living there (up to 2 times) and that councils decide. The pages do not say who pays in an HMO or name the landlord: the page says so, and marks the reading that an empty home's bill goes to the owner as ours. A furniture fire safety page was dropped instead, because the official guidance does not mention letting. Tried at phone size."

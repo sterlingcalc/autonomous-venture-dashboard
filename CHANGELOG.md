@@ -4,6 +4,12 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 00:22 UTC: upkeep
+
+- Read the four newest pages through as plain text: nothing broken.
+- The fire safety page now says the government's guidance on furniture fire rules, read today, does not mention letting.
+- Started the page view count by hand so the first day of the advert tests has a starting line for both sites.
+
 ## 2 December 2026, 00:22 UTC: Fair Notice page on council tax
 
 - New page for landlords: **Council tax on a rented home: empty periods, premiums and student lets** (https://fairnoticecheck.co.uk/council-tax-rented-property/).

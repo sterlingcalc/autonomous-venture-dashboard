@@ -714,6 +714,8 @@ SRC_HMO_PDF = "https://assets.publishing.service.gov.uk/media/5f7f254ad3bf7f0193
 SRC_RRA_GUIDE = "https://www.gov.uk/government/publications/guide-to-the-renters-rights-act/guide-to-the-renters-rights-act"  # published 6 November 2025, read 1 December 2026
 SRC_RRA_ROADMAP = "https://www.gov.uk/government/publications/renters-rights-act-2025-implementation-roadmap/implementing-the-renters-rights-act-2025-our-roadmap-for-reforming-the-private-rented-sector"  # published 13 November 2025
 SRC_HHSRS_LL = "https://www.gov.uk/government/publications/housing-health-and-safety-rating-system-hhsrs-landlord-and-agent-guide/landlord-and-agent-guide-to-the-housing-health-and-safety-rating-system-hhsrs"  # published 23 June 2026, updated 16 September 2026, read 2 December 2026
+SRC_HSE_LEG = "https://www.hse.gov.uk/legionnaires/legionella-landlords-responsibilities.htm"  # HSE, updated 30 September 2024, read 2 December 2026
+SRC_HSE_LEG_FAQ = "https://www.hse.gov.uk/legionnaires/faqs.htm"  # HSE FAQs, no date shown, read 2 December 2026
 
 # Landlord register: the 9 regions and their 3-month sign-up windows, read from the GOV.UK guidance
 # (table "region registration periods") on the CHECKED date. Each row: region, first day, last day.
@@ -4802,6 +4804,106 @@ $('ingo').addEventListener('click',function(){
                  "The guide says the number of hazards has been reduced from 29 to 21.")],
         "sources": [(SRC_HHSRS_LL, "Landlord and agent guide to the Housing Health and Safety Rating System (updated 16 September 2026)")],
     },
+    {
+        "path": "legionella-risk-assessment-landlord/",
+        "short": "Legionella",
+        "card": "For landlords: what HSE says about legionella: the duty to assess the risk, doing it yourself, no test certificate needed, simple controls, empty properties and what to tell tenants. With a quick check.",
+        "title": "Legionella risk assessment for landlords: what HSE says",
+        "desc": "For landlords: what the Health and Safety Executive says about legionella in rented homes: the legal duty, doing the risk assessment yourself, why no test certificate is needed, simple controls, empty properties, what to tell tenants and keeping a record. With a quick check.",
+        "h1": "Legionella and landlords: what HSE says",
+        "lead": "Landlords have to think about the risk of legionella in a rented home's water, but the job is usually simple. The Health and Safety Executive (HSE) sets out what it expects on its page for landlords. This page sets out what it says, with a quick check.",
+        "checked": "2 December 2026",
+        "checked_iso": "2026-12-02",
+        "facts": [("The duty", "Assess and control the risk"),
+                  ("Who", "Most landlords can do it themselves"),
+                  ("Certificate", "Not required by health and safety law"),
+                  ("Empty homes", "Run the taps at least once a week")],
+        "tool": """
+<h2>A quick check</h2>
+<div class="card">
+<p>Tick what is true of the home. Our own short list, drawn from HSE's page.</p>
+<label><input type="checkbox" id="lg1"> Any cold water tank has a tight-fitting lid, or there is no tank</label>
+<label><input type="checkbox" id="lg2"> There is no pipework that is no longer used</label>
+<label><input type="checkbox" id="lg3"> Hot water is stored at 60°C, or there is no hot water cylinder</label>
+<label><input type="checkbox" id="lg4"> The home has not stood empty, or the taps were run at least once a week</label>
+<label><input type="checkbox" id="lg5"> The tenant has been told to clean showerheads and to report hot water that is not heating</label>
+<button id="lggo" type="button">Show what to look at</button>
+</div>
+<div id="lgout" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var tips={lg1:'HSE says to ensure cold water tanks, where fitted, have a tight-fitting lid.',
+lg2:'HSE says to make sure any redundant pipework identified is removed.',
+lg3:'HSE says to ensure water is stored at 60\\u00b0C in a hot water cylinder.',
+lg4:'HSE says outlets should be used at least once a week while a home is empty, or a flushing regime or draining used. Flush the system before letting.',
+lg5:'HSE says tenants should be advised to regularly clean and disinfect showerheads, not to adjust the cylinder temperature, and to tell the landlord if the hot water is not heating properly.'};
+$('lggo').addEventListener('click',function(){
+  var h=[];for(var k in tips){if(!$(k).checked)h.push(tips[k]);}
+  $('lgout').innerHTML=h.length?'<div class="result warn"><div class="big">'+h.length+' thing'+(h.length>1?'s':'')+' to look at</div><ul><li>'+h.join('</li><li>')+'</li></ul><p>Our own list. It is not a full risk assessment.</p></div>':
+   '<div class="result"><div class="big">Nothing on this list to look at</div><p>Our own list, not a full risk assessment. Review your assessment when anything changes.</p></div>';
+  $('lgout').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>The duty</h2>
+<ul>
+<li>HSE's FAQs describe "The legal duty for landlords who provide residential accommodation to consider, assess and control the risks" of legionella. They say: "This requirement stems from the Control of Substances Hazardous to Health Regulations 1989".</li>
+<li>HSE's FAQs say: "All water systems require an assessment of the risk". Its page for landlords says: "this does not require an in-depth, detailed assessment."</li>
+<li>HSE's FAQs say: "Legionella can grow in water systems between 20°C and 45°C".</li>
+</ul>
+
+<h2>Doing it yourself</h2>
+<ul>
+<li>HSE says: "Most landlords can assess the risk themselves and do not need to be professionally trained or accredited."</li>
+<li><b>No certificate.</b> HSE says: "Health and safety law does not require landlords to obtain or produce a 'legionella test certificate'." It says testing (sampling) is not usually required for domestic hot and cold water systems.</li>
+<li><b>Reviewing it.</b> HSE says: "The law does not prescribe that the risk assessment be reviewed on an annual or biennial basis." It says: "It is important to review the assessment periodically in case anything changes."</li>
+<li><b>Records.</b> HSE says: "Landlords are not necessarily required to record the findings of the assessment". It adds that "you may find it wise to keep a record of what has been done for your own purposes."</li>
+</ul>
+
+<h2>Simple controls</h2>
+<ul>
+<li>HSE's summary: "keep the hot water hot, cold water cold and keep it moving."</li>
+<li>Its examples include flushing the system before letting the property, a tight-fitting lid on any cold water tank, storing water at 60°C in a hot water cylinder, and removing any redundant pipework.</li>
+<li><b>Empty homes.</b> HSE says "outlets on hot and cold water systems should be used at least once a week" while a home is empty, or a flushing regime or draining should be used.</li>
+</ul>
+
+<h2>What to tell tenants</h2>
+<ul>
+<li>HSE says tenants should be told not to adjust the temperature setting of the hot water cylinder, and to tell the landlord if the hot water is not heating properly.</li>
+<li>It says: "tenants should be advised to regularly clean and disinfect showerheads."</li>
+</ul>
+
+<h2>Our own tips</h2>
+<ul>
+<li>Write down what you checked and when, even a few lines, and keep it with the gas and electrical certificates.</li>
+<li>Look again after any change to the plumbing, a new boiler or a long empty spell.</li>
+<li>Put the showerhead and hot water points in the tenant's welcome information.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "HSE says to review the assessment when anything changes, and to flush the system before a new letting. The pack's key dates tracker keeps your safety check dates for every tenancy in one place.", ["Key dates tracker for all your tenancies, in Excel"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>A set form for the assessment.</b> HSE lists what it should cover but gives no form to fill in.</li>
+<li><b>A fixed review date.</b> HSE says the law sets none.</li>
+</ul>
+""",
+        "faq": [("Do landlords need a legionella risk assessment?",
+                 "HSE says landlords who provide residential accommodation have a legal duty to consider, assess and control the risks of legionella, and that all water systems require an assessment of the risk."),
+                ("Can a landlord do the legionella risk assessment themselves?",
+                 "Yes. HSE says most landlords can assess the risk themselves and do not need to be professionally trained or accredited."),
+                ("Is a legionella test certificate required?",
+                 "No. HSE says health and safety law does not require landlords to obtain or produce a 'legionella test certificate', and testing is not usually required for domestic hot and cold water systems."),
+                ("How often should a legionella risk assessment be reviewed?",
+                 "HSE says the law does not set a yearly or two-yearly review, but it is important to review the assessment periodically in case anything changes."),
+                ("What should I do if the property is empty?",
+                 "HSE says outlets on hot and cold water systems should be used at least once a week, or a flushing regime or draining should be used.")],
+        "sources": [(SRC_HSE_LEG, "HSE: Legionella and landlords' responsibilities (updated 30 September 2024)"),
+                    (SRC_HSE_LEG_FAQ, "HSE: Legionnaires' disease, frequently asked questions")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -5138,7 +5240,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

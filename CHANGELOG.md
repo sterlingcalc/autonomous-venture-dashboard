@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 00:11 UTC: Fair Notice page on legionella
+
+- New page for landlords: **Legionella risk assessment for landlords: what HSE says** (https://fairnoticecheck.co.uk/legionella-risk-assessment-landlord/).
+- Read today on the Health and Safety Executive's site: its page for landlords (updated 30 September 2024) and its FAQs. Most landlords can assess the risk themselves, no legionella test certificate is required, and there is no fixed review date.
+- A quick check lists the simple controls HSE names (tank lids, unused pipework, 60°C stored hot water, empty homes, showerheads). It says plainly it is our own list, not a full risk assessment.
+- Our own tips are marked as ours. Tried at phone size, with no errors.
+
 ## 2 December 2026, 00:09 UTC: Job Rights Check page on right to work checks
 
 - New page for small employers: **Right to work checks: what small employers must do before someone starts** (https://jobrightscheck.co.uk/right-to-work-checks/).

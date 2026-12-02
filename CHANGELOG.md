@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, about 14:35 UTC: new Fair Notice page for landlords on mice, rats and bed bugs in a rented home
+
+- **New page:** https://fairnoticecheck.co.uk/pests-in-rented-home-landlord/ , for landlords. It says what GOV.UK tells a landlord to do about pests (keep the home free of them unless the tenant's way of living caused them, keep the building in repair, give somewhere secure for rubbish), when it is down to the tenant, how long a landlord has (a reasonable time: no number of days is given), what the council can order for rats and mice, and shared houses. It has a checker with three questions.
+- **Leads to the pack, honestly.** The "What to put in writing" part says plainly that the pack has no pest letter, and names the two files that help keep a dated record (the key dates tracker and the two-page summary of the rules).
+- **Checked on the day** in the owner's browser: GOV.UK's "How to rent a safe home" (updated 10 December 2020), Part I of the Prevention of Damage by Pests Act 1949 on legislation.gov.uk (sections 2 to 6) and GOV.UK's "Report a pest problem". The line on tenant behaviour comes from GOV.UK's guide for landlords on homes fit to live in, read earlier the same day. Each line in quotation marks was compared with the text read. The page says what the official pages do not cover: who pays for bed bugs that turn up part-way through a tenancy, any number of days, how a bill is split, and that the 2020 guide has not been updated since the renting rules changed.
+- **Tried** at phone size in a test browser with all 20 answers: no errors and no sideways scrolling. Every link between our own pages works. The site now has 73 pages in its page list.
+- **Advert guard:** read in the lab's own Google Ads account in the owner's browser at about 14:27 UTC. Fair Notice £2.37, Job Rights Check £0.91, £3.28 in all, the same as an hour before. No buy press counted. Far below the £15 limit, so nothing was paused.
+- **Buying path check:** the 13:50 UTC run had not started by itself, so it was started by hand.
+- **Money:** nothing moved. Ledger: £0.00 in, £16.80 out, lab capital left £483.20.
+- **Nothing is needed from the owner.**
+
 ## 2 December 2026, about 13:30 UTC: new Fair Notice page for landlords on a tenant in a debt "Breathing Space"
 
 - **New page:** https://fairnoticecheck.co.uk/tenant-in-breathing-space-landlord/ , for landlords. It says what a landlord must stop while a tenant's rent arrears are in a Breathing Space (asking for payment, adding charges, giving a notice for those arrears, starting a court claim, using an order already made), what can carry on (the rent that falls due meanwhile, taking payments, contact about other things, talking to the debt adviser), how long it lasts, how to ask for a review, and what happens when it ends. A checker with eight steps a landlord might have in mind gives a free answer at once.

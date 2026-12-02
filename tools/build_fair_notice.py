@@ -783,6 +783,9 @@ SRC_RRA_59 = "https://www.legislation.gov.uk/ukpga/2025/26/section/59"  # Renter
 SRC_TIG_12 = "https://www.legislation.gov.uk/ukpga/1977/32/section/12"  # read 2 December 2026
 SRC_TIG_SCH1 = "https://www.legislation.gov.uk/ukpga/1977/32/schedule/1"  # read 2 December 2026
 SRC_TIG_13 = "https://www.legislation.gov.uk/ukpga/1977/32/section/13"  # read 2 December 2026
+SRC_SAFE_HOME = "https://www.gov.uk/government/publications/how-to-rent-a-safe-home/how-to-rent-a-safe-home"  # read 2 December 2026 in the owner's browser (page says: Updated 10 December 2020, applies to England)
+SRC_PESTS_ACT = "https://www.legislation.gov.uk/ukpga/Geo6/12-13-14/55/part/I"  # Prevention of Damage by Pests Act 1949, Part I (sections 2 to 5), read 2 December 2026 in the owner's browser
+SRC_REPORT_PEST = "https://www.gov.uk/report-pest-problem"  # read 2 December 2026 in the owner's browser
 SRC_BREATHING_CRED = "https://www.gov.uk/government/publications/debt-respite-scheme-breathing-space-guidance/debt-respite-scheme-breathing-space-guidance-for-creditors"  # read 2 December 2026 in the owner's browser (page says: Updated 9 June 2023)
 
 # Landlord register: the 9 regions and their 3-month sign-up windows, read from the GOV.UK guidance
@@ -7774,6 +7777,168 @@ $('bsgo').addEventListener('click',function(){
                  "A creditor can ask the debt adviser for a review within 20 days of the start, on four grounds: unfair prejudice to the creditor, the debtor not being eligible, a debt not qualifying, or the debtor having enough funds to repay. A tenant not paying rent that falls due during it is not a ground for a review. After a review, a creditor can apply to a court within 50 days of the start.")],
         "sources": [(SRC_BREATHING_CRED, "Debt Respite Scheme (Breathing Space) guidance for creditors, the Insolvency Service (updated 9 June 2023)")],
     },
+    {
+        "path": "pests-in-rented-home-landlord/",
+        "short": "Mice, rats and bed bugs in a rented home",
+        "card": "For landlords: who has to deal with pests in a rented home, what GOV.UK says a landlord must do, when it is down to the tenant, and what the council can order. With a checker.",
+        "title": "Pests in a rented home: is the landlord or the tenant responsible?",
+        "desc": "For landlords in England: mice, rats, bed bugs and other pests in a rented home. What GOV.UK says the landlord must do, the tenant's part, how long you have, and what a council can order under the 1949 pests law. With a free checker.",
+        "h1": "Mice, rats or bed bugs in a rented home: who has to deal with it?",
+        "lead": "Your tenant has told you there are mice, rats, bed bugs or other pests in the home. GOV.UK says a landlord should make sure the home is free of pests, unless the tenant's way of living caused them, and should keep the building in a state that keeps them out. This page sets out what the official pages say, with a checker.",
+        "checked": "2 December 2026",
+        "checked_iso": "2026-12-02",
+        "facts": [("The landlord's part", "Keep the home free of pests, unless the tenant's way of living caused them"),
+                  ("The building", "Keep the structure and outside in repair, which helps keep pests out"),
+                  ("How long you have", "A reasonable time after you are told: no number of days is given"),
+                  ("Rats and mice", "The council can order the owner or the occupier to deal with them")],
+        "tool": """
+<h2>Who is likely to have to deal with it?</h2>
+<div class="card">
+<label for="pswhen">When did the pests show up?</label>
+<select id="pswhen">
+<option value="start">They were there when the tenant moved in, or within days</option>
+<option value="later">Some time into the tenancy</option>
+</select>
+<label for="pswhy">What looks like the cause?</label>
+<select id="pswhy">
+<option value="building">A way in through the building: a hole, a gap round a pipe, a broken air brick, a drain</option>
+<option value="bins">Nowhere secure to put rubbish, or shared bins that overflow</option>
+<option value="tenant">The way the tenant lives: food left out, rubbish kept indoors, a very dirty home</option>
+<option value="brought">Something the tenant brought in, such as second-hand furniture</option>
+<option value="unknown">I do not know yet</option>
+</select>
+<label for="pswhat">Which pest?</label>
+<select id="pswhat">
+<option value="rm">Rats or mice</option>
+<option value="other">Bed bugs, fleas, cockroaches, wasps or another pest</option>
+</select>
+<button id="psgo" type="button">Show me</button>
+</div>
+<div id="psout" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+$('psgo').addEventListener('click',function(){
+  var n=$('pswhen').value,y=$('pswhy').value,t=$('pswhat').value,big='',h='',warn=true;
+  if(y==='building'){
+    big='Likely yours to put right';
+    h+='<li>GOV.UK tells landlords to "maintain the structure and exterior of the property", and says that helps to prevent pests getting in.</li>';
+    h+='<li>GOV.UK also says a landlord is always responsible for repairs to the structure and exterior of the home, including drains, gutters and external pipes.</li>';
+    h+='<li>Block the way in as well as treating the pests, or they are likely to come back. That last line is our own.</li>';
+  } else if(y==='bins'){
+    big='Likely yours to put right';
+    h+='<li>GOV.UK tells landlords to "provide secure waste disposal facilities".</li>';
+    h+='<li>For large shared houses it says landlords must provide enough bins and adequate means of disposing of rubbish.</li>';
+  } else if(y==='tenant'||y==='brought'){
+    warn=false;
+    big='May be the tenant\\'s to deal with, if you can show the cause';
+    h+='<li>GOV.UK says landlords should make sure the home is free of pests "in cases where these have not been caused by the lifestyle of the tenant".</li>';
+    h+='<li>GOV.UK\\'s guide for landlords on homes fit to live in lists a problem "caused by tenant behaviour" as one a landlord is not required to put right.</li>';
+    if(y==='brought'){h+='<li>No official page read for this guide speaks about pests carried in on furniture or belongings. Treating that as the tenant\\'s way of living is our own reading.</li>';}
+    h+='<li>Be sure of the cause before you say so. A pest controller\\'s written report on where the pests came from is far stronger than a guess. That is our own suggestion.</li>';
+    h+='<li>If the building also lets pests in, that part is still yours.</li>';
+  } else {
+    big='Find the cause first';
+    h+='<li>The answer turns on the cause. GOV.UK puts pests on the landlord unless the tenant\\'s way of living caused them.</li>';
+    h+='<li>Our suggestion: have a pest controller inspect and say in writing where the pests are getting in and what is drawing them.</li>';
+    h+='<li>Do not leave it while you argue about who pays. GOV.UK says a landlord is generally allowed a reasonable time to put a problem right after being told.</li>';
+  }
+  if(n==='start'){h+='<li><b>There from the start.</b> GOV.UK tells tenants to check for pests before they rent, and says a home must be fit to live in when the tenancy starts. Pests that were there on day one are hard to put down to the tenant. That last line is our own reading.</li>';}
+  if(t==='rm'){h+='<li><b>Rats and mice.</b> Under the Prevention of Damage by Pests Act 1949 the council can serve a notice on the owner or the occupier, or both, to take steps within a reasonable time. If the steps are not taken, the council can do the work and claim the cost back.</li>';}
+  else{h+='<li><b>Other pests.</b> The 1949 Act\\'s notices are about rats and mice. For other pests the council can still inspect a home for health and safety hazards, and GOV.UK lists pests among them.</li>';}
+  h+='<li>This is a general guide to what the official pages say. It is not legal advice.</li>';
+  $('psout').innerHTML='<div class="result'+(warn?' warn':'')+'"><div class="big">'+big+'</div><ul>'+h+'</ul></div>';
+  $('psout').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>What GOV.UK says a landlord must do</h2>
+<p>The government's guide "How to rent a safe home" is written for tenants, and sets out each side's part. Under "Pests and vermin" it says:</p>
+<ul>
+<li>"Infestations from insects, rats and mice can cause illness including vomiting and diarrhoea. Pests and vermin can also cause asthma, other allergic reactions and stress."</li>
+<li><b>Landlords:</b> "Ensure the property is free of pests and vermin (in cases where these have not been caused by the lifestyle of the tenant)".</li>
+<li><b>Landlords:</b> "Maintain the structure and exterior of the property". The guide says this helps to prevent pests or vermin getting in.</li>
+<li><b>Landlords:</b> "Provide secure waste disposal facilities".</li>
+</ul>
+<p>The same guide says: "Landlords have a legal obligation to keep your home in repair, fit for human habitation and free from serious hazards." It lists pests and vermin among the hazards a council can assess a home for.</p>
+
+<h2>When it is down to the tenant</h2>
+<ul>
+<li>The guide's own words draw the line: the landlord's part covers pests "in cases where these have not been caused by the lifestyle of the tenant".</li>
+<li>GOV.UK's guide for landlords on the Homes (Fitness for Human Habitation) Act 2018 says a landlord is not required to put a problem right when "the problem is caused by tenant behaviour". See <a href="../fit-for-human-habitation-landlord/">homes fit to live in</a>.</li>
+<li>"How to rent a safe home" also says: "A tenant may have to pay the cost to repair damage that they have caused".</li>
+<li>Neither guide says what counts as the tenant's "lifestyle", and neither says who has to prove the cause. Our reading: if you say the tenant caused it, expect to have to show it.</li>
+</ul>
+
+<h2>How long you have</h2>
+<ul>
+<li>The guide says: "Generally, landlords are allowed a reasonable period of time, after being made aware of an issue, to put that issue right."</li>
+<li>It gives no number of days for pests. It says what is reasonable "will depend on the circumstances".</li>
+<li>It tells tenants to report problems to the landlord in writing, including by text or email, and to keep a copy. So keep yours too.</li>
+<li>To get in, the guide says tenants must give reasonable access for the work, and that landlords "should give at least 24 hours' notice requesting access". See <a href="../landlord-access-to-property/">a landlord's right to enter</a>.</li>
+</ul>
+
+<h2>What the council can do</h2>
+<ul>
+<li><b>Inspect the home.</b> The guide tells tenants they can go to the council if the landlord does not deal with a problem. A council that finds a serious hazard can serve an <a href="../improvement-notice-landlord/">improvement notice</a>.</li>
+<li><b>Rats and mice: a notice under the 1949 Act.</b> Section 4 of the Prevention of Damage by Pests Act 1949 lets the council "serve on the owner or occupier of the land a notice" to take steps to destroy rats or mice, or to keep the land free of them, within a reasonable period set out in the notice.</li>
+<li><b>It can go to both of you.</b> The same section says that where the owner is not also the occupier, "separate notices may be served under this section on the owner and on the occupier".</li>
+<li><b>What a notice can ask for.</b> Treatment, and "the carrying out on the land of any structural repairs or other works".</li>
+<li><b>If the steps are not taken.</b> Section 5 says the council "may themselves take those steps and recover from him any expenses reasonably incurred by them in doing so". Not taking the steps is also an offence, with a fine.</li>
+<li><b>If a tenant will not let the work happen.</b> Section 4 says that if an occupier prevents the owner from carrying out work a notice requires, a magistrates' court "may order the occupier to permit the carrying out of the work".</li>
+<li><b>Telling the council.</b> Section 3 puts a duty on the occupier of land, not the owner, to tell the council in writing if they learn that rats or mice are there "in substantial numbers". In a let home the occupier is usually the tenant. That last line is our own reading.</li>
+<li><b>Council pest control.</b> GOV.UK's page "Report a pest problem" says: "Contact your council to find out if they provide pest control services to remove pests like wasps, rats, mice and bedbugs." The page gives no prices and does not say whether a council charges.</li>
+</ul>
+
+<h2>Shared houses and flats</h2>
+<ul>
+<li>"How to rent a safe home" says that for some shared homes, such as houses in multiple occupation, the landlord must maintain shared areas and facilities "and keep them clean and in good working condition".</li>
+<li>It says: "In large HMOs, landlords must provide enough bins and adequate means of disposing of rubbish". See <a href="../hmo-licence-landlords/">HMO licences</a>.</li>
+<li>Where rats or mice are across several homes, section 6 of the 1949 Act lets the council treat the land as one unit, do the work itself after at least seven days' notice to the occupiers, and share the cost between them.</li>
+</ul>
+
+<h2>A simple way to handle it</h2>
+<ul>
+<li>Answer the tenant the same day, in writing, and say when someone will come.</li>
+<li>Give at least 24 hours' notice of the visit.</li>
+<li>Have a pest controller inspect, and ask for a written note of which pest it is, how it is getting in and what is drawing it.</li>
+<li>Fix the building's part straight away: holes, gaps round pipes, broken air bricks, drains, bins.</li>
+<li>If the report points to the way the tenant lives, tell the tenant in writing what it found and what needs to change. Keep it calm and factual.</li>
+<li>Keep the report, the invoice and your messages. If you later ask for the cost from the deposit, the deposit scheme will ask for evidence. See <a href="../deposit-deductions-and-disputes/">deposit deductions and disputes</a>.</li>
+<li>Go back after the treatment and check it has worked.</li>
+</ul>
+<p>These steps are our own, built on the official pages. They are not legal advice.</p>
+
+{shop.writing(SITE_ID, "../", "GOV.UK tells tenants to report a problem in writing and keep a copy, and gives landlords a reasonable time from the day they are told. So the writing that helps is a dated record: when you were told, when you visited, what the pest controller found and when the work was done. The Landlord Paperwork Pack has no pest letter. Its key dates tracker can hold each report and visit, and its two-page summary keeps the main rules to hand.", ["Key dates tracker for all your tenancies, in Excel", "The new rules at a glance: every key number and date on two pages"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>Bed bugs by name.</b> "How to rent a safe home" mentions them once, telling tenants to "check for pests like bed bugs or carpet mites if the property is furnished". No page read for this guide says who pays to treat bed bugs that turn up part-way through a tenancy.</li>
+<li><b>A number of days.</b> No page gives a deadline for dealing with pests.</li>
+<li><b>Who pays the pest controller.</b> The pages set out who is responsible, not how a bill is split when the cause is mixed or unknown.</li>
+<li><b>The age of the guide.</b> "How to rent a safe home" was last updated on 10 December 2020, before the renting rules changed on 1 May 2026. Its lines on pests are about the condition of the home, not about notices, but it has not been updated since.</li>
+<li><b>The 29 hazards in full.</b> The regulations that list them were not read for this page.</li>
+</ul>
+""",
+        "faq": [("Is the landlord responsible for pest control in a rented home?",
+                 "GOV.UK's guide How to rent a safe home says landlords should ensure the property is free of pests and vermin, in cases where these have not been caused by the lifestyle of the tenant. It also tells landlords to maintain the structure and exterior of the property and to provide secure waste disposal facilities."),
+                ("Who is responsible for mice in a rented house, the landlord or the tenant?",
+                 "It turns on the cause. GOV.UK puts pests on the landlord unless the tenant's way of living caused them, and a landlord is always responsible for repairs to the structure and exterior. GOV.UK says keeping those in repair helps to keep pests out. Under the Prevention of Damage by Pests Act 1949 a council can serve a notice about rats or mice on the owner, the occupier, or both."),
+                ("How long does a landlord have to deal with rats or mice?",
+                 "No official page gives a number of days. GOV.UK says landlords are generally allowed a reasonable period of time, after being made aware of an issue, to put it right, and that what is reasonable depends on the circumstances."),
+                ("Can the council make a landlord deal with rats?",
+                 "Yes. Section 4 of the Prevention of Damage by Pests Act 1949 lets a council serve a notice on the owner or occupier requiring reasonable steps, which can include treatment and structural repairs. Under section 5, if the steps are not taken the council can do the work and recover its reasonable costs, and not taking them is an offence."),
+                ("Are bed bugs the landlord's responsibility?",
+                 "GOV.UK does not answer this by name. Its general line is that landlords should ensure the home is free of pests unless the tenant's lifestyle caused them, and it tells tenants to check a furnished home for bed bugs before renting. No official page read for this guide says who pays when bed bugs appear part-way through a tenancy."),
+                ("Can a landlord charge the tenant for pest control?",
+                 "GOV.UK says a tenant may have to pay the cost to repair damage that they have caused, and that a landlord's duty on pests does not cover those caused by the tenant's lifestyle. It does not set out how a pest control bill is claimed. This site's suggestion is to get the cause in writing from a pest controller before asking the tenant to pay.")],
+        "sources": [(SRC_SAFE_HOME, "GOV.UK: How to rent a safe home (updated 10 December 2020, applies to England)"),
+                    (SRC_FFHH, "GOV.UK: Guide for landlords: Homes (Fitness for Human Habitation) Act 2018 (published 6 March 2019)"),
+                    (SRC_PESTS_ACT, "legislation.gov.uk: Prevention of Damage by Pests Act 1949, Part I (sections 2 to 6)"),
+                    (SRC_REPORT_PEST, "GOV.UK: Report a pest problem")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -8111,7 +8276,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"tenant-in-breathing-space-landlord/", "tenant-abandoned-property-landlord/", "tenant-refusing-access-gas-safety-check/", "belongings-left-by-tenant/", "fit-for-human-habitation-landlord/", "disabled-tenants-reasonable-adjustments/", "data-protection-fee-for-landlords/", "recover-unpaid-rent-money-claim/", "subletting-and-assignment-landlord/", "when-a-tenant-dies-landlord/", "unfair-terms-tenancy-agreement/", "landlord-name-and-address-for-tenants/", "choosing-a-letting-agent/", "overcrowding-rented-home/", "possession-order-court-and-bailiffs/", "landlord-fines-and-banning-orders/", "selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"pests-in-rented-home-landlord/", "tenant-in-breathing-space-landlord/", "tenant-abandoned-property-landlord/", "tenant-refusing-access-gas-safety-check/", "belongings-left-by-tenant/", "fit-for-human-habitation-landlord/", "disabled-tenants-reasonable-adjustments/", "data-protection-fee-for-landlords/", "recover-unpaid-rent-money-claim/", "subletting-and-assignment-landlord/", "when-a-tenant-dies-landlord/", "unfair-terms-tenancy-agreement/", "landlord-name-and-address-for-tenants/", "choosing-a-letting-agent/", "overcrowding-rented-home/", "possession-order-court-and-bailiffs/", "landlord-fines-and-banning-orders/", "selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

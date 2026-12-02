@@ -541,6 +541,7 @@ ALL_PAGES = [
     ("employing-young-workers-and-children/", "Employing school-age children and young workers: the rules for small employers"),
     ("right-to-work-checks/", "Right to work checks: what small employers must do before someone starts"),
     ("workplace-pensions-for-small-employers/", "Workplace pensions for small employers: automatic enrolment step by step"),
+    ("employing-your-first-employee/", "Employing your first employee: the steps, the insurance and registering with HMRC"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -6492,6 +6493,128 @@ guide("workplace-pensions-for-small-employers/",
                     f'<a href="{SRC["tpr_declare"]}" rel="noopener">the declaration of compliance</a> and '
                     f'<a href="{SRC["tpr_enforce"]}" rel="noopener">fines</a>. Checked on {WP_CHECKED}.</p>'))
 
+# ----- Guide: employing your first employee (a hub page for new employers) -----
+# Facts: GOV.UK "Get ready to employ someone for the first time: step by step", "Employers' liability insurance" and
+# "Register as an employer" (with its question page), read on 2 December 2026. The date tool's counting is our own.
+FE_CHECKED = "2 December 2026"
+FE_JS = """
+(function(){
+var $=function(i){return document.getElementById(i);};
+function d(v){return new Date(v+'T00:00:00Z');}
+function nice(x){return x.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});}
+function addM(x,n){var y=new Date(x.getTime()),day=y.getUTCDate();y.setUTCDate(1);y.setUTCMonth(y.getUTCMonth()+n);var last=new Date(Date.UTC(y.getUTCFullYear(),y.getUTCMonth()+1,0)).getUTCDate();y.setUTCDate(Math.min(day,last));return y;}
+$('fego').addEventListener('click',function(){
+  var st=$('festart').value,pd=$('fepay').value,out=$('feout'),h=[];
+  if(!st&&!pd){out.innerHTML='<div class="result warn"><div class="big">Please enter at least one date.</div></div>';return;}
+  if(st){h.push('<b>Insurance in place by '+nice(d(st))+'.</b> GOV.UK says you must get employers\\' liability insurance as soon as you become an employer.');
+         h.push('<b>Workplace pension duties start on '+nice(d(st))+'.</b> See our <a href="../workplace-pensions-for-small-employers/">workplace pensions guide</a> for the later dates.');
+         h.push('<b>Right to work check before '+nice(d(st))+'.</b> See our <a href="../right-to-work-checks/">right to work checks guide</a>.');}
+  if(pd){var P=d(pd);h.push('<b>Register with HMRC before '+nice(P)+'</b>, but not before about '+nice(addM(P,-2))+'. GOV.UK says you must register before the first payday and cannot register more than 2 months before you start paying people.');}
+  h.push('Our own count. Check each date on GOV.UK.');
+  out.innerHTML='<div class="result"><ul><li>'+h.join('</li><li>')+'</li></ul></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+"""
+g_fe = f"""
+<h1>Employing your first employee: the steps, the insurance and registering with HMRC</h1>
+<p class="lead">Taking on your first member of staff comes with a few legal steps that all fall due around the same day. This page sets out GOV.UK's step-by-step guide, what it says about employers' liability insurance and registering with HMRC, and links to our guides for each step. With a date tool.</p>
+<dl class="facts">
+<div><dt>Insurance</dt><dd>At least £5 million, from the day you become an employer</dd></div>
+<div><dt>No insurance</dt><dd>A fine of £2,500 for every day</dd></div>
+<div><dt>HMRC</dt><dd>Register before the first payday</dd></div>
+<div><dt>Not too early</dt><dd>No more than 2 months before you start paying people</dd></div>
+</dl>
+
+{shop.try_line(SITE_ID, "../")}
+
+<h2>GOV.UK's steps</h2>
+<p>GOV.UK's step-by-step guide for employing someone for the first time lists these steps:</p>
+<ol>
+<li>Check that you're taking on someone as an employee, and check you can afford to take on employees (the minimum wage, National Insurance, sick pay, pension and parental pay).</li>
+<li>Make your workplace safe and accessible for employees.</li>
+<li>Register as an employer and set up PAYE.</li>
+<li>Check your responsibilities around workplace pensions.</li>
+<li>Get Employers' Liability insurance.</li>
+<li>Recruit and employ someone.</li>
+</ol>
+
+<h2>Employers' liability insurance</h2>
+<ul>
+<li>GOV.UK says you must get it "as soon as you become an employer", "to cover you for at least £5 million" and "from an authorised insurer".</li>
+<li><b>The fine.</b> It says: "You can be fined £2,500 every day you are not properly insured."</li>
+<li><b>The certificate.</b> It says to display it where employees can access it and show it to inspectors when they ask. "If you do not, you could be fined £1,000."</li>
+<li><b>Who does not need it.</b> GOV.UK says you do not need it if you only employ a family member, or someone based outside England, Scotland and Wales.</li>
+</ul>
+
+<h2>Registering with HMRC</h2>
+<ul>
+<li>GOV.UK says: "You must register before the first payday to get your employer PAYE (Pay As You Earn) reference number."</li>
+<li>It says: "You cannot register more than 2 months before you start paying people."</li>
+<li>It says: "You must register even if you're only employing yourself, for example as the only director of a limited company."</li>
+<li>Its questions say you need to register if you pay any employee, including a director, £129 or more a week, employ anyone who is getting a pension or already has another job, or provide expenses or benefits.</li>
+</ul>
+
+<div class="card" id="fe-tool">
+<h2 style="margin-top:0">Work out your dates</h2>
+<label for="festart">The day your first employee starts</label>
+<input type="date" id="festart">
+<label for="fepay">Your first payday</label>
+<input type="date" id="fepay">
+<button id="fego" type="button">Show the dates</button>
+<div id="feout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h2>Our guides for each step</h2>
+<ul>
+<li><a href="../minimum-wage-checker/">Minimum wage checker</a>: the rates by age.</li>
+<li><a href="../right-to-work-checks/">Right to work checks</a>: before the first day.</li>
+<li><a href="../written-statement-of-employment/">Written statement of employment particulars</a>: what to put in writing on day one.</li>
+<li><a href="../workplace-pensions-for-small-employers/">Workplace pensions</a>: automatic enrolment from day one.</li>
+<li><a href="../probation-plan-for-new-starter/">Probation plan for a new starter</a>: setting expectations.</li>
+<li><a href="../statutory-sick-pay-calculator/">Statutory sick pay</a> and <a href="../holiday-entitlement-calculator/">holiday entitlement</a>.</li>
+<li><a href="../working-hours-and-rest-breaks/">Working hours and rest breaks</a>, and <a href="../employing-young-workers-and-children/">employing young workers</a> if they are under 18.</li>
+<li><a href="../employers-unfair-dismissal-2027/">The 6-month rule from 1 January 2027</a>: why the first months matter.</li>
+</ul>
+
+<h2>Our own checklist</h2>
+<p>No official page gives these steps in this order. They are our own suggestions.</p>
+<ol>
+<li>Before the first day: insurance, a right to work check and a pension scheme chosen.</li>
+<li>Before the first payday: register with HMRC and set up payroll.</li>
+<li>On day one: the written statement, and a plan for the probation period.</li>
+<li>Keep one list of every start date, pay rate and deadline.</li>
+</ol>
+
+{shop.writing(SITE_ID, "../", "Your first employee brings a set of dates: the start, the probation review, the pension letters. The kit has a staff start dates tracker and a probation plan to start you off.", ["Staff start dates tracker in Excel: who is protected, and from when", "Probation plan for a new starter"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>How long HMRC takes</b> to send your reference. GOV.UK links to a separate page to check when to expect the letter.</li>
+<li><b>Which insurer to use.</b> GOV.UK says to check the insurer is authorised.</li>
+</ul>
+"""
+faq_fe = [
+    ("Do I need employers' liability insurance for one employee?",
+     "Yes, unless they are a family member or based outside England, Scotland and Wales. GOV.UK says you must get at least £5 million of cover as soon as you become an employer."),
+    ("What is the fine for not having employers' liability insurance?",
+     "GOV.UK says you can be fined £2,500 every day you are not properly insured, and £1,000 if you do not display the certificate or show it to inspectors."),
+    ("When must I register as an employer with HMRC?",
+     "GOV.UK says before the first payday, and not more than 2 months before you start paying people."),
+    ("Do I need to register as an employer if I only pay myself as a director?",
+     "GOV.UK says you must register even if you're only employing yourself, for example as the only director of a limited company."),
+    ("What are the steps to employ someone for the first time?",
+     "GOV.UK's steps are: check it is an employee and you can afford it, make the workplace safe, register as an employer and set up PAYE, check your pension duties, get employers' liability insurance, then recruit."),
+]
+guide("employing-your-first-employee/",
+      "Employing your first employee: the steps, the insurance and registering with HMRC",
+      "For anyone taking on their first member of staff: GOV.UK's steps, employers' liability insurance (at least £5 million, fines of £2,500 a day), registering with HMRC before the first payday, and links to each of our guides. With a date tool.",
+      g_fe, faq_fe, [], FE_JS, checked=FE_CHECKED,
+      sources_html=(f'<p>Sources: GOV.UK on <a href="{SRC["govuk_first_employ"]}" rel="noopener">getting ready to employ someone for the first time</a>, '
+                    f'<a href="{SRC["govuk_el_insurance"]}" rel="noopener">employers\' liability insurance</a> and '
+                    f'<a href="{SRC["govuk_register_employer"]}" rel="noopener">registering as an employer</a>. Checked on {FE_CHECKED}.</p>'))
+
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
 # procedures, three parts of the Acas step-by-step guide, the Acas pages about the updated Code, and four GOV.UK pages.
@@ -11924,6 +12047,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="employing-your-first-employee/"><b>Employing your first employee</b>GOV.UK's steps, employers' liability insurance, registering with HMRC before the first payday, and our guide for each step. With a date tool.</a>
 <a href="workplace-pensions-for-small-employers/"><b>Workplace pensions for small employers</b>Automatic enrolment step by step: who to put in, the 8% minimum, letters, the declaration within 5 months, re-enrolment and fines. With two tools.</a>
 <a href="right-to-work-checks/"><b>Right to work checks</b>For small employers: the three ways to check, fines of up to £60,000, keeping records, follow-up checks and the new rules for workers since 1 October 2026. With a date tool.</a>
 <a href="employing-young-workers-and-children/"><b>Employing children and young workers</b>For small employers: ages, hours in term time and holidays, council permits, and pay and hours at 16 and 17. With a tool.</a>

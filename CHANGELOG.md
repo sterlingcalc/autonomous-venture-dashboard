@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 00:19 UTC: Job Rights Check page for first-time employers
+
+- New page: **Employing your first employee: the steps, the insurance and registering with HMRC** (https://jobrightscheck.co.uk/employing-your-first-employee/).
+- Read today on GOV.UK: the step-by-step guide for first-time employers, the employers' liability insurance page (at least £5 million, fines of £2,500 a day), and registering as an employer (before the first payday, no more than 2 months before).
+- It links to each of our employer guides, so a new employer can start here and find the kit.
+- A date tool gives the insurance, right to work, pension and HMRC dates. It says the counting is our own. Tried at phone size, with no errors.
+
 ## 2 December 2026, 00:18 UTC: Fair Notice page on fire safety
 
 - New page for landlords: **Fire safety for landlords: houses, flats and fire doors (England)** (https://fairnoticecheck.co.uk/fire-safety-rented-home-landlord/).

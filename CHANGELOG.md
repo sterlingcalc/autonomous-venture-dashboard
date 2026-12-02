@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, about 03:35 UTC: the app now carries the lab's name and look
+
+- **The phone and PC app is now called Autonomous Venture Lab (the owner asked in Claude at 02:59 UTC).** It has the flask logo as its icon and the same dark studio look and fonts as https://autonomousventurelab.co.uk/. Dark is now the usual look, and Light is still a choice in Settings.
+- **Nothing about the figures changed.** The six screens, the cards and the profit chart work as before and read the same live data.
+- **Checked:** every screen and the PIN lock at phone and PC size, no sideways scrolling and no page errors. The saving tests and the PIN lock check passed.
+- An installed copy updates by itself. The icon on a home screen may keep the old picture until the app is removed and added again.
+
 ## 2 December 2026, about 03:20 UTC: the lab's own page redesigned in a dark studio style
 
 - **A new look for https://autonomousventurelab.co.uk/ (the owner's brief in Claude, 02:58 UTC).** Dark throughout, a see-through top bar that stays in place, a soft green and blue glow behind the headline, a faint dot grid, sharper fonts, and the four businesses in a grid of glass cards, each with a category tag and a LIVE mark. A new section, "How the lab operates", shows the four steps: spot the opportunity, validate fast, build what works, scale winners and stop the rest.

@@ -20,6 +20,11 @@ const address = C.address_of_site.replace(/^https?:\/\//, '').replace(/\/$/, '')
 
 const shots = [
   { file: 'logo-512.png', w: 512, h: 512, html: `<style>${base()}svg{width:512px;height:512px;display:block}</style>${svg.replace('rx="104"', 'rx="0"')}` },
+  // The app's own icons, at the top of the repository (the phone and PC app uses the same logo).
+  { out: path.join(__dirname, '..'), file: 'icon-192.png', w: 192, h: 192, html: `<style>${base()}svg{width:192px;height:192px;display:block}</style>${svg}`, clear: true },
+  { out: path.join(__dirname, '..'), file: 'icon-512.png', w: 512, h: 512, html: `<style>${base()}svg{width:512px;height:512px;display:block}</style>${svg}`, clear: true },
+  { out: path.join(__dirname, '..'), file: 'icon-maskable-512.png', w: 512, h: 512, html: `<style>${base()}body{background:#0B0F17;width:512px;height:512px;display:flex;align-items:center;justify-content:center}svg{width:372px;height:372px;display:block}</style>${svg}` },
+  { out: path.join(__dirname, '..'), file: 'apple-touch-icon.png', w: 180, h: 180, html: `<style>${base()}svg{width:180px;height:180px;display:block}</style>${svg.replace('rx="104"', 'rx="0"')}` },
   { file: 'share.png', w: 1200, h: 630, html: `<style>${base()}
 body{width:1200px;height:630px;padding:70px 80px;display:flex;flex-direction:column}
 .top{display:flex;align-items:center;gap:22px;font-size:38px;font-weight:600;letter-spacing:-1px}
@@ -50,7 +55,8 @@ p{font:500 15px "JetBrains Mono",monospace;letter-spacing:1.5px;color:#A1A1AA;ma
     await page.evaluate(() => document.fonts.ready);
     const over = await page.evaluate(() => document.documentElement.scrollHeight > innerHeight || document.documentElement.scrollWidth > innerWidth);
     if (over) { console.error(`${s.file}: the words do not fit`); process.exitCode = 1; }
-    await page.screenshot({ path: path.join(dir, s.file), type: 'png' });
+    if (s.clear) await page.addStyleTag({ content: 'html,body{background:transparent!important}' });
+    await page.screenshot({ path: path.join(s.out || dir, s.file), type: 'png', omitBackground: !!s.clear });
     await page.close();
     console.log('Made', s.file);
   }

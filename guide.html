@@ -71,7 +71,7 @@
 
   <main id="sheets"><div class="sheet"><p class="empty">Loading the guide…</p></div></main>
 
-  <script src="guide.js?v=25"></script>
+  <script src="guide.js?v=26"></script>
   <script>
   (function () {
     "use strict";
@@ -117,7 +117,7 @@
         "<div><b>" + G.esc(v.visitors == null ? "0" : v.visitors) + "</b>Visitors</div>" +
         "<div><b>" + money(v.revenue_gbp) + "</b>Money in so far</div></div>" +
         G.sectionsHtml(v.playbook, true) +
-        '<div class="foot">' + (updated ? "Guide last updated " + G.esc(updated) + ". " : "") + "Saved from Venture Tracker on " + G.esc(today) + ".</div></article>";
+        '<div class="foot">' + (updated ? "Guide last updated " + G.esc(updated) + ". " : "") + "Saved from the Autonomous Venture Lab app on " + G.esc(today) + ".</div></article>";
     }
 
     function show(d) {

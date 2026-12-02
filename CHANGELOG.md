@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, about 20:30 UTC: Life UK Coach has a fifth free practice test
+
+- **New free test:** https://lifeukcoach.co.uk/life-in-the-uk-practice-test-5/ . 24 new questions in the same mix as the real test, each with its own answer page. The site now has 138 pages and 120 free questions (5 of the 10 free tests planned).
+- **The questions are the lab's own.** None repeats a free question or one of the paid Pass Pack questions (both lists were read first). The facts were checked today: GOV.UK for the rule on proving knowledge of English, well-known sources for the history and culture questions. One explanation (when Under Milk Wood was first broadcast) was put right before publishing.
+- **Tried in a test browser** at phone size, in practice mode and in exam mode. The links between pages were checked after the build.
+- **Adverts (read in Google Ads at about 20:25 UTC):** Fair Notice shown 108 times, £4.69 spent. Job Rights Check £0.91 spent. £5.60 in all, the same as an hour ago, and no press of a buy button yet. Well under the £15 limit, so nothing was paused.
+- **Money:** nothing spent this run. Money in £0.00, spent so far £21.00, lab capital left £479.00.
+
 ## 2 December 2026, about 19:25 UTC: Life UK Coach has a page on how to book the test, step by step
 
 - **New page:** https://lifeukcoach.co.uk/how-to-book-the-life-in-the-uk-test/ . What to have ready (an email address, a card and accepted ID), the eVisa share code, the list of accepted ID, typing your name exactly as on the ID, choosing a centre, the £50 cost, extra help at the centre, and the helpline. The site now has 113 pages.

@@ -4,13 +4,13 @@
 
 All money figures in GBP. Newest first.
 
-## 2 December 2026, about 07:45 UTC: new Job Rights Check page on withdrawing a job offer, and the first paid advert click
+## 2 December 2026, about 07:27 UTC: new Job Rights Check page on withdrawing a job offer, and the first paid advert click
 
 - **New page:** https://jobrightscheck.co.uk/withdrawing-a-job-offer/ , for small employers. It covers offers with and without conditions, when an offer becomes a contract, a bad reference, discrimination, what the applicant can do, what happens if the new starter pulls out, and what Acas says an offer letter should include. A checker with six answers gives a free answer at once, and the "What to put in writing" box names four matching files in the Six-Month Rule Kit. The page says plainly that the kit has no job offer letter and that Acas has free templates.
 - **Why this page:** the daily review's web search found only pages written for the job seeker, and software sellers' blogs for employers.
 - **Checked on the day** in the owner's browser: Acas "If a job offer is withdrawn" (last updated 8 June 2023), Acas "Offering someone a job" (last updated 30 June 2026) and GOV.UK "Job offers: your rights". Every line in quotation marks is copied from those pages. The page lists what they do not say (no amounts, no set letter, nothing on an offer not yet accepted).
 - **Tried** at phone and PC size in a test browser: all six answers show, no sideways scrolling. Every link between our own pages works. The site now has 90 pages.
-- **Adverts, read in the lab's own Google Ads account at about 07:30 UTC:** the first paid click. Job Rights Check: shown 3 times, 1 click, £0.91. Fair Notice: shown 5 times, 0 clicks, £0.00. No buy press yet. Far below the £15 limit, so nothing to pause. The £0.91 is not in the ledger: it goes in when Google's Billing page shows a charge as taken.
+- **Adverts, read in the lab's own Google Ads account at about 07:24 UTC:** the first paid click. Job Rights Check: shown 3 times, 1 click, £0.91. Fair Notice: shown 5 times, 0 clicks, £0.00. No buy press yet. Far below the £15 limit, so nothing to pause. The £0.91 is not in the ledger: it goes in when Google's Billing page shows a charge as taken.
 - **Live and sent to Google:** the page was seen at its own address, and "Request indexing" was pressed for it in Search Console in the owner's browser ("Indexing requested"). The page list also went to the other search engines by itself.
 - **Money:** nothing moved. £0.00 in, £16.80 out, lab capital left £483.20.
 

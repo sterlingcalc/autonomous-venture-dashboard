@@ -1030,7 +1030,7 @@
   "log": [
     {
       "time": "2026-12-02T07:26:47Z",
-      "did": "Hourly run. New Job Rights Check page for small employers, withdrawing-a-job-offer/: conditional and unconditional offers, when an offer becomes a contract, references, discrimination, what the applicant can do and what to put in an offer letter, with a six-answer checker and the kit's matching files. Read on Acas (two pages) and GOV.UK in the owner's browser the same day. Tried at phone and PC size; links between pages all work. Google Ads read at about 07:30 UTC: first paid click, £0.91 on Job Rights Check, £0.00 on Fair Notice, no buy press, nothing to pause. No money moved in the ledger: £0.00 in, £16.80 out, lab capital left £483.20."
+      "did": "Hourly run. New Job Rights Check page for small employers, withdrawing-a-job-offer/: conditional and unconditional offers, when an offer becomes a contract, references, discrimination, what the applicant can do and what to put in an offer letter, with a six-answer checker and the kit's matching files. Read on Acas (two pages) and GOV.UK in the owner's browser the same day. Tried at phone and PC size; links between pages all work. Google Ads read at about 07:24 UTC: first paid click, £0.91 on Job Rights Check, £0.00 on Fair Notice, no buy press, nothing to pause. No money moved in the ledger: £0.00 in, £16.80 out, lab capital left £483.20."
     },
     {
       "time": "2026-12-02T06:24:58Z",
@@ -3060,7 +3060,7 @@
       },
       "results": [
         {
-          "read_at": "2026-12-02T07:30Z",
+          "read_at": "2026-12-02T07:24Z",
           "fair_notice": "Campaign 'Eligible (Learning)'. Shown 5 times, 0 clicks, cost £0.00.",
           "job_rights_check": "Campaign 'Eligible (Learning)'. Shown 3 times, 1 click, cost £0.91.",
           "search_terms": "Not read this time.",
@@ -3956,13 +3956,13 @@
         "what": "Daily review. Read in the lab's own Google Ads account in the owner's browser at about 06:05 UTC. Both campaigns 'Eligible (Learning)'. 1 to 2 Dec: Fair Notice 3 showings, Job Rights Check 1 showing, 0 clicks, £0.00 cost on each. No search terms to read, because nobody has clicked. No buy press counted. Nothing to pause."
       },
       {
-        "time": "2026-12-02T07:30:00Z",
-        "what": "Read in the lab's own Google Ads account in the owner's browser at about 07:30 UTC. Both campaigns 'Eligible (Learning)'. 1 to 2 Dec: Job Rights Check shown 3 times, 1 click, cost £0.91 (the first paid click of the tests). Fair Notice shown 5 times, 0 clicks, £0.00. No buy press counted. Far below the £15 limit, so nothing to pause."
+        "time": "2026-12-02T07:24:00Z",
+        "what": "Read in the lab's own Google Ads account in the owner's browser at about 07:24 UTC. Both campaigns 'Eligible (Learning)'. 1 to 2 Dec: Job Rights Check shown 3 times, 1 click, cost £0.91 (the first paid click of the tests). Fair Notice shown 5 times, 0 clicks, £0.00. No buy press counted. Far below the £15 limit, so nothing to pause."
       }
     ],
     "cloud_check": {
       "time": "2026-12-02T07:26:47Z",
-      "what": "No new count since 06:05 UTC (next count 12:40 UTC): Fair Notice sales page 24 views and 0 buy presses (started at 19 and 0), Job Rights Check 14 and 0 (started at 10 and 0). Fewer than 13 new views on either. Google Ads read in the owner's browser at about 07:30 UTC: £0.91 spent on Job Rights Check (1 click), £0.00 on Fair Notice. No limit reached."
+      "what": "No new count since 06:05 UTC (next count 12:40 UTC): Fair Notice sales page 24 views and 0 buy presses (started at 19 and 0), Job Rights Check 14 and 0 (started at 10 and 0). Fewer than 13 new views on either. Google Ads read in the owner's browser at about 07:24 UTC: £0.91 spent on Job Rights Check (1 click), £0.00 on Fair Notice. No limit reached."
     },
     "too_few_showings": {
       "set": "2026-12-02T06:08:31Z",

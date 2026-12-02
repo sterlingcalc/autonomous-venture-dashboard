@@ -116,7 +116,7 @@ def header():
 <body>
 <header class="site"><div class="wrap">
 <a class="logo" href="{BASE}"><img src="{BASE}logo.svg" alt="" width="34" height="34">{e(NAME)}</a>
-<nav><a href="{BASE}#ventures">Our websites</a><a href="{BASE}#how">How we work</a><a href="{BASE}#contact">Contact</a></nav>
+<nav><a href="{BASE}#ventures">What we have launched</a><a href="{BASE}#how">How we work</a><a href="{BASE}#contact">Contact</a></nav>
 </div></header>
 """
 
@@ -159,7 +159,7 @@ def home():
 </article>""")
     n = len(vs)
     words = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine"}.get(n, str(n))
-    desc = f"{NAME} builds free, plain-English websites that help people in the UK with rules that have just changed. See all {words} websites."
+    desc = f"{NAME} is an independent UK digital venture studio. We build, launch and run web tools, utilities and digital products in different fields. See our first {words} launches."
     ld = {"@context": "https://schema.org", "@type": "Organization", "name": NAME, "url": BASE,
           "logo": BASE + "logo-512.png", "description": C["tagline"],
           "founder": {"@type": "Person", "name": C["owner_name"]}}
@@ -174,13 +174,14 @@ def home():
             + header() + f"""<main>
 <section class="hero"><div class="wrap">
 <h1>{e(C['tagline'])}</h1>
-<p class="lead">When the law changes, the official pages are long and the dates are easy to get wrong. We build small, free websites that give a clear answer in plain English, each checked against the official source.</p>
-<p><a class="btn" href="#ventures">See our {words} websites</a></p>
+<p class="lead">{e(NAME)} is an independent UK digital venture studio. We find a real need, build something small and useful for it, put it live quickly and keep running it. Each launch is built to pay its own way.</p>
+<p class="lead">We are not tied to one subject. Our first {words} launches are websites about UK rules that have just changed. More kinds of tools and products will follow.</p>
+<p><a class="btn" href="#ventures">See our first {words} launches</a></p>
 </div></section>
 
 <section id="ventures"><div class="wrap">
-<h2>Our websites</h2>
-<p class="soft">Each one covers one set of rules and is free to use.</p>
+<h2>What we have launched so far</h2>
+<p class="soft">Our first {words} launches are all live. Each helps people in the UK with one set of rules that has just changed, and each is free to use.</p>
 <div class="grid">
 {chr(10).join(cards)}
 </div>
@@ -189,19 +190,19 @@ def home():
 <section id="how"><div class="wrap">
 <h2>How we work</h2>
 <div class="points">
-<div><h3>We start where the rules have just changed</h3><p>New renting rules, new job rights, a new visitor levy, a new duty for venues. That is when people most need a clear answer, and when it is hardest to find one.</p></div>
-<div><h3>A free answer first</h3><p>Every checker, calculator and guide is free, with no sign-up. We never hide a fact someone needs behind a payment.</p></div>
-<div><h3>Checked against the official source</h3><p>Each fact is read on the official page, such as GOV.UK, Acas or a council's own site, and each page shows the date it was last checked.</p></div>
-<div><h3>Paid extras only where they save real work</h3><p>Two of the websites sell a pack of ready-made letters and checklists. One payment, no subscription, and your money back within 14 days if it is not useful to you.</p></div>
-<div><h3>Small, and open about how it is made</h3><p>The lab is one person's business. The websites are built and kept up to date with the help of AI, working to rules the owner has set. We say so on purpose.</p></div>
-<div><h3>Honest about what we are not</h3><p>We are not solicitors and not part of the government. Our pages are general information. For a decision that matters, we point you to the official page and to free advice services.</p></div>
+<div><h3>We start with a real need</h3><p>We look for a moment when people are searching for a clear answer or a simple tool and cannot find one. Our first launches began where UK rules had just changed. The next ones may be in quite different fields.</p></div>
+<div><h3>Small, live quickly, then improved</h3><p>We would sooner put a small useful thing in front of real people this week than plan a big one for months. Then we watch how it is used and keep improving it.</p></div>
+<div><h3>Useful for free, with paid extras that save real work</h3><p>The tools and guides we have launched are free, with no sign-up. Where a paid product would save someone real work, such as a pack of ready-made letters and checklists, we sell it for one payment with no subscription, and your money back within 14 days if it is not useful to you.</p></div>
+<div><h3>We keep running what we launch</h3><p>A launch is the start. Facts are read on the official source, pages show the date they were last checked, and each site is looked after every day.</p></div>
+<div><h3>Small, and open about how it is made</h3><p>The lab is one person's business. Everything is built and kept up to date with the help of AI, working to rules the owner has set. We say so on purpose.</p></div>
+<div><h3>Honest about what we are not</h3><p>We make no promises we cannot keep. On our rule websites we are not solicitors and not part of the government: the pages are general information, and for a decision that matters we point you to the official page and to free advice services.</p></div>
 </div>
 </div></section>
 
 <section id="contact"><div class="wrap">
 <h2>Contact</h2>
 <div class="card">
-<p>Found a mistake, have a question, or want to suggest a rule we should cover? Email <a href="mailto:{e(C['email'])}"><b>{e(C['email'])}</b></a>.</p>
+<p>Found a mistake, have a question, or want to suggest something we should build? Email <a href="mailto:{e(C['email'])}"><b>{e(C['email'])}</b></a>.</p>
 <p class="soft">We cannot give advice on your own case. If you bought a pack, the quickest way to reach us is to reply to your payment receipt.</p>
 </div>
 </div></section>

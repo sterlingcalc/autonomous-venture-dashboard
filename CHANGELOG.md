@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, about 02:55 UTC: the lab's own page now presents it as a venture studio
+
+- **New wording on https://autonomousventurelab.co.uk/ (the owner asked in Claude at 02:45 UTC).** The home page no longer describes the lab as only a maker of free UK rule websites. It now says the lab is an independent UK digital venture studio that builds, launches and runs web tools, utilities and digital products in different fields, and shows the four rule websites as its first launches. New tagline: "We build, launch and run web tools and digital products." The share picture and the LinkedIn banner file were made again with it.
+- **One word was left out on purpose.** He asked for "profitable". No venture has made a profit yet, and the page makes no claims, so it says each launch is "built to pay its own way".
+- **The lab has its own contact address.** hello@autonomousventurelab.co.uk is passed on to the owner's inbox by a rule in his Cloudflare (he said yes on a decision card). The site now shows it in place of the Fair Notice address. Not yet tried with a real message.
+- **Nothing was spent.** This changes wording only: the rule of no new ventures until one reaches £100 of profit stands.
+
 ## 2 December 2026, 02:23 UTC: address bought for the lab's own page, and its LinkedIn page made
 
 - **Spent: £4.20 from the lab capital** ("addresses" pot) on the address autonomousventurelab.co.uk for one year. Cloudflare charged $5.30 to the owner's saved card after his yes in Claude. £4.20 is what $5.30 came to for the last address: a correcting line follows if his statement differs. It renews each December at $5.30.

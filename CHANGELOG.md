@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 00:47 UTC: Fair Notice page on guarantors
+
+- New page on Fair Notice: **Guarantors for tenants: what landlords can ask for after 1 May 2026** (https://fairnoticecheck.co.uk/guarantors-for-tenants/).
+- Every fact was read today in GOV.UK's guidance "Fees you can charge as part of a tenancy" (last updated 12 November 2026). It says:
+  - a landlord can ask for a suitable rent guarantor;
+  - requiring a loan, insurance or a paid service is a prohibited payment, though a tenant may choose a professional guarantor service;
+  - guarantee agreements made before 1 May 2026 could be affected by the reforms and should be reviewed.
+- Three other GOV.UK pages were read and say nothing about guarantors. The page says plainly that the guidance sets no limit on what a guarantor can be asked to cover.
+- A short check says it is our own reading. Our tips are marked as ours.
+- The page links to the landlord pack's sales page. It was tried at phone size.
+
 ## 2 December 2026, 00:45 UTC: Job Rights Check page on employment status
 
 - New page on Job Rights Check: **Employee, worker or self-employed? Employment status for small employers** (https://jobrightscheck.co.uk/employee-worker-or-self-employed/).

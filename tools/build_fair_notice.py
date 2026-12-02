@@ -732,6 +732,7 @@ SRC_ROOM_SCHEME = "https://www.gov.uk/rent-room-in-your-home/the-rent-a-room-sch
 SRC_ROOM_TYPE = "https://www.gov.uk/rent-room-in-your-home/your-lodgers-tenancy-type"  # read 2 December 2026
 SRC_ROOM_TAX = "https://www.gov.uk/rent-room-in-your-home/rent-bills-and-tax"  # read 2 December 2026
 SRC_ROOM_END = "https://www.gov.uk/rent-room-in-your-home/ending-a-letting"  # read 2 December 2026
+SRC_FEES = "https://www.gov.uk/guidance/fees-you-can-charge-as-part-of-a-tenancy"  # read 2 December 2026 (last updated 12 November 2026)
 
 # Landlord register: the 9 regions and their 3-month sign-up windows, read from the GOV.UK guidance
 # (table "region registration periods") on the CHECKED date. Each row: region, first day, last day.
@@ -5413,6 +5414,91 @@ $('lggo2').addEventListener('click',function(){
                     (SRC_ROOM_TAX, "GOV.UK: Rent, bills and tax"),
                     (SRC_ROOM_END, "GOV.UK: Ending a letting")],
     },
+    {
+        "path": "guarantors-for-tenants/",
+        "short": "Guarantors",
+        "card": "Can you ask a tenant for a guarantor? What you cannot make them pay for, and what to do about a guarantee signed before 1 May 2026. With a check.",
+        "title": "Guarantors for tenants: what landlords can ask for after 1 May 2026",
+        "desc": "For private landlords in England: what GOV.UK's guidance on tenancy fees says about guarantors: you can ask for a suitable rent guarantor, you cannot require a loan, insurance or a paid guarantor service, and guarantee agreements made before 1 May 2026 may need reviewing. With a check.",
+        "h1": "Guarantors: what a landlord can ask for",
+        "lead": "Many landlords ask for a guarantor, someone who agrees to pay the rent if the tenant does not. The government's guidance on the fees you can charge sets out what is allowed since the Renters' Rights Act reforms began on 1 May 2026, and warns that older guarantee agreements may be affected. This page sets out what it says, with a check.",
+        "checked": "2 December 2026",
+        "checked_iso": "2026-12-02",
+        "facts": [("Asking for a guarantor", "Allowed, as a condition of the tenancy"),
+                  ("Requiring a paid guarantor service", "Not allowed: the tenant's choice"),
+                  ("Agreements before 1 May 2026", "May be affected: review them"),
+                  ("Changes", "Get the guarantor's consent")],
+        "tool": """
+<h2>Check your guarantor arrangement</h2>
+<div class="card">
+<label for="grdate">When was the guarantee agreement signed?</label>
+<select id="grdate"><option value="new">On or after 1 May 2026</option><option value="old">Before 1 May 2026</option><option value="none">Not signed yet</option></select>
+<label for="grreq">Are you requiring the tenant to pay for something to get a guarantor (a guarantor company, a loan or insurance)?</label>
+<select id="grreq"><option value="no">No</option><option value="yes">Yes</option></select>
+<button id="grgo" type="button">Check</button>
+</div>
+<div id="grout" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+$('grgo').addEventListener('click',function(){
+  var d=$('grdate').value,r=$('grreq').value,h=[];
+  h.push('<b>Asking for a guarantor is allowed.</b> GOV.UK says you can ask a tenant to provide a suitable rent guarantor as a condition of granting the tenancy.');
+  if(r==='yes'){h.push('<b>Requiring them to pay for one is not.</b> GOV.UK says it is a prohibited payment if you require your tenant to take out a loan, pay for insurance or start a contract for a service. A tenant can choose a professional guarantor service themselves.');}
+  if(d==='old'){h.push('<b>Signed before 1 May 2026.</b> GOV.UK says the terms could be affected by the reforms. It says landlords should review the agreement and get the guarantor\\'s consent to any changes, and seek independent legal advice if unclear.');}
+  h.push('Our own short reading of GOV.UK\\'s guidance. It is not legal advice.');
+  $('grout').innerHTML='<div class="result"><ul><li>'+h.join('</li><li>')+'</li></ul></div>';
+  $('grout').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>Can you ask for a guarantor?</h2>
+<ul>
+<li>GOV.UK says: "You can ask a tenant to provide a suitable rent guarantor as a condition of granting the tenancy," and "in these circumstances, a tenant could choose to contract a professional guarantor service."</li>
+</ul>
+
+<h2>What you cannot require</h2>
+<ul>
+<li>GOV.UK says: "It is also a prohibited payment if you require your tenant to take out a loan," or to "pay for insurance or start a contract for a service."</li>
+<li>It says: "A tenant can use a loan, insurance or contract if they choose to."</li>
+<li>So a paid guarantor service can be the tenant's choice, but not your condition. Other limits apply too: see <a href="../rent-in-advance-rules/">rent in advance and deposits</a> and <a href="../holding-deposit-rules/">holding deposits</a>.</li>
+</ul>
+
+<h2>Guarantee agreements signed before 1 May 2026</h2>
+<ul>
+<li>GOV.UK says: "If you have a guarantor agreement in place that was entered into before 1 May 2026," then "the terms of that agreement could be affected by the tenancy reforms included in the Renters Rights Act."</li>
+<li>It says: "Landlords should therefore review any existing guarantor agreements in place and obtain the consent" of the guarantor "to any variations to the agreement that may be required."</li>
+<li>It says: "Landlords and letting agents should seek independent legal advice if they are unclear" whether a guarantor agreement is affected.</li>
+</ul>
+
+<h2>Our own tips</h2>
+<ul>
+<li>Keep a copy of each guarantee with the tenancy papers, with the date it was signed.</li>
+<li>If you change a guarantee, put the change in writing and keep the guarantor's signed consent.</li>
+<li>Tell the guarantor early if rent starts to fall behind.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "Before move-in, the money you can and cannot take is set out in one place in the pack, and the key dates tracker keeps each tenancy's dates together.", ["Money before move-in: what you can and cannot take", "Key dates tracker for all your tenancies, in Excel"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>How much a guarantor can be asked to cover.</b> The guidance we read sets no limit.</li>
+<li><b>Guarantors and rolling tenancies.</b> It does not say how a guarantee works now that tenancies roll on with no fixed end.</li>
+<li><b>Which older terms are affected.</b> It does not list them. It points to independent legal advice.</li>
+</ul>
+""",
+        "faq": [("Can a landlord ask for a guarantor?",
+                 "Yes. GOV.UK says you can ask a tenant to provide a suitable rent guarantor as a condition of granting the tenancy."),
+                ("Can a landlord make a tenant use a guarantor company?",
+                 "No. GOV.UK says it is a prohibited payment if you require your tenant to take out a loan, pay for insurance or start a contract for a service. A tenant can choose a professional guarantor service themselves."),
+                ("Is a guarantee signed before 1 May 2026 still valid?",
+                 "GOV.UK says its terms could be affected by the Renters' Rights Act reforms. It says landlords should review existing guarantor agreements, get the guarantor's consent to any changes, and seek independent legal advice if unclear."),
+                ("Is there a limit on what a guarantor can be asked to pay?",
+                 "The government guidance we read on tenancy fees sets no limit on what a guarantor can be asked to cover.")],
+        "sources": [(SRC_FEES, "GOV.UK: Fees you can charge as part of a tenancy")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -5749,7 +5835,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

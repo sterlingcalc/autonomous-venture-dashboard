@@ -27,9 +27,18 @@ import os
 import random
 import re
 
-HOST = "sterlingcalc.github.io"
-SITE_PATH = "/autonomous-venture-dashboard/sites/life-uk-coach/"
+HOST = "lifeukcoach.co.uk"   # the site's own address since 2 Dec 2026
+SITE_PATH = "/"
 BASE = "https://" + HOST + SITE_PATH
+# The site's name for search engines: WebSite data on the home page only (Google's "Site names in Google Search").
+SITE_LD = ('<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "WebSite",
+           "name": "Life UK Coach", "alternateName": ["lifeukcoach.co.uk"], "url": BASE}, ensure_ascii=False) + "</script>\n")
+# Where the same pages still sit on the free shared address. A visitor who lands there is sent on to BASE, with
+# anything after "?" kept, so a buyer's link to the Pass Pack still opens.
+OLD_HOST = "sterlingcalc.github.io"
+OLD_PATH = "/autonomous-venture-dashboard/sites/life-uk-coach/"
+MOVE_JS = ("(function(){try{var l=location;if(l.hostname==='" + OLD_HOST + "'&&l.pathname.indexOf('" + OLD_PATH + "')===0)"
+           "l.replace('" + BASE + "'+l.pathname.slice(" + str(len(OLD_PATH)) + ")+l.search+l.hash);}catch(e){}})();")
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "sites", "life-uk-coach")
 SITE_ID = "life-uk-coach"
@@ -172,9 +181,11 @@ def count_js(path):
 PAGES = []   # (path, lastmod) for the page list
 
 
-def page(path, title, desc, body, script="", head="", index=True):
+def page(path, title, desc, body, script="", head="", index=True, not_found=False):
     depth = len([p for p in path.split("/") if p])
-    up = "../" * depth
+    up = BASE if not_found else "../" * depth
+    if path == "" and not not_found:
+        head = SITE_LD + head   # the home page tells search engines the site's name
     url = BASE + path
     robots = "" if index else '<meta name="robots" content="noindex">\n'
     doc = f"""<!doctype html>
@@ -185,6 +196,7 @@ def page(path, title, desc, body, script="", head="", index=True):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
+<script>{MOVE_JS}</script>
 {robots}<meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="website">
@@ -216,10 +228,19 @@ def page(path, title, desc, body, script="", head="", index=True):
 </html>
 """
     full = os.path.join(OUT, path, "index.html")
+    if not_found:
+        # The "page not found" page. Cloudflare Pages shows 404.html for any wrong address, at that address, so every
+        # link on it is a full address (up is BASE). Without it Cloudflare shows the home page for every wrong
+        # address. It is kept out of search engines and is not counted.
+        doc = doc.replace(f'<link rel="canonical" href="{url}">\n', '<meta name="robots" content="noindex">\n')
+        doc = doc.replace(f'<meta property="og:url" content="{url}">\n', "")
+        doc = doc.replace(f"<script>{count_js(path)}</script>\n", "")
+        assert 'rel="canonical"' not in doc and "abacus" not in doc and 'content="noindex"' in doc
+        full = os.path.join(OUT, "404.html")
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", encoding="utf-8") as f:
         f.write(doc)
-    if index:
+    if index and not not_found:
         PAGES.append(path)
 
 
@@ -533,6 +554,20 @@ def build():
 <h2>What it costs</h2>
 <p>The practice tests, the study notes and the question pages on this site are free. The <a href="../pass-pack/">Pass Pack</a> is the one thing we sell.</p>"""
     page("about/", "About Life UK Coach", "Who runs Life UK Coach, how the practice questions are written, what the site is not, and your privacy.", body)
+
+    # ----- The "page not found" page (404.html) and robots.txt -----
+    page("", "Page not found | Life UK Coach",
+         "That page is not on Life UK Coach. Here are the free Life in the UK practice tests and study notes.",
+         f"""<h1>We could not find that page</h1>
+<p class="lead">The address may have been typed wrongly, or the page may have moved. Everything on Life UK Coach is one press away from here.</p>
+<ul>
+<li><a href="{BASE}life-in-the-uk-practice-test-1/">Free practice test 1</a></li>
+<li><a href="{BASE}study/">Study notes, chapter by chapter</a></li>
+<li><a href="{BASE}how-the-life-in-the-uk-test-works/">How the test works</a></li>
+<li><a href="{BASE}">Home page</a></li>
+</ul>""", not_found=True)
+    with open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8") as f:
+        f.write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n")
 
     # ----- Page list -----
     urls = "\n".join(f"<url><loc>{BASE}{p}</loc><lastmod>{CHECKED_ISO}</lastmod></url>" for p in PAGES)

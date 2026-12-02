@@ -1361,7 +1361,7 @@
       "name": "Fair Notice",
       "status": "Live",
       "what": "Free checkers and plain-English guides for eviction notices, rent increases (for tenants and for landlords), giving a Form 3A notice (for landlords), tenants giving notice to leave, the new landlord register, a checklist for private landlords, protecting a tenancy deposit and other renting rules in England. 24 pages. https://fairnoticecheck.co.uk/",
-      "visitors": "174 page views",
+      "visitors": "208 page views",
       "leads": 0,
       "revenue_gbp": 0,
       "next_step": "No sale yet. 93 page views so far, 13 of them on the pack's sales page; the buy button has not been pressed. Next: a link to the free arrears letter on the landlord guides, then the first advert test, 2 to 8 December (£35 of Google search adverts in total).",
@@ -1668,12 +1668,12 @@
         ]
       },
       "page_views": {
-        "updated": "2026-12-02T00:23:40Z",
-        "total": 174,
+        "updated": "2026-12-02T01:25:08Z",
+        "total": 208,
         "top": [
           {
             "page": "home",
-            "views": 27
+            "views": 31
           },
           {
             "page": "landlord-pack",
@@ -1714,7 +1714,7 @@
           },
           {
             "date": "2026-12-02",
-            "total": 174,
+            "total": 208,
             "sales_page": 19,
             "buy": 0,
             "sample": 0
@@ -2349,10 +2349,10 @@
           "Nothing right now."
         ]
       },
-      "visitors": "164 page views",
+      "visitors": "165 page views",
       "page_views": {
-        "updated": "2026-12-02T00:25:48Z",
-        "total": 164,
+        "updated": "2026-12-02T01:27:12Z",
+        "total": 165,
         "top": [
           {
             "page": "home",
@@ -2383,7 +2383,7 @@
           },
           {
             "date": "2026-12-02",
-            "total": 164
+            "total": 165
           }
         ],
         "by_day_note": "One line for each day the count ran: the running totals at the last count of that day (UTC), so the rise from one line to the next is roughly what that day brought. 'total' is all page views; 'sales_page', 'sample' and 'buy' are the sales page, the free sample and the buy button. Pages opened and buttons pressed, not people and not sales."

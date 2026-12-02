@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 00:05 UTC: Fair Notice page on improvement notices
+
+- New page for landlords: **Improvement notice from the council: what a landlord must do (England)** (https://fairnoticecheck.co.uk/improvement-notice-landlord/).
+- Read today on GOV.UK: the landlord and agent guide to the Housing Health and Safety Rating System, updated 16 September 2026. It covers the 21 hazards, Category 1 and 2, what the council can do, the 21 days to appeal, the 28 days before work must start, fines of up to £40,000 for offences from 1 May 2026, and council charges.
+- A date tool works out the appeal day and the earliest start day from the day the notice was served. It says plainly that the dates are our own count.
+- Our own tips are marked as ours. The pack box points to the key dates tracker. Tried at phone size, with no errors.
+
 ## 2 Dec 2026, 00:00 UTC: Job Rights Check page on employing children and young workers
 
 - **New page for small employers:** [Employing school-age children and young workers](https://jobrightscheck.co.uk/employing-young-workers-and-children/). GOV.UK's child employment pages were read today: the minimum ages, hours in term time and school holidays, the times and breaks, council permits, and no minimum wage for school-age children. The under-18 hours, breaks and pay come from figures already on the site.

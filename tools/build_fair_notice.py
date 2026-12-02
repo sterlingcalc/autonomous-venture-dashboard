@@ -713,6 +713,7 @@ SRC_HMO_GUIDE = "https://www.gov.uk/government/publications/houses-in-multiple-o
 SRC_HMO_PDF = "https://assets.publishing.service.gov.uk/media/5f7f254ad3bf7f01936c0bb3/HMOs_and_residential_property_licensing_reforms_guidance.pdf"  # read in full through the read-official-pdf workflow, 1 December 2026
 SRC_RRA_GUIDE = "https://www.gov.uk/government/publications/guide-to-the-renters-rights-act/guide-to-the-renters-rights-act"  # published 6 November 2025, read 1 December 2026
 SRC_RRA_ROADMAP = "https://www.gov.uk/government/publications/renters-rights-act-2025-implementation-roadmap/implementing-the-renters-rights-act-2025-our-roadmap-for-reforming-the-private-rented-sector"  # published 13 November 2025
+SRC_HHSRS_LL = "https://www.gov.uk/government/publications/housing-health-and-safety-rating-system-hhsrs-landlord-and-agent-guide/landlord-and-agent-guide-to-the-housing-health-and-safety-rating-system-hhsrs"  # published 23 June 2026, updated 16 September 2026, read 2 December 2026
 
 # Landlord register: the 9 regions and their 3-month sign-up windows, read from the GOV.UK guidance
 # (table "region registration periods") on the CHECKED date. Each row: region, first day, last day.
@@ -4701,6 +4702,106 @@ document.getElementById('dwgo').addEventListener('click',function(){
         "sources": [(SRC_RRA_GUIDE, "Guide to the Renters' Rights Act (published 6 November 2025)"),
                     (SRC_RRA_ROADMAP, "Implementing the Renters' Rights Act 2025: our roadmap (published 13 November 2025)")],
     },
+    {
+        "path": "improvement-notice-landlord/",
+        "short": "Improvement notices",
+        "card": "For landlords: how councils rate hazards, Category 1 and 2, improvement notices, the 21 days to appeal, the 28 days before work, fines of up to £40,000 and council charges. With a date tool.",
+        "title": "Improvement notice from the council: what a landlord must do (England)",
+        "desc": "For landlords in England: what the government's landlord guide to the Housing Health and Safety Rating System says about hazards, Category 1 and 2, improvement notices, appeals within 21 days, offences, civil penalties of up to £40,000 and council charges. With a date tool.",
+        "h1": "Improvement notices: what a landlord needs to know",
+        "lead": "Councils in England inspect homes for hazards and can order a landlord to do work by serving an improvement notice. The government's landlord guide to the rating system, updated 16 September 2026, sets out how it works. This page sets out what it says, with a tool for the dates.",
+        "checked": "2 December 2026",
+        "checked_iso": "2026-12-02",
+        "facts": [("Hazards", "21, rated Category 1 (high) or Category 2"),
+                  ("Category 1", "The council must take action"),
+                  ("Appeal", "Within 21 days of an improvement notice"),
+                  ("Civil penalty", "Up to £40,000 for offences from 1 May 2026")],
+        "tool": """
+<h2>Work out the dates</h2>
+<div class="card">
+<label for="inserved">The day the improvement notice was served</label>
+<input type="date" id="inserved">
+<button id="ingo" type="button">Show the dates</button>
+</div>
+<div id="inout" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+function d(v){return new Date(v+'T00:00:00Z');}
+function addD(x,n){var y=new Date(x.getTime());y.setUTCDate(y.getUTCDate()+n);return y;}
+function nice(x){return x.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});}
+$('ingo').addEventListener('click',function(){
+  var v=$('inserved').value,out=$('inout');
+  if(!v){out.innerHTML='<div class="result warn"><div class="big">Please enter the date.</div></div>';return;}
+  var S=d(v);
+  out.innerHTML='<div class="result"><div class="big">Appeal by about '+nice(addD(S,21))+'</div><ul>'+
+   '<li>The guide says an appeal must be lodged within 21 days of an improvement notice being served, with the First-tier Tribunal.</li>'+
+   '<li>It says the work must be required to start no sooner than 28 days after the notice is served: not before about <b>'+nice(addD(S,28))+'</b>. The notice itself gives the start and finish dates.</li>'+
+   '<li>Our own count. Check the dates on the notice and the tribunal\\'s own rules.</li></ul></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>How councils rate hazards</h2>
+<ul>
+<li>The government's landlord guide says the Housing Health and Safety Rating System is the tool used to assess risks to health in a home. It says: "The number of hazards has been reduced from 29 to 21".</li>
+<li>It says: "Scores of 1,000 or more will fall into the High Band which will apply to Category 1 hazards." Lower scores are Category 2.</li>
+<li>It says: "landlords need to keep their homes free of Category 1 hazards".</li>
+</ul>
+
+<h2>What the council can do</h2>
+<ul>
+<li>The guide says: "For Category 1 hazards (high risk), the local council must take action." For Category 2 hazards it has a choice.</li>
+<li>Its options include a hazard awareness notice (advice only), an improvement notice, a prohibition order, emergency action where there is an imminent risk of serious harm, and in some cases a demolition order.</li>
+<li><b>Entry.</b> It says the Renters' Rights Act 2025 lets an occupier waive the usual 24 hours' notice of entry, and the council must then tell the owner that the property was entered, when and why.</li>
+</ul>
+
+<h2>Improvement notices</h2>
+<ul>
+<li><b>Dates.</b> The guide says: "Remedial action must be taken no sooner than 28 days after the notice has been served". The notice states when work must start and finish.</li>
+<li><b>Appeals.</b> It says "an appeal must be lodged within 21 days of an improvement notice being served", to the First-tier Tribunal, and that an appeal suspends the notice until it is decided or withdrawn.</li>
+<li><b>Not complying.</b> It says: "It is an offence not to comply with an improvement notice without reasonable excuse."</li>
+<li><b>Fines.</b> It says prosecution can mean an unlimited fine, or a civil penalty "up to £40,000 for failure to comply with an improvement notice" for offences on or after 1 May 2026, and £30,000 for offences before then. It says the council first serves a notice of intent and allows 28 days for written representations.</li>
+<li><b>Charges.</b> It says "the local council can charge a fee to recover costs reasonably incurred in taking enforcement action".</li>
+<li>Failing to comply with an improvement notice is also one of the offences that can lead to a <a href="../rent-repayment-orders/">rent repayment order</a>.</li>
+</ul>
+
+<h2>Keeping clear of it</h2>
+<ul>
+<li>The guide says: "It is important that rented homes are well managed and that any repair and maintenance work is promptly addressed."</li>
+<li>It reminds landlords of the yearly gas safety check, the electrical check at least every 5 years, smoke and carbon monoxide alarms, and the EPC rules. See <a href="../landlord-gas-and-electrical-safety/">gas and electrical safety</a>, <a href="../smoke-and-carbon-monoxide-alarms/">alarms</a> and <a href="../damp-and-mould-landlord-duties/">damp and mould</a>.</li>
+<li>It says the council can ask for documents such as the tenancy agreement and safety certificates, and not producing them without reasonable excuse is an offence.</li>
+</ul>
+
+<h2>Our own tips</h2>
+<ul>
+<li>Reply to the council in writing straight away, and diary the appeal and start dates.</li>
+<li>Keep dated photos, invoices and certificates for every job.</li>
+<li>Tell the tenant in writing when you need access to do the work.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "The guide says the council can ask for your tenancy agreement and safety certificates, and the notice sets dates you must meet. The pack's key dates tracker keeps those dates and certificate renewals for every tenancy.", ["Key dates tracker for all your tenancies, in Excel"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>How the 21 days are counted</b> to the day. Check the tribunal's own rules.</li>
+<li><b>How much a council charges.</b> Each council sets its own fee.</li>
+</ul>
+""",
+        "faq": [("How long does a landlord have to appeal an improvement notice?",
+                 "The government's landlord guide says an appeal must be lodged within 21 days of the notice being served, with the First-tier Tribunal. An appeal suspends the notice until it is decided or withdrawn."),
+                ("What is a Category 1 hazard?",
+                 "The guide says a hazard scoring 1,000 or more is in the High Band, which applies to Category 1 hazards, and that the council must take action on them."),
+                ("What is the fine for not complying with an improvement notice?",
+                 "The guide says an unlimited fine on prosecution, or a civil penalty of up to £40,000 for offences on or after 1 May 2026 (£30,000 before)."),
+                ("Can the council charge for an improvement notice?",
+                 "Yes. The guide says the council can charge a fee to recover costs reasonably incurred in taking enforcement action."),
+                ("How many hazards are in the rating system?",
+                 "The guide says the number of hazards has been reduced from 29 to 21.")],
+        "sources": [(SRC_HHSRS_LL, "Landlord and agent guide to the Housing Health and Safety Rating System (updated 16 September 2026)")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -5037,7 +5138,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

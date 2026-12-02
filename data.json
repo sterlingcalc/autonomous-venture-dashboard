@@ -1493,7 +1493,7 @@
       "name": "Fair Notice",
       "status": "Live",
       "what": "Free checkers and plain-English guides for eviction notices, rent increases (for tenants and for landlords), giving a Form 3A notice (for landlords), tenants giving notice to leave, the new landlord register, a checklist for private landlords, protecting a tenancy deposit and other renting rules in England. 24 pages. https://fairnoticecheck.co.uk/",
-      "visitors": "311 page views",
+      "visitors": "316 page views",
       "leads": 0,
       "revenue_gbp": 0,
       "next_step": "No sale yet. 279 page views so far, 24 of them on the pack's sales page; the buy button has not been pressed. The advert test runs until 8 December (shown 40 times so far, £2.37 spent). Next: a page for landlords on a tenant in a debt 'Breathing Space'.",
@@ -1849,8 +1849,8 @@
         ]
       },
       "page_views": {
-        "updated": "2026-12-02T14:58:53Z",
-        "total": 311,
+        "updated": "2026-12-02T16:27:05Z",
+        "total": 316,
         "top": [
           {
             "page": "home",
@@ -1858,7 +1858,7 @@
           },
           {
             "page": "landlord-pack",
-            "views": 27
+            "views": 29
           },
           {
             "page": "eviction-notice-checker",
@@ -1895,8 +1895,8 @@
           },
           {
             "date": "2026-12-02",
-            "total": 311,
-            "sales_page": 27,
+            "total": 316,
+            "sales_page": 29,
             "buy": 0,
             "sample": 0
           }
@@ -2350,10 +2350,10 @@
           "Buyer emails to hello@jobrightscheck.co.uk arrive in your own inbox. Reply from there, or ask the lab to help with an answer."
         ]
       },
-      "visitors": "312 page views",
+      "visitors": "320 page views",
       "page_views": {
-        "updated": "2026-12-02T13:26:34Z",
-        "total": 312,
+        "updated": "2026-12-02T16:28:51Z",
+        "total": 320,
         "top": [
           {
             "page": "home",
@@ -2398,7 +2398,7 @@
           },
           {
             "date": "2026-12-02",
-            "total": 312,
+            "total": 320,
             "sales_page": 15,
             "buy": 0,
             "sample": 0
@@ -2583,14 +2583,14 @@
           "Nothing right now."
         ]
       },
-      "visitors": "177 page views",
+      "visitors": "180 page views",
       "page_views": {
-        "updated": "2026-12-02T15:01:23Z",
-        "total": 177,
+        "updated": "2026-12-02T16:29:29Z",
+        "total": 180,
         "top": [
           {
             "page": "home",
-            "views": 25
+            "views": 28
           },
           {
             "page": "airbnb-booking-com-vrbo-visitor-levy",
@@ -2617,7 +2617,7 @@
           },
           {
             "date": "2026-12-02",
-            "total": 177
+            "total": 180
           }
         ],
         "by_day_note": "One line for each day the count ran: the running totals at the last count of that day (UTC), so the rise from one line to the next is roughly what that day brought. 'total' is all page views; 'sales_page', 'sample' and 'buy' are the sales page, the free sample and the buy button. Pages opened and buttons pressed, not people and not sales."
@@ -2795,6 +2795,42 @@
           "Buy the address lifeukcoach.co.uk (about £4.20), then press 'Mark as done' and type what you paid.",
           "Optional: save a read-only Stripe key for Life UK Coach so its sales show here by themselves (the steps are in owner-steps/stripe-read-only-keys.md, secret name STRIPE_KEY_LIFE_UK_COACH). Until then the lab looks in Stripe when your laptop is on."
         ]
+      },
+      "visitors": "4 page views",
+      "page_views": {
+        "updated": "2026-12-02T16:31:28Z",
+        "total": 4,
+        "top": [
+          {
+            "page": "pass-pack",
+            "views": 2
+          },
+          {
+            "page": "home",
+            "views": 1
+          },
+          {
+            "page": "life-in-the-uk-practice-test-1",
+            "views": 1
+          }
+        ],
+        "note": "Page views since counting began on 30 November 2026. These are pages opened, not people, and some search engine robots are counted too.",
+        "presses": [
+          {
+            "what": "Buy button pressed on the sales page",
+            "count": 0
+          }
+        ],
+        "presses_note": "Button presses on the sales page since counting began on 1 December 2026. One press is counted for each page visit. A press of the buy button is not a sale: only Stripe shows sales.",
+        "by_day": [
+          {
+            "date": "2026-12-02",
+            "total": 4,
+            "sales_page": 2,
+            "buy": 0
+          }
+        ],
+        "by_day_note": "One line for each day the count ran: the running totals at the last count of that day (UTC), so the rise from one line to the next is roughly what that day brought. 'total' is all page views; 'sales_page', 'sample' and 'buy' are the sales page, the free sample and the buy button. Pages opened and buttons pressed, not people and not sales."
       }
     }
   ],

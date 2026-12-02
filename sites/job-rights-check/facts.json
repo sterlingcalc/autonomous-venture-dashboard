@@ -2439,6 +2439,26 @@
       "url": "https://www.gov.uk/guidance/payrolling-tax-employees-benefits-and-expenses-through-your-payroll",
       "name": "GOV.UK: Payrolling employees' benefits and expenses",
       "page_date": "Last updated 23 November 2026; read 2 December 2026"
+    },
+    "govuk_mp_prepare": {
+      "url": "https://www.gov.uk/guidance/prepare-for-mandatory-payrolling-of-benefits-in-kind",
+      "name": "HMRC: Prepare for mandatory payrolling of benefits in kind",
+      "page_date": "Published 9 November 2026, updated 26 November 2026 (page details); read 2 December 2026"
+    },
+    "govuk_mp_ready": {
+      "url": "https://www.gov.uk/guidance/draft-guidance-and-legislation-to-aid-preparation-for-reporting-benefits-in-kind-in-real-time/getting-ready-for-mandatory-payrolling-of-benefits-in-kind",
+      "name": "HMRC: Mandatory payrolling, interim guidance, getting ready",
+      "page_date": "Manual updated 18 November 2026; read 2 December 2026"
+    },
+    "govuk_mp_reporting": {
+      "url": "https://www.gov.uk/guidance/draft-guidance-and-legislation-to-aid-preparation-for-reporting-benefits-in-kind-in-real-time/reporting-requirements",
+      "name": "HMRC: Mandatory payrolling, interim guidance, reporting requirements",
+      "page_date": "Manual updated 18 November 2026; read 2 December 2026"
+    },
+    "govuk_mp_class1a": {
+      "url": "https://www.gov.uk/guidance/draft-guidance-and-legislation-to-aid-preparation-for-reporting-benefits-in-kind-in-real-time/reporting-class-1a-national-insurance-contributions",
+      "name": "HMRC: Mandatory payrolling, interim guidance, Class 1A",
+      "page_date": "Manual updated 18 November 2026; read 2 December 2026"
     }
   },
   "unfair_dismissal": {

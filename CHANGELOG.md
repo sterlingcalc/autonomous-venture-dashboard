@@ -4,6 +4,19 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 01:11 UTC: Job Rights Check page on payrolling benefits from April 2027
+
+- New page on Job Rights Check: **Payrolling benefits from April 2027: what small employers must do** (https://jobrightscheck.co.uk/payrolling-benefits-from-april-2027/).
+- Every fact was read today on HMRC's page "Prepare for mandatory payrolling of benefits in kind" (updated 26 November 2026) and in its interim guidance. The page covers:
+  - from 6 April 2027: company cars, vans, fuel and medical insurance go through payroll;
+  - from 6 April 2028: all other benefits except loans and accommodation;
+  - no P11D for benefits that are payrolled, and Class 1A National Insurance in real time;
+  - in July 2027, the last Class 1A payment for 2026 to 2027 overlaps with the new payments;
+  - what to do now.
+- A date finder shows when each kind of benefit goes through payroll.
+- Correction: the staff expenses page said most benefits go through payroll from April 2027. Only some do, and most others follow in April 2028. Its wording now says so.
+- The page links to the employer kit's sales page. It was tried at phone size.
+
 ## 2 December 2026, 01:09 UTC: upkeep, links to the newest pages
 
 - Job Rights Check: the "Employing your first employee" guide now links to the five new employer pages: employment status, staff expenses and benefits, apprentices, part-time staff and agency workers.

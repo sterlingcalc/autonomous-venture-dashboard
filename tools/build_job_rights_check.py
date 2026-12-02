@@ -550,6 +550,7 @@ ALL_PAGES = [
     ("part-time-workers-rights/", "Part-time workers' rights: what small employers must do"),
     ("employing-an-apprentice/", "Employing an apprentice: pay, the agreement and funding"),
     ("staff-expenses-and-benefits/", "Staff expenses and benefits: what small employers must report to HMRC"),
+    ("payrolling-benefits-from-april-2027/", "Payrolling benefits from April 2027: what small employers must do"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -7461,12 +7462,12 @@ $('ebgo').addEventListener('click',function(){
 """
 g_eb = f"""
 <h1>Staff expenses and benefits: what small employers must report to HMRC</h1>
-<p class="lead">If you give staff anything on top of their pay, such as health insurance, a company car or a gift, or pay back their costs, HMRC may need to know. Some things are exempt, small gifts can count as trivial benefits, and from 6 April 2027 most benefits are due to go through payroll. This page sets out what GOV.UK says, with a trivial benefit check.</p>
+<p class="lead">If you give staff anything on top of their pay, such as health insurance, a company car or a gift, or pay back their costs, HMRC may need to know. Some things are exempt, small gifts can count as trivial benefits, and from 6 April 2027 some benefits must go through payroll, with most others following in April 2028. This page sets out what GOV.UK says, with a trivial benefit check.</p>
 <dl class="facts">
 <div><dt>Report by</dt><dd>6 July after the tax year</dd></div>
 <div><dt>Pay Class 1A by</dt><dd>22 July (19 July by cheque)</dd></div>
 <div><dt>Trivial benefit</dt><dd>£50 or less, and three other conditions</dd></div>
-<div><dt>Payrolling</dt><dd>Mandatory from 6 April 2027</dd></div>
+<div><dt>Payrolling</dt><dd>Cars, vans and medical insurance from 6 April 2027</dd></div>
 </dl>
 
 {shop.try_line(SITE_ID, "../")}
@@ -7517,6 +7518,7 @@ g_eb = f"""
 <h2>Payrolling benefits</h2>
 <ul>
 <li>HMRC's payrolling guidance speaks of the time "before mandatory payrolling starts on 6 April 2027." Until then, payrolling is voluntary.</li>
+<li>Which benefits, and when: see our page on <a href="../payrolling-benefits-from-april-2027/">payrolling benefits from April 2027</a>.</li>
 <li>To payroll voluntarily it says you must register "before the start of the following tax year", and: "You cannot change the way you report benefits and expenses for the current tax year."</li>
 <li>It says: "You must send your employees a written notification (by payslip, email or letter) by 1 June" after the end of each tax year.</li>
 <li>It says: "Employers must not deduct more than 50% in tax from an employee's pay."</li>
@@ -7563,6 +7565,112 @@ guide("staff-expenses-and-benefits/",
                     f'<a href="{SRC["govuk_eb_exempt"]}" rel="noopener">exemptions</a>, '
                     f'<a href="{SRC["govuk_trivial"]}" rel="noopener">tax on trivial benefits</a>, and HMRC\'s '
                     f'<a href="{SRC["govuk_payrolling"]}" rel="noopener">payrolling guidance</a> (last updated 23 November 2026). Checked on {EB_CHECKED}.</p>'))
+
+# ----- Guide: getting ready for mandatory payrolling of benefits from April 2027, for small employers -----
+# Facts: HMRC's "Prepare for mandatory payrolling of benefits in kind" and its interim guidance (getting ready,
+# reporting requirements, Class 1A), read on 2 December 2026. The date finder is our own.
+MP_CHECKED = "2 December 2026"
+MP_JS = """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var A={car:'<b>From 6 April 2027.</b> HMRC says company cars and fuel, company vans and fuel, and medical insurance must be reported through payroll from then.',
+other:'<b>From 6 April 2028.</b> HMRC says all other benefits except loans and accommodation must be payrolled from then.',
+loan:'<b>Not mandatory.</b> Loans and living accommodation are left out of the mandatory dates. You can payroll them voluntarily if you register before the tax year starts.'};
+$('mpgo').addEventListener('click',function(){
+  $('mpout').innerHTML='<div class="result"><p>'+A[$('mpsel').value]+'</p><p>Our own short summary of HMRC\\'s pages, which HMRC calls interim guidance. Not tax advice.</p></div>';
+  $('mpout').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+"""
+g_mp = f"""
+<h1>Payrolling benefits from April 2027: what small employers must do</h1>
+<p class="lead">From 6 April 2027, company cars, vans, fuel and medical insurance must be taxed through payroll each pay day instead of on a P11D after the year ends. Most other benefits follow in April 2028. If you give staff any of these, your payroll needs to be ready. This page sets out what HMRC says, with a date finder.</p>
+<dl class="facts">
+<div><dt>6 April 2027</dt><dd>Cars, vans, fuel and medical insurance</dd></div>
+<div><dt>6 April 2028</dt><dd>All other benefits except loans and accommodation</dd></div>
+<div><dt>Class 1A</dt><dd>Paid in real time through payroll</dd></div>
+<div><dt>July 2027</dt><dd>Last P11D-style Class 1A payment for 2026 to 2027</dd></div>
+</dl>
+
+{shop.try_line(SITE_ID, "../")}
+
+<h2>What changes, and when</h2>
+<ul>
+<li>HMRC says: "From 6 April 2027, as an employer you must report these benefits in kind through your payroll". The list is company cars and fuel, company vans and fuel, and medical insurance.</li>
+<li>It says: "All other benefits except loans and accommodation must be payrolled from 6 April 2028."</li>
+<li>It says: "You will not need to report payrolled benefits using the P11D and P11D(b) forms."</li>
+<li>It says: "You must deduct Income Tax and Class 1A National Insurance contributions for all mandatory and voluntarily payrolled benefits in real time using payroll software."</li>
+<li>It says: "Existing benefit valuation, making good and exemption rules will continue to apply".</li>
+</ul>
+
+<div class="card" id="mp-tool">
+<h2 style="margin-top:0">When does my benefit go through payroll?</h2>
+<label for="mpsel">The benefit</label>
+<select id="mpsel">
+<option value="car">A company car, van, fuel or medical insurance</option>
+<option value="other">Something else, such as a gym membership</option>
+<option value="loan">A loan to an employee, or living accommodation</option>
+</select>
+<button id="mpgo" type="button">Show me</button>
+<div id="mpout" aria-live="polite"></div>
+</div>
+
+<h2>The changeover year</h2>
+<ul>
+<li>HMRC says that "in July 2027, you will still need to pay the Class 1A National Insurance contributions for benefits in kind provided in the tax year 2026 to 2027 under the current P11D system" "while also starting to pay Class 1A National Insurance contributions in real time for benefits in kind provided from April 2027 onwards."</li>
+<li>For benefits not payrolled, it says a copy of the P11D information must still be given to the employee by 6 July.</li>
+<li>It says: "HMRC will automatically remove voluntarily payrolled benefits from employees' tax codes when mandatory payrolling starts on 6 April 2027."</li>
+<li>To payroll a benefit that is not mandatory, it says "you must register with HMRC by 5 April 2027 for the 2027 to 2028 tax year".</li>
+</ul>
+
+<h2>What HMRC says to do now</h2>
+<ul>
+<li>HMRC says to "review all benefits and expenses currently reported on P11D forms" and to "check that your payroll software provider has been set up for changes in reporting".</li>
+<li>It says: "You need to check now whether your payroll team will be able to handle the reporting of benefits in kind in real time."</li>
+<li>It suggests telling employees that tax on payrolled benefits will be collected through payroll, that their tax codes will no longer include adjustments for them, that payslips and take-home pay may change, and that they will not pay more tax because of the change.</li>
+<li>It says: "You'll be legally required to provide an annual payrolled benefits statement to an employee who receives payrolled benefits in kind by 1 June following the end of the tax year."</li>
+</ul>
+
+<h2>Our own tips</h2>
+<p>These are our own suggestions, not from an official page.</p>
+<ol>
+<li>List every benefit each employee gets now, with its yearly value.</li>
+<li>Ask your payroll software provider, in writing, when it will be ready.</li>
+<li>Set aside cash for July 2027, when two kinds of Class 1A payment overlap.</li>
+<li>Tell staff early, in plain words, before their payslips change.</li>
+</ol>
+
+<p>Related: <a href="../staff-expenses-and-benefits/">staff expenses and benefits</a> and <a href="../payslips-and-deductions-from-pay/">payslips and deductions</a>.</p>
+
+{shop.writing(SITE_ID, "../", "Keeping each person's details and dates in one place makes the changeover easier. The kit's staff start dates tracker is a simple place to start.", ["Staff start dates tracker in Excel: who is protected, and from when"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>Final wording.</b> HMRC calls its manual interim guidance and says it will be moved into its existing payrolling guidance over the next few months. Read it again before April 2027.</li>
+<li><b>The 50% limit after April 2027.</b> HMRC's older payrolling guidance says employers must not deduct more than 50% in tax from an employee's pay. The new pages we read do not mention it.</li>
+</ul>
+"""
+faq_mp = [
+    ("When does payrolling benefits become mandatory?",
+     "HMRC says from 6 April 2027 for company cars and fuel, company vans and fuel, and medical insurance, and from 6 April 2028 for all other benefits except loans and accommodation."),
+    ("Will I still need P11D forms?",
+     "HMRC says you will not need to report payrolled benefits using the P11D and P11D(b) forms. Benefits that are not payrolled still use the P11D process."),
+    ("How is Class 1A National Insurance paid after April 2027?",
+     "HMRC says Class 1A for payrolled benefits must be deducted in real time using payroll software. In July 2027 you still pay Class 1A for 2026 to 2027 under the current P11D system."),
+    ("Do employees pay more tax because of payrolling?",
+     "HMRC suggests telling employees that they will not pay more tax because of this change, although their payslips and take-home pay may change."),
+    ("What must I give employees each year?",
+     "HMRC says you will be legally required to give an annual payrolled benefits statement by 1 June following the end of the tax year."),
+]
+guide("payrolling-benefits-from-april-2027/",
+      "Payrolling benefits from April 2027: what small employers must do",
+      "For small employers: what HMRC says about mandatory payrolling of benefits in kind: cars, vans, fuel and medical insurance from 6 April 2027, other benefits from 6 April 2028, the end of P11Ds for payrolled benefits, Class 1A in real time, the July 2027 overlap, and what to do now. With a date finder.",
+      g_mp, faq_mp, [], MP_JS, checked=MP_CHECKED,
+      sources_html=(f'<p>Sources: HMRC\'s <a href="{SRC["govuk_mp_prepare"]}" rel="noopener">prepare for mandatory payrolling of benefits in kind</a> (updated 26 November 2026) and its interim guidance on '
+                    f'<a href="{SRC["govuk_mp_ready"]}" rel="noopener">getting ready</a>, '
+                    f'<a href="{SRC["govuk_mp_reporting"]}" rel="noopener">reporting requirements</a> and '
+                    f'<a href="{SRC["govuk_mp_class1a"]}" rel="noopener">Class 1A</a>, and its older '
+                    f'<a href="{SRC["govuk_payrolling"]}" rel="noopener">payrolling guidance</a>. Checked on {MP_CHECKED}.</p>'))
 
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
@@ -12996,6 +13104,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="payrolling-benefits-from-april-2027/"><b>Payrolling benefits from April 2027</b>Cars, vans, fuel and medical insurance through payroll from 6 April 2027, other benefits from 2028, and what to do now. With a date finder.</a>
 <a href="staff-expenses-and-benefits/"><b>Staff expenses and benefits</b>What to report to HMRC, what is exempt, trivial benefits, the July deadlines and payrolling from April 2027. With a check.</a>
 <a href="employing-an-apprentice/"><b>Employing an apprentice</b>The apprentice rate, paid training time, the agreement and training plan, and funding for ages 16 to 24. With a pay check.</a>
 <a href="part-time-workers-rights/"><b>Part-time workers' rights</b>The same treatment, pro rata pay and benefits, holiday at days a week x 5.6, and written reasons within 21 days. With a calculator.</a>

@@ -37,6 +37,15 @@ BOOKS = load("tools", "books.config.json")
 BASE = C["address_of_site"]
 NAME = C["name"]
 LIVE = bool(C.get("live"))
+# The free shared address the site first lived at. Once the site has an address of its own
+# ('address_of_site' is no longer under it), every page sends a visitor on the old address to the same page
+# at the new one, and the site gets its own 404.html and robots.txt (Cloudflare Pages shows the home page for
+# every wrong address when a site has no 404.html).
+OLD_HOST = "sterlingcalc.github.io"
+OLD_PATH = "/autonomous-venture-dashboard/sites/autonomous-venture-lab/"
+OWN = not BASE.startswith("https://" + OLD_HOST + "/")
+MOVE_JS = ("<script>(function(){try{var l=location;if(l.hostname==='" + OLD_HOST + "'&&l.pathname.indexOf('" + OLD_PATH + "')===0)"
+           "l.replace('" + BASE + "'+l.pathname.slice(" + str(len(OLD_PATH)) + ")+l.search+l.hash);}catch(e){}})();</script>\n") if OWN else ""
 
 
 def first_sentence(t):
@@ -74,8 +83,8 @@ def books():
     return [b for b in BOOKS.get("books", []) if b.get("amazon_link")]
 
 
-def head(title, desc, path):
-    robots = "" if LIVE else '<meta name="robots" content="noindex">\n'
+def head(title, desc, path, not_found=False):
+    robots = "" if (LIVE and not not_found) else '<meta name="robots" content="noindex">\n'
     return f"""<!doctype html>
 <html lang="en-GB">
 <head>
@@ -84,7 +93,7 @@ def head(title, desc, path):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 {robots}<link rel="canonical" href="{BASE}{path}">
-<meta property="og:title" content="{e(title)}">
+{MOVE_JS}<meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{BASE}{path}">
@@ -156,8 +165,12 @@ def home():
           "founder": {"@type": "Person", "name": C["owner_name"]}}
     if C.get("linkedin"):
         ld["sameAs"] = [C["linkedin"]]
+    site_ld = ""
+    if OWN:  # Google only supports a site name for a site at the top of its own address
+        site_ld = ('<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "WebSite",
+                   "name": NAME, "url": BASE}, ensure_ascii=False) + "</script>\n")
     return (head(f"{NAME}: {C['tagline']}", desc, "")
-            + f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
+            + f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n' + site_ld
             + header() + f"""<main>
 <section class="hero"><div class="wrap">
 <h1>{e(C['tagline'])}</h1>
@@ -237,6 +250,15 @@ def privacy():
 """ + footer())
 
 
+def not_found():
+    return (head(f"Page not found | {NAME}", "This page does not exist.", "", not_found=True) + header() + f"""<main><div class="wrap prose">
+<h1>Page not found</h1>
+<p class="lead">There is no page at this address. It may have moved, or the link may be wrong.</p>
+<p><a class="btn" href="{BASE}">Go to the home page</a></p>
+</div></main>
+""" + footer())
+
+
 CSS = """:root{--bg:#f4f6f8;--card:#fff;--ink:#0f1b33;--soft:#56627a;--line:#dde2ea;--navy:#0f1b33;--green:#0a8f5b;--hero-ink:#fff;--hero-soft:#c5cee0}
 @media (prefers-color-scheme:dark){:root{--bg:#0b1322;--card:#131d33;--ink:#eef2f8;--soft:#a7b2c8;--line:#26324c;--navy:#0a1120;--green:#34d399}}
 *{box-sizing:border-box}
@@ -292,6 +314,9 @@ def sitemap():
 
 def main():
     files = {"index.html": home(), "privacy/index.html": privacy(), "style.css": CSS, "sitemap.xml": sitemap()}
+    if OWN:
+        files["404.html"] = not_found()
+        files["robots.txt"] = f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n"
     for name, text in files.items():
         if re.search(r"\b(Ltd|Limited)\b", re.sub(r"<[^>]+>", " ", text)):
             sys.exit(f"{name}: the words Ltd or Limited must never appear (the owner is a sole trader).")

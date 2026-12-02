@@ -22,9 +22,9 @@
     },
     "lab_capital": {
       "put_in_gbp": 500,
-      "spent_gbp": 12.6,
-      "left_gbp": 487.4,
-      "to_use_gbp": 287.4,
+      "spent_gbp": 16.8,
+      "left_gbp": 483.2,
+      "to_use_gbp": 283.2,
       "reserve_gbp": 200,
       "note": "The owner's own money, not profit and not taxed. Printed by 'node tools/money.mjs'. Copy it here each run; never guess it.",
       "added_from_profit_gbp": 0,
@@ -985,6 +985,10 @@
       "spend_gbp": 0
     },
     {
+      "time": "2026-12-02T02:23:11Z",
+      "did": "Bought the address autonomousventurelab.co.uk for the lab's own public page ($5.30 for a year in the owner's Cloudflare, after his yes in Claude; logged as £4.20 from lab capital). Published the page (pull request 1) and made the LinkedIn company page 'Autonomous Venture Lab' with logo, tagline and About text. No post made."
+    },
+    {
       "time": "2026-12-02T02:15:39Z",
       "did": "Built the Autonomous Venture Lab website, the lab's own public page (the owner asked for it in Claude on 2 Dec 2026): all four websites in one grid, how the lab works, a contact address, a privacy page and the line 'Autonomous Venture Lab is a trading name of Thomas Pemberton'. Made a logo, a share picture and a LinkedIn banner. Live at https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/autonomous-venture-lab/ . The address autonomousventurelab.co.uk is free and waits in his Cloudflare cart for his yes ($5.30). Nothing spent."
     },
@@ -1494,6 +1498,11 @@
       "spend_gbp": 0
     },
     {
+      "time": "2026-12-01T18:12:00Z",
+      "did": "Hourly run. Before the advert tests start on 2 December: the page view count now keeps one line a day for each business (all page views, sales page views, free sample presses, buy presses), and each business card shows 'Day by day'. The budget figures here were behind the ledger (they still said £8.40 spent and £491.60 left) and now match it: £12.60 spent, £487.40 left. Link check started by hand: 581 outside links, 556 opened, none broken, 1 moved (North Yorkshire Council's page behind the Harrogate vote, read again at its new address, same figures, address changed on the site). Links between our own 115 pages all work. Stripe: 0 paid orders in each account. Buying path check of 15:55 UTC passed.",
+      "spend_gbp": 0
+    },
+    {
       "time": "2026-12-01T18:11:00Z",
       "did": "Hourly run of 15:22, cut off by an error and picked up again at 18:05. Last look at both sales pages on a phone before the advert tests start on 2 December: nothing was broken (buy button on the first screen, pictures load, no sideways scrolling, page is light). One change made: a buy button stays at the foot of the screen on both sales pages while none of the page's own buy buttons is on screen, because five phone screens in a row had no buy button in reach. Tried in a test browser at four sizes; buying path check passed on a local copy. Money figures worked out again from the ledger: nothing changed.",
       "spend_gbp": 0
@@ -1501,11 +1510,6 @@
     {
       "time": "2026-12-01T18:09:54Z",
       "did": "Sales path: the two free sample files (rent arrears letter 1, probation review meeting letter) now end with a box saying which pack the file is from, what the other files include and a link to the sales page. Before, a downloaded sample pointed nowhere. Only the samples were made again: the paid packs, their locked files and keys are untouched. Both sales pages now say the sample has 'one extra box at the end'. Buying path check passed on a local copy. Hourly run of 16:22, cut off by the usage limit and picked up again at 18:04.",
-      "spend_gbp": 0
-    },
-    {
-      "time": "2026-12-01T18:12:00Z",
-      "did": "Hourly run. Before the advert tests start on 2 December: the page view count now keeps one line a day for each business (all page views, sales page views, free sample presses, buy presses), and each business card shows 'Day by day'. The budget figures here were behind the ledger (they still said £8.40 spent and £491.60 left) and now match it: £12.60 spent, £487.40 left. Link check started by hand: 581 outside links, 556 opened, none broken, 1 moved (North Yorkshire Council's page behind the Harrogate vote, read again at its new address, same figures, address changed on the site). Links between our own 115 pages all work. Stripe: 0 paid orders in each account. Buying path check of 15:55 UTC passed.",
       "spend_gbp": 0
     },
     {
@@ -1586,6 +1590,11 @@
     {
       "time": "2026-12-01T14:44:00Z",
       "did": "Host Rules Check: read Conwy council's decision of 24 September 2026 in the owner's browser (its committee website does not open for the page reader). The council put off a decision on a visitor levy until more evidence and experience is available, with no date to look again. The Wales council-by-council page, the lookup, 'What has changed' and book 3 now say so. Also looked for a levy page from the 16 Welsh councils not yet read: none found on their own sites today, and the Welsh Government's list says no council is consulting, so nothing about them changed.",
+      "spend_gbp": 0
+    },
+    {
+      "time": "2026-12-01T14:00:00Z",
+      "did": "Owner's answer: put his name and DeskMate address on both sales pages ('Who you are buying from'). Tried at phone width and with the buying path check on a local copy. Asked which inbox the new buyer email address on each site's own name should pass mail to.",
       "spend_gbp": 0
     },
     {
@@ -1686,6 +1695,11 @@
     {
       "time": "2026-12-01T11:31:00Z",
       "did": "Loop run, laptop on: Host Rules Check, a new page 'Long stays and the visitor levy: limits on nights, place by place' (visitor-levy-long-stays-and-night-limits/, page 30). It sets side by side Edinburgh's limit of 5 nights in a row, every night in Glasgow and Aberdeen, Stirling's refund after 7 paid nights and the Welsh rule for bookings of more than 31 nights, with the same ten-night booking worked out in four places (our own sums) and what the undecided places propose. Every line was already held in the facts file. Linked from the home page and the Edinburgh, Aberdeen and Stirling guides. Tried at phone width in a test browser. No broken links between our own pages.",
+      "spend_gbp": 0
+    },
+    {
+      "time": "2026-12-01T11:30:00Z",
+      "did": "Hourly run (cloud; the laptop and Host Rules Check were left to the thread 'Run the lab queue nonstop'). No new replies from the owner. Read the automatic checks: sales check 0 paid orders in each lab Stripe account at 10:34 UTC (GitHub ran it at 07:45 and 10:34, not every 15 minutes), buying path check passed at 10:29, link check and page view count passed. Proved, without showing them, that the keys in the private folder open both locked packs as they are on main (GitHub's history shows the locked files have not changed since 30 Nov 2026, 23:12 UTC) (landlord pack: zip of 25 files and a PDF; employer kit: zip of 20 files and a PDF; sizes match the download pages). Took the queue line on seller's details. Read the official rules on what an online seller must show (legislation.gov.uk and GOV.UK). Both sales pages: 'How buying works' now sets out the three steps of buying, says the price is the whole price, and says no reason is needed for money back within 14 days. tools/shop.py has a hidden box 'Who you are buying from' ready for the owner's name, address and contact email. Asked him for those three (needs_input seller-details-on-sales-pages, answered in Claude). Tried at phone width and with the buying path check on a local copy.",
       "spend_gbp": 0
     },
     {
@@ -2482,16 +2496,6 @@
     {
       "time": "2026-11-30T02:28:00Z",
       "did": "Launched the first venture, Fair Notice: a free website with an eviction notice checker and a rent increase checker for England, with every fact checked against GOV.UK today. Set up a free automatic step that tells Bing and other search engines about new pages.",
-      "spend_gbp": 0
-    },
-    {
-      "time": "2026-12-01T11:30:00Z",
-      "did": "Hourly run (cloud; the laptop and Host Rules Check were left to the thread 'Run the lab queue nonstop'). No new replies from the owner. Read the automatic checks: sales check 0 paid orders in each lab Stripe account at 10:34 UTC (GitHub ran it at 07:45 and 10:34, not every 15 minutes), buying path check passed at 10:29, link check and page view count passed. Proved, without showing them, that the keys in the private folder open both locked packs as they are on main (GitHub's history shows the locked files have not changed since 30 Nov 2026, 23:12 UTC) (landlord pack: zip of 25 files and a PDF; employer kit: zip of 20 files and a PDF; sizes match the download pages). Took the queue line on seller's details. Read the official rules on what an online seller must show (legislation.gov.uk and GOV.UK). Both sales pages: 'How buying works' now sets out the three steps of buying, says the price is the whole price, and says no reason is needed for money back within 14 days. tools/shop.py has a hidden box 'Who you are buying from' ready for the owner's name, address and contact email. Asked him for those three (needs_input seller-details-on-sales-pages, answered in Claude). Tried at phone width and with the buying path check on a local copy.",
-      "spend_gbp": 0
-    },
-    {
-      "time": "2026-12-01T14:00:00Z",
-      "did": "Owner's answer: put his name and DeskMate address on both sales pages ('Who you are buying from'). Tried at phone width and with the buying path check on a local copy. Asked which inbox the new buyer email address on each site's own name should pass mail to.",
       "spend_gbp": 0
     }
   ],
@@ -3802,13 +3806,19 @@
   },
   "public_presence": {
     "_note": "The lab's own public face: the Autonomous Venture Lab website and LinkedIn page. Asked for by the owner in Claude on 2 Dec 2026 (02:07 UTC), with a correction at 02:10 UTC that lab capital may be used for it, for example for an address. It is not a business: it is not under 'ventures', it sells nothing and it is not counted. See CLAUDE.md, 'Autonomous Venture Lab website and LinkedIn page'.",
-    "site": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/autonomous-venture-lab/",
-    "site_status": "Live on the free shared address since 2 Dec 2026. Built by tools/build_lab_site.py from data.json, tools/shop.config.json, tools/books.config.json and tools/lab-site.config.json.",
-    "own_address": "autonomousventurelab.co.uk was free on 2 Dec 2026 (02:11 UTC, address check workflow). In the owner's Cloudflare it is in the cart at $5.30 for a year (auto-renews at $5.30), one press from bought. The owner was asked for his yes to that press on a decision card in the thread 'Build Autonomous Venture Lab public presence'. Not bought until he says yes. Nothing is in the ledger.",
+    "site": "https://autonomousventurelab.co.uk/",
+    "site_status": "Live at its own address since 2 Dec 2026 (seen to open in the owner's browser at about 02:33 UTC). Built by tools/build_lab_site.py from data.json, tools/shop.config.json, tools/books.config.json and tools/lab-site.config.json. The old free address sends visitors on.",
+    "own_address": "autonomousventurelab.co.uk, bought on 2 Dec 2026 at about 02:23 UTC in the owner's Cloudflare, after his yes on a decision card in Claude: $5.30 for one year on his saved card, renews each December at $5.30 (auto-renew is on, like the other three). Logged in the ledger as £4.20 from the 'addresses' pot, the pounds figure $5.30 came to for the last address: if his card statement shows another figure, add a correcting line. It is the fourth line in connect-own-addresses.yml. Connected by the workflow started from the branch at 02:24 UTC, and seen to open.",
     "footer": "'Autonomous Venture Lab is a trading name of Thomas Pemberton, a sole trader in the United Kingdom', with the postal address he gave for the sales pages on 1 Dec 2026. Never 'Ltd' or 'Limited': the build stops if either word appears.",
     "contact": "hello@fairnoticecheck.co.uk for now (an address that already exists). A hello@ at the lab's own address replaces it if that address is bought.",
     "brand": "Logo sites/autonomous-venture-lab/logo.svg (a flask), logo-512.png, share.png and linkedin-banner.png (1128 by 191), made by tools/lab-brand.cjs.",
-    "linkedin": "No page yet on 2 Dec 2026, 02:12 UTC (checked in the owner's browser). Being set up in this thread.",
-    "upkeep": "Every run that adds or changes a business, a pack, a price or a book runs 'python3 tools/build_lab_site.py' and pushes. Upkeep runs run it with --check."
+    "linkedin": "Company page 'Autonomous Venture Lab' made on 2 Dec 2026 in the owner's browser, at his request in Claude: https://www.linkedin.com/company/autonomous-venture-lab/ . Logo, banner, tagline, About text, industry (Internet Publishing), size 0-1, type sole proprietorship and the website link are saved. No post has been made: the three launch posts (in the Claude Doc 'Autonomous Venture Lab brand kit') wait for his yes.",
+    "upkeep": "Every run that adds or changes a business, a pack, a price or a book runs 'python3 tools/build_lab_site.py' and pushes. Upkeep runs run it with --check.",
+    "owner_said": "2 Dec 2026, 02:10 UTC, in Claude: for this work the £0 cap is lifted, lab capital may be used where it adds value (such as the address), every spend logged; pause only for his legal name or email, a sign-in or code, or card details at checkout. He quoted £491.60; the ledger figure was £487.40 before this purchase and is the one used.",
+    "still_to_do": [
+      "Add https://autonomousventurelab.co.uk/ as a property in Google Search Console and Bing Webmaster Tools in the owner's browser when it answers, and send its page list (the Google file is already in the site folder).",
+      "A hello@autonomousventurelab.co.uk address (Cloudflare Email Routing to the inbox he chose before) once he says yes to that forwarding rule; then change 'email' in tools/lab-site.config.json and rebuild.",
+      "Post the three launch posts on the LinkedIn page once he says yes."
+    ]
   }
 }

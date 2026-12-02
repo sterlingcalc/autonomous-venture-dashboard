@@ -768,6 +768,9 @@ SRC_ICO_RE = "https://ico.org.uk/for-organisations/data-protection-fee/paying-a-
 SRC_ICO_FEE = "https://ico.org.uk/for-organisations/data-protection-fee/"  # read 2 December 2026
 SRC_ICO_SMALL = "https://ico.org.uk/for-organisations/advice-for-small-organisations/getting-started-with-gdpr/data-protection-fee-what-you-need-to-do/"  # read 2 December 2026
 SRC_ICO_FAQ = "https://ico.org.uk/dpfee-faq"  # read 2 December 2026
+SRC_EQA_S20 = "https://www.legislation.gov.uk/ukpga/2010/15/section/20"  # read 2 December 2026 (up to date to 27 November 2026)
+SRC_EQA_SCH4 = "https://www.legislation.gov.uk/ukpga/2010/15/schedule/4"  # read 2 December 2026 (up to date to 27 November 2026)
+SRC_EQA_S190 = "https://www.legislation.gov.uk/ukpga/2010/15/section/190"  # read 2 December 2026 (up to date to 10 November 2026)
 
 # Landlord register: the 9 regions and their 3-month sign-up windows, read from the GOV.UK guidance
 # (table "region registration periods") on the CHECKED date. Each row: region, first day, last day.
@@ -6860,6 +6863,112 @@ $('icogo').addEventListener('click',function(){
                     (SRC_ICO_SMALL, "ICO: Data protection fee, what you need to do"),
                     (SRC_ICO_FEE, "ICO: Data protection fee")],
     },
+    {
+        "path": "disabled-tenants-reasonable-adjustments/",
+        "short": "Disabled tenants: reasonable adjustments",
+        "card": "When a disabled tenant asks for a change: what the Equality Act 2010 says a landlord must consider, the small changes that do not count as altering a physical feature, who pays, and a tenant's request to make an improvement. With a checker.",
+        "title": "Disabled tenants: a landlord's duty to make reasonable adjustments",
+        "desc": "For landlords in England: what the Equality Act 2010 says when a disabled tenant asks for a change: the duty on request under Schedule 4, changing a term of the letting, auxiliary aids, why removing or altering a physical feature is never required (and what does not count as one), not charging the tenant, and section 190 on a tenant's request to make an improvement. With a checker.",
+        "h1": "Disabled tenants: reasonable adjustments",
+        "lead": "If a disabled tenant asks you for a change, such as a different way of paying, a term of the agreement relaxed, or a new door entry system, the Equality Act 2010 may require you to take reasonable steps. This page sets out what the Act says, with a checker.",
+        "checked": "2 December 2026",
+        "checked_iso": "2026-12-02",
+        "facts": [("When the duty starts", "When the tenant (or someone for them) asks"),
+                  ("Removing or altering a physical feature", "Never required"),
+                  ("A tap, door handle, door bell or sign", "Not a physical feature for this rule"),
+                  ("Charging the tenant for it", "Not allowed, unless the law says otherwise")],
+        "tool": """
+<h2>What does the Act say about my tenant's request?</h2>
+<div class="card">
+<label for="eqreq">What has the disabled tenant asked for?</label>
+<select id="eqreq">
+<option value="term">A change to a term of the tenancy, or to the way I do things</option>
+<option value="aid">Something extra, such as an aid or a service</option>
+<option value="small">A new tap, door handle, door bell, entry system, sign or a change of colour</option>
+<option value="building">Building work that removes or alters a physical feature (for example a ramp or wider door)</option>
+<option value="improve">They want to make an improvement themselves</option>
+</select>
+<button id="eqgo" type="button">Show me</button>
+</div>
+<div id="eqout" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var A={
+ term:'<b>You must consider it.</b> Under Schedule 4, once you receive a request, you must take such steps as it is reasonable to have to take to avoid the disadvantage. A term of the letting counts as one of your practices.',
+ aid:'<b>You must consider it.</b> Once you receive a request, you must take reasonable steps to provide the auxiliary aid.',
+ small:'<b>This can be a reasonable step.</b> Schedule 4 says replacing a tap or door handle, a door bell or door entry system, a sign or notice, or changing the colour of a surface does not count as altering a physical feature.',
+ building:'<b>You do not have to do this yourself.</b> Schedule 4 says it is never reasonable for you to have to take a step which would involve the removal or alteration of a physical feature. If the tenant wants to do the work, see the last choice.',
+ improve:'<b>Do not refuse without a good reason.</b> Under section 190, if consent is unreasonably withheld it is taken to have been given. If the tenant asked in writing and you refuse, you must give a written statement of the reason. A reasonable condition is allowed.'
+};
+$('eqgo').addEventListener('click',function(){
+  $('eqout').innerHTML='<div class="result"><p>'+A[$('eqreq').value]+'</p><p>You cannot make the tenant pay your costs of complying with the duty (section 20(7)). Our own summary of the Equality Act 2010. Not legal advice.</p></div>';
+  $('eqout').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>When the duty applies</h2>
+<ul>
+<li>Schedule 4 to the Equality Act 2010 gives the duty to a "controller of let premises", which includes a landlord.</li>
+<li>It applies only once you receive a request: the Act says the duty applies if "A receives a request from or on behalf of the tenant or a person entitled to occupy the premises".</li>
+<li>You must then meet two of the requirements in section 20. The first is about where "a provision, criterion or practice of A's puts a disabled person at a substantial disadvantage". The third is about providing an auxiliary aid. In each case you must take the steps it is reasonable to have to take.</li>
+<li>Schedule 4 says a provision, criterion or practice "includes a reference to a term of the letting."</li>
+</ul>
+
+<h2>Physical features</h2>
+<ul>
+<li>Schedule 4 says: "It is never reasonable for A to have to take a step which would involve the removal or alteration of a physical feature."</li>
+<li>But some things do not count as altering a physical feature, including the "replacement of a tap or door handle", the "replacement, provision or adaptation of a door bell or door entry system", the "replacement or provision of a sign or notice" and "changes to the colour of a wall, door or any other surface."</li>
+<li>If a term bans alterations and that puts the tenant at a disadvantage, you are "required to change the term only so far as is necessary to enable the tenant to make alterations".</li>
+</ul>
+
+<h2>Who pays</h2>
+<ul>
+<li>Section 20(7) says a person under the duty "is not (subject to express provision to the contrary) entitled to require a disabled person" to pay any of the costs of complying with it.</li>
+</ul>
+
+<h2>When the tenant wants to make an improvement</h2>
+<ul>
+<li>Section 190 applies where a disabled person lives in the home as their only or main home, the tenancy lets the tenant make improvements with your consent, and the tenant asks for consent to make a relevant improvement.</li>
+<li>If the tenant asks in writing and you refuse, "the landlord must give the tenant a written statement of the reason why the consent was withheld".</li>
+<li>"If the landlord's consent is unreasonably withheld, it must be taken to have been given."</li>
+<li>A condition is allowed, but "If the landlord gives consent subject to a condition which is unreasonable, the consent must be taken to have been unreasonably withheld."</li>
+<li>Section 190(8) says these rules apply only so far as the lease does not make similar provision.</li>
+</ul>
+
+<h2>Our own tips</h2>
+<ul>
+<li>Reply to every request in writing, with a date, and say what you will do and when.</li>
+<li>If you cannot agree to something, say why, and offer what you can do instead.</li>
+<li>Keep a copy of each request and your reply with your tenancy papers.</li>
+</ul>
+<p>These tips are our own, not from the Act.</p>
+
+{shop.writing(SITE_ID, "../", "Requests from tenants come with dates to keep. The pack's key dates tracker keeps every tenancy's deadlines in one place.", ["Key dates tracker for all your tenancies, in Excel"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>Common parts.</b> The paragraphs of Schedule 4 on the common parts of a building (paragraphs 5 to 8) are shown on legislation.gov.uk as not yet in force.</li>
+<li><b>What is reasonable.</b> The Act does not list what is reasonable for each request. The Equality and Human Rights Commission's guidance for letting agents did not open for our page reader, so it is not used here.</li>
+<li><b>Changes waiting.</b> legislation.gov.uk lists changes from a 2025 Act still to be applied to these sections. None is in the paragraphs used here.</li>
+</ul>
+""",
+        "faq": [("Do landlords have to make reasonable adjustments for disabled tenants?",
+                 "Schedule 4 to the Equality Act 2010 puts a duty on a controller of let premises, once they receive a request from or for the tenant, to take reasonable steps, including changing a term of the letting or providing an auxiliary aid."),
+                ("Do I have to put in a ramp or widen a door?",
+                 "Schedule 4 says it is never reasonable for a landlord to have to take a step that involves removing or altering a physical feature. The tenant may ask to make an improvement themselves under section 190."),
+                ("Is changing a door handle or door entry system a physical feature?",
+                 "No. Schedule 4 says replacing a tap or door handle, or replacing, providing or adapting a door bell or door entry system, does not count as altering a physical feature."),
+                ("Can I charge a disabled tenant for an adjustment?",
+                 "Section 20(7) says you are not entitled to require the disabled person to pay any of your costs of complying with the duty, unless the law expressly says otherwise."),
+                ("Can I refuse a disabled tenant's request to make an improvement?",
+                 "Section 190 says unreasonably withheld consent is taken to have been given, and if the tenant asked in writing you must give a written statement of the reason for a refusal.")],
+        "sources": [(SRC_EQA_SCH4, "legislation.gov.uk: Equality Act 2010, Schedule 4"),
+                    (SRC_EQA_S20, "legislation.gov.uk: Equality Act 2010, section 20"),
+                    (SRC_EQA_S190, "legislation.gov.uk: Equality Act 2010, section 190")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -7196,7 +7305,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"data-protection-fee-for-landlords/", "recover-unpaid-rent-money-claim/", "subletting-and-assignment-landlord/", "when-a-tenant-dies-landlord/", "unfair-terms-tenancy-agreement/", "landlord-name-and-address-for-tenants/", "choosing-a-letting-agent/", "overcrowding-rented-home/", "possession-order-court-and-bailiffs/", "landlord-fines-and-banning-orders/", "selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"disabled-tenants-reasonable-adjustments/", "data-protection-fee-for-landlords/", "recover-unpaid-rent-money-claim/", "subletting-and-assignment-landlord/", "when-a-tenant-dies-landlord/", "unfair-terms-tenancy-agreement/", "landlord-name-and-address-for-tenants/", "choosing-a-letting-agent/", "overcrowding-rented-home/", "possession-order-court-and-bailiffs/", "landlord-fines-and-banning-orders/", "selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

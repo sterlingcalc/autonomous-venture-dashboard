@@ -4,6 +4,18 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 01:56 UTC: Fair Notice page on reasonable adjustments for disabled tenants
+
+- New page on Fair Notice: **Disabled tenants: a landlord's duty to make reasonable adjustments** (https://fairnoticecheck.co.uk/disabled-tenants-reasonable-adjustments/).
+- Read today on legislation.gov.uk (Equality Act 2010, up to date to 27 November 2026 for Schedule 4 and section 20). The page covers:
+  - the duty starts when the tenant, or someone for them, asks;
+  - a term of the letting counts as one of the landlord's practices, and the landlord must also consider an auxiliary aid;
+  - removing or altering a physical feature is never required, but a new tap, door handle, door bell, door entry system, sign or a change of colour does not count as one;
+  - the landlord cannot make the tenant pay the costs of complying (section 20(7));
+  - section 190: a tenant's request to make an improvement, written reasons for a refusal, and reasonable conditions.
+- A checker gives the Act's answer for five kinds of request (our own summary, marked as ours). Tried at phone size; links to the landlord pack's sales page.
+- The Equality and Human Rights Commission's guidance for letting agents did not open for the page reader, so nothing from it is used, and the page says so.
+
 ## 2 December 2026, 01:54 UTC: Job Rights Check page on retirement and older workers
 
 - New page on Job Rights Check: **Retirement: can an employer set a retirement age or ask about it?** (https://jobrightscheck.co.uk/retirement-and-older-workers/).

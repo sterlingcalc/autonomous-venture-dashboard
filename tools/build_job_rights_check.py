@@ -555,6 +555,7 @@ ALL_PAGES = [
     ("access-to-work-for-employers/", "Access to Work: what the grant pays for and what an employer pays"),
     ("disability-confident-for-employers/", "Disability Confident for small employers: the 3 levels and how to join"),
     ("sponsor-licence-for-small-employers/", "Sponsor licence for small employers: the costs and your duties"),
+    ("jury-service-and-time-off-for-public-duties/", "Jury service and public duties: what a small employer must allow"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -8092,6 +8093,128 @@ guide("sponsor-licence-for-small-employers/",
                     f'<a href="{SRC["govuk_sp_rating"]}" rel="noopener">your licence rating</a> and '
                     f'<a href="{SRC["govuk_sp_job"]}" rel="noopener">job suitability</a>. Checked on {SP_CHECKED}.</p>'))
 
+# ----- Guide: jury service and time off for public duties, for small employers -----
+# Facts: GOV.UK's "Time off work for public duties" and its jury service pages for employees and on claiming expenses,
+# read on 2 December 2026. The loss of earnings sum is our own.
+JS_CHECKED = "2 December 2026"
+JS_JS = """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var g=function(x){return '\\u00a3'+x.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});};
+$('jsgo').addEventListener('click',function(){
+  var d=parseInt($('jsdays').value,10), pay=parseFloat($('jspay').value), long=$('jshours').value==='long', h;
+  if(!isFinite(d)||d<1||d>200||!isFinite(pay)||pay<0){h='<p>Enter the number of court days (1 to 200) and the pay lost each day.</p>';}
+  else{
+    var a=long?64.95:32.47, b=long?129.91:64.95, t=0;
+    for(var i=1;i<=d;i++){t+=Math.min(pay,i<=10?a:b);}
+    t=Math.round(t*100)/100;
+    h='<p>If you do not pay them, the court\\'s limits would let them claim <b>up to '+g(t)+'</b> for loss of earnings over '+d+' day'+(d===1?'':'s')+', compared with '+g(Math.round(pay*d*100)/100)+' of pay lost.</p>';
+    h+='<p>Limits used: '+g(a)+' a day for the first 10 days and '+g(b)+' a day after that, for '+(long?'more than 4 hours':'4 hours or less')+' at court. Food, drink and travel are claimed on top.</p>';
+  }
+  h+='<p>Our own sum from GOV.UK\\'s daily limits. The court decides the claim. Not legal advice.</p>';
+  $('jsout').innerHTML='<div class="result">'+h+'</div>';
+  $('jsout').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+"""
+g_js = f"""
+<h1>Jury service and public duties: what a small employer must allow</h1>
+<p class="lead">You cannot refuse an employee time off for jury service, but you do not have to pay them for it: the court pays limited loss of earnings instead. For other public duties, such as being a magistrate or a councillor, you agree a reasonable amount of time off. This page sets out what GOV.UK says, with a loss of earnings calculator.</p>
+<dl class="facts">
+<div><dt>Jury service</dt><dd>Must be allowed; you can ask to delay it</dd></div>
+<div><dt>Pay</dt><dd>Your choice; the court pays limited loss of earnings</dd></div>
+<div><dt>Court limit, first 10 days</dt><dd>£64.95 a day (more than 4 hours)</dd></div>
+<div><dt>Other public duties</dt><dd>Reasonable time off, agreed beforehand</dd></div>
+</dl>
+
+{shop.try_line(SITE_ID, "../")}
+
+<h2>Jury service</h2>
+<ul>
+<li>GOV.UK says: "All employees must be allowed to take time off for jury service." and "They cannot refuse their staff time off to do jury service."</li>
+<li>It tells jurors: "Your employer must let you have time off work, but can ask you to delay your jury service" "if your absence will have a serious effect on their business."</li>
+<li>It says: "Your employer can choose whether or not to pay you during your service."</li>
+<li>It says: "If you're not allowed to take time off work for jury service, you can complain to an employment tribunal." and "If you're sacked because you do jury service you may be able to claim unfair dismissal."</li>
+</ul>
+
+<h2>Loss of earnings from the court</h2>
+<div class="tablewrap">
+<table>
+<tr><th>Time at court each day</th><th>First 10 days</th><th>After 10 days</th></tr>
+<tr><td>More than 4 hours</td><td>£64.95</td><td>£129.91</td></tr>
+<tr><td>4 hours or less</td><td>£32.47</td><td>£64.95</td></tr>
+</table>
+</div>
+<ul>
+<li>These are the most a day GOV.UK lists for loss of earnings. Food and drink and travel are claimed as well.</li>
+<li>If you have said you will not pay the employee, GOV.UK says: "Your employer needs to fill in a loss of earnings form". The juror should "Bring it to court on your first day of jury service." The form is 5223D on GOV.UK.</li>
+<li>Claims are made "at the end of your jury service - and no more than 12 months after your jury service started." GOV.UK says they are usually paid 7 to 10 working days later.</li>
+</ul>
+
+<div class="card" id="js-tool">
+<h2 style="margin-top:0">What could the court pay my employee?</h2>
+<label for="jsdays">Number of days at court</label>
+<input id="jsdays" type="number" min="1" max="200" value="10" inputmode="numeric">
+<label for="jshours">Time at court each day</label>
+<select id="jshours">
+<option value="long">More than 4 hours</option>
+<option value="short">4 hours or less</option>
+</select>
+<label for="jspay">Pay they lose each day, in pounds</label>
+<input id="jspay" type="number" min="0" step="0.01" value="100" inputmode="decimal">
+<button id="jsgo" type="button">Work it out</button>
+<div id="jsout" aria-live="polite"></div>
+</div>
+
+<h2>Other public duties</h2>
+<ul>
+<li>The right covers duties such as being a magistrate, a local councillor, a school governor or a member of a statutory tribunal. Agency workers, the police, the armed forces and some others do not qualify.</li>
+<li>GOV.UK says: "The amount of time off should be agreed between the employee and employer beforehand, based on:" how long the duties take, time already taken for public duties, and how the time off affects the business.</li>
+<li>It says: "The employer can refuse a request for time off if they think it's unreasonable."</li>
+<li>It says: "Employers can choose to pay staff for time taken off, but they do not have to."</li>
+<li>It says: "Employees can raise a grievance if they feel that employers are not allowing them to take enough time off for public duties." See <a href="../responding-to-a-grievance/">responding to a grievance</a>.</li>
+</ul>
+
+<h2>Our own tips</h2>
+<p>These are our own suggestions, not from an official page.</p>
+<ol>
+<li>Write your policy on pay for jury service and public duties into the written statement, so everyone knows before it happens.</li>
+<li>If you will not pay, fill in the loss of earnings form promptly, so the employee has it on day one.</li>
+<li>If the dates would seriously hurt the business, ask for a delay in writing straight away, never a refusal.</li>
+</ol>
+
+<p>Related: <a href="../written-statement-of-employment/">written statement of employment</a> and <a href="../time-off-for-dependants/">time off for dependants</a>.</p>
+
+{shop.writing(SITE_ID, "../", "If jury service falls during a new starter's probation, note the absence in the review record and move the review date if you need to.", ["Probation review record"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>A time limit for a tribunal claim.</b> The jury service page says a refusal can go to an employment tribunal but gives no time limit.</li>
+<li><b>A set number of days for public duties.</b> GOV.UK says it should be agreed, based on the duties and the business.</li>
+<li><b>When the daily limits were last changed.</b> The page gives the amounts with no date.</li>
+</ul>
+"""
+faq_js = [
+    ("Can an employer refuse jury service?",
+     "No. GOV.UK says employers cannot refuse their staff time off to do jury service. They can ask for the jury service to be delayed if the absence would have a serious effect on the business."),
+    ("Do I have to pay an employee on jury service?",
+     "No. GOV.UK says your employer can choose whether or not to pay you during your service. If you do not pay, the employee can claim loss of earnings from the court."),
+    ("How much loss of earnings can a juror claim?",
+     "GOV.UK lists up to £64.95 a day for more than 4 hours at court in the first 10 days, and £129.91 a day after that. For 4 hours or less it is £32.47, then £64.95."),
+    ("What form does an employer fill in for jury service?",
+     "GOV.UK says the employer needs to fill in a loss of earnings form if it will not pay the employee. GOV.UK publishes it as form 5223D."),
+    ("Do I have to give time off to be a magistrate or councillor?",
+     "GOV.UK says the amount of time off should be agreed beforehand, based on how long the duties take, time already taken and the effect on the business. You do not have to pay for it."),
+]
+guide("jury-service-and-time-off-for-public-duties/",
+      "Jury service and public duties: what a small employer must allow",
+      "For small employers: what GOV.UK says about jury service (you must allow it, can ask to delay it, do not have to pay) and the court's loss of earnings limits, plus reasonable time off for magistrates, councillors and other public duties. With a loss of earnings calculator.",
+      g_js, faq_js, [], JS_JS, checked=JS_CHECKED,
+      sources_html=(f'<p>Sources: GOV.UK\'s <a href="{SRC["govuk_public_duties"]}" rel="noopener">time off work for public duties</a>, its jury service pages on '
+                    f'<a href="{SRC["govuk_jury_employee"]}" rel="noopener">what an employee can claim</a> and '
+                    f'<a href="{SRC["govuk_jury_claim"]}" rel="noopener">how to claim expenses</a>, and '
+                    f'<a href="{SRC["govuk_jury_forms"]}" rel="noopener">forms 5223C and 5223D</a>. Checked on {JS_CHECKED}.</p>'))
+
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
 # procedures, three parts of the Acas step-by-step guide, the Acas pages about the updated Code, and four GOV.UK pages.
@@ -13524,6 +13647,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="jury-service-and-time-off-for-public-duties/"><b>Jury service and public duties</b>You must allow jury service but need not pay; the court's loss of earnings limits, and time off for magistrates and councillors. With a calculator.</a>
 <a href="sponsor-licence-for-small-employers/"><b>Sponsor licence</b>Employing someone from abroad: the small sponsor fees, the skills charge, your duties and ratings. With a cost calculator.</a>
 <a href="disability-confident-for-employers/"><b>Disability Confident</b>The free scheme's 3 levels, what each asks of a small employer, the interview offer and 3-year membership. With a level finder.</a>
 <a href="access-to-work-for-employers/"><b>Access to Work for employers</b>What the grant pays for, reasonable adjustments, the cost share by business size, the £69,260 limit and claims. With a calculator.</a>

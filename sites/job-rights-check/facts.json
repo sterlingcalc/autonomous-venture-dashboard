@@ -2534,6 +2534,26 @@
       "url": "https://www.gov.uk/uk-visa-sponsorship-employers/job-suitability",
       "name": "GOV.UK: UK visa sponsorship for employers, job suitability",
       "page_date": "read 2 December 2026"
+    },
+    "govuk_public_duties": {
+      "url": "https://www.gov.uk/time-off-work-public-duties",
+      "name": "GOV.UK: Time off work for public duties",
+      "page_date": "read 2 December 2026"
+    },
+    "govuk_jury_employee": {
+      "url": "https://www.gov.uk/jury-service/what-you-can-claim-if-youre-an-employee",
+      "name": "GOV.UK: Jury service, what you can claim if you're an employee",
+      "page_date": "read 2 December 2026"
+    },
+    "govuk_jury_claim": {
+      "url": "https://www.gov.uk/jury-service/how-to-claim-expenses",
+      "name": "GOV.UK: Jury service, how to claim expenses",
+      "page_date": "read 2 December 2026"
+    },
+    "govuk_jury_forms": {
+      "url": "https://www.gov.uk/government/publications/claim-a-loss-of-earnings-or-benefit-during-jury-service",
+      "name": "GOV.UK: Claim for loss of earnings or benefits during jury service: Forms 5223C and 5223D",
+      "page_date": "read 2 December 2026"
     }
   },
   "unfair_dismissal": {

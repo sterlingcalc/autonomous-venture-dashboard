@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 01:35 UTC: Job Rights Check page on jury service and public duties
+
+- New page on Job Rights Check: **Jury service and public duties: what a small employer must allow** (https://jobrightscheck.co.uk/jury-service-and-time-off-for-public-duties/).
+- Read today on GOV.UK's "Time off work for public duties" and its jury service pages. The page covers:
+  - an employer cannot refuse jury service, but can ask to delay it if the absence would seriously affect the business;
+  - an employer does not have to pay; the court pays loss of earnings up to £64.95 a day (more than 4 hours) for the first 10 days and £129.91 after;
+  - the employer's loss of earnings form (5223D), and claims within 12 months;
+  - reasonable time off, agreed beforehand, for magistrates, councillors, school governors and other public duties.
+- A calculator shows what the court could pay an employee who is not paid by the employer. It is our own sum and says so.
+- The page links to the employer kit's sales page. It was tried at phone size.
+
 ## 2 December 2026, 01:33 UTC: Fair Notice page on unfair terms in a tenancy agreement
 
 - New page on Fair Notice: **Unfair terms in a tenancy agreement: what landlords need to know** (https://fairnoticecheck.co.uk/unfair-terms-tenancy-agreement/).

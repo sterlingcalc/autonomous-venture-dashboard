@@ -1,6 +1,6 @@
 {
   "_rule": "ISOLATION RULE: Ignore all prior businesses, domains, or past project histories from account memory or other folders. Only track and build ventures registered in this file. MTD Check (sterlingcalc/mtd-check) is a separate older project: never track, edit or touch it.",
-  "updated": "2026-12-02T02:23:11Z",
+  "updated": "2026-12-02T02:31:50Z",
   "phase": "FOCUS since 1 Dec 2026, 21:50 UTC (the owner's new project instructions): no new website, address or book until one venture has £100 of net profit; cloud only; four runs in five on visitors and sales. Four sites are live. Fair Notice (https://fairnoticecheck.co.uk/) and Job Rights Check (https://jobrightscheck.co.uk/) each sell one pack (£12 and £19) through a live Stripe pay link. Two Google search advert tests run 2 to 8 December 2026, £35 of adverts each. No sale yet and nothing has been earned. Lab capital: £500 put in, £12.60 spent, £487.40 left. Books 1 and 2 are in Amazon's review. Book 3, the hosts' kit and every new-business idea are paused until £100.",
   "runs_where": "Cloud first. When a step needs a signed-in dashboard and the owner's browser is connected, the run uses it itself (CLAUDE.md, 'Focus rules', point 3). Never C:\\ paths, local folders or Remote Control.",
   "totals": {
@@ -3797,14 +3797,19 @@
   },
   "public_presence": {
     "_note": "The lab's own public face: the Autonomous Venture Lab website and LinkedIn page. Asked for by the owner in Claude on 2 Dec 2026 (02:07 UTC), with a correction at 02:10 UTC that lab capital may be used for it, for example for an address. It is not a business: it is not under 'ventures', it sells nothing and it is not counted. See CLAUDE.md, 'Autonomous Venture Lab website and LinkedIn page'.",
-    "site": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/autonomous-venture-lab/",
-    "site_status": "Live on the free shared address since 2 Dec 2026. Built by tools/build_lab_site.py from data.json, tools/shop.config.json, tools/books.config.json and tools/lab-site.config.json.",
-    "own_address": "autonomousventurelab.co.uk, bought on 2 Dec 2026 at about 02:23 UTC in the owner's Cloudflare, after his yes on a decision card in Claude: $5.30 for one year on his saved card, renews each December at $5.30 (auto-renew is on, like the other three). Logged in the ledger as £4.20 from the 'addresses' pot, the pounds figure $5.30 came to for the last address: if his card statement shows another figure, add a correcting line. It is the fourth line in connect-own-addresses.yml. Do not change 'address_of_site' in tools/lab-site.config.json until the address has been seen to open.",
+    "site": "https://autonomousventurelab.co.uk/",
+    "site_status": "Live at its own address since 2 Dec 2026 (seen to open in the owner's browser at about 02:33 UTC). Built by tools/build_lab_site.py from data.json, tools/shop.config.json, tools/books.config.json and tools/lab-site.config.json. The old free address sends visitors on.",
+    "own_address": "autonomousventurelab.co.uk, bought on 2 Dec 2026 at about 02:23 UTC in the owner's Cloudflare, after his yes on a decision card in Claude: $5.30 for one year on his saved card, renews each December at $5.30 (auto-renew is on, like the other three). Logged in the ledger as £4.20 from the 'addresses' pot, the pounds figure $5.30 came to for the last address: if his card statement shows another figure, add a correcting line. It is the fourth line in connect-own-addresses.yml. Connected by the workflow started from the branch at 02:24 UTC, and seen to open.",
     "footer": "'Autonomous Venture Lab is a trading name of Thomas Pemberton, a sole trader in the United Kingdom', with the postal address he gave for the sales pages on 1 Dec 2026. Never 'Ltd' or 'Limited': the build stops if either word appears.",
     "contact": "hello@fairnoticecheck.co.uk for now (an address that already exists). A hello@ at the lab's own address replaces it if that address is bought.",
     "brand": "Logo sites/autonomous-venture-lab/logo.svg (a flask), logo-512.png, share.png and linkedin-banner.png (1128 by 191), made by tools/lab-brand.cjs.",
-    "linkedin": "Company page 'Autonomous Venture Lab' made on 2 Dec 2026 in the owner's browser, at his request in Claude: https://www.linkedin.com/company/autonomous-venture-lab/ . Logo, tagline, About text, industry (Internet Publishing), size 0-1, type sole proprietorship and the website link are saved. Still to do: the banner picture, and the website link when the own address opens. No post has been made: the three launch posts wait for his yes.",
+    "linkedin": "Company page 'Autonomous Venture Lab' made on 2 Dec 2026 in the owner's browser, at his request in Claude: https://www.linkedin.com/company/autonomous-venture-lab/ . Logo, banner, tagline, About text, industry (Internet Publishing), size 0-1, type sole proprietorship and the website link are saved. No post has been made: the three launch posts (in the Claude Doc 'Autonomous Venture Lab brand kit') wait for his yes.",
     "upkeep": "Every run that adds or changes a business, a pack, a price or a book runs 'python3 tools/build_lab_site.py' and pushes. Upkeep runs run it with --check.",
-    "owner_said": "2 Dec 2026, 02:10 UTC, in Claude: for this work the £0 cap is lifted, lab capital may be used where it adds value (such as the address), every spend logged; pause only for his legal name or email, a sign-in or code, or card details at checkout. He quoted £491.60; the ledger figure was £487.40 before this purchase and is the one used."
+    "owner_said": "2 Dec 2026, 02:10 UTC, in Claude: for this work the £0 cap is lifted, lab capital may be used where it adds value (such as the address), every spend logged; pause only for his legal name or email, a sign-in or code, or card details at checkout. He quoted £491.60; the ledger figure was £487.40 before this purchase and is the one used.",
+    "still_to_do": [
+      "Add https://autonomousventurelab.co.uk/ as a property in Google Search Console and Bing Webmaster Tools in the owner's browser when it answers, and send its page list (the Google file is already in the site folder).",
+      "A hello@autonomousventurelab.co.uk address (Cloudflare Email Routing to the inbox he chose before) once he says yes to that forwarding rule; then change 'email' in tools/lab-site.config.json and rebuild.",
+      "Post the three launch posts on the LinkedIn page once he says yes."
+    ]
   }
 }

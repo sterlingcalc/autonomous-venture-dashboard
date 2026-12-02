@@ -4,6 +4,16 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, about 12:30 UTC: new Job Rights Check page on what to do when an employee resigns
+
+- **New page:** https://jobrightscheck.co.uk/employee-resigns-what-employers-should-do/ , for small employers. It says you cannot refuse a resignation, what GOV.UK says you must do (get it in writing, say what the notice is, agree the last day, say whether the notice is to be worked), what Acas says your written reply should cover, how much notice an employee must give, and what to do about a resignation said in the heat of the moment, one the person wants to take back, one with too little notice, and one blamed on how the person was treated. A checker with six answers gives a free answer at once.
+- **Leads to the kit, honestly.** The "What to put in writing" part says plainly that the kit has no letter for accepting a resignation and that Acas has a free one. It names three kit files that matter when a resignation turns into an argument about dismissal (the plain-English note on the 1 January 2027 change, the start dates tracker and the fair dismissal checklist).
+- **Checked on the day** in the owner's browser: Acas "Responding to an employee's resignation" and "How to resign" (both last updated 30 June 2026), Acas "Notice periods: resignation" (last updated 24 November 2025) and GOV.UK "Handling staff resignations" (no date shown). Every line in quotation marks was read word for word. The page says where the two differ (GOV.UK tells employers to get a resignation in writing; Acas tells employees it need not be) and what neither says (no cooling-off period, no time limit for the reply). Our own readings and the order to do it in are marked as ours.
+- **Tried** at phone and PC size in a test browser with all six answers: no errors and no sideways scrolling. Every link between our own pages works. The site now has 92 pages built.
+- **Advert guard:** read in the lab's own Google Ads account in the owner's browser at about 12:26 UTC. Fair Notice £2.37, Job Rights Check £0.91, £3.28 in all, the same as an hour before. No buy press counted. Far below the £15 limit, so nothing was paused.
+- **Money:** nothing moved. Ledger: £0.00 in, £16.80 out, lab capital left £483.20.
+- **Next for this line:** final pay when an employee leaves, from the Acas guide of that name.
+
 ## 2 December 2026, about 11:28 UTC: new Fair Notice page on a tenant who seems to have left without a word
 
 - **New page:** https://fairnoticecheck.co.uk/tenant-abandoned-property-landlord/ , for landlords. The rent has stopped, nobody answers and the home looks empty: the page says why the tenancy has not ended by itself, why there is no "abandonment notice" in England, why changing the locks is a risk, and the lawful ways to get the home back. A checker with twelve sets of answers gives a free answer at once. The "What to put in writing" part names four files in the pack (the agreement to end a tenancy early, the three arrears letters, the arrears log and the notice record), and says plainly that the pack has no letter about a tenant who has disappeared.

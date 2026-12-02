@@ -117,6 +117,21 @@
       "name": "Acas: notice periods, resignation",
       "page_date": "Last updated 24 November 2025"
     },
+    "acas_resign_respond": {
+      "url": "https://www.acas.org.uk/resignation/responding-to-an-employees-resignation",
+      "name": "Acas: responding to an employee's resignation",
+      "page_date": "Last updated 30 June 2026"
+    },
+    "acas_resign_how": {
+      "url": "https://www.acas.org.uk/resignation/how-to-resign",
+      "name": "Acas: how to resign",
+      "page_date": "Last updated 30 June 2026"
+    },
+    "govuk_handling_resignations": {
+      "url": "https://www.gov.uk/handling-staff-resignations",
+      "name": "GOV.UK: handling staff resignations",
+      "page_date": "No date shown on the page"
+    },
     "acas_notice_starts": {
       "url": "https://www.acas.org.uk/notice-periods/when-the-notice-period-starts",
       "name": "Acas: when the notice period starts",

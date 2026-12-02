@@ -412,6 +412,8 @@ def src_line(keys):
         "acas_notice_dismissal": "Acas on notice when dismissed or made redundant",
         "acas_notice_resign": "Acas on notice when resigning", "acas_notice_starts": "Acas on when the notice period starts",
         "acas_notice_not_work": "Acas on when an employee does not have to work notice",
+        "acas_resign_respond": "Acas on responding to an employee's resignation", "acas_resign_how": "Acas on how to resign",
+        "govuk_handling_resignations": "GOV.UK on handling staff resignations",
         "acas_notice_pay": "Acas on pay during the notice period",
         "govuk_redundancy_notice": "GOV.UK on redundancy notice periods",
         "govuk_staff_notice": "GOV.UK on giving staff notice", "govuk_resign_notice": "GOV.UK on handing in your notice",
@@ -565,6 +567,7 @@ ALL_PAGES = [
     ("employee-not-turning-up-for-work/", "Employee not turning up for work (AWOL): what a small employer should do"),
     ("withdrawing-a-job-offer/", "Withdrawing a job offer: what a small employer can and cannot do"),
     ("pay-in-lieu-of-notice-and-garden-leave/", "Pay in lieu of notice (PILON) and garden leave: a small employer's guide"),
+    ("employee-resigns-what-employers-should-do/", "An employee resigns: what a small employer should do"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -9540,6 +9543,199 @@ guide("pay-in-lieu-of-notice-and-garden-leave/",
                     f'<a href="{SRC["govuk_notice_payment"]}" rel="noopener">Handing in your notice: payment during your notice period</a> and '
                     f'<a href="{SRC["govuk_garden_leave"]}" rel="noopener">Handing in your notice: garden leave</a>. Each read in full and checked on {PL_CHECKED}.</p>'))
 
+# ----- Guide: an employee resigns (for small employers) -----
+# Read in full in a real browser on 2 December 2026: Acas "Responding to an employee's resignation" and "How to resign"
+# (both last updated 30 June 2026), Acas "Notice periods: resignation" (last updated 24 November 2025) and GOV.UK
+# "Handling staff resignations" (no date shown). Every line in quotation marks was read word for word that day.
+# The order to do it in, and the reading of what to do after a resignation said in anger, are the site's own and say so.
+RS_CHECKED = "2 December 2026"
+RS_JS = """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var A={
+ written:['ok','You cannot refuse it. Confirm it in writing','<p>Acas says: "You cannot reject an employee&#39;s resignation." It also says it is good practice to respond in writing, with the last day of work, the final pay and anything you expect before they leave.</p><p>GOV.UK says you must tell them what their notice period is, agree the last day and confirm whether they should work all or part of the notice.</p>'],
+ verbal:['warn','Ask for it in writing before you treat it as final','<p>GOV.UK says: "Verbal resignations given in the heat of the moment could lead to claims of unfair dismissal. Always ask for resignations to be given in writing."</p><p>Acas says an employee might not genuinely want to resign, for example after a sudden decision when their state of mind was affected by a health condition or bereavement. Our own suggestion: let things cool, then ask them to confirm in writing either way.</p>'],
+ withdraw:['warn','You do not have to say yes, but think about it properly','<p>Acas tells employees that the employer "does not have to accept your request to withdraw your resignation", but should give it serious consideration, especially if they changed their mind very quickly or their state of mind was affected by something like a health condition or bereavement.</p><p>Acas tells employers to offer an informal chat and "be as understanding and flexible as possible".</p>'],
+ early:['ok','You can agree, but you do not have to','<p>Acas says an employee can ask to leave without working all their notice, to be paid instead of working it, or to be put on garden leave, and that the employer does not have to agree.</p><p>Acas says it is helpful to put any agreement reached in writing, "for example in a letter or email". See our guide to <a href="../pay-in-lieu-of-notice-and-garden-leave/">pay in lieu of notice and garden leave</a>.</p>'],
+ short:['warn','They are likely to be in breach of contract, but go carefully','<p>Acas says: "If an employee does not give enough notice, and the employer does not agree an alternative with them, the employee is likely to be breaching their contract."</p><p>Acas says some contracts allow a deduction from wages, for example for the cost of an agency worker as a quick replacement. Only make a deduction the contract allows. Acas also says that if the employer has already seriously breached the contract, the employee could be entitled to leave without working the notice.</p>'],
+ treated:['bad','Take this seriously: it could become a constructive dismissal claim','<p>Acas says that if an employee believes they must resign because the employer has seriously breached their contract, they might be able to claim constructive dismissal.</p><p>Acas says a conversation after a resignation might help you find out if there are problems that can be resolved. See our page on <a href="../constructive-dismissal/">constructive dismissal</a> and our guide to <a href="../responding-to-a-grievance/">responding to a grievance</a>.</p>']
+};
+$('rsgo').addEventListener('click',function(){
+  var a=A[$('rsq').value];
+  $('rsout').innerHTML='<div class="result '+a[0]+'"><div class="big">'+a[1]+'</div>'+a[2]+'<p>Our own summary of the Acas and GOV.UK pages on resignation. Not legal advice.</p></div>';
+  $('rsout').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+"""
+g_rs = f"""
+<h1>An employee resigns: what a small employer should do</h1>
+<p class="lead">Someone has told you they are leaving. You cannot refuse a resignation, but there are things you must do and a few traps, most of all when the words were said in anger or the person wants to take them back. This page sets out what Acas and GOV.UK say, with a quick checker.</p>
+<dl class="facts">
+<div><dt>Can you refuse it?</dt><dd>No</dd></div>
+<div><dt>Least notice from an employee</dt><dd>1 week, after 1 month in the job</dd></div>
+<div><dt>Said in the heat of the moment?</dt><dd>Ask for it in writing</dd></div>
+<div><dt>They want to take it back?</dt><dd>Your choice, but consider it properly</dd></div>
+</dl>
+
+<div class="card" id="rs-tool">
+<h2 style="margin-top:0">What has happened?</h2>
+<label for="rsq">Pick the one that fits</label>
+<select id="rsq">
+<option value="written">An employee has handed in their notice</option>
+<option value="verbal">They said "I quit" in an argument, or walked out</option>
+<option value="withdraw">They resigned and now want to take it back</option>
+<option value="early">They want to leave before their notice ends</option>
+<option value="short">They have given too little notice, or none</option>
+<option value="treated">They say they are leaving because of how they were treated</option>
+</select>
+<button id="rsgo" type="button">Show me</button>
+<div id="rsout" aria-live="polite"></div>
+</div>
+
+<h2>You cannot refuse a resignation</h2>
+<ul>
+<li>Acas says: "You cannot reject an employee's resignation."</li>
+<li>GOV.UK says: "An employer cannot refuse to accept someone's resignation and they must follow certain procedures."</li>
+<li><b>Retiring counts.</b> GOV.UK says: "Employee decisions to retire are a form of resignation."</li>
+</ul>
+
+<h2>What you must do</h2>
+<p>GOV.UK says that when a member of staff resigns you must:</p>
+<ul>
+<li>get them to confirm their resignation in writing</li>
+<li>tell them what their notice period is</li>
+<li>agree when their last day at work will be</li>
+<li>confirm whether they should work all or part of their notice period</li>
+</ul>
+<p>Acas puts the first point differently. It tells employees they do not have to put a resignation in writing, though a record "can help avoid disputes, for example about notice periods". See "Where the official pages differ" below.</p>
+
+<h2>Talk first, then reply in writing</h2>
+<ul>
+<li><b>An informal chat.</b> Acas says: "As an employer, it can be useful to have an informal chat with your employee when they resign. This can help you both avoid any misunderstandings or disputes."</li>
+<li><b>It might change their mind.</b> Acas says a conversation "might help you find out if there are problems that can be resolved. This might be enough for the employee to choose to stay."</li>
+<li><b>Reply in writing.</b> Acas says: "You do not have to respond formally when someone tells you they're resigning. But it's good practice to respond in writing."</li>
+</ul>
+<p>Acas says your response should include:</p>
+<ul>
+<li>that you have received the employee's resignation</li>
+<li>their last day of work</li>
+<li>what their final pay will be, including holiday pay and any deductions</li>
+<li>anything you expect from them before they leave</li>
+</ul>
+<p>Acas has a free resignation acceptance letter template on its website. Work out holiday owed with our <a href="../holiday-entitlement-calculator/">holiday entitlement calculator</a>.</p>
+
+<h2>How much notice the employee must give</h2>
+<ul>
+<li><b>Look at the written statement first.</b> Acas says: "An employee's written statement of employment particulars must say how much notice they have to give their employer. This might also be in their employment contract."</li>
+<li><b>Under 1 month in the job.</b> Acas says that by law, if an employee has worked for less than 1 month and their written statement does not say the notice period, they do not have to give any notice.</li>
+<li><b>1 month or more.</b> Acas tells employees: "If you've been employed for 1 month or more and you're legally classed as an employee, you need to give at least 1 week's notice, even if you've not been given a written statement."</li>
+<li><b>The contract can ask for more.</b> Acas says the contract, written statement or a staff policy might say an employee needs to give more notice than the statutory minimum.</li>
+<li><b>Who this covers.</b> Acas says someone is not likely to be an employee if they are an agency worker, a casual worker or on a zero-hours contract.</li>
+</ul>
+<p>Our <a href="../notice-period-calculator/">notice period calculator</a> works out the notice from either side.</p>
+
+<h2>A resignation said in the heat of the moment</h2>
+<ul>
+<li>GOV.UK says: "Verbal resignations given in the heat of the moment could lead to claims of unfair dismissal. Always ask for resignations to be given in writing."</li>
+<li>Acas says: "Remember that an employee might not genuinely want to resign. For example, they might have made a sudden decision because their state of mind was affected by another factor, like a health condition or bereavement."</li>
+</ul>
+<p>Our own reading, not the official pages' words: if someone says "I quit" in an argument and you treat the job as over at once, you may later be told that you ended it, not them. Let things cool for a day, then ask them to confirm in writing whether they are resigning. Keep a note of what was said and when.</p>
+
+<h2>If they want to take it back</h2>
+<ul>
+<li><b>You do not have to agree.</b> Acas tells employees: "Your employer does not have to accept your request to withdraw your resignation."</li>
+<li><b>But consider it properly.</b> Acas says employers should give the request serious consideration, especially if the employee very quickly changed their mind, or it happened when their state of mind was affected by another factor, "like a health condition or bereavement".</li>
+<li><b>What Acas asks of you.</b> If they tell you they want to withdraw their resignation, Acas says you should offer an informal chat to talk things through if they want, and "be as understanding and flexible as possible".</li>
+</ul>
+
+<h2>If they want to leave before the notice ends</h2>
+<p>Acas says an employee could ask whether they can:</p>
+<ul>
+<li>leave without working all their notice. Acas says they would usually only get paid for the period they work, unless the two of you agree something else, such as taking holiday they have built up</li>
+<li>be paid instead of working their notice, sometimes known as payment in lieu of notice or PILON</li>
+<li>be put on garden leave</li>
+</ul>
+<p>Acas says the employer does not have to agree. It also says: "To avoid confusion, it's helpful to put any other agreement reached in writing, for example in a letter or email." Our guide to <a href="../pay-in-lieu-of-notice-and-garden-leave/">pay in lieu of notice and garden leave</a> has the detail.</p>
+
+<h2>If they give too little notice, or just stop coming in</h2>
+<ul>
+<li>Acas says: "If an employee does not give enough notice, and the employer does not agree an alternative with them, the employee is likely to be breaching their contract."</li>
+<li><b>Deductions only if the contract allows.</b> Acas says: "Some employment contracts include possible implications for employees who do not give enough notice. For example, the contract might allow the employer to make a deduction from wages if they have to pay to get an agency worker as a quick replacement."</li>
+<li><b>A court claim.</b> Acas says the employer "might be able to make a claim to the county court in England and Wales or the sheriffs court in Scotland to recoup these costs from the employee".</li>
+<li><b>Unless you broke the contract first.</b> Acas says: "If the employer has already seriously breached the contract in some way, the employee could be entitled to leave without working the contractual amount of notice."</li>
+</ul>
+<p>If someone has simply stopped coming in and has not said they are leaving, that is not a resignation yet. See <a href="../employee-not-turning-up-for-work/">employee not turning up for work</a>. For what may come off the last pay, see <a href="../payslips-and-deductions-from-pay/">payslips and deductions from pay</a>.</p>
+
+<h2>If they say they are leaving because of how they were treated</h2>
+<ul>
+<li>Acas tells employees: "If you believe you must resign because your employer has seriously breached your employment contract, you might be able to claim constructive dismissal."</li>
+<li>Acas gives one example of a serious breach on its notice page: "insisting they're moved to a workplace that's an unreasonable distance away".</li>
+<li>Acas says breach of contract and constructive dismissal "can be complex areas of the law".</li>
+</ul>
+<p>So read the resignation letter carefully. If it gives a complaint as the reason, the informal chat matters more, not less. Our page on <a href="../constructive-dismissal/">constructive dismissal</a> shows what the employee would need to show, and <a href="../responding-to-a-grievance/">responding to a grievance</a> sets out how to deal with a complaint properly.</p>
+
+<h2>Before they go: an exit interview</h2>
+<ul>
+<li>Acas says: "Arranging an exit interview can be useful to understand why the employee is leaving. Their reasons can help inform how you recruit or retain staff."</li>
+<li>Acas says exit interviews can also help to find out if the employee left because they felt excluded or held back in some way, deal with outstanding matters like handing over work, and give you useful feedback on what you could change in the future.</li>
+</ul>
+
+<h2>Resignations during a business transfer</h2>
+<p>GOV.UK says staff do not have to accept being transferred to a new employer in a business transfer (TUPE). It says: "If staff do not want their contracts to be transferred to the new employer, you can consider them to have resigned from the date of the transfer." GOV.UK says that in most cases those staff do not get redundancy pay and do not have the right to be taken on by the new employer. See <a href="../tupe-for-small-employers/">TUPE for small employers</a>.</p>
+
+<h2>A simple order to do it in</h2>
+<p>This list is our own, drawn from the Acas and GOV.UK pages above.</p>
+<ol>
+<li>Thank them for telling you, and offer a short private chat. Ask why, and listen.</li>
+<li>If it was said in anger, wait a day. Then ask them to confirm in writing whether they are resigning.</li>
+<li>Check the written statement or contract for the notice they must give, and work out the last day.</li>
+<li>Decide whether you want the notice worked, and agree anything different in writing.</li>
+<li>Reply in writing: that you have their resignation, the last day, the final pay with holiday pay and any deductions, and what you need back or handed over.</li>
+<li>Offer an exit interview before the last day.</li>
+<li>Pay what is owed on time, and keep the resignation and your reply with their records.</li>
+</ol>
+
+{shop.writing(SITE_ID, "../", "Ask for the resignation in writing, and reply in writing: that you have received it, the last day of work, what the final pay will be with holiday pay and any deductions, and anything you expect before they leave. Put any agreement to shorten the notice in writing too. The kit has no letter for accepting a resignation, and Acas has a free template for that. What the kit holds is for the other way a job ends: if a resignation said in anger is treated as final, or someone leaves because of how they were treated, the question becomes whether it was really a dismissal, and from 1 January 2027 that matters after six months in the job.", ["What changes on 1 January 2027, in plain English", "Staff start dates tracker in Excel: who is protected, and from when", "Fair dismissal checklist to tick through before any decision"])}
+
+<h2>Where the official pages differ</h2>
+<ul>
+<li><b>Must a resignation be in writing?</b> GOV.UK tells employers they must get staff to confirm a resignation in writing. Acas tells employees: "You do not have to put your resignation in writing, for example in a letter or email." The safe reading is ours, not theirs: always ask for it in writing, and if the employee will not, write to them yourself confirming what they told you and the last day.</li>
+</ul>
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>No cooling-off period.</b> Neither Acas nor GOV.UK gives a number of days to wait after a resignation said in anger, or a number of days in which an employee may take a resignation back.</li>
+<li><b>No date for the reply.</b> They give no time limit for the employer's written response.</li>
+<li><b>No amount for a deduction.</b> They do not say how much may be taken from wages when too little notice is given. Acas only says the contract might allow a deduction.</li>
+<li><b>How "heat of the moment" leads to a claim.</b> GOV.UK says such resignations could lead to claims of unfair dismissal and does not explain how.</li>
+<li><b>The dates.</b> The two Acas pages on resignation are marked "Last updated 30 June 2026" and its notice page "Last updated 24 November 2025". The GOV.UK page shows no date.</li>
+</ul>
+"""
+faq_rs = [
+    ("Can an employer refuse a resignation?",
+     "No. Acas says an employer cannot reject an employee's resignation, and GOV.UK says an employer cannot refuse to accept someone's resignation."),
+    ("Does a resignation have to be in writing?",
+     "Acas tells employees they do not have to put a resignation in writing, though a record can help avoid disputes. GOV.UK tells employers they must get the member of staff to confirm their resignation in writing."),
+    ("What should an employer do when an employee resigns?",
+     "GOV.UK says you must get the resignation confirmed in writing, tell them what their notice period is, agree their last day at work and confirm whether they should work all or part of their notice. Acas says it is good practice to respond in writing with the last day, the final pay and anything you expect before they leave."),
+    ("How much notice does an employee have to give?",
+     "Acas says an employee who has been employed for 1 month or more needs to give at least 1 week's notice. The written statement or contract may ask for more. With less than 1 month in the job, no notice is needed unless the written statement says otherwise."),
+    ("What if an employee resigns in the heat of the moment?",
+     "GOV.UK says verbal resignations given in the heat of the moment could lead to claims of unfair dismissal, and to always ask for resignations to be given in writing. Acas reminds employers that an employee might not genuinely want to resign."),
+    ("Can an employee withdraw their resignation?",
+     "They can ask. Acas says the employer does not have to accept the request, but should give it serious consideration, especially if the employee changed their mind very quickly or their state of mind was affected by something like a health condition or bereavement."),
+    ("What if an employee leaves without working their notice?",
+     "Acas says that if an employee does not give enough notice and the employer does not agree an alternative, the employee is likely to be breaching their contract. Some contracts allow a deduction from wages, for example for the cost of an agency worker as a quick replacement."),
+]
+guide("employee-resigns-what-employers-should-do/",
+      "An employee resigns: what a small employer should do",
+      "For small employers: what to do when an employee resigns. You cannot refuse it. Notice, a reply in writing, a resignation said in anger, taking it back and leaving early. With a quick checker.",
+      g_rs, faq_rs, [], RS_JS, checked=RS_CHECKED,
+      sources_html=(f'<p>Sources: Acas, <a href="{SRC["acas_resign_respond"]}" rel="noopener">Responding to an employee\'s resignation</a> and '
+                    f'<a href="{SRC["acas_resign_how"]}" rel="noopener">How to resign</a> (both last updated 30 June 2026) and '
+                    f'<a href="{SRC["acas_notice_resign"]}" rel="noopener">Notice periods: resignation</a> (last updated 24 November 2025); '
+                    f'GOV.UK, <a href="{SRC["govuk_handling_resignations"]}" rel="noopener">Handling staff resignations</a>. Each read in full and checked on {RS_CHECKED}.</p>'))
+
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
 # procedures, three parts of the Acas step-by-step guide, the Acas pages about the updated Code, and four GOV.UK pages.
@@ -14973,6 +15169,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="employee-resigns-what-employers-should-do/"><b>When an employee resigns</b>For employers: you cannot refuse it. Notice, your reply in writing, a resignation said in anger, taking it back and leaving early. With a quick checker.</a>
 <a href="pay-in-lieu-of-notice-and-garden-leave/"><b>Pay in lieu of notice and garden leave</b>For employers: when you can pay in lieu of notice, what to do if it is not in the contract, how garden leave differs, and tax. With a quick checker.</a>
 <a href="withdrawing-a-job-offer/"><b>Withdrawing a job offer</b>For employers: when you can take a job offer back and when it could be a breach of contract. Conditions, references, discrimination and what to put in writing. With a checker.</a>
 <a href="employee-not-turning-up-for-work/"><b>Employee not turning up for work</b>For employers: what Acas says to do when someone does not come in or is often late. Checking they are safe, pay, warnings and dismissal. With quick answers.</a>
@@ -15089,7 +15286,7 @@ SHOP_PATH = shop.build(SITE_ID, page, BASE, CHECKED)
 # ---------- Sitemap ----------
 urls = [""] + [p for p, _ in ALL_PAGES] + [SHOP_PATH]
 # Pages whose facts were read on a later day than CHECKED carry their own date.
-LASTMOD = {"pay-in-lieu-of-notice-and-garden-leave/": "2026-12-02", "withdrawing-a-job-offer/": "2026-12-02", "employee-not-turning-up-for-work/": "2026-12-02", "how-to-dismiss-an-employee-fairly/": "2026-12-01", "neonatal-care-leave-pay-calculator/": "2026-12-01",
+LASTMOD = {"employee-resigns-what-employers-should-do/": "2026-12-02", "pay-in-lieu-of-notice-and-garden-leave/": "2026-12-02", "withdrawing-a-job-offer/": "2026-12-02", "employee-not-turning-up-for-work/": "2026-12-02", "how-to-dismiss-an-employee-fairly/": "2026-12-01", "neonatal-care-leave-pay-calculator/": "2026-12-01",
            "paternity-pay-calculator/": "2026-12-01", "shared-parental-leave-pay-calculator/": "2026-12-01", "adoption-pay-leave-calculator/": "2026-12-01",
            "bereaved-partners-paternity-leave/": "2026-12-01", "unpaid-parental-leave/": "2026-12-01", "carers-leave/": "2026-12-01", "time-off-for-dependants/": "2026-12-01", "flexible-working-request/": "2026-12-01", "time-off-for-bereavement/": "2026-12-01", "zero-hours-contracts/": "2026-12-01", "written-statement-of-employment/": "2026-12-01", "right-to-be-accompanied/": "2026-12-01", "payslips-and-deductions-from-pay/": "2026-12-01", "raise-a-grievance-at-work/": "2026-12-01", "working-hours-and-rest-breaks/": "2026-12-01", "suspended-from-work/": "2026-12-01", "redundancy-rights/": "2026-12-01", "changes-to-employment-contract/": "2026-12-01", "sick-leave-and-fit-notes/": "2026-12-01", "pregnancy-at-work/": "2026-12-01", "constructive-dismissal/": "2026-12-01", "discrimination-at-work/": "2026-12-01", "bullying-and-harassment-at-work/": "2026-12-01"}
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:

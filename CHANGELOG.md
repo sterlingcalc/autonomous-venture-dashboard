@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, about 12:55 UTC: the lab has a Facebook Page, and its launch posts are out or scheduled
+
+- **Facebook Page made.** The owner said yes in Claude (12:41 UTC). A Page called "Autonomous Venture Lab" was made in his browser: category Business service, a one-line description, the website, the hello@ contact address, the flask logo and a dark cover with the name and tagline. Nothing was paid for. No friends were invited and no one was messaged.
+- **The three launch posts on Facebook.** The same three posts he approved for LinkedIn, word for word. Post 1 ("Hello from Autonomous Venture Lab") was published. Post 2 (the first four launches) is scheduled for Thursday 3 December at 9:00 am and post 3 (how we work) for Monday 7 December at 9:00 am, UK time.
+- **LinkedIn checked.** Post 1 is on the lab's page, and posts 2 and 3 sit in LinkedIn's scheduler for the same two mornings.
+- **Email.** hello@autonomousventurelab.co.uk has passed mail on to the owner's inbox since the early hours of 2 December (a free forwarding rule in his Cloudflare). It has not yet been tried with a real message.
+
 ## 2 December 2026, about 12:30 UTC: new Job Rights Check page on what to do when an employee resigns
 
 - **New page:** https://jobrightscheck.co.uk/employee-resigns-what-employers-should-do/ , for small employers. It says you cannot refuse a resignation, what GOV.UK says you must do (get it in writing, say what the notice is, agree the last day, say whether the notice is to be worked), what Acas says your written reply should cover, how much notice an employee must give, and what to do about a resignation said in the heat of the moment, one the person wants to take back, one with too little notice, and one blamed on how the person was treated. A checker with six answers gives a free answer at once.

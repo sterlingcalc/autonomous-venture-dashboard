@@ -4,6 +4,16 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, about 21:30 UTC: Life UK Coach has a sixth free practice test
+
+- **New free test:** https://lifeukcoach.co.uk/life-in-the-uk-practice-test-6/ . 24 new questions in the same mix as the real test, each with its own answer page. The site now has 163 pages and 144 free questions (6 of the 10 free tests planned).
+- **The questions are the lab's own.** None repeats a free question or one of the paid Pass Pack questions (both lists were read first). Checked today on official pages: booking 3 days ahead and National Insurance numbers (GOV.UK), watching debates from the public galleries (the UK Parliament's site), how the Scottish Parliament is elected and which Scottish court takes minor cases (their own sites). The history and culture questions are long-settled facts.
+- **Tried in a test browser** at phone size, in practice mode and in exam mode, and seen live at its own address. The links between pages were checked after the build.
+- **Search engines:** told by the usual workflow. Google's "Request indexing" was pressed for the new test, but Google answered that today's limit is used up. The page list already holds the page.
+- **Adverts (read in Google Ads at about 21:30 UTC):** Fair Notice shown 108 times, 4 clicks, £4.69 spent. Job Rights Check shown 25 times, 1 click, £0.91 spent. £5.60 in all, the same as an hour ago, and no press of a buy button yet. Well under the £15 limit, so nothing was paused.
+- **Support inbox:** checked in the owner's browser. No unread customer emails, so nothing answered and nothing left for the owner.
+- **Money:** nothing spent this run. Money in £0.00, spent so far £21.00, lab capital left £479.00.
+
 ## 2 December 2026, about 20:30 UTC: Gmail can now send from every support@ address
 
 - **Done:** the owner added the five support@ addresses in Gmail with his own app password. The lab pressed each of Google's five confirm links in his browser and saw "Confirmation Success" each time. Gmail's settings show all five, and "Reply from the same address to which the message was sent" is on.

@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, about 18:30 UTC: Life UK Coach has a page on what happens if you fail the test
+
+- **New page:** https://lifeukcoach.co.uk/what-happens-if-you-fail-the-life-in-the-uk-test/ . It answers what people search for after a fail: can you take it again, what it costs and how soon. It leads to a free practice test and the Pass Pack. The home page and the "How the test works" page link to it. The site now has 112 pages.
+- **Checked today on GOV.UK (all three parts of its guide):** you can rebook as many times as you need and pay each time, the test costs £50, it must be booked at least 3 days ahead, and you need the number given for a pass to apply. GOV.UK gives no waiting time after a fail, and the page says so. It also says plainly that it cannot advise on a visa that is running out.
+- **Advert guard:** no browser read this run. From the page view count: Fair Notice sales page 10 views since the tests began (the line to act on is 13), Job Rights Check 5, no press of a buy button. The last real cost read was £4.43 in all (17:26 UTC), well under the £15 limit, so nothing to pause.
+- **Money:** nothing spent this run. Money in £0.00, spent so far £21.00, lab capital left £479.00. The state file agrees with the ledger.
+- **Still waiting for a later run in the owner's browser:** Life UK Coach on Bing, its hello@ email for buyers, and the after-payment address in Stripe.
+
 ## 2 December 2026, about 17:30 UTC: Life UK Coach has a fourth free practice test
 
 - **New:** practice test 4 at https://lifeukcoach.co.uk/life-in-the-uk-practice-test-4/ , 24 new questions written by the lab, each with a plain explanation and its own answer page. The site now has 4 free tests, 96 free questions and 111 pages.

@@ -322,7 +322,7 @@ def build():
 <li><b>Book only on GOV.UK.</b> It is the only official booking service. <a href="{GOV}" rel="noopener">Book the Life in the UK test on GOV.UK</a>.</li>
 <li><b>You are only tested on the official handbook.</b> Read it. Practice tests like ours help you check what you remember, but they do not replace the book.</li>
 </ul>
-<p><a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a></p>
+<p><a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
 <h2>Common questions</h2>
 """ + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in faq)
     page("", "Life in the UK Test Practice 2027: free tests with explanations | Life UK Coach",
@@ -434,7 +434,7 @@ def build():
 <h2>If you pass</h2>
 <p>You get a "unique reference number". You need it for your citizenship or settlement application, and the Home Office uses it to check that you passed.</p>
 <h2>If you fail</h2>
-<p>You can book again as many times as you need. You pay £50 each time, which is a good reason to practise first.</p>
+<p>You can book again as many times as you need. You pay £50 each time, which is a good reason to practise first. <a href="../what-happens-if-you-fail-the-life-in-the-uk-test/">More on what happens if you fail</a>.</p>
 <h2>Cancelling</h2>
 <p>You get a refund if you cancel at least 3 days (72 hours) before the test. You do not get one if you cancel or rearrange within 3 days.</p>
 <h2>Who does not need to take it</h2>
@@ -470,6 +470,48 @@ def build():
 <ul><li><a href="{GOV}" rel="noopener">Life in the UK Test, GOV.UK</a> (read on {CHECKED})</li></ul>"""
     page("is-the-life-in-the-uk-test-changing-2027/", "Is the Life in the UK Test Changing in 2027? What GOV.UK says | Life UK Coach",
          f"Is the Life in the UK test changing in 2027? On {CHECKED} GOV.UK still described 24 questions, 45 minutes, 75% to pass and £50. What to do before you book.", body)
+
+    # ----- What happens if you fail (added 2 Dec 2026, from GOV.UK's guide read that day) -----
+    body = f"""<h1>What happens if you fail the Life in the UK test?</h1>
+<p class="lead">Short answer: you can book the test again, as many times as you need, and you pay £50 each time. Every fact on this page was read on GOV.UK on {CHECKED}.</p>
+<h2>What GOV.UK says</h2>
+<ul>
+<li>"You can rebook the test as many times as you need. You'll have to pay each time."</li>
+<li>"You must score 75% or more to pass the test." With 24 questions, that is 18 right answers, so 17 or fewer is a fail.</li>
+<li>"You must book your test online at least 3 days in advance. It costs £50."</li>
+</ul>
+<h2>How soon can you take it again?</h2>
+<p>GOV.UK does not give a waiting time after a failed test. It does say every test must be booked at least 3 days in advance, so the next test cannot be sooner than that. The booking service shows you the dates each test centre has free.</p>
+<h2>What a second try costs</h2>
+<p>Each booking is the full £50. Two tries cost £100 and three cost £150. There is no cheaper price for a resit, and you do not get the fee back because you failed.</p>
+<h2>You need a pass before you apply</h2>
+<p>GOV.UK says that when you pass you get a "unique reference number", and that you need this number to complete your citizenship or settlement application. A failed test gives you no number, so leave yourself time for a second try before the date you want to apply.</p>
+<p>GOV.UK's page about the test does not say what a fail means for a visa that is about to run out. If yours is, read the guidance for your own application on GOV.UK or speak to a regulated immigration adviser. We cannot advise on that.</p>
+<h2>What to do before you book again</h2>
+<p>These are our own suggestions, not GOV.UK's.</p>
+<ul>
+<li><b>Find your weak chapter.</b> In a practice test, look at which chapter your wrong answers come from, and read that chapter again. <a href="../study/">Our study notes</a> are split by chapter.</li>
+<li><b>Read the official handbook again.</b> GOV.UK says: "You'll only be tested on information from the official Guide for New Residents."</li>
+<li><b>Practise against the clock.</b> The real test is 24 questions in 45 minutes. Our free tests have an exam mode with the same timer.</li>
+<li><b>Book when you are passing practice tests comfortably</b>, not when you are just reaching 18 out of 24.</li>
+</ul>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Try a free practice test</a></p>
+{pack_box("../")}
+<h2>If you could not take the test at all</h2>
+<p>That is different from failing. GOV.UK says you will not be able to take the test, and will not get a refund, if you do not bring the correct ID or refuse to have your photo taken. It also says you cannot ask for a refund if you were ill or late. You can ask for one if the test centre cancels the test.</p>
+<p>If you know you cannot go, GOV.UK says you get a refund if you cancel at least 3 days (72 hours) before the test, and none if you cancel or rearrange within 3 days.</p>
+<h2>Questions people ask</h2>
+<h3>Is there a limit on how many times I can take the test?</h3>
+<p>GOV.UK says you can rebook "as many times as you need".</p>
+<h3>Do I have to pay again?</h3>
+<p>Yes. GOV.UK says: "You'll have to pay each time." The test costs £50.</p>
+<h3>Will the questions be the same next time?</h3>
+<p>GOV.UK does not say. Do not rely on it: learn the handbook, not a list of questions.</p>
+<p>See also <a href="../how-the-life-in-the-uk-test-works/">how the test works, step by step</a>.</p>
+<h2 id="sources">Official page this guide is based on</h2>
+<ul><li><a href="{GOV}" rel="noopener">Life in the UK Test, GOV.UK</a> (all three parts of the guide, read on {CHECKED})</li></ul>"""
+    page("what-happens-if-you-fail-the-life-in-the-uk-test/", "What Happens If You Fail the Life in the UK Test? Retakes, cost and waiting time | Life UK Coach",
+         "Failed the Life in the UK test? GOV.UK says you can rebook as many times as you need and pay £50 each time. How soon you can retake it and how to pass next time.", body)
 
     # ----- Pass Pack sales page -----
     seller = SHOPCFG.get("_seller") or {}

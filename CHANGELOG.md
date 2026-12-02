@@ -4,6 +4,19 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 01:37 UTC: Fair Notice page on when a tenant dies
+
+- New page on Fair Notice: **When a tenant dies: succession and Ground 7** (https://fairnoticecheck.co.uk/when-a-tenant-dies-landlord/).
+- Read today on legislation.gov.uk (Housing Act 1988, section 17) and in GOV.UK's grounds for possession guidance (updated 1 May 2026). The page covers:
+  - the tenancy passes to a spouse, civil partner or cohabitee who lived there as their main home;
+  - only one succession is allowed;
+  - otherwise the tenancy is inherited under the will or the intestacy rules;
+  - Ground 7: a mandatory ground, 2 months' notice, usually not more than 12 months after the death, and when it can be used against someone who inherited.
+- A finder walks through four questions. It is our own summary and suggests a solicitor.
+- Schedule 2 itself could not be read in full by the page reader, so the page says that its Ground 7 wording is GOV.UK's.
+- This page had been dropped earlier for want of a GOV.UK page. It is now done from the Act and the guidance.
+- The page links to the landlord pack's sales page. It was tried at phone size.
+
 ## 2 December 2026, 01:35 UTC: Job Rights Check page on jury service and public duties
 
 - New page on Job Rights Check: **Jury service and public duties: what a small employer must allow** (https://jobrightscheck.co.uk/jury-service-and-time-off-for-public-duties/).

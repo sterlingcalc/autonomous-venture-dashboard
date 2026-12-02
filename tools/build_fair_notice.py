@@ -756,6 +756,7 @@ SRC_CRA_P2 = "https://www.legislation.gov.uk/ukpga/2015/15/part/2"  # read 2 Dec
 SRC_CRA_S2 = "https://www.legislation.gov.uk/ukpga/2015/15/schedule/2"  # read 2 December 2026 (up to date to 26 November 2026)
 SRC_CMA_HOUSING = "https://www.gov.uk/government/publications/update-on-cmas-work-in-the-housing-sector/update-on-work-in-the-housing-sector"  # read 2 December 2026 (published 25 August 2023)
 SRC_CMA31 = "https://assets.publishing.service.gov.uk/media/5ed1201286650c76a4ca4399/Guidance_for_lettings_professionals_on_consumer_protection_law_0520_.pdf"  # read 2 December 2026 (dated 13 June 2014)
+SRC_HA88_17 = "https://www.legislation.gov.uk/ukpga/1988/50/section/17"  # read 2 December 2026 (up to date to 30 November 2026)
 
 # Landlord register: the 9 regions and their 3-month sign-up windows, read from the GOV.UK guidance
 # (table "region registration periods") on the CHECKED date. Each row: region, first day, last day.
@@ -6417,6 +6418,105 @@ $('utgo').addEventListener('click',function(){
                     (SRC_CMA_HOUSING, "GOV.UK: CMA, update on work in the housing sector (25 August 2023)"),
                     (SRC_CMA31, "CMA: Guidance for lettings professionals on consumer protection law (dated 13 June 2014)")],
     },
+    {
+        "path": "when-a-tenant-dies-landlord/",
+        "short": "When a tenant dies",
+        "card": "Who takes over the tenancy when a tenant dies: succession by a spouse, civil partner or cohabitee, joint tenants, a tenancy that is inherited, and Ground 7 (2 months' notice, usually within 12 months). With a step-by-step finder.",
+        "title": "When a tenant dies: succession and Ground 7 (landlords, England)",
+        "desc": "For landlords in England: what happens to an assured tenancy when the tenant dies, from section 17 of the Housing Act 1988 and GOV.UK's grounds for possession guidance: succession by a spouse, civil partner or cohabitee, a tenant who was already a successor, inherited tenancies and Ground 7 (mandatory, 2 months' notice, usually within 12 months). With a finder.",
+        "h1": "When a tenant dies: who takes over the tenancy",
+        "lead": "When a tenant dies, the tenancy does not simply end. It may pass to a spouse, civil partner or cohabitee who lived there, or it may be inherited under the tenant's will or the rules on intestacy. If it is inherited, you may be able to use Ground 7 to get the home back. This page sets out what the law and GOV.UK say, with a finder.",
+        "checked": "2 December 2026",
+        "checked_iso": "2026-12-02",
+        "facts": [("Spouse or partner who lived there", "Takes over the tenancy (succession)"),
+                  ("Inherited tenancy", "Ground 7 may be used"),
+                  ("Ground 7 notice", "2 months"),
+                  ("Time limit", "Usually within 12 months of the death")],
+        "tool": """
+<h2>Who takes over, and can I use Ground 7?</h2>
+<div class="card">
+<label for="tdjoint">Was the tenant who died the only tenant?</label>
+<select id="tdjoint"><option value="sole">Yes, the only tenant</option><option value="joint">No, it was a joint tenancy</option></select>
+<label for="tdspouse">Did their spouse, civil partner or cohabitee live there as their only or main home?</label>
+<select id="tdspouse"><option value="no">No</option><option value="yes">Yes</option></select>
+<label for="tdsucc">Had the tenant who died taken over or inherited the tenancy from someone else?</label>
+<select id="tdsucc"><option value="no">No</option><option value="yes">Yes</option></select>
+<label for="tdlive">Was the person who inherits the tenancy living there before the death?</label>
+<select id="tdlive"><option value="no">No</option><option value="yes">Yes</option></select>
+<button id="tdgo" type="button">Show me</button>
+</div>
+<div id="tdout" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var G7=' GOV.UK says it is a mandatory ground, you must give 2 months\\u2019 notice, and you cannot usually start the process if 12 months has passed after the death.';
+$('tdgo').addEventListener('click',function(){
+  var h;
+  if($('tdjoint').value==='joint'){h='<b>Joint tenancy.</b> The Act describes a joint tenant becoming the sole tenant \\u201cby survivorship\\u201d. Ground 7 is for a tenancy that is inherited, so check with the remaining tenant who now holds it.';}
+  else if($('tdspouse').value==='yes'&&$('tdsucc').value==='no'){h='<b>Succession.</b> Section 17 says the tenancy vests in the spouse or civil partner (a cohabitee is treated the same). GOV.UK says you cannot use Ground 7 to evict a tenant who has succeeded in this way.';}
+  else if($('tdlive').value==='no'){h='<b>Ground 7 can be used.</b> GOV.UK says that where a person inherits a tenancy and was not living there immediately before the death, you can use this ground.'+G7;}
+  else if($('tdsucc').value==='yes'){h='<b>Ground 7 can be used.</b> GOV.UK says that if the person who inherited was living there, you can use it if the tenant who passed away had inherited the tenancy from someone else.'+G7;}
+  else{h='<b>Ground 7 is not open on these answers</b> for a private tenancy. GOV.UK says that if the person who inherited was living there, you can use it only if the tenant who died had inherited the tenancy themselves, or for a \\u2018special tenancy\\u2019 such as social housing.';}
+  $('tdout').innerHTML='<div class="result"><p>'+h+'</p><p>Our own step-by-step summary of section 17 and GOV.UK\\'s guidance. Not legal advice: a death in the home is a case where a solicitor is worth asking.</p></div>';
+  $('tdout').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>Succession by a spouse, civil partner or cohabitee</h2>
+<ul>
+<li>Section 17 of the Housing Act 1988 applies where "the sole tenant under an assured tenancy dies" and, "immediately before the death, the tenant's spouse or civil partner was occupying the dwelling-house" "as his or her only or principal home".</li>
+<li>Then "the tenancy vests by virtue of this section in the spouse or civil partner" "(and, accordingly, does not devolve under the tenant's will or intestacy)".</li>
+<li>"a person who was living with the tenant as if they were a married couple or civil partners" "is to be treated as the tenant's spouse or civil partner."</li>
+<li>If more than one person qualifies, it goes to the one decided "by agreement or, in default of agreement, by the county court".</li>
+<li>GOV.UK's guidance says: "You cannot use this ground to evict a tenant who has succeeded to a tenancy in this way."</li>
+</ul>
+
+<h2>Only one succession</h2>
+<ul>
+<li>Section 17 does not apply "if the tenant was himself a successor". A successor includes someone in whom "the tenancy became vested in him either by virtue of this section or under the will or intestacy of a previous tenant", and a joint tenant who "became the sole tenant by survivorship".</li>
+</ul>
+
+<h2>An inherited tenancy and Ground 7</h2>
+<ul>
+<li>Without a succession, the tenancy passes under the tenant's will or the rules on intestacy.</li>
+<li>GOV.UK says: "In cases where a person inherits a tenancy and they were not living at the property" "immediately before the former tenant’s death, you can use this ground to try to evict them."</li>
+<li>If they were living there, it says you can use it if "the tenant who passed away had inherited the tenancy from someone else", or for a 'special tenancy' such as social housing.</li>
+<li>It says: "You must give 2 months’ notice before you can apply to the court for a possession order to evict the person." Ground 7 is one of the mandatory grounds.</li>
+<li>It says: "You cannot usually start the process to evict the person if 12 months has passed after the death of your tenant."</li>
+<li>Work out the dates with the <a href="../eviction-notice-checker/">eviction notice checker</a>, and see <a href="../how-to-give-form-3a-notice/">how to give a Form 3A notice</a>.</li>
+</ul>
+
+<h2>Our own tips</h2>
+<ul>
+<li>Be patient and kind in the first weeks: a family is grieving. Ask who is dealing with the estate before anything else.</li>
+<li>Write down the date of death and diary 12 months from it.</li>
+<li>Find out in writing who lived in the home as their main home, and whether the tenant had taken over the tenancy from someone else.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "If you do give notice on Ground 7, write down the date of death, who you gave the notice to and how. The pack's Form 3A checklist and notice record cover that.", ["Checklist before you give Form 3A", "A record of how and when you gave a notice"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>Rent, the deposit and belongings after a death.</b> The pages we read do not cover them. Ask whoever is dealing with the estate.</li>
+<li><b>Ground 7 word for word.</b> We read GOV.UK's guidance on it, not the wording in Schedule 2 of the Act.</li>
+<li><b>Whether the 12 months can run from a later date.</b> GOV.UK counts it from the death and says "usually".</li>
+</ul>
+""",
+        "faq": [("What happens to a tenancy when the tenant dies?",
+                 "If a spouse, civil partner or cohabitee lived there as their only or main home, section 17 of the Housing Act 1988 says the tenancy vests in them. Otherwise it passes under the tenant's will or intestacy."),
+                ("Can a landlord evict someone who inherited a tenancy?",
+                 "GOV.UK says you can use Ground 7 where a person inherits a tenancy and was not living there immediately before the former tenant's death, or in some other cases, with 2 months' notice."),
+                ("How long does a landlord have to use Ground 7?",
+                 "GOV.UK says you cannot usually start the process to evict the person if 12 months has passed after the death of your tenant."),
+                ("Can a tenancy be passed on more than once?",
+                 "Section 17 does not apply if the tenant who died was themselves a successor, for example if they had taken it over from a spouse or inherited it."),
+                ("Can I use Ground 7 against a widow or widower who lived there?",
+                 "GOV.UK says you cannot use this ground to evict a tenant who has succeeded to the tenancy as a spouse, civil partner or cohabitee who lived there.")],
+        "sources": [(SRC_HA88_17, "legislation.gov.uk: Housing Act 1988, section 17"),
+                    (SRC_GROUNDS, "GOV.UK: Grounds for possession, guidance for landlords and letting agents (updated 1 May 2026)")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -6753,7 +6853,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"unfair-terms-tenancy-agreement/", "landlord-name-and-address-for-tenants/", "choosing-a-letting-agent/", "overcrowding-rented-home/", "possession-order-court-and-bailiffs/", "landlord-fines-and-banning-orders/", "selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"when-a-tenant-dies-landlord/", "unfair-terms-tenancy-agreement/", "landlord-name-and-address-for-tenants/", "choosing-a-letting-agent/", "overcrowding-rented-home/", "possession-order-court-and-bailiffs/", "landlord-fines-and-banning-orders/", "selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

@@ -2589,6 +2589,31 @@
       "url": "https://www.gov.uk/hmrc-internal-manuals/national-minimum-wage-manual/nmwm05160",
       "name": "HMRC National Minimum Wage Manual: NMWM05160, family members",
       "page_date": "read 2 December 2026 (updated 28 September 2026)"
+    },
+    "acas_retirement": {
+      "url": "https://www.acas.org.uk/retirement",
+      "name": "Acas: Retirement",
+      "page_date": "read 2 December 2026 (last updated 10 June 2025)"
+    },
+    "acas_objective_justification": {
+      "url": "https://www.acas.org.uk/employer-decision-protected-characteristic/objective-justification",
+      "name": "Acas: Objective justification",
+      "page_date": "read 2 December 2026 (last updated 13 November 2023)"
+    },
+    "govuk_working_past_spa": {
+      "url": "https://www.gov.uk/working-retirement-pension-age",
+      "name": "GOV.UK: Working after State Pension age",
+      "page_date": "read 2 December 2026"
+    },
+    "govuk_plan_retirement_working": {
+      "url": "https://www.gov.uk/plan-retirement-income/working-past-state-pension-age",
+      "name": "GOV.UK: Plan your retirement income, working past State Pension age",
+      "page_date": "read 2 December 2026"
+    },
+    "govuk_tax_ni_after_spa": {
+      "url": "https://www.gov.uk/tax-national-insurance-after-state-pension-age",
+      "name": "GOV.UK: Tax and National Insurance after State Pension age",
+      "page_date": "read 2 December 2026"
     }
   },
   "unfair_dismissal": {

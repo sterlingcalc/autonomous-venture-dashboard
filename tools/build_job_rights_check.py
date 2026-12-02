@@ -559,6 +559,7 @@ ALL_PAGES = [
     ("time-off-for-training-and-study/", "Time off for training: who can ask, and what an employer must do"),
     ("employers-liability-insurance/", "Employers' liability insurance: what a small employer must have"),
     ("employing-family-members/", "Employing family members: minimum wage, tax and the rules that still apply"),
+    ("retirement-and-older-workers/", "Retirement: can an employer set a retirement age or ask about it?"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -8543,6 +8544,134 @@ guide("employing-family-members/",
                     f'<a href="{SRC["govuk_el"]}" rel="noopener">employers\' liability insurance</a>, and HMRC\'s '
                     f'<a href="{SRC["hmrc_nmwm05160"]}" rel="noopener">manual page on family members</a> (updated 28 September 2026). Checked on {FM_CHECKED}.</p>'))
 
+# ----- Guide: retirement and older workers, for small employers -----
+# Facts: Acas's "Retirement" and "Objective justification", and GOV.UK's "Working after State Pension age",
+# "Plan your retirement income: working past State Pension age" and "Tax and National Insurance after
+# State Pension age", read on 2 December 2026. The checker is our own reading.
+RT_CHECKED = "2 December 2026"
+RT_JS = """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var A={
+ set:'<p><b>Very hard to do.</b> Acas says an employer can still set a retirement age if it can legally prove the need, but this can be difficult to do. It would be age discrimination unless it is objectively justified, and only an employment tribunal can decide that.</p>',
+ ask:'<p><b>Usually best not to ask.</b> Acas says that unless there is a good business reason, employers should not ask directly about retirement plans. Have regular talks about future plans with all staff instead, and never as part of a talk about performance or attendance.</p>',
+ notice:'<p><b>It depends on whether formal notice was given.</b> Acas says a worker who has not given formal notice of when they will retire can change their mind. If they gave formal notice of a date, the employer does not have to let them withdraw it.</p>',
+ ni:'<p><b>The employee stops paying National Insurance.</b> GOV.UK says you do not pay National Insurance if you work past State Pension age. The pages we read do not say what changes for the employer\\'s own contributions, so check with HMRC or your payroll software.</p>',
+ health:'<p><b>No.</b> Acas says no-one can be forced to retire because of ill health. See our guide to managing long-term sickness absence.</p>'
+};
+$('rtgo').addEventListener('click',function(){
+  $('rtout').innerHTML='<div class="result">'+A[$('rtq').value]+'<p>Our own summary of Acas and GOV.UK. Not legal advice.</p></div>';
+  $('rtout').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+"""
+g_rt = f"""
+<h1>Retirement: can an employer set a retirement age or ask about it?</h1>
+<p class="lead">There is no default retirement age in most jobs, so you cannot simply retire someone at 65 or 70. Asking about retirement plans the wrong way can be age discrimination too. This page sets out what Acas and GOV.UK say, with a quick checker.</p>
+<dl class="facts">
+<div><dt>Default retirement age</dt><dd>None in most jobs since 2011</dd></div>
+<div><dt>Setting your own</dt><dd>Only if objectively justified</dd></div>
+<div><dt>Asking about plans</dt><dd>Not directly, without a good business reason</dd></div>
+<div><dt>Past State Pension age</dt><dd>The employee stops paying National Insurance</dd></div>
+</dl>
+
+{shop.try_line(SITE_ID, "../")}
+
+<h2>No default retirement age</h2>
+<ul>
+<li>Acas says: "Workers in most jobs can choose when to retire. There is no default retirement age, except for a small number of jobs."</li>
+<li>It says this "ended in 2011", and that exceptions include the police and fire service.</li>
+<li>Acas also says: "A worker does not need to retire when they reach their State Pension age."</li>
+</ul>
+
+<h2>Setting a retirement age</h2>
+<ul>
+<li>Acas says: "However, an employer can still set a retirement age if it can legally prove the need, but this can be difficult to do."</li>
+<li>It "would be age discrimination but can be justified if it is an 'objective justification' and a 'proportionate means of achieving a legitimate aim'." "This can only be determined by an employment tribunal following a discrimination claim."</li>
+<li>Acas's page on objective justification says: "Financial reasons alone are unlikely to justify discrimination."</li>
+<li>GOV.UK gives as examples a job that "requires certain physical abilities" or that "has an age limit set by law".</li>
+</ul>
+
+<h2>Pressure and ill health</h2>
+<ul>
+<li>Acas says: "Putting pressure on someone to retire is likely to be age discrimination."</li>
+<li>"In most jobs, an employer cannot force a worker to retire if they do not want to."</li>
+<li>"No-one can be forced to retire because of ill health." See <a href="../managing-long-term-sickness-absence/">managing long-term sickness absence</a>.</li>
+</ul>
+
+<h2>Talking about retirement</h2>
+<ul>
+<li>Acas says: "Unless there is a good business reason, employers should not ask directly about retirement plans."</li>
+<li>If you do ask, "they must make it very clear that there is no pressure to retire". "They must not ask the question as part of any discussion about problems such as performance or attendance."</li>
+<li>"Workers do not have to answer any questions about their retirement plans and must not be pressured to do so."</li>
+<li>Instead, Acas says employers "should have regular discussions with all their workers about future plans and aims."</li>
+</ul>
+
+<h2>When someone decides to retire</h2>
+<ul>
+<li>Acas says: "If a worker decides they are going to retire, but has not given their employer formal notice of when, they can change their mind."</li>
+<li>"However, if a worker has given their employer formal notice of their intention to retire on a certain date, the employer does not have to let them withdraw their notice."</li>
+<li>Some employers offer phased retirement. Anyone can ask to reduce hours or change their pattern: see <a href="../flexible-working-request/">flexible working requests</a>.</li>
+</ul>
+
+<h2>Past State Pension age</h2>
+<ul>
+<li>GOV.UK says: "You do not pay National Insurance if you work past State Pension age."</li>
+<li>It also says: "Your employer cannot make you redundant because of your age."</li>
+</ul>
+
+<div class="card" id="rt-tool">
+<h2 style="margin-top:0">Quick answers</h2>
+<label for="rtq">What do you want to know?</label>
+<select id="rtq">
+<option value="set">Can I set a retirement age for my staff?</option>
+<option value="ask">Can I ask an older worker when they plan to retire?</option>
+<option value="notice">Someone told me they will retire, then changed their mind</option>
+<option value="ni">Someone has reached State Pension age: what about National Insurance?</option>
+<option value="health">Can I retire someone because of ill health?</option>
+</select>
+<button id="rtgo" type="button">Show me</button>
+<div id="rtout" aria-live="polite"></div>
+</div>
+
+<h2>Our own tips</h2>
+<p>These are our own suggestions, not from an official page.</p>
+<ol>
+<li>Hold the same yearly "future plans" chat with every member of staff, whatever their age, and keep short notes.</li>
+<li>Keep any talk about performance or attendance completely separate from any talk about retirement.</li>
+<li>When someone gives notice that they will retire, confirm the date in writing.</li>
+</ol>
+
+{shop.writing(SITE_ID, "../", "If a concern about an older worker is really about performance, deal with it the same way you would for anyone else. The kit's improvement plan letter and fair dismissal checklist help keep it fair and written down.", ["Letter: concerns, with an improvement plan", "Fair dismissal checklist to tick through before any decision"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>Employer National Insurance.</b> The GOV.UK pages we read say the employee stops paying. They do not say what happens to the employer's contributions.</li>
+<li><b>How notice to retire must be given.</b> Acas does not say it must be in writing or give a notice period for retiring.</li>
+</ul>
+"""
+faq_rt = [
+    ("Is there a compulsory retirement age in the UK?",
+     "Acas says there is no default retirement age, except for a small number of jobs. It ended in 2011."),
+    ("Can an employer set its own retirement age?",
+     "Acas says an employer can still set one if it can legally prove the need, but this can be difficult. It would be age discrimination unless objectively justified, which only an employment tribunal can decide."),
+    ("Can I ask an employee about their retirement plans?",
+     "Acas says that unless there is a good business reason, employers should not ask directly about retirement plans, and must never ask as part of a discussion about performance or attendance."),
+    ("Can an employee take back their notice to retire?",
+     "Acas says that if a worker has given formal notice of their intention to retire on a certain date, the employer does not have to let them withdraw it."),
+    ("Do employees pay National Insurance after State Pension age?",
+     "GOV.UK says you do not pay National Insurance if you work past State Pension age."),
+]
+guide("retirement-and-older-workers/",
+      "Retirement: can an employer set a retirement age or ask about it?",
+      "For small employers: what Acas and GOV.UK say about retirement: no default retirement age since 2011, when a set retirement age can be objectively justified, why pressure to retire is likely age discrimination, how to talk about future plans, notice to retire, and National Insurance after State Pension age. With quick answers.",
+      g_rt, faq_rt, [], RT_JS, checked=RT_CHECKED,
+      sources_html=(f'<p>Sources: Acas\'s <a href="{SRC["acas_retirement"]}" rel="noopener">retirement</a> (last updated 10 June 2025) and '
+                    f'<a href="{SRC["acas_objective_justification"]}" rel="noopener">objective justification</a> pages, and GOV.UK\'s '
+                    f'<a href="{SRC["govuk_working_past_spa"]}" rel="noopener">working after State Pension age</a>, '
+                    f'<a href="{SRC["govuk_plan_retirement_working"]}" rel="noopener">working past State Pension age</a> and '
+                    f'<a href="{SRC["govuk_tax_ni_after_spa"]}" rel="noopener">tax and National Insurance after State Pension age</a>. Checked on {RT_CHECKED}.</p>'))
+
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
 # procedures, three parts of the Acas step-by-step guide, the Acas pages about the updated Code, and four GOV.UK pages.
@@ -13975,6 +14104,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="retirement-and-older-workers/"><b>Retirement and older workers</b>No default retirement age, when a set age can be justified, how to talk about future plans, and notice to retire. With quick answers.</a>
 <a href="employing-family-members/"><b>Employing family members</b>What still applies when you take on a relative, and the narrow minimum wage exception for family living in your home. With a checker.</a>
 <a href="employers-liability-insurance/"><b>Employers' liability insurance</b>Needed from your first employee: at least £5 million of cover, the £2,500 a day fine, the certificate, and the family exemption. With a checker.</a>
 <a href="time-off-for-training-and-study/"><b>Time off for training</b>Who has the right to ask (250 or more staff), the 28-day reply, the reasons to refuse, pay and appeals. With a checker.</a>

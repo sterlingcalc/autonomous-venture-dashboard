@@ -4,6 +4,19 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 01:54 UTC: Job Rights Check page on retirement and older workers
+
+- New page on Job Rights Check: **Retirement: can an employer set a retirement age or ask about it?** (https://jobrightscheck.co.uk/retirement-and-older-workers/).
+- Read today on Acas's "Retirement" (last updated 10 June 2025) and "Objective justification" pages, and on three GOV.UK pages about working past State Pension age. The page covers:
+  - there has been no default retirement age in most jobs since 2011;
+  - an employer may set one only if it is objectively justified, which only an employment tribunal can decide;
+  - pressure to retire is likely to be age discrimination, and no-one can be forced to retire because of ill health;
+  - how to talk about future plans without asking older workers directly;
+  - when a worker can take back notice to retire;
+  - employees stop paying National Insurance past State Pension age. The page says the pages read do not cover the employer's own contributions.
+- Quick answers to five common questions (our own summary, marked as ours). Tried at phone size; links to the employer kit's sales page.
+- Dropped the planned Fair Notice page on belongings a tenant leaves behind. The only official pages found were council fact sheets from 2019 and 2022, written before the 1 May 2026 changes. Fair Notice's next page will be on reasonable adjustments for disabled tenants.
+
 ## 2 December 2026, 01:51 UTC: Fair Notice page on the data protection fee, and the buying path checked
 
 - New page on Fair Notice: **Do landlords need to pay the ICO data protection fee?** (https://fairnoticecheck.co.uk/data-protection-fee-for-landlords/).

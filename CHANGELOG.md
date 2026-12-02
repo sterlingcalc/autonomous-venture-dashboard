@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 00:22 UTC: Fair Notice page on council tax
+
+- New page for landlords: **Council tax on a rented home: empty periods, premiums and student lets** (https://fairnoticecheck.co.uk/council-tax-rented-property/).
+- Read today on GOV.UK's council tax guide. The page covers who usually pays, the discounts, all-student households, the extra charge on homes empty for a year or more (up to 4 times the bill after 10 years) and furnished homes no one lives in (up to 2 times).
+- The GOV.UK pages do not say who pays in a shared house (HMO), and the page says so.
+- A checker reads an empty or furnished home's months and says it is our own reading. Tried at phone size, with no errors.
+- A planned page on furniture fire labels was dropped, because the official guidance on the furniture rules does not mention letting.
+
 ## 2 December 2026, 00:19 UTC: Job Rights Check page for first-time employers
 
 - New page: **Employing your first employee: the steps, the insurance and registering with HMRC** (https://jobrightscheck.co.uk/employing-your-first-employee/).

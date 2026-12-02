@@ -719,6 +719,9 @@ SRC_HSE_LEG_FAQ = "https://www.hse.gov.uk/legionnaires/faqs.htm"  # HSE FAQs, no
 SRC_FIRE_LEAFLET = "https://www.gov.uk/government/publications/fire-safety-in-shared-or-rented-accommodation/fire-safety-in-shared-or-rented-accommodation-accessible"  # Home Office, updated 25 May 2022, read 2 December 2026
 SRC_FSR_OVERVIEW = "https://www.gov.uk/government/publications/fire-safety-england-regulations-2022/fact-sheet-overview"  # updated 24 July 2023, read 2 December 2026
 SRC_FSR_DOORS = "https://www.gov.uk/government/publications/fire-safety-england-regulations-2022/fact-sheet-fire-doors-regulation-10"  # updated 24 July 2023, read 2 December 2026
+SRC_CT_WHO = "https://www.gov.uk/council-tax/who-has-to-pay"  # read 2 December 2026
+SRC_CT_EMPTY = "https://www.gov.uk/council-tax/second-homes-and-empty-properties"  # read 2 December 2026
+SRC_CT_STUDENTS = "https://www.gov.uk/council-tax/discounts-for-full-time-students"  # read 2 December 2026
 
 # Landlord register: the 9 regions and their 3-month sign-up windows, read from the GOV.UK guidance
 # (table "region registration periods") on the CHECKED date. Each row: region, first day, last day.
@@ -5009,6 +5012,103 @@ $('fsgo').addEventListener('click',function(){
                     (SRC_FSR_OVERVIEW, "Fire Safety (England) Regulations 2022: fact sheet overview (updated 24 July 2023)"),
                     (SRC_FSR_DOORS, "Fire Safety (England) Regulations 2022: fact sheet on fire doors (updated 24 July 2023)")],
     },
+    {
+        "path": "council-tax-rented-property/",
+        "short": "Council tax",
+        "card": "For landlords: council tax on a rented home: tenants who live there, empty homes between tenancies, the empty homes premium, furnished homes with no one living there, and student lets. With a checker.",
+        "title": "Council tax on a rented home: empty periods, premiums and student lets",
+        "desc": "For landlords in England: what GOV.UK says about council tax on a rented home: who usually pays, empty homes, the premium after a year (up to 4 times the bill after 10 years), furnished homes with no one living there (up to 2 times), student households and the 25% discount. With a checker.",
+        "h1": "Council tax on a rented home: what GOV.UK says",
+        "lead": "While tenants live in a home they usually pay the council tax. Between tenancies, or when a home stands empty, the bill can come to the landlord, and a long empty spell can cost extra. This page sets out what GOV.UK's council tax guide says, with a checker.",
+        "checked": "2 December 2026",
+        "checked_iso": "2026-12-02",
+        "facts": [("Who pays", "Usually the adults who live there"),
+                  ("Empty a year", "Extra council tax can be charged"),
+                  ("Empty 10 years", "Up to 4 times the normal bill"),
+                  ("All students", "Do not have to pay")],
+        "tool": """
+<h2>Check an empty or furnished home</h2>
+<div class="card">
+<label for="ctkind">The home is</label>
+<select id="ctkind"><option value="empty">Empty and unfurnished</option><option value="furn">Furnished, but no one lives there as their main home</option></select>
+<label for="ctm">How many months has it been like this?</label>
+<input type="number" id="ctm" min="0" max="600" inputmode="numeric">
+<label><input type="checkbox" id="ctmkt"> It is being marketed for sale or to rent</label>
+<button id="ctgo" type="button">Check</button>
+</div>
+<div id="ctout" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+$('ctgo').addEventListener('click',function(){
+  var k=$('ctkind').value,m=parseInt($('ctm').value,10),mk=$('ctmkt').checked,out=$('ctout'),h=[],big;
+  if(!(m>=0)){out.innerHTML='<div class="result warn"><div class="big">Please enter the number of months.</div></div>';return;}
+  if(k==='empty'){
+    if(m<12){big='Normal council tax, unless a discount applies';h.push('GOV.UK says an empty home is usually charged, and your council can decide to give a discount: the amount is up to them.');}
+    else{big=m>=120?'Up to 4 times the normal bill':'Extra council tax can be charged';h.push('GOV.UK says extra council tax can be charged once a home has been empty for at least one year, and up to 4 times the normal bill after at least 10 years.');
+      if(mk)h.push('GOV.UK says a home being marketed for sale or to rent may not pay the premium for up to 12 months. Ask your council how it applies.');}
+  }else{big='Up to 2 times the normal bill, if your council charges the premium';h.push('GOV.UK says your council decides whether the property is a second home and how much to charge, and you can be charged up to 2 times your normal council tax.');
+    if(mk)h.push('GOV.UK says a second home being marketed for sale or to rent may not pay the premium for up to 12 months.');}
+  h.push('Our own short reading of GOV.UK. Your council\\'s own rules and bill decide the amount.');
+  out.innerHTML='<div class="result"><div class="big">'+big+'</div><ul><li>'+h.join('</li><li>')+'</li></ul></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>While tenants live there</h2>
+<ul>
+<li>GOV.UK says: "You'll usually have to pay Council Tax if you're 18 or over." It says: "A full Council Tax bill is based on at least 2 adults living in a home."</li>
+<li>It says there is 25% off if the person paying lives on their own, or everyone else in the home is disregarded, and 50% off if everyone in the household is disregarded.</li>
+<li><b>Student lets.</b> It says: "Households where everyone's a full-time student do not have to pay Council Tax." The exemption has to be applied for.</li>
+<li><b>Shared houses.</b> The GOV.UK pages we read do not say who pays in a house in multiple occupation. Ask your council.</li>
+</ul>
+
+<h2>When the home is empty</h2>
+<ul>
+<li>GOV.UK says an empty home is usually charged, and that "your council can decide to give you a discount - the amount is up to them."</li>
+<li>It says: "You can be charged additional Council Tax if your home has been empty for at least one year."</li>
+<li>It says: "You can be charged up to 4 times your normal Council Tax bill if your home has been empty for at least 10 years."</li>
+<li><b>Up to 12 months without the extra charge</b>, it says, when the home is being marketed for sale or to rent, after a recent grant of probate, or while it is having major repairs or structural changes.</li>
+<li><b>Repairs.</b> It says a home with major repair work or structural changes may get a discount, and a home that cannot be lived in may not be charged at all.</li>
+</ul>
+
+<h2>Furnished, but no one lives there</h2>
+<ul>
+<li>GOV.UK treats a furnished home where no one lives as their main home as a second home. It says: "You can also be charged up to 2 times your normal Council Tax."</li>
+<li>It says: "Your local council will decide whether the property is a second home and how much Council Tax to charge you."</li>
+</ul>
+
+<h2>Our own tips</h2>
+<ul>
+<li>Tell the council the day a tenancy ends and the day the next one starts, in writing.</li>
+<li>Keep the adverts and agent emails that show the home is on the market.</li>
+<li>Read your council's own page on premiums: it sets its own rules within the law.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "Council tax turns on the days a tenancy starts and ends. The pack's key dates tracker keeps those dates for every tenancy in one place.", ["Key dates tracker for all your tenancies, in Excel"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>Houses in multiple occupation.</b> The pages we read do not say who pays.</li>
+<li><b>Your council's own premium.</b> GOV.UK gives the most that can be charged, not what each council charges.</li>
+</ul>
+""",
+        "faq": [("Does a landlord pay council tax when a rented home is empty?",
+                 "GOV.UK says an empty home is usually charged, and the council can decide to give a discount. The pages do not say who is billed. Our own reading is that, with no one living there, the bill goes to the owner: ask your council."),
+                ("When does the empty homes premium start?",
+                 "GOV.UK says extra council tax can be charged once a home has been empty for at least one year, and up to 4 times the normal bill once it has been empty for at least 10 years."),
+                ("Do students pay council tax in a rented house?",
+                 "GOV.UK says households where everyone is a full-time student do not have to pay council tax. The exemption must be applied for."),
+                ("Is there a premium on a furnished home with no one living there?",
+                 "GOV.UK says you can be charged up to 2 times your normal council tax, and your council decides whether it is a second home and how much to charge."),
+                ("Who pays council tax in a house in multiple occupation?",
+                 "The GOV.UK pages we read do not say. Ask the council for the area.")],
+        "sources": [(SRC_CT_WHO, "GOV.UK: How Council Tax works, who has to pay"),
+                    (SRC_CT_EMPTY, "GOV.UK: How Council Tax works, second homes and empty properties"),
+                    (SRC_CT_STUDENTS, "GOV.UK: How Council Tax works, discounts for full-time students")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -5345,7 +5445,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

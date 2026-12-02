@@ -552,6 +552,7 @@ ALL_PAGES = [
     ("staff-expenses-and-benefits/", "Staff expenses and benefits: what small employers must report to HMRC"),
     ("payrolling-benefits-from-april-2027/", "Payrolling benefits from April 2027: what small employers must do"),
     ("access-to-work-for-employers/", "Access to Work: what the grant pays for and what an employer pays"),
+    ("disability-confident-for-employers/", "Disability Confident for small employers: the 3 levels and how to join"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -7820,6 +7821,126 @@ guide("access-to-work-for-employers/",
       sources_html=(f'<p>Sources: DWP\'s <a href="{SRC["govuk_atw_employer"]}" rel="noopener">Access to Work factsheet for employers</a> (updated 7 October 2025) and '
                     f'<a href="{SRC["govuk_atw_customer"]}" rel="noopener">factsheet for customers</a> (updated 5 May 2026). Checked on {ATW_CHECKED}.</p>'))
 
+# ----- Guide: Disability Confident, for small employers -----
+# Facts: GOV.UK's sign-up page and its guidance for levels 1, 2 and 3 (all updated 23 July 2026), read on 2 December 2026.
+# The level finder is our own.
+DC_CHECKED = "2 December 2026"
+DC_JS = """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var A={a:'<b>Level 1: Disability Confident Committed.</b> GOV.UK says you agree to the commitments and identify at least one action you will carry out. It says signing up takes a few minutes.',
+b:'<b>Level 2: Disability Confident Employer.</b> GOV.UK says you complete a self-assessment around 2 themes. You must have completed level 1 first.',
+c:'<b>Level 3: Disability Confident Leader.</b> GOV.UK says your self-assessment is validated by someone outside your business, and you confirm you are employing disabled people. You must have completed level 2 first.'};
+$('dcgo').addEventListener('click',function(){
+  $('dcout').innerHTML='<div class="result"><p>'+A[$('dcsel').value]+'</p><p>Our own short summary of GOV.UK\\'s guidance. The scheme is voluntary. Not legal advice.</p></div>';
+  $('dcout').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+"""
+g_dc = f"""
+<h1>Disability Confident for small employers: the 3 levels and how to join</h1>
+<p class="lead">Disability Confident is a free, voluntary government scheme for employers who want to recruit and keep disabled people. It has 3 levels, and a small business can start at level 1 in a few minutes. This page sets out what GOV.UK says each level asks of you, with a level finder.</p>
+<dl class="facts">
+<div><dt>Cost</dt><dd>Free and voluntary</dd></div>
+<div><dt>Levels</dt><dd>Committed, Employer, Leader</dd></div>
+<div><dt>Membership</dt><dd>3 years at each level</dd></div>
+<div><dt>Sign up</dt><dd>Online, with a GOV.UK employer account</dd></div>
+</dl>
+
+{shop.try_line(SITE_ID, "../")}
+
+<h2>What it is</h2>
+<ul>
+<li>GOV.UK says: "The Disability Confident scheme supports employers to make the most of the talents disabled people can bring".</li>
+<li>It says: "The scheme is voluntary and access to the guidance, self-assessments and resources is free."</li>
+<li>It says: "The scheme has 3 levels designed to support you at every step on your Disability Confident journey." and "You must complete each level before moving on to the next."</li>
+</ul>
+
+<h2>Level 1: Disability Confident Committed</h2>
+<ul>
+<li>GOV.UK says "you must agree to the Disability Confident commitments and identify at least one action" "that you'll carry out to make a difference for disabled people."</li>
+<li>The commitments cover inclusive and accessible recruitment, communicating and promoting vacancies, offering an interview to disabled people, making reasonable adjustments, and supporting existing employees.</li>
+<li>The action is at least one of: work experience, a work trial, paid employment, apprenticeships, job shadowing, traineeships, internships, student placements or a sector-based work academy. It says "The number you commit to should be proportionate to the size of your business."</li>
+<li>It says: "Signing up to Disability Confident Committed (Level 1) is straightforward and will only take a few minutes." Membership "lasts for up to 3 years."</li>
+</ul>
+
+<h2>The interview commitment</h2>
+<ul>
+<li>The commitment is to "Encourage applications by offering an interview to an applicant who declares they have a disability."</li>
+<li>GOV.UK adds: "This does not mean that all disabled people are entitled to an interview." "They must meet the minimum criteria for a job as defined by the employer."</li>
+</ul>
+
+<h2>Level 2: Disability Confident Employer</h2>
+<ul>
+<li>You complete a self-assessment around 2 themes: getting the right people for your business, and keeping and developing your people.</li>
+<li>GOV.UK says that when you confirm you have completed it, you'll be registered "as a Disability Confident Employer for 3 years".</li>
+<li>It says: "No matter the size of your business, your collective effort and commitment is what will make the difference to your business."</li>
+</ul>
+
+<h2>Level 3: Disability Confident Leader</h2>
+<ul>
+<li>Your self-assessment is validated by someone outside your business, and you confirm you are employing disabled people. You also report on disability, mental health and wellbeing.</li>
+<li>The guide gives separate evidence for businesses with fewer than 49 employees and for those with over 50. It says some organisations that help with validation "may charge for this service".</li>
+</ul>
+
+<h2>What you get</h2>
+<ul>
+<li>A certificate, and a logo "that you can use on your business stationery," "social media and communications for 3 years".</li>
+<li>GOV.UK keeps a list of employers that have signed up, with the business name, town and level.</li>
+<li>Reminders before the 3 years end. Moving up a level starts a new 3-year period.</li>
+</ul>
+
+<div class="card" id="dc-tool">
+<h2 style="margin-top:0">Which level fits my business now?</h2>
+<label for="dcsel">Where you are</label>
+<select id="dcsel">
+<option value="a">We are just starting and want to show we welcome disabled applicants</option>
+<option value="b">We have been at level 1 and can assess what we do for recruiting and keeping staff</option>
+<option value="c">We are at level 2, employ disabled people and can have our assessment checked by someone outside</option>
+</select>
+<button id="dcgo" type="button">Show me</button>
+<div id="dcout" aria-live="polite"></div>
+</div>
+
+<h2>Our own tips</h2>
+<p>These are our own suggestions, not from an official page.</p>
+<ol>
+<li>Start at level 1 and pick one action you can really deliver this year, such as a work trial.</li>
+<li>Write the minimum criteria into each job advert, so the interview commitment is clear.</li>
+<li>Read <a href="../access-to-work-for-employers/">Access to Work</a> before you plan adjustments, and diary the 3-year renewal.</li>
+</ol>
+
+{shop.writing(SITE_ID, "../", "When you take on someone new, write down what support you have agreed and when you will review it. The kit's probation plan and review record give you a place for that.", ["Probation plan for a new starter", "Probation review record"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>A fee.</b> No page we read gives one. Only outside help with level 3 validation may be charged for.</li>
+<li><b>Exactly 49 or 50 employees.</b> The level 3 guide's two bands are "fewer than 49" and "over 50".</li>
+<li><b>A guaranteed interview for every disabled applicant.</b> GOV.UK says the commitment does not mean that, and the applicant must meet the job's minimum criteria.</li>
+</ul>
+"""
+faq_dc = [
+    ("Does Disability Confident cost anything?",
+     "GOV.UK says the scheme is voluntary and access to the guidance, self-assessments and resources is free."),
+    ("What are the 3 levels of Disability Confident?",
+     "Level 1 Disability Confident Committed, level 2 Disability Confident Employer and level 3 Disability Confident Leader. GOV.UK says you must complete each level before moving on to the next."),
+    ("How long does Disability Confident membership last?",
+     "GOV.UK says membership lasts for up to 3 years at level 1 and is for 3 years at level 2. You get reminders before it ends."),
+    ("Do Disability Confident employers have to interview every disabled applicant?",
+     "No. GOV.UK says the commitment does not mean that all disabled people are entitled to an interview. They must meet the minimum criteria for the job as defined by the employer."),
+    ("Can a small business join Disability Confident?",
+     "Yes. GOV.UK says the number of actions you commit to should be proportionate to the size of your business, and level 3 has separate evidence for businesses with fewer than 49 employees."),
+]
+guide("disability-confident-for-employers/",
+      "Disability Confident for small employers: the 3 levels and how to join",
+      "For small employers: what GOV.UK says about the Disability Confident scheme: free and voluntary, the 3 levels (Committed, Employer, Leader), the commitments, the interview offer, signing up online in a few minutes and 3-year membership. With a level finder.",
+      g_dc, faq_dc, [], DC_JS, checked=DC_CHECKED,
+      sources_html=(f'<p>Sources: GOV.UK\'s <a href="{SRC["govuk_dc_signup"]}" rel="noopener">how to sign up to the Disability Confident employer scheme</a> and its '
+                    f'<a href="{SRC["govuk_dc_levels"]}" rel="noopener">guidance for levels 1, 2 and 3</a>: '
+                    f'<a href="{SRC["govuk_dc_l1"]}" rel="noopener">level 1</a>, '
+                    f'<a href="{SRC["govuk_dc_l2"]}" rel="noopener">level 2</a> and '
+                    f'<a href="{SRC["govuk_dc_l3"]}" rel="noopener">level 3</a> (all updated 23 July 2026). Checked on {DC_CHECKED}.</p>'))
+
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
 # procedures, three parts of the Acas step-by-step guide, the Acas pages about the updated Code, and four GOV.UK pages.
@@ -13252,6 +13373,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="disability-confident-for-employers/"><b>Disability Confident</b>The free scheme's 3 levels, what each asks of a small employer, the interview offer and 3-year membership. With a level finder.</a>
 <a href="access-to-work-for-employers/"><b>Access to Work for employers</b>What the grant pays for, reasonable adjustments, the cost share by business size, the £69,260 limit and claims. With a calculator.</a>
 <a href="payrolling-benefits-from-april-2027/"><b>Payrolling benefits from April 2027</b>Cars, vans, fuel and medical insurance through payroll from 6 April 2027, other benefits from 2028, and what to do now. With a date finder.</a>
 <a href="staff-expenses-and-benefits/"><b>Staff expenses and benefits</b>What to report to HMRC, what is exempt, trivial benefits, the July deadlines and payrolling from April 2027. With a check.</a>

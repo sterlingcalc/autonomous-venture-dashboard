@@ -4,6 +4,18 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 01:23 UTC: Job Rights Check page on Disability Confident
+
+- New page on Job Rights Check: **Disability Confident for small employers: the 3 levels and how to join** (https://jobrightscheck.co.uk/disability-confident-for-employers/).
+- Read today on GOV.UK's sign-up page and its guidance for levels 1, 2 and 3 (all updated 23 July 2026). The page covers:
+  - the scheme is free and voluntary, and each level must be completed before the next;
+  - level 1 (Committed): the commitments and at least one action, sized to the business, signed up online in a few minutes;
+  - the interview offer, and GOV.UK's words that it does not mean every disabled applicant gets an interview;
+  - level 2 (Employer): a self-assessment; level 3 (Leader): validation by someone outside the business;
+  - 3-year membership, the certificate and the logo.
+- A level finder says which level fits a business now. It is our own summary and says so.
+- The page links to the employer kit's sales page. It was tried at phone size.
+
 ## 2 December 2026, 01:21 UTC: Fair Notice page on choosing a letting agent
 
 - New page on Fair Notice: **Choosing a letting agent: the redress scheme and client money protection** (https://fairnoticecheck.co.uk/choosing-a-letting-agent/).

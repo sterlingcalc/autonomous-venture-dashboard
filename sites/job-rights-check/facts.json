@@ -2469,6 +2469,31 @@
       "url": "https://www.gov.uk/government/publications/access-to-work-factsheet/access-to-work-factsheet-for-customers",
       "name": "DWP: Access to Work factsheet for customers",
       "page_date": "5 May 2026"
+    },
+    "govuk_dc_signup": {
+      "url": "https://www.gov.uk/guidance/disability-confident-how-to-sign-up-to-the-employer-scheme",
+      "name": "GOV.UK: How to sign up to the Disability Confident employer scheme",
+      "page_date": "23 July 2026"
+    },
+    "govuk_dc_levels": {
+      "url": "https://www.gov.uk/government/publications/disability-confident-guidance-for-levels-1-2-and-3",
+      "name": "GOV.UK: Disability Confident: guidance for levels 1, 2 and 3",
+      "page_date": "23 July 2026"
+    },
+    "govuk_dc_l1": {
+      "url": "https://www.gov.uk/government/publications/disability-confident-guidance-for-levels-1-2-and-3/level-1-disability-confident-committed",
+      "name": "GOV.UK: Level 1: Disability Confident Committed",
+      "page_date": "23 July 2026"
+    },
+    "govuk_dc_l2": {
+      "url": "https://www.gov.uk/government/publications/disability-confident-guidance-for-levels-1-2-and-3/level-2-disability-confident-employer",
+      "name": "GOV.UK: Level 2: Disability Confident Employer",
+      "page_date": "23 July 2026"
+    },
+    "govuk_dc_l3": {
+      "url": "https://www.gov.uk/government/publications/disability-confident-guidance-for-levels-1-2-and-3/level-3-disability-confident-leader",
+      "name": "GOV.UK: Level 3: Disability Confident Leader",
+      "page_date": "23 July 2026"
     }
   },
   "unfair_dismissal": {

@@ -554,6 +554,7 @@ ALL_PAGES = [
     ("payrolling-benefits-from-april-2027/", "Payrolling benefits from April 2027: what small employers must do"),
     ("access-to-work-for-employers/", "Access to Work: what the grant pays for and what an employer pays"),
     ("disability-confident-for-employers/", "Disability Confident for small employers: the 3 levels and how to join"),
+    ("sponsor-licence-for-small-employers/", "Sponsor licence for small employers: the costs and your duties"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -7943,6 +7944,154 @@ guide("disability-confident-for-employers/",
                     f'<a href="{SRC["govuk_dc_l2"]}" rel="noopener">level 2</a> and '
                     f'<a href="{SRC["govuk_dc_l3"]}" rel="noopener">level 3</a> (all updated 23 July 2026). Checked on {DC_CHECKED}.</p>'))
 
+# ----- Guide: sponsoring a worker from abroad, for small employers -----
+# Facts: GOV.UK's "UK visa sponsorship for employers" guide (overview, eligibility, apply for your licence, certificates of
+# sponsorship, immigration skills charge, your responsibilities, your licence rating, job suitability), read on
+# 2 December 2026. The cost sum is our own.
+SP_CHECKED = "2 December 2026"
+SP_JS = """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var g=function(x){return '\\u00a3'+x.toLocaleString('en-GB');};
+$('spgo').addEventListener('click',function(){
+  var small=$('spsize').value==='s', lic=$('splic').value==='no', m=parseInt($('spmonths').value,10), h;
+  if(!isFinite(m)||m<1||m>60){h='<p>Enter how many months the worker will be sponsored, from 1 to 60.</p>';}
+  else{
+    var fee=lic?(small?611:1682):0, cos=525;
+    var first=small?480:1320, extra=small?240:660;
+    var isc=first+(m>12?Math.ceil((m-12)/6)*extra:0);
+    var t=fee+cos+isc;
+    h='<p>On these figures <b>about '+g(t)+'</b> for one Skilled Worker:</p><ul>';
+    if(lic) h+='<li>Licence fee: '+g(fee)+'</li>';
+    h+='<li>Certificate of sponsorship: '+g(cos)+'</li><li>Immigration skills charge for '+m+' months: '+g(isc)+'</li></ul>';
+    h+='<p>GOV.UK says the skills charge is paid in one go, and for at least 12 months if the stay is longer than 6 months. It is not charged on a visa applied for from outside the UK for under 6 months, and some jobs are exempt.</p>';
+  }
+  h+='<p>Our own sum from GOV.UK\\'s fees on '+'2 December 2026. It leaves out the worker\\'s own visa fee and any priority service. Not legal advice.</p>';
+  $('spout').innerHTML='<div class="result">'+h+'</div>';
+  $('spout').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+"""
+g_sp = f"""
+<h1>Sponsor licence for small employers: the costs and your duties</h1>
+<p class="lead">To employ most people from abroad on a work visa, a business needs a sponsor licence from the Home Office. A small business pays lower fees, but the duties that come with a licence are the same for everyone, and breaking them can cost the licence. This page sets out what GOV.UK says, with a cost calculator.</p>
+<dl class="facts">
+<div><dt>Licence fee, small sponsor</dt><dd>£611</dd></div>
+<div><dt>Certificate of sponsorship</dt><dd>£525 for each Skilled Worker</dd></div>
+<div><dt>Skills charge, small sponsor</dt><dd>£480 for the first 12 months</dd></div>
+<div><dt>Decision</dt><dd>Most in less than 8 weeks</dd></div>
+</dl>
+
+{shop.try_line(SITE_ID, "../")}
+
+<h2>Are you a small sponsor?</h2>
+<ul>
+<li>GOV.UK says: "You're usually a small sponsor if at least 2 of the following apply:" "your annual turnover is £15 million or less", "your total assets are worth £7.5 million or less", "you have 50 employees or fewer".</li>
+<li>Charities have their own lower fees too.</li>
+</ul>
+
+<h2>What it costs the employer</h2>
+<div class="tablewrap">
+<table>
+<tr><th>Fee</th><th>Small or charitable sponsor</th><th>Medium or large sponsor</th></tr>
+<tr><td>Worker licence</td><td>£611</td><td>£1,682</td></tr>
+<tr><td>Temporary Worker licence</td><td>£611</td><td>£611</td></tr>
+<tr><td>Certificate of sponsorship (Worker)</td><td>£525</td><td>£525</td></tr>
+<tr><td>Immigration skills charge, first 12 months</td><td>£480</td><td>£1,320</td></tr>
+<tr><td>Each extra 6 months</td><td>£240</td><td>£660</td></tr>
+</table>
+</div>
+<ul>
+<li>GOV.UK says: "You must pay the licence fee yourself. Your licence may be revoked if you ask the sponsored worker to pay the fee or any costs linked to your application."</li>
+<li>It says: "You must pay the full charge in one go." and "If the worker will be in the UK for longer than 6 months but less than a year, you must pay for at least 12 months."</li>
+<li>It says: "Most applications are dealt with in less than 8 weeks." and "You may be able to pay an extra £750 to get a decision within 10 working days."</li>
+</ul>
+
+<div class="card" id="sp-tool">
+<h2 style="margin-top:0">What would one Skilled Worker cost us in fees?</h2>
+<label for="spsize">Your business</label>
+<select id="spsize">
+<option value="s">Small or charitable sponsor</option>
+<option value="l">Medium or large sponsor</option>
+</select>
+<label for="splic">Do you already have a Worker licence?</label>
+<select id="splic">
+<option value="no">No, we need one</option>
+<option value="yes">Yes</option>
+</select>
+<label for="spmonths">Months the worker will be sponsored</label>
+<input id="spmonths" type="number" min="1" max="60" value="36" inputmode="numeric">
+<button id="spgo" type="button">Work it out</button>
+<div id="spout" aria-live="polite"></div>
+</div>
+
+<h2>Who can get a licence</h2>
+<ul>
+<li>GOV.UK says: "To get a licence as an employer, you cannot have any unspent criminal convictions for immigration offences or certain other crimes, such as fraud or money laundering."</li>
+<li>It says you will not get one if a licence was revoked in the last 12 months, or 24 months if more than once.</li>
+<li>GOV.UK says you can sponsor a worker if the job "complies with the UK minimum wage and working time regulations", among other rules. GOV.UK says "the worker's visa may be refused and you may lose your sponsor licence if it does not".</li>
+</ul>
+
+<h2>Your duties once you have one</h2>
+<ul>
+<li>"check that your foreign workers have the necessary skills, qualifications or professional accreditations to do their jobs, and keep copies of documents showing this"</li>
+<li>"keep copies of relevant documents for each sponsored worker", "including evidence you've carried out the relevant right to work checks". See <a href="../right-to-work-checks/">right to work checks</a>.</li>
+<li>"track and record workers' attendance" and "keep worker contact details up to date".</li>
+<li>"report to UKVI (UK Visas and Immigration) if there is a problem, for example if your worker stops coming to work".</li>
+<li>"You must report any significant changes in your own circumstances within 20 working days", such as stopping trading or a take-over.</li>
+<li>GOV.UK says: "Your licence may be downgraded, suspended or withdrawn if you do not fulfil these responsibilities."</li>
+</ul>
+
+<h2>Ratings, and losing a licence</h2>
+<ul>
+<li>"An A-rated licence lets you start assigning certificates of sponsorship."</li>
+<li>A licence can be downgraded to a B-rating. Then "you will not be able to issue new certificates of sponsorship until you've made improvements and upgraded back to an A-rating."</li>
+<li>"You have to pay £1,579 for an action plan." and "You can only have 2 B-ratings while your licence is valid."</li>
+<li>"You cannot appeal if your licence is revoked, but you can reapply." "You have to wait at least 12 months before reapplying."</li>
+</ul>
+
+<h2>Our own tips</h2>
+<p>These are our own suggestions, not from an official page.</p>
+<ol>
+<li>Before you apply, make a simple file for each worker: right to work check, qualifications, contract and contact details.</li>
+<li>Keep an attendance record from day one, and put the UKVI reporting days in your diary.</li>
+<li>Budget for the whole skills charge up front, because it is paid in one go.</li>
+</ol>
+
+{shop.writing(SITE_ID, "../", "A sponsored worker's start date, probation and reviews belong in the same file as their visa papers. The kit's start dates tracker and probation plan keep those dates in one place.", ["Staff start dates tracker in Excel: who is protected, and from when", "Probation plan for a new starter"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>The minimum salary and skill level for a Skilled Worker.</b> The job suitability page points to separate guidance, which we have not read today.</li>
+<li><b>How long a Worker licence lasts.</b> GOV.UK says it "usually stays valid for as long as you continue to meet the eligibility requirements."</li>
+<li><b>The date the skills charge amounts started.</b> The page gives the amounts but no start date.</li>
+</ul>
+"""
+faq_sp = [
+    ("How much is a sponsor licence for a small business?",
+     "GOV.UK gives £611 for a Worker licence for small or charitable sponsors, and £1,682 for medium or large sponsors."),
+    ("What counts as a small sponsor?",
+     "GOV.UK says you're usually a small sponsor if at least 2 of these apply: annual turnover of £15 million or less, total assets of £7.5 million or less, and 50 employees or fewer."),
+    ("How much is the immigration skills charge for a small sponsor?",
+     "GOV.UK gives £480 for the first 12 months and £240 for each additional 6 months. You must pay the full charge in one go."),
+    ("Can the worker pay for the sponsor licence?",
+     "No. GOV.UK says you must pay the licence fee yourself, and your licence may be revoked if you ask the sponsored worker to pay the fee or any costs linked to your application."),
+    ("How long does a sponsor licence application take?",
+     "GOV.UK says most applications are dealt with in less than 8 weeks. You may be able to pay an extra £750 for a decision within 10 working days."),
+]
+guide("sponsor-licence-for-small-employers/",
+      "Sponsor licence for small employers: the costs and your duties",
+      "For small employers: what GOV.UK says about a sponsor licence: who is a small sponsor, the £611 licence fee, the £525 certificate of sponsorship, the immigration skills charge (£480 for 12 months), decision times, your duties, ratings and losing a licence. With a cost calculator.",
+      g_sp, faq_sp, [], SP_JS, checked=SP_CHECKED,
+      sources_html=(f'<p>Sources: GOV.UK\'s guide <a href="{SRC["govuk_sp_overview"]}" rel="noopener">UK visa sponsorship for employers</a> and its parts on '
+                    f'<a href="{SRC["govuk_sp_eligibility"]}" rel="noopener">eligibility</a>, '
+                    f'<a href="{SRC["govuk_sp_apply"]}" rel="noopener">applying for a licence</a>, '
+                    f'<a href="{SRC["govuk_sp_cos"]}" rel="noopener">certificates of sponsorship</a>, '
+                    f'<a href="{SRC["govuk_sp_isc"]}" rel="noopener">the immigration skills charge</a>, '
+                    f'<a href="{SRC["govuk_sp_duties"]}" rel="noopener">your responsibilities</a>, '
+                    f'<a href="{SRC["govuk_sp_rating"]}" rel="noopener">your licence rating</a> and '
+                    f'<a href="{SRC["govuk_sp_job"]}" rel="noopener">job suitability</a>. Checked on {SP_CHECKED}.</p>'))
+
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
 # procedures, three parts of the Acas step-by-step guide, the Acas pages about the updated Code, and four GOV.UK pages.
@@ -13375,6 +13524,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="sponsor-licence-for-small-employers/"><b>Sponsor licence</b>Employing someone from abroad: the small sponsor fees, the skills charge, your duties and ratings. With a cost calculator.</a>
 <a href="disability-confident-for-employers/"><b>Disability Confident</b>The free scheme's 3 levels, what each asks of a small employer, the interview offer and 3-year membership. With a level finder.</a>
 <a href="access-to-work-for-employers/"><b>Access to Work for employers</b>What the grant pays for, reasonable adjustments, the cost share by business size, the £69,260 limit and claims. With a calculator.</a>
 <a href="payrolling-benefits-from-april-2027/"><b>Payrolling benefits from April 2027</b>Cars, vans, fuel and medical insurance through payroll from 6 April 2027, other benefits from 2028, and what to do now. With a date finder.</a>

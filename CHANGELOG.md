@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 01:28 UTC: Job Rights Check page on sponsor licences
+
+- New page on Job Rights Check: **Sponsor licence for small employers: the costs and your duties** (https://jobrightscheck.co.uk/sponsor-licence-for-small-employers/).
+- Read today in GOV.UK's guide "UK visa sponsorship for employers" (eight parts). The page covers:
+  - who counts as a small sponsor (at least 2 of: turnover £15 million or less, assets £7.5 million or less, 50 employees or fewer);
+  - the fees: a Worker licence £611 for a small sponsor (£1,682 otherwise), a certificate of sponsorship £525, and the immigration skills charge (£480 for the first 12 months and £240 for each extra 6 months for a small sponsor), paid by the employer;
+  - most decisions in under 8 weeks, or 10 working days for an extra £750;
+  - the duties once licensed, B-ratings and the £1,579 action plan, and losing a licence.
+- A calculator adds up the employer's fees for one Skilled Worker. It is our own sum and says so.
+- The page links to the employer kit's sales page. It was tried at phone size.
+
 ## 2 December 2026, 01:26 UTC: hourly run, Job Rights Check tools now point to the kit's matching files
 
 - **Sales path, Job Rights Check.** The unfair dismissal checker is the site's most opened tool. When it gives an answer, a box under it now asks "Do you employ people?" and names the three files in the Six-Month Rule Kit (£19) that fit: the staff start dates tracker, the fair dismissal checklist and the probation review record. The notice period calculator does the same when the employer is ending the job: the dismissal letter, the written reasons letter and the fair dismissal checklist. One button leads to the sales page and one link to the free letter. Fair Notice's two checkers have had this since 1 December.

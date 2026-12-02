@@ -2494,6 +2494,46 @@
       "url": "https://www.gov.uk/government/publications/disability-confident-guidance-for-levels-1-2-and-3/level-3-disability-confident-leader",
       "name": "GOV.UK: Level 3: Disability Confident Leader",
       "page_date": "23 July 2026"
+    },
+    "govuk_sp_overview": {
+      "url": "https://www.gov.uk/uk-visa-sponsorship-employers",
+      "name": "GOV.UK: UK visa sponsorship for employers",
+      "page_date": "read 2 December 2026"
+    },
+    "govuk_sp_eligibility": {
+      "url": "https://www.gov.uk/uk-visa-sponsorship-employers/eligibility",
+      "name": "GOV.UK: UK visa sponsorship for employers, eligibility",
+      "page_date": "read 2 December 2026"
+    },
+    "govuk_sp_apply": {
+      "url": "https://www.gov.uk/uk-visa-sponsorship-employers/apply-for-your-licence",
+      "name": "GOV.UK: UK visa sponsorship for employers, apply for your licence",
+      "page_date": "read 2 December 2026"
+    },
+    "govuk_sp_cos": {
+      "url": "https://www.gov.uk/uk-visa-sponsorship-employers/certificates-of-sponsorship",
+      "name": "GOV.UK: UK visa sponsorship for employers, certificates of sponsorship",
+      "page_date": "read 2 December 2026"
+    },
+    "govuk_sp_isc": {
+      "url": "https://www.gov.uk/uk-visa-sponsorship-employers/immigration-skills-charge",
+      "name": "GOV.UK: UK visa sponsorship for employers, immigration skills charge",
+      "page_date": "read 2 December 2026"
+    },
+    "govuk_sp_duties": {
+      "url": "https://www.gov.uk/uk-visa-sponsorship-employers/your-responsibilities",
+      "name": "GOV.UK: UK visa sponsorship for employers, your responsibilities",
+      "page_date": "read 2 December 2026"
+    },
+    "govuk_sp_rating": {
+      "url": "https://www.gov.uk/uk-visa-sponsorship-employers/your-licence-rating",
+      "name": "GOV.UK: UK visa sponsorship for employers, your licence rating",
+      "page_date": "read 2 December 2026"
+    },
+    "govuk_sp_job": {
+      "url": "https://www.gov.uk/uk-visa-sponsorship-employers/job-suitability",
+      "name": "GOV.UK: UK visa sponsorship for employers, job suitability",
+      "page_date": "read 2 December 2026"
     }
   },
   "unfair_dismissal": {

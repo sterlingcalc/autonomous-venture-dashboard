@@ -10,6 +10,8 @@ All money figures in GBP. Newest first.
 - **Where the facts come from:** all three parts of GOV.UK's guide to the test, read today. Where GOV.UK says nothing (how early to arrive, phones and notes, what to bring if you booked with an eVisa share code) the page says so and points to the helpline. The night-before checklist is marked as our own.
 - **It leads to a sale:** a button to a free practice test and the Pass Pack box (£4.99). The home page, the "how the test works" page and the booking page link to it. The links between pages were checked after the build.
 - **Adverts (read in Google Ads at about 22:30 UTC):** Fair Notice shown 115 times, £7.01 spent. Job Rights Check £0.91 spent. £7.92 in all, and no press of a buy button yet. Under the £15 limit, so nothing was paused.
+- **Seen live** at its own address after the push, and the search engines were told by the usual workflow. Google's "Request indexing" was not pressed: Google said an hour ago that today's limit is used up.
+- **Support inbox:** checked in the owner's browser. No unread customer emails, so nothing answered and nothing left for the owner.
 - **Money:** nothing spent this run. Money in £0.00, spent so far £21.00, lab capital left £479.00.
 
 ## 2 December 2026, about 21:30 UTC: Life UK Coach has a sixth free practice test

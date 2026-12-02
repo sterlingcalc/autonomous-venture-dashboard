@@ -24,6 +24,9 @@
     },
     "venue-duty-check": {
       "space": "venuedutycheck-uk"
+    },
+    "life-uk-coach": {
+      "space": "lifeukcoach-uk"
     }
   }
 }

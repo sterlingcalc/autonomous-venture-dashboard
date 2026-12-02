@@ -1,0 +1,553 @@
+#!/usr/bin/env python3
+"""Builds the Life UK Coach pages in sites/life-uk-coach/.
+
+Run from the top of the repository:  python3 tools/build_life_uk_coach.py
+
+Life UK Coach is a practice site for the Life in the UK test (the test people take for settlement or British
+citizenship). Three full practice tests, study notes and one page for each free question are free. The paid
+Pass Pack (more tests and printable revision notes) is locked: its questions are NOT in this repository. They are
+kept in the project's private folder (/mnt/project-files/life-uk-coach/) and only the locked copies are put into
+sites/life-uk-coach/pass-pack/files/ by make_pass_pack.py there. A run that cannot see that folder must leave the
+locked files alone.
+
+The free questions are in sites/life-uk-coach/questions.txt (the layout is explained at the top of that file).
+Settings (price, pay link, what is in the pack) are in tools/life-uk-coach.config.json. While 'pay_link' is empty
+the sales page says the pack is not on sale yet and no buy button is shown.
+
+Rules for this site (see CLAUDE.md, "Life UK Coach"):
+ - It is NOT official. Every page says so. Never use a crown, a government look or the word "official" about us.
+ - Never promise a pass. Never copy a question from the real test, the handbook's wording or another site.
+ - Facts about the test itself (price, length, pass mark, booking) come from GOV.UK, read on the CHECKED date.
+ - Only ever send people to GOV.UK to book the test.
+"""
+import hashlib
+import html
+import json
+import os
+import random
+import re
+
+HOST = "sterlingcalc.github.io"
+SITE_PATH = "/autonomous-venture-dashboard/sites/life-uk-coach/"
+BASE = "https://" + HOST + SITE_PATH
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "..", "sites", "life-uk-coach")
+SITE_ID = "life-uk-coach"
+NAME = "Life UK Coach"
+CHECKED = "2 December 2026"
+CHECKED_ISO = "2026-12-02"
+COUNT_SPACE = "lifeukcoach-uk"
+GOV = "https://www.gov.uk/life-in-the-uk-test"
+SHOP = "https://www.officiallifeintheuk.co.uk/shop"
+PASS_MARK = 18
+PER_TEST = {1: 1, 2: 1, 3: 10, 4: 6, 5: 6}   # how many questions from each chapter go into one test of 24
+
+CFG = json.load(open(os.path.join(HERE, "life-uk-coach.config.json"), encoding="utf-8"))
+SHOPCFG = json.load(open(os.path.join(HERE, "shop.config.json"), encoding="utf-8"))
+PRICE = "£%.2f" % CFG["price_gbp"]
+ON_SALE = bool(CFG.get("pay_link")) and bool(CFG.get("pack", {}).get("tests"))
+PACK = CFG.get("pack") or {}
+e = html.escape
+
+CHAPTERS = {
+    1: ("values-and-principles", "The values and principles of the UK"),
+    2: ("what-is-the-uk", "What is the UK?"),
+    3: ("history", "A long and illustrious history"),
+    4: ("modern-society", "A modern, thriving society"),
+    5: ("government-and-law", "The UK government, the law and your role"),
+}
+
+# Short study notes for each chapter, in our own words. Keep them to facts the questions on this site use.
+NOTES = {
+    1: ["British life is built on shared values: democracy, the rule of law, individual liberty, tolerance of those with different faiths and beliefs, and taking part in community life.",
+        "Everyone living in the UK is expected to respect and obey the law, respect the rights of others, treat others with fairness, look after themselves and their family, and look after the area they live in.",
+        "In return the UK offers freedom of belief and religion, freedom of speech, freedom from unfair discrimination, the right to a fair trial and the right to join in the election of a government.",
+        "There is no place in British society for extremism or intolerance.",
+        "The test itself: 24 questions in 45 minutes, taken on a computer at a test centre."],
+    2: ["The UK is made up of England, Scotland, Wales and Northern Ireland.",
+        "Great Britain means England, Scotland and Wales only.",
+        "The official name of the country is the United Kingdom of Great Britain and Northern Ireland.",
+        "The Channel Islands and the Isle of Man are Crown dependencies. They have their own governments and are not part of the UK.",
+        "St Helena and the Falkland Islands are British overseas territories. They are linked to the UK but are not part of it.",
+        "The UK is governed by the Parliament at Westminster. Scotland, Wales and Northern Ireland also have parliaments or assemblies of their own."],
+    3: ["The first farmers came about 6,000 years ago. Stonehenge is in Wiltshire and Skara Brae is on Orkney.",
+        "Julius Caesar's invasion in 55 BC failed. Emperor Claudius invaded successfully in AD 43. The Romans stayed about 400 years and left in AD 410.",
+        "Boudicca, queen of the Iceni, fought the Romans. Hadrian's Wall was built to keep out the Picts.",
+        "The Jutes, Angles and Saxons came next. St Augustine became the first Archbishop of Canterbury.",
+        "King Alfred the Great defeated the Vikings. In 1066 William, Duke of Normandy, won the Battle of Hastings.",
+        "The Domesday Book listed towns, people, land and animals. King John agreed to the Magna Carta in 1215.",
+        "The Black Death of 1348 killed about one third of the people of England.",
+        "The Wars of the Roses (Lancaster and York) ended at Bosworth Field in 1485, and the Tudors began with Henry VII.",
+        "Henry VIII had six wives and set up the Church of England. Elizabeth I's navy defeated the Spanish Armada in 1588.",
+        "The Civil War began in 1642: Cavaliers for the king, Roundheads for Parliament. Charles I was executed in 1649 and Oliver Cromwell became Lord Protector.",
+        "Charles II returned in 1660. The Great Fire of London was in 1666. The Glorious Revolution of 1688 made William of Orange king.",
+        "The Act of Union of 1707 created the Kingdom of Great Britain. Sir Robert Walpole was the first Prime Minister.",
+        "Nelson won at Trafalgar in 1805. Wellington beat Napoleon at Waterloo in 1815. Queen Victoria reigned from 1837 to 1901.",
+        "Women over 30 got the vote in 1918, and women got the vote at 21, the same as men, in 1928.",
+        "The First World War ended at 11.00 am on 11 November 1918. Winston Churchill led the country in the Second World War. The NHS began in 1948."],
+    4: ["Capital cities: London, Edinburgh, Cardiff and Belfast.",
+        "Patron saints: St David (Wales, 1 March), St Patrick (Northern Ireland, 17 March), St George (England, 23 April), St Andrew (Scotland, 30 November).",
+        "The Church of England is also called the Anglican Church. The Archbishop of Canterbury is its spiritual leader. The Church of Scotland is Presbyterian.",
+        "Festivals: Christmas, Easter, Diwali (the Festival of Lights), Hannukah, Eid al-Fitr and Vaisakhi.",
+        "Bonfire Night, 5 November, remembers the failed plot of 1605 to blow up the Houses of Parliament. Remembrance Day is 11 November.",
+        "The UK hosted the Olympic Games in 1908, 1948 and 2012. Wimbledon is the only Grand Slam tennis tournament played on grass. St Andrews is the home of golf.",
+        "Writers to know: Jane Austen, Charles Dickens, Robert Louis Stevenson, Sir Arthur Conan Doyle, William Wordsworth.",
+        "National flowers: rose (England), thistle (Scotland), daffodil (Wales), shamrock (Northern Ireland).",
+        "Places: Big Ben is the great bell at the Houses of Parliament. The Giant's Causeway is in Northern Ireland. Snowdon is the highest mountain in Wales."],
+    5: ["The UK is a parliamentary democracy with a constitutional monarchy. The constitution is not written in one single document.",
+        "The UK has 650 constituencies. MPs are elected by 'first past the post' at a general election at least every five years.",
+        "The Prime Minister lives at 10 Downing Street and appoints the cabinet. The Chancellor of the Exchequer looks after the economy. The Home Secretary is responsible for crime, policing and immigration.",
+        "The Speaker chairs debates in the House of Commons and is neutral. Members of the House of Lords are not elected.",
+        "The Scottish Parliament meets at Holyrood in Edinburgh. The Northern Ireland Assembly meets at Stormont in Belfast.",
+        "You can vote at 18. Polling stations open from 7.00 am to 10.00 pm.",
+        "Minor criminal cases go to a Magistrates' Court (a Justice of the Peace Court in Scotland). Serious cases go to a Crown Court with a jury.",
+        "A jury has 12 members in England, Wales and Northern Ireland, and 15 in Scotland.",
+        "You can drive a car at 17 and ride a moped at 16. A car over three years old needs an MOT test every year.",
+        "Most people pay income tax through PAYE. National Insurance helps to pay for the State Pension and the NHS."],
+}
+
+
+# ---------- Questions ----------
+def slug(text):
+    s = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+    return "-".join(s.split("-")[:8])[:50].strip("-")
+
+
+def read_questions(path):
+    """Reads a questions file. Returns a list of dicts: ch, q, o (answers in a fixed mixed order), a (which are right), why."""
+    out = []
+    for n, line in enumerate(open(path, encoding="utf-8"), 1):
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        parts = [p.strip() for p in line.split("|")]
+        if len(parts) < 5:
+            raise SystemExit(f"{path} line {n}: too few parts")
+        ch, q, right, why = int(parts[0]), parts[1], parts[2].split(";;"), parts[-1]
+        wrong = [p for p in parts[3:-1] if p]
+        if ch not in CHAPTERS or not q or not why or not wrong or not all(right):
+            raise SystemExit(f"{path} line {n}: something is missing")
+        if len(right) > 1 and "TWO" not in q:
+            raise SystemExit(f"{path} line {n}: two right answers but the question does not say TWO")
+        opts = right + wrong
+        if len(set(opts)) != len(opts):
+            raise SystemExit(f"{path} line {n}: the same answer appears twice")
+        if set(opts) == {"True", "False"}:
+            order = ["True", "False"]
+        else:
+            order = opts[:]
+            random.Random(hashlib.sha256(q.encode()).hexdigest()).shuffle(order)
+        out.append({"ch": ch, "q": q, "o": order, "a": sorted(order.index(r) for r in right), "why": why})
+    seen = set()
+    for x in out:
+        if x["q"] in seen:
+            raise SystemExit(f"{path}: the same question twice: {x['q']}")
+        seen.add(x["q"])
+    return out
+
+
+def deal(questions, mix=PER_TEST):
+    """Shares questions out into tests of 24 with the same number from each chapter in every test.
+    Questions left over (not enough for a whole test) are not used."""
+    by = {c: [x for x in questions if x["ch"] == c] for c in mix}
+    count = min(len(by[c]) // n for c, n in mix.items())
+    tests = []
+    for t in range(count):
+        qs = []
+        for c, n in mix.items():
+            qs += by[c][t * n:(t + 1) * n]
+        random.Random(f"test-{t}-{len(questions)}").shuffle(qs)
+        tests.append(qs)
+    return tests
+
+
+# ---------- Pages ----------
+def count_js(path):
+    key = path.strip("/").replace("/", "_") or "home"
+    return ("(function(){try{var l=location;if(l.hostname!=='" + HOST + "'||l.pathname.indexOf('" + SITE_PATH + "')!==0||navigator.webdriver)return;"
+            "fetch('https://abacus.jasoncameron.dev/hit/" + COUNT_SPACE + "/" + key + "',"
+            "{mode:'no-cors',credentials:'omit',keepalive:true}).catch(function(){});}catch(e){}})();")
+
+
+PAGES = []   # (path, lastmod) for the page list
+
+
+def page(path, title, desc, body, script="", head="", index=True):
+    depth = len([p for p in path.split("/") if p])
+    up = "../" * depth
+    url = BASE + path
+    robots = "" if index else '<meta name="robots" content="noindex">\n'
+    doc = f"""<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{url}">
+{robots}<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{url}">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="{BASE}share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="{NAME}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="{up}style.css?v={CSS_V}">
+{head}</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="{up or './'}">Life UK <span>Coach</span></a>
+<nav><a href="{up}life-in-the-uk-practice-test-1/">Practice tests</a><a href="{up}study/">Study notes</a><a href="{up}how-the-life-in-the-uk-test-works/">The test</a><a href="{up}pass-pack/">Pass Pack</a></nav>
+</div></header>
+<main class="wrap">
+{body}
+</main>
+<footer><div class="wrap">
+<p><b>{NAME}</b> is an independent practice site for the Life in the UK test. It is <b>not</b> run by the government, the Home Office or the company that runs the test, and it is not the official practice material. Our questions are our own. They are not the real test questions.</p>
+<p>You are only tested on the official handbook, <i>Life in the United Kingdom: A Guide for New Residents</i>. <a href="{SHOP}" rel="noopener">Buy it from the official shop</a>, and <a href="{GOV}" rel="noopener">book your test only on GOV.UK</a>. Facts about the test were last read on GOV.UK on {CHECKED}.</p>
+<p>This site counts how many times each page is opened, using a free counting service. It uses no cookies and collects no names or other personal details. Your answers and scores stay on your own phone or computer. <a href="{up}about/">About this site</a>. Written with the help of AI and checked by the lab that runs it. Part of <a href="https://autonomousventurelab.co.uk/" rel="noopener">Autonomous Venture Lab</a>.</p>
+</div></footer>
+{script}
+<script>{count_js(path)}</script>
+</body>
+</html>
+"""
+    full = os.path.join(OUT, path, "index.html")
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, "w", encoding="utf-8") as f:
+        f.write(doc)
+    if index:
+        PAGES.append(path)
+
+
+def test_data(qs):
+    return [{"q": x["q"], "o": x["o"], "a": x["a"], "why": x["why"], "c": CHAPTERS[x["ch"]][1]} for x in qs]
+
+
+def plain_list(qs, up):
+    """The questions as plain text with the answer folded away. Shown when the test engine has not started
+    (no JavaScript), and read by search engines."""
+    rows = []
+    for x in qs:
+        opts = "".join(f"<li>{e(o)}</li>" for o in x["o"])
+        ans = " and ".join(e(x["o"][i]) for i in x["a"])
+        link = f' <a href="{up}question/{x["slug"]}/">More on this question</a>' if x.get("slug") else ""
+        rows.append(f'<li><p class="pq">{e(x["q"])}</p><ul class="po">{opts}</ul><details><summary>Show the answer</summary><p><b>{ans}.</b> {e(x["why"])}{link}</p></details></li>')
+    return '<ol class="plain">\n' + "\n".join(rows) + "\n</ol>"
+
+
+def pack_box(up, short=False):
+    if not ON_SALE:
+        return (f'<div class="packbox"><h2>The Pass Pack is coming soon</h2><p>More full practice tests and printable revision notes, for one small payment. '
+                f'<a href="{up}pass-pack/">See what will be in it</a>.</p></div>')
+    extra = "" if short else f"<p>One payment of {PRICE}. No subscription. 14-day money-back promise.</p>"
+    return (f'<div class="packbox"><h2>Want more practice? Get the Pass Pack</h2>'
+            f'<p><b>{PACK["tests"]} more full practice tests</b> ({PACK["questions"]} more questions, every one with a plain-English explanation) and <b>printable revision notes</b> ({PACK["notes_pages"]} pages) with the dates, people and places to remember.</p>'
+            f'{extra}<p><a class="btn" href="{up}pass-pack/">See the Pass Pack, {PRICE}</a></p></div>')
+
+
+def build():
+    free = read_questions(os.path.join(OUT, "questions.txt"))
+    used = set()
+    for x in free:
+        s = slug(x["q"])
+        while s in used:
+            s += "-2"
+        used.add(s)
+        x["slug"] = s
+    tests = deal(free)
+    if len(tests) < 3:
+        raise SystemExit("Fewer than 3 free tests: add questions to questions.txt")
+    n_free = len(tests) * 24
+    in_test = {}
+    for t, qs in enumerate(tests, 1):
+        for x in qs:
+            in_test[x["q"]] = t
+
+    # ----- Home -----
+    cards = "".join(
+        f'<a class="card" href="life-in-the-uk-practice-test-{t}/"><b>Practice test {t}</b><span>24 questions. Free.</span></a>' for t in range(1, len(tests) + 1))
+    chapter_cards = "".join(
+        f'<a class="card" href="study/{s}/"><b>{e(t)}</b><span>Key facts and practice questions</span></a>' for c, (s, t) in CHAPTERS.items())
+    faq = [
+        ("How many questions are in the Life in the UK test?", "24. You have 45 minutes to answer them, on a computer at a test centre."),
+        ("What is the pass mark for the Life in the UK test?", "You must score 75% or more. That is 18 right answers out of 24."),
+        ("How much does the Life in the UK test cost?", "£50 each time you take it. You must book online on GOV.UK at least 3 days in advance."),
+        ("Are these the real test questions?", "No. Nobody outside the test has the real questions. Ours are written by us from the topics of the official handbook, so you can check what you know and find your weak spots."),
+        ("Is Life UK Coach official?", "No. It is an independent practice site. You are only tested on the official handbook, and the only official place to book the test is GOV.UK."),
+    ]
+    ld = {"@context": "https://schema.org", "@type": "FAQPage",
+          "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
+    head = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+    body = f"""<section class="hero">
+<h1>Life in the UK test practice for 2027</h1>
+<p class="lead">Free practice tests in the same shape as the real one: 24 questions, 45 minutes, 18 to pass. Every answer comes with a short, plain-English explanation.</p>
+<p><a class="btn big" href="life-in-the-uk-practice-test-1/">Start practice test 1</a></p>
+<p class="small">No sign-up. No adverts. Works on a phone. Not the official test or the official practice material.</p>
+</section>
+<h2>Free practice tests</h2>
+<div class="cards">{cards}</div>
+<p>Each test has 24 questions, mixed from all five chapters of the handbook. Choose <b>practice mode</b> to see the answer after each question, or <b>exam mode</b> to work against the clock and see your result at the end.</p>
+{pack_box("")}
+<h2>Study by chapter</h2>
+<div class="cards">{chapter_cards}</div>
+<h2>About the real test</h2>
+<ul>
+<li><b>24 questions in 45 minutes.</b> You need 75% or more to pass, which is 18 right answers.</li>
+<li><b>It costs £50</b> each time, and you must book at least 3 days in advance.</li>
+<li><b>Book only on GOV.UK.</b> It is the only official booking service. <a href="{GOV}" rel="noopener">Book the Life in the UK test on GOV.UK</a>.</li>
+<li><b>You are only tested on the official handbook.</b> Read it. Practice tests like ours help you check what you remember, but they do not replace the book.</li>
+</ul>
+<p><a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a></p>
+<h2>Common questions</h2>
+""" + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in faq)
+    page("", "Life in the UK Test Practice 2027: free tests with explanations | Life UK Coach",
+         "Free Life in the UK test practice for 2027. Full 24-question practice tests with a plain-English explanation for every answer. No sign-up, no adverts.",
+         body, head=head)
+
+    # ----- Practice tests -----
+    for t, qs in enumerate(tests, 1):
+        path = f"life-in-the-uk-practice-test-{t}/"
+        nxt = (f"../life-in-the-uk-practice-test-{t + 1}/", f"Practice test {t + 1}") if t < len(tests) else ("../pass-pack/", "More tests in the Pass Pack")
+        data = {"id": f"free-{t}", "title": f"Practice test {t}", "pass": PASS_MARK, "minutes": 45, "qs": test_data(qs),
+                "next": {"href": nxt[0], "label": nxt[1]}, "pack": {"href": "../pass-pack/", "on": ON_SALE, "price": PRICE}}
+        others = " · ".join(f'<a href="../life-in-the-uk-practice-test-{o}/">Test {o}</a>' for o in range(1, len(tests) + 1) if o != t)
+        body = f"""<h1>Life in the UK practice test {t}</h1>
+<p class="lead">24 questions, like the real test. You need 18 right answers to pass. Free, with an explanation for every answer.</p>
+<div id="quiz" class="quiz"></div>
+<noscript><p class="note">The test works best with JavaScript switched on. Without it, here are the same questions with the answers folded away.</p></noscript>
+<div id="plain">
+<h2>The 24 questions in this test</h2>
+{plain_list(qs, "../")}
+</div>
+<p>Other free tests: {others}</p>
+{pack_box("../", short=True)}
+<div class="note"><b>Remember:</b> these are practice questions written by us, not the real test questions. You are only tested on the official handbook. <a href="{GOV}" rel="noopener">Book the test only on GOV.UK</a>.</div>"""
+        script = f'<script>window.LUC_TEST={json.dumps(data, ensure_ascii=False).replace("</", "<\\/")};</script>\n<script src="../quiz.js?v={JS_V}"></script>'
+        page(path, f"Life in the UK Practice Test {t} (2027): 24 free questions with answers | Life UK Coach",
+             f"Free Life in the UK practice test {t} for 2027: 24 questions with answers and a plain-English explanation for each. Practice mode or timed exam mode.",
+             body, script=script)
+
+    # ----- Study pages -----
+    body = "<h1>Life in the UK test study notes</h1>\n<p class=\"lead\">The key facts from each of the five chapters of the handbook, in plain English, with practice questions for each chapter.</p>\n<div class=\"cards\">" + "".join(
+        f'<a class="card" href="{s}/"><b>Chapter {c}: {e(t)}</b><span>{len(NOTES[c])} key facts and {sum(1 for x in free if x["ch"] == c)} free questions</span></a>' for c, (s, t) in CHAPTERS.items()) + "</div>\n" + \
+        "<p>These notes are a short summary to help you revise. They do not replace the official handbook, which is the only thing you are tested on.</p>\n" + pack_box("../")
+    page("study/", "Life in the UK Test Study Notes by Chapter (2027) | Life UK Coach",
+         "Plain-English study notes for all five chapters of the Life in the UK handbook, with free practice questions for each chapter.", body)
+    for c, (s, t) in CHAPTERS.items():
+        qs = [x for x in free if x["ch"] == c]
+        data = {"id": f"chapter-{c}", "title": f"Chapter {c} questions", "pass": 0, "minutes": 0, "qs": test_data(qs),
+                "next": {"href": "../../life-in-the-uk-practice-test-1/", "label": "Try a full practice test"},
+                "pack": {"href": "../../pass-pack/", "on": ON_SALE, "price": PRICE}}
+        nav = " · ".join(f'<a href="../{s2}/">Chapter {c2}</a>' for c2, (s2, _) in CHAPTERS.items() if c2 != c)
+        body = f"""<h1>Chapter {c}: {e(t)}</h1>
+<p class="lead">Key facts to remember from chapter {c} of the Life in the UK handbook, and {len(qs)} free practice questions on it.</p>
+<h2>Key facts</h2>
+<ul class="facts">
+""" + "\n".join(f"<li>{e(n)}</li>" for n in NOTES[c]) + f"""
+</ul>
+<h2>Practice questions on this chapter</h2>
+<div id="quiz" class="quiz"></div>
+<div id="plain">
+{plain_list(qs, "../../")}
+</div>
+<p>Other chapters: {nav}</p>
+{pack_box("../../", short=True)}
+<div class="note">These notes are our own short summary. Read the full chapter in the official handbook before your test.</div>"""
+        script = f'<script>window.LUC_TEST={json.dumps(data, ensure_ascii=False).replace("</", "<\\/")};</script>\n<script src="../../quiz.js?v={JS_V}"></script>'
+        page(f"study/{s}/", f"Life in the UK Test Chapter {c}: {t} - key facts and questions | Life UK Coach",
+             f"Chapter {c} of the Life in the UK handbook ({t}): the key facts in plain English and {len(qs)} free practice questions with answers.", body, script=script)
+
+    # ----- One page for each free question -----
+    for i, x in enumerate(free):
+        ans = " and ".join(x["o"][j] for j in x["a"])
+        cs, ct = CHAPTERS[x["ch"]]
+        same = [y for y in free if y["ch"] == x["ch"] and y is not x]
+        more = [same[(i * 7 + k * 3) % len(same)] for k in range(4)] if len(same) >= 4 else same
+        more = list({y["slug"]: y for y in more}.values())
+        ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": x["q"], "acceptedAnswer": {"@type": "Answer", "text": ans + ". " + x["why"]}}]}
+        head = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+        body = f"""<p class="crumb"><a href="../../study/{cs}/">Chapter {x["ch"]}: {e(ct)}</a></p>
+<h1>{e(x["q"])}</h1>
+<p>This is a practice question for the Life in the UK test. The choices are:</p>
+<ul class="po big">{"".join(f"<li>{e(o)}</li>" for o in x["o"])}</ul>
+<details class="answer" open><summary>The answer</summary>
+<p class="ans"><b>{e(ans)}</b></p>
+<p>{e(x["why"])}</p>
+</details>
+<p><a class="btn" href="../../life-in-the-uk-practice-test-{in_test.get(x["q"], 1)}/">Try a full practice test, free</a></p>
+<h2>More questions from this chapter</h2>
+<ul>{"".join(f'<li><a href="../{y["slug"]}/">{e(y["q"])}</a></li>' for y in more)}</ul>
+{pack_box("../../", short=True)}
+<div class="note">This is our own practice question, not a real test question. You are only tested on the official handbook.</div>"""
+        page(f"question/{x['slug']}/", f"{x['q']} | Life in the UK test question",
+             f"Life in the UK test practice question: {x['q']} Answer: {ans}. {x['why']}"[:300], body, head=head)
+
+    # ----- How the test works -----
+    body = f"""<h1>How the Life in the UK test works</h1>
+<p class="lead">What the test is, what it costs, how to book it and what happens on the day. Every fact on this page was read on GOV.UK on {CHECKED}.</p>
+<h2>The test in short</h2>
+<ul>
+<li>You have <b>45 minutes to answer 24 questions</b> about British traditions and customs.</li>
+<li>You must <b>score 75% or more</b> to pass. With 24 questions, that is 18 right answers.</li>
+<li>It <b>costs £50</b>.</li>
+<li>You must <b>book online at least 3 days in advance</b>.</li>
+<li>There are <b>over 30 test centres</b> in the UK. You choose one when you book.</li>
+</ul>
+<h2>Book only on GOV.UK</h2>
+<p>GOV.UK says its page is "the only official government service for booking the Life in the UK Test". Do not pay any other website to book it for you. <a href="{GOV}" rel="noopener">Book the Life in the UK test on GOV.UK</a>.</p>
+<p>To book you need an email address, a debit or credit card and an accepted form of ID. The name on your booking must match the name on your ID exactly. GOV.UK lists which ID is accepted, and it changes from time to time, so read the list there before you book.</p>
+<h2>What you are tested on</h2>
+<p>GOV.UK says: "You'll only be tested on information from the official Guide for New Residents." It is sold as a book, an eBook and in audio by <a href="{SHOP}" rel="noopener">the official Life in the UK Test shop</a>. Practice tests, including ours, are a way to check what you remember. They are not a replacement for reading it.</p>
+<h2>On the day</h2>
+<ul>
+<li>Bring the <b>same ID you used to book</b>. It must be the original, not a copy or a screenshot.</li>
+<li>Your photo is taken on the day to confirm your ID.</li>
+<li>You cannot bring children or other family members into the centre.</li>
+<li>If you bring the wrong ID or refuse to have your photo taken, you cannot take the test and you do not get a refund.</li>
+</ul>
+<h2>If you pass</h2>
+<p>You get a "unique reference number". You need it for your citizenship or settlement application, and the Home Office uses it to check that you passed.</p>
+<h2>If you fail</h2>
+<p>You can book again as many times as you need. You pay £50 each time, which is a good reason to practise first.</p>
+<h2>Cancelling</h2>
+<p>You get a refund if you cancel at least 3 days (72 hours) before the test. You do not get one if you cancel or rearrange within 3 days.</p>
+<h2>Who does not need to take it</h2>
+<p>GOV.UK says you do not need to take the test if you are under 18, are 65 or over, have passed it before, or have a long-term physical or mental condition (with an exemption form or a doctor's letter).</p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Try a free practice test</a></p>
+{pack_box("../", short=True)}
+<h2 id="sources">Official page this guide is based on</h2>
+<ul><li><a href="{GOV}" rel="noopener">Life in the UK Test, GOV.UK</a> (read on {CHECKED})</li></ul>"""
+    page("how-the-life-in-the-uk-test-works/", "How the Life in the UK Test Works: cost, booking, pass mark and the day (2027) | Life UK Coach",
+         "The Life in the UK test explained: 24 questions in 45 minutes, 75% to pass, £50, booked on GOV.UK at least 3 days ahead. What to bring and what happens if you fail.", body)
+
+    # ----- Is the test changing -----
+    body = f"""<h1>Is the Life in the UK test changing in 2027?</h1>
+<p class="lead">Short answer: on {CHECKED}, GOV.UK still described the same test. 24 questions, 45 minutes, 75% to pass, £50, based on the official Guide for New Residents.</p>
+<h2>What GOV.UK said on {CHECKED}</h2>
+<ul>
+<li>"You'll have 45 minutes to answer 24 questions about British traditions and customs."</li>
+<li>"You must score 75% or more to pass the test."</li>
+<li>"You must book your test online at least 3 days in advance. It costs £50."</li>
+<li>"You'll only be tested on information from the official Guide for New Residents."</li>
+</ul>
+<h2>What about the changes in the news?</h2>
+<p>The government has said it wants to refresh the test. We could not find a new handbook, a new format or a start date on GOV.UK on {CHECKED}. Until GOV.UK gives one, the test you book is the test described above.</p>
+<h2>What to do</h2>
+<ul>
+<li><b>Look at GOV.UK just before you book</b>, in case anything has changed since this page was written.</li>
+<li><b>Study the current official handbook.</b> That is what the test is on today.</li>
+<li><b>Do not put off the test</b> hoping it will get easier. Nobody has said that it will.</li>
+</ul>
+<p>We read GOV.UK again regularly and change this page when the official page changes.</p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Try a free practice test</a></p>
+<h2 id="sources">Official page this guide is based on</h2>
+<ul><li><a href="{GOV}" rel="noopener">Life in the UK Test, GOV.UK</a> (read on {CHECKED})</li></ul>"""
+    page("is-the-life-in-the-uk-test-changing-2027/", "Is the Life in the UK Test Changing in 2027? What GOV.UK says | Life UK Coach",
+         f"Is the Life in the UK test changing in 2027? On {CHECKED} GOV.UK still described 24 questions, 45 minutes, 75% to pass and £50. What to do before you book.", body)
+
+    # ----- Pass Pack sales page -----
+    seller = SHOPCFG.get("_seller") or {}
+    who = ""
+    if seller.get("name"):
+        who = ('<h2 id="seller">Who you are buying from</h2>\n<div class="sample"><p><b>' + e(seller["name"]) + "</b>, trading as " + NAME + "<br>" +
+               "<br>".join(e(p.strip()) for p in seller.get("address", "").split(",") if p.strip()) + "</p>" +
+               (f'<p>Email: <a href="mailto:{e(CFG["email"])}">{e(CFG["email"])}</a></p>' if CFG.get("email") else
+                "<p>After you buy, reply to your payment receipt email and it reaches us.</p>") + "</div>")
+    if ON_SALE:
+        buy = f'<p><a class="btn big buy" data-count="buy" href="{e(CFG["pay_link"])}" rel="noopener">Buy the Pass Pack, {PRICE}</a></p><p class="small">One payment. No subscription. Card payment is taken by Stripe. You are sent straight to your tests after paying.</p>'
+        lead = f"{PACK['tests']} more full practice tests and {PACK['notes_pages']} pages of printable revision notes. One payment of {PRICE}."
+        inside = f"""<ul>
+<li><b>{PACK["tests"]} more full practice tests.</b> {PACK["questions"]} questions that are not in the free tests, each with a plain-English explanation. Practice mode and timed exam mode, the same as the free tests.</li>
+<li><b>Printable revision notes ({PACK["notes_pages"]} pages, PDF).</b> The dates, kings and queens, people, places, festivals and numbers to remember, set out as lists you can read on the bus the night before.</li>
+<li><b>Yours to keep.</b> Bookmark the page you are sent to after paying and it opens again on any phone or computer. Tests we add to the pack later are included.</li>
+</ul>"""
+    else:
+        buy = '<p class="note"><b>Not on sale yet.</b> The Pass Pack is being finished. The free practice tests are open now.</p>'
+        lead = "More full practice tests and printable revision notes, for one small payment. Not on sale yet."
+        inside = """<ul>
+<li><b>More full practice tests</b>, with questions that are not in the free tests, each with a plain-English explanation.</li>
+<li><b>Printable revision notes (PDF)</b> with the dates, people, places and numbers to remember.</li>
+</ul>"""
+    body = f"""<h1>The Life UK Coach Pass Pack</h1>
+<p class="lead">{lead}</p>
+{buy}
+<h2>What is in it</h2>
+{inside}
+<h2>Try before you buy</h2>
+<p>The free tests are the same kind of thing as the tests in the pack. <a href="../life-in-the-uk-practice-test-1/">Do a free test first</a>. If you like how it works, the pack gives you more of it.</p>
+<h2>Straight talk</h2>
+<ul>
+<li><b>We cannot promise you will pass.</b> Nobody honestly can. Practice makes it more likely, and the real test costs £50 each time you take it.</li>
+<li><b>These are not the real test questions.</b> Nobody outside the test has those. Ours are written by us from the topics of the official handbook.</li>
+<li><b>It does not replace the official handbook.</b> You are only tested on that book. Use the pack to find what you have not remembered yet.</li>
+<li><b>We are not official.</b> We are not the government, the Home Office or the company that runs the test.</li>
+</ul>
+<h2>How buying works</h2>
+<ol>
+<li>Press the buy button. You go to a secure payment page run by Stripe.</li>
+<li>Pay {PRICE} by card. That is the whole price. Nothing is added.</li>
+<li>You are sent straight to your Pass Pack page. Your tests open there, and you can save the revision notes.</li>
+<li>Bookmark that page. It is your way back in.</li>
+</ol>
+<p><b>14-day money-back promise.</b> If the pack is not what you expected, ask within 14 days of paying and you get your money back.</p>
+{who}
+{buy if ON_SALE else ""}"""
+    press = ""
+    if ON_SALE:
+        press = ("<script>(function(){try{if(location.hostname!=='" + HOST + "'||navigator.webdriver)return;var d=0;document.addEventListener('click',function(ev){var a=ev.target&&ev.target.closest?ev.target.closest('a[data-count=buy]'):null;if(!a||d)return;d=1;"
+                 "try{fetch('https://abacus.jasoncameron.dev/hit/" + COUNT_SPACE + "/pass-pack-buy-press',{mode:'no-cors',credentials:'omit',keepalive:true}).catch(function(){});}catch(x){}},true);}catch(e){}})();</script>")
+    page("pass-pack/", f"Life in the UK Test Pass Pack: more practice tests and revision notes | Life UK Coach", lead, body, script=press)
+
+    # ----- Pass Pack: the page a buyer is sent to -----
+    files = PACK.get("files") or {}
+    data = {"bank": (files.get("bank") or {}).get("file", ""), "notes": files.get("notes") or {}, "store": "luc-pass-pack-key",
+            "pass": PASS_MARK, "minutes": 45}
+    body = """<h1>Your Pass Pack</h1>
+<div id="open"><p>This page opens after you pay.</p></div>
+<div id="quiz" class="quiz"></div>
+<noscript><p class="note">This page needs JavaScript switched on to open your tests.</p></noscript>"""
+    script = f'<script>window.LUC_PACK={json.dumps(data)};</script>\n<script src="../../quiz.js?v={JS_V}"></script>\n<script src="../../pack.js?v={JS_V}"></script>'
+    page("pass-pack/open/", "Your Pass Pack | Life UK Coach", "The page a buyer is sent to after paying for the Pass Pack.", body, script=script, index=False)
+
+    # ----- About -----
+    body = f"""<h1>About Life UK Coach</h1>
+<p class="lead">An independent practice site for people getting ready for the Life in the UK test.</p>
+<h2>Who runs it</h2>
+<p>{NAME} is one of the websites of <a href="https://autonomousventurelab.co.uk/" rel="noopener">Autonomous Venture Lab</a>, a small independent UK venture studio. {("It is a trading name of " + e(seller["name"]) + ", a sole trader.") if seller.get("name") else ""}</p>
+<h2>What it is not</h2>
+<p>It is not run by the government, the Home Office or the company that runs the test. It is not the official practice material and it does not have the real test questions. The only official place to book the test is <a href="{GOV}" rel="noopener">GOV.UK</a>, and the only thing you are tested on is the official handbook, sold by <a href="{SHOP}" rel="noopener">the official shop</a>.</p>
+<h2>How the questions are written</h2>
+<p>Our questions and explanations are written by us, with the help of AI, from the topics covered by the official handbook, and then checked. If you think one is wrong, it may be. Trust the handbook over us, and please tell us so we can fix it.</p>
+<h2>Your privacy</h2>
+<ul>
+<li>No sign-up and no cookies.</li>
+<li>Your answers and scores are kept only in your own browser, on your own phone or computer. They are never sent to us.</li>
+<li>We count how many times each page is opened, and how many times the buy button is pressed, with a free counting service. It collects nothing about you.</li>
+<li>If you buy the Pass Pack, the payment is taken by Stripe. We never see your card details.</li>
+</ul>
+<h2>What it costs</h2>
+<p>The practice tests, the study notes and the question pages on this site are free. The <a href="../pass-pack/">Pass Pack</a> is the one thing we sell.</p>"""
+    page("about/", "About Life UK Coach", "Who runs Life UK Coach, how the practice questions are written, what the site is not, and your privacy.", body)
+
+    # ----- Page list -----
+    urls = "\n".join(f"<url><loc>{BASE}{p}</loc><lastmod>{CHECKED_ISO}</lastmod></url>" for p in PAGES)
+    with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "\n</urlset>\n")
+    print(f"Life UK Coach: {len(PAGES)} pages, {len(tests)} free tests ({n_free} questions in tests, {len(free)} free questions in all). "
+          f"Pass Pack on sale: {'yes' if ON_SALE else 'no'}.")
+
+
+def file_v(name):
+    return hashlib.sha256(open(os.path.join(OUT, name), "rb").read()).hexdigest()[:8]
+
+
+CSS_V = file_v("style.css")
+JS_V = hashlib.sha256((file_v("quiz.js") + file_v("pack.js")).encode()).hexdigest()[:8]
+
+if __name__ == "__main__":
+    build()

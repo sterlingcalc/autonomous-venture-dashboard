@@ -27,6 +27,10 @@ const SITES = [
     big: "Does Martyn's Law cover my venue?",
     small: 'A free plain-English checker for halls, churches, clubs, pubs and other venues in the UK',
     address: '' },
+  { id: 'life-uk-coach', first: 'Life UK', second: 'Coach', brand: '#1d3a8a',
+    big: 'Life in the UK test practice, free',
+    small: 'Full practice tests with a plain-English explanation for every answer. Independent, not official',
+    address: '' },
 ];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 

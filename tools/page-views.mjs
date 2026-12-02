@@ -55,7 +55,8 @@ export function keysFromSitemap(xml, id, address = "") {
       rest = m[1].slice(at + marker.length);
     }
     rest = rest.replace(/^\/+|\/+$/g, "");
-    const key = rest || "home";
+    // A page inside a folder (study/history/) is counted under the same name with "_" for each "/".
+    const key = (rest || "home").replace(/\//g, "_");
     if (/^[A-Za-z0-9_.-]{3,64}$/.test(key) && !keys.includes(key)) keys.push(key);
   }
   return keys;

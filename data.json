@@ -1,10 +1,14 @@
 {
   "ui_version": 26,
-  "last_updated": "2026-12-02T15:33:55Z",
+  "last_updated": "2026-12-02T16:20:00Z",
   "total_profit_gbp": -16.8,
   "active_streams": 0,
-  "working_on_now": "Morning review, 2 December. No sale yet: money earned £0.00, £16.80 spent on four website addresses, lab capital left £483.20. Pages opened so far: Fair Notice 279, Job Rights Check 261, Host Rules Check 173, Venue Duty Check 23. The two sales pages have been opened 24 and 14 times, mostly by the lab's own checks as far as can be told, and the buy button has not been pressed. The two Google adverts began today: shown 4 times by 6am, no clicks, £0.00 spent, nothing to pause. Google and Bing do not yet show which searches bring people, so the main gap is visitors, not the sales pages. Today's work: new pages for three things people search for (withdrawing a job offer, pay in lieu of notice, belongings a tenant leaves behind), and a clear 'start here' box for landlords and employers on the two home pages. Each selling site needs £104.20 more profit to reach £100, so no new ventures. Nothing waits on you.",
+  "working_on_now": "New on 2 December: Life UK Coach, free practice tests for the Life in the UK test. It was picked because about 201,000 people a month search for the test in the UK, against 40 to 70 for what the two packs cover. A £4.99 Pass Pack is built and waits for a Stripe account. Morning review, 2 December. No sale yet: money earned £0.00, £16.80 spent on four website addresses, lab capital left £483.20. Pages opened so far: Fair Notice 279, Job Rights Check 261, Host Rules Check 173, Venue Duty Check 23. The two sales pages have been opened 24 and 14 times, mostly by the lab's own checks as far as can be told, and the buy button has not been pressed. The two Google adverts began today: shown 4 times by 6am, no clicks, £0.00 spent, nothing to pause. Google and Bing do not yet show which searches bring people, so the main gap is visitors, not the sales pages. Today's work: new pages for three things people search for (withdrawing a job offer, pay in lieu of notice, belongings a tenant leaves behind), and a clear 'start here' box for landlords and employers on the two home pages. Each selling site needs £104.20 more profit to reach £100, so no new ventures. Nothing waits on you.",
   "completed_today": [
+    {
+      "text": "New business launched: Life UK Coach, free practice tests for the Life in the UK test (86 pages), with a £4.99 Pass Pack built and waiting for a Stripe account",
+      "time": "2026-12-02T16:20:00Z"
+    },
     {
       "text": "Job Rights Check: new page for small employers on final pay when an employee leaves, with a checker, leading to the kit",
       "time": "2026-12-02T15:28:44Z"
@@ -1466,7 +1470,22 @@
       "time": "2026-11-30T01:50:00Z"
     }
   ],
-  "needs_input": [],
+  "needs_input": [
+    {
+      "id": "life-uk-coach-stripe-account-2dec",
+      "title": "Say yes to a Stripe account for Life UK Coach",
+      "detail": "The £4.99 Pass Pack is built and locked, but nothing can be sold until this business has its own Stripe account, like the other two. Say yes in Claude and the lab does every step in your browser. You only sign in and type the bank and identity details. Stripe is free to open and takes a small fee from each sale.",
+      "link": "https://claude.ai/code/project/chan_019pdrgzt1rr1PCqrTiWBUZH?thread=cmsg_019pdrgzt1rr1PCqrTiWBUZHQbKzBfG6ZGy7BY8xCXHjSb",
+      "answer_in": "claude"
+    },
+    {
+      "id": "buy-lifeukcoach-address-2dec",
+      "title": "Buy the address lifeukcoach.co.uk (about £4.20)",
+      "detail": "Life UK Coach needs an address of its own to look trustworthy in Google and to run adverts later. lifeukcoach.co.uk was free on 2 December. It costs about £4.20 for the first year from the lab capital (the new-business pot has £45.80 left). Buy it in Cloudflare the same way as the other four, then press 'Mark as done' and type what you paid. Do not pay more than £6.",
+      "link": "https://dash.cloudflare.com/?to=/:account/registrar/register",
+      "done_asks": "What did you pay, in pounds?"
+    }
+  ],
   "ventures": [
     {
       "id": "fair-notice",
@@ -2705,16 +2724,89 @@
         ],
         "by_day_note": "One line for each day the count ran: the running totals at the last count of that day (UTC), so the rise from one line to the next is roughly what that day brought. 'total' is all page views; 'sales_page', 'sample' and 'buy' are the sales page, the free sample and the buy button. Pages opened and buttons pressed, not people and not sales."
       }
+    },
+    {
+      "id": "life-uk-coach",
+      "name": "Life UK Coach",
+      "status": "Live",
+      "what": "Free practice tests for the Life in the UK test, which people must pass to settle in the UK or become British citizens. 86 pages: 3 full practice tests, 72 questions each with its own answer page, 5 study pages and 2 guides. A paid Pass Pack (£4.99, 7 more tests and 5 pages of revision notes) is built and locked, and goes on sale when its Stripe pay link exists. https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/life-uk-coach/",
+      "leads": 0,
+      "revenue_gbp": 0,
+      "next_step": "Live since 2 December 2026 at the shared free address. Next: a Stripe account so the £4.99 Pass Pack can go on sale, an address of its own, and two new free tests a week.",
+      "playbook": {
+        "updated": "2026-12-02T16:20:00Z",
+        "site": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/life-uk-coach/",
+        "what_it_does": "Life UK Coach is a website of free practice tests for the Life in the UK test, with a plain explanation after every answer. It is for people applying to settle in the UK or to become British citizens, who must pass the test first.",
+        "how_it_makes_money": [
+          "It has earned nothing yet. Money in so far: £0.00. Nothing is on sale until the Stripe pay link exists.",
+          "The Pass Pack: £4.99, paid once, for 7 more practice tests (168 questions) and 5 pages of revision notes. No subscription. 14-day money-back promise.",
+          "Why this was chosen: about 201,000 UK searches a month for 'life in the uk test' and about 40,500 each for 'practice' and 'questions' (measured 2 December 2026). The lab's other packs are searched for 40 to 70 times a month.",
+          "The honest picture: many free practice sites already exist and the biggest gets about 243,000 visits a month from Google. A new site can take months to be listed well. Newer small sites do get listed.",
+          "A rough guess, not a promise: if the site reaches 3,000 visits a month and 1 in 100 buys, that is about £150 a month before Stripe's fees.",
+          "Later, if people come: adverts on the free pages, and a short study book on Amazon."
+        ],
+        "what_was_built": [
+          {
+            "text": "Home page with the three free practice tests",
+            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/life-uk-coach/"
+          },
+          {
+            "text": "Practice test 1: 24 questions, practice mode and a 45-minute exam mode",
+            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/life-uk-coach/life-in-the-uk-practice-test-1/"
+          },
+          {
+            "text": "Practice test 2",
+            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/life-uk-coach/life-in-the-uk-practice-test-2/"
+          },
+          {
+            "text": "Practice test 3",
+            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/life-uk-coach/life-in-the-uk-practice-test-3/"
+          },
+          {
+            "text": "Study pages: every free question and answer, by chapter of the official handbook",
+            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/life-uk-coach/study/"
+          },
+          {
+            "text": "How the test works: price, pass mark, booking and who does not have to take it, from GOV.UK",
+            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/life-uk-coach/how-the-life-in-the-uk-test-works/"
+          },
+          {
+            "text": "Is the test changing in 2027? What GOV.UK has and has not said",
+            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/life-uk-coach/is-the-life-in-the-uk-test-changing-2027/"
+          },
+          {
+            "text": "Pass Pack sales page (says 'Not on sale yet' for now)",
+            "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/life-uk-coach/pass-pack/"
+          },
+          "72 question pages, one for each free question, so each can be found in a search",
+          "The paid tests and notes are locked files. The questions behind them are kept outside the public files."
+        ],
+        "how_it_runs": [
+          "The hourly runs add new questions and new free tests, each checked before it goes on.",
+          "Search engines are told about new pages by themselves.",
+          "Page views are counted three times a day and shown on this card.",
+          "The lab reads GOV.UK's page about the test again each month and changes the site if anything moves.",
+          "Once it is on sale, Stripe sales show here every 15 minutes."
+        ],
+        "what_you_need_to_do": [
+          "Say yes in Claude to a Stripe account for Life UK Coach. Until then nothing can be sold.",
+          "Buy the address lifeukcoach.co.uk (about £4.20), then press 'Mark as done' and type what you paid."
+        ]
+      }
     }
   ],
   "queue": [
+    "Life UK Coach (waiting for you): put the £4.99 Pass Pack on sale once its Stripe account exists",
+    "Life UK Coach (waiting for you): move it to lifeukcoach.co.uk once the address is bought",
+    "Life UK Coach: one new free practice test each run until there are 10",
+    "Life UK Coach: new pages for what people search for (booking step by step, how hard the test is, what happens if you fail)",
     "Fair Notice: next new page for landlords, on the new ombudsman for private landlords, only if GOV.UK has published who must join and when, leading to the pack",
     "On 4 December: if the adverts are hardly being shown, add wider search phrases inside the same £35 budget",
     "Job Rights Check: new pages for small employers, one each run, each leading to the kit (next: maternity leave and pay, what a small employer must do)",
     "Fair Notice: new pages for landlords that lead to the pack (rent increase letter, arrears letter, pet request reply), one each run",
     "At the 7 December review: shorter page descriptions for Google on both selling sites (the titles were done on 1 December)",
     "Every Monday: one sales test for each sales page (headline, button wording or price), judged on views against buy presses",
-    "PAUSED until one business makes £100: book 3 on Amazon (holiday-let hosts), the kit for hosts, an address of its own for Venue Duty Check, and all new-business ideas",
+    "book 3 on Amazon (holiday-let hosts), the kit for hosts, an address of its own for Venue Duty Check, and all new-business ideas",
     "WAITING for Amazon's review (up to 72 hours): both books, e-book and paperback, were sent to Amazon for publishing on 1 December. Once they are live, the lab links to them from the Fair Notice and Job Rights Check sites. Book 3 follows from 6 December (Amazon's weekly limit). The link on the sites is ready and switched off: it comes on the day a book can be bought.",
     "WAITING until 18 December: Host Rules Check: read the Argyll and Bute and Perth and Kinross pages again, because both councils are due to look at their consultations in December. Twelve more Scottish councils are still to be read",
     "WAITING until 11 December: Host Rules Check: read Fife's page again for its consultation dates, and look for newer news from four other councils",
@@ -2737,7 +2829,7 @@
     "Google Search Console, whenever your browser is on: ask Google to list each new page that leads to a pack (about ten requests a day are allowed)",
     "WAITING until 15 December: re-read the landlord register guidance and update the Fair Notice page",
     "WAITING until 15 December: Fair Notice, read the Form 3A pages again (the form, its guidance and the court fees) and update the Form 3A guide if anything has changed",
-    "PAUSED until one business makes £100: Kept for later: a 'Your First Home' checker for first-time buyers",
+    "Kept for later: a 'Your First Home' checker for first-time buyers",
     "WAITING until there are steady visitors: ask you for an account that pays for adverts shown on the sites",
     "Paused: guides on rare eviction reasons, until the page view counts show what people read",
     "WAITING until 18 December: Job Rights Check, read the official pages on the flexible working changes planned for autumn 2027 again and update the new guide",
@@ -2747,13 +2839,15 @@
     "WAITING until January: read the official pages on bringing a companion again, and check for the updated Acas Code",
     "WAITING until January: check again which time limit Acas gives for a claim about money wrongly taken from pay",
     "WAITING until March 2027: Fair Notice, read the official tenancy deposit pages again and update the deposit guide and the pack if anything has changed",
-    "PAUSED until one business makes £100: WAITING until 5 January: look again at the late payment law for small firms, an idea kept for later",
+    "WAITING until 5 January: look again at the late payment law for small firms, an idea kept for later",
     "Host Rules Check: read each council's pages again before its levy starts (Glasgow in January, Aberdeen and Cardiff in March) and when Highland, Falkirk and Dundee decide",
     "Host Rules Check: read GOV.UK again by March 2027, when the register for short-term lets in England is expected to begin",
     "WAITING until 11 January 2027: Host Rules Check: read the six company help pages again (Airbnb, Booking.com, Vrbo) and change the booking sites page if they have changed",
     "WAITING until 11 January 2027: Host Rules Check: read the Manchester and Liverpool pages again and look for other English places with a charge like theirs",
     "(waiting for your name and contact email) Host Rules Check: seven short messages to host trade bodies about the free levy tools are written and kept ready. None is sent. You will be asked for a yes before any goes out.",
-    "WAITING until 15 December: the Fair Notice Facebook Page is made, the post on the landlord register is out and four more posts are scheduled for 3, 8, 10 and 15 December."
+    "WAITING until 15 December: the Fair Notice Facebook Page is made, the post on the landlord register is out and four more posts are scheduled for 3, 8, 10 and 15 December.",
+    "WAITING until 2 January 2027: Life UK Coach, read GOV.UK's test pages again",
+    "WAITING until 31 January 2027: Life UK Coach, are the tests being opened? If not, stop adding questions"
   ],
   "accounts": [
     {
@@ -2782,7 +2876,7 @@
       "name": "Hourly builder",
       "icon": "sync",
       "when": "Every hour, at 22 minutes past",
-      "what": "Does the one most useful job for visitors and sales by itself, such as a new page that leads to a pack or a clearer sales page. About one run in five is upkeep. It starts nothing new until one business has made £100, spends nothing, and watches the advert tests.",
+      "what": "Does the one most useful job for visitors and sales by itself, such as a new page that leads to a pack, a new practice test or a clearer sales page. About one run in five is upkeep. It may also start a new business when the figures show real demand, and it watches the advert tests.",
       "where": "Runs in the cloud, and uses your browser for signed-in pages when it is on",
       "repeats": "hour",
       "minute": 22,
@@ -3081,7 +3175,7 @@
     "recent": []
   },
   "money": {
-    "updated": "2026-12-02T02:32:21Z",
+    "updated": "2026-12-02T15:42:21Z",
     "last_entry": "2026-12-02",
     "entries": 5,
     "money_in_gbp": 0,
@@ -3250,6 +3344,13 @@
       {
         "id": "venue-duty-check",
         "name": "Venue Duty Check",
+        "money_in_gbp": 0,
+        "money_out_gbp": 0,
+        "profit_gbp": 0
+      },
+      {
+        "id": "life-uk-coach",
+        "name": "Life UK Coach",
         "money_in_gbp": 0,
         "money_out_gbp": 0,
         "profit_gbp": 0

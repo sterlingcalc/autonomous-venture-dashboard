@@ -757,6 +757,7 @@ SRC_CRA_S2 = "https://www.legislation.gov.uk/ukpga/2015/15/schedule/2"  # read 2
 SRC_CMA_HOUSING = "https://www.gov.uk/government/publications/update-on-cmas-work-in-the-housing-sector/update-on-work-in-the-housing-sector"  # read 2 December 2026 (published 25 August 2023)
 SRC_CMA31 = "https://assets.publishing.service.gov.uk/media/5ed1201286650c76a4ca4399/Guidance_for_lettings_professionals_on_consumer_protection_law_0520_.pdf"  # read 2 December 2026 (dated 13 June 2014)
 SRC_HA88_17 = "https://www.legislation.gov.uk/ukpga/1988/50/section/17"  # read 2 December 2026 (up to date to 30 November 2026)
+SRC_HA88_15 = "https://www.legislation.gov.uk/ukpga/1988/50/section/15"  # read 2 December 2026 (up to date to 18 November 2026)
 
 # Landlord register: the 9 regions and their 3-month sign-up windows, read from the GOV.UK guidance
 # (table "region registration periods") on the CHECKED date. Each row: region, first day, last day.
@@ -6517,6 +6518,97 @@ $('tdgo').addEventListener('click',function(){
         "sources": [(SRC_HA88_17, "legislation.gov.uk: Housing Act 1988, section 17"),
                     (SRC_GROUNDS, "GOV.UK: Grounds for possession, guidance for landlords and letting agents (updated 1 May 2026)")],
     },
+    {
+        "path": "subletting-and-assignment-landlord/",
+        "short": "Subletting and swapping tenants",
+        "card": "When a tenant wants to sublet, hand the tenancy to someone else or let part of the home: the term the law puts into every assured periodic tenancy, your consent, and when your own agreement takes over. With a checker.",
+        "title": "Subletting and assigning a tenancy: does the tenant need your consent?",
+        "desc": "For landlords in England: what section 15 of the Housing Act 1988 says about a tenant assigning the tenancy, subletting or parting with possession: the term implied into every assured periodic tenancy, the landlord's consent, why section 19 of the 1927 Act does not apply, and when the agreement's own term or a premium takes over. With a checker.",
+        "h1": "Subletting and assigning: does the tenant need your consent?",
+        "lead": "A tenant may want to sublet a room, let the whole home to someone else, or hand the tenancy over. The law puts a term into every assured periodic tenancy that says they cannot do any of these without your consent, unless your agreement deals with it in its own way. This page sets out what section 15 of the Housing Act 1988 says, with a checker.",
+        "checked": "2 December 2026",
+        "checked_iso": "2026-12-02",
+        "facts": [("Assign, sublet or part with possession", "Only with the landlord's consent"),
+                  ("Section 19 of the 1927 Act", "Does not apply to this term"),
+                  ("Your agreement has its own term", "That term applies instead"),
+                  ("A premium was paid", "The implied term does not apply")],
+        "tool": """
+<h2>Which rule applies to my tenancy?</h2>
+<div class="card">
+<label for="slterm">Does your tenancy agreement (or another document) say whether the tenant may assign, sublet or part with possession?</label>
+<select id="slterm"><option value="no">No, it says nothing about it</option><option value="yes">Yes, it bans it, or allows it, or allows it on conditions</option></select>
+<label for="slprem">Was the tenant asked to pay a premium for the tenancy (a sum on top of rent, such as a fee or a deposit over one-sixth of a year's rent)?</label>
+<select id="slprem"><option value="no">No</option><option value="yes">Yes</option></select>
+<button id="slgo" type="button">Show me</button>
+</div>
+<div id="slout" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+$('slgo').addEventListener('click',function(){
+  var h;
+  if($('slterm').value==='yes'){h='<b>Your agreement\\'s own term applies.</b> Section 15(3) says the implied term does not apply where there is a provision, whether in the tenancy or not, that bans or permits assigning, subletting or parting with possession.';}
+  else if($('slprem').value==='yes'){h='<b>The implied term does not apply.</b> Section 15(3) says it does not apply if a premium is required on the grant or renewal of the tenancy. Get advice on what rules apply instead.';}
+  else{h='<b>The tenant needs your consent.</b> Section 15(1) implies a term that, except with your consent, the tenant shall not assign the tenancy, or sublet or part with possession of all or part of the home. Section 19 of the Landlord and Tenant Act 1927 does not apply to that term.';}
+  $('slout').innerHTML='<div class="result"><p>'+h+'</p><p>Our own summary of section 15 of the Housing Act 1988. Not legal advice.</p></div>';
+  $('slout').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>The term the law puts in</h2>
+<ul>
+<li>Section 15(1) says "it shall be an implied term of every assured tenancy which is a periodic tenancy" that "except with the consent of the landlord, the tenant shall not" "assign the tenancy (in whole or in part)" or "sub-let or part with possession of the whole or any part of the dwelling-house let on the tenancy."</li>
+<li>Since 1 May 2026 private tenancies in England are periodic, so this covers them unless one of the exceptions below applies.</li>
+</ul>
+
+<h2>Your consent</h2>
+<ul>
+<li>Section 15(2) says section 19 of the Landlord and Tenant Act 1927, on "consents to assign not to be unreasonably withheld", "shall not apply to a term which is implied into an assured tenancy by subsection (1) above."</li>
+<li>The section itself sets no test for when you may refuse.</li>
+</ul>
+
+<h2>When your agreement takes over</h2>
+<ul>
+<li>Section 15(3) says the implied term does not apply if "there is a provision (whether contained in the tenancy or not) under which the tenant is prohibited" "(whether absolutely or conditionally) from assigning or sub-letting or parting with possession" "or is permitted (whether absolutely or conditionally) to assign, sub-let or part with possession."</li>
+<li>It also does not apply if "a premium is required to be paid on the grant or renewal of the tenancy." A premium includes "any fine or other like sum", and a deposit "other than one which does not exceed one-sixth of the annual rent".</li>
+<li>legislation.gov.uk shows some words of section 15(3) as removed from 1 May 2026 by the Renters' Rights Act 2025, "for specified purposes".</li>
+</ul>
+
+<h2>If you do say yes</h2>
+<ul>
+<li>A tenant who sublets becomes a landlord to the subtenant. The checks on <a href="../right-to-rent-checks/">right to rent</a> and the rules on <a href="../hmo-licence-landlords/">HMO licences</a> may then matter, depending on who lives there.</li>
+<li>For a lodger in your own home, see <a href="../renting-a-room-to-a-lodger/">renting a room to a lodger</a>.</li>
+</ul>
+
+<h2>Our own tips</h2>
+<ul>
+<li>Read your agreement first: if it has its own clause on subletting, that clause is what counts.</li>
+<li>Give any consent, or refusal, in writing, naming the person and the part of the home.</li>
+<li>A deposit is capped at 5 weeks' rent for most homes (see <a href="../tenancy-deposit-protection-rules/">deposit rules</a>), which is less than one-sixth of a year's rent, so a normal deposit is not a premium. That is our own reading.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "Put any consent to subletting in writing and keep it with your letting papers. The pack's letting checklists help you keep those papers in order.", ["Advert and offers checklist for the ban on bidding wars", "Money before move-in: what you can and cannot take"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>Whether a lodger counts.</b> Section 15 speaks of subletting and parting with possession. It does not mention lodgers, and we have not read a court case on it.</li>
+<li><b>What to do about subletting without consent.</b> Section 15 does not say. Breaking a term of the tenancy is a ground for possession: see <a href="../breach-of-tenancy-eviction/">breach of tenancy</a>.</li>
+</ul>
+""",
+        "faq": [("Can my tenant sublet without my permission?",
+                 "Not under the term section 15 of the Housing Act 1988 puts into every assured periodic tenancy: except with the landlord's consent, the tenant shall not sublet or part with possession of all or part of the home."),
+                ("Do I have to be reasonable about consent to sublet?",
+                 "Section 15(2) says section 19 of the Landlord and Tenant Act 1927, which stops consent being unreasonably withheld, does not apply to the implied term."),
+                ("What if my tenancy agreement has its own subletting clause?",
+                 "Section 15(3) says the implied term does not apply where there is a provision that bans or permits assigning, subletting or parting with possession."),
+                ("Can a tenant hand their tenancy to someone else?",
+                 "That is assigning the tenancy. Under the implied term in section 15 they cannot do it without the landlord's consent."),
+                ("Is a deposit a premium?",
+                 "Section 15(4) says a deposit counts as a premium unless it does not exceed one-sixth of the annual rent.")],
+        "sources": [(SRC_HA88_15, "legislation.gov.uk: Housing Act 1988, section 15")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -6853,7 +6945,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"when-a-tenant-dies-landlord/", "unfair-terms-tenancy-agreement/", "landlord-name-and-address-for-tenants/", "choosing-a-letting-agent/", "overcrowding-rented-home/", "possession-order-court-and-bailiffs/", "landlord-fines-and-banning-orders/", "selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"subletting-and-assignment-landlord/", "when-a-tenant-dies-landlord/", "unfair-terms-tenancy-agreement/", "landlord-name-and-address-for-tenants/", "choosing-a-letting-agent/", "overcrowding-rented-home/", "possession-order-court-and-bailiffs/", "landlord-fines-and-banning-orders/", "selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

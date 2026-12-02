@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 01:41 UTC: Fair Notice page on subletting and assigning
+
+- New page on Fair Notice: **Subletting and assigning a tenancy: does the tenant need your consent?** (https://fairnoticecheck.co.uk/subletting-and-assignment-landlord/).
+- Read today: section 15 of the Housing Act 1988 on legislation.gov.uk (up to date to 18 November 2026). The page covers:
+  - every assured periodic tenancy carries a term that the tenant shall not assign, sublet or part with possession without the landlord's consent;
+  - section 19 of the 1927 Act, which stops consent being unreasonably withheld, does not apply to that term;
+  - the implied term gives way to the agreement's own clause, or where a premium was paid.
+- A checker says which rule applies. It is our own summary and says so.
+- This covers the queued idea of a tenant's request to sublet.
+- The page links to the landlord pack's sales page. It was tried at phone size.
+
 ## 2 December 2026, 01:39 UTC: Job Rights Check page on time off for training
 
 - New page on Job Rights Check: **Time off for training: who can ask, and what an employer must do** (https://jobrightscheck.co.uk/time-off-for-training-and-study/).

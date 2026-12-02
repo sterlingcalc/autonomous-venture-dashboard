@@ -5499,6 +5499,111 @@ $('grgo').addEventListener('click',function(){
                  "The government guidance we read on tenancy fees sets no limit on what a guarantor can be asked to cover.")],
         "sources": [(SRC_FEES, "GOV.UK: Fees you can charge as part of a tenancy")],
     },
+    {
+        "path": "fees-landlords-can-charge/",
+        "short": "Fees",
+        "card": "The payments a landlord may ask for, the late rent fee (2 weeks overdue, 3% above base rate), lost keys, the £50 change fee, and the penalties for a banned fee. With a late fee calculator.",
+        "title": "Fees landlords can charge: permitted payments and the late rent fee",
+        "desc": "For landlords in England: what GOV.UK's guidance on tenancy fees allows: rent, deposits, a holding deposit, £50 for a change the tenant asks for, utilities, default fees for late rent (overdue at least 2 weeks, up to 3% above the Bank of England base rate) and lost keys, and the £5,000 and £30,000 penalties. With a calculator.",
+        "h1": "Fees landlords can charge: what GOV.UK allows",
+        "lead": "A landlord can only ask a tenant for the payments on a short list. Anything else is a prohibited payment, with fines of up to £5,000 for a first breach. GOV.UK's guidance on the fees you can charge sets out the list, the late rent fee and the rules on lost keys. This page sets out what it says, with a late fee calculator.",
+        "checked": "2 December 2026",
+        "checked_iso": "2026-12-02",
+        "facts": [("Late rent fee", "Only after 2 weeks overdue, up to 3% above base rate"),
+                  ("Change to the tenancy", "Up to £50, when the tenant asks"),
+                  ("Lost keys", "Reasonable costs, with written evidence"),
+                  ("Penalty", "Up to £5,000, then up to £30,000")],
+        "tool": """
+<h2>Late rent fee: the most you can charge</h2>
+<div class="card">
+<label for="lfamt">Rent overdue (£)</label>
+<input type="number" id="lfamt" min="0" step="0.01" inputmode="decimal">
+<label for="lfdays">Days overdue</label>
+<input type="number" id="lfdays" min="0" step="1" inputmode="numeric">
+<label for="lfbase">Bank of England base rate on the day (%)</label>
+<input type="number" id="lfbase" min="0" step="0.01" inputmode="decimal">
+<button id="lfgo" type="button">Work it out</button>
+</div>
+<div id="lfout" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+$('lfgo').addEventListener('click',function(){
+  var a=parseFloat($('lfamt').value),d=parseInt($('lfdays').value,10),b=parseFloat($('lfbase').value),o=$('lfout');
+  if(!(a>0)||!(d>=0)||!(b>=0)){o.innerHTML='<div class="result warn"><div class="big">Please fill in all three boxes.</div></div>';return;}
+  if(d<14){o.innerHTML='<div class="result warn"><div class="big">No fee yet</div><p>GOV.UK says rent must be overdue by at least 2 weeks before you can charge a fee.</p></div>';return;}
+  var r=b+3,f=a*r/100*d/365;
+  o.innerHTML='<div class="result"><div class="big">About \\u00a3'+f.toFixed(2)+' at most</div><p>'+r.toFixed(2)+'% a year on \\u00a3'+a.toFixed(2)+' for '+d+' days. GOV.UK says the maximum fee rate is 3 per cent above the base rate, charged only on the amount overdue, and only if the fee is in the tenancy agreement.</p><p>Our own sum, worked out as a yearly rate by the day. It is not legal advice.</p></div>';
+  o.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>Which tenancies</h2>
+<ul>
+<li>GOV.UK says: "It applies in England only." It covers assured periodic tenancies, student accommodation and licences to occupy, such as a lodger in your home.</li>
+<li>It does not cover social housing assured tenancies, shared ownership leases, short-term holiday lets, excluded licences or homes with an annual rent of more than £100,000.</li>
+</ul>
+
+<h2>The payments you can ask for</h2>
+<ul>
+<li>GOV.UK lists: "the rent if you and the tenant have signed the tenancy agreement"; "a refundable tenancy deposit"; "a refundable holding deposit to reserve a property"; "a payment to change the tenancy when requested by the tenant"; "a payment when the tenant does not give the correct amount of notice"; "a payment towards utility bills, communication services and council tax"; "a fee for late payment of rent"; "a fee for replacing a key or security device"; and "a payment of damages for breach of contract".</li>
+<li>It says: "You cannot charge your tenant any payment that is not on this list."</li>
+<li><b>Changing the tenancy.</b> GOV.UK says "you can charge up to £50 for the work involved in updating the agreement."</li>
+<li><b>Deposits and rent in advance.</b> See <a href="../rent-in-advance-rules/">rent in advance and deposits</a> and <a href="../holding-deposit-rules/">holding deposits</a>.</li>
+<li><b>Council tax.</b> It says: "You cannot require a tenant to pay a separate, additional payment for council tax to you directly." See <a href="../council-tax-rented-property/">council tax on a rented home</a>.</li>
+</ul>
+
+<h2>Default fees: late rent and lost keys</h2>
+<ul>
+<li>GOV.UK says: "You can charge the tenant a default fee if this is included in the tenancy agreement." It says you should make the tenant aware of these fees before they sign.</li>
+<li><b>Late rent.</b> It says: "Rent must be overdue by at least 2 weeks before you can charge a fee." It says: "The maximum fee rate is 3 per cent above the Bank of England's base rate." and "You can only charge a fee on the amount that is overdue."</li>
+<li><b>Lost keys.</b> It says: "You must provide evidence in writing to the tenant to show the costs you have incurred are reasonable."</li>
+<li>It says: "You should apply default fees on a case by case basis."</li>
+</ul>
+
+<h2>What you cannot charge</h2>
+<ul>
+<li>GOV.UK says it is a prohibited payment if you require your tenant to take out a loan, pay for insurance or start a contract for a service. Its examples include a professional guarantor service, a deposit replacement product and an inventory service. See <a href="../guarantors-for-tenants/">guarantors</a>.</li>
+<li>It says: "You cannot routinely require a tenant to pay a fee for cleaning." Cleaning costs can only be claimed from the deposit or as damages, supported by evidence.</li>
+<li>It gives examples of fixed charges likely to be unfair, such as a "£25 fixed penalty charge for any letters, emails or phone calls used to chase rent arrears that are 7 days or more overdue" and "a fixed £50 charge for a missed appointment with a contractor."</li>
+</ul>
+
+<h2>If a banned fee is taken</h2>
+<ul>
+<li>GOV.UK says the tenant can report you if you do not return the fee, and: "Your tenant can also apply to the First-tier Tribunal who can order you to return the fee."</li>
+<li>It says: "For the first occasion the maximum penalty is up to £5,000." For a further breach within 5 years it says a penalty of up to £30,000 or prosecution.</li>
+</ul>
+
+<h2>Our own tips</h2>
+<ul>
+<li>Put any default fees in the tenancy agreement and point them out before signing.</li>
+<li>Keep the receipt for any key you replace.</li>
+<li>Write down the date rent fell due and the date it was paid, so the 2 weeks can be shown.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "Charging a late fee means knowing exactly what is overdue and since when. The pack's arrears log keeps that record, and the money before move-in sheet lists what you can and cannot take.", ["Arrears log in Excel that works out the 3 months' rent test for you", "Money before move-in: what you can and cannot take"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>Today's base rate.</b> The guidance does not give it. Use the Bank of England's rate on the day.</li>
+<li><b>How the fee is worked out by the day.</b> It gives the yearly rate only. Our calculator spreads it by the day: that is our own reading.</li>
+<li><b>A time limit for returning a banned fee.</b> The guidance we read does not give one.</li>
+</ul>
+""",
+        "faq": [("Can a landlord charge a late rent fee?",
+                 "Yes, if it is in the tenancy agreement. GOV.UK says rent must be overdue by at least 2 weeks, and the maximum fee rate is 3 per cent above the Bank of England's base rate, charged only on the amount overdue."),
+                ("Can a landlord charge for a lost key?",
+                 "Yes, if the fee is in the tenancy agreement. GOV.UK says you must give the tenant evidence in writing that the costs you incurred are reasonable."),
+                ("How much can a landlord charge to change a tenancy?",
+                 "GOV.UK says up to £50 for the work involved in updating the agreement, when the tenant asks for the change."),
+                ("Can a landlord charge for cleaning?",
+                 "GOV.UK says you cannot routinely require a tenant to pay a fee for cleaning. Costs can be claimed from the deposit or as damages, with evidence."),
+                ("What is the fine for charging a banned fee?",
+                 "GOV.UK says up to £5,000 for a first breach, and up to £30,000 or prosecution for a further breach within 5 years.")],
+        "sources": [(SRC_FEES, "GOV.UK: Fees you can charge as part of a tenancy")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -5835,7 +5940,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

@@ -4,6 +4,19 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 00:54 UTC: Fair Notice page on fees landlords can charge
+
+- New page on Fair Notice: **Fees landlords can charge: permitted payments and the late rent fee** (https://fairnoticecheck.co.uk/fees-landlords-can-charge/).
+- Every fact was read today in GOV.UK's guidance "Fees you can charge as part of a tenancy" (last updated 12 November 2026). It covers:
+  - which tenancies the rules cover, and the nine payments a landlord may ask for;
+  - up to £50 for a change the tenant asks for;
+  - the late rent fee: rent at least 2 weeks overdue, at most 3% above the Bank of England base rate, charged only on the amount overdue;
+  - written evidence for a lost key;
+  - cleaning, and fixed charges likely to be unfair;
+  - fines of up to £5,000, then up to £30,000.
+- A calculator shows the most a late rent fee can be. It asks for the base rate on the day and is marked as our own sum.
+- The page links to the landlord pack's sales page. It was tried at phone size.
+
 ## 2 December 2026, 00:52 UTC: Job Rights Check page on agency workers
 
 - New page on Job Rights Check: **Using agency workers: what a small employer must give them** (https://jobrightscheck.co.uk/agency-workers-for-employers/).

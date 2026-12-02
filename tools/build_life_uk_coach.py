@@ -334,7 +334,7 @@ def build():
 <li><b>Book only on GOV.UK.</b> It is the only official booking service. <a href="{GOV}" rel="noopener">Book the Life in the UK test on GOV.UK</a>.</li>
 <li><b>You are only tested on the official handbook.</b> Read it. Practice tests like ours help you check what you remember, but they do not replace the book.</li>
 </ul>
-<p><a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
+<p><a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
 <h2>Common questions</h2>
 """ + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in faq)
     page("", "Life in the UK Test Practice 2027: free tests with explanations | Life UK Coach",
@@ -443,6 +443,7 @@ def build():
 <li>You cannot bring children or other family members into the centre.</li>
 <li>If you bring the wrong ID or refuse to have your photo taken, you cannot take the test and you do not get a refund.</li>
 </ul>
+<p><a href="../what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day, with a checklist</a>.</p>
 <h2>If you pass</h2>
 <p>You get a "unique reference number". You need it for your citizenship or settlement application, and the Home Office uses it to check that you passed.</p>
 <h2>If you fail</h2>
@@ -580,13 +581,76 @@ def build():
 <h3>Can someone else book for me?</h3>
 <p>GOV.UK's page does not say. Whoever types the booking, the name must match your ID exactly, and you must bring that same ID on the day.</p>
 <h3>Which ID do I bring on the day?</h3>
-<p>The same ID you used to book. <a href="../how-the-life-in-the-uk-test-works/">How the test works, and what happens on the day</a>.</p>
+<p>The same ID you used to book, and the original. <a href="../what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a>.</p>
 <h3>What if I fail?</h3>
 <p>You can book again, and you pay again. <a href="../what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail</a>.</p>
 <h2 id="sources">Official page this guide is based on</h2>
 <ul><li><a href="{GOV}" rel="noopener">Life in the UK Test, GOV.UK</a> (the booking part of the guide, read on {CHECKED})</li></ul>"""
     page("how-to-book-the-life-in-the-uk-test/", "How to Book the Life in the UK Test: step by step, ID and cost | Life UK Coach",
          "Book the Life in the UK test on GOV.UK only: £50, at least 3 days ahead. What to have ready, which ID is accepted, the eVisa share code and the name rule.", body)
+
+    # ----- What to bring on the day -----
+    body = f"""<h1>What to bring to the Life in the UK test</h1>
+<p class="lead">One thing matters more than anything else: the same ID you used to book, and it must be the original. Every fact on this page was read on GOV.UK on {CHECKED}.</p>
+<h2>The short answer</h2>
+<ul>
+<li><b>Bring the same ID that you used to book the test.</b></li>
+<li>It must be <b>your original ID, not a copy or a screenshot</b>.</li>
+<li>Your <b>photo is taken on the day</b> to confirm your ID.</li>
+<li>You <b>cannot bring children or other family members</b> with you to the centre.</li>
+</ul>
+<h2>The ID rule, in GOV.UK's words</h2>
+<p>GOV.UK says: "You must bring the same ID that you used to book the test. This must be your original ID, not a copy or screenshot."</p>
+<p>So if you booked with your passport, bring that passport. A different document, even a valid one, is not "the same ID". A photo of your passport on your phone is not accepted either.</p>
+<p class="note"><b>If you get this wrong, you lose the £50.</b> GOV.UK says: "You will not be able to take the test and you will not get a refund if you do not bring the correct ID or if you refuse to have your photo taken."</p>
+<h2>If you booked with an eVisa share code</h2>
+<p>GOV.UK says people with an eVisa should use a share code to book. Its page does not say what to bring to the centre in that case. Do not guess: read your booking confirmation, and if it is not clear, ask the Life in the UK Test Helpline before the day (telephone 0800 015 4245, Monday to Friday, 8am to 8pm).</p>
+<h2>Your photo is taken</h2>
+<p>GOV.UK says your photo will be taken on the day to confirm your ID. If you refuse, you cannot take the test and you do not get your money back. GOV.UK also says you must use ID with a photo that looks like you.</p>
+<h2>Come on your own</h2>
+<p>GOV.UK says: "You cannot bring children or other family members with you to the centre." If you have children, arrange for someone to look after them before the day.</p>
+<h2>Do not be late</h2>
+<p>GOV.UK lists the cases where you cannot ask for a refund. Being late is one of them. So are being ill, bringing the wrong ID, not bringing the right documents and refusing to have your photo taken. GOV.UK's page does not say how early to arrive: your booking confirmation gives your time.</p>
+<h2>A checklist for the night before</h2>
+<p>This list is our own, made from the rules above. It is not GOV.UK's.</p>
+<ol>
+<li>Put the ID you booked with by the door. The original, not a copy.</li>
+<li>Check the name on your booking against the name on that ID, letter for letter. If they differ, ring the helpline before the day.</li>
+<li>Check that the ID has not run out since you booked.</li>
+<li>Read your booking confirmation again for the centre's address and your time.</li>
+<li>Plan the journey so you arrive with time to spare.</li>
+<li>Arrange childcare if you need it. Nobody can come in with you.</li>
+<li>Do one last practice test, then stop and sleep.</li>
+</ol>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Do a free practice test now</a></p>
+{pack_box("../")}
+<h2>If you cannot go on the day</h2>
+<p>GOV.UK says you get a refund if you cancel at least 3 days (72 hours) before the test. You do not get one if you cancel or rearrange within 3 days. You cancel by signing in to your Life in the UK account, choosing "Confirmed tests" and then "Cancel tests".</p>
+<h2>If you need extra help at the centre</h2>
+<p>GOV.UK says you can make special requests when you book, for example if you have a disability and need extra equipment or help getting into the centre. Ask when you book, not on the day.</p>
+<h2>What happens in the test room</h2>
+<p>You have 45 minutes to answer 24 questions. You must score 75% or more to pass, which is 18 right answers out of 24. If you pass you get a "unique reference number", which you need for your citizenship or settlement application. <a href="../how-the-life-in-the-uk-test-works/">How the test works</a>.</p>
+<h2>Questions people ask</h2>
+<h3>Can I show a photo of my ID on my phone?</h3>
+<p>No. GOV.UK says it must be "your original ID, not a copy or screenshot".</p>
+<h3>Can I bring a different ID from the one I booked with?</h3>
+<p>No. GOV.UK says you must bring "the same ID that you used to book the test".</p>
+<h3>Can my husband, wife or child wait with me?</h3>
+<p>GOV.UK says you cannot bring children or other family members with you to the centre.</p>
+<h3>Do I need to bring proof of my address?</h3>
+<p>GOV.UK's page lists only the ID you booked with under "What to bring to your test". Read your booking confirmation in case it asks for anything else.</p>
+<h3>Can I bring my phone, notes or the handbook into the test?</h3>
+<p>GOV.UK's page does not say. The test centre staff will tell you what to do with your things on the day.</p>
+<h3>Will I get my money back if I am ill on the day?</h3>
+<p>No. GOV.UK lists being ill among the cases where you cannot ask for a refund. If you know 3 days ahead that you cannot go, cancel and you are refunded.</p>
+<h3>What if the test centre cancels?</h3>
+<p>GOV.UK says you can ask for a refund if the test centre cancels the test, and that you must ask within 3 months of the test date.</p>
+<h3>What if I fail?</h3>
+<p>You can book again, and you pay again. <a href="../what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail</a>.</p>
+<h2 id="sources">Official page this guide is based on</h2>
+<ul><li><a href="{GOV}" rel="noopener">Life in the UK Test, GOV.UK</a> (all three parts of the guide, read on {CHECKED})</li></ul>"""
+    page("what-to-bring-to-the-life-in-the-uk-test/", "What to Bring to the Life in the UK Test: ID and rules on the day | Life UK Coach",
+         "Bring the same ID you booked with, the original, not a copy or screenshot. Your photo is taken, no family in the centre, and no refund for the wrong ID.", body)
 
     # ----- Pass Pack sales page -----
     seller = SHOPCFG.get("_seller") or {}

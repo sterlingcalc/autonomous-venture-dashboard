@@ -3106,7 +3106,7 @@
     }
   ],
   "sales": {
-    "last_updated": "2026-12-02T16:55:50Z",
+    "last_updated": "2026-12-02T17:04:23Z",
     "currency": "GBP",
     "today": {
       "total": 0,
@@ -3166,7 +3166,7 @@
         "id": "stripe-life-uk-coach",
         "name": "Stripe",
         "venture": "Life UK Coach",
-        "status": "not_set_up",
+        "status": "connected",
         "note": "",
         "today": {
           "total": 0,

@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 00:28 UTC: Google had not read the newer pages, so the page lists were sent again
+
+- **Found in your browser (Search Console):** Google had last read Fair Notice's page list on 30 November (20 pages) and Job Rights Check's the same day (17 pages). About 80 pages added since then were unknown to it.
+- **Put right:** pressed Submit on each site's page list again. Google read them the same minute: Fair Notice 50 pages, Job Rights Check 69, Host Rules Check 35. Venue Duty Check's list was sent again and still shows "Couldn't fetch".
+- "Request indexing" still answered "Quota Exceeded" (one try). The queue says to try again from 09:00 UTC, and to send the page lists again once a day.
+- **Adverts, first day:** both campaigns show "Eligible (Learning)" in the lab's Google Ads account: 0 clicks, £0.00 cost. No buy press. Nothing to pause.
+- Money: nothing in or out. Lab capital left £487.40. The ledger and the state file agree.
+
 ## 2 December 2026, 00:22 UTC: upkeep
 
 - Read the four newest pages through as plain text: nothing broken.

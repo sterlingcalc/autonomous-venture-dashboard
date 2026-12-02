@@ -538,6 +538,7 @@ ALL_PAGES = [
     ("managing-staff-holiday-requests/", "Managing staff holiday requests: notice, refusing and carrying over"),
     ("lay-offs-and-short-time-working/", "Lay-offs and short-time working: the rules for small employers"),
     ("tupe-for-small-employers/", "TUPE for small employers: buying or selling a business with staff"),
+    ("employing-young-workers-and-children/", "Employing school-age children and young workers: the rules for small employers"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -6116,6 +6117,114 @@ guide("tupe-for-small-employers/",
                     f'<a href="{SRC["govuk_tupe_contracts"]}" rel="noopener">employment contracts</a> and '
                     f'<a href="{SRC["govuk_tupe_info"]}" rel="noopener">information about employees</a>. Checked on {TU_CHECKED}.</p>'))
 
+
+# ----- Guide: employing school-age children and young workers -----
+# Facts: GOV.UK "Child employment" (four pages), read at about 00:02 UTC on 2 December 2026, and the under-18 hours,
+# breaks and rest already held under working_hours in facts.json (GOV.UK, read 1 December 2026). The under-18
+# minimum wage comes from minimum_wage in facts.json. Local bylaws can differ: the tool says so.
+YW_CHECKED = "2 December 2026"
+YW_JS = """
+(function(){
+var $=function(i){return document.getElementById(i);};
+$('ywgo').addEventListener('click',function(){
+  var a=$('ywage').value,t=$('ywterm').value,out=$('ywout'),h=[],big;
+  if(a==='13'){big='Only where the council allows it';h.push('GOV.UK says that in some council areas children can work part-time from 13. Check the council\\'s bylaws for the hours.');}
+  else if(t==='term'){big='Up to 12 hours a week';h.push('GOV.UK says term time is a maximum of 12 hours a week, with a maximum of 2 hours on school days and Sundays.');h.push('Saturdays: up to '+(a==='14'?'5':'8')+' hours, says GOV.UK.');}
+  else{var w=a==='14'?25:35,d=a==='14'?5:8;big='Up to '+w+' hours a week';h.push('GOV.UK says that in school holidays '+(a==='14'?'14-year-olds':'15 to 16-year-olds')+' can work up to '+w+' hours a week: '+d+' hours on weekdays and Saturdays, and 2 on Sundays.');}
+  h.push('Never before 7am or after 7pm, never during school hours, and a break of at least 1 hour after 4 hours, says GOV.UK.');
+  h.push('Most councils want a child employment permit first. Local bylaws can be stricter. Our own summary.');
+  out.innerHTML='<div class="result"><div class="big">'+big+'</div><ul><li>'+h.join('</li><li>')+'</li></ul></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+"""
+YWH = facts["working_hours"]
+g_yw = f"""
+<h1>Employing school-age children and young workers: the rules for small employers</h1>
+<p class="lead">Taking on a 14-year-old for a Saturday job, or a 16-year-old after school, comes with its own rules: fewer hours, set times, a council permit for school-age children, and the youth minimum wage once they leave school. This page sets out what GOV.UK says, with a tool for children's hours. Council bylaws can add more.</p>
+<dl class="facts">
+<div><dt>Youngest</dt><dd>14, or 13 in some council areas</dd></div>
+<div><dt>Term time</dt><dd>Up to 12 hours a week for school-age children</dd></div>
+<div><dt>Permit</dt><dd>Most councils want one before a child starts</dd></div>
+<div><dt>Under 18 pay</dt><dd>{U18} an hour, once past school leaving age</dd></div>
+</dl>
+{shop.try_line(SITE_ID, "../")}
+
+<h2>School-age children</h2>
+<ul>
+<li><b>Age.</b> GOV.UK says: "Children can work part-time from the age of 14." It says that in some council areas they can start at 13, and that they can only start full-time work once they reach the minimum school leaving age.</li>
+<li><b>Term time.</b> It says: "During term time, children can only work a maximum of 12 hours a week." That includes a maximum of 2 hours on school days and Sundays, and on Saturdays 5 hours at 14 or 8 hours at 15 to 16.</li>
+<li><b>School holidays.</b> It says 14-year-olds can work up to 25 hours a week, and 15 to 16-year-olds up to 35 hours a week.</li>
+<li><b>Not allowed.</b> It lists: during school hours, before 7am or after 7pm, more than 1 hour before school unless local bylaws allow it, more than 4 hours without a break of at least 1 hour, and without a 2-week break from any work during the school holidays in each calendar year.</li>
+<li><b>Jobs.</b> It says: "Local bylaws list the jobs that children cannot do." It says they cannot work in places like a factory or industrial site, unless as part of work experience, or in any work that may be harmful to their health, well-being or education.</li>
+<li><b>Pay.</b> It says: "School-aged children are not entitled to the National Minimum Wage."</li>
+</ul>
+
+<div class="card" id="yw-tool">
+<h2 style="margin-top:0">How many hours can a school-age child work?</h2>
+<label for="ywage">Age</label>
+<select id="ywage"><option value="14">14</option><option value="15">15 or 16, still of school age</option><option value="13">13</option></select>
+<label for="ywterm">When</label>
+<select id="ywterm"><option value="term">Term time</option><option value="hol">School holidays</option></select>
+<button id="ywgo" type="button">Show the hours</button>
+<div id="ywout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h2>The council permit</h2>
+<ul>
+<li>GOV.UK says: "Most local councils say that businesses intending to employ school-aged children must apply for a child employment permit before they can be employed." It says to contact the council's education department or education welfare service.</li>
+<li>It says children on work experience arranged by their school do not need a permit.</li>
+</ul>
+
+<h2>Young workers aged 16 and 17</h2>
+<ul>
+<li><b>Pay.</b> Once past school leaving age, the minimum wage for under 18s is {U18} an hour now, and {NU18} from {MW_NEXT["label"]}. See the <a href="../minimum-wage-checker/">minimum wage checker</a>.</li>
+<li><b>Hours.</b> GOV.UK says: "If you're under 18, you cannot work more than 8 hours a day or 40 hours a week." It says their hours cannot be averaged out.</li>
+<li><b>Breaks and rest.</b> GOV.UK says young workers get a 30 minute rest break if they work more than 4.5 hours, daily rest of 12 hours, and weekly rest of 48 hours. They usually cannot work between 10pm and 6am. See <a href="../working-hours-and-rest-breaks/">working hours and rest breaks</a>.</li>
+<li><b>Education in England.</b> GOV.UK says: "In England, a young person must be in part-time education or training until they're 18."</li>
+</ul>
+
+<h2>Our own checklist</h2>
+<p>No official page gives these steps. They are our own suggestions.</p>
+<ol>
+<li>Check the council's bylaws and apply for a permit before a school-age child starts.</li>
+<li>Write down the agreed hours, and keep a weekly record of hours worked.</li>
+<li>Diary each birthday that changes the rules or the pay rate.</li>
+<li>Give a young worker a written statement on day one, like anyone else.</li>
+</ol>
+
+{shop.writing(SITE_ID, "../", "GOV.UK sets hours by age, and the pay rate changes when a young worker passes school leaving age. The kit's staff tracker keeps each start date in one place, and its probation plan sets out what you expect from a new starter.", ["Staff start dates tracker in Excel: who is protected, and from when", "Probation plan for a new starter"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>Your council's bylaws.</b> Each council sets its own list of banned jobs and permit rules.</li>
+<li><b>How long a permit takes.</b> Ask the council.</li>
+</ul>
+"""
+faq_yw = [
+    ("What age can a child start a part-time job?",
+     "GOV.UK says children can work part-time from 14, and from 13 in some council areas."),
+    ("How many hours can a 14-year-old work?",
+     "GOV.UK says up to 12 hours a week in term time, with no more than 2 hours on school days and Sundays and 5 on Saturdays, and up to 25 hours a week in the school holidays."),
+    ("Does an employer need a permit to employ a child?",
+     "GOV.UK says most councils require businesses to apply for a child employment permit before a school-aged child starts work."),
+    ("Do school-age children get the minimum wage?",
+     "No. GOV.UK says school-aged children are not entitled to the National Minimum Wage. Young workers aged 16 to 17 past school leaving age are."),
+    ("How many hours can a 16 or 17-year-old work?",
+     "GOV.UK says under 18s cannot work more than 8 hours a day or 40 hours a week, and their hours cannot be averaged."),
+]
+guide("employing-young-workers-and-children/",
+      "Employing school-age children and young workers: the rules for small employers",
+      "For small employers: what GOV.UK says about employing school-age children (ages, term-time and holiday hours, times, breaks, permits) and young workers aged 16 and 17 (pay, hours, breaks and rest). With an hours tool.",
+      g_yw, faq_yw, [], YW_JS, checked=YW_CHECKED,
+      sources_html=(f'<p>Sources: GOV.UK on <a href="{SRC["govuk_child"]}" rel="noopener">child employment</a>, '
+                    f'<a href="{SRC["govuk_child_restrict"]}" rel="noopener">restrictions</a>, '
+                    f'<a href="{SRC["govuk_child_permits"]}" rel="noopener">council permits</a> and '
+                    f'<a href="{SRC["govuk_child_pay"]}" rel="noopener">paying children and young people</a>; GOV.UK on '
+                    f'<a href="{SRC["govuk_wh"]}" rel="noopener">maximum weekly working hours</a> and '
+                    f'<a href="{SRC["govuk_rest_young"]}" rel="noopener">rest breaks for young workers</a>. Checked on {YW_CHECKED}.</p>'))
+
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
 # procedures, three parts of the Acas step-by-step guide, the Acas pages about the updated Code, and four GOV.UK pages.
@@ -11548,6 +11657,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="employing-young-workers-and-children/"><b>Employing children and young workers</b>For small employers: ages, hours in term time and holidays, council permits, and pay and hours at 16 and 17. With a tool.</a>
 <a href="tupe-for-small-employers/"><b>TUPE for small employers</b>Buying or selling a business with staff: who transfers, consulting, the 28-day staff information and changing terms. With a tool.</a>
 <a href="lay-offs-and-short-time-working/"><b>Lay-offs and short-time working</b>For small employers: when it is allowed, guarantee pay of up to £41 a day, and redundancy claims. With a tool.</a>
 <a href="managing-staff-holiday-requests/"><b>Staff holiday requests</b>For small employers: notice to ask and to refuse, setting holiday at Christmas, carrying over and leaving. With a tool.</a>

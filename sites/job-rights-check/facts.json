@@ -2164,6 +2164,26 @@
       "url": "https://www.gov.uk/transfers-takeovers/information-about-employees-during-transfers",
       "name": "GOV.UK: TUPE, information about employees",
       "page_date": "No date shown on the page"
+    },
+    "govuk_child": {
+      "url": "https://www.gov.uk/child-employment",
+      "name": "GOV.UK: child employment, minimum ages",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_child_restrict": {
+      "url": "https://www.gov.uk/child-employment/restrictions-on-child-employment",
+      "name": "GOV.UK: child employment, restrictions",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_child_permits": {
+      "url": "https://www.gov.uk/child-employment/local-council-rules-for-child-employment-permits",
+      "name": "GOV.UK: child employment, local council permits",
+      "page_date": "No date shown on the page"
+    },
+    "govuk_child_pay": {
+      "url": "https://www.gov.uk/child-employment/paying",
+      "name": "GOV.UK: child employment, paying children and young people",
+      "page_date": "No date shown on the page"
     }
   },
   "unfair_dismissal": {

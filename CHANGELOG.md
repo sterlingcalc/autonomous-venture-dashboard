@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2 Dec 2026, 00:00 UTC: Job Rights Check page on employing children and young workers
+
+- **New page for small employers:** [Employing school-age children and young workers](https://jobrightscheck.co.uk/employing-young-workers-and-children/). GOV.UK's child employment pages were read today: the minimum ages, hours in term time and school holidays, the times and breaks, council permits, and no minimum wage for school-age children. The under-18 hours, breaks and pay come from figures already on the site.
+- A free tool shows a child's hours by age, for term time or the holidays. The page says council bylaws can differ. Our checklist is marked as ours.
+- Linked from the home page and every page's list. Proofread and tried at phone size.
+- Next for Job Rights Check: handling a flexible working request, for small employers.
+
 ## 1 Dec 2026, 23:58 UTC: Fair Notice page on renting to tenants with children or on benefits
 
 - **New page for landlords and agents:** [Tenants with children or on benefits](https://fairnoticecheck.co.uk/renting-to-tenants-with-children-or-on-benefits/). The government's guide to the Renters' Rights Act and its roadmap were read today: the ban on discriminating against renters with children or on benefits in England, "No DSS" adverts, what landlords can still check, mortgage and insurance terms, fines of up to £7,000 and the 1 May 2026 start.

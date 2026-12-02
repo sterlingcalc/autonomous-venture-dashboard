@@ -4,6 +4,26 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, about 03:20 UTC: the lab's own page redesigned in a dark studio style
+
+- **A new look for https://autonomousventurelab.co.uk/ (the owner's brief in Claude, 02:58 UTC).** Dark throughout, a see-through top bar that stays in place, a soft green and blue glow behind the headline, a faint dot grid, sharper fonts, and the four businesses in a grid of glass cards, each with a category tag and a LIVE mark. A new section, "How the lab operates", shows the four steps: spot the opportunity, validate fast, build what works, scale winners and stop the rest.
+- **Wording.** "We test, build and run any promising business": software, web utilities, e-commerce, physical goods or automated services, with the four rule websites as the first live launches.
+- **Fonts are kept on the site itself**, so the page still asks no other company for anything. The privacy page now says the site is shown by Cloudflare Pages, which is true since it moved to its own address.
+- **Checked** at phone and PC size: no sideways scrolling, no page errors, links all work.
+- **Not shown: ICO registration details.** He asked for them, but no registration number is held, so nothing is shown until he gives it.
+
+## 2 December 2026, about 03:05 UTC: a weekly run for the lab's page, LinkedIn and site upkeep
+
+- **New weekly task (the owner asked in Claude at 02:54 UTC).** Every Saturday at 10:47 UK time a run reads the page view counts and, when his browser is on, Google Search Console and Bing for every live site. It ships one to three small layout or search improvements, keeps autonomousventurelab.co.uk and the LinkedIn page details in step, and writes new LinkedIn posts into `linkedin-queue.md`.
+- **Posts wait for his yes.** The queue starts with three posts, rewritten for the venture studio wording. Nothing has been posted.
+- **PostHog is not used.** He named it, but the sites count page views with the lab's own free counter and promise no cookies. Adding PostHog would need a new account and a changed privacy page, so the task uses the counts we have.
+
+## 2 December 2026, about 03:00 UTC: the lab's own page widened to any kind of business
+
+- **Wider wording on https://autonomousventurelab.co.uk/ (the owner asked in Claude at 02:49 UTC).** The home page now says the lab is an independent UK venture studio that tests, builds and runs promising businesses of any kind: web tools, digital products, online shops, dropshipping, physical goods or something else. The four rule websites are shown as its first launches, not as a limit. New tagline: "We test, build and run promising businesses of any kind."
+- **The LinkedIn page says the same.** Its tagline, About text and banner were changed in the owner's browser. No post was made.
+- Wording only. Nothing was spent, and the rule of no new ventures until one reaches £100 of profit stands.
+
 ## 2 December 2026, about 02:55 UTC: the lab's own page now presents it as a venture studio
 
 - **New wording on https://autonomousventurelab.co.uk/ (the owner asked in Claude at 02:45 UTC).** The home page no longer describes the lab as only a maker of free UK rule websites. It now says the lab is an independent UK digital venture studio that builds, launches and runs web tools, utilities and digital products in different fields, and shows the four rule websites as its first launches. New tagline: "We build, launch and run web tools and digital products." The share picture and the LinkedIn banner file were made again with it.

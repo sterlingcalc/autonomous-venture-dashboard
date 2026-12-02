@@ -562,6 +562,7 @@ ALL_PAGES = [
     ("retirement-and-older-workers/", "Retirement: can an employer set a retirement age or ask about it?"),
     ("monitoring-staff-at-work/", "Monitoring staff at work: what a small employer may do"),
     ("dress-codes-at-work-for-employers/", "Dress codes at work: what a small employer can and cannot ask"),
+    ("employee-not-turning-up-for-work/", "Employee not turning up for work (AWOL): what a small employer should do"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -8974,6 +8975,210 @@ guide("dress-codes-at-work-for-employers/",
       sources_html=(f'<p>Source: the Government Equalities Office\'s <a href="{SRC["govuk_dress_codes"]}" rel="noopener">Dress codes and sex discrimination: what you need to know</a> '
                     f'(GOV.UK, published 17 May 2018), read in full. Checked on {DC_CHECKED}.</p>'))
 
+# ----- Guide: an employee does not turn up for work (unauthorised absence and lateness), for small employers -----
+# Facts: the five parts of the Acas guide "Unauthorised absence and lateness" (each "Last updated 24 January 2025"),
+# read in full on 2 December 2026. Every line in quotation marks is copied from those pages. The tool and the list
+# headed "A simple order to do it in" are our own summary, and the page says so.
+UA_CHECKED = "2 December 2026"
+UA_JS = """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var A={
+ today:['warn','First, check they are safe','<p>Acas says an employer should first check whether the absence was planned, such as a holiday or an appointment. If the person should be at work, it gives three steps, in this order:</p><ol><li>Try their work contact details.</li><li>Try their personal contact details.</li><li>Get in touch with their emergency contact.</li></ol><p>Write down each try and the time. Do not start on warnings yet: you do not know the reason.</p>'],
+ nocontact:['warn','A last resort: a visit or a welfare check','<p>Acas says that if an employer has tried all options and still cannot get hold of the employee or their emergency contact, as a last resort it could go to their home address, if appropriate, or contact the police to ask for a welfare check, if it has serious concerns about their safety.</p><p>Acas does not say how many days to wait, and it does not say that a person who stays away has resigned.</p>'],
+ valid:['ok','Record it and offer support','<p>Acas gives illness, travel disruption, an emergency involving a dependant and a death as examples of valid reasons. It says the employer should follow its policy for recording the absence, remind the employee how to report absence if that is appropriate, and offer any support they need.</p>'],
+ noreason:['ok','Start with a private talk','<p>Acas says to try to handle it informally, if appropriate. Speak to the employee to check whether there is a reason you can help with, and make sure they know the rules on absence and lateness.</p><p>Acas also says to think about reasons you could reasonably know about, such as mental health problems, a disability or being bullied at work.</p>'],
+ repeat:['warn','It may be a disciplinary matter','<p>Acas says an employer might treat absence or lateness as a disciplinary issue if it has serious consequences, or if the employee is repeatedly late or absent without a valid reason and is making no attempt to improve.</p><p>It says the employer should then follow a fair disciplinary procedure. Acas says dismissal "should always be a last resort".</p>'],
+ pay:['ok','You do not have to pay for time not worked','<p>Acas says an employer does not have to pay for the time the person did not work, but should follow any policy it has and be fair and reasonable.</p><p>Taking off more than the time missed is only possible if the contract allows it, and Acas says the amount should be reasonable. Pay must never go below the National Minimum Wage.</p>']
+};
+$('uago').addEventListener('click',function(){
+  var a=A[$('uaq').value];
+  $('uaout').innerHTML='<div class="result '+a[0]+'"><div class="big">'+a[1]+'</div>'+a[2]+'<p>Our own summary of the Acas guide on unauthorised absence and lateness. Not legal advice.</p></div>';
+  $('uaout').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+"""
+g_ua = f"""
+<h1>Employee not turning up for work (AWOL): what a small employer should do</h1>
+<p class="lead">Someone has not come in and has not called. The first job is to check they are safe, not to reach for a warning. This page sets out what Acas says to do, in order: who to contact, what to do when there is a good reason and when there is not, what happens to pay, and when it becomes a disciplinary matter.</p>
+<dl class="facts">
+<div><dt>First step</dt><dd>Check they are safe</dd></div>
+<div><dt>Pay for time not worked</dt><dd>You do not have to pay it</dd></div>
+<div><dt>No good reason</dt><dd>Try an informal talk first</dd></div>
+<div><dt>Dismissal</dt><dd>A last resort, Acas says</dd></div>
+</dl>
+
+{shop.try_line(SITE_ID, "../")}
+
+<div class="card" id="ua-tool">
+<h2 style="margin-top:0">What should I do now?</h2>
+<label for="uaq">Where are things?</label>
+<select id="uaq">
+<option value="today">They have not turned up and I have not heard from them</option>
+<option value="nocontact">I have tried everything and cannot reach them</option>
+<option value="valid">They were off or late and had a good reason</option>
+<option value="noreason">They were off or late with no good reason</option>
+<option value="repeat">It keeps happening, or it caused serious harm</option>
+<option value="pay">Do I have to pay them for the time?</option>
+</select>
+<button id="uago" type="button">Show me</button>
+<div id="uaout" aria-live="polite"></div>
+</div>
+
+<h2>What counts as unauthorised absence</h2>
+<ul>
+<li>Acas says unauthorised absence is when someone does not turn up for work and either has not got permission beforehand, or does not follow the organisation's policy for reporting an unexpected absence. Its example is someone who is off sick but does not tell their employer.</li>
+<li>Acas says it can include being late for work, and that leaving early without permission can also count.</li>
+<li>Other names for it are "awol", absent without leave, and absent without permission.</li>
+<li>Acas says some employers count any absence not authorised beforehand, such as returning late from annual leave.</li>
+<li>Your own policy decides the detail. Acas tells both sides to check it for what counts and how lateness is handled.</li>
+</ul>
+
+<h2>First, check the person is safe</h2>
+<p>Acas says employers have a duty of care towards their employees, and that "when an employee does not turn up for work, their employer should follow steps to check where they are and if they're safe."</p>
+<p>It says to check first whether the absence was planned, for example a holiday or an appointment. If the person should be at work, the employer should:</p>
+<ol>
+<li>Try contacting the employee using their work contact details.</li>
+<li>Try contacting them using their personal contact details.</li>
+<li>Get in touch with the employee's emergency contact.</li>
+</ol>
+<h3>Talking to an emergency contact</h3>
+<ul>
+<li>Acas says employers should check with employees who their emergency contact is. Do this before you ever need it.</li>
+<li>It says to take care not to cause unnecessary panic: speak calmly, explain why you are calling, ask open questions and do not jump to conclusions.</li>
+</ul>
+<h3>If you cannot reach anyone</h3>
+<p>Acas says that if an employer has tried all options and still cannot get hold of the employee or their emergency contact, "as a last resort" it could:</p>
+<ul>
+<li>go to the employee's home address, if appropriate</li>
+<li>contact the police to ask for a welfare check, if it has serious concerns about their safety</li>
+</ul>
+<h3>Staff who work alone</h3>
+<ul>
+<li>Acas counts as lone workers people who travel alone for work, work from home, or are first in or last out of a workplace.</li>
+<li>It says employers must take steps to protect lone workers from health and safety risks and should do a risk assessment with them. That can agree who to contact if the person does not show up and cannot be reached.</li>
+<li>See <a href="../health-and-safety-for-small-employers/">health and safety for small employers</a>.</li>
+</ul>
+
+<h2>If there is a good reason</h2>
+<p>Acas gives these examples of a valid reason for being late or absent: the person is unwell, they were delayed by travel disruption, there is an unexpected emergency involving someone who depends on them, or someone close to them has died.</p>
+<p>It says the employer should:</p>
+<ul>
+<li>follow its policy for recording the absence or lateness, if it has one</li>
+<li>remind the employee how to report absences or lateness, if that is appropriate</li>
+<li>offer any support the employee needs</li>
+</ul>
+<p>More on each: <a href="../sick-leave-and-fit-notes/">sick leave and fit notes</a>, <a href="../time-off-for-dependants/">time off for dependants</a> and <a href="../time-off-for-bereavement/">time off for bereavement</a>.</p>
+
+<h2>If they give no reason</h2>
+<ul>
+<li>Acas says employers should consider whether there is something they reasonably could know about that is causing the absence or lateness. Its examples are mental health problems, a disability and being bullied at work.</li>
+<li>It says to hold conversations in private, to "ask open questions and not make assumptions", and to consider letting the employee bring someone to any meeting, such as a colleague or a trade union representative.</li>
+<li>It names flexible working, and reasonable adjustments if the employee is disabled, as support that might help someone attend.</li>
+<li>See <a href="../flexible-working-request/">flexible working requests</a> and <a href="../bullying-and-harassment-at-work/">bullying and harassment at work</a>.</li>
+</ul>
+
+<h2>If there is no good reason</h2>
+<ul>
+<li>Acas says the employer should follow its policy, if it has one, and "should try to handle the situation informally, if it's appropriate."</li>
+<li>It says to speak with the employee to check whether there is a reason you can support them with, and to make sure they know the policy.</li>
+<li>A short note afterwards helps. See <a href="../informal-warning-letter-of-concern/">letter of concern</a>.</li>
+</ul>
+
+<h2>When it becomes a disciplinary matter</h2>
+<p>Acas says an employer might treat absence or lateness as a disciplinary issue, for example if:</p>
+<ul>
+<li>the absence or lateness has serious consequences</li>
+<li>the employee is repeatedly late or absent without a valid reason and is making no attempts to improve</li>
+</ul>
+<p>It says the employer should then follow its own policy and "follow a fair disciplinary procedure".</p>
+<ul>
+<li><b>Dismissal.</b> Acas says: "Dismissal should always be a last resort. Before making this decision, an employer should follow a fair disciplinary procedure."</li>
+<li>Acas tells an employer who is considering dismissing someone for unauthorised absence or lateness to contact its helpline.</li>
+<li><b>From 1 January 2027</b> staff are due to be able to claim unfair dismissal after 6 months in the job, not 2 years. See <a href="../employers-unfair-dismissal-2027/">what small employers should do before then</a>.</li>
+<li>The steps themselves: <a href="../disciplinary-investigation/">investigating</a>, <a href="../disciplinary-meeting-invitation-letter/">the invitation letter</a>, <a href="../written-warning-letter/">a written warning</a> and <a href="../how-to-dismiss-an-employee-fairly/">how to dismiss fairly</a>.</li>
+</ul>
+
+<h2>Pay when someone does not turn up or is late</h2>
+<ul>
+<li>Acas says: "If someone does not turn up for work or is late, their employer does not have to pay them for the time they did not work."</li>
+<li>It says the employer should still follow any policy it has and "be fair and reasonable", because the person might have a good reason such as sickness or a family emergency.</li>
+<li>Some employers pay when there is a valid reason, such as widespread travel disruption, or let the person work the time back. Acas says to make clear which absences are paid and which are unpaid, in the contract or in a policy.</li>
+</ul>
+<h3>Taking off more than the time missed</h3>
+<ul>
+<li>Acas says: "If it's agreed in their contract, employers can deduct additional pay from employees when they're late for work."</li>
+<li>It says the amount should be reasonable for the time the person is late, and that taking more than is reasonable could cause more absence. Its example: where an hour's pay is taken for being 15 minutes late, a worker running 15 minutes late may as well take the whole hour.</li>
+<li>Acas says an employer "must not take an employee's pay below the National Minimum Wage, even if the contract allows deductions."</li>
+<li>See <a href="../payslips-and-deductions-from-pay/">payslips and deductions from pay</a> and the <a href="../minimum-wage-checker/">minimum wage checker</a>.</li>
+</ul>
+
+<h2>Keeping a record</h2>
+<ul>
+<li>Acas says employers should record when an employee is late or has an unauthorised absence, so they can spot patterns and speak to someone who is repeatedly late or absent to find out whether there is a reason they can help with.</li>
+<li>It says employers must consider data protection rules and confidentiality, because people can be identified from these records. See <a href="../staff-records-and-data-protection/">staff records and data protection</a>.</li>
+<li><b>Do not discriminate.</b> Acas says a pregnant employee might be repeatedly late because of morning sickness, and that disciplining her for it "could be discrimination on the grounds of pregnancy or maternity."</li>
+<li>It says recording pregnancy and disability-related absence or lateness separately could help avoid discrimination, and that this does not mean ignoring it: still talk to the person about support.</li>
+<li>See <a href="../pregnancy-at-work/">pregnancy at work</a> and <a href="../discrimination-at-work/">discrimination at work</a>.</li>
+</ul>
+
+<h2>Having a policy</h2>
+<p>Acas says employers should have a policy that covers unauthorised absence and lateness, so they can:</p>
+<ul>
+<li>make clear to employees what counts as unauthorised absence</li>
+<li>handle it in a consistent way</li>
+<li>set out what happens to pay when someone does not turn up or is late</li>
+<li>use it to train managers</li>
+</ul>
+<p>It says to make the policy flexible, because "policies that are not flexible might cause more absence." Its example: where every late arrival brings a warning, a worker whose train is delayed takes the whole day off, because the warning comes either way. Under a flexible policy the same worker phones ahead, arrives half an hour late and makes the time up.</p>
+
+<h2>A simple order to do it in</h2>
+<p>This list is our own, drawn from the Acas steps above.</p>
+<ol>
+<li>Check the rota and the holiday list. Was the absence planned?</li>
+<li>Call and message the person, at work details first and then personal ones. Note the times.</li>
+<li>Call their emergency contact, calmly.</li>
+<li>When they are back, or when you reach them, talk in private and ask what happened before you decide anything.</li>
+<li>Good reason: record it, remind them how to report next time, and offer help.</li>
+<li>No good reason, first time: a quiet word and a short note.</li>
+<li>Repeated, or serious: a formal meeting by letter, with the right to bring someone, and a decision in writing.</li>
+</ol>
+
+{shop.writing(SITE_ID, "../", "Keep a dated note of each absence and each time you tried to reach the person. If it keeps happening with no good reason, invite them to a formal meeting by letter, tell them they can bring a companion, let them answer, and put any warning in writing. Before any dismissal, go through the steps of a fair procedure. The kit has the letters, the notes and the checklist.", ["Letter: invitation to a formal meeting, with the right to be accompanied", "Formal meeting notes", "Letter: written warning", "Fair dismissal checklist to tick through before any decision"])}
+
+<h2>What the Acas pages do not say</h2>
+<ul>
+<li><b>No number of days.</b> The pages give no number of days after which an absent employee can be dismissed, and no number of late arrivals that justifies a warning.</li>
+<li><b>Nothing on treating silence as a resignation.</b> The pages do not say that an employee who stays away has resigned. If you are thinking of ending the job, Acas says to follow a fair disciplinary procedure and to call its helpline.</li>
+<li><b>No set wording.</b> The pages give no letter to send to someone who cannot be reached.</li>
+<li><b>They are from January 2025.</b> Each of the five pages is marked "Last updated 24 January 2025".</li>
+</ul>
+"""
+faq_ua = [
+    ("What should an employer do when an employee does not turn up for work?",
+     "Acas says to check first whether the absence was planned. If not, try the employee's work contact details, then their personal contact details, then their emergency contact, to check where they are and that they are safe."),
+    ("What does AWOL mean at work?",
+     "It means absent without leave. Acas uses it as another name for unauthorised absence: not turning up for work without permission beforehand, or without following the employer's policy for reporting an unexpected absence."),
+    ("Does an employer have to pay someone who does not turn up?",
+     "Acas says an employer does not have to pay an employee for the time they did not work, but should follow any policy it has and be fair and reasonable, because there might be a good reason for the absence."),
+    ("Can an employer deduct extra pay for lateness?",
+     "Acas says an employer can deduct additional pay for lateness only if it is agreed in the contract, the amount should be reasonable, and pay must not go below the National Minimum Wage."),
+    ("Can an employee be dismissed for unauthorised absence?",
+     "Acas says an employer might decide to dismiss for unauthorised absence or lateness, but dismissal should always be a last resort and the employer should follow a fair disciplinary procedure first."),
+    ("Is being late for work unauthorised absence?",
+     "Acas says unauthorised absence can include when someone is late for work, and that leaving work early without permission can also count. The employer's own policy sets out the detail."),
+]
+guide("employee-not-turning-up-for-work/",
+      "Employee not turning up for work (AWOL): what a small employer should do",
+      "For small employers: what Acas says to do when someone does not turn up or is often late. Checking they are safe, pay, good reasons, warnings and dismissal.",
+      g_ua, faq_ua, [], UA_JS, checked=UA_CHECKED,
+      sources_html=(f'<p>Source: the Acas guide <a href="{SRC["acas_unauthorised_absence"]}" rel="noopener">Unauthorised absence and lateness</a>, all five parts '
+                    f'(<a href="{SRC["acas_unauthorised_absence"]}" rel="noopener">not turning up for work</a>, '
+                    f'<a href="{SRC["acas_ua_valid"]}" rel="noopener">if there is a valid reason</a>, '
+                    f'<a href="{SRC["acas_ua_no_valid"]}" rel="noopener">if there is no valid reason</a>, '
+                    f'<a href="{SRC["acas_ua_pay"]}" rel="noopener">pay</a> and '
+                    f'<a href="{SRC["acas_ua_policy"]}" rel="noopener">having a policy</a>), each last updated 24 January 2025. Checked on {UA_CHECKED}.</p>'))
+
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
 # procedures, three parts of the Acas step-by-step guide, the Acas pages about the updated Code, and four GOV.UK pages.
@@ -14406,6 +14611,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="employee-not-turning-up-for-work/"><b>Employee not turning up for work</b>For employers: what Acas says to do when someone does not come in or is often late. Checking they are safe, pay, warnings and dismissal. With quick answers.</a>
 <a href="dress-codes-at-work-for-employers/"><b>Dress codes at work</b>What you can ask staff to wear: high heels, make-up, smart dress, religious symbols and what to do if someone complains. With a checker.</a>
 <a href="monitoring-staff-at-work/"><b>Monitoring staff at work</b>CCTV, call recording, emails, keystrokes and tracking: what the ICO says you may do, when to tell staff and when a written risk check is needed. With a checker.</a>
 <a href="retirement-and-older-workers/"><b>Retirement and older workers</b>No default retirement age, when a set age can be justified, how to talk about future plans, and notice to retire. With quick answers.</a>
@@ -14519,7 +14725,7 @@ SHOP_PATH = shop.build(SITE_ID, page, BASE, CHECKED)
 # ---------- Sitemap ----------
 urls = [""] + [p for p, _ in ALL_PAGES] + [SHOP_PATH]
 # Pages whose facts were read on a later day than CHECKED carry their own date.
-LASTMOD = {"how-to-dismiss-an-employee-fairly/": "2026-12-01", "neonatal-care-leave-pay-calculator/": "2026-12-01",
+LASTMOD = {"employee-not-turning-up-for-work/": "2026-12-02", "how-to-dismiss-an-employee-fairly/": "2026-12-01", "neonatal-care-leave-pay-calculator/": "2026-12-01",
            "paternity-pay-calculator/": "2026-12-01", "shared-parental-leave-pay-calculator/": "2026-12-01", "adoption-pay-leave-calculator/": "2026-12-01",
            "bereaved-partners-paternity-leave/": "2026-12-01", "unpaid-parental-leave/": "2026-12-01", "carers-leave/": "2026-12-01", "time-off-for-dependants/": "2026-12-01", "flexible-working-request/": "2026-12-01", "time-off-for-bereavement/": "2026-12-01", "zero-hours-contracts/": "2026-12-01", "written-statement-of-employment/": "2026-12-01", "right-to-be-accompanied/": "2026-12-01", "payslips-and-deductions-from-pay/": "2026-12-01", "raise-a-grievance-at-work/": "2026-12-01", "working-hours-and-rest-breaks/": "2026-12-01", "suspended-from-work/": "2026-12-01", "redundancy-rights/": "2026-12-01", "changes-to-employment-contract/": "2026-12-01", "sick-leave-and-fit-notes/": "2026-12-01", "pregnancy-at-work/": "2026-12-01", "constructive-dismissal/": "2026-12-01", "discrimination-at-work/": "2026-12-01", "bullying-and-harassment-at-work/": "2026-12-01"}
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:

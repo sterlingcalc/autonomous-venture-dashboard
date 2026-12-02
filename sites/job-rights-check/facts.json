@@ -2635,6 +2635,31 @@
       "name": "ICO: Employee monitoring, is it right for your business?",
       "page_date": "read 2 December 2026 (the ICO says this guidance is under review because of the Data (Use and Access) Act)"
     },
+    "acas_unauthorised_absence": {
+      "url": "https://www.acas.org.uk/unauthorised-absence",
+      "name": "Acas: Unauthorised absence and lateness, not turning up for work",
+      "page_date": "last updated 24 January 2025; read in full 2 December 2026"
+    },
+    "acas_ua_valid": {
+      "url": "https://www.acas.org.uk/unauthorised-absence/if-theres-a-valid-reason-for-the-absence",
+      "name": "Acas: Unauthorised absence and lateness, if there's a valid reason",
+      "page_date": "last updated 24 January 2025; read in full 2 December 2026"
+    },
+    "acas_ua_no_valid": {
+      "url": "https://www.acas.org.uk/unauthorised-absence/if-theres-no-valid-reason-for-the-absence",
+      "name": "Acas: Unauthorised absence and lateness, if there's no valid reason",
+      "page_date": "last updated 24 January 2025; read in full 2 December 2026"
+    },
+    "acas_ua_pay": {
+      "url": "https://www.acas.org.uk/unauthorised-absence/pay-during-unauthorised-absence",
+      "name": "Acas: Unauthorised absence and lateness, pay",
+      "page_date": "last updated 24 January 2025; read in full 2 December 2026"
+    },
+    "acas_ua_policy": {
+      "url": "https://www.acas.org.uk/unauthorised-absence/the-benefits-of-an-unauthorised-absence-policy",
+      "name": "Acas: Unauthorised absence and lateness, having a policy",
+      "page_date": "last updated 24 January 2025; read in full 2 December 2026"
+    },
     "govuk_dress_codes": {
       "url": "https://www.gov.uk/government/publications/dress-codes-and-sex-discrimination-what-you-need-to-know",
       "name": "GOV.UK: Dress codes and sex discrimination, what you need to know",

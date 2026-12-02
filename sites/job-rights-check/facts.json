@@ -2554,6 +2554,26 @@
       "url": "https://www.gov.uk/government/publications/claim-a-loss-of-earnings-or-benefit-during-jury-service",
       "name": "GOV.UK: Claim for loss of earnings or benefits during jury service: Forms 5223C and 5223D",
       "page_date": "read 2 December 2026"
+    },
+    "govuk_train": {
+      "url": "https://www.gov.uk/training-study-work-your-rights",
+      "name": "GOV.UK: Training and study at work: your rights",
+      "page_date": "read 2 December 2026"
+    },
+    "govuk_train_ask": {
+      "url": "https://www.gov.uk/training-study-work-your-rights/asking-for-time-off",
+      "name": "GOV.UK: Training and study at work, asking for time off",
+      "page_date": "read 2 December 2026"
+    },
+    "govuk_train_decide": {
+      "url": "https://www.gov.uk/training-study-work-your-rights/employers-decision-and-responsibilities",
+      "name": "GOV.UK: Training and study at work, employer's decision and responsibilities",
+      "page_date": "read 2 December 2026"
+    },
+    "govuk_train_appeal": {
+      "url": "https://www.gov.uk/training-study-work-your-rights/appealing-the-decision",
+      "name": "GOV.UK: Training and study at work, appealing the decision",
+      "page_date": "read 2 December 2026"
     }
   },
   "unfair_dismissal": {

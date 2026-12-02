@@ -4,6 +4,19 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 01:39 UTC: Job Rights Check page on time off for training
+
+- New page on Job Rights Check: **Time off for training: who can ask, and what an employer must do** (https://jobrightscheck.co.uk/time-off-for-training-and-study/).
+- Read today on all four parts of GOV.UK's "Training and study at work: your rights". The page covers:
+  - the right applies only where at least 250 people work in the organisation, to employees with 26 weeks' service;
+  - 1 request a year, and what a request must say;
+  - 28 days to accept or hold a meeting, then 14 days to decide;
+  - the eight reasons an employer may refuse;
+  - time off is usually unpaid;
+  - appeals within 14 days, and tribunal claims within 3 months.
+- A checker says whether the right applies and, for an employer it covers, the reply date. It is our own summary and says so.
+- The page links to the employer kit's sales page. It was tried at phone size.
+
 ## 2 December 2026, 01:37 UTC: Fair Notice page on when a tenant dies
 
 - New page on Fair Notice: **When a tenant dies: succession and Ground 7** (https://fairnoticecheck.co.uk/when-a-tenant-dies-landlord/).

@@ -556,6 +556,7 @@ ALL_PAGES = [
     ("disability-confident-for-employers/", "Disability Confident for small employers: the 3 levels and how to join"),
     ("sponsor-licence-for-small-employers/", "Sponsor licence for small employers: the costs and your duties"),
     ("jury-service-and-time-off-for-public-duties/", "Jury service and public duties: what a small employer must allow"),
+    ("time-off-for-training-and-study/", "Time off for training: who can ask, and what an employer must do"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -8215,6 +8216,121 @@ guide("jury-service-and-time-off-for-public-duties/",
                     f'<a href="{SRC["govuk_jury_claim"]}" rel="noopener">how to claim expenses</a>, and '
                     f'<a href="{SRC["govuk_jury_forms"]}" rel="noopener">forms 5223C and 5223D</a>. Checked on {JS_CHECKED}.</p>'))
 
+# ----- Guide: the right to request time off for training, for small employers -----
+# Facts: GOV.UK's "Training and study at work: your rights" (all four parts), read on 2 December 2026. The checker is our own.
+TR_CHECKED = "2 December 2026"
+TR_JS = """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var F=function(d){return d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});};
+$('trgo').addEventListener('click',function(){
+  var h;
+  if($('trsize').value==='small'){h='<p><b>The legal right does not apply.</b> GOV.UK says at least 250 people must work in the organisation. You can still agree training if it suits the business.</p>';}
+  else if($('trwho').value!=='emp'){h='<p><b>The legal right does not apply.</b> GOV.UK says staff must be classed as an employee, and agency workers, the armed forces and some young people cannot ask.</p>';}
+  else if($('trweeks').value==='no'){h='<p><b>Not yet.</b> GOV.UK says they must have worked for their employer for at least 26 weeks.</p>';}
+  else{
+    h='<p><b>The right applies.</b> A full written request must be considered. GOV.UK says the employer has 28 days to accept it or hold a meeting.</p>';
+    var v=$('trdate').value;
+    if(v){var p=v.split('-'),d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));d.setUTCDate(d.getUTCDate()+28);h+='<p>Accept, or hold the meeting, by about <b>'+F(d)+'</b> (28 days from the day the request arrived, our own count). Then decide within 14 days of the meeting.</p>';}
+  }
+  h+='<p>Our own summary of GOV.UK\\'s guide. Not legal advice.</p>';
+  $('trout').innerHTML='<div class="result">'+h+'</div>';
+  $('trout').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+"""
+g_tr = f"""
+<h1>Time off for training: who can ask, and what an employer must do</h1>
+<p class="lead">Employees have a legal right to ask for time off to train or study, but only in organisations where at least 250 people work. Most small employers are outside it, though they can still agree training when it helps. This page sets out what GOV.UK says, with a checker and a date finder.</p>
+<dl class="facts">
+<div><dt>Who it covers</dt><dd>Employees with 26 weeks' service, 250 or more staff</dd></div>
+<div><dt>Requests</dt><dd>1 a year</dd></div>
+<div><dt>Employer's reply</dt><dd>28 days to accept or hold a meeting</dd></div>
+<div><dt>Pay</dt><dd>Usually unpaid, unless the employer agrees</dd></div>
+</dl>
+
+{shop.try_line(SITE_ID, "../")}
+
+<h2>Who can ask</h2>
+<ul>
+<li>GOV.UK lists: "staff must be classed as an employee", "they must have worked for their employer for at least 26 weeks", "training must help staff do their job better" and "at least 250 people must work in the organisation".</li>
+<li>Staff cannot ask if they are "an agency worker", "in the armed forces", of compulsory school age, a young person who already has the right to paid time off for study or training, or "aged 16 to 18 and already expected to take part in education or training".</li>
+</ul>
+
+<div class="card" id="tr-tool">
+<h2 style="margin-top:0">Does the right apply to this request?</h2>
+<label for="trsize">How many people work in your organisation?</label>
+<select id="trsize"><option value="small">Fewer than 250</option><option value="big">250 or more</option></select>
+<label for="trwho">The person asking is</label>
+<select id="trwho"><option value="emp">An employee</option><option value="other">An agency worker, a worker or a young person in education or training</option></select>
+<label for="trweeks">Have they worked for you for at least 26 weeks?</label>
+<select id="trweeks"><option value="yes">Yes</option><option value="no">No</option></select>
+<label for="trdate">The day the request arrived (optional)</label>
+<input id="trdate" type="date">
+<button id="trgo" type="button">Check</button>
+<div id="trout" aria-live="polite"></div>
+</div>
+
+<h2>The request</h2>
+<ul>
+<li>GOV.UK says: "Employees can only make 1 request a year."</li>
+<li>The request gives the date, "the subject matter of the study or training", "where and when it would take place", "who'll be providing the training", the qualification if any, why it would help their job and the business, and any earlier request.</li>
+<li>It says: "An employer does not have to consider the request if all this information is not included."</li>
+</ul>
+
+<h2>The employer's decision</h2>
+<ul>
+<li>GOV.UK says: "The employer has 28 days to:" accept the request or "hold a meeting with the employee to discuss it".</li>
+<li>It says: "If the employer decides to hold a meeting about it they must make a decision within 14 days of it, unless the employee agrees in writing to extend this time."</li>
+<li>It says: "The employer can only turn down a request if:" the training would not benefit the business, would bring extra costs, would stop you meeting customer demand, the work cannot be reorganised or extra staff recruited, it would damage quality and performance, there would not be enough work at the times they intend to work, or it conflicts with planned structural changes.</li>
+</ul>
+
+<h2>Pay, appeals and tribunals</h2>
+<ul>
+<li>GOV.UK says: "Time off is usually unpaid unless the employer agrees to pay it." and "The employer does not have to pay for the training or study."</li>
+<li>An appeal "must be made within 14 days of their employer's decision". The employer meets within 14 days and gives a written decision within 14 days of the meeting.</li>
+<li>It says: "Employment tribunal claims must be made within 3 months of an appeal decision."</li>
+</ul>
+
+<h2>Our own tips</h2>
+<p>These are our own suggestions, not from an official page.</p>
+<ol>
+<li>Under 250 staff? Agree training informally, and write down who pays and what happens if the employee leaves soon after.</li>
+<li>Over 250? Put the 28-day and 14-day deadlines in your diary as soon as a request arrives.</li>
+<li>Link any training to the employee's job, so the reason for a yes or no is clear.</li>
+</ol>
+
+<p>Related: <a href="../flexible-working-request/">flexible working requests</a> and <a href="../employing-an-apprentice/">employing an apprentice</a>.</p>
+
+{shop.writing(SITE_ID, "../", "Training agreed with a new starter belongs in their probation plan, so it can be checked at each review.", ["Probation plan for a new starter", "Probation review record"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>Anything special for small employers.</b> The only size rule is the 250 people.</li>
+<li><b>Paid study time for 16 and 17 year olds.</b> The guide mentions it only as a reason someone cannot use this right.</li>
+</ul>
+"""
+faq_tr = [
+    ("Do small employers have to allow time off for training?",
+     "The legal right to request it applies only where at least 250 people work in the organisation, GOV.UK says. Smaller employers can still agree training if they choose."),
+    ("Who can ask for time off to train?",
+     "GOV.UK says an employee with at least 26 weeks' service, in an organisation of at least 250 people, for training that helps them do their job better. Agency workers cannot ask."),
+    ("How long does an employer have to reply to a training request?",
+     "GOV.UK says the employer has 28 days to accept the request or hold a meeting, and must decide within 14 days of the meeting."),
+    ("Does the employer have to pay for training?",
+     "No. GOV.UK says time off is usually unpaid unless the employer agrees to pay it, and the employer does not have to pay for the training or study."),
+    ("Can an employer refuse a training request?",
+     "Yes, but only for the reasons GOV.UK lists, such as no benefit to the business, extra costs, or being unable to reorganise the work."),
+]
+guide("time-off-for-training-and-study/",
+      "Time off for training: who can ask, and what an employer must do",
+      "For small employers: what GOV.UK says about the right to request time off for training: only for organisations of 250 or more people, 26 weeks' service, 1 request a year, 28 days to reply, the reasons to refuse, pay and appeals. With a checker and date finder.",
+      g_tr, faq_tr, [], TR_JS, checked=TR_CHECKED,
+      sources_html=(f'<p>Sources: GOV.UK\'s guide <a href="{SRC["govuk_train"]}" rel="noopener">training and study at work: your rights</a> and its parts on '
+                    f'<a href="{SRC["govuk_train_ask"]}" rel="noopener">asking for time off</a>, '
+                    f'<a href="{SRC["govuk_train_decide"]}" rel="noopener">the employer\'s decision</a> and '
+                    f'<a href="{SRC["govuk_train_appeal"]}" rel="noopener">appealing the decision</a>. Checked on {TR_CHECKED}.</p>'))
+
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
 # procedures, three parts of the Acas step-by-step guide, the Acas pages about the updated Code, and four GOV.UK pages.
@@ -13647,6 +13763,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="time-off-for-training-and-study/"><b>Time off for training</b>Who has the right to ask (250 or more staff), the 28-day reply, the reasons to refuse, pay and appeals. With a checker.</a>
 <a href="jury-service-and-time-off-for-public-duties/"><b>Jury service and public duties</b>You must allow jury service but need not pay; the court's loss of earnings limits, and time off for magistrates and councillors. With a calculator.</a>
 <a href="sponsor-licence-for-small-employers/"><b>Sponsor licence</b>Employing someone from abroad: the small sponsor fees, the skills charge, your duties and ratings. With a cost calculator.</a>
 <a href="disability-confident-for-employers/"><b>Disability Confident</b>The free scheme's 3 levels, what each asks of a small employer, the interview offer and 3-year membership. With a level finder.</a>

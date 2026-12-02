@@ -771,6 +771,7 @@ SRC_ICO_FAQ = "https://ico.org.uk/dpfee-faq"  # read 2 December 2026
 SRC_EQA_S20 = "https://www.legislation.gov.uk/ukpga/2010/15/section/20"  # read 2 December 2026 (up to date to 27 November 2026)
 SRC_EQA_SCH4 = "https://www.legislation.gov.uk/ukpga/2010/15/schedule/4"  # read 2 December 2026 (up to date to 27 November 2026)
 SRC_EQA_S190 = "https://www.legislation.gov.uk/ukpga/2010/15/section/190"  # read 2 December 2026 (up to date to 10 November 2026)
+SRC_FFHH = "https://www.gov.uk/government/publications/homes-fitness-for-human-habitation-act-2018/guide-for-landlords-homes-fitness-for-human-habitation-act-2018"  # read 2 December 2026 (published 6 March 2019, applies to England)
 
 # Landlord register: the 9 regions and their 3-month sign-up windows, read from the GOV.UK guidance
 # (table "region registration periods") on the CHECKED date. Each row: region, first day, last day.
@@ -6969,6 +6970,142 @@ $('eqgo').addEventListener('click',function(){
                     (SRC_EQA_S20, "legislation.gov.uk: Equality Act 2010, section 20"),
                     (SRC_EQA_S190, "legislation.gov.uk: Equality Act 2010, section 190")],
     },
+    {
+        "path": "fit-for-human-habitation-landlord/",
+        "short": "Homes fit to live in: a landlord's duty",
+        "card": "For landlords: what the Homes (Fitness for Human Habitation) Act 2018 asks of you, the ten things a court looks at, when you are not responsible, how long you have to put a problem right, and what a court can order. With a checker.",
+        "title": "Fit for human habitation: what a landlord in England must do",
+        "desc": "For landlords in England: GOV.UK's guide to the Homes (Fitness for Human Habitation) Act 2018. Which tenancies it covers, what makes a home unfit, the exceptions, a reasonable time to fix a hazard, 24 hours' written notice of a visit, and compensation. With a checker.",
+        "h1": "Homes fit to live in: a landlord's duty",
+        "lead": "Your rented home must be fit to live in on the day the tenancy starts and for as long as it lasts. If it is not, the tenant can take you to court. This page sets out what GOV.UK's guide for landlords says, with a checker.",
+        "checked": "2 December 2026",
+        "checked_iso": "2026-12-02",
+        "facts": [("When the home must be fit", "At the start of the tenancy and throughout"),
+                  ("When you become responsible", "When the tenant makes you aware of the hazard"),
+                  ("Time to put it right", "A reasonable time: no number of days is given"),
+                  ("Notice before you visit", "At least 24 hours, in writing")],
+        "tool": """
+<h2>Am I responsible for this problem?</h2>
+<div class="card">
+<label for="ffwhat">What best describes the problem?</label>
+<select id="ffwhat">
+<option value="home">A problem in the home that the tenant has told me about</option>
+<option value="common">A hazard in the shared parts of a block of flats or a shared house (HMO)</option>
+<option value="tenant">The tenant's own behaviour caused it</option>
+<option value="goods">The tenant's own belongings caused it</option>
+<option value="storm">A fire, storm or flood completely beyond my control caused it</option>
+<option value="consent">I need someone else's permission to fix it (a freeholder, or planning permission)</option>
+<option value="lodger">The person is a lodger or has a licence, not a tenancy</option>
+</select>
+<button id="ffgo" type="button">Show me</button>
+</div>
+<div id="ffout" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var A={
+ home:'<b>Likely yours to put right.</b> The guide says the landlord is responsible from when the tenant makes them aware of the hazard, and then has a reasonable amount of time to deal with it. It gives no number of days. A court decides what was reasonable.',
+ common:'<b>Likely yours, and at once.</b> The guide says a hazard in the common parts of a block of flats or an HMO would make the landlord immediately liable. If a freeholder looks after those parts, the guide strongly advises telling the freeholder as soon as possible.',
+ tenant:'<b>The guide lists this as an exception.</b> A landlord is not required to remedy unfitness when the problem is caused by tenant behaviour. Keep a record of what you found and why you think so.',
+ goods:'<b>The guide lists this as an exception.</b> A landlord is not required to remedy unfitness when the problem is caused by the tenant\\'s own possessions.',
+ storm:'<b>The guide lists this as an exception.</b> It covers events like fires, storms and floods which are completely beyond the landlord\\'s control.',
+ consent:'<b>An exception only if you have really tried.</b> The guide lists not being able to get consent, such as planning permission or a freeholder\\'s permission, and says there must be evidence of reasonable efforts to gain permission. Keep copies of every request you make.',
+ lodger:'<b>The Act does not cover this.</b> The guide says the Act does not cover people who have licences to occupy instead of tenancy agreements, which may include lodgers.'
+};
+$('ffgo').addEventListener('click',function(){
+  $('ffout').innerHTML='<div class="result"><p>'+A[$('ffwhat').value]+'</p><p>Our own summary of GOV.UK\\'s guide for landlords. A court decides whether a home is fit. Not legal advice.</p></div>';
+  $('ffout').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>What the law asks</h2>
+<ul>
+<li>GOV.UK's guide says "landlords must ensure that their property, including any common parts of the building, is fit for human habitation" at the beginning of the tenancy and throughout.</li>
+<li>It says: "There are no new obligations for landlords under this Act". The Act lets a tenant go to court when a landlord does not meet duties that were already there.</li>
+<li>The Act came into force on 20 March 2019. The guide says "from the 20 March 2020 the Act will apply to all periodic tenancies." Since 1 May 2026 private tenancies in England are periodic.</li>
+<li>It does not cover everyone: "The Act does not cover people who have 'licences to occupy', instead of tenancy agreements." The guide says that may include lodgers.</li>
+</ul>
+
+<h2>What makes a home unfit</h2>
+<p>The guide says the things a court looks at come from section 10 of the Landlord and Tenant Act 1985. They are whether:</p>
+<ul>
+<li>"the building has been neglected and is in a bad condition"</li>
+<li>"the building is unstable"</li>
+<li>"there's a serious problem with damp"</li>
+<li>"it has an unsafe layout"</li>
+<li>"there's not enough natural light"</li>
+<li>"there's not enough ventilation"</li>
+<li>"there is a problem with the supply of hot and cold water"</li>
+<li>"there are problems with the drainage or the lavatories"</li>
+<li>"it's difficult to prepare and cook food or wash up"</li>
+<li>"or any of the 29 hazards set out in the Housing Health and Safety (England) Regulations 2005"</li>
+</ul>
+<p>The guide says: "It is for the courts to decide whether the dwelling is fit for human habitation." It also says a Housing Health and Safety Rating System (HHSRS) assessment is not necessary. For damp, see our page on <a href="../damp-and-mould-landlord-duties/">damp and mould</a>.</p>
+
+<h2>When you are not responsible</h2>
+<p>The guide says the landlord will not be required to put the problem right when:</p>
+<ul>
+<li>"the problem is caused by tenant behaviour"</li>
+<li>it is caused by events like fires, storms and floods "which are completely beyond the landlord's control"</li>
+<li>"the problem is caused by the tenants' own possessions"</li>
+<li>the landlord has not been able to get consent, such as planning permission or a freeholder's permission. The guide adds: "There must be evidence of reasonable efforts to gain permission"</li>
+<li>the tenant is not an individual, for example a council or a housing association</li>
+</ul>
+
+<h2>How long you have</h2>
+<ul>
+<li>"The landlord is considered responsible from when he or she is made aware of the hazard by the tenant."</li>
+<li>"The landlord will then have a reasonable amount of time to deal with this hazard, which will depend on the circumstances."</li>
+<li>Shared parts are different: the guide says a hazard in the common parts of a block of flats or an HMO "would make the landlord immediately liable."</li>
+<li>"It is for the court to decide whether the landlord dealt with the hazard in a reasonable time."</li>
+</ul>
+
+<h2>Visiting the home</h2>
+<ul>
+<li>The guide says "the landlord should give at least 24 hours' written notice to the tenants" and the visit should be at a reasonable time of day.</li>
+<li>"In an emergency the landlord may be entitled to enter the property on shorter notice."</li>
+<li>If the tenant will not let you in, the guide says "landlords should seek legal advice and keep a record of all attempts they have made to contact the tenant." See our page on <a href="../landlord-access-to-property/">a landlord's access to the home</a>.</li>
+</ul>
+
+<h2>What a court can order</h2>
+<ul>
+<li>The court can make the landlord do the work needed, and can "make the landlord pay compensation to their tenant".</li>
+<li>"Currently there are no specified limits on the level of compensation that can be awarded". The guide says you may also be ordered to pay the tenant's legal costs.</li>
+<li>The council can still use its own powers as well. See our page on <a href="../improvement-notice-landlord/">improvement notices</a>.</li>
+</ul>
+
+<h2>Our own tips</h2>
+<ul>
+<li>Write down the date and time of every report from a tenant, and reply in writing the same day if you can.</li>
+<li>Tell the tenant what you will do and by when, then write down the day the work was done.</li>
+<li>Keep photos from before and after the work, and copies of any request you made to a freeholder.</li>
+</ul>
+<p>These tips are our own, not from GOV.UK's guide.</p>
+
+{shop.writing(SITE_ID, "../", "The guide gives no number of days, so a court looks at what you did and when. The pack has no repair letter. Its key dates tracker can hold the day each problem was reported, the day you visited and the day the work was done, for every tenancy.", ["Key dates tracker for all your tenancies, in Excel"])}
+
+<h2>What the official page does not say</h2>
+<ul>
+<li><b>A number of days.</b> The guide gives no fixed time to fix a problem, only "a reasonable amount of time".</li>
+<li><b>The 29 hazards.</b> They are not listed in the guide. They are in the Housing Health and Safety (England) Regulations 2005.</li>
+<li><b>Section 21.</b> The guide was published on 6 March 2019 and still talks about section 21 "no fault" notices. Those ended for private tenancies on 1 May 2026, so that part of the guide is out of date.</li>
+<li><b>Awaab's Law.</b> The guide does not mention it. Our page on <a href="../tenant-repair-request/">repair requests</a> says where that stands for private renting.</li>
+</ul>
+""",
+        "faq": [("What does fit for human habitation mean for a landlord?",
+                 "GOV.UK's guide says landlords must ensure the property, including any common parts of the building, is fit for human habitation at the beginning of the tenancy and throughout. A court looks at things such as serious damp, ventilation, natural light, water supply, drainage and the 29 hazards in the 2005 regulations."),
+                ("How long does a landlord have to fix a problem?",
+                 "The guide gives no number of days. It says the landlord is responsible from when the tenant makes them aware of the hazard, and then has a reasonable amount of time, which depends on the circumstances. A court decides whether the time taken was reasonable."),
+                ("When is a landlord not responsible?",
+                 "The guide lists problems caused by tenant behaviour, by the tenant's own possessions, or by events such as fires, storms and floods completely beyond the landlord's control, and cases where the landlord could not get a needed consent despite reasonable efforts."),
+                ("What can a court order if a home is unfit?",
+                 "The guide says a court can make the landlord do the necessary works and pay compensation to the tenant, that there are currently no specified limits on the compensation, and that the landlord may be ordered to pay the tenant's legal costs."),
+                ("Does the Act cover lodgers?",
+                 "The guide says the Act does not cover people who have licences to occupy instead of tenancy agreements, and that this may include lodgers.")],
+        "sources": [(SRC_FFHH, "GOV.UK: Guide for landlords: Homes (Fitness for Human Habitation) Act 2018 (published 6 March 2019, applies to England)")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -7305,7 +7442,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"disabled-tenants-reasonable-adjustments/", "data-protection-fee-for-landlords/", "recover-unpaid-rent-money-claim/", "subletting-and-assignment-landlord/", "when-a-tenant-dies-landlord/", "unfair-terms-tenancy-agreement/", "landlord-name-and-address-for-tenants/", "choosing-a-letting-agent/", "overcrowding-rented-home/", "possession-order-court-and-bailiffs/", "landlord-fines-and-banning-orders/", "selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"fit-for-human-habitation-landlord/", "disabled-tenants-reasonable-adjustments/", "data-protection-fee-for-landlords/", "recover-unpaid-rent-money-claim/", "subletting-and-assignment-landlord/", "when-a-tenant-dies-landlord/", "unfair-terms-tenancy-agreement/", "landlord-name-and-address-for-tenants/", "choosing-a-letting-agent/", "overcrowding-rented-home/", "possession-order-court-and-bailiffs/", "landlord-fines-and-banning-orders/", "selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

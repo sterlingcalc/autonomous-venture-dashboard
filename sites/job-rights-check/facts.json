@@ -2574,6 +2574,16 @@
       "url": "https://www.gov.uk/training-study-work-your-rights/appealing-the-decision",
       "name": "GOV.UK: Training and study at work, appealing the decision",
       "page_date": "read 2 December 2026"
+    },
+    "govuk_el": {
+      "url": "https://www.gov.uk/employers-liability-insurance",
+      "name": "GOV.UK: Employers' liability insurance",
+      "page_date": "read 2 December 2026"
+    },
+    "govuk_family_young": {
+      "url": "https://www.gov.uk/contract-types-and-employer-responsibilities/employing-family-young-people-and-volunteers",
+      "name": "GOV.UK: Employing family, young people and volunteers",
+      "page_date": "read 2 December 2026"
     }
   },
   "unfair_dismissal": {

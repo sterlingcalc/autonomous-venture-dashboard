@@ -557,6 +557,7 @@ ALL_PAGES = [
     ("sponsor-licence-for-small-employers/", "Sponsor licence for small employers: the costs and your duties"),
     ("jury-service-and-time-off-for-public-duties/", "Jury service and public duties: what a small employer must allow"),
     ("time-off-for-training-and-study/", "Time off for training: who can ask, and what an employer must do"),
+    ("employers-liability-insurance/", "Employers' liability insurance: what a small employer must have"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -8331,6 +8332,113 @@ guide("time-off-for-training-and-study/",
                     f'<a href="{SRC["govuk_train_decide"]}" rel="noopener">the employer\'s decision</a> and '
                     f'<a href="{SRC["govuk_train_appeal"]}" rel="noopener">appealing the decision</a>. Checked on {TR_CHECKED}.</p>'))
 
+# ----- Guide: employers' liability insurance, for small employers -----
+# Facts: GOV.UK's "Employers' liability insurance" and "Employing family, young people and volunteers", read on 2 December 2026.
+# The checker is our own.
+EL_CHECKED = "2 December 2026"
+EL_JS = """
+(function(){
+var $=function(i){return document.getElementById(i);};
+$('elgo').addEventListener('click',function(){
+  var w=$('elwho').value, h;
+  if(w==='none'){h='<p><b>Not yet.</b> GOV.UK says you must get it as soon as you become an employer.</p>';}
+  else if(w==='family'){h='<p><b>Probably not needed.</b> GOV.UK says you do not need it if you only employ a family member. But its page on employing family says you must have cover for any young family members, so check with an insurer if any are under 18.</p>';}
+  else if(w==='abroad'){h='<p><b>Probably not needed.</b> GOV.UK says you do not need it if you only employ someone who is based outside of England, Scotland and Wales.</p>';}
+  else{
+    h='<p><b>You need it.</b> At least \\u00a35 million of cover from an authorised insurer, with the certificate where employees can see it.</p>';
+    var d=parseInt($('eldays').value,10);
+    if(isFinite(d)&&d>0){h+='<p>GOV.UK says you can be fined \\u00a32,500 every day you are not properly insured. For '+d+' day'+(d===1?'':'s')+' that could be up to <b>\\u00a3'+(2500*d).toLocaleString('en-GB')+'</b> (our own sum).</p>';}
+  }
+  h+='<p>Our own summary of GOV.UK\\'s pages. Not legal or insurance advice.</p>';
+  $('elout').innerHTML='<div class="result">'+h+'</div>';
+  $('elout').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+"""
+g_el = f"""
+<h1>Employers' liability insurance: what a small employer must have</h1>
+<p class="lead">As soon as you employ someone, you must usually have employers' liability insurance of at least £5 million, and show the certificate to your staff. Being without it can cost £2,500 a day in fines. This page sets out what GOV.UK says, with a checker.</p>
+<dl class="facts">
+<div><dt>When</dt><dd>As soon as you become an employer</dd></div>
+<div><dt>Cover</dt><dd>At least £5 million, from an authorised insurer</dd></div>
+<div><dt>No cover</dt><dd>Fine of £2,500 a day</dd></div>
+<div><dt>Certificate</dt><dd>Where employees can see it; fine of £1,000</dd></div>
+</dl>
+
+{shop.try_line(SITE_ID, "../")}
+
+<h2>What you must have</h2>
+<ul>
+<li>GOV.UK says: "You must get Employers’ Liability (EL (Employers’ Liability)) insurance:" "as soon as you become an employer".</li>
+<li>It must be "to cover you for at least £5 million" and "from an authorised insurer". GOV.UK says you can check an insurer by "looking at the Financial Conduct Authority register".</li>
+<li>It says: "You can be fined £2,500 every day you are not properly insured."</li>
+</ul>
+
+<h2>The certificate</h2>
+<ul>
+<li>You must "display your EL (Employers’ Liability) certificate where employees can access it" "(for example at your workplace, on your website or work intranet)" and "show it to inspectors when they ask".</li>
+<li>GOV.UK says: "If you do not, you could be fined £1,000."</li>
+</ul>
+
+<h2>When you do not need it</h2>
+<ul>
+<li>GOV.UK says: "You do not need EL (Employers’ Liability) insurance if you only employ either:" a family member, such as a husband, wife, civil partner, parent, grandparent, child, brother or sister, or "someone who is based outside of England, Scotland and Wales".</li>
+<li>Its separate page on employing family says that if you hire family members you must "have employer’s liability insurance that covers any young family members". The two pages do not explain how these fit together.</li>
+</ul>
+
+<div class="card" id="el-tool">
+<h2 style="margin-top:0">Do I need it?</h2>
+<label for="elwho">Who do you employ?</label>
+<select id="elwho">
+<option value="staff">At least one employee who is not a close family member</option>
+<option value="family">Only close family members</option>
+<option value="abroad">Only people based outside England, Scotland and Wales</option>
+<option value="none">Nobody yet</option>
+</select>
+<label for="eldays">Days without cover so far (optional)</label>
+<input id="eldays" type="number" min="0" max="3650" value="0" inputmode="numeric">
+<button id="elgo" type="button">Check</button>
+<div id="elout" aria-live="polite"></div>
+</div>
+
+<h2>Our own tips</h2>
+<p>These are our own suggestions, not from an official page.</p>
+<ol>
+<li>Arrange cover before the first person starts, not on their first day.</li>
+<li>Put the certificate on a shared drive or noticeboard, and diary the renewal date.</li>
+<li>Keep old certificates: a claim for an illness can come years later.</li>
+</ol>
+
+<p>Related: <a href="../employing-your-first-employee/">employing your first employee</a> and <a href="../health-and-safety-for-small-employers/">health and safety for small employers</a>.</p>
+
+{shop.writing(SITE_ID, "../", "Your insurance date is one of several things to have in place before a new starter's first day. The kit's start dates tracker keeps each person's key dates together.", ["Staff start dates tracker in Excel: who is protected, and from when"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>How long to keep certificates.</b> The GOV.UK pages we read do not say.</li>
+<li><b>Volunteers, contractors and students.</b> The pages we read do not say whether they need cover.</li>
+<li><b>Northern Ireland.</b> These pages do not cover it.</li>
+</ul>
+"""
+faq_el = [
+    ("When do I need employers' liability insurance?",
+     "GOV.UK says you must get it as soon as you become an employer, with cover of at least £5 million from an authorised insurer."),
+    ("What is the fine for not having employers' liability insurance?",
+     "GOV.UK says you can be fined £2,500 every day you are not properly insured."),
+    ("Do I have to display my employers' liability certificate?",
+     "Yes. GOV.UK says to display it where employees can access it, for example at your workplace, on your website or intranet, and show it to inspectors. If you do not, you could be fined £1,000."),
+    ("Do I need it if I only employ family?",
+     "GOV.UK says you do not need it if you only employ a family member. Its page on employing family says you must have cover for any young family members."),
+    ("How do I check an insurer is authorised?",
+     "GOV.UK says you can check by looking at the Financial Conduct Authority register."),
+]
+guide("employers-liability-insurance/",
+      "Employers' liability insurance: what a small employer must have",
+      "For small employers: what GOV.UK says about employers' liability insurance: needed as soon as you employ someone, at least £5 million of cover from an authorised insurer, a fine of £2,500 a day without it, the certificate and the £1,000 fine, and when family-only employers do not need it. With a checker.",
+      g_el, faq_el, [], EL_JS, checked=EL_CHECKED,
+      sources_html=(f'<p>Sources: GOV.UK\'s <a href="{SRC["govuk_el"]}" rel="noopener">employers\' liability insurance</a> and '
+                    f'<a href="{SRC["govuk_family_young"]}" rel="noopener">employing family, young people and volunteers</a>. Checked on {EL_CHECKED}.</p>'))
+
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
 # procedures, three parts of the Acas step-by-step guide, the Acas pages about the updated Code, and four GOV.UK pages.
@@ -13763,6 +13871,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="employers-liability-insurance/"><b>Employers' liability insurance</b>Needed from your first employee: at least £5 million of cover, the £2,500 a day fine, the certificate, and the family exemption. With a checker.</a>
 <a href="time-off-for-training-and-study/"><b>Time off for training</b>Who has the right to ask (250 or more staff), the 28-day reply, the reasons to refuse, pay and appeals. With a checker.</a>
 <a href="jury-service-and-time-off-for-public-duties/"><b>Jury service and public duties</b>You must allow jury service but need not pay; the court's loss of earnings limits, and time off for magistrates and councillors. With a calculator.</a>
 <a href="sponsor-licence-for-small-employers/"><b>Sponsor licence</b>Employing someone from abroad: the small sponsor fees, the skills charge, your duties and ratings. With a cost calculator.</a>

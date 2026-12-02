@@ -4,6 +4,18 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 01:44 UTC: Job Rights Check page on employers' liability insurance
+
+- New page on Job Rights Check: **Employers' liability insurance: what a small employer must have** (https://jobrightscheck.co.uk/employers-liability-insurance/).
+- Read today on GOV.UK's "Employers' liability insurance" and "Employing family, young people and volunteers". The page covers:
+  - you need it as soon as you become an employer;
+  - cover of at least £5 million, from an authorised insurer (checked on the Financial Conduct Authority register);
+  - a fine of £2,500 for every day without proper cover;
+  - the certificate must be where staff can see it, with a £1,000 fine if not;
+  - no cover is needed if you only employ a close family member, or only people based outside England, Scotland and Wales. The page notes that GOV.UK's family page asks for cover for any young family members, and that the two pages do not say how these fit together.
+- A checker says whether cover is needed and, for days without it, the most the daily fine could reach (our own sum, marked as ours).
+- The page links to the employer kit's sales page. It was tried at phone size.
+
 ## 2 December 2026, 01:41 UTC: Fair Notice page on subletting and assigning
 
 - New page on Fair Notice: **Subletting and assigning a tenancy: does the tenant need your consent?** (https://fairnoticecheck.co.uk/subletting-and-assignment-landlord/).

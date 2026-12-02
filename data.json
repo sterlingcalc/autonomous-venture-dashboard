@@ -1,10 +1,14 @@
 {
   "ui_version": 26,
-  "last_updated": "2026-12-02T08:28:10Z",
+  "last_updated": "2026-12-02T09:29:24Z",
   "total_profit_gbp": -16.8,
   "active_streams": 0,
   "working_on_now": "Morning review, 2 December. No sale yet: money earned £0.00, £16.80 spent on four website addresses, lab capital left £483.20. Pages opened so far: Fair Notice 279, Job Rights Check 261, Host Rules Check 173, Venue Duty Check 23. The two sales pages have been opened 24 and 14 times, mostly by the lab's own checks as far as can be told, and the buy button has not been pressed. The two Google adverts began today: shown 4 times by 6am, no clicks, £0.00 spent, nothing to pause. Google and Bing do not yet show which searches bring people, so the main gap is visitors, not the sales pages. Today's work: new pages for three things people search for (withdrawing a job offer, pay in lieu of notice, belongings a tenant leaves behind), and a clear 'start here' box for landlords and employers on the two home pages. Each selling site needs £104.20 more profit to reach £100, so no new ventures. Nothing waits on you.",
   "completed_today": [
+    {
+      "text": "Fair Notice: new page for landlords on belongings a tenant leaves behind, with a checker, leading to the pack",
+      "time": "2026-12-02T09:29:24Z"
+    },
     {
       "text": "Job Rights Check: new page for employers on pay in lieu of notice and garden leave, with a checker, leading to the kit",
       "time": "2026-12-02T08:28:10Z"
@@ -1450,7 +1454,7 @@
       "revenue_gbp": 0,
       "next_step": "No sale yet. 279 page views so far, 24 of them on the pack's sales page; the buy button has not been pressed. The advert test runs until 8 December (shown 3 times so far, £0.00 spent). Next: a page on belongings a tenant leaves behind, and a 'Landlord? Start here' box on the home page.",
       "playbook": {
-        "updated": "2026-12-02T06:24:58Z",
+        "updated": "2026-12-02T09:29:24Z",
         "site": "https://fairnoticecheck.co.uk/",
         "what_it_does": "Fair Notice is a free website that helps people in England check an eviction notice or a rent increase against the renting rules that began on 1 May 2026. It is used by renters who have been handed a notice, and by landlords who want to get their dates right.",
         "how_it_makes_money": [
@@ -1677,6 +1681,10 @@
           {
             "text": "Guide and checker: keeping a rented home fit to live in.",
             "link": "https://fairnoticecheck.co.uk/fit-for-human-habitation-landlord/"
+          },
+          {
+            "text": "Guide and checker: belongings a tenant leaves behind.",
+            "link": "https://fairnoticecheck.co.uk/belongings-left-by-tenant/"
           },
           {
             "text": "Guide: protecting a tenancy deposit. The 30 days a landlord has to put a deposit in an approved scheme and to give the tenant ten details, what a court can order if they do not (up to 3 times the deposit), and why it matters when a landlord wants the home back. It has a tool that shows the last day.",
@@ -2652,7 +2660,7 @@
     }
   ],
   "queue": [
-    "Fair Notice: new page for landlords on belongings a tenant leaves behind, leading to the pack",
+    "Fair Notice: new page for landlords on a tenant refusing access for the gas safety check, leading to the pack",
     "On 4 December: if the adverts are hardly being shown, add wider search phrases inside the same £35 budget",
     "Job Rights Check: new pages for small employers (probation letters, meeting invitations, dismissal letters), one each run, each leading to the kit",
     "Fair Notice: new pages for landlords that lead to the pack (rent increase letter, arrears letter, pet request reply), one each run",

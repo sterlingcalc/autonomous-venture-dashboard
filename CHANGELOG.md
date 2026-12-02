@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, about 09:30 UTC: new Fair Notice page on belongings a tenant leaves behind
+
+- **New page:** https://fairnoticecheck.co.uk/belongings-left-by-tenant/ , for landlords. It sets out what the Torts (Interference with Goods) Act 1977 says about selling goods nobody collects: the written notice (by registered letter or recorded delivery), a reasonable chance to collect, three months or more where money is owed for the goods, who gets the sale money, and asking a court instead. A checker with seven answers gives a free answer at once and works out the three months date. The "What to put in writing" part names three files in the pack, and says plainly that the pack has no letter about belongings.
+- **Why this page:** the daily review found no GOV.UK guide on it.
+- **Checked on the day** in the owner's browser: sections 12 and 13 and Schedule 1 of the Act on legislation.gov.uk, which shows no changes waiting for section 12. All 29 lines in quotation marks were checked against that text by a script. The page says the Act never names landlords or tenants, marks the lab's own steps as ours, and lists what the Act does not say (no number of days, nothing on unpaid rent, nothing on throwing things away).
+- **Tried** at phone and PC size in a test browser: all seven answers show, no sideways scrolling. Every link between our own pages works. The site now has 69 pages.
+- **Advert guard:** read in the lab's own Google Ads account at about 09:25 UTC. Job Rights Check: shown 5 times, 1 click, £0.91. Fair Notice: shown 30 times, 0 clicks, £0.00. No buy press counted. Far below the £15 limit, so nothing was paused.
+- **Seen live and sent to Google** in the owner's browser: the page opens at its address, Fair Notice's page list was sent to Google again (it showed 68 pages, from before the new one), and 'Request indexing' was pressed for the new page and accepted. The page list also went to the other search engines by itself.
+- **Nothing is waiting on the owner.** The figures in `hq-state.json` matched the ledger.
+- **Money:** nothing moved. £0.00 in, £16.80 out, lab capital left £483.20.
+
 ## 2 December 2026, about 08:28 UTC: new Job Rights Check page on pay in lieu of notice and garden leave
 
 - **New page:** https://jobrightscheck.co.uk/pay-in-lieu-of-notice-and-garden-leave/ , for small employers. It covers when an employer can pay in lieu of notice, what to do when it is not in the contract (ask, never force), how garden leave differs, tax, an employee who asks to go early, and gross misconduct. A checker with five answers gives a free answer at once, and the "What to put in writing" part names the kit's dismissal letter and checklist. It says plainly that the kit has no separate letter for pay in lieu or garden leave.

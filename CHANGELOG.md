@@ -4,6 +4,19 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 01:46 UTC: Fair Notice page on getting unpaid rent back through the court
+
+- New page on Fair Notice: **Recovering unpaid rent: a court claim for money** (https://fairnoticecheck.co.uk/recover-unpaid-rent-money-claim/).
+- Read today on GOV.UK's "Make a court claim for money" (what a claim is, fees, interest, after you claim, enforcing a judgment) and "Renting out your property: settling disputes". The page covers:
+  - unpaid rent as GOV.UK's own example of a money claim, and that the claim does not end the tenancy;
+  - speaking to the tenant, a formal letter and mediation first; mediation is needed for claims under £10,000;
+  - the full court fee table, from £35 up to £300 to £455 for £5,000.01 to £10,000;
+  - interest, usually at 8%, only if you include it in the claim;
+  - what happens if the tenant does not respond or says they owe nothing, and how the court can collect payment.
+- A fee finder gives the court fee for the amount owed from GOV.UK's table (our own reading, marked as ours).
+- The page links to the landlord pack's sales page. It was tried at phone size.
+- Dropped the planned page on furniture fire safety: the fire safety page already covers it.
+
 ## 2 December 2026, 01:44 UTC: Job Rights Check page on employers' liability insurance
 
 - New page on Job Rights Check: **Employers' liability insurance: what a small employer must have** (https://jobrightscheck.co.uk/employers-liability-insurance/).

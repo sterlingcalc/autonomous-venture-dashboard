@@ -758,6 +758,12 @@ SRC_CMA_HOUSING = "https://www.gov.uk/government/publications/update-on-cmas-wor
 SRC_CMA31 = "https://assets.publishing.service.gov.uk/media/5ed1201286650c76a4ca4399/Guidance_for_lettings_professionals_on_consumer_protection_law_0520_.pdf"  # read 2 December 2026 (dated 13 June 2014)
 SRC_HA88_17 = "https://www.legislation.gov.uk/ukpga/1988/50/section/17"  # read 2 December 2026 (up to date to 30 November 2026)
 SRC_HA88_15 = "https://www.legislation.gov.uk/ukpga/1988/50/section/15"  # read 2 December 2026 (up to date to 18 November 2026)
+SRC_MCOL = "https://www.gov.uk/make-court-claim-for-money"  # read 2 December 2026 (all parts named below)
+SRC_MCOL_FEES = "https://www.gov.uk/make-court-claim-for-money/fees"  # read 2 December 2026
+SRC_MCOL_INT = "https://www.gov.uk/make-court-claim-for-money/interest"  # read 2 December 2026
+SRC_MCOL_AFTER = "https://www.gov.uk/make-court-claim-for-money/after-you-make-your-claim"  # read 2 December 2026
+SRC_MCOL_ENF = "https://www.gov.uk/make-court-claim-for-money/enforce-a-judgment"  # read 2 December 2026
+SRC_LET_DISPUTES = "https://www.gov.uk/renting-out-a-property/settling-disputes"  # read 2 December 2026
 
 # Landlord register: the 9 regions and their 3-month sign-up windows, read from the GOV.UK guidance
 # (table "region registration periods") on the CHECKED date. Each row: region, first day, last day.
@@ -6609,6 +6615,133 @@ $('slgo').addEventListener('click',function(){
                  "Section 15(4) says a deposit counts as a premium unless it does not exceed one-sixth of the annual rent.")],
         "sources": [(SRC_HA88_15, "legislation.gov.uk: Housing Act 1988, section 15")],
     },
+    {
+        "path": "recover-unpaid-rent-money-claim/",
+        "short": "Getting unpaid rent back through the court",
+        "card": "When a tenant (or a former tenant) owes you rent: what GOV.UK says about a court claim for money, the court fee for each amount, interest, mediation, and what you can do if they still do not pay. With a fee finder.",
+        "title": "Recovering unpaid rent: a court claim for money",
+        "desc": "For landlords in England: what GOV.UK says about making a court claim for rent a tenant owes you: try a letter and mediation first, the court fee table, interest usually at 8%, what happens if the tenant does not respond, and the ways the court can collect payment. With a fee finder.",
+        "h1": "Recovering unpaid rent: a court claim for money",
+        "lead": "If a tenant owes you rent, you can ask a county court to order them to pay, including after they have moved out. This is separate from asking the court for the home back. This page sets out what GOV.UK says about the claim, the fee and what happens next, with a fee finder.",
+        "checked": "2 December 2026",
+        "checked_iso": "2026-12-02",
+        "facts": [("Who can claim", "Anyone owed money by a person or business"),
+                  ("Fee for up to £300", "£35"),
+                  ("Fee for £5,000.01 to £10,000", "£455"),
+                  ("Interest", "Usually 8%, if you include it in the claim")],
+        "tool": """
+<h2>What would the court fee be?</h2>
+<div class="card">
+<label for="mcamt">How much rent is owed, in pounds?</label>
+<input id="mcamt" type="number" min="1" step="0.01" inputmode="decimal" value="1200">
+<button id="mcgo" type="button">Find the fee</button>
+</div>
+<div id="mcout" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var B=[[300,'\\u00a335'],[500,'\\u00a350'],[1000,'\\u00a370'],[1500,'\\u00a380'],[3000,'\\u00a3115'],[5000,'\\u00a3205'],[10000,'\\u00a3455']];
+$('mcgo').addEventListener('click',function(){
+  var a=parseFloat($('mcamt').value), h;
+  if(!isFinite(a)||a<=0){h='<p>Enter the amount owed.</p>';}
+  else{
+    var f=null;for(var i=0;i<B.length;i++){if(a<=B[i][0]){f=B[i][1];break;}}
+    if(!f){f=a<=200000?'5% of the claim (\\u00a3'+(Math.round(a*5)/100).toLocaleString('en-GB',{minimumFractionDigits:2})+')':'\\u00a310,000';}
+    h='<p><b>Court fee: '+f+'</b> on GOV.UK\\'s table for a claim of \\u00a3'+a.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2})+'.</p>';
+    h+='<p>'+(a<10000?'GOV.UK\\'s page for landlords says a claim for less than \\u00a310,000 means you\\'ll need to attend mediation.':(a>10000?'GOV.UK\\'s page for landlords says that for more than \\u00a310,000 the court may offer you mediation.':'GOV.UK\\'s page for landlords covers less than and more than \\u00a310,000, and does not say which applies to exactly \\u00a310,000.'))+'</p>';
+    h+='<p>If you claim interest, it goes into the amount claimed, which can change the fee. GOV.UK says the fee is calculated for you if you claim online.</p>';
+  }
+  h+='<p>Our own reading of GOV.UK\\'s fee table, read on 2 December 2026. Check the fee when you claim. Not legal advice.</p>';
+  $('mcout').innerHTML='<div class="result">'+h+'</div>';
+  $('mcout').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>What a court claim is</h2>
+<ul>
+<li>GOV.UK says: "You can apply to a county court to claim money you're owed by a person or business." It "often used to be known as taking someone to a 'small claims court'."</li>
+<li>Its page for landlords says: "You can make a court claim if your tenant owes you money. For example: your tenant has not paid you rent".</li>
+<li>A money claim gets you a court order to pay. It does not end the tenancy: for that, see <a href="../rent-arrears-eviction/">eviction for rent arrears</a>.</li>
+</ul>
+
+<h2>Before you claim</h2>
+<ul>
+<li>GOV.UK's page for landlords says: "You can often sort out disputes with your tenant without going to court:" speak to the tenant, write a formal letter, and "Use a mediation service, which is usually cheaper and quicker than going to court."</li>
+<li>It says that if the claim is for "less than £10,000, you'll need to attend mediation", and for "more than £10,000, the court may offer you mediation".</li>
+</ul>
+
+<h2>The court fee</h2>
+<div class="tablewrap"><table>
+<tr><th>Amount claimed</th><th>Fee</th></tr>
+<tr><td>Up to £300</td><td>£35</td></tr>
+<tr><td>£300.01 to £500</td><td>£50</td></tr>
+<tr><td>£500.01 to £1,000</td><td>£70</td></tr>
+<tr><td>£1,000.01 to £1,500</td><td>£80</td></tr>
+<tr><td>£1,500.01 to £3,000</td><td>£115</td></tr>
+<tr><td>£3,000.01 to £5,000</td><td>£205</td></tr>
+<tr><td>£5,000.01 to £10,000</td><td>£455</td></tr>
+<tr><td>£10,000.01 to £200,000</td><td>5% of the claim</td></tr>
+<tr><td>More than £200,000</td><td>£10,000</td></tr>
+</table></div>
+<ul>
+<li>From GOV.UK's fees page, read on 2 December 2026. It says: "The fee will be calculated for you if you make your claim online."</li>
+</ul>
+
+<h2>Interest</h2>
+<ul>
+<li>GOV.UK says: "You may be able to claim interest on the money you're owed." "If you want to claim interest, you must include it in your claim." "The rate is usually 8%."</li>
+<li>"If you're making a claim online, interest will be calculated for you."</li>
+</ul>
+
+<h2>After you claim</h2>
+<ul>
+<li>GOV.UK says the tenant "must respond to your claim", and you will be told the date they need to respond by.</li>
+<li>If they do not respond, "You can ask the court to order the defendant to pay."</li>
+<li>"You might have to go to a court hearing if: the defendant says they do not owe you any money".</li>
+</ul>
+
+<h2>If they still do not pay</h2>
+<ul>
+<li>GOV.UK says: "You can ask the court to collect payment from the person or business who owes you money (the 'debtor') if they do not pay you after receiving the court order."</li>
+<li>The ways it lists include bailiffs, taking money from wages, taking money from a bank account and a charge on property they own. "You must pay a court fee when you ask the court to collect the payment."</li>
+</ul>
+
+<h2>Our own tips</h2>
+<ul>
+<li>Keep a running log of rent due, rent paid and every letter you send. A clear record makes the amount easy to prove.</li>
+<li>Take any deposit deduction through the deposit scheme first (see <a href="../deposit-deductions-and-disputes/">deposit deductions</a>), and claim only what is still owed.</li>
+<li>Send a final letter with a date before you claim. It is fair to the tenant and may get you paid without a fee.</li>
+</ul>
+<p>These tips are our own, not from GOV.UK.</p>
+
+{shop.writing(SITE_ID, "../", "A court claim goes better with a clear record of what was owed and when you asked for it. The pack's arrears letters and log are made for that.", ["Three letters, from a friendly reminder to the last one before a notice", "Arrears log in Excel that works out the 3 months' rent test for you"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>A time limit.</b> The GOV.UK pages we read do not say how long you have to claim.</li>
+<li><b>How many days the tenant has to respond.</b> GOV.UK says you will be told the date.</li>
+<li><b>Whether you get the fee back.</b> The pages we read do not say.</li>
+</ul>
+""",
+        "faq": [("Can I take a former tenant to court for unpaid rent?",
+                 "GOV.UK says you can apply to a county court to claim money you are owed by a person, and its page for landlords gives unpaid rent as an example."),
+                ("How much does a court claim for unpaid rent cost?",
+                 "It depends on the amount: for example £70 for £500.01 to £1,000, £205 for £3,000.01 to £5,000 and £455 for £5,000.01 to £10,000, on GOV.UK's fee table read on 2 December 2026."),
+                ("Can I claim interest on rent arrears?",
+                 "GOV.UK says you may be able to claim interest, you must include it in your claim, and the rate is usually 8%."),
+                ("Do I have to try mediation?",
+                 "GOV.UK's page for landlords says a claim for less than £10,000 means you will need to attend mediation."),
+                ("What if the tenant does not pay after the court order?",
+                 "GOV.UK says you can ask the court to collect payment, for example through bailiffs or by taking money from wages, and you must pay a court fee to do so.")],
+        "sources": [(SRC_MCOL, "GOV.UK: Make a court claim for money"),
+                    (SRC_MCOL_FEES, "GOV.UK: Make a court claim for money, fees"),
+                    (SRC_MCOL_INT, "GOV.UK: Make a court claim for money, interest"),
+                    (SRC_MCOL_AFTER, "GOV.UK: Make a court claim for money, after you make your claim"),
+                    (SRC_MCOL_ENF, "GOV.UK: Make a court claim for money, enforce a judgment"),
+                    (SRC_LET_DISPUTES, "GOV.UK: Renting out your property, settling disputes")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -6945,7 +7078,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"subletting-and-assignment-landlord/", "when-a-tenant-dies-landlord/", "unfair-terms-tenancy-agreement/", "landlord-name-and-address-for-tenants/", "choosing-a-letting-agent/", "overcrowding-rented-home/", "possession-order-court-and-bailiffs/", "landlord-fines-and-banning-orders/", "selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"recover-unpaid-rent-money-claim/", "subletting-and-assignment-landlord/", "when-a-tenant-dies-landlord/", "unfair-terms-tenancy-agreement/", "landlord-name-and-address-for-tenants/", "choosing-a-letting-agent/", "overcrowding-rented-home/", "possession-order-court-and-bailiffs/", "landlord-fines-and-banning-orders/", "selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

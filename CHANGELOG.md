@@ -4,6 +4,21 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 00:42 UTC: Fair Notice page on lodgers
+
+- New page on Fair Notice: **Renting a room to a lodger: notice, the Rent a Room Scheme and deposits** (https://fairnoticecheck.co.uk/renting-a-room-to-a-lodger/). It is for people in England who let a room in the home they live in.
+- Every fact was read today in GOV.UK's five-part guide "Rent a room in your home". It covers:
+  - lodger or tenant, and when a lodger is an excluded occupier;
+  - the Rent a Room Scheme: £7,500 a year tax-free, or £3,750 if the income is shared;
+  - no legal duty to protect a lodger's deposit;
+  - council tax and the single person discount;
+  - notice: usually one rent period, with no court order needed for an excluded occupier;
+  - changing the locks and giving the lodger's belongings back;
+  - how a lodger gives notice.
+- A short checker shows the notice and where the rent sits against the £7,500 threshold. It says it is our own reading, not tax advice.
+- The page says plainly that GOV.UK's guide does not mention mortgage lenders, insurers or the Renters' Rights Act. Our own tips are marked as ours.
+- The page links to the landlord pack's sales page. It was tried at phone size.
+
 ## 2 December 2026, 00:39 UTC: Job Rights Check page on health and safety
 
 - New page for small employers: **Health and safety for small employers: the basics HSE says you must cover** (https://jobrightscheck.co.uk/health-and-safety-for-small-employers/).

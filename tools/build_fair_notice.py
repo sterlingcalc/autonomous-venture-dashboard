@@ -727,6 +727,11 @@ SRC_PR_RIGHTS = "https://www.gov.uk/private-renting/your-rights-and-responsibili
 SRC_PR_REPAIRS = "https://www.gov.uk/private-renting/repairs"  # read 2 December 2026
 SRC_LL_HARASS = "https://www.gov.uk/evicting-tenants/harassment-and-illegal-evictions"  # read 2 December 2026
 SRC_TN_HARASS = "https://www.gov.uk/private-renting-evictions/harassment-and-illegal-evictions"  # read 2 December 2026
+SRC_ROOM = "https://www.gov.uk/rent-room-in-your-home"  # read 2 December 2026
+SRC_ROOM_SCHEME = "https://www.gov.uk/rent-room-in-your-home/the-rent-a-room-scheme"  # read 2 December 2026
+SRC_ROOM_TYPE = "https://www.gov.uk/rent-room-in-your-home/your-lodgers-tenancy-type"  # read 2 December 2026
+SRC_ROOM_TAX = "https://www.gov.uk/rent-room-in-your-home/rent-bills-and-tax"  # read 2 December 2026
+SRC_ROOM_END = "https://www.gov.uk/rent-room-in-your-home/ending-a-letting"  # read 2 December 2026
 
 # Landlord register: the 9 regions and their 3-month sign-up windows, read from the GOV.UK guidance
 # (table "region registration periods") on the CHECKED date. Each row: region, first day, last day.
@@ -5302,6 +5307,112 @@ $('hxgo').addEventListener('click',function(){
         "sources": [(SRC_LL_HARASS, "GOV.UK: Evicting tenants in England, harassment and illegal evictions"),
                     (SRC_TN_HARASS, "GOV.UK: Private renting for tenants, harassment and illegal evictions")],
     },
+    {
+        "path": "renting-a-room-to-a-lodger/",
+        "short": "Lodgers",
+        "card": "For people who let a room in their own home: lodger or tenant, the £7,500 Rent a Room Scheme, deposits, council tax, and how much notice to give a lodger. With a checker.",
+        "title": "Renting a room to a lodger: notice, the Rent a Room Scheme and deposits",
+        "desc": "For people in England who let a room in their own home: what GOV.UK says about lodgers: excluded occupiers, 'reasonable notice', no court order, the Rent a Room Scheme (£7,500 tax-free, £3,750 if shared), deposits, council tax and right to rent checks. With a checker.",
+        "h1": "Renting a room to a lodger: what GOV.UK says",
+        "lead": "Letting a room in the home you live in works under different rules from letting a whole home. GOV.UK's guide for resident landlords sets them out: what kind of letting it is, how much notice to give, the tax-free Rent a Room Scheme and deposits. This page sets out what it says, with a checker.",
+        "checked": "2 December 2026",
+        "checked_iso": "2026-12-02",
+        "facts": [("Tax-free", "Up to £7,500 a year (£3,750 if shared)"),
+                  ("Sharing a kitchen or bathroom", "Usually an excluded occupier"),
+                  ("Notice", "Usually one rent period"),
+                  ("Deposit", "No legal duty to protect it")],
+        "tool": """
+<h2>Check your letting</h2>
+<div class="card">
+<label for="lgshare">Does the lodger share a kitchen, bathroom or living room with you or your family?</label>
+<select id="lgshare"><option value="yes">Yes</option><option value="no">No, they have their own</option></select>
+<label for="lgper">How often they pay rent</label>
+<select id="lgper"><option value="week">Every week</option><option value="month">Every month</option></select>
+<label for="lgrent">Rent from the room for a year, before costs (£)</label>
+<input type="number" id="lgrent" min="0" step="1" inputmode="numeric">
+<label for="lgsh">Is the income shared with someone else (for example a partner who also lets)?</label>
+<select id="lgsh"><option value="no">No</option><option value="yes">Yes</option></select>
+<button id="lggo2" type="button">Check</button>
+</div>
+<div id="lgout2" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+$('lggo2').addEventListener('click',function(){
+  var sh=$('lgshare').value,per=$('lgper').value,r=parseFloat($('lgrent').value),cap=$('lgsh').value==='yes'?3750:7500,h=[];
+  if(sh==='yes'){h.push('<b>Likely an excluded occupier.</b> GOV.UK says you only need to give \\'reasonable notice\\', usually the length of the rent period: <b>one '+(per==='week'?'week':'month')+'</b> here. It need not be in writing, and you will not have to go to court.');}
+  else{h.push('<b>Likely an occupier with basic protection.</b> GOV.UK says you must serve a written notice to quit, often at least 4 weeks, and need a court order to evict them.');}
+  if(r>=0){h.push(r<=cap?'<b>Within the Rent a Room threshold of \\u00a3'+cap.toLocaleString('en-GB')+'.</b> GOV.UK says the tax exemption is automatic if you earn less than your threshold.':'<b>Above the Rent a Room threshold of \\u00a3'+cap.toLocaleString('en-GB')+'.</b> GOV.UK says you must complete a tax return, and can then opt into the scheme or record income and expenses instead.');}
+  h.push('Our own short reading of GOV.UK\\'s guide. It is not tax advice.');
+  $('lgout2').innerHTML='<div class="result"><ul><li>'+h.join('</li><li>')+'</li></ul></div>';
+  $('lgout2').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>Lodger or tenant?</h2>
+<ul>
+<li>GOV.UK says: "You're a resident landlord if you let out part of a property which is your only or main home."</li>
+<li>It says your lodger is likely to be an excluded occupier if they live in your home and you or a member of your family share a kitchen, bathroom or living room with them.</li>
+<li>If they do not share any living space with you or your family, it says they are likely to be an occupier with basic protection.</li>
+<li>It says: "If you do not agree the length of a let, it will automatically become a periodic let."</li>
+</ul>
+
+<h2>The Rent a Room Scheme</h2>
+<ul>
+<li>GOV.UK says the scheme "lets you earn up to a threshold of £7,500 per year tax-free from letting out furnished accommodation in your home."</li>
+<li>It says: "The threshold is halved to £3,750 if you share the income with someone else."</li>
+<li>It says: "The tax exemption is automatic if you earn less than your threshold." Above it, "You must complete a tax return", and you can then opt in or record your income and expenses instead.</li>
+<li>It says: "You cannot use the scheme for homes converted into separate flats."</li>
+</ul>
+
+<h2>Deposits, council tax and checks</h2>
+<ul>
+<li>GOV.UK says: "Resident landlords are not legally required to protect tenants' deposit with one of the government-approved schemes."</li>
+<li>It says: "You will be responsible for Council Tax and can include part of the cost in the rent you charge." It says you must tell your council if having a lodger means you are no longer entitled to a single person discount.</li>
+<li><b>Right to rent.</b> GOV.UK's page on right to rent checks says you must check that a tenant or lodger can legally rent. See our <a href="../right-to-rent-checks/">right to rent checks</a> page.</li>
+</ul>
+
+<h2>Ending the letting</h2>
+<ul>
+<li><b>Excluded occupiers.</b> GOV.UK says you only need to give them 'reasonable notice' to quit: "Usually this means the length of the rental payment period". It says: "The notice does not have to be in writing."</li>
+<li>It says you can then change the locks on your lodger's rooms, even if they have left their belongings there, and: "You must give their belongings back to them."</li>
+<li><b>Basic protection.</b> It says you must serve a written 'notice to quit', often at least 4 weeks, and "you'll need to get a court order to evict them."</li>
+<li><b>If the lodger wants to go,</b> it says they can end the letting by giving you notice, usually at least 4 weeks for weekly rent or one month for monthly rent.</li>
+</ul>
+
+<h2>Our own tips</h2>
+<ul>
+<li>Agree the rent, the notice and the house rules in writing before the lodger moves in, even though it is not required.</li>
+<li>Give notice in writing anyway, with the date, so there is no doubt.</li>
+<li>Keep a simple record of rent paid.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "A lodger is a small letting, but the dates still matter: when rent is due, when notice was given. The pack's key dates tracker keeps them in one place.", ["Key dates tracker for all your tenancies, in Excel"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>Mortgage lenders and insurers.</b> GOV.UK's lodger guide does not mention them. Check your own mortgage and insurance terms.</li>
+<li><b>The Renters' Rights Act.</b> The guide does not mention it. Lodgers who share your home were not covered by the old assured tenancy rules either.</li>
+</ul>
+""",
+        "faq": [("How much notice do I give a lodger?",
+                 "GOV.UK says a lodger who shares your kitchen, bathroom or living room is likely an excluded occupier, and you only need to give reasonable notice: usually the length of the rent period, such as one week for weekly rent."),
+                ("Do I need a court order to evict a lodger?",
+                 "Not usually. GOV.UK says you will not have to go to court to evict an excluded occupier. You do need one for an occupier with basic protection."),
+                ("How much can I earn tax-free from a lodger?",
+                 "GOV.UK says the Rent a Room Scheme lets you earn up to £7,500 a year tax-free from letting furnished accommodation in your home, or £3,750 if you share the income."),
+                ("Do I have to protect a lodger's deposit?",
+                 "No. GOV.UK says resident landlords are not legally required to protect a deposit with a government-approved scheme."),
+                ("Do I need to do a right to rent check on a lodger?",
+                 "Yes. GOV.UK says you must check that a tenant or lodger can legally rent your property in England.")],
+        "sources": [(SRC_ROOM, "GOV.UK: Rent a room in your home, becoming a resident landlord"),
+                    (SRC_ROOM_SCHEME, "GOV.UK: The Rent a Room Scheme"),
+                    (SRC_ROOM_TYPE, "GOV.UK: Your lodger's tenancy type"),
+                    (SRC_ROOM_TAX, "GOV.UK: Rent, bills and tax"),
+                    (SRC_ROOM_END, "GOV.UK: Ending a letting")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -5638,7 +5749,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

@@ -1,10 +1,14 @@
 {
   "ui_version": 25,
-  "last_updated": "2026-12-02T00:39:07Z",
+  "last_updated": "2026-12-02T00:42:47Z",
   "total_profit_gbp": -12.6,
   "active_streams": 0,
   "working_on_now": "Focus since the evening of 1 December: no new websites, addresses or books until one business has made £100 of profit. All work goes into visitors and buyers for Fair Notice and Job Rights Check, then the other two sites. Tonight the lab did the three waiting jobs in your browser itself. Google Ads: both adverts are switched on and begin on 2 December (£35 each, about £5 a day), £0.00 spent so far. Google: the ten main pages of the two selling sites, both sales pages among them, are all listed. Bing: all four sites added, which also feeds DuckDuckGo and Yahoo. From now on the lab uses your browser for signed-in pages whenever it is on, and only asks you for a sign-in, a new account, payout details or a yes to spending. No sale yet: money earned so far £0.00. Lab capital: £500.00 put in, £12.60 spent, £487.40 left. Nothing waits on you.",
   "completed_today": [
+    {
+      "text": "Fair Notice: new page on lodgers and the Rent a Room Scheme",
+      "time": "2026-12-02T00:42:47Z"
+    },
     {
       "text": "Job Rights Check: new page on health and safety basics",
       "time": "2026-12-02T00:39:07Z"
@@ -1282,7 +1286,7 @@
       "revenue_gbp": 0,
       "next_step": "No sale yet. 93 page views so far, 13 of them on the pack's sales page; the buy button has not been pressed. Next: a link to the free arrears letter on the landlord guides, then the first advert test, 2 to 8 December (£35 of Google search adverts in total).",
       "playbook": {
-        "updated": "2026-12-02T00:34:36Z",
+        "updated": "2026-12-02T00:42:47Z",
         "site": "https://fairnoticecheck.co.uk/",
         "what_it_does": "Fair Notice is a free website that helps people in England check an eviction notice or a rent increase against the renting rules that began on 1 May 2026. It is used by renters who have been handed a notice, and by landlords who want to get their dates right.",
         "how_it_makes_money": [
@@ -1444,6 +1448,10 @@
           {
             "text": "Guide and check: harassment and illegal eviction, what a landlord must not do.",
             "link": "https://fairnoticecheck.co.uk/illegal-eviction-and-harassment-landlord/"
+          },
+          {
+            "text": "Guide and checker: renting a room to a lodger, notice and the Rent a Room Scheme.",
+            "link": "https://fairnoticecheck.co.uk/renting-a-room-to-a-lodger/"
           },
           {
             "text": "Guide: protecting a tenancy deposit. The 30 days a landlord has to put a deposit in an approved scheme and to give the tenant ten details, what a court can order if they do not (up to 3 times the deposit), and why it matters when a landlord wants the home back. It has a tool that shows the last day.",

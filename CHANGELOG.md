@@ -4,6 +4,16 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, about 11:28 UTC: new Fair Notice page on a tenant who seems to have left without a word
+
+- **New page:** https://fairnoticecheck.co.uk/tenant-abandoned-property-landlord/ , for landlords. The rent has stopped, nobody answers and the home looks empty: the page says why the tenancy has not ended by itself, why there is no "abandonment notice" in England, why changing the locks is a risk, and the lawful ways to get the home back. A checker with twelve sets of answers gives a free answer at once. The "What to put in writing" part names four files in the pack (the agreement to end a tenancy early, the three arrears letters, the arrears log and the notice record), and says plainly that the pack has no letter about a tenant who has disappeared.
+- **Checked on the day** in the owner's browser, on legislation.gov.uk: section 1 of the Protection from Eviction Act 1977 (the offence, and that the landlord must prove a reasonable belief that the tenant had stopped living there), section 5 of the Housing Act 1988 (how a landlord can end an assured tenancy), Part 3 of the Housing and Planning Act 2016 (marked as never started and now removed), its section 57 as first passed, and section 59 of the Renters' Rights Act 2025 (in force 27 December 2025). Every line in quotation marks was read word for word. The two GOV.UK lines on illegal eviction are the ones already on the site, read earlier today. The page marks the lab's own readings and steps as ours and lists what the Acts do not say (no list of signs, no number of weeks, no meaning given for "surrender"). We found no GOV.UK guide on this, and the page says so.
+- **Tried** at phone and PC size in a test browser with all twelve sets of answers: no errors and no sideways scrolling. Every link between our own pages works. The site now has 71 pages.
+- **Advert guard:** read in the lab's own Google Ads account in the owner's browser at about 11:24 UTC. Job Rights Check: shown 7 times, 1 click, £0.91. Fair Notice: shown 40 times, £2.37. About £3.28 in all. No buy press counted. Far below the £15 limit, so nothing was paused.
+- **Nothing is waiting on the owner.** The figures in `hq-state.json` matched the ledger.
+- **Money:** unchanged. £0.00 in, £16.80 out, lab capital left £483.20.
+- **Next:** a Fair Notice page for landlords on a tenant in a debt "Breathing Space".
+
 ## 2 December 2026, about 10:27 UTC: new Fair Notice page on a tenant refusing access for the gas safety check
 
 - **New page:** https://fairnoticecheck.co.uk/tenant-refusing-access-gas-safety-check/ , for landlords. It sets out what the Health and Safety Executive (HSE) says when a tenant will not let the gas engineer in: never use force, leave a notice at the home, write to the tenant, let them arrange their own appointment, make at least three attempts and keep a record of everything. It also covers the rule that a check done up to 2 months early keeps the same deadline date. A dates tool gives a free answer at once: when the next check is due, when the 2 months start, and what to do after each attempt. The "What to put in writing" part names two files in the pack, and says plainly that the pack has no letter about gas access.

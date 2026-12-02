@@ -83,6 +83,13 @@ def books():
     return [b for b in BOOKS.get("books", []) if b.get("amazon_link")]
 
 
+def css_v():
+    # A short mark made from the styles themselves, so a browser that kept the old stylesheet asks for the new one
+    # the moment the look changes (seen 2 Dec 2026: the new page showed with the old styles for returning visitors).
+    import hashlib
+    return hashlib.sha256(CSS.encode("utf-8")).hexdigest()[:8]
+
+
 def head(title, desc, path, not_found=False):
     robots = "" if (LIVE and not not_found) else '<meta name="robots" content="noindex">\n'
     return f"""<!doctype html>
@@ -110,7 +117,7 @@ def head(title, desc, path, not_found=False):
 <link rel="apple-touch-icon" href="{BASE}logo-512.png">
 <link rel="preload" href="{BASE}fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{BASE}fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{BASE}style.css">
+<link rel="stylesheet" href="{BASE}style.css?v={css_v()}">
 """
 
 

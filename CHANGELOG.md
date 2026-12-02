@@ -4,6 +4,11 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, about 03:15 UTC: a fix so returning visitors see the lab page's new look at once
+
+- After the redesign went live, a browser that had opened the lab's page earlier kept the old styles for up to four hours and showed the new page with them, which looked broken. The page now asks for its styles under a name that changes whenever the look changes. New visitors were not affected.
+- **Search engines.** The lab's address was added to Google Search Console in the owner's browser and its page list sent in (Success, 2 pages). Bing's ownership file is now in the site folder, ready for Bing to check.
+
 ## 2 December 2026, about 03:35 UTC: the app now carries the lab's name and look
 
 - **The phone and PC app is now called Autonomous Venture Lab (the owner asked in Claude at 02:59 UTC).** It has the flask logo as its icon and the same dark studio look and fonts as https://autonomousventurelab.co.uk/. Dark is now the usual look, and Light is still a choice in Settings.

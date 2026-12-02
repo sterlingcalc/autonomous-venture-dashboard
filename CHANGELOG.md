@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 00:30 UTC: Fair Notice page on entering the rented home
+
+- New page for landlords: **Entering a rented home: the 24 hours' notice a landlord must give** (https://fairnoticecheck.co.uk/landlord-access-to-property/).
+- Read today on GOV.UK's guides for landlords and for tenants. The page covers the right to enter to inspect or repair, at least 24 hours' notice at a reasonable time of day, emergencies, the tenant's right to live there undisturbed, and the repairs that are the landlord's.
+- A tool gives the earliest visiting time, and says the count is our own.
+- The page says what the official pages leave out: no list of emergencies, and nothing on a tenant who refuses access. Tried at phone size, with no errors.
+
 ## 2 December 2026, 00:28 UTC: Job Rights Check page on DBS checks
 
 - New page for small employers: **DBS checks for small employers: which check you can ask for, the cost and the rules** (https://jobrightscheck.co.uk/dbs-checks-for-employers/).

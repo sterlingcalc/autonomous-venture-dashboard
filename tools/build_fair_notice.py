@@ -722,6 +722,9 @@ SRC_FSR_DOORS = "https://www.gov.uk/government/publications/fire-safety-england-
 SRC_CT_WHO = "https://www.gov.uk/council-tax/who-has-to-pay"  # read 2 December 2026
 SRC_CT_EMPTY = "https://www.gov.uk/council-tax/second-homes-and-empty-properties"  # read 2 December 2026
 SRC_CT_STUDENTS = "https://www.gov.uk/council-tax/discounts-for-full-time-students"  # read 2 December 2026
+SRC_LL_REPAIRS = "https://www.gov.uk/renting-out-a-property/making-repairs"  # read 2 December 2026
+SRC_PR_RIGHTS = "https://www.gov.uk/private-renting/your-rights-and-responsibilities"  # read 2 December 2026
+SRC_PR_REPAIRS = "https://www.gov.uk/private-renting/repairs"  # read 2 December 2026
 
 # Landlord register: the 9 regions and their 3-month sign-up windows, read from the GOV.UK guidance
 # (table "region registration periods") on the CHECKED date. Each row: region, first day, last day.
@@ -5109,6 +5112,92 @@ $('ctgo').addEventListener('click',function(){
                     (SRC_CT_EMPTY, "GOV.UK: How Council Tax works, second homes and empty properties"),
                     (SRC_CT_STUDENTS, "GOV.UK: How Council Tax works, discounts for full-time students")],
     },
+    {
+        "path": "landlord-access-to-property/",
+        "short": "Entering the home",
+        "card": "For landlords: entering the rented home to inspect or repair: at least 24 hours' notice, a reasonable time of day, emergencies, the tenant's right to live there undisturbed, and the repairs that are yours. With a notice time tool.",
+        "title": "Entering a rented home: the 24 hours' notice a landlord must give",
+        "desc": "For landlords in England: what GOV.UK says about entering the home you let to inspect it or do repairs: at least 24 hours' notice, a reasonable time of day, emergencies, the tenant's right to live there undisturbed, and the repairs a landlord is responsible for. With a notice time tool.",
+        "h1": "Entering the home you let: what GOV.UK says",
+        "lead": "A landlord has a right to go into the home to inspect it or do repairs, but only after giving notice. GOV.UK's guides for landlords and for tenants set out the rule. This page sets out what they say, with a tool for the earliest visiting time.",
+        "checked": "2 December 2026",
+        "checked_iso": "2026-12-02",
+        "facts": [("Notice", "At least 24 hours"),
+                  ("When", "A reasonable time of day"),
+                  ("Emergencies", "Immediate access may be possible"),
+                  ("Tenant", "Has the right to live there undisturbed")],
+        "tool": """
+<h2>Earliest time to visit</h2>
+<div class="card">
+<label for="acd">The day the tenant gets your notice</label>
+<input type="date" id="acd">
+<label for="act">The time they get it</label>
+<input type="time" id="act" value="10:00">
+<button id="acgo" type="button">Show the earliest time</button>
+</div>
+<div id="acout" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+$('acgo').addEventListener('click',function(){
+  var d=$('acd').value,t=$('act').value||'10:00',out=$('acout');
+  if(!d){out.innerHTML='<div class="result warn"><div class="big">Please enter the date.</div></div>';return;}
+  var x=new Date(d+'T'+t+':00Z');x.setUTCDate(x.getUTCDate()+1);
+  var s=x.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})+' at '+x.toISOString().slice(11,16);
+  out.innerHTML='<div class="result"><div class="big">Not before '+s+'</div><ul><li>GOV.UK says you must give your tenant at least 24 hours\\' notice, and visit at a reasonable time of day.</li><li>If 24 hours later falls late at night or early in the morning, pick a later, reasonable time.</li><li>Our own count. Count from when the tenant actually gets the notice.</li></ul></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>The rule</h2>
+<ul>
+<li>GOV.UK's guide for landlords says: "You have a legal right to enter your property to inspect it or carry out repairs."</li>
+<li>It says: "You must give your tenant at least 24 hours' notice, although immediate access may be possible in emergencies."</li>
+<li>GOV.UK's guide for tenants says: "Your landlord has to give you at least 24 hours' notice and visit at a reasonable time of day, unless it's an emergency and they need immediate access."</li>
+<li>Among a tenant's rights, it lists the right to "live in the property undisturbed".</li>
+<li>It tells tenants: "You should give your landlord access to the property to inspect it or carry out repairs."</li>
+</ul>
+
+<h2>During repairs</h2>
+<ul>
+<li>GOV.UK says: "Your tenant has the right to stay in the property during the repairs."</li>
+<li>Its guide for tenants says the landlord is always responsible for repairs to the structure and exterior, fire safety issues, basins, sinks, baths and other sanitary fittings including pipes and drains, heating and hot water, gas appliances, pipes, flues and ventilation, electrical wiring, and any damage caused by attempting repairs.</li>
+<li>It says: "You should only carry out repairs if the tenancy agreement says you can." Tenants pay for damage they, their family or friends cause.</li>
+<li>See our pages on <a href="../tenant-repair-request/">a tenant's repair request</a>, <a href="../damp-and-mould-landlord-duties/">damp and mould</a> and <a href="../improvement-notice-landlord/">improvement notices</a>.</li>
+</ul>
+
+<h2>Our own tips</h2>
+<ul>
+<li>Give notice in writing, with the date, the time and the reason for the visit.</li>
+<li>Offer another time if the one you chose does not suit the tenant.</li>
+<li>Keep a note of each visit and what was done.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "A written note of each visit and each repair helps if there is a dispute later. The pack's key dates tracker keeps safety check dates for every tenancy in one place.", ["Key dates tracker for all your tenancies, in Excel"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>What counts as an emergency.</b> The pages give no list.</li>
+<li><b>What to do if a tenant refuses access.</b> The pages we read do not say.</li>
+<li><b>Changes under the Renters' Rights Act.</b> The pages we read do not mention any change to these rules.</li>
+</ul>
+""",
+        "faq": [("How much notice must a landlord give before visiting?",
+                 "GOV.UK says at least 24 hours' notice, at a reasonable time of day, unless it is an emergency and immediate access is needed."),
+                ("Can a landlord enter without notice in an emergency?",
+                 "GOV.UK says immediate access may be possible in emergencies. It does not list what counts as an emergency."),
+                ("Does a tenant have to let the landlord in for repairs?",
+                 "GOV.UK tells tenants they should give the landlord access to the property to inspect it or carry out repairs."),
+                ("Can the tenant stay in the home during repairs?",
+                 "Yes. GOV.UK says the tenant has the right to stay in the property during the repairs."),
+                ("Which repairs are the landlord's?",
+                 "GOV.UK lists the structure and exterior, fire safety issues, sanitary fittings, pipes and drains, heating and hot water, gas appliances, pipes, flues and ventilation, and electrical wiring.")],
+        "sources": [(SRC_LL_REPAIRS, "GOV.UK: Renting out your property, making repairs"),
+                    (SRC_PR_RIGHTS, "GOV.UK: Private renting, your rights and responsibilities"),
+                    (SRC_PR_REPAIRS, "GOV.UK: Private renting, repairs")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -5445,7 +5534,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

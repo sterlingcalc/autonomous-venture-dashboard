@@ -1,13 +1,13 @@
 {
   "ui_version": 26,
-  "last_updated": "2026-12-02T16:50:00Z",
+  "last_updated": "2026-12-02T16:36:00Z",
   "total_profit_gbp": -16.8,
   "active_streams": 0,
   "working_on_now": "New on 2 December: Life UK Coach, free practice tests for the Life in the UK test. It was picked because about 201,000 people a month search for the test in the UK, against 40 to 70 for what the two packs cover. A £4.99 Pass Pack is built and waits for a Stripe account. Morning review, 2 December. No sale yet: money earned £0.00, £16.80 spent on four website addresses, lab capital left £483.20. Pages opened so far: Fair Notice 279, Job Rights Check 261, Host Rules Check 173, Venue Duty Check 23. The two sales pages have been opened 24 and 14 times, mostly by the lab's own checks as far as can be told, and the buy button has not been pressed. The two Google adverts began today: shown 4 times by 6am, no clicks, £0.00 spent, nothing to pause. Google and Bing do not yet show which searches bring people, so the main gap is visitors, not the sales pages. Today's work: new pages for three things people search for (withdrawing a job offer, pay in lieu of notice, belongings a tenant leaves behind), and a clear 'start here' box for landlords and employers on the two home pages. Each selling site needs £104.20 more profit to reach £100, so no new ventures. Nothing waits on you.",
   "completed_today": [
     {
       "text": "Life UK Coach: the new Pass Pack is now tried by the buying path check three times a day, and presses of its buy button are counted",
-      "time": "2026-12-02T16:50:00Z"
+      "time": "2026-12-02T16:36:00Z"
     },
     {
       "text": "Life UK Coach: the £4.99 Pass Pack went on sale through its own new Stripe account",
@@ -2735,7 +2735,7 @@
       "revenue_gbp": 0,
       "next_step": "On sale since 2 December 2026: the £4.99 Pass Pack through its own Stripe account. Next: an address of its own, new free tests and pages for what people search for.",
       "playbook": {
-        "updated": "2026-12-02T16:50:00Z",
+        "updated": "2026-12-02T16:36:00Z",
         "site": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/life-uk-coach/",
         "what_it_does": "Life UK Coach is a website of free practice tests for the Life in the UK test, with a plain explanation after every answer. It is for people applying to settle in the UK or to become British citizens, who must pass the test first.",
         "how_it_makes_money": [

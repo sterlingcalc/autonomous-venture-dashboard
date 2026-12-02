@@ -4,11 +4,12 @@
 
 All money figures in GBP. Newest first.
 
-## 2 December 2026, about 16:50 UTC: the Life UK Coach Pass Pack is now checked and counted like the other two packs
+## 2 December 2026, about 16:36 UTC: the Life UK Coach Pass Pack is now checked and counted like the other two packs
 
-- **Buying path check:** the check that runs three times a day now also tries the Pass Pack from outside: the sales page, both buy buttons, the £4.99 price, the two locked files, the page that opens the pack (shut with no key and with a wrong key) and the Stripe payment page. It buys nothing and reads no key. Tried here against a copy of the sites: every step passed for all three packs.
-- **Buy presses:** the page view count now reads presses of the Pass Pack's buy button and shows them on the Life UK Coach card, and keeps the sales page and buy figures day by day. A press is not a sale: only Stripe shows sales.
-- **Advert guard:** no browser read this run. From the page view count: Fair Notice sales page 8 views since the tests began, Job Rights Check 5, no buy press. The last real cost read was £3.28 in all (14:27 UTC). Far under the £15 limit, so nothing to pause.
+- **Buying path check:** the check that runs three times a day now also tries the Pass Pack from outside: the sales page, both buy buttons, the £4.99 price, the two locked files, the page that opens the pack (shut with no key and with a wrong key) and the Stripe payment page. It buys nothing and reads no key. Run live from GitHub's machines straight after: every step passed for all three packs, and Stripe's payment page showed the Pass Pack at £4.99 with a pay button.
+- **Buy presses:** the page view count now reads presses of the Pass Pack's buy button and shows them on the Life UK Coach card, and keeps the sales page and buy figures day by day. A press is not a sale: only Stripe shows sales. First count: Life UK Coach 4 page views, 2 of them the sales page, 0 buy presses.
+- **Page views now:** Fair Notice 316, Job Rights Check 320, Host Rules Check 180, Venue Duty Check 23 (pages opened, not people).
+- **Advert guard:** no browser read this run. From the page view count: Fair Notice sales page 10 views since the tests began (the line to act on is 13), Job Rights Check 5, no buy press. The last real cost read was £3.28 in all (14:27 UTC). Far under the £15 limit, so nothing to pause.
 - **Money:** nothing moved. Ledger: £0.00 in, £16.80 out, lab capital left £483.20. The state file agrees with the ledger.
 - **Still needed from the owner:** buying lifeukcoach.co.uk (about £4.20).
 - **Next:** a new free practice test, or a page for what people search for, on Life UK Coach.

@@ -2334,6 +2334,31 @@
       "url": "https://www.hse.gov.uk/riddor/types-of-reportable-incidents.htm",
       "name": "HSE: Types of reportable incidents",
       "page_date": "Updated 12 October 2026; read 2 December 2026"
+    },
+    "govuk_es": {
+      "url": "https://www.gov.uk/employment-status",
+      "name": "GOV.UK: Employment status",
+      "page_date": "Updated 18 November 2026 (page details); read 2 December 2026"
+    },
+    "govuk_es_worker": {
+      "url": "https://www.gov.uk/employment-status/worker",
+      "name": "GOV.UK: Employment status, worker",
+      "page_date": "Updated 18 November 2026 (page details); read 2 December 2026"
+    },
+    "govuk_es_employee": {
+      "url": "https://www.gov.uk/employment-status/employee",
+      "name": "GOV.UK: Employment status, employee",
+      "page_date": "Updated 18 November 2026 (page details); read 2 December 2026"
+    },
+    "govuk_es_self": {
+      "url": "https://www.gov.uk/employment-status/selfemployed-contractor",
+      "name": "GOV.UK: Employment status, self-employed and contractor",
+      "page_date": "Updated 18 November 2026 (page details); read 2 December 2026"
+    },
+    "govuk_cest": {
+      "url": "https://www.gov.uk/guidance/check-employment-status-for-tax",
+      "name": "HMRC: Check employment status for tax",
+      "page_date": "Last updated 30 April 2025; read 2 December 2026"
     }
   },
   "unfair_dismissal": {

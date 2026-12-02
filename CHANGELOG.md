@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 00:45 UTC: Job Rights Check page on employment status
+
+- New page on Job Rights Check: **Employee, worker or self-employed? Employment status for small employers** (https://jobrightscheck.co.uk/employee-worker-or-self-employed/).
+- Every fact was read today on GOV.UK's Employment status guide (overview, worker, employee, and self-employed and contractor parts) and HMRC's page on the CEST tool. It covers:
+  - the signs of each status;
+  - the rights workers have, and what employees get on top;
+  - that status for tax can be different;
+  - that HMRC stands by CEST results when the information given is accurate.
+- A quick check gives a rough answer from three questions, and says it is our own reading. Our tips are marked as ours. The page notes that the GOV.UK pages read do not mention any change to status under the Employment Rights Act 2025.
+- The page links to the employer kit's sales page. It was tried at phone size.
+
 ## 2 December 2026, 00:42 UTC: Fair Notice page on lodgers
 
 - New page on Fair Notice: **Renting a room to a lodger: notice, the Rent a Room Scheme and deposits** (https://fairnoticecheck.co.uk/renting-a-room-to-a-lodger/). It is for people in England who let a room in the home they live in.

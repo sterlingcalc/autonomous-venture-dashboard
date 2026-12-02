@@ -545,6 +545,7 @@ ALL_PAGES = [
     ("dbs-checks-for-employers/", "DBS checks for small employers: which check you can ask for, the cost and the rules"),
     ("staff-records-and-data-protection/", "Staff records and data protection: what small employers must do"),
     ("health-and-safety-for-small-employers/", "Health and safety for small employers: the basics HSE says you must cover"),
+    ("employee-worker-or-self-employed/", "Employee, worker or self-employed? Employment status for small employers"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -6969,6 +6970,126 @@ guide("health-and-safety-for-small-employers/",
                     f'<a href="{SRC["hse_report"]}" rel="noopener">reporting accidents</a> and '
                     f'<a href="{SRC["hse_riddor_types"]}" rel="noopener">reportable incidents</a>. Checked on {HS_CHECKED}.</p>'))
 
+# ----- Guide: employee, worker or self-employed (employment status), for small employers -----
+# Facts: GOV.UK's guide "Employment status" (overview, worker, employee, self-employed and contractor parts) and
+# HMRC's page on the CEST tool, read on 2 December 2026. The quick check is our own rough reading of GOV.UK's lists.
+ES_CHECKED = "2 December 2026"
+ES_JS = """
+(function(){
+var $=function(i){return document.getElementById(i);};
+$('esgo').addEventListener('click',function(){
+  var sub=$('essub').value,own=$('esown').value,ctl=$('esctl').value,out=$('esout'),t,why;
+  if(own==='yes'&&sub==='yes'){t='Likely self-employed';why='They run their own business and can send someone else. GOV.UK says someone is probably self-employed if most of its list is true, such as putting in quotes, sending invoices and paying their own tax.';}
+  else if(sub==='no'&&ctl==='yes'){t='Likely an employee';why='They must do the work themselves and you control when, where and how much they work. GOV.UK says someone is probably an employee if most of its list is true.';}
+  else if(sub==='no'){t='Likely at least a worker';why='They must do the work personally. GOV.UK says a worker has a contract or arrangement to do work or services personally for a reward, and only a limited right to send someone else.';}
+  else{t='Not clear from these answers';why='Read GOV.UK\\'s three lists below, and look at what happens in practice.';}
+  out.innerHTML='<div class="result"><div class="big">'+t+'</div><p>'+why+'</p><p>This is our own rough reading of GOV.UK\\'s lists. Status for tax can be different: HMRC\\'s CEST tool gives its view for tax.</p></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+"""
+g_es = f"""
+<h1>Employee, worker or self-employed? Employment status for small employers</h1>
+<p class="lead">Whether someone who works for you is an employee, a worker or self-employed decides which rights they have: holiday pay, the minimum wage, sick pay, notice and protection from unfair dismissal. It is the facts that count, not just what you call them. This page sets out what GOV.UK says, with a quick check.</p>
+<dl class="facts">
+<div><dt>Worker</dt><dd>Minimum wage, paid holiday, rest breaks and more</dd></div>
+<div><dt>Employee</dt><dd>Worker rights, plus statutory pay and leave, notice and unfair dismissal protection</dd></div>
+<div><dt>Self-employed</dt><dd>Runs their own business</dd></div>
+<div><dt>Tax</dt><dd>Status for tax can be different</dd></div>
+</dl>
+
+{shop.try_line(SITE_ID, "../")}
+
+<h2>The types of status</h2>
+<ul>
+<li>GOV.UK says: "The main types of employment status are:" worker, employee, self-employed and contractor, director, and office holder.</li>
+<li>It says: "A person may have a different employment status in tax law."</li>
+<li>It says: "Employers must work out each worker's status in both employment law and tax law."</li>
+</ul>
+
+<h2>Worker</h2>
+<ul>
+<li>GOV.UK says a person is generally a worker if they have a contract or other arrangement "to do work or services personally for a reward". The contract does not have to be written.</li>
+<li>It says a sign is that "they only have a limited right to send someone else to do the work (subcontract)".</li>
+<li>It says another is that "their employer has to have work for them to do as long as the contract or arrangement lasts".</li>
+<li><b>Rights.</b> GOV.UK lists the National Minimum Wage, protection against unlawful deductions from wages, statutory paid holiday, statutory rest breaks, the 48-hour average week (or opting out), protection from unlawful discrimination, whistleblowing protection, and not being treated less favourably for working part-time.</li>
+</ul>
+
+<h2>Employee</h2>
+<ul>
+<li>GOV.UK says: "An employee is someone who works under an employment contract."</li>
+<li>It says: "Someone who works for a business is probably an employee if most of the following are true:" signs include working regularly with a minimum number of hours, a manager in charge of their workload, "they cannot send someone else to do their work", paid holiday, sick and maternity pay, being under the business's disciplinary procedures, and working at the business's premises.</li>
+<li><b>Rights on top of a worker's.</b> GOV.UK lists Statutory Sick Pay, statutory redundancy pay, the family pay and leave types (maternity, paternity, adoption, shared parental, parental bereavement, neonatal care), minimum notice, protection against unfair dismissal, the right to ask for flexible working and time off for emergencies. Some need a period of continuous employment first.</li>
+</ul>
+
+<h2>Self-employed</h2>
+<ul>
+<li>GOV.UK says: "A person is self-employed if they run their business for themselves and take responsibility for its success or failure."</li>
+<li>It says: "Someone is probably self-employed if they're self-employed for tax purposes and most of the following are true:" signs include putting in bids or quotes to get work, not being under direct supervision, sending invoices, paying their own tax and National Insurance, and getting no holiday or sick pay.</li>
+<li>It says: "HMRC may regard someone as self-employed for tax purposes even if they have a different status in employment law."</li>
+</ul>
+
+<div class="card" id="es-tool">
+<h2 style="margin-top:0">Quick check</h2>
+<label for="essub">Can they send someone else to do the work in their place?</label>
+<select id="essub"><option value="no">No, they must do it themselves</option><option value="yes">Yes, freely</option></select>
+<label for="esown">Do they run their own business (quote, invoice, pay their own tax)?</label>
+<select id="esown"><option value="no">No</option><option value="yes">Yes</option></select>
+<label for="esctl">Do you set their hours and manage their workload?</label>
+<select id="esctl"><option value="yes">Yes</option><option value="no">No</option></select>
+<button id="esgo" type="button">Check</button>
+<div id="esout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h2>Status for tax: HMRC's CEST tool</h2>
+<ul>
+<li>HMRC says: "The CEST (Check Employment Status for Tax) tool gives HMRC's view of a worker's employment status, based on the information you provide."</li>
+<li>It says: "HMRC will stand by all results given by the tool, as long as the information you give remains accurate and is in accordance with our guidance."</li>
+<li>For contractors working through their own company, GOV.UK points to the off-payroll working rules (IR35).</li>
+</ul>
+
+<h2>Our own tips</h2>
+<p>These are our own suggestions, not from an official page.</p>
+<ol>
+<li>Look at what really happens day to day, not just the contract's wording.</li>
+<li>If someone has worked for you regularly for months, check their status again.</li>
+<li>Write down how you reached your answer and keep it with their records.</li>
+<li>If you are unsure, ask the Acas helpline.</li>
+</ol>
+
+<p>Related: <a href="../zero-hours-contracts/">zero-hours contracts</a>, <a href="../written-statement-of-employment/">the written statement</a>, <a href="../minimum-wage-checker/">minimum wage checker</a> and <a href="../holiday-entitlement-calculator/">holiday entitlement calculator</a>.</p>
+
+{shop.writing(SITE_ID, "../", "Once you know someone is an employee, their start date matters: protection from unfair dismissal is set to start after 6 months from 1 January 2027. The kit's staff tracker shows who is protected, and from when.", ["Staff start dates tracker in Excel: who is protected, and from when"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>A single test.</b> GOV.UK gives lists of signs, and asks whether most of them are true. No one sign decides it.</li>
+<li><b>Planned changes.</b> The GOV.UK pages we read do not mention any change to employment status under the Employment Rights Act 2025.</li>
+</ul>
+"""
+faq_es = [
+    ("What is the difference between a worker and an employee?",
+     "GOV.UK says an employee works under an employment contract. Workers get rights such as the minimum wage, paid holiday and rest breaks. Employees get those plus statutory pay and leave, minimum notice and protection against unfair dismissal."),
+    ("Is someone self-employed just because the contract says so?",
+     "Not on its own. GOV.UK lists several signs and says someone is probably self-employed if most of them are true. Contract wording is only one of them."),
+    ("Can status be different for tax?",
+     "Yes. GOV.UK says a person may have a different employment status in tax law, and employers must work out status in both."),
+    ("What is the CEST tool?",
+     "HMRC's Check Employment Status for Tax tool. HMRC says it gives HMRC's view of status for tax, and that it will stand by the result as long as the information given stays accurate."),
+    ("Do workers get holiday pay?",
+     "Yes. GOV.UK lists statutory paid holiday among the rights workers have."),
+]
+guide("employee-worker-or-self-employed/",
+      "Employee, worker or self-employed? Employment status for small employers",
+      "For small employers: what GOV.UK says about employment status: the signs of a worker, an employee and someone self-employed, the rights each has, status for tax and HMRC's CEST tool. With a quick check.",
+      g_es, faq_es, [], ES_JS, checked=ES_CHECKED,
+      sources_html=(f'<p>Sources: GOV.UK\'s guide <a href="{SRC["govuk_es"]}" rel="noopener">employment status</a> and its parts on '
+                    f'<a href="{SRC["govuk_es_worker"]}" rel="noopener">workers</a>, '
+                    f'<a href="{SRC["govuk_es_employee"]}" rel="noopener">employees</a> and '
+                    f'<a href="{SRC["govuk_es_self"]}" rel="noopener">self-employed people and contractors</a>, and HMRC\'s page on '
+                    f'<a href="{SRC["govuk_cest"]}" rel="noopener">checking employment status for tax</a>. Checked on {ES_CHECKED}.</p>'))
+
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
 # procedures, three parts of the Acas step-by-step guide, the Acas pages about the updated Code, and four GOV.UK pages.
@@ -12401,6 +12522,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="employee-worker-or-self-employed/"><b>Employee, worker or self-employed?</b>The signs of each, the rights each has, status for tax and HMRC's CEST tool. With a quick check.</a>
 <a href="health-and-safety-for-small-employers/"><b>Health and safety for small employers</b>Risk assessment, a written policy at 5 employees, first aid, the law poster and reporting accidents. With a checker.</a>
 <a href="staff-records-and-data-protection/"><b>Staff records and data protection</b>What to tell staff, how long to keep records, health records, and answering a request to see records within one month. With a date tool.</a>
 <a href="dbs-checks-for-employers/"><b>DBS checks for small employers</b>The four levels, who can ask for which, the costs, spent convictions and how long to keep a certificate. With a date tool.</a>

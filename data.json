@@ -1,10 +1,14 @@
 {
   "ui_version": 25,
-  "last_updated": "2026-12-02T00:42:47Z",
+  "last_updated": "2026-12-02T00:45:10Z",
   "total_profit_gbp": -12.6,
   "active_streams": 0,
   "working_on_now": "Focus since the evening of 1 December: no new websites, addresses or books until one business has made £100 of profit. All work goes into visitors and buyers for Fair Notice and Job Rights Check, then the other two sites. Tonight the lab did the three waiting jobs in your browser itself. Google Ads: both adverts are switched on and begin on 2 December (£35 each, about £5 a day), £0.00 spent so far. Google: the ten main pages of the two selling sites, both sales pages among them, are all listed. Bing: all four sites added, which also feeds DuckDuckGo and Yahoo. From now on the lab uses your browser for signed-in pages whenever it is on, and only asks you for a sign-in, a new account, payout details or a yes to spending. No sale yet: money earned so far £0.00. Lab capital: £500.00 put in, £12.60 spent, £487.40 left. Nothing waits on you.",
   "completed_today": [
+    {
+      "text": "Job Rights Check: new page on employment status",
+      "time": "2026-12-02T00:45:10Z"
+    },
     {
       "text": "Fair Notice: new page on lodgers and the Rent a Room Scheme",
       "time": "2026-12-02T00:42:47Z"
@@ -1620,7 +1624,7 @@
       "revenue_gbp": 0,
       "next_step": "No sale yet. 141 page views so far, 10 of them on the kit's sales page; the buy button has not been pressed. Next: a link to the free sample letter under the checker's result, then the first advert test, 2 to 8 December (£35 of Google search adverts in total).",
       "playbook": {
-        "updated": "2026-12-02T00:39:07Z",
+        "updated": "2026-12-02T00:45:10Z",
         "site": "https://jobrightscheck.co.uk/",
         "what_it_does": "Job Rights Check is a free website with calculators and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, how probation periods fit with them, the steps for dismissing someone fairly, the time limit for making a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. It is used by people who have lost a job, are being made redundant, are off sick, are leaving a job, are having or adopting a child, want to check their holiday or their pay, or are in their first two years in a job, and by small employers who want to get their dates and sums right.",
         "how_it_makes_money": [
@@ -1763,6 +1767,10 @@
           {
             "text": "Guide for small employers: health and safety basics, with a checker.",
             "link": "https://jobrightscheck.co.uk/health-and-safety-for-small-employers/"
+          },
+          {
+            "text": "Guide for small employers: employee, worker or self-employed, with a quick check.",
+            "link": "https://jobrightscheck.co.uk/employee-worker-or-self-employed/"
           },
           {
             "text": "Guide for employers: disciplinary meeting invitation letter, what the Acas Code says it must cover, with the kit's matching files.",

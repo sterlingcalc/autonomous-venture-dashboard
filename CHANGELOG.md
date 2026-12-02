@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 00:09 UTC: Job Rights Check page on right to work checks
+
+- New page for small employers: **Right to work checks: what small employers must do before someone starts** (https://jobrightscheck.co.uk/right-to-work-checks/).
+- Read today: GOV.UK's page on penalties for employing illegal workers, and the Home Office's employer's guide and code of practice, both in force from 1 October 2026. Every quote was checked word for word against the full text.
+- It covers checking before the first day, the three ways to check, the fine of up to £60,000 per worker, keeping records for 2 years after the job ends, follow-up checks, and the new rules for workers and sub-contractors since 1 October 2026.
+- A date tool gives the follow-up check day and the day a record can be destroyed. It says the dates are our own count.
+- The employer page on flexible working that was planned next was dropped, because the existing flexible working page already covers what an employer must do. Next for this site: workplace pensions for small employers.
+
 ## 2 December 2026, 00:05 UTC: Fair Notice page on improvement notices
 
 - New page for landlords: **Improvement notice from the council: what a landlord must do (England)** (https://fairnoticecheck.co.uk/improvement-notice-landlord/).

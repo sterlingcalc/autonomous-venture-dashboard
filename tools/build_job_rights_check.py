@@ -539,6 +539,7 @@ ALL_PAGES = [
     ("lay-offs-and-short-time-working/", "Lay-offs and short-time working: the rules for small employers"),
     ("tupe-for-small-employers/", "TUPE for small employers: buying or selling a business with staff"),
     ("employing-young-workers-and-children/", "Employing school-age children and young workers: the rules for small employers"),
+    ("right-to-work-checks/", "Right to work checks: what small employers must do before someone starts"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -6225,6 +6226,127 @@ guide("employing-young-workers-and-children/",
                     f'<a href="{SRC["govuk_wh"]}" rel="noopener">maximum weekly working hours</a> and '
                     f'<a href="{SRC["govuk_rest_young"]}" rel="noopener">rest breaks for young workers</a>. Checked on {YW_CHECKED}.</p>'))
 
+# ----- Guide: right to work checks for small employers -----
+# Facts: GOV.UK "Penalties for employing illegal workers", the employer's guide to right to work checks (1 October 2026)
+# and the code of practice on preventing illegal working (in force 1 October 2026), read on 2 December 2026. The two
+# PDFs were read in full as text with the read-official-pdf workflow. The date tool's counting is our own.
+RW_CHECKED = "2 December 2026"
+RW_JS = """
+(function(){
+var $=function(i){return document.getElementById(i);};
+function d(v){return new Date(v+'T00:00:00Z');}
+function nice(x){return x.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});}
+$('rwgo').addEventListener('click',function(){
+  var p=$('rwperm').value,e=$('rwend').value,out=$('rwout'),h=[];
+  if(!p&&!e){out.innerHTML='<div class="result warn"><div class="big">Please enter at least one date.</div></div>';return;}
+  if(p){h.push('<b>Follow-up check: on or before '+nice(d(p))+'.</b> The code of practice says the follow-up check must be done on, or before, the date the permission comes to an end.');}
+  if(e){var k=d(e);k.setUTCFullYear(k.getUTCFullYear()+2);h.push('<b>Keep the check record until about '+nice(k)+'.</b> The code says to keep it for the duration of employment and for two years after the employment has come to an end, then securely destroy it.');}
+  h.push('Our own count. Diary each date with a reminder a few weeks before.');
+  out.innerHTML='<div class="result"><ul><li>'+h.join('</li><li>')+'</li></ul></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+"""
+g_rw = f"""
+<h1>Right to work checks: what small employers must do before someone starts</h1>
+<p class="lead">Every employer must check that a new starter is allowed to work in the UK before they start. Since 1 October 2026 the rules also reach some workers, sub-contractors and online matching services, not only employees. This page sets out what the Home Office's guide and code of practice say, with a date tool.</p>
+<dl class="facts">
+<div><dt>When</dt><dd>Before the worker starts</dd></div>
+<div><dt>Who</dt><dd>Everyone, British citizens included</dd></div>
+<div><dt>Fine</dt><dd>Up to £60,000 for each illegal worker</dd></div>
+<div><dt>Records</dt><dd>During the job and for 2 years after</dd></div>
+</dl>
+
+{shop.try_line(SITE_ID, "../")}
+
+<h2>Why it matters</h2>
+<ul>
+<li><b>The fine.</b> GOV.UK says an employer can get "a civil penalty (fine) of up to £60,000 for each illegal worker". The code of practice sets the starting point at £45,000 per worker for a first breach and £60,000 for a repeat breach within three years.</li>
+<li><b>The defence.</b> The code calls it a statutory excuse: a defence against the fine, which an employer has when it does the set checks before the worker starts and any follow-up checks that are needed.</li>
+<li><b>The crime.</b> For someone you knew, or had reasonable cause to believe, did not have the right to work, GOV.UK says: "You can be sent to jail for 5 years and have to pay an unlimited fine".</li>
+</ul>
+
+<h2>The three ways to check</h2>
+<p>The code says "employers must do one of the following checks before the worker commences employment":</p>
+<ol>
+<li>"a manual right to work check" (looking at the person's original documents, then copying and keeping them)</li>
+<li>"a Home Office online right to work check" (the person gives you a share code)</li>
+<li>"a right to work check using a RtW DVSP" (an identity service provider that must be on the government's register)</li>
+</ol>
+<ul>
+<li><b>eVisas.</b> The guide says: "This means individuals who have been issued with an eVisa will only be able to evidence their right to work using the Home Office online service."</li>
+<li><b>Other checks do not count.</b> The guide says checks done for other purposes, such as a licence application, do not give a statutory excuse.</li>
+</ul>
+
+<h2>Check everyone the same way</h2>
+<ul>
+<li>The guide says employers should "be consistent in how they conduct right to work checks on all workers, including British citizens, regardless of nationality or perceived immigration status."</li>
+<li>It says: "It is unlawful to discriminate against individuals on grounds of protected characteristics, including race, when carrying out right to work checks." The Home Office has a separate code of practice on avoiding unlawful discrimination.</li>
+</ul>
+
+<h2>Keeping records and follow-up checks</h2>
+<ul>
+<li><b>Records.</b> The code says to keep a secure record "for the duration of employment and for two years after the employment has come to an end", then destroy it securely.</li>
+<li><b>Time-limited permission.</b> If a worker's permission to work runs out, the code says a follow-up check is needed to keep employing them: "They must do this on, or before, the date their permission comes to an end."</li>
+<li><b>When the online check cannot be done.</b> The code says the Employer Checking Service can be used where someone has an outstanding application, administrative review or appeal. A Positive Verification Notice lets the employer hire or extend the contract for 6 months from the date in the notice. The code says: "The ECS aims to provide a response within five working days of receiving a valid request."</li>
+</ul>
+
+<div class="card" id="rw-tool">
+<h2 style="margin-top:0">Work out the dates</h2>
+<label for="rwperm">The day the worker's permission to work ends (if it is time-limited)</label>
+<input type="date" id="rwperm">
+<label for="rwend">The day the job ended (to see how long to keep the record)</label>
+<input type="date" id="rwend">
+<button id="rwgo" type="button">Show the dates</button>
+<div id="rwout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h2>What changed on 1 October 2026</h2>
+<ul>
+<li>The guide says the Border Security, Asylum and Immigration Act 2025 extends the scheme "beyond traditional employment relationships to a wider range of working arrangements".</li>
+<li>It says that for someone engaged under a worker's contract, an individual sub-contractor, or a service provider found through an online matching service, a fine can only be given where the work started on or after 1 October 2026.</li>
+<li>It says the business that contracts to supply work or services, an online matching service, or an employer whose contract allows a substitute, may be treated as employing the person who actually does the work.</li>
+<li>The guide and the code both came into force on 1 October 2026.</li>
+</ul>
+
+<h2>Our own checklist</h2>
+<p>No official page gives these steps in this form. They are our own suggestions.</p>
+<ol>
+<li>Do the check before the first day, and never let someone start "while we sort the paperwork".</li>
+<li>Use the same method for every new starter, British or not.</li>
+<li>Keep the copy or the online check result with the date it was done.</li>
+<li>Diary every permission end date, and the day each record can be destroyed.</li>
+</ol>
+
+{shop.writing(SITE_ID, "../", "The code says the check must be done before the worker starts, and some checks must be repeated before a permission ends. The kit's staff tracker keeps every start date in one place, so you can add the right to work dates beside them.", ["Staff start dates tracker in Excel: who is protected, and from when"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>Exactly which document fits each person.</b> Read the lists of acceptable documents in the Home Office guide.</li>
+<li><b>Advice on a single case.</b> The Home Office guide is long and detailed: read the part that fits your case before you decide.</li>
+</ul>
+"""
+faq_rw = [
+    ("When must an employer do a right to work check?",
+     "The Home Office code of practice says the check must be done before the worker starts, and a follow-up check must be done on or before the day a time-limited permission ends."),
+    ("What is the fine for employing an illegal worker?",
+     "GOV.UK says up to £60,000 for each illegal worker. The code of practice sets the starting point at £45,000 per worker for a first breach and £60,000 for a repeat breach within three years."),
+    ("How long must right to work records be kept?",
+     "The code says for the duration of employment and for two years after the employment has come to an end, and then securely destroyed."),
+    ("Do I need to check British citizens?",
+     "Yes. The guide says employers should be consistent in how they check all workers, including British citizens, regardless of nationality or perceived immigration status."),
+    ("Do right to work checks now cover workers and sub-contractors?",
+     "Yes, from 1 October 2026. The guide says the scheme now reaches people engaged under a worker's contract, individual sub-contractors and online matching services, where the work started on or after that day."),
+]
+guide("right-to-work-checks/",
+      "Right to work checks: what small employers must do before someone starts",
+      "For small employers: what the Home Office guide and code of practice (1 October 2026) say about right to work checks: the three ways to check, the fine of up to £60,000, keeping records, follow-up checks and the new rules for workers and sub-contractors. With a date tool.",
+      g_rw, faq_rw, [], RW_JS, checked=RW_CHECKED,
+      sources_html=(f'<p>Sources: GOV.UK on <a href="{SRC["govuk_rtw_pen"]}" rel="noopener">penalties for employing illegal workers</a>; the Home Office\'s '
+                    f'<a href="{SRC["govuk_rtw_guide"]}" rel="noopener">employer\'s guide to right to work checks</a> (1 October 2026) and '
+                    f'<a href="{SRC["govuk_rtw_code"]}" rel="noopener">code of practice on preventing illegal working</a> (in force 1 October 2026). Checked on {RW_CHECKED}.</p>'))
+
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
 # procedures, three parts of the Acas step-by-step guide, the Acas pages about the updated Code, and four GOV.UK pages.
@@ -11657,6 +11779,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="right-to-work-checks/"><b>Right to work checks</b>For small employers: the three ways to check, fines of up to £60,000, keeping records, follow-up checks and the new rules for workers since 1 October 2026. With a date tool.</a>
 <a href="employing-young-workers-and-children/"><b>Employing children and young workers</b>For small employers: ages, hours in term time and holidays, council permits, and pay and hours at 16 and 17. With a tool.</a>
 <a href="tupe-for-small-employers/"><b>TUPE for small employers</b>Buying or selling a business with staff: who transfers, consulting, the 28-day staff information and changing terms. With a tool.</a>
 <a href="lay-offs-and-short-time-working/"><b>Lay-offs and short-time working</b>For small employers: when it is allowed, guarantee pay of up to £41 a day, and redundancy claims. With a tool.</a>

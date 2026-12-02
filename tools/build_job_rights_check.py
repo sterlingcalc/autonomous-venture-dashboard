@@ -543,6 +543,7 @@ ALL_PAGES = [
     ("workplace-pensions-for-small-employers/", "Workplace pensions for small employers: automatic enrolment step by step"),
     ("employing-your-first-employee/", "Employing your first employee: the steps, the insurance and registering with HMRC"),
     ("dbs-checks-for-employers/", "DBS checks for small employers: which check you can ask for, the cost and the rules"),
+    ("staff-records-and-data-protection/", "Staff records and data protection: what small employers must do"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -6734,6 +6735,120 @@ guide("dbs-checks-for-employers/",
                     f'<a href="{SRC["govuk_dbs_employers"]}" rel="noopener">DBS checks guidance for employers</a> (last updated 5 October 2026) and '
                     f'<a href="{SRC["govuk_dbs_basic"]}" rel="noopener">requesting a basic DBS check</a>. Checked on {DB_CHECKED}.</p>'))
 
+# ----- Guide: staff records and data protection for small employers -----
+# Facts: the ICO's guidance "Employment practices and data protection: keeping employment records" (published 5 February
+# 2025, marked as under review) and its right of access page on responding to a request, read on 2 December 2026.
+# The date tool's count is our own.
+SR_CHECKED = "2 December 2026"
+SR_JS = """
+(function(){
+var $=function(i){return document.getElementById(i);};
+function d(v){return new Date(v+'T00:00:00Z');}
+function nice(x){return x.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});}
+function addM(x,n){var y=new Date(x.getTime()),day=y.getUTCDate();y.setUTCDate(1);y.setUTCMonth(y.getUTCMonth()+n);var last=new Date(Date.UTC(y.getUTCFullYear(),y.getUTCMonth()+1,0)).getUTCDate();y.setUTCDate(Math.min(day,last));return y;}
+$('srgo').addEventListener('click',function(){
+  var v=$('srdate').value,out=$('srout');
+  if(!v){out.innerHTML='<div class="result warn"><div class="big">Please enter the date.</div></div>';return;}
+  var D=d(v);
+  out.innerHTML='<div class="result"><div class="big">Reply by about '+nice(addM(D,1))+'</div><ul>'+
+   '<li>The ICO says you must respond to a request from a worker without delay and within one month of receiving it.</li>'+
+   '<li>If the request is complex, the ICO says the time can be extended by up to two months, worked out as three months from the start: about <b>'+nice(addM(D,3))+'</b>.</li>'+
+   '<li>Our own count. If you asked for proof of identity, the ICO says the time runs from when you receive it.</li></ul></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+"""
+g_sr = f"""
+<h1>Staff records and data protection: what small employers must do</h1>
+<p class="lead">Every employer keeps records about its staff: contracts, pay, sickness, reviews. Data protection law sets rules on telling staff what you keep, keeping it safe, how long you keep it, and letting staff see it. This page sets out what the Information Commissioner's Office (ICO) says, with a date tool for a request to see records.</p>
+<dl class="facts">
+<div><dt>Tell staff</dt><dd>What you keep, why, and for how long</dd></div>
+<div><dt>How long</dt><dd>No fixed periods: only as long as you need it</dd></div>
+<div><dt>Requests</dt><dd>Reply within one month</dd></div>
+<div><dt>Fee</dt><dd>In most cases, none</dd></div>
+</dl>
+
+{shop.try_line(SITE_ID, "../")}
+<p>The ICO marks this guidance as under review because of the Data (Use and Access) Act, so it may change.</p>
+
+<h2>Telling staff what you keep</h2>
+<ul>
+<li>The ICO says you must tell workers your purposes for using their information, your lawful basis, your retention periods, who you share it with, and their rights. It calls this privacy information.</li>
+<li>It says: "If you are collecting personal information directly from your workers, you must give them the privacy information at the time you collect their information."</li>
+<li>It says: "You must bring any new uses of workers' personal information to their attention before you start the processing."</li>
+</ul>
+
+<h2>How long to keep records</h2>
+<ul>
+<li>The ICO says: "Data protection law does not set specific time limits for how long you can keep your workers' personal information." It says this is up to you.</li>
+<li>It says: "The storage limitation principle says you can only keep personal information for as long as you need it."</li>
+<li>It says you should set up a retention policy or schedule listing the types of record, what they are used for and how long they are kept, and not take a "one-size-fits-all" approach.</li>
+<li>The ICO says keeping information to meet a legal requirement to keep it, such as for tax, is not keeping it longer than needed.</li>
+<li><b>Former staff.</b> The ICO says that after a contract has ended you may no longer need to keep job application materials or references from previous employers.</li>
+</ul>
+
+<h2>Keeping records safe and right</h2>
+<ul>
+<li>The ICO says: "You must choose a level of security appropriate to the nature of the information you are protecting and the level of harm that might result from misuse or loss."</li>
+<li>It says: "The accuracy principle says you must take all reasonable steps to keep any personal information you hold about your workers accurate and up-to-date."</li>
+<li><b>Health and sickness records</b> are special category information. The ICO says that in addition to a lawful basis, you must identify a special category condition. It suggests password protection or a lockable cabinet for this kind of record.</li>
+</ul>
+
+<h2>When a worker asks to see their records</h2>
+<ul>
+<li>The ICO says: "You must respond to a SAR from a worker without delay and within one month of receiving the request." A SAR is a subject access request.</li>
+<li>It says the time can be extended by up to two months if the request is complex.</li>
+<li>It says: "In most cases, you cannot charge a fee to comply with a SAR."</li>
+<li>A request can be made in writing or out loud. The ICO says a confidential reference is exempt from the right of access. See our guide to <a href="../employee-references/">giving references</a>.</li>
+</ul>
+
+<div class="card" id="sr-tool">
+<h2 style="margin-top:0">When must I reply to a request?</h2>
+<label for="srdate">The day you received the request</label>
+<input type="date" id="srdate">
+<button id="srgo" type="button">Show the date</button>
+<div id="srout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h2>Our own checklist</h2>
+<p>No official page gives these steps in this form. They are our own suggestions.</p>
+<ol>
+<li>Write a short privacy notice for staff and give it to each new starter.</li>
+<li>List each kind of record you keep, why, and when you will delete it.</li>
+<li>Keep health and sickness records apart, under lock or password.</li>
+<li>Diary the reply date the day a request arrives.</li>
+</ol>
+
+{shop.writing(SITE_ID, "../", "Good records start on day one: a start date, a probation plan and notes of each review. The kit's staff tracker and probation review record keep them in order.", ["Staff start dates tracker in Excel: who is protected, and from when", "Probation review record"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>A set period for each kind of record.</b> The ICO leaves that to you, unless another law sets one.</li>
+<li><b>Whether you must pay the data protection fee.</b> The pages we read do not cover it. The ICO's own fee pages do.</li>
+</ul>
+"""
+faq_sr = [
+    ("How long should an employer keep staff records?",
+     "The ICO says data protection law does not set specific time limits. You can only keep personal information for as long as you need it, and should have a retention policy or schedule."),
+    ("How long does an employer have to answer a subject access request?",
+     "The ICO says without delay and within one month of receiving the request, extendable by up to two months if the request is complex."),
+    ("Can an employer charge for a subject access request?",
+     "The ICO says in most cases you cannot charge a fee."),
+    ("What must an employer tell staff about their data?",
+     "The ICO says your purposes, your lawful basis, your retention periods, who you share it with and their rights, given at the time you collect the information."),
+    ("Can a worker see a confidential reference about them?",
+     "The ICO says the personal information in a confidential reference is exempt from the right of access."),
+]
+guide("staff-records-and-data-protection/",
+      "Staff records and data protection: what small employers must do",
+      "For small employers: what the ICO says about staff records: telling staff what you keep, how long to keep records, keeping them safe, health records, and answering a request to see records within one month. With a date tool.",
+      g_sr, faq_sr, [], SR_JS, checked=SR_CHECKED,
+      sources_html=(f'<p>Sources: the ICO\'s guidance <a href="{SRC["ico_emp_records"]}" rel="noopener">keeping employment records</a> (published 5 February 2025, under review), its parts on '
+                    f'<a href="{SRC["ico_emp_collect"]}" rel="noopener">collecting and keeping</a> and '
+                    f'<a href="{SRC["ico_emp_using"]}" rel="noopener">using</a> records, and its page on '
+                    f'<a href="{SRC["ico_sar_respond"]}" rel="noopener">responding to a request to see records</a>. Checked on {SR_CHECKED}.</p>'))
+
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
 # procedures, three parts of the Acas step-by-step guide, the Acas pages about the updated Code, and four GOV.UK pages.
@@ -12166,6 +12281,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="staff-records-and-data-protection/"><b>Staff records and data protection</b>What to tell staff, how long to keep records, health records, and answering a request to see records within one month. With a date tool.</a>
 <a href="dbs-checks-for-employers/"><b>DBS checks for small employers</b>The four levels, who can ask for which, the costs, spent convictions and how long to keep a certificate. With a date tool.</a>
 <a href="employing-your-first-employee/"><b>Employing your first employee</b>GOV.UK's steps, employers' liability insurance, registering with HMRC before the first payday, and our guide for each step. With a date tool.</a>
 <a href="workplace-pensions-for-small-employers/"><b>Workplace pensions for small employers</b>Automatic enrolment step by step: who to put in, the 8% minimum, letters, the declaration within 5 months, re-enrolment and fines. With two tools.</a>

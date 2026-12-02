@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 00:32 UTC: Job Rights Check page on staff records
+
+- New page for small employers: **Staff records and data protection: what small employers must do** (https://jobrightscheck.co.uk/staff-records-and-data-protection/).
+- Read today on the ICO's site. The page covers telling staff what you keep, why there are no fixed periods for keeping records, keeping them safe, health records, and replying to a request to see records within one month, usually with no fee.
+- The ICO marks this guidance as under review, and the page says so.
+- A date tool gives the reply date, and says the count is our own. Tried at phone size, with no errors.
+
 ## 2 December 2026, 00:30 UTC: Fair Notice page on entering the rented home
 
 - New page for landlords: **Entering a rented home: the 24 hours' notice a landlord must give** (https://fairnoticecheck.co.uk/landlord-access-to-property/).

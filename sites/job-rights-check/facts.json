@@ -2269,6 +2269,26 @@
       "url": "https://www.gov.uk/request-copy-criminal-record",
       "name": "GOV.UK: Request a basic DBS check",
       "page_date": "No date shown on the page; read 2 December 2026"
+    },
+    "ico_emp_records": {
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/employment/employment-practices-and-data-protection-keeping-employment-records/",
+      "name": "ICO: Employment practices and data protection: keeping employment records",
+      "page_date": "Published 5 February 2025, marked as under review; read 2 December 2026"
+    },
+    "ico_emp_collect": {
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/employment/employment-practices-and-data-protection-keeping-employment-records/collecting-and-keeping-employment-records/",
+      "name": "ICO: Collecting and keeping employment records",
+      "page_date": "Read 2 December 2026"
+    },
+    "ico_emp_using": {
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/employment/employment-practices-and-data-protection-keeping-employment-records/using-employment-records/",
+      "name": "ICO: Using employment records",
+      "page_date": "Read 2 December 2026"
+    },
+    "ico_sar_respond": {
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/right-of-access/what-should-we-consider-when-responding-to-a-request/",
+      "name": "ICO: Right of access, what should we consider when responding to a request?",
+      "page_date": "Latest update 8 December 2025; read 2 December 2026"
     }
   },
   "unfair_dismissal": {

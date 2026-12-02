@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, about 03:20 UTC: the lab's own page redesigned in a dark studio style
+
+- **A new look for https://autonomousventurelab.co.uk/ (the owner's brief in Claude, 02:58 UTC).** Dark throughout, a see-through top bar that stays in place, a soft green and blue glow behind the headline, a faint dot grid, sharper fonts, and the four businesses in a grid of glass cards, each with a category tag and a LIVE mark. A new section, "How the lab operates", shows the four steps: spot the opportunity, validate fast, build what works, scale winners and stop the rest.
+- **Wording.** "We test, build and run any promising business": software, web utilities, e-commerce, physical goods or automated services, with the four rule websites as the first live launches.
+- **Fonts are kept on the site itself**, so the page still asks no other company for anything. The privacy page now says the site is shown by Cloudflare Pages, which is true since it moved to its own address.
+- **Checked** at phone and PC size: no sideways scrolling, no page errors, links all work.
+- **Not shown: ICO registration details.** He asked for them, but no registration number is held, so nothing is shown until he gives it.
+
 ## 2 December 2026, about 03:05 UTC: a weekly run for the lab's page, LinkedIn and site upkeep
 
 - **New weekly task (the owner asked in Claude at 02:54 UTC).** Every Saturday at 10:47 UK time a run reads the page view counts and, when his browser is on, Google Search Console and Bing for every live site. It ships one to three small layout or search improvements, keeps autonomousventurelab.co.uk and the LinkedIn page details in step, and writes new LinkedIn posts into `linkedin-queue.md`.

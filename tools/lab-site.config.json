@@ -1,8 +1,8 @@
 {
-  "_note": "Settings for the Autonomous Venture Lab website (sites/autonomous-venture-lab/), the page that shows every lab business in one place. tools/build_lab_site.py reads this, the list of businesses in data.json, the packs in tools/shop.config.json and the books in tools/books.config.json, so a new business shows up by itself. This file is public. 'owner_name' and 'address' are the owner's own details, given by him in Claude on 1 Dec 2026 for the sales pages: change them only from his own words in Claude. 'email' is a public contact address, never his private one. 'lines' gives one short plain line for each business (by its id); a business with no line here gets the first sentence of its Venture Guide. 'colours' is each business's own colour. 'live' is false until the owner has said yes to publishing: while it is false every page tells search engines not to list it.",
+  "_note": "Settings for the Autonomous Venture Lab website (sites/autonomous-venture-lab/), the page that shows every lab business in one place. tools/build_lab_site.py reads this, the list of businesses in data.json, the packs in tools/shop.config.json and the books in tools/books.config.json, so a new business shows up by itself. This file is public. 'owner_name' and 'address' are the owner's own details, given by him in Claude on 1 Dec 2026 for the sales pages: change them only from his own words in Claude. 'email' is a public contact address, never his private one. 'lines' gives one short plain line for each business (by its id); a business with no line here gets the first sentence of its Venture Guide. 'colours' is each business's own colour, used for its category tag on the dark page. 'tag' in a business's line is its short category tag. 'live' is false until the owner has said yes to publishing: while it is false every page tells search engines not to list it.",
   "live": true,
   "name": "Autonomous Venture Lab",
-  "tagline": "We test, build and run promising businesses of any kind.",
+  "tagline": "We test, build and run any promising business.",
   "address_of_site": "https://autonomousventurelab.co.uk/",
   "owner_name": "Thomas Pemberton",
   "address": "Ennis Suite, Unit 4, 419 Wick Lane, London, E3 2PW",
@@ -12,25 +12,29 @@
   "lines": {
     "fair-notice": {
       "what": "Free checkers and guides to the renting rules that began in England on 1 May 2026.",
-      "who": "For renters and private landlords in England"
+      "who": "For renters and private landlords in England",
+      "tag": "Housing"
     },
     "job-rights-check": {
       "what": "Free calculators and guides to job rights, including the unfair dismissal rules that change on 1 January 2027.",
-      "who": "For workers and small employers in England, Scotland and Wales"
+      "who": "For workers and small employers in England, Scotland and Wales",
+      "tag": "Employment"
     },
     "host-rules-check": {
       "what": "Free guides to the visitor levy: which places charge it, the rate, the start day and what a host must do.",
-      "who": "For people who let holiday accommodation in the UK"
+      "who": "For people who let holiday accommodation in the UK",
+      "tag": "Holiday lets"
     },
     "venue-duty-check": {
       "what": "A free checker and guides to Martyn's Law: whether it is likely to cover a venue, and what to get ready.",
-      "who": "For people who run halls, churches, clubs, pubs and other venues"
+      "who": "For people who run halls, churches, clubs, pubs and other venues",
+      "tag": "Venues"
     }
   },
   "colours": {
-    "fair-notice": "#0f6b4f",
-    "job-rights-check": "#1d4ed8",
-    "host-rules-check": "#0f766e",
-    "venue-duty-check": "#7c2d12"
+    "fair-notice": "#10b981",
+    "job-rights-check": "#3b82f6",
+    "host-rules-check": "#14b8a6",
+    "venue-duty-check": "#f97316"
   }
 }

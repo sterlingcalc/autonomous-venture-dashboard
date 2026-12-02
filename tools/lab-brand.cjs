@@ -13,30 +13,33 @@ const C = JSON.parse(fs.readFileSync(path.join(__dirname, 'lab-site.config.json'
 const svg = fs.readFileSync(path.join(dir, 'logo.svg'), 'utf8');
 const mark = svg.replace(/<rect[^>]*\/>/, '');           // the flask with no navy square behind it
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const base = `*{box-sizing:border-box;margin:0;padding:0}body{background:#0f1b33;color:#fff;font-family:Inter,"DejaVu Sans",Arial,sans-serif;overflow:hidden}`;
+const base = () => `*{box-sizing:border-box;margin:0;padding:0}body{background:#09090B;color:#FAFAFA;font-family:"Space Grotesk",Inter,"DejaVu Sans",Arial,sans-serif;overflow:hidden}${fonts}`;
+const b64 = f => fs.readFileSync(path.join(dir, 'fonts', f)).toString('base64');
+const fonts = `@font-face{font-family:"Space Grotesk";src:url(data:font/woff2;base64,${b64('space-grotesk.woff2')}) format("woff2");font-weight:300 700}@font-face{font-family:"JetBrains Mono";src:url(data:font/woff2;base64,${b64('jetbrains-mono.woff2')}) format("woff2");font-weight:100 800}`;
 const address = C.address_of_site.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
 const shots = [
-  { file: 'logo-512.png', w: 512, h: 512, html: `<style>${base}svg{width:512px;height:512px;display:block}</style>${svg.replace('rx="104"', 'rx="0"')}` },
-  { file: 'share.png', w: 1200, h: 630, html: `<style>${base}
+  { file: 'logo-512.png', w: 512, h: 512, html: `<style>${base()}svg{width:512px;height:512px;display:block}</style>${svg.replace('rx="104"', 'rx="0"')}` },
+  { file: 'share.png', w: 1200, h: 630, html: `<style>${base()}
 body{width:1200px;height:630px;padding:70px 80px;display:flex;flex-direction:column}
-.top{display:flex;align-items:center;gap:22px;font-size:40px;font-weight:800;letter-spacing:-.5px}
+.top{display:flex;align-items:center;gap:22px;font-size:38px;font-weight:600;letter-spacing:-1px}
 .top svg{width:84px;height:84px}
-h1{font-size:82px;line-height:1.08;letter-spacing:-2.5px;font-weight:800;margin-top:auto;max-width:1000px}
-p{font-size:34px;color:#c5cee0;margin-top:26px}
+body{background:radial-gradient(600px 380px at 20% 30%,rgba(52,211,153,.22),transparent 70%),radial-gradient(640px 420px at 85% 10%,rgba(34,211,238,.16),transparent 70%),radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px) 0 0/28px 28px,#09090B}
+h1{font-size:88px;line-height:1.04;letter-spacing:-3px;font-weight:600;margin-top:auto;max-width:1000px}
+p{font:500 24px "JetBrains Mono",monospace;letter-spacing:2px;color:#A1A1AA;margin-top:30px}
 .g{color:#34d399}</style>
 <div class="top">${mark}<span>${esc(C.name)}</span></div>
 <h1>${esc(C.tagline)}</h1>
-<p>Free websites, each checked against the <span class="g">official source</span></p>` },
-  { file: 'linkedin-banner.png', w: 1128, h: 191, html: `<style>${base}
+<p><span class="g">●</span> UK VENTURE STUDIO &nbsp;·&nbsp; ${esc(address.toUpperCase())}</p>` },
+  { file: 'linkedin-banner.png', w: 1128, h: 191, html: `<style>${base()}
 body{width:1128px;height:191px;display:flex;align-items:center;justify-content:flex-end;padding:0 56px 0 300px}
 .t{text-align:right}
-h1{font-size:40px;line-height:1.15;letter-spacing:-1px;font-weight:800}
-p{font-size:21px;color:#c5cee0;margin-top:10px}
+h1{font-size:40px;line-height:1.12;letter-spacing:-1.4px;font-weight:600}
+p{font:500 15px "JetBrains Mono",monospace;letter-spacing:1.5px;color:#A1A1AA;margin-top:12px}
 .g{color:#34d399}
-.dots{position:absolute;left:0;top:0;width:1128px;height:191px;background:radial-gradient(circle at 96% 120%,rgba(52,211,153,.22),transparent 38%)}</style>
+.dots{position:absolute;left:0;top:0;width:1128px;height:191px;background:radial-gradient(circle at 96% 120%,rgba(52,211,153,.26),transparent 40%),radial-gradient(circle at 60% -40%,rgba(34,211,238,.16),transparent 45%),radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/24px 24px}</style>
 <div class="dots"></div><div class="t"><h1>${esc(C.tagline)}</h1>
-<p>Fair Notice <span class="g">·</span> Job Rights Check <span class="g">·</span> Host Rules Check <span class="g">·</span> Venue Duty Check</p></div>` },
+<p><span class="g">●</span> UK VENTURE STUDIO</p></div>` },
 ];
 
 (async () => {

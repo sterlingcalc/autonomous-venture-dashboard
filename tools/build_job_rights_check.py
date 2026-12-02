@@ -547,6 +547,7 @@ ALL_PAGES = [
     ("health-and-safety-for-small-employers/", "Health and safety for small employers: the basics HSE says you must cover"),
     ("employee-worker-or-self-employed/", "Employee, worker or self-employed? Employment status for small employers"),
     ("agency-workers-for-employers/", "Using agency workers: what a small employer must give them"),
+    ("part-time-workers-rights/", "Part-time workers' rights: what small employers must do"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -7202,6 +7203,119 @@ guide("agency-workers-for-employers/",
                     f'<a href="{SRC["govuk_aw_pay"]}" rel="noopener">pay</a>, and the government\'s '
                     f'<a href="{SRC["govuk_awr_guide"]}" rel="noopener">Agency Workers Regulations 2010 guidance</a>. Checked on {AW_CHECKED}.</p>'))
 
+# ----- Guide: part-time workers' rights, for small employers -----
+# Facts: GOV.UK's "Part-time workers' rights" and Acas's "How much holiday someone gets", read on 2 December 2026.
+# The pro rata sums are our own, using the methods those pages give.
+PT_CHECKED = "2 December 2026"
+PT_JS = """
+(function(){
+var $=function(i){return document.getElementById(i);};
+$('ptgo').addEventListener('click',function(){
+  var fh=parseFloat($('ptfh').value),ph=parseFloat($('ptph').value),b=parseFloat($('ptben').value),d=parseFloat($('ptdays').value),out=$('ptout'),h=[];
+  if(!(fh>0)||!(ph>0)){out.innerHTML='<div class="result warn"><div class="big">Please enter both weekly hours.</div></div>';return;}
+  var share=ph/fh;
+  h.push('<b>Share of full-time hours:</b> '+(share*100).toFixed(1)+'%.');
+  if(b>0)h.push('<b>Pro rata benefit:</b> about \\u00a3'+(b*share).toFixed(2)+' (from \\u00a3'+b.toFixed(2)+' for a full-time worker), as in GOV.UK\\'s bonus example.');
+  if(d>0){var hol=Math.min(d*5.6,28);h.push('<b>Statutory paid holiday:</b> '+(+hol.toFixed(1))+' days a year ('+d+' x 5.6'+(d*5.6>28?', limited to 28':'')+'), the Acas method. If full-time staff get more than the legal minimum, Acas says part-time staff must get more too.');}
+  h.push('Our own sums. Some benefits cannot be split, and GOV.UK says the employer must then be able to show a good reason.');
+  out.innerHTML='<div class="result"><ul><li>'+h.join('</li><li>')+'</li></ul></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+"""
+g_pt = f"""
+<h1>Part-time workers' rights: what small employers must do</h1>
+<p class="lead">Part-time staff must not be treated less favourably than full-time staff just because they work fewer hours. Pay, holiday and benefits are worked out in proportion to their hours. This page sets out what GOV.UK and Acas say, with a pro rata calculator.</p>
+<dl class="facts">
+<div><dt>Part-time</dt><dd>Fewer hours than a full-time worker</dd></div>
+<div><dt>Benefits</dt><dd>Often pro rata, in proportion to hours</dd></div>
+<div><dt>Holiday</dt><dd>Days worked a week x 5.6, up to 28</dd></div>
+<div><dt>Written reasons</dt><dd>Reply within 21 days of a written request</dd></div>
+</dl>
+
+{shop.try_line(SITE_ID, "../")}
+
+<h2>Who is part-time</h2>
+<ul>
+<li>GOV.UK says: "A part-time worker is someone who works fewer hours than a full-time worker."</li>
+<li>It says: "There is no specific number of hours that makes someone full or part-time," "but a full-time worker will usually work 35 hours or more a week."</li>
+</ul>
+
+<h2>The same treatment</h2>
+<ul>
+<li>GOV.UK says: "Part-time workers should get the same treatment for:" pay rates (including sick pay and maternity, paternity and adoption leave and pay), pension opportunities and benefits, holidays, training and career development, selection for promotion and transfer or for redundancy, and opportunities for career breaks.</li>
+<li>It says: "Some benefits are applied 'pro rata' (in proportion to hours worked)." Its example: "if a full-time worker gets a £1,000 Christmas bonus, and a part-time worker works half the number of hours, they should get £500."</li>
+<li><b>Overtime.</b> It says "part-time workers may not get overtime pay until they've worked over the normal hours of a full-time worker."</li>
+<li><b>A good reason.</b> Where a benefit cannot be split, it says: "In these situations the employer must be able to show there is a good reason to do so - this is called 'objective justification'."</li>
+</ul>
+
+<h2>Holiday</h2>
+<ul>
+<li>Acas says: "By law, workers are entitled to 5.6 weeks' statutory paid holiday a year." and "To work out someone's holiday entitlement in days, multiply the number of days they work each week by 5.6."</li>
+<li>Its example: "if someone works 3 days a week, they're entitled to 16.8 days of paid holiday a year (3 x 5.6)." It says: "Statutory paid holiday is limited to 28 days."</li>
+<li>It says: "If an employer gives full-time workers more paid holiday than the legal minimum, they must give part-time workers more than the legal minimum."</li>
+<li>For bank holidays, Acas says: "Bank holidays might be included in this paid holiday." See our <a href="../holiday-entitlement-calculator/">holiday entitlement calculator</a>.</li>
+</ul>
+
+<div class="card" id="pt-tool">
+<h2 style="margin-top:0">Pro rata calculator</h2>
+<label for="ptfh">Full-time hours a week at your business</label>
+<input type="number" id="ptfh" min="1" step="0.5" inputmode="decimal">
+<label for="ptph">The part-time worker's hours a week</label>
+<input type="number" id="ptph" min="1" step="0.5" inputmode="decimal">
+<label for="ptben">A full-time benefit to share, such as a bonus (£, optional)</label>
+<input type="number" id="ptben" min="0" step="1" inputmode="decimal">
+<label for="ptdays">Days the part-time worker works each week (optional)</label>
+<input type="number" id="ptdays" min="0.5" max="7" step="0.5" inputmode="decimal">
+<button id="ptgo" type="button">Work it out</button>
+<div id="ptout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h2>If a part-time worker complains</h2>
+<ul>
+<li>GOV.UK says: "They have the right to get a written statement of reasons for the treatment from their employer."</li>
+<li>It says: "The request should be in writing and the employer must write back within 21 days."</li>
+<li>It says: "Part-time workers should first discuss this with their employer or trade union representative." If not satisfied that the reason was objectively justified, they may be able to take a case to an employment tribunal.</li>
+</ul>
+
+<h2>Our own tips</h2>
+<p>These are our own suggestions, not from an official page.</p>
+<ol>
+<li>Write down your normal full-time hours, so pro rata sums have a fixed starting point.</li>
+<li>Check bonuses, vouchers and training places for part-time staff, not just pay.</li>
+<li>Diary 21 days from any written request for reasons.</li>
+</ol>
+
+<p>Related: <a href="../holiday-pay-calculator/">holiday pay calculator</a>, <a href="../flexible-working-request/">flexible working requests</a> and <a href="../employee-worker-or-self-employed/">employee, worker or self-employed</a>.</p>
+
+{shop.writing(SITE_ID, "../", "When a part-time worker joins, their start date and probation reviews matter as much as anyone's. The kit's staff tracker and probation review record keep them in order.", ["Staff start dates tracker in Excel: who is protected, and from when", "Probation review record"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>Who counts as the full-time worker to compare with.</b> GOV.UK's page speaks of "equivalent full-time workers" and does not define them further.</li>
+<li><b>Bank holidays for part-time staff.</b> GOV.UK's page does not mention them. Acas says they might be included in paid holiday.</li>
+</ul>
+"""
+faq_pt = [
+    ("Do part-time workers get the same rights as full-time workers?",
+     "GOV.UK says part-time workers should get the same treatment for pay rates, pensions, holidays, training, promotion, redundancy selection and career breaks. Some benefits are worked out pro rata."),
+    ("How much holiday does a part-time worker get?",
+     "Acas says multiply the number of days they work each week by 5.6. For example, 3 days a week gives 16.8 days. Statutory paid holiday is limited to 28 days."),
+    ("Do part-time workers get overtime pay?",
+     "GOV.UK says part-time workers may not get overtime pay until they have worked over the normal hours of a full-time worker."),
+    ("How long does an employer have to give written reasons?",
+     "GOV.UK says the request should be in writing and the employer must write back within 21 days."),
+    ("What hours count as part-time?",
+     "GOV.UK says there is no specific number of hours, but a full-time worker will usually work 35 hours or more a week."),
+]
+guide("part-time-workers-rights/",
+      "Part-time workers' rights: what small employers must do",
+      "For small employers: what GOV.UK and Acas say about part-time workers: the same treatment on pay, pensions, holiday and training, pro rata benefits, overtime, holiday at days a week x 5.6, and written reasons within 21 days. With a pro rata calculator.",
+      g_pt, faq_pt, [], PT_JS, checked=PT_CHECKED,
+      sources_html=(f'<p>Sources: GOV.UK\'s <a href="{SRC["govuk_part_time"]}" rel="noopener">part-time workers\' rights</a> and Acas\'s '
+                    f'<a href="{SRC["acas_holiday"]}" rel="noopener">how much holiday someone gets</a> (last updated 1 October 2026). Checked on {PT_CHECKED}.</p>'))
+
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
 # procedures, three parts of the Acas step-by-step guide, the Acas pages about the updated Code, and four GOV.UK pages.
@@ -12634,6 +12748,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="part-time-workers-rights/"><b>Part-time workers' rights</b>The same treatment, pro rata pay and benefits, holiday at days a week x 5.6, and written reasons within 21 days. With a calculator.</a>
 <a href="agency-workers-for-employers/"><b>Using agency workers</b>What a hirer must give from day one, equal pay and conditions after 12 weeks, and how breaks count. With a date tool.</a>
 <a href="employee-worker-or-self-employed/"><b>Employee, worker or self-employed?</b>The signs of each, the rights each has, status for tax and HMRC's CEST tool. With a quick check.</a>
 <a href="health-and-safety-for-small-employers/"><b>Health and safety for small employers</b>Risk assessment, a written policy at 5 employees, first aid, the law poster and reporting accidents. With a checker.</a>

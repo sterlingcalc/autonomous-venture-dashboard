@@ -4,6 +4,18 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 00:55 UTC: Job Rights Check page on part-time workers
+
+- New page on Job Rights Check: **Part-time workers' rights: what small employers must do** (https://jobrightscheck.co.uk/part-time-workers-rights/).
+- Every fact was read today on GOV.UK's "Part-time workers' rights" and Acas's "How much holiday someone gets" (last updated 1 October 2026). It covers:
+  - who counts as part-time;
+  - the same treatment on pay, pensions, holiday, training, promotion and redundancy;
+  - pro rata benefits and overtime;
+  - holiday worked out as days a week x 5.6, up to 28 days;
+  - written reasons within 21 days of a request.
+- A calculator works out pro rata amounts and holiday days. It is marked as our own sums.
+- The page links to the employer kit's sales page. It was tried at phone size.
+
 ## 2 December 2026, 00:54 UTC: Fair Notice page on fees landlords can charge
 
 - New page on Fair Notice: **Fees landlords can charge: permitted payments and the late rent fee** (https://fairnoticecheck.co.uk/fees-landlords-can-charge/).

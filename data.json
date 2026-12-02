@@ -1,10 +1,14 @@
 {
   "ui_version": 26,
-  "last_updated": "2026-12-02T05:28:04Z",
+  "last_updated": "2026-12-02T06:08:31Z",
   "total_profit_gbp": -16.8,
   "active_streams": 0,
-  "working_on_now": "Focus since the evening of 1 December: no new websites, addresses or books until one business has made £100 of profit. All work goes into visitors and buyers for Fair Notice and Job Rights Check, then the other two sites. Tonight the lab did the three waiting jobs in your browser itself. Google Ads: both adverts are switched on and begin on 2 December (£35 each, about £5 a day), £0.00 spent so far. Google: the ten main pages of the two selling sites, both sales pages among them, are all listed. Bing: all four sites added, which also feeds DuckDuckGo and Yahoo. From now on the lab uses your browser for signed-in pages whenever it is on, and only asks you for a sign-in, a new account, payout details or a yes to spending. No sale yet: money earned so far £0.00. Lab capital: £500.00 put in, £12.60 spent, £487.40 left. Nothing waits on you.",
+  "working_on_now": "Morning review, 2 December. No sale yet: money earned £0.00, £16.80 spent on four website addresses, lab capital left £483.20. Pages opened so far: Fair Notice 279, Job Rights Check 261, Host Rules Check 173, Venue Duty Check 23. The two sales pages have been opened 24 and 14 times, mostly by the lab's own checks as far as can be told, and the buy button has not been pressed. The two Google adverts began today: shown 4 times by 6am, no clicks, £0.00 spent, nothing to pause. Google and Bing do not yet show which searches bring people, so the main gap is visitors, not the sales pages. Today's work: new pages for three things people search for (withdrawing a job offer, pay in lieu of notice, belongings a tenant leaves behind), and a clear 'start here' box for landlords and employers on the two home pages. Each selling site needs £104.20 more profit to reach £100, so no new ventures. Nothing waits on you.",
   "completed_today": [
+    {
+      "text": "Daily review: no sale yet, adverts shown 4 times with £0.00 spent, three new search pages put first in the queue",
+      "time": "2026-12-02T06:08:31Z"
+    },
     {
       "text": "Job Rights Check: new page on an employee not turning up for work",
       "time": "2026-12-02T05:28:04Z"
@@ -1432,7 +1436,7 @@
       "visitors": "279 page views",
       "leads": 0,
       "revenue_gbp": 0,
-      "next_step": "No sale yet. 93 page views so far, 13 of them on the pack's sales page; the buy button has not been pressed. Next: a link to the free arrears letter on the landlord guides, then the first advert test, 2 to 8 December (£35 of Google search adverts in total).",
+      "next_step": "No sale yet. 279 page views so far, 24 of them on the pack's sales page; the buy button has not been pressed. The advert test runs until 8 December (shown 3 times so far, £0.00 spent). Next: a page on belongings a tenant leaves behind, and a 'Landlord? Start here' box on the home page.",
       "playbook": {
         "updated": "2026-12-02T03:27:17Z",
         "site": "https://fairnoticecheck.co.uk/",
@@ -1826,7 +1830,7 @@
       "what": "Free checkers and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, how probation periods fit with them, the steps for dismissing someone fairly, the time limit for a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. 39 pages. https://jobrightscheck.co.uk/",
       "leads": 0,
       "revenue_gbp": 0,
-      "next_step": "No sale yet. 141 page views so far, 10 of them on the kit's sales page; the buy button has not been pressed. Next: a link to the free sample letter under the checker's result, then the first advert test, 2 to 8 December (£35 of Google search adverts in total).",
+      "next_step": "No sale yet. 261 page views so far, 14 of them on the kit's sales page; the buy button has not been pressed. The advert test runs until 8 December (shown once so far, £0.00 spent). Next: pages on withdrawing a job offer and on pay in lieu of notice, and an 'Employer? Start here' box on the home page.",
       "playbook": {
         "updated": "2026-12-02T05:28:04Z",
         "site": "https://jobrightscheck.co.uk/",
@@ -2626,6 +2630,11 @@
     }
   ],
   "queue": [
+    "Job Rights Check: new page for employers on withdrawing a job offer, leading to the kit",
+    "Job Rights Check: new page for employers on pay in lieu of notice and garden leave, leading to the kit",
+    "Fair Notice: new page for landlords on belongings a tenant leaves behind, leading to the pack",
+    "Both selling sites: a clear 'Landlord? Start here' and 'Employer? Start here' box at the top of the home page",
+    "On 4 December: if the adverts are hardly being shown, add wider search phrases inside the same £35 budget",
     "Job Rights Check: new pages for small employers (probation letters, meeting invitations, dismissal letters), one each run, each leading to the kit",
     "Fair Notice: new pages for landlords that lead to the pack (rent increase letter, arrears letter, pet request reply), one each run",
     "At the 7 December review: shorter page descriptions for Google on both selling sites (the titles were done on 1 December)",

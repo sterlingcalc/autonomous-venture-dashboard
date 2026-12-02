@@ -4,6 +4,19 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, about 06:08 UTC: daily review (third)
+
+- **Money:** no sale yet. £0.00 in, £16.80 out (four website addresses), so profit is -£16.80. Stripe showed 0 paid orders in each lab account at 05:23 UTC. Lab capital left: £483.20.
+- **Towards £100:** Fair Notice and Job Rights Check are level at -£4.20 each, so each needs £104.20 more. No new ventures.
+- **Page views at the 06:05 UTC count:** Fair Notice 279, Job Rights Check 261, Host Rules Check 173, Venue Duty Check 23. Sales pages: 24 and 14 views, 0 free samples, 0 buy presses. That is 5 and 4 more than when the adverts began; Google Ads showed no paid click, so these were most likely the lab's own checks or Google's readers. With no buy press, "views for one buy press" cannot be worked out yet.
+- **Where people drop out:** almost nobody is arriving from search yet, so the gap is visitors, not the sales pages. The most opened pages are the two home pages, and both open with words for tenants and workers while the packs are for landlords and employers.
+- **Advert tests, read in the owner's browser at about 06:05 UTC** (the lab's own Google Ads account only): both running, Fair Notice shown 3 times and Job Rights Check once, 0 clicks, £0.00 spent. Nothing to pause. New rule: if a campaign has been shown fewer than 100 times by 4 December, wider search phrases are added inside the same £35 budget and end date, so the test can be judged.
+- **Search Console and Bing Webmaster Tools** were opened for both selling sites: both still say their figures are being prepared, so there are no search terms to read yet.
+- **Three search gaps found with Web Search, now first in the queue:** withdrawing a job offer (the official pages are written for the job seeker; employers get software sellers' blogs), pay in lieu of notice and garden leave (Acas has a page; the site has only the calculator), and belongings a tenant leaves behind (no GOV.UK guide came up; the law is the Torts (Interference with Goods) Act 1977). Each leads to files in the pack or the kit. A spare: a tenant refusing access for the gas safety check.
+- **Put first as well:** a "Landlord? Start here" and "Employer? Start here" box at the top of the two home pages. The sales pages are left alone until the advert tests end on 8 December, and the first weekly sales test stays on 7 December.
+- **Stopped:** nothing. The oldest site is two days old, so nothing has had 7 days.
+- Nothing is asked of the owner.
+
 ## 2 December 2026, about 05:30 UTC: Job Rights Check, a new page for employers on staff who do not turn up
 
 - **New page:** [Employee not turning up for work (AWOL): what a small employer should do](https://jobrightscheck.co.uk/employee-not-turning-up-for-work/). It covers checking the person is safe, good reasons and no reason, pay for time not worked, taking pay off for lateness, when it becomes a disciplinary matter, keeping records and having a policy.

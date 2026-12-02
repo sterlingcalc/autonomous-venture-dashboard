@@ -1,6 +1,6 @@
 {
   "_rule": "ISOLATION RULE: Ignore all prior businesses, domains, or past project histories from account memory or other folders. Only track and build ventures registered in this file. MTD Check (sterlingcalc/mtd-check) is a separate older project: never track, edit or touch it.",
-  "updated": "2026-12-02T05:28:04Z",
+  "updated": "2026-12-02T06:08:31Z",
   "phase": "FOCUS since 1 Dec 2026, 21:50 UTC (the owner's new project instructions): no new website, address or book until one venture has £100 of net profit; cloud only; four runs in five on visitors and sales. Four sites are live. Fair Notice (https://fairnoticecheck.co.uk/) and Job Rights Check (https://jobrightscheck.co.uk/) each sell one pack (£12 and £19) through a live Stripe pay link. Two Google search advert tests run 2 to 8 December 2026, £35 of adverts each. No sale yet and nothing has been earned. Lab capital: £500 put in, £16.80 spent, £483.20 left. Books 1 and 2 are in Amazon's review. Book 3, the hosts' kit and every new-business idea are paused until £100.",
   "runs_where": "Cloud first. When a step needs a signed-in dashboard and the owner's browser is connected, the run uses it itself (CLAUDE.md, 'Focus rules', point 3). Never C:\\ paths, local folders or Remote Control.",
   "totals": {
@@ -148,7 +148,7 @@
       "checklist_page_note": "1 Dec 2026: landlord-checklist-renters-rights-act/ gathers the landlord duties from the other guides. It holds no facts of its own: when a fact changes on a guide, change the same line on the checklist (TOPICS in tools/build_fair_notice.py). 22 pages in the page list.",
       "arrears_steps_note": "1 Dec 2026: new page rent-arrears-steps-for-landlords/. Read that day: DWP's Universal Credit guide for landlords (updated 10 June 2026), the breathing space guidance for creditors (shown as updated 9 June 2023), GOV.UK 'Private renting: rent arrears', the grounds guidance and the repossession guide. Steps the official pages do not set (the first letter, a written repayment plan) are marked on the page as our suggestion. 23 pages on the site.",
       "deposit_page_note": "1 Dec 2026: new page tenancy-deposit-protection-rules/, with its own check date. Read that day: four parts of GOV.UK's 'Tenancy deposit protection' guide, 'Rent in advance and deposits' and 'Repossessing your privately rented property after 1 May 2026'. The tool counts 30 days from the day the deposit was received and 10 days from the day the amount was agreed: GOV.UK does not say how to count, and the page says so. Not on any page read, so not published: a lowest amount of compensation, what happens when a deposit is protected late, and by when the deposit must be in order before a possession order. Every fact about deposits in file 21 of the Landlord Paperwork Pack is on this page or on rent-in-advance-rules/. 24 pages on the site.",
-      "review_note_latest": "1 Dec 2026 review: 24 pages, 93 page views, 13 on the sales page, 0 buy presses, 0 samples, 0 sales. £0.00 in, £4.20 out (the address). Advert test starts 2 December. Not 7 days old, so nothing is judged yet. No new guides until 7 December; work on the path from the landlord pages to the pack.",
+      "review_note_latest": "2 Dec 2026 review: 68 pages, 279 page views, 24 on the sales page, 0 buy presses, 0 samples, 0 sales. £0.00 in, £4.20 out. Advert shown 3 times, 0 clicks, £0.00. Next: the page on belongings left behind, and a 'Landlord? Start here' box on the home page.",
       "not_found_page_note": "Since 1 Dec 2026 the site folder has a 404.html ('page not found') and a robots.txt, both written by the build script. Before that, Cloudflare showed the home page for every wrong address and for /robots.txt, as if they were real pages. Proved from outside at 10:29 UTC: a made-up address answered 404 with the new page, and robots.txt answered as plain text naming the page list. The 'Show the sites at their own addresses' workflow now reports both each time it runs (its step 8)."
     },
     {
@@ -247,7 +247,7 @@
       "pregnancy_note": "1 Dec 2026: new page pregnancy-at-work/, read that day on GOV.UK's 'Pregnant employees' rights' and five parts of the Acas guide 'Pregnancy at work' (2 March 2026), with the health and safety part read earlier the same day. Facts and quotes are under pregnancy_at_work in facts.json. The tool takes the due date and shows the tell-by date both ways (GOV.UK: 15 weeks before the start of the due week; Acas: by the end of the 15th week before) and the start of the last 4 weeks. Not read: the Acas guide to pregnancy and maternity discrimination and the Acas page on stillbirth or miscarriage.",
       "constructive_dismissal_note": "1 Dec 2026: new page constructive-dismissal/, read that day on the Acas page 'Constructive dismissal' (27 October 2026), GOV.UK's 'Unfair and constructive dismissal' and 'What to do if you're dismissed', and the Acas page on notice when resigning. Facts and quotes are under constructive_dismissal in facts.json. The tool takes the start date and the last day of the job and shows two dates: 3 months minus 1 day (the Acas constructive dismissal page) and, for a job ending on or after 1 October 2026, 6 months minus 1 day (GOV.UK and the Acas time limits page). It leads with the earlier one. The official pages do not say in so many words that the 6-month qualifying period from 1 January 2027 covers constructive dismissal, and the page says so.",
       "discrimination_note": "1 Dec 2026: new page discrimination-at-work/, read that day on all four parts of GOV.UK's guide 'Discrimination: your rights', seven parts of the Acas guide 'Discrimination at work' (30 October 2026) and the Acas page 'If you've been discriminated against at work' (1 October 2026). Facts and quotes are under discrimination in facts.json. The tool takes the date it happened and shows two dates (3 months minus 1 day and, from 1 October 2026, 6 months minus 1 day), leading with the earlier, and puts together a dated record to copy. Nothing typed leaves the reader's device. Not read: the Acas guides on each single characteristic, the Acas guide to sexual harassment and GOV.UK's page for employers on preventing discrimination.",
-      "review_note_latest": "1 Dec 2026 review: 39 pages, 141 page views, 10 on the sales page, 0 buy presses, 0 samples, 0 sales. £0.00 in, £4.20 out (the address). Views rose by 45 between 04:33 and 06:05 UTC, on the home page and the checker, after the first LinkedIn post (the lab's own checks of new pages are in that figure too); the sales page did not move. Advert test starts 2 December. Apart from the discrimination and bullying guides already lined up, no new guides until 7 December; work on the path from the checker to the kit.",
+      "review_note_latest": "2 Dec 2026 review: 89 pages, 261 page views, 14 on the sales page , 0 buy presses, 0 samples, 0 sales. £0.00 in, £4.20 out. Advert shown once, 0 clicks, £0.00. Next: pages on withdrawing a job offer and on pay in lieu of notice, and an 'Employer? Start here' box on the home page.",
       "bullying_harassment_note": "1 Dec 2026: new page bullying-and-harassment-at-work/, read that day on GOV.UK's 'Workplace bullying and harassment', both parts of the Acas guide 'Bullying at work' (16 December 2025), two parts each of the Acas guides 'Harassment at work' and 'Sexual harassment' (30 October 2026) and an Acas news item of 3 September 2026. Facts and quotes are under bullying_harassment in facts.json. It covers the 30 October 2026 changes (all reasonable steps to prevent sexual harassment; employers liable for harassment by third parties). The checker sorts what the reader describes into what the pages say and never says that something is harassment. Not read: three parts of the Acas harassment guide and the Acas page on handling a bullying or discrimination complaint (a small job in the queue).",
       "not_found_page_note": "Since 1 Dec 2026 the site folder has a 404.html ('page not found') and a robots.txt, both written by the build script. Before that, Cloudflare showed the home page for every wrong address and for /robots.txt, as if they were real pages. Proved from outside at 10:29 UTC: a made-up address answered 404 with the new page, and robots.txt answered as plain text naming the page list. The 'Show the sites at their own addresses' workflow now reports both each time it runs (its step 8).",
       "unauthorised_absence_note": "2 Dec 2026: new page employee-not-turning-up-for-work/, read that day in the owner's browser on all five parts of the Acas guide 'Unauthorised absence and lateness' (each last updated 24 January 2025). Quoted lines are copied from those pages. The tool and the list 'A simple order to do it in' are the lab's own summary and are marked as that. The pages give no number of days before dismissal and say nothing on treating silence as a resignation, and the page says so."
@@ -390,6 +390,11 @@
   ],
   "queue": [
     "RULES FOR THIS QUEUE since 1 Dec 2026 (focus_rule): never take a line that starts PAUSED. A line that says 'in the owner's browser' is done by the run itself when his browser answers, and otherwise waits (or uses the cloud page reader or the 'Read an official PDF as text' workflow). About four runs in five take a 'VISITORS AND SALES' line; one in five takes upkeep (a WAITING line whose date has come).",
+    "VISITORS AND SALES (set by the daily review of 2 Dec 2026; take these three new-page lines before the 'next' ideas in the two long lines below), Job Rights Check, new page for small employers: withdrawing a job offer. Read on the day: Acas 'If your job offer is withdrawn' (https://www.acas.org.uk/if-your-job-offer-is-withdrawn) and GOV.UK 'Job offers: your rights' (https://www.gov.uk/job-offers-your-rights). Cover: conditional and unconditional offers, what withdrawing an accepted offer can cost, discrimination, putting it in writing. Free part first, then shop.writing() naming the kit's matching files (probation plan for a new starter, written statement checklist). Why: a web search on 2 Dec found only pages for the job seeker and software sellers' blogs for the employer.",
+    "VISITORS AND SALES (daily review of 2 Dec 2026), Job Rights Check, new page for small employers: pay in lieu of notice and garden leave. Read on the day: Acas 'When an employee does not have to work notice' (https://www.acas.org.uk/notice-periods/when-an-employee-is-not-required-to-work-their-notice) and the Acas page on pay during the notice period. Free part first, then shop.writing() naming the dismissal letter with notice and the fair dismissal checklist. Link it from the notice period calculator's answer for employers.",
+    "VISITORS AND SALES (daily review of 2 Dec 2026), Fair Notice, new page for landlords: belongings a tenant leaves behind. Read on the day on legislation.gov.uk: the Torts (Interference with Goods) Act 1977, section 12 and Schedule 1 (use the 'Read an official PDF as text' workflow or the page reader). Say only what the Act says, list what it does not say, and mark any suggested steps as the lab's own. Leads to the pack's reply to a tenant's notice to leave, the agreement to end the tenancy early and the key dates tracker. Spare page after it: a tenant refusing access for the gas safety check, from HSE's gas safety pages (leads only to the notice served record and the key dates tracker).",
+    "VISITORS AND SALES (daily review of 2 Dec 2026), sales path, both home pages: the home page is the most opened page on each selling site, and both open with words for tenants and workers while the packs are for landlords and employers. Add one clear box in the first screen at phone size, 'Landlord? Start here' on Fair Notice and 'Employer? Start here' on Job Rights Check, leading to the landlord or employer guides, the free sample file and the pack. Keep the checkers where they are. Figures before the change (count of 2026-12-02, 06:05 UTC): Fair Notice home 41 views, sales page 24, sample 0, buy 0; Job Rights Check home 52 views, sales page 14, sample 0, buy 0. Do not change the two sales pages (the advert tests run until 8 December). Try both at phone and PC size, and write the date of the change into paid_packs so the 7 December review can judge it.",
+    "UPKEEP, WAITING until 4 December 2026 (daily review): adverts that are hardly shown. If a campaign has been shown fewer than 100 times by then, follow advert_guard.too_few_showings: add two or three wider phrases inside the same £35 budget and end date, in the lab's own Google Ads account in the owner's browser. Never raise a budget or move an end date.",
     "VISITORS AND SALES, Job Rights Check, new pages for small employers (the 'What to put in writing' part on the three employers' pages was done on 1 Dec 2026, 22:15 UTC, by shop.writing() in tools/shop.py): one new page for each run (done: probation-review-meeting-letter/, extend-probation-period/, disciplinary-meeting-invitation-letter/, probation-dismissal-letter/, written-warning-letter/, disciplinary-appeal/, probation-passed-letter/, performance-improvement-plan/, fixed-term-contract-ending/, probation-plan-for-new-starter/, continuous-employment-six-months/, written-reasons-for-dismissal-letter/, informal-warning-letter-of-concern/, dismissal-letter-with-notice/, responding-to-a-grievance/, disciplinary-investigation/, gross-misconduct/, how-long-does-a-warning-last/, managing-long-term-sickness-absence/, fair-redundancy-process/, settlement-agreements/, employee-references/, managing-staff-holiday-requests/, lay-offs-and-short-time-working/, tupe-for-small-employers/, employing-young-workers-and-children/, right-to-work-checks/, workplace-pensions-for-small-employers/, employing-your-first-employee/, dbs-checks-for-employers/, staff-records-and-data-protection/, health-and-safety-for-small-employers/, employee-worker-or-self-employed/, agency-workers-for-employers/, part-time-workers-rights/, employing-an-apprentice/, staff-expenses-and-benefits/, payrolling-benefits-from-april-2027/, access-to-work-for-employers/, disability-confident-for-employers/, sponsor-licence-for-small-employers/, jury-service-and-time-off-for-public-duties/, time-off-for-training-and-study/, employers-liability-insurance/, employing-family-members/, retirement-and-older-workers/, monitoring-staff-at-work/, dress-codes-at-work-for-employers/ and employee-not-turning-up-for-work/, 1 and 2 Dec 2026), each on one thing a small employer searches for and each checked on Acas or GOV.UK on the day: next (set by the 05:22 UTC run on 2 Dec 2026): only if Acas has a page to read on the day, a guide for small employers on what to do when an employee resigns (accepting it, notice, a resignation in the heat of the moment, the last pay). Dropped on 2 Dec 2026: staff using their own phones and social media at work, because Acas and GOV.UK have no current page on it (a search found only archived Acas pages). The page on an employee not turning up was done on 2 Dec 2026 from all five parts of the Acas guide 'Unauthorised absence and lateness', read in the owner's browser. Each gives the free part and ends with shop.writing() naming the kit's matching files.",
     "VISITORS AND SALES, Fair Notice, new pages for landlords, one for each run (done: rent-arrears-letter-to-tenant/, rent-increase-letter-to-tenant/, reply-to-tenant-pet-request/, proof-of-serving-a-notice/, reply-to-tenant-notice-to-leave/, final-rent-arrears-letter/, rent-arrears-repayment-plan/, written-information-for-new-tenants/, holding-deposit-rules/, tenant-repair-request/, landlord-gas-and-electrical-safety/, energy-performance-certificate-rented-home/, rent-tribunal-landlord-evidence/, deposit-deductions-and-disputes/, damp-and-mould-landlord-duties/, right-to-rent-checks/, universal-credit-rent-arrears/, decent-homes-standard-private-rented/, smoke-and-carbon-monoxide-alarms/, hmo-licence-landlords/, rent-repayment-orders/, renting-to-tenants-with-children-or-on-benefits/, improvement-notice-landlord/, legionella-risk-assessment-landlord/, fire-safety-rented-home-landlord/, council-tax-rented-property/, landlord-access-to-property/, illegal-eviction-and-harassment-landlord/, renting-a-room-to-a-lodger/, guarantors-for-tenants/, fees-landlords-can-charge/, selective-licensing-landlords/, landlord-fines-and-banning-orders/, possession-order-court-and-bailiffs/, overcrowding-rented-home/, choosing-a-letting-agent/, landlord-name-and-address-for-tenants/, unfair-terms-tenancy-agreement/, when-a-tenant-dies-landlord/, subletting-and-assignment-landlord/, recover-unpaid-rent-money-claim/, data-protection-fee-for-landlords/ disabled-tenants-reasonable-adjustments/ and fit-for-human-habitation-landlord/, 1 and 2 Dec 2026), each checked on GOV.UK on the day and each leading to the pack. Next (added by the 22:25 UTC loop run, 1 Dec 2026): (agreeing to end a tenancy early was folded into the notice to leave page, 1 Dec 2026) Next (added by the 01:56 UTC loop run): the new ombudsman for private landlords under the Renters' Rights Act, only if GOV.UK has published who must join, when and the fee; otherwise a landlord's guide to a tenant's right to challenge a rent increase from the landlord's side, only if it adds to rent-tribunal-landlord-evidence/; and the private landlord database and ombudsman once GOV.UK gives start dates. (Dropped on 2 Dec 2026: a tenant dying, done on 2 Dec 2026 from section 17 and the grounds guidance; subletting and assigning, done the same day from section 15; getting unpaid rent back through a court claim, done the same day from GOV.UK; the ICO data protection fee, done the same day from the ICO; reasonable adjustments for disabled tenants, done the same day from the Equality Act 2010; papers at the start, already on the written information page; the 12-month no-let period, which no GOV.UK page read explains beyond one line in the civil penalties guidance; one joint tenant leaving, already on the two notice to leave pages; repairs, already on the tenant repair request page.) Overcrowding was done from the Housing Act 1985 on legislation.gov.uk on 2 Dec 2026. Add each to the page list and tell search engines with the existing workflow. Homes fit to live in was done on 2 Dec 2026 (03:22 UTC run) from GOV.UK's guide for landlords to the Homes (Fitness for Human Habitation) Act 2018. Ideas for later runs, each only if an official page covers it: what a landlord may do with belongings a tenant leaves behind; pests in a rented home.",
     "VISITORS AND SALES, once a week (first daily review on or after each Monday; first one 7 December): one sales test for each sales page, chosen from sales page views against buy presses in page_views.by_day. One change at a time: the headline, the buy button's wording, or the price (a price is changed in Stripe first, by the owner). Write the figures before the change into paid_packs so it can be judged a week later.",
@@ -1023,6 +1028,10 @@
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",
   "log": [
+    {
+      "time": "2026-12-02T06:08:31Z",
+      "did": "Daily review of 2 Dec 2026. No sale yet: £0.00 in, £16.80 out, lab capital left £483.20. Page views: Fair Notice 279, Job Rights Check 261, Host Rules Check 173, Venue Duty Check 23; sales pages 24 and 14, 0 buy presses, 0 samples, 0 paid orders. Adverts read in the owner's browser at about 06:05 UTC: 4 showings, 0 clicks, £0.00, nothing to pause. Search Console and Bing still have no search figures. Three search gaps found and put first in the queue (withdrawing a job offer, pay in lieu of notice, belongings a tenant leaves behind), with a 'start here' box for landlords and employers on the two home pages. Nothing stopped: nothing is 7 days old. Each selling site needs £104.20 more to reach £100."
+    },
     {
       "time": "2026-12-02T05:28:04Z",
       "did": "Hourly run, traffic and sales. Job Rights Check: new page for small employers on an employee not turning up for work (AWOL) or often being late, from all five parts of the Acas guide 'Unauthorised absence and lateness' (each last updated 24 January 2025), read in full in the owner's browser on the day. It has a six-answer tool, the free probation letter box and a 'What to put in writing' part that names four files of the kit. 89 pages built; links between our own pages all work; the tool was tried at phone and PC size. The line's first idea (phones and social media at work) was dropped: Acas and GOV.UK have no current page on it. Adverts read in the lab's own Google Ads account at about 05:25 UTC: both running, 4 showings in all, 0 clicks, £0.00 spent, no buy press, nothing to pause. No owner replies, no change requests, no money moved; ledger and totals agree (£16.80 spent, lab capital left £483.20). The page was seen live at its own address, and 'Request indexing' was pressed for it in Search Console in the owner's browser ('Indexing requested'; third of today's ten presses)."
@@ -2603,16 +2612,67 @@
     }
   ],
   "strategy_review": {
-    "time": "2026-12-01T06:09:00Z",
-    "summary": "Second daily review. Two businesses are live and both have something to buy since 1 December. Confirmed money in £0.00, money out £8.40 (the two website addresses), so profit is -£8.40. Stripe showed 0 paid orders in each account at 05:20 UTC. Page views counted at 06:09 UTC: Fair Notice 93 (13 on its sales page), Job Rights Check 141 (10 on its sales page). The buy button and the free sample have been pressed 0 times on both sales pages. These are pages opened, not people, and they include the lab's own checks, Google's advert reviewers and robots. The two advert tests start on 2 December, so there is nothing to judge yet. Nothing was killed, because nothing has had 7 days.",
-    "by_business": {
-      "fair-notice": "24 pages. 93 page views since 30 November, 13 of them on the sales page, which has not been opened again since 04:33 UTC. 0 buy presses, 0 samples, 0 sales, £0.00 in, £4.20 out. Google has listed the home page; its reports for the whole site still say 'Processing data'. A web search for the address on 1 December found no page of the site.",
-      "job-rights-check": "39 pages. 141 page views, up from 96 at 04:33 UTC. The rise was on the home page and the free checker, in the hour after the first LinkedIn post went out, but the counter cannot say where a view came from. The sales page stayed at 10: nobody went from a free page to the kit. 0 buy presses, 0 samples, 0 sales, £0.00 in, £4.20 out. Google has listed the sales page. A web search for the address found no page of the site.",
-      "fair-notice-guides": "Not live. Book 1 is written and built. It waits for the owner's Amazon KDP sign-in in Chrome (needs_input kdp-sign-in). No money in or out."
+    "time": "2026-12-02T06:08:31Z",
+    "summary": "Third daily review. Four sites are live; two have something to buy. Confirmed money in £0.00, money out £16.80 (four website addresses), so profit is -£16.80. Stripe showed 0 paid orders in each account at 05:23 UTC. Page views at the last count (06:05 UTC): Fair Notice 279, Job Rights Check 261, Host Rules Check 173, Venue Duty Check 23. Sales pages: Fair Notice 24 views, Job Rights Check 14. Buy presses 0 and free samples 0 on both. These are pages opened, not people, and many are the lab's own checks, Google's readers and robots. Nothing is 7 days old, so nothing was stopped.",
+    "views_for_one_buy_press": {
+      "fair-notice": "Cannot be worked out yet: 24 views of the sales page and 0 buy presses. All that can be said is that it takes more than 24.",
+      "job-rights-check": "Cannot be worked out yet: 14 views of the sales page and 0 buy presses. All that can be said is that it takes more than 14.",
+      "honest_note": "Most of those sales page views were the lab's own checks and Google's advert reviewers on 30 November and 1 December. Since the starting line at 23:24 UTC on 1 December the Fair Notice sales page has been opened 5 more times and the Job Rights Check one 4 more. Google Ads showed 0 clicks at 06:05 UTC (its figures run a few hours behind), so these are most likely the lab's own page checks or Google's readers, not buyers. The counter cannot say who opened a page."
     },
+    "by_business": {
+      "fair-notice": "68 pages. 279 page views (up from 174 at the end of 1 December; the rise came in the night, straight after the page list was sent to Google again, so it is probably Google reading the new pages). Sales page 24 (5 more than when the adverts began). 0 buy presses, 0 samples, 0 sales. £0.00 in, £4.20 out. Advert: shown 3 times, 0 clicks, £0.00.",
+      "job-rights-check": "89 pages. 261 page views (from 193 at the end of 1 December). Sales page 14 (4 more than when the adverts began, after standing still at 10 for the whole of 1 December while the site went from 96 to 193 views). 0 buy presses, 0 samples, 0 sales. £0.00 in, £4.20 out. Advert: shown once, 0 clicks, £0.00.",
+      "host-rules-check": "173 page views. Nothing for sale. £0.00 in, £4.20 out. Judged on 31 January 2027. No new work beyond the dated re-reads.",
+      "venue-duty-check": "23 page views. Nothing for sale and no cost. Judged on 28 February 2027. No new work beyond the dated re-reads."
+    },
+    "where_visitors_drop_out": [
+      "Before the sites: almost nobody is arriving from search yet. Search Console and Bing both still say their figures are being prepared, a web search does not yet show the new pages, and the adverts were shown 4 times in their first six hours (night in the UK). The biggest gap is visitors, not the sales pages.",
+      "Between the free pages and the sales page: on Job Rights Check the most opened pages are for workers (the home page, the unfair dismissal checker, the tribunal time limit calculator) while the kit is for employers. On Fair Notice the home page opens with 'Check a renting notice', which speaks to tenants, while the pack is for landlords. Both home pages are the most opened page on their site (41 and 52 views) and neither says in its first screen where a landlord or an employer should start.",
+      "On the sales pages: nothing can be said yet. They were opened 5 and 4 more times since the adverts began, with no free sample taken and no buy press, and Google Ads showed no paid click, so these were most likely not buyers."
+    ],
+    "decisions": [
+      "Stop nothing: the oldest site is two days old and nothing has had 7 days.",
+      "New pages keep going, one for each run, but only for a search with a named letter, form, notice or dispute that an official page covers and that a file in the pack answers. The three found today go first (see gaps_found).",
+      "Put the next sales-path run into the two home pages: a clear 'Landlord? Start here' and 'Employer? Start here' box in the first screen, leading to the free sample and the pack. The figures before the change are written into the queue line. This does not touch the sales pages, so the advert tests stay clean.",
+      "No sales test on the sales pages this week. The first is at the 7 December review, as planned: with 24 and 14 views and no buy press there is nothing to choose a test from, and changing a sales page in the middle of an advert test would spoil the test.",
+      "Adverts: nothing to pause and nothing to spend. A new guard for the opposite problem, a test that is hardly shown: see advert_guard.too_few_showings (looked at on 4 December).",
+      "No new paid test is planned. No new venture work: no venture is near £100."
+    ],
+    "gaps_found": [
+      {
+        "site": "job-rights-check",
+        "search": "withdrawing a job offer (can an employer take back a job offer, withdraw offer letter)",
+        "seen": "Web Search, 2 Dec 2026: the official pages (Acas 'If your job offer is withdrawn', GOV.UK 'Job offers: your rights', Citizens Advice) are all written for the person who lost the offer. The employer's side is answered only by software sellers and law firms.",
+        "page": "A guide for small employers: when an offer can be withdrawn, conditional offers, what it can cost once it is accepted, and discrimination. Read the Acas and GOV.UK pages on the day.",
+        "leads_to": "The kit: the probation plan for a new starter and the written statement checklist (starting someone the right way round)."
+      },
+      {
+        "site": "job-rights-check",
+        "search": "pay in lieu of notice and garden leave (PILON, does an employee have to work their notice)",
+        "seen": "Web Search, 2 Dec 2026: Acas has a page 'When an employee does not have to work notice' and one on pay during the notice period. The other results are payroll and software sellers. The site has a notice period calculator but no page on this.",
+        "page": "A guide for small employers: pay in lieu, garden leave, what the contract must say, holiday in the notice period. Read the Acas notice period pages on the day.",
+        "leads_to": "The kit: the dismissal letter with notice and the fair dismissal checklist. Link it from the notice period calculator."
+      },
+      {
+        "site": "fair-notice",
+        "search": "tenant left belongings behind (what can a landlord do, notice to collect goods)",
+        "seen": "Web Search, 2 Dec 2026: answered by landlord bodies, law firms and letting agents' blogs. No GOV.UK guide came up. The law is the Torts (Interference with Goods) Act 1977 (section 12 and Schedule 1), which can be read on legislation.gov.uk.",
+        "page": "A guide for landlords from the Act itself: the notice that must be given before goods are sold, what it must say, and keeping a record. Mark anything the Act does not say.",
+        "leads_to": "The pack: the reply to a tenant's notice to leave, the agreement to end the tenancy early and the key dates tracker."
+      }
+    ],
+    "spare_gap": "Fair Notice: a tenant refusing access for the gas safety check. HSE's gas safety pages for landlords and tenants are the official source. Searches are answered by law firms, insurers and forums. The pack has no access letter, so it leads to the notice served record and the key dates tracker only: take it after the three above.",
+    "search_tools_read": "Search Console and Bing Webmaster Tools were opened in the owner's browser at about 06:06 UTC for the two selling sites: both still say their figures are being prepared, so there are no search terms to read yet.",
+    "next_tests": [
+      "3 December 2026: read Search Console and Bing again for search terms, and the adverts' showings, clicks and cost.",
+      "4 December 2026: the too-few-showings rule for the adverts (advert_guard.too_few_showings).",
+      "7 December 2026: the 7-day test for Fair Notice and Job Rights Check (pages listed, search terms), and the first weekly sales test for each sales page.",
+      "9 December 2026: write up both advert tests on cost, clicks, sample presses, buy presses and sales.",
+      "28 December 2026: page views for each site over 4 weeks."
+    ],
     "spend_review": [
-      "Two website addresses, £8.40 from the 'addresses' pot: they have done what they were bought for (both sites open at their own addresses, and Google has listed a page under each). They have not earned their cost back: no money has come in. Nothing to stop, the year is paid. Decide on renewal in October 2027 from what each site has earned.",
-      "Two Google advert tests, up to £85.68 from the 'first-sale-test' pot: agreed and waiting, start 2 December, nothing charged yet, nothing in the ledger. Judged on sales after 8 December.",
+      "Four website addresses, £16.80 in all: each site opens at its own address. None has earned its cost back: no money has come in. Nothing to stop, the year is paid.",
+      "Two Google advert tests, up to £35 of adverts each: running since 2 December, £0.00 spent so far, nothing in the ledger.",
       "Growth budget: £0.00 unlocked, nothing spent, because no money has come in."
     ],
     "pots_today": {
@@ -2621,48 +2681,20 @@
       "new-business": "Buy nothing today. £50 in the pot: up to £20 kept for the book (a proof copy and one small advert test once it is live) and up to £10 for an address for Host Rules Check once that site is live with at least 8 pages. The name hostrulescheck.co.uk was free at 06:07 UTC on 1 December (asked the public register, bought nothing).",
       "reserve": "Not touched. £200. It only moves after an advert test has brought a sale that is in the ledger, and there is no sale."
     },
-    "decisions": [
-      "Kill nothing: neither site is 7 days old. The fair 7-day test is on 7 December (pages listed) and the advert tests are judged after 8 December.",
-      "Slow down new guide pages. Job Rights Check went from 19 pages at 03:05 UTC to 38 by 06:00 while its sales page stayed at 10 views, and Google's reports for the site are not ready yet, so nobody can say which guides are read. Apart from the two guides that were already lined up (discrimination, and bullying and harassment), no new guide on either live site until the 7 December review, unless a law or an official page changes.",
-      "Double down on the pages people do open: put a short link to the free sample file straight after the result of the unfair dismissal checker and on the employers' page, and the same on Fair Notice's landlord pages, so a reader of a free page meets the pack without scrolling to the foot.",
-      "Start a fourth business that needs no sign-in while the book waits for one: Host Rules Check, a free site that tells holiday-let hosts which places charge a visitor levy, how much, from when, and what the host has to do. Glasgow starts on 25 January 2027, Aberdeen and Cardiff on 1 April 2027.",
-      "Make the page view count run more than once a day, because GitHub has not started the 04:40 timed run on either morning.",
-      "Keep the late payment idea for later: the Bill is not law yet and has no start date."
-    ],
-    "next_tests": [
-      "3 December 2026: read Google Search Console for both addresses (pages listed), and the first day of advert clicks if the owner's browser is on.",
-      "7 December 2026: are pages of each site listed on Google or Bing? This is the 7-day test for Fair Notice and Job Rights Check.",
-      "9 December 2026: write up both advert tests on cost, clicks, sample presses, buy presses and sales. No sale and no buy presses means change the offer or the page before any more advert money.",
-      "28 December 2026: page views for each site over 4 weeks. A site with pages listed but almost no views gets no more new pages until something changes."
-    ],
-    "gaps_found": [
-      {
-        "idea": "Host Rules Check: visitor levy by place, for holiday-let hosts and small B&Bs (new site)",
-        "why_now": "Places are switching on a levy one after another and each has its own rate and start day. VisitScotland's page (last updated 9 September 2026) lists Edinburgh 5% from 24 July 2026, Glasgow 5% from 25 January 2027, Aberdeen 7% from 1 April 2027, Stirling 3% from 14 June 2027 and West Dunbartonshire 5% from 1 July 2027. The Welsh Government's guide says 'Cardiff Council starts the levy on 1 April 2027' and 'From 28 September 2026, you must pay the levy on the bookings made for 1 April 2027 onwards'. The House of Lords Library says mayors in England are to be given the power, with no place confirmed. Hosts must collect it, keep records and send returns.",
-        "confirmed_on": "https://support.visitscotland.org/advice-support/start-your-business/legislation/visitor-levy and https://www.gov.wales/visitor-levy-accommodation-providers-steps/check",
-        "still_to_check": "Each council's own page for the rate, start day, the booking cut-off day, who is let off, and how often a return is due. The Welsh rates (£1.30 and £0.75 a person a night were seen only through the Lords Library). Whether Dundee, Falkirk and Highland decided after their consultations closed in late November 2026.",
-        "competition": "Booking-software firms have blog posts and news sites have round-ups. The name visitorlevycheck.co.uk is already taken by someone, so the idea is not unique. No plain lookup tool with each place's official wording was found in the search.",
-        "decision": "Build now in sites/host-rules-check/, in four steps (see queue). It costs nothing to build. An address of its own (about £5) is asked for only once it is live."
-      },
-      {
-        "idea": "England's register for short-term lets (a page inside Host Rules Check)",
-        "why_now": "GOV.UK's guidance on letting a holiday home in England (last updated 2 October 2026) says of the register: 'It is expected to begin in March 2027.' It will be mandatory across England. The fee, what a host must give, the deadline for existing hosts and the penalty have not been published.",
-        "confirmed_on": "https://www.gov.uk/guidance/letting-out-a-self-catering-holiday-home-in-england-rules-and-regulations",
-        "still_to_check": "Everything except the expected month. Read the GOV.UK page again each fortnight.",
-        "competition": "Law firms and booking-software firms have articles. Searches will jump when the government names the day and the fee.",
-        "decision": "Build one honest 'what is known so far' page as step 3 of Host Rules Check, and be ready with a checker the day the details are published."
-      },
-      {
-        "idea": "Late payment: an interest and reminder-letter tool for small firms and freelancers",
-        "why_now": "The government's Bill would cap payment terms at 60 days for large firms paying small suppliers, make interest compulsory and let the Small Business Commissioner fine late payers (GOV.UK press release of 24 March 2026). The Small Business Commissioner's guide (changed 12 November 2026) says it has had its First Reading in the House of Commons and that 'Details may change before it becomes law'.",
-        "confirmed_on": "https://www.gov.uk/government/news/time-to-pay-up-government-unveils-toughest-crackdown-on-late-payments-in-over-25-years",
-        "still_to_check": "Whether it has become law and its start day (https://bills.parliament.uk/bills/4128), and today's rules on interest and fixed sums, which none of the pages read on 1 December stated.",
-        "competition": "Free interest calculators for today's rules already exist on several sites.",
-        "decision": "Kept for later. Look again on 5 January 2027. Only worth building when the new rules have a start day."
-      }
-    ],
     "visitor_counting": "Both sites are counted with the free Abacus counters since 30 November, and the two sales pages count buy and sample presses since 1 December. GitHub has not yet started the timed 04:40 UTC count by itself: every count so far was started by hand, the last at 06:03 UTC on 1 December by this review.",
     "earlier": [
+      {
+        "time": "2026-12-01T06:09:00Z",
+        "summary": "Second daily review. Two businesses are live and both have something to buy since 1 December. Confirmed money in £0.00, money out £8.40 (the two website addresses), so profit is -£8.40. Stripe showed 0 paid orders in each account at 05:20 UTC. Page views counted at 06:09 UTC: Fair Notice 93 (13 on its sales page), Job Rights Check 141 (10 on its sales page). The buy button and the free sample have been pressed 0 times on both sales pages. These are pages opened, not people, and they include the lab's own checks, Google's advert reviewers and robots. The two advert tests start on 2 December, so there is nothing to judge yet. Nothing was killed, because nothing has had 7 days.",
+        "decisions": [
+          "Kill nothing: neither site is 7 days old. The fair 7-day test is on 7 December (pages listed) and the advert tests are judged after 8 December.",
+          "Slow down new guide pages. Job Rights Check went from 19 pages at 03:05 UTC to 38 by 06:00 while its sales page stayed at 10 views, and Google's reports for the site are not ready yet, so nobody can say which guides are read. Apart from the two guides that were already lined up (discrimination, and bullying and harassment), no new guide on either live site until the 7 December review, unless a law or an official page changes.",
+          "Double down on the pages people do open: put a short link to the free sample file straight after the result of the unfair dismissal checker and on the employers' page, and the same on Fair Notice's landlord pages, so a reader of a free page meets the pack without scrolling to the foot.",
+          "Start a fourth business that needs no sign-in while the book waits for one: Host Rules Check, a free site that tells holiday-let hosts which places charge a visitor levy, how much, from when, and what the host has to do. Glasgow starts on 25 January 2027, Aberdeen and Cardiff on 1 April 2027.",
+          "Make the page view count run more than once a day, because GitHub has not started the 04:40 timed run on either morning.",
+          "Keep the late payment idea for later: the Bill is not law yet and has no start date."
+        ]
+      },
       {
         "time": "2026-11-30T06:09:00Z",
         "summary": "First daily review. One business, Fair Notice, launched at 02:28 UTC today. Confirmed money in £0.00, money out £0.00. Visitors are not counted yet, so they are treated as zero. A web search for the site's address found no pages listed yet, which is normal for a site a few hours old. All 15 pages were sent to Bing and other search engines at 05:28 UTC and the automatic steps are all running. Nothing was killed because nothing has had 7 days.",
@@ -3013,6 +3045,15 @@
       },
       "results": [
         {
+          "read_at": "2026-12-02T06:05Z",
+          "fair_notice": "Campaign 'Eligible (Learning)'. Shown 3 times, 0 clicks, cost £0.00.",
+          "job_rights_check": "Campaign 'Eligible (Learning)'. Shown 1 time, 0 clicks, cost £0.00.",
+          "search_terms": "None to read: no clicks yet.",
+          "billing": "Not read this time.",
+          "stripe_sales": "The sales check read both lab Stripe accounts at 05:23 UTC: 0 paid orders in each.",
+          "also_read": "Search Console (both selling sites) still says 'Processing data, please check again in a day or so'. Bing Webmaster Tools says 'Please check back in 48 hours'. So neither can yet say which searches show the sites."
+        },
+        {
           "read_at": "2026-12-01T03:07Z",
           "fair_notice": "Advert still 'Under review', test 'Pending' (starts 2 Dec). Shown 0 times, 0 clicks, cost £0.00.",
           "job_rights_check": "Advert still 'Under review', test 'Pending' (starts 2 Dec). Shown 0 times, 0 clicks, cost £0.00.",
@@ -3267,6 +3308,10 @@
     "a_run_that_stalled": "The hourly run of 13:22 UTC on 1 Dec 2026 was cut off for four and a half hours with a village halls page half built. Another run built that page in the meantime, so the stalled run threw its own copy away and kept only the facts the live pages did not have."
   },
   "completed_today": [
+    {
+      "text": "Daily review: no sale yet, adverts shown 4 times with £0.00 spent, three new search pages put first in the queue",
+      "time": "2026-12-02T06:08:31Z"
+    },
     {
       "text": "Job Rights Check: new page on an employee not turning up for work",
       "time": "2026-12-02T05:28:04Z"
@@ -3806,11 +3851,12 @@
     "goal": "Real visitors, real presses of a buy button and net profit from the four live sites. Fair Notice and Job Rights Check first, because they have something to buy.",
     "no_new_ventures_until": "At least one venture has £100 of net profit added up over its life, from confirmed lines in ledger.json. Until then: no new website, no new website address, no new book on Amazon KDP, and no research or drafting for one.",
     "progress_to_100_gbp": {
-      "fair-notice": "£0.00 received, -£4.20 after its address: £104.20 to go",
-      "job-rights-check": "£0.00 received, -£4.20 after its address: £104.20 to go",
-      "host-rules-check": "£0.00 received, -£4.20 after its address, nothing for sale",
-      "venue-duty-check": "£0.00, nothing for sale",
-      "read_on": "2026-12-01, from 'node tools/money.mjs'. The daily review brings this up to date."
+      "fair-notice": "£0.00 received, -£4.20 net: £104.20 to go",
+      "job-rights-check": "£0.00 received, -£4.20 net: £104.20 to go",
+      "host-rules-check": "£0.00 received, -£4.20 net, nothing for sale",
+      "venue-duty-check": "£0.00 received, £0.00 net, nothing for sale",
+      "best": "Fair Notice and Job Rights Check are level: each needs £104.20 more (nine sales of the £12 pack after Stripe's fees, or six of the £19 kit). No venture has reached £100, so the ban on new ventures stays.",
+      "read_on": "2026-12-02, from 'node tools/money.mjs' and ledger.json, by the daily review."
     },
     "effort": "About four runs in five on visitors and sales (pages for what people search for that lead to a pack, a free part-answer then the paid download, one sales test a week for each sales page), one in five on upkeep.",
     "cloud_only": "WITHDRAWN at 22:08 UTC on 1 Dec 2026. See browser.",
@@ -3873,11 +3919,20 @@
       {
         "time": "2026-12-02T05:25:00Z",
         "what": "Read in the lab's own Google Ads account in the owner's browser at about 05:25 UTC. Both campaigns 'Eligible (Learning)'. The account's chart for the last 30 days shows 4 showings in all, 0 clicks, £0.00 cost; each campaign row shows 0.00% and £0.00. No buy press counted. Nothing to pause."
+      },
+      {
+        "time": "2026-12-02T06:05:00Z",
+        "what": "Daily review. Read in the lab's own Google Ads account in the owner's browser at about 06:05 UTC. Both campaigns 'Eligible (Learning)'. 1 to 2 Dec: Fair Notice 3 showings, Job Rights Check 1 showing, 0 clicks, £0.00 cost on each. No search terms to read, because nobody has clicked. No buy press counted. Nothing to pause."
       }
     ],
     "cloud_check": {
-      "time": "2026-12-02T05:28:04Z",
-      "what": "Newest count line (2026-12-02): Fair Notice sales page 19 views and 0 buy presses (started at 19 and 0), Job Rights Check 10 and 0 (started at 10 and 0). Fewer than 13 new views of either sales page, so no limit is reached. Google Ads read at about 05:25 UTC: £0.00 spent on each."
+      "time": "2026-12-02T06:08:31Z",
+      "what": "Newest count line (2026-12-02, counted at 06:05 UTC): Fair Notice sales page 24 views and 0 buy presses (started at 19 and 0), Job Rights Check 14 and 0 (started at 10 and 0). That is 5 and 4 new views, fewer than 13 on either sales page, so no limit is reached. Google Ads read at about 06:05 UTC: £0.00 spent on each."
+    },
+    "too_few_showings": {
+      "set": "2026-12-02T06:08:31Z",
+      "why": "At 06:05 UTC on the first morning the two adverts had been shown 4 times in all. That was mostly night in the UK, so it says little yet. But a test that is hardly shown cannot be judged on 9 December.",
+      "rule": "At the daily review of 4 December: if a campaign has been shown fewer than 100 times, add two or three wider phrases to it inside the same £35 budget and the same end date (for example 'rent increase letter to tenant', 'rent arrears letter template', 'probation review letter', 'probation extension letter'), each still about something the pack holds. This spends no more than was agreed: the budget, the £1.20 click limit and 8 December all stay. Write the phrases and the showings before the change into browser_jobs, advert-test-1."
     }
   },
   "public_presence": {

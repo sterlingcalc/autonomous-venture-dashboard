@@ -2727,7 +2727,7 @@
       "revenue_gbp": 0,
       "next_step": "At its own address, lifeukcoach.co.uk, since 2 December 2026, with the £4.99 Pass Pack on sale. Next: new free tests and pages for what people search for.",
       "playbook": {
-        "updated": "2026-12-02T17:00:00Z",
+        "updated": "2026-12-02T17:08:00Z",
         "site": "https://lifeukcoach.co.uk/",
         "what_it_does": "Life UK Coach is a website of free practice tests for the Life in the UK test, with a plain explanation after every answer. It is for people applying to settle in the UK or to become British citizens, who must pass the test first.",
         "how_it_makes_money": [
@@ -2781,13 +2781,12 @@
           "Search engines are told about new pages by themselves.",
           "Page views are counted three times a day and shown on this card.",
           "The lab reads GOV.UK's page about the test again each month and changes the site if anything moves.",
-          "Once it is on sale, Stripe sales show here every 15 minutes.",
+          "Stripe sales show here every 15 minutes, read with a read-only key.",
           "Three times a day the lab tries the buying path from outside: the sales page, the buy buttons, the price, the locked files and the Stripe payment page. It buys nothing.",
           "Presses of the buy button are counted and shown on this card. A press is not a sale: only Stripe shows sales."
         ],
         "what_you_need_to_do": [
-          "Nothing right now.",
-          "Optional: save a read-only Stripe key for Life UK Coach so its sales show here by themselves (the steps are in owner-steps/stripe-read-only-keys.md, secret name STRIPE_KEY_LIFE_UK_COACH). Until then the lab looks in Stripe when your laptop is on."
+          "Nothing right now."
         ]
       },
       "visitors": "4 page views",

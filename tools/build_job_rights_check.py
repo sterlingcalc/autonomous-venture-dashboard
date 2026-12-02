@@ -548,6 +548,7 @@ ALL_PAGES = [
     ("employee-worker-or-self-employed/", "Employee, worker or self-employed? Employment status for small employers"),
     ("agency-workers-for-employers/", "Using agency workers: what a small employer must give them"),
     ("part-time-workers-rights/", "Part-time workers' rights: what small employers must do"),
+    ("employing-an-apprentice/", "Employing an apprentice: pay, the agreement and funding"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -7316,6 +7317,125 @@ guide("part-time-workers-rights/",
       sources_html=(f'<p>Sources: GOV.UK\'s <a href="{SRC["govuk_part_time"]}" rel="noopener">part-time workers\' rights</a> and Acas\'s '
                     f'<a href="{SRC["acas_holiday"]}" rel="noopener">how much holiday someone gets</a> (last updated 1 October 2026). Checked on {PT_CHECKED}.</p>'))
 
+# ----- Guide: employing an apprentice, for small employers -----
+# Facts: GOV.UK's guide "Employing an apprentice" (overview, pay and conditions, agreement, funding, extra payments),
+# read on 2 December 2026. The minimum wage rates in the check come from facts.json (minimum_wage), already on the site.
+AP_MW = next(r for r in facts["minimum_wage"]["rates"] if r["from"] == "2026-04-01")
+AP_CHECKED = "2 December 2026"
+AP_JS = """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var R=__AP_RATES__;
+$('apgo').addEventListener('click',function(){
+  var a=parseInt($('apage').value,10),y=$('apyr').value,p=parseFloat($('appay').value),out=$('apout'),h=[],min,lab;
+  if(!(a>=16)){out.innerHTML='<div class="result warn"><div class="big">Please enter an age of 16 or over.</div></div>';return;}
+  if(a<19||y==='first'){min=R.apprentice;lab='the apprentice rate';}
+  else if(a>=21){min=R.over21;lab='the National Living Wage';}
+  else{min=R.age18to20;lab='the 18 to 20 rate';}
+  h.push('<b>Lowest legal pay: \\u00a3'+min.toFixed(2)+' an hour</b> ('+lab+', rates from April 2026).');
+  if(p>0)h.push(p>=min?'<b>\\u00a3'+p.toFixed(2)+' is at or above it.</b>':'<b>\\u00a3'+p.toFixed(2)+' is below it.</b> Pay must be at least the minimum for every hour, including time spent training.');
+  h.push(a<=24?'<b>Training costs, if you do not pay the levy:</b> GOV.UK says the government pays 100% (up to the funding band maximum) for apprentices aged 16 to 24.':'<b>Training costs, if you do not pay the levy:</b> GOV.UK says you pay 5% and the government pays the rest, up to the funding band maximum.');
+  h.push('Our own check using the rates on our minimum wage page. Not advice.');
+  out.innerHTML='<div class="result"><ul><li>'+h.join('</li><li>')+'</li></ul></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""".replace("__AP_RATES__", json.dumps({"apprentice": AP_MW["apprentice"], "over21": AP_MW["age_21_and_over"], "age18to20": AP_MW["age_18_to_20"]}))
+g_ap = f"""
+<h1>Employing an apprentice: pay, the agreement and funding</h1>
+<p class="lead">An apprentice is an employee who learns a job while working. Taking one on means a contract of employment, an apprenticeship agreement, a training plan, at least the apprentice minimum wage, and paid time for training. Much of the training cost can be paid by the government. This page sets out what GOV.UK says, with a pay check.</p>
+<dl class="facts">
+<div><dt>Age</dt><dd>16 or over</dd></div>
+<div><dt>Training</dt><dd>At least 8 months, in paid time</dd></div>
+<div><dt>Apprentice rate</dt><dd>£{AP_MW["apprentice"]:.2f} an hour from April 2026</dd></div>
+<div><dt>Training costs</dt><dd>100% paid for ages 16 to 24 (non-levy)</dd></div>
+</dl>
+
+{shop.try_line(SITE_ID, "../")}
+
+<h2>The basics</h2>
+<ul>
+<li>GOV.UK says: "Apprentices are aged 16 or over and combine working with training to gain skills and knowledge in a specific job." Its guidance is for employers in England.</li>
+<li>It says: "Their training must last at least 8 months." and "Apprenticeships can take from 8 months to 6 years to complete, depending on the type and level of the apprenticeship."</li>
+<li>It says: "Apprentices must get time off during their working week for apprenticeship training."</li>
+</ul>
+
+<h2>Pay</h2>
+<ul>
+<li>GOV.UK says: "The current National Minimum Wage rate for an apprentice is £8 per hour." It applies to apprentices aged 16 to 18, and to those aged 19 or over in their first year.</li>
+<li>After the first year, an apprentice aged 19 or over is entitled to the minimum wage or National Living Wage for their age. See our <a href="../minimum-wage-checker/">minimum wage checker</a>, which also has the rates from April 2027.</li>
+<li>It says: "You must pay your apprentice for time spent training or studying for their apprenticeship."</li>
+</ul>
+
+<h2>Conditions and paperwork</h2>
+<ul>
+<li>GOV.UK says: "You must offer apprentices the same conditions as other employees working at similar grades or in similar roles." That includes paid holidays and sick pay.</li>
+<li>It lists giving your apprentice their contract of employment among your responsibilities, and says: "The contract of employment should make it clear what wage you'll pay your apprentice and for what hours."</li>
+<li>It says: "You must sign an apprenticeship agreement with your apprentice." It gives the skill, trade or occupation, "the name of the apprenticeship they're working towards", "the start and end dates for the apprenticeship" and "the amount of training you'll give them".</li>
+<li>It says: "You must sign a training plan with your apprentice and the training provider." It includes "the planned content and schedule for training" and "how to resolve queries or complaints".</li>
+</ul>
+
+<h2>Funding and extra payments</h2>
+<ul>
+<li><b>If you do not pay the apprenticeship levy,</b> GOV.UK says the government will pay 100% of the cost of training and assessing an apprentice aged 16 to 24, up to the funding band maximum. "For all other apprentices, you pay 5% towards the cost of training and assessing your apprentice."</li>
+<li><b>Hiring payment.</b> It lists up to £2,000 for taking on an apprentice aged 16 to 24, paid as 2 instalments of £1,000, at 90 days and at one year.</li>
+<li><b>Workplace support.</b> It lists "£1,000 to support your apprentice in the workplace" for certain apprentices, such as those aged 16 to 18, paid in 2 instalments of £500.</li>
+<li>It says the payments go through the training provider, and for these: "You do not need to apply for these."</li>
+</ul>
+
+<div class="card" id="ap-tool">
+<h2 style="margin-top:0">Pay check</h2>
+<label for="apage">The apprentice's age</label>
+<input type="number" id="apage" min="16" max="80" inputmode="numeric">
+<label for="apyr">Which year of the apprenticeship?</label>
+<select id="apyr"><option value="first">First year</option><option value="later">Second year or later</option></select>
+<label for="appay">Hourly pay you plan (£, optional)</label>
+<input type="number" id="appay" min="0" step="0.01" inputmode="decimal">
+<button id="apgo" type="button">Check</button>
+<div id="apout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h2>Our own tips</h2>
+<p>These are our own suggestions, not from an official page.</p>
+<ol>
+<li>Choose a training provider before you advertise, so the start date and training days are clear.</li>
+<li>Put the training days in the rota from the first week.</li>
+<li>Diary the 90-day and one-year points, when payments may be due.</li>
+</ol>
+
+<p>Related: <a href="../employing-your-first-employee/">employing your first employee</a>, <a href="../employing-young-workers-and-children/">young workers</a> and <a href="../written-statement-of-employment/">the written statement</a>.</p>
+
+{shop.writing(SITE_ID, "../", "An apprentice is an employee, so a clear start, a plan and regular reviews matter. The kit's probation plan and review record fit the first months of an apprenticeship too.", ["Probation plan for a new starter", "Probation review record"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>Minimum weekly hours or a share of off-the-job training.</b> The GOV.UK pages we read do not give them. The funding rules for 2026 to 2027 are a separate document we have not read.</li>
+<li><b>When the apprentice rate changes.</b> The guide says "current" without a date. Our minimum wage page gives the April 2026 and April 2027 rates from GOV.UK's rates page.</li>
+</ul>
+"""
+faq_ap = [
+    ("What is the minimum wage for an apprentice?",
+     "GOV.UK says the current apprentice rate is £8 per hour, for apprentices aged 16 to 18 and those aged 19 or over in their first year. After that, apprentices aged 19 or over get the rate for their age."),
+    ("Do I have to pay an apprentice for training time?",
+     "Yes. GOV.UK says you must pay your apprentice for time spent training or studying for their apprenticeship."),
+    ("How long must an apprenticeship last?",
+     "GOV.UK says the training must last at least 8 months. Apprenticeships can take from 8 months to 6 years."),
+    ("What paperwork do I need for an apprentice?",
+     "GOV.UK says a contract of employment, an apprenticeship agreement with the apprentice, and a training plan signed with the apprentice and the training provider."),
+    ("Who pays for apprenticeship training?",
+     "For employers who do not pay the levy, GOV.UK says the government pays 100% for apprentices aged 16 to 24, up to the funding band maximum. For others, you pay 5%."),
+]
+guide("employing-an-apprentice/",
+      "Employing an apprentice: pay, the agreement and funding",
+      "For small employers in England: what GOV.UK says about taking on an apprentice: age 16 or over, at least 8 months of training in paid time, the £8 apprentice rate, the same conditions, the apprenticeship agreement and training plan, 100% funding for ages 16 to 24 and extra payments. With a pay check.",
+      g_ap, faq_ap, [], AP_JS, checked=AP_CHECKED,
+      sources_html=(f'<p>Sources: GOV.UK\'s guide <a href="{SRC["govuk_appr"]}" rel="noopener">employing an apprentice</a> and its parts on '
+                    f'<a href="{SRC["govuk_appr_pay"]}" rel="noopener">pay and conditions</a>, '
+                    f'<a href="{SRC["govuk_appr_agree"]}" rel="noopener">the apprenticeship agreement</a>, '
+                    f'<a href="{SRC["govuk_appr_fund"]}" rel="noopener">funding</a> and '
+                    f'<a href="{SRC["govuk_appr_extra"]}" rel="noopener">extra payments</a>. Checked on {AP_CHECKED}.</p>'))
+
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
 # procedures, three parts of the Acas step-by-step guide, the Acas pages about the updated Code, and four GOV.UK pages.
@@ -12748,6 +12868,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="employing-an-apprentice/"><b>Employing an apprentice</b>The apprentice rate, paid training time, the agreement and training plan, and funding for ages 16 to 24. With a pay check.</a>
 <a href="part-time-workers-rights/"><b>Part-time workers' rights</b>The same treatment, pro rata pay and benefits, holiday at days a week x 5.6, and written reasons within 21 days. With a calculator.</a>
 <a href="agency-workers-for-employers/"><b>Using agency workers</b>What a hirer must give from day one, equal pay and conditions after 12 weeks, and how breaks count. With a date tool.</a>
 <a href="employee-worker-or-self-employed/"><b>Employee, worker or self-employed?</b>The signs of each, the rights each has, status for tax and HMRC's CEST tool. With a quick check.</a>

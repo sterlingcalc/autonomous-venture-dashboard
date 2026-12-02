@@ -4,6 +4,20 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 01:01 UTC: Job Rights Check page on apprentices
+
+- New page on Job Rights Check: **Employing an apprentice: pay, the agreement and funding** (https://jobrightscheck.co.uk/employing-an-apprentice/).
+- Every fact was read today in GOV.UK's guide "Employing an apprentice". It covers:
+  - who can be an apprentice, and at least 8 months of training in paid time;
+  - the £8 apprentice rate and who it covers;
+  - the same conditions as other staff;
+  - the contract, the apprenticeship agreement and the training plan;
+  - funding: 100% for ages 16 to 24 and 5% for others, where the levy is not paid;
+  - the hiring and workplace support payments.
+- A pay check takes its rates from the minimum wage facts already on the site.
+- The page says plainly that the pages read give no weekly hours and no share of training time.
+- The page links to the employer kit's sales page. It was tried at phone size.
+
 ## 2 December 2026, 00:58 UTC: upkeep run
 
 - Nothing is waiting on the owner: no new replies, no change requests and no open items.

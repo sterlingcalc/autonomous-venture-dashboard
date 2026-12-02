@@ -10,6 +10,7 @@ All money figures in GBP. Newest first.
 - **Checked on the day:** HSE's questions and answers for landlords and letting agents, HSE's page "Dealing with tenants", and regulation 36 of the Gas Safety (Installation and Use) Regulations 1998 on legislation.gov.uk (the version with the 2018 changes). Every line in quotation marks was checked by a second fresh read of the pages. One quote was shortened because HSE's page spells a word differently from how we had it. The page marks the lab's own steps as ours and lists what HSE's pages do not say (nothing on going to court for access, no number of letters, no penalty figure).
 - **Tried** at phone size in a test browser with four sets of answers: no errors and no sideways scrolling. Every link between our own pages works. The site now has 70 pages.
 - **Advert guard:** read in the lab's own Google Ads account in the owner's browser at about 10:24 UTC. Cost so far: Job Rights Check £0.91, Fair Notice £1.17, £2.08 in all. No buy press counted. Far below the £15 limit, so nothing was paused.
+- **Live and sent to Google:** the page was seen open at its own address at about 10:31 UTC, the search engine workflow ran, and 'Request indexing' was pressed for it in Search Console in the owner's browser (Google answered 'Indexing requested'; before that it said the page was unknown to it).
 - **Money:** unchanged. £0.00 in, £16.80 out, lab capital left £483.20. Nothing is waiting on the owner.
 - **Next:** a Fair Notice page for landlords on a tenant who seems to have left without telling them.
 

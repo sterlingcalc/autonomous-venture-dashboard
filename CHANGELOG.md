@@ -4,6 +4,18 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 01:21 UTC: Fair Notice page on choosing a letting agent
+
+- New page on Fair Notice: **Choosing a letting agent: the redress scheme and client money protection** (https://fairnoticecheck.co.uk/choosing-a-letting-agent/).
+- Read today on GOV.UK and legislation.gov.uk:
+  - every letting agent in England must belong to a government approved redress scheme (since 1 October 2014), with a fine of up to £5,000. The GOV.UK page is dated 2 August 2018, and the page says so;
+  - an agent that holds client money must belong to a client money protection scheme (since 1 April 2019), show its certificate in its offices and on its website, and give a copy free to anyone who reasonably needs it;
+  - clients must be told in writing within 14 days if the agent loses its membership or moves scheme;
+  - fines of up to £30,000 for not belonging and £5,000 for the certificate duties, enforced by local councils.
+- A short checklist lists what to ask an agent before signing. It is our own and says so.
+- A planned page on one joint tenant leaving was dropped, because both notice to leave pages already cover it.
+- The page links to the landlord pack's sales page. It was tried at phone size.
+
 ## 2 December 2026, 01:17 UTC: Job Rights Check page on Access to Work
 
 - New page on Job Rights Check: **Access to Work: what the grant pays for and what an employer pays** (https://jobrightscheck.co.uk/access-to-work-for-employers/).

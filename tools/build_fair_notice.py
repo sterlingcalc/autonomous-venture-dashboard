@@ -743,6 +743,9 @@ SRC_EV_NOTICE = "https://www.gov.uk/evicting-tenants/giving-notice-to-evict-tena
 SRC_EV_ACCEL = "https://www.gov.uk/evicting-tenants/accelerated-possession-orders"  # read 2 December 2026
 SRC_OVC_DEF = "https://www.legislation.gov.uk/ukpga/1985/68/part/X/crossheading/definition-of-overcrowding"  # read 2 December 2026
 SRC_OVC_PART = "https://www.legislation.gov.uk/ukpga/1985/68/part/X"  # read 2 December 2026
+SRC_AG_REDRESS = "https://www.gov.uk/government/publications/lettings-agents-and-property-managers-redress-schemes/lettings-agents-and-property-managers-which-government-approved-redress-scheme-do-you-belong-to"  # read 2 December 2026 (updated 2 August 2018)
+SRC_AG_CMP = "https://www.gov.uk/government/publications/mandatory-client-money-protection/mandatory-client-money-protection-enforcement-guidance-for-local-authorities"  # read 2 December 2026 (published 9 May 2019)
+SRC_AG_CMP_REGS = "https://www.legislation.gov.uk/uksi/2019/386"  # read 2 December 2026 (revised text, no outstanding effects)
 
 # Landlord register: the 9 regions and their 3-month sign-up windows, read from the GOV.UK guidance
 # (table "region registration periods") on the CHECKED date. Each row: region, first day, last day.
@@ -6077,6 +6080,101 @@ $('ovgo').addEventListener('click',function(){
         "sources": [(SRC_OVC_DEF, "legislation.gov.uk: Housing Act 1985, Part X, definition of overcrowding (sections 324 to 326)"),
                     (SRC_OVC_PART, "legislation.gov.uk: Housing Act 1985, Part X, Overcrowding")],
     },
+    {
+        "path": "choosing-a-letting-agent/",
+        "short": "Choosing a letting agent",
+        "card": "What the law asks of a letting agent in England: a government approved redress scheme, client money protection if it holds your rent or deposits, and the certificate it must show you. With a checklist.",
+        "title": "Choosing a letting agent: the redress scheme and client money protection",
+        "desc": "For landlords in England who use or are choosing a letting agent: the legal duty to belong to a government approved redress scheme, client money protection for agents that hold rent or deposits, the certificate they must display and give you free, the 14-day notice and the fines. With a checklist.",
+        "h1": "Choosing a letting agent: what the law asks of them",
+        "lead": "Two rules protect a landlord who uses a letting agent. Every agent must belong to a government approved redress scheme, so you can complain to someone independent. And an agent that holds your rent or deposits must belong to a client money protection scheme. This page sets out what the official pages say, with a checklist to use before you sign.",
+        "checked": "2 December 2026",
+        "checked_iso": "2026-12-02",
+        "facts": [("Redress scheme", "Required since 1 October 2014"),
+                  ("Client money protection", "Required since 1 April 2019"),
+                  ("Certificate", "Displayed, on the website, a copy free"),
+                  ("Change of scheme", "Clients told in writing within 14 days")],
+        "tool": """
+<h2>Checklist before you sign with an agent</h2>
+<div class="card">
+<p>Tick what you have seen for yourself.</p>
+<label><input type="checkbox" id="ag1"> The agent told me which government approved redress scheme it belongs to, and I found it on that scheme's list of members</label>
+<label><input type="checkbox" id="ag2"> The agent will not hold any rent, deposit or other money of mine or my tenants'</label>
+<label><input type="checkbox" id="ag3"> If it will hold money: I have seen its client money protection certificate (in the office, on its website, or a copy it gave me)</label>
+<label><input type="checkbox" id="ag4"> I have its full list of fees in writing</label>
+<button id="aggo" type="button">Check my answers</button>
+</div>
+<div id="agout" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+$('aggo').addEventListener('click',function(){
+  var t=[];
+  if(!$('ag1').checked) t.push('Ask which redress scheme the agent belongs to, then look for it on that scheme\\'s own list of members.');
+  if(!$('ag2').checked&&!$('ag3').checked) t.push('If the agent will hold your rent or deposits, ask to see its client money protection certificate. The law says it must give a copy free of charge.');
+  if(!$('ag4').checked) t.push('Ask for every fee in writing before you sign.');
+  var h=t.length?'<p><b>Still to do:</b></p><ul><li>'+t.join('</li><li>')+'</li></ul>':'<p><b>All ticked.</b> Keep a copy of what you were shown with your letting papers.</p>';
+  h+='<p>Our own checklist, built from the official pages on this page. Not legal advice.</p>';
+  $('agout').innerHTML='<div class="result">'+h+'</div>';
+  $('agout').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>The redress scheme</h2>
+<ul>
+<li>GOV.UK says: "It is a legal requirement for all lettings agents and property managers in England" "to belong to a government approved redress scheme from 1 October 2014."</li>
+<li>It says: "Each scheme will publish a list of members on their respective websites". So you can check an agent yourself.</li>
+<li>It says: "Local authorities can impose a fine of up to £5,000 where a lettings agent or property manager who should have joined a scheme has not done so."</li>
+<li>The page names "The Property Ombudsman" and "The Property Redress Scheme" as the remaining approved schemes. It is dated 2 August 2018, so check the scheme the agent names on its own website.</li>
+</ul>
+
+<h2>Client money protection</h2>
+<ul>
+<li>The regulations say: "A property agent who holds client money must be a member of an approved or designated client money protection scheme." GOV.UK's guidance says this "came into force on 1 April 2019".</li>
+<li>Once the scheme gives the agent a certificate, the agent must "display the certificate" in each office where it meets people, "publish a copy of the certificate on the agent's website (if any)", and "produce a copy of the certificate to any person who may reasonably require it, free of charge."</li>
+<li>If the agent's membership is revoked, or it moves to another scheme, it must tell each client in writing "within 14 days of the event", and give the new scheme's name and address if it has moved.</li>
+<li>The fine for not belonging "must not exceed £30,000". The fine for the certificate and notice duties "must not exceed £5000". Local councils in England enforce both.</li>
+</ul>
+
+<h2>Fees and fines that still fall on you</h2>
+<ul>
+<li>The rules on what a tenant can be charged apply to agents too: see <a href="../fees-landlords-can-charge/">fees landlords can charge</a>.</li>
+<li>The landlord redress scheme in the Renters' Rights Act 2025 is a different thing, for landlords themselves. GOV.UK's civil penalties guidance says it will be updated to cover it when it is brought into force. See <a href="../landlord-fines-and-banning-orders/">landlord fines</a>.</li>
+</ul>
+
+<h2>Our own tips</h2>
+<ul>
+<li>Ask the agent, in writing, which redress scheme and which client money protection scheme it belongs to, and check both on the schemes' own websites.</li>
+<li>Keep a copy of the certificate with your letting papers, and diary a check once a year.</li>
+<li>Read the agent's terms for what happens to your money if the agreement ends.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "Before an agent advertises your home, agree in writing what the advert will say and what money may be taken before move-in. The pack's two letting checklists cover both.", ["Advert and offers checklist for the ban on bidding wars", "Money before move-in: what you can and cannot take"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>Which schemes are approved today.</b> The GOV.UK page on redress schemes is dated 2 August 2018. We have not read a newer list.</li>
+<li><b>Which client money protection schemes are approved.</b> The pages we read do not list them.</li>
+<li><b>Whether the £5,000 redress fine has changed.</b> GOV.UK's 2025 civil penalties guidance does not mention it.</li>
+</ul>
+""",
+        "faq": [("Does a letting agent have to belong to a redress scheme?",
+                 "Yes. GOV.UK says it is a legal requirement for all lettings agents and property managers in England to belong to a government approved redress scheme from 1 October 2014."),
+                ("What is client money protection?",
+                 "A scheme that protects rent, deposits and other money an agent holds for clients. The regulations say a property agent who holds client money must be a member of an approved or designated client money protection scheme."),
+                ("How do I check a letting agent's client money protection?",
+                 "The regulations say the agent must display its certificate in its offices, publish a copy on its website if it has one, and give a copy free of charge to anyone who may reasonably need it."),
+                ("What is the fine for an agent with no client money protection?",
+                 "The regulations say the penalty must not exceed £30,000. Local councils in England enforce it."),
+                ("What is the fine for an agent not in a redress scheme?",
+                 "GOV.UK's page, dated 2 August 2018, says local authorities can impose a fine of up to £5,000.")],
+        "sources": [(SRC_AG_REDRESS, "GOV.UK: Lettings agents and property managers: which government approved redress scheme do you belong to?"),
+                    (SRC_AG_CMP, "GOV.UK: Mandatory client money protection: enforcement guidance for local authorities"),
+                    (SRC_AG_CMP_REGS, "legislation.gov.uk: The Client Money Protection Schemes for Property Agents (Requirement to Belong to a Scheme etc.) Regulations 2019"),
+                    (SRC_CIVPEN, "GOV.UK: Civil penalties under the Renters' Rights Act 2025 and other housing legislation")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -6413,7 +6511,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"overcrowding-rented-home/", "possession-order-court-and-bailiffs/", "landlord-fines-and-banning-orders/", "selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"choosing-a-letting-agent/", "overcrowding-rented-home/", "possession-order-court-and-bailiffs/", "landlord-fines-and-banning-orders/", "selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

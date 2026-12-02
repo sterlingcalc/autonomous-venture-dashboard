@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 01:18 UTC: Fair Notice page on overcrowding
+
+- New page on Fair Notice: **Overcrowding: how many people can live in a rented home** (https://fairnoticecheck.co.uk/overcrowding-rented-home/).
+- No GOV.UK guidance page for landlords covers this, so every fact was read today in the Housing Act 1985, Part X, on legislation.gov.uk (text up to date with changes in force by 30 November 2026, and none waiting for these sections). The page covers:
+  - the room standard (who must not have to share a bedroom; children under 10 left out);
+  - the space standard, with its two tables (number of rooms, and each room's floor area; rooms under 50 square feet not counted; under 1s not counted, children aged 1 to 9 count as half);
+  - the landlord's offence and the three ways a landlord is treated as permitting overcrowding, including not asking who will sleep there;
+  - the permitted number that must be in the rent book, and telling the council within seven days.
+- A calculator works out the permitted number from the rooms and compares it with the people sleeping there. It is our own sum and says so. The fine is given as a level on the standard scale, because no amount in pounds was read today.
+- The page links to the landlord pack's sales page. It was tried at phone size.
+
 ## 2 December 2026, 01:11 UTC: Job Rights Check page on payrolling benefits from April 2027
 
 - New page on Job Rights Check: **Payrolling benefits from April 2027: what small employers must do** (https://jobrightscheck.co.uk/payrolling-benefits-from-april-2027/).

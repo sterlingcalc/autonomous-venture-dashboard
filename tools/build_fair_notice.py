@@ -741,6 +741,8 @@ SRC_EV_HEAR = "https://www.gov.uk/evicting-tenants/possession-hearings-and-order
 SRC_EV_WARRANT = "https://www.gov.uk/evicting-tenants/if-tenants-do-not-follow-a-possession-order"  # read 2 December 2026
 SRC_EV_NOTICE = "https://www.gov.uk/evicting-tenants/giving-notice-to-evict-tenants"  # read 2 December 2026
 SRC_EV_ACCEL = "https://www.gov.uk/evicting-tenants/accelerated-possession-orders"  # read 2 December 2026
+SRC_OVC_DEF = "https://www.legislation.gov.uk/ukpga/1985/68/part/X/crossheading/definition-of-overcrowding"  # read 2 December 2026
+SRC_OVC_PART = "https://www.legislation.gov.uk/ukpga/1985/68/part/X"  # read 2 December 2026
 
 # Landlord register: the 9 regions and their 3-month sign-up windows, read from the GOV.UK guidance
 # (table "region registration periods") on the CHECKED date. Each row: region, first day, last day.
@@ -5936,6 +5938,145 @@ $('pcgo').addEventListener('click',function(){
                     (SRC_EV_HEAR, "GOV.UK: Evicting tenants, possession hearings and orders"),
                     (SRC_EV_WARRANT, "GOV.UK: Evicting tenants, if tenants do not follow a possession order")],
     },
+    {
+        "path": "overcrowding-rented-home/",
+        "short": "Overcrowding",
+        "card": "How many people can live in a rented home: the room standard and the space standard in the Housing Act 1985, the landlord's offence and the rent book statement. With a calculator.",
+        "title": "Overcrowding: how many people can live in a rented home (landlords)",
+        "desc": "For landlords in England: the legal test for overcrowding in Part X of the Housing Act 1985, read on legislation.gov.uk. The room standard, the space standard (rooms and floor areas), how children count, the landlord's offence and the permitted number in the rent book. With a calculator.",
+        "h1": "Overcrowding: how many people can live in your rented home",
+        "lead": "The law has its own test for when a home is overcrowded, in Part X of the Housing Act 1985. It has two parts: who has to share a bedroom, and how many people the rooms are big enough for. A landlord can commit an offence if they cause or permit overcrowding. This page sets out what the Act says, with a calculator for the space standard.",
+        "checked": "2 December 2026",
+        "checked_iso": "2026-12-02",
+        "facts": [("Overcrowded if", "Either the room standard or the space standard is broken"),
+                  ("Children", "Under 1 not counted, 1 to 9 count as half"),
+                  ("Rooms that count", "Bedrooms and living rooms of 50 square feet or more"),
+                  ("Rent book", "Must state the permitted number")],
+        "tool": """
+<h2>Space standard calculator</h2>
+<div class="card">
+<p>Count each room that is used as a bedroom or a living room, by its floor area. 1 square metre is about 10.8 square feet.</p>
+<label for="ov110">Rooms of 110 sq ft or more (about 10.2 m² or more)</label>
+<input id="ov110" type="number" min="0" max="20" value="0" inputmode="numeric">
+<label for="ov90">Rooms of 90 to under 110 sq ft (about 8.4 to 10.2 m²)</label>
+<input id="ov90" type="number" min="0" max="20" value="0" inputmode="numeric">
+<label for="ov70">Rooms of 70 to under 90 sq ft (about 6.5 to 8.4 m²)</label>
+<input id="ov70" type="number" min="0" max="20" value="0" inputmode="numeric">
+<label for="ov50">Rooms of 50 to under 70 sq ft (about 4.6 to 6.5 m²)</label>
+<input id="ov50" type="number" min="0" max="20" value="0" inputmode="numeric">
+<label for="ova">People aged 10 or over</label>
+<input id="ova" type="number" min="0" max="30" value="0" inputmode="numeric">
+<label for="ovc">Children aged 1 to 9</label>
+<input id="ovc" type="number" min="0" max="30" value="0" inputmode="numeric">
+<label for="ovb">Babies under 1</label>
+<input id="ovb" type="number" min="0" max="30" value="0" inputmode="numeric">
+<button id="ovgo" type="button">Work it out</button>
+</div>
+<div id="ovout" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var n=function(i){var v=parseInt($(i).value,10);return isFinite(v)&&v>0?v:0;};
+var f=function(x){var w=Math.floor(x);return (w?String(w):'')+(x%1?'\\u00bd':'')||'0';};
+$('ovgo').addEventListener('click',function(){
+  var r=n('ov110')+n('ov90')+n('ov70')+n('ov50');
+  var t1=r===0?0:r===1?2:r===2?3:r===3?5:r===4?7.5:2*r;
+  var t2=2*n('ov110')+1.5*n('ov90')+n('ov70')+0.5*n('ov50');
+  var pm=Math.min(t1,t2), u=n('ova')+0.5*n('ovc');
+  var h='<p>Rooms counted: '+r+'. Table I allows '+f(t1)+' and Table II allows '+f(t2)+', so the permitted number is <b>'+f(pm)+'</b> (the lower of the two).</p>';
+  h+='<p>The people sleeping there count as '+f(u)+' (babies under 1 are not counted, children aged 1 to 9 count as half).</p>';
+  h+= r===0 ? '<p><b>No rooms counted.</b> Rooms under 50 square feet are left out of both tables.</p>'
+    : u>pm ? '<p><b>Over the space standard.</b> On these figures more people sleep there than the permitted number.</p>'
+    : '<p><b>Within the space standard</b> on these figures. Check the room standard as well: see below.</p>';
+  h+='<p>Our own sum from the two tables in section 326. It does not test the room standard or how floor area is measured. Not legal advice.</p>';
+  $('ovout').innerHTML='<div class="result">'+h+'</div>';
+  $('ovout').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>When a home is overcrowded</h2>
+<ul>
+<li>Section 324 of the Housing Act 1985 says a dwelling is overcrowded when the number of people sleeping there breaks either "the standard specified in section 325 (the room standard)" or "the standard specified in section 326 (the space standard)."</li>
+</ul>
+
+<h2>The room standard (section 325)</h2>
+<ul>
+<li>It is broken when, given the rooms available to sleep in, "two persons of opposite sexes" "who are not living together as a married couple or civil partners must sleep in the same room."</li>
+<li>For this test "children under the age of ten shall be left out of account".</li>
+<li>A room counts if "it is of a type normally used in the locality" "either as a bedroom or as a living room."</li>
+</ul>
+
+<h2>The space standard (section 326)</h2>
+<p>It is broken when more people sleep in the home than "the permitted number". The permitted number is the lower of two figures: one from the number of rooms (Table I) and one from each room's floor area (Table II). "no account shall be taken of a child under the age of one", and a child aged one or over but under ten counts as half.</p>
+<div class="tablewrap">
+<table>
+<tr><th>Table I: rooms</th><th>People</th></tr>
+<tr><td>1</td><td>2</td></tr>
+<tr><td>2</td><td>3</td></tr>
+<tr><td>3</td><td>5</td></tr>
+<tr><td>4</td><td>7½</td></tr>
+<tr><td>5 or more</td><td>2 for each room</td></tr>
+</table>
+</div>
+<div class="tablewrap">
+<table>
+<tr><th>Table II: floor area of a room</th><th>People</th></tr>
+<tr><td>110 sq ft or more</td><td>2</td></tr>
+<tr><td>90 to under 110 sq ft</td><td>1½</td></tr>
+<tr><td>70 to under 90 sq ft</td><td>1</td></tr>
+<tr><td>50 to under 70 sq ft</td><td>½</td></tr>
+</table>
+</div>
+<ul>
+<li>The Act says: "No account shall be taken for the purposes of either Table of a room having a floor area of less than 50 square feet."</li>
+<li>Only rooms normally used in the area as a living room or a bedroom count. The square metre figures in the calculator are our own conversion: the Act uses square feet.</li>
+</ul>
+
+<h2>The landlord's offence (section 331)</h2>
+<ul>
+<li>The Act says: "The landlord of a dwelling commits a summary offence if he causes or permits it to be overcrowded."</li>
+<li>A landlord is treated as doing so in three cases only: if they or their letting agent had reasonable cause to believe the home would become overcrowded; if they "failed to make inquiries of the proposed occupier" "as to the number, age and sex of the persons who would be allowed to sleep in the dwelling"; or if the council serves notice that the home is overcrowded and they do not take the steps reasonably open to them to end it, "including if necessary legal proceedings for possession of the dwelling."</li>
+<li>The fine is up to level 2 on the standard scale, with a further fine for each day the offence goes on after conviction. Only the council can bring the case.</li>
+</ul>
+
+<h2>The rent book (section 332)</h2>
+<ul>
+<li>Every rent book or similar document the landlord uses must contain a summary of these rules in the prescribed form and "a statement of the permitted number of persons in relation to the dwelling."</li>
+<li>Using one without them is an offence with a fine up to level 1. The council must tell a landlord or occupier the permitted number in writing if asked, and a statement that matches what the council gave is treated as correct.</li>
+<li>Section 333 says a landlord or agent who knows a home is overcrowded must tell the council "within seven days after that fact first comes to his knowledge."</li>
+</ul>
+
+<h2>Our own tips</h2>
+<ul>
+<li>Before you let, ask how many people will sleep there, with their ages and sex, and keep the answer with the tenancy papers.</li>
+<li>Ask the council for the permitted number in writing, and put that figure in the rent book or any similar document you use.</li>
+<li>A home let to several households may also need an HMO licence, which has its own rules: see <a href="../hmo-licence-landlords/">HMO licences</a>.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "Ask how many people will sleep in the home, with their ages and sex, before you let, and keep the answer: failing to make that inquiry is one of the ways the Act treats a landlord as permitting overcrowding. The pack's letting checklists keep the rest of the letting paperwork in order.", ["Advert and offers checklist for the ban on bidding wars", "Money before move-in: what you can and cannot take"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>The fine in pounds.</b> The Act gives levels on the standard scale, not amounts, and we have not read the amounts on an official page today.</li>
+<li><b>How floor area is measured.</b> Section 326 lets the Secretary of State set the rules for measuring, and we have not read them.</li>
+<li><b>Changes still to be made.</b> legislation.gov.uk says the text is up to date with changes in force on or before 30 November 2026, and lists none waiting for these sections.</li>
+</ul>
+""",
+        "faq": [("When is a rented home legally overcrowded?",
+                 "Under section 324 of the Housing Act 1985, when the number of people sleeping there breaks either the room standard or the space standard."),
+                ("Do children count for overcrowding?",
+                 "For the space standard a child under 1 is not counted and a child aged 1 to 9 counts as half. For the room standard children under 10 are left out."),
+                ("How many people can live in a 2 bedroom house?",
+                 "It depends on the rooms. Table I in section 326 allows 5 people for 3 rooms (for example 2 bedrooms and a living room), but each room's floor area can lower that. Use the calculator on this page."),
+                ("Can a landlord be fined for overcrowding?",
+                 "Yes. Section 331 says the landlord commits a summary offence if they cause or permit overcrowding, with a fine up to level 2 on the standard scale and a daily fine after conviction."),
+                ("Does the rent book have to say how many people can live there?",
+                 "Yes. Section 332 says every rent book or similar document must contain a statement of the permitted number of persons.")],
+        "sources": [(SRC_OVC_DEF, "legislation.gov.uk: Housing Act 1985, Part X, definition of overcrowding (sections 324 to 326)"),
+                    (SRC_OVC_PART, "legislation.gov.uk: Housing Act 1985, Part X, Overcrowding")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -6272,7 +6413,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"possession-order-court-and-bailiffs/", "landlord-fines-and-banning-orders/", "selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"overcrowding-rented-home/", "possession-order-court-and-bailiffs/", "landlord-fines-and-banning-orders/", "selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

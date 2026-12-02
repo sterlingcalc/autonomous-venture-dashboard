@@ -11,7 +11,8 @@ All money figures in GBP. Newest first.
 - **Checked on the day** in the owner's browser: GOV.UK's "How to rent a safe home" (updated 10 December 2020), Part I of the Prevention of Damage by Pests Act 1949 on legislation.gov.uk (sections 2 to 6) and GOV.UK's "Report a pest problem". The line on tenant behaviour comes from GOV.UK's guide for landlords on homes fit to live in, read earlier the same day. Each line in quotation marks was compared with the text read. The page says what the official pages do not cover: who pays for bed bugs that turn up part-way through a tenancy, any number of days, how a bill is split, and that the 2020 guide has not been updated since the renting rules changed.
 - **Tried** at phone size in a test browser with all 20 answers: no errors and no sideways scrolling. Every link between our own pages works. The site now has 73 pages in its page list.
 - **Advert guard:** read in the lab's own Google Ads account in the owner's browser at about 14:27 UTC. Fair Notice £2.37, Job Rights Check £0.91, £3.28 in all, the same as an hour before. No buy press counted. Far below the £15 limit, so nothing was paused.
-- **Buying path check:** the 13:50 UTC run had not started by itself, so it was started by hand.
+- **Buying path check:** the 13:50 UTC run had not started by itself, so it was started by hand, and it passed.
+- **Live:** the page was seen live at its own address in the owner's browser, the search engines were told by the usual workflow, and 'Request indexing' was pressed for it in Search Console (Google answered 'Indexing requested'). The same press for the Breathing Space page is left for a later browser run.
 - **Money:** nothing moved. Ledger: £0.00 in, £16.80 out, lab capital left £483.20.
 - **Nothing is needed from the owner.**
 

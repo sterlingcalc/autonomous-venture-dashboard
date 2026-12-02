@@ -4,6 +4,18 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 00:57 UTC: Fair Notice page on selective licensing
+
+- New page on Fair Notice: **Selective licensing: when a council says your rented home needs a licence** (https://fairnoticecheck.co.uk/selective-licensing-landlords/).
+- Every fact was read today in the government's guide for councils on selective licensing (updated 16 December 2024). It covers:
+  - what a scheme covers, and that HMOs needing an HMO licence are left out;
+  - schemes of up to 5 years, and the six grounds a council can use;
+  - at least 10 weeks of consultation;
+  - no government sign-off needed since 23 December 2024.
+- A short checker points landlords to their council, or to the HMO licence page.
+- The page says plainly what the guide does not cover: licence lengths, penalties and the full list of exemptions.
+- The page links to the landlord pack's sales page. It was tried at phone size.
+
 ## 2 December 2026, 00:55 UTC: Job Rights Check page on part-time workers
 
 - New page on Job Rights Check: **Part-time workers' rights: what small employers must do** (https://jobrightscheck.co.uk/part-time-workers-rights/).

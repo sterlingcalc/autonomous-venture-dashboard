@@ -733,6 +733,7 @@ SRC_ROOM_TYPE = "https://www.gov.uk/rent-room-in-your-home/your-lodgers-tenancy-
 SRC_ROOM_TAX = "https://www.gov.uk/rent-room-in-your-home/rent-bills-and-tax"  # read 2 December 2026
 SRC_ROOM_END = "https://www.gov.uk/rent-room-in-your-home/ending-a-letting"  # read 2 December 2026
 SRC_FEES = "https://www.gov.uk/guidance/fees-you-can-charge-as-part-of-a-tenancy"  # read 2 December 2026 (last updated 12 November 2026)
+SRC_SEL_LIC = "https://www.gov.uk/government/publications/selective-licensing-in-the-private-rented-sector-a-guide-for-local-authorities/selective-licensing-in-the-private-rented-sector-a-guide-for-local-authorities"  # read 2 December 2026 (updated 16 December 2024)
 
 # Landlord register: the 9 regions and their 3-month sign-up windows, read from the GOV.UK guidance
 # (table "region registration periods") on the CHECKED date. Each row: region, first day, last day.
@@ -5604,6 +5605,102 @@ $('lfgo').addEventListener('click',function(){
                  "GOV.UK says up to £5,000 for a first breach, and up to £30,000 or prosecution for a further breach within 5 years.")],
         "sources": [(SRC_FEES, "GOV.UK: Fees you can charge as part of a tenancy")],
     },
+    {
+        "path": "selective-licensing-landlords/",
+        "short": "Selective licensing",
+        "card": "Some councils make every privately rented home in an area need a licence, not just HMOs. What selective licensing is, the grounds, the 5-year limit and what to check. With a checker.",
+        "title": "Selective licensing: when a council says your rented home needs a licence",
+        "desc": "For landlords in England: what the government's guide on selective licensing says: councils can require all privately rented homes in an area to be licensed, the six grounds, schemes of up to 5 years, at least 10 weeks' consultation, and no need for government sign-off since 23 December 2024. With a checker.",
+        "h1": "Selective licensing: does your rented home need a licence?",
+        "lead": "Even a home that is not an HMO can need a licence. Under selective licensing a council can require every privately rented home in part or all of its area to be licensed. Since 23 December 2024 councils no longer need the government's approval for a scheme of any size. This page sets out what the government's guide says, with a checker.",
+        "checked": "2 December 2026",
+        "checked_iso": "2026-12-02",
+        "facts": [("Covers", "Privately rented homes in the council's chosen area"),
+                  ("Scheme length", "Up to 5 years"),
+                  ("Consultation", "At least 10 weeks"),
+                  ("Government sign-off", "Not needed since 23 December 2024")],
+        "tool": """
+<h2>Check what licence you might need</h2>
+<div class="card">
+<label for="slhmo">Do 3 or more people from more than one household share the home's kitchen or bathroom?</label>
+<select id="slhmo"><option value="no">No</option><option value="yes">Yes</option></select>
+<label for="slarea">Does your council run a selective licensing scheme where the home is?</label>
+<select id="slarea"><option value="dk">I don't know</option><option value="yes">Yes</option><option value="no">No, I have checked</option></select>
+<button id="slgo" type="button">Check</button>
+</div>
+<div id="slout" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+$('slgo').addEventListener('click',function(){
+  var hmo=$('slhmo').value,a=$('slarea').value,h=[];
+  if(hmo==='yes')h.push('<b>It may be an HMO.</b> The guide says selective licensing does not apply where the home is an HMO that must be licensed under Part 2 of the Act. See our <a href="../hmo-licence-landlords/">HMO licence</a> page.');
+  if(a==='yes')h.push('<b>The home is likely to need a licence</b> from the council, unless an exemption applies. Apply before you let it, and keep to the licence conditions.');
+  else if(a==='dk')h.push('<b>Check with your council first.</b> Look on its website for \\u2018selective licensing\\u2019 or \\u2018property licensing\\u2019, and the map of the area it covers.');
+  else h.push('<b>No scheme now.</b> Check again from time to time: a council must consult for at least 10 weeks before a scheme, so watch for consultations.');
+  h.push('Our own short reading of the government\\'s guide. It is not legal advice.');
+  $('slout').innerHTML='<div class="result"><ul><li>'+h.join('</li><li>')+'</li></ul></div>';
+  $('slout').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>What selective licensing is</h2>
+<ul>
+<li>The government's guide says: "Under section 80 of the Act a local housing authority can designate the whole or any part or parts of its area as subject to selective licensing."</li>
+<li>It says: "Where a selective licensing designation is made, it applies to privately rented housing in the area." This is subject to exemptions in a 2006 order, and does not apply where the home is an HMO that must be licensed under Part 2 of the Act.</li>
+<li>It says: "A designation may be made for up to 5 years."</li>
+</ul>
+
+<h2>Why a council can bring in a scheme</h2>
+<ul>
+<li>The guide lists six grounds: low housing demand, "a significant and persistent problem caused by anti-social behaviour", "poor housing conditions", "high levels of migration", "high level of deprivation" and "high levels of crime".</li>
+<li>For the last four, it says the area must have a high proportion of private rented homes: "if it is more than 19%, the area can be considered as having a high proportion of privately rented properties."</li>
+</ul>
+
+<h2>How a scheme starts</h2>
+<ul>
+<li>The guide says: "the local housing authority must consult on the proposed scheme for a period of at least 10 weeks."</li>
+<li>It says that, with effect from 23 December 2024, councils "are no longer required to obtain confirmation from the Secretary of State" "before implementing a selective licensing scheme of any size."</li>
+<li>It says a scheme cannot come into force until 3 months after it is made.</li>
+<li>It says the consultation should "set out the proposed fee structure and level of fees the authority is minded to charge (if any)."</li>
+</ul>
+
+<h2>Licence conditions</h2>
+<ul>
+<li>The guide speaks of "imposing conditions relating to the management of properties". Each council sets its own conditions, so read the ones on your licence.</li>
+<li><b>If you let without one.</b> Managing an unlicensed house is one of the offences for which a tenant can apply for a <a href="../rent-repayment-orders/">rent repayment order</a>.</li>
+</ul>
+
+<h2>Our own tips</h2>
+<ul>
+<li>Search your council's website for "selective licensing" before you let a home, and again each year.</li>
+<li>Answer council consultations: they last at least 10 weeks.</li>
+<li>Keep the licence, its end date and its conditions with your safety certificates.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "A licence has an end date and conditions to keep up. The pack's key dates tracker holds the licence date beside every certificate date.", ["Key dates tracker for all your tenancies, in Excel"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>Which areas have schemes.</b> The guide is for councils. Each council publishes its own scheme and map.</li>
+<li><b>The exemptions in full.</b> The guide points to the 2006 order and does not list them.</li>
+<li><b>How long a licence lasts, or the penalties.</b> The guide we read does not set them out.</li>
+</ul>
+""",
+        "faq": [("What is selective licensing?",
+                 "The government's guide says a council can designate all or part of its area for selective licensing, and the designation then applies to privately rented housing in that area, subject to exemptions."),
+                ("How long does a selective licensing scheme last?",
+                 "The guide says a designation may be made for up to 5 years."),
+                ("Does a council need government approval for a scheme?",
+                 "Not since 23 December 2024. The guide says councils in England no longer need confirmation from the Secretary of State before implementing a scheme of any size."),
+                ("Do HMOs need a selective licence too?",
+                 "The guide says selective licensing does not apply where the property is an HMO required to be licensed under Part 2 of the Act. That HMO needs an HMO licence instead."),
+                ("How do I find out if my area has a scheme?",
+                 "Check your council's website. The government's guide is written for councils, and each council publishes its own scheme.")],
+        "sources": [(SRC_SEL_LIC, "GOV.UK: Selective licensing in the private rented sector, a guide for local authorities")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -5940,7 +6037,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

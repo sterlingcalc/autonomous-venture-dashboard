@@ -563,6 +563,7 @@ ALL_PAGES = [
     ("monitoring-staff-at-work/", "Monitoring staff at work: what a small employer may do"),
     ("dress-codes-at-work-for-employers/", "Dress codes at work: what a small employer can and cannot ask"),
     ("employee-not-turning-up-for-work/", "Employee not turning up for work (AWOL): what a small employer should do"),
+    ("withdrawing-a-job-offer/", "Withdrawing a job offer: what a small employer can and cannot do"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -9179,6 +9180,191 @@ guide("employee-not-turning-up-for-work/",
                     f'<a href="{SRC["acas_ua_pay"]}" rel="noopener">pay</a> and '
                     f'<a href="{SRC["acas_ua_policy"]}" rel="noopener">having a policy</a>), each last updated 24 January 2025. Checked on {UA_CHECKED}.</p>'))
 
+# ----- Guide: withdrawing a job offer, for small employers -----
+# Facts: Acas "If a job offer is withdrawn" (last updated 8 June 2023), Acas "Offering someone a job" (last updated
+# 30 June 2026) and GOV.UK "Job offers: your rights", each read in full on 2 December 2026. Every line in quotation
+# marks is copied from those pages. The tool and the list headed "A simple order to do it in" are our own summary,
+# and the page says so.
+JO_CHECKED = "2 December 2026"
+JO_JS = """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var A={
+ notmet:['ok','You can withdraw a conditional offer when a condition is not met','<p>Acas says an employer can withdraw a conditional job offer if the conditions of the offer are not met, for example if references show the applicant might not be able to do the job. GOV.UK says that where the offer was conditional and the applicant did not meet the conditions, the applicant cannot take any action.</p><p>Acas tells employers: "You should tell them the reasons you&#39;re withdrawing the offer." Do it in writing, and keep the offer letter and the check that was not met.</p><p>Be sure the condition was in the offer, and that you ask the same of everyone. The reason must have nothing to do with a protected characteristic.</p>'],
+ met:['warn','Withdrawing now could be a breach of contract','<p>Acas says that if an applicant accepts a conditional offer and all the conditions are then met, it can mean the contract has started. It says: "If all the conditions have been met and the employer withdraws a conditional job offer, this could be a breach of contract."</p><p>GOV.UK says that where the applicant has met all conditions, the applicant can sue the employer for breach of contract.</p><p>If the job really cannot go ahead, treat it as ending a contract: see the answer for an unconditional offer, and call the Acas helpline first.</p>'],
+ waiting:['warn','Wait for the checks if you can','<p>Acas says an employer can withdraw a conditional offer if the conditions are not met. It does not say what happens when you withdraw while a check is still on its way.</p><p>Our own view: until a check comes back you do not know whether the condition is met. If it comes back fine, you are in the position where Acas says withdrawing could be a breach of contract. If you must withdraw now, call the Acas helpline first.</p>'],
+ uncond:['warn','End the contract properly, with notice','<p>GOV.UK says that once someone has accepted an unconditional job offer, they are in a legally binding contract of employment, and that the applicant can sue the employer for breach of contract.</p><p>Acas says: "With an unconditional job offer, an employer should not withdraw the offer without also ending the contract. The contract should be ended fairly by giving notice and following the contract&#39;s terms." It adds that not all terms are written.</p><p>Acas tells an employer who feels unsure about withdrawing an unconditional offer to contact its helpline.</p>'],
+ notyet:['ok','There may be no contract yet, but take care','<p>Acas says an employment contract could begin as soon as someone accepts a job offer, even if they only accepted it verbally, and that a contract can exist when clear terms are offered and accepted. So before the person accepts there may be no contract to break. The pages do not say more than that.</p><p>Discrimination law still applies. Tell the person quickly and in writing, and give the reason if you can.</p>'],
+ char:['bad','Do not withdraw for this reason','<p>Acas says an employer could be breaking discrimination law if it withdraws a conditional or unconditional job offer because of any of the 9 protected characteristics: age, disability, gender reassignment, marriage and civil partnership, pregnancy and maternity, race, religion or belief, sex and sexual orientation.</p><p>Its example is pregnancy: it is against the law to withdraw a job offer because the person is pregnant. GOV.UK says an applicant with evidence of discrimination can take the employer to an employment tribunal.</p>']
+};
+$('jogo').addEventListener('click',function(){
+  var a=A[$('joq').value];
+  $('joout').innerHTML='<div class="result '+a[0]+'"><div class="big">'+a[1]+'</div>'+a[2]+'<p>Our own summary of the Acas and GOV.UK pages on job offers. Not legal advice.</p></div>';
+  $('joout').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+"""
+g_jo = f"""
+<h1>Withdrawing a job offer: what a small employer can and cannot do</h1>
+<p class="lead">You have offered someone a job and now need to take it back: a reference came back badly, the money for the post has gone, or you have changed your mind. Whether you can depends on two things: whether the offer had conditions, and whether the person has accepted. This page sets out what Acas and GOV.UK say, with a quick checker.</p>
+<dl class="facts">
+<div><dt>Conditional offer, condition not met</dt><dd>You can withdraw it</dd></div>
+<div><dt>Accepted, no conditions left</dt><dd>A contract: withdrawing could be a breach</dd></div>
+<div><dt>A spoken offer</dt><dd>Counts the same as a written one</dd></div>
+<div><dt>Never because of</dt><dd>Pregnancy, age, disability or another protected characteristic</dd></div>
+</dl>
+
+<div class="card" id="jo-tool">
+<h2 style="margin-top:0">Can I withdraw this job offer?</h2>
+<label for="joq">Where are things?</label>
+<select id="joq">
+<option value="notmet">The offer had conditions, and one was not met</option>
+<option value="met">The offer had conditions, and they have all been met</option>
+<option value="waiting">The offer had conditions, and I am still waiting for the checks</option>
+<option value="uncond">The offer had no conditions, and they have accepted</option>
+<option value="notyet">They have not accepted yet</option>
+<option value="char">The reason is linked to pregnancy, health, age or something similar</option>
+</select>
+<button id="jogo" type="button">Show me</button>
+<div id="joout" aria-live="polite"></div>
+</div>
+
+<h2>The two kinds of job offer</h2>
+<ul>
+<li><b>Conditional.</b> Acas says: "If the job offer depends on references or other checks, this is a conditional job offer." Its examples of what an employer might need to check are references, a criminal record, health and disabilities ("but only whilst following discrimination law"), proof of academic qualifications and proof of the right to work in the UK.</li>
+<li><b>Unconditional.</b> Acas says this is "a job offer without any conditions".</li>
+<li><b>Spoken or written.</b> Acas says: "A verbal job offer is legally the same as a written one, but it can be difficult to prove the details if it's not in writing." GOV.UK says a job offer, and acceptance of that offer, can be verbal or in writing.</li>
+<li><b>Conditions must be fair.</b> Acas says conditions "need to be consistent and fair". Its example: an employer should not ask only non-UK citizens for evidence of relevant academic qualifications.</li>
+</ul>
+
+<h2>When a job offer becomes a contract</h2>
+<ul>
+<li>Acas says: "By law, an employment contract could begin as soon as someone accepts a job offer, even if they only accepted it verbally. A contract can exist when clear terms are offered and accepted."</li>
+<li>GOV.UK says: "Once someone has accepted an 'unconditional' job offer, they're in a legally binding contract of employment."</li>
+<li>For a conditional offer, Acas says that if the applicant accepts and all the conditions are then met, "it can mean the contract has started".</li>
+<li>So the contract can start well before the person's first day at work.</li>
+</ul>
+
+<h2>Withdrawing a conditional offer</h2>
+<ul>
+<li>Acas says an employer can withdraw a conditional job offer "if the conditions of the offer are not met. For example, if references show the applicant might not be able to do the job."</li>
+<li>GOV.UK says that where the offer was conditional and the applicant did not meet the conditions, "the applicant cannot take any action".</li>
+<li><b>If the conditions have all been met,</b> Acas says withdrawing "could be a breach of contract". GOV.UK says the applicant can then sue the employer for breach of contract.</li>
+<li><b>Give the reason.</b> In its guide for employers Acas says: "You should tell them the reasons you're withdrawing the offer." Its page for applicants says an employer does not have to give a reason, but that it is good practice to give a valid one if it can.</li>
+<li>More on the usual checks: <a href="../employee-references/">references</a>, <a href="../right-to-work-checks/">right to work checks</a> and <a href="../dbs-checks-for-employers/">DBS checks</a>.</li>
+</ul>
+
+<h2>Withdrawing an unconditional offer that was accepted</h2>
+<ul>
+<li>Acas says: "With an unconditional job offer, an employer should not withdraw the offer without also ending the contract. The contract should be ended fairly by giving notice and following the contract's terms. Remember that not all terms are written."</li>
+<li>In its guide for employers Acas says of an unconditional job offer: "Withdrawing it could be against the law."</li>
+<li>GOV.UK says that where the employer has confirmed the offer was unconditional, the applicant can sue the employer for breach of contract.</li>
+<li>Acas says: "If you feel unsure about withdrawing an unconditional job offer, contact the Acas helpline."</li>
+<li>For how much notice a contract needs, see the <a href="../notice-period-calculator/">notice period calculator</a>.</li>
+</ul>
+
+<h2>Never because of a protected characteristic</h2>
+<p>Acas says an employer "could be breaking discrimination law if they withdraw a conditional or unconditional job offer because of any of the 9 'protected characteristics'":</p>
+<ul>
+<li>age</li>
+<li>disability</li>
+<li>gender reassignment</li>
+<li>marriage and civil partnership</li>
+<li>pregnancy and maternity</li>
+<li>race</li>
+<li>religion or belief</li>
+<li>sex</li>
+<li>sexual orientation</li>
+</ul>
+<ul>
+<li>Its example, written to the applicant: "if the employer finds out you're pregnant, it's against the law for them to withdraw your job offer because of your pregnancy."</li>
+<li>GOV.UK says an applicant who has evidence that the employer discriminated against them when withdrawing the offer can take the employer to an employment tribunal.</li>
+<li>This applies whether or not the offer had conditions. See <a href="../discrimination-at-work/">discrimination at work</a> and <a href="../pregnancy-at-work/">pregnancy at work</a>.</li>
+</ul>
+
+<h2>What the applicant can do</h2>
+<p>GOV.UK sets out three situations once someone has accepted an offer:</p>
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Situation</th><th scope="col">What GOV.UK says the applicant can do</th></tr></thead>
+<tbody>
+<tr><td>The applicant has evidence the employer discriminated when withdrawing the offer</td><td>Take the employer to an employment tribunal</td></tr>
+<tr><td>The employer confirmed the offer was unconditional, or the applicant has met all conditions</td><td>Sue the employer for breach of contract</td></tr>
+<tr><td>The offer was conditional and the applicant did not meet the conditions</td><td>Cannot take any action</td></tr>
+</tbody>
+</table></div>
+<p>Acas tells applicants to raise it with the employer first: to ask why the offer was withdrawn and to explain the effect on them, "for example, if you've moved for the job". So expect to be asked why, and have a clear answer ready.</p>
+
+<h2>If the new starter changes their mind</h2>
+<ul>
+<li>It works both ways. Acas says that if an applicant withdraws after all the conditions have been met, or after receiving an unconditional offer, "this could be a breach of contract", and that an employer might be able to make a claim.</li>
+<li>GOV.UK says that if someone accepts an unconditional offer and then changes their mind, the employer can make them work out any contractual element of their notice, or sue them for breach of contract.</li>
+</ul>
+
+<h2>Make the next offer easier to withdraw fairly</h2>
+<p>Acas says: "You can make a job offer verbally, but it's better in writing to avoid misunderstandings later on." It says a job offer letter should include:</p>
+<ul>
+<li>the job title</li>
+<li>confirmation you have offered them the job</li>
+<li>whether it is a conditional job offer, and the conditions they must meet before you employ them, for example suitable references or a health check</li>
+<li>the terms, including salary, hours, benefits, pension arrangements, holiday entitlement and the location of work</li>
+<li>the start date and any probationary period</li>
+<li>what they need to do to accept the offer or to decline it</li>
+<li>the name of the person to contact, with their contact details</li>
+</ul>
+<ul>
+<li>Acas says: "You should ask the applicant to confirm in writing they've accepted the job."</li>
+<li>Acas has free job offer letter templates on its page "Offering someone a job".</li>
+<li>Acas says an employer must give a written statement of employment particulars on or before the person's first day of work. See <a href="../written-statement-of-employment/">the written statement</a> and <a href="../employing-your-first-employee/">employing your first employee</a>.</li>
+</ul>
+
+<h2>A simple order to do it in</h2>
+<p>This list is our own, drawn from the Acas and GOV.UK pages above.</p>
+<ol>
+<li>Find the offer: the letter, the email, or your note of what was said. Did it have conditions? Which?</li>
+<li>Has the person accepted, in writing or out loud?</li>
+<li>If a condition was not met, keep the proof (the reference, the check result) and make sure you asked the same of every applicant.</li>
+<li>Ask yourself honestly whether the reason is linked to pregnancy, health, age or another protected characteristic. If it is, stop.</li>
+<li>If the offer was accepted and no condition is outstanding, you are ending a contract. Read the notice terms and call the Acas helpline before you write.</li>
+<li>Tell the person quickly, in writing, with the reason.</li>
+<li>Keep a copy of everything.</li>
+</ol>
+
+{shop.writing(SITE_ID, "../", "Put the offer in writing, say plainly whether it is conditional and on what, give the start date and any probationary period, and ask the person to accept in writing. If you have to withdraw, do that in writing too, with the reason. The kit does not hold a job offer letter (Acas has free templates). What it holds is the paperwork for what comes straight after a yes: the probation period you named in the offer, and a letter for ending a contract with notice.", ["Probation plan for a new starter", "Your probation wording: points to check", "Staff start dates tracker in Excel: who is protected, and from when", "Letter: dismissal with notice"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>No amounts.</b> The pages do not say how much an applicant could win for a withdrawn offer.</li>
+<li><b>No set wording.</b> They give no letter for withdrawing an offer.</li>
+<li><b>Nothing on an offer nobody has accepted yet.</b> They say when a contract can begin, and stop there.</li>
+<li><b>Nothing on checks that are still on their way.</b> They cover conditions that are met and conditions that are not met.</li>
+<li><b>Nothing on a business reason,</b> such as the post losing its funding. The rules above on conditions and contracts are all they give.</li>
+<li><b>The dates.</b> The Acas page "If a job offer is withdrawn" is marked "Last updated 08 June 2023", and "Offering someone a job" is marked "Last updated 30 June 2026".</li>
+</ul>
+"""
+faq_jo = [
+    ("Can an employer withdraw a job offer?",
+     "Acas says an employer can withdraw a job offer, and that how depends on whether the offer was conditional or unconditional. A conditional offer can be withdrawn if its conditions are not met. Withdrawing an accepted unconditional offer could be a breach of contract."),
+    ("Can an employer withdraw a job offer after it has been accepted?",
+     "GOV.UK says that once someone has accepted an unconditional job offer they are in a legally binding contract of employment. Acas says an employer should not withdraw an unconditional offer without also ending the contract, by giving notice and following the contract's terms."),
+    ("Can a job offer be withdrawn because of a bad reference?",
+     "If the offer was conditional on references, yes. Acas says an employer can withdraw a conditional job offer if the conditions are not met, for example if references show the applicant might not be able to do the job."),
+    ("Does an employer have to give a reason for withdrawing a job offer?",
+     "Acas says an employer does not have to give a reason, but that it is good practice to give a valid reason if it can. In its guide for employers Acas says you should tell the applicant the reasons you are withdrawing the offer."),
+    ("Is a verbal job offer binding?",
+     "Acas says a verbal job offer is legally the same as a written one, but it can be difficult to prove the details if it is not in writing. It says a contract could begin as soon as someone accepts a job offer, even if they only accepted it verbally."),
+    ("Can a job offer be withdrawn because the applicant is pregnant?",
+     "No. Acas says it is against the law for an employer to withdraw a job offer because of pregnancy, and that withdrawing an offer because of any of the 9 protected characteristics could break discrimination law."),
+    ("What can an employer do if a new starter pulls out after accepting?",
+     "GOV.UK says that if someone accepts an unconditional offer and then changes their mind, the employer can make them work out any contractual element of their notice or sue them for breach of contract."),
+]
+guide("withdrawing-a-job-offer/",
+      "Withdrawing a job offer: what a small employer can and cannot do",
+      "For small employers: when you can withdraw a job offer and when it could be a breach of contract. Conditional and unconditional offers, references, discrimination and what to put in writing. With a checker.",
+      g_jo, faq_jo, [], JO_JS, checked=JO_CHECKED,
+      sources_html=(f'<p>Sources: Acas, <a href="{SRC["acas_job_offer_withdrawn"]}" rel="noopener">If a job offer is withdrawn</a> (last updated 8 June 2023) and '
+                    f'<a href="{SRC["acas_offering_a_job"]}" rel="noopener">Offering someone a job</a> (last updated 30 June 2026); '
+                    f'GOV.UK, <a href="{SRC["govuk_job_offers"]}" rel="noopener">Job offers: your rights</a>. Each read in full and checked on {JO_CHECKED}.</p>'))
+
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
 # procedures, three parts of the Acas step-by-step guide, the Acas pages about the updated Code, and four GOV.UK pages.
@@ -14612,6 +14798,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="withdrawing-a-job-offer/"><b>Withdrawing a job offer</b>For employers: when you can take a job offer back and when it could be a breach of contract. Conditions, references, discrimination and what to put in writing. With a checker.</a>
 <a href="employee-not-turning-up-for-work/"><b>Employee not turning up for work</b>For employers: what Acas says to do when someone does not come in or is often late. Checking they are safe, pay, warnings and dismissal. With quick answers.</a>
 <a href="dress-codes-at-work-for-employers/"><b>Dress codes at work</b>What you can ask staff to wear: high heels, make-up, smart dress, religious symbols and what to do if someone complains. With a checker.</a>
 <a href="monitoring-staff-at-work/"><b>Monitoring staff at work</b>CCTV, call recording, emails, keystrokes and tracking: what the ICO says you may do, when to tell staff and when a written risk check is needed. With a checker.</a>
@@ -14726,7 +14913,7 @@ SHOP_PATH = shop.build(SITE_ID, page, BASE, CHECKED)
 # ---------- Sitemap ----------
 urls = [""] + [p for p, _ in ALL_PAGES] + [SHOP_PATH]
 # Pages whose facts were read on a later day than CHECKED carry their own date.
-LASTMOD = {"employee-not-turning-up-for-work/": "2026-12-02", "how-to-dismiss-an-employee-fairly/": "2026-12-01", "neonatal-care-leave-pay-calculator/": "2026-12-01",
+LASTMOD = {"withdrawing-a-job-offer/": "2026-12-02", "employee-not-turning-up-for-work/": "2026-12-02", "how-to-dismiss-an-employee-fairly/": "2026-12-01", "neonatal-care-leave-pay-calculator/": "2026-12-01",
            "paternity-pay-calculator/": "2026-12-01", "shared-parental-leave-pay-calculator/": "2026-12-01", "adoption-pay-leave-calculator/": "2026-12-01",
            "bereaved-partners-paternity-leave/": "2026-12-01", "unpaid-parental-leave/": "2026-12-01", "carers-leave/": "2026-12-01", "time-off-for-dependants/": "2026-12-01", "flexible-working-request/": "2026-12-01", "time-off-for-bereavement/": "2026-12-01", "zero-hours-contracts/": "2026-12-01", "written-statement-of-employment/": "2026-12-01", "right-to-be-accompanied/": "2026-12-01", "payslips-and-deductions-from-pay/": "2026-12-01", "raise-a-grievance-at-work/": "2026-12-01", "working-hours-and-rest-breaks/": "2026-12-01", "suspended-from-work/": "2026-12-01", "redundancy-rights/": "2026-12-01", "changes-to-employment-contract/": "2026-12-01", "sick-leave-and-fit-notes/": "2026-12-01", "pregnancy-at-work/": "2026-12-01", "constructive-dismissal/": "2026-12-01", "discrimination-at-work/": "2026-12-01", "bullying-and-harassment-at-work/": "2026-12-01"}
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:

@@ -2660,6 +2660,21 @@
       "name": "Acas: Unauthorised absence and lateness, having a policy",
       "page_date": "last updated 24 January 2025; read in full 2 December 2026"
     },
+    "acas_job_offer_withdrawn": {
+      "url": "https://www.acas.org.uk/if-your-job-offer-is-withdrawn",
+      "name": "Acas: If a job offer is withdrawn",
+      "page_date": "last updated 8 June 2023; read in full 2 December 2026"
+    },
+    "acas_offering_a_job": {
+      "url": "https://www.acas.org.uk/recruitment/offering-someone-a-job",
+      "name": "Acas: Recruitment, offering someone a job",
+      "page_date": "last updated 30 June 2026; read in full 2 December 2026"
+    },
+    "govuk_job_offers": {
+      "url": "https://www.gov.uk/job-offers-your-rights",
+      "name": "GOV.UK: Job offers: your rights",
+      "page_date": "no date shown on the page; read in full 2 December 2026"
+    },
     "govuk_dress_codes": {
       "url": "https://www.gov.uk/government/publications/dress-codes-and-sex-discrimination-what-you-need-to-know",
       "name": "GOV.UK: Dress codes and sex discrimination, what you need to know",

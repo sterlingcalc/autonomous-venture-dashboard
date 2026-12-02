@@ -772,6 +772,9 @@ SRC_EQA_S20 = "https://www.legislation.gov.uk/ukpga/2010/15/section/20"  # read 
 SRC_EQA_SCH4 = "https://www.legislation.gov.uk/ukpga/2010/15/schedule/4"  # read 2 December 2026 (up to date to 27 November 2026)
 SRC_EQA_S190 = "https://www.legislation.gov.uk/ukpga/2010/15/section/190"  # read 2 December 2026 (up to date to 10 November 2026)
 SRC_FFHH = "https://www.gov.uk/government/publications/homes-fitness-for-human-habitation-act-2018/guide-for-landlords-homes-fitness-for-human-habitation-act-2018"  # read 2 December 2026 (published 6 March 2019, applies to England)
+SRC_TIG_12 = "https://www.legislation.gov.uk/ukpga/1977/32/section/12"  # read 2 December 2026
+SRC_TIG_SCH1 = "https://www.legislation.gov.uk/ukpga/1977/32/schedule/1"  # read 2 December 2026
+SRC_TIG_13 = "https://www.legislation.gov.uk/ukpga/1977/32/section/13"  # read 2 December 2026
 
 # Landlord register: the 9 regions and their 3-month sign-up windows, read from the GOV.UK guidance
 # (table "region registration periods") on the CHECKED date. Each row: region, first day, last day.
@@ -7106,6 +7109,165 @@ $('ffgo').addEventListener('click',function(){
                  "The guide says the Act does not cover people who have licences to occupy instead of tenancy agreements, and that this may include lodgers.")],
         "sources": [(SRC_FFHH, "GOV.UK: Guide for landlords: Homes (Fitness for Human Habitation) Act 2018 (published 6 March 2019, applies to England)")],
     },
+    {
+        "path": "belongings-left-by-tenant/",
+        "short": "Belongings a tenant leaves behind",
+        "card": "What the Torts (Interference with Goods) Act 1977 says about selling goods nobody collects: the written notice, the three months rule, the sale money and the court route. With a quick checker.",
+        "title": "Belongings left behind by a tenant: what a landlord can do",
+        "desc": "For landlords in England: what the Torts (Interference with Goods) Act 1977 says about goods nobody collects. The notice by recorded delivery, three months where money is owed, who gets the sale money, and what the Act does not say.",
+        "h1": "Belongings a tenant leaves behind: what the law lets a landlord do",
+        "lead": "A tenant has gone and left furniture, clothes or a car behind. They still belong to the tenant, so keeping them or selling them without following the law is a risk. One Act of Parliament sets out a way to sell goods that nobody collects: the Torts (Interference with Goods) Act 1977. This page sets out what it says, in its own words, and what it leaves out.",
+        "checked": "2 December 2026",
+        "checked_iso": "2026-12-02",
+        "facts": [("The law", "Torts (Interference with Goods) Act 1977, section 12 and Schedule 1"),
+                  ("Notice", "In writing, by registered letter or recorded delivery"),
+                  ("How long", "A reasonable chance to collect; three months or more if money is owed for the goods"),
+                  ("Sale money", "Belongs to the owner, less the costs of sale")],
+        "tool": """
+<h2>What does the Act say about my case?</h2>
+<div class="card">
+<label for="blwhat">What best describes it?</label>
+<select id="blwhat">
+<option value="known">The tenancy has ended and I have an address for the tenant</option>
+<option value="lost">The tenancy has ended and I cannot find the tenant</option>
+<option value="owed">The tenant owes me money for the goods (such as storage costs)</option>
+<option value="dispute">The tenant disputes what I say they owe for the goods</option>
+<option value="other">Some items may belong to someone else</option>
+<option value="bin">I want to throw the items away, not sell them</option>
+<option value="live">I am not sure the tenancy has ended</option>
+</select>
+<label for="bldate">Day the notice is given (optional)</label>
+<input id="bldate" type="date">
+<button id="blgo" type="button">Show me</button>
+</div>
+<div id="blout" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var M=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var A={
+known:'<p><b>The Act lets you give a written notice that you intend to sell.</b> It must give your name and address, describe the goods, say where they are held, give the day on or after which you propose to sell, and state any money owed for the goods. It must go by registered letter or recorded delivery. The time you give must be a reasonable chance for the tenant to collect.</p>',
+lost:'<p><b>The Act covers this.</b> If you have taken reasonable steps to trace or contact the tenant and failed, and you are reasonably satisfied the goods are theirs, the Act says you are entitled to sell. It does not say what steps are reasonable, so keep a record of every one you take.</p>',
+owed:'<p><b>The time is at least three months.</b> Where money is owed for the goods and became due before the notice, the Act says the time between the notice and the sale day must be three months or more. The Act talks about money owed for the goods. It does not mention unpaid rent.</p>',
+dispute:'<p><b>The Act stops you here.</b> You must not give the notice, or sell under it, while you know the tenant is questioning or refusing to pay what you claim for the goods because of a dispute about the goods. The Act also lets a court authorise a sale.</p>',
+other:'<p><b>Take care.</b> The Act says a sale does not give the buyer good title against the real owner if the tenant did not in fact own the goods. Things on hire, or a housemate\\'s things, are not the tenant\\'s to lose.</p>',
+bin:'<p><b>The Act does not say.</b> Section 12 gives a power to sell. It says nothing about throwing things away or giving them away. For anything that might have value, get advice first.</p>',
+live:'<p><b>Sort that out first.</b> This Act is about goods, not about ending a tenancy. While a tenancy is still running, the tenant still has the right to live there and their things stay where they are. See our pages on a tenant\\'s notice to leave and on illegal eviction below.</p>'};
+$('blgo').addEventListener('click',function(){
+  var k=$('blwhat').value, h=A[k], v=$('bldate').value;
+  if(v&&(k==='known'||k==='owed')){
+    var p=v.split('-'), y=+p[0], m=+p[1]-1+3, d=+p[2];
+    y+=Math.floor(m/12); m=m%12;
+    var last=new Date(y,m+1,0).getDate(); if(d>last){d=last;}
+    h+='<p>Three months from that day is <b>'+d+' '+M[m]+' '+y+'</b>. '+(k==='owed'?'The sale day in the notice should be no earlier than that.':'That only matters if money is owed for the goods. If none is, the Act asks for a reasonable chance to collect and gives no number of days.')+' Allow extra days for the post.</p>';
+  }
+  h+='<p>Our own summary of section 12 and Schedule 1. The Act does not mention landlords or tenants by name. Not legal advice.</p>';
+  $('blout').innerHTML='<div class="result">'+h+'</div>';
+  $('blout').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>First: whose things are they?</h2>
+<ul>
+<li>Things a tenant leaves behind still belong to the tenant. The Act calls the person holding someone else's goods the "bailee" and the owner the "bailor".</li>
+<li>The Act never uses the words landlord or tenant. Landlords commonly use it for belongings left behind, but that is how it is used in practice, not something the Act itself says.</li>
+<li>Make sure the tenancy really has ended before touching anything. See <a href="../reply-to-tenant-notice-to-leave/">a tenant's notice to leave</a>, <a href="../possession-order-court-and-bailiffs/">possession orders and bailiffs</a> and <a href="../illegal-eviction-and-harassment-landlord/">illegal eviction and harassment</a>. That is our own caution, not from the Act.</li>
+</ul>
+
+<h2>When the power to sell applies (section 12)</h2>
+<p>Section 12 applies to goods held by someone in three cases. In the Act's words:</p>
+<ul>
+<li>"the bailor is in breach of an obligation to take delivery of the goods"; or</li>
+<li>the holder could impose such an obligation by giving notice, "but is unable to trace or communicate with the bailor"; or</li>
+<li>the holder "can reasonably expect to be relieved of any duty to safeguard the goods on giving notice to the bailor, but is unable to trace or communicate with the bailor."</li>
+</ul>
+<p>The holder is then "entitled, as against the bailor, to sell the goods" if they are "reasonably satisfied that the bailor owns the goods" and one of two things is true:</p>
+<ul>
+<li>they have given the owner notice of their "intention to sell the goods", in the way Part II of Schedule 1 sets out; or</li>
+<li>they have "failed to trace or communicate with the bailor with a view to giving him such a notice, after having taken reasonable steps for the purpose".</li>
+</ul>
+
+<h2>The notice of intention to sell (Schedule 1, Part II)</h2>
+<p>The Act says the notice must:</p>
+<ul>
+<li>"specify the name and address of the bailee, and give sufficient particulars of the goods and the address or place where they are held";</li>
+<li>"specify the date on or after which the bailee proposes to sell the goods"; and</li>
+<li>"specify the amount, if any, which is payable by the bailor to the bailee in respect of the goods, and which became due before the giving of the notice."</li>
+</ul>
+<ul>
+<li><b>How it is sent.</b> "The notice shall be in writing and shall be sent by post in a registered letter, or by the recorded delivery service."</li>
+<li><b>Where it is sent.</b> For a person, the proper address is "the last known address of the person."</li>
+<li><b>How long to give.</b> The time between the notice and the sale day must "afford the bailor a reasonable opportunity of taking delivery of the goods." The Act gives no number of days.</li>
+<li><b>If money is owed for the goods.</b> Where an amount is owed for the goods and became due before the notice, "the said period shall be not less than three months."</li>
+<li><b>If there is a dispute.</b> The holder must not give the notice, or sell, while they know that "because of a dispute concerning the goods, the bailor is questioning or refusing to pay all or any part of what the bailee claims to be due to him in respect of the goods."</li>
+</ul>
+
+<h2>The sale and the money</h2>
+<ul>
+<li>The seller is "liable to account to the bailor for the proceeds of sale, less any costs of sale". So the money, after the costs of selling, is the tenant's.</li>
+<li>The account is worked out as if the seller "should have adopted the best method of sale reasonably available in the circumstances".</li>
+<li>Where the notice was given, money owed for the goods that fell due before the notice "shall be deductible from the proceeds of sale."</li>
+<li>"A sale duly made under this section gives a good title to the purchaser as against the bailor."</li>
+<li>If the tenant did not in fact own the goods, a sale "shall not give a good title as against the owner".</li>
+</ul>
+
+<h2>Asking a court instead (section 13)</h2>
+<ul>
+<li>A holder who satisfies the court that they are entitled to sell under section 12, or would be if they had given the notice, can ask it to "authorise the sale of the goods subject to such terms and conditions, if any, as may be specified in the order".</li>
+<li>The court may let the holder "deduct from the proceeds of sale any costs of sale and any amount due from the bailor to the bailee in respect of the goods", and may direct that what is left is paid into court for the owner.</li>
+<li>In England and Wales "the court" means "the High Court or the county court".</li>
+<li>The court's decision is "conclusive, as against the bailor, of the bailee's entitlement to sell the goods".</li>
+</ul>
+
+<h2>What the tenancy agreement says matters</h2>
+<ul>
+<li>The Act says: "This section, and Schedule 1 to this Act, have effect subject to the terms of the bailment."</li>
+<li>It does not mention tenancy agreements. Our own reading is that a clause in the agreement about belongings left behind may change what applies, so read yours first. A clause that is unfair to the tenant may not stand: see <a href="../unfair-terms-tenancy-agreement/">unfair terms in a tenancy agreement</a>.</li>
+</ul>
+
+<h2>A simple way to do it</h2>
+<ul>
+<li>Take dated photos of every room and make a list of what was left.</li>
+<li>Keep the items somewhere safe and dry while you try to reach the tenant.</li>
+<li>Try every way you have to reach them: phone, email, a forwarding address, the guarantor, the letting agent. Write down each try and the date.</li>
+<li>Send the written notice by recorded delivery and keep the proof of posting and a copy.</li>
+<li>Give a clear day for collection and offer times to collect.</li>
+<li>If you sell, keep the receipts and a note of the costs, and keep what is left for the tenant.</li>
+</ul>
+<p>These steps are our own, not from the Act.</p>
+
+{shop.writing(SITE_ID, "../", "The Act asks for the notice in writing, sent by registered letter or recorded delivery, and a holder who cannot find the owner must have taken reasonable steps. The pack has no letter about belongings. Its reply to a tenant's notice to leave and its agreement to end the tenancy early put the leaving day in writing, and the key dates tracker can hold the day you sent the notice and the sale day.", ["Reply to a tenant's notice to leave", "Agreement to end the tenancy early", "Key dates tracker for all your tenancies, in Excel"])}
+
+<h2>What the Act does not say</h2>
+<ul>
+<li><b>Landlords and tenants.</b> It does not name them. It does not say when a landlord becomes the holder of a former tenant's goods.</li>
+<li><b>A number of days.</b> Unless money is owed for the goods, it gives no fixed time, only a reasonable opportunity to collect.</li>
+<li><b>Unpaid rent.</b> It lets sums owed "in respect of the goods" come off the sale money. It does not say rent arrears can. To get unpaid rent back, see <a href="../recover-unpaid-rent-money-claim/">claiming unpaid rent through the court</a> and <a href="../deposit-deductions-and-disputes/">deposit deductions</a>.</li>
+<li><b>Throwing things away.</b> It gives a power to sell. It says nothing about binning or giving away items.</li>
+<li><b>Storage.</b> It does not say how or where goods must be kept.</li>
+<li><b>What steps are reasonable</b> to trace someone. It does not list them.</li>
+<li><b>A tenant who has died.</b> See <a href="../when-a-tenant-dies-landlord/">when a tenant dies</a>.</li>
+<li>We found no GOV.UK guide for landlords on this. legislation.gov.uk shows section 12 and Schedule 1 as applying in England, Wales and Northern Ireland.</li>
+</ul>
+""",
+        "faq": [("Can a landlord keep or sell belongings a tenant leaves behind?",
+                 "The belongings still belong to the tenant. The Torts (Interference with Goods) Act 1977 gives a person holding someone else's uncollected goods a power to sell them after a written notice of intention to sell, or after reasonable steps to trace the owner have failed. The sale money, less the costs of sale, must be accounted for to the owner."),
+                ("How long must a landlord keep a tenant's belongings?",
+                 "The Act gives no fixed number of days. The time between the notice and the sale must give the owner a reasonable opportunity to collect the goods. If money is owed for the goods and became due before the notice, the time must be not less than three months."),
+                ("How must the notice be sent?",
+                 "Schedule 1 says the notice must be in writing and sent by post in a registered letter or by the recorded delivery service. For a person, the proper address is their last known address."),
+                ("What must the notice say?",
+                 "The name and address of the person holding the goods, enough detail of the goods and where they are held, the date on or after which they propose to sell, and any amount owed for the goods that became due before the notice."),
+                ("Can a landlord take unpaid rent out of the sale money?",
+                 "The Act lets the costs of sale come off, and sums owed in respect of the goods that fell due before the notice. It does not mention rent arrears."),
+                ("What if the landlord cannot find the tenant?",
+                 "The Act lets the holder sell if they have failed to trace or communicate with the owner after taking reasonable steps, and are reasonably satisfied the owner owns the goods. It does not list what steps are reasonable.")],
+        "sources": [(SRC_TIG_12, "legislation.gov.uk: Torts (Interference with Goods) Act 1977, section 12"),
+                    (SRC_TIG_SCH1, "legislation.gov.uk: Torts (Interference with Goods) Act 1977, Schedule 1"),
+                    (SRC_TIG_13, "legislation.gov.uk: Torts (Interference with Goods) Act 1977, section 13")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -7443,7 +7605,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"fit-for-human-habitation-landlord/", "disabled-tenants-reasonable-adjustments/", "data-protection-fee-for-landlords/", "recover-unpaid-rent-money-claim/", "subletting-and-assignment-landlord/", "when-a-tenant-dies-landlord/", "unfair-terms-tenancy-agreement/", "landlord-name-and-address-for-tenants/", "choosing-a-letting-agent/", "overcrowding-rented-home/", "possession-order-court-and-bailiffs/", "landlord-fines-and-banning-orders/", "selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"belongings-left-by-tenant/", "fit-for-human-habitation-landlord/", "disabled-tenants-reasonable-adjustments/", "data-protection-fee-for-landlords/", "recover-unpaid-rent-money-claim/", "subletting-and-assignment-landlord/", "when-a-tenant-dies-landlord/", "unfair-terms-tenancy-agreement/", "landlord-name-and-address-for-tenants/", "choosing-a-letting-agent/", "overcrowding-rented-home/", "possession-order-court-and-bailiffs/", "landlord-fines-and-banning-orders/", "selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

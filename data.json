@@ -1429,7 +1429,7 @@
       "name": "Fair Notice",
       "status": "Live",
       "what": "Free checkers and plain-English guides for eviction notices, rent increases (for tenants and for landlords), giving a Form 3A notice (for landlords), tenants giving notice to leave, the new landlord register, a checklist for private landlords, protecting a tenancy deposit and other renting rules in England. 24 pages. https://fairnoticecheck.co.uk/",
-      "visitors": "227 page views",
+      "visitors": "279 page views",
       "leads": 0,
       "revenue_gbp": 0,
       "next_step": "No sale yet. 93 page views so far, 13 of them on the pack's sales page; the buy button has not been pressed. Next: a link to the free arrears letter on the landlord guides, then the first advert test, 2 to 8 December (£35 of Google search adverts in total).",
@@ -1764,28 +1764,28 @@
         ]
       },
       "page_views": {
-        "updated": "2026-12-02T02:24:17Z",
-        "total": 227,
+        "updated": "2026-12-02T06:05:04Z",
+        "total": 279,
         "top": [
           {
             "page": "home",
-            "views": 31
+            "views": 41
           },
           {
             "page": "landlord-pack",
-            "views": 19
+            "views": 24
           },
           {
             "page": "eviction-notice-checker",
-            "views": 10
+            "views": 12
           },
           {
-            "page": "section-21-notice-still-valid",
+            "page": "landlord-register",
+            "views": 8
+          },
+          {
+            "page": "rent-increase-checker",
             "views": 7
-          },
-          {
-            "page": "how-to-increase-rent-form-4a",
-            "views": 6
           }
         ],
         "note": "Page views since counting began on 30 November 2026. These are pages opened, not people, and some search engine robots are counted too.",
@@ -1810,8 +1810,8 @@
           },
           {
             "date": "2026-12-02",
-            "total": 227,
-            "sales_page": 19,
+            "total": 279,
+            "sales_page": 24,
             "buy": 0,
             "sample": 0
           }
@@ -2248,14 +2248,14 @@
           "Buyer emails to hello@jobrightscheck.co.uk arrive in your own inbox. Reply from there, or ask the lab to help with an answer."
         ]
       },
-      "visitors": "194 page views",
+      "visitors": "261 page views",
       "page_views": {
-        "updated": "2026-12-02T02:26:00Z",
-        "total": 194,
+        "updated": "2026-12-02T06:06:46Z",
+        "total": 261,
         "top": [
           {
             "page": "home",
-            "views": 44
+            "views": 52
           },
           {
             "page": "unfair-dismissal-checker",
@@ -2263,7 +2263,7 @@
           },
           {
             "page": "employer-kit",
-            "views": 10
+            "views": 14
           },
           {
             "page": "employers-unfair-dismissal-2027",
@@ -2296,8 +2296,8 @@
           },
           {
             "date": "2026-12-02",
-            "total": 194,
-            "sales_page": 10,
+            "total": 261,
+            "sales_page": 14,
             "buy": 0,
             "sample": 0
           }
@@ -2481,14 +2481,14 @@
           "Nothing right now."
         ]
       },
-      "visitors": "166 page views",
+      "visitors": "173 page views",
       "page_views": {
-        "updated": "2026-12-02T02:26:38Z",
-        "total": 166,
+        "updated": "2026-12-02T06:07:24Z",
+        "total": 173,
         "top": [
           {
             "page": "home",
-            "views": 20
+            "views": 25
           },
           {
             "page": "airbnb-booking-com-vrbo-visitor-levy",
@@ -2515,7 +2515,7 @@
           },
           {
             "date": "2026-12-02",
-            "total": 166
+            "total": 173
           }
         ],
         "by_day_note": "One line for each day the count ran: the running totals at the last count of that day (UTC), so the rise from one line to the next is roughly what that day brought. 'total' is all page views; 'sales_page', 'sample' and 'buy' are the sales page, the free sample and the buy button. Pages opened and buttons pressed, not people and not sales."
@@ -2588,18 +2588,18 @@
           "Nothing right now."
         ]
       },
-      "visitors": "13 page views",
+      "visitors": "23 page views",
       "page_views": {
-        "updated": "2026-12-02T00:01:58Z",
-        "total": 13,
+        "updated": "2026-12-02T06:07:30Z",
+        "total": 23,
         "top": [
           {
             "page": "home",
-            "views": 5
+            "views": 14
           },
           {
             "page": "martyns-law-how-to-count-people",
-            "views": 3
+            "views": 4
           },
           {
             "page": "martyns-law-standard-tier-what-to-do",
@@ -2618,7 +2618,7 @@
           },
           {
             "date": "2026-12-02",
-            "total": 13
+            "total": 23
           }
         ],
         "by_day_note": "One line for each day the count ran: the running totals at the last count of that day (UTC), so the rise from one line to the next is roughly what that day brought. 'total' is all page views; 'sales_page', 'sample' and 'buy' are the sales page, the free sample and the buy button. Pages opened and buttons pressed, not people and not sales."

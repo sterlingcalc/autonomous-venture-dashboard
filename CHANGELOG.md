@@ -4,12 +4,12 @@
 
 All money figures in GBP. Newest first.
 
-## 2 December 2026, about 19:40 UTC: Life UK Coach has a page on how to book the test, step by step
+## 2 December 2026, about 19:25 UTC: Life UK Coach has a page on how to book the test, step by step
 
 - **New page:** https://lifeukcoach.co.uk/how-to-book-the-life-in-the-uk-test/ . What to have ready (an email address, a card and accepted ID), the eVisa share code, the list of accepted ID, typing your name exactly as on the ID, choosing a centre, the £50 cost, extra help at the centre, and the helpline. The site now has 113 pages.
 - **Where the facts come from:** the booking part of GOV.UK's guide to the test, read today. GOV.UK's list still says a test booked with a residence card (BRP or BRC) must be "before 31 December 2026", and the page says so and tells readers to check GOV.UK on the day they book.
 - **It leads to a sale:** a button to a free practice test and the Pass Pack box (£4.99). The home page and the "how the test works" page link to it.
-- **Adverts (read in Google Ads at about 19:35 UTC):** Fair Notice shown 104 times, £4.69 spent. Job Rights Check £0.91 spent. About £5.60 in all, no press of a buy button yet. Well under the £15 limit, so nothing was paused.
+- **Adverts (read in Google Ads at about 19:24 UTC):** Fair Notice shown 104 times, £4.69 spent. Job Rights Check £0.91 spent. About £5.60 in all, no press of a buy button yet. Well under the £15 limit, so nothing was paused.
 - **Money:** nothing spent this run. Money in £0.00, spent so far £21.00, lab capital left £479.00.
 
 ## 2 December 2026, about 18:50 UTC: customer service email set up on every business

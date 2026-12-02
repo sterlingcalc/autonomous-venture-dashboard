@@ -542,6 +542,7 @@ ALL_PAGES = [
     ("right-to-work-checks/", "Right to work checks: what small employers must do before someone starts"),
     ("workplace-pensions-for-small-employers/", "Workplace pensions for small employers: automatic enrolment step by step"),
     ("employing-your-first-employee/", "Employing your first employee: the steps, the insurance and registering with HMRC"),
+    ("dbs-checks-for-employers/", "DBS checks for small employers: which check you can ask for, the cost and the rules"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -6570,6 +6571,7 @@ g_fe = f"""
 <ul>
 <li><a href="../minimum-wage-checker/">Minimum wage checker</a>: the rates by age.</li>
 <li><a href="../right-to-work-checks/">Right to work checks</a>: before the first day.</li>
+<li><a href="../dbs-checks-for-employers/">DBS checks</a>: which level you can ask for, if any.</li>
 <li><a href="../written-statement-of-employment/">Written statement of employment particulars</a>: what to put in writing on day one.</li>
 <li><a href="../workplace-pensions-for-small-employers/">Workplace pensions</a>: automatic enrolment from day one.</li>
 <li><a href="../probation-plan-for-new-starter/">Probation plan for a new starter</a>: setting expectations.</li>
@@ -6614,6 +6616,123 @@ guide("employing-your-first-employee/",
       sources_html=(f'<p>Sources: GOV.UK on <a href="{SRC["govuk_first_employ"]}" rel="noopener">getting ready to employ someone for the first time</a>, '
                     f'<a href="{SRC["govuk_el_insurance"]}" rel="noopener">employers\' liability insurance</a> and '
                     f'<a href="{SRC["govuk_register_employer"]}" rel="noopener">registering as an employer</a>. Checked on {FE_CHECKED}.</p>'))
+
+# ----- Guide: DBS (criminal record) checks for small employers -----
+# Facts: GOV.UK "Check someone's criminal record", "DBS checks guidance for employers, voluntary organisations and third
+# parties" (last updated 5 October 2026) and "Request a basic DBS check", read on 2 December 2026. The tool's count is ours.
+DB_CHECKED = "2 December 2026"
+DB_JS = """
+(function(){
+var $=function(i){return document.getElementById(i);};
+function d(v){return new Date(v+'T00:00:00Z');}
+function nice(x){return x.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});}
+function addM(x,n){var y=new Date(x.getTime()),day=y.getUTCDate();y.setUTCDate(1);y.setUTCMonth(y.getUTCMonth()+n);var last=new Date(Date.UTC(y.getUTCFullYear(),y.getUTCMonth()+1,0)).getUTCDate();y.setUTCDate(Math.min(day,last));return y;}
+$('dbgo').addEventListener('click',function(){
+  var v=$('dbdate').value,out=$('dbout');
+  if(!v){out.innerHTML='<div class="result warn"><div class="big">Please enter the date.</div></div>';return;}
+  out.innerHTML='<div class="result"><div class="big">Destroy your copy by about '+nice(addM(d(v),6))+'</div><ul>'+
+   '<li>GOV.UK\\'s guidance for employers says certificate information should be destroyed after a suitable period, usually no longer than 6 months.</li>'+
+   '<li>A DBS check has no official expiry date. GOV.UK says it is up to you to decide when a new check is needed.</li>'+
+   '<li>Our own count from the date you entered.</li></ul></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+"""
+g_db = f"""
+<h1>DBS checks for small employers: which check you can ask for, the cost and the rules</h1>
+<p class="lead">A DBS check shows someone's criminal record. Any employer in England and Wales can ask for a basic check, but the more detailed checks are only for certain jobs, and asking for one you are not entitled to is against the law. This page sets out what GOV.UK says, with a date tool.</p>
+<dl class="facts">
+<div><dt>Basic</dt><dd>For any job: £20</dd></div>
+<div><dt>Standard</dt><dd>Only for listed roles: £20</dd></div>
+<div><dt>Enhanced</dt><dd>Only for listed roles: £41</dd></div>
+<div><dt>Expiry</dt><dd>No official expiry date</dd></div>
+</dl>
+
+{shop.try_line(SITE_ID, "../")}
+
+<h2>The four levels</h2>
+<ul>
+<li><b>Basic.</b> GOV.UK says it "shows unspent convictions and conditional cautions". It says: "The Basic check can be used for any position or purpose."</li>
+<li><b>Standard.</b> It "shows spent and unspent convictions and cautions". GOV.UK says it is only for duties, positions and licences included in the Rehabilitation of Offenders Act exceptions.</li>
+<li><b>Enhanced.</b> It shows the same as a standard check plus any information held by local police. GOV.UK says it is only for specific duties, positions and licences, such as regularly caring for or supervising children.</li>
+<li><b>Enhanced with barred lists.</b> It also shows whether the person is barred from the role. GOV.UK says it "is only available for those individuals who are carrying out regulated activity".</li>
+</ul>
+
+<h2>Asking for the right level</h2>
+<ul>
+<li>GOV.UK says: "Knowingly requesting a higher-level check than the legislation allows is unlawful". It adds that it could also breach data protection law.</li>
+<li>It says the more detailed checks are only for employers "who are entitled by law to ask an individual to reveal their full criminal history".</li>
+<li>It says the youngest age at which someone can be asked to apply for a check is 16.</li>
+<li><b>A basic check:</b> GOV.UK says the employer can ask the person to apply directly to DBS. It says: "It usually takes up to 3 days for your application to be processed."</li>
+<li><b>Standard and enhanced checks:</b> GOV.UK says employers who carry out fewer than 100 checks a year should use an umbrella body.</li>
+</ul>
+
+<h2>The cost</h2>
+<ul>
+<li>GOV.UK's guidance for employers lists: basic check £20, standard check £20, enhanced check £41, enhanced with barred lists £41.</li>
+<li>It says: "Only Standard or Enhanced volunteer applications are free-of-charge."</li>
+</ul>
+
+<h2>Spent convictions</h2>
+<ul>
+<li>GOV.UK says: "Usually, a job applicant has no legal obligation to reveal spent convictions."</li>
+<li>It says refusing to employ a rehabilitated person because of a spent conviction is unlawful, unless the role is one where an exempted question can be asked.</li>
+<li>If you use the detailed checks, GOV.UK says you must have a policy on employing ex-offenders and show it to any applicant who asks for it.</li>
+</ul>
+
+<h2>After the check</h2>
+<ul>
+<li>GOV.UK says: "A DBS (Disclosure and Barring Service) check has no official expiry date."</li>
+<li>It says the Update Service is only for standard and enhanced checks, not basic ones.</li>
+<li>It says certificate information should be destroyed after a suitable period, usually no longer than 6 months.</li>
+<li>It says a check will not cover the time someone lived outside the UK.</li>
+<li><b>Scotland and Northern Ireland</b> have their own rules and their own services.</li>
+</ul>
+
+<div class="card" id="db-tool">
+<h2 style="margin-top:0">When to destroy your copy</h2>
+<label for="dbdate">The day you saw the certificate</label>
+<input type="date" id="dbdate">
+<button id="dbgo" type="button">Show the date</button>
+<div id="dbout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h2>Our own checklist</h2>
+<p>No official page gives these steps in this form. They are our own suggestions.</p>
+<ol>
+<li>Decide the level from the job itself, before you advertise it.</li>
+<li>If you are not sure the role is eligible for more than a basic check, use the basic check.</li>
+<li>Write down the date and the certificate level you saw, then destroy the copy on time.</li>
+</ol>
+
+{shop.writing(SITE_ID, "../", "A DBS check is one of the steps before a new starter's first day. The kit's staff tracker keeps each start date in one place, and its probation plan sets out what you expect from a new starter.", ["Staff start dates tracker in Excel: who is protected, and from when", "Probation plan for a new starter"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>From when the prices apply.</b> The guidance lists the fees but the part we read did not give a start date.</li>
+<li><b>Exactly which roles are eligible.</b> GOV.UK's guidance gives examples, not a full list for every job.</li>
+</ul>
+"""
+faq_db = [
+    ("Can any employer ask for a DBS check?",
+     "Any employer can ask for a basic check. GOV.UK says the basic check can be used for any position or purpose. Standard and enhanced checks are only for eligible roles."),
+    ("How much does a DBS check cost?",
+     "GOV.UK's guidance for employers lists £20 for a basic check, £20 for a standard check and £41 for an enhanced check, with or without the barred lists."),
+    ("Is it illegal to ask for an enhanced DBS check?",
+     "Only if the role is not eligible. GOV.UK says knowingly requesting a higher-level check than the legislation allows is unlawful."),
+    ("How long does a DBS check last?",
+     "GOV.UK says a DBS check has no official expiry date, and it is up to the employer to decide when a new check is needed."),
+    ("How long can an employer keep a DBS certificate?",
+     "GOV.UK's guidance says certificate information should be destroyed after a suitable period, usually no longer than 6 months."),
+]
+guide("dbs-checks-for-employers/",
+      "DBS checks for small employers: which check you can ask for, the cost and the rules",
+      "For small employers in England and Wales: what GOV.UK says about DBS checks: the four levels, who can ask for which, why asking for too high a level is unlawful, the costs, spent convictions, expiry and keeping certificates. With a date tool.",
+      g_db, faq_db, [], DB_JS, checked=DB_CHECKED,
+      sources_html=(f'<p>Sources: GOV.UK on <a href="{SRC["govuk_dbs_check"]}" rel="noopener">checking someone\'s criminal record</a>, '
+                    f'<a href="{SRC["govuk_dbs_employers"]}" rel="noopener">DBS checks guidance for employers</a> (last updated 5 October 2026) and '
+                    f'<a href="{SRC["govuk_dbs_basic"]}" rel="noopener">requesting a basic DBS check</a>. Checked on {DB_CHECKED}.</p>'))
 
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
@@ -12047,6 +12166,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="dbs-checks-for-employers/"><b>DBS checks for small employers</b>The four levels, who can ask for which, the costs, spent convictions and how long to keep a certificate. With a date tool.</a>
 <a href="employing-your-first-employee/"><b>Employing your first employee</b>GOV.UK's steps, employers' liability insurance, registering with HMRC before the first payday, and our guide for each step. With a date tool.</a>
 <a href="workplace-pensions-for-small-employers/"><b>Workplace pensions for small employers</b>Automatic enrolment step by step: who to put in, the 8% minimum, letters, the declaration within 5 months, re-enrolment and fines. With two tools.</a>
 <a href="right-to-work-checks/"><b>Right to work checks</b>For small employers: the three ways to check, fines of up to £60,000, keeping records, follow-up checks and the new rules for workers since 1 October 2026. With a date tool.</a>

@@ -4,6 +4,12 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 00:28 UTC: Job Rights Check page on DBS checks
+
+- New page for small employers: **DBS checks for small employers: which check you can ask for, the cost and the rules** (https://jobrightscheck.co.uk/dbs-checks-for-employers/).
+- Read today on GOV.UK, including the DBS guidance for employers (last updated 5 October 2026). The page covers the four levels, why a basic check is the only one for most jobs, why asking for too high a level is unlawful, the costs (£20 to £41), spent convictions, and keeping a certificate.
+- A date tool says when to destroy a copy, and says the count is our own. The page for first-time employers now links to it. Tried at phone size, with no errors.
+
 ## 2 December 2026, 00:28 UTC: Google had not read the newer pages, so the page lists were sent again
 
 - **Found in your browser (Search Console):** Google had last read Fair Notice's page list on 30 November (20 pages) and Job Rights Check's the same day (17 pages). About 80 pages added since then were unknown to it.

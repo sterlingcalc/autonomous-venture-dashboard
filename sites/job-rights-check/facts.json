@@ -2254,6 +2254,21 @@
       "url": "https://www.gov.uk/register-employer",
       "name": "GOV.UK: Register as an employer",
       "page_date": "No date shown on the page; read 2 December 2026"
+    },
+    "govuk_dbs_check": {
+      "url": "https://www.gov.uk/dbs-check-applicant-criminal-record",
+      "name": "GOV.UK: Check someone's criminal record",
+      "page_date": "No date shown on the page; read 2 December 2026"
+    },
+    "govuk_dbs_employers": {
+      "url": "https://www.gov.uk/guidance/dbs-check-requests-guidance-for-employers",
+      "name": "GOV.UK: DBS checks guidance for employers, voluntary organisations and third parties",
+      "page_date": "Last updated 5 October 2026; read 2 December 2026"
+    },
+    "govuk_dbs_basic": {
+      "url": "https://www.gov.uk/request-copy-criminal-record",
+      "name": "GOV.UK: Request a basic DBS check",
+      "page_date": "No date shown on the page; read 2 December 2026"
     }
   },
   "unfair_dismissal": {

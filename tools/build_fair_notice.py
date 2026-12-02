@@ -734,6 +734,8 @@ SRC_ROOM_TAX = "https://www.gov.uk/rent-room-in-your-home/rent-bills-and-tax"  #
 SRC_ROOM_END = "https://www.gov.uk/rent-room-in-your-home/ending-a-letting"  # read 2 December 2026
 SRC_FEES = "https://www.gov.uk/guidance/fees-you-can-charge-as-part-of-a-tenancy"  # read 2 December 2026 (last updated 12 November 2026)
 SRC_SEL_LIC = "https://www.gov.uk/government/publications/selective-licensing-in-the-private-rented-sector-a-guide-for-local-authorities/selective-licensing-in-the-private-rented-sector-a-guide-for-local-authorities"  # read 2 December 2026 (updated 16 December 2024)
+SRC_CIVPEN = "https://www.gov.uk/government/publications/civil-penalties-under-the-renters-rights-act-2025-and-other-housing-legislation/civil-penalties-under-the-renters-rights-act-2025-and-other-housing-legislation"  # read 2 December 2026 (published 13 November 2025)
+SRC_BANNING = "https://www.gov.uk/government/publications/banning-order-offences-under-the-housing-and-planning-act-2016/banning-order-offences-under-the-housing-and-planning-act-2016"  # read 2 December 2026 (published 13 November 2025)
 
 # Landlord register: the 9 regions and their 3-month sign-up windows, read from the GOV.UK guidance
 # (table "region registration periods") on the CHECKED date. Each row: region, first day, last day.
@@ -5701,6 +5703,128 @@ $('slgo').addEventListener('click',function(){
                  "Check your council's website. The government's guide is written for councils, and each council publishes its own scheme.")],
         "sources": [(SRC_SEL_LIC, "GOV.UK: Selective licensing in the private rented sector, a guide for local authorities")],
     },
+    {
+        "path": "landlord-fines-and-banning-orders/",
+        "short": "Fines and bans",
+        "card": "What councils can fine a landlord since 1 May 2026: up to £7,000 for breaches, up to £40,000 for offences, the starting points for each, banning orders and the rogue landlord database. With a lookup.",
+        "title": "Landlord fines and banning orders: the civil penalty amounts since 1 May 2026",
+        "desc": "For landlords in England: what the government's guidance says about civil penalties under the Renters' Rights Act 2025 (up to £7,000 for breaches, up to £40,000 for offences, with a starting point for each), appeals within 28 days, banning orders of at least 12 months and the rogue landlord database. With a lookup.",
+        "h1": "Landlord fines and banning orders: what the guidance says",
+        "lead": "Since 1 May 2026 councils in England can fine a landlord up to £7,000 for a breach of the new rules and up to £40,000 for an offence, as an alternative to prosecution. The government's guidance gives councils a starting amount for each. The worst landlords can be banned from letting altogether. This page sets out what the guidance says, with a lookup.",
+        "checked": "2 December 2026",
+        "checked_iso": "2026-12-02",
+        "facts": [("Breaches", "Up to £7,000"),
+                  ("Offences", "Up to £40,000, or prosecution"),
+                  ("Appeal", "To the tribunal within 28 days"),
+                  ("Banning order", "At least 12 months")],
+        "tool": """
+<h2>Look up a starting amount</h2>
+<div class="card">
+<label for="cpsel">What the council says happened</label>
+<select id="cpsel">
+<option value="35000|o">Illegal eviction or harassment</option>
+<option value="30000|o">Using a possession ground knowing you could not get possession</option>
+<option value="25000|o">Reletting or remarketing within the 12-month no-let period</option>
+<option value="25000|o">Not complying with an improvement notice</option>
+<option value="17000|o">An HMO that needs a licence but has none</option>
+<option value="6000|b">Using a possession ground without reasonably believing you could get possession</option>
+<option value="6000|b">Turning away people with children or on benefits</option>
+<option value="4000|b">Not giving the written statement of terms within 28 days</option>
+<option value="4000|b">Trying to let for a fixed term</option>
+<option value="4000|b">Inviting or accepting more than the advertised rent</option>
+<option value="3000|b">No rent stated in a written advert</option>
+</select>
+<button id="cpgo" type="button">Look up</button>
+</div>
+<div id="cpout" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+$('cpgo').addEventListener('click',function(){
+  var v=$('cpsel').value.split('|'),n=+v[0],off=v[1]==='o';
+  $('cpout').innerHTML='<div class="result"><div class="big">Starting point \\u00a3'+n.toLocaleString('en-GB')+'</div><p>'+(off?'An offence: the council can prosecute or impose a civil penalty of up to \\u00a340,000.':'A breach: the council can impose a civil penalty of up to \\u00a37,000.')+' The guidance says councils then adjust the amount for aggravating and mitigating factors, the landlord\\'s means and the total.</p><p>From the starting points in the government\\'s guidance for councils. Our own short summary, not legal advice.</p></div>';
+  $('cpout').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>The two bands</h2>
+<ul>
+<li>The government's guidance says: "The maximum civil penalty is £7,000 for breaches and £40,000 for offences."</li>
+<li>It says: "Civil penalties are available as an alternative to criminal prosecution for offences." and "The legislation does not permit local authorities to impose a civil penalty and prosecute for the same offence."</li>
+<li>It says the Renters' Rights Act provisions it covers came into force on 1 May 2026, and: "This guidance applies to breaches and offences committed on or after this date."</li>
+</ul>
+
+<h2>Starting points</h2>
+<div class="tablewrap"><table>
+<tr><th>What happened</th><th>Starting point</th></tr>
+<tr><td>Illegal eviction or harassment</td><td>£35,000</td></tr>
+<tr><td>Breach of a banning order</td><td>£35,000</td></tr>
+<tr><td>Using a possession ground knowing you could not get possession</td><td>£30,000</td></tr>
+<tr><td>Reletting or remarketing within the 12-month no-let period</td><td>£25,000</td></tr>
+<tr><td>Not complying with an improvement notice</td><td>£25,000</td></tr>
+<tr><td>Not complying with an overcrowding notice</td><td>£20,000</td></tr>
+<tr><td>An HMO that needs a licence but has none</td><td>£17,000</td></tr>
+<tr><td>Using a possession ground without reasonably believing you could get possession</td><td>£6,000</td></tr>
+<tr><td>Turning away people with children or on benefits</td><td>£6,000</td></tr>
+<tr><td>Trying to let for a fixed term</td><td>£4,000</td></tr>
+<tr><td>No written statement of terms within 28 days</td><td>£4,000</td></tr>
+<tr><td>Inviting or accepting more than the advertised rent</td><td>£4,000</td></tr>
+<tr><td>No rent stated in a written advert</td><td>£3,000</td></tr>
+</table></div>
+<p>The table is in our words, from the guidance's table of starting points. The guidance says councils then look at aggravating and mitigating factors, the landlord's finances and the total. Among the factors it lists "the number of properties an offender owns or manages" and "whether and how quickly the offender has remedied the non-compliance".</p>
+
+<h2>Notices and appeals</h2>
+<ul>
+<li>The guidance says: "Representations must be made within 28 days from the date the notice was given."</li>
+<li>It says the final notice gives 28 days to pay, and a landlord "can appeal to the First-tier Tribunal (Property Chamber) within 28 days" "from the date the final notice was issued".</li>
+<li>It says: "Any discount offered for prompt payment should not exceed one-third of the amount in the Final Notice."</li>
+<li>For most breaches and offences it says the council must prove them "beyond reasonable doubt". For discrimination in lettings and rental bidding it says the standard is "on the balance of probabilities".</li>
+</ul>
+
+<h2>Banning orders</h2>
+<ul>
+<li>The government's banning order guidance says: "A banning order is an order by the First-tier Tribunal that bans a landlord from:" letting housing in England, letting agency work and property management work.</li>
+<li>It says: "A local housing authority has the power to apply for a banning order." and "A banning order must be for a minimum period of 12 months."</li>
+<li>Banning order offences include unlawful eviction and harassment, failing to comply with an improvement notice, fire safety and gas safety offences, and letting to someone disqualified from renting because of their immigration status.</li>
+<li>It says: "Breach of a banning order is a criminal offence."</li>
+</ul>
+
+<h2>The rogue landlord database</h2>
+<ul>
+<li>The civil penalties guidance says that where a landlord receives two or more civil penalties over a 12-month period, the council can include that person's details in the database of rogue landlords and property agents.</li>
+<li>It says it will be updated to cover the Private Rented Sector Database and landlord redress schemes under the Renters' Rights Act. See our <a href="../landlord-register/">landlord register</a> page.</li>
+</ul>
+
+<h2>Our own tips</h2>
+<ul>
+<li>If a notice of intent arrives, diary the 28 days for representations straight away.</li>
+<li>Put right whatever is wrong as quickly as you can: the guidance says councils look at how quickly it was remedied.</li>
+<li>Keep copies of every certificate, notice and written statement you give.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "Most of these fines start with paperwork: a notice served wrongly, a written statement not given, a ground used without the facts. The pack's checklists and records help get those right first time.", ["Checklist before you give Form 3A", "A record of how and when you gave a notice"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>Fines for the landlord database and ombudsman.</b> The guidance says these will be added later.</li>
+<li><b>Whether the rogue landlord database is public.</b> The guidance we read does not say.</li>
+</ul>
+""",
+        "faq": [("What is the maximum fine for a landlord in England?",
+                 "The government's guidance says the maximum civil penalty is £7,000 for breaches and £40,000 for offences, under the Renters' Rights Act 2025 and other housing law, for breaches and offences from 1 May 2026."),
+                ("What is the fine for illegal eviction?",
+                 "The guidance gives councils a starting point of £35,000 for illegal eviction and harassment, within the £40,000 maximum for offences."),
+                ("Can a landlord appeal a civil penalty?",
+                 "Yes. The guidance says a landlord can appeal to the First-tier Tribunal (Property Chamber) within 28 days from the date the final notice was issued."),
+                ("How long does a banning order last?",
+                 "The banning order guidance says a banning order must be for a minimum period of 12 months. There is no statutory maximum."),
+                ("Can a council fine and prosecute for the same thing?",
+                 "No. The guidance says the legislation does not permit councils to impose a civil penalty and prosecute for the same offence.")],
+        "sources": [(SRC_CIVPEN, "GOV.UK: Civil penalties under the Renters' Rights Act 2025 and other housing legislation"),
+                    (SRC_BANNING, "GOV.UK: Banning order offences under the Housing and Planning Act 2016")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -6037,7 +6161,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"landlord-fines-and-banning-orders/", "selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

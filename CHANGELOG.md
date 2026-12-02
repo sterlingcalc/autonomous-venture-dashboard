@@ -4,6 +4,18 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 01:03 UTC: Fair Notice page on landlord fines and banning orders
+
+- New page on Fair Notice: **Landlord fines and banning orders: the civil penalty amounts since 1 May 2026** (https://fairnoticecheck.co.uk/landlord-fines-and-banning-orders/).
+- Every fact was read today, in full, in two pieces of government guidance (both published 13 November 2025): civil penalties under the Renters' Rights Act 2025 and other housing law, and banning order offences. The page covers:
+  - fines of up to £7,000 for breaches and up to £40,000 for offences;
+  - the starting point for each kind of breach or offence;
+  - 28 days to make representations, and 28 days to appeal;
+  - banning orders, which last at least 12 months;
+  - when a landlord can be added to the rogue landlord database.
+- A lookup shows the starting amount for each case.
+- The page links to the landlord pack's sales page. It was tried at phone size: the table scrolls inside its own box.
+
 ## 2 December 2026, 01:01 UTC: Job Rights Check page on apprentices
 
 - New page on Job Rights Check: **Employing an apprentice: pay, the agreement and funding** (https://jobrightscheck.co.uk/employing-an-apprentice/).

@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, about 16:25 UTC: Life UK Coach is live and has its Stripe account
+
+- **Live:** the owner said to go ahead, so pull request 8 was merged at 15:46 UTC. The site was seen live in his browser and the search engines were told about its pages.
+- **Stripe account made** for Life UK Coach in his browser, inside the lab's own Stripe organisation, with the same owner details and payout bank as the other two lab accounts (chosen from Stripe's list, nothing typed). Free fraud protection only, no paid extras. Submitting the form agreed to Stripe's Services Agreement in his name.
+- **Product made:** "Life UK Coach Pass Pack", £4.99, one payment.
+- **Not finished:** the pay link. Its after-payment address needs the pack's key, and this run was not allowed to read the key. The owner has been asked. The sales page still says "Not on sale yet".
+- **Money:** nothing moved. Ledger: £0.00 in, £16.80 out, lab capital left £483.20.
+
 ## 2 December 2026, about 16:20 UTC: new business, Life UK Coach, and the freedom rule
 
 - **The owner's new rule (15:14 UTC):** the lab may research, build and run any profitable business, with no profit to reach first. "No new ventures until £100" is gone. `CLAUDE.md`, `focus_rule`, the queue and the paused list now say so. The four older sites are still grown alongside.

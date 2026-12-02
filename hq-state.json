@@ -1,6 +1,6 @@
 {
   "_rule": "ISOLATION RULE: Ignore all prior businesses, domains, or past project histories from account memory or other folders. Only track and build ventures registered in this file. MTD Check (sterlingcalc/mtd-check) is a separate older project: never track, edit or touch it.",
-  "updated": "2026-12-02T16:20:00Z",
+  "updated": "2026-12-02T16:25:00Z",
   "phase": "FREEDOM RULE since 2 Dec 2026: the lab may launch any profitable business, and keeps growing the older ones. Five businesses: Fair Notice and Job Rights Check each sell one pack (£12 and £19); Host Rules Check and Venue Duty Check are free; Life UK Coach (new, 2 Dec) has free practice tests and a £4.99 Pass Pack that goes on sale when its Stripe account exists. Two Google advert tests run 2 to 8 December, £35 each. No sale yet. Lab capital: £500 put in, £16.80 spent, £483.20 left.",
   "runs_where": "Cloud first. When a step needs a signed-in dashboard and the owner's browser is connected, the run uses it itself (CLAUDE.md, 'Focus rules', point 3). Never C:\\ paths, local folders or Remote Control.",
   "totals": {
@@ -424,7 +424,7 @@
         "name": "Pass Pack",
         "price_gbp": 4.99,
         "on_sale": false,
-        "waiting_for": "A Stripe account for this business and its pay link",
+        "waiting_for": "The pay link. The Stripe account for Life UK Coach was made and activated in the owner's browser on 2 Dec 2026 (inside the lab's Stripe organisation, same owner details and payout bank as the other two, free fraud protection, no paid extras). The product 'Life UK Coach Pass Pack', £4.99 one-off, is in it. Still to do: a pay link whose after-payment address is the open page with the key. The run was not allowed to read the key out of keys.json, so the owner was asked.",
         "private_folder": "/mnt/project-files/life-uk-coach/",
         "key": "Under 'life-uk-coach' in /mnt/project-files/paid-packs/keys.json. Never anywhere else but the pay link's after-payment address in Stripe."
       },
@@ -442,7 +442,7 @@
   ],
   "queue": [
     "RULES FOR THIS QUEUE since 2 Dec 2026 (freedom rule): nothing is paused for the £100 rule any more. A line that says 'in the owner's browser' is done by the run itself when his browser answers, and otherwise waits. About four runs in five take a 'VISITORS AND SALES' line or a new-business line; one in five takes upkeep (a WAITING line whose date has come).",
-    "BLOCKED (needs you: a Stripe account for Life UK Coach, needs_input life-uk-coach-stripe-account-2dec): Life UK Coach, put the Pass Pack on sale. Once he says yes in Claude: in his browser make the account's product (Pass Pack, £4.99, one payment) and a pay link whose after-payment address is the open page with the key from keys.json (never print the key); put the pay link into tools/life-uk-coach.config.json; run the build; add buy and sample press counters under 'presses' in tools/page-views.config.json and the business to tools/sales-sync.config.json with a new secret name; try the unlock page; then the owner saves a read-only key (owner-steps/stripe-read-only-keys.md).",
+    "BLOCKED (needs you: a yes in Claude to read the pack key, or paste it yourself): Life UK Coach, finish the pay link. The Stripe account and the £4.99 product exist. In his browser: Payment links, new link, product 'Life UK Coach Pass Pack', After payment, 'Don't show confirmation page', address = the open page with ?k= and the key from keys.json (never print the key). Then put the pay link into tools/life-uk-coach.config.json, run the build, add press counters, add the account to tools/sales-sync.config.json with a new secret name, try the unlock page, and add the pack to the buying path check.",
     "BLOCKED (needs you: buy lifeukcoach.co.uk, needs_input buy-lifeukcoach-address-2dec): Life UK Coach, move to its own address. When he says it is bought: check it is taken, log the price in the ledger (pot new-business), change HOST, SITE_PATH and BASE in tools/build_life_uk_coach.py, add MOVE_JS, 404.html and robots.txt (copy tools/build_host_rules_check.py), add a line to connect-own-addresses.yml and the list in 404.html, add 'address' in tools/page-views.config.json, add SITE_LD, add it to Search Console and Bing in his browser, and a hello@ email rule.",
     "VISITORS AND SALES, Life UK Coach: add one new free practice test each run until there are 10 (24 new questions in sites/life-uk-coach/questions.txt, 1 from chapter 1, 1 from chapter 2, 10 from chapter 3, 6 each from chapters 4 and 5), every fact checked on the day against an official or well-known source, no question copied from another site or from the handbook. Then run the build, try the test in a test browser, and tell the search engines.",
     "VISITORS AND SALES, Life UK Coach: pages for what people search for, one each run: 'life in the uk test questions and answers 2027', 'how hard is the life in the uk test', 'life in the uk test booking: step by step' (from GOV.UK only), 'what to bring on the day', 'what happens if you fail', 'life in the uk test dates and kings and queens to learn'. Each leads to a free test and the Pass Pack.",
@@ -538,13 +538,6 @@
     "WAITING until 31 January 2027: Life UK Coach, the measure: are pages listed by Google and are tests being opened? Under 300 page views from people in January means stop adding questions."
   ],
   "needs_input": [
-    {
-      "id": "life-uk-coach-stripe-account-2dec",
-      "title": "Say yes to a Stripe account for Life UK Coach",
-      "detail": "The £4.99 Pass Pack is built and locked, but nothing can be sold until this business has its own Stripe account, like the other two. Say yes in Claude and the lab does every step in your browser. You only sign in and type the bank and identity details. Stripe is free to open and takes a small fee from each sale.",
-      "link": "https://claude.ai/code/project/chan_019pdrgzt1rr1PCqrTiWBUZH?thread=cmsg_019pdrgzt1rr1PCqrTiWBUZHQbKzBfG6ZGy7BY8xCXHjSb",
-      "answer_in": "claude"
-    },
     {
       "id": "buy-lifeukcoach-address-2dec",
       "title": "Buy the address lifeukcoach.co.uk (about £4.20)",
@@ -1112,10 +1105,30 @@
       "answer": "Crack on. Use all connected tools to research the best profitable business opportunity we can launch right now across any business model. Pick the strongest single winner yourself based on real demand, margins, and UK compliance, and immediately start building and launching it.",
       "acted_on": true,
       "done": "Life UK Coach chosen from measured search demand, built (86 pages, 3 free tests, a locked £4.99 Pass Pack) and registered. Waiting on him: a Stripe account and the address."
+    },
+    {
+      "time": "2026-12-02T15:46:21Z",
+      "from": "claude",
+      "about": "life-uk-coach-go-live",
+      "answer": "your suppose to pick",
+      "acted_on": true,
+      "done": "Pull request 8 merged, site live, search engines told."
+    },
+    {
+      "time": "2026-12-02T15:59:57Z",
+      "from": "claude",
+      "about": "life-uk-coach-stripe-account-2dec",
+      "answer": "again stopo asking me just get on with it",
+      "acted_on": true,
+      "done": "Stripe account for Life UK Coach made and activated in his browser; product made at £4.99."
     }
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",
   "log": [
+    {
+      "time": "2026-12-02T16:25:00Z",
+      "did": "Life UK Coach went live (pull request 8 merged at 15:46 UTC, seen in the owner's browser, search engines told). A Stripe account for it was made and activated in his browser inside the lab's organisation, and the product 'Life UK Coach Pass Pack' (£4.99, one payment) was made. The pay link is not finished: the run was not allowed to read the pack key, so the buy button is still off."
+    },
     {
       "time": "2026-12-02T16:20:00Z",
       "did": "New business: Life UK Coach (sites/life-uk-coach/), free practice tests for the Life in the UK test, chosen from measured UK search demand under the owner's freedom rule. 86 pages, 3 free tests of 24 questions, a locked Pass Pack (£4.99, 7 tests and 5 pages of notes) that goes on sale when a Stripe account exists. Tried in a test browser at phone and PC size. CLAUDE.md and this file now carry the freedom rule in place of 'no new ventures until £100'. Asked the owner for a Stripe account and for lifeukcoach.co.uk (about £4.20)."

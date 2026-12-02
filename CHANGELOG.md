@@ -4,6 +4,19 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 01:51 UTC: Fair Notice page on the data protection fee, and the buying path checked
+
+- New page on Fair Notice: **Do landlords need to pay the ICO data protection fee?** (https://fairnoticecheck.co.uk/data-protection-fee-for-landlords/).
+- Read today on four pages of the Information Commissioner's Office. The page covers:
+  - the ICO's own answer for landlords: producing tenancy agreements, credit checks on possible tenants and taking references mean paying the fee;
+  - the accounts and records exemption where an agent manages everything and the landlord only gets a statement and the rent;
+  - tiers of £52, £78 and £3,763, £5 off by direct debit, and renewal every year;
+  - fines from £400 to £4,000.
+- One ICO page gives £40 for a registered charity while another gives £52 for tier 1. The £40 is left off, and the page says why.
+- A checker says whether the fee is likely due (our own reading, marked as ours). Tried at phone size; links to the landlord pack's sales page.
+- Upkeep: the buying path check was started by hand at 01:48 UTC and passed for both packs (sales pages, buy buttons at £12 and £19, a wrong key stays shut, both Stripe payment pages show the right price). The live dashboard check passed too.
+- Dropped the planned rent book page: the page on the landlord's name and address already covers section 4.
+
 ## 2 December 2026, 01:48 UTC: Job Rights Check page on employing family members
 
 - New page on Job Rights Check: **Employing family members: minimum wage, tax and the rules that still apply** (https://jobrightscheck.co.uk/employing-family-members/).

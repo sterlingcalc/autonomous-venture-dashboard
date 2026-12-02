@@ -764,6 +764,10 @@ SRC_MCOL_INT = "https://www.gov.uk/make-court-claim-for-money/interest"  # read 
 SRC_MCOL_AFTER = "https://www.gov.uk/make-court-claim-for-money/after-you-make-your-claim"  # read 2 December 2026
 SRC_MCOL_ENF = "https://www.gov.uk/make-court-claim-for-money/enforce-a-judgment"  # read 2 December 2026
 SRC_LET_DISPUTES = "https://www.gov.uk/renting-out-a-property/settling-disputes"  # read 2 December 2026
+SRC_ICO_RE = "https://ico.org.uk/for-organisations/data-protection-fee/paying-a-data-protection-fee-what-do-you-need-to-know/real-estate-sector/"  # read 2 December 2026
+SRC_ICO_FEE = "https://ico.org.uk/for-organisations/data-protection-fee/"  # read 2 December 2026
+SRC_ICO_SMALL = "https://ico.org.uk/for-organisations/advice-for-small-organisations/getting-started-with-gdpr/data-protection-fee-what-you-need-to-do/"  # read 2 December 2026
+SRC_ICO_FAQ = "https://ico.org.uk/dpfee-faq"  # read 2 December 2026
 
 # Landlord register: the 9 regions and their 3-month sign-up windows, read from the GOV.UK guidance
 # (table "region registration periods") on the CHECKED date. Each row: region, first day, last day.
@@ -6742,6 +6746,120 @@ $('mcgo').addEventListener('click',function(){
                     (SRC_MCOL_ENF, "GOV.UK: Make a court claim for money, enforce a judgment"),
                     (SRC_LET_DISPUTES, "GOV.UK: Renting out your property, settling disputes")],
     },
+    {
+        "path": "data-protection-fee-for-landlords/",
+        "short": "The data protection fee for landlords",
+        "card": "Most landlords who choose tenants, take references or keep tenancy agreements on a computer must pay the ICO a yearly fee: who has to pay, how much, the fine for not paying, and when a fully managed let may be exempt. With a checker.",
+        "title": "Do landlords need to pay the ICO data protection fee?",
+        "desc": "For landlords in England: what the Information Commissioner's Office (ICO) says about landlords and the data protection fee: when a landlord must pay, the £52 and £78 tiers, £5 off by Direct Debit, paying every year, fines of up to £4,000, and when a fully managed let falls under the accounts and records exemption. With a checker.",
+        "h1": "Do landlords need to pay the data protection fee?",
+        "lead": "When you choose a tenant, take references or keep a tenancy agreement on a computer, you are handling people's personal information. The Information Commissioner's Office (ICO) says this usually means paying it a small yearly fee. This page sets out what the ICO says, with a checker.",
+        "checked": "2 December 2026",
+        "checked_iso": "2026-12-02",
+        "facts": [("Smallest fee (tier 1)", "£52 a year"),
+                  ("Tier 2", "£78 a year"),
+                  ("Paying by Direct Debit", "£5 off"),
+                  ("Not paying when you should", "Fine of up to £4,000")],
+        "tool": """
+<h2>Do I need to pay?</h2>
+<div class="card">
+<label for="icoagent">Who deals with your tenants?</label>
+<select id="icoagent">
+<option value="me">I do some of it myself (choosing tenants, references, credit checks or tenancy agreements)</option>
+<option value="agent">A letting agent does all of it, and I only get a monthly statement and the rent</option>
+</select>
+<label for="icocopies">Do you keep a list of possible tenants, decide who rents, or receive tenancy agreements by email or as files?</label>
+<select id="icocopies"><option value="no">No</option><option value="yes">Yes</option></select>
+<button id="icogo" type="button">Check</button>
+</div>
+<div id="icoout" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+$('icogo').addEventListener('click',function(){
+  var h;
+  if($('icoagent').value==='me'||$('icocopies').value==='yes'){
+    h='<p><b>You probably need to pay.</b> The ICO says producing tenancy agreements, credit checks on possible tenants and taking references would require you to pay, and so would choosing tenants or receiving electronic copies of tenancy agreements.</p><p>For most landlords that is tier 1: \\u00a352 a year, or \\u00a347 by Direct Debit (our own sum from the ICO\\'s \\u00a35 off).</p>';
+  } else {
+    h='<p><b>You may be exempt.</b> The ICO says that where you only receive a monthly statement and rent, this would fall under the accounts and records exemption.</p>';
+  }
+  h+='<p>Check with the ICO\\'s own self-assessment before you pay. Our own reading of the ICO\\'s pages, not legal advice.</p>';
+  $('icoout').innerHTML='<div class="result">'+h+'</div>';
+  $('icoout').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>What the ICO says about landlords</h2>
+<ul>
+<li>The ICO's questions for the property sector ask: "I'm a landlord – do I need to pay?"</li>
+<li>Its answer: "If you are processing personal data for the purpose of producing tenancy agreements/contracts, performing credit checks via a credit reference agency on prospective tenants and obtaining references." "This would require you to pay a data protection fee."</li>
+<li>It adds: "renting out a property is like running a small business".</li>
+</ul>
+
+<h2>When an agent manages the let</h2>
+<ul>
+<li>The ICO says that where a letting agent manages the let and "you only receive a monthly statement and rent, this would fall under the accounts and records exemption".</li>
+<li>But "if as a landlord you create a database of potential tenants, make any decision to which tenant can rent your property and/or you receive electronic copies of tenancy agreements then payment of fee is required."</li>
+</ul>
+
+<h2>How much it costs</h2>
+<div class="tablewrap"><table>
+<tr><th>Tier</th><th>Who</th><th>Fee</th></tr>
+<tr><td>Tier 1</td><td>A turnover of up to £632,000, or no more than 10 staff</td><td>£52</td></tr>
+<tr><td>Tier 2</td><td>A turnover of up to £36 million, or no more than 250 staff</td><td>£78</td></tr>
+<tr><td>Tier 3</td><td>Everyone else</td><td>£3,763</td></tr>
+</table></div>
+<ul>
+<li>From the ICO's questions on paying the fee, read on 2 December 2026. It says: "The cost is reduced by £5 if you pay by direct debit."</li>
+<li>It is paid every year: "You need to renew your data protection fee each year, or tell the ICO if your registration is no longer required."</li>
+<li>"Separate fees must be paid for each company individually if it is a data controller."</li>
+</ul>
+
+<h2>If you should pay and do not</h2>
+<ul>
+<li>The ICO says: "If you need to pay and do not pay, you could be fined up to £4,000."</li>
+<li>"Fines range from £400 to £4,000."</li>
+</ul>
+
+<h2>Checking and paying</h2>
+<ul>
+<li>The ICO has a free self-assessment to see whether you need to pay. It says: "If you need to pay, please visit ico.org.uk/fee."</li>
+<li>For a first payment it says to complete the online application first, and that "It takes about 15 minutes."</li>
+<li>Pay only on the ICO's own website.</li>
+</ul>
+
+<h2>Our own tips</h2>
+<ul>
+<li>Keep tenant information only as long as you need it, and lock away paper copies of references and ID checks.</li>
+<li>Put your yearly renewal date in the same diary as your gas safety and deposit dates.</li>
+</ul>
+<p>These tips are our own, not from the ICO.</p>
+
+{shop.writing(SITE_ID, "../", "The fee is one of the jobs to sort before a new let. The pack's letting checklists help you keep the rest of the move-in paperwork in order.", ["Money before move-in: what you can and cannot take", "Key dates tracker for all your tenancies, in Excel"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>The charity fee.</b> One ICO page says a registered charity pays the lowest tier of £40, while the ICO's questions on paying give £52 for tier 1. We have not shown the £40.</li>
+<li><b>Changes ahead.</b> The ICO's small business page says its guidance is under review because of the Data (Use and Access) Act.</li>
+</ul>
+""",
+        "faq": [("Do landlords have to pay the ICO data protection fee?",
+                 "The ICO says processing personal data to produce tenancy agreements, run credit checks on prospective tenants and take references would require you to pay a data protection fee."),
+                ("How much is the data protection fee for a landlord?",
+                 "On the ICO's pages read on 2 December 2026, tier 1 is £52 a year and tier 2 is £78, with £5 off if you pay by Direct Debit."),
+                ("What is the fine for not paying the data protection fee?",
+                 "The ICO says you could be fined up to £4,000, and that fines range from £400 to £4,000."),
+                ("Do I need to pay if a letting agent manages everything?",
+                 "The ICO says that if you only receive a monthly statement and rent, this would fall under the accounts and records exemption. Choosing tenants or receiving electronic copies of tenancy agreements means the fee is required."),
+                ("Is the data protection fee paid every year?",
+                 "Yes. The ICO says you need to renew it each year, or tell the ICO if your registration is no longer required.")],
+        "sources": [(SRC_ICO_RE, "ICO: Paying a data protection fee, real estate sector"),
+                    (SRC_ICO_FAQ, "ICO: Data protection fee, payment and online registration questions"),
+                    (SRC_ICO_SMALL, "ICO: Data protection fee, what you need to do"),
+                    (SRC_ICO_FEE, "ICO: Data protection fee")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -7078,7 +7196,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"recover-unpaid-rent-money-claim/", "subletting-and-assignment-landlord/", "when-a-tenant-dies-landlord/", "unfair-terms-tenancy-agreement/", "landlord-name-and-address-for-tenants/", "choosing-a-letting-agent/", "overcrowding-rented-home/", "possession-order-court-and-bailiffs/", "landlord-fines-and-banning-orders/", "selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"data-protection-fee-for-landlords/", "recover-unpaid-rent-money-claim/", "subletting-and-assignment-landlord/", "when-a-tenant-dies-landlord/", "unfair-terms-tenancy-agreement/", "landlord-name-and-address-for-tenants/", "choosing-a-letting-agent/", "overcrowding-rented-home/", "possession-order-court-and-bailiffs/", "landlord-fines-and-banning-orders/", "selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

@@ -4,6 +4,19 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 00:52 UTC: Job Rights Check page on agency workers
+
+- New page on Job Rights Check: **Using agency workers: what a small employer must give them** (https://jobrightscheck.co.uk/agency-workers-for-employers/).
+- Every fact was read today on GOV.UK's guide "Your rights as an agency worker" and the government's Agency Workers Regulations 2010 guidance. It covers:
+  - from day one: shared facilities and information about your job vacancies (the hirer's duty);
+  - after 12 weeks in the same role: the same basic pay and conditions as if employed directly;
+  - how the 12 weeks are counted, which breaks pause them and which start them again;
+  - paid time off for antenatal appointments after 12 weeks;
+  - the minimum wage for all hours worked.
+- A date tool shows roughly when the 12 weeks end. It is marked as our own sum.
+- Only lines read word for word are quoted. Our tips are marked as ours.
+- The page links to the employer kit's sales page. It was tried at phone size.
+
 ## 2 December 2026, 00:50 UTC: upkeep run
 
 - The live dashboard matches what was published (checked at 00:47 UTC).

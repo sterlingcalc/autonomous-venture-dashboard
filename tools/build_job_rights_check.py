@@ -546,6 +546,7 @@ ALL_PAGES = [
     ("staff-records-and-data-protection/", "Staff records and data protection: what small employers must do"),
     ("health-and-safety-for-small-employers/", "Health and safety for small employers: the basics HSE says you must cover"),
     ("employee-worker-or-self-employed/", "Employee, worker or self-employed? Employment status for small employers"),
+    ("agency-workers-for-employers/", "Using agency workers: what a small employer must give them"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -7090,6 +7091,117 @@ guide("employee-worker-or-self-employed/",
                     f'<a href="{SRC["govuk_es_self"]}" rel="noopener">self-employed people and contractors</a>, and HMRC\'s page on '
                     f'<a href="{SRC["govuk_cest"]}" rel="noopener">checking employment status for tax</a>. Checked on {ES_CHECKED}.</p>'))
 
+# ----- Guide: using agency workers, for small employers (the hirer) -----
+# Facts: GOV.UK's guide "Your rights as an agency worker" (overview, equal treatment and pay parts) and the
+# government's Agency Workers Regulations 2010 guidance, read on 2 December 2026. The date sum is our own.
+AW_CHECKED = "2 December 2026"
+AW_JS = """
+(function(){
+var $=function(i){return document.getElementById(i);};
+function nice(x){return x.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});}
+$('awgo').addEventListener('click',function(){
+  var a=$('awstart').value,out=$('awout');
+  if(!a){out.innerHTML='<div class="result warn"><div class="big">Please enter the first day of the assignment.</div></div>';return;}
+  var x=new Date(a+'T00:00:00Z');x.setUTCDate(x.getUTCDate()+84);
+  out.innerHTML='<div class="result"><div class="big">From about '+nice(x)+'</div><p>That is 12 calendar weeks from the first day, if the agency worker stays in the same role with you and there is no break. Equal treatment on pay and basic conditions starts after that.</p><p>Some breaks pause the count and a break of more than 6 weeks starts it again (see below). This is our own simple sum, not an official tool.</p></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+"""
+g_aw = f"""
+<h1>Using agency workers: what a small employer must give them</h1>
+<p class="lead">If you take on a temp through an agency, you are the hirer. Some of the agency worker's rights apply from the first day, and more begin after 12 weeks in the same job with you. This page sets out what GOV.UK says, with a date tool.</p>
+<dl class="facts">
+<div><dt>From day one</dt><dd>Shared facilities and information about your job vacancies</dd></div>
+<div><dt>After 12 weeks</dt><dd>The same basic pay and conditions as if employed directly</dd></div>
+<div><dt>A break over 6 weeks</dt><dd>Starts the 12 weeks again</dd></div>
+<div><dt>Minimum wage</dt><dd>For all the hours worked</dd></div>
+</dl>
+
+{shop.try_line(SITE_ID, "../")}
+
+<h2>From the first day</h2>
+<ul>
+<li>GOV.UK says: "From the day you start work you have a worker's employment rights".</li>
+<li>It says agency workers have "the same rights as your permanent colleagues to use any shared facilities and services provided by your employer", such as a canteen or drinks machines, a workplace creche or mother and baby room, and car parking or transport.</li>
+<li>The government's guidance tells hirers: "You are responsible for ensuring that all agency workers can access your facilities." It says the agency worker can access information on your job vacancies from the first day of their assignment.</li>
+<li>It says: "The hirer is responsible for providing equal treatment for day 1 entitlements."</li>
+</ul>
+
+<h2>After 12 weeks</h2>
+<ul>
+<li>GOV.UK says: "After 12 weeks in the job you qualify for the same rights as someone employed directly."</li>
+<li>The guidance says the agency worker is then "entitled to have the same basic terms and conditions of employment as if they had been employed directly by the hirer." It lists pay, working time, night work, rest periods, rest breaks and annual leave.</li>
+<li>GOV.UK's pay page says: "After 12 weeks you're entitled to be paid the same as a permanent employee doing the same job."</li>
+<li>The guidance says hirers "should provide your agency with up to date information on your terms and conditions", so the agency can give equal treatment.</li>
+<li>It says that after the 12 weeks "pregnant agency workers will now be allowed to take paid time off for ante-natal appointments".</li>
+</ul>
+
+<h2>Counting the 12 weeks</h2>
+<ul>
+<li>GOV.UK says: "Start counting your 12 week qualifying period from your first day at work."</li>
+<li>The guidance says: "Calendar weeks will be accrued regardless of how many hours the worker does on a weekly basis."</li>
+<li>GOV.UK says the count goes back to zero if the worker starts a new role with the same hirer that is substantively different, or has "a break of more than 6 weeks between jobs at the same workplace".</li>
+<li>It says a break of 6 weeks or less, sickness or jury service of up to 28 weeks, annual leave and workplace closures pause the count rather than restarting it. It says the count continues through time off for pregnancy and up to 26 weeks after childbirth, adoption leave and paternity leave.</li>
+<li>It says: "A substantively different role is one that's completely new, different work."</li>
+</ul>
+
+<div class="card" id="aw-tool">
+<h2 style="margin-top:0">When do the 12 weeks end?</h2>
+<label for="awstart">First day of the assignment with you</label>
+<input type="date" id="awstart">
+<button id="awgo" type="button">Work it out</button>
+<div id="awout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h2>Pay</h2>
+<ul>
+<li>GOV.UK says agency workers are "entitled to the National Minimum Wage for all the hours you work".</li>
+<li>In its examples, the guidance shows timesheets going to the agency, which pays the worker, and the agency paying holiday pay and Statutory Sick Pay.</li>
+<li>GOV.UK says an agency "cannot refuse to pay you because your hirer's unhappy with your work". It calls that a contractual issue between the agency and the hirer.</li>
+</ul>
+
+<h2>Our own tips</h2>
+<p>These are our own suggestions, not from an official page.</p>
+<ol>
+<li>Note each agency worker's first day and any breaks.</li>
+<li>Show them the canteen, kitchen, toilets and car park on the first day, as you would a new employee.</li>
+<li>Share your vacancy list with them.</li>
+<li>Send your agency your pay and holiday terms well before the 12 weeks are up.</li>
+</ol>
+
+<p>Related: <a href="../employee-worker-or-self-employed/">employee, worker or self-employed</a>, <a href="../minimum-wage-checker/">minimum wage checker</a> and <a href="../working-hours-and-rest-breaks/">working hours and rest breaks</a>.</p>
+
+{shop.writing(SITE_ID, "../", "If you later take an agency worker on as your own employee, their start date with you matters for unfair dismissal protection. The kit's staff tracker keeps every start date in one place.", ["Staff start dates tracker in Excel: who is protected, and from when"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>Planned changes.</b> The GOV.UK pages we read do not mention any change to agency work under the Employment Rights Act 2025.</li>
+<li><b>Every detail of who pays what.</b> The guidance is long. We have only quoted the parts we read word for word. See the full guidance for remedies and the rules on pay.</li>
+</ul>
+"""
+faq_aw = [
+    ("What rights does an agency worker have from day one?",
+     "GOV.UK says the same rights as permanent colleagues to use shared facilities and services, such as a canteen, a creche or transport. The guidance says they can see your job vacancies from the first day."),
+    ("When does an agency worker get equal pay?",
+     "GOV.UK says after 12 weeks in the job they are entitled to be paid the same as a permanent employee doing the same job."),
+    ("Does a break reset the 12 weeks?",
+     "GOV.UK says a break of more than 6 weeks between jobs at the same workplace starts the count again. A break of 6 weeks or less, annual leave and some other absences pause it."),
+    ("Who is responsible for day-one rights, the agency or the hirer?",
+     "The government's guidance says the hirer is responsible for providing equal treatment for day 1 entitlements."),
+    ("Do agency workers get the minimum wage?",
+     "Yes. GOV.UK says they are entitled to the National Minimum Wage for all the hours they work."),
+]
+guide("agency-workers-for-employers/",
+      "Using agency workers: what a small employer must give them",
+      "For small employers who use agency workers: what GOV.UK says about rights from day one (facilities and job vacancies), equal pay and conditions after 12 weeks, counting the 12 weeks and breaks, and pay. With a date tool.",
+      g_aw, faq_aw, [], AW_JS, checked=AW_CHECKED,
+      sources_html=(f'<p>Sources: GOV.UK\'s guide <a href="{SRC["govuk_aw"]}" rel="noopener">your rights as an agency worker</a> and its parts on '
+                    f'<a href="{SRC["govuk_aw_equal"]}" rel="noopener">equal treatment</a> and '
+                    f'<a href="{SRC["govuk_aw_pay"]}" rel="noopener">pay</a>, and the government\'s '
+                    f'<a href="{SRC["govuk_awr_guide"]}" rel="noopener">Agency Workers Regulations 2010 guidance</a>. Checked on {AW_CHECKED}.</p>'))
+
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
 # procedures, three parts of the Acas step-by-step guide, the Acas pages about the updated Code, and four GOV.UK pages.
@@ -12522,6 +12634,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="agency-workers-for-employers/"><b>Using agency workers</b>What a hirer must give from day one, equal pay and conditions after 12 weeks, and how breaks count. With a date tool.</a>
 <a href="employee-worker-or-self-employed/"><b>Employee, worker or self-employed?</b>The signs of each, the rights each has, status for tax and HMRC's CEST tool. With a quick check.</a>
 <a href="health-and-safety-for-small-employers/"><b>Health and safety for small employers</b>Risk assessment, a written policy at 5 employees, first aid, the law poster and reporting accidents. With a checker.</a>
 <a href="staff-records-and-data-protection/"><b>Staff records and data protection</b>What to tell staff, how long to keep records, health records, and answering a request to see records within one month. With a date tool.</a>

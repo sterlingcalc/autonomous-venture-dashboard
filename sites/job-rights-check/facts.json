@@ -2359,6 +2359,26 @@
       "url": "https://www.gov.uk/guidance/check-employment-status-for-tax",
       "name": "HMRC: Check employment status for tax",
       "page_date": "Last updated 30 April 2025; read 2 December 2026"
+    },
+    "govuk_aw": {
+      "url": "https://www.gov.uk/agency-workers-your-rights",
+      "name": "GOV.UK: Your rights as an agency worker",
+      "page_date": "Updated 18 November 2026 (page details); read 2 December 2026"
+    },
+    "govuk_aw_equal": {
+      "url": "https://www.gov.uk/agency-workers-your-rights/your-rights-as-a-temporary-agency-worker",
+      "name": "GOV.UK: Your rights as an agency worker, equal treatment",
+      "page_date": "Updated 18 November 2026 (page details); read 2 December 2026"
+    },
+    "govuk_aw_pay": {
+      "url": "https://www.gov.uk/agency-workers-your-rights/pay",
+      "name": "GOV.UK: Your rights as an agency worker, pay",
+      "page_date": "Updated 5 November 2026 (page details); read 2 December 2026"
+    },
+    "govuk_awr_guide": {
+      "url": "https://www.gov.uk/government/publications/agency-workers-regulations-2010-guidance-for-recruiters/agency-workers-regulations-2010-guidance",
+      "name": "GOV.UK: Agency Workers Regulations 2010, guidance",
+      "page_date": "Updated 25 March 2026; read 2 December 2026"
     }
   },
   "unfair_dismissal": {

@@ -144,6 +144,7 @@ function box(kind,big,items){
   var h='<div class="result '+kind+'"><div class="big">'+big+'</div>';
   if(items&&items.length){h+='<ul>';items.forEach(function(t){h+='<li>'+t+'</li>';});h+='</ul>';}
   $('jout').innerHTML=h+'</div>';$('jout').scrollIntoView({behavior:'smooth',block:'nearest'});
+  if(window.showFit&&items&&items.length&&big.indexOf('Northern Ireland')<0){showFit('protected');var t=$('tryrow');if(t)t.className='hidden';}
 }
 var DAYONE='Some rights need <b>no minimum time</b> in the job, such as protection from discrimination and from being dismissed for an <a href="#day-one">"automatically unfair" reason</a>.';
 var ACT='If you think a dismissal was unfair, <a href="#what-to-do">act quickly</a>. There are strict time limits.';
@@ -239,8 +240,8 @@ checker = f"""
 </div>
 <button id="jgo" type="button">Check</button>
 <div id="jout" aria-live="polite"></div>
-</div>
-{shop.try_line(SITE_ID, "../")}
+{shop.fit(SITE_ID, "../")}</div>
+<div id="tryrow">{shop.try_line(SITE_ID, "../")}</div>
 <div class="note"><b>Important:</b> this is general information, not legal advice. It checks one thing only: whether you have been in the job long enough. It cannot tell you whether a dismissal was fair. If you have lost your job, get free advice from {ADVICE} as soon as you can.</div>
 
 <h2>The change in short</h2>
@@ -1175,6 +1176,7 @@ $('ngo').addEventListener('click',function(){
   if(length)cls='';
   out.innerHTML='<div class="result '+cls+'"><div class="big">'+big+'</div><ul>'+items.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul></div>';
   out.scrollIntoView({behavior:'smooth',block:'nearest'});
+  var fb=$('fit');if(fb){if(w==='employer'&&length&&window.showFit)showFit('notice');else fb.classList.add('hidden');}
 });
 })();
 """
@@ -1204,7 +1206,7 @@ g5 = f"""
 <div style="display:flex;gap:8px"><input type="number" id="ncontract" min="1" max="52" step="1" inputmode="numeric" placeholder="e.g. 4" style="flex:1;min-width:0"><select id="nunit" aria-label="Weeks, months or days" style="flex:1;min-width:0"><option value="weeks">weeks</option><option value="months">months</option><option value="days">days</option></select></div>
 <button id="ngo" type="button">Show the notice</button>
 <div id="nout" aria-live="polite"></div>
-</div>
+{shop.fit(SITE_ID, "../")}</div>
 <p>Nothing you enter leaves your phone or computer.</p>
 
 <h2>The legal minimum notice from an employer</h2>

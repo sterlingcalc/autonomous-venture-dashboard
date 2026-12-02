@@ -52,6 +52,8 @@
 <div style="display:flex;gap:8px"><input type="number" id="ncontract" min="1" max="52" step="1" inputmode="numeric" placeholder="e.g. 4" style="flex:1;min-width:0"><select id="nunit" aria-label="Weeks, months or days" style="flex:1;min-width:0"><option value="weeks">weeks</option><option value="months">months</option><option value="days">days</option></select></div>
 <button id="ngo" type="button">Show the notice</button>
 <div id="nout" aria-live="polite"></div>
+<div id="fit" class="sample hidden"><p><b>Do you employ people?</b> These files in the Six-Month Rule Kit (£19) fit this answer:</p><ul class="hidden" data-fit="protected"><li>Staff start dates tracker in Excel: who is protected, and from when</li><li>Fair dismissal checklist to tick through before any decision</li><li>Probation review record</li></ul><ul class="hidden" data-fit="notice"><li>Letter: dismissal with notice</li><li>Letter: written reasons for dismissal</li><li>Fair dismissal checklist to tick through before any decision</li></ul><p><a class="try" href="../employer-kit/">See the Six-Month Rule Kit</a></p><p class="buynote"><a href="../employer-kit/#sample">Or get the letter that invites a new starter to a probation review free</a>, with nothing to sign up for.</p></div>
+<script>function showFit(k){var b=document.getElementById('fit');if(!b)return;b.querySelectorAll('[data-fit]').forEach(function(u){u.classList.toggle('hidden',u.getAttribute('data-fit')!==k);});b.classList.remove('hidden');}</script>
 </div>
 <p>Nothing you enter leaves your phone or computer.</p>
 
@@ -334,6 +336,7 @@ $('ngo').addEventListener('click',function(){
   if(length)cls='';
   out.innerHTML='<div class="result '+cls+'"><div class="big">'+big+'</div><ul>'+items.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul></div>';
   out.scrollIntoView({behavior:'smooth',block:'nearest'});
+  var fb=$('fit');if(fb){if(w==='employer'&&length&&window.showFit)showFit('notice');else fb.classList.add('hidden');}
 });
 })();
 </script>

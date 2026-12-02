@@ -185,6 +185,14 @@ FIT = {
         "notice": ["Checklist before you give Form 3A", "Cover letter to send with Form 3A",
                    "A record of how and when you gave a notice"],
     },
+    # Since 2 Dec 2026: under the unfair dismissal checker ("protected") and under the notice period calculator when
+    # the employer is ending the job ("notice").
+    "job-rights-check": {
+        "protected": ["Staff start dates tracker in Excel: who is protected, and from when",
+                      "Fair dismissal checklist to tick through before any decision", "Probation review record"],
+        "notice": ["Letter: dismissal with notice", "Letter: written reasons for dismissal",
+                   "Fair dismissal checklist to tick through before any decision"],
+    },
 }
 
 
@@ -198,6 +206,10 @@ def fit(site, up):
     if not on_sale(site) or site not in FIT:
         return ""
     t = COPY[site]
+    inside = {x for _, xs in t["inside"] for x in xs}
+    bad = [x for v in FIT[site].values() for x in v if x not in inside]
+    if bad:
+        raise SystemExit(f"shop.fit: not in the pack's list: {bad}")
     lists = "".join(f'<ul class="hidden" data-fit="{k}">' + "".join(f"<li>{e(x)}</li>" for x in v) + "</ul>"
                     for k, v in FIT[site].items())
     sample = (f' <a href="{up}{c["folder"]}/#sample">Or get {e(c["sample"]["what"])} free</a>, with nothing to sign up for.'

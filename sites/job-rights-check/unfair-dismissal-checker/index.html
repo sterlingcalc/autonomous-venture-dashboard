@@ -51,8 +51,10 @@
 </div>
 <button id="jgo" type="button">Check</button>
 <div id="jout" aria-live="polite"></div>
+<div id="fit" class="sample hidden"><p><b>Do you employ people?</b> These files in the Six-Month Rule Kit (£19) fit this answer:</p><ul class="hidden" data-fit="protected"><li>Staff start dates tracker in Excel: who is protected, and from when</li><li>Fair dismissal checklist to tick through before any decision</li><li>Probation review record</li></ul><ul class="hidden" data-fit="notice"><li>Letter: dismissal with notice</li><li>Letter: written reasons for dismissal</li><li>Fair dismissal checklist to tick through before any decision</li></ul><p><a class="try" href="../employer-kit/">See the Six-Month Rule Kit</a></p><p class="buynote"><a href="../employer-kit/#sample">Or get the letter that invites a new starter to a probation review free</a>, with nothing to sign up for.</p></div>
+<script>function showFit(k){var b=document.getElementById('fit');if(!b)return;b.querySelectorAll('[data-fit]').forEach(function(u){u.classList.toggle('hidden',u.getAttribute('data-fit')!==k);});b.classList.remove('hidden');}</script>
 </div>
-<div class="sample"><p><b>Do you employ people?</b> Get our letter inviting a new starter to a probation review, free. It is a Word file you can edit, and one of the 19 files in the Six-Month Rule Kit. There is nothing to sign up for.</p><p><a class="try" href="../employer-kit/#sample">Get the free letter</a></p></div>
+<div id="tryrow"><div class="sample"><p><b>Do you employ people?</b> Get our letter inviting a new starter to a probation review, free. It is a Word file you can edit, and one of the 19 files in the Six-Month Rule Kit. There is nothing to sign up for.</p><p><a class="try" href="../employer-kit/#sample">Get the free letter</a></p></div></div>
 <div class="note"><b>Important:</b> this is general information, not legal advice. It checks one thing only: whether you have been in the job long enough. It cannot tell you whether a dismissal was fair. If you have lost your job, get free advice from <a href="https://www.acas.org.uk/dismissals/unfair-dismissal" rel="noopener">Acas</a> or <a href="https://www.citizensadvice.org.uk/work/" rel="noopener">Citizens Advice</a> as soon as you can.</div>
 
 <h2>The change in short</h2>
@@ -193,6 +195,7 @@ function box(kind,big,items){
   var h='<div class="result '+kind+'"><div class="big">'+big+'</div>';
   if(items&&items.length){h+='<ul>';items.forEach(function(t){h+='<li>'+t+'</li>';});h+='</ul>';}
   $('jout').innerHTML=h+'</div>';$('jout').scrollIntoView({behavior:'smooth',block:'nearest'});
+  if(window.showFit&&items&&items.length&&big.indexOf('Northern Ireland')<0){showFit('protected');var t=$('tryrow');if(t)t.className='hidden';}
 }
 var DAYONE='Some rights need <b>no minimum time</b> in the job, such as protection from discrimination and from being dismissed for an <a href="#day-one">"automatically unfair" reason</a>.';
 var ACT='If you think a dismissal was unfair, <a href="#what-to-do">act quickly</a>. There are strict time limits.';

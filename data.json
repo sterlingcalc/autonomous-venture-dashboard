@@ -1516,7 +1516,7 @@
         ]
       },
       "page_views": {
-        "updated": "2026-12-01T23:24:37Z",
+        "updated": "2026-12-02T00:23:40Z",
         "total": 174,
         "top": [
           {
@@ -1555,6 +1555,13 @@
         "by_day": [
           {
             "date": "2026-12-01",
+            "total": 174,
+            "sales_page": 19,
+            "buy": 0,
+            "sample": 0
+          },
+          {
+            "date": "2026-12-02",
             "total": 174,
             "sales_page": 19,
             "buy": 0,
@@ -2145,10 +2152,10 @@
           "Nothing right now."
         ]
       },
-      "visitors": "163 page views",
+      "visitors": "164 page views",
       "page_views": {
-        "updated": "2026-12-02T00:01:38Z",
-        "total": 163,
+        "updated": "2026-12-02T00:25:48Z",
+        "total": 164,
         "top": [
           {
             "page": "home",
@@ -2179,7 +2186,7 @@
           },
           {
             "date": "2026-12-02",
-            "total": 163
+            "total": 164
           }
         ],
         "by_day_note": "One line for each day the count ran: the running totals at the last count of that day (UTC), so the rise from one line to the next is roughly what that day brought. 'total' is all page views; 'sales_page', 'sample' and 'buy' are the sales page, the free sample and the buy button. Pages opened and buttons pressed, not people and not sales."

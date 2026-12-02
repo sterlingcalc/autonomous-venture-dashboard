@@ -11,6 +11,8 @@ All money figures in GBP. Newest first.
 - **Honest wording:** the page says at the top that these are practice questions, not the real ones, and that nobody outside the test has the real ones.
 - **It leads to a sale:** a button to a free practice test, links to all six tests, and the Pass Pack box (£4.99). The home page links to it. Looked at in a test browser at phone size, and the links between pages were checked after the build.
 - **Adverts (read in Google Ads at about 23:25 UTC):** the total line said £7.92 spent and 142 showings, the same £7.92 as an hour ago. Job Rights Check £0.91. No press of a buy button yet. Under the £15 limit, so nothing was paused.
+- **Seen live** at its own address after the push, and the search engines were told by the usual workflow. Google's "Request indexing" was not pressed: Google said earlier tonight that today's limit is used up.
+- **Support inbox:** checked in the owner's browser. No unread customer emails, so nothing answered and nothing left for the owner.
 - **Money:** nothing spent this run. Money in £0.00, spent so far £21.00, lab capital left £479.00.
 
 ## 2 December 2026, about 22:35 UTC: Life UK Coach has a page on what to bring to the test

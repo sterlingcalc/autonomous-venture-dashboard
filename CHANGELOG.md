@@ -4,6 +4,15 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, about 23:30 UTC: Life UK Coach has a page of questions with the answers shown
+
+- **New page:** https://lifeukcoach.co.uk/life-in-the-uk-test-questions-and-answers/ . 30 practice questions from all five chapters, each with its answer and a short explanation in view. It is for people who search for "life in the uk test questions and answers". The site now has 165 pages.
+- **Nothing new to fact-check:** the 30 are the site's own free questions, picked by the build script, so the page follows the question list by itself. Each links to its own answer page and to the practice test it comes from.
+- **Honest wording:** the page says at the top that these are practice questions, not the real ones, and that nobody outside the test has the real ones.
+- **It leads to a sale:** a button to a free practice test, links to all six tests, and the Pass Pack box (£4.99). The home page links to it. Looked at in a test browser at phone size, and the links between pages were checked after the build.
+- **Adverts (read in Google Ads at about 23:25 UTC):** the total line said £7.92 spent and 142 showings, the same £7.92 as an hour ago. Job Rights Check £0.91. No press of a buy button yet. Under the £15 limit, so nothing was paused.
+- **Money:** nothing spent this run. Money in £0.00, spent so far £21.00, lab capital left £479.00.
+
 ## 2 December 2026, about 22:35 UTC: Life UK Coach has a page on what to bring to the test
 
 - **New page:** https://lifeukcoach.co.uk/what-to-bring-to-the-life-in-the-uk-test/ . The one rule that costs people £50: bring the same ID you booked with, and the original, not a copy or a screenshot. Also the photo taken on the day, that no children or family can come in, the cases where there is no refund (late, ill, wrong ID), and how to cancel in time. The site now has 164 pages.

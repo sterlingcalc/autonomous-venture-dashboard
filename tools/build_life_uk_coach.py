@@ -334,7 +334,7 @@ def build():
 <li><b>Book only on GOV.UK.</b> It is the only official booking service. <a href="{GOV}" rel="noopener">Book the Life in the UK test on GOV.UK</a>.</li>
 <li><b>You are only tested on the official handbook.</b> Read it. Practice tests like ours help you check what you remember, but they do not replace the book.</li>
 </ul>
-<p><a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
+<p><a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
 <h2>Common questions</h2>
 """ + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in faq)
     page("", "Life in the UK Test Practice 2027: free tests with explanations | Life UK Coach",
@@ -651,6 +651,54 @@ def build():
 <ul><li><a href="{GOV}" rel="noopener">Life in the UK Test, GOV.UK</a> (all three parts of the guide, read on {CHECKED})</li></ul>"""
     page("what-to-bring-to-the-life-in-the-uk-test/", "What to Bring to the Life in the UK Test: ID and rules on the day | Life UK Coach",
          "Bring the same ID you booked with, the original, not a copy or screenshot. Your photo is taken, no family in the centre, and no refund for the wrong ID.", body)
+
+    # ----- Questions and answers (a sample from every chapter, answers shown) -----
+    qa_mix = {1: 2, 2: 2, 3: 12, 4: 7, 5: 7}
+    qa_parts, qa_n = [], 0
+    for c, n in qa_mix.items():
+        pool = [x for x in free if x["ch"] == c and x["q"] in in_test]
+        step = max(1, len(pool) // n)
+        picked = pool[::step][:n]
+        rows = []
+        for x in picked:
+            qa_n += 1
+            opts = "".join(f"<li>{e(o)}</li>" for o in x["o"])
+            ans = " and ".join(e(x["o"][i]) for i in x["a"])
+            rows.append(f'<li><p class="pq">{e(x["q"])}</p><ul class="po">{opts}</ul><p><b>Answer: {ans}.</b> {e(x["why"])} '
+                        f'<a href="../question/{x["slug"]}/">More on this question</a> · from <a href="../life-in-the-uk-practice-test-{in_test[x["q"]]}/">practice test {in_test[x["q"]]}</a></p></li>')
+        s_, t_ = CHAPTERS[c]
+        qa_parts.append(f'<h2 id="chapter-{c}">Chapter {c}: {e(t_)}</h2>\n<p>Each of our practice tests takes {PER_TEST[c]} of its 24 questions from this chapter. <a href="../study/{s_}/">Key facts for this chapter</a>.</p>\n<ol class="plain">\n' + "\n".join(rows) + "\n</ol>")
+    test_links = " · ".join(f'<a href="../life-in-the-uk-practice-test-{t}/">Test {t}</a>' for t in range(1, len(tests) + 1))
+    qa_faq = [
+        ("Are these the real Life in the UK test questions?", "No. Nobody outside the test has the real questions, and any site that says it does is not telling the truth. Ours are written by us from the topics of the official handbook."),
+        ("How many questions are in the real test?", "24. You have 45 minutes, and you need 18 right answers (75%) to pass."),
+        ("Do the questions change in 2027?", "On 2 December 2026 GOV.UK still described the same test: 24 questions, 45 minutes, 75% to pass, based on the official Guide for New Residents. Our page on whether the test is changing sets out what GOV.UK has said."),
+        ("Where can I find more questions with answers?", f"All {n_free} free questions on this site are in the {len(tests)} free practice tests, each with an explanation. The Pass Pack has more."),
+    ]
+    qa_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+             "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa_faq]}
+    qa_head = '<script type="application/ld+json">' + json.dumps(qa_ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+    body = f"""<h1>Life in the UK test questions and answers for 2027</h1>
+<p class="lead">{qa_n} practice questions with the answers and a short explanation of each, from all five chapters of the handbook. Free, with no sign-up.</p>
+<p class="note"><b>These are practice questions, not the real ones.</b> Nobody outside the test has the real questions. Ours are written by us from the topics of the official handbook, which is the only thing you are tested on.</p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Or test yourself first: start practice test 1</a></p>
+<h2>How to use this page</h2>
+<ul>
+<li><b>Cover the answer.</b> Read the question and choose before you look. Reading answers feels like learning, but choosing first is what makes facts stick.</li>
+<li><b>Note what you got wrong</b>, then read the key facts for that chapter.</li>
+<li><b>Then do a full test.</b> The real test is 24 questions in 45 minutes, and you need 18 right. Our tests have the same shape: {test_links}.</li>
+</ul>
+{chr(10).join(qa_parts)}
+{pack_box("../")}
+<h2>All {n_free} free questions</h2>
+<p>This page shows {qa_n} of them. The rest are in the free practice tests, where you can answer in practice mode (the answer after each question) or exam mode (against the clock): {test_links}.</p>
+<h2>Common questions</h2>
+""" + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in qa_faq) + f"""
+<p><a href="../is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="../how-the-life-in-the-uk-test-works/">How the test works</a> · <a href="../how-to-book-the-life-in-the-uk-test/">How to book</a></p>
+<h2 id="sources">Official page for the test</h2>
+<ul><li><a href="{GOV}" rel="noopener">Life in the UK Test, GOV.UK</a> (24 questions, 45 minutes and the 75% pass mark, read on {CHECKED})</li></ul>"""
+    page("life-in-the-uk-test-questions-and-answers/", "Life in the UK Test Questions and Answers 2027: free, with explanations | Life UK Coach",
+         f"{qa_n} Life in the UK practice questions with answers and plain-English explanations, from all five chapters. Free, no sign-up. Not the real test questions.", body, head=qa_head)
 
     # ----- Pass Pack sales page -----
     seller = SHOPCFG.get("_seller") or {}

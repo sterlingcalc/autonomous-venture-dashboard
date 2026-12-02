@@ -725,6 +725,8 @@ SRC_CT_STUDENTS = "https://www.gov.uk/council-tax/discounts-for-full-time-studen
 SRC_LL_REPAIRS = "https://www.gov.uk/renting-out-a-property/making-repairs"  # read 2 December 2026
 SRC_PR_RIGHTS = "https://www.gov.uk/private-renting/your-rights-and-responsibilities"  # read 2 December 2026
 SRC_PR_REPAIRS = "https://www.gov.uk/private-renting/repairs"  # read 2 December 2026
+SRC_LL_HARASS = "https://www.gov.uk/evicting-tenants/harassment-and-illegal-evictions"  # read 2 December 2026
+SRC_TN_HARASS = "https://www.gov.uk/private-renting-evictions/harassment-and-illegal-evictions"  # read 2 December 2026
 
 # Landlord register: the 9 regions and their 3-month sign-up windows, read from the GOV.UK guidance
 # (table "region registration periods") on the CHECKED date. Each row: region, first day, last day.
@@ -5198,6 +5200,108 @@ $('acgo').addEventListener('click',function(){
                     (SRC_PR_RIGHTS, "GOV.UK: Private renting, your rights and responsibilities"),
                     (SRC_PR_REPAIRS, "GOV.UK: Private renting, repairs")],
     },
+    {
+        "path": "illegal-eviction-and-harassment-landlord/",
+        "short": "Harassment and illegal eviction",
+        "card": "For landlords: what GOV.UK says counts as harassment and illegal eviction, the fine of up to £40,000, and the lawful way to end a tenancy. With a check before you act.",
+        "title": "Harassment and illegal eviction: what a landlord must not do (England)",
+        "desc": "For landlords in England: what GOV.UK says counts as harassment and illegal eviction (changing the locks, withholding keys, cutting off services, refusing repairs, evicting without a court order), the fine of up to £40,000, prison, and what tenants can do. With a check before you act.",
+        "h1": "Harassment and illegal eviction: what GOV.UK says",
+        "lead": "When a tenancy goes wrong, there is only one lawful way to get the home back: the right notice, then a court. GOV.UK lists what counts as harassment and illegal eviction, and both are crimes. This page sets out what it says, with a check before you act.",
+        "checked": "2 December 2026",
+        "checked_iso": "2026-12-02",
+        "facts": [("Illegal eviction", "A criminal offence that can lead to prison"),
+                  ("Fine", "Up to £40,000"),
+                  ("Locks", "Changing them is on GOV.UK's list"),
+                  ("Only lawful way", "Notice, a court order and a court bailiff")],
+        "tool": """
+<h2>A check before you act</h2>
+<div class="card">
+<p>Are you thinking of doing any of these? Our own list, taken from GOV.UK's examples.</p>
+<label><input type="checkbox" class="hx"> Changing the locks, or threatening to</label>
+<label><input type="checkbox" class="hx"> Holding back keys</label>
+<label><input type="checkbox" class="hx"> Stopping a service, such as the electricity</label>
+<label><input type="checkbox" class="hx"> Putting off repairs that are yours to do</label>
+<label><input type="checkbox" class="hx"> Removing the tenant or their things without a court order and a court bailiff</label>
+<label><input type="checkbox" class="hx"> Opening or taking the tenant's post</label>
+<button id="hxgo" type="button">Check</button>
+</div>
+<div id="hxout" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+$('hxgo').addEventListener('click',function(){
+  var n=document.querySelectorAll('.hx:checked').length,out=$('hxout');
+  out.innerHTML=n?'<div class="result warn"><div class="big">Stop: '+(n>1?'these are':'this is')+' on GOV.UK\\'s list</div><ul><li>GOV.UK lists '+(n>1?'each of these':'this')+' as harassment or illegal eviction. It says you may be prosecuted or given a fine of up to \\u00a340,000.</li><li>The lawful way is the right notice, then a court order, then a court-appointed bailiff. See our <a href="../eviction-notice-checker/">notice checker</a>.</li></ul></div>':
+   '<div class="result"><div class="big">None of these</div><ul><li>Keep to the right notice and the court process. GOV.UK says harassment can be anything you do or fail to do that makes your tenant feel unsafe or forces them to leave.</li></ul></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>Harassment</h2>
+<ul>
+<li>GOV.UK's page for landlords says: "Harassment can be anything you do or fail to do that makes your tenant feel unsafe in the property or forces them to leave".</li>
+<li>Its examples include stopping services, like electricity, withholding keys, refusing to carry out repairs that are the landlord's responsibility, antisocial behaviour by someone on the landlord's behalf, threats and physical violence, threatening to change the locks, opening or taking post, and stopping access to temperature control.</li>
+</ul>
+
+<h2>Illegal eviction</h2>
+<p>GOV.UK's page for landlords lists these as illegal eviction:</p>
+<ul>
+<li>not giving your tenant the right legal notice to leave</li>
+<li>evicting your tenant without a "warrant" or "writ for possession" from the court</li>
+<li>using someone other than a court appointed bailiff to evict your tenant</li>
+<li>changing the locks</li>
+</ul>
+
+<h2>The penalties</h2>
+<ul>
+<li>GOV.UK says: "Illegal eviction is a criminal offence that can lead to a prison sentence."</li>
+<li>It says: "You may be prosecuted or given a fine of up to £40,000 if you harass or illegally evict your tenant."</li>
+<li>It says the tenant might have the right to claim damages or seek a <a href="../rent-repayment-orders/">rent repayment order</a>.</li>
+</ul>
+
+<h2>What a tenant can do</h2>
+<ul>
+<li>GOV.UK's page for tenants tells them to contact the police if physical violence or threats are involved, and to talk to the local council, which can take legal action if there is enough evidence.</li>
+<li>It says: "You may have the right to be let back into your home, claim compensation, or apply for a rent repayment order."</li>
+</ul>
+
+<h2>The lawful way</h2>
+<ul>
+<li>Give the right notice on the right form, for a reason the law allows. See our <a href="../eviction-notice-checker/">eviction notice checker</a> and <a href="../how-to-give-form-3a-notice/">how to give Form 3A</a>.</li>
+<li>If the tenant does not leave, apply to court. Only a court-appointed bailiff can carry out the eviction.</li>
+</ul>
+
+<h2>Our own tips</h2>
+<ul>
+<li>Keep every message to the tenant in writing and polite, even when rent is owed.</li>
+<li>Do repairs on time, whatever else is going on: refusing repairs is on GOV.UK's list.</li>
+<li>Never ask a friend or relative to "have a word" with the tenant.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "The lawful route starts with the right notice, given the right way and recorded. The pack has a checklist for before you give Form 3A and a record of how and when you gave it.", ["Checklist before you give Form 3A", "A record of how and when you gave a notice"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>How long a prison sentence can be.</b> The pages we read do not say.</li>
+<li><b>When the Renters' Rights Act changes to enforcement start.</b> The government's guide to the Act does not give the dates in the parts we read.</li>
+</ul>
+""",
+        "faq": [("Can a landlord change the locks to evict a tenant?",
+                 "No. GOV.UK lists changing the locks as illegal eviction. Only a court-appointed bailiff can evict, after a court order."),
+                ("What is the fine for illegal eviction?",
+                 "GOV.UK says you may be prosecuted or given a fine of up to £40,000 if you harass or illegally evict your tenant, and that illegal eviction can lead to a prison sentence."),
+                ("Is refusing repairs harassment?",
+                 "GOV.UK lists refusing to carry out repairs that are the landlord's responsibility as an example of harassment."),
+                ("Can a landlord cut off the electricity?",
+                 "No. GOV.UK lists stopping services, like electricity, as an example of harassment."),
+                ("What can a tenant do about illegal eviction?",
+                 "GOV.UK says to contact the police if there are threats or violence, and the council. The tenant may be able to be let back in, claim compensation or apply for a rent repayment order.")],
+        "sources": [(SRC_LL_HARASS, "GOV.UK: Evicting tenants in England, harassment and illegal evictions"),
+                    (SRC_TN_HARASS, "GOV.UK: Private renting for tenants, harassment and illegal evictions")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -5534,7 +5638,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

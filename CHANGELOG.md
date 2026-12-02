@@ -4,6 +4,12 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 00:34 UTC: Fair Notice page on harassment and illegal eviction
+
+- New page for landlords: **Harassment and illegal eviction: what a landlord must not do (England)** (https://fairnoticecheck.co.uk/illegal-eviction-and-harassment-landlord/).
+- Read today on GOV.UK's pages for landlords and for tenants. The page covers what counts as harassment, the four things GOV.UK lists as illegal eviction, prison and a fine of up to £40,000, what tenants can do, and the lawful route through notice and court.
+- A check before you act flags anything on GOV.UK's list, and says the list is our own selection of its examples. Tried at phone size, with no errors.
+
 ## 2 December 2026, 00:32 UTC: Job Rights Check page on staff records
 
 - New page for small employers: **Staff records and data protection: what small employers must do** (https://jobrightscheck.co.uk/staff-records-and-data-protection/).

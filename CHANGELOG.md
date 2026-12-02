@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 00:18 UTC: Fair Notice page on fire safety
+
+- New page for landlords: **Fire safety for landlords: houses, flats and fire doors (England)** (https://fairnoticecheck.co.uk/fire-safety-rented-home-landlord/).
+- Read today on GOV.UK: the Home Office leaflet on fire safety in shared or rented homes, and the government's fact sheets on the Fire Safety (England) Regulations 2022. It covers smoke alarms, fire-safe furnishings, the Fire Safety Order for shared parts, information for residents and fire door checks in taller blocks.
+- A checker shows which rules fit the building, from a whole house to a high-rise block. It says it is our own summary.
+- The furniture guidance page would not open, so the page says plainly that we have not read it yet. Tried at phone size, with no errors.
+
 ## 2 December 2026, 00:15 UTC: Job Rights Check page on workplace pensions
 
 - New page for small employers: **Workplace pensions for small employers: automatic enrolment step by step** (https://jobrightscheck.co.uk/workplace-pensions-for-small-employers/).

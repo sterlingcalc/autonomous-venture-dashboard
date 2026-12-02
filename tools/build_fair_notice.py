@@ -716,6 +716,9 @@ SRC_RRA_ROADMAP = "https://www.gov.uk/government/publications/renters-rights-act
 SRC_HHSRS_LL = "https://www.gov.uk/government/publications/housing-health-and-safety-rating-system-hhsrs-landlord-and-agent-guide/landlord-and-agent-guide-to-the-housing-health-and-safety-rating-system-hhsrs"  # published 23 June 2026, updated 16 September 2026, read 2 December 2026
 SRC_HSE_LEG = "https://www.hse.gov.uk/legionnaires/legionella-landlords-responsibilities.htm"  # HSE, updated 30 September 2024, read 2 December 2026
 SRC_HSE_LEG_FAQ = "https://www.hse.gov.uk/legionnaires/faqs.htm"  # HSE FAQs, no date shown, read 2 December 2026
+SRC_FIRE_LEAFLET = "https://www.gov.uk/government/publications/fire-safety-in-shared-or-rented-accommodation/fire-safety-in-shared-or-rented-accommodation-accessible"  # Home Office, updated 25 May 2022, read 2 December 2026
+SRC_FSR_OVERVIEW = "https://www.gov.uk/government/publications/fire-safety-england-regulations-2022/fact-sheet-overview"  # updated 24 July 2023, read 2 December 2026
+SRC_FSR_DOORS = "https://www.gov.uk/government/publications/fire-safety-england-regulations-2022/fact-sheet-fire-doors-regulation-10"  # updated 24 July 2023, read 2 December 2026
 
 # Landlord register: the 9 regions and their 3-month sign-up windows, read from the GOV.UK guidance
 # (table "region registration periods") on the CHECKED date. Each row: region, first day, last day.
@@ -4904,6 +4907,108 @@ $('lggo').addEventListener('click',function(){
         "sources": [(SRC_HSE_LEG, "HSE: Legionella and landlords' responsibilities (updated 30 September 2024)"),
                     (SRC_HSE_LEG_FAQ, "HSE: Legionnaires' disease, frequently asked questions")],
     },
+    {
+        "path": "fire-safety-rented-home-landlord/",
+        "short": "Fire safety",
+        "card": "For landlords: fire safety in a let home or a block of flats: smoke alarms, furniture, the Fire Safety Order for common parts, and the 2022 rules on fire doors and information for residents. With a building checker.",
+        "title": "Fire safety for landlords: houses, flats and fire doors (England)",
+        "desc": "For landlords in England: what GOV.UK says about fire safety in rented homes: smoke alarms, fire-safe furnishings, the Fire Safety Order for the common parts of flats, and the Fire Safety (England) Regulations 2022 on fire door checks and information for residents. With a building checker.",
+        "h1": "Fire safety for landlords: what GOV.UK says",
+        "lead": "The fire safety rules for a landlord depend on the building. A whole house let to one household is different from a flat in a block with shared stairs. This page sets out what the Home Office's leaflet and the government's fact sheets on the Fire Safety (England) Regulations 2022 say, with a checker for your building.",
+        "checked": "2 December 2026",
+        "checked_iso": "2026-12-02",
+        "facts": [("Smoke alarms", "At least one on every level used as living accommodation"),
+                  ("Furnishings", "Must be fire resistant and meet safety regulations"),
+                  ("Blocks of flats", "The Fire Safety Order covers the common parts"),
+                  ("Over 11 metres", "Fire door checks: quarterly in common parts, yearly for flat doors")],
+        "tool": """
+<h2>Which rules fit your building?</h2>
+<div class="card">
+<label for="fsb">The building</label>
+<select id="fsb">
+<option value="house">A whole house or bungalow let to one household</option>
+<option value="conv">A house split into flats with no shared hall or stairs</option>
+<option value="low">A block or converted building with 2 or more flats and shared parts, 11 metres high or less</option>
+<option value="mid">A block with flats and shared parts, with storeys over 11 metres</option>
+<option value="high">A block at least 18 metres high or at least 7 storeys</option>
+</select>
+<button id="fsgo" type="button">Show the rules</button>
+</div>
+<div id="fsout" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var all='Smoke alarms on every level used as living accommodation, and fire-safe furnishings, says the Home Office leaflet. See also the carbon monoxide alarm rules.';
+var shared=['The fact sheet says the Fire Safety Order applies to the common parts of all multi-occupied residential buildings, and to flat entrance doors in buildings with two or more sets of domestic premises.','The responsible person must give residents fire safety instructions and information on the importance of fire doors.'];
+var R={house:[all,'The 2022 Regulations are about buildings with two or more sets of domestic premises, so they do not cover a single house. If it is an HMO, see our HMO page.'],
+conv:[all,'The fact sheet says the Regulations are not intended to capture maisonettes where two flats exist within a converted house and there are no common parts.'],
+low:[all].concat(shared,['No set timetable for door checks below 11 metres, but the fact sheet says fire doors, including flat entrance doors, must be capable of providing adequate protection.']),
+mid:[all].concat(shared,['Fire door checks: quarterly for all fire doors in the common parts, and yearly, on a best endeavour basis, for flat entrance doors, says the fact sheet.']),
+high:[all].concat(shared,['The fire door checks for buildings over 11 metres apply.','The overview lists more duties for high-rise buildings, such as building plans, external wall information, monthly lift checks, an information box and wayfinding signs.'])};
+$('fsgo').addEventListener('click',function(){
+  var v=$('fsb').value,h=R[v];
+  $('fsout').innerHTML='<div class="result"><ul><li>'+h.join('</li><li>')+'</li></ul><p>Our own short summary of the official pages. Who is the responsible person for the shared parts depends on who owns or controls the building.</p></div>';
+  $('fsout').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>Every rented home</h2>
+<ul>
+<li>The Home Office's leaflet for people in shared or rented homes says: "Your landlord must ensure that the property has at least one smoke alarm on every level of your home used as living accommodation."</li>
+<li>It says: "Your landlord must also ensure furnishings are fire resistant and meet safety regulations."</li>
+<li>It says: "Gas appliances must be checked by a Gas Safe registered gas fitter every year." See <a href="../landlord-gas-and-electrical-safety/">gas and electrical safety</a> and <a href="../smoke-and-carbon-monoxide-alarms/">smoke and carbon monoxide alarms</a>, which has the carbon monoxide rules as they now stand.</li>
+<li>It tells residents to keep all exits clear, even communal areas.</li>
+</ul>
+
+<h2>Flats and shared buildings</h2>
+<ul>
+<li>The government's fact sheet says: "The Fire Safety Order applies to all premises including workplaces and the common parts of all multi-occupied residential buildings."</li>
+<li>It says the Fire Safety Act 2021 makes clear the Order covers the structure, external walls and common parts, including all flat entrance doors, in buildings with two or more sets of domestic premises.</li>
+<li>The duties fall on the responsible person: "This is normally a building owner, or in residential properties, any other person in control of the premises."</li>
+</ul>
+
+<h2>The Fire Safety (England) Regulations 2022</h2>
+<ul>
+<li>The fact sheet says: "The regulations came into force on 23 January 2023."</li>
+<li><b>Two or more flats.</b> In these buildings the responsible person must give residents fire safety instructions and information on the importance of fire doors. The fire doors fact sheet says residents get this when they move in "and then on an annual basis."</li>
+<li><b>Over 11 metres.</b> The fire doors fact sheet says the responsible person must "undertake quarterly checks of all fire doors (including self-closing devices) in the common parts", and yearly checks of flat entrance doors on a best endeavour basis.</li>
+<li><b>18 metres or 7 storeys.</b> The overview lists more duties for high-rise buildings, such as building plans, external wall information and monthly lift checks.</li>
+<li><b>Converted houses.</b> The overview says the Regulations are not intended to capture maisonettes where two flats exist within a converted house and there are no common parts.</li>
+<li>The fact sheets say they are not guidance. The government's own guidance on the Regulations has more detail.</li>
+</ul>
+
+<h2>Our own tips</h2>
+<ul>
+<li>Test the smoke alarms on the first day of every tenancy and write it down.</li>
+<li>If you let a flat in a block, ask the freeholder or managing agent who the responsible person is and for the fire safety instructions.</li>
+<li>Keep the furniture labels, and replace an item with none.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "Fire safety sits with the gas, electrical and alarm checks you have to keep up with. The pack's key dates tracker keeps those dates for every tenancy in one place.", ["Key dates tracker for all your tenancies, in Excel"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>The furniture rules in detail.</b> The leaflet does not list which items need a fire label. We have not read the furniture regulations guidance yet.</li>
+<li><b>Fines.</b> None of the pages we read gives a penalty amount.</li>
+<li><b>HMOs.</b> Larger shared houses have their own standards. See our <a href="../hmo-licence-landlords/">HMO licence</a> page.</li>
+</ul>
+""",
+        "faq": [("How many smoke alarms must a landlord fit?",
+                 "The Home Office leaflet says at least one smoke alarm on every level of the home used as living accommodation."),
+                ("Does the Fire Safety Order apply to a block of flats?",
+                 "Yes, to the common parts. The government's fact sheet says the Fire Safety Order applies to the common parts of all multi-occupied residential buildings, including flat entrance doors in buildings with two or more sets of domestic premises."),
+                ("How often must fire doors be checked in a block of flats?",
+                 "In buildings with storeys over 11 metres, the fact sheet says quarterly checks of fire doors in the common parts and yearly checks of flat entrance doors, on a best endeavour basis."),
+                ("When did the Fire Safety (England) Regulations 2022 start?",
+                 "The fact sheet says they came into force on 23 January 2023."),
+                ("Must furniture in a rented home be fire safe?",
+                 "Yes. The Home Office leaflet says a landlord must ensure furnishings are fire resistant and meet safety regulations.")],
+        "sources": [(SRC_FIRE_LEAFLET, "Home Office: Fire safety in shared or rented accommodation (updated 25 May 2022)"),
+                    (SRC_FSR_OVERVIEW, "Fire Safety (England) Regulations 2022: fact sheet overview (updated 24 July 2023)"),
+                    (SRC_FSR_DOORS, "Fire Safety (England) Regulations 2022: fact sheet on fire doors (updated 24 July 2023)")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -5240,7 +5345,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

@@ -549,6 +549,7 @@ ALL_PAGES = [
     ("agency-workers-for-employers/", "Using agency workers: what a small employer must give them"),
     ("part-time-workers-rights/", "Part-time workers' rights: what small employers must do"),
     ("employing-an-apprentice/", "Employing an apprentice: pay, the agreement and funding"),
+    ("staff-expenses-and-benefits/", "Staff expenses and benefits: what small employers must report to HMRC"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -7436,6 +7437,130 @@ guide("employing-an-apprentice/",
                     f'<a href="{SRC["govuk_appr_fund"]}" rel="noopener">funding</a> and '
                     f'<a href="{SRC["govuk_appr_extra"]}" rel="noopener">extra payments</a>. Checked on {AP_CHECKED}.</p>'))
 
+# ----- Guide: staff expenses and benefits (what to report to HMRC), for small employers -----
+# Facts: GOV.UK's "Expenses and benefits for employers" (overview, reporting and paying, deadlines, exemptions),
+# "Tax on trivial benefits" and HMRC's payrolling guidance, read on 2 December 2026. The checks are our own.
+EB_CHECKED = "2 December 2026"
+EB_JS = """
+(function(){
+var $=function(i){return document.getElementById(i);};
+$('ebgo').addEventListener('click',function(){
+  var c=parseFloat($('ebcost').value),cash=$('ebcash').value,rew=$('ebrew').value,con=$('ebcon').value,out=$('ebout'),fails=[];
+  if(!(c>=0)){out.innerHTML='<div class="result warn"><div class="big">Please enter what it cost you.</div></div>';return;}
+  if(c>50)fails.push('it cost more than \\u00a350');
+  if(cash==='yes')fails.push('it is cash or a cash voucher');
+  if(rew==='yes')fails.push('it is a reward for work or performance');
+  if(con==='yes')fails.push('it is in their contract');
+  out.innerHTML=fails.length?'<div class="result warn"><div class="big">Not a trivial benefit</div><p>Because '+fails.join(', and ')+'. GOV.UK says all four conditions must apply. It is likely to need reporting, with tax and National Insurance.</p><p>Our own check of GOV.UK\\'s four conditions.</p></div>':'<div class="result"><div class="big">Likely a trivial benefit</div><p>GOV.UK says you then do not need to pay tax or National Insurance or tell HMRC. It is not exempt if given through salary sacrifice. Directors of a close company are capped at \\u00a3300 in a tax year.</p><p>Our own check of GOV.UK\\'s four conditions.</p></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+"""
+g_eb = f"""
+<h1>Staff expenses and benefits: what small employers must report to HMRC</h1>
+<p class="lead">If you give staff anything on top of their pay, such as health insurance, a company car or a gift, or pay back their costs, HMRC may need to know. Some things are exempt, small gifts can count as trivial benefits, and from 6 April 2027 most benefits are due to go through payroll. This page sets out what GOV.UK says, with a trivial benefit check.</p>
+<dl class="facts">
+<div><dt>Report by</dt><dd>6 July after the tax year</dd></div>
+<div><dt>Pay Class 1A by</dt><dd>22 July (19 July by cheque)</dd></div>
+<div><dt>Trivial benefit</dt><dd>£50 or less, and three other conditions</dd></div>
+<div><dt>Payrolling</dt><dd>Mandatory from 6 April 2027</dd></div>
+</dl>
+
+{shop.try_line(SITE_ID, "../")}
+
+<h2>What you must usually do</h2>
+<ul>
+<li>GOV.UK says that if you give employees expenses or benefits "you must usually:" "report them to HM Revenue and Customs" and "pay tax and National Insurance on them". Its examples include company cars, health insurance, travel and entertainment expenses, and childcare.</li>
+<li>It says: "There are different rules for what you have to report and pay depending on the type of expense or benefit".</li>
+</ul>
+
+<h2>What is exempt</h2>
+<ul>
+<li>GOV.UK says: "You do not have to report some routine employee expenses to HM Revenue and Customs (HMRC)." It lists business travel, phone bills, business entertainment expenses, and uniform and tools for work.</li>
+<li>It says that applies if you are paying a flat rate as part of their earnings (a benchmark rate or one HMRC has approved) or "paying back the employee's actual costs".</li>
+<li>It says: "You must deduct and pay tax and National Insurance on all other expenses and benefits you give to your employees."</li>
+<li>It says: "Exemptions have replaced dispensations. You cannot apply for a dispensation any more."</li>
+</ul>
+
+<h2>Trivial benefits</h2>
+<ul>
+<li>GOV.UK says: "You do not have to pay tax on a benefit for your employee if all of the following apply:" "it cost you £50 or less to provide"; "it's not cash or a cash voucher"; "it's not a reward for their work or performance"; "it's not in the terms of their contract".</li>
+<li>It says: "If you provide trivial benefits as part of a salary sacrifice arrangement they'll not be exempt."</li>
+<li>It says a director of a close company cannot receive trivial benefits worth more than £300 in a tax year, and: "A close company is a limited company that's run by 5 or fewer shareholders."</li>
+</ul>
+
+<div class="card" id="eb-tool">
+<h2 style="margin-top:0">Is it a trivial benefit?</h2>
+<label for="ebcost">What it cost you for each person (£)</label>
+<input type="number" id="ebcost" min="0" step="0.01" inputmode="decimal">
+<label for="ebcash">Is it cash or a cash voucher?</label>
+<select id="ebcash"><option value="no">No</option><option value="yes">Yes</option></select>
+<label for="ebrew">Is it a reward for their work or performance?</label>
+<select id="ebrew"><option value="no">No</option><option value="yes">Yes</option></select>
+<label for="ebcon">Is it in the terms of their contract?</label>
+<select id="ebcon"><option value="no">No</option><option value="yes">Yes</option></select>
+<button id="ebgo" type="button">Check</button>
+<div id="ebout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h2>Deadlines and penalties</h2>
+<ul>
+<li>GOV.UK's deadlines page says that after the tax year ends you report expenses and benefits, give employees a copy and report the total Class 1A National Insurance by 6 July, and pay the Class 1A National Insurance by 22 July (19 July if paying by cheque).</li>
+<li>It says: "You'll get a penalty of £100 per 50 employees for each month or part month your P11D(b) is late."</li>
+<li>For minor items it says you might be able to make a one-off payment, known as a PAYE Settlement Agreement.</li>
+</ul>
+
+<h2>Payrolling benefits</h2>
+<ul>
+<li>HMRC's payrolling guidance speaks of the time "before mandatory payrolling starts on 6 April 2027." Until then, payrolling is voluntary.</li>
+<li>To payroll voluntarily it says you must register "before the start of the following tax year", and: "You cannot change the way you report benefits and expenses for the current tax year."</li>
+<li>It says: "You must send your employees a written notification (by payslip, email or letter) by 1 June" after the end of each tax year.</li>
+<li>It says: "Employers must not deduct more than 50% in tax from an employee's pay."</li>
+</ul>
+
+<h2>Our own tips</h2>
+<p>These are our own suggestions, not from an official page.</p>
+<ol>
+<li>Keep a simple list of every benefit and expense paid, by person and date.</li>
+<li>Keep receipts for costs you pay back.</li>
+<li>Diary 6 July and 22 July each year.</li>
+<li>If you use payroll software, check now what it will need for April 2027.</li>
+</ol>
+
+<p>Related: <a href="../payslips-and-deductions-from-pay/">payslips and deductions</a>, <a href="../employing-your-first-employee/">employing your first employee</a> and <a href="../workplace-pensions-for-small-employers/">workplace pensions</a>.</p>
+
+{shop.writing(SITE_ID, "../", "Good records make the yearly report simple. The kit's staff start dates tracker keeps each person's details and dates in one place.", ["Staff start dates tracker in Excel: who is protected, and from when"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>The Class 1A rate.</b> The pages we read do not give it. HMRC's separate guide on Class 1A does.</li>
+<li><b>Everything about mandatory payrolling.</b> HMRC has a separate page on getting ready for it, which we have not read.</li>
+</ul>
+"""
+faq_eb = [
+    ("Do I have to report staff benefits to HMRC?",
+     "GOV.UK says that if you give employees expenses or benefits you must usually report them to HMRC and pay tax and National Insurance on them. Some routine expenses are exempt."),
+    ("What is a trivial benefit?",
+     "GOV.UK says a benefit is not taxed if it cost £50 or less, is not cash or a cash voucher, is not a reward for work or performance, and is not in the contract."),
+    ("When is the P11D deadline?",
+     "GOV.UK says you report expenses and benefits by 6 July after the end of the tax year, and pay Class 1A National Insurance by 22 July, or 19 July by cheque."),
+    ("What is the penalty for a late P11D(b)?",
+     "GOV.UK says £100 per 50 employees for each month or part month it is late."),
+    ("When does payrolling benefits become mandatory?",
+     "HMRC's payrolling guidance says mandatory payrolling starts on 6 April 2027."),
+]
+guide("staff-expenses-and-benefits/",
+      "Staff expenses and benefits: what small employers must report to HMRC",
+      "For small employers: what GOV.UK says about staff expenses and benefits: what to report to HMRC, routine expenses that are exempt, trivial benefits of £50 or less, the 6 July and 22 July deadlines, the late P11D(b) penalty and mandatory payrolling from 6 April 2027. With a trivial benefit check.",
+      g_eb, faq_eb, [], EB_JS, checked=EB_CHECKED,
+      sources_html=(f'<p>Sources: GOV.UK\'s guide <a href="{SRC["govuk_eb"]}" rel="noopener">expenses and benefits for employers</a> and its parts on '
+                    f'<a href="{SRC["govuk_eb_report"]}" rel="noopener">reporting and paying</a>, '
+                    f'<a href="{SRC["govuk_eb_deadlines"]}" rel="noopener">deadlines</a> and '
+                    f'<a href="{SRC["govuk_eb_exempt"]}" rel="noopener">exemptions</a>, '
+                    f'<a href="{SRC["govuk_trivial"]}" rel="noopener">tax on trivial benefits</a>, and HMRC\'s '
+                    f'<a href="{SRC["govuk_payrolling"]}" rel="noopener">payrolling guidance</a> (last updated 23 November 2026). Checked on {EB_CHECKED}.</p>'))
+
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
 # procedures, three parts of the Acas step-by-step guide, the Acas pages about the updated Code, and four GOV.UK pages.
@@ -12868,6 +12993,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="staff-expenses-and-benefits/"><b>Staff expenses and benefits</b>What to report to HMRC, what is exempt, trivial benefits, the July deadlines and payrolling from April 2027. With a check.</a>
 <a href="employing-an-apprentice/"><b>Employing an apprentice</b>The apprentice rate, paid training time, the agreement and training plan, and funding for ages 16 to 24. With a pay check.</a>
 <a href="part-time-workers-rights/"><b>Part-time workers' rights</b>The same treatment, pro rata pay and benefits, holiday at days a week x 5.6, and written reasons within 21 days. With a calculator.</a>
 <a href="agency-workers-for-employers/"><b>Using agency workers</b>What a hirer must give from day one, equal pay and conditions after 12 weeks, and how breaks count. With a date tool.</a>

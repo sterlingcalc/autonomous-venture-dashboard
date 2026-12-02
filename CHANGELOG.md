@@ -4,6 +4,18 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 01:05 UTC: Job Rights Check page on staff expenses and benefits
+
+- New page on Job Rights Check: **Staff expenses and benefits: what small employers must report to HMRC** (https://jobrightscheck.co.uk/staff-expenses-and-benefits/).
+- Every fact was read today on three GOV.UK sources: "Expenses and benefits for employers", "Tax on trivial benefits" and HMRC's payrolling guidance (last updated 23 November 2026). The page covers:
+  - what must usually be reported and taxed;
+  - routine expenses that are exempt;
+  - trivial benefits;
+  - the 6 July and 22 July deadlines, and the penalty for a late P11D(b);
+  - payrolling of benefits, which becomes mandatory from 6 April 2027.
+- A check tests a gift against GOV.UK's four conditions for a trivial benefit. It is marked as our own.
+- The page links to the employer kit's sales page. It was tried at phone size.
+
 ## 2 December 2026, 01:03 UTC: Fair Notice page on landlord fines and banning orders
 
 - New page on Fair Notice: **Landlord fines and banning orders: the civil penalty amounts since 1 May 2026** (https://fairnoticecheck.co.uk/landlord-fines-and-banning-orders/).

@@ -2409,6 +2409,36 @@
       "url": "https://www.gov.uk/employing-an-apprentice/get-extra-payments",
       "name": "GOV.UK: Employing an apprentice, extra payments",
       "page_date": "Updated 4 November 2026 (page details); read 2 December 2026"
+    },
+    "govuk_eb": {
+      "url": "https://www.gov.uk/employer-reporting-expenses-benefits",
+      "name": "GOV.UK: Expenses and benefits for employers",
+      "page_date": "Updated 19 November 2026 (page details); read 2 December 2026"
+    },
+    "govuk_eb_report": {
+      "url": "https://www.gov.uk/employer-reporting-expenses-benefits/reporting-and-paying",
+      "name": "GOV.UK: Expenses and benefits for employers, reporting and paying",
+      "page_date": "Updated 19 November 2026 (page details); read 2 December 2026"
+    },
+    "govuk_eb_deadlines": {
+      "url": "https://www.gov.uk/employer-reporting-expenses-benefits/deadlines",
+      "name": "GOV.UK: Expenses and benefits for employers, deadlines",
+      "page_date": "Updated 19 November 2026 (page details); read 2 December 2026"
+    },
+    "govuk_eb_exempt": {
+      "url": "https://www.gov.uk/employer-reporting-expenses-benefits/dispensations",
+      "name": "GOV.UK: Expenses and benefits for employers, exemptions",
+      "page_date": "Updated 19 November 2026 (page details); read 2 December 2026"
+    },
+    "govuk_trivial": {
+      "url": "https://www.gov.uk/expenses-and-benefits-trivial-benefits",
+      "name": "GOV.UK: Tax on trivial benefits",
+      "page_date": "Updated 30 September 2026 (page details); read 2 December 2026"
+    },
+    "govuk_payrolling": {
+      "url": "https://www.gov.uk/guidance/payrolling-tax-employees-benefits-and-expenses-through-your-payroll",
+      "name": "GOV.UK: Payrolling employees' benefits and expenses",
+      "page_date": "Last updated 23 November 2026; read 2 December 2026"
     }
   },
   "unfair_dismissal": {

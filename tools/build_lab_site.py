@@ -159,7 +159,7 @@ def home():
 </article>""")
     n = len(vs)
     words = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine"}.get(n, str(n))
-    desc = f"{NAME} is an independent UK digital venture studio. We build, launch and run web tools, utilities and digital products in different fields. See our first {words} launches."
+    desc = f"{NAME} is an independent UK venture studio. We test, build and run promising businesses of any kind, from web tools and digital products to online shops and physical goods. See our first {words} launches."
     ld = {"@context": "https://schema.org", "@type": "Organization", "name": NAME, "url": BASE,
           "logo": BASE + "logo-512.png", "description": C["tagline"],
           "founder": {"@type": "Person", "name": C["owner_name"]}}
@@ -174,8 +174,8 @@ def home():
             + header() + f"""<main>
 <section class="hero"><div class="wrap">
 <h1>{e(C['tagline'])}</h1>
-<p class="lead">{e(NAME)} is an independent UK digital venture studio. We find a real need, build something small and useful for it, put it live quickly and keep running it. Each launch is built to pay its own way.</p>
-<p class="lead">We are not tied to one subject. Our first {words} launches are websites about UK rules that have just changed. More kinds of tools and products will follow.</p>
+<p class="lead">{e(NAME)} is an independent UK venture studio. We look for a real need, test a small business that could meet it, and keep building and running the ones that work. Each venture is built to pay its own way.</p>
+<p class="lead">We are not tied to one subject or one kind of business. A venture of ours could be a web tool, a digital product, an online shop, a dropshipping store, physical goods or something else. Our first {words} launches happen to be websites about UK rules that have just changed.</p>
 <p><a class="btn" href="#ventures">See our first {words} launches</a></p>
 </div></section>
 
@@ -190,9 +190,9 @@ def home():
 <section id="how"><div class="wrap">
 <h2>How we work</h2>
 <div class="points">
-<div><h3>We start with a real need</h3><p>We look for a moment when people are searching for a clear answer or a simple tool and cannot find one. Our first launches began where UK rules had just changed. The next ones may be in quite different fields.</p></div>
-<div><h3>Small, live quickly, then improved</h3><p>We would sooner put a small useful thing in front of real people this week than plan a big one for months. Then we watch how it is used and keep improving it.</p></div>
-<div><h3>Useful for free, with paid extras that save real work</h3><p>The tools and guides we have launched are free, with no sign-up. Where a paid product would save someone real work, such as a pack of ready-made letters and checklists, we sell it for one payment with no subscription, and your money back within 14 days if it is not useful to you.</p></div>
+<div><h3>We start with a real need</h3><p>We look for a moment when people are searching for a clear answer or a simple tool and cannot find one. Our first launches began where UK rules had just changed. The next ones may be in quite different fields, and need not be websites at all.</p></div>
+<div><h3>Test small, then build what works</h3><p>We would sooner put a small version of an idea in front of real people this week than plan a big one for months. Whatever the business model, we watch how people respond, keep building the ventures that work and stop the ones that do not.</p></div>
+<div><h3>Useful for free, with paid extras that save real work</h3><p>This is how our first launches work. Their tools and guides are free, with no sign-up. Where a paid product would save someone real work, such as a pack of ready-made letters and checklists, we sell it for one payment with no subscription, and your money back within 14 days if it is not useful to you.</p></div>
 <div><h3>We keep running what we launch</h3><p>A launch is the start. Facts are read on the official source, pages show the date they were last checked, and each site is looked after every day.</p></div>
 <div><h3>Small, and open about how it is made</h3><p>The lab is one person's business. Everything is built and kept up to date with the help of AI, working to rules the owner has set. We say so on purpose.</p></div>
 <div><h3>Honest about what we are not</h3><p>We make no promises we cannot keep. On our rule websites we are not solicitors and not part of the government: the pages are general information, and for a decision that matters we point you to the official page and to free advice services.</p></div>

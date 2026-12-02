@@ -29,6 +29,17 @@ MOVE_JS = ("(function(){try{var l=location;if(l.hostname==='" + OLD_HOST + "'&&l
            "l.replace('" + BASE + "'+l.pathname.slice(" + str(len(OLD_PATH)) + ")+l.search+l.hash);}catch(e){}})();")
 OUT = os.path.join(os.path.dirname(__file__), "..", "sites", "host-rules-check")
 SITE_ID = "host-rules-check"
+
+# Customer service address (since 2 Dec 2026): shown in the footer and under "Common questions" on every page.
+# Cloudflare Email Routing passes it on to the owner's inbox, which is never written in this repository.
+SUPPORT = "support@hostrulescheck.co.uk"
+SUPPORT_A = '<a href="mailto:' + SUPPORT + '">' + SUPPORT + '</a>'
+SUPPORT_FOOT = "<p><b>Contact:</b> questions about this site, or about something you bought from us? Email " + SUPPORT_A + ". We cannot give legal or tax advice on your own case.</p>"
+SUPPORT_FAQ = '<p class="small">Something not answered here? Email ' + SUPPORT_A + '.</p>'
+
+def with_support(body):
+    """Puts the contact line straight under every 'Common questions' heading."""
+    return re.sub(r'(<h2(?: id="questions")?>Common questions</h2>)', lambda m: m.group(1) + "\n" + SUPPORT_FAQ, body)
 CHECKED = "1 December 2026"
 CHECKED_ISO = "2026-12-01"
 
@@ -92,11 +103,12 @@ def page(path, title, desc, body, depth, script="", head="", not_found=False):
 <nav><a href="{up or './'}#lookup">Lookup</a><a href="{up or './'}#places">Places</a><a href="{up}visitor-levy-calculator/">Calculator</a><a href="{up}wales-visitor-levy-and-register/">Wales</a><a href="{up or './'}#guides">Guides</a></nav>
 </div></header>
 <main class="wrap">
-{body}{books.at(SITE_ID, path, not_found)}
+{with_support(body)}{books.at(SITE_ID, path, not_found)}
 </main>
 <footer><div class="wrap">
 <p><b>Host Rules Check</b> is a free, independent guide to visitor levies for people who let holiday homes, rooms and other places to stay in the UK. It is general information, not legal or tax advice, and it is not run by any council or government.</p>
 <p>Facts last read on the councils' and governments' own pages on {CHECKED}. Dates and rates can change. Check the official page, linked at the bottom of each guide, before you rely on a figure.</p>
+{SUPPORT_FOOT}
 <p>This site counts how many times each page is opened, using a free counting service. It uses no cookies and collects no names or other personal details. Nothing you type into a checker leaves your phone or computer.</p>
 </div></footer>
 {script}

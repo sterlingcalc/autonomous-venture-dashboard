@@ -9,6 +9,7 @@ on the site under "What the official pages do not say" instead of guessed.
 import html
 import json
 import os
+import re
 
 import shop  # the paid kit: sales page, buy buttons and download page (tools/shop.py)
 import books  # the lab's books on Amazon: one box on the pages named in tools/books.config.json (tools/books.py)
@@ -28,6 +29,17 @@ MOVE_JS = ("(function(){try{var l=location;if(l.hostname==='" + OLD_HOST + "'&&l
            "l.replace('" + BASE + "'+l.pathname.slice(" + str(len(OLD_PATH)) + ")+l.search+l.hash);}catch(e){}})();")
 OUT = os.path.join(os.path.dirname(__file__), "..", "sites", "job-rights-check")
 SITE_ID = "job-rights-check"
+
+# Customer service address (since 2 Dec 2026): shown in the footer and under "Common questions" on every page.
+# Cloudflare Email Routing passes it on to the owner's inbox, which is never written in this repository.
+SUPPORT = "support@jobrightscheck.co.uk"
+SUPPORT_A = '<a href="mailto:' + SUPPORT + '">' + SUPPORT + '</a>'
+SUPPORT_FOOT = "<p><b>Contact:</b> questions about this site, or about something you bought from us? Email " + SUPPORT_A + ". We cannot give legal advice on your own case.</p>"
+SUPPORT_FAQ = '<p class="small">Something not answered here? Email ' + SUPPORT_A + '.</p>'
+
+def with_support(body):
+    """Puts the contact line straight under every 'Common questions' heading."""
+    return re.sub(r'(<h2(?: id="questions")?>Common questions</h2>)', lambda m: m.group(1) + "\n" + SUPPORT_FAQ, body)
 CHECKED = "30 November 2026"
 CHECKED_ISO = "2026-11-30"
 
@@ -90,12 +102,13 @@ def page(path, title, desc, body, depth, script="", head="", checked=None, not_f
 <nav><a href="{up}unfair-dismissal-checker/">Checker</a><a href="{up or "./"}#guides">Guides</a><a href="{up or "./"}#changes">What is changing</a>{shop.nav(SITE_ID, up)}</nav>
 </div></header>
 <main class="wrap">
-{body}{books.at(SITE_ID, path, not_found)}
+{with_support(body)}{books.at(SITE_ID, path, not_found)}
 {shop.cta(SITE_ID, up, path)}
 </main>
 <footer><div class="wrap">
 <p><b>Job Rights Check</b> is a free, independent guide to job rights in England, Scotland and Wales. It is general information, not legal advice, and it is not run by the government or by Acas. The rules are different in Northern Ireland.</p>
 {shop.footer(SITE_ID)}<p>Facts last checked against GOV.UK, business.gov.uk and Acas on {checked or CHECKED}. If you have lost your job or think you are about to, get free advice from {ADVICE}.</p>
+{SUPPORT_FOOT}
 <p>This site counts how many times each page is opened, using a free counting service. It uses no cookies and collects no names or other personal details. Nothing you type into a checker leaves your phone or computer.</p>
 </div></footer>
 {script}

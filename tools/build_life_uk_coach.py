@@ -42,6 +42,17 @@ MOVE_JS = ("(function(){try{var l=location;if(l.hostname==='" + OLD_HOST + "'&&l
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "sites", "life-uk-coach")
 SITE_ID = "life-uk-coach"
+
+# Customer service address (since 2 Dec 2026): shown in the footer and under "Common questions" on every page.
+# Cloudflare Email Routing passes it on to the owner's inbox, which is never written in this repository.
+SUPPORT = "support@lifeukcoach.co.uk"
+SUPPORT_A = '<a href="mailto:' + SUPPORT + '">' + SUPPORT + '</a>'
+SUPPORT_FOOT = "<p><b>Contact:</b> questions about this site, or about something you bought from us? Email " + SUPPORT_A + ". We cannot help with booking the test or with visa questions: those are on GOV.UK.</p>"
+SUPPORT_FAQ = '<p class="small">Something not answered here? Email ' + SUPPORT_A + '.</p>'
+
+def with_support(body):
+    """Puts the contact line straight under every 'Common questions' heading."""
+    return re.sub(r'(<h2(?: id="questions")?>(?:Common questions|Questions people ask)</h2>)', lambda m: m.group(1) + "\n" + SUPPORT_FAQ, body)
 NAME = "Life UK Coach"
 CHECKED = "2 December 2026"
 CHECKED_ISO = "2026-12-02"
@@ -215,11 +226,12 @@ def page(path, title, desc, body, script="", head="", index=True, not_found=Fals
 <nav><a href="{up}life-in-the-uk-practice-test-1/">Practice tests</a><a href="{up}study/">Study notes</a><a href="{up}how-the-life-in-the-uk-test-works/">The test</a><a href="{up}pass-pack/">Pass Pack</a></nav>
 </div></header>
 <main class="wrap">
-{body}
+{with_support(body)}
 </main>
 <footer><div class="wrap">
 <p><b>{NAME}</b> is an independent practice site for the Life in the UK test. It is <b>not</b> run by the government, the Home Office or the company that runs the test, and it is not the official practice material. Our questions are our own. They are not the real test questions.</p>
 <p>You are only tested on the official handbook, <i>Life in the United Kingdom: A Guide for New Residents</i>. <a href="{SHOP}" rel="noopener">Buy it from the official shop</a>, and <a href="{GOV}" rel="noopener">book your test only on GOV.UK</a>. Facts about the test were last read on GOV.UK on {CHECKED}.</p>
+{SUPPORT_FOOT}
 <p>This site counts how many times each page is opened, using a free counting service. It uses no cookies and collects no names or other personal details. Your answers and scores stay on your own phone or computer. <a href="{up}about/">About this site</a>. Written with the help of AI and checked by the lab that runs it. Part of <a href="https://autonomousventurelab.co.uk/" rel="noopener">Autonomous Venture Lab</a>.</p>
 </div></footer>
 {script}

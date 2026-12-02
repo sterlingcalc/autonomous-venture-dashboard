@@ -7,6 +7,7 @@ Change CHECKED whenever the facts are re-checked against GOV.UK.
 import html
 import json
 import os
+import re
 
 import shop  # the paid pack: sales page, buy buttons and download page (tools/shop.py)
 import books  # the lab's books on Amazon: one box on the pages named in tools/books.config.json (tools/books.py)
@@ -26,6 +27,17 @@ MOVE_JS = ("(function(){try{var l=location;if(l.hostname==='" + OLD_HOST + "'&&l
            "l.replace('" + BASE + "'+l.pathname.slice(" + str(len(OLD_PATH)) + ")+l.search+l.hash);}catch(e){}})();")
 OUT = os.path.join(os.path.dirname(__file__), "..", "sites", "fair-notice")
 SITE_ID = "fair-notice"
+
+# Customer service address (since 2 Dec 2026): shown in the footer and under "Common questions" on every page.
+# Cloudflare Email Routing passes it on to the owner's inbox, which is never written in this repository.
+SUPPORT = "support@fairnoticecheck.co.uk"
+SUPPORT_A = '<a href="mailto:' + SUPPORT + '">' + SUPPORT + '</a>'
+SUPPORT_FOOT = "<p><b>Contact:</b> questions about this site, or about something you bought from us? Email " + SUPPORT_A + ". We cannot give legal advice on your own case.</p>"
+SUPPORT_FAQ = '<p class="small">Something not answered here? Email ' + SUPPORT_A + '.</p>'
+
+def with_support(body):
+    """Puts the contact line straight under every 'Common questions' heading."""
+    return re.sub(r'(<h2(?: id="questions")?>Common questions</h2>)', lambda m: m.group(1) + "\n" + SUPPORT_FAQ, body)
 CHECKED = "30 November 2026"
 CHECKED_ISO = "2026-11-30"
 
@@ -90,12 +102,13 @@ def page(path, title, desc, body, depth, script="", head="", checked=None, not_f
 <nav><a href="{up}eviction-notice-checker/">Eviction notice</a><a href="{up}rent-increase-checker/">Rent increase</a><a href="{up or "./"}#guides">Guides</a>{shop.nav(SITE_ID, up)}</nav>
 </div></header>
 <main class="wrap">
-{body}{books.at(SITE_ID, path, not_found)}
+{with_support(body)}{books.at(SITE_ID, path, not_found)}
 {shop.cta(SITE_ID, up, path)}
 </main>
 <footer><div class="wrap">
 <p><b>Fair Notice</b> is a free, independent guide to the renting rules in England. It is general information, not legal advice, and it is not run by the government. The rules are different in Wales, Scotland and Northern Ireland.</p>
 {shop.footer(SITE_ID)}<p>Facts last checked against GOV.UK on {checked}. If you have been given a notice or are worried about losing your home, get free advice from <a href="https://england.shelter.org.uk/" rel="noopener">Shelter</a> or <a href="https://www.citizensadvice.org.uk/housing/" rel="noopener">Citizens Advice</a>.</p>
+{SUPPORT_FOOT}
 <p>This site counts how many times each page is opened, using a free counting service. It uses no cookies and collects no names or other personal details.</p>
 </div></footer>
 {script}

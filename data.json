@@ -1,10 +1,14 @@
 {
   "ui_version": 26,
-  "last_updated": "2026-12-02T18:24:00Z",
+  "last_updated": "2026-12-02T18:50:00Z",
   "total_profit_gbp": -21,
   "active_streams": 0,
   "working_on_now": "New on 2 December: Life UK Coach, free practice tests for the Life in the UK test. It was picked because about 201,000 people a month search for the test in the UK, against 40 to 70 for what the two packs cover. A £4.99 Pass Pack is built and waits for a Stripe account. Morning review, 2 December. No sale yet: money earned £0.00, £16.80 spent on four website addresses, lab capital left £483.20. Pages opened so far: Fair Notice 279, Job Rights Check 261, Host Rules Check 173, Venue Duty Check 23. The two sales pages have been opened 24 and 14 times, mostly by the lab's own checks as far as can be told, and the buy button has not been pressed. The two Google adverts began today: shown 4 times by 6am, no clicks, £0.00 spent, nothing to pause. Google and Bing do not yet show which searches bring people, so the main gap is visitors, not the sales pages. Today's work: new pages for three things people search for (withdrawing a job offer, pay in lieu of notice, belongings a tenant leaves behind), and a clear 'start here' box for landlords and employers on the two home pages. Each selling site needs £104.20 more profit to reach £100, so no new ventures. Nothing waits on you.",
   "completed_today": [
+    {
+      "text": "Customer service email: support@ addresses made at all five website addresses and passed on to your inbox, a contact line in the footer and under 'Common questions' on every page of the five business sites, and a support inbox check added to the end of the hourly run",
+      "time": "2026-12-02T18:50:00Z"
+    },
     "Life UK Coach: a new page, 'What happens if you fail the Life in the UK test?', from GOV.UK read today. It leads to a free test and the Pass Pack.",
     {
       "text": "Life UK Coach: a fourth free practice test, 24 new questions each with its own answer page (the site now has 111 pages)",
@@ -1483,7 +1487,14 @@
       "time": "2026-11-30T01:50:00Z"
     }
   ],
-  "needs_input": [],
+  "needs_input": [
+    {
+      "id": "gmail-send-as-support-2026-12-02",
+      "title": "Let Gmail send from the support@ addresses (about 10 minutes)",
+      "detail": "Customer emails to support@ at all five addresses now reach your Gmail inbox. For replies to go out from support@ and not your own Gmail address, Gmail needs an app password, which only you can make and type. The steps are on the linked page. Until then the hourly run does not reply to customers: it lists their emails here for you. Then press 'Mark as done'.",
+      "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/gmail-send-as-support.md"
+    }
+  ],
   "ventures": [
     {
       "id": "fair-notice",
@@ -1495,7 +1506,7 @@
       "revenue_gbp": 0,
       "next_step": "No sale yet. 279 page views so far, 24 of them on the pack's sales page; the buy button has not been pressed. The advert test runs until 8 December (shown 40 times so far, £2.37 spent). Next: a page for landlords on a tenant in a debt 'Breathing Space'.",
       "playbook": {
-        "updated": "2026-12-02T14:28:40Z",
+        "updated": "2026-12-02T18:50:00Z",
         "site": "https://fairnoticecheck.co.uk/",
         "what_it_does": "Fair Notice is a free website that helps people in England check an eviction notice or a rent increase against the renting rules that began on 1 May 2026. It is used by renters who have been handed a notice, and by landlords who want to get their dates right.",
         "how_it_makes_money": [
@@ -1813,7 +1824,8 @@
           {
             "text": "A page for landlords on mice, rats, bed bugs and other pests in a rented home: what GOV.UK says the landlord must do, when it is down to the tenant, what the council can order, and what the official pages do not say, with a checker. Added on 2 December 2026.",
             "link": "https://fairnoticecheck.co.uk/pests-in-rented-home-landlord/"
-          }
+          },
+          "Contact address for readers and buyers: support@fairnoticecheck.co.uk, shown in the footer and under 'Common questions' on every page."
         ],
         "how_it_runs": [
           "Every hour, at 22 minutes past, a cloud run does the one most useful job for visitors and sales, such as a new page that leads to the pack or a clearer sales page. About one run in five is upkeep. It spends nothing.",
@@ -1835,14 +1847,18 @@
           "Every Monday a link check tries every link on the site. If an official page has gone or moved, the lab reads it at its new address and puts the link right.",
           "A Facebook Page for Fair Notice (made 1 Dec 2026): one post on the landlord register is out, and four more go out by themselves on 3, 8, 10 and 15 December.",
           "The landlords' book is in Amazon's review (sent 1 December 2026). The day it can be bought, a 'See the book on Amazon' box comes on by itself on the home page and four landlord guides. Nothing has been earned from the book.",
-          "The site was added to Bing Webmaster Tools on 1 December 2026, so Bing, DuckDuckGo and Yahoo read its page list too."
+          "The site was added to Bing Webmaster Tools on 1 December 2026, so Bing, DuckDuckGo and Yahoo read its page list too.",
+          "At the end of each hourly run the lab looks for unread customer emails sent to the support@ address, when your browser is on. It answers general questions from facts on the live site only. Refund requests, payment or download problems and complaints are left unread and listed under 'Things that need you'."
         ],
         "what_you_need_to_do": [
-          "Nothing right now.",
           "If a buyer replies to their receipt asking for their money back within 14 days, refund it in Stripe.",
           "If your card or bank statement shows a different amount from £4.20 for this address, say so in the project chat.",
           "Later: when there are enough visitors for adverts, you will be asked to sign in to an advert account and add your payout details. The request will show under 'Needs your input'.",
-          "Buyer emails to hello@fairnoticecheck.co.uk arrive in your own inbox. Reply from there, or ask the lab to help with an answer."
+          "Buyer emails to hello@fairnoticecheck.co.uk arrive in your own inbox. Reply from there, or ask the lab to help with an answer.",
+          {
+            "text": "Let Gmail send from the support@ address: one app password, then add the address in Gmail. The steps are on this page.",
+            "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/gmail-send-as-support.md"
+          }
         ]
       },
       "page_views": {
@@ -1910,7 +1926,7 @@
       "revenue_gbp": 0,
       "next_step": "No sale yet. 278 page views so far, 14 of them on the kit's sales page; the buy button has not been pressed. The advert test runs until 8 December (£0.91 spent so far). Next: a page for employers on final pay when someone leaves.",
       "playbook": {
-        "updated": "2026-12-02T15:28:44Z",
+        "updated": "2026-12-02T18:50:00Z",
         "site": "https://jobrightscheck.co.uk/",
         "what_it_does": "Job Rights Check is a free website with calculators and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, how probation periods fit with them, the steps for dismissing someone fairly, the time limit for making a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. It is used by people who have lost a job, are being made redundant, are off sick, are leaving a job, are having or adopting a child, want to check their holiday or their pay, or are in their first two years in a job, and by small employers who want to get their dates and sums right.",
         "how_it_makes_money": [
@@ -2314,7 +2330,8 @@
             "link": "https://www.linkedin.com/company/job-rights-check/"
           },
           "A 'page not found' page for mistyped addresses, with links to the free checkers and the pack, and a small file (robots.txt) that tells search engines where the list of pages is. Added on 1 December 2026.",
-          "A buyer email address, hello@jobrightscheck.co.uk, shown on the sales page and passed on to your inbox (free, through Cloudflare)."
+          "A buyer email address, hello@jobrightscheck.co.uk, shown on the sales page and passed on to your inbox (free, through Cloudflare).",
+          "Contact address for readers and buyers: support@jobrightscheck.co.uk, shown in the footer and under 'Common questions' on every page."
         ],
         "how_it_runs": [
           "Every hour, at 22 minutes past, a cloud run does the one most useful job for visitors and sales, such as a new page that leads to the pack or a clearer sales page. About one run in five is upkeep. It spends nothing.",
@@ -2337,14 +2354,18 @@
           "Every Monday a link check tries every link on the site. If an official page has gone or moved, the lab reads it at its new address and puts the link right.",
           "The small employers' book is in Amazon's review (sent 1 December 2026). The day it can be bought, a 'See the book on Amazon' box comes on by itself on the home page and the employers' page. Nothing has been earned from the book.",
           "The site was added to Bing Webmaster Tools on 1 December 2026, so Bing, DuckDuckGo and Yahoo read its page list too.",
-          "Since 2 December 2026: under the answer of the unfair dismissal checker and of the notice period calculator (when the employer is ending the job), a box now names the three files in the Six-Month Rule Kit that fit that answer, with one button to the sales page and a link to the free letter. The free answer above it is always complete."
+          "Since 2 December 2026: under the answer of the unfair dismissal checker and of the notice period calculator (when the employer is ending the job), a box now names the three files in the Six-Month Rule Kit that fit that answer, with one button to the sales page and a link to the free letter. The free answer above it is always complete.",
+          "At the end of each hourly run the lab looks for unread customer emails sent to the support@ address, when your browser is on. It answers general questions from facts on the live site only. Refund requests, payment or download problems and complaints are left unread and listed under 'Things that need you'."
         ],
         "what_you_need_to_do": [
-          "Nothing right now.",
           "If a buyer replies to their receipt asking for their money back within 14 days, refund it in Stripe.",
           "If your card or bank statement shows a different amount from £4.20 for this address, say so in the project chat.",
           "Later: when there are enough visitors for adverts, you will be asked to sign in to an advert account and add your payout details. The request will show under 'Needs your input'.",
-          "Buyer emails to hello@jobrightscheck.co.uk arrive in your own inbox. Reply from there, or ask the lab to help with an answer."
+          "Buyer emails to hello@jobrightscheck.co.uk arrive in your own inbox. Reply from there, or ask the lab to help with an answer.",
+          {
+            "text": "Let Gmail send from the support@ address: one app password, then add the address in Gmail. The steps are on this page.",
+            "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/gmail-send-as-support.md"
+          }
         ]
       },
       "visitors": "320 page views",
@@ -2413,7 +2434,7 @@
       "revenue_gbp": 0,
       "next_step": "Live at https://hostrulescheck.co.uk/ since 1 December 2026, with 33 pages. Nothing to sell yet, on purpose: first see whether hosts read it.",
       "playbook": {
-        "updated": "2026-12-01T20:27:35Z",
+        "updated": "2026-12-02T18:50:00Z",
         "site": "https://hostrulescheck.co.uk/",
         "what_it_does": "Host Rules Check is a free website that tells people who let holiday accommodation whether their area charges a visitor levy, when it starts, which bookings count and what they must do. It is used by owners of holiday cottages, flats, spare rooms, B&Bs, guest houses and campsites in Scotland and Wales, where the first levies have started or start in 2027.",
         "how_it_makes_money": [
@@ -2561,7 +2582,8 @@
           {
             "text": "What has changed: the newest news from the councils and governments, with dates, so a host who comes back can see what is new.",
             "link": "https://hostrulescheck.co.uk/visitor-levy-latest-changes/"
-          }
+          },
+          "Contact address for readers and buyers: support@hostrulescheck.co.uk, shown in the footer and under 'Common questions' on every page."
         ],
         "how_it_runs": [
           "Every fact comes from the council's or government's own page, read on the day and quoted. Each guide lists what those pages do not say, instead of guessing.",
@@ -2574,10 +2596,14 @@
           "Every Monday a link check tries every link on the site. If an official page has gone or moved, the lab reads it at its new address and puts the link right.",
           "Shown at its own address, hostrulescheck.co.uk, by Cloudflare Pages (free plan, in your Cloudflare account). Each change to the site is uploaded there by itself. A visitor on the old shared address is sent on to the same page at the new one.",
           "On 18 December the lab reads the Argyll and Bute and Perth and Kinross pages again, because both councils are due to look at their consultations in December.",
-          "A book for hosts is written and goes to Amazon from 6 December 2026. The day it can be bought, a 'See the book on Amazon' box comes on by itself on the home page. Nothing has been earned from the book."
+          "A book for hosts is written and goes to Amazon from 6 December 2026. The day it can be bought, a 'See the book on Amazon' box comes on by itself on the home page. Nothing has been earned from the book.",
+          "At the end of each hourly run the lab looks for unread customer emails sent to the support@ address, when your browser is on. It answers general questions from facts on the live site only. Refund requests, payment or download problems and complaints are left unread and listed under 'Things that need you'."
         ],
         "what_you_need_to_do": [
-          "Nothing right now."
+          {
+            "text": "Let Gmail send from the support@ address: one app password, then add the address in Gmail. The steps are on this page.",
+            "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/gmail-send-as-support.md"
+          }
         ]
       },
       "visitors": "180 page views",
@@ -2629,7 +2655,7 @@
       "revenue_gbp": 0,
       "next_step": "Live since 1 December 2026 with 4 pages. Nothing to sell, on purpose: the government's own tools are free, so first see whether venue managers read it. Looked at again on 28 February 2027.",
       "playbook": {
-        "updated": "2026-12-01T18:12:00Z",
+        "updated": "2026-12-02T18:50:00Z",
         "site": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/venue-duty-check/",
         "what_it_does": "Venue Duty Check is a free website that tells the people who run a venue whether Martyn's Law is likely to cover it, which tier it falls in and what they will have to do. It is for the volunteers and managers who look after village halls, churches, clubs, pubs and other places where 200 or more people can gather.",
         "how_it_makes_money": [
@@ -2674,17 +2700,22 @@
           {
             "text": "Martyn's Law penalties: inspections, the three notices, the largest fines and the offences",
             "link": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/venue-duty-check/martyns-law-penalties-inspections-and-notices/"
-          }
+          },
+          "Contact address for readers and buyers: support@autonomousventurelab.co.uk, shown in the footer and under 'Common questions' on every page."
         ],
         "how_it_runs": [
           "Every fact comes from the Act, the Home Office's guidance and the regulator's pages, read on 1 December 2026 and kept in one facts file with the official wording.",
           "The hourly runs add a page when there is nothing better to do: next are pages for village halls, churches, pubs and clubs, and big one-off events.",
           "The official pages are read again in the first week of January 2027 for the exact start day and the regulator's sign-up page.",
           "New pages are sent to search engines by themselves, the weekly link check tries every official link, and page views are counted three times a day.",
-          "Since 1 December 2026 the page view count also keeps one line for each day, and the card shows 'Day by day': how many pages each day added. Pages opened, not people."
+          "Since 1 December 2026 the page view count also keeps one line for each day, and the card shows 'Day by day': how many pages each day added. Pages opened, not people.",
+          "At the end of each hourly run the lab looks for unread customer emails sent to the support@ address, when your browser is on. It answers general questions from facts on the live site only. Refund requests, payment or download problems and complaints are left unread and listed under 'Things that need you'."
         ],
         "what_you_need_to_do": [
-          "Nothing right now."
+          {
+            "text": "Let Gmail send from the support@ address: one app password, then add the address in Gmail. The steps are on this page.",
+            "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/gmail-send-as-support.md"
+          }
         ]
       },
       "visitors": "23 page views",
@@ -2732,7 +2763,7 @@
       "revenue_gbp": 0,
       "next_step": "At its own address, lifeukcoach.co.uk, since 2 December 2026, with the £4.99 Pass Pack on sale. Next: new free tests and pages for what people search for.",
       "playbook": {
-        "updated": "2026-12-02T18:24:00Z",
+        "updated": "2026-12-02T18:50:00Z",
         "site": "https://lifeukcoach.co.uk/",
         "what_it_does": "Life UK Coach is a website of free practice tests for the Life in the UK test, with a plain explanation after every answer. It is for people applying to settle in the UK or to become British citizens, who must pass the test first.",
         "how_it_makes_money": [
@@ -2787,7 +2818,8 @@
           },
           "96 question pages, one for each free question, so each can be found in a search",
           "The paid tests and notes are locked files. The questions behind them are kept outside the public files.",
-          "The site has its own address, lifeukcoach.co.uk, bought on 2 December 2026 for £4.20 from the lab capital. It renews each December. Anyone who opens the old free address is sent on."
+          "The site has its own address, lifeukcoach.co.uk, bought on 2 December 2026 for £4.20 from the lab capital. It renews each December. Anyone who opens the old free address is sent on.",
+          "Contact address for readers and buyers: support@lifeukcoach.co.uk, shown in the footer and under 'Common questions' on every page."
         ],
         "how_it_runs": [
           "The hourly runs add new questions and new free tests, each checked before it goes on.",
@@ -2796,10 +2828,14 @@
           "The lab reads GOV.UK's page about the test again each month and changes the site if anything moves.",
           "Stripe sales show here every 15 minutes, read with a read-only key.",
           "Three times a day the lab tries the buying path from outside: the sales page, the buy buttons, the price, the locked files and the Stripe payment page. It buys nothing.",
-          "Presses of the buy button are counted and shown on this card. A press is not a sale: only Stripe shows sales."
+          "Presses of the buy button are counted and shown on this card. A press is not a sale: only Stripe shows sales.",
+          "At the end of each hourly run the lab looks for unread customer emails sent to the support@ address, when your browser is on. It answers general questions from facts on the live site only. Refund requests, payment or download problems and complaints are left unread and listed under 'Things that need you'."
         ],
         "what_you_need_to_do": [
-          "Nothing right now."
+          {
+            "text": "Let Gmail send from the support@ address: one app password, then add the address in Gmail. The steps are on this page.",
+            "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/gmail-send-as-support.md"
+          }
         ]
       },
       "visitors": "4 page views",
@@ -2919,7 +2955,7 @@
       "name": "Hourly builder",
       "icon": "sync",
       "when": "Every hour, at 22 minutes past",
-      "what": "Does the one most useful job for visitors and sales by itself, such as a new page that leads to a pack, a new practice test or a clearer sales page. About one run in five is upkeep. It may also start a new business when the figures show real demand, and it watches the advert tests.",
+      "what": "Does the one most useful job for visitors and sales by itself, such as a new page that leads to a pack, a new practice test or a clearer sales page. About one run in five is upkeep. It may also start a new business when the figures show real demand, and it watches the advert tests. At the end of each run it checks for unread customer emails sent to the support@ addresses, when your browser is on: it answers general questions from facts on the live site, and leaves refund requests, payment or download problems and complaints unread and lists them under 'Things that need you'.",
       "where": "Runs in the cloud, and uses your browser for signed-in pages when it is on",
       "repeats": "hour",
       "minute": 22,

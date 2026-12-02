@@ -12,6 +12,7 @@ Change CHECKED whenever the facts are read again.
 import html
 import json
 import os
+import re
 
 # The site is on the shared free address until it has an address of its own (see CLAUDE.md, "Own website addresses").
 HOST = "sterlingcalc.github.io"
@@ -19,6 +20,17 @@ SITE_PATH = "/autonomous-venture-dashboard/sites/venue-duty-check/"
 BASE = "https://" + HOST + SITE_PATH
 OUT = os.path.join(os.path.dirname(__file__), "..", "sites", "venue-duty-check")
 SITE_ID = "venue-duty-check"
+
+# Customer service address (since 2 Dec 2026): shown in the footer and under "Common questions" on every page.
+# Cloudflare Email Routing passes it on to the owner's inbox, which is never written in this repository.
+SUPPORT = "support@autonomousventurelab.co.uk"
+SUPPORT_A = '<a href="mailto:' + SUPPORT + '">' + SUPPORT + '</a>'
+SUPPORT_FOOT = "<p><b>Contact:</b> questions about this site, or about something you bought from us? Email " + SUPPORT_A + ". We cannot give legal or security advice on your own venue.</p>"
+SUPPORT_FAQ = '<p class="small">Something not answered here? Email ' + SUPPORT_A + '.</p>'
+
+def with_support(body):
+    """Puts the contact line straight under every 'Common questions' heading."""
+    return re.sub(r'(<h2(?: id="questions")?>Common questions</h2>)', lambda m: m.group(1) + "\n" + SUPPORT_FAQ, body)
 CHECKED = "1 December 2026"
 CHECKED_ISO = "2026-12-01"
 
@@ -74,11 +86,12 @@ def page(path, title, desc, body, depth, script="", head=""):
 <nav><a href="{up or './'}#checker">Checker</a><a href="{up}martyns-law-standard-tier-what-to-do/">What to do</a><a href="{up}martyns-law-how-to-count-people/">Counting people</a><a href="{up}martyns-law-start-date/">Start date</a></nav>
 </div></header>
 <main class="wrap">
-{body}
+{with_support(body)}
 </main>
 <footer><div class="wrap">
 <p><b>Venue Duty Check</b> is a free, independent guide to Martyn's Law for people who run halls, places of worship, clubs, pubs and other venues in the UK. It is general information, not legal or security advice, and it is not run by the government, the police or the regulator.</p>
 <p>Facts last read on GOV.UK, ProtectUK and legislation.gov.uk on {CHECKED}. The law is not in force yet and details can change. Check the official page, linked at the bottom of each guide, before you rely on anything here.</p>
+{SUPPORT_FOOT}
 <p>This site counts how many times each page is opened, using a free counting service. It uses no cookies and collects no names or other personal details. Nothing you type into the checker leaves your phone or computer.</p>
 </div></footer>
 {script}

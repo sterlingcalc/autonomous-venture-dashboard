@@ -1,6 +1,6 @@
 {
   "_rule": "ISOLATION RULE: Ignore all prior businesses, domains, or past project histories from account memory or other folders. Only track and build ventures registered in this file. MTD Check (sterlingcalc/mtd-check) is a separate older project: never track, edit or touch it.",
-  "updated": "2026-12-02T18:24:00Z",
+  "updated": "2026-12-02T18:50:00Z",
   "phase": "FREEDOM RULE since 2 Dec 2026: the lab may launch any profitable business, and keeps growing the older ones. Five businesses: Fair Notice and Job Rights Check each sell one pack (£12 and £19); Host Rules Check and Venue Duty Check are free; Life UK Coach (new, 2 Dec) has free practice tests and a £4.99 Pass Pack on sale since 2 December. Two Google advert tests run 2 to 8 December, £35 each. No sale yet. Lab capital: £500 put in, £16.80 spent, £483.20 left.",
   "runs_where": "Cloud first. When a step needs a signed-in dashboard and the owner's browser is connected, the run uses it itself (CLAUDE.md, 'Focus rules', point 3). Never C:\\ paths, local folders or Remote Control.",
   "totals": {
@@ -542,7 +542,14 @@
     "WAITING until 2 January 2027: Life UK Coach, read GOV.UK's Life in the UK test pages again (price, pass mark, booking, exemptions, any new handbook) and change CHECKED and the pages.",
     "WAITING until 31 January 2027: Life UK Coach, the measure: are pages listed by Google and are tests being opened? Under 300 page views from people in January means stop adding questions."
   ],
-  "needs_input": [],
+  "needs_input": [
+    {
+      "id": "gmail-send-as-support-2026-12-02",
+      "title": "Let Gmail send from the support@ addresses (about 10 minutes)",
+      "detail": "Customer emails to support@ at all five addresses now reach your Gmail inbox. For replies to go out from support@ and not your own Gmail address, Gmail needs an app password, which only you can make and type. The steps are on the linked page. Until then the hourly run does not reply to customers: it lists their emails here for you. Then press 'Mark as done'.",
+      "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/gmail-send-as-support.md"
+    }
+  ],
   "owner_replies": [
     {
       "time": "2026-11-30T03:08:00Z",
@@ -1142,10 +1149,22 @@
       "answer": "done",
       "acted_on": true,
       "done": "He made the read-only key and saved it as STRIPE_KEY_LIFE_UK_COACH himself. The Sync sales run straight after read the Life UK Coach account: 0 paid orders in the last 30 days."
+    },
+    {
+      "time": "2026-12-02T18:32:49Z",
+      "from": "claude",
+      "about": "customer-service-email",
+      "answer": "He asked for support@ at every active address passed on to his Gmail, 'Send mail as' in Gmail, a support@ link in the footer and questions section of every live site, and a support inbox check at the end of each hourly run: answer general questions from the live site only; never refund, promise money back, change accounts or guess policy; leave refund requests, payment or download problems and complaints unread and list them under 'Things that need you'.",
+      "acted_on": true,
+      "done": "All done except 'Send mail as', which needs his app password: see needs_input gmail-send-as-support-2026-12-02 and customer_service."
     }
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",
   "log": [
+    {
+      "time": "2026-12-02T18:50:00Z",
+      "did": "Customer service email: support@ addresses made at all five website addresses and passed on to your inbox, a contact line in the footer and under 'Common questions' on every page of the five business sites, and a support inbox check added to the end of the hourly run. Still needs the owner: an app password so Gmail can send from support@."
+    },
     {
       "time": "2026-12-02T18:24:00Z",
       "did": "Life UK Coach: a new page, 'What happens if you fail the Life in the UK test?' (the site now has 112 pages). Every fact was read on GOV.UK's guide today: rebook as many times as needed, £50 each time, booked at least 3 days ahead, no waiting time given. It leads to a free test and the Pass Pack. Advert guard from the page view count: Fair Notice sales page 10 views since the tests began (the line to act on is 13), Job Rights Check 5, no buy press; last real cost read £4.43 in all at 17:26 UTC. No browser read this run.",
@@ -3543,6 +3562,10 @@
   },
   "completed_today": [
     {
+      "text": "Customer service email: support@ addresses made at all five website addresses and passed on to your inbox, a contact line in the footer and under 'Common questions' on every page of the five business sites, and a support inbox check added to the end of the hourly run",
+      "time": "2026-12-02T18:50:00Z"
+    },
+    {
       "text": "Life UK Coach: a fourth free practice test, 24 new questions each with its own answer page (the site now has 111 pages)",
       "time": "2026-12-02T17:27:00Z"
     },
@@ -4294,5 +4317,26 @@
     "design": "Redesigned on 2 Dec 2026 to the owner's brief in Claude (02:58 UTC): dark obsidian studio look, glass top bar, emerald and cyan glow, dot grid, Space Grotesk / Inter / JetBrains Mono kept on the site itself, the businesses in a grid of glass cards with category tags and LIVE marks, and a four-step 'How the lab operates' section. Checked at phone and PC size with no sideways scrolling and no page errors. He asked for ICO registration details in the footer and privacy page: none are held, so none are shown until he gives the registration number in Claude.",
     "app": "The phone and PC app carries the lab's branding since 2 Dec 2026 (the owner's request in Claude, 02:59 UTC): named Autonomous Venture Lab, flask icon, the same dark studio look and fonts as the website, dark as the usual look. All six screens and the PIN lock were tried at phone and PC size; the saving tests and the PIN lock check passed (56 of 56). The Android app's own name in capacitor.config.json was left as it is, because changing it rebuilds that app.",
     "search_engines": "Google Search Console: https://autonomousventurelab.co.uk/ added as a property in the owner's browser on 2 Dec 2026 (ownership verified by the file already in the folder) and sitemap.xml sent in: Success, 2 pages. Bing Webmaster Tools: the site was added by hand and Bing's ownership file (BingSiteAuth.xml) put in the site folder; Bing then checked the file and the sitemap was sent in, in the owner's browser on 2 Dec 2026. Bing's import from Google was not used because it asks for a new grant of access to his Google account."
+  },
+  "customer_service": {
+    "since": "2026-12-02",
+    "asked_by": "the owner, in Claude, 2 Dec 2026, 18:32 UTC",
+    "addresses": [
+      "support@autonomousventurelab.co.uk",
+      "support@fairnoticecheck.co.uk",
+      "support@hostrulescheck.co.uk",
+      "support@jobrightscheck.co.uk",
+      "support@lifeukcoach.co.uk"
+    ],
+    "also_forwarded": [
+      "hello@fairnoticecheck.co.uk",
+      "hello@jobrightscheck.co.uk",
+      "hello@autonomousventurelab.co.uk"
+    ],
+    "forwarding": "Cloudflare Email Routing in the owner's account, switched on for all five addresses; each support@ rule showed Active on 2 Dec 2026. The inbox it goes to is never written in this repository. Routing on hostrulescheck.co.uk and lifeukcoach.co.uk was new that day and showed 'Syncing' at first.",
+    "send_mail_as": "NOT set up. Gmail needs an app password, which is the owner's to make and type (owner-steps/gmail-send-as-support.md). Until it is, a run must not reply to a customer: Gmail would send from his own address.",
+    "on_the_sites": "SUPPORT in each build script: a contact line in every footer and under every 'Common questions' heading. Venue Duty Check has no address of its own and shows the lab's. The sales pages show support@ in place of hello@.",
+    "hourly_check": "Step 5 of the hourly task. The old hourly task could not be edited, so a new one with the same words plus step 5 was made (name ends 'support inbox') and the old one switched off, kept for its history.",
+    "not_tested": "No test email was sent to the new support@ addresses on 2 Dec 2026. Cloudflare's Activity log shows whether mail is being passed on."
   }
 }

@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, about 18:50 UTC: customer service email set up on every business
+
+The owner asked for this in Claude at 18:32 UTC.
+
+- **Five support@ addresses now reach his inbox.** In his browser, in Cloudflare: Email Routing was already on for fairnoticecheck.co.uk, jobrightscheck.co.uk and autonomousventurelab.co.uk, and was switched on today for hostrulescheck.co.uk and lifeukcoach.co.uk. Each address has a rule that passes support@ on to his Gmail inbox, and each rule showed Active. The older hello@ addresses still work. No test email was sent: Cloudflare's Activity log shows what is passed on.
+- **Every page of the five business websites shows the address:** one line in the footer and one under each "Common questions" heading. Venue Duty Check has no address of its own yet, so it shows support@autonomousventurelab.co.uk. The three sales pages show support@ in place of hello@, and Life UK Coach, which had no buyer email, now has one. The links between pages were checked after the build.
+- **The hourly run now ends with a support inbox check** (step 5). When his browser is on, it looks for unread customer emails sent to the lab's addresses, answers general questions from facts on the live site only, and leaves refund requests, payment or download problems and complaints unread and lists them under "Things that need you". It never refunds, promises money back or changes an account. The old hourly task could not be edited, so a new one with the same words plus step 5 was made and the old one was switched off.
+- **Waiting for the owner:** Gmail will only send from support@ with an app password, which is his to make and type. The steps are in `owner-steps/gmail-send-as-support.md`. Until then a run does not reply to customers: it lists their emails for him.
+- **One change from what he asked:** he asked for the sender to be shown on the dashboard. This repository is public, so the sender is given as a first name or a shortened address, never the full address. The email itself stays unread in his inbox.
+- **Money:** nothing spent. Cloudflare Email Routing is free.
+
 ## 2 December 2026, about 18:30 UTC: Life UK Coach has a page on what happens if you fail the test
 
 - **New page:** https://lifeukcoach.co.uk/what-happens-if-you-fail-the-life-in-the-uk-test/ . It answers what people search for after a fail: can you take it again, what it costs and how soon. It leads to a free practice test and the Pass Pack. The home page and the "How the test works" page link to it. The site now has 112 pages.

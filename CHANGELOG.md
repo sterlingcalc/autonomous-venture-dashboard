@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, about 06:25 UTC: a "Start here" box for landlords and employers on the two home pages
+
+- **What changed:** the home page is the most opened page on Fair Notice and on Job Rights Check, and both open with words for tenants and workers, while the packs are for landlords and employers. Each home page now has one short box under the opening lines: "Landlord? Start here" and "Employer? Start here". It links to one free guide written for them, the free sample letter and the sales page. The checkers stay where they were, and the two sales pages were not touched, so the advert tests stay clean.
+- **Figures before the change** (count of 06:05 UTC): Fair Notice home page 41 views, sales page 24, sample 0, buy 0. Job Rights Check home page 52 views, sales page 14, sample 0, buy 0. The 7 December review judges it.
+- **Checked:** both home pages at phone and PC size in a test browser (no sideways scrolling, the checker still starts in the first screen on a phone, the free letter button lands on the sample). Every link between our own pages works.
+- **Adverts:** no new count since 06:05 UTC, when the daily review read £0.00 spent on each test. No limit reached, nothing to pause.
+- **Money:** nothing moved. £0.00 in, £16.80 out, lab capital left £483.20.
+
 ## 2 December 2026, about 06:08 UTC: daily review (third)
 
 - **Money:** no sale yet. £0.00 in, £16.80 out (four website addresses), so profit is -£16.80. Stripe showed 0 paid orders in each lab account at 05:23 UTC. Lab capital left: £483.20.

@@ -4,6 +4,16 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, about 08:28 UTC: new Job Rights Check page on pay in lieu of notice and garden leave
+
+- **New page:** https://jobrightscheck.co.uk/pay-in-lieu-of-notice-and-garden-leave/ , for small employers. It covers when an employer can pay in lieu of notice, what to do when it is not in the contract (ask, never force), how garden leave differs, tax, an employee who asks to go early, and gross misconduct. A checker with five answers gives a free answer at once, and the "What to put in writing" part names the kit's dismissal letter and checklist. It says plainly that the kit has no separate letter for pay in lieu or garden leave.
+- **Linked from the notice period calculator:** its answer for employers now points to the new page.
+- **Checked on the day** in the owner's browser: Acas "When an employee does not have to work notice" (last updated 24 November 2025), "Pay during the notice period" (19 May 2026) and "Dismissal or redundancy" (24 November 2025), and GOV.UK's pages on giving staff notice, payment during the notice period and garden leave. Every line in quotation marks is copied from those pages. Acas and GOV.UK differ on whether benefits are owed when pay in lieu is made, and the page shows both. It also lists what they do not say.
+- **Tried** at phone size in a test browser: all five answers show, no sideways scrolling (the comparison table scrolls inside its own box). Every link between our own pages works. The site now has 91 pages.
+- **Advert guard:** read in the lab's own Google Ads account at about 08:33 UTC. Job Rights Check: shown 3 times, 1 click, £0.91. Fair Notice: shown 9 times, 0 clicks, £0.00. No buy press counted. Far below the £15 limit, so nothing was paused.
+- **Nothing is waiting on the owner.** The figures in `hq-state.json` matched the ledger.
+- **Money:** nothing moved. £0.00 in, £16.80 out, lab capital left £483.20.
+
 ## 2 December 2026, about 07:27 UTC: new Job Rights Check page on withdrawing a job offer, and the first paid advert click
 
 - **New page:** https://jobrightscheck.co.uk/withdrawing-a-job-offer/ , for small employers. It covers offers with and without conditions, when an offer becomes a contract, a bad reference, discrimination, what the applicant can do, what happens if the new starter pulls out, and what Acas says an offer letter should include. A checker with six answers gives a free answer at once, and the "What to put in writing" box names four matching files in the Six-Month Rule Kit. The page says plainly that the kit has no job offer letter and that Acas has free templates.

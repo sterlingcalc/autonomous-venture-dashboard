@@ -214,6 +214,7 @@
 <li><a href="../dress-codes-at-work-for-employers/">Dress codes at work: what a small employer can and cannot ask</a></li>
 <li><a href="../employee-not-turning-up-for-work/">Employee not turning up for work (AWOL): what a small employer should do</a></li>
 <li><a href="../withdrawing-a-job-offer/">Withdrawing a job offer: what a small employer can and cannot do</a></li>
+<li><a href="../pay-in-lieu-of-notice-and-garden-leave/">Pay in lieu of notice (PILON) and garden leave: a small employer&#x27;s guide</a></li>
 <li><a href="../disciplinary-meeting-invitation-letter/">Disciplinary meeting invitation letter: what to put in it</a></li>
 <li><a href="../probation-dismissal-letter/">Probation dismissal letter: what to put in it, and the 6-month rule</a></li>
 <li><a href="../performance-improvement-plan/">Performance improvement plan: what Acas says it should set out</a></li>
@@ -329,6 +330,7 @@ $('ngo').addEventListener('click',function(){
   }else{
     big=(w==='employer'?'The employer must give at least '+length+' of notice':'You must give at least '+length+' of notice');
     items.push('<b>Last day, by our count: '+nice(last)+'.</b> We treated the notice as starting the day after it is given, which is the rule Acas gives when the contract does not say and notice is given '+(w==='employer'?'in person':'by resigning')+'. The official pages do not say how a week is counted to the day, so check this date with Acas if it matters.');
+    if(w==='employer')items.push('<b>Would you rather they did not work it?</b> See <a href="../pay-in-lieu-of-notice-and-garden-leave/">pay in lieu of notice and garden leave</a>.');
     if(w==='employer')items.push('<b>Notice in a letter can start later.</b> Acas says written notice starts when the employee has had a reasonable amount of time to read it. Sent by registered post, that might be the day after it arrives.');
   }
   if(w==='employer'){

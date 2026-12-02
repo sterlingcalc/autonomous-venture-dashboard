@@ -564,6 +564,7 @@ ALL_PAGES = [
     ("dress-codes-at-work-for-employers/", "Dress codes at work: what a small employer can and cannot ask"),
     ("employee-not-turning-up-for-work/", "Employee not turning up for work (AWOL): what a small employer should do"),
     ("withdrawing-a-job-offer/", "Withdrawing a job offer: what a small employer can and cannot do"),
+    ("pay-in-lieu-of-notice-and-garden-leave/", "Pay in lieu of notice (PILON) and garden leave: a small employer's guide"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -1169,6 +1170,7 @@ $('ngo').addEventListener('click',function(){
   }else{
     big=(w==='employer'?'The employer must give at least '+length+' of notice':'You must give at least '+length+' of notice');
     items.push('<b>Last day, by our count: '+nice(last)+'.</b> We treated the notice as starting the day after it is given, which is the rule Acas gives when the contract does not say and notice is given '+(w==='employer'?'in person':'by resigning')+'. The official pages do not say how a week is counted to the day, so check this date with Acas if it matters.');
+    if(w==='employer')items.push('<b>Would you rather they did not work it?</b> See <a href="../pay-in-lieu-of-notice-and-garden-leave/">pay in lieu of notice and garden leave</a>.');
     if(w==='employer')items.push('<b>Notice in a letter can start later.</b> Acas says written notice starts when the employee has had a reasonable amount of time to read it. Sent by registered post, that might be the day after it arrives.');
   }
   if(w==='employer'){
@@ -9365,6 +9367,179 @@ guide("withdrawing-a-job-offer/",
                     f'<a href="{SRC["acas_offering_a_job"]}" rel="noopener">Offering someone a job</a> (last updated 30 June 2026); '
                     f'GOV.UK, <a href="{SRC["govuk_job_offers"]}" rel="noopener">Job offers: your rights</a>. Each read in full and checked on {JO_CHECKED}.</p>'))
 
+# ----- Guide: pay in lieu of notice and garden leave, for small employers -----
+# Facts: Acas "When an employee does not have to work notice" (last updated 24 November 2025), Acas "Pay during the
+# notice period" (last updated 19 May 2026), Acas "Dismissal or redundancy" in its notice periods guide (24 November
+# 2025), and GOV.UK "Making staff redundant: giving staff notice", "Handing in your notice: payment during your notice
+# period" and "Handing in your notice: garden leave", each read in full on 2 December 2026 in a real browser. Every
+# line in quotation marks is copied from those pages. The tool and the list headed "A simple order to do it in" are
+# our own summary, and the page says so.
+PL_CHECKED = "2 December 2026"
+PL_JS = """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var A={
+ clause:['ok','You may be able to insist on pay in lieu','<p>Acas says a clause in the contract might allow payment instead of working the notice, and that "depending on the wording of the clause, the employer might be able to insist on payment in lieu of notice". So read the clause word for word first.</p><p>Acas says: "The employer must give the employee full pay for their notice period." The employee stops work straight away and the contract ends straight away.</p><p>GOV.UK tells employers these payments must have tax and National Insurance deducted.</p>'],
+ noclause:['warn','You can ask, but you cannot make them','<p>Acas says: "The employer cannot force an employee to agree to payment in lieu of notice if it&#39;s not in their contract." You can ask. If the employee agrees, you must give them full pay for the notice period.</p><p>Acas says an employee could make a claim to an employment tribunal for breach of contract if they are dismissed sooner than their notice period ends.</p><p>Acas tells employers in this position: "you should get legal advice." If they say no, they can work their notice, or you can look at garden leave.</p>'],
+ garden:['ok','That is garden leave: they stay employed and paid','<p>Acas says garden leave is when an employer tells an employee not to work either part or all of their notice period, for example so they do not have access to sensitive or confidential information they could use in a new job.</p><p>Acas says: "The employee must get paid as usual during their notice period, including for any work benefits in their contract." They are still employed until the notice ends.</p><p>The Acas and GOV.UK pages do not say whether the contract must allow garden leave. Check the contract before you rely on it.</p>'],
+ early:['ok','You can agree, and you only pay for the time worked','<p>Acas says an employee can ask to leave before their notice period ends, and should get the employer&#39;s agreement in writing. It says: "If the employee leaves early, the employer only has to pay them for the time that they&#39;ve worked."</p><p>Acas says an agreement to shorten notice should be put into writing, "like in an email".</p>'],
+ gross:['warn','No notice and no pay in lieu, but only after a fair process','<p>Acas says an employee dismissed for gross misconduct "would not be entitled to the statutory notice period or any payment for it". So there is no notice to pay in lieu of.</p><p>That only holds if the dismissal itself is handled fairly. See our guide to <a href="../gross-misconduct/">gross misconduct</a> before you decide.</p>']
+};
+$('plgo').addEventListener('click',function(){
+  var a=A[$('plq').value];
+  $('plout').innerHTML='<div class="result '+a[0]+'"><div class="big">'+a[1]+'</div>'+a[2]+'<p>Our own summary of the Acas and GOV.UK pages on notice. Not legal advice.</p></div>';
+  $('plout').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+"""
+g_pl = f"""
+<h1>Pay in lieu of notice (PILON) and garden leave: a small employer's guide</h1>
+<p class="lead">Someone is leaving, and you would rather they did not work their notice. There are two ways to do that. Pay in lieu of notice ends the job today and pays the notice as money. Garden leave keeps them employed and paid, but at home. Which one you can use depends on the contract. This page sets out what Acas and GOV.UK say, with a quick checker.</p>
+<dl class="facts">
+<div><dt>Pay in lieu of notice</dt><dd>The job ends straight away, with full pay for the notice</dd></div>
+<div><dt>Not in the contract?</dt><dd>You can ask, but you cannot force it</dd></div>
+<div><dt>Garden leave</dt><dd>Still employed, paid as usual, not working</dd></div>
+<div><dt>Tax</dt><dd>Tax and National Insurance come off pay in lieu</dd></div>
+</dl>
+
+<div class="card" id="pl-tool">
+<h2 style="margin-top:0">Which one fits?</h2>
+<label for="plq">What is the position?</label>
+<select id="plq">
+<option value="clause">I want them to go today, and the contract has a pay in lieu clause</option>
+<option value="noclause">I want them to go today, and the contract says nothing about pay in lieu</option>
+<option value="garden">I want them to stay away from work until their notice ends</option>
+<option value="early">The employee has asked to leave before their notice ends</option>
+<option value="gross">I am dismissing for gross misconduct</option>
+</select>
+<button id="plgo" type="button">Show me</button>
+<div id="plout" aria-live="polite"></div>
+</div>
+
+<h2>The three ways someone might not work their notice</h2>
+<p>Acas says that instead of working their notice period, an employee may:</p>
+<ul>
+<li>ask to leave during their notice period</li>
+<li>be offered payment in lieu of notice (PILON)</li>
+<li>be offered garden leave</li>
+</ul>
+<p>These rules are for people with the legal status of employee. Acas says someone is not likely to be an employee if they are an agency worker, a casual worker or on a zero-hours contract.</p>
+
+<h2>Pay in lieu of notice</h2>
+<ul>
+<li>Acas says: "A clause in an employee's contract might allow payment instead of working their notice. This is called 'payment in lieu of notice' or 'PILON'. This means they would stop working straight away."</li>
+<li><b>Whether you can insist depends on the clause.</b> Acas says: "Depending on the wording of the clause, the employer might be able to insist on payment in lieu of notice."</li>
+<li><b>Full pay.</b> Acas says: "The employer must give the employee full pay for their notice period."</li>
+<li><b>It can be agreed out loud, but write it down.</b> Acas says the employer might have written pay in lieu into the contract "or agreed it with them verbally", and that with a verbal agreement "everyone should also keep a written record".</li>
+<li><b>In a redundancy,</b> GOV.UK tells employers: "If you have included a payment in lieu of notice clause in the employment contract, you can end your staff's employment with no notice. This lets you make a payment to cover the notice period they would have worked."</li>
+</ul>
+
+<h2>If pay in lieu is not in the contract</h2>
+<ul>
+<li>Acas says: "The employer can ask the employee to agree to payment in lieu of notice."</li>
+<li>Acas says: "If the employee agrees, the employer must give them full pay for their notice period. The employer might agree to provide other contractual benefits."</li>
+<li>Acas says: "The employer cannot force an employee to agree to payment in lieu of notice if it's not in their contract."</li>
+<li><b>The risk.</b> Acas says: "An employee could make a claim to an employment tribunal for breach of contract if they're dismissed sooner than their notice period ends."</li>
+<li><b>Get advice first.</b> Acas says: "If you are an employer considering payment in lieu of notice and it's not in your employee's contract, you should get legal advice."</li>
+<li>GOV.UK tells employees the same from their side: "You can only get payment in lieu if it's in your contract or you agree to it. If you do not agree to it, you can work out your notice period."</li>
+</ul>
+
+<h2>How much to pay, and tax</h2>
+<ul>
+<li><b>The notice it covers.</b> Acas says an employer can give more notice than the legal minimum and cannot give less. Work out the notice you owe with our <a href="../notice-period-calculator/">notice period calculator</a>.</li>
+<li><b>Tax.</b> GOV.UK tells employers that payments in lieu of notice "must have tax and National Insurance deducted".</li>
+<li><b>Basic pay, and more if the contract says so.</b> On its page about making staff redundant, GOV.UK says: "When you make payments in lieu of notice, you still have to pay staff the basic pay they would have got during the notice period. You also have to pay pension, private health care insurance or other contributions if it's in the employee's contract."</li>
+<li><b>Bonuses and commission.</b> GOV.UK tells employees: "You are entitled to bonuses and commission during your notice period unless your contract states otherwise."</li>
+<li><b>Hours or pay that change each week.</b> Acas says notice pay can then be harder to work out, and that employers should get legal advice to make sure they pay the right amount.</li>
+</ul>
+
+<h2>Garden leave</h2>
+<ul>
+<li>Acas says: "Garden leave (or gardening leave) is when an employer tells an employee not to work either part or all of their notice period."</li>
+<li><b>Why employers use it.</b> Acas says: "This could be because the employer does not want the employee to have access to sensitive or confidential information they could use in a new job."</li>
+<li><b>Paid as usual.</b> Acas says: "The employee must get paid as usual during their notice period, including for any work benefits in their contract." GOV.UK says the employee will get the same pay and contractual benefits.</li>
+<li><b>Still employed.</b> Acas says: "The employee is still employed during garden leave, even though they're not working."</li>
+<li><b>It need not mean doing nothing.</b> GOV.UK describes garden leave as the employer asking the employee "not to come into work, or to work at home or another location" during the notice period.</li>
+</ul>
+
+<h2>Pay in lieu or garden leave: the difference</h2>
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Question</th><th scope="col">Pay in lieu of notice</th><th scope="col">Garden leave</th></tr></thead>
+<tbody>
+<tr><td>When the job ends</td><td>Straight away</td><td>At the end of the notice</td></tr>
+<tr><td>Is the person still your employee?</td><td>No</td><td>Yes, until the notice ends</td></tr>
+<tr><td>What you pay</td><td>Full pay for the notice period</td><td>Pay as usual, with the benefits in the contract</td></tr>
+<tr><td>Can you insist?</td><td>Only if the contract's clause allows it. Otherwise the employee must agree</td><td>The pages read do not say</td></tr>
+</tbody>
+</table></div>
+<p>The table is our own summary of the Acas lines quoted above.</p>
+
+<h2>If the employee asks to go early</h2>
+<ul>
+<li>Acas says: "The employee can ask if they can leave before their notice period ends."</li>
+<li>Acas says: "They should get agreement from their employer in writing. If the employee does not get agreement to leave early they could be in breach of contract."</li>
+<li>Acas says: "If the employee leaves early, the employer only has to pay them for the time that they've worked."</li>
+<li>Acas says employer and employee can agree to reduce the notice period if it works for both of them, and that such an agreement "should be put into writing, like in an email".</li>
+</ul>
+
+<h2>Gross misconduct</h2>
+<p>Acas says that if the employer believes the employee has done something serious enough to justify dismissing them for gross misconduct, "the employee would not be entitled to the statutory notice period or any payment for it". See <a href="../gross-misconduct/">gross misconduct: what a small employer should do</a> for the fair process that has to come first.</p>
+
+<h2>A simple order to do it in</h2>
+<p>This list is our own, drawn from the Acas and GOV.UK pages above.</p>
+<ol>
+<li>Work out the notice you owe: the legal minimum or the contract, whichever is longer.</li>
+<li>Read the contract for a pay in lieu clause and for anything on garden leave. Read the exact words.</li>
+<li>Decide what you need. If the job should end today, that is pay in lieu. If you need them kept away from customers or files but still bound by their contract, that is garden leave.</li>
+<li>No pay in lieu clause? Ask the employee, and get their yes in writing. If they say no, they can work their notice.</li>
+<li>Work out the money: full pay for the notice, less tax and National Insurance, plus whatever else the contract gives.</li>
+<li>Put it in the dismissal letter or a short letter of its own: which of the two it is, the last day of employment, what will be paid and when.</li>
+<li>Keep a copy with the contract.</li>
+</ol>
+
+{shop.writing(SITE_ID, "../", "Put it in writing: whether the employee is being paid in lieu of notice or is on garden leave, the last day of employment, what will be paid and when. If pay in lieu is not in the contract, get the employee's agreement in writing first. The kit has no separate letter for pay in lieu or garden leave. What it holds is the dismissal letter, where the notice and the last day go and where you would add those lines, and the checklist to tick through before the decision.", ["Letter: dismissal with notice", "Fair dismissal checklist to tick through before any decision", "Letter: written reasons for dismissal"])}
+
+<h2>Where the official pages differ</h2>
+<ul>
+<li><b>Benefits when you pay in lieu.</b> Acas says that with a pay in lieu clause "the contract will end straight away, so it's unlikely they'll have to provide other contractual benefits". GOV.UK's page on making staff redundant says you also have to pay pension, private health care insurance or other contributions "if it's in the employee's contract". The safe reading is ours, not theirs: check what the contract promises, and get advice if it is unclear.</li>
+</ul>
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>Whether garden leave must be in the contract.</b> Neither Acas nor GOV.UK says, on the pages read.</li>
+<li><b>No set wording.</b> They give no pay in lieu clause and no letter.</li>
+<li><b>No worked sum.</b> They do not show how to work out a payment in lieu for someone whose pay changes.</li>
+<li><b>Nothing on a new job during garden leave.</b> The pages do not say whether an employee on garden leave may start work elsewhere.</li>
+<li><b>The dates.</b> The Acas page "When an employee does not have to work notice" is marked "Last updated 24 November 2025", and "Pay during the notice period" is marked "Last updated 19 May 2026". The GOV.UK pages show no date.</li>
+</ul>
+"""
+faq_pl = [
+    ("What is pay in lieu of notice (PILON)?",
+     "Acas says a clause in an employee's contract might allow payment instead of working their notice. This is called payment in lieu of notice, or PILON, and it means the employee stops working straight away."),
+    ("Can an employer insist on pay in lieu of notice?",
+     "Acas says that, depending on the wording of the clause in the contract, the employer might be able to insist. If it is not in the contract, Acas says the employer cannot force an employee to agree to payment in lieu of notice."),
+    ("Is pay in lieu of notice taxed?",
+     "GOV.UK tells employers that payments in lieu of notice must have tax and National Insurance deducted."),
+    ("What is garden leave?",
+     "Acas says garden leave, or gardening leave, is when an employer tells an employee not to work either part or all of their notice period. The employee is still employed and must get paid as usual, including for any work benefits in their contract."),
+    ("What is the difference between garden leave and pay in lieu of notice?",
+     "With pay in lieu of notice, Acas says the employee stops work and the contract ends straight away, with full pay for the notice period. On garden leave, Acas says the employee is still employed and paid as usual until the notice ends, even though they are not working."),
+    ("Does an employer have to pay for notice after a gross misconduct dismissal?",
+     "Acas says an employee dismissed for gross misconduct would not be entitled to the statutory notice period or any payment for it."),
+    ("What if an employee wants to leave before their notice ends?",
+     "Acas says the employee can ask, and should get the employer's agreement in writing. If the employee leaves early, the employer only has to pay them for the time they have worked."),
+]
+guide("pay-in-lieu-of-notice-and-garden-leave/",
+      "Pay in lieu of notice (PILON) and garden leave: a small employer's guide",
+      "For small employers: when you can pay in lieu of notice, what to do if it is not in the contract, how garden leave differs, tax, and what to put in writing. With a quick checker.",
+      g_pl, faq_pl, [], PL_JS, checked=PL_CHECKED,
+      sources_html=(f'<p>Sources: Acas, <a href="{SRC["acas_notice_not_work"]}" rel="noopener">When an employee does not have to work notice</a> (last updated 24 November 2025), '
+                    f'<a href="{SRC["acas_notice_pay"]}" rel="noopener">Pay during the notice period</a> (last updated 19 May 2026) and '
+                    f'<a href="{SRC["acas_notice_dismissal"]}" rel="noopener">Dismissal or redundancy</a> (last updated 24 November 2025); '
+                    f'GOV.UK, <a href="{SRC["govuk_staff_notice"]}" rel="noopener">Making staff redundant: giving staff notice</a>, '
+                    f'<a href="{SRC["govuk_notice_payment"]}" rel="noopener">Handing in your notice: payment during your notice period</a> and '
+                    f'<a href="{SRC["govuk_garden_leave"]}" rel="noopener">Handing in your notice: garden leave</a>. Each read in full and checked on {PL_CHECKED}.</p>'))
+
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
 # procedures, three parts of the Acas step-by-step guide, the Acas pages about the updated Code, and four GOV.UK pages.
@@ -14798,6 +14973,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="pay-in-lieu-of-notice-and-garden-leave/"><b>Pay in lieu of notice and garden leave</b>For employers: when you can pay in lieu of notice, what to do if it is not in the contract, how garden leave differs, and tax. With a quick checker.</a>
 <a href="withdrawing-a-job-offer/"><b>Withdrawing a job offer</b>For employers: when you can take a job offer back and when it could be a breach of contract. Conditions, references, discrimination and what to put in writing. With a checker.</a>
 <a href="employee-not-turning-up-for-work/"><b>Employee not turning up for work</b>For employers: what Acas says to do when someone does not come in or is often late. Checking they are safe, pay, warnings and dismissal. With quick answers.</a>
 <a href="dress-codes-at-work-for-employers/"><b>Dress codes at work</b>What you can ask staff to wear: high heels, make-up, smart dress, religious symbols and what to do if someone complains. With a checker.</a>
@@ -14913,7 +15089,7 @@ SHOP_PATH = shop.build(SITE_ID, page, BASE, CHECKED)
 # ---------- Sitemap ----------
 urls = [""] + [p for p, _ in ALL_PAGES] + [SHOP_PATH]
 # Pages whose facts were read on a later day than CHECKED carry their own date.
-LASTMOD = {"withdrawing-a-job-offer/": "2026-12-02", "employee-not-turning-up-for-work/": "2026-12-02", "how-to-dismiss-an-employee-fairly/": "2026-12-01", "neonatal-care-leave-pay-calculator/": "2026-12-01",
+LASTMOD = {"pay-in-lieu-of-notice-and-garden-leave/": "2026-12-02", "withdrawing-a-job-offer/": "2026-12-02", "employee-not-turning-up-for-work/": "2026-12-02", "how-to-dismiss-an-employee-fairly/": "2026-12-01", "neonatal-care-leave-pay-calculator/": "2026-12-01",
            "paternity-pay-calculator/": "2026-12-01", "shared-parental-leave-pay-calculator/": "2026-12-01", "adoption-pay-leave-calculator/": "2026-12-01",
            "bereaved-partners-paternity-leave/": "2026-12-01", "unpaid-parental-leave/": "2026-12-01", "carers-leave/": "2026-12-01", "time-off-for-dependants/": "2026-12-01", "flexible-working-request/": "2026-12-01", "time-off-for-bereavement/": "2026-12-01", "zero-hours-contracts/": "2026-12-01", "written-statement-of-employment/": "2026-12-01", "right-to-be-accompanied/": "2026-12-01", "payslips-and-deductions-from-pay/": "2026-12-01", "raise-a-grievance-at-work/": "2026-12-01", "working-hours-and-rest-breaks/": "2026-12-01", "suspended-from-work/": "2026-12-01", "redundancy-rights/": "2026-12-01", "changes-to-employment-contract/": "2026-12-01", "sick-leave-and-fit-notes/": "2026-12-01", "pregnancy-at-work/": "2026-12-01", "constructive-dismissal/": "2026-12-01", "discrimination-at-work/": "2026-12-01", "bullying-and-harassment-at-work/": "2026-12-01"}
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:

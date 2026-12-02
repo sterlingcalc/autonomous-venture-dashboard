@@ -2679,6 +2679,16 @@
       "url": "https://www.gov.uk/government/publications/dress-codes-and-sex-discrimination-what-you-need-to-know",
       "name": "GOV.UK: Dress codes and sex discrimination, what you need to know",
       "page_date": "published 17 May 2018 by the Government Equalities Office; read 2 December 2026 (no withdrawn notice; GOV.UK marks it as published under the 2016 to 2019 government)"
+    },
+    "govuk_notice_payment": {
+      "url": "https://www.gov.uk/handing-in-your-notice/payment-during-your-notice-period",
+      "name": "GOV.UK: handing in your notice, payment during your notice period",
+      "page_date": "no date shown on the page; read in full 2 December 2026"
+    },
+    "govuk_garden_leave": {
+      "url": "https://www.gov.uk/handing-in-your-notice/garden-leave",
+      "name": "GOV.UK: handing in your notice, garden leave",
+      "page_date": "no date shown on the page; read in full 2 December 2026"
     }
   },
   "unfair_dismissal": {

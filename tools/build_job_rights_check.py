@@ -540,6 +540,7 @@ ALL_PAGES = [
     ("tupe-for-small-employers/", "TUPE for small employers: buying or selling a business with staff"),
     ("employing-young-workers-and-children/", "Employing school-age children and young workers: the rules for small employers"),
     ("right-to-work-checks/", "Right to work checks: what small employers must do before someone starts"),
+    ("workplace-pensions-for-small-employers/", "Workplace pensions for small employers: automatic enrolment step by step"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -6347,6 +6348,150 @@ guide("right-to-work-checks/",
                     f'<a href="{SRC["govuk_rtw_guide"]}" rel="noopener">employer\'s guide to right to work checks</a> (1 October 2026) and '
                     f'<a href="{SRC["govuk_rtw_code"]}" rel="noopener">code of practice on preventing illegal working</a> (in force 1 October 2026). Checked on {RW_CHECKED}.</p>'))
 
+# ----- Guide: workplace pensions and automatic enrolment for small employers -----
+# Facts: GOV.UK "Set up and manage a workplace pension scheme" (three parts) and six pages of The Pensions Regulator,
+# read on 2 December 2026. The two tools' counting is our own, and the pages say so.
+WP_CHECKED = "2 December 2026"
+WP_JS = """
+(function(){
+var $=function(i){return document.getElementById(i);};
+function d(v){return new Date(v+'T00:00:00Z');}
+function nice(x){return x.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});}
+function addM(x,n){var y=new Date(x.getTime()),day=y.getUTCDate();y.setUTCDate(1);y.setUTCMonth(y.getUTCMonth()+n);var last=new Date(Date.UTC(y.getUTCFullYear(),y.getUTCMonth()+1,0)).getUTCDate();y.setUTCDate(Math.min(day,last));return y;}
+function addD(x,n){var y=new Date(x.getTime());y.setUTCDate(y.getUTCDate()+n);return y;}
+$('wpwho').addEventListener('click',function(){
+  var a=parseInt($('wpage').value,10),spa=$('wpspa').value,p=parseFloat($('wppay').value),out=$('wpwout');
+  if(!(a>0)||!(p>=0)){out.innerHTML='<div class="result warn"><div class="big">Please enter the age and the yearly pay.</div></div>';return;}
+  if(a>=22&&spa==='under'&&p>=10000){out.innerHTML='<div class="result"><div class="big">Put them into a pension automatically</div><ul><li>GOV.UK says you must enrol staff who are aged between 22 and the State Pension age, earn at least \\u00a310,000 a year and normally work in the UK.</li><li>Our own reading of what you entered. Check the person normally works in the UK.</li></ul></div>';}
+  else{out.innerHTML='<div class="result warn"><div class="big">Not put in automatically, but they can ask to join</div><ul><li>GOV.UK says: "All staff can request to join your pension scheme if they want to." It says you must check whether they can join and enrol them within 1 month of the request.</li><li>Our own reading of what you entered.</li></ul></div>';}
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+$('wpgo').addEventListener('click',function(){
+  var v=$('wpstart').value,out=$('wpout');
+  if(!v){out.innerHTML='<div class="result warn"><div class="big">Please enter the date.</div></div>';return;}
+  var D=d(v);
+  out.innerHTML='<div class="result"><div class="big">Declare by about '+nice(addM(D,5))+'</div><ul>'+
+   '<li>The Pensions Regulator says the declaration of compliance must be done within 5 months after your duties start date.</li>'+
+   '<li>Write to your staff about the pension within 6 weeks after the duties start date: by about <b>'+nice(addD(D,42))+'</b>, says the regulator.</li>'+
+   '<li>First re-enrolment date: <b>'+nice(addM(D,36))+'</b>. GOV.UK says it is 3 years after your first member of staff starts working for you.</li>'+
+   '<li>Our own count. The regulator\\'s letter gives your own dates: use those.</li></ul></div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+"""
+g_wp = f"""
+<h1>Workplace pensions for small employers: automatic enrolment step by step</h1>
+<p class="lead">Taking on your first member of staff starts your pension duties on day one, even for one person. This page sets out what GOV.UK and The Pensions Regulator say: who to put in, what to pay, the letters, the declaration, re-enrolment and fines. With two tools.</p>
+<dl class="facts">
+<div><dt>Starts</dt><dd>The day your first member of staff starts</dd></div>
+<div><dt>Who</dt><dd>Aged 22 to State Pension age, earning at least £10,000</dd></div>
+<div><dt>Minimum</dt><dd>8% in total, at least 3% from you</dd></div>
+<div><dt>Declaration</dt><dd>Within 5 months of the start</dd></div>
+</dl>
+
+{shop.try_line(SITE_ID, "../")}
+
+<h2>When the duties start</h2>
+<ul>
+<li>The Pensions Regulator says: "Your automatic enrolment duties start when you employ your first member of staff (duties start date)."</li>
+<li><b>Postponement.</b> The regulator says: "You can delay working out who to put into a scheme for up to three months." If you do, it says "you must write to your staff to tell them what you are doing and how automatic enrolment applies to them", within six weeks. It adds: "Postponement doesn't change your duties start date."</li>
+</ul>
+
+<h2>Who to put in</h2>
+<ul>
+<li>GOV.UK says you must enrol staff who normally work in the UK, "are aged between 22 and the State Pension age" and "earn at least £10,000 a year".</li>
+<li>GOV.UK says: "All staff can request to join your pension scheme if they want to." It says you must enrol them within 1 month of the request.</li>
+</ul>
+
+<div class="card" id="wp-who">
+<h2 style="margin-top:0">Does this person go in automatically?</h2>
+<label for="wpage">Their age</label>
+<input type="number" id="wpage" min="14" max="99" inputmode="numeric">
+<label for="wpspa">Are they under State Pension age?</label>
+<select id="wpspa"><option value="under">Yes, under State Pension age</option><option value="over">No, at or over it</option></select>
+<label for="wppay">Their pay for a year, before tax (£)</label>
+<input type="number" id="wppay" min="0" step="1" inputmode="numeric">
+<button id="wpwho" type="button">Check</button>
+<div id="wpwout" aria-live="polite"></div>
+</div>
+
+<h2>What you pay</h2>
+<ul>
+<li>The regulator says the minimum total "is set at 8% of your member of staff's earnings", and: "You, the employer, must pay at least 3% of this, but you can choose to pay more."</li>
+<li>It says: "For the 2026/27 tax year this range is between £6,240 and £50,270 a year". That is the part of pay the minimum is worked out on, under most schemes.</li>
+<li><b>Paying on time.</b> GOV.UK says contributions must reach the scheme "by the 22nd day (19th if you pay by cheque) of the next month." It says: "You may be fined if you pay late or do not pay the minimum contribution for each member of staff."</li>
+</ul>
+
+<h2>Letters, the declaration and re-enrolment</h2>
+<ul>
+<li><b>Letters.</b> The regulator says to write to each member of staff within 6 weeks after the duties start date, telling them how automatic enrolment applies to them.</li>
+<li><b>Declaration of compliance.</b> The regulator says: "You must do this within 5 months after your duties start date." It says: "You must complete your declaration by your deadline or you may be fined."</li>
+<li><b>Re-enrolment.</b> GOV.UK says: "Your re-enrolment date is 3 years after your first member of staff starts working for you". It happens every 3 years after that, with a new declaration each time.</li>
+</ul>
+
+<div class="card" id="wp-tool">
+<h2 style="margin-top:0">Work out your dates</h2>
+<label for="wpstart">The day your first member of staff started</label>
+<input type="date" id="wpstart">
+<button id="wpgo" type="button">Show the dates</button>
+<div id="wpout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+
+<h2>Staff who leave the scheme</h2>
+<ul>
+<li>GOV.UK says: "Staff can leave your pension scheme whenever they want." It says you must take them out within 1 month of their request.</li>
+<li>If they leave within the opt-out window, it says "you will have to refund their contributions within 1 month". After that, what has been paid in stays in the pension.</li>
+</ul>
+
+<h2>Fines</h2>
+<ul>
+<li>The regulator says: "The fine is fixed at £400 and must be paid within the period set out in the penalty notice."</li>
+<li>If a breach goes on, it says "you will be fined at a daily rate of £50 to £10,000."</li>
+</ul>
+
+<h2>Our own checklist</h2>
+<p>No official page gives these steps in this form. They are our own suggestions.</p>
+<ol>
+<li>Choose a scheme before your first member of staff starts.</li>
+<li>Diary the 6-week letter date, the 5-month declaration date and the 3-year re-enrolment date.</li>
+<li>Check each person's age and pay whenever they change, not only on day one.</li>
+<li>Keep a copy of every letter you send about the pension.</li>
+</ol>
+
+{shop.writing(SITE_ID, "../", "Your pension duties start on the day your first member of staff starts, and the deadlines count from then. The kit's staff tracker keeps each start date in one place, so you can add the pension dates beside them.", ["Staff start dates tracker in Excel: who is protected, and from when"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>"At least" or "over" £10,000.</b> GOV.UK says "earn at least £10,000 a year", while one regulator page says "over £10,000". Check the regulator's earnings thresholds page for a person close to the line.</li>
+<li><b>Which scheme to choose.</b> The pages list what to look for but do not recommend one.</li>
+</ul>
+"""
+faq_wp = [
+    ("When do my workplace pension duties start?",
+     "The Pensions Regulator says your automatic enrolment duties start when you employ your first member of staff. That day is your duties start date."),
+    ("Who must I put into a workplace pension?",
+     "GOV.UK says staff who normally work in the UK, are aged between 22 and the State Pension age and earn at least £10,000 a year. All staff can ask to join."),
+    ("How much must an employer pay into a workplace pension?",
+     "The Pensions Regulator says the minimum total is 8%, and the employer must pay at least 3%. For 2026/27 it is worked out on earnings between £6,240 and £50,270 a year under most schemes."),
+    ("When is the declaration of compliance due?",
+     "The Pensions Regulator says within 5 months after your duties start date, and you may be fined if you miss the deadline."),
+    ("What is the fine for not doing automatic enrolment?",
+     "The Pensions Regulator says a fixed fine of £400, and then a daily fine of £50 to £10,000 if the breach goes on."),
+]
+guide("workplace-pensions-for-small-employers/",
+      "Workplace pensions for small employers: automatic enrolment step by step",
+      "For small employers: what GOV.UK and The Pensions Regulator say about workplace pensions: when the duties start, who to enrol, the 8% minimum, postponement, the declaration within 5 months, re-enrolment every 3 years and fines. With two tools.",
+      g_wp, faq_wp, [], WP_JS, checked=WP_CHECKED,
+      sources_html=(f'<p>Sources: GOV.UK on <a href="{SRC["govuk_wp"]}" rel="noopener">setting up a workplace pension scheme</a>, '
+                    f'<a href="{SRC["govuk_wp_setup"]}" rel="noopener">how to set one up</a> and '
+                    f'<a href="{SRC["govuk_wp_manage"]}" rel="noopener">managing it</a>; The Pensions Regulator on '
+                    f'<a href="{SRC["tpr_new"]}" rel="noopener">employers who have to provide a pension</a>, '
+                    f'<a href="{SRC["tpr_contrib"]}" rel="noopener">contributions</a>, '
+                    f'<a href="{SRC["tpr_postpone"]}" rel="noopener">postponement</a>, '
+                    f'<a href="{SRC["tpr_declare"]}" rel="noopener">the declaration of compliance</a> and '
+                    f'<a href="{SRC["tpr_enforce"]}" rel="noopener">fines</a>. Checked on {WP_CHECKED}.</p>'))
+
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
 # procedures, three parts of the Acas step-by-step guide, the Acas pages about the updated Code, and four GOV.UK pages.
@@ -11779,6 +11924,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="workplace-pensions-for-small-employers/"><b>Workplace pensions for small employers</b>Automatic enrolment step by step: who to put in, the 8% minimum, letters, the declaration within 5 months, re-enrolment and fines. With two tools.</a>
 <a href="right-to-work-checks/"><b>Right to work checks</b>For small employers: the three ways to check, fines of up to £60,000, keeping records, follow-up checks and the new rules for workers since 1 October 2026. With a date tool.</a>
 <a href="employing-young-workers-and-children/"><b>Employing children and young workers</b>For small employers: ages, hours in term time and holidays, council permits, and pay and hours at 16 and 17. With a tool.</a>
 <a href="tupe-for-small-employers/"><b>TUPE for small employers</b>Buying or selling a business with staff: who transfers, consulting, the 28-day staff information and changing terms. With a tool.</a>

@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 00:15 UTC: Job Rights Check page on workplace pensions
+
+- New page for small employers: **Workplace pensions for small employers: automatic enrolment step by step** (https://jobrightscheck.co.uk/workplace-pensions-for-small-employers/).
+- Read today on GOV.UK and The Pensions Regulator's site. The page covers when the duties start, who to enrol, the 8% minimum (at least 3% from the employer), postponement, the letters, the declaration within 5 months, re-enrolment every 3 years, staff who opt out, and fines of £400 then £50 to £10,000 a day.
+- Two tools: one checks whether a person goes in automatically, and one gives the key dates from the first start date. Both say the counting is our own.
+- Our own checklist is marked as ours. Tried at phone size, with no errors.
+
 ## 2 December 2026, 00:13 UTC: upkeep
 
 - Read the three newest pages through as plain text: nothing wrong found.

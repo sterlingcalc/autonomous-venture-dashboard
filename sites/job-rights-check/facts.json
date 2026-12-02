@@ -2199,6 +2199,46 @@
       "url": "https://www.gov.uk/penalties-for-employing-illegal-workers",
       "name": "GOV.UK: Penalties for employing illegal workers",
       "page_date": "No date shown on the page; read 2 December 2026"
+    },
+    "govuk_wp": {
+      "url": "https://www.gov.uk/workplace-pensions-employers",
+      "name": "GOV.UK: Set up and manage a workplace pension scheme",
+      "page_date": "No date shown on the page; read 2 December 2026"
+    },
+    "govuk_wp_setup": {
+      "url": "https://www.gov.uk/workplace-pensions-employers/how-to-enrol-staff",
+      "name": "GOV.UK: How to set up a workplace pension scheme",
+      "page_date": "No date shown on the page; read 2 December 2026"
+    },
+    "govuk_wp_manage": {
+      "url": "https://www.gov.uk/workplace-pensions-employers/manage-your-ongoing-responsibilities",
+      "name": "GOV.UK: Manage your workplace pension scheme",
+      "page_date": "No date shown on the page; read 2 December 2026"
+    },
+    "tpr_new": {
+      "url": "https://www.thepensionsregulator.gov.uk/en/employers/new-employers/im-an-employer-who-has-to-provide-a-pension",
+      "name": "The Pensions Regulator: I'm an employer who has to provide a pension",
+      "page_date": "No date shown on the page; read 2 December 2026"
+    },
+    "tpr_contrib": {
+      "url": "https://www.thepensionsregulator.gov.uk/en/employers/new-employers/im-an-employer-who-has-to-provide-a-pension/choose-a-pension-scheme/understanding-your-costs/making-contributions-to-your-pension-scheme",
+      "name": "The Pensions Regulator: Making contributions to your pension scheme",
+      "page_date": "No date shown on the page; read 2 December 2026"
+    },
+    "tpr_postpone": {
+      "url": "https://www.thepensionsregulator.gov.uk/employers/new-employers/im-an-employer-who-has-to-provide-a-pension/work-out-who-to-put-into-a-pension/postponement",
+      "name": "The Pensions Regulator: Postponement",
+      "page_date": "Last updated 7 September 2026; read 2 December 2026"
+    },
+    "tpr_declare": {
+      "url": "https://www.thepensionsregulator.gov.uk/en/employers/new-employers/im-an-employer-who-has-to-provide-a-pension/declare-your-compliance",
+      "name": "The Pensions Regulator: Step 4. Declare your compliance",
+      "page_date": "No date shown on the page; read 2 December 2026"
+    },
+    "tpr_enforce": {
+      "url": "https://www.thepensionsregulator.gov.uk/en/employers/warnings-notices-and-payment-of-fines/how-we-enforce",
+      "name": "The Pensions Regulator: How we enforce",
+      "page_date": "Last updated 25 November 2026; read 2 December 2026"
     }
   },
   "unfair_dismissal": {

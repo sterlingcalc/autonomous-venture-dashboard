@@ -736,6 +736,11 @@ SRC_FEES = "https://www.gov.uk/guidance/fees-you-can-charge-as-part-of-a-tenancy
 SRC_SEL_LIC = "https://www.gov.uk/government/publications/selective-licensing-in-the-private-rented-sector-a-guide-for-local-authorities/selective-licensing-in-the-private-rented-sector-a-guide-for-local-authorities"  # read 2 December 2026 (updated 16 December 2024)
 SRC_CIVPEN = "https://www.gov.uk/government/publications/civil-penalties-under-the-renters-rights-act-2025-and-other-housing-legislation/civil-penalties-under-the-renters-rights-act-2025-and-other-housing-legislation"  # read 2 December 2026 (published 13 November 2025)
 SRC_BANNING = "https://www.gov.uk/government/publications/banning-order-offences-under-the-housing-and-planning-act-2016/banning-order-offences-under-the-housing-and-planning-act-2016"  # read 2 December 2026 (published 13 November 2025)
+SRC_EV_STD = "https://www.gov.uk/evicting-tenants/standard-possession-orders"  # read 2 December 2026
+SRC_EV_HEAR = "https://www.gov.uk/evicting-tenants/possession-hearings-and-orders"  # read 2 December 2026
+SRC_EV_WARRANT = "https://www.gov.uk/evicting-tenants/if-tenants-do-not-follow-a-possession-order"  # read 2 December 2026
+SRC_EV_NOTICE = "https://www.gov.uk/evicting-tenants/giving-notice-to-evict-tenants"  # read 2 December 2026
+SRC_EV_ACCEL = "https://www.gov.uk/evicting-tenants/accelerated-possession-orders"  # read 2 December 2026
 
 # Landlord register: the 9 regions and their 3-month sign-up windows, read from the GOV.UK guidance
 # (table "region registration periods") on the CHECKED date. Each row: region, first day, last day.
@@ -5825,6 +5830,111 @@ $('cpgo').addEventListener('click',function(){
         "sources": [(SRC_CIVPEN, "GOV.UK: Civil penalties under the Renters' Rights Act 2025 and other housing legislation"),
                     (SRC_BANNING, "GOV.UK: Banning order offences under the Housing and Planning Act 2016")],
     },
+    {
+        "path": "possession-order-court-and-bailiffs/",
+        "short": "Court and bailiffs",
+        "card": "After the notice runs out: applying for a possession order (N5 and N119), the hearing, outright and suspended orders, a warrant of possession (£148) and bailiffs. With a form finder.",
+        "title": "Possession order, court and bailiffs: what a landlord does after the notice",
+        "desc": "For landlords in England: what GOV.UK says happens after a section 8 notice: applying for a possession order with forms N5 and N119 or Possession Claim Online, the hearing, outright and suspended orders, appeals, a warrant of possession (£148), bailiffs and High Court enforcement. With a form finder.",
+        "h1": "After the notice: the court, the order and the bailiffs",
+        "lead": "A notice does not end a tenancy by itself. If the tenant has not left when it runs out, the landlord applies to the court for a possession order, and if the tenant still does not leave, for a warrant so that bailiffs can evict. GOV.UK's guide sets out each step and the forms. This page sets out what it says, with a form finder.",
+        "checked": "2 December 2026",
+        "checked_iso": "2026-12-02",
+        "facts": [("Apply for an order", "Forms N5 and N119, or online for rent arrears"),
+                  ("After a section 8 notice", "Usually up to 12 months to apply"),
+                  ("Warrant of possession", "£148"),
+                  ("Appeal", "Within 21 days")],
+        "tool": """
+<h2>Which form do I need?</h2>
+<div class="card">
+<label for="pcsel">Where you are</label>
+<select id="pcsel">
+<option value="a">The notice has run out and the tenant is still there, for rent arrears only</option>
+<option value="b">The notice has run out and the tenant is still there, for another reason</option>
+<option value="c">The tenant did not leave by the date in an outright order</option>
+<option value="d">The tenant broke a suspended order (rent arrears or money)</option>
+<option value="e">The tenant broke a suspended order (something else)</option>
+</select>
+<button id="pcgo" type="button">Show me</button>
+</div>
+<div id="pcout" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var A={a:'<b>Possession Claim Online,</b> or forms N5 and N119 sent to your local court. GOV.UK says you can use the online service if you want your property back because your tenant owes you rent.',
+b:'<b>Forms N5 and N119,</b> posted or emailed to your local court that deals with housing possession. GOV.UK says you cannot use the online service for other kinds of standard possession claims.',
+c:'<b>Form N325</b> for a warrant of possession. GOV.UK says it will cost \\u00a3148.',
+d:'<b>Form N325A</b> for a warrant of possession (or Possession Claim Online, if the order came from there).',
+e:'<b>Form N244</b> to ask for a warrant of possession.'};
+$('pcgo').addEventListener('click',function(){
+  $('pcout').innerHTML='<div class="result"><p>'+A[$('pcsel').value]+'</p><p>Our own short summary of GOV.UK\\'s guide. Check the form on GOV.UK before you send it. Not legal advice.</p></div>';
+  $('pcout').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>Applying for a possession order</h2>
+<ul>
+<li>GOV.UK says: "If you gave your tenant a section 8 notice on or after 1 May 2026, you'll usually have up to 12 months to apply to the court to evict them."</li>
+<li>For a standard possession order it says: "Complete an N5 form and an N119 form." and "Post or email it to your local court that deals with housing possession."</li>
+<li>It says: "You can use the possession claim online service if you want to get your property back because your tenant owes you rent." It says you cannot use the online service for other kinds of standard possession claims, such as selling or a broken tenancy term.</li>
+<li>It says: "You cannot usually apply to the court for an accelerated possession order, even if you gave your tenant a valid section 21 notice before 1 May 2026." See <a href="../section-21-notice-still-valid/">old section 21 notices</a>.</li>
+</ul>
+
+<h2>The hearing and the order</h2>
+<ul>
+<li>GOV.UK says: "When you apply to the court for a possession order, there will usually be a possession hearing." The judge may make a possession order, make a money order, adjourn the hearing or dismiss the case.</li>
+<li><b>Outright order.</b> It says: "This means your tenant must leave your property before the date given in the order." It says the judge will choose the date.</li>
+<li><b>Suspended order.</b> It says the tenant can stay if they "make the payments stated in the order" and "obey any other conditions stated in the order".</li>
+<li><b>Appeal.</b> It says: "You have 21 days from the date the judge made their decision to file an appeal document at court". It gives the fee as £215.</li>
+</ul>
+
+<h2>If the tenant does not leave</h2>
+<ul>
+<li>GOV.UK says you can ask the court for a 'warrant for possession' if your tenant "does not leave the property by the date given in an outright order for possession" or "breaks the terms of a suspended order for possession".</li>
+<li>It says: "It will cost £148." and: "You will be able to apply for a warrant of possession up to 6 years after a possession order is made."</li>
+<li>It says: "the court will send your tenant an eviction notice with the date they must leave" and "A bailiff will evict your tenant on this date if they have not left."</li>
+<li>It says you can ask to transfer the case so that "a High Court enforcement officer can evict your tenant", and the transfer costs £123.</li>
+<li>It says: "A warrant can usually only be suspended if you gave notice using a 'discretionary' ground for possession."</li>
+</ul>
+
+<h2>Never do it yourself</h2>
+<ul>
+<li>GOV.UK's list of illegal eviction includes evicting a tenant without a warrant or writ for possession from the court, using someone other than a court appointed bailiff, and changing the locks. See <a href="../illegal-eviction-and-harassment-landlord/">harassment and illegal eviction</a> and <a href="../landlord-fines-and-banning-orders/">landlord fines</a>.</li>
+</ul>
+
+<h2>Our own tips</h2>
+<ul>
+<li>Keep the notice, your proof of serving it and the rent records together before you apply.</li>
+<li>Diary 12 months from the notice, so the chance to apply is not lost.</li>
+<li>Diary 21 days from the hearing, in case either side wants to appeal.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "The court will want to see the notice and how you gave it. The pack's notice record and Form 3A checklist keep that evidence in order from the start.", ["A record of how and when you gave a notice", "Checklist before you give Form 3A"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>The fee for a standard possession claim.</b> The part of the guide we read gives no figure. The accelerated route's fee (£415) is for the rare cases where it is still allowed.</li>
+<li><b>How long a tenant gets under a standard order.</b> The guide says the judge chooses the date. Its 14 days, or up to 42 days for exceptional hardship, are given for accelerated orders only.</li>
+</ul>
+""",
+        "faq": [("What forms do I need for a possession order?",
+                 "GOV.UK says to complete an N5 form and an N119 form and send them to your local court that deals with housing possession. For rent arrears you can use the possession claim online service."),
+                ("How long do I have to go to court after a section 8 notice?",
+                 "GOV.UK says that if you gave the notice on or after 1 May 2026, you'll usually have up to 12 months to apply to the court."),
+                ("How much is a warrant of possession?",
+                 "GOV.UK says it will cost £148. You can apply up to 6 years after the possession order is made."),
+                ("What is a suspended possession order?",
+                 "GOV.UK says the tenant can stay if they make the payments stated in the order and obey any other conditions in it."),
+                ("Can I change the locks once I have a possession order?",
+                 "No. GOV.UK lists changing the locks, and evicting without a warrant or writ or with anyone other than a court appointed bailiff, as illegal eviction.")],
+        "sources": [(SRC_EV_NOTICE, "GOV.UK: Evicting tenants, giving notice"),
+                    (SRC_EV_STD, "GOV.UK: Evicting tenants, standard possession orders"),
+                    (SRC_EV_ACCEL, "GOV.UK: Evicting tenants, accelerated possession orders"),
+                    (SRC_EV_HEAR, "GOV.UK: Evicting tenants, possession hearings and orders"),
+                    (SRC_EV_WARRANT, "GOV.UK: Evicting tenants, if tenants do not follow a possession order")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -6161,7 +6271,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"landlord-fines-and-banning-orders/", "selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"possession-order-court-and-bailiffs/", "landlord-fines-and-banning-orders/", "selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

@@ -4,6 +4,19 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 01:08 UTC: Fair Notice page on the court and bailiffs
+
+- New page on Fair Notice: **Possession order, court and bailiffs: what a landlord does after the notice** (https://fairnoticecheck.co.uk/possession-order-court-and-bailiffs/).
+- Every fact was read today in GOV.UK's guide "Evicting tenants in England". The page covers:
+  - usually up to 12 months to apply to court after a section 8 notice;
+  - forms N5 and N119, or Possession Claim Online for rent arrears;
+  - the hearing, and outright and suspended orders;
+  - 21 days to appeal;
+  - a warrant of possession (£148), bailiffs and High Court enforcement.
+- A form finder shows which form fits each step.
+- A planned page on the 12-month no-let period was dropped. The GOV.UK pages read do not explain it.
+- The page links to the landlord pack's sales page. It was tried at phone size.
+
 ## 2 December 2026, 01:05 UTC: Job Rights Check page on staff expenses and benefits
 
 - New page on Job Rights Check: **Staff expenses and benefits: what small employers must report to HMRC** (https://jobrightscheck.co.uk/staff-expenses-and-benefits/).

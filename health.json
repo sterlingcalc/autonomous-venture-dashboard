@@ -1,6 +1,6 @@
 {
   "_note": "Whether each venture's website is online. Written by tools/notify.mjs every 10 minutes, and only when something changes.",
-  "last_changed": "2026-12-01T12:35:39Z",
+  "last_changed": "2026-12-02T15:47:25Z",
   "sites": {
     "fair-notice": {
       "name": "Fair Notice",
@@ -21,6 +21,11 @@
       "name": "Venue Duty Check",
       "status": "online",
       "since": "2026-12-01T12:35:39Z"
+    },
+    "life-uk-coach": {
+      "name": "Life UK Coach",
+      "status": "online",
+      "since": "2026-12-02T15:47:25Z"
     }
   }
 }

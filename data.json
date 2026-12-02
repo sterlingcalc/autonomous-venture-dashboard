@@ -1,7 +1,7 @@
 {
   "ui_version": 26,
   "last_updated": "2026-12-02T16:36:00Z",
-  "total_profit_gbp": -16.8,
+  "total_profit_gbp": -21,
   "active_streams": 0,
   "working_on_now": "New on 2 December: Life UK Coach, free practice tests for the Life in the UK test. It was picked because about 201,000 people a month search for the test in the UK, against 40 to 70 for what the two packs cover. A £4.99 Pass Pack is built and waits for a Stripe account. Morning review, 2 December. No sale yet: money earned £0.00, £16.80 spent on four website addresses, lab capital left £483.20. Pages opened so far: Fair Notice 279, Job Rights Check 261, Host Rules Check 173, Venue Duty Check 23. The two sales pages have been opened 24 and 14 times, mostly by the lab's own checks as far as can be told, and the buy button has not been pressed. The two Google adverts began today: shown 4 times by 6am, no clicks, £0.00 spent, nothing to pause. Google and Bing do not yet show which searches bring people, so the main gap is visitors, not the sales pages. Today's work: new pages for three things people search for (withdrawing a job offer, pay in lieu of notice, belongings a tenant leaves behind), and a clear 'start here' box for landlords and employers on the two home pages. Each selling site needs £104.20 more profit to reach £100, so no new ventures. Nothing waits on you.",
   "completed_today": [
@@ -2905,7 +2905,7 @@
     },
     {
       "date": "2026-12-02",
-      "profit_gbp": -16.8
+      "profit_gbp": -21
     }
   ],
   "schedule": [
@@ -3213,12 +3213,12 @@
     "recent": []
   },
   "money": {
-    "updated": "2026-12-02T15:42:21Z",
+    "updated": "2026-12-02T16:40:30Z",
     "last_entry": "2026-12-02",
-    "entries": 5,
+    "entries": 6,
     "money_in_gbp": 0,
-    "money_out_gbp": 16.8,
-    "profit_gbp": -16.8,
+    "money_out_gbp": 21,
+    "profit_gbp": -21,
     "tax_paid_gbp": 0,
     "tax_pot_gbp": 0,
     "investment_percent": 0,
@@ -3239,10 +3239,10 @@
       "reinvest_percent": 10,
       "reinvested_gbp": 0,
       "pool_gbp": 500,
-      "spent_gbp": 16.8,
-      "left_gbp": 483.2,
+      "spent_gbp": 21,
+      "left_gbp": 479,
       "reserve_gbp": 200,
-      "to_use_gbp": 283.2,
+      "to_use_gbp": 279,
       "not_planned_gbp": 0,
       "plan_updated": "2026-12-01",
       "pots": [
@@ -3270,8 +3270,8 @@
           "id": "new-business",
           "name": "Starting the next business",
           "planned_gbp": 50,
-          "spent_gbp": 4.2,
-          "left_gbp": 45.8,
+          "spent_gbp": 8.4,
+          "left_gbp": 41.6,
           "why": "Keeps enough to give a third business its own address and one small test on day one, when the daily review finds an idea that passes its checks.",
           "status": "Chosen on 1 December 2026: short books sold on Amazon (Fair Notice Guides). Publishing costs nothing. Up to £20 is kept for one printed proof copy and one small Amazon advert test, only after the book is live. £4.20 spent on 1 December 2026 on hostrulescheck.co.uk for Host Rules Check (renews December 2027; keep about £5 for that).",
           "measure": "By 31 January 2027: book 1 live on Amazon as an e-book and a paperback, and at least one sale reported by Amazon. Royalties are paid about 60 days after the end of the month of the sale, so money in the ledger comes later."
@@ -3288,7 +3288,7 @@
           "measure": "Any run may move up to £100 a day from here into the advert pot, but only after an advert test has brought a sale that is in the ledger."
         }
       ],
-      "items": 4,
+      "items": 5,
       "put_in": [
         {
           "date": "2026-11-30",
@@ -3297,6 +3297,15 @@
         }
       ],
       "log": [
+        {
+          "date": "2026-12-02",
+          "venture": "life-uk-coach",
+          "name": "Life UK Coach",
+          "amount_gbp": 4.2,
+          "what": "Website address lifeukcoach.co.uk for one year. Cloudflare charged $5.30; £4.20 is what $5.30 came to last time",
+          "why": "A short address of its own for Life UK Coach, so the site is easier to trust and share, can have a hello@ email address, and can apply for adverts later.",
+          "pot": "new-business"
+        },
         {
           "date": "2026-12-02",
           "venture": "lab",
@@ -3349,8 +3358,8 @@
       "tell_hmrc_by": "2027-10-05",
       "pay_by": "2028-01-31",
       "money_in_gbp": 0,
-      "money_out_gbp": 16.8,
-      "profit_gbp": -16.8,
+      "money_out_gbp": 21,
+      "profit_gbp": -21,
       "tax_estimate_gbp": 0,
       "tax_paid_gbp": 0,
       "tax_pot_gbp": 0,
@@ -3390,8 +3399,8 @@
         "id": "life-uk-coach",
         "name": "Life UK Coach",
         "money_in_gbp": 0,
-        "money_out_gbp": 0,
-        "profit_gbp": 0
+        "money_out_gbp": 4.2,
+        "profit_gbp": -4.2
       },
       {
         "id": "lab",
@@ -3402,6 +3411,15 @@
       }
     ],
     "recent": [
+      {
+        "date": "2026-12-02",
+        "venture": "life-uk-coach",
+        "name": "Life UK Coach",
+        "type": "out",
+        "amount_gbp": 4.2,
+        "what": "Website address lifeukcoach.co.uk for one year. Cloudflare charged $5.30; £4.20 is what $5.30 came to last time",
+        "capital": true
+      },
       {
         "date": "2026-12-02",
         "venture": "lab",

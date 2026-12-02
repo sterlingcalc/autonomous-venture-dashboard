@@ -254,7 +254,7 @@ A free site about Martyn's Law (the Terrorism (Protection of Premises) Act 2025)
 
 ## Life UK Coach (the fifth website, since 2 Dec 2026)
 
-Free practice tests for the Life in the UK test, with a paid Pass Pack (£4.99 once: 7 more tests and 5 pages of revision notes). Chosen under the freedom rule from measured demand: about 201,000 UK searches a month for "life in the uk test" (2 Dec 2026). Live at https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/life-uk-coach/ until it has an address of its own (`lifeukcoach.co.uk` was free that day and has been asked for).
+Free practice tests for the Life in the UK test, with a paid Pass Pack (£4.99 once: 7 more tests and 5 pages of revision notes). Chosen under the freedom rule from measured demand: about 201,000 UK searches a month for "life in the uk test" (2 Dec 2026). Live at its own address, https://lifeukcoach.co.uk/, since 2 Dec 2026 (bought that day for £4.20 from the lab capital with the owner's yes on a decision card, renews each December; the fifth line in `connect-own-addresses.yml`). `HOST`, `SITE_PATH` and `BASE` in the build script point at it, every page carries `MOVE_JS` (a visitor on the old `github.io` address is sent on, with anything after `?` kept so a buyer's link still opens), and the build writes `404.html`, `robots.txt` and `SITE_LD` on the home page.
 
 - **Not official, and no promise of a pass.** Every page says the site is not part of the Home Office or GOV.UK, and that the real test is booked only on GOV.UK. Never write "official", "real questions", "guaranteed pass" or a pass rate for our users. No made-up reviews.
 - **The questions are the lab's own.** Each is written by the lab from facts about the five chapters of the official handbook ("Life in the United Kingdom: A Guide for New Residents", 3rd edition). Never copy a question from another practice site, from an app or from the handbook. The handbook is a paid book and had not been read line by line on 2 Dec 2026: the "About" page says how the questions were written. Check each new fact on the day against an official or well-known source, and drop any question about a thing that has changed since the handbook (found that day: the National Citizen Service).
@@ -266,7 +266,7 @@ Free practice tests for the Life in the UK test, with a paid Pass Pack (£4.99 o
 - **Page views:** counter names here use `_` in place of `/` (a question page sits two folders deep), and `tools/page-views.mjs` does the same for every site.
 - **After changing the build script, `quiz.js` or `pack.js`:** run the build, proofread a changed page as plain text, and try a test in practice mode and exam mode in a test browser, plus the unlock page with no key and a wrong key.
 - **The measure** is 31 January 2027 (see the venture in `hq-state.json`).
-- When it gets its own address, follow the last line of "Venue Duty Check" above.
+- **Still pointing at the old address (2 Dec 2026):** the Stripe pay link's after-payment address and the Stripe business website. Buyers are sent on with their key, so nothing is broken. Change both in his browser when it answers, without reading or retyping the key. The site has no hello@ email yet: make the Email Routing rule, then set `email` in the settings.
 
 
 ## Autonomous Venture Lab website and LinkedIn page (since 2 Dec 2026)

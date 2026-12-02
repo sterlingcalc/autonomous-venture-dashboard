@@ -27,6 +27,7 @@
     },
     "life-uk-coach": {
       "space": "lifeukcoach-uk",
+      "address": "https://lifeukcoach.co.uk/",
       "sales_page": "pass-pack",
       "pack_settings": "life-uk-coach.config.json",
       "presses": {

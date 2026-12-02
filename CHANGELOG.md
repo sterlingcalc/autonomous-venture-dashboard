@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, about 17:00 UTC: Life UK Coach has its own address, lifeukcoach.co.uk
+
+- **Bought:** lifeukcoach.co.uk, in Cloudflare, after the owner said yes on a decision card. Cloudflare charged $5.30 for the first year, logged as £4.20 like the other addresses. It renews each December at about the same price.
+- **Money:** paid from the lab capital, "new business" pot: £41.60 left in the pot, £479.00 of the lab capital left. Total spent so far £21.00, money in £0.00.
+- **The site moved:** every page is now at https://lifeukcoach.co.uk/. Anyone who opens the old free address is sent on to the same page, and a buyer's link to the Pass Pack keeps working. The site also has its own "page not found" page and tells search engines its name and its page list.
+- **Still to do when the owner's browser answers:** add the address to Google Search Console and Bing, make a hello@ email address for buyers, and change the after-payment address in Stripe to the new one.
+
 ## 2 December 2026, about 16:36 UTC: the Life UK Coach Pass Pack is now checked and counted like the other two packs
 
 - **Buying path check:** the check that runs three times a day now also tries the Pass Pack from outside: the sales page, both buy buttons, the £4.99 price, the two locked files, the page that opens the pack (shut with no key and with a wrong key) and the Stripe payment page. It buys nothing and reads no key. Run live from GitHub's machines straight after: every step passed for all three packs, and Stripe's payment page showed the Pass Pack at £4.99 with a pay button.

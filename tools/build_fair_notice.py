@@ -2480,6 +2480,7 @@ $('depgo').addEventListener('click',function(){
 <li><b>The deposit must be in order.</b> For most reasons a court only makes a possession order if a deposit you took is protected in a government-approved scheme with the required information given to the tenant, or has been returned, or a dispute about it has been settled.</li>
 <li><b>If the tenant still does not leave after a court order,</b> you can ask the court for a warrant, so that bailiffs carry out the eviction.</li>
 </ul>
+<p>Each court step, the forms and the warrant fee: <a href="../possession-order-court-and-bailiffs/">possession orders, court and bailiffs</a>.</p>
 
 <h2>Where the official pages differ</h2>
 <ul>

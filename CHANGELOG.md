@@ -4,6 +4,12 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 01:09 UTC: upkeep, links to the newest pages
+
+- Job Rights Check: the "Employing your first employee" guide now links to the five new employer pages: employment status, staff expenses and benefits, apprentices, part-time staff and agency workers.
+- Fair Notice: the "Unpaid rent: steps for landlords" guide now links to the new court and bailiffs page.
+- Both sites were rebuilt, and no link between our own pages is broken.
+
 ## 2 December 2026, 01:08 UTC: Fair Notice page on the court and bailiffs
 
 - New page on Fair Notice: **Possession order, court and bailiffs: what a landlord does after the notice** (https://fairnoticecheck.co.uk/possession-order-court-and-bailiffs/).

@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, about 20:30 UTC: Gmail can now send from every support@ address
+
+- **Done:** the owner added the five support@ addresses in Gmail with his own app password. The lab pressed each of Google's five confirm links in his browser and saw "Confirmation Success" each time. Gmail's settings show all five, and "Reply from the same address to which the message was sent" is on.
+- **What changes:** the hourly support inbox check may now reply to general questions from the matching support@ address. Refund requests, payment or download problems and complaints are still left unread and listed under "Things that need you".
+- **Cleared:** the "Let Gmail send from support@" item under "Things that need you", and the same line in five Venture Guides.
+- **Learned:** in Gmail's add window the Username must be the owner's Gmail address, not the support@ address Gmail fills in. The steps page now says so. That window opens outside the tabs a run can use, so a run cannot fill it in.
+- **Not proven yet:** a real reply to a real customer.
+
 ## 2 December 2026, about 20:30 UTC: Life UK Coach has a fifth free practice test
 
 - **New free test:** https://lifeukcoach.co.uk/life-in-the-uk-practice-test-5/ . 24 new questions in the same mix as the real test, each with its own answer page. The site now has 138 pages and 120 free questions (5 of the 10 free tests planned).

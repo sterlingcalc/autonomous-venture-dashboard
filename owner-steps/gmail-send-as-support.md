@@ -33,3 +33,5 @@ For each one:
 ## Then
 
 In the same Gmail settings, under "When replying to a message", choose "Reply from the same address the message was sent to". Then press "Mark as done" in the app. From the next hourly run, general questions are answered from the right support@ address.
+
+**Done on 2 December 2026.** All five addresses are added and confirmed. If one ever has to be added again: in Gmail's window the Username must be your own Gmail address. Gmail fills in the support@ address there by itself, and that gives "Authentication error".

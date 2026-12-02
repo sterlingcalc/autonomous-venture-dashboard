@@ -542,14 +542,7 @@
     "WAITING until 2 January 2027: Life UK Coach, read GOV.UK's Life in the UK test pages again (price, pass mark, booking, exemptions, any new handbook) and change CHECKED and the pages.",
     "WAITING until 31 January 2027: Life UK Coach, the measure: are pages listed by Google and are tests being opened? Under 300 page views from people in January means stop adding questions."
   ],
-  "needs_input": [
-    {
-      "id": "gmail-send-as-support-2026-12-02",
-      "title": "Let Gmail send from the support@ addresses (about 10 minutes)",
-      "detail": "Fair Notice's support@ is set up and confirmed (2 Dec 2026, 20:10 UTC), and Gmail now replies from the address an email came to. Four left: Job Rights Check, Host Rules Check, Life UK Coach and Autonomous Venture Lab. For each, add the address in Gmail the same way and type the app password. Skip the confirming step: the lab presses the confirm link itself.",
-      "link": "https://github.com/sterlingcalc/autonomous-venture-dashboard/blob/main/owner-steps/gmail-send-as-support.md"
-    }
-  ],
+  "needs_input": [],
   "owner_replies": [
     {
       "time": "2026-11-30T03:08:00Z",
@@ -1157,10 +1150,22 @@
       "answer": "He asked for support@ at every active address passed on to his Gmail, 'Send mail as' in Gmail, a support@ link in the footer and questions section of every live site, and a support inbox check at the end of each hourly run: answer general questions from the live site only; never refund, promise money back, change accounts or guess policy; leave refund requests, payment or download problems and complaints unread and list them under 'Things that need you'.",
       "acted_on": true,
       "done": "All done except 'Send mail as', which needs his app password: see needs_input gmail-send-as-support-2026-12-02 and customer_service."
+    },
+    {
+      "time": "2026-12-02T20:24:47Z",
+      "from": "claude",
+      "about": "gmail-send-as-support-2026-12-02",
+      "answer": "done",
+      "acted_on": true,
+      "done": "He added the four remaining addresses in Gmail (the first earlier). The lab confirmed all five and switched on replying from the address an email came to. The needs-you item is cleared."
     }
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",
   "log": [
+    {
+      "time": "2026-12-02T20:30:00Z",
+      "did": "Customer service email finished: Gmail can now send from all five support@ addresses (the owner typed his app password, the lab pressed Google's five confirm links in his browser), and replies go out from the address an email came to. The hourly support inbox check may now reply to general questions."
+    },
     {
       "time": "2026-12-02T20:27:00Z",
       "did": "Life UK Coach: a fifth free practice test, 24 new questions, each with its own answer page (the site now has 138 pages and 120 free questions). None repeats a free or a paid question. The facts were checked today (GOV.UK for the English rule, well-known sources for the history and culture questions); one explanation was put right before publishing. Tried in a test browser in practice mode and exam mode at phone size. Read in the lab's own Google Ads account in the owner's browser at about 20:25 UTC. Both campaigns 'Eligible (Learning)', each still £35.00 for the campaign, 2 to 8 Dec 2026. Fair Notice: shown 108 times, £4.69 spent. Job Rights Check: £0.91 spent. £5.60 in all, 129 showings in all (the same cost as at 19:24 UTC). No buy press counted. Well under the £15 limit: nothing paused."
@@ -4359,7 +4364,7 @@
       "hello@autonomousventurelab.co.uk"
     ],
     "forwarding": "Cloudflare Email Routing in the owner's account, switched on for all five addresses; each support@ rule showed Active on 2 Dec 2026. The inbox it goes to is never written in this repository. Routing on hostrulescheck.co.uk and lifeukcoach.co.uk was new that day and showed 'Syncing' at first.",
-    "send_mail_as": "PARTLY set up. support@fairnoticecheck.co.uk is added and confirmed (2 Dec 2026, 20:10 UTC), so a run may reply from it. 'Reply from the same address the message was sent to' is on. The other four still wait for the owner to add them and type the app password; the lab presses each confirm link itself (the email comes from Google's Gmail team). Gmail's add window opens outside the tabs a run can use, so a run cannot fill it in.",
+    "send_mail_as": "Done, 2 Dec 2026, 20:27 UTC. The owner added all five support@ addresses in Gmail with his own app password; the lab pressed each of Google's confirm links in his browser and saw 'Confirmation Success'. Gmail's settings show all five, none marked unverified, and 'Reply from the same address to which the message was sent' is on. A run may reply from the matching support@ address. Not yet proven: a real reply to a customer.",
     "on_the_sites": "SUPPORT in each build script: a contact line in every footer and under every 'Common questions' heading. Venue Duty Check has no address of its own and shows the lab's. The sales pages show support@ in place of hello@.",
     "hourly_check": "Step 5 of the hourly task. The old hourly task could not be edited, so a new one with the same words plus step 5 was made (name ends 'support inbox') and the old one switched off, kept for its history.",
     "not_tested": "No test email was sent to the new support@ addresses on 2 Dec 2026. Cloudflare's Activity log shows whether mail is being passed on."

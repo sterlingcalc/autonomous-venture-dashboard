@@ -18,6 +18,8 @@ All money figures in GBP. Newest first.
 - **The questions are the lab's own.** None repeats a free question or one of the paid Pass Pack questions (both lists were read first). The facts were checked today: GOV.UK for the rule on proving knowledge of English, well-known sources for the history and culture questions. One explanation (when Under Milk Wood was first broadcast) was put right before publishing.
 - **Tried in a test browser** at phone size, in practice mode and in exam mode. The links between pages were checked after the build.
 - **Adverts (read in Google Ads at about 20:25 UTC):** Fair Notice shown 108 times, £4.69 spent. Job Rights Check £0.91 spent. £5.60 in all, the same as an hour ago, and no press of a buy button yet. Well under the £15 limit, so nothing was paused.
+- **Live and listed:** the new test was seen open at its own address, and the search engines were told through the usual workflow. Google was not asked by hand in Search Console this time: the owner's browser stopped answering before that step.
+- **Support inbox:** checked in the owner's browser. No unread customer emails, so nothing answered and nothing left for the owner.
 - **Money:** nothing spent this run. Money in £0.00, spent so far £21.00, lab capital left £479.00.
 
 ## 2 December 2026, about 19:25 UTC: Life UK Coach has a page on how to book the test, step by step

@@ -4,6 +4,15 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 01:26 UTC: hourly run, Job Rights Check tools now point to the kit's matching files
+
+- **Sales path, Job Rights Check.** The unfair dismissal checker is the site's most opened tool. When it gives an answer, a box under it now asks "Do you employ people?" and names the three files in the Six-Month Rule Kit (£19) that fit: the staff start dates tracker, the fair dismissal checklist and the probation review record. The notice period calculator does the same when the employer is ending the job: the dismissal letter, the written reasons letter and the fair dismissal checklist. One button leads to the sales page and one link to the free letter. Fair Notice's two checkers have had this since 1 December.
+- The free answer is unchanged and complete. The box stays hidden until the tool answers, and for Northern Ireland, an empty form, an employee who is resigning and a job too new to have notice by law.
+- Tried in a test browser at phone size and PC size: 17 checks on each, all passed.
+- Starting line for judging it: the kit's sales page had 10 views, 0 free sample presses and 0 buy presses.
+- **Advert guard.** At the newest count (00:22 UTC) the two sales pages stood at 19 and 10 views with no buy press, the same as before the adverts started. No limit is reached. Google Ads was last read at 00:24 UTC by the queue run: £0.00 spent.
+- Nothing was waiting from the owner. The buying path check of 23:27 UTC passed. Money: nothing moved. Lab capital left £487.40.
+
 ## 2 December 2026, 01:26 UTC: Fair Notice page on the name and address a landlord must give
 
 - New page on Fair Notice: **Landlord's name and address: what you must give a tenant** (https://fairnoticecheck.co.uk/landlord-name-and-address-for-tenants/).

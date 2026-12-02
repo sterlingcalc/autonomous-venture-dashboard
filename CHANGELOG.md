@@ -4,6 +4,19 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 01:28 UTC: Job Rights Check page on Access to Work
+
+- New page on Job Rights Check: **Access to Work: what the grant pays for and what an employer pays** (https://jobrightscheck.co.uk/access-to-work-for-employers/).
+- Every fact was read today in DWP's Access to Work factsheets for employers (updated 7 October 2025) and for customers (updated 5 May 2026). The page covers:
+  - who applies (the employee) and what the grant can pay for;
+  - that it does not pay for reasonable adjustments;
+  - the employer's cost share for equipment and adaptations: a nil threshold under 50 staff, £500 for 50 to 249 and £1,000 over 250, then 20% of the cost up to £10,000;
+  - no compulsory share for support workers, travel, interview support, mental health support, or someone who had worked there under 6 weeks when they first applied;
+  - the £69,260 yearly limit for 2026 to 2027, and 9 months to claim.
+- A calculator works out the employer's share. It is our own sum and says so.
+- The page links to the employer kit's sales page. It was tried at phone size.
+- Upkeep the same run: the advert guard is unchanged (Fair Notice sales page 19 views, Job Rights Check 10, no buy presses), so nothing needs pausing.
+
 ## 2 December 2026, 01:18 UTC: Fair Notice page on overcrowding
 
 - New page on Fair Notice: **Overcrowding: how many people can live in a rented home** (https://fairnoticecheck.co.uk/overcrowding-rented-home/).

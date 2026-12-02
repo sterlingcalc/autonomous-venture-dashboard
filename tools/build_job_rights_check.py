@@ -551,6 +551,7 @@ ALL_PAGES = [
     ("employing-an-apprentice/", "Employing an apprentice: pay, the agreement and funding"),
     ("staff-expenses-and-benefits/", "Staff expenses and benefits: what small employers must report to HMRC"),
     ("payrolling-benefits-from-april-2027/", "Payrolling benefits from April 2027: what small employers must do"),
+    ("access-to-work-for-employers/", "Access to Work: what the grant pays for and what an employer pays"),
     ("disciplinary-meeting-invitation-letter/", "Disciplinary meeting invitation letter: what to put in it"),
     ("probation-dismissal-letter/", "Probation dismissal letter: what to put in it, and the 6-month rule"),
     ("performance-improvement-plan/", "Performance improvement plan: what Acas says it should set out"),
@@ -7672,6 +7673,153 @@ guide("payrolling-benefits-from-april-2027/",
                     f'<a href="{SRC["govuk_mp_class1a"]}" rel="noopener">Class 1A</a>, and its older '
                     f'<a href="{SRC["govuk_payrolling"]}" rel="noopener">payrolling guidance</a>. Checked on {MP_CHECKED}.</p>'))
 
+# ----- Guide: Access to Work, for small employers -----
+# Facts: DWP's Access to Work factsheets for employers (updated 7 October 2025) and for customers (updated 5 May 2026),
+# read on 2 December 2026. The cost share sum is our own, from the employer factsheet's rules.
+ATW_CHECKED = "2 December 2026"
+ATW_JS = """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var g=function(x){return '\\u00a3'+x.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});};
+$('atwgo').addEventListener('click',function(){
+  var c=parseFloat($('atwcost').value), t=parseFloat($('atwsize').value), k=$('atwkind').value, w=$('atwweeks').value;
+  var h;
+  if(!isFinite(c)||c<=0){h='<p>Enter the approved cost in pounds.</p>';}
+  else if(k!=='eq'){h='<p><b>No compulsory cost share.</b> The factsheet says cost share applies only to special aids and equipment and to adaptations to premises or equipment.</p>';}
+  else if(w==='new'){h='<p><b>No compulsory cost share.</b> The factsheet says grants of up to 100% are given where the person had worked for you for under 6 weeks when they first applied.</p>';}
+  else{
+    var upto=Math.min(c,10000), you=upto<=t?upto:t+0.2*(upto-t);
+    you=Math.round(you*100)/100;
+    h='<p>On these figures <b>you would pay '+g(you)+'</b> and Access to Work would pay '+g(Math.round((c-you)*100)/100)+'.</p>';
+    h+='<p>Worked out as 100% up to your threshold ('+g(t)+') and 20% of the cost between the threshold and \\u00a310,000. The factsheet says any balance above \\u00a310,000 will normally be met by Access to Work.</p>';
+  }
+  h+='<p>Our own sum from DWP\\'s factsheet. Access to Work decides what it approves, and it may ask for more if the support also brings a general business benefit. Not legal advice.</p>';
+  $('atwout').innerHTML='<div class="result">'+h+'</div>';
+  $('atwout').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+"""
+g_atw = f"""
+<h1>Access to Work: what the grant pays for and what an employer pays</h1>
+<p class="lead">Access to Work is a government grant that helps disabled people start or stay in work. It can pay towards equipment, a support worker, travel and mental health support. It does not pay for the reasonable adjustments an employer must make, and for equipment and adaptations an employer may have to share the cost. This page sets out what DWP's factsheets say, with a cost share calculator.</p>
+<dl class="facts">
+<div><dt>Who applies</dt><dd>The employee</dd></div>
+<div><dt>Yearly limit</dt><dd>Up to £69,260 a grant (1 April 2026 to 31 March 2027)</dd></div>
+<div><dt>Under 50 staff</dt><dd>Nil threshold, then 20% of equipment costs up to £10,000</dd></div>
+<div><dt>Claims</dt><dd>9 months to claim for costs</dd></div>
+</dl>
+
+{shop.try_line(SITE_ID, "../")}
+
+<h2>What it is</h2>
+<ul>
+<li>DWP says: "Access to Work is a publicly funded employment support grant scheme" "that aims to support disabled people start or stay in work."</li>
+<li>It says: "Access to Work does not provide the support itself, but provides a grant" "to reimburse the agreed cost of the support that is needed."</li>
+<li>The employee applies, online on <a href="https://www.gov.uk/access-to-work" rel="noopener">GOV.UK</a> or by phone. They must "be 16 or over", "be in, or about to start, paid employment (including self-employment)", and normally live and work in England, Scotland or Wales.</li>
+</ul>
+
+<h2>What it can pay for</h2>
+<ul>
+<li>"aid and equipment in the workplace" and "adapting equipment to make it easier for them to use".</li>
+<li>"money towards any extra travel costs to and from work if they can’t use available public transport", and extra travel within work.</li>
+<li>"a wide variety of support workers", "the Access to Work Mental Health Support Service" and "other practical help at work, such as a job coach or a sign language interpreter".</li>
+<li>"an interpreter or other support at a job interview where there are difficulties in communicating".</li>
+<li>The factsheet for employees adds "disability awareness training for your colleagues" and "the cost of moving your equipment if you change location or job".</li>
+</ul>
+
+<h2>Reasonable adjustments come first</h2>
+<ul>
+<li>DWP says: "Access to Work will not pay for reasonable adjustments." "These are the changes you must legally make to support your employee to do their job."</li>
+<li>It says: "Access to Work will advise you if changes should be made as reasonable adjustments." Support can be given where someone needs support or adaptations beyond reasonable adjustments.</li>
+</ul>
+
+<h2>What the employer pays</h2>
+<ul>
+<li>DWP says: "As an employer, you may have to share the cost with Access to Work" "if the person has been working for you for more than 6 weeks when they apply."</li>
+<li>Cost share applies only to special aids and equipment and to adaptations to premises or equipment. It does not apply to self-employed people or to the Mental Health Support Service.</li>
+<li>It says: "As the employer, you will contribute 100% of costs up to the threshold level" "and 20% of the costs between the threshold and £10,000." "Any balance above £10,000 will normally be met by Access to Work."</li>
+<li>If the support also brings a general business benefit, it says a contribution will be sought on top of any compulsory cost share.</li>
+</ul>
+<div class="tablewrap">
+<table>
+<tr><th>Number of employees</th><th>Threshold</th></tr>
+<tr><td>0 to 49</td><td>Nil</td></tr>
+<tr><td>50 to 249</td><td>£500</td></tr>
+<tr><td>Over 250</td><td>£1,000</td></tr>
+</table>
+</div>
+<p>Grants of up to 100% are given for support workers, extra travel, communication support at interviews, the Mental Health Support Service, self-employed people, and people who had worked for you for under 6 weeks when they first applied.</p>
+
+<div class="card" id="atw-tool">
+<h2 style="margin-top:0">What would my business pay?</h2>
+<label for="atwkind">The support</label>
+<select id="atwkind">
+<option value="eq">Special equipment, or adapting the premises or equipment</option>
+<option value="other">A support worker, travel, interview support or mental health support</option>
+</select>
+<label for="atwsize">Your number of employees</label>
+<select id="atwsize">
+<option value="0">0 to 49</option>
+<option value="500">50 to 249</option>
+<option value="1000">Over 250</option>
+</select>
+<label for="atwweeks">When the employee first applied</label>
+<select id="atwweeks">
+<option value="long">They had worked for me for more than 6 weeks</option>
+<option value="new">They had worked for me for under 6 weeks, or had not started</option>
+</select>
+<label for="atwcost">Approved cost, in pounds</label>
+<input id="atwcost" type="number" min="0" step="1" inputmode="decimal" value="1500">
+<button id="atwgo" type="button">Work it out</button>
+<div id="atwout" aria-live="polite"></div>
+</div>
+
+<h2>Claims and renewals</h2>
+<ul>
+<li>DWP says: "Your employee has 9 months to claim for costs."</li>
+<li>The factsheet for employees says a claim must be signed by the employer or support worker, or they can email confirmation instead.</li>
+<li>It says: "Access to Work will contact your employee 12 weeks before their support is due to end."</li>
+</ul>
+
+<h2>Our own tips</h2>
+<p>These are our own suggestions, not from an official page.</p>
+<ol>
+<li>If a new starter may need support, mention Access to Work early: under 6 weeks' service there is no compulsory cost share.</li>
+<li>Agree in writing which changes are reasonable adjustments you will make yourself.</li>
+<li>Keep receipts and sign claims promptly, so the 9 months do not run out.</li>
+</ol>
+
+<p>Related: <a href="../managing-long-term-sickness-absence/">managing long-term sickness absence</a> and <a href="../sick-leave-and-fit-notes/">sick leave and fit notes</a>.</p>
+
+{shop.writing(SITE_ID, "../", "A short written plan for a new starter, with any support agreed and when it will be reviewed, keeps everyone clear. The kit's probation plan and review record have space for that.", ["Probation plan for a new starter", "Probation review record"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>The Equality Act.</b> Neither factsheet names the law behind reasonable adjustments, and we have not read it today.</li>
+<li><b>A time limit to apply.</b> We found none. The 6-week point only changes the cost share.</li>
+<li><b>How the money is paid.</b> The factsheets say the grant reimburses the agreed cost, but not who pays first or how fast it is paid.</li>
+<li><b>The limit table.</b> The employer factsheet's table stops at 2024 to 2025. The factsheet for employees, updated 5 May 2026, gives £69,260 for 2026 to 2027.</li>
+</ul>
+"""
+faq_atw = [
+    ("Who applies for Access to Work, the employer or the employee?",
+     "DWP's factsheet says your employee can apply. The factsheet for employees says they apply online or by phone, and the employer signs or confirms claims."),
+    ("Does Access to Work pay for reasonable adjustments?",
+     "No. DWP says Access to Work will not pay for reasonable adjustments, which are the changes you must legally make to support your employee to do their job."),
+    ("How much does a small employer pay towards Access to Work equipment?",
+     "For a business with 0 to 49 employees the threshold is nil, so DWP's rules mean you pay 20% of approved equipment or adaptation costs up to £10,000, if the person had worked for you for more than 6 weeks when they applied."),
+    ("What is the Access to Work limit?",
+     "DWP's factsheet for employees says a grant of up to £69,260 a year, for grants from 1 April 2026 to 31 March 2027."),
+    ("How long is there to claim Access to Work costs?",
+     "DWP says your employee has 9 months to claim for costs."),
+]
+guide("access-to-work-for-employers/",
+      "Access to Work: what the grant pays for and what an employer pays",
+      "For small employers: what DWP's Access to Work factsheets say: who applies, what the grant pays for, reasonable adjustments, the employer cost share by size (nil threshold under 50 staff, then 20% up to £10,000), the £69,260 yearly limit and 9 months to claim. With a cost share calculator.",
+      g_atw, faq_atw, [], ATW_JS, checked=ATW_CHECKED,
+      sources_html=(f'<p>Sources: DWP\'s <a href="{SRC["govuk_atw_employer"]}" rel="noopener">Access to Work factsheet for employers</a> (updated 7 October 2025) and '
+                    f'<a href="{SRC["govuk_atw_customer"]}" rel="noopener">factsheet for customers</a> (updated 5 May 2026). Checked on {ATW_CHECKED}.</p>'))
+
 # ----- Guide 17: how to dismiss an employee fairly (the steps in the Acas Code) -----
 # Facts: facts.json "fair_dismissal". Read on 1 December 2026: the Acas Code of Practice on disciplinary and grievance
 # procedures, three parts of the Acas step-by-step guide, the Acas pages about the updated Code, and four GOV.UK pages.
@@ -13104,6 +13252,7 @@ home = f"""
 <a href="probation-period-rules/"><b>Probation periods: the rules</b>What Acas says on length, reviews, extending and dismissal during probation, with a tool that shows whether a probation ends before protection from unfair dismissal begins.</a>
 <a href="probation-review-meeting-letter/"><b>Probation review meeting letter</b>For employers: what Acas says about review meetings, what to put in the invitation, bringing someone, and what to do after. With a free letter to edit.</a>
 <a href="extend-probation-period/"><b>Extending a probation period</b>For employers: when it makes sense, confirming it before the first period ends, what to agree, how long, and absence. With the kit's letter.</a>
+<a href="access-to-work-for-employers/"><b>Access to Work for employers</b>What the grant pays for, reasonable adjustments, the cost share by business size, the £69,260 limit and claims. With a calculator.</a>
 <a href="payrolling-benefits-from-april-2027/"><b>Payrolling benefits from April 2027</b>Cars, vans, fuel and medical insurance through payroll from 6 April 2027, other benefits from 2028, and what to do now. With a date finder.</a>
 <a href="staff-expenses-and-benefits/"><b>Staff expenses and benefits</b>What to report to HMRC, what is exempt, trivial benefits, the July deadlines and payrolling from April 2027. With a check.</a>
 <a href="employing-an-apprentice/"><b>Employing an apprentice</b>The apprentice rate, paid training time, the agreement and training plan, and funding for ages 16 to 24. With a pay check.</a>

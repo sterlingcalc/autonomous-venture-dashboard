@@ -746,6 +746,12 @@ SRC_OVC_PART = "https://www.legislation.gov.uk/ukpga/1985/68/part/X"  # read 2 D
 SRC_AG_REDRESS = "https://www.gov.uk/government/publications/lettings-agents-and-property-managers-redress-schemes/lettings-agents-and-property-managers-which-government-approved-redress-scheme-do-you-belong-to"  # read 2 December 2026 (updated 2 August 2018)
 SRC_AG_CMP = "https://www.gov.uk/government/publications/mandatory-client-money-protection/mandatory-client-money-protection-enforcement-guidance-for-local-authorities"  # read 2 December 2026 (published 9 May 2019)
 SRC_AG_CMP_REGS = "https://www.legislation.gov.uk/uksi/2019/386"  # read 2 December 2026 (revised text, no outstanding effects)
+SRC_LTA87_48 = "https://www.legislation.gov.uk/ukpga/1987/31/section/48"  # read 2 December 2026 (up to date to 27 November 2026)
+SRC_LTA87_47 = "https://www.legislation.gov.uk/ukpga/1987/31/section/47"  # read 2 December 2026
+SRC_LTA87_46 = "https://www.legislation.gov.uk/ukpga/1987/31/section/46"  # read 2 December 2026
+SRC_LTA85_1 = "https://www.legislation.gov.uk/ukpga/1985/70/section/1"  # read 2 December 2026 (up to date to 1 December 2026)
+SRC_LTA85_3 = "https://www.legislation.gov.uk/ukpga/1985/70/section/3"  # read 2 December 2026
+SRC_LTA85_4 = "https://www.legislation.gov.uk/ukpga/1985/70/section/4"  # read 2 December 2026
 
 # Landlord register: the 9 regions and their 3-month sign-up windows, read from the GOV.UK guidance
 # (table "region registration periods") on the CHECKED date. Each row: region, first day, last day.
@@ -6175,6 +6181,122 @@ $('aggo').addEventListener('click',function(){
                     (SRC_AG_CMP_REGS, "legislation.gov.uk: The Client Money Protection Schemes for Property Agents (Requirement to Belong to a Scheme etc.) Regulations 2019"),
                     (SRC_CIVPEN, "GOV.UK: Civil penalties under the Renters' Rights Act 2025 and other housing legislation")],
     },
+    {
+        "path": "landlord-name-and-address-for-tenants/",
+        "short": "Your name and address",
+        "card": "The address in England and Wales a landlord must give a tenant, why rent can be treated as not due without it, the 21 days to answer a request for the landlord's name, telling tenants after you buy a let home, and rent books for weekly rent. With a date finder.",
+        "title": "Landlord's name and address: what you must give a tenant (England)",
+        "desc": "For landlords in England: what the Landlord and Tenant Acts 1985 and 1987 say about giving a tenant your name and an address for notices: rent treated as not due until the address is given (section 48), 21 days to answer a written request (section 1), telling tenants when you buy a let home (section 3) and rent books for weekly rent (section 4). With a date finder.",
+        "h1": "Your name and address: what the law says a tenant must be given",
+        "lead": "Old laws that still apply to every private tenancy say a tenant must be able to find out who their landlord is and where to send notices. One of them matters for rent arrears: until a landlord gives an address in England and Wales for notices, rent is treated as not due. This page sets out what the Acts say, with a date finder for a new landlord.",
+        "checked": "2 December 2026",
+        "checked_iso": "2026-12-02",
+        "facts": [("Address for notices", "In England and Wales, by notice"),
+                  ("Without it", "Rent treated as not due until it is given"),
+                  ("Request for your name", "Answer within 21 days"),
+                  ("Weekly rent", "A rent book is needed")],
+        "tool": """
+<h2>New landlord? When must you tell the tenants?</h2>
+<div class="card">
+<label for="nadate">The day you became the landlord</label>
+<input id="nadate" type="date">
+<label for="narent">The next day rent is due after that</label>
+<input id="narent" type="date">
+<button id="nago" type="button">Work it out</button>
+</div>
+<div id="naout" aria-live="polite"></div>
+""",
+        "js": """
+(function(){
+var $=function(i){return document.getElementById(i);};
+var P=function(v){var p=v.split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));};
+var F=function(d){return d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});};
+$('nago').addEventListener('click',function(){
+  var a=$('nadate').value, r=$('narent').value, h;
+  if(!a||!r){h='<p>Enter both dates.</p>';}
+  else{
+    var A=P(a), R=P(r), M=new Date(A.getTime());
+    M.setUTCMonth(M.getUTCMonth()+2);
+    if(M.getUTCDate()!==A.getUTCDate()) M.setUTCDate(0);
+    if(R<A){h='<p>The rent day must be on or after the day you became the landlord.</p>';}
+    else{
+      var D=R>M?R:M;
+      h='<p>Give each tenant written notice of the change and your name and address <b>by '+F(D)+'</b>.</p>';
+      h+='<p>Section 3 says by the next rent day or, if that is within two months, by the end of those two months. Our own reading of the end of two months is the same date two months later.</p>';
+    }
+  }
+  h+='<p>Our own sum from section 3 of the Landlord and Tenant Act 1985. Not legal advice.</p>';
+  $('naout').innerHTML='<div class="result">'+h+'</div>';
+  $('naout').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+""",
+        "body": f"""
+<h2>An address for notices (section 48, 1987 Act)</h2>
+<ul>
+<li>The Act says a landlord "shall by notice furnish the tenant with an address in England and Wales" "at which notices (including notices in proceedings) may be served on him by the tenant."</li>
+<li>If not, "any rent, service charge or administration charge otherwise due from the tenant to the landlord" "shall (subject to subsection (3)) be treated for all purposes as not being due from the tenant to the landlord" "at any time before the landlord does comply with that subsection."</li>
+<li>It applies to premises "which consist of or include a dwelling", other than business tenancies under Part II of the Landlord and Tenant Act 1954.</li>
+</ul>
+
+<h2>Name and address on written demands (section 47, 1987 Act)</h2>
+<ul>
+<li>Any written demand to a tenant "must contain the following information, namely" "(a) the name and address of the landlord, and" an address in England and Wales for notices if that address is not in England and Wales.</li>
+<li>A "demand" means "a demand for rent or other sums payable to the landlord under the terms of the tenancy."</li>
+<li>If the information is missing, the Act treats any service charge or administration charge in the demand as not due until it is given. For rent itself, the rule that bites is section 48 above.</li>
+</ul>
+
+<h2>When a tenant asks who the landlord is (section 1, 1985 Act)</h2>
+<ul>
+<li>If a tenant makes "a written request for the landlord’s name and address" to whoever demands or last received the rent, or to the landlord's agent, "that person shall supply the tenant with a written statement of the landlord’s name and address" "within the period of 21 days beginning with the day on which he receives the request."</li>
+<li>Failing to, "without reasonable excuse", is an offence with a fine "not exceeding level 4 on the standard scale".</li>
+</ul>
+
+<h2>When you buy a home with tenants in it (section 3, 1985 Act)</h2>
+<ul>
+<li>The new landlord "shall give notice in writing of the assignment, and of his name and address, to the tenant" "not later than the next day on which rent is payable under the tenancy" "or, if that is within two months of the assignment, the end of that period of two months."</li>
+<li>Failing to, without reasonable excuse, is also an offence with a fine up to level 4 on the standard scale.</li>
+</ul>
+
+<h2>Weekly rent needs a rent book (section 4, 1985 Act)</h2>
+<ul>
+<li>"Where a tenant has a right to occupy premises as a residence in consideration of a rent payable weekly," "the landlord shall provide a rent book or other similar document for use in respect of the premises."</li>
+<li>This does not apply where the rent includes board that is a substantial part of the rent. See also <a href="../overcrowding-rented-home/">overcrowding</a>, because a rent book must state the permitted number.</li>
+</ul>
+
+<h2>Our own tips</h2>
+<ul>
+<li>Give every tenant a short signed letter with your name and an address in England and Wales for notices, and keep a copy with proof of how you gave it.</li>
+<li>Put the same name and address on every rent reminder and arrears letter.</li>
+<li>Check this before you go to court for arrears: see <a href="../rent-arrears-steps-for-landlords/">rent arrears steps</a> and <a href="../proof-of-serving-a-notice/">proof of serving a notice</a>.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "Every letter you send about rent should carry your name and an address for notices. The pack's rent and arrears letters start with a place for both, and its notice record keeps the proof.", ["Three letters, from a friendly reminder to the last one before a notice", "A record of how and when you gave a notice"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>The fines in pounds.</b> The Acts give levels on the standard scale, and we have not read the amounts on an official page today.</li>
+<li><b>A set form for the section 48 notice.</b> The section says "by notice" and gives no form.</li>
+<li><b>Changes still waiting.</b> legislation.gov.uk lists changes not yet applied to these Acts, including some from the Renters' Rights Act 2025, but none it shows as changing these sections. Its text is up to date to between 20 October and 1 December 2026, section by section.</li>
+</ul>
+""",
+        "faq": [("Does a landlord have to give the tenant an address?",
+                 "Yes. Section 48 of the Landlord and Tenant Act 1987 says the landlord shall by notice give the tenant an address in England and Wales at which notices may be served."),
+                ("Is rent due if the landlord has not given an address?",
+                 "Section 48 says rent, service charge or administration charge is treated as not due until the landlord gives that address. It becomes due once the address is given."),
+                ("How long does a landlord have to give their name and address when asked?",
+                 "Section 1 of the Landlord and Tenant Act 1985 says 21 days from the day the written request is received."),
+                ("What must I do after buying a rented home with tenants?",
+                 "Section 3 of the 1985 Act says give each tenant written notice of the change and your name and address by the next rent day, or by the end of two months if the next rent day is sooner."),
+                ("Do I need a rent book?",
+                 "Yes, if the rent is payable weekly. Section 4 of the 1985 Act says the landlord shall provide a rent book or similar document.")],
+        "sources": [(SRC_LTA87_48, "legislation.gov.uk: Landlord and Tenant Act 1987, section 48"),
+                    (SRC_LTA87_47, "legislation.gov.uk: Landlord and Tenant Act 1987, section 47"),
+                    (SRC_LTA87_46, "legislation.gov.uk: Landlord and Tenant Act 1987, section 46"),
+                    (SRC_LTA85_1, "legislation.gov.uk: Landlord and Tenant Act 1985, section 1"),
+                    (SRC_LTA85_3, "legislation.gov.uk: Landlord and Tenant Act 1985, section 3"),
+                    (SRC_LTA85_4, "legislation.gov.uk: Landlord and Tenant Act 1985, section 4")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -6511,7 +6633,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"choosing-a-letting-agent/", "overcrowding-rented-home/", "possession-order-court-and-bailiffs/", "landlord-fines-and-banning-orders/", "selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"landlord-name-and-address-for-tenants/", "choosing-a-letting-agent/", "overcrowding-rented-home/", "possession-order-court-and-bailiffs/", "landlord-fines-and-banning-orders/", "selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

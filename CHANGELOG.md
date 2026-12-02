@@ -4,6 +4,20 @@
 
 All money figures in GBP. Newest first.
 
+## 2 December 2026, 01:26 UTC: Fair Notice page on the name and address a landlord must give
+
+- New page on Fair Notice: **Landlord's name and address: what you must give a tenant** (https://fairnoticecheck.co.uk/landlord-name-and-address-for-tenants/).
+- Read today on legislation.gov.uk:
+  - Landlord and Tenant Act 1987, section 48: a landlord must give the tenant an address in England and Wales for notices, and until then rent is treated as not due;
+  - section 47: written demands must carry the landlord's name and address (the "not due" rule there is for service and administration charges);
+  - Landlord and Tenant Act 1985, section 1: 21 days to answer a tenant's written request for the landlord's name and address;
+  - section 3: a new landlord must tell the tenants by the next rent day, or the end of two months if that is later;
+  - section 4: a rent book for weekly rent.
+- A date finder works out when a new landlord must tell the tenants. It is our own sum and says so.
+- A planned repairs page was dropped, because the tenant repair request page already covers it.
+- Upkeep: the live dashboard check was started by hand. The only failed check since midnight is the weekly link check's known East Lothian page.
+- The page links to the landlord pack's sales page. It was tried at phone size.
+
 ## 2 December 2026, 01:23 UTC: Job Rights Check page on Disability Confident
 
 - New page on Job Rights Check: **Disability Confident for small employers: the 3 levels and how to join** (https://jobrightscheck.co.uk/disability-confident-for-employers/).

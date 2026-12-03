@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 3 December 2026, 13:40 UTC: Life UK Coach, a new page on the pass mark and the number of questions
+
+- **New page, live at https://lifeukcoach.co.uk/life-in-the-uk-test-pass-mark/ :** "Life in the UK test pass mark: how many questions, and how many you need right". People in the UK search for "life in the uk test pass mark" and "how many questions" about 1,600 times a month each (measured today).
+- **What it says:** 24 questions, 45 minutes, 75% or more to pass, in GOV.UK's own words. 18 right out of 24 is the lab's own sum, and the page says so. A table shows each score from 24 down to 16 and whether it passes. It also lists what GOV.UK does not say (no count of right answers, nothing on when you are told the result, no pass rate).
+- **Why it leads to a sale:** the page says to aim for 21 before paying £50, with a free practice test and the Pass Pack box.
+- **Facts:** two parts of GOV.UK's Life in the UK Test guide, read on 3 December 2026. Two lines of my own that GOV.UK did not back were taken out before it went live.
+- **Linked from** the home page and "How the test works". The site now has 272 pages. Links and the site audit (phone width included) passed.
+- **Advert guard:** read in the lab's own Google Ads account at about 13:30 UTC. Fair Notice shown 131 times, £8.12. Job Rights Check £2.11, no change. £10.23 in all, no buy press. Both under £15, so nothing was paused.
+- **Nothing new from the owner** and no open health fault.
+- **Money:** nothing in or out. Lab capital left: £479.00.
+
 ## 3 December 2026, 12:30 UTC: Life UK Coach, a new page on test centres
 
 - **New page, live at https://lifeukcoach.co.uk/life-in-the-uk-test-centres/ :** "Life in the UK test centres: how to find one and choose well". Measured today: people in the UK search for "life in the uk test centres" about 6,600 times a month, and "test centre near me" about 4,400 times. The site had no page for those words.

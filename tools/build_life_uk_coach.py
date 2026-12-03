@@ -334,7 +334,7 @@ def build():
 <li><b>Book only on GOV.UK.</b> It is the only official booking service. <a href="{GOV}" rel="noopener">Book the Life in the UK test on GOV.UK</a>.</li>
 <li><b>You are only tested on the official handbook.</b> Read it. Practice tests like ours help you check what you remember, but they do not replace the book.</li>
 </ul>
-<p><a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="life-in-the-uk-test-book/">Which book you need</a> · <a href="british-citizenship-cost/">What British citizenship costs in total</a> · <a href="who-needs-to-take-the-life-in-the-uk-test/">Who needs the test, and who does not</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="life-in-the-uk-test-centres/">Test centres: how to find and choose one</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
+<p><a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="life-in-the-uk-test-book/">Which book you need</a> · <a href="british-citizenship-cost/">What British citizenship costs in total</a> · <a href="who-needs-to-take-the-life-in-the-uk-test/">Who needs the test, and who does not</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="life-in-the-uk-test-pass-mark/">Pass mark and number of questions</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="life-in-the-uk-test-centres/">Test centres: how to find and choose one</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
 <h2>Common questions</h2>
 """ + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in faq)
     page("", "Life in the UK Test Practice 2027: free tests with explanations | Life UK Coach",
@@ -444,6 +444,8 @@ def build():
 <li>If you bring the wrong ID or refuse to have your photo taken, you cannot take the test and you do not get a refund.</li>
 </ul>
 <p><a href="../what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day, with a checklist</a>.</p>
+<h2>The pass mark</h2>
+<p>You must score 75% or more, which is 18 of the 24 questions. <a href="../life-in-the-uk-test-pass-mark/">The pass mark, with a score table</a>.</p>
 <h2>If you pass</h2>
 <p>You get a "unique reference number". You need it for your citizenship or settlement application, and the Home Office uses it to check that you passed.</p>
 <h2>If you fail</h2>
@@ -1195,6 +1197,68 @@ def build():
 </ul>"""
     page("life-in-the-uk-test-centres/", "Life in the UK Test Centres: how to find and choose one | Life UK Coach",
          "GOV.UK says there are over 30 Life in the UK test centres and you choose yours when you book. How to see them, what to check first, and the refund rules.", body, head=cen_head)
+
+    # ----- Pass mark and number of questions (added 3 Dec 2026, from two parts of GOV.UK's guide read that day) -----
+    PM_DAY = "3 December 2026"
+    pm_faq = [
+        ("What is the pass mark for the Life in the UK test?", f"GOV.UK says: \"You must score 75% or more to pass the test.\" With 24 questions, 75% is 18 right answers. Read on {PM_DAY}."),
+        ("How many questions are in the Life in the UK test?", "24. GOV.UK says you have 45 minutes to answer 24 questions."),
+        ("How many questions can I get wrong and still pass?", "Six. 18 right out of 24 is exactly 75%, which is a pass. 17 right is about 71%, which is a fail. This is our own sum from GOV.UK's 75% and 24 questions."),
+        ("How long do I get for the Life in the UK test?", "45 minutes for all 24 questions. Shared out evenly, that is a little under 2 minutes for each question."),
+        ("Is 17 out of 24 a pass?", "No. 17 out of 24 is about 71%, and GOV.UK says you must score 75% or more."),
+        ("What are the questions about?", "GOV.UK says the questions are about British traditions and customs, and that you will only be tested on information from the official Guide for New Residents."),
+    ]
+    pm_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+             "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in pm_faq]}
+    pm_head = '<script type="application/ld+json">' + json.dumps(pm_ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+    pm_rows = "\n".join(
+        f"<tr><td>{n} out of 24</td><td>{24 - n}</td><td>{round(n * 100 / 24)}%</td><td><b>{'Pass' if n >= 18 else 'Fail'}</b></td></tr>"
+        for n in range(24, 15, -1))
+    body = f"""<h1>Life in the UK test pass mark: how many questions, and how many you need right</h1>
+<p class="lead">The test has 24 questions and you have 45 minutes. GOV.UK says you must score 75% or more to pass. That is 18 right answers out of 24. Read on GOV.UK on {PM_DAY}.</p>
+<p class="note"><b>The short answer.</b> 24 questions. 45 minutes. 18 right to pass, so you can get 6 wrong. 17 right is a fail.</p>
+<h2>What GOV.UK says, in its own words</h2>
+<ul>
+<li>"You have 45 minutes to answer 24 questions" based on the Life in the UK handbook.</li>
+<li>"You must score 75% or more to pass the test."</li>
+<li>"You'll only be tested on information from the official Guide for New Residents."</li>
+</ul>
+<p>GOV.UK gives the pass mark as a percentage only. The figure of 18 is our own sum: 75% of 24 is 18.</p>
+<h2>Your score out of 24, and whether it passes</h2>
+<div class="scroll"><table>
+<tr><th>Right answers</th><th>Wrong answers</th><th>Score</th><th>Result</th></tr>
+{pm_rows}
+</table></div>
+<p>Scores are rounded to the nearest whole percent. 18 out of 24 is exactly 75%.</p>
+<h2>How much time that gives you</h2>
+<p>45 minutes for 24 questions is a little under 2 minutes for each one, if you share the time out evenly. If you finish early, use what is left to read each question again.</p>
+<h2>Why you should aim higher than 18</h2>
+<p>This part is our own advice, not GOV.UK's. On the day you get 24 questions and you cannot know which parts of the handbook they will come from. If you score 18 at home, two unlucky questions make it a fail, and GOV.UK says you pay each time you take the test. It costs £50 to book.</p>
+<ul>
+<li>Book when you score <b>21 or more</b>, several times in a row, on full tests you have not seen before.</li>
+<li>Practise with the timer on, so 45 minutes feels normal.</li>
+<li>Read the explanation for every question you got wrong. One wrong answer often shows a whole topic you have not learned yet.</li>
+</ul>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Take a free practice test and see your score out of 24</a></p>
+{pack_box("../")}
+<h2>What GOV.UK does not say</h2>
+<ul>
+<li>It does not give the pass mark as a number of right answers, only as 75%.</li>
+<li>Its guide does not describe the kinds of question you will be asked.</li>
+<li>Its guide does not say when or how you are told your result. It says that if you pass you get a "unique reference number", which you need for your citizenship or settlement application.</li>
+<li>It gives no pass rate, and we quote none.</li>
+</ul>
+<h2>Common questions</h2>
+""" + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in pm_faq) + f"""
+<p><a href="../how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="../how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="../what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
+<h2 id="sources">Official pages this guide is based on</h2>
+<p>Read on {PM_DAY}.</p>
+<ul>
+<li><a href="{GOV}" rel="noopener">Life in the UK Test: book the test, GOV.UK</a> (24 questions, 45 minutes, the £50 fee, what you are tested on)</li>
+<li><a href="{GOV}/what-happens-test" rel="noopener">What happens at the test, GOV.UK</a> (the 75% pass mark, the unique reference number, paying each time)</li>
+</ul>"""
+    page("life-in-the-uk-test-pass-mark/", "Life in the UK Test Pass Mark: 24 questions, 18 to pass | Life UK Coach",
+         "The Life in the UK test has 24 questions in 45 minutes. GOV.UK says you need 75% or more, which is 18 right. A score table and how high to aim.", body, head=pm_head)
 
     # ----- Pass Pack sales page -----
     seller = SHOPCFG.get("_seller") or {}

@@ -11,8 +11,10 @@
   if (!MB) return; // app.js shows a message when this file could not start
 
   var LIVE_BASE = "https://sterlingcalc.github.io/autonomous-venture-dashboard/";
-  var onLiveSite = location.hostname.indexOf("github.io") !== -1;
-  var BASE = onLiveSite ? "" : LIVE_BASE;
+  // The app is shown at two addresses: the old one, which also holds the figures, and the lab's own.
+  var onDataSite = location.hostname.indexOf("github.io") !== -1;
+  var onLiveSite = onDataSite || location.hostname === "app.autonomousventurelab.co.uk";
+  var BASE = onDataSite ? "" : LIVE_BASE;
   var NTFY = "https://ntfy.sh";
   var CACHE_KEY = "vt-profiles", OUTBOX_KEY = "vt-outbox", SESSION_KEY = "vt-session", TRIES_KEY = "vt-pin-tries";
   var PENDING_KEY = "vt-pending-users";

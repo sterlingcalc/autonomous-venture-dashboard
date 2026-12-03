@@ -10,7 +10,9 @@
 
   var REPO = "sterlingcalc/autonomous-venture-dashboard";
   var LIVE_BASE = "https://sterlingcalc.github.io/autonomous-venture-dashboard/";
-  var onLiveSite = location.hostname.indexOf("github.io") !== -1;
+  // The app is shown at two addresses: the old one, which also holds the figures, and the lab's own.
+  var onDataSite = location.hostname.indexOf("github.io") !== -1;
+  var onLiveSite = onDataSite || location.hostname === "app.autonomousventurelab.co.uk";
   var KEY = "vt-arthur-key";
   var $ = function (id) { return document.getElementById(id); };
   var Profiles = window.VentureProfiles || null;
@@ -96,7 +98,7 @@
   }
 
   function loadConfig() {
-    return fetch((onLiveSite ? "" : LIVE_BASE) + "arthur.config.json?t=" + Date.now())
+    return fetch((onDataSite ? "" : LIVE_BASE) + "arthur.config.json?t=" + Date.now())
       .then(function (r) { return r.json(); })
       .then(function (c) { worker = String((c && c.worker) || "").replace(/\/+$/, ""); if (!/^https:\/\//.test(worker)) worker = ""; })
       .catch(function () { worker = ""; });

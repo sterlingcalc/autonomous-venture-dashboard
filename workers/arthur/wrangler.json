@@ -11,6 +11,6 @@
     "REPO": "sterlingcalc/autonomous-venture-dashboard",
     "ARTHUR_MODEL": "gemini-3.1-flash-live-preview",
     "ARTHUR_VOICE": "Charon",
-    "ALLOWED_ORIGINS": "https://sterlingcalc.github.io,https://localhost,capacitor://localhost"
+    "ALLOWED_ORIGINS": "https://sterlingcalc.github.io,https://app.autonomousventurelab.co.uk,https://localhost,capacitor://localhost"
   }
 }

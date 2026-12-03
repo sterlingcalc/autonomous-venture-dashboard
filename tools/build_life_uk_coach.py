@@ -334,7 +334,7 @@ def build():
 <li><b>Book only on GOV.UK.</b> It is the only official booking service. <a href="{GOV}" rel="noopener">Book the Life in the UK test on GOV.UK</a>.</li>
 <li><b>You are only tested on the official handbook.</b> Read it. Practice tests like ours help you check what you remember, but they do not replace the book.</li>
 </ul>
-<p><a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
+<p><a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
 <h2>Common questions</h2>
 """ + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in faq)
     page("", "Life in the UK Test Practice 2027: free tests with explanations | Life UK Coach",
@@ -525,6 +525,67 @@ def build():
 <ul><li><a href="{GOV}" rel="noopener">Life in the UK Test, GOV.UK</a> (all three parts of the guide, read on {CHECKED})</li></ul>"""
     page("what-happens-if-you-fail-the-life-in-the-uk-test/", "What Happens If You Fail the Life in the UK Test? Retakes, cost and waiting time | Life UK Coach",
          "Failed the Life in the UK test? GOV.UK says you can rebook as many times as you need and pay £50 each time. How soon you can retake it and how to pass next time.", body)
+
+    # ----- How hard is the test (added 3 Dec 2026; GOV.UK's guide read again that day) -----
+    HARD_DAY = "3 December 2026"
+    hard_faq = [
+        ("How many questions can I get wrong and still pass?", "Six. GOV.UK says you must score 75% or more, and there are 24 questions, so you need 18 right answers."),
+        ("What is the pass rate for the Life in the UK test?", f"GOV.UK's guide to the test gives no pass rate (read on {HARD_DAY}), so we do not quote one. Figures on other websites are often old or have no source."),
+        ("Is the Life in the UK test multiple choice?", "The practice tests on this site are multiple choice, and that is how the test is widely described. GOV.UK's guide says only that you have 45 minutes to answer 24 questions based on the handbook."),
+        ("How long should I study for?", "GOV.UK does not give a time. Our own suggestion: book when you score 21 or more out of 24 on several practice tests in a row, not when you are just reaching 18."),
+        ("What if I fail?", "GOV.UK says you can rebook the test as many times as you need, and you pay each time. The test costs £50."),
+    ]
+    hard_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+               "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in hard_faq]}
+    hard_head = '<script type="application/ld+json">' + json.dumps(hard_ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+    hard_links = " · ".join(f'<a href="../life-in-the-uk-practice-test-{t}/">Test {t}</a>' for t in range(1, len(tests) + 1))
+    body = f"""<h1>How hard is the Life in the UK test?</h1>
+<p class="lead">Short answer: you can get 6 of the 24 questions wrong and still pass, and you have almost two minutes for each question. What makes it hard is the number of dates, names and small facts in the handbook. The facts from GOV.UK on this page were read on {HARD_DAY}.</p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Find out for yourself: try a free practice test</a></p>
+<h2>What GOV.UK says about the test</h2>
+<ul>
+<li>"You have 45 minutes to answer 24 questions based on the Life in the UK handbook."</li>
+<li>"You must score 75% or more to pass the test."</li>
+<li>"You'll only be tested on information from the official Guide for New Residents. You should study it to prepare for the test."</li>
+<li>"You can rebook the test as many times as you need. You'll have to pay each time." The test costs £50.</li>
+</ul>
+<h2>What those numbers mean</h2>
+<ul>
+<li><b>18 right answers is a pass.</b> 75% of 24 is 18, so you can get 6 wrong.</li>
+<li><b>Time is rarely the problem, in our view.</b> 45 minutes for 24 questions is a little under two minutes each. You either know a fact or you do not.</li>
+<li><b>A fail costs money, not your chance.</b> You can book again, but it is another £50 each time, and you must book at least 3 days ahead.</li>
+</ul>
+<h2>Is there a pass rate?</h2>
+<p>GOV.UK's guide to the test gives no pass rate and does not say how hard the test is. We do not quote one, because the figures passed around on other websites are often old or come with no source. A better guide to your own chances is your score on a full practice test.</p>
+<h2>What people find hard</h2>
+<p>This part is our own view, from writing {n_free} practice questions on the handbook's five chapters. It is not from GOV.UK.</p>
+<ul>
+<li><b>Dates and years.</b> Battles, kings and queens, Acts of Parliament and when groups of people got the vote. <a href="../study/{CHAPTERS[3][0]}/">The history chapter</a> is the longest: in our tests, {PER_TEST[3]} of the 24 questions come from it.</li>
+<li><b>Names.</b> Writers, scientists, inventors, sportspeople, composers and artists, and what each is known for.</li>
+<li><b>Things that differ across the four nations.</b> Patron saints and their days, the parliaments and assemblies, and the names of the courts.</li>
+<li><b>Small numbers.</b> Ages, how many members a body has, how often something happens.</li>
+<li><b>Questions with two right answers.</b> Some practice questions ask you to choose two. Read the question twice.</li>
+<li><b>Guessing from everyday life.</b> Living in the UK for years is not enough by itself, because the test is about the handbook, not about daily life.</li>
+</ul>
+<h2>How to make it easier</h2>
+<p>These are our own suggestions.</p>
+<ul>
+<li><b>Take one test cold.</b> It shows which chapters you already know. Free tests: {hard_links}.</li>
+<li><b>Read the handbook chapter by chapter</b>, and test yourself after each one. Our <a href="../study/">study notes</a> list the key facts for each chapter.</li>
+<li><b>Learn dates in groups</b>, not one at a time: the Romans, 1066, the Tudors, the Civil War, the two World Wars.</li>
+<li><b>Use exam mode.</b> 24 questions against a 45 minute clock, with no answers shown until the end.</li>
+<li><b>Aim higher than the pass mark.</b> Book when you score 21 or more several times in a row, so a few unlucky questions on the day do not cost you £50.</li>
+</ul>
+{pack_box("../")}
+<h2>If you need help at the test</h2>
+<p>GOV.UK says: "You can make special requests when you book your test, for example if you have a disability and need extra equipment or help accessing the centre." <a href="../how-to-book-the-life-in-the-uk-test/">How to book, step by step</a>.</p>
+<h2>Common questions</h2>
+""" + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in hard_faq) + f"""
+<p><a href="../what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail</a> · <a href="../how-the-life-in-the-uk-test-works/">How the test works</a> · <a href="../life-in-the-uk-test-questions-and-answers/">Questions and answers</a></p>
+<h2 id="sources">Official page this guide is based on</h2>
+<ul><li><a href="{GOV}" rel="noopener">Life in the UK Test, GOV.UK</a> (the booking part and the part on what happens at the test, read on {HARD_DAY})</li></ul>"""
+    page("how-hard-is-the-life-in-the-uk-test/", "How Hard Is the Life in the UK Test? Pass mark, time and what people find hard | Life UK Coach",
+         "You need 18 of 24 right in 45 minutes, so you can get 6 wrong. What GOV.UK says, what people find hard, and free practice tests to check if you are ready.", body, head=hard_head)
 
     # ----- How to book, step by step (added 2 Dec 2026, from GOV.UK's booking page only) -----
     body = f"""<h1>How to book the Life in the UK test, step by step</h1>

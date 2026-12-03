@@ -1,4 +1,4 @@
 {
   "_note": "Where the app finds Arthur's server. Written by the Publish Arthur workflow after the first publish. Empty means Arthur is not connected yet. This address is not a secret.",
-  "worker": ""
+  "worker": "https://arthur.tompemberton23.workers.dev"
 }

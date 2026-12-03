@@ -1,10 +1,14 @@
 {
   "ui_version": 30,
-  "last_updated": "2026-12-03T13:40:00Z",
+  "last_updated": "2026-12-03T14:40:00Z",
   "total_profit_gbp": -21,
   "active_streams": 0,
   "working_on_now": "Next: New business idea, measured: practice tests for the CSCS building site card ('cscs mock test' and 'cscs test practice' have 12,100 searches a month each), built on the Life UK Coach engine",
   "completed_today": [
+    {
+      "text": "Life UK Coach: new page on the test result: you are told on the day, a pass gives a reference number and not a certificate, and GOV.UK sets no end date for it. It leads to a free practice test and the Pass Pack",
+      "time": "2026-12-03T14:40:00Z"
+    },
     {
       "text": "Life UK Coach: new page on the pass mark and the number of questions (24 questions, 18 right to pass), with a score table. It leads to a free practice test and the Pass Pack",
       "time": "2026-12-03T13:40:00Z"
@@ -2847,7 +2851,7 @@
       "id": "life-uk-coach",
       "name": "Life UK Coach",
       "status": "Live",
-      "what": "Free practice tests for the Life in the UK test, which people must pass to settle in the UK or become British citizens. 272 pages: 10 full practice tests, 240 questions each with its own answer page, 5 study pages and 13 guides. A paid Pass Pack (£4.99, 7 more tests and 5 pages of revision notes) is on sale since 2 December 2026 through a Stripe pay link. https://lifeukcoach.co.uk/",
+      "what": "Free practice tests for the Life in the UK test, which people must pass to settle in the UK or become British citizens. 273 pages: 10 full practice tests, 240 questions each with its own answer page, 5 study pages and 13 guides. A paid Pass Pack (£4.99, 7 more tests and 5 pages of revision notes) is on sale since 2 December 2026 through a Stripe pay link. https://lifeukcoach.co.uk/",
       "leads": 0,
       "revenue_gbp": 0,
       "next_step": "No sale yet. 490 page views, buy button pressed 2 times with no order. The pages on what British citizenship costs and on who needs the test went live on 3 December. Next: more pages for what people search for, and practice tests for the CSCS card as a new idea.",

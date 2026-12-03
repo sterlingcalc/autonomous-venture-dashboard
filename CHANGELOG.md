@@ -4,6 +4,19 @@
 
 All money figures in GBP. Newest first.
 
+## 3 December 2026, 14:40 UTC: Life UK Coach, a new page on the test result and how long a pass lasts
+
+- **New page, live at https://lifeukcoach.co.uk/life-in-the-uk-test-result/ :** "Life in the UK test result: when you get it, the reference number, and how long a pass lasts". One page for four things people search for in the UK each month (measured today): "life in the uk test result" 1,000, "how long is the life in the uk test valid" 720, "validity" 880 and "certificate" 720.
+- **What it says:** you are told on the day whether you passed, and an email with your unique reference number follows. A pass since 17 December 2019 gives that number, not a paper certificate. GOV.UK gives no end date for a pass and says you do not take the test again if you have passed it before. The page also lists what the official pages do not say (how you are told, whether you see your score, no pass rate).
+- **Why it leads to a sale:** every try costs another £50, so the page sends the reader to a free practice test and the Pass Pack box.
+- **Facts:** two parts of GOV.UK's Life in the UK Test guide and the Home Office's guidance for its own staff (updated 19 December 2025), read on 3 December 2026. Only words read on the pages themselves are quoted. Read again on 2 January 2027 with the others.
+- **Also changed:** the home page and the pass mark page link to it. The site now has 273 pages.
+- **Search engines:** told through the workflow, and Google was asked to list the page in the owner's browser ("Indexing requested").
+- **Adverts (read in the lab's own Google Ads account):** Fair Notice £8.12 spent, shown 135 times; Job Rights Check £2.11, shown 29 times. The same as at 12:30 UTC. No buy press. Nothing to pause.
+- **Money:** nothing in or out. Lab capital £479.00 left.
+- **Support inbox:** no unread customer email. Nothing answered, nothing left for the owner.
+- **Next for this site:** one more measured idea is left ("life in the uk test for ilr", 590 a month). After that, measure new phrases before writing more pages.
+
 ## 3 December 2026, 13:40 UTC: Life UK Coach, a new page on the pass mark and the number of questions
 
 - **New page, live at https://lifeukcoach.co.uk/life-in-the-uk-test-pass-mark/ :** "Life in the UK test pass mark: how many questions, and how many you need right". People in the UK search for "life in the uk test pass mark" and "how many questions" about 1,600 times a month each (measured today).

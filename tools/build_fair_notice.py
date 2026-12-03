@@ -1106,6 +1106,7 @@ $('hrgo').addEventListener('click',function(){
 <p>There is one more rule for landlords who have put the rent up before. The notes on the form say the new rent date cannot be more than 6 days before the anniversary of the date you give in question 4.4. If it would be, you must wait an extra week, which makes 53 weeks in all. The form says this is to stop the date of the increase moving earlier each year.</p>
 
 <h2>Step 4: fill in Form 4A, question by question</h2>
+<p>To see a made-up form filled in, with the dates worked out, read <a href="../section-13-notice-form-4a-example/">a worked example of a section 13 notice, box by box</a>.</p>
 <p>Get the form from <a href="{SRC_FORMS}" rel="noopener">the assured tenancy forms page on GOV.UK</a>. The version we read is marked 05.26. <b>Do not change the wording:</b> GOV.UK says that if you do, the form may not be valid.</p>
 <div class="tablewrap"><table>
 <thead><tr><th>Question</th><th>What to put</th></tr></thead>
@@ -1193,6 +1194,145 @@ $('hrgo').addEventListener('click',function(){
         "sources": [(SRC_FORMS, "Form 4A: Landlord's notice proposing a new rent"),
                     (SRC_L_RENT, "Rent increases: a guide for landlords"),
                     (SRC_MR, "Apply for an open market rent determination")],
+    },
+    {
+        "path": "section-13-notice-form-4a-example/",
+        "short": "Section 13 notice: a worked example",
+        "card": "For landlords: a made-up Form 4A filled in box by box, with the start date worked out, a second example for a weekly tenancy, and the mistakes to check for before you send it.",
+        "title": "Section 13 notice (Form 4A): a worked example, box by box",
+        "desc": "A worked example of a section 13 rent increase notice in England on Form 4A. See what goes in every box, how the start date is worked out, and the mistakes to check for. Free.",
+        "h1": "Section 13 notice (Form 4A): a worked example, box by box",
+        "lead": "A section 13 notice is how a private landlord in England proposes a new rent. Since 1 May 2026 it has to be on Form 4A. This page fills in a made-up one, question by question, and shows how the start date is worked out. The people and the address are invented.",
+        "checked": "3 December 2026",
+        "checked_iso": "2026-12-03",
+        "facts": [("The form", "Form 4A (version 05.26), free on GOV.UK"),
+                  ("Notice", "At least 2 months before the new rent starts"),
+                  ("Start date in the example", "20 February 2027"),
+                  ("Price of the form", "Free on GOV.UK")],
+        "tool": "",
+        "js": "",
+        "body": f"""
+<h2>What a section 13 notice is</h2>
+<ul>
+<li>"Section 13" is section 13 of the Housing Act 1988. The top of Form 4A names it: "Housing Act 1988 section 13(2), as amended".</li>
+<li>GOV.UK calls giving the form the <b>section 13 process</b>, and says a landlord needs to follow it <b>every time</b> the rent goes up, even if the increase has already been agreed with the tenants.</li>
+<li>The form is <b>Form 4A</b>, "Landlord's notice proposing a new rent for assured tenancies in the private rented sector". It is a 9-page PDF, free from <a href="{SRC_FORMS}" rel="noopener">the assured tenancy forms page on GOV.UK</a>. You do not need to pay for the form or for a template of it.</li>
+<li>Form 4A is for <b>private renting in England</b>. GOV.UK says not to use the older Form 4 for a privately rented home: Form 4 is for social housing.</li>
+</ul>
+
+<h2>The made-up example</h2>
+<p>Everything in this example is invented, to show how the boxes and dates work.</p>
+<ul>
+<li><b>Landlord:</b> Priya Shah. She has no agent.</li>
+<li><b>Tenants:</b> Daniel Reed and Amy Reed, joint tenants.</li>
+<li><b>Home:</b> 14 Example Road, Leeds.</li>
+<li><b>Tenancy began:</b> 20 March 2025. Rent is due on the 20th of each month.</li>
+<li><b>Rent now:</b> £950 a month. It has never gone up.</li>
+<li><b>New rent she wants:</b> £995 a month.</li>
+<li><b>Bills:</b> the tenants pay council tax, water, energy and internet themselves. Nothing is included in the rent.</li>
+<li><b>When she will give the form:</b> by hand, on Monday 7 December 2026.</li>
+</ul>
+
+<h2>Working out the start date (question 4.6)</h2>
+<p>Note A at the end of Form 4A sets three tests. The date in question 4.6 has to pass all of them.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Test on the form</th><th>In this example</th></tr></thead>
+<tbody>
+<tr><td>The notice must be served at least two months before the new rent can start.</td><td>Given on 7 December 2026, so not before <b>7 February 2027</b>.</td></tr>
+<tr><td>The first rent increase cannot start until 52 weeks have passed since the tenancy began.</td><td>52 weeks after 20 March 2025 is 19 March 2026. That has long passed.</td></tr>
+<tr><td>The new rent must start at the beginning of a tenancy period.</td><td>Rent periods begin on the 20th. The first 20th on or after 7 February 2027 is <b>20 February 2027</b>.</td></tr>
+</tbody></table></div>
+<p>So the earliest date Priya can write in question 4.6 is <b>20 February 2027</b>. A later 20th would also pass. To work out your own date, use the tool on <a href="../how-to-increase-rent-form-4a/">how to put the rent up with Form 4A</a>.</p>
+<p>The official pages do not say how the two months is counted to the day. Priya has 13 days to spare, which is a sensible margin.</p>
+
+<h2>The form, box by box</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Question</th><th>What Priya writes</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td class="n">1.1</td><td>Daniel Reed and Amy Reed</td><td>The note says that for a joint tenancy you give the names of each of the tenants.</td></tr>
+<tr><td class="n">1.2</td><td>14 Example Road, Leeds, and the postcode</td><td>The address of the rented home.</td></tr>
+<tr><td class="n">2.1</td><td>Priya Shah</td><td>The landlord's name.</td></tr>
+<tr><td class="n">2.2</td><td>Her contact address</td><td>The form says it is important that the tenants can contact someone about the proposed increase.</td></tr>
+<tr><td class="n">2.3</td><td>Her phone number and email</td><td>Recommended but optional. The form says that if you give an email address, you agree that the tenant and the tribunal may use it to serve documents on you.</td></tr>
+<tr><td class="n">3.1 to 3.3</td><td>Left empty</td><td>These are for an agent, "if applicable". She has none.</td></tr>
+<tr><td class="n">4.1</td><td>£950, per month</td><td>The rent now and how often it is paid. The note says the period must be a month or less.</td></tr>
+<tr><td class="n">4.2</td><td>20 March 2025</td><td>The day the tenancy started.</td></tr>
+<tr><td class="n">4.3</td><td>Left empty</td><td>The note says to leave it blank if there has not been a rent increase since the start of the tenancy.</td></tr>
+<tr><td class="n">4.4</td><td>Left empty</td><td>It asks for the date of the first rent increase after 11 February 2003. The note says to leave it blank if there has not been one.</td></tr>
+<tr><td class="n">4.5</td><td>£995, per month</td><td>The new rent, and how often it is paid.</td></tr>
+<tr><td class="n">4.6</td><td>20 February 2027</td><td>Worked out above.</td></tr>
+<tr><td class="n">4.7</td><td>"nil" in both columns, on every line</td><td>Note B says to write either "nil" or the amount. Nothing is included in the rent here, because the tenants pay their own bills.</td></tr>
+<tr><td class="n">Signed</td><td>Her signature, her name in print and the date, 7 December 2026</td><td>The landlord or the landlord's agent signs. The form says it can be completed and signed electronically or by hand.</td></tr>
+</tbody></table></div>
+<p>She does not change any of the form's own wording. GOV.UK says that if you change the wording of a prescribed form, the form may not be valid.</p>
+
+<h2>Giving it, and keeping proof</h2>
+<ul>
+<li>Priya first reads her tenancy agreement. The form says that if the written agreement names agreed ways to serve a notice, you use one of those.</li>
+<li>Hers names none, so she uses one of the three ways the form lists: handing it to the tenant in person, leaving it at the tenant's address, or registered post. She hands it over.</li>
+<li>The form says you need to be able to show that you served the notice. She keeps a copy of the signed form and a note of the day, the time and who took it. More on this: <a href="../proof-of-serving-a-notice/">proof of serving a notice</a>.</li>
+</ul>
+
+<h2>What happens after she gives it</h2>
+<ul>
+<li>If the tenants do nothing, the form says the new rent starts on the date in question 4.6: 20 February 2027. Until then the rent is still £950.</li>
+<li>The form tells the tenants they can agree with the landlord, in writing, to change or delay the increase.</li>
+<li>It also tells them they can refer the rent to the tribunal, if they believe it is higher than the market rate or that there is another problem with the notice. The tribunal must get the application before 20 February 2027.</li>
+<li>The form says the tribunal's figure might be higher or lower than £995, but the tenants will not be required to pay more than the rent first proposed in question 4.5.</li>
+</ul>
+<p>The tenant's side is in <a href="../challenge-rent-increase/">how to challenge a rent increase</a>. What to bring if it goes that far: <a href="../rent-tribunal-landlord-evidence/">evidence for the rent tribunal</a>.</p>
+
+<h2>A second example: a weekly tenancy where the rent has gone up before</h2>
+<p>Also invented. A weekly tenancy began on Monday 6 January 2025. The rent went up once, from Monday 12 January 2026. The landlord gives Form 4A on Monday 7 December 2026.</p>
+<ul>
+<li><b>Question 4.3</b> (the most recent increase): 12 January 2026.</li>
+<li><b>Question 4.4</b> (the first increase after 11 February 2003): also 12 January 2026, because it is the only one there has been.</li>
+<li><b>Two months after the notice:</b> 7 February 2027, which is a Sunday.</li>
+<li><b>52 weeks after the last increase:</b> Monday 11 January 2027. Note A says that in most cases a further increase must be at least 52 weeks after the previous one.</li>
+<li><b>The beginning of a tenancy period:</b> the tenancy began on a Monday, so the new rent must begin on a Monday.</li>
+<li><b>Question 4.6:</b> by our count, the earliest date is <b>Monday 8 February 2027</b>, the first Monday that is at least two months after the notice.</li>
+</ul>
+<p>Question 4.4 is there for one more rule. Note A says the new rent date cannot be more than 6 days before the anniversary of the date in question 4.4. If it would be, the landlord must wait an extra week, 53 weeks in all. The form explains that this stops the date moving earlier each year, because 52 weeks is slightly less than a calendar year. In this example 8 February is after the anniversary (12 January), so the rule changes nothing.</p>
+
+<h2>Mistakes to check for before you send it</h2>
+<p>The form tells tenants they can go to the tribunal if they believe there is a problem with the notice. Its own example is a notice not given at least two months before the increase. Each line below comes from a rule on the form or on GOV.UK.</p>
+<ul>
+<li><b>The wrong form.</b> Form 4 instead of Form 4A for a privately rented home, or a letter with no form at all.</li>
+<li><b>Too little notice.</b> A start date less than two months after the tenant gets the form. If you post it, allow days for it to arrive.</li>
+<li><b>A start date in the middle of a rent period.</b> In the first example, the 1st of the month would be wrong: rent periods begin on the 20th.</li>
+<li><b>Too soon after the tenancy began or after the last increase.</b> GOV.UK says the rent can go up once a year, and not in the first year.</li>
+<li><b>A joint tenant left off</b> question 1.1.</li>
+<li><b>No signature.</b> Joint landlords each sign, or agree for one to sign for all.</li>
+<li><b>Changed wording.</b> Put anything extra in a cover letter, not on the form.</li>
+<li><b>Bills in question 4.7 that are not part of the rent.</b> The form says to leave out anything the tenant pays straight to a supplier or pays to you on top of the rent, and service charges that change with costs.</li>
+<li><b>A way of giving it that the tenancy agreement does not allow,</b> or nothing to show when the tenant got it.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "Form 4A is free and this page shows what goes in each box. What the form does not give you is a way to check your own dates and boxes before you sign, a few plain lines to send with it, or a record of the rents you compared in case the tenant goes to the tribunal.", ["Checklist for Form 4A, question by question", "Cover letter to send with Form 4A", "Market rent evidence sheet, in case the tenant goes to the tribunal"])}
+
+<h2>What this page does not cover</h2>
+<ul>
+<li>How much to put the rent up by. The official pages say what "open market rent" means, not how to work it out.</li>
+<li>Social housing, which uses Form 4, and assured agricultural occupancies, which use Form 5 or Form 5A.</li>
+<li>Wales, Scotland and Northern Ireland, which have their own rules.</li>
+<li>Your own tenancy. This is an example with invented facts, not legal advice.</li>
+</ul>
+""",
+        "faq": [("What is a section 13 notice?",
+                 "It is the notice a landlord in England gives to propose a new rent, under section 13 of the Housing Act 1988. For a privately rented home it is given on Form 4A, 'Landlord's notice proposing a new rent', at least 2 months before the new rent starts."),
+                ("Is Form 4A the same as a section 13 notice?",
+                 "For private renting in England, yes. Form 4A is the official form for the notice, and its heading names section 13(2) of the Housing Act 1988. Social housing uses Form 4 instead."),
+                ("Where can I get Form 4A, and does it cost anything?",
+                 "It is free on GOV.UK, on the assured tenancy forms page, as a 9-page PDF. The version we read is marked 05.26. The official pages name no fee for giving it."),
+                ("What date goes in question 4.6 of Form 4A?",
+                 "The day the new rent starts. The notes on the form say it must be at least two months after the notice is served, at least 52 weeks after the tenancy began, in most cases at least 52 weeks after the last increase, and the beginning of a tenancy period."),
+                ("What do I put in question 4.4 if the rent has never gone up?",
+                 "Leave it blank. The note on the form says that if there has not been an increase since 11 February 2003, you leave question 4.4 blank. Question 4.3 is also left blank if there has been no increase since the tenancy started."),
+                ("What happens if a section 13 notice has a mistake in it?",
+                 "Form 4A tells tenants they can refer the notice to the tribunal if they believe there is a problem with it, for example if it was not given at least two months before the increase. GOV.UK also says a prescribed form with changed wording may not be valid.")],
+        "sources": [(SRC_FORMS, "Form 4A: Landlord's notice proposing a new rent (version 05.26, with its notes A and B)"),
+                    (SRC_FORMS_PAGE, "Assured tenancy forms"),
+                    (SRC_L_RENT, "Rent increases: a guide for landlords")],
     },
     {
         "path": "how-to-give-form-3a-notice/",
@@ -8289,7 +8429,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"pests-in-rented-home-landlord/", "tenant-in-breathing-space-landlord/", "tenant-abandoned-property-landlord/", "tenant-refusing-access-gas-safety-check/", "belongings-left-by-tenant/", "fit-for-human-habitation-landlord/", "disabled-tenants-reasonable-adjustments/", "data-protection-fee-for-landlords/", "recover-unpaid-rent-money-claim/", "subletting-and-assignment-landlord/", "when-a-tenant-dies-landlord/", "unfair-terms-tenancy-agreement/", "landlord-name-and-address-for-tenants/", "choosing-a-letting-agent/", "overcrowding-rented-home/", "possession-order-court-and-bailiffs/", "landlord-fines-and-banning-orders/", "selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"section-13-notice-form-4a-example/", "pests-in-rented-home-landlord/", "tenant-in-breathing-space-landlord/", "tenant-abandoned-property-landlord/", "tenant-refusing-access-gas-safety-check/", "belongings-left-by-tenant/", "fit-for-human-habitation-landlord/", "disabled-tenants-reasonable-adjustments/", "data-protection-fee-for-landlords/", "recover-unpaid-rent-money-claim/", "subletting-and-assignment-landlord/", "when-a-tenant-dies-landlord/", "unfair-terms-tenancy-agreement/", "landlord-name-and-address-for-tenants/", "choosing-a-letting-agent/", "overcrowding-rented-home/", "possession-order-court-and-bailiffs/", "landlord-fines-and-banning-orders/", "selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

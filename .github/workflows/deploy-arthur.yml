@@ -6,9 +6,10 @@ name: Publish Arthur
 #  3. Publishes the server and hands it the keys that are saved as repository secrets.
 #  4. Writes the server's address into arthur.config.json, so the app can find it.
 #
-# Secrets, all saved by the owner (owner-steps/arthur-setup.md). Without the first two nothing is published
+# Secrets, all saved by the owner (owner-steps/arthur-setup.md). Without the first nothing is published
 # and the run says so. Each of the others switches one part on when it is there:
-#   CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID   to publish (the token needs Workers Scripts and Workers KV Storage, Edit)
+#   CLOUDFLARE_API_TOKEN   to publish (the token needs Workers Scripts and Workers KV Storage, Edit).
+#                          CLOUDFLARE_ACCOUNT_ID is used if saved; otherwise the account is looked up with the key.
 #   GEMINI_API_KEY        the voice call
 #   ARTHUR_GITHUB_TOKEN   reading and answering issues
 #   ARTHUR_APP_KEY        the pairing phrase
@@ -54,9 +55,25 @@ jobs:
           ARTHUR_APP_KEY: ${{ secrets.ARTHUR_APP_KEY }}
         run: |
           set -u
-          if [ -z "${CLOUDFLARE_API_TOKEN:-}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
-            echo "No Cloudflare key or account is saved, so nothing was published." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0
+          if [ -z "${CLOUDFLARE_API_TOKEN:-}" ]; then
+            echo "No Cloudflare key is saved, so nothing was published." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0
           fi
+          # Which Cloudflare account: the secret if there is one, otherwise ask Cloudflare (as connect-own-addresses.yml does).
+          # The reply holds account numbers, so it goes to a file and only the one number is read from it.
+          if [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
+            for path in "accounts?per_page=5" "memberships?per_page=5"; do
+              curl -s -m 60 "https://api.cloudflare.com/client/v4/$path" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -o "$RUNNER_TEMP/cf.json" || echo '{}' > "$RUNNER_TEMP/cf.json"
+              CLOUDFLARE_ACCOUNT_ID=$(jq -r '.result[0].id // .result[0].account.id // empty' "$RUNNER_TEMP/cf.json" 2>/dev/null || true)
+              [ "$path" = "memberships?per_page=5" ] && CLOUDFLARE_ACCOUNT_ID=$(jq -r '.result[0].account.id // empty' "$RUNNER_TEMP/cf.json" 2>/dev/null || true)
+              [ -n "$CLOUDFLARE_ACCOUNT_ID" ] && break
+            done
+            rm -f "$RUNNER_TEMP/cf.json"
+          fi
+          if [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
+            echo "The Cloudflare key works for no account that could be found, so nothing was published." | tee -a "$GITHUB_STEP_SUMMARY"; exit 1
+          fi
+          echo "::add-mask::$CLOUDFLARE_ACCOUNT_ID"
+          export CLOUDFLARE_ACCOUNT_ID
           W="npx --yes wrangler@4"
           find_store() { $W kv namespace list 2>/dev/null | jq -r '[.[] | select(.title == "arthur-store")][0].id // empty'; }
           id=$(find_store)

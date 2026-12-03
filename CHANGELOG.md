@@ -4,13 +4,16 @@
 
 All money figures in GBP. Newest first.
 
-## 3 December 2026, 08:42 UTC: Fair Notice, a worked example of the Section 13 notice (Form 4A)
+## 3 December 2026, 08:29 UTC: Fair Notice, a worked example of the Section 13 notice (Form 4A)
 
 - **New page, live at https://fairnoticecheck.co.uk/section-13-notice-form-4a-example/ :** "Section 13 notice (Form 4A): a worked example, box by box". People search for "section 13 notice" about 3,600 times a month in the UK, "section 13 rent increase" 2,400 and "form 4a" 1,600, and every paid click on the Fair Notice advert so far came from a Form 4A search. The page fills in a made-up form question by question, works out the start date against the three tests on the form, gives a second example for a weekly tenancy where the rent has gone up before, and lists the mistakes to check for before sending.
 - **Why it leads to a sale:** the form is free and the page says so. What the pack adds is named in a box on the page: the Form 4A checklist, the cover letter and the rent evidence sheet. The sales page itself was not changed (its first test is on 7 December).
 - **Facts checked today:** Form 4A itself (version 05.26, with its notes A and B), GOV.UK's assured tenancy forms page and GOV.UK's guide for landlords on rent increases. The people, the address and the figures in the examples are invented, and the page says so.
 - **Linked from** the home page and the Form 4A step-by-step guide. The site now has 74 pages. Links and the site audit (phone width included) passed.
-- **Advert guard:** read in the lab's own Google Ads account at about 08:35 UTC. Fair Notice shown 120 times, 5 clicks, £5.85. Job Rights Check shown 29 times, 1 click, £0.91. No new click since 06:11 UTC and no buy press. Both under £15, so nothing was paused.
+- **Advert guard:** read in the lab's own Google Ads account at about 08:24 UTC. Fair Notice shown 120 times, 5 clicks, £5.85. Job Rights Check shown 29 times, 1 click, £0.91. No new click since 06:11 UTC and no buy press. Both under £15, so nothing was paused.
+- **In the owner's browser:** Google was asked to list the new page ("Request indexing", accepted). The search engines' own notice and the publish to the site's address both ran after the push.
+- **Support inbox:** checked. No unread customer email, so none answered and none left for the owner.
+- **Put right:** the first copy of this entry, pushed at 08:26 UTC, carried a time of 08:42 because this run misread the clock. The times here are the real ones.
 - **Money:** nothing in or out. Lab capital left: £479.00.
 
 ## 3 December 2026, 07:31 UTC: Life UK Coach, a new page on what British citizenship costs in total

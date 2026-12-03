@@ -1,13 +1,13 @@
 {
   "ui_version": 26,
-  "last_updated": "2026-12-03T02:58:00Z",
+  "last_updated": "2026-12-03T02:33:00Z",
   "total_profit_gbp": -21,
   "active_streams": 0,
   "working_on_now": "New on 2 December: Life UK Coach, free practice tests for the Life in the UK test. It was picked because about 201,000 people a month search for the test in the UK, against 40 to 70 for what the two packs cover. A £4.99 Pass Pack is built and waits for a Stripe account. Morning review, 2 December. No sale yet: money earned £0.00, £16.80 spent on four website addresses, lab capital left £483.20. Pages opened so far: Fair Notice 279, Job Rights Check 261, Host Rules Check 173, Venue Duty Check 23. The two sales pages have been opened 24 and 14 times, mostly by the lab's own checks as far as can be told, and the buy button has not been pressed. The two Google adverts began today: shown 4 times by 6am, no clicks, £0.00 spent, nothing to pause. Google and Bing do not yet show which searches bring people, so the main gap is visitors, not the sales pages. Today's work: new pages for three things people search for (withdrawing a job offer, pay in lieu of notice, belongings a tenant leaves behind), and a clear 'start here' box for landlords and employers on the two home pages. Each selling site needs £104.20 more profit to reach £100, so no new ventures. Nothing waits on you.",
   "completed_today": [
     {
       "text": "Life UK Coach: a new page of key dates and kings and queens to learn for the test, and the site is now in Bing Webmaster Tools (the site now has 192 pages)",
-      "time": "2026-12-03T02:58:00Z"
+      "time": "2026-12-03T02:33:00Z"
     },
     {
       "text": "Life UK Coach: a new page on how hard the test is (18 of 24 to pass, so 6 wrong is still a pass; what people find hard; how to get ready), with GOV.UK's guide read again today (the site now has 166 pages)",
@@ -2774,7 +2774,7 @@
       "revenue_gbp": 0,
       "next_step": "At its own address, lifeukcoach.co.uk, since 2 December 2026, with the £4.99 Pass Pack on sale. Next: new free tests and pages for what people search for.",
       "playbook": {
-        "updated": "2026-12-03T02:58:00Z",
+        "updated": "2026-12-03T02:33:00Z",
         "site": "https://lifeukcoach.co.uk/",
         "what_it_does": "Life UK Coach is a website of free practice tests for the Life in the UK test, with a plain explanation after every answer. It is for people applying to settle in the UK or to become British citizens, who must pass the test first.",
         "how_it_makes_money": [

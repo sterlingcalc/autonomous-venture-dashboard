@@ -1,13 +1,13 @@
 {
   "ui_version": 30,
-  "last_updated": "2026-12-03T12:52:00Z",
+  "last_updated": "2026-12-03T12:30:00Z",
   "total_profit_gbp": -21,
   "active_streams": 0,
   "working_on_now": "Next: New business idea, measured: practice tests for the CSCS building site card ('cscs mock test' and 'cscs test practice' have 12,100 searches a month each), built on the Life UK Coach engine",
   "completed_today": [
     {
       "text": "Life UK Coach: new page on Life in the UK test centres, which people search for about 6,600 times a month: how to see the centres when you book, what to check before you choose one, and the refund rules. It leads to a free practice test and the Pass Pack",
-      "time": "2026-12-03T12:52:00Z"
+      "time": "2026-12-03T12:30:00Z"
     },
     {
       "text": "Fair Notice: new page with a worked example of a section 8 notice (Form 3A), the form landlords use to get a home back. 'Section 8 notice' is searched about 8,100 times a month. It leads to the landlord pack. Google was asked to list it",
@@ -2848,7 +2848,7 @@
       "revenue_gbp": 0,
       "next_step": "No sale yet. 490 page views, buy button pressed 2 times with no order. The pages on what British citizenship costs and on who needs the test went live on 3 December. Next: more pages for what people search for, and practice tests for the CSCS card as a new idea.",
       "playbook": {
-        "updated": "2026-12-03T12:52:00Z",
+        "updated": "2026-12-03T12:30:00Z",
         "site": "https://lifeukcoach.co.uk/",
         "what_it_does": "Life UK Coach is a website of free practice tests for the Life in the UK test, with a plain explanation after every answer. It is for people applying to settle in the UK or to become British citizens, who must pass the test first.",
         "how_it_makes_money": [

@@ -4,6 +4,19 @@
 
 All money figures in GBP. Newest first.
 
+## 3 December 2026, 18:32 UTC: Life UK Coach, a new page on British citizenship requirements
+
+- **New page, live at https://lifeukcoach.co.uk/british-citizenship-requirements/ :** "British citizenship requirements: the full list, and the one you can practise for today". "british citizenship requirements" is searched about 5,400 times a month in the UK (measured today).
+- **What it says:** a table setting the two main adult routes side by side in GOV.UK's words: 5 years in the UK and 12 months after settling, or 3 years if married to a British citizen; the limits on days abroad (450 or 270, and 90 in the last year); English; the Life in the UK test; good character; the £1,839 fee; the ceremony within 3 months. A six-step checklist to go through before paying.
+- **Why it leads to a sale:** the test is the one requirement a reader can start on the same day, so the page sends them to a free practice test and the Pass Pack box.
+- **Facts:** five GOV.UK pages (and the English exemptions page) read on 3 December 2026. The page says it is general information, not immigration advice, and lists what the pages do not say (what counts as good character, what happens if days abroad are slightly over). Read again on 2 January 2027 with the others.
+- **Also changed:** the home page links to it. The site now has 277 pages. Links and the site audit (phone width included) passed.
+- **Adverts (read in the lab's own Google Ads account at about 18:28 UTC):** Fair Notice £10.43 spent, shown 147 times, 9 clicks; Job Rights Check £2.11, shown 38 times, 2 clicks; £12.54 in all, the same cost as an hour before. No buy press. Both under the £15 line. Nothing to pause.
+- **Search engines:** told through the workflow, and the site was published to its own address by the workflow (the live page was opened and read). Google's "Request indexing" was not pressed: its limit for today was already used up at 17:30 UTC.
+- **Support inbox:** no unread customer email. Nothing answered, nothing left for the owner.
+- **Nothing new from the owner** and no open health fault.
+- **Money:** nothing in or out. Lab capital £479.00 left.
+
 ## 3 December 2026, 17:31 UTC: Life UK Coach, a new page on the test fee, retakes and refunds
 
 - **New page, live at https://lifeukcoach.co.uk/life-in-the-uk-test-fee/ :** "Life in the UK test fee: what it costs, how you pay and when you get it back". "life in the uk test fee", "cost" and "price" are searched about 2,400 times a month together in the UK (measured today).

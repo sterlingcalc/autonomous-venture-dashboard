@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#09090B">
+<meta name="theme-color" content="#0b0f17">
 <title>Autonomous Venture Lab</title>
 <!-- Lets the dashboard be added to an iPhone home screen or installed on a Windows PC, where it opens like an app. -->
 <meta name="application-name" content="Autonomous Venture Lab">
@@ -15,36 +15,36 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-  /* The look (since 2 Dec 2026): the same dark studio style as autonomousventurelab.co.uk. Obsidian page, glass-dark cards,
-     emerald for anything good, Space Grotesk for headings and figures, Inter for text, JetBrains Mono for small labels.
+  /* The look (since 3 Dec 2026): a dark-slate command center. Slate page, raised slate cards with a thin border,
+     one accent (emerald) for anything live, synced or done, Space Grotesk for headings and figures, Inter for text, JetBrains Mono for small labels.
      Dark is the usual look; light is a choice in Settings. Phones get tabs along the bottom; wide screens get a menu down the left. */
   @font-face { font-family: "Space Grotesk"; src: url(fonts/space-grotesk.woff2) format("woff2"); font-weight: 300 700; font-display: swap; }
   @font-face { font-family: "Inter"; src: url(fonts/inter.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
   @font-face { font-family: "JetBrains Mono"; src: url(fonts/jetbrains-mono.woff2) format("woff2"); font-weight: 100 800; font-display: swap; }
   :root {
-    --bg: #eef1f6; --card: #ffffff; --text: #1a2040; --muted: #5f6781; --line: #e2e6ee; --side: #f6f8fb;
-    --navy: #232b4f; --on-navy: #ffffff; --on-navy-soft: #b4bcd8;
-    --brand: #1fae78; --brand-strong: #0f9463; --good: #0b7f54; --good-bg: #e1f5ec;
-    --warn: #a15c00; --warn-bg: #fff3e0; --alert: #d93f4c;
-    --accent: #232b4f; --accent-bg: #e8ecf5; --btn: #232b4f; --btn-text: #ffffff; --link: #0b7f54; --grow: #7a3fc4; --grow-bg: #f0e8fb; --capital: #a85a00; --capital-bg: #fcefd9;
-    --shadow: 0 1px 2px rgba(26, 32, 64, .05), 0 8px 24px rgba(26, 32, 64, .07);
+    --bg: #f3f5f9; --card: #ffffff; --card2: #f8fafc; --text: #0f172a; --muted: #55607a; --line: rgba(15, 23, 42, .10); --line2: rgba(15, 23, 42, .18); --side: #ffffff;
+    --navy: #111827; --on-navy: #f1f5f9; --on-navy-soft: #94a3b8;
+    --brand: #10b981; --brand-strong: #0b8a61; --good: #047857; --good-bg: rgba(16, 185, 129, .12);
+    --warn: #92400e; --warn-bg: rgba(217, 119, 6, .12); --alert: #dc2626;
+    --accent: #334155; --accent-bg: rgba(15, 23, 42, .05); --btn: #0b8a61; --btn-text: #ffffff; --link: #047857; --grow: #6d28d9; --grow-bg: rgba(109, 40, 217, .10); --capital: #92400e; --capital-bg: rgba(217, 119, 6, .12);
+    --shadow: 0 0 0 1px rgba(15, 23, 42, .10), 0 1px 2px rgba(15, 23, 42, .04);
   }
   :root[data-theme="dark"] {
-    --bg: #09090B; --card: #131316; --text: #FAFAFA; --muted: #A1A1AA; --line: #26262B; --side: #0B0F17;
-    --navy: #0D1512; --on-navy: #FAFAFA; --on-navy-soft: #A1A1AA;
-    --brand: #34D399; --brand-strong: #10B981; --good: #34D399; --good-bg: #0F2A20;
-    --warn: #ffb44d; --warn-bg: #2d2210; --alert: #ff6b76;
-    --accent: #E4E4E7; --accent-bg: #1C1C21; --btn: #FAFAFA; --btn-text: #09090B; --link: #34D399; --grow: #c3a2ff; --grow-bg: #2a2046; --capital: #f2b866; --capital-bg: #38290f;
-    --shadow: 0 0 0 1px rgba(255, 255, 255, .07), 0 12px 32px rgba(0, 0, 0, .45);
+    --bg: #0b0f17; --card: #111827; --card2: #161f30; --text: #f1f5f9; --muted: #94a3b8; --line: rgba(255, 255, 255, .08); --line2: rgba(255, 255, 255, .14); --side: #0d121c;
+    --navy: #161f30; --on-navy: #f1f5f9; --on-navy-soft: #94a3b8;
+    --brand: #34d399; --brand-strong: #10b981; --good: #34d399; --good-bg: rgba(52, 211, 153, .12);
+    --warn: #fbbf24; --warn-bg: rgba(251, 191, 36, .10); --alert: #f87171;
+    --accent: #cbd5e1; --accent-bg: rgba(255, 255, 255, .06); --btn: #34d399; --btn-text: #052e1f; --link: #34d399; --grow: #c4b5fd; --grow-bg: rgba(167, 139, 250, .14); --capital: #fbbf24; --capital-bg: rgba(251, 191, 36, .12);
+    --shadow: 0 0 0 1px rgba(255, 255, 255, .08);
   }
   @media (prefers-color-scheme: dark) {
     :root[data-theme="auto"] {
-      --bg: #09090B; --card: #131316; --text: #FAFAFA; --muted: #A1A1AA; --line: #26262B; --side: #0B0F17;
-      --navy: #0D1512; --on-navy: #FAFAFA; --on-navy-soft: #A1A1AA;
-      --brand: #34D399; --brand-strong: #10B981; --good: #34D399; --good-bg: #0F2A20;
-      --warn: #ffb44d; --warn-bg: #2d2210; --alert: #ff6b76;
-      --accent: #E4E4E7; --accent-bg: #1C1C21; --btn: #FAFAFA; --btn-text: #09090B; --link: #34D399; --grow: #c3a2ff; --grow-bg: #2a2046; --capital: #f2b866; --capital-bg: #38290f;
-      --shadow: 0 0 0 1px rgba(255, 255, 255, .07), 0 12px 32px rgba(0, 0, 0, .45);
+      --bg: #0b0f17; --card: #111827; --card2: #161f30; --text: #f1f5f9; --muted: #94a3b8; --line: rgba(255, 255, 255, .08); --line2: rgba(255, 255, 255, .14); --side: #0d121c;
+      --navy: #161f30; --on-navy: #f1f5f9; --on-navy-soft: #94a3b8;
+      --brand: #34d399; --brand-strong: #10b981; --good: #34d399; --good-bg: rgba(52, 211, 153, .12);
+      --warn: #fbbf24; --warn-bg: rgba(251, 191, 36, .10); --alert: #f87171;
+      --accent: #cbd5e1; --accent-bg: rgba(255, 255, 255, .06); --btn: #34d399; --btn-text: #052e1f; --link: #34d399; --grow: #c4b5fd; --grow-bg: rgba(167, 139, 250, .14); --capital: #fbbf24; --capital-bg: rgba(251, 191, 36, .12);
+      --shadow: 0 0 0 1px rgba(255, 255, 255, .08);
     }
   }
 
@@ -53,8 +53,6 @@
   html { overscroll-behavior-y: contain; }
   body { font: 16px/1.45 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; -webkit-font-smoothing: antialiased; }
   h1, h2, h3, .brand-name, .num { font-family: "Space Grotesk", "Inter", system-ui, sans-serif; letter-spacing: -0.02em; }
-  :root[data-theme="dark"] body { background: radial-gradient(520px 320px at 12% -4%, rgba(52, 211, 153, .13), transparent 70%), radial-gradient(560px 340px at 96% 0%, rgba(34, 211, 238, .09), transparent 70%), radial-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px) 0 0 / 26px 26px, var(--bg); background-attachment: fixed; }
-  @media (prefers-color-scheme: dark) { :root[data-theme="auto"] body { background: radial-gradient(520px 320px at 12% -4%, rgba(52, 211, 153, .13), transparent 70%), radial-gradient(560px 340px at 96% 0%, rgba(34, 211, 238, .09), transparent 70%), radial-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px) 0 0 / 26px 26px, var(--bg); background-attachment: fixed; } }
   button { font: inherit; color: inherit; cursor: pointer; }
   svg.i { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .hidden { display: none !important; }
@@ -487,6 +485,168 @@
     .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .main { max-width: 760px; }
   }
+
+  /* ================= Command center (3 Dec 2026) =================
+     One card shape everywhere: a pill and a badge on the top row with the time on the right, a one-line headline,
+     and the full note underneath when the card is tapped. Thin borders, no glows, numbers in fixed-width figures. */
+  body { font-variant-numeric: tabular-nums; }
+  a { color: var(--link); }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+  .card, .pot, .statc, .hero, .tile, .key { border-radius: 16px; }
+  .card { box-shadow: var(--shadow); }
+  .hero, .pot.tax { box-shadow: var(--shadow); }
+  #chart circle { fill: var(--navy); }
+  .iconbtn { border-radius: 10px; min-height: 44px; background: var(--card2); }
+  .iconbtn.primary { background: var(--btn); border-color: transparent; color: var(--btn-text); font-weight: 700; }
+  .navbtn { border-radius: 10px; }
+  .linkbtn { min-height: 44px; padding: 0 4px; }
+  .roundbtn { width: 44px; height: 44px; }
+  .ico, .ico.navy, .ico.soft { width: 34px; height: 34px; border-radius: 10px; background: var(--good-bg); color: var(--good); }
+  .ico svg.i { width: 18px; height: 18px; }
+  .avatar { background: var(--good-bg); color: var(--good); }
+  .badge { font-weight: 600; }
+  .badge.checking { color: var(--muted); }
+
+  /* pills (what it belongs to) and tags (its state or a figure) */
+  .pill, .tag { display: inline-flex; align-items: center; gap: 6px; flex: none; max-width: 100%; min-width: 0; font-size: 12px; font-weight: 600; line-height: 1; letter-spacing: 0; text-transform: none;
+    padding: 5px 9px; border-radius: 999px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pill { background: var(--accent-bg); color: var(--text); border: 1px solid var(--line); }
+  .pill.live { background: var(--good-bg); color: var(--good); border-color: transparent; }
+  .pill.paused { background: var(--warn-bg); color: var(--warn); border-color: transparent; }
+  .tag { color: var(--muted); border: 1px solid var(--line); }
+  .tag.ok { color: var(--good); background: var(--good-bg); border-color: transparent; }
+  .tag.warn { color: var(--warn); background: var(--warn-bg); border-color: transparent; }
+  .pill .pulse { margin: 0; width: 7px; height: 7px; }
+
+  /* the standard card */
+  .feed { display: grid; gap: 10px; min-width: 0; }
+  .fc { background: var(--card); border-radius: 14px; box-shadow: var(--shadow); min-width: 0; transition: background .15s; }
+  .fc[open] { background: var(--card2); box-shadow: 0 0 0 1px var(--line2); }
+  .fc > summary { list-style: none; display: grid; gap: 8px; padding: 12px 14px; min-height: 48px; cursor: pointer; border-radius: 14px; }
+  .fc > summary::-webkit-details-marker { display: none; }
+  .fc-top { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .fc-top .pill { flex: 0 1 auto; }
+  .fc-time { margin-left: auto; padding-left: 6px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .fc-top::after, .fold > summary::after, .rowd > summary::after, .days > summary::after, .guide > summary::after {
+    content: ""; flex: none; width: 7px; height: 7px; margin: 0 3px 3px 6px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .18s; }
+  .fc[open] > summary .fc-top::after, .fold[open] > summary::after, .rowd[open] > summary::after, .days[open] > summary::after, .guide[open] > summary::after { transform: rotate(225deg); margin-bottom: -3px; }
+  .venture > .fc-top::after, .input .fc-top::after { display: none; }
+  .fc-head { font-size: 15px; font-weight: 600; line-height: 1.35; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
+  .fc-sub { font-size: 13px; color: var(--muted); }
+  .fc-body { padding: 0 14px 14px; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; animation: reveal .2s ease; }
+  .fc-body > p { margin: 0 0 12px; }
+  .fc-body .navbtn { margin-top: 12px; }
+  @keyframes reveal { from { opacity: 0; transform: translateY(-4px); } }
+  .meta { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px; }
+  .meta dt { color: var(--muted); }
+  .meta dd { margin: 0; }
+  .fc.group { box-shadow: var(--shadow), 0 3px 0 -1px var(--card), 0 3px 0 0 var(--line); }
+  .fc.group[open] { box-shadow: 0 0 0 1px var(--line2); }
+  .fc.group .feed { gap: 8px; }
+  .fc.group .feed .fc { background: var(--card); }
+  .bar-s { display: block; height: 4px; border-radius: 999px; background: var(--line); overflow: hidden; }
+  .bar-s i { display: block; height: 100%; border-radius: 999px; background: var(--brand); transition: width .6s; }
+  .day-h { margin: 10px 2px 0; font: 600 12px/1.2 "Inter", system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+  .day-h:first-child { margin-top: 0; }
+
+  /* a section with no box of its own: a heading, then cards */
+  .panel { margin-bottom: 18px; min-width: 0; }
+  .panel-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 32px; margin: 0 2px 10px; }
+  .panel-h h2 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: 0; }
+  .chips { display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px 10px; padding: 2px 16px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip-b { flex: none; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--muted); font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+  .chip-b[aria-pressed="true"] { background: var(--good-bg); color: var(--good); border-color: transparent; }
+  .chip-b .n { margin-left: 6px; font-weight: 500; opacity: .75; }
+  .chip-b.sep { margin-left: 6px; }
+  .search { display: block; width: 100%; min-height: 44px; margin: 0 0 12px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--text); font: inherit; font-size: 15px; }
+  .search::placeholder { color: var(--muted); }
+  .more { width: 100%; margin-top: 10px; }
+
+  /* cards that fold shut (Tax & Profit, Settings, Shop sales) */
+  details.fold > summary { list-style: none; display: flex; align-items: center; gap: 10px; min-height: 44px; margin: -10px 0; font-family: "Space Grotesk", "Inter", system-ui, sans-serif; font-size: 16px; font-weight: 700; }
+  details.fold > summary::-webkit-details-marker { display: none; }
+  details.fold > summary > span:first-child { flex: 1 1 auto; }
+  details.fold > summary .sub { flex: 0 1 auto; min-width: 0; font-family: "Inter", system-ui, sans-serif; font-size: 12px; font-weight: 500; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  details.fold[open] > summary { margin-bottom: 4px; }
+  details.fold > :not(summary) { animation: reveal .2s ease; }
+
+  /* rows that unfold inside a business card */
+  .rowd, .days, .guide { border-top: 1px solid var(--line); margin: 0; }
+  .rowd > summary, .days > summary, .guide > summary { list-style: none; display: flex; align-items: center; justify-content: flex-start; gap: 10px; min-height: 46px; padding: 0; font-size: 14px; font-weight: 600; color: var(--text); }
+  .rowd > summary::-webkit-details-marker { display: none; }
+  .rowd > summary > span:first-child, .days > summary, .guide > summary > span:first-child { flex: none; }
+  .days > summary::after, .guide > summary::after { margin-left: auto; padding: 0; border-radius: 0; background: none; font-size: 0; }
+  .days[open] > summary::after, .guide[open] > summary::after { content: ""; }
+  .rowd .pv { flex: 1; min-width: 0; text-align: right; font-weight: 400; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rowd[open] .pv { visibility: hidden; }
+  .rowd > div { padding: 0 0 12px; font-size: 14px; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; animation: reveal .2s ease; }
+  .rowd > div b { color: var(--text); }
+  .days > ul, .days > p, .guide-body { animation: reveal .2s ease; }
+  .days > p { margin: 6px 0 12px; }
+  .guide-body { padding-bottom: 4px; }
+  .venture { padding-bottom: 6px; }
+  .venture h3 { margin: 10px 0 0; font-size: 19px; }
+  .venture .row3 { margin: 12px 0 14px; }
+  .row3 div { background: var(--accent-bg); border-radius: 10px; }
+  .venture .req-btn { margin: 4px 0 10px; }
+
+  /* Home */
+  .hero { border-radius: 16px; }
+  .hero-lbl { font-size: 12px; font-weight: 600; color: var(--on-navy-soft); }
+  .hero-growth b { color: var(--brand); }
+  .statc { min-height: 0; padding: 14px; gap: 2px; }
+  .statc .lbl { font-size: 12px; letter-spacing: 0; text-transform: none; font-weight: 500; margin-top: 10px; }
+  .statc .mini-ring { top: 12px; right: 12px; width: 38px; height: 38px; }
+  .install-card { background: var(--card); color: var(--text); border-radius: 16px; align-items: flex-start; justify-content: flex-end; text-align: left; box-shadow: var(--shadow); }
+  .install-card b { font-size: 16px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--good); }
+  .install-card span { font-size: 12px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--muted); opacity: 1; }
+  .install-card .chip { margin-top: 10px; background: var(--good-bg); color: var(--good); border-radius: 999px; padding: 6px 12px; font-weight: 600; }
+  .money-card .lbl, .pot-lbl { letter-spacing: 0; text-transform: none; font-weight: 500; }
+  .input { background: var(--card); box-shadow: 0 0 0 1px var(--warn); }
+  .input > h2 { color: var(--text); }
+  .input li b { margin: 8px 0 2px; }
+  .input li > div { min-width: 0; flex: 1; font-size: 14px; color: var(--muted); }
+  .input li b { color: var(--text); font-size: 15px; }
+  .tax-note { border-radius: 12px; font-weight: 500; font-size: 13.5px; }
+
+  /* frame */
+  .tabs { background: var(--side); box-shadow: none; }
+  .tabs button { min-height: 58px; border-top-width: 2px; font-size: 11px; }
+  .brand-name { font-size: 15px; font-weight: 700; letter-spacing: .04em; }
+  .logo { border-radius: 10px; }
+  .quick .iconbtn { box-shadow: none; border-radius: 10px; min-height: 44px; }
+  .side nav button[aria-current="page"] { background: var(--good-bg); color: var(--good); font-weight: 600; }
+  .side nav button, .side-profile { border-radius: 10px; font-size: 15px; min-height: 44px; }
+  dialog { background: var(--card2); box-shadow: 0 0 0 1px var(--line2), 0 24px 60px rgba(0, 0, 0, .5); border-radius: 16px; }
+  dialog::backdrop { background: rgba(4, 7, 12, .66); }
+  dialog input, dialog select, dialog textarea { min-height: 44px; }
+  .toast { background: var(--card2); color: var(--text); box-shadow: 0 0 0 1px var(--line2), 0 10px 28px rgba(0, 0, 0, .4); border-radius: 12px; }
+  .switch { background: var(--line2) !important; }
+  .setrow { min-height: 44px; }
+  .acc { align-items: baseline; }
+  .grid.sched { gap: 10px; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .grid > *, .cols > *, .venture, .rowd > summary { min-width: 0; }
+
+  @media (min-width: 620px) {
+    .fc-head { -webkit-line-clamp: 1; }
+    .chips { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; flex-wrap: wrap; }
+  }
+  @media (min-width: 900px) {
+    .statc { min-height: 0; padding: 18px; }
+    .statc .mini-ring { top: 16px; right: 16px; width: 44px; height: 44px; }
+    #view-tasks .cols { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+    .grid.sched { gap: 14px; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+    .fc > summary { padding: 14px 16px; }
+    .fc-body { padding: 0 16px 16px; }
+    .top { position: sticky; top: 0; z-index: 9; background: var(--bg); padding-top: 14px; padding-bottom: 14px; margin-top: -22px; }
+    .panel { margin-bottom: 0; }
+    .cols > details.card { margin-bottom: 0; }
+    .cols > div > .panel + .panel, .cols > div > .card + .card { margin-top: 20px; }
+  }
 </style>
 </head>
 <body class="locked">
@@ -617,12 +777,12 @@
             <span class="num" id="live-count">0</span>
           </button>
           <button class="statc" type="button" data-go="businesses">
-            <span class="ico navy" data-icon="layers"></span>
+            <span class="ico" data-icon="layers"></span>
             <span class="lbl">Income streams</span>
             <span class="num" id="streams">0</span>
           </button>
           <button class="statc" type="button" data-go="businesses" data-scroll="sales">
-            <span class="ico soft" data-icon="pound"></span>
+            <span class="ico" data-icon="pound"></span>
             <span class="lbl">Shop sales, 30 days</span>
             <span class="num" id="sales-30">£0.00</span>
             <span class="mini" id="sales-30-orders"></span>
@@ -650,13 +810,13 @@
       </section>
 
       <div class="cols">
-        <section class="card now">
-          <h2>What I'm working on right now</h2>
-          <p><span class="pulse"></span><span id="now">…</span></p>
+        <section class="panel">
+          <div class="panel-h"><h2>Working on right now</h2></div>
+          <div class="feed" id="now-card"></div>
         </section>
-        <section class="card">
-          <h2><span>Finished most recently</span><button class="linkbtn" type="button" data-go="tasks">See all</button></h2>
-          <ul class="list" id="done-top"></ul>
+        <section class="panel">
+          <div class="panel-h"><h2>Finished most recently</h2><button class="linkbtn" type="button" data-go="tasks">See all</button></div>
+          <div class="feed" id="done-top"></div>
         </section>
       </div>
     </section>
@@ -664,14 +824,14 @@
     <!-- Businesses -->
     <section class="view" id="view-businesses">
       <div class="view-head">
-        <div><h2>My businesses</h2><p class="sub">Each card has a fold-out Venture Guide you can save as a PDF</p></div>
+        <div><h2>My businesses</h2><p class="sub">Tap a row on a card to unfold it. Each card has a Venture Guide you can save as a PDF</p></div>
         <button class="iconbtn primary standard-only" id="open-request" type="button">Request Change</button>
       </div>
       <div class="grid wide" id="ventures"></div>
-      <section class="card hidden" id="sales" style="margin-top:16px">
-        <h2>Shop sales</h2>
+      <details class="card fold hidden" id="sales" style="margin-top:16px" open>
+        <summary><span>Shop sales</span></summary>
         <div id="sales-body"></div>
-      </section>
+      </details>
     </section>
 
     <!-- Tax & Profit -->
@@ -702,77 +862,82 @@
       </section>
       <p class="tax-note" id="tax-note"><span data-icon="info"></span><span id="tax-note-text">These tax figures are estimates for budgeting only. Check them, or ask an accountant, before filing with HMRC.</span></p>
       <div class="cols">
-        <section class="card">
-          <h2>Where the profit goes</h2>
+        <details class="card fold" id="split-card" open>
+          <summary><span>Where the profit goes</span></summary>
           <div id="split-body"></div>
-        </section>
-        <section class="card" id="grow-card">
-          <h2><span>Growth budget</span><span class="sub" id="grow-rate" style="font-weight:500"></span></h2>
+        </details>
+        <details class="card fold" id="grow-card">
+          <summary><span>Growth budget</span><span class="sub" id="grow-rate"></span></summary>
           <div id="grow-body"></div>
-        </section>
-        <section class="card" id="grow-log-card">
-          <h2><span>What the growth budget was spent on</span><span class="sub" id="grow-count" style="font-weight:500"></span></h2>
+        </details>
+        <details class="card fold" id="grow-log-card">
+          <summary><span>What the growth budget was spent on</span><span class="sub" id="grow-count"></span></summary>
           <ul class="list ledger" id="grow-log"></ul>
-        </section>
-        <section class="card hidden" id="capital-plan-card">
-          <h2><span>Plan for the lab capital</span><span class="sub" id="capital-plan-date" style="font-weight:500"></span></h2>
+        </details>
+        <details class="card fold hidden" id="capital-plan-card">
+          <summary><span>Plan for the lab capital</span><span class="sub" id="capital-plan-date"></span></summary>
           <div id="capital-plan"></div>
-        </section>
-        <section class="card hidden" id="capital-log-card">
-          <h2><span>What the lab capital was spent on</span><span class="sub" id="capital-count" style="font-weight:500"></span></h2>
+        </details>
+        <details class="card fold hidden" id="capital-log-card" open>
+          <summary><span>What the lab capital was spent on</span><span class="sub" id="capital-count"></span></summary>
           <ul class="list ledger" id="capital-log"></ul>
-        </section>
-        <section class="card">
-          <h2><span>This tax year</span><span class="sub" id="year-dates" style="font-weight:500"></span></h2>
+        </details>
+        <details class="card fold" id="year-card" open>
+          <summary><span>This tax year</span><span class="sub" id="year-dates"></span></summary>
           <div id="year-body"></div>
-        </section>
-        <section class="card">
-          <h2><span>Money in and out</span><span class="sub" id="ledger-count" style="font-weight:500"></span></h2>
+        </details>
+        <details class="card fold" id="ledger-card">
+          <summary><span>Money in and out</span><span class="sub" id="ledger-count"></span></summary>
           <ul class="list ledger" id="ledger"></ul>
-        </section>
+        </details>
         <div>
-          <section class="card">
-            <h2>By business</h2>
+          <details class="card fold" id="by-card">
+            <summary><span>By business</span></summary>
             <div id="money-by"></div>
-          </section>
-          <section class="card hidden" id="years-card">
-            <h2>Earlier tax years</h2>
+          </details>
+          <details class="card fold hidden" id="years-card">
+            <summary><span>Earlier tax years</span></summary>
             <div id="years-body"></div>
-          </section>
+          </details>
         </div>
-        <section class="card">
-          <h2>How these figures are worked out</h2>
+        <details class="card fold" id="assume-card">
+          <summary><span>How these figures are worked out</span></summary>
           <ul class="plain" id="assume"></ul>
-        </section>
+        </details>
       </div>
     </section>
 
     <!-- Schedule -->
     <section class="view" id="view-schedule">
       <div class="view-head">
-        <div><h2>Scheduled tasks</h2><p class="sub">These run by themselves, even when your phone and PC are switched off</p></div>
+        <div><h2>Scheduled tasks</h2><p class="sub">These run by themselves, even when your phone and PC are switched off. Tap a card for what it does</p></div>
         <button class="iconbtn primary" type="button" data-go="tasks">See today's work</button>
       </div>
-      <div class="grid" id="schedule-grid"></div>
+      <div class="grid sched" id="schedule-grid"></div>
       <p class="sub" style="margin:14px 2px 0">Times are shown in this device's own time. A task can start a few minutes after its time.</p>
     </section>
 
     <!-- Tasks -->
     <section class="view" id="view-tasks">
-      <div class="view-head"><div><h2>Tasks</h2><p class="sub">What has been finished today and what comes next</p></div></div>
+      <div class="view-head"><div><h2>Tasks</h2><p class="sub">What has been finished and what comes next. Tap a card for the full note</p></div></div>
       <div class="cols">
-        <section class="card" id="done-card">
-          <h2>Completed today</h2>
-          <ul class="list" id="done"></ul>
+        <section class="panel" id="done-card">
+          <div class="panel-h"><h2>Completed</h2><span class="sub" id="feed-count"></span></div>
+          <div class="chips" id="feed-chips" role="group" aria-label="Show only"></div>
+          <input class="search" id="feed-q" type="search" placeholder="Search finished work" aria-label="Search finished work" autocomplete="off">
+          <div class="feed" id="done"></div>
+          <button class="iconbtn more hidden" id="feed-more" type="button" data-more="feed">Show more</button>
         </section>
         <div>
-          <section class="card" id="queue-card">
-            <h2>Up next</h2>
-            <ul class="list" id="queue"></ul>
+          <section class="panel" id="queue-card">
+            <div class="panel-h"><h2>Up next</h2><span class="sub" id="queue-count"></span></div>
+            <div class="feed" id="queue"></div>
+            <button class="iconbtn more hidden" id="queue-more" type="button" data-more="queue">Show more</button>
           </section>
-          <section class="card hidden" id="upgrades-card">
-            <h2>App upgrades</h2>
-            <ul class="list" id="upgrades"></ul>
+          <section class="panel hidden" id="upgrades-card">
+            <div class="panel-h"><h2>App upgrades</h2><span class="sub" id="ups-count"></span></div>
+            <div class="feed" id="upgrades"></div>
+            <button class="iconbtn more hidden" id="ups-more" type="button" data-more="ups">Show more</button>
           </section>
         </div>
       </div>
@@ -794,10 +959,10 @@
           <div class="setrow"><span id="install-row">Put this app on your home screen or desktop</span><button class="iconbtn" id="open-install" type="button">Install</button></div>
           <div class="setrow"><span>Check for new figures now</span><button class="iconbtn" type="button" data-press="refresh">Refresh</button></div>
         </section>
-        <section class="card admin-only">
-          <h2>Accounts I can use</h2>
+        <details class="card fold admin-only" id="accounts-card">
+          <summary><span>Accounts I can use</span><span class="sub" id="accounts-count"></span></summary>
           <div id="accounts"></div>
-        </section>
+        </details>
       </div>
     </section>
   </main>
@@ -894,9 +1059,9 @@
   </dialog>
   </div>
 
-  <script src="guide.js?v=26"></script>
-  <script src="mailbox.js?v=26"></script>
-  <script src="profiles.js?v=26"></script>
-  <script src="app.js?v=26"></script>
+  <script src="guide.js?v=27"></script>
+  <script src="mailbox.js?v=27"></script>
+  <script src="profiles.js?v=27"></script>
+  <script src="app.js?v=27"></script>
 </body>
 </html>

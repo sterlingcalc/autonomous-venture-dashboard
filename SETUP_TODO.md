@@ -39,6 +39,38 @@ Paste the token when it asks, and press Enter.
 
 **To check it worked:** start the `Venture health check and traffic` workflow by hand under the Actions tab. Its log should show page views and requests for each domain.
 
-## 3. Only when a new venture is built as a Cloudflare Worker (not needed yet)
+## 3. Switch Arthur on (the voice assistant, the "Action needed" card and push alerts)
 
-The key saved as `CLOUDFLARE_API_TOKEN` can publish Pages sites only. The first Worker-based venture needs one more permission on it: **Account, Workers Scripts, Edit**. A run will say so when the time comes.
+Added 3 Dec 2026. Until this is done the app shows what is waiting but cannot reply, call or send alerts. The full steps, with what to press on each page, are in `owner-steps/arthur-setup.md`. In short:
+
+**a. The Cloudflare key.** Edit the lab's token at https://dash.cloudflare.com/profile/api-tokens and add **Account, Workers Scripts, Edit** and **Account, Workers KV Storage, Edit**.
+
+**b. The Gemini key, in three steps.**
+
+1. Open https://aistudio.google.com/apikey and sign in with the lab's Google account.
+2. Press **Create API key** and copy it. Leave billing off, so the call cannot cost anything.
+3. In a terminal on the PC, run this, paste the key when it asks, and press Enter:
+
+```
+gh secret set GEMINI_API_KEY --repo sterlingcalc/autonomous-venture-dashboard
+```
+
+**c. A GitHub key for issues only.** Make a fine-grained token at https://github.com/settings/personal-access-tokens/new for this repository only, with **Issues, Read and write** and nothing else. Then:
+
+```
+gh secret set ARTHUR_GITHUB_TOKEN --repo sterlingcalc/autonomous-venture-dashboard
+```
+
+**d. Your pairing phrase.** Make up at least 16 characters (five unrelated words is fine). Then:
+
+```
+gh secret set ARTHUR_APP_KEY --repo sterlingcalc/autonomous-venture-dashboard
+```
+
+**e. Publish.** On GitHub: Actions, **Publish Arthur**, **Run workflow**.
+
+**To check it worked:** open the app, press **Pair this device** on the "Action needed" card and type the phrase, press **Turn on alerts on this device** (a test alert should arrive), then press **Talk to Arthur**. He should speak first.
+
+## 4. Only when a new venture is built as a Cloudflare Worker (not needed yet)
+
+Step 3a above already adds the permission this needs (**Account, Workers Scripts, Edit**). If step 3 is done, there is nothing to do here.

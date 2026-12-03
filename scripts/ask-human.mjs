@@ -150,6 +150,19 @@ export async function waitForReply(api, { number, owner, afterId, options, freeT
   }
 }
 
+// Best effort: asks Arthur's server to send the push alert now. Without this the server's own timer
+// finds the new matter within about two minutes. Needs ARTHUR_APP_KEY; never fails the run.
+export async function announce(env, fetchImpl = fetch) {
+  try {
+    if (!env.ARTHUR_APP_KEY) return false;
+    const { readFile } = await import("node:fs/promises");
+    const cfg = JSON.parse(await readFile(new URL("../arthur.config.json", import.meta.url), "utf8"));
+    if (!/^https:\/\//.test(cfg.worker || "")) return false;
+    const res = await fetchImpl(cfg.worker.replace(/\/+$/, "") + "/announce", { method: "POST", headers: { "x-arthur-key": env.ARTHUR_APP_KEY }, signal: AbortSignal.timeout(15000) });
+    return res.ok;
+  } catch (e) { return false; }
+}
+
 export async function run(args, env, deps = {}) {
   const repo = args.repo || env.GITHUB_REPOSITORY || "sterlingcalc/autonomous-venture-dashboard";
   const owner = args.owner || env.ASK_HUMAN_OWNER || repo.split("/")[0];
@@ -163,6 +176,7 @@ export async function run(args, env, deps = {}) {
   if (args.mode === "notify") {
     if (!args.body) throw new Error("--body is needed");
     const p = await post(api, { issue: args.issue, title: args.title, body: noteBody({ owner, body: args.body, links: args.link, mention }) });
+    if (!deps.api) await announce(env, deps.fetchImpl);
     return { code: 0, out: { mode: "notify", issue: p.number, url: p.url } };
   }
   if (args.mode === "ask") {
@@ -173,6 +187,7 @@ export async function run(args, env, deps = {}) {
     const freeText = !!args["free-text"];
     const p = await post(api, { issue: args.issue, title: args.title,
       body: questionBody({ owner, question: args.question, options, freeText, links: args.link, timeoutMinutes, mention }) });
+    if (!deps.api) await announce(env, deps.fetchImpl);
     const r = await waitForReply(api, { number: p.number, owner, afterId: p.afterId, options, freeText,
       timeoutMs: timeoutMinutes * 60000, pollMs, sleep, now: deps.now });
     if (!r) return { code: 2, out: { mode: "ask", answered: false, issue: p.number, url: p.url, note: "No reply in " + timeoutMinutes + " minutes. Take the safe path: do not do the thing asked about." } };

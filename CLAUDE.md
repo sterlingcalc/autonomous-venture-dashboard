@@ -80,6 +80,7 @@ This file holds only what every run needs. The rules for one site or one tool we
 | show a book on a site | `books.md` ("Books on Amazon") |
 | answer or check the support inbox, or add a support@ address | `customer-service.md` ("Customer service email") |
 | read or change page view counts, or the weekly link check | `page-views.md`, `link-check.md` |
+| change Arthur: the "Action needed" card, the voice call, push alerts, his server or `scripts/ask-human.mjs` | `arthur.md` |
 | lay out a new site or a new kind of page | `design-tokens.md` (spacing, type, break points, contrast, tap sizes) |
 
 A new site gets its own rule file there, with the site's folder and build script under `paths`. Two skills hold the repeatable jobs: `.claude/skills/venture-scaffold/` (starting a new site) and `.claude/skills/venture-audit/` (the checks before a site change goes live).
@@ -97,7 +98,8 @@ A new site gets its own rule file there, with the site's folder and build script
 | `node tools/venture-health.mjs` | to see whether every live business is up and whole (the `Venture health check and traffic` workflow runs it at 06:10 and 18:10 UTC) |
 | `python3 tools/build_<site>.py` then proofread a changed page as plain text | after changing a site's facts or build script |
 | `node --test tools/money.test.mjs tools/notify.test.mjs tools/page-views.test.mjs tools/check-links.test.mjs tools/sync-sales.test.mjs` | after changing the script each test covers |
-| `node --test scripts/ask-human.test.mjs` | after changing `scripts/ask-human.mjs` |
+| `node --test scripts/ask-human.test.mjs workers/arthur/src/index.test.mjs` | after changing `scripts/ask-human.mjs` or Arthur's server |
+| `NODE_PATH=$(npm root -g) node tools/arthur.browser-check.cjs` | after changing `arthur.js`, `sw.js` or the Arthur card |
 | `python3 tools/books.test.py` | after changing `tools/books.py` or its settings |
 | `NODE_PATH=$(npm root -g) node tools/profiles.browser-check.cjs` | after changing `profiles.js`, `mailbox.js` or `index.html` |
 | `bash .claude/skills/venture-audit/audit.sh <site folder name>` | before a new site, or a big change to one, goes live |

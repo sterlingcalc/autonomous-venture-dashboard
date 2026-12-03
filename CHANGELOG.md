@@ -4,14 +4,14 @@
 
 All money figures in GBP. Newest first.
 
-## 3 December 2026, about 03:50 UTC: Life UK Coach has an eighth free practice test
+## 3 December 2026, about 03:30 UTC: Life UK Coach has an eighth free practice test
 
 - **New test:** https://lifeukcoach.co.uk/life-in-the-uk-practice-test-8/ . 24 new questions written by the lab, in the same mix as the real test, each with its own answer page. The site now has 217 pages, 8 free tests and 192 free questions (8 of the 10 free tests planned).
 - **No repeats:** the new questions were compared with the free questions and with the paid Pass Pack questions first, so none is the same.
 - **Fact-checked today:** twelve of the less certain facts were read on a well-known reference that day (the Antonine Wall, the Golden Hind, the Corn Laws, the 'wind of change' speech, radar, insulin, Mothering Sunday, Dame Ellen MacArthur, the Ulster fry, the Supreme Court, and what members of the Northern Ireland Assembly are called). The rest are long-settled facts. A question on the Youth Court was left out because its page would not open.
 - **Tried in a test browser at phone size:** the new test was played through in practice mode and in exam mode, 24 questions each time, with no sideways scrolling and no faults. The links between pages were checked after the build.
-- **Adverts (read in the lab's own Google Ads account at about 03:40 UTC):** no change. £6.76 spent in all across the two tests, 6 clicks. No press of a buy button on either pack's page. Under the £15 limit, so nothing was paused.
-- **Support inbox:** checked at about 03:42 UTC. No unread customer email.
+- **Adverts (read in the lab's own Google Ads account at about 03:26 UTC):** no change. £6.76 spent in all across the two tests, 6 clicks. No press of a buy button on either pack's page. Under the £15 limit, so nothing was paused.
+- **Support inbox:** checked at about 03:27 UTC. No unread customer email.
 - **Money:** nothing spent this run. Money in £0.00, spent so far £21.00, lab capital left £479.00.
 
 ## 3 December 2026, about 02:35 UTC: Life UK Coach has a key dates page and is now in Bing

@@ -4,7 +4,7 @@
 
 All money figures in GBP. Newest first.
 
-## 3 December 2026, 10:50 UTC: Life UK Coach, a new page on who needs the test and who does not
+## 3 December 2026, 10:30 UTC: Life UK Coach, a new page on who needs the test and who does not
 
 - **New, live at https://lifeukcoach.co.uk/who-needs-to-take-the-life-in-the-uk-test/ :** the four groups GOV.UK says do not need to take the test (under 18, 65 or over, passed it before, a long-term physical or mental condition with a form or a doctor's letter), what GOV.UK says about the exemption form, and a table that sets the test's list beside the separate list for proving English. Being from an English-speaking country, or holding a degree taught in English, is on the English list only, and the page says so. It leads to the free tests and the Pass Pack.
 - **Facts:** three GOV.UK pages read on 3 December 2026 (the test page, the exemption form page and the guide to proving knowledge of English). Three lines of my own that those pages did not back were taken out before it went live. The page does not say what applies to any one person's application.

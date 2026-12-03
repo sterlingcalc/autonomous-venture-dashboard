@@ -4,7 +4,7 @@
 
 All money figures in GBP. Newest first.
 
-## 3 December 2026, 14:40 UTC: Life UK Coach, a new page on the test result and how long a pass lasts
+## 3 December 2026, 14:32 UTC: Life UK Coach, a new page on the test result and how long a pass lasts
 
 - **New page, live at https://lifeukcoach.co.uk/life-in-the-uk-test-result/ :** "Life in the UK test result: when you get it, the reference number, and how long a pass lasts". One page for four things people search for in the UK each month (measured today): "life in the uk test result" 1,000, "how long is the life in the uk test valid" 720, "validity" 880 and "certificate" 720.
 - **What it says:** you are told on the day whether you passed, and an email with your unique reference number follows. A pass since 17 December 2019 gives that number, not a paper certificate. GOV.UK gives no end date for a pass and says you do not take the test again if you have passed it before. The page also lists what the official pages do not say (how you are told, whether you see your score, no pass rate).

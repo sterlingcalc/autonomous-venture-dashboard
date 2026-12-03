@@ -4,6 +4,20 @@
 
 All money figures in GBP. Newest first.
 
+## 3 December 2026, 04:18 UTC: the app is redesigned as a command center
+
+The owner asked in Claude for a cleaner, card-based app that is easy to use on a phone and a PC, with everything it does kept.
+
+- **One card shape everywhere.** Each card has a top row (what it belongs to, a badge such as "192 pages" or "Ready", and the time on the right), a one-line headline, and the full note when it is tapped.
+- **Tasks screen.** The long list of finished work is now cards under "Today", "Yesterday" and each earlier day, with filter buttons (All, Launches, Content / Pages, Comms / Ops), a search box and "Group similar", which folds back-to-back page updates to the same site into one card. "Up next" and "App upgrades" use the same cards.
+- **Businesses.** The three main figures stay on show ("Page views" is now the label, because they are pages opened, not people). Next step, what it is, buttons pressed, day by day and the Venture Guide are rows that unfold.
+- **Schedule.** Each job is one compact card with its next run time and a thin bar. What it does is shown when the card is tapped.
+- **Tax & Profit and Settings.** The pots and the note that the figures are estimates stay on show. The breakdowns, the ledger and "How these figures are worked out" fold shut, and the app remembers which ones are open.
+- **Look.** Dark slate page and cards with thin borders, one accent colour (emerald), figures in fixed-width numbers, bigger buttons for thumbs. Light is still a choice in Settings.
+- **Nothing was taken away:** the PIN lock, saving from the app, "Mark as done", change requests, the Venture Guides and the printable guide, phone alerts and the install steps all work as before. Screen version 27.
+- **Checked:** every screen at phone and PC size in a test browser with no faults and no sideways scrolling, plus the app's own checks (23 saving checks and 56 browser checks pass).
+- **Money:** nothing spent.
+
 ## 3 December 2026, about 03:30 UTC: Life UK Coach has an eighth free practice test
 
 - **New test:** https://lifeukcoach.co.uk/life-in-the-uk-practice-test-8/ . 24 new questions written by the lab, in the same mix as the real test, each with its own answer page. The site now has 217 pages, 8 free tests and 192 free questions (8 of the 10 free tests planned).

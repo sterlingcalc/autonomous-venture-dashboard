@@ -334,7 +334,7 @@ def build():
 <li><b>Book only on GOV.UK.</b> It is the only official booking service. <a href="{GOV}" rel="noopener">Book the Life in the UK test on GOV.UK</a>.</li>
 <li><b>You are only tested on the official handbook.</b> Read it. Practice tests like ours help you check what you remember, but they do not replace the book.</li>
 </ul>
-<p><a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="life-in-the-uk-test-book/">Which book you need</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
+<p><a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="life-in-the-uk-test-book/">Which book you need</a> · <a href="british-citizenship-cost/">What British citizenship costs in total</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
 <h2>Common questions</h2>
 """ + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in faq)
     page("", "Life in the UK Test Practice 2027: free tests with explanations | Life UK Coach",
@@ -924,7 +924,7 @@ def build():
 <tr><td>Official three book pack</td><td>from £27.99</td><td>The shop says it contains all three official books.</td></tr>
 <tr><td>Official e-learning subscription</td><td>from £10.99</td><td>An online course, for 3 months to 1 year.</td></tr>
 </table>
-<p>For comparison, the test itself costs £50 each time you take it. <a href="../how-to-book-the-life-in-the-uk-test/">How to book the test</a>.</p>
+<p>For comparison, the test itself costs £50 each time you take it. <a href="../how-to-book-the-life-in-the-uk-test/">How to book the test</a>. <a href="../british-citizenship-cost/">What British citizenship costs in total</a>.</p>
 <h2>Do you need to buy it?</h2>
 <p>Nobody at the test centre asks whether you own the book. But every question comes from it, so in our view you should read it at least once, in any form: paper, eBook or audio. Your local library may have a copy to borrow, so it is worth asking.</p>
 <p>What you do not need is every book with the test's name on it. The handbook is the only thing the test is written from. Practice questions, ours included, are for checking what you remember after you have read a chapter.</p>
@@ -966,6 +966,89 @@ def build():
 </ul>"""
     page("life-in-the-uk-test-book/", "Life in the UK Test Book 2027: the official handbook, edition and price | Life UK Coach",
          "The official Life in the UK test book is 'A Guide for New Residents', 3rd edition, £12.99 at the official shop. What each chapter covers.", body, head=book_head)
+
+    # ----- What British citizenship costs in total -----
+    COST_DAY = "3 December 2026"
+    FEES_PAGE = "https://www.gov.uk/government/publications/fees-for-citizenship-applications/fees-for-citizenship-applications-and-the-right-of-abode-from-6-april-2018"
+    APPLY_PAGE = "https://www.gov.uk/apply-citizenship-indefinite-leave-to-remain"
+    cost_faq = [
+        ("How much does British citizenship cost in 2027?", f"On {COST_DAY} GOV.UK showed £1,839 for an adult applying to become a British citizen by naturalisation: £1,709 to apply and a £130 citizenship ceremony fee. The Life in the UK test is £50 on top if you have not passed it before, which makes £1,889."),
+        ("Is the ceremony fee included in the £1,839?", "Yes. GOV.UK says the cost of your ceremony is included in your application fee. You might pay more for a private ceremony: your local council sets that price."),
+        ("Is the Life in the UK test included in the citizenship fee?", "No. You book and pay for the test separately on GOV.UK. It costs £50 each time you take it."),
+        ("Do I get my money back if I am refused?", "GOV.UK's fee page says you will not get a refund of the fee for handling and processing an application if it is refused or withdrawn. The £130 ceremony fee is refunded in that case."),
+        ("How much is citizenship for a child?", f"On {COST_DAY} GOV.UK showed £1,000 to register each child under 18 as a British citizen, and £130 more for the ceremony if the child turns 18 during the application. A fee waiver can be applied for where a child's fee cannot be afforded."),
+        ("How much is the English language test for citizenship?", "GOV.UK does not give one price. If you need a test, it must be an approved Secure English Language Test, and each approved provider sets its own fee. Many people do not need one, for example if they have a degree taught in English or are a national of a listed country."),
+        ("Is a British passport included?", f"No. A passport is a separate application after your ceremony. On {COST_DAY} a standard adult passport cost £102 online or £115.50 by paper form."),
+    ]
+    cost_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+               "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in cost_faq]}
+    cost_head = '<script type="application/ld+json">' + json.dumps(cost_ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+    body = f"""<h1>British citizenship fee: what it costs in total</h1>
+<p class="lead">The application fee is only part of the bill. Here is every official cost for an adult becoming a British citizen, added up in one table, with each figure read on GOV.UK on {COST_DAY}.</p>
+<p class="note"><b>The short answer.</b> An adult applying to become a British citizen (naturalisation, form AN) pays <b>£1,839</b>: £1,709 to apply and a £130 citizenship ceremony fee. Add <b>£50</b> for the Life in the UK test if you have not already passed it. That is <b>£1,889</b> before any English test, and before a passport.</p>
+<p>We are an independent practice site for the Life in the UK test. We are not part of the Home Office or GOV.UK, and this page is about the costs only. It does not tell you whether you qualify: <a href="{APPLY_PAGE}" rel="noopener">GOV.UK sets out who can apply</a>.</p>
+<h2>The costs, added up</h2>
+<p>For one adult, as shown on GOV.UK on {COST_DAY}.</p>
+<table>
+<tr><th>What</th><th>Cost</th><th>Good to know</th></tr>
+<tr><td>Applying (form AN)</td><td>£1,709</td><td>Paid when you apply. Not refunded if you are refused or you withdraw.</td></tr>
+<tr><td>Citizenship ceremony</td><td>£130</td><td>Paid with the application, so the two together are £1,839. Refunded if you are refused or you withdraw.</td></tr>
+<tr><td>Fingerprints and photo</td><td>£0</td><td>GOV.UK says there is no fee for giving your biometric information.</td></tr>
+<tr><td>Life in the UK test</td><td>£50</td><td>Each time you take it. Not needed if you passed it before, for example when you settled.</td></tr>
+<tr><td>English language test</td><td>Varies</td><td>Only if you need one. Each approved test provider sets its own fee.</td></tr>
+<tr><td><b>Total with the test, before any English test</b></td><td><b>£1,889</b></td><td>£1,709 + £130 + £50.</td></tr>
+<tr><td>First British passport (not required)</td><td>£102</td><td>Online, standard adult passport. £115.50 by paper form. With it the total is £1,991.</td></tr>
+</table>
+<p>The Home Office sets these fees and can change them. The fee page read for this table is titled "Fees for citizenship applications and the right of abode from 9 April 2025". Check the figure on GOV.UK on the day you apply.</p>
+<h2>What you get back if it goes wrong</h2>
+<ul>
+<li><b>Refused or withdrawn:</b> GOV.UK says you will not get a refund of the fee for handling and processing your application. The ceremony fee is the part that comes back.</li>
+<li><b>Rejected as invalid</b> (for example the full fee or biometric information was not given): the fee is refunded less an administration fee of £30.</li>
+<li><b>Failing the Life in the UK test:</b> you pay £50 again for each new try. <a href="../what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail</a>.</li>
+</ul>
+<p>The test is the one cost on this list you can avoid paying twice. Passing first time saves £50 and the wait for a new booking.</p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Start free practice test 1</a></p>
+<h2>The Life in the UK test: £50</h2>
+<p>GOV.UK says you must book the test online at least 3 days in advance and that it costs £50. You have 45 minutes to answer 24 questions. GOV.UK says you do not need to take it if you are under 18, are 65 or over, have passed it before, or have a long-term physical or mental condition (with an exemption form or a doctor's letter).</p>
+<p><a href="../how-to-book-the-life-in-the-uk-test/">How to book the test, step by step</a> · <a href="../life-in-the-uk-test-book/">Which book the test is written from</a></p>
+<h2>The English language test: only if you need one</h2>
+<p>GOV.UK says you can prove your knowledge of English with an English qualification at B1, B2, C1 or C2 level, or with a degree taught or researched in English. You do not need to prove it if you are 65 or over, cannot because of a long-term physical or mental condition, or are a national of one of the countries GOV.UK lists (among them Australia, Canada, Ireland for citizenship, Jamaica, New Zealand and the USA).</p>
+<p>If you do need a test, it must be an approved Secure English Language Test. GOV.UK does not give one price for it: the approved providers set their own fees, so check the provider's own page before you book. GOV.UK also says a B1 or higher qualification that has run out can still be used for citizenship if it was accepted when you settled.</p>
+<h2>Children</h2>
+<p>You apply separately for each child. On {COST_DAY} GOV.UK showed:</p>
+<ul>
+<li><b>£1,000</b> to register a child under 18 as a British citizen.</li>
+<li><b>£130</b> more for the ceremony if the child turns 18 during the application.</li>
+<li>If a child is under 18 and the fee cannot be afforded, GOV.UK says you may be able to <a href="https://www.gov.uk/get-child-citizenship-fee-waiver" rel="noopener">apply for a fee waiver</a>.</li>
+</ul>
+<p>A child born in the UK after a parent was granted indefinite leave to remain may already be a British citizen, GOV.UK says, and then no application is needed.</p>
+<h2>Costs this table leaves out</h2>
+<ul>
+<li><b>A private ceremony.</b> GOV.UK says you might need to pay more for one. Your local council sets the price.</li>
+<li><b>A faster decision.</b> GOV.UK says you may be able to pay for one. A decision usually comes within 6 months.</li>
+<li><b>An adviser or solicitor.</b> You can apply yourself. If you pay someone, GOV.UK says to check they are registered with the Immigration Advice Authority or one of the legal bodies it lists.</li>
+<li><b>Earlier steps.</b> Visa fees and the fee to settle (indefinite leave to remain) come before citizenship and are not in this table.</li>
+<li><b>Travel</b> to the test centre and to the appointment for your fingerprints and photo.</li>
+</ul>
+<h2>Get the £50 part right first time</h2>
+<p>Our {len(tests)} free practice tests have {n_free} questions, each with a plain-English explanation: {hard_links}.</p>
+<p class="small">Our questions are written by us from the topics of the official handbook. They are not the real test questions.</p>
+{pack_box("../")}
+<h2>Common questions</h2>
+""" + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in cost_faq) + f"""
+<p><a href="../how-the-life-in-the-uk-test-works/">How the test works</a> · <a href="../how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="../what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a></p>
+<h2 id="sources">Official pages this guide is based on</h2>
+<p>All read on {COST_DAY}.</p>
+<ul>
+<li><a href="{APPLY_PAGE}" rel="noopener">Apply for citizenship if you have indefinite leave to remain or 'settled status', GOV.UK</a> (the adult fee, the child fee, biometric information, how long a decision takes)</li>
+<li><a href="{FEES_PAGE}" rel="noopener">Fees for citizenship applications and the right of abode from 9 April 2025, GOV.UK</a> (the fee table and the refund rules)</li>
+<li><a href="https://www.gov.uk/citizenship-ceremonies" rel="noopener">Citizenship ceremonies, GOV.UK</a></li>
+<li><a href="{GOV}" rel="noopener">Life in the UK Test, GOV.UK</a> (the £50 fee and who does not take the test)</li>
+<li><a href="https://www.gov.uk/english-language" rel="noopener">Prove your knowledge of English for citizenship and settling, GOV.UK</a></li>
+<li><a href="https://www.gov.uk/passport-fees" rel="noopener">Passport fees, GOV.UK</a></li>
+</ul>"""
+    page("british-citizenship-cost/", "British Citizenship Fee 2027: the total cost, added up | Life UK Coach",
+         "British citizenship costs £1,839 for an adult (£1,709 plus a £130 ceremony fee), and £50 more for the Life in the UK test. Every cost in one table.", body, head=cost_head)
 
     # ----- Pass Pack sales page -----
     seller = SHOPCFG.get("_seller") or {}

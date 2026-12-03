@@ -1,6 +1,6 @@
 {
   "ui_version": 26,
-  "last_updated": "2026-12-03T02:33:00Z",
+  "last_updated": "2026-12-03T03:50:00Z",
   "total_profit_gbp": -21,
   "active_streams": 0,
   "working_on_now": "New on 2 December: Life UK Coach, free practice tests for the Life in the UK test. It was picked because about 201,000 people a month search for the test in the UK, against 40 to 70 for what the two packs cover. A £4.99 Pass Pack is built and waits for a Stripe account. Morning review, 2 December. No sale yet: money earned £0.00, £16.80 spent on four website addresses, lab capital left £483.20. Pages opened so far: Fair Notice 279, Job Rights Check 261, Host Rules Check 173, Venue Duty Check 23. The two sales pages have been opened 24 and 14 times, mostly by the lab's own checks as far as can be told, and the buy button has not been pressed. The two Google adverts began today: shown 4 times by 6am, no clicks, £0.00 spent, nothing to pause. Google and Bing do not yet show which searches bring people, so the main gap is visitors, not the sales pages. Today's work: new pages for three things people search for (withdrawing a job offer, pay in lieu of notice, belongings a tenant leaves behind), and a clear 'start here' box for landlords and employers on the two home pages. Each selling site needs £104.20 more profit to reach £100, so no new ventures. Nothing waits on you.",
@@ -2769,12 +2769,12 @@
       "id": "life-uk-coach",
       "name": "Life UK Coach",
       "status": "Live",
-      "what": "Free practice tests for the Life in the UK test, which people must pass to settle in the UK or become British citizens. 192 pages: 7 full practice tests, 168 questions each with its own answer page, 5 study pages and 8 guides. A paid Pass Pack (£4.99, 7 more tests and 5 pages of revision notes) is on sale since 2 December 2026 through a Stripe pay link. https://lifeukcoach.co.uk/",
+      "what": "Free practice tests for the Life in the UK test, which people must pass to settle in the UK or become British citizens. 217 pages: 8 full practice tests, 192 questions each with its own answer page, 5 study pages and 8 guides. A paid Pass Pack (£4.99, 7 more tests and 5 pages of revision notes) is on sale since 2 December 2026 through a Stripe pay link. https://lifeukcoach.co.uk/",
       "leads": 0,
       "revenue_gbp": 0,
       "next_step": "At its own address, lifeukcoach.co.uk, since 2 December 2026, with the £4.99 Pass Pack on sale. Next: new free tests and pages for what people search for.",
       "playbook": {
-        "updated": "2026-12-03T02:33:00Z",
+        "updated": "2026-12-03T03:50:00Z",
         "site": "https://lifeukcoach.co.uk/",
         "what_it_does": "Life UK Coach is a website of free practice tests for the Life in the UK test, with a plain explanation after every answer. It is for people applying to settle in the UK or to become British citizens, who must pass the test first.",
         "how_it_makes_money": [
@@ -2788,7 +2788,7 @@
         ],
         "what_was_built": [
           {
-            "text": "Home page with the seven free practice tests",
+            "text": "Home page with the eight free practice tests",
             "link": "https://lifeukcoach.co.uk/"
           },
           {
@@ -2818,6 +2818,10 @@
           {
             "text": "Free practice test 7: 24 more questions, each with its own answer page (3 Dec 2026)",
             "link": "https://lifeukcoach.co.uk/life-in-the-uk-practice-test-7/"
+          },
+          {
+            "text": "Free practice test 8: 24 more questions, each with its own answer page (3 Dec 2026)",
+            "link": "https://lifeukcoach.co.uk/life-in-the-uk-practice-test-8/"
           },
           {
             "text": "Study pages: every free question and answer, by chapter of the official handbook",
@@ -2855,7 +2859,7 @@
             "text": "Pass Pack sales page, with the buy button on",
             "link": "https://lifeukcoach.co.uk/pass-pack/"
           },
-          "168 question pages, one for each free question, so each can be found in a search",
+          "192 question pages, one for each free question, so each can be found in a search",
           "The paid tests and notes are locked files. The questions behind them are kept outside the public files.",
           "The site has its own address, lifeukcoach.co.uk, bought on 2 December 2026 for £4.20 from the lab capital. It renews each December. Anyone who opens the old free address is sent on.",
           "Contact address for readers and buyers: support@lifeukcoach.co.uk, shown in the footer and under 'Common questions' on every page.",

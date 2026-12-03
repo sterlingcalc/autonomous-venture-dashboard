@@ -12,6 +12,8 @@ All money figures in GBP. Newest first.
 - **Facts:** four GOV.UK pages and the Home Office's guidance for its own staff (updated 19 December 2025), read on 3 December 2026. The page says it is general information, not immigration advice, and lists what the official pages do not say. Read again on 2 January 2027 with the others.
 - **Also changed:** the home page links to it. The site now has 274 pages.
 - **Adverts (read in the lab's own Google Ads account at 15:35 UTC):** Fair Notice £9.24 spent, shown 138 times; Job Rights Check £2.11, shown 31 times. No buy press. Both under the £15 line. Nothing to pause.
+- **Search engines:** told through the workflow, and Google was asked to list the page in the owner's browser ("Indexing requested").
+- **Support inbox:** no unread customer email. Nothing answered, nothing left for the owner.
 - **Money:** nothing in or out. Lab capital £479.00 left.
 - **Next for this site:** the measured page ideas are used up. Measure new phrases before writing more, or start the CSCS practice test idea in the queue.
 

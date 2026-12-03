@@ -4,6 +4,15 @@
 
 All money figures in GBP. Newest first.
 
+## 3 Dec 2026, 22:05 UTC: Arthur is switched on and the traffic figures are being read
+
+- The owner saved the four keys himself and the lab added the two Workers permissions to the Cloudflare key in his browser, at his request.
+- The `Venture health check and traffic` run read real figures from Cloudflare for the first time (for example 6,387 page views on Fair Notice in 7 days).
+- `Publish Arthur` passed: his server is live and reports voice, replies, pairing and alerts all ready.
+- Steps 2, 3 and 4 came off `SETUP_TODO.md`. Step 1 (the Claude subscription key for "@claude" in an issue) is the only one left.
+- Not proven yet: a real voice call and a real alert on the owner's phone. Still owed: moving the app's saving off ntfy.
+- To look at: the server's address carries the owner's Cloudflare username. Moving it to a lab address is next.
+
 ## 3 December 2026, 21:30 UTC: Life UK Coach, a new page on the citizenship ceremony
 
 - **New page:** "The British citizenship ceremony: booking, what happens, and what to do after" at https://lifeukcoach.co.uk/british-citizenship-ceremony/ . "citizenship ceremony" is searched about 1,900 times a month in the UK (measured today).

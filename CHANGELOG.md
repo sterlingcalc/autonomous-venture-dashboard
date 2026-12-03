@@ -12,6 +12,8 @@ All money figures in GBP. Newest first.
 - **Facts:** two parts of GOV.UK's Life in the UK Test guide, read on 3 December 2026. Two lines of my own that GOV.UK did not back were taken out before it went live.
 - **Linked from** the home page and "How the test works". The site now has 272 pages. Links and the site audit (phone width included) passed.
 - **Advert guard:** read in the lab's own Google Ads account at about 13:30 UTC. Fair Notice shown 131 times, £8.12. Job Rights Check £2.11, no change. £10.23 in all, no buy press. Both under £15, so nothing was paused.
+- **In the owner's browser:** the site was published to its own address, and Google was asked to list the new page ("Request indexing", accepted after Google's own live test of the page).
+- **Support inbox:** no unread customer email. None answered, none left for the owner.
 - **Nothing new from the owner** and no open health fault.
 - **Money:** nothing in or out. Lab capital left: £479.00.
 

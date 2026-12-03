@@ -121,6 +121,187 @@
   // "Open in Claude" is a plain link in index.html: it opens the project chat in the Claude app or a new tab.
   $("open-claude").insertAdjacentHTML("afterbegin", icon("chat"));
 
+  // ---------- the standard card ----------
+
+  // Every list in the app is drawn with the same card: a pill and a badge on the top row with the time on the
+  // right, a one-line headline, and the full note underneath when the card is tapped.
+  // The screen is redrawn every minute, so which cards are open is remembered here by each card's own key.
+  var openCards = {};
+  function isOpen(k, def) { return Object.prototype.hasOwnProperty.call(openCards, k) ? openCards[k] : !!def; }
+  // Cards that fold shut (Tax & Profit, Settings) remember their state on this device.
+  var folds = {};
+  try { folds = JSON.parse(store.get("vt-folds")) || {}; } catch (e) { folds = {}; }
+  Array.prototype.forEach.call(document.querySelectorAll("details.fold[id]"), function (el) {
+    if (typeof folds[el.id] === "boolean") el.open = folds[el.id];
+  });
+  document.addEventListener("toggle", function (e) {
+    var el = e.target;
+    if (!el || !el.getAttribute) return;
+    var k = el.getAttribute("data-k");
+    if (k) openCards[k] = el.open;
+    if (el.id && el.classList.contains("fold") && folds[el.id] !== el.open) { folds[el.id] = el.open; store.set("vt-folds", JSON.stringify(folds)); }
+  }, true);
+  // Only touch the page when what is drawn has really changed, so an open card or a scroll place is not lost.
+  function setHtml(el, html) {
+    if (!el || el.__html === html) return;
+    el.__html = html;
+    el.innerHTML = html;
+  }
+  function hash(str) {
+    var h = 0;
+    for (var i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) | 0;
+    return (h >>> 0).toString(36);
+  }
+  // o: k (key), pill, pillCls, tag, tagCls, time, head, sub, extra (html inside the top part), body (html), open, cls, flat
+  function fc(o) {
+    var top = '<span class="fc-top">' + (o.pill ? '<span class="pill ' + (o.pillCls || "") + '">' + (o.pillHtml || "") + esc(o.pill) + "</span>" : "") +
+      (o.tag ? '<span class="tag ' + (o.tagCls || "") + '">' + esc(o.tag) + "</span>" : "") +
+      '<span class="fc-time">' + esc(o.time || "") + "</span></span>" +
+      '<span class="fc-head">' + esc(o.head) + "</span>" + (o.sub ? '<span class="fc-sub">' + esc(o.sub) + "</span>" : "") + (o.extra || "");
+    return '<details class="fc ' + (o.cls || "") + '" data-k="' + esc(o.k) + '"' + (isOpen(o.k, o.open) ? " open" : "") + "><summary>" + top +
+      '</summary><div class="fc-body">' + (o.body || "") + "</div></details>";
+  }
+  // Text made safe, with any https address in it turned into a link.
+  function linked(text) {
+    return esc(text).replace(/https:\/\/[^\s<]+[^\s<.,;:)]/g, function (a) {
+      return '<a href="' + a + '" target="_blank" rel="noopener noreferrer">' + a + "</a>";
+    });
+  }
+  function firstSentence(text) {
+    var m = /^(.{20,}?[.!?])(\s|$)/.exec(String(text || ""));
+    return m ? m[1] : String(text || "");
+  }
+  var upper = function (t) { return t ? t.charAt(0).toUpperCase() + t.slice(1) : t; };
+
+  // ---------- reading a log line ----------
+
+  // A line of finished work is plain text such as "Life UK Coach: a new page on ... (the site now has 192 pages)".
+  // This picks out which business it belongs to, what kind of work it was, a figure for the badge and a short headline.
+  // Nothing is changed in the data: the full line is always shown when the card is opened.
+  var CATS = { launch: "Launch", content: "Content", ops: "Ops" };
+  function ventureNames() { return ((current && current.ventures) || []).map(function (v) { return v.name; }).filter(Boolean); }
+  function parseLine(c) {
+    var text = String(typeof c === "string" ? c : (c && c.text) || ""), time = typeof c === "string" ? "" : (c && c.time) || "";
+    var names = ventureNames(), low = text.toLowerCase(), project = "", rest = text;
+    var m = /^([^:]{2,40}):\s+/.exec(text), prefix = m ? m[1] : "";
+    var named = names.filter(function (n) { return prefix.toLowerCase() === n.toLowerCase(); })[0];
+    var mentioned = names.filter(function (n) { return low.indexOf(n.toLowerCase()) !== -1; })[0];
+    if (named) { project = named; rest = text.slice(m[0].length); }
+    else if (mentioned) project = mentioned;
+    else if (prefix && prefix.split(/\s+/).length <= 3 && !/\d/.test(prefix)) { project = prefix; rest = text.slice(m[0].length); }
+    var cat = /\b(launched|went on sale|now on sale|went live|is now live|now live at|new business|new website)\b/i.test(text) ? "launch"
+      : /\b(new pages?|a page|page on|practice tests?|new guides?|new questions|calculator|checker|wording tool|site now has)\b/i.test(text) ? "content" : "ops";
+    if (!project) project = /\b(email|inbox|support@)/i.test(text) ? "Email / Ops" : /\b(app|dashboard|screen)\b/i.test(text) ? "App" : cat === "launch" ? "Launch" : cat === "content" ? "Content" : "Ops";
+    var pages = /site now has ([\d,]+) pages/i.exec(text) || /\(([\d,]+) pages\)/.exec(text);
+    var price = /£\d[\d,]*(\.\d\d)?/.exec(text);
+    var tag = pages ? pages[1] + " pages" : cat === "launch" && /stripe/i.test(text) ? "Stripe live" : price && cat !== "content" ? price[0] : CATS[cat];
+    var head = upper(rest.replace(/\s*\((the )?site now has [\d,]+ pages\)\s*$/i, "").trim());
+    var d = time ? new Date(time) : null;
+    if (d && isNaN(d)) d = null;
+    return { text: text, time: time, date: d, day: d ? dayKey(d) : "", project: project, cat: cat, tag: tag, tagCls: cat === "launch" ? "ok" : "",
+      head: head, pages: pages ? Number(pages[1].replace(/,/g, "")) : null, k: "a:" + hash(time + text) };
+  }
+  function dayLabel(key) {
+    var now = new Date(), y = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+    return key === dayKey(now) ? "Today" : key === dayKey(y) ? "Yesterday" : plainDay(key, true).replace(/ \d{4}$/, "");
+  }
+  function lineCard(p, o) {
+    o = o || {};
+    return fc({ k: (o.pre || "") + p.k, pill: p.project, tag: p.tag, tagCls: p.tagCls, time: p.date ? (o.withDay ? dayAndTime(p.time) : timeOf(p.time)) : "", head: p.head,
+      body: "<p>" + linked(p.text) + '</p><dl class="meta">' + (p.date ? "<dt>When</dt><dd>" + esc(p.date.toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })) + "</dd>" : "") +
+        "<dt>Belongs to</dt><dd>" + esc(p.project) + "</dd><dt>Kind of work</dt><dd>" + CATS[p.cat] + "</dd></dl>" });
+  }
+
+  // The list of finished work on the Tasks screen: filter buttons, a search box, and back-to-back updates
+  // to the same site folded into one card.
+  var FILTERS = [["all", "All"], ["launch", "Launches"], ["content", "Content / Pages"], ["ops", "Comms / Ops"]];
+  var feed = { filter: "all", group: store.get("vt-feed-group") !== "off", q: "", limit: 30 };
+  var limits = { queue: 12, ups: 5 };
+  var parsedFrom = null, parsedNames = "", parsed = [];
+  function paintFeed() {
+    var d = current;
+    if (!d) return;
+    var list = d.completed_today || [], names = ventureNames().join("|");
+    if (list !== parsedFrom || names !== parsedNames) { parsed = list.map(parseLine); parsedFrom = list; parsedNames = names; }
+    var counts = { all: parsed.length, launch: 0, content: 0, ops: 0 };
+    parsed.forEach(function (p) { counts[p.cat]++; });
+    setHtml($("feed-chips"), FILTERS.map(function (f) {
+      return '<button class="chip-b" type="button" data-filter="' + f[0] + '" aria-pressed="' + (feed.filter === f[0]) + '">' + f[1] + '<span class="n">' + counts[f[0]] + "</span></button>";
+    }).join("") + '<button class="chip-b sep" type="button" data-group aria-pressed="' + feed.group + '" title="Fold back-to-back updates to the same site into one card">Group similar</button>');
+    var q = feed.q.trim().toLowerCase();
+    var shown = parsed.filter(function (p) {
+      return (feed.filter === "all" || p.cat === feed.filter) && (!q || p.text.toLowerCase().indexOf(q) !== -1 || p.project.toLowerCase().indexOf(q) !== -1);
+    });
+    // Fold runs of two or more page updates to the same site on the same day into one card.
+    var cards = [];
+    for (var i = 0; i < shown.length; i++) {
+      var p = shown[i], run = [p];
+      if (feed.group && !q && p.cat === "content") {
+        while (i + 1 < shown.length && shown[i + 1].cat === "content" && shown[i + 1].project === p.project && shown[i + 1].day === p.day) run.push(shown[++i]);
+      }
+      cards.push(run);
+    }
+    var html = "", lastDay = null;
+    cards.slice(0, feed.limit).forEach(function (run) {
+      var p = run[0];
+      if (p.day !== lastDay && p.day) { html += '<h3 class="day-h">' + esc(dayLabel(p.day)) + "</h3>"; }
+      lastDay = p.day || lastDay;
+      if (run.length === 1) { html += lineCard(p); return; }
+      var withPages = run.filter(function (r) { return r.pages != null; });
+      var from = withPages.length ? withPages[withPages.length - 1].pages : null, to = withPages.length ? withPages[0].pages : null;
+      html += fc({ k: "g:" + p.k, cls: "group", pill: p.project, tag: run.length + " updates", time: p.date ? timeOf(run[run.length - 1].time) + " – " + timeOf(p.time) : "",
+        head: (to != null && from !== to ? "Pages " + from + " → " + to + ". Newest: " : "Newest: ") + p.head,
+        body: '<div class="feed">' + run.map(function (r) { return lineCard(r, { pre: "in:" }); }).join("") + "</div>" });
+    });
+    setHtml($("done"), html || '<p class="empty">' + (parsed.length ? "Nothing matches. Try another filter or search." : "Nothing finished yet.") + "</p>");
+    $("feed-count").textContent = shown.length === parsed.length ? parsed.length + " in all" : shown.length + " of " + parsed.length;
+    $("feed-more").classList.toggle("hidden", cards.length <= feed.limit);
+    $("feed-more").textContent = "Show more (" + Math.max(0, cards.length - feed.limit) + " left)";
+    setHtml($("done-top"), parsed.length ? parsed.slice(0, 3).map(function (x) { return lineCard(x, { pre: "top:", withDay: true }); }).join("") : '<p class="empty">Nothing finished yet.</p>');
+  }
+  $("feed-chips").addEventListener("click", function (e) {
+    var t = e.target.closest ? e.target.closest("button") : null;
+    if (!t) return;
+    if (t.hasAttribute("data-group")) { feed.group = !feed.group; store.set("vt-feed-group", feed.group ? "on" : "off"); }
+    else { feed.filter = t.getAttribute("data-filter"); feed.limit = 30; }
+    paintFeed();
+  });
+  $("feed-q").addEventListener("input", function () { feed.q = this.value; feed.limit = 30; paintFeed(); });
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest ? e.target.closest("[data-more]") : null;
+    if (!t || !current) return;
+    var which = t.getAttribute("data-more");
+    if (which === "feed") { feed.limit += 30; paintFeed(); } else { limits[which] = 9999; paintLists(current); }
+  });
+
+  // "Up next" and "App upgrades" on the Tasks screen, as the same cards.
+  function paintLists(d) {
+    var q = d.queue || [];
+    $("queue-count").textContent = q.length ? q.length + " lined up" : "";
+    setHtml($("queue"), q.length ? q.slice(0, limits.queue).map(function (x, i) {
+      var text = String(typeof x === "string" ? x : (x && x.text) || ""), rest = text, state = "Ready", cls = "ok";
+      var m = /^(BLOCKED|WAITING|IN HAND)\b[^:]*:\s*/i.exec(text), w = !m && /^(?:On|From|After|By|Until) (\d{1,2} [A-Z][a-z]+)[^:]{0,24}:\s*/.exec(text);
+      if (m) { rest = text.slice(m[0].length); state = /^b/i.test(m[1]) ? "Blocked" : /^w/i.test(m[1]) ? "Waiting" : "In hand"; cls = state === "Blocked" ? "warn" : state === "Waiting" ? "" : "ok"; }
+      else if (w) { rest = text.slice(w[0].length); state = "From " + w[1]; cls = ""; }
+      var p = parseLine(rest);
+      return fc({ k: "q:" + hash(text), pill: p.project, tag: state, tagCls: cls, time: "#" + (i + 1), head: p.head,
+        body: "<p>" + linked(text) + '</p><dl class="meta"><dt>Place in line</dt><dd>' + (i + 1) + " of " + q.length + "</dd><dt>Belongs to</dt><dd>" + esc(p.project) + "</dd></dl>" });
+    }).join("") : '<p class="empty">Nothing queued.</p>');
+    $("queue-more").classList.toggle("hidden", q.length <= limits.queue);
+    $("queue-more").textContent = "Show all " + q.length;
+
+    var ups = Array.isArray(d.appUpgrades) ? d.appUpgrades : [];
+    $("upgrades-card").classList.toggle("hidden", !ups.length);
+    $("ups-count").textContent = ups.length ? ups.length + " so far" : "";
+    setHtml($("upgrades"), ups.slice(0, limits.ups).map(function (u) {
+      var when = new Date(u.date), note = String(u.note || "");
+      return fc({ k: "u:" + hash(u.date + note), pill: "App", tag: "Done", tagCls: "ok", time: isNaN(when) ? "" : when.toLocaleDateString("en-GB", { day: "numeric", month: "short" }),
+        head: firstSentence(note), body: "<p>" + linked(note) + "</p>" });
+    }).join(""));
+    $("ups-more").classList.toggle("hidden", ups.length <= limits.ups);
+    $("ups-more").textContent = "Show all " + ups.length;
+  }
+
   // ---------- light or dark ----------
 
   // Dark is the usual look since 2 Dec 2026 (the same studio style as the lab's website). The button in Settings
@@ -382,24 +563,20 @@
       return;
     }
     var now = new Date();
-    grid.innerHTML = tasks.map(function (t) {
+    setHtml(grid, tasks.map(function (t) {
       var on = t.on !== false;
       var next = on ? nextRun(t, now) : null;
       var left = next ? next - now.getTime() : 0;
-      var part = next ? 1 - left / taskLength(t) : 0;
+      var part = next ? Math.max(0, Math.min(1, 1 - left / taskLength(t))) : 0;
       var opens = String(t.opens || "tasks").split("#");
-      return '<article class="card task"><div class="task-top"><span class="ico square">' + icon(t.icon) + "</span><h3>" + esc(t.name) + "</h3>" +
-        '<span class="okdot' + (on ? "" : " off") + '" title="' + (on ? "Switched on" : "Switched off") + '">' + icon(on ? "check" : "pause") + "</span></div>" +
-        '<p class="task-when">' + esc(t.when || "") + "</p>" +
-        '<span class="pill ' + (on ? "live" : "paused") + '">' + (on ? "Active" : "Paused") + "</span>" +
-        '<p class="task-next">' + (next ? "Next run: " + esc(whenLabel(next)) : "Not due to run") + "</p>" +
-        '<div class="ring">' + ringSvg(part) + '<div class="mid">' +
-        (next ? "<b>" + esc(waitText(left)) + "</b><span>until next run</span>" : "<b>Paused</b><span>switched off</span>") + "</div></div>" +
-        '<p class="task-what">' + esc(t.what || "") + "</p>" +
-        '<div class="task-foot"><span>' + icon("clock") + (next ? esc(timeOf(next)) : "–") + "</span><span>" + esc(t.where || "") + "</span></div>" +
-        '<button class="navbtn" type="button" data-go="' + esc(opens[0]) + '"' + (opens[1] ? ' data-scroll="' + esc(opens[1]) + '"' : "") + ">" +
-        esc(t.button || "See today's work") + "</button></article>";
-    }).join("");
+      return fc({ k: "s:" + (t.id || t.name), pill: on ? "Active" : "Paused", pillCls: on ? "live" : "paused",
+        tag: next ? "in " + waitText(left) : "", time: next ? whenLabel(next) : "Not due to run", head: t.name, sub: t.when || "",
+        extra: '<span class="bar-s" role="img" aria-label="' + (next ? esc(waitText(left)) + " until the next run" : "Switched off") + '"><i style="width:' + (part * 100).toFixed(1) + '%"></i></span>',
+        body: "<p>" + esc(t.what || "") + '</p><dl class="meta"><dt>Next run</dt><dd>' + (next ? esc(whenLabel(next)) + " (in " + esc(waitText(left)) + ")" : "Switched off") + "</dd>" +
+          "<dt>How often</dt><dd>" + esc(t.when || "") + "</dd>" + (t.where ? "<dt>Runs</dt><dd>" + esc(t.where) + "</dd>" : "") + "</dl>" +
+          '<button class="navbtn" type="button" data-go="' + esc(opens[0]) + '"' + (opens[1] ? ' data-scroll="' + esc(opens[1]) + '"' : "") + ">" +
+          esc(t.button || "See today's work") + "</button>" });
+    }).join(""));
   }
 
   // ---------- Tax & Profit ----------
@@ -681,31 +858,29 @@
       (updated ? " Guide last updated " + esc(updated) + "." : "") + "</p></div></details>";
   }
 
-  // One line on a business card saying whether its website is opening. Checked about once an hour.
-  function siteLine(x) {
+  // A small tag on a business card saying whether its website is opening. Checked about once an hour.
+  function siteTag(x) {
     var h = Profiles ? Profiles.health() : null;
     var site = h && h.sites && Guide ? h.sites[Guide.idOf(x)] : null;
     if (!site) return "";
     if (site.status === "offline") {
-      return '<div class="site-line no">● Website offline' + (site.since ? " since " + esc(dayAndTime(site.since)) : "") + "</div>";
+      return '<span class="tag warn">Website offline' + (site.since ? " since " + esc(dayAndTime(site.since)) : "") + "</span>";
     }
-    return '<div class="site-line">● Website online</div>';
+    return '<span class="tag ok">Website online</span>';
   }
-
-  function doneHtml(list) {
-    return list.map(function (c) {
-      var text = typeof c === "string" ? c : c.text;
-      var t = typeof c === "string" ? "" : timeOf(c.time);
-      return '<li><span class="tick">' + icon("check") + "</span><span>" + esc(text) + "</span>" +
-        (t ? '<span class="time">' + t + "</span>" : "") + "</li>";
-    }).join("");
+  // A row on a business card that unfolds: its name, a one-line look at what is inside, and the whole of it when tapped.
+  function rowd(k, label, preview, html) {
+    return '<details class="rowd" data-k="' + esc(k) + '"' + (isOpen(k) ? " open" : "") + "><summary><span>" + esc(label) + '</span><span class="pv">' + esc(preview) +
+      "</span></summary><div>" + html + "</div></details>";
   }
 
   function render(d) {
     current = d;
     $("profit").textContent = signed(d.total_profit_gbp);   // a loss reads "−£10.20", never "£-10.20"
     $("streams").textContent = d.active_streams || 0;
-    $("now").textContent = d.working_on_now || "Taking a short break between tasks.";
+    var nowText = d.working_on_now || "Taking a short break between tasks.";
+    setHtml($("now-card"), fc({ k: "now", pill: "Live", pillCls: "live", pillHtml: '<span class="pulse"></span>', time: d.last_updated ? "Updated " + ago(d.last_updated) : "",
+      head: firstSentence(nowText), body: "<p>" + linked(nowText) + "</p>" }));
 
     // Things waiting on the owner. One he has marked as done drops out of the list at once and is
     // shown underneath as "Marked as done", so he can see it stuck.
@@ -714,7 +889,7 @@
     $("needs").classList.toggle("hidden", !needs.length && !marks.length);
     $("needs-list").innerHTML = needs.length ? needs.map(function (x) {
       var n = x.item;
-      return "<li><div><b>" + esc(n.title) + "</b>" + esc(n.detail || "") +
+      return '<li><div><span class="fc-top"><span class="pill paused">Needs you</span>' + (answeredInClaude(n) ? '<span class="tag">Answer in Claude</span>' : "") + "</span><b>" + esc(n.title) + "</b>" + esc(n.detail || "") +
         (n.link && !answeredInClaude(n) ? ' <a href="' + esc(n.link) + '" target="_blank" rel="noopener">Open</a>' : "") +
         doneButton(x.index, n) + "</div></li>";
     }).join("") : '<li><span class="empty">Nothing needs you right now.</span></li>';
@@ -732,17 +907,17 @@
     $("sales-30").textContent = cash(month.total, sales && sales.currency);
     $("sales-30-orders").textContent = orders(month.orders);
 
-    var done = d.completed_today || [];
-    $("done").innerHTML = done.length ? doneHtml(done) : '<li class="empty">Nothing finished yet today.</li>';
-    $("done-top").innerHTML = done.length ? doneHtml(done.slice(0, 3)) : '<li class="empty">Nothing finished yet today.</li>';
+    paintFeed();
+    paintLists(d);
 
     var v = d.ventures || [];
     var live = v.filter(function (x) { return /live|earning/i.test(x.status); }).length;
     $("live-count").textContent = live + (v.length > live ? " of " + v.length : "");
     $("live-ring").innerHTML = ringSvg(v.length ? live / v.length : 0);
 
-    $("ventures").innerHTML = v.length ? v.map(function (x) {
+    setHtml($("ventures"), v.length ? v.map(function (x) {
       var cls = /live|earning/i.test(x.status) ? "live" : /pause|stuck|offline|error/i.test(x.status) ? "paused" : "";
+      var id = Guide ? Guide.idOf(x) : x.id || x.name;
       // Shops linked to this business by name show their own sales line.
       var shopLines = ((sales && sales.platforms) || []).filter(function (p) {
         return p.status === "connected" && p.venture && p.venture === x.name;
@@ -751,36 +926,29 @@
         return '<div class="shop-sales"><b>' + esc(cash(m.total, sales.currency)) + "</b> from " + esc(orders(m.orders)) +
           " in the last 30 days (" + esc(p.name) + ")</div>";
       }).join("");
-      // Button presses on the sales page (buy button, free sample), read each morning with the page views.
+      // Button presses on the sales page (buy button, free sample), read with the page views.
       // They are shown apart from sales on purpose: a press of the buy button is not a sale.
       var presses = (x.page_views && Array.isArray(x.page_views.presses)) ? x.page_views.presses : [];
-      var pressLine = presses.length ? '<div class="shop-sales presses">' + presses.map(function (p) {
-        return esc(p.what) + ": <b>" + esc(Number(p.count) || 0) + "</b>";
-      }).join("<br>") + '<br><span style="font-size:12px">Presses, not sales. Counted since 1 December 2026.</span></div>' : "";
-      return '<article class="card venture"><div class="top-row"><span class="ico square">' + icon("store") + "</span><h3>" + esc(x.name) +
-        '</h3><span class="pill ' + cls + '">' + esc(x.status) + "</span></div>" +
-        (x.what ? '<div class="next" style="margin-top:10px">' + esc(x.what) + "</div>" : "") + siteLine(x) +
-        '<div class="row3"><div><b>' + esc(x.visitors == null ? "0" : x.visitors) + "</b>Visitors</div>" +
+      var pressRow = presses.length ? rowd("v:" + id + ":press", "Buttons pressed", presses.map(function (p) { return (Number(p.count) || 0); }).join(" · "),
+        presses.map(function (p) { return esc(p.what) + ": <b>" + esc(Number(p.count) || 0) + "</b>"; }).join("<br>") + "<br>Presses, not sales. Counted since 1 December 2026.") : "";
+      // "325 page views" is shown as the figure 325 over the words "Page views": pages opened, not people.
+      var pv = /^([\d,]+) page views?$/i.exec(String(x.visitors == null ? "" : x.visitors));
+      var next = x.next_step || "Deciding";
+      return '<article class="card venture"><div class="fc-top"><span class="pill ' + cls + '">' + esc(x.status) + "</span>" + siteTag(x) +
+        '<span class="fc-time">' + (x.playbook && x.playbook.site ? esc(String(x.playbook.site).replace(/^https?:\/\//, "").replace(/\/.*$/, "")) : "") + "</span></div>" +
+        "<h3>" + esc(x.name) + "</h3>" +
+        '<div class="row3"><div><b>' + esc(pv ? pv[1] : x.visitors == null ? "0" : x.visitors) + "</b>" + (pv ? "Page views" : "Visitors") + "</div>" +
         "<div><b>" + esc(x.leads == null ? "0" : x.leads) + "</b>Sales / sign-ups</div>" +
-        "<div><b>" + money(x.revenue_gbp) + "</b>Money in</div></div>" + shopLines + pressLine + dayByDayHtml(x) +
-        '<div class="next"><b>Next step:</b> ' + esc(x.next_step || "Deciding") + "</div>" + guideHtml(x) +
-        (Guide ? '<button class="iconbtn req-btn standard-only" type="button" data-request="' + esc(Guide.idOf(x)) + '">Request Change</button>' : "") +
+        "<div><b>" + money(x.revenue_gbp) + "</b>Money in</div></div>" + shopLines +
+        rowd("v:" + id + ":next", "Next step", firstSentence(next), esc(next)) +
+        (x.what ? rowd("v:" + id + ":what", "What it is", firstSentence(x.what), esc(x.what)) : "") +
+        pressRow + dayByDayHtml(x) + guideHtml(x) +
+        (Guide ? '<button class="iconbtn req-btn standard-only" type="button" data-request="' + esc(id) + '">Request Change</button>' : "") +
         "</article>";
-    }).join("") : '<section class="card"><p class="empty">No businesses launched yet. The first ones are being researched now.</p></section>';
+    }).join("") : '<section class="card"><p class="empty">No businesses launched yet. The first ones are being researched now.</p></section>');
 
-    var q = d.queue || [];
-    $("queue").innerHTML = q.length ? q.map(function (x, i) {
-      return '<li><span class="num-chip">' + (i + 1) + "</span><span>" + esc(typeof x === "string" ? x : x.text) + "</span></li>";
-    }).join("") : '<li class="empty">Nothing queued.</li>';
-
-    var ups = Array.isArray(d.appUpgrades) ? d.appUpgrades : [];
-    $("upgrades-card").classList.toggle("hidden", !ups.length);
-    $("upgrades").innerHTML = ups.map(function (u) {
-      var when = new Date(u.date);
-      return '<li><span class="tick">' + icon("check") + "</span><span>" + esc(u.note) + "</span>" +
-        (isNaN(when) ? "" : '<span class="time">' + esc(when.toLocaleDateString("en-GB", { day: "numeric", month: "short" })) + "</span>") + "</li>";
-    }).join("");
-
+    var accs = d.accounts || [];
+    $("accounts-count").textContent = accs.length ? accs.filter(function (a) { return /signed in|connected/i.test(a.status); }).length + " of " + accs.length + " ready" : "";
     $("accounts").innerHTML = (d.accounts || []).map(function (a) {
       var ok = /signed in|connected/i.test(a.status);
       return '<div class="acc"><span>' + esc(a.name) + (a.note ? ' <span class="sub">· ' + esc(a.note) + "</span>" : "") +

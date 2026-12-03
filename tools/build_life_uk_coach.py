@@ -334,7 +334,7 @@ def build():
 <li><b>Book only on GOV.UK.</b> It is the only official booking service. <a href="{GOV}" rel="noopener">Book the Life in the UK test on GOV.UK</a>.</li>
 <li><b>You are only tested on the official handbook.</b> Read it. Practice tests like ours help you check what you remember, but they do not replace the book.</li>
 </ul>
-<p><a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
+<p><a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
 <h2>Common questions</h2>
 """ + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in faq)
     page("", "Life in the UK Test Practice 2027: free tests with explanations | Life UK Coach",
@@ -572,7 +572,7 @@ def build():
 <ul>
 <li><b>Take one test cold.</b> It shows which chapters you already know. Free tests: {hard_links}.</li>
 <li><b>Read the handbook chapter by chapter</b>, and test yourself after each one. Our <a href="../study/">study notes</a> list the key facts for each chapter.</li>
-<li><b>Learn dates in groups</b>, not one at a time: the Romans, 1066, the Tudors, the Civil War, the two World Wars.</li>
+<li><b>Learn dates in groups</b>, not one at a time: the Romans, 1066, the Tudors, the Civil War, the two World Wars. <a href="../life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens on one page</a>.</li>
 <li><b>Use exam mode.</b> 24 questions against a 45 minute clock, with no answers shown until the end.</li>
 <li><b>Aim higher than the pass mark.</b> Book when you score 21 or more several times in a row, so a few unlucky questions on the day do not cost you £50.</li>
 </ul>
@@ -586,6 +586,120 @@ def build():
 <ul><li><a href="{GOV}" rel="noopener">Life in the UK Test, GOV.UK</a> (the booking part and the part on what happens at the test, read on {HARD_DAY})</li></ul>"""
     page("how-hard-is-the-life-in-the-uk-test/", "How Hard Is the Life in the UK Test? Pass mark, time and what people find hard | Life UK Coach",
          "You need 18 of 24 right in 45 minutes, so you can get 6 wrong. What GOV.UK says, what people find hard, and free practice tests to check if you are ready.", body, head=hard_head)
+
+    # ----- Key dates and kings and queens (added 3 Dec 2026; each date checked that day against a well-known reference) -----
+    DATES_DAY = "3 December 2026"
+    key_dates = [
+        ("55 BC", "Julius Caesar first invades Britain. He does not stay."),
+        ("AD 43", "The Romans invade under Emperor Claudius and stay for about 400 years."),
+        ("AD 410", "The Roman army leaves Britain."),
+        ("1066", "William, Duke of Normandy, defeats King Harold at the Battle of Hastings."),
+        ("1215", "King John agrees to the Magna Carta."),
+        ("1284", "The Statute of Rhuddlan joins Wales to the Crown of England."),
+        ("1314", "Robert the Bruce defeats the English at the Battle of Bannockburn."),
+        ("1348", "The Black Death reaches England."),
+        ("1415", "Henry V wins the Battle of Agincourt."),
+        ("1455 to 1485", "The Wars of the Roses, ended by the Battle of Bosworth Field in 1485."),
+        ("1588", "The Spanish Armada is defeated."),
+        ("1605", "The Gunpowder Plot, remembered on 5 November."),
+        ("1642", "The English Civil War begins."),
+        ("1649", "King Charles I is executed."),
+        ("1660", "Charles II returns as king (the Restoration)."),
+        ("1665 and 1666", "A great outbreak of plague in London, then the Great Fire of London."),
+        ("1688 and 1689", "The Glorious Revolution, then the Bill of Rights."),
+        ("1707", "The Act of Union creates the Kingdom of Great Britain."),
+        ("1721", "Sir Robert Walpole becomes the first Prime Minister."),
+        ("1746", "The Battle of Culloden ends Bonnie Prince Charlie's attempt to take the throne."),
+        ("1776", "The American colonies declare independence."),
+        ("1801", "Ireland is united with Great Britain: the United Kingdom of Great Britain and Ireland."),
+        ("1805", "Admiral Nelson wins the Battle of Trafalgar."),
+        ("1807 and 1833", "The slave trade is made illegal in 1807. The Act to abolish slavery across the Empire follows in 1833."),
+        ("1815", "The Duke of Wellington defeats Napoleon at the Battle of Waterloo."),
+        ("1832", "The Reform Act gives many more people the vote."),
+        ("1851", "The Great Exhibition opens in London."),
+        ("1853 to 1856", "The Crimean War."),
+        ("1899 to 1902", "The Boer War in South Africa."),
+        ("1914 to 1918", "The First World War. The fighting ends at 11.00 am on 11 November 1918."),
+        ("1918 and 1928", "Women over 30 get the vote in 1918. Women get the vote at 21, the same as men, in 1928."),
+        ("1939 to 1945", "The Second World War."),
+        ("1947", "India and Pakistan become independent."),
+        ("1948", "The National Health Service (NHS) begins."),
+        ("1973", "The UK joins the European Economic Community (EEC)."),
+        ("1979", "Margaret Thatcher becomes the first woman Prime Minister."),
+        ("1982", "The Falklands War."),
+        ("1998", "The Good Friday Agreement (the Belfast Agreement) is signed."),
+        ("1999", "The Scottish Parliament and the Welsh Assembly are elected for the first time."),
+        ("1908, 1948 and 2012", "The Olympic Games are held in London."),
+    ]
+    monarchs = [
+        ("Alfred the Great", "King of Wessex from 871, died 899", "Defeated the Vikings."),
+        ("Cnut (also spelled Canute)", "1016 to 1035", "A Danish king of England."),
+        ("Harold", "1066", "Killed at the Battle of Hastings."),
+        ("William I, the Conqueror", "1066 to 1087", "The first Norman king. The Domesday Book was made for him."),
+        ("John", "1199 to 1216", "Agreed to the Magna Carta in 1215."),
+        ("Edward I", "1272 to 1307", "The Statute of Rhuddlan, 1284, was in his reign."),
+        ("Henry V", "1413 to 1422", "Won at Agincourt in 1415."),
+        ("Richard III", "1483 to 1485", "Killed at Bosworth Field. The last king of the House of York."),
+        ("Henry VII", "1485 to 1509", "The first Tudor king."),
+        ("Henry VIII", "1509 to 1547", "Six wives. Set up the Church of England."),
+        ("Edward VI", "1547 to 1553", "Henry VIII's son. Became king as a boy."),
+        ("Mary I", "1553 to 1558", "Henry VIII's elder daughter."),
+        ("Elizabeth I", "1558 to 1603", "Her navy defeated the Spanish Armada in 1588."),
+        ("James I (James VI of Scotland)", "1603 to 1625", "The first king of both England and Scotland."),
+        ("Charles I", "1625 to 1649", "Fought the Civil War against Parliament and was executed."),
+        ("No king: Oliver Cromwell, Lord Protector", "1653 to 1658", "England was a republic from 1649 until 1660."),
+        ("Charles II", "1660 to 1685", "The Restoration. The plague and the Great Fire were in his reign."),
+        ("James II", "1685 to 1688", "Lost the throne in the Glorious Revolution."),
+        ("William III and Mary II", "1689 to 1702 (Mary died in 1694)", "William of Orange and his wife ruled together."),
+        ("Anne", "1702 to 1714", "The Act of Union of 1707 was in her reign."),
+        ("George I", "1714 to 1727", "A German from Hanover. The first Prime Minister, Walpole, served under him."),
+        ("Victoria", "1837 to 1901", "Became queen at 18 and reigned for almost 64 years."),
+        ("Elizabeth II", "1952 to 2022", "The longest reign of any British monarch."),
+        ("Charles III", "2022 to now", "Crowned on 6 May 2023."),
+    ]
+    dates_faq = [
+        ("Do I need to learn every date for the Life in the UK test?", "GOV.UK says you are only tested on information from the official handbook, and it does not say which dates come up. Our own suggestion is to learn the big ones first, in groups, and then check yourself with practice tests."),
+        ("Is this the official list of dates?", "No. There is no official list. This is our own choice of dates and reigns that are worth knowing, and we are not part of the Home Office or GOV.UK."),
+        ("How many history questions are in the test?", f"GOV.UK does not say. In our practice tests {PER_TEST[3]} of the 24 questions come from the history chapter, because it is the longest chapter of the handbook."),
+        ("Who is the monarch now?", "King Charles III. He became king in 2022 and was crowned on 6 May 2023."),
+    ]
+    dates_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+                "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in dates_faq]}
+    dates_head = '<script type="application/ld+json">' + json.dumps(dates_ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+    dates_links = " · ".join(f'<a href="../life-in-the-uk-practice-test-{t}/">Test {t}</a>' for t in range(1, len(tests) + 1))
+    body = f"""<h1>Life in the UK test: key dates and kings and queens to learn</h1>
+<p class="lead">{len(key_dates)} dates and {len(monarchs)} reigns on one page, in order, to learn before your test. This is our own choice, not an official list: there is no official list. The dates are long-settled history, and most were checked again against a well-known reference on {DATES_DAY}.</p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Test yourself: free practice test</a></p>
+<p class="note"><b>Read the handbook too.</b> GOV.UK says: "You'll only be tested on information from the official Guide for New Residents. You should study it to prepare for the test." This page helps you revise. It does not replace the book.</p>
+<h2>Key dates, in order</h2>
+<table>
+<tr><th>When</th><th>What happened</th></tr>
+""" + "\n".join(f"<tr><td>{e(d)}</td><td>{e(w)}</td></tr>" for d, w in key_dates) + f"""
+</table>
+<h2>Kings and queens to know</h2>
+<p>These are not all the kings and queens, only the ones we think are most worth knowing. The years are the years each one reigned.</p>
+<table>
+<tr><th>King or queen</th><th>Reigned</th><th>Remember them for</th></tr>
+""" + "\n".join(f"<tr><td>{e(n)}</td><td>{e(y)}</td><td>{e(w)}</td></tr>" for n, y, w in monarchs) + f"""
+</table>
+<h2>How to learn them</h2>
+<p>These are our own suggestions.</p>
+<ul>
+<li><b>Learn in groups, not one at a time.</b> The Romans (55 BC, AD 43, AD 410). The Middle Ages (1066, 1215, 1348). The Tudors (1485 to 1603). The Stuarts and the Civil War (1603 to 1714). The two World Wars.</li>
+<li><b>Tie each date to a person.</b> 1066 and William. 1215 and John. 1588 and Elizabeth I. 1649 and Charles I.</li>
+<li><b>Watch for pairs that are easy to mix up.</b> 1665 is the plague and 1666 is the fire. 1805 is Trafalgar and 1815 is Waterloo. 1918 is votes for women over 30 and 1928 is votes at 21.</li>
+<li><b>Then test yourself.</b> Free tests: {dates_links}. In our tests, {PER_TEST[3]} of the 24 questions come from the history chapter.</li>
+</ul>
+<p><a href="../study/{CHAPTERS[3][0]}/">Study notes for the history chapter</a> · <a href="../life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a></p>
+{pack_box("../")}
+<h2>Common questions</h2>
+""" + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in dates_faq) + f"""
+<p><a href="../how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="../how-the-life-in-the-uk-test-works/">How the test works</a> · <a href="../how-to-book-the-life-in-the-uk-test/">How to book</a></p>
+<h2 id="sources">Where the facts on this page come from</h2>
+<ul><li><a href="{GOV}" rel="noopener">Life in the UK Test, GOV.UK</a> (the line on what you are tested on, read on {DATES_DAY})</li>
+<li>The dates and reigns are long-settled history. Most were checked on {DATES_DAY} against a well-known reference work, and the rest when our question pages were written. We have not copied a list from the handbook or from another website.</li></ul>"""
+    page("life-in-the-uk-test-key-dates-and-kings-and-queens/", "Life in the UK Test: Key Dates and Kings and Queens to Learn | Life UK Coach",
+         "The key dates and the kings and queens to learn for the Life in the UK test, in order on one page, from 55 BC to today. Then check yourself with a free practice test.", body, head=dates_head)
 
     # ----- How to book, step by step (added 2 Dec 2026, from GOV.UK's booking page only) -----
     body = f"""<h1>How to book the Life in the UK test, step by step</h1>

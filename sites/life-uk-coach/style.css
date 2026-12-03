@@ -69,3 +69,8 @@ details.answer{border-left:5px solid var(--good)}
 footer{background:#eef0f6;border-top:1px solid var(--line);font-size:14.5px;color:var(--soft);padding:18px 0 28px}
 @media (max-width:560px){h1{font-size:25px}body{font-size:16.5px}.btn.big{display:block;text-align:center}.row .btn{flex:1;text-align:center}}
 @media print{header.site,footer,.btn,.packbox,.quiz{display:none}}
+
+table{width:100%;border-collapse:collapse;background:var(--card);margin:12px 0;font-size:.97em}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#eef1f8}
+td:first-child{font-weight:600}

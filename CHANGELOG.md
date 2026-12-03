@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 3 December 2026, 05:37 UTC: The rules file is shorter, and tasks can be started from a GitHub issue
+
+- **`CLAUDE.md` went from 491 lines to 168** (the owner asked for under 200). No rule was dropped: the rules for one site or one tool were moved, word for word, into 14 files under `.claude/rules/`, and each loads by itself when a run opens a file it covers. `CLAUDE.md` has a table saying which file to read before which job.
+- **New: write "@claude" in a GitHub issue and Claude does the task** (`.github/workflows/claude.yml`), then opens a pull request. Only the owner's own account can start one. Each run has 30 minutes and 40 turns at most, and one run for each issue at a time. It needs one repository secret, `CLAUDE_CODE_OAUTH_TOKEN`, which only the owner can save: until then a run fails and changes nothing. A task form is ready under "New issue" ("AVL task").
+- **New guards** (`.claude/settings.json`): Claude cannot read `.env`, `.dev.vars`, `*.pem`, `keys.json` or credential files in this repository, a commit that carries a key or a key file is stopped, and three quick checks (money, links between our own pages, the lab's own site) run by themselves before a session finishes. `.gitignore` lists the same files.
+- **Two skills for repeat jobs:** `venture-scaffold` (the standard way to start a new site, with a script that says what is not yet registered) and `venture-audit` (links, keys, the secrets each workflow expects, and phone width in a test browser). Tried on the six live sites: all passed, 42 pages at phone width.
+- **Not done, on purpose:** no `wrangler` check, because there is no Worker here; and there was no `claude-code-review.yml` to remove.
+
 ## 3 December 2026, 05:28 UTC: Life UK Coach has its tenth free practice test
 
 - **Published:** practice test 10, with 24 new questions and an answer page for each. The site now has 267 pages and 240 free questions. The 10 free tests planned are all there, so that queue line is finished.

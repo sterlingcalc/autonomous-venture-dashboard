@@ -4,14 +4,14 @@
 
 All money figures in GBP. Newest first.
 
-## 3 December 2026, 17:40 UTC: Life UK Coach, a new page on the test fee, retakes and refunds
+## 3 December 2026, 17:31 UTC: Life UK Coach, a new page on the test fee, retakes and refunds
 
 - **New page, live at https://lifeukcoach.co.uk/life-in-the-uk-test-fee/ :** "Life in the UK test fee: what it costs, how you pay and when you get it back". "life in the uk test fee", "cost" and "price" are searched about 2,400 times a month together in the UK (measured today).
 - **What it says:** £50 for every booking, paid by debit or credit card on GOV.UK. A table of what two, three and four tries add up to (the lab's own sum). A table of GOV.UK's refund rules in its own words: money back if you cancel at least 3 days before or the test centre cancels, none for the wrong ID, being ill, being late or failing, and 3 months to ask.
 - **Why it leads to a sale:** every failed try is another £50, so the page sends the reader to a free practice test and the Pass Pack box (£4.99).
 - **Facts:** all three parts of GOV.UK's Life in the UK Test guide, read on 3 December 2026 in the owner's browser. The page lists what GOV.UK does not say (how long a refund takes, any reduced fee, whether the price will change). Read again on 2 January 2027 with the others.
 - **Also changed:** the home page links to it. The site now has 276 pages. Links and the site audit (phone width included) passed.
-- **Adverts (read in the lab's own Google Ads account at about 17:35 UTC):** Fair Notice £10.43 spent, shown 140 times; Job Rights Check £2.11, shown 38 times; £12.54 in all, 11 clicks. No buy press. Both under the £15 line. Nothing to pause. Fair Notice is close: about four more clicks with no buy press would reach it, and the next run pauses it if so.
+- **Adverts (read in the lab's own Google Ads account at about 17:28 UTC):** Fair Notice £10.43 spent, shown 140 times; Job Rights Check £2.11, shown 38 times; £12.54 in all, 11 clicks. No buy press. Both under the £15 line. Nothing to pause. Fair Notice is close: about four more clicks with no buy press would reach it, and the next run pauses it if so.
 - **Search engines:** told through the workflow, and the site was published to its own address by the workflow. Google's "Request indexing" button answered that today's limit has been used up, so this page waits for Google to find it from the page list.
 - **Support inbox:** no unread customer email. Nothing answered, nothing left for the owner.
 - **Nothing new from the owner** and no open health fault.

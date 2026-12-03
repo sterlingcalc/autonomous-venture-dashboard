@@ -334,7 +334,7 @@ def build():
 <li><b>Book only on GOV.UK.</b> It is the only official booking service. <a href="{GOV}" rel="noopener">Book the Life in the UK test on GOV.UK</a>.</li>
 <li><b>You are only tested on the official handbook.</b> Read it. Practice tests like ours help you check what you remember, but they do not replace the book.</li>
 </ul>
-<p><a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="life-in-the-uk-test-book/">Which book you need</a> · <a href="british-citizenship-cost/">What British citizenship costs in total</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
+<p><a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="life-in-the-uk-test-book/">Which book you need</a> · <a href="british-citizenship-cost/">What British citizenship costs in total</a> · <a href="who-needs-to-take-the-life-in-the-uk-test/">Who needs the test, and who does not</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
 <h2>Common questions</h2>
 """ + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in faq)
     page("", "Life in the UK Test Practice 2027: free tests with explanations | Life UK Coach",
@@ -713,6 +713,7 @@ def build():
 <li>have passed it before, for example as part of a settlement application</li>
 <li>have a long-term physical or mental condition. You must give either an exemption form or a letter from a doctor.</li>
 </ul>
+<p><a href="../who-needs-to-take-the-life-in-the-uk-test/">Who needs the test and who does not, in more detail</a>.</p>
 <h2>Step 2: get three things ready</h2>
 <p>GOV.UK says you need all of these to book:</p>
 <ul>
@@ -1049,6 +1050,77 @@ def build():
 </ul>"""
     page("british-citizenship-cost/", "British Citizenship Fee 2027: the total cost, added up | Life UK Coach",
          "British citizenship costs £1,839 for an adult (£1,709 plus a £130 ceremony fee), and £50 more for the Life in the UK test. Every cost in one table.", body, head=cost_head)
+
+    # ----- Who needs the test and who does not (added 3 Dec 2026, from three GOV.UK pages read that day) -----
+    WHO_DAY = "3 December 2026"
+    EXEMPT_FORM = "https://www.gov.uk/government/publications/life-in-the-uk-test-exemption-long-term-physical-or-mental-condition"
+    ENGLISH_PAGE = "https://www.gov.uk/english-language"
+    who_faq = [
+        ("Do I need to take the Life in the UK test if I am over 65?", "GOV.UK says you do not need to take the test if you are 65 or over."),
+        ("Do children need to take the Life in the UK test?", "GOV.UK says you do not need to take the test if you are under 18."),
+        ("I passed the test for settlement. Do I take it again for citizenship?", "No. GOV.UK says you do not need to take the test if you have passed it before, for example if you are applying to become a citizen and already passed it as part of your settlement application."),
+        ("Is anyone let off the Life in the UK test because of their nationality?", f"GOV.UK's list of who does not need to take the test names no country. The list of countries on GOV.UK, such as Australia, Canada and the USA, is for proving your knowledge of English, which is a separate requirement. Read on {WHO_DAY}."),
+        ("Can I be let off the test because of a health condition?", "GOV.UK says you do not need to take the test if you have a long-term physical or mental condition, and that you must provide either an exemption form or a letter from a doctor confirming your condition. The form is filled in by a qualified medical professional."),
+        ("Does a degree taught in English let me skip the Life in the UK test?", "No. On GOV.UK a degree taught or researched in English is a way to prove your knowledge of English. It is not on GOV.UK's list of reasons for not taking the Life in the UK test."),
+    ]
+    who_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+              "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in who_faq]}
+    who_head = '<script type="application/ld+json">' + json.dumps(who_ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+    body = f"""<h1>Who needs to take the Life in the UK test, and who does not</h1>
+<p class="lead">GOV.UK names four groups of people who do not need to take the test. Here they are, in GOV.UK's own words, with what each one means in practice. Read on GOV.UK on {WHO_DAY}.</p>
+<p class="note"><b>The short answer.</b> GOV.UK says you do not need to take the test if you are <b>under 18</b>, are <b>65 or over</b>, have <b>passed it before</b>, or have a <b>long-term physical or mental condition</b> (with an exemption form or a doctor's letter). Being from an English-speaking country is not on that list.</p>
+<p>We are an independent practice site. We are not part of the Home Office or GOV.UK, and we cannot tell you what applies to your own application. GOV.UK says: "When you apply, check the guidance and application form to find out if you need to take a Life in the UK Test."</p>
+<h2>Who takes the test</h2>
+<p>GOV.UK says you may need to take the test as part of your application for <b>British citizenship</b> or <b>settlement in the UK</b>. Settlement is also called indefinite leave to remain. If neither of those is what you are applying for, read the guidance for your own application before you book and pay £50.</p>
+<h2>The four groups who do not need to take it</h2>
+<table>
+<tr><th>GOV.UK says you do not need the test if you</th><th>Good to know</th></tr>
+<tr><td>are under 18</td><td>GOV.UK's page gives the age and nothing more.</td></tr>
+<tr><td>are 65 or over</td><td>GOV.UK's page does not say on which day your age is counted. Check the guidance for your own application.</td></tr>
+<tr><td>have passed it before</td><td>GOV.UK's example: you are applying to become a citizen and already passed it as part of your settlement application.</td></tr>
+<tr><td>have a long-term physical or mental condition</td><td>You must provide either an exemption form or a letter from a doctor confirming your condition.</td></tr>
+</table>
+<h2>If you have a long-term physical or mental condition</h2>
+<p>GOV.UK publishes a form for this, called "Knowledge of language and Life in the UK Test exemption: long term physical or mental condition". On {WHO_DAY} its page said:</p>
+<ul>
+<li><b>Who fills it in.</b> "A qualified medical professional should complete this form on behalf of applicants applying for settlement or naturalisation as a British citizen."</li>
+<li><b>What goes with it.</b> If you already have a report or letter from a medical professional describing your condition, include it with the form. GOV.UK also asks for all original and current relevant medical reports setting out your diagnosis.</li>
+<li><b>Where it goes.</b> GOV.UK says the form "should be included with the applicant's visa application form".</li>
+<li><b>One form, two requirements.</b> The same form covers the Life in the UK test and proving your knowledge of English.</li>
+</ul>
+<p><a href="{EXEMPT_FORM}" rel="noopener">The exemption form on GOV.UK</a>. The Home Office decides whether a condition is accepted. We cannot say whether yours will be.</p>
+<p class="note"><b>Exempt when you settled, and now applying for citizenship?</b> In its guide to proving your knowledge of English, GOV.UK says: "If you were exempt when you were granted settlement, you'll need to submit an exemption form again when you're applying for citizenship."</p>
+<h2>If you have a disability but can take the test</h2>
+<p>That is a different thing from not needing the test. GOV.UK says you can make special requests when you book, for example if you have a disability and need extra equipment or help getting into the centre. <a href="../how-to-book-the-life-in-the-uk-test/">How to book, step by step</a>.</p>
+<h2>The mix-up to avoid: the test and the English requirement are separate</h2>
+<p>People applying for citizenship or settlement often have two things to show: a pass in the Life in the UK test, and knowledge of English. Each has its own list of who is let off, and the lists are not the same.</p>
+<table>
+<tr><th>Reason</th><th>Life in the UK test</th><th>Proving your English</th></tr>
+<tr><td>Under 18</td><td>Not needed</td><td>GOV.UK says you might need to prove it "if you're 18 or over"</td></tr>
+<tr><td>65 or over</td><td>Not needed</td><td>Not needed</td></tr>
+<tr><td>Long-term physical or mental condition</td><td>Not needed, with the form or a doctor's letter</td><td>Not needed, with the form</td></tr>
+<tr><td>Passed the test before</td><td>Not needed</td><td>Not on GOV.UK's list</td></tr>
+<tr><td>National of a country on GOV.UK's list (for example Australia, Canada, Jamaica, New Zealand, the USA)</td><td><b>Not on GOV.UK's list</b></td><td>Not needed</td></tr>
+<tr><td>A degree taught or researched in English</td><td><b>Not on GOV.UK's list</b></td><td>A way to prove it</td></tr>
+<tr><td>Settling on certain work visas, for example Skilled Worker</td><td><b>Not on GOV.UK's list</b></td><td>Not needed, GOV.UK says, because you proved it for your current visa</td></tr>
+</table>
+<p>So a person from the USA with a degree taught in English may have nothing to do for the English requirement and still have the test to pass. <a href="{ENGLISH_PAGE}" rel="noopener">GOV.UK's full guide to proving your knowledge of English</a> has the whole list of countries and visas.</p>
+<h2>If you do need the test</h2>
+<p>It is 24 questions in 45 minutes, you need 18 right to pass, and it costs £50 each time. You can find out today how close you are.</p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Take a free practice test</a></p>
+{pack_box("../")}
+<h2>Common questions</h2>
+""" + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in who_faq) + f"""
+<p><a href="../how-the-life-in-the-uk-test-works/">How the test works</a> · <a href="../how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="../british-citizenship-cost/">What British citizenship costs in total</a></p>
+<h2 id="sources">Official pages this guide is based on</h2>
+<p>All read on {WHO_DAY}.</p>
+<ul>
+<li><a href="{GOV}" rel="noopener">Life in the UK Test, GOV.UK</a> (who may need the test, and "When you do not need to take the test")</li>
+<li><a href="{EXEMPT_FORM}" rel="noopener">Knowledge of language and Life in the UK Test exemption: long term physical or mental condition, GOV.UK</a> (page last updated 24 May 2024)</li>
+<li><a href="{ENGLISH_PAGE}" rel="noopener">Prove your knowledge of English for citizenship and settling, GOV.UK</a> (who does not need to prove their English)</li>
+</ul>"""
+    page("who-needs-to-take-the-life-in-the-uk-test/", "Who Needs the Life in the UK Test? Exemptions | Life UK Coach",
+         "GOV.UK says you do not need the Life in the UK test if you are under 18, 65 or over, passed it before, or have a long-term condition. What each means.", body, head=who_head)
 
     # ----- Pass Pack sales page -----
     seller = SHOPCFG.get("_seller") or {}

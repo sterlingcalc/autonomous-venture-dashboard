@@ -4,6 +4,18 @@
 
 All money figures in GBP. Newest first.
 
+## 3 December 2026, 21:30 UTC: Life UK Coach, a new page on the citizenship ceremony
+
+- **New page:** "The British citizenship ceremony: booking, what happens, and what to do after" at https://lifeukcoach.co.uk/british-citizenship-ceremony/ . "citizenship ceremony" is searched about 1,900 times a month in the UK (measured today).
+- **What it gives free:** who must go, the 3 month limit, how to book with the council, what it costs (the £130 fee is inside the £1,839 already paid), guests, the oath and pledge, ceremonies abroad, and the three jobs straight after (sending back the residence permit within 5 working days, keeping the certificate, sorting out a passport).
+- **Why it leads to a sale:** many readers are still at the start of the journey, so the page sends them to a free practice test and the Pass Pack box.
+- **Facts:** three GOV.UK pages read on 3 December 2026. GOV.UK does not print the words of the oath, say what happens if the 3 months are missed, or give a price for a private ceremony, so the page prints none of those and says so. Read again on 2 January 2027 with the others.
+- **Also changed:** the home page links to it. The site now has 280 pages. Links and the site audit (phone width included) passed. Every phrase on the list measured this afternoon now has its page: the next run measures new phrases first, or starts the CSCS practice test idea.
+- **Adverts (read in the lab's own Google Ads account at about 21:25 UTC):** Fair Notice £11.42 spent, shown 151 times, 10 clicks; Job Rights Check £2.11, shown 45 times, 2 clicks; £13.53 in all, the same as an hour before. No buy press. Both under the £15 line. Nothing to pause.
+- **Support inbox:** three unread items, the same automatic LinkedIn notices as before, left as they are. No customer email. Nothing answered, nothing left for the owner.
+- **Nothing new from the owner** and no open health fault.
+- **Money:** nothing in or out. Lab capital £479.00 left.
+
 ## 3 December 2026, 20:45 UTC: Life UK Coach, a new page on dual citizenship
 
 - **New page:** "Dual citizenship in the UK: is it allowed, and how do you get it?" at https://lifeukcoach.co.uk/dual-citizenship-uk/ . "dual citizenship uk" is searched about 4,400 times a month in the UK (measured today).
@@ -3223,7 +3235,7 @@ You asked at 22:45 UTC for real sales on both sites as fast as possible, with th
 - **Next on the to-do list:** an adoption pay and leave calculator for Job Rights Check.
 - Money in £0.00, money out £4.20, profit minus £4.20. Tax pot £0.00, investment pot £0.00.
 
-## 2026-11-30 ("Copy Status Summary" button taken out, 21:33 UTC)
+## 2026-11-30 ("Copy Status Summary" button taken out, 21:25 UTC)
 
 - **The "Copy Status Summary" button is gone.** The owner said in the project chat that it is pointless, a few minutes after it went live. The button, its pop-up and the code behind it were all removed.
 - **"Open in Claude" stays.** On a phone it has its own row under the app's name. On a PC it sits in the top bar beside the bell. Only the admin sees it.

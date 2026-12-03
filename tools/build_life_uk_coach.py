@@ -334,7 +334,7 @@ def build():
 <li><b>Book only on GOV.UK.</b> It is the only official booking service. <a href="{GOV}" rel="noopener">Book the Life in the UK test on GOV.UK</a>.</li>
 <li><b>You are only tested on the official handbook.</b> Read it. Practice tests like ours help you check what you remember, but they do not replace the book.</li>
 </ul>
-<p><a href="british-citizenship-test/">The British citizenship test, in short</a> · <a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="life-in-the-uk-test-book/">Which book you need</a> · <a href="life-in-the-uk-test-fee/">The test fee: £50, retakes and refunds</a> · <a href="british-citizenship-cost/">What British citizenship costs in total</a> · <a href="british-citizenship-requirements/">British citizenship requirements, the full list</a> · <a href="english-test-for-british-citizenship/">The English test for citizenship and ILR</a> · <a href="dual-citizenship-uk/">Dual citizenship: is it allowed?</a> · <a href="who-needs-to-take-the-life-in-the-uk-test/">Who needs the test, and who does not</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="life-in-the-uk-test-pass-mark/">Pass mark and number of questions</a> · <a href="life-in-the-uk-test-result/">Your result, and how long a pass lasts</a> · <a href="life-in-the-uk-test-for-ilr/">The test for indefinite leave to remain (ILR)</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="life-in-the-uk-test-centres/">Test centres: how to find and choose one</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
+<p><a href="british-citizenship-test/">The British citizenship test, in short</a> · <a href="british-citizenship-ceremony/">The citizenship ceremony</a> · <a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="life-in-the-uk-test-book/">Which book you need</a> · <a href="life-in-the-uk-test-fee/">The test fee: £50, retakes and refunds</a> · <a href="british-citizenship-cost/">What British citizenship costs in total</a> · <a href="british-citizenship-requirements/">British citizenship requirements, the full list</a> · <a href="english-test-for-british-citizenship/">The English test for citizenship and ILR</a> · <a href="dual-citizenship-uk/">Dual citizenship: is it allowed?</a> · <a href="who-needs-to-take-the-life-in-the-uk-test/">Who needs the test, and who does not</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="life-in-the-uk-test-pass-mark/">Pass mark and number of questions</a> · <a href="life-in-the-uk-test-result/">Your result, and how long a pass lasts</a> · <a href="life-in-the-uk-test-for-ilr/">The test for indefinite leave to remain (ILR)</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="life-in-the-uk-test-centres/">Test centres: how to find and choose one</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
 <h2>Common questions</h2>
 """ + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in faq)
     page("", "Life in the UK Test Practice 2027: free tests with explanations | Life UK Coach",
@@ -1885,6 +1885,116 @@ def build():
 </ul>"""
     page("dual-citizenship-uk/", "Dual Citizenship UK: is it allowed, how to get it, which passport to travel on | Life UK Coach",
          "Dual citizenship in the UK: it is allowed and there is nothing to apply for. What GOV.UK says on keeping your other nationality, travel, the £589 certificate and the test.", body, head=dual_head)
+
+    # ----- Citizenship ceremony (added 3 Dec 2026, from three GOV.UK pages read that day) -----
+    CER_DAY = "3 December 2026"
+    CER = "https://www.gov.uk/citizenship-ceremonies"
+    CER_BOOK = "https://www.gov.uk/organise-citizenship-ceremony-council"
+    CER_APPLY = "https://www.gov.uk/apply-citizenship-indefinite-leave-to-remain"
+    cer_faq = [
+        ("Do I have to go to a citizenship ceremony?", f"GOV.UK says: \"You need to attend a citizenship ceremony if you're 18 or over and have successfully applied to become a British citizen.\" Read on {CER_DAY}."),
+        ("How long do I have to attend my citizenship ceremony?", "GOV.UK says: \"You must attend a citizenship ceremony within 3 months of receiving your invitation from the Home Office.\""),
+        ("How much does a citizenship ceremony cost?", f"The £130 ceremony fee is paid with your application, so there is nothing more to pay for a group ceremony. GOV.UK says: \"The cost of your ceremony is included in your application fee.\" A private ceremony may cost more: your local authority sets that price. Read on {CER_DAY}."),
+        ("How many guests can I bring to a citizenship ceremony?", "GOV.UK says: \"You're usually allowed to take 2 guests.\" Ask your council, because it runs the ceremony."),
+        ("What do I need to bring to my citizenship ceremony?", "GOV.UK says: \"You must take your invitation when you go to your ceremony.\" Your council's booking letter or email will say if it wants anything else, such as photo ID."),
+        ("What happens at a citizenship ceremony?", "You make an oath of allegiance, or an affirmation if you prefer not to swear by God, and a pledge. At the end you are given your certificate of British citizenship and a welcome pack."),
+        ("Can I travel on my citizenship certificate?", "No. GOV.UK says: \"You cannot enter the UK using your BRP or certificate of British citizenship.\" You need a British passport or a certificate of entitlement."),
+    ]
+    cer_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+              "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in cer_faq]}
+    cer_head = '<script type="application/ld+json">' + json.dumps(cer_ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+    body = f"""<h1>The British citizenship ceremony: booking, what happens, and what to do after</h1>
+<p class="lead">The last step of becoming a British citizen, in GOV.UK's own words: who must go, the 3 month limit, how to book with your council, guests, the oath and pledge, and the jobs to do straight after. Read on GOV.UK on {CER_DAY}.</p>
+<p class="note"><b>The short answer.</b> If you are 18 or over and your application is approved, you must go to a citizenship ceremony within <b>3 months</b> of the Home Office's invitation. Your local council runs it. The £130 fee is already inside the £1,839 you paid to apply. You make an oath (or affirmation) and a pledge, and you leave with your certificate of British citizenship.</p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Not applied yet? Try a free Life in the UK test</a></p>
+<p class="small">This page is general information, not immigration advice. We are not the government and we do not run ceremonies. Your council books yours.</p>
+<h2>Where the ceremony comes in the journey</h2>
+<ol>
+<li>Pass the <a href="../british-citizenship-test/">Life in the UK test</a> and prove your English.</li>
+<li>Apply for citizenship and pay the fee, which includes the ceremony.</li>
+<li>Wait for the decision. GOV.UK says: "You'll usually get a decision within 6 months - some applications can take longer."</li>
+<li>Get your invitation from the Home Office and book your ceremony with your council.</li>
+<li><b>Go to the ceremony</b> and receive your certificate.</li>
+<li>Send back your biometric residence permit, then apply for a passport if you want one.</li>
+</ol>
+<h2>Who has to go</h2>
+<p>GOV.UK says: "You need to attend a citizenship ceremony if you're 18 or over and have successfully applied to become a British citizen."</p>
+<div class="scroll"><table>
+<tr><th>Your case</th><th>What GOV.UK says</th></tr>
+<tr><td>Adult whose application to become a British citizen was approved</td><td>You need to attend, within 3 months of your invitation.</td></tr>
+<tr><td>You became a British citizen under the Windrush scheme</td><td>"you can choose if you want to attend a citizenship ceremony. You will not have to pay the fee."</td></tr>
+<tr><td>A child who turns 18 during the application</td><td>You must also pay £130 for the child's citizenship ceremony.</td></tr>
+<tr><td>Registering as a British overseas territories citizen, a British overseas citizen or a British subject</td><td>No ceremony. "You'll still need to make an oath or affirmation of allegiance - you'll be sent details of how to do this."</td></tr>
+</table></div>
+<h2>The 3 month limit</h2>
+<p>GOV.UK says: "You must attend a citizenship ceremony within 3 months of receiving your invitation from the Home Office." Book as soon as the invitation arrives, so that a date inside the 3 months is still free.</p>
+<p>GOV.UK's ceremony page does not say what happens if you miss the 3 months, so we do not say either. If you cannot make a date in time, tell your council and the Home Office before the limit runs out, not after.</p>
+<h2>How to book</h2>
+<ul>
+<li>"Your local authority will organise your citizenship ceremony."</li>
+<li>"They are usually done in groups but you can ask for a private ceremony if you prefer."</li>
+<li>In England and Wales, <a href="{CER_BOOK}" rel="noopener">find your council's booking page with your postcode on GOV.UK</a>. GOV.UK says that tool is for England and Wales only. In Scotland or Northern Ireland, contact your council directly.</li>
+</ul>
+<h2>What it costs</h2>
+<div class="scroll"><table>
+<tr><th>Kind of ceremony</th><th>Cost</th></tr>
+<tr><td>Group ceremony</td><td>Nothing more to pay. The £130 ceremony fee is part of the £1,839 you paid to apply. GOV.UK says: "The cost of your ceremony is included in your application fee."</td></tr>
+<tr><td>Private ceremony</td><td>"You might need to pay more for a private ceremony - check how much with your local authority." Each council sets its own price, so we print none.</td></tr>
+</table></div>
+<p><a href="../british-citizenship-cost/">Every cost of British citizenship added up in one table</a>.</p>
+<h2>What to bring, and who can come</h2>
+<ul>
+<li>"You must take your invitation when you go to your ceremony."</li>
+<li>"You're usually allowed to take 2 guests."</li>
+<li>Read your council's booking letter or email. It says where to go, when to arrive, and whether it wants to see anything else.</li>
+</ul>
+<h2>What happens on the day</h2>
+<p>GOV.UK says: "You'll have to make an oath of allegiance (or an affirmation if you prefer not to swear by God) and a pledge. This means you promise to respect the rights, freedoms and laws of the UK."</p>
+<ul>
+<li><b>The oath or the affirmation.</b> You choose one. The affirmation is the same promise without the words about God.</li>
+<li><b>The pledge.</b> Everyone makes it.</li>
+<li><b>Your certificate.</b> "At the end of the ceremony you'll be presented with your certificate of British citizenship and a welcome pack."</li>
+<li><b>Photographs.</b> "Some local authorities sell photographs or videos of the event."</li>
+</ul>
+<p>GOV.UK's page does not print the words of the oath, the affirmation or the pledge, so we do not either. Ask your council if you would like to read them before the day. There is no test at the ceremony: the tests come before you apply.</p>
+<h2>If you are outside the UK</h2>
+<ul>
+<li>"You can ask the embassy or consulate in the country you're living in if you can have the ceremony there instead."</li>
+<li>"If you're only abroad for a short time, you might be asked to postpone the ceremony until you return to the UK. You must still book your ceremony within 3 months of getting an invitation."</li>
+<li>"You might have to prove you're planning to live in the UK permanently if you're going to be abroad for more than a few months."</li>
+<li>"If you applied for citizenship in the UK, you cannot have your ceremony abroad."</li>
+</ul>
+<h2>Straight after the ceremony: three jobs</h2>
+<div class="scroll"><table>
+<tr><th>Job</th><th>What GOV.UK says</th></tr>
+<tr><td>Send back your biometric residence permit (BRP)</td><td>"within 5 working days of getting your certificate of British citizenship. You must send it back even though it has expired." Cut it into 4 pieces, put it in a windowless envelope with a note. "You'll be fined up to £1,000 if you do not return your permit within 5 working days." The address is on <a href="{CER_APPLY}" rel="noopener">GOV.UK's guide to applying, in the part called "After you get your certificate"</a>.</td></tr>
+<tr><td>Keep your certificate safe</td><td>It proves you are a British citizen, but it is not a travel document: "You cannot enter the UK using your BRP or certificate of British citizenship."</td></tr>
+<tr><td>Sort out how you will travel</td><td>"Once you have a British passport you can use this to enter the UK. If you do not want a British passport you can apply for a certificate of entitlement instead." If you keep another nationality, read <a href="../dual-citizenship-uk/">dual citizenship in the UK</a> before you book a flight.</td></tr>
+</table></div>
+<h2>Still at the start? Begin with the test</h2>
+<p>Nobody is invited to a ceremony without first passing the Life in the UK test (unless they are let off it). It is 24 questions in 45 minutes, you need 75% to pass, and it costs £50 each time you book. It is the one part of the journey you can practise for today.</p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Take a free practice test</a></p>
+{pack_box("../")}
+<h2>What the official pages do not say</h2>
+<ul>
+<li>What happens if you do not attend within 3 months.</li>
+<li>What to wear. There is no dress rule on GOV.UK's page.</li>
+<li>How long a ceremony lasts, or how soon your council can fit you in. Ask your council.</li>
+<li>The price of a private ceremony. Each council sets its own.</li>
+</ul>
+<h2>Common questions</h2>
+""" + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in cer_faq) + f"""
+<p><a href="../british-citizenship-requirements/">British citizenship requirements, the full list</a> · <a href="../british-citizenship-cost/">What British citizenship costs in total</a> · <a href="../dual-citizenship-uk/">Dual citizenship in the UK</a></p>
+<h2 id="sources">Official pages this guide is based on</h2>
+<p>Read on {CER_DAY}.</p>
+<ul>
+<li><a href="{CER}" rel="noopener">Citizenship ceremonies, GOV.UK</a> (who must attend, the 3 month limit, booking, guests, cost, ceremonies abroad, the oath and pledge)</li>
+<li><a href="{CER_BOOK}" rel="noopener">Organise your citizenship ceremony with your council, GOV.UK</a> (the postcode tool, England and Wales only)</li>
+<li><a href="{CER_APPLY}" rel="noopener">Apply for citizenship if you have indefinite leave to remain or 'settled status', GOV.UK</a> (the fee, how long a decision takes, sending back your BRP, travelling afterwards)</li>
+<li><a href="{GOV}" rel="noopener">Life in the UK Test, GOV.UK</a> (the test in numbers, read earlier the same day)</li>
+</ul>"""
+    page("british-citizenship-ceremony/", "British Citizenship Ceremony: booking, the 3 month limit, what happens, what to do after | Life UK Coach",
+         "The British citizenship ceremony: who must attend, the 3 month limit, booking with your council, guests, the oath and pledge, and returning your BRP afterwards.", body, head=cer_head)
 
     # ----- Pass Pack sales page -----
     seller = SHOPCFG.get("_seller") or {}

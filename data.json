@@ -1,5 +1,5 @@
 {
-  "ui_version": 28,
+  "ui_version": 29,
   "last_updated": "2026-12-03T05:28:00Z",
   "total_profit_gbp": -21,
   "active_streams": 0,
@@ -3158,6 +3158,21 @@
       "hour": 10,
       "minute": 47,
       "timezone": "Europe/London",
+      "on": true,
+      "button": "See the businesses",
+      "opens": "businesses"
+    },
+    {
+      "id": "venture-health",
+      "name": "Health check and traffic",
+      "icon": "sync",
+      "when": "Twice a day, at 6:10am and 6:10pm UTC",
+      "what": "Opens every live business and checks the home page, the page list, a made-up address and the buy link. A fault opens a GitHub issue with a short first look by Claude. It also reads 7 days of traffic from Cloudflare, once the read-only key is saved.",
+      "where": "Runs on GitHub's machines",
+      "repeats": "day",
+      "hour": 6,
+      "minute": 10,
+      "timezone": "UTC",
       "on": true,
       "button": "See the businesses",
       "opens": "businesses"

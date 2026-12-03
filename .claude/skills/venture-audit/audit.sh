@@ -40,4 +40,12 @@ done
 echo "== 5. Phone width"
 if NODE_PATH="${NODE_PATH:-$(npm root -g 2>/dev/null)}" node "$here/phone-check.cjs" $site $all; then :; else fail=1; fi
 
+echo "== 6. Worker settings (only for a site with a wrangler.jsonc)"
+found=0
+for w in sites/${site:-*}/wrangler.jsonc; do
+  [ -f "$w" ] || continue; found=1
+  if (cd "$(dirname "$w")" && npx --yes wrangler@4 deploy --dry-run >/tmp/wrangler-dry.txt 2>&1); then echo "  ok    $w"; else tail -n 12 /tmp/wrangler-dry.txt; echo "  FAIL  $w"; fail=1; fi
+done
+[ "$found" -eq 1 ] || echo "  none  no site here is a Worker, so there is nothing to check"
+
 [ "$fail" -eq 0 ] && echo "== All checks passed." || { echo "== Something failed: see FAIL above."; exit 1; }

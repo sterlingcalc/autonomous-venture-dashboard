@@ -21,6 +21,7 @@ $(printf '%s' "$out" | tail -n 15)"
 run "Money check"       node tools/money.mjs --check
 run "Links between our own pages" node tools/check-links.mjs --inside-only
 run "Lab site in step"  python3 tools/build_lab_site.py --check
+run "List of businesses in step" node tools/ventures.mjs --check
 
 if [ -n "$failed" ]; then
   printf 'Checks before finishing did not pass. Put these right (or say plainly why not) before ending:%s\n' "$failed" >&2

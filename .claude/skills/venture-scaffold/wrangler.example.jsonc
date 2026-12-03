@@ -1,0 +1,30 @@
+// Pattern for a NEW venture served as a Cloudflare Worker with static assets.
+// Copy to sites/<id>/wrangler.jsonc and change the three marked lines. The five sites that were
+// live on 3 Dec 2026 are on Cloudflare Pages and do not use this.
+//
+// Check it without publishing:   cd sites/<id> && npx --yes wrangler@4 deploy --dry-run
+// Publish (from a workflow, with CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID as secrets):
+//                                 cd sites/<id> && npx --yes wrangler@4 deploy
+// A preview address for a branch: cd sites/<id> && npx --yes wrangler@4 versions upload --preview-alias <branch-name>
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "<id>",                              // CHANGE: the site's folder name
+  "compatibility_date": "2026-12-01",          // CHANGE: the day the site is first published
+  "assets": {
+    // The built pages. The build script writes them into this folder; "." would also publish this file.
+    "directory": "./public",
+    // A wrong address shows the site's own 404.html and answers 404, not the home page.
+    "not_found_handling": "404-page",
+    // /page and /page/ both open /page/index.html, as on the other lab sites.
+    "html_handling": "auto-trailing-slash"
+  },
+  // Each upload gets its own address on workers.dev for looking before it goes live.
+  "preview_urls": true,
+  "workers_dev": true,
+  // The site's own address, once the owner has bought it and it is in his Cloudflare account.
+  "routes": [
+    { "pattern": "<address>", "custom_domain": true }   // CHANGE: for example "examplecheck.co.uk"
+  ]
+  // No "main" line: there is no code, only pages. Never put a key in this file. A value the site
+  // needs is a secret saved with "wrangler secret put" by the owner, or a plain "vars" entry if it is public.
+}

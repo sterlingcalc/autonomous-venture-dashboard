@@ -18,7 +18,11 @@ bash .claude/skills/venture-audit/audit.sh                        # every site
 2. **Keys and private details** in every file git tracks: anything shaped like a Stripe, GitHub, Anthropic, AWS or Slack key, a private key block, a key file by name, and email addresses that are not one of the lab's own support@ or hello@ addresses. Only the file name and the kind are printed. An email address is a WARN to read, not a FAIL: an official source's address on a page can be right.
 3. **Secrets the workflows expect.** It lists every `secrets.NAME` in `.github/workflows/`. The cloud cannot list which are saved. To prove one, start the workflow that uses it by hand and read its log ("no keys set", or a real result). A missing one is the owner's step, with a page under `owner-steps/`.
 4. **Settings a site needs** (in place of "env bindings": there is no Worker): the site is in `tools/page-views.config.json`, has a `sitemap.xml`, and if it has its own address, a `404.html` and a `robots.txt`. `registered.sh` in the `venture-scaffold` skill gives the full list.
-5. **Phone width** (`phone-check.cjs`): opens the built pages from the repository folder in a test browser 390 pixels wide and fails a page that scrolls sideways, has no `viewport` line, or has a button or link in the main text under 24 pixels tall. It tries the home page, any sales page and a sample of the rest (all of them with `--all`).
+5. **Phone width** (`phone-check.cjs`): opens the built pages from the repository folder in a test browser 390 pixels wide and fails a page that scrolls sideways, has no `viewport` line, has a button under 24 pixels tall, or has text too faint to read (under 4.5 to 1 against its background, or 3 to 1 for large text; text over a picture is not judged). It tries the home page, any sales page and a sample of the rest (all of them with `--all`).
+
+6. **A Worker's settings**, only for a site that has a `wrangler.jsonc`: `npx wrangler deploy --dry-run` must pass. None of the sites live on 3 Dec 2026 has one, so the step says so and moves on.
+
+**Done means:** the script ends with "All checks passed" and exits 0.
 
 ## What it does not prove
 

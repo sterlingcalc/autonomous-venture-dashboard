@@ -282,6 +282,7 @@ def privacy():
 <p>Each website listed on our home page has its own note at the foot of its pages. In short:</p>
 <ul>
 <li><b>Counting page views.</b> They count how many times each page is opened, using a free counting service. This uses no cookies and collects no names or other personal details.</li>
+<li><b>Weekly totals from Cloudflare.</b> For the sites with their own address we also read from Cloudflare how many pages and requests each site had in the last 7 days. These are totals only: nothing about any one visitor.</li>
 <li><b>Checkers and calculators.</b> What you type into a checker stays in your own browser. It is not sent to us.</li>
 <li><b>Buying a pack.</b> Payment is taken by Stripe on Stripe's own page. We never see or hold your card details. Stripe shows us the details of the order, such as the email address you gave and the amount paid. We use them to send your receipt, to help you if a download fails, to give a refund, and to keep the business records the tax rules ask for, for as long as those rules require. <a href="https://stripe.com/gb/privacy" rel="noopener">Stripe's privacy policy</a> explains what Stripe does.</li>
 </ul>

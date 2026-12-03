@@ -953,10 +953,10 @@
         "<div><b>" + money(x.revenue_gbp) + "</b>Money in</div></div>" + shopLines +
         rowd("v:" + id + ":next", "Next step", firstSentence(next), esc(next)) +
         (x.what ? rowd("v:" + id + ":what", "What it is", firstSentence(x.what), esc(x.what)) : "") +
-        pressRow + dayByDayHtml(x) + guideHtml(x) +
+        weekHtml(x, id) + pressRow + dayByDayHtml(x) + guideHtml(x) +
         (Guide ? '<button class="iconbtn req-btn standard-only" type="button" data-request="' + esc(id) + '">Request Change</button>' : "") +
         "</article>";
-    }).join("") : '<section class="card"><p class="empty">No businesses launched yet. The first ones are being researched now.</p></section>');
+    }).join("") + autoRunsHtml() : '<section class="card"><p class="empty">No businesses launched yet. The first ones are being researched now.</p></section>');
 
     var accs = d.accounts || [];
     $("accounts-count").textContent = accs.length ? accs.filter(function (a) { return /signed in|connected/i.test(a.status); }).length + " of " + accs.length + " ready" : "";
@@ -1119,6 +1119,47 @@
 
   function fetchLive() { return fetchJson(PUBLIC_URL + "?t=" + Date.now()); }
 
+  // Two small extra files, read after the main figures. If either cannot be read the app carries on without it.
+  //  VENTURES.json     one line of facts for each business, with 7 days of traffic (tools/ventures.mjs)
+  //  claude-runs.json  the last times Claude was run from a script (tools/claude-run.sh)
+  var registry = null, autoRuns = null;
+  function fetchExtras() {
+    var base = PUBLIC_URL.replace(/data\.json$/, ""), t = "?t=" + Date.now();
+    return Promise.all([
+      fetchJson(base + "VENTURES.json" + t).then(function (r) { registry = r; }, function () {}),
+      fetchJson(base + "claude-runs.json" + t).then(function (r) { autoRuns = r; }, function () {})
+    ]).then(function () { if (current) render(current); });
+  }
+  function regOf(id) {
+    var list = (registry && registry.ventures) || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  var num = function (n) { return (Number(n) || 0).toLocaleString("en-GB"); };
+  // "Last 7 days" on a business card: our own page counters, and Cloudflare's figures when they have been read.
+  function weekHtml(x, id) {
+    var r = regOf(x.id || id); if (!r) return "";
+    var pv = r.page_views_7d, cf = r.traffic_7d, lines = [];
+    if (pv) lines.push("Pages opened, by our own counters: <b>" + esc(num(pv.page_views)) + "</b>" + (pv.days_counted < 7 ? " (only " + esc(pv.days_counted) + " day" + (pv.days_counted === 1 ? "" : "s") + " counted so far)" : ""));
+    if (cf) lines.push("Cloudflare, " + esc(cf.from) + " to " + esc(cf.to) + ": <b>" + esc(num(cf.page_views)) + "</b> page views, <b>" + esc(num(cf.requests)) + "</b> requests, <b>" +
+      esc(num(cf.daily_visitors_added_up)) + "</b> daily visitors added up. Cloudflare counts search engine robots too, and a visitor on two days is counted twice.");
+    else lines.push(r.own_address ? "Cloudflare traffic is not connected yet." : "No Cloudflare figures: this site is on the shared free address.");
+    if (r.primary_kpi) lines.push("Judged on: " + esc(r.primary_kpi));
+    if (r.launched) lines.push("Live since " + esc(r.launched));
+    var preview = cf ? num(cf.page_views) + " views · " + num(cf.requests) + " requests" : pv ? num(pv.page_views) + " pages opened" : "No figures yet";
+    return rowd("v:" + id + ":week", "Last 7 days", preview, lines.join("<br>"));
+  }
+  function autoRunsHtml() {
+    var runs = (autoRuns && Array.isArray(autoRuns.runs)) ? autoRuns.runs : [];
+    if (!runs.length) return "";
+    return '<details class="card fold" id="auto-runs" data-k="auto-runs"' + (isOpen("auto-runs") ? " open" : "") + '><summary><span>Automatic runs</span><span class="sub">' +
+      esc(runs.length) + " · last " + esc(runs[0].ok ? "finished" : runs[0].status || "failed") + "</span></summary>" +
+      runs.slice(0, 10).map(function (r, i) {
+        return fc({ k: "run:" + (r.at || i), pill: r.ok ? "Finished" : upper(r.status || "failed"), pillCls: r.ok ? "live" : "paused", tag: (Number(r.turns) || 0) + " turns",
+          time: String(r.at || "").slice(5, 16).replace(/^(\d\d)-(\d\d)T/, function (m, mo, d) { return Number(d) + " " + ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][Number(mo) - 1] + " "; }), head: r.name || "Run", body: esc(r.summary || "No summary was given.") + "<br>Took " + esc(Number(r.seconds) || 0) + " seconds." });
+      }).join("") + "</details>";
+  }
+
   function load(showChecking) {
     // Nothing is fetched or shown while the lock screen is up.
     if (!Profiles || Profiles.locked()) return Promise.resolve();
@@ -1139,6 +1180,7 @@
         store.set(SYNCED_KEY, String(Date.now()));
         syncState = "ok";
         render(d);
+        fetchExtras();
       }, function () {
         // Offline (or GitHub unreachable): show the copy saved on this phone.
         syncState = "offline";

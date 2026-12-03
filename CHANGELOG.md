@@ -4,6 +4,20 @@
 
 All money figures in GBP. Newest first.
 
+## 3 December 2026, 12:52 UTC: Life UK Coach, a new page on test centres
+
+- **New page, live at https://lifeukcoach.co.uk/life-in-the-uk-test-centres/ :** "Life in the UK test centres: how to find one and choose well". Measured today: people in the UK search for "life in the uk test centres" about 6,600 times a month, and "test centre near me" about 4,400 times. The site had no page for those words.
+- **What it says:** GOV.UK says there are over 30 centres and that you choose yours when you book. It names none. So the page prints no list and says why (a copied list can go out of date, and a wasted journey costs £50). It shows how to see the centres in the official booking service, what to check before choosing, the rule that children cannot come, the ID rule, and that you get your money back only if you cancel at least 3 days ahead.
+- **Why it leads to a sale:** the page ends with "do not travel until you are passing at home", a free practice test and the Pass Pack box.
+- **Facts:** all three parts of GOV.UK's Life in the UK Test guide, read on 3 December 2026. The page also lists what GOV.UK does not say (no list, no exact number, nothing on how early to arrive).
+- **Linked from** the home page and the booking guide. The site now has 271 pages. Links and the site audit (phone width included) passed. The page opens at its own address.
+- **In the owner's browser:** Google was asked to list the new page ("Request indexing", accepted).
+- **Next pages chosen from today's search counts:** pass mark and number of questions (1,600 each), test result (1,000), how long a pass lasts (720 to 880), the certificate (720). The "chapter 3 history questions" idea was dropped: 20 to 70 searches a month.
+- **Advert guard:** read in the lab's own Google Ads account at about 12:40 UTC. Fair Notice shown 130 times, £8.12. Job Rights Check £2.11, no change. About £10.23 in all, no buy press. The clicks column came up empty this time. Both under £15, so nothing was paused.
+- **Support inbox:** no unread customer email. None answered, none left for the owner.
+- **Nothing new from the owner** and no open health fault.
+- **Money:** nothing in or out. Lab capital left: £479.00.
+
 ## 3 December 2026, 11:32 UTC: Fair Notice, a worked example of a section 8 notice (Form 3A)
 
 - **New page, live at https://fairnoticecheck.co.uk/section-8-notice-form-3a-example/ :** "Section 8 notice (Form 3A): a worked example, question by question". People search for "section 8 notice" about 8,100 times a month in the UK, the most of any Fair Notice phrase after the name of the Act, and the site had no page with those words in its title. The page says what a section 8 notice is now, fills in a made-up notice for unpaid rent question by question, works out the earliest court date (4 weeks), gives a second example for a landlord who is selling (4 months, and not inside the first 12 months), and lists the mistakes to check for.

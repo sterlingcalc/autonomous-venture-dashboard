@@ -1,10 +1,14 @@
 {
   "ui_version": 30,
-  "last_updated": "2026-12-03T09:30:00Z",
+  "last_updated": "2026-12-03T10:50:00Z",
   "total_profit_gbp": -21,
   "active_streams": 0,
   "working_on_now": "Next: New business idea, measured: practice tests for the CSCS building site card ('cscs mock test' and 'cscs test practice' have 12,100 searches a month each), built on the Life UK Coach engine",
   "completed_today": [
+    {
+      "text": "Life UK Coach: new page on who needs the Life in the UK test and who does not: the four groups GOV.UK lets off, the exemption form, and why being from an English-speaking country does not let you skip the test. Google was asked to list it",
+      "time": "2026-12-03T10:50:00Z"
+    },
     {
       "text": "Job Rights Check: the redundancy calculator's title and heading now start with 'Redundancy calculator', the words people search for about 40,500 times a month. Google was asked to list the page again",
       "time": "2026-12-03T09:30:00Z"
@@ -2831,12 +2835,12 @@
       "id": "life-uk-coach",
       "name": "Life UK Coach",
       "status": "Live",
-      "what": "Free practice tests for the Life in the UK test, which people must pass to settle in the UK or become British citizens. 268 pages: 10 full practice tests, 240 questions each with its own answer page, 5 study pages and 8 guides. A paid Pass Pack (£4.99, 7 more tests and 5 pages of revision notes) is on sale since 2 December 2026 through a Stripe pay link. https://lifeukcoach.co.uk/",
+      "what": "Free practice tests for the Life in the UK test, which people must pass to settle in the UK or become British citizens. 270 pages: 10 full practice tests, 240 questions each with its own answer page, 5 study pages and 11 guides. A paid Pass Pack (£4.99, 7 more tests and 5 pages of revision notes) is on sale since 2 December 2026 through a Stripe pay link. https://lifeukcoach.co.uk/",
       "leads": 0,
       "revenue_gbp": 0,
-      "next_step": "No sale yet. 490 page views, buy button pressed 2 times with no order. The page on what British citizenship costs went live on 3 December. Next: more pages for what people search for, and practice tests for the CSCS card as a new idea.",
+      "next_step": "No sale yet. 490 page views, buy button pressed 2 times with no order. The pages on what British citizenship costs and on who needs the test went live on 3 December. Next: more pages for what people search for, and practice tests for the CSCS card as a new idea.",
       "playbook": {
-        "updated": "2026-12-03T07:31:00Z",
+        "updated": "2026-12-03T10:50:00Z",
         "site": "https://lifeukcoach.co.uk/",
         "what_it_does": "Life UK Coach is a website of free practice tests for the Life in the UK test, with a plain explanation after every answer. It is for people applying to settle in the UK or to become British citizens, who must pass the test first.",
         "how_it_makes_money": [
@@ -2944,6 +2948,10 @@
           {
             "text": "Guide: what British citizenship costs in total, every official fee added up in one table (new on 3 December 2026)",
             "link": "https://lifeukcoach.co.uk/british-citizenship-cost/"
+          },
+          {
+            "text": "Guide: who needs to take the Life in the UK test and who does not, with the exemption form explained (new on 3 December 2026)",
+            "link": "https://lifeukcoach.co.uk/who-needs-to-take-the-life-in-the-uk-test/"
           }
         ],
         "how_it_runs": [
@@ -3016,7 +3024,7 @@
   "queue": [
     "New business idea, measured: practice tests for the CSCS building site card ('cscs mock test' and 'cscs test practice' have 12,100 searches a month each), built on the Life UK Coach engine",
     "Venue Duty Check: look up an address of its own ('martyn's law' has 22,200 searches a month); you will be asked to pay about £4.20 if the name is free",
-    "Life UK Coach: new pages for what people search for (dates and kings and queens done; next: history questions by chapter, who does not have to take the test)",
+    "Life UK Coach: new pages for what people search for (who does not have to take the test done; next: history questions by chapter, test centres)",
     "Fair Notice: next new page for landlords, on the new ombudsman for private landlords, only if GOV.UK has published who must join and when, leading to the pack",
     "On 4 December: if the adverts are hardly being shown, add wider search phrases inside the same £35 budget",
     "Job Rights Check: new pages for small employers, one each run, each leading to the kit (next: maternity leave and pay, what a small employer must do)",

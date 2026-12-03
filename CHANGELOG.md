@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 3 December 2026, 10:50 UTC: Life UK Coach, a new page on who needs the test and who does not
+
+- **New, live at https://lifeukcoach.co.uk/who-needs-to-take-the-life-in-the-uk-test/ :** the four groups GOV.UK says do not need to take the test (under 18, 65 or over, passed it before, a long-term physical or mental condition with a form or a doctor's letter), what GOV.UK says about the exemption form, and a table that sets the test's list beside the separate list for proving English. Being from an English-speaking country, or holding a degree taught in English, is on the English list only, and the page says so. It leads to the free tests and the Pass Pack.
+- **Facts:** three GOV.UK pages read on 3 December 2026 (the test page, the exemption form page and the guide to proving knowledge of English). Three lines of my own that those pages did not back were taken out before it went live. The page does not say what applies to any one person's application.
+- **Honest note:** no search count was looked up for this page. It was the next idea on the queue line.
+- **Also changed:** the home page and the booking guide link to it. The site now has 270 pages. A line in the queue says to read the three pages again on 2 January 2027.
+- **Checks:** links between our own pages and the site audit (phone width included) passed. The site was published to its own address and the page opened from outside.
+- **In the owner's browser:** Google was asked to list the new page (accepted). Advert tests read in the lab's own Google Ads account: Fair Notice shown 122 times, 6 clicks, £6.93; Job Rights Check shown 30 times, 1 click, £0.91; £7.84 in all, no buy press, under £15 each, so nothing was paused.
+- **Support inbox:** no unread customer email. None answered, none left for the owner.
+- **Money:** nothing in, nothing out. Lab capital £479.00 left.
+
 ## 3 December 2026, 09:30 UTC: Job Rights Check, the redundancy calculator now carries the words people search for
 
 - **Changed, live at https://jobrightscheck.co.uk/redundancy-pay-calculator/ :** the page's title, first heading, description and opening line now start with "Redundancy calculator". People type those words about 40,500 times a month in the UK; the page said "Redundancy pay calculator" before. Its address is the same and no fact on it changed.

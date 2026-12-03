@@ -63,6 +63,7 @@ jobs:
           if [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
             for path in "accounts?per_page=5" "memberships?per_page=5"; do
               curl -s -m 60 "https://api.cloudflare.com/client/v4/$path" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -o "$RUNNER_TEMP/cf.json" || echo '{}' > "$RUNNER_TEMP/cf.json"
+              echo "Asked Cloudflare for ${path%%\?*}: worked=$(jq -r '.success // false' "$RUNNER_TEMP/cf.json" 2>/dev/null), found=$(jq -r '.result | length' "$RUNNER_TEMP/cf.json" 2>/dev/null), message=$(jq -r '[.errors[]? | "\(.code): \(.message)"] | join("; ")' "$RUNNER_TEMP/cf.json" 2>/dev/null | cut -c1-200)"
               CLOUDFLARE_ACCOUNT_ID=$(jq -r '.result[0].id // .result[0].account.id // empty' "$RUNNER_TEMP/cf.json" 2>/dev/null || true)
               [ "$path" = "memberships?per_page=5" ] && CLOUDFLARE_ACCOUNT_ID=$(jq -r '.result[0].account.id // empty' "$RUNNER_TEMP/cf.json" 2>/dev/null || true)
               [ -n "$CLOUDFLARE_ACCOUNT_ID" ] && break

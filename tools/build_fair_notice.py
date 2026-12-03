@@ -8240,6 +8240,102 @@ $('psgo').addEventListener('click',function(){
                     (SRC_PESTS_ACT, "legislation.gov.uk: Prevention of Damage by Pests Act 1949, Part I (sections 2 to 6)"),
                     (SRC_REPORT_PEST, "GOV.UK: Report a pest problem")],
     },
+    {
+        "path": "renters-rights-act-summary-for-landlords/",
+        "short": "The Renters' Rights Act in plain English",
+        "card": "For landlords: what the Renters' Rights Act changed, what is still to come and the date for each part, on one page. Each part links to its full guide.",
+        "title": "Renters' Rights Act: a plain-English summary for landlords, with dates",
+        "desc": "The Renters' Rights Act 2025 for private landlords in England, in plain English: what began on 1 May 2026, the landlord register from 15 December 2026, the ombudsman expected in 2028, and what is still to come. With a date-by-date table.",
+        "h1": "The Renters' Rights Act: what it means for landlords, date by date",
+        "lead": "The Renters' Rights Act 2025 is the law that ended section 21 'no fault' evictions in England and changed how rent is raised, how a home is advertised and how a landlord gets a home back. It did not all start at once. This page sets out what has begun, what begins this month and what is still to come, with the date for each part.",
+        "checked": "3 December 2026",
+        "checked_iso": "2026-12-03",
+        "facts": [("Became law", "27 October 2025"),
+                  ("Main rules began", "1 May 2026"),
+                  ("Landlord register", "From 15 December 2026, region by region"),
+                  ("Landlord ombudsman", "Joining expected to be required in 2028")],
+        "tool": "",
+        "js": "",
+        "body": f"""
+<h2>The short answer</h2>
+<p>The Renters' Rights Act became law on 27 October 2025 and applies to private renting in England. The government switched it on in stages. The biggest stage began on <b>1 May 2026</b>: section 21 notices ended, almost every private tenancy became a rolling one with no fixed end date, and a landlord now needs a legal reason and the right form to ask for a home back or to raise the rent. The next stage is the landlord register, which opens on <b>15 December 2026</b>. A landlord ombudsman and new standards for the state of the home come later.</p>
+
+<h2>Date by date</h2>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Date</th><th>What happens</th><th>What a landlord does</th></tr></thead>
+<tbody>
+<tr><td>27 October 2025</td><td>The Act became law (Royal Assent).</td><td>Nothing changed on this day.</td></tr>
+<tr><td>27 December 2025</td><td>Councils got stronger powers to inspect homes, ask for documents and get information from other bodies.</td><td>Answer a council's request when one comes.</td></tr>
+<tr><td>1 May 2026</td><td>The main rules began, for new tenancies and for tenancies that were already running.</td><td>Follow the eight changes listed below.</td></tr>
+<tr><td>31 May 2026</td><td>The last day, under the government's plan, to give tenants who were already renting the official information sheet about the changes.</td><td>If you have not given it, read <a href="../written-information-for-new-tenants/">written information for tenants</a>.</td></tr>
+<tr><td>15 December 2026</td><td>The landlord register ("Register your rental property") opens, in the West Midlands first, then one region a month.</td><td>Find your region's 3 months on the <a href="../landlord-register/">landlord register page</a> and sign up inside them. £65 a year for each property.</td></tr>
+<tr><td>14 November 2027</td><td>The last region's 3 months end. GOV.UK names 15 November 2027 as the date from which all landlords must be registered.</td><td>Be registered, with every let property on the register.</td></tr>
+<tr><td>2027</td><td>The government's plan says the tenancy changes reach social housing.</td><td>Nothing for a private landlord.</td></tr>
+<tr><td>2028 (expected)</td><td>Private landlords must join the new Private Rented Sector Landlord Ombudsman. The plan says landlords will be given notice of the date.</td><td>Nothing yet: there is no scheme to join and no fee has been set.</td></tr>
+<tr><td>1 October 2030</td><td>Under separate energy rules, the government's stated aim is an energy rating of C for rented homes.</td><td>See <a href="../energy-performance-certificate-rented-home/">energy performance certificates</a> and the <a href="../decent-homes-standard-private-rented/">Decent Homes Standard page</a>.</td></tr>
+<tr><td>2035 (planned)</td><td>A Decent Homes Standard for private rented homes. Not law yet.</td><td>See the <a href="../decent-homes-standard-private-rented/">Decent Homes Standard page</a>.</td></tr>
+<tr><td>No date yet</td><td>Awaab's Law (set times to deal with serious hazards such as damp and mould) for private renting. The government is consulting.</td><td>See <a href="../damp-and-mould-landlord-duties/">damp and mould: a landlord's duties</a>.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small">The rows for 27 October 2025 to 1 May 2026, 2027 and 2028 come from the government's roadmap. The register rows come from GOV.UK's guidance on the register. The last three rows come from this site's own guides, which were checked against GOV.UK on 1 December 2026.</p>
+
+<h2>The eight changes that began on 1 May 2026</h2>
+<p>These are the eight things the government's roadmap lists for the first stage. Each one has its own guide on this site.</p>
+<ol>
+<li><b>Section 21 has gone.</b> A landlord can no longer ask a tenant to leave without giving a reason. If you gave a section 21 notice before 1 May 2026, read <a href="../section-21-notice-still-valid/">is a section 21 notice still valid?</a></li>
+<li><b>Tenancies are rolling ones.</b> The roadmap says the vast majority of private tenancies, new and existing, became rolling tenancies with no fixed term. The tenant can stay until they choose to leave or until you give a valid notice with a legal reason. A tenant ends the tenancy by giving 2 months' notice: see <a href="../tenant-notice-to-leave/">a tenant's notice to leave</a>.</li>
+<li><b>To get a home back you need a legal reason.</b> The reasons (called grounds) were rewritten. For selling or moving in yourself, the guide to the Act says you must give 4 months' notice and cannot use the reason in the first 12 months of a new tenancy. For rent arrears, the tenant must owe at least 3 months' rent and you give 4 weeks' notice. The notice goes on <a href="../how-to-give-form-3a-notice/">Form 3A</a>, and the <a href="../eviction-notice-checker/">eviction notice checker</a> works out the dates for every reason.</li>
+<li><b>Rent can go up once a year, by one route.</b> You fill in a set form and give the tenant at least 2 months' notice. A clause in the tenancy agreement that raises the rent no longer counts. The tenant can ask a tribunal to look at the figure, and the tribunal cannot set the rent higher than you asked. See <a href="../how-to-increase-rent-form-4a/">how to increase the rent with Form 4A</a> and the <a href="../rent-increase-checker/">rent increase checker</a>.</li>
+<li><b>No bidding, and no more than 1 month's rent in advance.</b> You must advertise one rent and cannot ask for, encourage or accept an offer above it. See <a href="../rental-bidding-ban/">the rental bidding ban</a> and <a href="../rent-in-advance-rules/">rent in advance</a>.</li>
+<li><b>No turning people away for having children or receiving benefits.</b> You still choose your tenant and can still check that they can afford the rent. See <a href="../renting-to-tenants-with-children-or-on-benefits/">renting to tenants with children or on benefits</a>.</li>
+<li><b>A tenant can ask to keep a pet.</b> You have 28 days to consider the request and must give a valid reason if you say no. See <a href="../can-landlord-refuse-pet/">can a landlord refuse a pet?</a></li>
+<li><b>Bigger penalties.</b> Councils can give a penalty of up to £7,000 for a breach and up to £40,000 for a serious or repeated one, and the most a tribunal can order a landlord to pay back in rent doubled from 12 months' rent to 24. See <a href="../landlord-fines-and-banning-orders/">landlord fines</a> and <a href="../rent-repayment-orders/">rent repayment orders</a>.</li>
+</ol>
+
+<h2>What begins this month: the landlord register</h2>
+<p>GOV.UK's guidance says registration "on a regional basis will begin from 15 December 2026". Every private landlord with a home in England let on an assured or regulated tenancy must register themselves and each property. The fee is £65 a year for each property, and it is less in the first year because days before 15 November 2027 are not charged. Not registering can bring a penalty of up to £7,000.</p>
+<p>Each region has 3 months to sign up. The West Midlands goes first (15 December 2026 to 14 March 2027) and the South West last (15 August to 14 November 2027). The <a href="../landlord-register/">landlord register page</a> has all nine regions, what you will be asked for, and a tool that finds your dates.</p>
+
+<h2>What is still to come</h2>
+<ul>
+<li><b>The landlord ombudsman.</b> Every private landlord will have to join, including those who use an agent. Tenants will be able to complain to it free of charge, and it will be able to order an apology, information, work to put things right or compensation. The roadmap expects joining to be required in 2028. No fee has been set: the guide to the Act says only that the government expects "a small annual fee" for each property.</li>
+<li><b>A Decent Homes Standard</b> for private rented homes, planned for 2035 and not law yet.</li>
+<li><b>Awaab's Law</b> for private renting, with no start date yet.</li>
+</ul>
+
+<h2>What this page cannot tell you</h2>
+<ul>
+<li><b>The ombudsman's start date and fee.</b> Neither has been published. This page will change when they are.</li>
+<li><b>Whether a later date will move.</b> The roadmap was published on 13 November 2025 and is a plan. The dates for 2027 and later are the government's stated plans, not dates fixed in law.</li>
+<li><b>Wales, Scotland and Northern Ireland.</b> This page is about private renting in England. The guide to the Act says the ban on turning away families and people on benefits was also extended to Wales and Scotland. Everything else here is for England.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "Almost every change on this page ends in a piece of paper: a set form for a rent increase, a set form to ask for a home back, a written answer to a pet request within 28 days, a letter when rent is late. The forms themselves are free on GOV.UK. What they do not give you is a way to check your dates and boxes before you sign, or the plain letters that go around them.", ["Checklist for Form 4A, question by question", "Checklist before you give Form 3A", "Three letters, from a friendly reminder to the last one before a notice", "A record of how and when you gave a notice"])}
+
+<p>For the full list of what the rules ask of you, in the order you meet it, use the <a href="../landlord-checklist-renters-rights-act/">checklist for private landlords</a>.</p>
+""",
+        "faq": [("When did the Renters' Rights Act come into force?",
+                 "The Act became law on 27 October 2025. The government's roadmap brought it in by stages. The main rules, including the end of section 21 and the move to rolling tenancies, began on 1 May 2026. The landlord register opens from 15 December 2026, one region at a time."),
+                ("Has section 21 been abolished?",
+                 "Yes. The government's roadmap lists the abolition of section 21 'no fault' evictions as the first change of the stage that began on 1 May 2026. A private landlord in England now needs one of the legal reasons, and gives notice on Form 3A."),
+                ("Does the Renters' Rights Act apply to tenancies that started before 1 May 2026?",
+                 "Yes. The roadmap says the new tenancy rules apply to both new and existing tenancies. A landlord with an existing written agreement did not need to issue a new one, but under the government's plan had to give the tenant the official information sheet on or before 31 May 2026."),
+                ("How much notice does a landlord have to give under the Renters' Rights Act?",
+                 "It depends on the reason. The government's guide to the Act gives 4 months for selling or for the landlord or close family moving in, and neither can be used in the first 12 months of a new tenancy. For rent arrears of at least 3 months' rent it is 4 weeks. Other reasons have other periods."),
+                ("How often can a landlord put the rent up now?",
+                 "Once a year. The roadmap says landlords must follow the revised section 13 procedure and give the tenant a notice of the proposed increase at least 2 months before it takes effect. The guide to the Act says increases by any other means, such as a rent review clause, are not permitted."),
+                ("When do landlords have to join the landlord register?",
+                 "GOV.UK's guidance says registration begins on a regional basis from 15 December 2026. Each region has a 3-month registration period, from the West Midlands (15 December 2026 to 14 March 2027) to the South West (15 August to 14 November 2027). The annual fee is £65 for each property."),
+                ("When does the landlord ombudsman start?",
+                 "The roadmap says the government expects landlords to be required to be members in 2028, once the Secretary of State is confident the service is ready, and that landlords will be given sufficient notice. No start date and no fee had been published when this page was checked."),
+                ("Does the Renters' Rights Act apply in Wales or Scotland?",
+                 "The tenancy changes on this page are for England. The government's guide to the Act says the ban on rental discrimination against people with children or on benefits was extended to Wales and Scotland by agreement with their governments.")],
+        "sources": [(SRC_RRA_ROADMAP, "Implementing the Renters' Rights Act 2025: our roadmap (published 13 November 2025)"),
+                    (SRC_RRA_GUIDE, "Guide to the Renters' Rights Act (last updated 6 November 2025)"),
+                    (SRC_REGISTER, "Register your rental property service: guidance for landlords (published 29 October 2026)")],
+    },
 ]
 
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
@@ -8577,7 +8673,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"section-8-notice-form-3a-example/", "section-13-notice-form-4a-example/", "pests-in-rented-home-landlord/", "tenant-in-breathing-space-landlord/", "tenant-abandoned-property-landlord/", "tenant-refusing-access-gas-safety-check/", "belongings-left-by-tenant/", "fit-for-human-habitation-landlord/", "disabled-tenants-reasonable-adjustments/", "data-protection-fee-for-landlords/", "recover-unpaid-rent-money-claim/", "subletting-and-assignment-landlord/", "when-a-tenant-dies-landlord/", "unfair-terms-tenancy-agreement/", "landlord-name-and-address-for-tenants/", "choosing-a-letting-agent/", "overcrowding-rented-home/", "possession-order-court-and-bailiffs/", "landlord-fines-and-banning-orders/", "selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"renters-rights-act-summary-for-landlords/", "section-8-notice-form-3a-example/", "section-13-notice-form-4a-example/", "pests-in-rented-home-landlord/", "tenant-in-breathing-space-landlord/", "tenant-abandoned-property-landlord/", "tenant-refusing-access-gas-safety-check/", "belongings-left-by-tenant/", "fit-for-human-habitation-landlord/", "disabled-tenants-reasonable-adjustments/", "data-protection-fee-for-landlords/", "recover-unpaid-rent-money-claim/", "subletting-and-assignment-landlord/", "when-a-tenant-dies-landlord/", "unfair-terms-tenancy-agreement/", "landlord-name-and-address-for-tenants/", "choosing-a-letting-agent/", "overcrowding-rented-home/", "possession-order-court-and-bailiffs/", "landlord-fines-and-banning-orders/", "selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

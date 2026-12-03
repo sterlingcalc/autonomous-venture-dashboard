@@ -1,10 +1,14 @@
 {
   "ui_version": 32,
-  "last_updated": "2026-12-03T21:30:00Z",
+  "last_updated": "2026-12-03T22:29:00Z",
   "total_profit_gbp": -21,
   "active_streams": 0,
-  "working_on_now": "Next: New business idea, measured: practice tests for the CSCS building site card ('cscs mock test' and 'cscs test practice' have 12,100 searches a month each), built on the Life UK Coach engine",
+  "working_on_now": "Next: Venue Duty Check: look up an address of its own ('martyn's law' has 22,200 searches a month); you will be asked to pay about £4.20 if the name is free",
   "completed_today": [
+    {
+      "text": "Fair Notice: new page 'The Renters' Rights Act: what it means for landlords, date by date'",
+      "time": "2026-12-03T22:29:00Z"
+    },
     {
       "text": "Life UK Coach: new page 'The British citizenship ceremony' (the site now has 280 pages)",
       "time": "2026-12-03T21:30:00Z"
@@ -1619,7 +1623,7 @@
       "revenue_gbp": 0,
       "next_step": "No sale yet. 325 page views, 33 on the pack's sales page; the buy button and the free sample have not been pressed. Advert so far: shown 116 times, 5 clicks, £5.85, all from Form 4A searches. Next: a worked example of the Section 13 notice (Form 4A), and on Monday a sales page that opens with Form 4A.",
       "playbook": {
-        "updated": "2026-12-03T08:29:00Z",
+        "updated": "2026-12-03T22:29:00Z",
         "site": "https://fairnoticecheck.co.uk/",
         "what_it_does": "Fair Notice is a free website that helps people in England check an eviction notice or a rent increase against the renting rules that began on 1 May 2026. It is used by renters who have been handed a notice, and by landlords who want to get their dates right.",
         "how_it_makes_money": [
@@ -1938,7 +1942,11 @@
             "text": "A page for landlords on mice, rats, bed bugs and other pests in a rented home: what GOV.UK says the landlord must do, when it is down to the tenant, what the council can order, and what the official pages do not say, with a checker. Added on 2 December 2026.",
             "link": "https://fairnoticecheck.co.uk/pests-in-rented-home-landlord/"
           },
-          "Contact address for readers and buyers: support@fairnoticecheck.co.uk, shown in the footer and under 'Common questions' on every page."
+          "Contact address for readers and buyers: support@fairnoticecheck.co.uk, shown in the footer and under 'Common questions' on every page.",
+          {
+            "text": "New on 3 December 2026: 'The Renters' Rights Act: what it means for landlords, date by date', one page with every date from 27 October 2025 to the stages still to come. 'renters rights act' is searched about 33,100 times a month.",
+            "link": "https://fairnoticecheck.co.uk/renters-rights-act-summary-for-landlords/"
+          }
         ],
         "how_it_runs": [
           "Every hour, at 22 minutes past, a cloud run does the one most useful job for visitors and sales, such as a new page that leads to the pack or a clearer sales page. About one run in five is upkeep. It spends nothing.",
@@ -3090,7 +3098,6 @@
     }
   ],
   "queue": [
-    "New business idea, measured: practice tests for the CSCS building site card ('cscs mock test' and 'cscs test practice' have 12,100 searches a month each), built on the Life UK Coach engine",
     "Venue Duty Check: look up an address of its own ('martyn's law' has 22,200 searches a month); you will be asked to pay about £4.20 if the name is free",
     "Life UK Coach: new pages for what people search for (pass mark and number of questions done; next: the test result, how long a pass lasts, the certificate)",
     "Fair Notice: next new page for landlords, on the new ombudsman for private landlords, only if GOV.UK has published who must join and when, leading to the pack",
@@ -3140,7 +3147,8 @@
     "(waiting for your name and contact email) Host Rules Check: seven short messages to host trade bodies about the free levy tools are written and kept ready. None is sent. You will be asked for a yes before any goes out.",
     "WAITING until 15 December: the Fair Notice Facebook Page is made, the post on the landlord register is out and four more posts are scheduled for 3, 8, 10 and 15 December.",
     "WAITING until 2 January 2027: Life UK Coach, read GOV.UK's test pages again",
-    "WAITING until 31 January 2027: Life UK Coach, are the tests being opened? If not, stop adding questions"
+    "WAITING until 31 January 2027: Life UK Coach, are the tests being opened? If not, stop adding questions",
+    "On hold until 31 January 2027: practice tests for the CSCS building site card. Many sites already give them free, so it waits to see whether Life UK Coach sells first"
   ],
   "accounts": [
     {

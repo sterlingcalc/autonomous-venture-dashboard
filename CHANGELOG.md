@@ -4,6 +4,19 @@
 
 All money figures in GBP. Newest first.
 
+## 3 December 2026, 22:29 UTC: Fair Notice, the Renters' Rights Act on one page; the CSCS idea put on hold
+
+- **New page:** "The Renters' Rights Act: what it means for landlords, date by date" at https://fairnoticecheck.co.uk/renters-rights-act-summary-for-landlords/ . "renters rights act" is searched about 33,100 times a month in the UK (measured today), and the site had no page that answers the plain question "what is it and when does each part start".
+- **What it gives free:** a table of every date from 27 October 2025 to the stages still to come, the eight changes that began on 1 May 2026 with a link to the guide for each, the landlord register that opens on 15 December 2026 (£65 a year for each property, nine regions), and what is known about the ombudsman (joining expected in 2028, no fee set).
+- **Why it leads to a sale:** it carries the free sample letter box near the top and ends with the files in the Landlord Paperwork Pack that do the writing these rules call for.
+- **Facts:** three GOV.UK pages read on 3 December 2026 (the roadmap, the guide to the Act, the guidance on the register). The rows on energy ratings, the Decent Homes Standard and Awaab's Law rest on the site's own guides checked on 1 December, and the page says so. It says plainly that the dates for 2027 and later are plans, not law. Read again on 15 December with the register page.
+- **Also changed:** the home page and every guide's list link to it. The site's page list now has 76 addresses. Links and the site audit (phone width included) passed.
+- **The CSCS practice test idea was looked into and put on hold until 31 January 2027.** CITB's own pages were read (the test costs £23.50, 50 questions in 45 minutes, 45 out of 50 to pass) and 50 more phrases were measured. The searches are there (12,100 a month each for "cscs mock test" and "cscs test practice"), but at least seven sites already give full tests free, three on addresses made for the phrase, and a click is worth about 33p. The same model has not sold once yet on Life UK Coach, so it waits until that site is judged. The facts and figures are kept in the queue line.
+- **Adverts (read in the lab's own Google Ads account at about 22:25 UTC):** £13.53 spent in all, shown 197 times, 12 clicks, the same cost as the two readings before (Fair Notice £11.42, Job Rights Check £2.11). No buy press. Both under the £15 line. Nothing to pause. The page opened on the dates 1 to 2 December only, which hides today: set it to "All time" before reading.
+- **Earlier note put right:** the entry of 3 December, 05:58 UTC said Cloudflare's Crawler Hints was waiting. It was switched on for all five addresses at about 06:05 UTC that day.
+- **Nothing new from the owner** and no open health fault.
+- **Money:** nothing in or out. Lab capital £479.00 left.
+
 ## 3 Dec 2026, 22:20 UTC: the Arthur card says when a device cannot get alerts
 
 - The first real alert arrived in the owner's Chrome. On his phone the button seemed to do nothing.

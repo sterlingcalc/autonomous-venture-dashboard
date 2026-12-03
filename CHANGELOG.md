@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 3 December 2026, 15:45 UTC: Life UK Coach, a new page on the test for settlement (indefinite leave to remain)
+
+- **New page, live at https://lifeukcoach.co.uk/life-in-the-uk-test-for-ilr/ :** "Life in the UK test for indefinite leave to remain (ILR): who needs it and when to take it". "life in the uk test for ilr" is searched about 590 times a month in the UK (measured today).
+- **What it says:** many adults aged 18 to 64 who apply to settle need a pass. GOV.UK's four groups who do not (under 18, 65 or over, passed before, a long-term condition). The kinds of settlement application the Home Office's staff guidance lists as not needing it (for example refugees and victims of domestic violence). A table setting the separate English rule beside the test, because not having to prove English does not always mean skipping the test. One pass covers settlement and citizenship.
+- **Why it leads to a sale:** the test costs £50 a try and the pass is used twice, so the page sends the reader to a free practice test and the Pass Pack box.
+- **Facts:** four GOV.UK pages and the Home Office's guidance for its own staff (updated 19 December 2025), read on 3 December 2026. The page says it is general information, not immigration advice, and lists what the official pages do not say. Read again on 2 January 2027 with the others.
+- **Also changed:** the home page links to it. The site now has 274 pages.
+- **Adverts (read in the lab's own Google Ads account at 15:35 UTC):** Fair Notice £9.24 spent, shown 138 times; Job Rights Check £2.11, shown 31 times. No buy press. Both under the £15 line. Nothing to pause.
+- **Money:** nothing in or out. Lab capital £479.00 left.
+- **Next for this site:** the measured page ideas are used up. Measure new phrases before writing more, or start the CSCS practice test idea in the queue.
+
 ## 3 December 2026, 14:32 UTC: Life UK Coach, a new page on the test result and how long a pass lasts
 
 - **New page, live at https://lifeukcoach.co.uk/life-in-the-uk-test-result/ :** "Life in the UK test result: when you get it, the reference number, and how long a pass lasts". One page for four things people search for in the UK each month (measured today): "life in the uk test result" 1,000, "how long is the life in the uk test valid" 720, "validity" 880 and "certificate" 720.

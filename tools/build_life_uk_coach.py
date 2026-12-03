@@ -334,7 +334,7 @@ def build():
 <li><b>Book only on GOV.UK.</b> It is the only official booking service. <a href="{GOV}" rel="noopener">Book the Life in the UK test on GOV.UK</a>.</li>
 <li><b>You are only tested on the official handbook.</b> Read it. Practice tests like ours help you check what you remember, but they do not replace the book.</li>
 </ul>
-<p><a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="life-in-the-uk-test-book/">Which book you need</a> · <a href="british-citizenship-cost/">What British citizenship costs in total</a> · <a href="who-needs-to-take-the-life-in-the-uk-test/">Who needs the test, and who does not</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="life-in-the-uk-test-pass-mark/">Pass mark and number of questions</a> · <a href="life-in-the-uk-test-result/">Your result, and how long a pass lasts</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="life-in-the-uk-test-centres/">Test centres: how to find and choose one</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
+<p><a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="life-in-the-uk-test-book/">Which book you need</a> · <a href="british-citizenship-cost/">What British citizenship costs in total</a> · <a href="who-needs-to-take-the-life-in-the-uk-test/">Who needs the test, and who does not</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="life-in-the-uk-test-pass-mark/">Pass mark and number of questions</a> · <a href="life-in-the-uk-test-result/">Your result, and how long a pass lasts</a> · <a href="life-in-the-uk-test-for-ilr/">The test for indefinite leave to remain (ILR)</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="life-in-the-uk-test-centres/">Test centres: how to find and choose one</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
 <h2>Common questions</h2>
 """ + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in faq)
     page("", "Life in the UK Test Practice 2027: free tests with explanations | Life UK Coach",
@@ -1330,6 +1330,97 @@ def build():
 </ul>"""
     page("life-in-the-uk-test-result/", "Life in the UK Test Result: when you get it and how long it lasts | Life UK Coach",
          "You are told your Life in the UK test result on the day. A pass gives a unique reference number, not a certificate, and GOV.UK sets no end date for it.", body, head=res_head)
+
+    # ----- The test for settlement, indefinite leave to remain (added 3 Dec 2026, from four GOV.UK pages and the Home Office's guidance for its staff, read that day) -----
+    ILR_DAY = "3 December 2026"
+    ILR_GOV = "https://www.gov.uk/indefinite-leave-to-remain"
+    ENG_EX = "https://www.gov.uk/english-language/exemptions"
+    ilr_faq = [
+        ("Do I need the Life in the UK test for indefinite leave to remain?", f"Often, yes. GOV.UK says: \"You may need to take the test as part of your application for British citizenship or settlement in the UK.\" It depends on your age and on the kind of settlement you are applying for. Read on {ILR_DAY}."),
+        ("Who does not need the test for indefinite leave to remain?", "GOV.UK says you do not need to take the test if you are under 18, are 65 or over, have passed it before, or have a long-term physical or mental condition. The Home Office's guidance for its staff also lists kinds of settlement application that do not need it, such as refugees and victims of domestic violence."),
+        ("If I pass the test for indefinite leave to remain, do I take it again for citizenship?", "GOV.UK says no. Its list of people who do not need to take the test includes those who \"have passed it before\", with the example of someone applying to become a citizen who already passed it for settlement."),
+        ("Is the test for indefinite leave to remain different from the one for citizenship?", "No. GOV.UK describes one Life in the UK Test: 24 questions in 45 minutes, with 75% or more needed to pass. It costs £50."),
+        ("Do I need an English test as well?", "That is a separate rule with its own list of people who do not need it. For example, GOV.UK says people settling on a Skilled Worker visa do not need to prove their English again. The Home Office's guidance says the Life in the UK part still applies to that kind of application."),
+        ("When should I take the test?", "GOV.UK gives no end date for a pass, and you need the unique reference number from your pass to complete your application. You must book at least 3 days in advance."),
+    ]
+    ilr_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+              "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in ilr_faq]}
+    ilr_head = '<script type="application/ld+json">' + json.dumps(ilr_ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+    body = f"""<h1>Life in the UK test for indefinite leave to remain (ILR): who needs it and when to take it</h1>
+<p class="lead">Many adults aged 18 to 64 who apply to settle in the UK need a pass in the Life in the UK test. It is the same test as for citizenship, and one pass serves both. Read on GOV.UK on {ILR_DAY}.</p>
+<p class="note"><b>The short answer.</b> Settlement is also called indefinite leave to remain, or ILR. If your kind of settlement application needs the test and you are 18 to 64, you take it once: 24 questions, 45 minutes, 75% to pass, £50. You do not take it again when you apply to become a citizen.</p>
+<p class="small">This page is general information, not immigration advice. The rules for your own application are in the guidance for the form you use.</p>
+<h2>What GOV.UK says</h2>
+<p>GOV.UK's guide to the test says: "You may need to take the test as part of your application for British citizenship or settlement in the UK."</p>
+<p>The Home Office's guidance for its own staff calls this the knowledge of language and life requirement. It has two parts: English, and the Life in the UK test. The guidance says people applying for indefinite leave to remain under a route that has this requirement "must meet both parts of the requirement", unless their age or a physical or mental condition means they do not have to.</p>
+<h2>Who does not need to take the test</h2>
+<p>GOV.UK says: "You do not need to take the test if you:"</p>
+<ul>
+<li>"are under 18"</li>
+<li>"are 65 or over"</li>
+<li>"have passed it before"</li>
+<li>"have a long-term physical or mental condition"</li>
+</ul>
+<p>For the last one, GOV.UK says you must give an exemption form or a letter from a doctor. <a href="../who-needs-to-take-the-life-in-the-uk-test/">Who needs the test and who does not, in full</a>.</p>
+<h2>Kinds of settlement application that do not need it</h2>
+<p>The Home Office's guidance for its staff (updated 19 December 2025) lists groups of people applying for indefinite leave to remain who do not have to meet the requirement at all. In our words, the list is:</p>
+<ul>
+<li>victims of domestic violence</li>
+<li>foreign and Commonwealth citizens leaving HM Forces, including Gurkhas</li>
+<li>bereaved husbands, wives and partners of people settled in the UK</li>
+<li>adult dependent relatives, and parents, grandparents and other dependent relatives of people settled in the UK, even if they are aged 18 to 64</li>
+<li>retired people of independent means</li>
+<li>people applying as a refugee, or on the basis of humanitarian protection or discretionary leave</li>
+<li>people applying as a stateless person</li>
+<li>people applying outside the Immigration Rules, for example under arrangements for Gurkhas, widows, overage dependants and orphans</li>
+<li>some highly skilled migrants covered by an older court ruling, and their dependants</li>
+</ul>
+<p>If you think you are in one of these groups, check the guidance for your own form before you decide not to take the test. <a href="{KOLL}" rel="noopener">The Home Office's guidance, on GOV.UK</a>.</p>
+<h2>The test and the English rule are separate</h2>
+<p>This catches people out. Not having to prove your English does not always mean you can skip the Life in the UK test.</p>
+<div class="scroll"><table>
+<tr><th>Your case</th><th>English</th><th>Life in the UK test</th></tr>
+<tr><td>Settling on a Skilled Worker visa, and some other work visas</td><td>GOV.UK says you do not need to prove it again, because you proved it for your current visa.</td><td>The Home Office's guidance says its Life in the UK rules still apply to these routes.</td></tr>
+<tr><td>A national of a country on GOV.UK's list, such as Australia, Canada, Jamaica or the USA</td><td>GOV.UK says you do not need to prove it.</td><td>GOV.UK's list of people who do not need the test has no line about nationality.</td></tr>
+<tr><td>A doctor, dentist, nurse or midwife who had a Tier 2 (General) visa</td><td>The guidance says they do not need to meet the English part.</td><td>The guidance says they still have to meet the Life in the UK part.</td></tr>
+<tr><td>Aged under 18, or 65 or over</td><td>Not needed.</td><td>Not needed.</td></tr>
+</table></div>
+<p>The Home Office's guidance names these routes as ones where its Life in the UK rules apply: Skilled Worker, Representative of an Overseas Business, Minister of Religion, Sportsperson, UK Ancestry, Global Talent, Innovator, some International Agreement workers, and Hong Kong British National (Overseas).</p>
+<p><a href="{ENG_EX}" rel="noopener">Who does not need to prove their English, on GOV.UK</a>.</p>
+<h2>One pass covers settlement and citizenship</h2>
+<p>GOV.UK's list of people who do not need to take the test includes those who "have passed it before", and gives this example: "if you're applying to become a citizen and already passed it as part of your settlement application".</p>
+<p>So if you pass for indefinite leave to remain, keep your unique reference number. You will need it again. GOV.UK gives no end date for a pass. <a href="../life-in-the-uk-test-result/">Your result, and how long a pass lasts</a>.</p>
+<h2>When to take it</h2>
+<ul>
+<li>GOV.UK says of the unique reference number you get when you pass: "You'll need this number to complete your citizenship or settlement application." So pass before you fill in the form.</li>
+<li>"You must book your test online at least 3 days in advance."</li>
+<li>If you fail, GOV.UK says: "You can rebook the test as many times as you need." and "You'll have to pay each time."</li>
+</ul>
+<p>GOV.UK's guide does not say how many days or weeks before your application to take the test. Leave time for a second try. <a href="../how-to-book-the-life-in-the-uk-test/">How to book, step by step</a>.</p>
+<h2>Pass first time, and use the pass twice</h2>
+<p>The test costs £50 a try, and a pass now also counts for citizenship later. Our free tests have 24 questions and a 45 minute timer, like the real one, and show your score at the end.</p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Take a free practice test</a></p>
+{pack_box("../")}
+<h2>What the official pages do not say</h2>
+<ul>
+<li>GOV.UK's page on indefinite leave to remain does not mention the Life in the UK test. It links to a page for each way of settling, and the rules are on those pages and in the form's guidance.</li>
+<li>GOV.UK's guide to the test does not list which kinds of settlement application need the test. The list above is from the guidance written for Home Office staff.</li>
+<li>Neither says how long before applying you should take the test.</li>
+</ul>
+<h2>Common questions</h2>
+""" + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in ilr_faq) + f"""
+<p><a href="../how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="../life-in-the-uk-test-pass-mark/">Pass mark and number of questions</a> · <a href="../british-citizenship-cost/">What British citizenship costs in total</a></p>
+<h2 id="sources">Official pages this guide is based on</h2>
+<p>Read on {ILR_DAY}.</p>
+<ul>
+<li><a href="{GOV}" rel="noopener">Life in the UK Test: book the test, GOV.UK</a> (who does not need to take the test, the £50 fee, booking 3 days ahead)</li>
+<li><a href="{GOV}/what-happens-test" rel="noopener">What happens at the test, GOV.UK</a> (the 75% pass mark, the unique reference number, failing)</li>
+<li><a href="{KOLL}" rel="noopener">Knowledge of language and life in the UK: guidance for Home Office staff, GOV.UK</a> (updated 19 December 2025: the two parts of the requirement, the groups that do not have to meet it, the routes it names)</li>
+<li><a href="{ENG_EX}" rel="noopener">Prove your knowledge of English: who does not need to, GOV.UK</a> (work visas, nationalities)</li>
+<li><a href="{ILR_GOV}" rel="noopener">Indefinite leave to remain, GOV.UK</a> (the ways of settling; no mention of the test)</li>
+</ul>"""
+    page("life-in-the-uk-test-for-ilr/", "Life in the UK Test for ILR: who needs it and when to take it | Life UK Coach",
+         "Many adults aged 18 to 64 applying for indefinite leave to remain need a Life in the UK test pass. Who does not, and why one pass also covers citizenship.", body, head=ilr_head)
 
     # ----- Pass Pack sales page -----
     seller = SHOPCFG.get("_seller") or {}

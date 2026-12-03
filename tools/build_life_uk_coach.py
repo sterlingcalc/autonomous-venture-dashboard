@@ -334,7 +334,7 @@ def build():
 <li><b>Book only on GOV.UK.</b> It is the only official booking service. <a href="{GOV}" rel="noopener">Book the Life in the UK test on GOV.UK</a>.</li>
 <li><b>You are only tested on the official handbook.</b> Read it. Practice tests like ours help you check what you remember, but they do not replace the book.</li>
 </ul>
-<p><a href="british-citizenship-test/">The British citizenship test, in short</a> · <a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="life-in-the-uk-test-book/">Which book you need</a> · <a href="life-in-the-uk-test-fee/">The test fee: £50, retakes and refunds</a> · <a href="british-citizenship-cost/">What British citizenship costs in total</a> · <a href="british-citizenship-requirements/">British citizenship requirements, the full list</a> · <a href="english-test-for-british-citizenship/">The English test for citizenship and ILR</a> · <a href="who-needs-to-take-the-life-in-the-uk-test/">Who needs the test, and who does not</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="life-in-the-uk-test-pass-mark/">Pass mark and number of questions</a> · <a href="life-in-the-uk-test-result/">Your result, and how long a pass lasts</a> · <a href="life-in-the-uk-test-for-ilr/">The test for indefinite leave to remain (ILR)</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="life-in-the-uk-test-centres/">Test centres: how to find and choose one</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
+<p><a href="british-citizenship-test/">The British citizenship test, in short</a> · <a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="life-in-the-uk-test-book/">Which book you need</a> · <a href="life-in-the-uk-test-fee/">The test fee: £50, retakes and refunds</a> · <a href="british-citizenship-cost/">What British citizenship costs in total</a> · <a href="british-citizenship-requirements/">British citizenship requirements, the full list</a> · <a href="english-test-for-british-citizenship/">The English test for citizenship and ILR</a> · <a href="dual-citizenship-uk/">Dual citizenship: is it allowed?</a> · <a href="who-needs-to-take-the-life-in-the-uk-test/">Who needs the test, and who does not</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="life-in-the-uk-test-pass-mark/">Pass mark and number of questions</a> · <a href="life-in-the-uk-test-result/">Your result, and how long a pass lasts</a> · <a href="life-in-the-uk-test-for-ilr/">The test for indefinite leave to remain (ILR)</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="life-in-the-uk-test-centres/">Test centres: how to find and choose one</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
 <h2>Common questions</h2>
 """ + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in faq)
     page("", "Life in the UK Test Practice 2027: free tests with explanations | Life UK Coach",
@@ -1780,6 +1780,111 @@ def build():
 </ul>"""
     page("english-test-for-british-citizenship/", "English Test for British Citizenship and ILR: B1 level, approved tests, who is exempt | Life UK Coach",
          "The English test for British citizenship and ILR: B1 level speaking and listening, the approved test providers, degrees, the 19 exempt nationalities, and old certificates.", body, head=eng_head)
+
+    # ----- Dual citizenship (added 3 Dec 2026, from four GOV.UK pages read that day) -----
+    DUAL_DAY = "3 December 2026"
+    DUAL = "https://www.gov.uk/dual-citizenship"
+    DUAL_COE = "https://www.gov.uk/right-of-abode/apply-for-a-certificate-of-entitlement"
+    DUAL_REN = "https://www.gov.uk/renounce-british-nationality"
+    dual_faq = [
+        ("Does the UK allow dual citizenship?", f"Yes. GOV.UK says: \"Dual citizenship (also known as dual nationality) is allowed in the UK. This means you can be a British citizen and also a citizen of other countries.\" Read on {DUAL_DAY}."),
+        ("Do I have to apply for dual citizenship in the UK?", "No. GOV.UK says: \"You do not need to apply for dual citizenship.\" There is no separate form. You become a dual citizen by holding British citizenship and another citizenship at the same time."),
+        ("Will I lose my other nationality if I become British?", "The UK does not ask you to give it up. Whether you keep it depends on the other country's law. GOV.UK says: \"Many countries do not accept dual citizenship.\" It tells you to check with that country's consulate or embassy in the UK."),
+        ("Do I need to pass the Life in the UK test to become a dual citizen?", "If you become British by applying as an adult, the Life in the UK test is one of the usual requirements, whether or not you keep another nationality. People aged 65 or over and people with certain long-term conditions do not take it."),
+        ("Can a dual citizen travel to the UK on their other passport?", "GOV.UK says a dual national can travel to the UK using a valid UK passport or Irish passport, or a certificate of entitlement. It also says: \"You cannot get an ETA if you're a British or Irish dual citizen.\" There is an exception for people who became British after settling under the EU Settlement Scheme."),
+        ("How much is a certificate of entitlement?", f"GOV.UK says: \"It costs £589 to apply.\" Read on {DUAL_DAY}. You cannot hold one at the same time as a valid British passport."),
+        ("Do I become British when I marry a British citizen?", "No. GOV.UK says: \"You do not automatically become a British citizen when you marry a person from the UK.\" You apply as the spouse of a British citizen."),
+    ]
+    dual_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+               "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in dual_faq]}
+    dual_head = '<script type="application/ld+json">' + json.dumps(dual_ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+    body = f"""<h1>Dual citizenship in the UK: is it allowed, and how do you get it?</h1>
+<p class="lead">What GOV.UK says about being British and a citizen of another country at the same time: whether it is allowed, how you become one, which passport to travel on, and what the UK cannot do for you abroad. Read on GOV.UK on {DUAL_DAY}.</p>
+<p class="note"><b>The short answer.</b> Yes, the UK allows it, and there is nothing to apply for called "dual citizenship". You become a dual citizen by becoming British while keeping your other nationality, or the other way round. The question that matters is whether your <b>other</b> country allows it.</p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Becoming British? Try a free Life in the UK test</a></p>
+<p class="small">This page is general information, not immigration advice. We are not the government. We cannot tell you what another country's law says: ask that country's embassy or consulate.</p>
+<h2>What GOV.UK says, in four lines</h2>
+<ul>
+<li>"Dual citizenship (also known as dual nationality) is allowed in the UK."</li>
+<li>"You do not need to apply for dual citizenship."</li>
+<li>"You can apply for foreign citizenship and keep your British citizenship."</li>
+<li>"Many countries do not accept dual citizenship."</li>
+</ul>
+<h2>The two ways people become dual citizens</h2>
+<div class="scroll"><table>
+<tr><th></th><th>You have another nationality and become British</th><th>You are British and take another nationality</th></tr>
+<tr><td>What the UK asks</td><td>You meet the rules for British citizenship. The UK does not ask you to give up your other nationality.</td><td>Nothing. GOV.UK says you can apply for foreign citizenship and keep your British citizenship.</td></tr>
+<tr><td>What to check first</td><td>Whether your first country lets you keep its citizenship when you take another</td><td>Whether the new country lets you keep your British citizenship</td></tr>
+<tr><td>Who to ask</td><td colspan="2">That country's consulate or embassy in the UK. GOV.UK keeps <a href="https://www.gov.uk/government/publications/foreign-embassies-in-the-uk" rel="noopener">a list of foreign embassies in the UK</a>.</td></tr>
+</table></div>
+<p>We do not print a list of countries that allow or refuse dual citizenship. GOV.UK does not publish one, and other countries change their laws. A list copied from elsewhere could cost you a citizenship.</p>
+<h2>If you are becoming British: what you still have to do</h2>
+<p>Keeping your other nationality does not change the UK's requirements. For most adults who apply, they include time lived in the UK, good character, proof of English, and a pass in the Life in the UK test.</p>
+<ul>
+<li><a href="../british-citizenship-requirements/">British citizenship requirements, the full list</a></li>
+<li><a href="../english-test-for-british-citizenship/">The English test for citizenship</a></li>
+<li><a href="../british-citizenship-cost/">What British citizenship costs in total</a></li>
+</ul>
+<p>The Life in the UK test is the part you can start on today. It is 24 questions in 45 minutes, you need 75% to pass, and it costs £50 each time you book.</p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Take a free practice test</a></p>
+{pack_box("../")}
+<h2>You may be British already</h2>
+<p>GOV.UK says you may have British citizenship automatically if you were born in the UK or have a parent with British citizenship. It adds: "The Home Office does not hold records of everyone who has British citizenship automatically. Before you travel to the UK, it's your responsibility to check if you have British citizenship." <a href="https://www.gov.uk/check-british-citizenship" rel="noopener">Check if you have British citizenship on GOV.UK</a>.</p>
+<h2>Travelling to the UK as a dual citizen</h2>
+<p>This is where dual citizens are most often caught out. GOV.UK says that as a dual national you can travel to the UK using either:</p>
+<ul>
+<li>"a valid UK passport or Irish passport"</li>
+<li>"a certificate of entitlement"</li>
+</ul>
+<p>It also says: "You cannot get an ETA if you're a British or Irish dual citizen." An ETA (electronic travel authorisation) is the £20 permission most visitors from Europe, the USA, Australia and Canada now need. So a British citizen cannot simply buy one for their other passport.</p>
+<div class="scroll"><table>
+<tr><th>What you hold</th><th>What GOV.UK says</th></tr>
+<tr><td>A valid UK or Irish passport</td><td>You can travel to the UK on it.</td></tr>
+<tr><td>A certificate of entitlement</td><td>You can travel to the UK with it. It costs £589 to apply and you cannot hold one at the same time as a valid British passport.</td></tr>
+<tr><td>An expired UK passport, issued in 1989 or later, and a valid passport of a nationality that can get an ETA</td><td>Your carrier "may allow you to travel". The personal details on both must match. "It is the carrier's decision whether to allow you to travel."</td></tr>
+<tr><td>British citizenship gained after settling under the EU Settlement Scheme</td><td>You can travel on a valid passport of your other nationality, or a national identity card from the EU, Norway, Iceland, Liechtenstein or Switzerland. View your eVisa and update your UKVI account first.</td></tr>
+</table></div>
+<p>If you had a UK passport before, GOV.UK says you can apply for an emergency travel document. <a href="{DUAL}" rel="noopener">The travel rules are on GOV.UK</a>: read them before you book a flight.</p>
+<h3>The certificate of entitlement, in short</h3>
+<ul>
+<li>It proves your right of abode in the UK. GOV.UK says you can apply if "you're a British citizen with a foreign passport".</li>
+<li>"It costs £589 to apply."</li>
+<li>It is now a digital record that you see online through a UKVI account. GOV.UK says it "does not expire so you will not need to make another application when your passport expires".</li>
+<li>A decision usually comes within 8 weeks if you apply in the UK, and within 3 weeks of your appointment if you apply from outside the UK.</li>
+<li>The fee is not refunded if you are refused because you are not eligible or did not send enough evidence.</li>
+</ul>
+<p>A British passport is the other way to do the same job. Compare the two prices on GOV.UK before you choose. <a href="{DUAL_COE}" rel="noopener">Apply for a certificate of entitlement on GOV.UK</a>.</p>
+<h2>What the UK cannot do for you abroad</h2>
+<p>GOV.UK says: "As a dual national, you cannot get diplomatic help from the British government when you are in the other country where you hold citizenship." Its example: "if you hold both British and French citizenship you cannot get diplomatic help from the UK when you're in France."</p>
+<h2>Marriage and children</h2>
+<ul>
+<li>"You do not automatically become a British citizen when you marry a person from the UK." You apply as the spouse of a British citizen.</li>
+<li>"In some countries, a married person is automatically counted as having their partner's nationality."</li>
+<li>"Children may also automatically have a parent's nationality even if they were born abroad."</li>
+</ul>
+<p>So a person can become a dual citizen without applying for anything. Ask the other country's consulate or high commission if you are not sure.</p>
+<h2>If your other country does not allow it</h2>
+<p>Some people give up British citizenship to take a citizenship that cannot be held with another. GOV.UK says you can only do this if you already have another citizenship or nationality, or are going to get one afterwards, and you must be 18 or over (unless you are under 18 and married). It warns: "Your right to live in the UK will be affected if you give up citizenship." <a href="{DUAL_REN}" rel="noopener">Giving up British citizenship, on GOV.UK</a>.</p>
+<h2>What the official pages do not say</h2>
+<ul>
+<li>Which countries allow dual citizenship and which do not. GOV.UK sends you to each country's embassy.</li>
+<li>Whether your other country will take away its citizenship by itself when you become British, or only if you ask. That is that country's law.</li>
+<li>The overview page on giving up citizenship gives no fee, so we print none.</li>
+</ul>
+<h2>Common questions</h2>
+""" + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in dual_faq) + f"""
+<p><a href="../british-citizenship-requirements/">British citizenship requirements, the full list</a> · <a href="../british-citizenship-test/">The British citizenship test, in short</a> · <a href="../who-needs-to-take-the-life-in-the-uk-test/">Who needs the test, and who does not</a></p>
+<h2 id="sources">Official pages this guide is based on</h2>
+<p>Read on {DUAL_DAY}.</p>
+<ul>
+<li><a href="{DUAL}" rel="noopener">Dual citizenship, GOV.UK</a> (allowed in the UK, nothing to apply for, travelling abroad and to the UK, marriage and children)</li>
+<li><a href="{DUAL_COE}" rel="noopener">Apply for a certificate of entitlement, GOV.UK</a> (who can apply, £589, the digital certificate, how long it takes)</li>
+<li><a href="{DUAL_REN}" rel="noopener">Give up (renounce) British citizenship or nationality, GOV.UK</a> (when you can give it up, the warning about your right to live in the UK)</li>
+<li><a href="https://www.gov.uk/eta" rel="noopener">Get an electronic travel authorisation (ETA) to visit the UK, GOV.UK</a> (£20, who needs one)</li>
+<li><a href="{GOV}" rel="noopener">Life in the UK Test, GOV.UK</a> (the test in numbers, read earlier the same day)</li>
+</ul>"""
+    page("dual-citizenship-uk/", "Dual Citizenship UK: is it allowed, how to get it, which passport to travel on | Life UK Coach",
+         "Dual citizenship in the UK: it is allowed and there is nothing to apply for. What GOV.UK says on keeping your other nationality, travel, the £589 certificate and the test.", body, head=dual_head)
 
     # ----- Pass Pack sales page -----
     seller = SHOPCFG.get("_seller") or {}

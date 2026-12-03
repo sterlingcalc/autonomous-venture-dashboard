@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 3 December 2026, 20:45 UTC: Life UK Coach, a new page on dual citizenship
+
+- **New page:** "Dual citizenship in the UK: is it allowed, and how do you get it?" at https://lifeukcoach.co.uk/dual-citizenship-uk/ . "dual citizenship uk" is searched about 4,400 times a month in the UK (measured today).
+- **What it gives free:** the answer at once (yes, and there is nothing to apply for), the two ways people become dual citizens, which passport to travel to the UK on (a UK or Irish passport, or a certificate of entitlement at £589; a British dual citizen cannot get an ETA), what the UK cannot do for you in your other country, marriage and children, and giving up citizenship.
+- **Why it leads to a sale:** a reader who is becoming British still has the Life in the UK test to pass, so the page sends them to a free practice test and the Pass Pack box.
+- **Facts:** four GOV.UK pages read on 3 December 2026. The page prints no list of countries that allow dual citizenship (GOV.UK publishes none) and no fee for giving up citizenship (the page read gives none), and says so. Read again on 2 January 2027 with the others.
+- **Also changed:** the home page links to it. The site now has 279 pages. Links and the site audit (phone width included) passed.
+- **Adverts (read in the lab's own Google Ads account at about 20:35 UTC):** Fair Notice £11.42 spent, shown 151 times, 10 clicks; Job Rights Check £2.11, shown 43 times, 2 clicks; £13.53 in all, 99p more than an hour before. No buy press. Both under the £15 line. Nothing to pause. Fair Notice is £3.58 from the line.
+- **Nothing new from the owner** and no open health fault.
+- **Money:** nothing in or out. Lab capital £479.00 left.
+
 ## 3 December 2026, 19:30 UTC: Reinvestment card limit raised from £20 to £100
 
 The owner raised the limit for one payment on his Reinvestment card. A payment of £100.00 or less, for a lab cost, may now be made without asking, with a payment method he has already saved on a lab account, and is logged in `spend_log.json` at once. More than £100.00, or more than the pot holds, still needs his yes first. While the pot balance is not known, the lab asks first. The lab still never types or stores the card's details. Changed in `spend_log.json`, `tools/spend-log.mjs` (13 tests pass), `CLAUDE.md`, the money rules file and `hq-state.json`. No money moved.

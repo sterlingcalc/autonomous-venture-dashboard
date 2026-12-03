@@ -4,6 +4,18 @@
 
 All money figures in GBP. Newest first.
 
+## 3 December 2026, 05:12 UTC: the app's lock screen matches the dark dashboard
+
+The owner asked in Claude for the "Who's viewing?" screen and the PIN pad to match the green-accented dashboard.
+
+- **Always dark slate with the flask's green**, whichever look is chosen inside the app. The page no longer flashes white while it loads.
+- **The flask emblem** has a green frame and a soft glow. **The profile card** has a thin border, the role as a green badge and an arrow, and lights up green when pressed.
+- **A quiet line at the top** shows "Autonomous Venture Lab", the date and when this device last fetched the figures.
+- **The PIN pad** sits in its own card and fades in when a profile is picked. On a phone held sideways or a folded screen, the name goes on the left and the keys on the right.
+- **Nothing else changed:** picking a profile, the PIN, the wait after wrong tries and "Install this app" work as before. Screen version 28.
+- **Checked:** five screen sizes in a test browser (two phones, a phone on its side, a folded screen, a PC) with no faults, plus the app's own checks.
+- **Money:** nothing spent.
+
 ## 3 December 2026, 04:30 UTC: Life UK Coach, free practice test 9
 
 - **Published a ninth free practice test:** 24 new questions, each with its own answer page. The site now has 242 pages and 216 free questions (9 of the 10 free tests planned). Live at https://lifeukcoach.co.uk/life-in-the-uk-practice-test-9/

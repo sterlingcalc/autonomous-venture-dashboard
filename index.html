@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -647,13 +647,67 @@
     .cols > details.card { margin-bottom: 0; }
     .cols > div > .panel + .panel, .cols > div > .card + .card { margin-top: 20px; }
   }
+
+  /* ---------- the lock screen (3 Dec 2026): always dark slate with the flask's emerald, whatever look is chosen inside ---------- */
+  .lock { --bg: #0b0f17; --card: #111827; --card2: #161f30; --text: #f1f5f9; --muted: #94a3b8; --line: rgba(255, 255, 255, .08); --line2: rgba(255, 255, 255, .14);
+    --brand: #34d399; --good: #34d399; --good-bg: rgba(52, 211, 153, .12); --warn: #fbbf24; --accent-bg: rgba(255, 255, 255, .06); --btn: #34d399; --btn-text: #052e1f; --link: #34d399;
+    --shadow: 0 0 0 1px rgba(255, 255, 255, .08);
+    flex-direction: column; align-items: center; justify-content: flex-start; color: var(--text);
+    background: radial-gradient(520px 300px at 50% -60px, rgba(52, 211, 153, .10), transparent 70%), var(--bg); padding-top: 0; }
+  .lock-bar { width: 100%; max-width: 980px; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding-top: env(safe-area-inset-top); font-size: 12px; color: var(--muted); }
+  .lock-brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text); white-space: nowrap; }
+  .lock-brand i { width: 7px; height: 7px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 3px var(--good-bg); }
+  .lock-stat { text-align: right; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lock-in { margin: auto 0; padding: 16px 0; }
+  @media (max-width: 480px) { .lock-day { display: none; } }
+  #lock-pick:not(.hidden), #lock-pin:not(.hidden) { animation: lock-in .24s ease; }
+  @keyframes lock-in { from { opacity: 0; transform: translateY(8px) scale(.985); } }
+  .lock .logo.emblem { width: 72px; height: 72px; border-radius: 20px; margin-bottom: 18px; background: #0d1512; border: 1px solid rgba(52, 211, 153, .45);
+    box-shadow: 0 0 0 6px rgba(52, 211, 153, .07), 0 0 32px rgba(52, 211, 153, .22); }
+  .lock h1 { font-size: 26px; font-weight: 700; }
+  .tiles { gap: 10px; margin: 24px 0 18px; }
+  .tile { grid-template-columns: auto 1fr auto; column-gap: 14px; padding: 14px 16px; min-height: 76px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); box-shadow: none; cursor: pointer;
+    transition: border-color .15s, background .15s, transform .1s; }
+  .tile::after { content: ""; grid-column: 3; grid-row: 1 / span 2; width: 8px; height: 8px; margin-right: 4px; border-right: 2px solid var(--muted); border-top: 2px solid var(--muted); transform: rotate(45deg); transition: border-color .15s; }
+  .tile:hover, .tile:focus-visible { border-color: var(--brand); background: var(--card2); outline: none; }
+  .tile:hover::after, .tile:focus-visible::after { border-color: var(--brand); }
+  .tile:active { transform: scale(.985); background: var(--card2); }
+  .tile .avatar { border: 1px solid rgba(52, 211, 153, .35); }
+  .tile b { font-family: "Space Grotesk", "Inter", system-ui, sans-serif; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+  .tile .sub { justify-self: start; margin-top: 4px; padding: 3px 9px; border-radius: 999px; background: var(--good-bg); color: var(--good); font-size: 12px; font-weight: 600; line-height: 1.2; }
+  .lock .iconbtn { background: transparent; border-color: var(--line2); color: var(--text); }
+  .lock .iconbtn:hover { border-color: var(--brand); }
+  #lock-pin:not(.hidden) { display: grid; gap: 4px; justify-items: center; padding: 24px 20px 20px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); }
+  .pin-who { display: grid; justify-items: center; }
+  .avatar.big { border: 1px solid rgba(52, 211, 153, .45); box-shadow: 0 0 0 5px rgba(52, 211, 153, .07); }
+  .dots span { width: 14px; height: 14px; border: 1.5px solid var(--line2); transition: background .12s, border-color .12s, transform .12s; }
+  .dots span.on { transform: scale(1.12); box-shadow: 0 0 10px rgba(52, 211, 153, .5); }
+  .keys { width: 100%; gap: 10px; }
+  .key { background: var(--card2); border: 1px solid var(--line); box-shadow: none; border-radius: 14px; min-height: 60px; font-family: "Space Grotesk", "Inter", system-ui, sans-serif; cursor: pointer; transition: border-color .12s, background .12s, transform .08s; }
+  .key:hover, .key:focus-visible { border-color: var(--brand); outline: none; }
+  .key:active { background: var(--good-bg); border-color: var(--brand); transform: scale(.96); }
+  .key.word { border-color: transparent; font-family: "Inter", system-ui, sans-serif; font-size: 13px; font-weight: 600; }
+  /* A phone on its side, or a folded screen: who it is on the left, the keypad on the right. */
+  @media (orientation: landscape) and (max-height: 560px) {
+    .lock-in { max-width: 660px; }
+    #lock-pick { max-width: 420px; margin: 0 auto; }
+    .lock .logo.emblem { width: 52px; height: 52px; border-radius: 14px; margin-bottom: 8px; }
+    .tiles { margin: 12px 0; }
+    #lock-pin:not(.hidden) { grid-template-columns: 1fr 1.1fr; align-items: center; gap: 20px; padding: 14px 20px; }
+    .avatar.big { width: 52px; height: 52px; font-size: 22px; }
+    .dots { margin: 12px 0 0; }
+    .key { min-height: 44px; font-size: 20px; }
+    .keys { gap: 8px; }
+  }
+  @media (max-height: 700px) and (orientation: portrait) { .key { min-height: 52px; } .dots { margin: 14px 0 16px; } }
 </style>
 </head>
 <body class="locked">
   <div class="lock" id="lock">
+    <header class="lock-bar"><span class="lock-brand"><i aria-hidden="true"></i>Autonomous Venture Lab</span><span class="lock-stat" id="lock-stat"></span></header>
     <div class="lock-in">
       <div id="lock-pick">
-        <span class="logo"><img src="icon.svg" alt=""></span>
+        <span class="logo emblem"><img src="icon.svg" alt=""></span>
         <h1>Who's viewing?</h1>
         <p class="sub" id="lock-msg">Loading profiles…</p>
         <div class="tiles" id="lock-tiles"></div>
@@ -661,10 +715,12 @@
         <div><button class="iconbtn lock-install hidden" id="lock-install" type="button">Install this app</button></div>
       </div>
       <div id="lock-pin" class="hidden">
-        <div class="avatar big" id="pin-avatar"></div>
-        <h1 id="pin-name"></h1>
-        <p class="sub" id="pin-msg" role="status">Enter your 4-digit PIN</p>
-        <div class="dots" id="pin-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <div class="pin-who">
+          <div class="avatar big" id="pin-avatar"></div>
+          <h1 id="pin-name"></h1>
+          <p class="sub" id="pin-msg" role="status">Enter your 4-digit PIN</p>
+          <div class="dots" id="pin-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        </div>
         <div class="keys" id="pin-keys">
           <button class="key" type="button" data-key="1">1</button><button class="key" type="button" data-key="2">2</button><button class="key" type="button" data-key="3">3</button>
           <button class="key" type="button" data-key="4">4</button><button class="key" type="button" data-key="5">5</button><button class="key" type="button" data-key="6">6</button>
@@ -1059,9 +1115,9 @@
   </dialog>
   </div>
 
-  <script src="guide.js?v=27"></script>
-  <script src="mailbox.js?v=27"></script>
-  <script src="profiles.js?v=27"></script>
-  <script src="app.js?v=27"></script>
+  <script src="guide.js?v=28"></script>
+  <script src="mailbox.js?v=28"></script>
+  <script src="profiles.js?v=28"></script>
+  <script src="app.js?v=28"></script>
 </body>
 </html>

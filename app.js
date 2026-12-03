@@ -418,6 +418,17 @@
     }
   }
 
+  // The quiet line at the top of the lock screen: today's date and when this device last fetched the figures.
+  function paintLockStat() {
+    var el = $("lock-stat"), synced = Number(store.get(SYNCED_KEY)) || 0;
+    if (!el) return;
+    var day = new Date().toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+    // A narrow phone has room for one of the two: the last sync if there is one, the date if not.
+    el.innerHTML = synced ? '<span class="lock-day">' + esc(day) + " · </span>Synced " + esc(ago(synced)) : esc(day);
+  }
+  paintLockStat();
+  setInterval(paintLockStat, 30000);
+
   // A ring that fills up. "part" is from 0 (empty) to 1 (full).
   function ringSvg(part, colour) {
     var r = 52, round = 2 * Math.PI * r;

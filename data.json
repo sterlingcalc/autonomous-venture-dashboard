@@ -1,10 +1,14 @@
 {
-  "ui_version": 27,
-  "last_updated": "2026-12-03T04:30:00Z",
+  "ui_version": 28,
+  "last_updated": "2026-12-03T05:12:00Z",
   "total_profit_gbp": -21,
   "active_streams": 0,
   "working_on_now": "New on 2 December: Life UK Coach, free practice tests for the Life in the UK test. It was picked because about 201,000 people a month search for the test in the UK, against 40 to 70 for what the two packs cover. A £4.99 Pass Pack is built and waits for a Stripe account. Morning review, 2 December. No sale yet: money earned £0.00, £16.80 spent on four website addresses, lab capital left £483.20. Pages opened so far: Fair Notice 279, Job Rights Check 261, Host Rules Check 173, Venue Duty Check 23. The two sales pages have been opened 24 and 14 times, mostly by the lab's own checks as far as can be told, and the buy button has not been pressed. The two Google adverts began today: shown 4 times by 6am, no clicks, £0.00 spent, nothing to pause. Google and Bing do not yet show which searches bring people, so the main gap is visitors, not the sales pages. Today's work: new pages for three things people search for (withdrawing a job offer, pay in lieu of notice, belongings a tenant leaves behind), and a clear 'start here' box for landlords and employers on the two home pages. Each selling site needs £104.20 more profit to reach £100, so no new ventures. Nothing waits on you.",
   "completed_today": [
+    {
+      "text": "App: the 'Who's viewing?' lock screen and PIN pad redesigned to match the dark dashboard (green-framed flask, tidier profile card, date and last sync at the top, fits a phone on its side)",
+      "time": "2026-12-03T05:12:00Z"
+    },
     {
       "text": "Life UK Coach: free practice test 9 published, 24 new questions (the site now has 242 pages and 216 free questions)",
       "time": "2026-12-03T04:30:00Z"
@@ -3153,6 +3157,10 @@
     }
   ],
   "appUpgrades": [
+    {
+      "date": "2026-12-03",
+      "note": "New lock screen: 'Who's viewing?' and the PIN pad now match the dark dashboard, with the flask emblem framed in green, a tidier profile card, and a quiet line at the top showing the date and the last sync. It also fits a phone on its side."
+    },
     {
       "date": "2026-12-03",
       "note": "New command-center look: every list is now the same tidy card (what it belongs to, a badge, the time, a one-line headline) and opens when you tap it. The Tasks screen has filter buttons, a search box and 'Group similar', which folds back-to-back page updates into one card. Business cards, the Schedule and Tax & Profit keep the main figures on show and fold the detail away."

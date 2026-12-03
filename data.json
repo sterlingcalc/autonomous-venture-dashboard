@@ -1586,7 +1586,7 @@
       "name": "Fair Notice",
       "status": "Live",
       "what": "Free checkers and plain-English guides for eviction notices, rent increases (for tenants and for landlords), giving a Form 3A notice (for landlords), tenants giving notice to leave, the new landlord register, a checklist for private landlords, protecting a tenancy deposit and other renting rules in England. 24 pages. https://fairnoticecheck.co.uk/",
-      "visitors": "329 page views",
+      "visitors": "345 page views",
       "leads": 0,
       "revenue_gbp": 0,
       "next_step": "No sale yet. 325 page views, 33 on the pack's sales page; the buy button and the free sample have not been pressed. Advert so far: shown 116 times, 5 clicks, £5.85, all from Form 4A searches. Next: a worked example of the Section 13 notice (Form 4A), and on Monday a sales page that opens with Form 4A.",
@@ -1943,8 +1943,8 @@
         ]
       },
       "page_views": {
-        "updated": "2026-12-03T06:10:32Z",
-        "total": 329,
+        "updated": "2026-12-03T15:02:08Z",
+        "total": 345,
         "top": [
           {
             "page": "home",
@@ -1952,7 +1952,7 @@
           },
           {
             "page": "landlord-pack",
-            "views": 34
+            "views": 37
           },
           {
             "page": "eviction-notice-checker",
@@ -1996,8 +1996,8 @@
           },
           {
             "date": "2026-12-03",
-            "total": 329,
-            "sales_page": 34,
+            "total": 345,
+            "sales_page": 37,
             "buy": 0,
             "sample": 0
           }
@@ -2452,18 +2452,18 @@
           "Buyer emails to hello@jobrightscheck.co.uk arrive in your own inbox. Reply from there, or ask the lab to help with an answer."
         ]
       },
-      "visitors": "350 page views",
+      "visitors": "356 page views",
       "page_views": {
-        "updated": "2026-12-03T06:12:23Z",
-        "total": 350,
+        "updated": "2026-12-03T15:03:57Z",
+        "total": 356,
         "top": [
           {
             "page": "home",
-            "views": 57
+            "views": 58
           },
           {
             "page": "employer-kit",
-            "views": 17
+            "views": 18
           },
           {
             "page": "unfair-dismissal-checker",
@@ -2474,8 +2474,8 @@
             "views": 9
           },
           {
-            "page": "employment-tribunal-time-limit-calculator",
-            "views": 7
+            "page": "redundancy-pay-calculator",
+            "views": 8
           }
         ],
         "note": "Page views since counting began on 30 November 2026. These are pages opened, not people, and some search engine robots are counted too.",
@@ -2507,8 +2507,8 @@
           },
           {
             "date": "2026-12-03",
-            "total": 350,
-            "sales_page": 17,
+            "total": 356,
+            "sales_page": 18,
             "buy": 0,
             "sample": 0
           }
@@ -2694,14 +2694,14 @@
           "Nothing right now."
         ]
       },
-      "visitors": "185 page views",
+      "visitors": "186 page views",
       "page_views": {
-        "updated": "2026-12-03T06:13:02Z",
-        "total": 185,
+        "updated": "2026-12-03T15:04:36Z",
+        "total": 186,
         "top": [
           {
             "page": "home",
-            "views": 31
+            "views": 32
           },
           {
             "page": "airbnb-booking-com-vrbo-visitor-levy",
@@ -2732,7 +2732,7 @@
           },
           {
             "date": "2026-12-03",
-            "total": 185
+            "total": 186
           }
         ],
         "by_day_note": "One line for each day the count ran: the running totals at the last count of that day (UTC), so the rise from one line to the next is roughly what that day brought. 'total' is all page views; 'sales_page', 'sample' and 'buy' are the sales page, the free sample and the buy button. Pages opened and buttons pressed, not people and not sales."
@@ -2989,14 +2989,14 @@
           "Nothing right now."
         ]
       },
-      "visitors": "490 page views",
+      "visitors": "664 page views",
       "page_views": {
-        "updated": "2026-12-03T07:14:04Z",
-        "total": 490,
+        "updated": "2026-12-03T15:10:13Z",
+        "total": 664,
         "top": [
           {
             "page": "home",
-            "views": 27
+            "views": 30
           },
           {
             "page": "pass-pack",
@@ -3032,7 +3032,7 @@
           },
           {
             "date": "2026-12-03",
-            "total": 490,
+            "total": 664,
             "sales_page": 10,
             "buy": 2
           }

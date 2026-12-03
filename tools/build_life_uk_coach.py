@@ -334,7 +334,7 @@ def build():
 <li><b>Book only on GOV.UK.</b> It is the only official booking service. <a href="{GOV}" rel="noopener">Book the Life in the UK test on GOV.UK</a>.</li>
 <li><b>You are only tested on the official handbook.</b> Read it. Practice tests like ours help you check what you remember, but they do not replace the book.</li>
 </ul>
-<p><a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="life-in-the-uk-test-book/">Which book you need</a> · <a href="british-citizenship-cost/">What British citizenship costs in total</a> · <a href="who-needs-to-take-the-life-in-the-uk-test/">Who needs the test, and who does not</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="life-in-the-uk-test-pass-mark/">Pass mark and number of questions</a> · <a href="life-in-the-uk-test-result/">Your result, and how long a pass lasts</a> · <a href="life-in-the-uk-test-for-ilr/">The test for indefinite leave to remain (ILR)</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="life-in-the-uk-test-centres/">Test centres: how to find and choose one</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
+<p><a href="british-citizenship-test/">The British citizenship test, in short</a> · <a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="life-in-the-uk-test-book/">Which book you need</a> · <a href="british-citizenship-cost/">What British citizenship costs in total</a> · <a href="who-needs-to-take-the-life-in-the-uk-test/">Who needs the test, and who does not</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="life-in-the-uk-test-pass-mark/">Pass mark and number of questions</a> · <a href="life-in-the-uk-test-result/">Your result, and how long a pass lasts</a> · <a href="life-in-the-uk-test-for-ilr/">The test for indefinite leave to remain (ILR)</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="life-in-the-uk-test-centres/">Test centres: how to find and choose one</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
 <h2>Common questions</h2>
 """ + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in faq)
     page("", "Life in the UK Test Practice 2027: free tests with explanations | Life UK Coach",
@@ -1421,6 +1421,91 @@ def build():
 </ul>"""
     page("life-in-the-uk-test-for-ilr/", "Life in the UK Test for ILR: who needs it and when to take it | Life UK Coach",
          "Many adults aged 18 to 64 applying for indefinite leave to remain need a Life in the UK test pass. Who does not, and why one pass also covers citizenship.", body, head=ilr_head)
+
+    # ----- "British citizenship test": the name people search for (added 3 Dec 2026, from three GOV.UK pages read that day) -----
+    BCT_DAY = "3 December 2026"
+    BCT_APPLY = "https://www.gov.uk/apply-citizenship-indefinite-leave-to-remain"
+    bct_seen = set()
+    bct_qs = []
+    for x in free:
+        if x["ch"] not in bct_seen:
+            bct_seen.add(x["ch"])
+            bct_qs.append(x)
+    bct_qs.sort(key=lambda x: x["ch"])
+    bct_faq = [
+        ("What is the British citizenship test called?", f"Its official name is the Life in the UK Test. GOV.UK says: \"You may need to take the test as part of your application for British citizenship or settlement in the UK.\" Read on {BCT_DAY}."),
+        ("How many questions are in the British citizenship test?", "GOV.UK says you have 45 minutes to answer 24 questions, and you must score 75% or more to pass. By our sum, 75% of 24 is 18."),
+        ("How much does the British citizenship test cost?", "GOV.UK says the Life in the UK Test costs £50, and that if you fail you can rebook as many times as you need but have to pay each time. The fee to apply for citizenship is separate and much larger."),
+        ("What do I study for the British citizenship test?", "GOV.UK says you will only be tested on information from the official Guide for New Residents, and that you should study it to prepare."),
+        ("Is the British citizenship test the same as the English test?", "No. GOV.UK's page for people applying for citizenship lists proving your knowledge of English, Welsh or Scottish Gaelic and passing the Life in the UK test as two separate things."),
+        ("Do I take the test again if I passed it for settlement?", "GOV.UK says no. Its list of people who do not need to take the test includes those who have passed it before, with the example of someone applying to become a citizen who already passed it as part of a settlement application."),
+    ]
+    bct_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+              "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in bct_faq]}
+    bct_head = '<script type="application/ld+json">' + json.dumps(bct_ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+    body = f"""<h1>British citizenship test: what it is, what is in it, and free practice</h1>
+<p class="lead">The test people call the British citizenship test, or the UK citizenship test, is the Life in the UK Test. This page sets out what GOV.UK says about it, with five questions to try. Read on GOV.UK on {BCT_DAY}.</p>
+<p class="note"><b>The short answer.</b> 24 questions, 45 minutes, 75% or more to pass, £50 a try. You are only tested on the official handbook. You book it yourself on GOV.UK, and you pass it before you send your citizenship application.</p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Take a free practice test now</a></p>
+<p class="small">This page is general information, not immigration advice. We are not the government and these are not the real test questions.</p>
+<h2>One test, several names</h2>
+<p>GOV.UK calls it the Life in the UK Test. Its guide says: "You may need to take the test as part of your application for British citizenship or settlement in the UK."</p>
+<p>GOV.UK's page for people applying for citizenship who already have indefinite leave to remain lists what you must also do. One line is that you must "have passed the life in the UK test".</p>
+<h2>The test in numbers</h2>
+<div class="scroll"><table>
+<tr><th>What</th><th>What GOV.UK says</th></tr>
+<tr><td>Questions</td><td>"You have 45 minutes to answer 24 questions"</td></tr>
+<tr><td>To pass</td><td>"You must score 75% or more to pass the test." By our sum that is 18 right out of 24.</td></tr>
+<tr><td>Price</td><td>"It costs £50."</td></tr>
+<tr><td>Booking</td><td>"You must book your test online at least 3 days in advance."</td></tr>
+<tr><td>Where</td><td>"There are over 30 test centres in the UK. You can choose where to take your test when you book."</td></tr>
+<tr><td>If you fail</td><td>"You can rebook the test as many times as you need. You'll have to pay each time."</td></tr>
+</table></div>
+<p><a href="../life-in-the-uk-test-pass-mark/">Pass mark and number of questions</a> · <a href="../how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="../life-in-the-uk-test-centres/">Test centres</a></p>
+<h2>What the questions are about</h2>
+<p>GOV.UK says the questions are "about British traditions and customs", and: "You'll only be tested on information from the official Guide for New Residents. You should study it to prepare for the test."</p>
+<p>That handbook has five chapters. Our practice questions follow the same five:</p>
+<ul>
+""" + "\n".join(f"<li>{e(CHAPTERS[c][1])}</li>" for c in sorted(CHAPTERS)) + f"""
+</ul>
+<p><a href="../life-in-the-uk-test-book/">Which book you need</a></p>
+<h2>Try five questions</h2>
+<p>One from each chapter, written by us from the topics of the handbook. Choose your answer, then open "Show the answer".</p>
+{plain_list(bct_qs, "../")}
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Do a full test: 24 questions, 45 minutes</a></p>
+<p><a href="../life-in-the-uk-test-questions-and-answers/">More questions and answers from every chapter</a></p>
+<h2>It is not the English test</h2>
+<p>People applying for citizenship usually have two things to prove. GOV.UK's citizenship page lists them one after the other: you must "prove your knowledge of English, Welsh or Scottish Gaelic" and you must "have passed the life in the UK test". They are two separate lines on its list.</p>
+<h2>Who does not need to take it</h2>
+<p>GOV.UK says: "You do not need to take the test if you:"</p>
+<ul>
+<li>"are under 18"</li>
+<li>"are 65 or over"</li>
+<li>"have passed it before"</li>
+<li>"have a long-term physical or mental condition"</li>
+</ul>
+<p>So if you passed it when you applied to settle, you do not take it again for citizenship. <a href="../who-needs-to-take-the-life-in-the-uk-test/">Who needs the test and who does not, in full</a>.</p>
+<h2>Pass it before you apply</h2>
+<p>When you pass you get a unique reference number. GOV.UK says: "You'll need this number to complete your citizenship or settlement application." The application fee is many times the price of the test, so it is worth having the pass in hand first. <a href="../british-citizenship-cost/">What British citizenship costs in total</a>.</p>
+{pack_box("../")}
+<h2>What the official pages do not say</h2>
+<ul>
+<li>GOV.UK's guide does not use the name "British citizenship test". That is what people call it. The official name is the Life in the UK Test.</li>
+<li>GOV.UK gives the pass mark as 75%. It does not give a number of right answers: 18 out of 24 is our own sum.</li>
+<li>GOV.UK publishes no pass rate in its guide, and we quote none.</li>
+</ul>
+<h2>Common questions</h2>
+""" + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in bct_faq) + f"""
+<p><a href="../how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="../how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="../what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a></p>
+<h2 id="sources">Official pages this guide is based on</h2>
+<p>Read on {BCT_DAY}.</p>
+<ul>
+<li><a href="{GOV}" rel="noopener">Life in the UK Test: book the test, GOV.UK</a> (what the test is for, the £50 fee, booking 3 days ahead, the handbook, who does not need to take it)</li>
+<li><a href="{GOV}/what-happens-test" rel="noopener">What happens at the test, GOV.UK</a> (24 questions in 45 minutes, the 75% pass mark, the unique reference number, failing)</li>
+<li><a href="{BCT_APPLY}" rel="noopener">Apply for citizenship if you have indefinite leave to remain or 'settled status', GOV.UK</a> (the list of what you must also do, with English and the test as separate lines)</li>
+</ul>"""
+    page("british-citizenship-test/", "British Citizenship Test: what it is, questions and free practice | Life UK Coach",
+         "The British citizenship test is the Life in the UK Test: 24 questions, 45 minutes, 75% to pass, £50. What GOV.UK says, five questions to try and free tests.", body, head=bct_head)
 
     # ----- Pass Pack sales page -----
     seller = SHOPCFG.get("_seller") or {}

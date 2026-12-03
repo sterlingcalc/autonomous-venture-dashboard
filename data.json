@@ -1,10 +1,14 @@
 {
   "ui_version": 30,
-  "last_updated": "2026-12-03T15:45:00Z",
+  "last_updated": "2026-12-03T16:26:00Z",
   "total_profit_gbp": -21,
   "active_streams": 0,
   "working_on_now": "Next: New business idea, measured: practice tests for the CSCS building site card ('cscs mock test' and 'cscs test practice' have 12,100 searches a month each), built on the Life UK Coach engine",
   "completed_today": [
+    {
+      "text": "Life UK Coach: new page 'British citizenship test: what it is, what is in it, and free practice' with five questions to try (the site now has 275 pages)",
+      "time": "2026-12-03T16:26:00Z"
+    },
     {
       "text": "Life UK Coach: new page on the test for settlement (indefinite leave to remain): who needs it, who does not, and why one pass also covers citizenship (the site now has 274 pages)",
       "time": "2026-12-03T15:45:00Z"

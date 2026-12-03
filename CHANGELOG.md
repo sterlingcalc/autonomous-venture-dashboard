@@ -4,6 +4,18 @@
 
 All money figures in GBP. Newest first.
 
+## 3 December 2026, 16:26 UTC: Life UK Coach, a new page for people who search for the "British citizenship test"
+
+- **Measured first:** the page ideas for this site were used up, so 78 new phrases were looked up. "british citizenship test" and "citizenship test uk" are each searched about 12,100 times a month in the UK. The site had no page with those words.
+- **New page, live at https://lifeukcoach.co.uk/british-citizenship-test/ :** "British citizenship test: what it is, what is in it, and free practice". It says the test people call by that name is the Life in the UK Test, gives the test in numbers in GOV.UK's own words (24 questions, 45 minutes, 75%, £50, booking 3 days ahead), says it is separate from the English test, and lists who does not need it.
+- **A free part-answer, then the sale:** five questions with the answers, one from each chapter, then a free full test and the Pass Pack box.
+- **Facts:** three GOV.UK pages read on 3 December 2026. The page lists what GOV.UK does not say (it never uses the name "British citizenship test"; 18 out of 24 is the lab's own sum; no pass rate). Read again on 2 January 2027 with the others.
+- **Also changed:** the home page links to it. The site now has 275 pages. Links and the site audit (phone width included) passed.
+- **Next pages, from the same count:** british citizenship requirements (5,400), life in the uk test 2026 (5,400), the English test for citizenship and for ILR (2,400 and 1,600), the test fee (about 2,400 over three wordings). They are in the queue.
+- **Adverts (read in the lab's own Google Ads account):** Fair Notice £9.24 spent, shown 138 times, 8 clicks; Job Rights Check £2.11, shown 37 times, 2 clicks. No buy press. Both under the £15 line. Nothing to pause.
+- **Nothing new from the owner** and no open health fault.
+- **Money:** nothing in or out. Lab capital £479.00 left.
+
 ## 3 December 2026, 15:45 UTC: Life UK Coach, a new page on the test for settlement (indefinite leave to remain)
 
 - **New page, live at https://lifeukcoach.co.uk/life-in-the-uk-test-for-ilr/ :** "Life in the UK test for indefinite leave to remain (ILR): who needs it and when to take it". "life in the uk test for ilr" is searched about 590 times a month in the UK (measured today).

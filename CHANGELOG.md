@@ -4,14 +4,14 @@
 
 All money figures in GBP. Newest first.
 
-## 3 December 2026, 23:50 UTC: Life UK Coach, a new page on the ILR fee
+## 3 December 2026, 23:29 UTC: Life UK Coach, a new page on the ILR fee
 
 - **New page:** "ILR fee: what indefinite leave to remain costs, person by person" at https://lifeukcoach.co.uk/ilr-fee/ . "ilr fee" is searched about 4,400 times a month in the UK (measured earlier today) and the site had no page for it.
 - **What it gives free:** the fee in GOV.UK's words (£3,226 for each person applying), what a family of two, three or four pays, that fingerprints and a photo cost nothing, what a faster decision adds (£500 or £1,000 for each person) and the 6 months a decision usually takes.
 - **Why it leads to a sale:** the £50 test is the one cost that grows if you fail, so the page sends readers to a free practice test and the Pass Pack.
 - **Facts:** five GOV.UK pages read on 3 December 2026. The Home Office's full table of fees would not open, and the page says so and links to it. The page does not say whether a fee comes back after a refusal, or whether there is help with the fee, because the pages read do not say. Read again on 2 January 2027 with the others.
 - **Also changed:** the home page and the page on the test for ILR link to it. The title of the page on whether the test is changing now starts "Life in the UK Test 2026 and 2027", because "life in the uk test 2026" is searched 5,400 times a month. The site has 281 pages. Links and the site audit (phone width included) passed.
-- **Adverts (read in the lab's own Google Ads account at about 23:40 UTC):** £13.53 spent in all, the same as the last three readings (Fair Notice £11.42, Job Rights Check £2.11). No buy press. Both under the £15 line. Nothing to pause.
+- **Adverts (read in the lab's own Google Ads account at about 23:26 UTC):** £13.53 spent in all, the same as the last three readings (Fair Notice £11.42, Job Rights Check £2.11). No buy press. Both under the £15 line. Nothing to pause.
 - **Support inbox:** four unread items, all automatic notices, left as they are. No customer email. Nothing answered, nothing left for the owner.
 - **Nothing new from the owner** and no open health fault.
 - **Money:** nothing in or out. Lab capital £479.00 left.

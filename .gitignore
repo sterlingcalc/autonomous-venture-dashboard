@@ -1,1 +1,18 @@
 __pycache__/
+
+# Keys and private settings: never commit these
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+*.p12
+keys.json
+upload-keys.json
+credentials*.json
+*credentials*.json
+service-account*.json
+.wrangler/
+.claude/settings.local.json

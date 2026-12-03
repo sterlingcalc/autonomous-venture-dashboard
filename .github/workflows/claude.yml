@@ -1,0 +1,48 @@
+name: Claude tasks from issues
+
+# The owner writes "@claude" in an issue or a comment (the phone app works too) and Claude does the task
+# on GitHub's machines, then opens a pull request. It uses his Claude subscription through the repository
+# secret CLAUDE_CODE_OAUTH_TOKEN, not a paid API key. Without that secret the run fails and changes nothing.
+#
+# Guard rails:
+# - This repository is public, so anyone can open an issue. Only the owner's own account starts a run.
+# - 30 minutes and 40 turns at most for each run.
+# - One run for each issue at a time. A second "@claude" on the same issue waits for the first.
+
+on:
+  issues:
+    types: [opened, assigned]
+  issue_comment:
+    types: [created]
+
+permissions: {}
+
+concurrency:
+  group: claude-issue-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  claude:
+    if: >-
+      github.actor == 'sterlingcalc' && github.event.sender.login == 'sterlingcalc' && (
+        (github.event_name == 'issues' &&
+          (contains(github.event.issue.body, '@claude') || contains(github.event.issue.title, '@claude'))) ||
+        (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude'))
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          claude_args: "--max-turns 40"

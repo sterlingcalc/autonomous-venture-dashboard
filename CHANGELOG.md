@@ -4,6 +4,20 @@
 
 All money figures in GBP. Newest first.
 
+## 3 December 2026, 18:50 UTC: Arthur, the voice assistant and "Action needed" inbox (built, not switched on yet)
+
+The owner asked for a two-way voice assistant and inbox in the app, backed by GitHub issues, and then for push alerts with "Answer Call" and "Approve". All of it is written and tested with the outside services faked. **None of it has run against the real services yet: that needs the owner's setup steps (`SETUP_TODO.md`, step 3).**
+
+- **New: Arthur asks instead of guessing** (`scripts/ask-human.mjs`, the `human-checkin` skill). An automatic run can post a note, or a question with choices, on a GitHub issue labelled `needs-human` that names the owner, and wait in the foreground for his reply. No reply in time means the run does not do the thing. Only a reply from his own GitHub account counts. The health check now tells him once about each new fault this way.
+- **New: Arthur's server** (`workers/arthur/`, a Cloudflare Worker). It holds the keys so the app never does. It lists what is waiting, posts his replies, makes a one-use pass for each voice call and sends push alerts. It can only touch open issues with that label in this repository.
+- **New in the app (screen version 31): the "Action needed" card** on Home, with Approve, Reject and Text reply on each item, each asking "Send this?" once. A device is paired once with a phrase the owner chooses: there is still no GitHub sign-in or token box.
+- **New: "Talk to Arthur"**, a live voice call through Google's Gemini Live API. Arthur speaks first, can be interrupted, reads a decision back and records it only after a spoken yes.
+- **New: push alerts** to the installed app, with "Answer Call" (opens the app on the call, after the PIN) and "Approve" (posts the approval without opening the app, with a pass that works once).
+- **Model.** The owner named `gemini-3.1-flash-live-preview`. Google now calls it a legacy preview and recommends `gemini-3.8-live`, but only the older one had a price on Google's price page today (free of charge on the free tier), so the older one is the setting. It is one line to change.
+- **Rules:** `CLAUDE.md` has the escalation rule and `claude remote-control`; `.claude/rules/arthur.md` has the rest.
+- **Not done yet: removing ntfy.** The app's saving and the older alerts still use it. It comes out after Arthur's server is proven live, or saving from the app would break.
+- **Checked:** 20 tests for the script and the server, wrangler's dry run, and 23 checks of the card and the call in a phone-sized test browser.
+
 ## 3 December 2026, 18:32 UTC: Life UK Coach, a new page on British citizenship requirements
 
 - **New page, live at https://lifeukcoach.co.uk/british-citizenship-requirements/ :** "British citizenship requirements: the full list, and the one you can practise for today". "british citizenship requirements" is searched about 5,400 times a month in the UK (measured today).

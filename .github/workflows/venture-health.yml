@@ -11,6 +11,9 @@ name: Venture health check and traffic
 #     the issue is closed with a note.
 #  5. Saves VENTURES.json and claude-runs.json if they changed.
 #
+# A new fault also gets a short note from Arthur (scripts/ask-human.mjs) with the needs-human label,
+# so the owner's phone is told once and the app's "Action needed" card shows it.
+#
 # An issue opened here cannot start the "@claude" workflow by itself (GitHub does not let one
 # workflow's issue start another, and that workflow only answers the owner). The owner starts a fix
 # by commenting "@claude fix this" on the issue. The hourly run also reads open issues with this label.
@@ -109,8 +112,13 @@ jobs:
               gh issue comment "$open" --body "Still failing. $body"
               echo "$name: fault, added to issue $open."
             else
-              gh issue create --title "$title" --label venture-health --body "$body"
+              made=$(gh issue create --title "$title" --label venture-health --body "$body")
               echo "$name: fault, new issue opened."
+              # Arthur tells the owner once, on the new issue only (GitHub Mobile alerts him), and it shows
+              # in the app's "Action needed" card. A fault that is still there 12 hours later adds no new alert.
+              node scripts/ask-human.mjs notify --issue "${made##*/}" --title "$title" \
+                --body "$name failed its health check. The details are above. To start a fix, reply \`@claude fix this\` on this issue; otherwise the next hourly run looks at it." \
+                --link "The site=$url" --link "This check=$RUN_URL" || echo "Arthur's note was not posted. The issue is still open."
             fi
           done
 

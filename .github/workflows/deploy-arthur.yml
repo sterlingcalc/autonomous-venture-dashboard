@@ -1,0 +1,108 @@
+name: Publish Arthur
+
+# Publishes Arthur's small server (workers/arthur) to Cloudflare when its files change on main, or by hand.
+#  1. Runs its tests.
+#  2. Makes its store (Workers KV, "arthur-store") if it is not there yet.
+#  3. Publishes the server and hands it the keys that are saved as repository secrets.
+#  4. Writes the server's address into arthur.config.json, so the app can find it.
+#
+# Secrets, all saved by the owner (owner-steps/arthur-setup.md). Without the first two nothing is published
+# and the run says so. Each of the others switches one part on when it is there:
+#   CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID   to publish (the token needs Workers Scripts and Workers KV Storage, Edit)
+#   GEMINI_API_KEY        the voice call
+#   ARTHUR_GITHUB_TOKEN   reading and answering issues
+#   ARTHUR_APP_KEY        the pairing phrase
+# No step prints a key. Every wait is in the foreground with a limit.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "workers/arthur/**"
+      - ".github/workflows/deploy-arthur.yml"
+
+permissions: {}
+
+concurrency:
+  group: deploy-arthur
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Test
+        run: node --test workers/arthur/src/index.test.mjs scripts/ask-human.test.mjs
+
+      - name: Publish
+        id: publish
+        working-directory: workers/arthur
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ARTHUR_GITHUB_TOKEN: ${{ secrets.ARTHUR_GITHUB_TOKEN }}
+          ARTHUR_APP_KEY: ${{ secrets.ARTHUR_APP_KEY }}
+        run: |
+          set -u
+          if [ -z "${CLOUDFLARE_API_TOKEN:-}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
+            echo "No Cloudflare key or account is saved, so nothing was published." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0
+          fi
+          W="npx --yes wrangler@4"
+          find_store() { $W kv namespace list 2>/dev/null | jq -r '[.[] | select(.title == "arthur-store")][0].id // empty'; }
+          id=$(find_store)
+          if [ -z "$id" ]; then
+            $W kv namespace create arthur-store >/dev/null 2>&1 || true
+            id=$(find_store)
+          fi
+          if [ -z "$id" ]; then
+            echo "The store could not be made. The Cloudflare key most likely lacks 'Workers KV Storage: Edit' (owner-steps/arthur-setup.md, step 1)." | tee -a "$GITHUB_STEP_SUMMARY"; exit 1
+          fi
+          jq --arg id "$id" '.kv_namespaces = [{binding: "STORE", id: $id}]' wrangler.json > wrangler.deploy.json
+          if ! $W deploy -c wrangler.deploy.json > "$RUNNER_TEMP/deploy.log" 2>&1; then
+            grep -v -i 'token\|secret' "$RUNNER_TEMP/deploy.log" | tail -20
+            echo "Publishing failed. The Cloudflare key most likely lacks 'Workers Scripts: Edit' (owner-steps/arthur-setup.md, step 1)." | tee -a "$GITHUB_STEP_SUMMARY"; exit 1
+          fi
+          url=$(grep -o 'https://arthur\.[a-z0-9-]*\.workers\.dev' "$RUNNER_TEMP/deploy.log" | head -1)
+          # Hand over only the keys that are saved. The values go down a pipe and are never printed.
+          names=$(jq -n -r '[env.GEMINI_API_KEY, env.ARTHUR_GITHUB_TOKEN, env.ARTHUR_APP_KEY] as $v | ["voice call", "issue replies", "pairing phrase"] | to_entries | map(select(($v[.key] // "") != "") | .value) | join(", ")')
+          if [ -n "$names" ]; then
+            jq -n '{GEMINI_API_KEY: env.GEMINI_API_KEY, ARTHUR_GITHUB_TOKEN: env.ARTHUR_GITHUB_TOKEN, ARTHUR_APP_KEY: env.ARTHUR_APP_KEY} | with_entries(select((.value // "") != ""))' \
+              | $W secret bulk -c wrangler.deploy.json >/dev/null 2>&1 || { echo "The keys could not be handed to Cloudflare." | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; }
+          fi
+          rm -f wrangler.deploy.json
+          {
+            echo "## Arthur is published"
+            echo "- Address: ${url:-not read from the log}"
+            echo "- Keys in place for: ${names:-none yet}"
+            if [ "${#ARTHUR_APP_KEY}" -gt 0 ] && [ "${#ARTHUR_APP_KEY}" -lt 16 ]; then echo "- The pairing phrase is shorter than 16 characters, so it will not unlock anything. Save a longer one."; fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
+      - name: Tell the app where Arthur is
+        if: steps.publish.outputs.url != ''
+        env:
+          URL: ${{ steps.publish.outputs.url }}
+        run: |
+          set -u
+          git config user.name "venture-lab-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for try in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            jq --arg u "$URL" '.worker = $u' arthur.config.json > "$RUNNER_TEMP/a.json" && cp "$RUNNER_TEMP/a.json" arthur.config.json
+            git add arthur.config.json
+            git diff --cached --quiet && { echo "The app already has the address."; exit 0; }
+            git commit -q -m "Arthur: tell the app the server's address"
+            if git push -q origin HEAD:main; then echo "Saved on try $try."; exit 0; fi
+            sleep $((try * 5))
+          done
+          echo "Could not save the address after 5 tries."; exit 1

@@ -4,6 +4,18 @@
 
 All money figures in GBP. Newest first.
 
+## 3 December 2026, about 00:35 UTC: Life UK Coach has a page on how hard the test is
+
+- **New page:** https://lifeukcoach.co.uk/how-hard-is-the-life-in-the-uk-test/ . For people who search "how hard is the life in the uk test". Short answer on the page: 18 right out of 24 is a pass, so 6 wrong still passes, and there is a little under two minutes for each question. The site now has 166 pages.
+- **Fact-checked today:** GOV.UK's guide to the test was read again on 3 December (24 questions, 45 minutes, 75% to pass, £50, book at least 3 days ahead, rebook as many times as you need, special requests when booking for a disability). GOV.UK gives no pass rate, so the page says that and quotes none.
+- **Marked as our own:** the lists of what people find hard and how to get ready.
+- **It leads to a sale:** a button to a free practice test, links to all six tests and the Pass Pack box (£4.99). The home page links to it. Looked at in a test browser at phone size, and the links between pages were checked after the build.
+- **Adverts (read in the lab's own Google Ads account at about 00:25 UTC):** £6.76 spent in all across the two tests, 6 clicks, 142 showings. An hour ago the total line said £7.92: Google's newest figures can move. No press of a buy button on either pack's page. Well under the £15 limit, so nothing was paused.
+- **Life UK Coach:** its buy button has been pressed once (counted on 2 December). Stripe shows no sale.
+- **Seen live** at its own address, and the search engines were told by the usual workflow. Google's "Request indexing" was pressed and Google answered "Quota Exceeded", so that will be tried again on a later run.
+- **Support inbox:** checked in the owner's browser. No unread customer emails, so nothing answered and nothing left for the owner.
+- **Money:** nothing spent this run. Money in £0.00, spent so far £21.00, lab capital left £479.00.
+
 ## 2 December 2026, about 23:30 UTC: Life UK Coach has a page of questions with the answers shown
 
 - **New page:** https://lifeukcoach.co.uk/life-in-the-uk-test-questions-and-answers/ . 30 practice questions from all five chapters, each with its answer and a short explanation in view. It is for people who search for "life in the uk test questions and answers". The site now has 165 pages.

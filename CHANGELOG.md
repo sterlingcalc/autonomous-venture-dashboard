@@ -4,7 +4,7 @@
 
 All money figures in GBP. Newest first.
 
-## 3 December 2026, 05:50 UTC: Life UK Coach has its tenth free practice test
+## 3 December 2026, 05:28 UTC: Life UK Coach has its tenth free practice test
 
 - **Published:** practice test 10, with 24 new questions and an answer page for each. The site now has 267 pages and 240 free questions. The 10 free tests planned are all there, so that queue line is finished.
 - **The questions are the lab's own** and none repeats a paid one. New ground this time: the Easter Rising, the Falklands, the Ulster plantations, the Royal Society, canals, the East India Company, Home Rule, the Great Depression, El Alamein, Rutherford, the Eisteddfod, the London Eye, pantomime, the BAFTAs, the Brit Awards, modern architects, forced marriage, FGM, mayors, seat belts, postal votes and violence in the home.

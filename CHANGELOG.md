@@ -13,6 +13,8 @@ All money figures in GBP. Newest first.
 - **Also changed:** the home page links to it. The site now has 275 pages. Links and the site audit (phone width included) passed.
 - **Next pages, from the same count:** british citizenship requirements (5,400), life in the uk test 2026 (5,400), the English test for citizenship and for ILR (2,400 and 1,600), the test fee (about 2,400 over three wordings). They are in the queue.
 - **Adverts (read in the lab's own Google Ads account):** Fair Notice £9.24 spent, shown 138 times, 8 clicks; Job Rights Check £2.11, shown 37 times, 2 clicks. No buy press. Both under the £15 line. Nothing to pause.
+- **Search engines:** told through the workflow, and Google was asked to list the page in the owner's browser ("Indexing requested"). The site was published to its own address by the workflow.
+- **Support inbox:** no unread customer email. Nothing answered, nothing left for the owner.
 - **Nothing new from the owner** and no open health fault.
 - **Money:** nothing in or out. Lab capital £479.00 left.
 

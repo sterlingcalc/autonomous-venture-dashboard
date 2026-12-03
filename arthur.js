@@ -167,7 +167,7 @@
     }
     if (worker) {
       html += '<div class="a-foot">' + (paired()
-        ? (pushPossible() ? '<button class="a-link" type="button" data-a="' + (alertsOn ? "alerts-off" : "alerts-on") + '">' + (alertsOn ? "Turn alerts off on this device" : "Turn on alerts on this device") + "</button>" : "") +
+        ? (pushPossible() ? '<button class="a-link" type="button" data-a="' + (alertsOn ? "alerts-off" : "alerts-on") + '">' + (alertsOn ? "Turn alerts off on this device" : "Turn on alerts on this device") + "</button>" : '<span class="a-note">Alerts and calls need the Chrome version: open this page in Chrome, then Add to Home screen.</span>') +
           '<button class="a-link" type="button" data-a="unpair">Unpair this device</button>'
         : (pairing ? "" : '<button class="a-link" type="button" data-a="pair">Pair this device</button>')) + "</div>";
     }
@@ -239,6 +239,7 @@
   }
   function alertsStart() {
     note = "Asking your phone…"; paint();
+    var slow = setTimeout(function () { if (!alertsOn && note === "Asking your phone…") { note = "No answer yet. If no question appeared, allow notifications for this app in your browser or phone settings, then press again."; paint(); } }, 9000);
     Notification.requestPermission().then(function (p) {
       if (p !== "granted") throw new Error("Alerts are blocked for this app in your phone's settings.");
       return Promise.all([navigator.serviceWorker.ready, api("/push/key")]);

@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 3 Dec 2026, 22:20 UTC: the Arthur card says when a device cannot get alerts
+
+- The first real alert arrived in the owner's Chrome. On his phone the button seemed to do nothing.
+- A device that cannot get alerts (the older Android app) now shows a line pointing to the Chrome version instead of nothing.
+- The phone said "That is not a push subscription": Arthur's server only accepted alert addresses from Google, Apple, Mozilla and Microsoft. Samsung's browser uses Samsung's own, and that is now accepted too.
+- If the phone gives no answer in 9 seconds, the card now says to allow notifications in settings. Screen version 32.
+
 ## 3 Dec 2026, 22:05 UTC: Arthur is switched on and the traffic figures are being read
 
 - The owner saved the four keys himself and the lab added the two Workers permissions to the Cloudflare key in his browser, at his request.

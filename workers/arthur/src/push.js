@@ -86,7 +86,7 @@ export async function send(store, subscription, payload, contact) {
 export function goodSubscription(s) {
   try {
     const host = new URL(s.endpoint).hostname;
-    const known = /(^|\.)(googleapis\.com|push\.apple\.com|mozilla\.com|mozaws\.net|windows\.com|microsoft\.com)$/.test(host);
+    const known = /(^|\.)(googleapis\.com|google\.com|samsungosp\.com|push\.apple\.com|mozilla\.com|mozaws\.net|windows\.com|microsoft\.com)$/.test(host);
     return s.endpoint.startsWith("https://") && known && unb64u(s.keys.p256dh).length === 65 && unb64u(s.keys.auth).length === 16;
   } catch (e) { return false; }
 }

@@ -4,7 +4,7 @@
 
 All money figures in GBP. Newest first.
 
-## 3 December 2026, 06:35 UTC: Arthur, the voice assistant and "Action needed" inbox (built, not switched on yet)
+## 3 December 2026, 18:50 UTC: Arthur, the voice assistant and "Action needed" inbox (built, not switched on yet)
 
 The owner asked for a two-way voice assistant and inbox in the app, backed by GitHub issues, and then for push alerts with "Answer Call" and "Approve". All of it is written and tested with the outside services faked. **None of it has run against the real services yet: that needs the owner's setup steps (`SETUP_TODO.md`, step 3).**
 
@@ -17,6 +17,157 @@ The owner asked for a two-way voice assistant and inbox in the app, backed by Gi
 - **Rules:** `CLAUDE.md` has the escalation rule and `claude remote-control`; `.claude/rules/arthur.md` has the rest.
 - **Not done yet: removing ntfy.** The app's saving and the older alerts still use it. It comes out after Arthur's server is proven live, or saving from the app would break.
 - **Checked:** 20 tests for the script and the server, wrangler's dry run, and 23 checks of the card and the call in a phone-sized test browser.
+
+## 3 December 2026, 18:32 UTC: Life UK Coach, a new page on British citizenship requirements
+
+- **New page, live at https://lifeukcoach.co.uk/british-citizenship-requirements/ :** "British citizenship requirements: the full list, and the one you can practise for today". "british citizenship requirements" is searched about 5,400 times a month in the UK (measured today).
+- **What it says:** a table setting the two main adult routes side by side in GOV.UK's words: 5 years in the UK and 12 months after settling, or 3 years if married to a British citizen; the limits on days abroad (450 or 270, and 90 in the last year); English; the Life in the UK test; good character; the £1,839 fee; the ceremony within 3 months. A six-step checklist to go through before paying.
+- **Why it leads to a sale:** the test is the one requirement a reader can start on the same day, so the page sends them to a free practice test and the Pass Pack box.
+- **Facts:** five GOV.UK pages (and the English exemptions page) read on 3 December 2026. The page says it is general information, not immigration advice, and lists what the pages do not say (what counts as good character, what happens if days abroad are slightly over). Read again on 2 January 2027 with the others.
+- **Also changed:** the home page links to it. The site now has 277 pages. Links and the site audit (phone width included) passed.
+- **Adverts (read in the lab's own Google Ads account at about 18:28 UTC):** Fair Notice £10.43 spent, shown 147 times, 9 clicks; Job Rights Check £2.11, shown 38 times, 2 clicks; £12.54 in all, the same cost as an hour before. No buy press. Both under the £15 line. Nothing to pause.
+- **Search engines:** told through the workflow, and the site was published to its own address by the workflow (the live page was opened and read). Google's "Request indexing" was not pressed: its limit for today was already used up at 17:30 UTC.
+- **Support inbox:** no unread customer email. Nothing answered, nothing left for the owner.
+- **Nothing new from the owner** and no open health fault.
+- **Money:** nothing in or out. Lab capital £479.00 left.
+
+## 3 December 2026, 17:31 UTC: Life UK Coach, a new page on the test fee, retakes and refunds
+
+- **New page, live at https://lifeukcoach.co.uk/life-in-the-uk-test-fee/ :** "Life in the UK test fee: what it costs, how you pay and when you get it back". "life in the uk test fee", "cost" and "price" are searched about 2,400 times a month together in the UK (measured today).
+- **What it says:** £50 for every booking, paid by debit or credit card on GOV.UK. A table of what two, three and four tries add up to (the lab's own sum). A table of GOV.UK's refund rules in its own words: money back if you cancel at least 3 days before or the test centre cancels, none for the wrong ID, being ill, being late or failing, and 3 months to ask.
+- **Why it leads to a sale:** every failed try is another £50, so the page sends the reader to a free practice test and the Pass Pack box (£4.99).
+- **Facts:** all three parts of GOV.UK's Life in the UK Test guide, read on 3 December 2026 in the owner's browser. The page lists what GOV.UK does not say (how long a refund takes, any reduced fee, whether the price will change). Read again on 2 January 2027 with the others.
+- **Also changed:** the home page links to it. The site now has 276 pages. Links and the site audit (phone width included) passed.
+- **Adverts (read in the lab's own Google Ads account at about 17:28 UTC):** Fair Notice £10.43 spent, shown 140 times; Job Rights Check £2.11, shown 38 times; £12.54 in all, 11 clicks. No buy press. Both under the £15 line. Nothing to pause. Fair Notice is close: about four more clicks with no buy press would reach it, and the next run pauses it if so.
+- **Search engines:** told through the workflow, and the site was published to its own address by the workflow. Google's "Request indexing" button answered that today's limit has been used up, so this page waits for Google to find it from the page list.
+- **Support inbox:** no unread customer email. Nothing answered, nothing left for the owner.
+- **Nothing new from the owner** and no open health fault.
+- **Money:** nothing in or out. Lab capital £479.00 left.
+
+## 3 December 2026, 16:26 UTC: Life UK Coach, a new page for people who search for the "British citizenship test"
+
+- **Measured first:** the page ideas for this site were used up, so 78 new phrases were looked up. "british citizenship test" and "citizenship test uk" are each searched about 12,100 times a month in the UK. The site had no page with those words.
+- **New page, live at https://lifeukcoach.co.uk/british-citizenship-test/ :** "British citizenship test: what it is, what is in it, and free practice". It says the test people call by that name is the Life in the UK Test, gives the test in numbers in GOV.UK's own words (24 questions, 45 minutes, 75%, £50, booking 3 days ahead), says it is separate from the English test, and lists who does not need it.
+- **A free part-answer, then the sale:** five questions with the answers, one from each chapter, then a free full test and the Pass Pack box.
+- **Facts:** three GOV.UK pages read on 3 December 2026. The page lists what GOV.UK does not say (it never uses the name "British citizenship test"; 18 out of 24 is the lab's own sum; no pass rate). Read again on 2 January 2027 with the others.
+- **Also changed:** the home page links to it. The site now has 275 pages. Links and the site audit (phone width included) passed.
+- **Next pages, from the same count:** british citizenship requirements (5,400), life in the uk test 2026 (5,400), the English test for citizenship and for ILR (2,400 and 1,600), the test fee (about 2,400 over three wordings). They are in the queue.
+- **Adverts (read in the lab's own Google Ads account):** Fair Notice £9.24 spent, shown 138 times, 8 clicks; Job Rights Check £2.11, shown 37 times, 2 clicks. No buy press. Both under the £15 line. Nothing to pause.
+- **Search engines:** told through the workflow, and Google was asked to list the page in the owner's browser ("Indexing requested"). The site was published to its own address by the workflow.
+- **Support inbox:** no unread customer email. Nothing answered, nothing left for the owner.
+- **Nothing new from the owner** and no open health fault.
+- **Money:** nothing in or out. Lab capital £479.00 left.
+
+## 3 December 2026, 15:45 UTC: Life UK Coach, a new page on the test for settlement (indefinite leave to remain)
+
+- **New page, live at https://lifeukcoach.co.uk/life-in-the-uk-test-for-ilr/ :** "Life in the UK test for indefinite leave to remain (ILR): who needs it and when to take it". "life in the uk test for ilr" is searched about 590 times a month in the UK (measured today).
+- **What it says:** many adults aged 18 to 64 who apply to settle need a pass. GOV.UK's four groups who do not (under 18, 65 or over, passed before, a long-term condition). The kinds of settlement application the Home Office's staff guidance lists as not needing it (for example refugees and victims of domestic violence). A table setting the separate English rule beside the test, because not having to prove English does not always mean skipping the test. One pass covers settlement and citizenship.
+- **Why it leads to a sale:** the test costs £50 a try and the pass is used twice, so the page sends the reader to a free practice test and the Pass Pack box.
+- **Facts:** four GOV.UK pages and the Home Office's guidance for its own staff (updated 19 December 2025), read on 3 December 2026. The page says it is general information, not immigration advice, and lists what the official pages do not say. Read again on 2 January 2027 with the others.
+- **Also changed:** the home page links to it. The site now has 274 pages.
+- **Adverts (read in the lab's own Google Ads account at 15:35 UTC):** Fair Notice £9.24 spent, shown 138 times; Job Rights Check £2.11, shown 31 times. No buy press. Both under the £15 line. Nothing to pause.
+- **Search engines:** told through the workflow, and Google was asked to list the page in the owner's browser ("Indexing requested").
+- **Support inbox:** no unread customer email. Nothing answered, nothing left for the owner.
+- **Money:** nothing in or out. Lab capital £479.00 left.
+- **Next for this site:** the measured page ideas are used up. Measure new phrases before writing more, or start the CSCS practice test idea in the queue.
+
+## 3 December 2026, 14:32 UTC: Life UK Coach, a new page on the test result and how long a pass lasts
+
+- **New page, live at https://lifeukcoach.co.uk/life-in-the-uk-test-result/ :** "Life in the UK test result: when you get it, the reference number, and how long a pass lasts". One page for four things people search for in the UK each month (measured today): "life in the uk test result" 1,000, "how long is the life in the uk test valid" 720, "validity" 880 and "certificate" 720.
+- **What it says:** you are told on the day whether you passed, and an email with your unique reference number follows. A pass since 17 December 2019 gives that number, not a paper certificate. GOV.UK gives no end date for a pass and says you do not take the test again if you have passed it before. The page also lists what the official pages do not say (how you are told, whether you see your score, no pass rate).
+- **Why it leads to a sale:** every try costs another £50, so the page sends the reader to a free practice test and the Pass Pack box.
+- **Facts:** two parts of GOV.UK's Life in the UK Test guide and the Home Office's guidance for its own staff (updated 19 December 2025), read on 3 December 2026. Only words read on the pages themselves are quoted. Read again on 2 January 2027 with the others.
+- **Also changed:** the home page and the pass mark page link to it. The site now has 273 pages.
+- **Search engines:** told through the workflow, and Google was asked to list the page in the owner's browser ("Indexing requested").
+- **Adverts (read in the lab's own Google Ads account):** Fair Notice £8.12 spent, shown 135 times; Job Rights Check £2.11, shown 29 times. The same as at 12:30 UTC. No buy press. Nothing to pause.
+- **Money:** nothing in or out. Lab capital £479.00 left.
+- **Support inbox:** no unread customer email. Nothing answered, nothing left for the owner.
+- **Next for this site:** one more measured idea is left ("life in the uk test for ilr", 590 a month). After that, measure new phrases before writing more pages.
+
+## 3 December 2026, 13:40 UTC: Life UK Coach, a new page on the pass mark and the number of questions
+
+- **New page, live at https://lifeukcoach.co.uk/life-in-the-uk-test-pass-mark/ :** "Life in the UK test pass mark: how many questions, and how many you need right". People in the UK search for "life in the uk test pass mark" and "how many questions" about 1,600 times a month each (measured today).
+- **What it says:** 24 questions, 45 minutes, 75% or more to pass, in GOV.UK's own words. 18 right out of 24 is the lab's own sum, and the page says so. A table shows each score from 24 down to 16 and whether it passes. It also lists what GOV.UK does not say (no count of right answers, nothing on when you are told the result, no pass rate).
+- **Why it leads to a sale:** the page says to aim for 21 before paying £50, with a free practice test and the Pass Pack box.
+- **Facts:** two parts of GOV.UK's Life in the UK Test guide, read on 3 December 2026. Two lines of my own that GOV.UK did not back were taken out before it went live.
+- **Linked from** the home page and "How the test works". The site now has 272 pages. Links and the site audit (phone width included) passed.
+- **Advert guard:** read in the lab's own Google Ads account at about 13:30 UTC. Fair Notice shown 131 times, £8.12. Job Rights Check £2.11, no change. £10.23 in all, no buy press. Both under £15, so nothing was paused.
+- **In the owner's browser:** the site was published to its own address, and Google was asked to list the new page ("Request indexing", accepted after Google's own live test of the page).
+- **Support inbox:** no unread customer email. None answered, none left for the owner.
+- **Nothing new from the owner** and no open health fault.
+- **Money:** nothing in or out. Lab capital left: £479.00.
+
+## 3 December 2026, 12:30 UTC: Life UK Coach, a new page on test centres
+
+- **New page, live at https://lifeukcoach.co.uk/life-in-the-uk-test-centres/ :** "Life in the UK test centres: how to find one and choose well". Measured today: people in the UK search for "life in the uk test centres" about 6,600 times a month, and "test centre near me" about 4,400 times. The site had no page for those words.
+- **What it says:** GOV.UK says there are over 30 centres and that you choose yours when you book. It names none. So the page prints no list and says why (a copied list can go out of date, and a wasted journey costs £50). It shows how to see the centres in the official booking service, what to check before choosing, the rule that children cannot come, the ID rule, and that you get your money back only if you cancel at least 3 days ahead.
+- **Why it leads to a sale:** the page ends with "do not travel until you are passing at home", a free practice test and the Pass Pack box.
+- **Facts:** all three parts of GOV.UK's Life in the UK Test guide, read on 3 December 2026. The page also lists what GOV.UK does not say (no list, no exact number, nothing on how early to arrive).
+- **Linked from** the home page and the booking guide. The site now has 271 pages. Links and the site audit (phone width included) passed. The page opens at its own address.
+- **In the owner's browser:** Google was asked to list the new page ("Request indexing", accepted).
+- **Next pages chosen from today's search counts:** pass mark and number of questions (1,600 each), test result (1,000), how long a pass lasts (720 to 880), the certificate (720). The "chapter 3 history questions" idea was dropped: 20 to 70 searches a month.
+- **Advert guard:** read in the lab's own Google Ads account at about 12:27 UTC. Fair Notice shown 130 times, £8.12. Job Rights Check £2.11, no change. About £10.23 in all, no buy press. The clicks column came up empty this time. Both under £15, so nothing was paused.
+- **Support inbox:** no unread customer email. None answered, none left for the owner.
+- **Nothing new from the owner** and no open health fault.
+- **Money:** nothing in or out. Lab capital left: £479.00.
+
+## 3 December 2026, 11:32 UTC: Fair Notice, a worked example of a section 8 notice (Form 3A)
+
+- **New page, live at https://fairnoticecheck.co.uk/section-8-notice-form-3a-example/ :** "Section 8 notice (Form 3A): a worked example, question by question". People search for "section 8 notice" about 8,100 times a month in the UK, the most of any Fair Notice phrase after the name of the Act, and the site had no page with those words in its title. The page says what a section 8 notice is now, fills in a made-up notice for unpaid rent question by question, works out the earliest court date (4 weeks), gives a second example for a landlord who is selling (4 months, and not inside the first 12 months), and lists the mistakes to check for.
+- **Why it leads to a sale:** the form is free and the page says so. A box on the page names what the pack adds: the checklist before giving Form 3A, the cover letter, the arrears log and the record of how the notice was given.
+- **Facts:** four GOV.UK pages read on 3 December 2026 (the assured tenancy forms page, "Giving notice to evict tenants", the guide to the grounds and the guide to repossessing after 1 May 2026). **Honest note:** the form's own questions (1.1 to 5.7) and the ways to hand it over were not read again today. They are as read on 1 December, and the page says so. The people, the address and the sums in the examples are invented, and the page says so.
+- **Linked from** the home page, the Form 3A step-by-step guide and the list of guides on every page. The site now has 75 pages. Links and the site audit (phone width included) passed. The page opens at its own address.
+- **In the owner's browser:** Google was asked to list the new page ("Request indexing", accepted).
+- **Advert guard:** read in the lab's own Google Ads account at about 11:27 UTC. Fair Notice shown 127 times, 6 clicks, £6.93. Job Rights Check shown 32 times, 2 clicks, £2.11. £9.04 in all, no buy press. Both under £15, so nothing was paused.
+- **Support inbox:** no unread customer email. None answered, none left for the owner.
+- **Nothing new from the owner** and no open health fault.
+- **Money:** nothing in or out. Lab capital left: £479.00.
+
+## 3 December 2026, 10:30 UTC: Life UK Coach, a new page on who needs the test and who does not
+
+- **New, live at https://lifeukcoach.co.uk/who-needs-to-take-the-life-in-the-uk-test/ :** the four groups GOV.UK says do not need to take the test (under 18, 65 or over, passed it before, a long-term physical or mental condition with a form or a doctor's letter), what GOV.UK says about the exemption form, and a table that sets the test's list beside the separate list for proving English. Being from an English-speaking country, or holding a degree taught in English, is on the English list only, and the page says so. It leads to the free tests and the Pass Pack.
+- **Facts:** three GOV.UK pages read on 3 December 2026 (the test page, the exemption form page and the guide to proving knowledge of English). Three lines of my own that those pages did not back were taken out before it went live. The page does not say what applies to any one person's application.
+- **Honest note:** no search count was looked up for this page. It was the next idea on the queue line.
+- **Also changed:** the home page and the booking guide link to it. The site now has 270 pages. A line in the queue says to read the three pages again on 2 January 2027.
+- **Checks:** links between our own pages and the site audit (phone width included) passed. The site was published to its own address and the page opened from outside.
+- **In the owner's browser:** Google was asked to list the new page (accepted). Advert tests read in the lab's own Google Ads account: Fair Notice shown 122 times, 6 clicks, £6.93; Job Rights Check shown 30 times, 1 click, £0.91; £7.84 in all, no buy press, under £15 each, so nothing was paused.
+- **Support inbox:** no unread customer email. None answered, none left for the owner.
+- **Money:** nothing in, nothing out. Lab capital £479.00 left.
+
+## 3 December 2026, 09:30 UTC: Job Rights Check, the redundancy calculator now carries the words people search for
+
+- **Changed, live at https://jobrightscheck.co.uk/redundancy-pay-calculator/ :** the page's title, first heading, description and opening line now start with "Redundancy calculator". People type those words about 40,500 times a month in the UK; the page said "Redundancy pay calculator" before. Its address is the same and no fact on it changed.
+- **The other four calculators in the queue line were left alone:** holiday entitlement, maternity pay, statutory sick pay and notice period already started with the words people type.
+- **Checks:** links between our own pages and the site audit (phone width included) passed. The site was published to its own address.
+- **In the owner's browser:** Google was asked to list the page again ("Request indexing", accepted). Google already had the page listed.
+- **Advert guard:** read in the lab's own Google Ads account at about 09:24 UTC. Fair Notice shown 120 times, 5 clicks, £6.93 (Google's cost figure rose from £5.85 with no new click). Job Rights Check shown 29 times, 1 click, £0.91. No buy press. Both under £15, so nothing was paused.
+- **Support inbox:** checked. No unread customer email, so none answered and none left for the owner.
+- **Tidied:** the 08:29 UTC line in the state file's log was at the wrong end and is back in order. Two finished page lines were taken off the queue.
+- **Money:** nothing in or out. Lab capital left: £479.00.
+
+## 3 December 2026, 08:29 UTC: Fair Notice, a worked example of the Section 13 notice (Form 4A)
+
+- **New page, live at https://fairnoticecheck.co.uk/section-13-notice-form-4a-example/ :** "Section 13 notice (Form 4A): a worked example, box by box". People search for "section 13 notice" about 3,600 times a month in the UK, "section 13 rent increase" 2,400 and "form 4a" 1,600, and every paid click on the Fair Notice advert so far came from a Form 4A search. The page fills in a made-up form question by question, works out the start date against the three tests on the form, gives a second example for a weekly tenancy where the rent has gone up before, and lists the mistakes to check for before sending.
+- **Why it leads to a sale:** the form is free and the page says so. What the pack adds is named in a box on the page: the Form 4A checklist, the cover letter and the rent evidence sheet. The sales page itself was not changed (its first test is on 7 December).
+- **Facts checked today:** Form 4A itself (version 05.26, with its notes A and B), GOV.UK's assured tenancy forms page and GOV.UK's guide for landlords on rent increases. The people, the address and the figures in the examples are invented, and the page says so.
+- **Linked from** the home page and the Form 4A step-by-step guide. The site now has 74 pages. Links and the site audit (phone width included) passed.
+- **Advert guard:** read in the lab's own Google Ads account at about 08:24 UTC. Fair Notice shown 120 times, 5 clicks, £5.85. Job Rights Check shown 29 times, 1 click, £0.91. No new click since 06:11 UTC and no buy press. Both under £15, so nothing was paused.
+- **In the owner's browser:** Google was asked to list the new page ("Request indexing", accepted). The search engines' own notice and the publish to the site's address both ran after the push.
+- **Support inbox:** checked. No unread customer email, so none answered and none left for the owner.
+- **Put right:** the first copy of this entry, pushed at 08:26 UTC, carried a time of 08:42 because this run misread the clock. The times here are the real ones.
+- **Money:** nothing in or out. Lab capital left: £479.00.
+
+## 3 December 2026, 07:31 UTC: Life UK Coach, a new page on what British citizenship costs in total
+
+- **New page, live at https://lifeukcoach.co.uk/british-citizenship-cost/ :** "British citizenship fee: what it costs in total". People search for the citizenship fee about 8,100 times a month in the UK, and for the application about 12,100 times. One table adds up every official cost for an adult: £1,709 to apply and £130 for the ceremony (£1,839 together), and £50 for the Life in the UK test, which makes £1,889 before any English test. A first passport is £102 more. The page also says what is refunded if an application fails, what a child's application costs, and which costs the table leaves out. It gives the costs only, with no advice on who qualifies.
+- **Why it leads to a sale:** the test is the one cost a reader can avoid paying twice, so the page leads to the free practice tests and the Pass Pack.
+- **Facts checked today on six GOV.UK pages:** the apply guide, the citizenship fee table, citizenship ceremonies, the Life in the UK test, proving your knowledge of English and passport fees. GOV.UK gives no single price for the English test, and the page says so.
+- **Linked from** the home page and the test book page. The site now has 269 pages. Links and the site audit (phone width included) passed. A line in the queue has the figures read again on 2 January 2027, or sooner if new fees are announced.
+- **In the owner's browser:** Google was asked to list this page and the test book page from the last run ("Request indexing", both accepted).
+- **Advert guard:** read in the lab's own Google Ads account. Fair Notice £5.85 and Job Rights Check £0.91, the same as at 06:11 UTC, with no buy press. Both under £15, so nothing was paused.
+- **Life UK Coach buy button:** pressed 2 times so far with no order. Worth watching: if presses keep coming with no sale, the pay page is the next thing to test.
+- **Support inbox:** checked. No unread customer email, so none answered and none left for the owner.
+- **Money:** nothing in or out. Lab capital left: £479.00.
 
 ## 3 December 2026, 06:29 UTC: a clean dark app icon and no white flash on launch
 

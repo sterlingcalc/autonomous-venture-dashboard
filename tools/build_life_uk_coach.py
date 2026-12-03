@@ -334,7 +334,7 @@ def build():
 <li><b>Book only on GOV.UK.</b> It is the only official booking service. <a href="{GOV}" rel="noopener">Book the Life in the UK test on GOV.UK</a>.</li>
 <li><b>You are only tested on the official handbook.</b> Read it. Practice tests like ours help you check what you remember, but they do not replace the book.</li>
 </ul>
-<p><a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="life-in-the-uk-test-book/">Which book you need</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
+<p><a href="british-citizenship-test/">The British citizenship test, in short</a> · <a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="life-in-the-uk-test-book/">Which book you need</a> · <a href="life-in-the-uk-test-fee/">The test fee: £50, retakes and refunds</a> · <a href="british-citizenship-cost/">What British citizenship costs in total</a> · <a href="british-citizenship-requirements/">British citizenship requirements, the full list</a> · <a href="who-needs-to-take-the-life-in-the-uk-test/">Who needs the test, and who does not</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="life-in-the-uk-test-pass-mark/">Pass mark and number of questions</a> · <a href="life-in-the-uk-test-result/">Your result, and how long a pass lasts</a> · <a href="life-in-the-uk-test-for-ilr/">The test for indefinite leave to remain (ILR)</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="life-in-the-uk-test-centres/">Test centres: how to find and choose one</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
 <h2>Common questions</h2>
 """ + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in faq)
     page("", "Life in the UK Test Practice 2027: free tests with explanations | Life UK Coach",
@@ -444,6 +444,8 @@ def build():
 <li>If you bring the wrong ID or refuse to have your photo taken, you cannot take the test and you do not get a refund.</li>
 </ul>
 <p><a href="../what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day, with a checklist</a>.</p>
+<h2>The pass mark</h2>
+<p>You must score 75% or more, which is 18 of the 24 questions. <a href="../life-in-the-uk-test-pass-mark/">The pass mark, with a score table</a>.</p>
 <h2>If you pass</h2>
 <p>You get a "unique reference number". You need it for your citizenship or settlement application, and the Home Office uses it to check that you passed.</p>
 <h2>If you fail</h2>
@@ -713,6 +715,7 @@ def build():
 <li>have passed it before, for example as part of a settlement application</li>
 <li>have a long-term physical or mental condition. You must give either an exemption form or a letter from a doctor.</li>
 </ul>
+<p><a href="../who-needs-to-take-the-life-in-the-uk-test/">Who needs the test and who does not, in more detail</a>.</p>
 <h2>Step 2: get three things ready</h2>
 <p>GOV.UK says you need all of these to book:</p>
 <ul>
@@ -734,7 +737,7 @@ def build():
 <h2>Step 4: type your name exactly as it is on your ID</h2>
 <p>GOV.UK says: "The name you give on your test booking must be an exact match with the name on the ID you use to book the test." Copy it letter for letter, with every middle name, in the same order.</p>
 <h2>Step 5: pick a test centre and a day</h2>
-<p>GOV.UK says there are over 30 test centres in the UK and you choose where to take the test when you book. You must book at least 3 days in advance, so the soonest test is 3 days away. The booking service shows the days each centre has free.</p>
+<p>GOV.UK says there are over 30 test centres in the UK and you choose where to take the test when you book. You must book at least 3 days in advance, so the soonest test is 3 days away. The booking service shows the days each centre has free. <a href="../life-in-the-uk-test-centres/">How to find a test centre and choose well</a>.</p>
 <h2>Step 6: pay £50</h2>
 <p>The test costs £50, paid by card when you book. You pay the full £50 again for every new booking, so it is worth being ready before you pay.</p>
 <p><a class="btn" href="../life-in-the-uk-practice-test-1/">See if you are ready: free practice test</a></p>
@@ -924,7 +927,7 @@ def build():
 <tr><td>Official three book pack</td><td>from £27.99</td><td>The shop says it contains all three official books.</td></tr>
 <tr><td>Official e-learning subscription</td><td>from £10.99</td><td>An online course, for 3 months to 1 year.</td></tr>
 </table>
-<p>For comparison, the test itself costs £50 each time you take it. <a href="../how-to-book-the-life-in-the-uk-test/">How to book the test</a>.</p>
+<p>For comparison, the test itself costs £50 each time you take it. <a href="../how-to-book-the-life-in-the-uk-test/">How to book the test</a>. <a href="../british-citizenship-cost/">What British citizenship costs in total</a>.</p>
 <h2>Do you need to buy it?</h2>
 <p>Nobody at the test centre asks whether you own the book. But every question comes from it, so in our view you should read it at least once, in any form: paper, eBook or audio. Your local library may have a copy to borrow, so it is worth asking.</p>
 <p>What you do not need is every book with the test's name on it. The handbook is the only thing the test is written from. Practice questions, ours included, are for checking what you remember after you have read a chapter.</p>
@@ -966,6 +969,712 @@ def build():
 </ul>"""
     page("life-in-the-uk-test-book/", "Life in the UK Test Book 2027: the official handbook, edition and price | Life UK Coach",
          "The official Life in the UK test book is 'A Guide for New Residents', 3rd edition, £12.99 at the official shop. What each chapter covers.", body, head=book_head)
+
+    # ----- What British citizenship costs in total -----
+    COST_DAY = "3 December 2026"
+    FEES_PAGE = "https://www.gov.uk/government/publications/fees-for-citizenship-applications/fees-for-citizenship-applications-and-the-right-of-abode-from-6-april-2018"
+    APPLY_PAGE = "https://www.gov.uk/apply-citizenship-indefinite-leave-to-remain"
+    cost_faq = [
+        ("How much does British citizenship cost in 2027?", f"On {COST_DAY} GOV.UK showed £1,839 for an adult applying to become a British citizen by naturalisation: £1,709 to apply and a £130 citizenship ceremony fee. The Life in the UK test is £50 on top if you have not passed it before, which makes £1,889."),
+        ("Is the ceremony fee included in the £1,839?", "Yes. GOV.UK says the cost of your ceremony is included in your application fee. You might pay more for a private ceremony: your local council sets that price."),
+        ("Is the Life in the UK test included in the citizenship fee?", "No. You book and pay for the test separately on GOV.UK. It costs £50 each time you take it."),
+        ("Do I get my money back if I am refused?", "GOV.UK's fee page says you will not get a refund of the fee for handling and processing an application if it is refused or withdrawn. The £130 ceremony fee is refunded in that case."),
+        ("How much is citizenship for a child?", f"On {COST_DAY} GOV.UK showed £1,000 to register each child under 18 as a British citizen, and £130 more for the ceremony if the child turns 18 during the application. A fee waiver can be applied for where a child's fee cannot be afforded."),
+        ("How much is the English language test for citizenship?", "GOV.UK does not give one price. If you need a test, it must be an approved Secure English Language Test, and each approved provider sets its own fee. Many people do not need one, for example if they have a degree taught in English or are a national of a listed country."),
+        ("Is a British passport included?", f"No. A passport is a separate application after your ceremony. On {COST_DAY} a standard adult passport cost £102 online or £115.50 by paper form."),
+    ]
+    cost_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+               "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in cost_faq]}
+    cost_head = '<script type="application/ld+json">' + json.dumps(cost_ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+    body = f"""<h1>British citizenship fee: what it costs in total</h1>
+<p class="lead">The application fee is only part of the bill. Here is every official cost for an adult becoming a British citizen, added up in one table, with each figure read on GOV.UK on {COST_DAY}.</p>
+<p class="note"><b>The short answer.</b> An adult applying to become a British citizen (naturalisation, form AN) pays <b>£1,839</b>: £1,709 to apply and a £130 citizenship ceremony fee. Add <b>£50</b> for the Life in the UK test if you have not already passed it. That is <b>£1,889</b> before any English test, and before a passport.</p>
+<p>We are an independent practice site for the Life in the UK test. We are not part of the Home Office or GOV.UK, and this page is about the costs only. It does not tell you whether you qualify: <a href="{APPLY_PAGE}" rel="noopener">GOV.UK sets out who can apply</a>.</p>
+<h2>The costs, added up</h2>
+<p>For one adult, as shown on GOV.UK on {COST_DAY}.</p>
+<table>
+<tr><th>What</th><th>Cost</th><th>Good to know</th></tr>
+<tr><td>Applying (form AN)</td><td>£1,709</td><td>Paid when you apply. Not refunded if you are refused or you withdraw.</td></tr>
+<tr><td>Citizenship ceremony</td><td>£130</td><td>Paid with the application, so the two together are £1,839. Refunded if you are refused or you withdraw.</td></tr>
+<tr><td>Fingerprints and photo</td><td>£0</td><td>GOV.UK says there is no fee for giving your biometric information.</td></tr>
+<tr><td>Life in the UK test</td><td>£50</td><td>Each time you take it. Not needed if you passed it before, for example when you settled.</td></tr>
+<tr><td>English language test</td><td>Varies</td><td>Only if you need one. Each approved test provider sets its own fee.</td></tr>
+<tr><td><b>Total with the test, before any English test</b></td><td><b>£1,889</b></td><td>£1,709 + £130 + £50.</td></tr>
+<tr><td>First British passport (not required)</td><td>£102</td><td>Online, standard adult passport. £115.50 by paper form. With it the total is £1,991.</td></tr>
+</table>
+<p>The Home Office sets these fees and can change them. The fee page read for this table is titled "Fees for citizenship applications and the right of abode from 9 April 2025". Check the figure on GOV.UK on the day you apply.</p>
+<h2>What you get back if it goes wrong</h2>
+<ul>
+<li><b>Refused or withdrawn:</b> GOV.UK says you will not get a refund of the fee for handling and processing your application. The ceremony fee is the part that comes back.</li>
+<li><b>Rejected as invalid</b> (for example the full fee or biometric information was not given): the fee is refunded less an administration fee of £30.</li>
+<li><b>Failing the Life in the UK test:</b> you pay £50 again for each new try. <a href="../what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail</a>.</li>
+</ul>
+<p>The test is the one cost on this list you can avoid paying twice. Passing first time saves £50 and the wait for a new booking.</p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Start free practice test 1</a></p>
+<h2>The Life in the UK test: £50</h2>
+<p>GOV.UK says you must book the test online at least 3 days in advance and that it costs £50. You have 45 minutes to answer 24 questions. GOV.UK says you do not need to take it if you are under 18, are 65 or over, have passed it before, or have a long-term physical or mental condition (with an exemption form or a doctor's letter).</p>
+<p><a href="../how-to-book-the-life-in-the-uk-test/">How to book the test, step by step</a> · <a href="../life-in-the-uk-test-book/">Which book the test is written from</a></p>
+<h2>The English language test: only if you need one</h2>
+<p>GOV.UK says you can prove your knowledge of English with an English qualification at B1, B2, C1 or C2 level, or with a degree taught or researched in English. You do not need to prove it if you are 65 or over, cannot because of a long-term physical or mental condition, or are a national of one of the countries GOV.UK lists (among them Australia, Canada, Ireland for citizenship, Jamaica, New Zealand and the USA).</p>
+<p>If you do need a test, it must be an approved Secure English Language Test. GOV.UK does not give one price for it: the approved providers set their own fees, so check the provider's own page before you book. GOV.UK also says a B1 or higher qualification that has run out can still be used for citizenship if it was accepted when you settled.</p>
+<h2>Children</h2>
+<p>You apply separately for each child. On {COST_DAY} GOV.UK showed:</p>
+<ul>
+<li><b>£1,000</b> to register a child under 18 as a British citizen.</li>
+<li><b>£130</b> more for the ceremony if the child turns 18 during the application.</li>
+<li>If a child is under 18 and the fee cannot be afforded, GOV.UK says you may be able to <a href="https://www.gov.uk/get-child-citizenship-fee-waiver" rel="noopener">apply for a fee waiver</a>.</li>
+</ul>
+<p>A child born in the UK after a parent was granted indefinite leave to remain may already be a British citizen, GOV.UK says, and then no application is needed.</p>
+<h2>Costs this table leaves out</h2>
+<ul>
+<li><b>A private ceremony.</b> GOV.UK says you might need to pay more for one. Your local council sets the price.</li>
+<li><b>A faster decision.</b> GOV.UK says you may be able to pay for one. A decision usually comes within 6 months.</li>
+<li><b>An adviser or solicitor.</b> You can apply yourself. If you pay someone, GOV.UK says to check they are registered with the Immigration Advice Authority or one of the legal bodies it lists.</li>
+<li><b>Earlier steps.</b> Visa fees and the fee to settle (indefinite leave to remain) come before citizenship and are not in this table.</li>
+<li><b>Travel</b> to the test centre and to the appointment for your fingerprints and photo.</li>
+</ul>
+<h2>Get the £50 part right first time</h2>
+<p>Our {len(tests)} free practice tests have {n_free} questions, each with a plain-English explanation: {hard_links}.</p>
+<p class="small">Our questions are written by us from the topics of the official handbook. They are not the real test questions.</p>
+{pack_box("../")}
+<h2>Common questions</h2>
+""" + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in cost_faq) + f"""
+<p><a href="../how-the-life-in-the-uk-test-works/">How the test works</a> · <a href="../how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="../what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a></p>
+<h2 id="sources">Official pages this guide is based on</h2>
+<p>All read on {COST_DAY}.</p>
+<ul>
+<li><a href="{APPLY_PAGE}" rel="noopener">Apply for citizenship if you have indefinite leave to remain or 'settled status', GOV.UK</a> (the adult fee, the child fee, biometric information, how long a decision takes)</li>
+<li><a href="{FEES_PAGE}" rel="noopener">Fees for citizenship applications and the right of abode from 9 April 2025, GOV.UK</a> (the fee table and the refund rules)</li>
+<li><a href="https://www.gov.uk/citizenship-ceremonies" rel="noopener">Citizenship ceremonies, GOV.UK</a></li>
+<li><a href="{GOV}" rel="noopener">Life in the UK Test, GOV.UK</a> (the £50 fee and who does not take the test)</li>
+<li><a href="https://www.gov.uk/english-language" rel="noopener">Prove your knowledge of English for citizenship and settling, GOV.UK</a></li>
+<li><a href="https://www.gov.uk/passport-fees" rel="noopener">Passport fees, GOV.UK</a></li>
+</ul>"""
+    page("british-citizenship-cost/", "British Citizenship Fee 2027: the total cost, added up | Life UK Coach",
+         "British citizenship costs £1,839 for an adult (£1,709 plus a £130 ceremony fee), and £50 more for the Life in the UK test. Every cost in one table.", body, head=cost_head)
+
+    # ----- Who needs the test and who does not (added 3 Dec 2026, from three GOV.UK pages read that day) -----
+    WHO_DAY = "3 December 2026"
+    EXEMPT_FORM = "https://www.gov.uk/government/publications/life-in-the-uk-test-exemption-long-term-physical-or-mental-condition"
+    ENGLISH_PAGE = "https://www.gov.uk/english-language"
+    who_faq = [
+        ("Do I need to take the Life in the UK test if I am over 65?", "GOV.UK says you do not need to take the test if you are 65 or over."),
+        ("Do children need to take the Life in the UK test?", "GOV.UK says you do not need to take the test if you are under 18."),
+        ("I passed the test for settlement. Do I take it again for citizenship?", "No. GOV.UK says you do not need to take the test if you have passed it before, for example if you are applying to become a citizen and already passed it as part of your settlement application."),
+        ("Is anyone let off the Life in the UK test because of their nationality?", f"GOV.UK's list of who does not need to take the test names no country. The list of countries on GOV.UK, such as Australia, Canada and the USA, is for proving your knowledge of English, which is a separate requirement. Read on {WHO_DAY}."),
+        ("Can I be let off the test because of a health condition?", "GOV.UK says you do not need to take the test if you have a long-term physical or mental condition, and that you must provide either an exemption form or a letter from a doctor confirming your condition. The form is filled in by a qualified medical professional."),
+        ("Does a degree taught in English let me skip the Life in the UK test?", "No. On GOV.UK a degree taught or researched in English is a way to prove your knowledge of English. It is not on GOV.UK's list of reasons for not taking the Life in the UK test."),
+    ]
+    who_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+              "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in who_faq]}
+    who_head = '<script type="application/ld+json">' + json.dumps(who_ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+    body = f"""<h1>Who needs to take the Life in the UK test, and who does not</h1>
+<p class="lead">GOV.UK names four groups of people who do not need to take the test. Here they are, in GOV.UK's own words, with what each one means in practice. Read on GOV.UK on {WHO_DAY}.</p>
+<p class="note"><b>The short answer.</b> GOV.UK says you do not need to take the test if you are <b>under 18</b>, are <b>65 or over</b>, have <b>passed it before</b>, or have a <b>long-term physical or mental condition</b> (with an exemption form or a doctor's letter). Being from an English-speaking country is not on that list.</p>
+<p>We are an independent practice site. We are not part of the Home Office or GOV.UK, and we cannot tell you what applies to your own application. GOV.UK says: "When you apply, check the guidance and application form to find out if you need to take a Life in the UK Test."</p>
+<h2>Who takes the test</h2>
+<p>GOV.UK says you may need to take the test as part of your application for <b>British citizenship</b> or <b>settlement in the UK</b>. Settlement is also called indefinite leave to remain. If neither of those is what you are applying for, read the guidance for your own application before you book and pay £50.</p>
+<h2>The four groups who do not need to take it</h2>
+<table>
+<tr><th>GOV.UK says you do not need the test if you</th><th>Good to know</th></tr>
+<tr><td>are under 18</td><td>GOV.UK's page gives the age and nothing more.</td></tr>
+<tr><td>are 65 or over</td><td>GOV.UK's page does not say on which day your age is counted. Check the guidance for your own application.</td></tr>
+<tr><td>have passed it before</td><td>GOV.UK's example: you are applying to become a citizen and already passed it as part of your settlement application.</td></tr>
+<tr><td>have a long-term physical or mental condition</td><td>You must provide either an exemption form or a letter from a doctor confirming your condition.</td></tr>
+</table>
+<h2>If you have a long-term physical or mental condition</h2>
+<p>GOV.UK publishes a form for this, called "Knowledge of language and Life in the UK Test exemption: long term physical or mental condition". On {WHO_DAY} its page said:</p>
+<ul>
+<li><b>Who fills it in.</b> "A qualified medical professional should complete this form on behalf of applicants applying for settlement or naturalisation as a British citizen."</li>
+<li><b>What goes with it.</b> If you already have a report or letter from a medical professional describing your condition, include it with the form. GOV.UK also asks for all original and current relevant medical reports setting out your diagnosis.</li>
+<li><b>Where it goes.</b> GOV.UK says the form "should be included with the applicant's visa application form".</li>
+<li><b>One form, two requirements.</b> The same form covers the Life in the UK test and proving your knowledge of English.</li>
+</ul>
+<p><a href="{EXEMPT_FORM}" rel="noopener">The exemption form on GOV.UK</a>. The Home Office decides whether a condition is accepted. We cannot say whether yours will be.</p>
+<p class="note"><b>Exempt when you settled, and now applying for citizenship?</b> In its guide to proving your knowledge of English, GOV.UK says: "If you were exempt when you were granted settlement, you'll need to submit an exemption form again when you're applying for citizenship."</p>
+<h2>If you have a disability but can take the test</h2>
+<p>That is a different thing from not needing the test. GOV.UK says you can make special requests when you book, for example if you have a disability and need extra equipment or help getting into the centre. <a href="../how-to-book-the-life-in-the-uk-test/">How to book, step by step</a>.</p>
+<h2>The mix-up to avoid: the test and the English requirement are separate</h2>
+<p>People applying for citizenship or settlement often have two things to show: a pass in the Life in the UK test, and knowledge of English. Each has its own list of who is let off, and the lists are not the same.</p>
+<table>
+<tr><th>Reason</th><th>Life in the UK test</th><th>Proving your English</th></tr>
+<tr><td>Under 18</td><td>Not needed</td><td>GOV.UK says you might need to prove it "if you're 18 or over"</td></tr>
+<tr><td>65 or over</td><td>Not needed</td><td>Not needed</td></tr>
+<tr><td>Long-term physical or mental condition</td><td>Not needed, with the form or a doctor's letter</td><td>Not needed, with the form</td></tr>
+<tr><td>Passed the test before</td><td>Not needed</td><td>Not on GOV.UK's list</td></tr>
+<tr><td>National of a country on GOV.UK's list (for example Australia, Canada, Jamaica, New Zealand, the USA)</td><td><b>Not on GOV.UK's list</b></td><td>Not needed</td></tr>
+<tr><td>A degree taught or researched in English</td><td><b>Not on GOV.UK's list</b></td><td>A way to prove it</td></tr>
+<tr><td>Settling on certain work visas, for example Skilled Worker</td><td><b>Not on GOV.UK's list</b></td><td>Not needed, GOV.UK says, because you proved it for your current visa</td></tr>
+</table>
+<p>So a person from the USA with a degree taught in English may have nothing to do for the English requirement and still have the test to pass. <a href="{ENGLISH_PAGE}" rel="noopener">GOV.UK's full guide to proving your knowledge of English</a> has the whole list of countries and visas.</p>
+<h2>If you do need the test</h2>
+<p>It is 24 questions in 45 minutes, you need 18 right to pass, and it costs £50 each time. You can find out today how close you are.</p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Take a free practice test</a></p>
+{pack_box("../")}
+<h2>Common questions</h2>
+""" + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in who_faq) + f"""
+<p><a href="../how-the-life-in-the-uk-test-works/">How the test works</a> · <a href="../how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="../british-citizenship-cost/">What British citizenship costs in total</a></p>
+<h2 id="sources">Official pages this guide is based on</h2>
+<p>All read on {WHO_DAY}.</p>
+<ul>
+<li><a href="{GOV}" rel="noopener">Life in the UK Test, GOV.UK</a> (who may need the test, and "When you do not need to take the test")</li>
+<li><a href="{EXEMPT_FORM}" rel="noopener">Knowledge of language and Life in the UK Test exemption: long term physical or mental condition, GOV.UK</a> (page last updated 24 May 2024)</li>
+<li><a href="{ENGLISH_PAGE}" rel="noopener">Prove your knowledge of English for citizenship and settling, GOV.UK</a> (who does not need to prove their English)</li>
+</ul>"""
+    page("who-needs-to-take-the-life-in-the-uk-test/", "Who Needs the Life in the UK Test? Exemptions | Life UK Coach",
+         "GOV.UK says you do not need the Life in the UK test if you are under 18, 65 or over, passed it before, or have a long-term condition. What each means.", body, head=who_head)
+
+    # ----- Test centres (added 3 Dec 2026, from all three parts of GOV.UK's guide read that day) -----
+    CEN_DAY = "3 December 2026"
+    cen_faq = [
+        ("How many Life in the UK test centres are there?", f"GOV.UK says there are over 30 test centres in the UK. It gives no exact number. Read on {CEN_DAY}."),
+        ("Where can I see the list of Life in the UK test centres?", "GOV.UK does not publish a list on its guide. It says you can choose where to take your test when you book, so you see the centres inside the official booking service, which you reach from GOV.UK."),
+        ("Can I choose which test centre I go to?", "GOV.UK says: \"You can choose where to take your test when you book.\" Its guide does not say how many centres you are offered or how near they are."),
+        ("Can I change my test centre after booking?", "GOV.UK says that if you are unable to attend your test, you can rearrange it or cancel it. You get a refund if you cancel at least 3 days (72 hours) before the test, and you can then book a test on another date. You will not get a refund if you cancel or rearrange within 3 days of your test."),
+        ("Can I bring my children to the test centre?", "No. GOV.UK says you cannot bring children or other family members with you to the centre."),
+        ("Does it cost more at some test centres?", "GOV.UK gives one price, £50, and names no difference between centres."),
+    ]
+    cen_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+              "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in cen_faq]}
+    cen_head = '<script type="application/ld+json">' + json.dumps(cen_ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+    body = f"""<h1>Life in the UK test centres: how to find one and choose well</h1>
+<p class="lead">GOV.UK says there are over 30 test centres in the UK, and that you choose yours when you book. Here is how to see them, what to check before you pick, and what to know before you travel. Read on GOV.UK on {CEN_DAY}.</p>
+<p class="note"><b>The short answer.</b> There is no public list on GOV.UK's guide. You see the centres, and the days each one has free, inside the official booking service. Start from <a href="{GOV}" rel="noopener">GOV.UK's Life in the UK Test page</a>, which calls it the only official government service for booking the test. You must book at least 3 days ahead, and it costs £50.</p>
+<p>We are an independent practice site. We are not part of the Home Office or GOV.UK, we do not run any test centre, and you cannot book a test with us.</p>
+<h2>How to see the test centres</h2>
+<ol>
+<li>Open <a href="{GOV}" rel="noopener">GOV.UK's Life in the UK Test page</a> and press its "Start now" button. Do not book through any other website.</li>
+<li>Have ready what GOV.UK says you need to book: an email address, a debit or credit card, and an accepted form of ID. If you have an eVisa, GOV.UK says to use a share code.</li>
+<li>Choose where to take your test when the booking service asks. GOV.UK says: "You can choose where to take your test when you book."</li>
+</ol>
+<p>Our <a href="../how-to-book-the-life-in-the-uk-test/">step-by-step guide to booking</a> covers the ID rules in full.</p>
+<h2>Why we do not print a list of centres</h2>
+<p>GOV.UK's guide names no centres, and centres can open, close or move. A list copied onto a site like ours could be out of date on the day you travel, and a wasted journey costs you £50. The booking service always shows the centres that are open for booking now, so that is the list to trust.</p>
+<h2>What to check before you pick a centre</h2>
+<table>
+<tr><th>Check</th><th>Why it matters</th></tr>
+<tr><td>How you will get there, and how long it takes</td><td>GOV.UK lists being late among the reasons you will not get a refund. Plan the journey before you pay.</td></tr>
+<tr><td>The days and times it has free</td><td>You must book at least 3 days in advance. A centre a little further away may have an earlier day.</td></tr>
+<tr><td>Who will look after your children</td><td>GOV.UK says: "You cannot bring children or other family members with you to the centre."</td></tr>
+<tr><td>Any help you need at the centre</td><td>GOV.UK says you can make special requests when you book, for example if you have a disability and need extra equipment or help getting into the centre.</td></tr>
+<tr><td>The name on your booking</td><td>GOV.UK says it must be an exact match with the name on the ID you use to book.</td></tr>
+</table>
+<h2>On the day, at the centre</h2>
+<ul>
+<li><b>Bring the same ID you booked with.</b> GOV.UK says it must be your original ID, not a copy or screenshot.</li>
+<li><b>Your photo is taken.</b> GOV.UK says your photo will be taken on the day to confirm your ID.</li>
+<li><b>No ID, no test, no refund.</b> GOV.UK says you will not be able to take the test and will not get a refund if you do not bring the correct ID or if you refuse to have your photo taken.</li>
+<li><b>The test itself</b> is 24 questions in 45 minutes, and you must score 75% or more to pass.</li>
+</ul>
+<p>GOV.UK's guide does not say how early to arrive. Check the details you are sent when you book. <a href="../what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day, in full</a>.</p>
+<h2>If you need to change the centre or the day</h2>
+<p>GOV.UK says that if you are unable to attend your test, you can rearrange it or cancel it.</p>
+<ul>
+<li><b>At least 3 days (72 hours) before the test:</b> you get a refund if you cancel, paid to the card you used to book. You can then book a test on another date.</li>
+<li><b>Within 3 days of the test:</b> GOV.UK says you will not get a refund if you cancel or rearrange.</li>
+<li><b>If the test centre cancels the test:</b> GOV.UK says you can ask for a refund, and that you must ask within 3 months of the test date.</li>
+</ul>
+<p>You cancel by signing in to your Life in the UK account on the booking service. GOV.UK's guide gives the steps and the helpline for the test.</p>
+<h2>What GOV.UK's guide does not say</h2>
+<ul>
+<li>It gives no list of centres, no exact number and no addresses.</li>
+<li>It does not say how many centres you are offered when you book, or how near to your home they are.</li>
+<li>It does not mention the Isle of Man or the Channel Islands. If you live there, check the guidance for your own application.</li>
+</ul>
+<h2>Do not travel until you are passing at home</h2>
+<p>The journey and the £50 are the same whether you pass or fail, and GOV.UK says you pay each time you take the test. You need 18 of the 24 questions right. Find out today how close you are.</p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Take a free practice test</a></p>
+{pack_box("../")}
+<h2>Common questions</h2>
+""" + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in cen_faq) + f"""
+<p><a href="../how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="../what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="../what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
+<h2 id="sources">Official pages this guide is based on</h2>
+<p>All three parts of GOV.UK's guide, read on {CEN_DAY}.</p>
+<ul>
+<li><a href="{GOV}" rel="noopener">Life in the UK Test: book the test, GOV.UK</a> (the number of centres, choosing one, booking 3 days ahead, the £50 fee, what you need to book, special requests)</li>
+<li><a href="{GOV}/what-happens-test" rel="noopener">What happens at the test, GOV.UK</a> (ID on the day, your photo, children and family, the 24 questions)</li>
+<li><a href="{GOV}/cancellations-refunds-complaints" rel="noopener">Cancellations, refunds and complaints, GOV.UK</a> (rearranging, cancelling and refunds)</li>
+</ul>"""
+    page("life-in-the-uk-test-centres/", "Life in the UK Test Centres: how to find and choose one | Life UK Coach",
+         "GOV.UK says there are over 30 Life in the UK test centres and you choose yours when you book. How to see them, what to check first, and the refund rules.", body, head=cen_head)
+
+    # ----- Pass mark and number of questions (added 3 Dec 2026, from two parts of GOV.UK's guide read that day) -----
+    PM_DAY = "3 December 2026"
+    pm_faq = [
+        ("What is the pass mark for the Life in the UK test?", f"GOV.UK says: \"You must score 75% or more to pass the test.\" With 24 questions, 75% is 18 right answers. Read on {PM_DAY}."),
+        ("How many questions are in the Life in the UK test?", "24. GOV.UK says you have 45 minutes to answer 24 questions."),
+        ("How many questions can I get wrong and still pass?", "Six. 18 right out of 24 is exactly 75%, which is a pass. 17 right is about 71%, which is a fail. This is our own sum from GOV.UK's 75% and 24 questions."),
+        ("How long do I get for the Life in the UK test?", "45 minutes for all 24 questions. Shared out evenly, that is a little under 2 minutes for each question."),
+        ("Is 17 out of 24 a pass?", "No. 17 out of 24 is about 71%, and GOV.UK says you must score 75% or more."),
+        ("What are the questions about?", "GOV.UK says the questions are about British traditions and customs, and that you will only be tested on information from the official Guide for New Residents."),
+    ]
+    pm_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+             "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in pm_faq]}
+    pm_head = '<script type="application/ld+json">' + json.dumps(pm_ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+    pm_rows = "\n".join(
+        f"<tr><td>{n} out of 24</td><td>{24 - n}</td><td>{round(n * 100 / 24)}%</td><td><b>{'Pass' if n >= 18 else 'Fail'}</b></td></tr>"
+        for n in range(24, 15, -1))
+    body = f"""<h1>Life in the UK test pass mark: how many questions, and how many you need right</h1>
+<p class="lead">The test has 24 questions and you have 45 minutes. GOV.UK says you must score 75% or more to pass. That is 18 right answers out of 24. Read on GOV.UK on {PM_DAY}.</p>
+<p class="note"><b>The short answer.</b> 24 questions. 45 minutes. 18 right to pass, so you can get 6 wrong. 17 right is a fail.</p>
+<h2>What GOV.UK says, in its own words</h2>
+<ul>
+<li>"You have 45 minutes to answer 24 questions" based on the Life in the UK handbook.</li>
+<li>"You must score 75% or more to pass the test."</li>
+<li>"You'll only be tested on information from the official Guide for New Residents."</li>
+</ul>
+<p>GOV.UK gives the pass mark as a percentage only. The figure of 18 is our own sum: 75% of 24 is 18.</p>
+<h2>Your score out of 24, and whether it passes</h2>
+<div class="scroll"><table>
+<tr><th>Right answers</th><th>Wrong answers</th><th>Score</th><th>Result</th></tr>
+{pm_rows}
+</table></div>
+<p>Scores are rounded to the nearest whole percent. 18 out of 24 is exactly 75%.</p>
+<h2>How much time that gives you</h2>
+<p>45 minutes for 24 questions is a little under 2 minutes for each one, if you share the time out evenly. If you finish early, use what is left to read each question again.</p>
+<h2>Why you should aim higher than 18</h2>
+<p>This part is our own advice, not GOV.UK's. On the day you get 24 questions and you cannot know which parts of the handbook they will come from. If you score 18 at home, two unlucky questions make it a fail, and GOV.UK says you pay each time you take the test. It costs £50 to book.</p>
+<ul>
+<li>Book when you score <b>21 or more</b>, several times in a row, on full tests you have not seen before.</li>
+<li>Practise with the timer on, so 45 minutes feels normal.</li>
+<li>Read the explanation for every question you got wrong. One wrong answer often shows a whole topic you have not learned yet.</li>
+</ul>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Take a free practice test and see your score out of 24</a></p>
+{pack_box("../")}
+<h2>What GOV.UK does not say</h2>
+<ul>
+<li>It does not give the pass mark as a number of right answers, only as 75%.</li>
+<li>Its guide does not describe the kinds of question you will be asked.</li>
+<li>Its guide does not say when or how you are told your result. It says that if you pass you get a "unique reference number", which you need for your citizenship or settlement application. <a href="../life-in-the-uk-test-result/">Your result, and how long a pass lasts</a>.</li>
+<li>It gives no pass rate, and we quote none.</li>
+</ul>
+<h2>Common questions</h2>
+""" + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in pm_faq) + f"""
+<p><a href="../how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="../how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="../what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
+<h2 id="sources">Official pages this guide is based on</h2>
+<p>Read on {PM_DAY}.</p>
+<ul>
+<li><a href="{GOV}" rel="noopener">Life in the UK Test: book the test, GOV.UK</a> (24 questions, 45 minutes, the £50 fee, what you are tested on)</li>
+<li><a href="{GOV}/what-happens-test" rel="noopener">What happens at the test, GOV.UK</a> (the 75% pass mark, the unique reference number, paying each time)</li>
+</ul>"""
+    page("life-in-the-uk-test-pass-mark/", "Life in the UK Test Pass Mark: 24 questions, 18 to pass | Life UK Coach",
+         "The Life in the UK test has 24 questions in 45 minutes. GOV.UK says you need 75% or more, which is 18 right. A score table and how high to aim.", body, head=pm_head)
+
+    # ----- The result and how long a pass lasts (added 3 Dec 2026, from GOV.UK's guide and the Home Office's guidance for its staff, read that day) -----
+    RES_DAY = "3 December 2026"
+    KOLL = "https://www.gov.uk/government/publications/knowledge-of-life-and-language-in-the-uk/knowledge-of-language-and-life-in-the-uk-caseworker-guidance-accessible"
+    res_faq = [
+        ("When do I get my Life in the UK test result?", f"On the day. The Home Office's guidance for its own staff says: \"People are told if they have passed or failed on the day they take the test.\" Read on {RES_DAY}."),
+        ("Do I get a certificate when I pass the Life in the UK test?", "Not a paper one for tests taken from 17 December 2019. GOV.UK says you get a \"unique reference number\", and the Home Office uses it to check that you have passed. People who took the test before that date have a letter instead."),
+        ("How long is a Life in the UK test pass valid for?", "GOV.UK gives no end date for a pass. It says you do not need to take the test if you \"have passed it before\", for example if you passed it for settlement and are now applying to become a citizen."),
+        ("Do I need to take the test again for citizenship if I passed it for settlement?", "GOV.UK says no. Its list of people who do not need to take the test includes those who \"have passed it before - for example, if you're applying to become a citizen and already passed it as part of your settlement application\"."),
+        ("I have lost my pass letter. What do I do?", "GOV.UK says: \"If you have lost your letter, send a letter explaining that you have lost it with your citizenship or settlement application.\" This is about the letters given for tests taken before 17 December 2019."),
+        ("What if I fail?", "GOV.UK says you can rebook the test as many times as you need, and that you have to pay each time. It costs £50 to book."),
+    ]
+    res_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+              "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in res_faq]}
+    res_head = '<script type="application/ld+json">' + json.dumps(res_ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+    body = f"""<h1>Life in the UK test result: when you get it, the reference number, and how long a pass lasts</h1>
+<p class="lead">You are told on the day whether you passed. If you pass you get a unique reference number, not a paper certificate, and GOV.UK gives no end date for a pass. Read on GOV.UK on {RES_DAY}.</p>
+<p class="note"><b>The short answer.</b> Result: the same day. Proof: a unique reference number, which you put in your application. Valid for: GOV.UK sets no end date, and says you do not take the test again if you have passed it before.</p>
+<h2>When you are told your result</h2>
+<p>GOV.UK's guide for people taking the test does not say when the result comes. The Home Office's guidance for its own staff does. In its words:</p>
+<ul>
+<li>"People are told if they have passed or failed on the day they take the test."</li>
+<li>"Applicants will also receive an email upon sitting the test with their URN, whether they failed or passed it."</li>
+</ul>
+<p>URN is short for unique reference number. So keep that email. Check your junk folder if you cannot see it, and use an email address you will still have when you apply.</p>
+<h2>What you get if you pass</h2>
+<p>GOV.UK says: "You'll get a 'unique reference number'. You'll need this number to complete your citizenship or settlement application. The Home Office will use it to check that you've passed."</p>
+<p>You need 75% or more to pass, which is 18 of the 24 questions. <a href="../life-in-the-uk-test-pass-mark/">The pass mark, with a score table</a>.</p>
+<h2>Is there a certificate?</h2>
+<p>It depends on when you took the test.</p>
+<div class="scroll"><table>
+<tr><th>When you took the test</th><th>What you have</th></tr>
+<tr><td>On or after 17 December 2019</td><td>A unique reference number. The Home Office's staff guidance says the company that runs the test "will not issue pass notification letters" from that date.</td></tr>
+<tr><td>Before 17 December 2019</td><td>GOV.UK says you will have a letter with a "test reference ID" instead of a unique reference number.</td></tr>
+</table></div>
+<p>The Home Office's staff guidance splits the older tests further (before 1 October 2019, and from then until 17 December 2019). If your pass is that old, read the guidance for your own application form to see what to send.</p>
+<h2>If you have lost your letter</h2>
+<p>GOV.UK says: "If you have lost your letter, send a letter explaining that you have lost it with your citizenship or settlement application."</p>
+<p>GOV.UK's guide does not say what to do if you have lost a unique reference number. It gives a helpline for the test: see <a href="{GOV}" rel="noopener">the guide on GOV.UK</a>.</p>
+<h2>How long a pass is valid for</h2>
+<p>GOV.UK gives no end date for a pass. What it does say is in its list of people who do not need to take the test. That list includes people who:</p>
+<ul>
+<li>"have passed it before - for example, if you're applying to become a citizen and already passed it as part of your settlement application"</li>
+</ul>
+<p>So one pass can serve both applications: settlement first, citizenship later. We found no line on GOV.UK that says a pass runs out. That is not the same as proof for your own case, so check the guidance for the form you are using when you apply.</p>
+<p>This is different from an English language test. Those have their own rules, on a separate GOV.UK page. <a href="../who-needs-to-take-the-life-in-the-uk-test/">Who needs the test, and the separate list for proving English</a>.</p>
+<h2>If you fail</h2>
+<p>GOV.UK says: "You can rebook the test as many times as you need. You'll have to pay each time." It costs £50 to book, and you must book at least 3 days in advance. <a href="../what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail</a>.</p>
+<h2>Get the result you want the first time</h2>
+<p>Every try costs another £50. Before you book, find out what you would score today. Our free tests have 24 questions and a 45 minute timer, and show your score out of 24 at the end.</p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Take a free practice test and see your score</a></p>
+{pack_box("../")}
+<h2>What the official pages do not say</h2>
+<ul>
+<li>GOV.UK's guide does not say how you are told on the day (on a screen, by staff or on paper), or how long the email takes.</li>
+<li>It does not say whether you are told your exact score or which questions you got wrong.</li>
+<li>It gives no end date for a pass.</li>
+<li>It gives no pass rate, and we quote none.</li>
+</ul>
+<h2>Common questions</h2>
+""" + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in res_faq) + f"""
+<p><a href="../how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="../what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="../british-citizenship-cost/">What British citizenship costs in total</a></p>
+<h2 id="sources">Official pages this guide is based on</h2>
+<p>Read on {RES_DAY}.</p>
+<ul>
+<li><a href="{GOV}" rel="noopener">Life in the UK Test: book the test, GOV.UK</a> (who does not need to take the test, the £50 fee, booking 3 days ahead, the helpline)</li>
+<li><a href="{GOV}/what-happens-test" rel="noopener">What happens at the test, GOV.UK</a> (the 75% pass mark, the unique reference number, tests before 17 December 2019, a lost letter, failing)</li>
+<li><a href="{KOLL}" rel="noopener">Knowledge of language and life in the UK: guidance for Home Office staff, GOV.UK</a> (updated 19 December 2025: told on the day, the email with the number, no pass letters from 17 December 2019)</li>
+</ul>"""
+    page("life-in-the-uk-test-result/", "Life in the UK Test Result: when you get it and how long it lasts | Life UK Coach",
+         "You are told your Life in the UK test result on the day. A pass gives a unique reference number, not a certificate, and GOV.UK sets no end date for it.", body, head=res_head)
+
+    # ----- The test for settlement, indefinite leave to remain (added 3 Dec 2026, from four GOV.UK pages and the Home Office's guidance for its staff, read that day) -----
+    ILR_DAY = "3 December 2026"
+    ILR_GOV = "https://www.gov.uk/indefinite-leave-to-remain"
+    ENG_EX = "https://www.gov.uk/english-language/exemptions"
+    ilr_faq = [
+        ("Do I need the Life in the UK test for indefinite leave to remain?", f"Often, yes. GOV.UK says: \"You may need to take the test as part of your application for British citizenship or settlement in the UK.\" It depends on your age and on the kind of settlement you are applying for. Read on {ILR_DAY}."),
+        ("Who does not need the test for indefinite leave to remain?", "GOV.UK says you do not need to take the test if you are under 18, are 65 or over, have passed it before, or have a long-term physical or mental condition. The Home Office's guidance for its staff also lists kinds of settlement application that do not need it, such as refugees and victims of domestic violence."),
+        ("If I pass the test for indefinite leave to remain, do I take it again for citizenship?", "GOV.UK says no. Its list of people who do not need to take the test includes those who \"have passed it before\", with the example of someone applying to become a citizen who already passed it for settlement."),
+        ("Is the test for indefinite leave to remain different from the one for citizenship?", "No. GOV.UK describes one Life in the UK Test: 24 questions in 45 minutes, with 75% or more needed to pass. It costs £50."),
+        ("Do I need an English test as well?", "That is a separate rule with its own list of people who do not need it. For example, GOV.UK says people settling on a Skilled Worker visa do not need to prove their English again. The Home Office's guidance says the Life in the UK part still applies to that kind of application."),
+        ("When should I take the test?", "GOV.UK gives no end date for a pass, and you need the unique reference number from your pass to complete your application. You must book at least 3 days in advance."),
+    ]
+    ilr_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+              "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in ilr_faq]}
+    ilr_head = '<script type="application/ld+json">' + json.dumps(ilr_ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+    body = f"""<h1>Life in the UK test for indefinite leave to remain (ILR): who needs it and when to take it</h1>
+<p class="lead">Many adults aged 18 to 64 who apply to settle in the UK need a pass in the Life in the UK test. It is the same test as for citizenship, and one pass serves both. Read on GOV.UK on {ILR_DAY}.</p>
+<p class="note"><b>The short answer.</b> Settlement is also called indefinite leave to remain, or ILR. If your kind of settlement application needs the test and you are 18 to 64, you take it once: 24 questions, 45 minutes, 75% to pass, £50. You do not take it again when you apply to become a citizen.</p>
+<p class="small">This page is general information, not immigration advice. The rules for your own application are in the guidance for the form you use.</p>
+<h2>What GOV.UK says</h2>
+<p>GOV.UK's guide to the test says: "You may need to take the test as part of your application for British citizenship or settlement in the UK."</p>
+<p>The Home Office's guidance for its own staff calls this the knowledge of language and life requirement. It has two parts: English, and the Life in the UK test. The guidance says people applying for indefinite leave to remain under a route that has this requirement "must meet both parts of the requirement", unless their age or a physical or mental condition means they do not have to.</p>
+<h2>Who does not need to take the test</h2>
+<p>GOV.UK says: "You do not need to take the test if you:"</p>
+<ul>
+<li>"are under 18"</li>
+<li>"are 65 or over"</li>
+<li>"have passed it before"</li>
+<li>"have a long-term physical or mental condition"</li>
+</ul>
+<p>For the last one, GOV.UK says you must give an exemption form or a letter from a doctor. <a href="../who-needs-to-take-the-life-in-the-uk-test/">Who needs the test and who does not, in full</a>.</p>
+<h2>Kinds of settlement application that do not need it</h2>
+<p>The Home Office's guidance for its staff (updated 19 December 2025) lists groups of people applying for indefinite leave to remain who do not have to meet the requirement at all. In our words, the list is:</p>
+<ul>
+<li>victims of domestic violence</li>
+<li>foreign and Commonwealth citizens leaving HM Forces, including Gurkhas</li>
+<li>bereaved husbands, wives and partners of people settled in the UK</li>
+<li>adult dependent relatives, and parents, grandparents and other dependent relatives of people settled in the UK, even if they are aged 18 to 64</li>
+<li>retired people of independent means</li>
+<li>people applying as a refugee, or on the basis of humanitarian protection or discretionary leave</li>
+<li>people applying as a stateless person</li>
+<li>people applying outside the Immigration Rules, for example under arrangements for Gurkhas, widows, overage dependants and orphans</li>
+<li>some highly skilled migrants covered by an older court ruling, and their dependants</li>
+</ul>
+<p>If you think you are in one of these groups, check the guidance for your own form before you decide not to take the test. <a href="{KOLL}" rel="noopener">The Home Office's guidance, on GOV.UK</a>.</p>
+<h2>The test and the English rule are separate</h2>
+<p>This catches people out. Not having to prove your English does not always mean you can skip the Life in the UK test.</p>
+<div class="scroll"><table>
+<tr><th>Your case</th><th>English</th><th>Life in the UK test</th></tr>
+<tr><td>Settling on a Skilled Worker visa, and some other work visas</td><td>GOV.UK says you do not need to prove it again, because you proved it for your current visa.</td><td>The Home Office's guidance says its Life in the UK rules still apply to these routes.</td></tr>
+<tr><td>A national of a country on GOV.UK's list, such as Australia, Canada, Jamaica or the USA</td><td>GOV.UK says you do not need to prove it.</td><td>GOV.UK's list of people who do not need the test has no line about nationality.</td></tr>
+<tr><td>A doctor, dentist, nurse or midwife who had a Tier 2 (General) visa</td><td>The guidance says they do not need to meet the English part.</td><td>The guidance says they still have to meet the Life in the UK part.</td></tr>
+<tr><td>Aged under 18, or 65 or over</td><td>Not needed.</td><td>Not needed.</td></tr>
+</table></div>
+<p>The Home Office's guidance names these routes as ones where its Life in the UK rules apply: Skilled Worker, Representative of an Overseas Business, Minister of Religion, Sportsperson, UK Ancestry, Global Talent, Innovator, some International Agreement workers, and Hong Kong British National (Overseas).</p>
+<p><a href="{ENG_EX}" rel="noopener">Who does not need to prove their English, on GOV.UK</a>.</p>
+<h2>One pass covers settlement and citizenship</h2>
+<p>GOV.UK's list of people who do not need to take the test includes those who "have passed it before", and gives this example: "if you're applying to become a citizen and already passed it as part of your settlement application".</p>
+<p>So if you pass for indefinite leave to remain, keep your unique reference number. You will need it again. GOV.UK gives no end date for a pass. <a href="../life-in-the-uk-test-result/">Your result, and how long a pass lasts</a>.</p>
+<h2>When to take it</h2>
+<ul>
+<li>GOV.UK says of the unique reference number you get when you pass: "You'll need this number to complete your citizenship or settlement application." So pass before you fill in the form.</li>
+<li>"You must book your test online at least 3 days in advance."</li>
+<li>If you fail, GOV.UK says: "You can rebook the test as many times as you need." and "You'll have to pay each time."</li>
+</ul>
+<p>GOV.UK's guide does not say how many days or weeks before your application to take the test. Leave time for a second try. <a href="../how-to-book-the-life-in-the-uk-test/">How to book, step by step</a>.</p>
+<h2>Pass first time, and use the pass twice</h2>
+<p>The test costs £50 a try, and a pass now also counts for citizenship later. Our free tests have 24 questions and a 45 minute timer, like the real one, and show your score at the end.</p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Take a free practice test</a></p>
+{pack_box("../")}
+<h2>What the official pages do not say</h2>
+<ul>
+<li>GOV.UK's page on indefinite leave to remain does not mention the Life in the UK test. It links to a page for each way of settling, and the rules are on those pages and in the form's guidance.</li>
+<li>GOV.UK's guide to the test does not list which kinds of settlement application need the test. The list above is from the guidance written for Home Office staff.</li>
+<li>Neither says how long before applying you should take the test.</li>
+</ul>
+<h2>Common questions</h2>
+""" + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in ilr_faq) + f"""
+<p><a href="../how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="../life-in-the-uk-test-pass-mark/">Pass mark and number of questions</a> · <a href="../british-citizenship-cost/">What British citizenship costs in total</a></p>
+<h2 id="sources">Official pages this guide is based on</h2>
+<p>Read on {ILR_DAY}.</p>
+<ul>
+<li><a href="{GOV}" rel="noopener">Life in the UK Test: book the test, GOV.UK</a> (who does not need to take the test, the £50 fee, booking 3 days ahead)</li>
+<li><a href="{GOV}/what-happens-test" rel="noopener">What happens at the test, GOV.UK</a> (the 75% pass mark, the unique reference number, failing)</li>
+<li><a href="{KOLL}" rel="noopener">Knowledge of language and life in the UK: guidance for Home Office staff, GOV.UK</a> (updated 19 December 2025: the two parts of the requirement, the groups that do not have to meet it, the routes it names)</li>
+<li><a href="{ENG_EX}" rel="noopener">Prove your knowledge of English: who does not need to, GOV.UK</a> (work visas, nationalities)</li>
+<li><a href="{ILR_GOV}" rel="noopener">Indefinite leave to remain, GOV.UK</a> (the ways of settling; no mention of the test)</li>
+</ul>"""
+    page("life-in-the-uk-test-for-ilr/", "Life in the UK Test for ILR: who needs it and when to take it | Life UK Coach",
+         "Many adults aged 18 to 64 applying for indefinite leave to remain need a Life in the UK test pass. Who does not, and why one pass also covers citizenship.", body, head=ilr_head)
+
+    # ----- "British citizenship test": the name people search for (added 3 Dec 2026, from three GOV.UK pages read that day) -----
+    BCT_DAY = "3 December 2026"
+    BCT_APPLY = "https://www.gov.uk/apply-citizenship-indefinite-leave-to-remain"
+    bct_seen = set()
+    bct_qs = []
+    for x in free:
+        if x["ch"] not in bct_seen:
+            bct_seen.add(x["ch"])
+            bct_qs.append(x)
+    bct_qs.sort(key=lambda x: x["ch"])
+    bct_faq = [
+        ("What is the British citizenship test called?", f"Its official name is the Life in the UK Test. GOV.UK says: \"You may need to take the test as part of your application for British citizenship or settlement in the UK.\" Read on {BCT_DAY}."),
+        ("How many questions are in the British citizenship test?", "GOV.UK says you have 45 minutes to answer 24 questions, and you must score 75% or more to pass. By our sum, 75% of 24 is 18."),
+        ("How much does the British citizenship test cost?", "GOV.UK says the Life in the UK Test costs £50, and that if you fail you can rebook as many times as you need but have to pay each time. The fee to apply for citizenship is separate and much larger."),
+        ("What do I study for the British citizenship test?", "GOV.UK says you will only be tested on information from the official Guide for New Residents, and that you should study it to prepare."),
+        ("Is the British citizenship test the same as the English test?", "No. GOV.UK's page for people applying for citizenship lists proving your knowledge of English, Welsh or Scottish Gaelic and passing the Life in the UK test as two separate things."),
+        ("Do I take the test again if I passed it for settlement?", "GOV.UK says no. Its list of people who do not need to take the test includes those who have passed it before, with the example of someone applying to become a citizen who already passed it as part of a settlement application."),
+    ]
+    bct_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+              "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in bct_faq]}
+    bct_head = '<script type="application/ld+json">' + json.dumps(bct_ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+    body = f"""<h1>British citizenship test: what it is, what is in it, and free practice</h1>
+<p class="lead">The test people call the British citizenship test, or the UK citizenship test, is the Life in the UK Test. This page sets out what GOV.UK says about it, with five questions to try. Read on GOV.UK on {BCT_DAY}.</p>
+<p class="note"><b>The short answer.</b> 24 questions, 45 minutes, 75% or more to pass, £50 a try. You are only tested on the official handbook. You book it yourself on GOV.UK, and you pass it before you send your citizenship application.</p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Take a free practice test now</a></p>
+<p class="small">This page is general information, not immigration advice. We are not the government and these are not the real test questions.</p>
+<h2>One test, several names</h2>
+<p>GOV.UK calls it the Life in the UK Test. Its guide says: "You may need to take the test as part of your application for British citizenship or settlement in the UK."</p>
+<p>GOV.UK's page for people applying for citizenship who already have indefinite leave to remain lists what you must also do. One line is that you must "have passed the life in the UK test".</p>
+<h2>The test in numbers</h2>
+<div class="scroll"><table>
+<tr><th>What</th><th>What GOV.UK says</th></tr>
+<tr><td>Questions</td><td>"You have 45 minutes to answer 24 questions"</td></tr>
+<tr><td>To pass</td><td>"You must score 75% or more to pass the test." By our sum that is 18 right out of 24.</td></tr>
+<tr><td>Price</td><td>"It costs £50."</td></tr>
+<tr><td>Booking</td><td>"You must book your test online at least 3 days in advance."</td></tr>
+<tr><td>Where</td><td>"There are over 30 test centres in the UK. You can choose where to take your test when you book."</td></tr>
+<tr><td>If you fail</td><td>"You can rebook the test as many times as you need. You'll have to pay each time."</td></tr>
+</table></div>
+<p><a href="../life-in-the-uk-test-pass-mark/">Pass mark and number of questions</a> · <a href="../how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="../life-in-the-uk-test-centres/">Test centres</a></p>
+<h2>What the questions are about</h2>
+<p>GOV.UK says the questions are "about British traditions and customs", and: "You'll only be tested on information from the official Guide for New Residents. You should study it to prepare for the test."</p>
+<p>That handbook has five chapters. Our practice questions follow the same five:</p>
+<ul>
+""" + "\n".join(f"<li>{e(CHAPTERS[c][1])}</li>" for c in sorted(CHAPTERS)) + f"""
+</ul>
+<p><a href="../life-in-the-uk-test-book/">Which book you need</a></p>
+<h2>Try five questions</h2>
+<p>One from each chapter, written by us from the topics of the handbook. Choose your answer, then open "Show the answer".</p>
+{plain_list(bct_qs, "../")}
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Do a full test: 24 questions, 45 minutes</a></p>
+<p><a href="../life-in-the-uk-test-questions-and-answers/">More questions and answers from every chapter</a></p>
+<h2>It is not the English test</h2>
+<p>People applying for citizenship usually have two things to prove. GOV.UK's citizenship page lists them one after the other: you must "prove your knowledge of English, Welsh or Scottish Gaelic" and you must "have passed the life in the UK test". They are two separate lines on its list.</p>
+<h2>Who does not need to take it</h2>
+<p>GOV.UK says: "You do not need to take the test if you:"</p>
+<ul>
+<li>"are under 18"</li>
+<li>"are 65 or over"</li>
+<li>"have passed it before"</li>
+<li>"have a long-term physical or mental condition"</li>
+</ul>
+<p>So if you passed it when you applied to settle, you do not take it again for citizenship. <a href="../who-needs-to-take-the-life-in-the-uk-test/">Who needs the test and who does not, in full</a>.</p>
+<h2>Pass it before you apply</h2>
+<p>When you pass you get a unique reference number. GOV.UK says: "You'll need this number to complete your citizenship or settlement application." The application fee is many times the price of the test, so it is worth having the pass in hand first. <a href="../british-citizenship-cost/">What British citizenship costs in total</a>.</p>
+{pack_box("../")}
+<h2>What the official pages do not say</h2>
+<ul>
+<li>GOV.UK's guide does not use the name "British citizenship test". That is what people call it. The official name is the Life in the UK Test.</li>
+<li>GOV.UK gives the pass mark as 75%. It does not give a number of right answers: 18 out of 24 is our own sum.</li>
+<li>GOV.UK publishes no pass rate in its guide, and we quote none.</li>
+</ul>
+<h2>Common questions</h2>
+""" + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in bct_faq) + f"""
+<p><a href="../how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="../how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="../what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a></p>
+<h2 id="sources">Official pages this guide is based on</h2>
+<p>Read on {BCT_DAY}.</p>
+<ul>
+<li><a href="{GOV}" rel="noopener">Life in the UK Test: book the test, GOV.UK</a> (what the test is for, the £50 fee, booking 3 days ahead, the handbook, who does not need to take it)</li>
+<li><a href="{GOV}/what-happens-test" rel="noopener">What happens at the test, GOV.UK</a> (24 questions in 45 minutes, the 75% pass mark, the unique reference number, failing)</li>
+<li><a href="{BCT_APPLY}" rel="noopener">Apply for citizenship if you have indefinite leave to remain or 'settled status', GOV.UK</a> (the list of what you must also do, with English and the test as separate lines)</li>
+</ul>"""
+    page("british-citizenship-test/", "British Citizenship Test: what it is, questions and free practice | Life UK Coach",
+         "The British citizenship test is the Life in the UK Test: 24 questions, 45 minutes, 75% to pass, £50. What GOV.UK says, five questions to try and free tests.", body, head=bct_head)
+
+    # ----- The test fee (added 3 Dec 2026, from all three parts of GOV.UK's guide read that day) -----
+    FEE_DAY = "3 December 2026"
+    fee_faq = [
+        ("How much is the Life in the UK test?", f"GOV.UK says: \"You must book your test online at least 3 days in advance. It costs £50.\" Read on {FEE_DAY}."),
+        ("How do I pay the Life in the UK test fee?", "You pay when you book online. GOV.UK lists a debit or credit card among the three things you need to book a test, with an email address and an accepted form of ID."),
+        ("Do I pay again if I fail?", "Yes. GOV.UK says: \"You can rebook the test as many times as you need. You'll have to pay each time.\""),
+        ("Can I get the £50 back?", "GOV.UK says you get a refund if you cancel at least 3 days (72 hours) before the test, and that you can ask for one if the test centre cancels the test. It says you cannot ask for a refund if you brought the wrong ID, were ill, were late, did not bring the right documents or refused to have your photo taken."),
+        ("How long do I have to ask for a refund?", "GOV.UK says you must ask for a refund within 3 months of the test date, and that the fee is refunded to the card you used to book the test."),
+        ("Is the test fee part of the citizenship fee?", "No. The £50 is paid to book the test. The fee to apply for citizenship is separate and much larger."),
+    ]
+    fee_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+              "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in fee_faq]}
+    fee_head = '<script type="application/ld+json">' + json.dumps(fee_ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+    body = f"""<h1>Life in the UK test fee: what it costs, how you pay and when you get it back</h1>
+<p class="lead">The Life in the UK test costs £50 each time you book it. This page sets out what GOV.UK says about paying, paying again after a fail, and refunds. Read on GOV.UK on {FEE_DAY}.</p>
+<p class="note"><b>The short answer.</b> £50 for every booking, paid by debit or credit card when you book on GOV.UK. A second try is another £50. You get the money back if you cancel at least 3 days (72 hours) before the test.</p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Check you are ready: free practice test</a></p>
+<p class="small">This page is general information, not immigration advice. We are not the government and we do not take bookings. The test is booked only on GOV.UK.</p>
+<h2>The price</h2>
+<p>GOV.UK says: "You must book your test online at least 3 days in advance. It costs £50."</p>
+<p>GOV.UK gives one price. Its guide lists no cheaper price for a second try, for people over a certain age or for any test centre.</p>
+<h2>How you pay</h2>
+<p>You pay when you book. GOV.UK says you need all of the following to book a test:</p>
+<ul>
+<li>"email address"</li>
+<li>"debit or credit card"</li>
+<li>"an accepted form of ID"</li>
+</ul>
+<p>GOV.UK also says: "This is the only official government service for booking the Life in the UK Test." If another website asks you for more than £50 to book the test for you, that is not GOV.UK's price. <a href="../how-to-book-the-life-in-the-uk-test/">How to book, step by step</a>.</p>
+<h2>What it costs if you fail</h2>
+<p>GOV.UK says: "You can rebook the test as many times as you need. You'll have to pay each time."</p>
+<div class="scroll"><table>
+<tr><th>Tries</th><th>What you have paid (our sum, at £50 a booking)</th></tr>
+<tr><td>1</td><td>£50</td></tr>
+<tr><td>2</td><td>£100</td></tr>
+<tr><td>3</td><td>£150</td></tr>
+<tr><td>4</td><td>£200</td></tr>
+</table></div>
+<p>You must score 75% or more to pass. <a href="../life-in-the-uk-test-pass-mark/">Pass mark and number of questions</a> · <a href="../what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
+<h2>Do not pay twice: practise first</h2>
+<p>The cheapest test is the one you pass first time. Our free tests have 24 questions and a 45 minute timer, like the real one. If you are not passing them comfortably, you are not ready to spend £50.</p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Take a free practice test</a></p>
+{pack_box("../")}
+<h2>When you get the £50 back</h2>
+<div class="scroll"><table>
+<tr><th>What happened</th><th>What GOV.UK says</th></tr>
+<tr><td>You cancel at least 3 days before</td><td>"You'll get a refund if you cancel your test at least 3 days (72 hours) before you're due to take the test."</td></tr>
+<tr><td>You cancel or move the test within 3 days</td><td>"You will not get a refund if you cancel or rearrange within 3 days of your test."</td></tr>
+<tr><td>The test centre cancels</td><td>"You can ask for a refund if the test centre cancels the test."</td></tr>
+<tr><td>Wrong ID, or you refuse the photo</td><td>"You will not be able to take the test and you will not get a refund if you do not bring the correct ID or if you refuse to have your photo taken."</td></tr>
+<tr><td>You were ill or late</td><td>Both are on GOV.UK's list of cases where you cannot ask for a refund.</td></tr>
+<tr><td>You failed</td><td>GOV.UK lists no refund for failing. It says you pay each time you rebook.</td></tr>
+</table></div>
+<h3>How the refund reaches you</h3>
+<p>For a test you cancelled in time, GOV.UK says: "the £50 fee will be refunded to the card you used to book the test. You do not need to contact UK Visas and Immigration." You cancel by signing in to your Life in the UK account, choosing "Confirmed tests" and then "Cancel tests".</p>
+<p>For a refund you have to ask for, GOV.UK says: "You must ask for a refund within 3 months of the test date." You ask PSI, the company named on GOV.UK's page. Its contact details are on <a href="{GOV}/cancellations-refunds-complaints" rel="noopener">GOV.UK's page on cancellations, refunds and complaints</a>.</p>
+<h2>Other costs to plan for</h2>
+<ul>
+<li><b>The handbook.</b> GOV.UK says you are only tested on the official Guide for New Residents, which you buy separately. <a href="../life-in-the-uk-test-book/">Which book you need</a>.</li>
+<li><b>The application itself.</b> The fee to apply for citizenship or to settle is separate from the test fee and much larger. <a href="../british-citizenship-cost/">What British citizenship costs in total</a>.</li>
+<li><b>Getting there.</b> GOV.UK says there are over 30 test centres in the UK and you choose one when you book. <a href="../life-in-the-uk-test-centres/">Test centres: how to find and choose one</a>.</li>
+</ul>
+<h2>What the official pages do not say</h2>
+<ul>
+<li>GOV.UK's guide does not say how many days a refund takes to reach your card.</li>
+<li>It lists no reduced fee and no fee waiver for the test.</li>
+<li>It does not say whether the price will change. On {FEE_DAY} it said £50.</li>
+</ul>
+<h2>Common questions</h2>
+""" + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in fee_faq) + f"""
+<p><a href="../how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="../what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="../who-needs-to-take-the-life-in-the-uk-test/">Who needs the test, and who does not</a></p>
+<h2 id="sources">Official pages this guide is based on</h2>
+<p>Read on {FEE_DAY}.</p>
+<ul>
+<li><a href="{GOV}" rel="noopener">Life in the UK Test: book the test, GOV.UK</a> (the £50 fee, booking 3 days ahead, what you need to book)</li>
+<li><a href="{GOV}/what-happens-test" rel="noopener">What happens at the test, GOV.UK</a> (the pass mark, no refund for the wrong ID, paying each time you rebook)</li>
+<li><a href="{GOV}/cancellations-refunds-complaints" rel="noopener">Cancellations, refunds and complaints, GOV.UK</a> (when you get a refund, when you cannot ask for one, the 3 month limit)</li>
+</ul>"""
+    page("life-in-the-uk-test-fee/", "Life in the UK Test Fee: £50, how you pay, retakes and refunds | Life UK Coach",
+         "The Life in the UK test costs £50 each time you book. How you pay, what a second try costs, and when GOV.UK says you get a refund and when you do not.", body, head=fee_head)
+
+    # ----- British citizenship requirements (added 3 Dec 2026, from five GOV.UK pages read that day) -----
+    REQ_DAY = "3 December 2026"
+    REQ_ILR = "https://www.gov.uk/apply-citizenship-indefinite-leave-to-remain"
+    REQ_SPOUSE = "https://www.gov.uk/apply-citizenship-spouse"
+    req_faq = [
+        ("What are the requirements for British citizenship?", f"For an adult with indefinite leave to remain or settled status, GOV.UK lists: 5 years living in the UK, 12 months with that status, being over 18, proving your knowledge of English, Welsh or Scottish Gaelic, having passed the Life in the UK test, intending to continue living in the UK and being of good character. Read on {REQ_DAY}."),
+        ("How long must I live in the UK before I can apply?", "GOV.UK says you can apply if you have lived in the UK for 5 years and have had indefinite leave to remain, settled status or indefinite leave to enter for 12 months. If you are married to, or in a civil partnership with, a British citizen it says at least 3 years."),
+        ("How many days can I spend outside the UK?", "On the 5 year route GOV.UK gives a limit of 450 days outside the UK during the 5 years before your application and 90 days in the last 12 months. On the route for the husband, wife or civil partner of a British citizen it gives 270 days during the 3 years and 90 days in the last 12 months."),
+        ("Do I need the Life in the UK test for citizenship?", "Yes, for most adults. Both of GOV.UK's main routes list having passed the Life in the UK test. GOV.UK's guide to the test says you do not take it if you are under 18, 65 or over, have passed it before, or have a long-term physical or mental condition."),
+        ("Do I need an English test as well?", "They are separate requirements. GOV.UK says you can prove your English with a qualification at B1, B2, C1 or C2 level, or a degree taught or researched in English. People aged 65 or over, people with a long-term condition and citizens of some countries do not have to."),
+        ("How much does it cost to apply?", f"On {REQ_DAY} GOV.UK said: \"It costs £1,839 (£1,709 to apply and a £130 citizenship ceremony fee).\" The Life in the UK test is £50 for each booking on top."),
+    ]
+    req_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+              "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in req_faq]}
+    req_head = '<script type="application/ld+json">' + json.dumps(req_ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+    body = f"""<h1>British citizenship requirements: the full list, and the one you can practise for today</h1>
+<p class="lead">What GOV.UK says an adult must show to become a British citizen: how long you have lived here, days abroad, English, the Life in the UK test and good character. Read on GOV.UK on {REQ_DAY}.</p>
+<p class="note"><b>The short answer.</b> Most adults need 5 years living in the UK, 12 months with indefinite leave to remain or settled status, proof of English, a pass in the Life in the UK test and good character. If you are married to a British citizen it is 3 years and you do not wait the 12 months.</p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Start on the test now: free practice test</a></p>
+<p class="small">This page is general information, not immigration advice. We are not the government. Your own case may be different: check GOV.UK or a regulated immigration adviser before you apply, because the application fee is not small.</p>
+<h2>The two main routes for adults, side by side</h2>
+<div class="scroll"><table>
+<tr><th>Requirement</th><th>You have indefinite leave to remain or settled status</th><th>You are married to, or the civil partner of, a British citizen</th></tr>
+<tr><td>Age</td><td>Over 18</td><td>18 or over</td></tr>
+<tr><td>Time living in the UK</td><td>5 years</td><td>At least 3 years before the date of your application</td></tr>
+<tr><td>Time since settling</td><td>12 months with indefinite leave to remain, settled status or indefinite leave to enter</td><td>GOV.UK says: "You do not need to wait 12 months to apply if you're married to a British citizen."</td></tr>
+<tr><td>Where you were at the start</td><td>In the UK exactly 5 years before the day the Home Office receives your application</td><td>In the UK exactly 3 years before that day</td></tr>
+<tr><td>Most days outside the UK, whole period</td><td>450 days in the 5 years</td><td>270 days in the 3 years</td></tr>
+<tr><td>Most days outside the UK, last 12 months</td><td>90 days</td><td>90 days</td></tr>
+<tr><td>English</td><td>"prove your knowledge of English, Welsh or Scottish Gaelic"</td><td>The same</td></tr>
+<tr><td>Life in the UK test</td><td>"have passed the life in the UK test"</td><td>"show you've passed the life in the UK test"</td></tr>
+<tr><td>Character</td><td>"be of good character"</td><td>"be of good character"</td></tr>
+<tr><td>Fee</td><td>£1,839</td><td>£1,839</td></tr>
+</table></div>
+<p>The 5 year route also lists that you "intend to continue living in the UK". Both pages say: "You also should not have broken any UK immigration laws."</p>
+<h2>1. Time in the UK</h2>
+<p>GOV.UK says: "You can apply for citizenship if you've lived in the UK for 5 years and have had one of the following for 12 months": indefinite leave to remain, settled status or indefinite leave to enter.</p>
+<p>You must also "prove you were in the UK exactly 5 years before the day the Home Office receives your application". So the day you send the application matters. If you were abroad on that date 5 years ago, pick another day to apply.</p>
+<h2>2. Days outside the UK</h2>
+<p>GOV.UK's limits on the 5 year route are "more than 450 days outside the UK during the 5 years before your application" and "more than 90 days outside the UK in the last 12 months". On the route for a husband, wife or civil partner the first figure is 270 days during the 3 years.</p>
+<p>Count your trips from your passport stamps and tickets before you pay. GOV.UK's pages do not say here what happens if you are a few days over.</p>
+<h2>3. English</h2>
+<p>GOV.UK says you can prove your knowledge of English by having "an English qualification at B1, B2, C1 or C2 level" or "a degree taught or researched in English". It warns: "Your citizenship or settlement application will be refused if you send the wrong qualifications."</p>
+<p>You do not have to prove it if you are "aged 65 or over" or "unable to, because of a long-term physical or mental condition". Citizens of some countries do not have to either: GOV.UK's list includes Australia, Canada, New Zealand, the USA and, for citizenship only, Ireland. <a href="https://www.gov.uk/english-language/exemptions" rel="noopener">The full list is on GOV.UK</a>.</p>
+<h2>4. The Life in the UK test</h2>
+<p>This is the requirement you can get out of the way first, and the one you can practise for at home. It is 24 questions in 45 minutes, you need 75% to pass, and it costs £50 each time you book. GOV.UK gives no end date for a pass, so you can take it months before you apply.</p>
+<p>English and the test are separate lines on GOV.UK's list. Passing one does not count for the other. <a href="../who-needs-to-take-the-life-in-the-uk-test/">Who needs the test, and who does not</a> · <a href="../british-citizenship-test/">The British citizenship test, in short</a></p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Take a free practice test</a></p>
+{pack_box("../")}
+<h2>5. Good character</h2>
+<p>Both routes list "be of good character", and both say you "should not have broken any UK immigration laws". The page for people with indefinite leave adds: "If you have indefinite leave to enter or remain, the Home Office will not usually check if you broke any immigration laws before then."</p>
+<p>The pages we read do not set out what counts as good character. The Home Office publishes separate guidance on it. If you have a conviction, a caution, unpaid tax or a past problem with your visa, get advice before you pay the fee.</p>
+<h2>6. The fee, and the ceremony</h2>
+<p>GOV.UK says: "It costs £1,839 (£1,709 to apply and a £130 citizenship ceremony fee)." <a href="../british-citizenship-cost/">Every cost added up in one table</a>.</p>
+<p>After a yes you go to a citizenship ceremony. GOV.UK says: "You must attend a citizenship ceremony within 3 months of receiving your invitation from the Home Office."</p>
+<h2>Other ways to become British</h2>
+<p>GOV.UK's "Check if you can become a British citizen" page lists other routes, each with its own rules: being born in the UK (which does not give citizenship by itself), having a British parent, being an Irish citizen who has lived in the UK for 5 years, having settled or pre-settled status under the EU Settlement Scheme, the Windrush Scheme, and several more. Children are registered, not naturalised, and the rules above are for adults.</p>
+<h2>A checklist before you apply</h2>
+<ol>
+<li>Find the date you got indefinite leave to remain or settled status, and add 12 months (unless you are married to a British citizen).</li>
+<li>Check where you were exactly 5 years (or 3 years) before the day you plan to apply.</li>
+<li>Add up your days outside the UK for the whole period and for the last 12 months.</li>
+<li>Find your English certificate or degree, or check you are on the list of people who do not need one.</li>
+<li>Pass the Life in the UK test and keep the unique reference number. <a href="../life-in-the-uk-test-result/">Your result, and how long a pass lasts</a>.</li>
+<li>Have the fee ready.</li>
+</ol>
+<h2>What the official pages do not say</h2>
+<ul>
+<li>The pages we read do not define good character.</li>
+<li>They do not say what happens if your days abroad are slightly over a limit.</li>
+<li>They do not promise how long a decision takes for any one person.</li>
+</ul>
+<h2>Common questions</h2>
+""" + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in req_faq) + f"""
+<p><a href="../british-citizenship-cost/">What British citizenship costs in total</a> · <a href="../how-to-book-the-life-in-the-uk-test/">How to book the test</a> · <a href="../life-in-the-uk-test-for-ilr/">The test for indefinite leave to remain (ILR)</a></p>
+<h2 id="sources">Official pages this guide is based on</h2>
+<p>Read on {REQ_DAY}.</p>
+<ul>
+<li><a href="{REQ_ILR}" rel="noopener">Apply for citizenship if you have indefinite leave to remain or 'settled status', GOV.UK</a> (5 years, 12 months, the list of what you must also do, 450 and 90 days, the fee)</li>
+<li><a href="{REQ_SPOUSE}" rel="noopener">Apply for citizenship if your spouse is a British citizen, GOV.UK</a> (3 years, 270 and 90 days)</li>
+<li><a href="https://www.gov.uk/british-citizenship" rel="noopener">Check if you can become a British citizen, GOV.UK</a> (the other routes)</li>
+<li><a href="https://www.gov.uk/english-language" rel="noopener">Prove your knowledge of English for citizenship and settling, GOV.UK</a>, with its page on exemptions</li>
+<li><a href="https://www.gov.uk/citizenship-ceremonies" rel="noopener">Citizenship ceremonies, GOV.UK</a> (the 3 month limit)</li>
+<li><a href="{GOV}" rel="noopener">Life in the UK Test, GOV.UK</a> (the test in numbers and who does not take it, read earlier the same day)</li>
+</ul>"""
+    page("british-citizenship-requirements/", "British Citizenship Requirements: the full list for 2027 | Life UK Coach",
+         "British citizenship requirements for adults: 5 years in the UK (3 if married to a British citizen), days abroad, English, the Life in the UK test and good character.", body, head=req_head)
 
     # ----- Pass Pack sales page -----
     seller = SHOPCFG.get("_seller") or {}

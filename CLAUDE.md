@@ -21,6 +21,7 @@ The owner replaced the project instructions on the evening of 1 Dec 2026 and ask
    - This replaces the daily review's rule of 1 Dec 2026 ("no new guide pages until the 7 December review") for pages that lead to a pack. Pages that lead nowhere near a sale still wait.
 5. **Money.**
    - **Free first, and the lab capital where it adds value (changed 2 Dec 2026).** Prefer what is free or already in place: GitHub Pages, GitHub Actions, Cloudflare's free plan, the existing Stripe pay links. A cost for a new or a live venture (an address, a book the facts must be checked against, a tool) may come from the lab capital when its whole price fits the pot in `tools/capital-plan.json`, under the rules in "Lab capital": one `needs_input` item for each purchase, he pays, and it goes into the ledger only when he says it is paid. No new Etsy store (Etsy's own rules on AI-made goods rule it out).
+   - **The Reinvestment card (his words, 3 Dec 2026, 18:57 UTC).** He has a Monzo Business virtual card called "Reinvestment", tied to a pot that 10% is swept into. Three hard rules before any purchase with it: **lab costs only** (addresses, API credits, hosting and tools); **more than £20.00 in one payment needs his yes first**; **never more than the pot holds** (and nothing at all while the balance in `spend_log.json` is not known). Every payment is logged in `spend_log.json` as well as the ledger. **The lab never types, stores or writes the card's number, expiry date or security code anywhere: he types them himself at the checkout.** Run `node tools/spend-log.mjs --can <price>` first. The full rules are in `.claude/rules/money.md`, "Reinvestment card".
    - **The lab capital is still tracked, and the ledger is the true figure.** The project instructions name £487.40 as the baseline (he changed it from £491.60 at 22:08 UTC on 1 Dec 2026, to match the ledger after hostrulescheck.co.uk was bought for £4.20). Always read it from `node tools/money.mjs --check`, never from a remembered number.
    - **What the capital may be spent on (the lab's reading, changed 2 Dec 2026):** paid advert tests inside the guard rails below, keeping what already exists (the addresses renew each December), and starting or improving a venture under the freedom rule. No single purchase over £50.
    - **10p of every £1 of net profit goes back into the lab capital, and the other 90p is the owner's net profit.** `tools/money.mjs` already works out the 10p (`capital.reinvested_gbp`). The older growth budget (10% of all money received) is not in the new instructions: it is still worked out and shown, at £0.00, and nothing is spent from it until he says whether he wants it kept.
@@ -49,6 +50,7 @@ Code, site builds and the state files are always done in Anthropic's cloud, thro
 | Runs of Claude started by a script | `claude-runs.json`, written by `tools/claude-run.sh` (JSON out, 5 turns at most, tools that only read) |
 | Phone dashboard pages | `index.html`, `app.js` in this repository, live at https://sterlingcalc.github.io/autonomous-venture-dashboard/ |
 | Every pound in and out | `ledger.json` in this repository (see "Money ledger and the Tax & Profit screen") |
+| Every payment made with the owner's Reinvestment card | `spend_log.json`, checked by `tools/spend-log.mjs` (see "Reinvestment card"). Never any card details |
 | How the owner's £500 of lab capital is shared out | `tools/capital-plan.json` (see "Lab capital") |
 | Steps written out for the owner | the `owner-steps/` folder, one plain-English page for each job that needs his sign-in or card |
 | Tax pot assumptions and the sums | `tools/money.config.json` and `tools/money.mjs`, which writes the `money` block of `data.json` |
@@ -70,7 +72,7 @@ This file holds only what every run needs. The rules for one site or one tool we
 
 | Before you... | Read |
 | --- | --- |
-| spend anything, add a ledger line, touch the tax pot, growth budget or lab capital | `money.md` ("Money ledger and the Tax & Profit screen", "Growth budget", "Lab capital") |
+| spend anything, add a ledger line, touch the tax pot, growth budget or lab capital, or buy with the Reinvestment card | `money.md` ("Money ledger and the Tax & Profit screen", "Growth budget", "Lab capital", "Reinvestment card") |
 | change what a site sells, a price, a pay link, a pack or the buying path check | `paid-packs.md` ("Paid packs") |
 | link a Stripe account or change the sales check | `sales-sync.md` ("Sales figures on the dashboard") |
 | give a site its own address, or change a `404.html` or `robots.txt` | `own-addresses.md` ("Own website addresses") |
@@ -87,17 +89,18 @@ A new site gets its own rule file there, with the site's folder and build script
 
 ## Checks to run before finishing (the commands)
 
-`.claude/settings.json` runs the first three by itself when a session is about to finish (`.claude/hooks/verify.sh`, a few seconds). Run the rest when the files they cover changed.
+`.claude/settings.json` runs the first four by itself when a session is about to finish (`.claude/hooks/verify.sh`, a few seconds). Run the rest when the files they cover changed.
 
 | Command | When |
 | --- | --- |
 | `node tools/money.mjs --check` | every run (reads only) |
+| `node tools/spend-log.mjs` (and `--can <price>` before buying) | every run, and before any purchase with the Reinvestment card (reads only) |
 | `node tools/check-links.mjs --inside-only` | after adding or changing a page on any site |
 | `python3 tools/build_lab_site.py --check` | after changing a business, a pack, a price or an address |
 | `node tools/ventures.mjs` then `node tools/ventures.mjs --check` | after adding a business or changing its name, status or address (a new one needs a line in `tools/ventures.config.json`) |
 | `node tools/venture-health.mjs` | to see whether every live business is up and whole (the `Venture health check and traffic` workflow runs it at 06:10 and 18:10 UTC) |
 | `python3 tools/build_<site>.py` then proofread a changed page as plain text | after changing a site's facts or build script |
-| `node --test tools/money.test.mjs tools/notify.test.mjs tools/page-views.test.mjs tools/check-links.test.mjs tools/sync-sales.test.mjs` | after changing the script each test covers |
+| `node --test tools/money.test.mjs tools/notify.test.mjs tools/page-views.test.mjs tools/check-links.test.mjs tools/sync-sales.test.mjs tools/spend-log.test.mjs` | after changing the script each test covers |
 | `node --test scripts/ask-human.test.mjs workers/arthur/src/index.test.mjs` | after changing `scripts/ask-human.mjs` or Arthur's server |
 | `NODE_PATH=$(npm root -g) node tools/arthur.browser-check.cjs` | after changing `arthur.js`, `sw.js` or the Arthur card |
 | `python3 tools/books.test.py` | after changing `tools/books.py` or its settings |
@@ -108,7 +111,7 @@ A new site gets its own rule file there, with the site's folder and build script
 **Done means all of these, and a task is not finished until they are true** (for `/goal`, `/loop` and every run; each is a command that exits 0, or a fact that can be read):
 
 1. Every command in the table above that covers a file you changed exits 0.
-2. `bash .claude/hooks/verify.sh < /dev/null` exits 0 (money, links between our own pages, the lab site and the list of businesses).
+2. `bash .claude/hooks/verify.sh < /dev/null` exits 0 (money, the Reinvestment card log, links between our own pages, the lab site and the list of businesses).
 3. For a site change: `bash .claude/skills/venture-audit/audit.sh <site>` ends with "All checks passed" (links, keys, 390 pixel width, contrast).
 4. `git status --short` is empty and the push to `main` (or the pull request) went through.
 5. For a change that must be live: the `Check the live dashboard` run, or `node tools/venture-health.mjs`, passes after the Pages run has finished.

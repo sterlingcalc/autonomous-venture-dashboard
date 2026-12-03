@@ -19,6 +19,7 @@ $(printf '%s' "$out" | tail -n 15)"
   fi
 }
 run "Money check"       node tools/money.mjs --check
+run "Reinvestment card spend log" node tools/spend-log.mjs
 run "Links between our own pages" node tools/check-links.mjs --inside-only
 run "Lab site in step"  python3 tools/build_lab_site.py --check
 run "List of businesses in step" node tools/ventures.mjs --check

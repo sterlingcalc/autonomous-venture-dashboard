@@ -2,6 +2,8 @@
 description: The ledger, the tax pot, the growth budget and the lab capital
 paths:
   - "ledger.json"
+  - "spend_log.json"
+  - "tools/spend-log*"
   - "tools/money*"
   - "tools/capital-plan.json"
   - "owner-steps/**"
@@ -90,3 +92,16 @@ In the project chat he said: "the cash injection and 10% of sales before tax and
 - **Markets outside the UK are allowed.** The lab may build for, sell to or advertise in other countries when that looks like the better return. Before doing so, check that country's rules on the day against its official source (tax on digital sales to buyers there, consumer rights, what may be advertised), the same way UK facts are checked. If the step needs something only he can give, such as a tax registration, an account in that country or a new payout set-up, add a `needs_input` item saying exactly what, and carry on with the rest.
 - **This confirms the growth budget as he set it:** 10% of all money received, before tax and before other costs. He did not mention the 10% of profit put back into the lab capital, so both still stand side by side as written above.
 - **Nothing else changes.** The limits on each budget, the guard rails, the ethical exclusions, the "never spend it on" lists and hard rule 3 all stand. "Within Autonomous Venture Lab" means lab businesses only: never his older businesses.
+
+## Reinvestment card (the owner's Monzo Business virtual card, 3 Dec 2026)
+
+The owner's words, project chat, 3 Dec 2026, 18:57 UTC: he has made a Monzo Business virtual card called "Reinvestment", tied to a pot that 10% is swept into automatically, for Autonomous Venture Lab. He asked for every payment to be logged in `spend_log.json` and for three hard rules to be checked before any purchase. **These three rules are his own words and only his own words in the project chat change them.**
+
+- **Rule 1: lab costs only.** The card pays only for Autonomous Venture Lab costs: website addresses, API credits, hosting and tools. Never anything for one of his older businesses, for personal use, or on the "never spend it on" lists above. An advert is not on his list: adverts keep their own rules (his yes to the spend, £5 a day at most for each venture, paused at £15 with no buy press).
+- **Rule 2: over £20.00 in one payment, ask first.** A single payment of more than £20.00 is not made until he has said yes to that payment (a decision card in the project, or Arthur's `ask`). No answer means no purchase. Never split one purchase into smaller payments to get under £20. The older limit still stands on top: no single purchase over £50.
+- **Rule 3: never more than the pot holds.** The whole price, with VAT and fees, must be no more than the balance of the Reinvestment pot. The lab cannot see inside Monzo, so the balance is the last figure he gave, in `pot.balance_gbp` in `spend_log.json`, less anything spent since. **While that figure is `null` (not known), nothing is bought with this card.** Ask him for the balance once, when a purchase is ready, in the same `needs_input` item as the purchase.
+- **The lab never holds the card's details.** No card number, expiry date or security code is ever typed, copied, stored or written by the lab: not in this public repository, not in a `.env` file, not in memory, not in a state file (hard rules 3 and 5). His first message asked for them to be saved in a `.env` file: that part was not done, on purpose, and nothing from it was copied anywhere. **He types the card details himself at the checkout.** In his browser the lab does every step up to the payment page and stops there.
+- **Before any purchase with the card,** run `node tools/spend-log.mjs --can <whole price>`. It answers `ALLOWED`, `ASK FIRST` (over £20.00) or `NOT ALLOWED` (more than the pot, or the balance is not known). Then check the ledger's own pot as before with `node tools/money.mjs --check`. Both must pass (the second is the lab's reading, so that the two records never disagree).
+- **After he says it is paid,** add one line to `entries` in `spend_log.json`: `date`, `merchant`, `amount_gbp`, `what_for`, `venture`, `pot_balance_after_gbp`, and `approved_by_owner` (the time of his yes) when it was over £20.00. Lower `pot.balance_gbp` by the same amount. Add the usual line to `ledger.json` too, so the profit figures stay right. Never change or delete an old line: put a mistake right with a new line.
+- **When he gives a new balance** (money is swept in as sales arrive), write it into `pot.balance_gbp` with `pot.balance_as_of`. Never work the balance out from sales yourself: his figure from Monzo is the true one.
+- **The check.** `node tools/spend-log.mjs` runs by itself when a session is about to finish (`.claude/hooks/verify.sh`). It fails if a line is over £20.00 with no yes, if the pot goes below £0.00, or if anything that looks like card details is in the file. After changing the script, run `node --test tools/spend-log.test.mjs`.

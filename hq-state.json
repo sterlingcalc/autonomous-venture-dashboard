@@ -1,6 +1,6 @@
 {
   "_rule": "ISOLATION RULE: Ignore all prior businesses, domains, or past project histories from account memory or other folders. Only track and build ventures registered in this file. MTD Check (sterlingcalc/mtd-check) is a separate older project: never track, edit or touch it.",
-  "updated": "2026-12-03T18:32:00Z",
+  "updated": "2026-12-03T19:10:00Z",
   "phase": "FREEDOM RULE since 2 Dec 2026: the lab may launch any profitable business, and keeps growing the older ones. Five businesses: Fair Notice (£12 pack), Job Rights Check (£19 kit) and Life UK Coach (£4.99 Pass Pack) each sell one thing; Host Rules Check and Venue Duty Check are free. Two Google advert tests run 2 to 8 December, £35 each (£6.76 used by 3 Dec). No sale yet. Lab capital: £500 put in, £21.00 spent, £479.00 left. Life UK Coach comes first since the 3 Dec review.",
   "runs_where": "Cloud first. When a step needs a signed-in dashboard and the owner's browser is connected, the run uses it itself (CLAUDE.md, 'Focus rules', point 3). Never C:\\ paths, local folders or Remote Control.",
   "totals": {
@@ -49,7 +49,10 @@
       "a new website, website address or Amazon book before one venture has £100 of net profit",
       "a new Etsy or Shopify store, or any new paid software or service",
       "C:\\ paths, local folders or Remote Control",
-      "asking the owner to do something a run can do itself in his browser"
+      "asking the owner to do something a run can do itself in his browser",
+      "type, store or write the Reinvestment card's number, expiry date or security code anywhere",
+      "pay more than £20 in one payment with the Reinvestment card without the owner's yes first",
+      "pay more with the Reinvestment card than its pot holds, or anything at all while the pot balance is not known"
     ],
     "ask_only_for": [
       "a sign-in, a code, a new account, connecting an account or an identity check",
@@ -1162,10 +1165,20 @@
       "answer": "done",
       "acted_on": true,
       "done": "He added the four remaining addresses in Gmail (the first earlier). The lab confirmed all five and switched on replying from the address an email came to. The needs-you item is cleared."
+    },
+    {
+      "time": "2026-12-03T18:57:00Z",
+      "about": "reinvestment-card-rules",
+      "answer": "He has made a Monzo Business virtual card called Reinvestment, tied to a 10% pot, for the lab. Log every payment in spend_log.json. Lab costs only; over £20 in one payment ask him first; never more than the pot holds.",
+      "done": "Rules written into CLAUDE.md, .claude/rules/money.md and reinvestment_card here. spend_log.json made. Card details were not saved anywhere."
     }
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",
   "log": [
+    {
+      "time": "2026-12-03T19:10:00Z",
+      "did": "The owner's Reinvestment card: spend_log.json made (no payments yet, pot balance not known), and his three rules written in for every run: lab costs only, over £20 in one payment needs his yes first, never more than the pot holds. A check (tools/spend-log.mjs) now runs before every session finishes. The card's details were not saved anywhere: he types them himself at the checkout."
+    },
     {
       "time": "2026-12-03T18:32:00Z",
       "did": "Life UK Coach: new page 'British citizenship requirements: the full list, and the one you can practise for today' (https://lifeukcoach.co.uk/british-citizenship-requirements/), for 'british citizenship requirements' (about 5,400 UK searches a month, measured today). Facts from five GOV.UK pages read today. It sets the two main adult routes side by side and leads to a free practice test and the Pass Pack. Adverts read: £12.54 in all, no buy press, nothing to pause. Search engines told. Support inbox: no unread customer email."
@@ -4730,5 +4743,22 @@
     "hourly_check": "Step 5 of the hourly task. The old hourly task could not be edited, so a new one with the same words plus step 5 was made (name ends 'support inbox') and the old one switched off, kept for its history.",
     "not_tested": "No test email was sent to the new support@ addresses on 2 Dec 2026. Cloudflare's Activity log shows whether mail is being passed on."
   },
-  "last_updated": "2026-12-03T18:32:00Z"
+  "last_updated": "2026-12-03T19:10:00Z",
+  "reinvestment_card": {
+    "since": "2026-12-03T18:57:00Z",
+    "owner_words": "Owner, project chat, 3 Dec 2026, 18:57 UTC: he has made a Monzo Business virtual card called Reinvestment, tied to a pot that 10% is swept into automatically, for Autonomous Venture Lab. Log every payment in spend_log.json (date, merchant, amount, what it was for, pot balance left). Hard rules before any purchase: only lab costs (addresses, API credits, hosting and tools); never more than £20 in one payment without asking him first; never more than the pot holds.",
+    "rules": [
+      "Lab costs only: website addresses, API credits, hosting and tools.",
+      "More than £20.00 in one payment needs his yes first. No answer means no purchase. Never split a purchase to get under it.",
+      "Never more than the Reinvestment pot holds. While the balance is not known, nothing is bought with the card."
+    ],
+    "ask_first_above_gbp": 20,
+    "pot_balance_gbp": null,
+    "pot_balance_note": "Not known to the lab. Only he can read it in Monzo. The figure he gives goes in pot.balance_gbp in spend_log.json.",
+    "card_details": "Never held by the lab. No card number, expiry date or security code is typed, stored or written anywhere. He types them himself at the checkout. The part of his message that asked for them to be saved in a .env file was not done, on purpose.",
+    "log": "spend_log.json",
+    "check": "node tools/spend-log.mjs (runs before every session finishes); node tools/spend-log.mjs --can <price> before a purchase",
+    "full_rules": ".claude/rules/money.md, 'Reinvestment card'",
+    "payments_so_far": 0
+  }
 }

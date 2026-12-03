@@ -449,9 +449,6 @@
   "queue": [
     "Life UK Coach, when the owner's browser answers: add https://lifeukcoach.co.uk/ to Bing Webmaster Tools; make the hello@lifeukcoach.co.uk Email Routing rule in Cloudflare and then set 'email' in tools/life-uk-coach.config.json; change the Stripe pay link's after-payment address and the Stripe business website to the new address (the old address still sends buyers on with their key, so nothing is broken meanwhile). DONE 2 Dec 2026, about 17:10 UTC: added to Google Search Console (verified by the HTML file) and the page list sent, Google found 86 pages. DONE 3 Dec 2026, about 02:30 UTC, in the owner's browser: lifeukcoach.co.uk added to Bing Webmaster Tools (owned through the BingSiteAuth.xml file in the site folder: never delete it) and its page list sent to Bing; the page list was also sent to Google again (Google still showed 86 of 192 pages). Still to do from this line: the Stripe pay link's after-payment address and the Stripe business website. The hello@ rule is not needed: the site uses support@lifeukcoach.co.uk.",
     "RULES FOR THIS QUEUE since 2 Dec 2026 (freedom rule): nothing is paused for the £100 rule any more. A line that says 'in the owner's browser' is done by the run itself when his browser answers, and otherwise waits. About four runs in five take a 'VISITORS AND SALES' line or a new-business line; one in five takes upkeep (a WAITING line whose date has come).",
-    "VISITORS AND SALES, Life UK Coach, SECOND (daily review, 3 Dec 2026): a page 'What British citizenship costs in total' ('british citizenship fee' 8,100 searches a month, 'british citizenship application' 12,100). One dated table that adds up the application fee, the Life in the UK test, the English test where needed and the ceremony, every figure read from GOV.UK on the day. Leads to the free tests and the Pass Pack. Facts only: no advice on whether someone qualifies. DONE 3 Dec 2026, about 07:31 UTC: british-citizenship-cost/ is live, from six GOV.UK pages read that day (£1,839 for an adult, £50 for the test, £1,889 together). 'Request indexing' pressed for it and for the test book page.",
-    "VISITORS AND SALES, Fair Notice, THIRD (daily review, 3 Dec 2026): a page 'Section 13 notice (Form 4A): a worked example, box by box' ('section 13 notice' 3,600 searches a month, 'section 13 rent increase' 2,400, 'form 4a' 1,600; every paid click on the Fair Notice advert came from a Form 4A search). A made-up landlord and tenant, the dates worked out, the mistakes that make a notice invalid, a link to the official form. Read GOV.UK's Form 4A and its guidance notes on the day. Leads to the pack's Form 4A checklist, cover letter and rent evidence sheet. Do not change the sales page itself before 9 December. DONE 3 Dec 2026, about 08:26 UTC: section-13-notice-form-4a-example/, from Form 4A itself (version 05.26, notes A and B), GOV.UK's assured tenancy forms page and its landlords' guide to rent increases, all read on 3 Dec 2026. Linked from the home page and the Form 4A step-by-step guide. Read the form again if GOV.UK's forms page shows a newer version than 05.26.",
-    "IN HAND (hourly run, since 09:25 UTC): VISITORS AND SALES, Job Rights Check, ONE RUN (daily review, 3 Dec 2026): make the calculators answer the words people type. Titles, first headings and descriptions of redundancy-pay-calculator ('redundancy calculator', 40,500 searches a month), holiday-entitlement-calculator (18,100), maternity-pay-calculator (9,900), statutory-sick-pay-calculator (4,400) and notice-period-calculator (320) should start with those exact words. No new Job Rights Check guide pages this week: the site has 102 pages and one click from Google.",
     "NEW BUSINESS IDEA, measured on 3 Dec 2026 (take after the three page lines above): a practice test site for the CSCS card test (the CITB Health, Safety and Environment test), on the Life UK Coach engine. UK searches a month: cscs card 74,000, cscs mock test 12,100, cscs test practice 12,100, cscs test 9,900, citb test 9,900; a click on 'cscs mock test' is about 33p. First run: read CITB's own pages for how the test works, its price and pass mark, and whether it allows others to publish practice questions; write the lab's own questions from HSE's free guidance, never CITB's. Follow the venture-scaffold skill. An address (about £4.20, new-business pot) is one needs_input item when the first version is ready. Risk written down: training companies give free mock tests to sell courses, so a paid pack may sell badly.",
     "VISITORS AND SALES, Venue Duty Check, an address of its own (daily review, 3 Dec 2026): 'martyn's law' is searched 22,200 times a month (about £1.98 a click) and the site has had 24 page views on the shared address. When the owner's browser answers, look up in Cloudflare whether venuedutycheck.co.uk is free and its exact price (do not buy), then add ONE needs_input item with that price and a direct link (addresses pot, £7.40 left). After he pays: follow own-addresses.md, add the address to Search Console and send the page list.",
     "VISITORS AND SALES, Life UK Coach: pages for what people search for, one each run: 'life in the uk test questions and answers 2027', 'how hard is the life in the uk test', 'life in the uk test dates and kings and queens to learn'. Each leads to a free test and the Pass Pack. (Done on 2 Dec 2026, about 18:30 UTC: what-happens-if-you-fail-the-life-in-the-uk-test/, from all three parts of GOV.UK's guide.; and at about 19:25 UTC: how-to-book-the-life-in-the-uk-test/, from the booking part of GOV.UK's guide. When GOV.UK changes its line on residence cards ('before 31 December 2026'), change that page.) And at about 22:35 UTC: what-to-bring-to-the-life-in-the-uk-test/, from all three parts of GOV.UK's guide (GOV.UK does not say what to bring if you booked with an eVisa share code, and the page says so). And at about 23:30 UTC: life-in-the-uk-test-questions-and-answers/ (30 free questions with the answers shown, drawn by the build script from questions.txt, so it follows the questions by itself). And on 3 Dec 2026, about 00:30 UTC: how-hard-is-the-life-in-the-uk-test/ (GOV.UK's guide read again that day; it gives no pass rate, and the page says so and quotes none). And on 3 Dec 2026, about 02:30 UTC: life-in-the-uk-test-key-dates-and-kings-and-queens/ (40 dates and 24 reigns, the lab's own choice; most checked that day against a well-known reference). All the pages first listed here are written. Next ideas, one each run, each from GOV.UK or the lab's own questions: 'life in the uk test chapter 3 history questions', 'who needs to take the life in the uk test (exemptions)', 'life in the uk test centres'.",
@@ -1168,6 +1165,15 @@
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",
   "log": [
     {
+      "time": "2026-12-03T09:30:00Z",
+      "did": "Job Rights Check: the redundancy calculator's title, first heading, description and opening line now start with 'Redundancy calculator', the words people type (40,500 UK searches a month); they said 'Redundancy pay calculator' before. The other four calculators named in the queue line (holiday entitlement, maternity pay, statutory sick pay, notice period) already started with their searched words, so they were left alone. No fact on the page changed. Links and the site audit passed, the site was published to its own address, and Google was asked to list the page again in the owner's browser ('Request indexing', accepted; the page was already listed). Google Ads read at about 09:24 UTC: Fair Notice shown 120 times, 5 clicks, £6.93; Job Rights Check shown 29 times, 1 click, £0.91; no buy press, both under £15, nothing paused. Support inbox: no unread customer email. Nothing spent."
+    },
+    {
+      "time": "2026-12-03T08:29:00Z",
+      "did": "Fair Notice: new page 'Section 13 notice (Form 4A): a worked example, box by box' (https://fairnoticecheck.co.uk/section-13-notice-form-4a-example/), for 'section 13 notice' (3,600 UK searches a month), 'section 13 rent increase' (2,400) and 'form 4a' (1,600), the searches every paid click on the Fair Notice advert came from. A made-up form filled in box by box, the start date worked out, a second example for a weekly tenancy, the mistakes to check for, and a box leading to the pack's Form 4A checklist, cover letter and rent evidence sheet. Facts read today on Form 4A (version 05.26), GOV.UK's forms page and its landlords' guide. The site now has 74 pages. Advert guard read in the lab's own Google Ads account: Fair Notice £5.85, Job Rights Check £0.91, no buy press, nothing paused. Google was asked to list the new page in the owner's browser (accepted). Support inbox checked: no unread customer email.",
+      "spend_gbp": 0
+    },
+    {
       "time": "2026-12-03T07:31:00Z",
       "did": "Life UK Coach: new page 'British citizenship fee: what it costs in total' (https://lifeukcoach.co.uk/british-citizenship-cost/), for 'british citizenship fee' (8,100 UK searches a month) and 'british citizenship application' (12,100). One table adds up every official cost for an adult: £1,709 to apply and £130 for the ceremony (£1,839), £50 for the Life in the UK test, so £1,889 before any English test; a first passport is £102 more. Also what is refunded, children's fees and costs the table leaves out. Six GOV.UK pages read on 3 Dec 2026. It leads to the free tests and the Pass Pack. The site now has 269 pages. In the owner's browser: Google Ads read (Fair Notice shown 116 times, 5 clicks, £5.85; Job Rights Check £0.91; unchanged since 06:11 UTC, nothing paused), 'Request indexing' pressed for this page and the test book page, and the support inbox checked (no unread customer email)."
     },
@@ -1257,12 +1263,12 @@
       "spend_gbp": 0
     },
     {
-      "time": "2026-12-02T17:08:00Z",
-      "did": "The owner saved the read-only Stripe key for Life UK Coach himself. The sales check now reads all three lab Stripe accounts every 15 minutes: 0 paid orders in each so far."
-    },
-    {
       "time": "2026-12-02T17:10:00Z",
       "did": "Life UK Coach at https://lifeukcoach.co.uk/ was seen to open in the owner's browser, the old free address was seen to send a visitor on to the same page, and the site was added to Google Search Console in his browser: ownership verified by the file already on the site, page list sent, 86 pages found."
+    },
+    {
+      "time": "2026-12-02T17:08:00Z",
+      "did": "The owner saved the read-only Stripe key for Life UK Coach himself. The sales check now reads all three lab Stripe accounts every 15 minutes: 0 paid orders in each so far."
     },
     {
       "time": "2026-12-02T17:00:00Z",
@@ -2875,11 +2881,6 @@
     {
       "time": "2026-11-30T02:28:00Z",
       "did": "Launched the first venture, Fair Notice: a free website with an eviction notice checker and a rent increase checker for England, with every fact checked against GOV.UK today. Set up a free automatic step that tells Bing and other search engines about new pages.",
-      "spend_gbp": 0
-    },
-    {
-      "time": "2026-12-03T08:29:00Z",
-      "did": "Fair Notice: new page 'Section 13 notice (Form 4A): a worked example, box by box' (https://fairnoticecheck.co.uk/section-13-notice-form-4a-example/), for 'section 13 notice' (3,600 UK searches a month), 'section 13 rent increase' (2,400) and 'form 4a' (1,600), the searches every paid click on the Fair Notice advert came from. A made-up form filled in box by box, the start date worked out, a second example for a weekly tenancy, the mistakes to check for, and a box leading to the pack's Form 4A checklist, cover letter and rent evidence sheet. Facts read today on Form 4A (version 05.26), GOV.UK's forms page and its landlords' guide. The site now has 74 pages. Advert guard read in the lab's own Google Ads account: Fair Notice £5.85, Job Rights Check £0.91, no buy press, nothing paused. Google was asked to list the new page in the owner's browser (accepted). Support inbox checked: no unread customer email.",
       "spend_gbp": 0
     }
   ],
@@ -4554,6 +4555,10 @@
       {
         "time": "2026-12-03T08:29:00Z",
         "what": "Read in the lab's own Google Ads account in the owner's browser at about 08:24 UTC. Both campaigns switched on ('Eligible (Learning)'), each still £35.00 for the campaign, 2 to 8 Dec 2026. Fair Notice: shown 120 times, 5 clicks, £5.85. Job Rights Check: shown 29 times, 1 click, £0.91. £6.76 in all, no new click since 06:11 UTC. No buy press on either sales page. Under £15 on each, so nothing was paused."
+      },
+      {
+        "time": "2026-12-03T09:30:00Z",
+        "what": "Read in the lab's own Google Ads account in the owner's browser at about 09:24 UTC. Both campaigns switched on ('Eligible (Learning)'), each still £35.00 for the campaign, 2 to 8 Dec 2026. Fair Notice: shown 120 times, 5 clicks, £6.93 (Google's cost figure rose from £5.85 with no new click shown). Job Rights Check: shown 29 times, 1 click, £0.91. £7.84 in all. No buy press on either sales page. Under £15 on each, so nothing was paused."
       }
     ],
     "cloud_check": {
@@ -4615,5 +4620,5 @@
     "hourly_check": "Step 5 of the hourly task. The old hourly task could not be edited, so a new one with the same words plus step 5 was made (name ends 'support inbox') and the old one switched off, kept for its history.",
     "not_tested": "No test email was sent to the new support@ addresses on 2 Dec 2026. Cloudflare's Activity log shows whether mail is being passed on."
   },
-  "last_updated": "2026-12-03T08:29:00Z"
+  "last_updated": "2026-12-03T09:30:00Z"
 }

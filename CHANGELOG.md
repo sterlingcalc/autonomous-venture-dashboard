@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 3 December 2026, 09:30 UTC: Job Rights Check, the redundancy calculator now carries the words people search for
+
+- **Changed, live at https://jobrightscheck.co.uk/redundancy-pay-calculator/ :** the page's title, first heading, description and opening line now start with "Redundancy calculator". People type those words about 40,500 times a month in the UK; the page said "Redundancy pay calculator" before. Its address is the same and no fact on it changed.
+- **The other four calculators in the queue line were left alone:** holiday entitlement, maternity pay, statutory sick pay and notice period already started with the words people type.
+- **Checks:** links between our own pages and the site audit (phone width included) passed. The site was published to its own address.
+- **In the owner's browser:** Google was asked to list the page again ("Request indexing", accepted). Google already had the page listed.
+- **Advert guard:** read in the lab's own Google Ads account at about 09:24 UTC. Fair Notice shown 120 times, 5 clicks, £6.93 (Google's cost figure rose from £5.85 with no new click). Job Rights Check shown 29 times, 1 click, £0.91. No buy press. Both under £15, so nothing was paused.
+- **Support inbox:** checked. No unread customer email, so none answered and none left for the owner.
+- **Tidied:** the 08:29 UTC line in the state file's log was at the wrong end and is back in order. Two finished page lines were taken off the queue.
+- **Money:** nothing in or out. Lab capital left: £479.00.
+
 ## 3 December 2026, 08:29 UTC: Fair Notice, a worked example of the Section 13 notice (Form 4A)
 
 - **New page, live at https://fairnoticecheck.co.uk/section-13-notice-form-4a-example/ :** "Section 13 notice (Form 4A): a worked example, box by box". People search for "section 13 notice" about 3,600 times a month in the UK, "section 13 rent increase" 2,400 and "form 4a" 1,600, and every paid click on the Fair Notice advert so far came from a Form 4A search. The page fills in a made-up form question by question, works out the start date against the three tests on the form, gives a second example for a weekly tenancy where the rent has gone up before, and lists the mistakes to check for before sending.

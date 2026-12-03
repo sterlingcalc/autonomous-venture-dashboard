@@ -2,10 +2,10 @@
   "_what": "Every purchase paid with the owner's Monzo Business virtual card called \"Reinvestment\". One line for each payment, added only after the owner says it is paid. Newest last. The rules are in .claude/rules/money.md, \"Reinvestment card\".",
   "_never": "No card number, expiry date, security code, account number or any part of them goes in this file or anywhere else in this public repository. The lab does not hold the card's details: the owner types them himself at the checkout.",
   "rules": {
-    "set_by": "The owner, project chat, 3 Dec 2026, 18:57 UTC",
+    "set_by": "The owner, project chat, 3 Dec 2026, 18:57 UTC. Limit raised from £20 to £100 by him at 19:24 UTC the same day",
     "only_for": "Autonomous Venture Lab costs: website addresses, API credits, hosting and tools",
-    "ask_first_above_gbp": 20,
-    "ask_first_note": "A single payment of more than £20.00 needs the owner's yes before it is made. The line for it carries approved_by_owner with the time of his yes.",
+    "ask_first_above_gbp": 100,
+    "ask_first_note": "A single payment of £100.00 or less may be made without asking, with a payment method he has already saved on a lab account. More than £100.00 needs his yes before it is made. The line for it carries approved_by_owner with the time of his yes.",
     "never_above_pot_balance": true
   },
   "pot": {
@@ -22,7 +22,7 @@
     "what_for": "a few plain words, and which business it was for",
     "venture": "the business id, or lab for a shared cost",
     "pot_balance_after_gbp": "what the pot had left after this payment",
-    "approved_by_owner": "only when the amount is over £20.00: the time of his yes, like 2026-12-03T19:00:00Z"
+    "approved_by_owner": "only when the amount is over £100.00: the time of his yes, like 2026-12-03T19:00:00Z"
   },
   "entries": []
 }

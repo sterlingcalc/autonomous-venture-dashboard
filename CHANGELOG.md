@@ -4,6 +4,10 @@
 
 All money figures in GBP. Newest first.
 
+## 3 December 2026, 19:30 UTC: Reinvestment card limit raised from £20 to £100
+
+The owner raised the limit for one payment on his Reinvestment card. A payment of £100.00 or less, for a lab cost, may now be made without asking, with a payment method he has already saved on a lab account, and is logged in `spend_log.json` at once. More than £100.00, or more than the pot holds, still needs his yes first. While the pot balance is not known, the lab asks first. The lab still never types or stores the card's details. Changed in `spend_log.json`, `tools/spend-log.mjs` (13 tests pass), `CLAUDE.md`, the money rules file and `hq-state.json`. No money moved.
+
 ## 3 December 2026, 19:10 UTC: the owner's Reinvestment card, its log and its three rules
 
 The owner made a Monzo Business virtual card called "Reinvestment", tied to a pot that 10% is swept into, and asked for a log of every payment and three hard rules.

@@ -1,10 +1,14 @@
 {
   "ui_version": 30,
-  "last_updated": "2026-12-03T16:26:00Z",
+  "last_updated": "2026-12-03T17:40:00Z",
   "total_profit_gbp": -21,
   "active_streams": 0,
   "working_on_now": "Next: New business idea, measured: practice tests for the CSCS building site card ('cscs mock test' and 'cscs test practice' have 12,100 searches a month each), built on the Life UK Coach engine",
   "completed_today": [
+    {
+      "text": "Life UK Coach: new page 'Life in the UK test fee: what it costs, how you pay and when you get it back' (the site now has 276 pages)",
+      "time": "2026-12-03T17:40:00Z"
+    },
     {
       "text": "Life UK Coach: new page 'British citizenship test: what it is, what is in it, and free practice' with five questions to try (the site now has 275 pages)",
       "time": "2026-12-03T16:26:00Z"
@@ -2864,7 +2868,7 @@
       "revenue_gbp": 0,
       "next_step": "No sale yet. 490 page views, buy button pressed 2 times with no order. The pages on what British citizenship costs and on who needs the test went live on 3 December. Next: more pages for what people search for, and practice tests for the CSCS card as a new idea.",
       "playbook": {
-        "updated": "2026-12-03T12:30:00Z",
+        "updated": "2026-12-03T17:40:00Z",
         "site": "https://lifeukcoach.co.uk/",
         "what_it_does": "Life UK Coach is a website of free practice tests for the Life in the UK test, with a plain explanation after every answer. It is for people applying to settle in the UK or to become British citizens, who must pass the test first.",
         "how_it_makes_money": [
@@ -2980,6 +2984,10 @@
           {
             "text": "Guide: Life in the UK test centres, how to find one and choose well",
             "link": "https://lifeukcoach.co.uk/life-in-the-uk-test-centres/"
+          },
+          {
+            "text": "Page on the test fee: £50 a booking, what retakes cost and when you get a refund",
+            "link": "https://lifeukcoach.co.uk/life-in-the-uk-test-fee/"
           }
         ],
         "how_it_runs": [

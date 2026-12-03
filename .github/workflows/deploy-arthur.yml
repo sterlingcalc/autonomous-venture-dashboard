@@ -76,15 +76,23 @@ jobs:
           echo "::add-mask::$CLOUDFLARE_ACCOUNT_ID"
           export CLOUDFLARE_ACCOUNT_ID
           W="npx --yes wrangler@4"
-          find_store() { $W kv namespace list 2>/dev/null | jq -r '[.[] | select(.title == "arthur-store")][0].id // empty'; }
+          # The store is found or made by asking Cloudflare directly: wrangler's own list prints more than the list.
+          KV="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/storage/kv/namespaces"
+          find_store() {
+            curl -s -m 60 "$KV?per_page=100" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -o "$RUNNER_TEMP/kv.json" || echo '{}' > "$RUNNER_TEMP/kv.json"
+            jq -r '[.result[]? | select(.title == "arthur-store")][0].id // empty' "$RUNNER_TEMP/kv.json" 2>/dev/null || true
+          }
           id=$(find_store)
           if [ -z "$id" ]; then
-            $W kv namespace create arthur-store >/dev/null 2>&1 || true
+            curl -s -m 60 -X POST "$KV" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" --data '{"title":"arthur-store"}' -o /dev/null || true
             id=$(find_store)
           fi
+          echo "Store: $( [ -n "$id" ] && echo found || echo "not found, Cloudflare said: $(jq -r '[.errors[]? | "\(.code): \(.message)"] | join("; ")' "$RUNNER_TEMP/kv.json" 2>/dev/null | cut -c1-200)" )"
+          rm -f "$RUNNER_TEMP/kv.json"
           if [ -z "$id" ]; then
             echo "The store could not be made. The Cloudflare key most likely lacks 'Workers KV Storage: Edit' (owner-steps/arthur-setup.md, step 1)." | tee -a "$GITHUB_STEP_SUMMARY"; exit 1
           fi
+          echo "::add-mask::$id"
           jq --arg id "$id" '.kv_namespaces = [{binding: "STORE", id: $id}]' wrangler.json > wrangler.deploy.json
           if ! $W deploy -c wrangler.deploy.json > "$RUNNER_TEMP/deploy.log" 2>&1; then
             grep -v -i 'token\|secret' "$RUNNER_TEMP/deploy.log" | tail -20

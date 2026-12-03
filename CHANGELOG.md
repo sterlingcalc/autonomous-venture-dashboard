@@ -4,6 +4,10 @@
 
 All money figures in GBP. Newest first.
 
+## 3 December 2026, 19:30 UTC: Reinvestment card limit raised from £20 to £100
+
+The owner raised the limit for one payment on his Reinvestment card. A payment of £100.00 or less, for a lab cost, may now be made without asking, with a payment method he has already saved on a lab account, and is logged in `spend_log.json` at once. More than £100.00, or more than the pot holds, still needs his yes first. While the pot balance is not known, the lab asks first. The lab still never types or stores the card's details. Changed in `spend_log.json`, `tools/spend-log.mjs` (13 tests pass), `CLAUDE.md`, the money rules file and `hq-state.json`. No money moved.
+
 ## 3 December 2026, 19:25 UTC: Life UK Coach, a new page on the English test for citizenship and ILR
 
 - **Measured first:** "english test for citizenship" is searched about 2,400 times a month in the UK and "english test for ilr" about 1,600 (looked up earlier today). The site had no page of its own for them.

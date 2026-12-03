@@ -334,7 +334,7 @@ def build():
 <li><b>Book only on GOV.UK.</b> It is the only official booking service. <a href="{GOV}" rel="noopener">Book the Life in the UK test on GOV.UK</a>.</li>
 <li><b>You are only tested on the official handbook.</b> Read it. Practice tests like ours help you check what you remember, but they do not replace the book.</li>
 </ul>
-<p><a href="british-citizenship-test/">The British citizenship test, in short</a> · <a href="british-citizenship-ceremony/">The citizenship ceremony</a> · <a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="life-in-the-uk-test-book/">Which book you need</a> · <a href="life-in-the-uk-test-fee/">The test fee: £50, retakes and refunds</a> · <a href="british-citizenship-cost/">What British citizenship costs in total</a> · <a href="british-citizenship-requirements/">British citizenship requirements, the full list</a> · <a href="english-test-for-british-citizenship/">The English test for citizenship and ILR</a> · <a href="dual-citizenship-uk/">Dual citizenship: is it allowed?</a> · <a href="who-needs-to-take-the-life-in-the-uk-test/">Who needs the test, and who does not</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="life-in-the-uk-test-pass-mark/">Pass mark and number of questions</a> · <a href="life-in-the-uk-test-result/">Your result, and how long a pass lasts</a> · <a href="life-in-the-uk-test-for-ilr/">The test for indefinite leave to remain (ILR)</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="life-in-the-uk-test-centres/">Test centres: how to find and choose one</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
+<p><a href="british-citizenship-test/">The British citizenship test, in short</a> · <a href="british-citizenship-ceremony/">The citizenship ceremony</a> · <a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="life-in-the-uk-test-book/">Which book you need</a> · <a href="life-in-the-uk-test-fee/">The test fee: £50, retakes and refunds</a> · <a href="ilr-fee/">The ILR fee: £3,226 each</a> · <a href="british-citizenship-cost/">What British citizenship costs in total</a> · <a href="british-citizenship-requirements/">British citizenship requirements, the full list</a> · <a href="english-test-for-british-citizenship/">The English test for citizenship and ILR</a> · <a href="dual-citizenship-uk/">Dual citizenship: is it allowed?</a> · <a href="who-needs-to-take-the-life-in-the-uk-test/">Who needs the test, and who does not</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="life-in-the-uk-test-pass-mark/">Pass mark and number of questions</a> · <a href="life-in-the-uk-test-result/">Your result, and how long a pass lasts</a> · <a href="life-in-the-uk-test-for-ilr/">The test for indefinite leave to remain (ILR)</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="life-in-the-uk-test-centres/">Test centres: how to find and choose one</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
 <h2>Common questions</h2>
 """ + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in faq)
     page("", "Life in the UK Test Practice 2027: free tests with explanations | Life UK Coach",
@@ -483,7 +483,7 @@ def build():
 <p><a class="btn" href="../life-in-the-uk-practice-test-1/">Try a free practice test</a></p>
 <h2 id="sources">Official page this guide is based on</h2>
 <ul><li><a href="{GOV}" rel="noopener">Life in the UK Test, GOV.UK</a> (read on {CHECKED})</li></ul>"""
-    page("is-the-life-in-the-uk-test-changing-2027/", "Is the Life in the UK Test Changing in 2027? What GOV.UK says | Life UK Coach",
+    page("is-the-life-in-the-uk-test-changing-2027/", "Life in the UK Test 2026 and 2027: is it changing? What GOV.UK says | Life UK Coach",
          f"Is the Life in the UK test changing in 2027? On {CHECKED} GOV.UK still described 24 questions, 45 minutes, 75% to pass and £50. What to do before you book.", body)
 
     # ----- What happens if you fail (added 2 Dec 2026, from GOV.UK's guide read that day) -----
@@ -1349,6 +1349,7 @@ def build():
     body = f"""<h1>Life in the UK test for indefinite leave to remain (ILR): who needs it and when to take it</h1>
 <p class="lead">Many adults aged 18 to 64 who apply to settle in the UK need a pass in the Life in the UK test. It is the same test as for citizenship, and one pass serves both. Read on GOV.UK on {ILR_DAY}.</p>
 <p class="note"><b>The short answer.</b> Settlement is also called indefinite leave to remain, or ILR. If your kind of settlement application needs the test and you are 18 to 64, you take it once: 24 questions, 45 minutes, 75% to pass, £50. You do not take it again when you apply to become a citizen.</p>
+<p>The fee to apply is separate from the test: <a href="../ilr-fee/">the ILR fee, £3,226 for each person</a>.</p>
 <p class="small">This page is general information, not immigration advice. The rules for your own application are in the guidance for the form you use.</p>
 <h2>What GOV.UK says</h2>
 <p>GOV.UK's guide to the test says: "You may need to take the test as part of your application for British citizenship or settlement in the UK."</p>
@@ -1995,6 +1996,89 @@ def build():
 </ul>"""
     page("british-citizenship-ceremony/", "British Citizenship Ceremony: booking, the 3 month limit, what happens, what to do after | Life UK Coach",
          "The British citizenship ceremony: who must attend, the 3 month limit, booking with your council, guests, the oath and pledge, and returning your BRP afterwards.", body, head=cer_head)
+
+    # ----- The fee for indefinite leave to remain (added 3 Dec 2026, from five GOV.UK pages read that day; 'ilr fee' is searched 4,400 times a month) -----
+    FEE_DAY = "3 December 2026"
+    FEE_WORK = "https://www.gov.uk/indefinite-leave-to-remain-tier-2-t2-skilled-worker-visa"
+    FEE_FAMILY = "https://www.gov.uk/indefinite-leave-to-remain-family"
+    FEE_FAST = "https://www.gov.uk/faster-decision-visa-settlement"
+    FEE_TABLE = "https://www.gov.uk/government/publications/visa-regulations-revised-table"
+    ilrfee_faq = [
+        ("How much is the ILR fee?", f"On {FEE_DAY} GOV.UK's pages for settling after a Skilled Worker visa and for settling with family in the UK both said: \"It costs £3,226 for each person applying.\""),
+        ("Does each family member pay the ILR fee?", "Yes. GOV.UK's wording is \"£3,226 for each person applying\". On the work route a partner and children can be put on the same form if they are eligible, but the fee is for each person."),
+        ("Is there a biometric fee for ILR?", "GOV.UK says: \"You'll each need to have your biometric information (fingerprints and a photo) taken - there's no fee for this.\""),
+        ("How long does an ILR decision take?", "GOV.UK says: \"You'll usually get a decision within 6 months of providing your fingerprints and photo.\""),
+        ("How much is a faster ILR decision?", "GOV.UK says you can pay an extra £500 for the priority service, for a decision within 5 working days, or an extra £1,000 for the super priority service, usually by the end of the next working day. Every family member applying has to pay for a faster decision."),
+        ("Is the Life in the UK test included in the ILR fee?", "No. The test is booked and paid for separately on GOV.UK. It costs £50 for each booking, and you pay again if you need to retake it."),
+    ]
+    ilrfee_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+                 "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in ilrfee_faq]}
+    ilrfee_head = '<script type="application/ld+json">' + json.dumps(ilrfee_ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+    body = f"""<h1>ILR fee: what indefinite leave to remain costs, person by person</h1>
+<p class="lead">The fee to settle in the UK, in GOV.UK's own words: the price for each person, what a faster decision adds, what is free, and the £50 test that is paid for separately. Read on GOV.UK on {FEE_DAY}.</p>
+<p class="note"><b>The short answer.</b> GOV.UK says indefinite leave to remain (ILR) "costs <b>£3,226</b> for each person applying". Having your fingerprints and photo taken is free. A faster decision is £500 or £1,000 more for each person. The Life in the UK test is not included: it is <b>£50</b> for each booking, so most adults should plan for <b>£3,276</b>.</p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Try a free Life in the UK test</a></p>
+<p class="small">This page is general information, not immigration advice. We are not the government. Fees change: read the fee on GOV.UK's page for your own route on the day you apply.</p>
+<h2>The fee in one table</h2>
+<div class="scroll"><table>
+<tr><th>What</th><th>Cost</th><th>What GOV.UK says</th></tr>
+<tr><td>Applying for indefinite leave to remain</td><td>£3,226 each</td><td>"It costs £3,226 for each person applying."</td></tr>
+<tr><td>Fingerprints and photo (biometric information)</td><td>£0</td><td>"You'll each need to have your biometric information (fingerprints and a photo) taken - there's no fee for this."</td></tr>
+<tr><td>Priority service (your choice)</td><td>£500 more each</td><td>"You can pay an extra £500 to use the priority service to get a decision within 5 working days."</td></tr>
+<tr><td>Super priority service (your choice)</td><td>£1,000 more each</td><td>A decision "by the end of the next working day after providing your fingerprints and photo" if your appointment is on a weekday, or 2 working days after if it is at the weekend.</td></tr>
+<tr><td>Life in the UK test</td><td>£50 a booking</td><td>Booked and paid for separately on GOV.UK, before you apply. <a href="../life-in-the-uk-test-fee/">The test fee, retakes and refunds</a>.</td></tr>
+</table></div>
+<p>We read the same £3,226 on two of GOV.UK's pages: settling after a Skilled Worker, Health and Care Worker, T2 or Tier 2 visa, and settling because you have family in the UK. We did not read every other way of settling, so check the page for your own.</p>
+<h2>What a family pays</h2>
+<p>The fee is for each person, not for each form. GOV.UK's page for workers says: "You can include your partner and children on the same application form, if they're eligible." Each of them still pays. These are our own sums from GOV.UK's £3,226, without a faster decision and before any test or English exam:</p>
+<div class="scroll"><table>
+<tr><th>People applying</th><th>Application fees</th></tr>
+<tr><td>1</td><td>£3,226</td></tr>
+<tr><td>2</td><td>£6,452</td></tr>
+<tr><td>3</td><td>£9,678</td></tr>
+<tr><td>4</td><td>£12,904</td></tr>
+</table></div>
+<p>Add £50 for each person who has to take the Life in the UK test. Children under 18 do not take it. <a href="../who-needs-to-take-the-life-in-the-uk-test/">Who needs the test, and who does not</a>.</p>
+<h2>How long a decision takes, and paying for a faster one</h2>
+<p>GOV.UK says: "You'll usually get a decision within 6 months of providing your fingerprints and photo."</p>
+<ul>
+<li><b>Priority, £500 more.</b> A decision within 5 working days.</li>
+<li><b>Super priority, £1,000 more.</b> GOV.UK says you will "usually get a decision by the end of the next working day".</li>
+<li><b>Families.</b> "Every family member will need to pay for a faster decision."</li>
+<li><b>If it is late.</b> "If the decision takes longer, you will not usually get your money back."</li>
+</ul>
+<p>So one adult using the super priority service pays £4,226, and £4,276 with the test.</p>
+<h2>The costs that are not in the £3,226</h2>
+<ul>
+<li><b>The Life in the UK test, £50 a booking.</b> GOV.UK's page for workers says "you'll need to book and pass the Life in the UK Test". A fail means another £50, so it pays to practise first.</li>
+<li><b>Proving your English,</b> if you need to. An approved test has its own price, set by the test company. <a href="../english-test-for-british-citizenship/">The English test for citizenship and ILR</a>.</li>
+<li><b>Citizenship later.</b> Becoming a British citizen is a separate application with its own fee. <a href="../british-citizenship-cost/">What British citizenship costs in total</a>.</li>
+</ul>
+<h2>The one cost you can keep down today</h2>
+<p>Next to £3,226 the test looks small, but it is the only part of the bill that goes up if you are not ready: every retake is another £50 and another wait. It is 24 questions in 45 minutes and you need 75% to pass. One pass covers settlement and citizenship. <a href="../life-in-the-uk-test-for-ilr/">The test for indefinite leave to remain</a>.</p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Take a free practice test</a></p>
+{pack_box("../")}
+<h2>What we could not read, and what the pages do not say</h2>
+<ul>
+<li>The Home Office's full table of fees would not open for us on {FEE_DAY}, so the figures here are from GOV.UK's own guide pages. <a href="{FEE_TABLE}" rel="noopener">The full table is on GOV.UK</a>.</li>
+<li>The two pages we read do not say whether any of the £3,226 comes back if you are refused, so we do not say either.</li>
+<li>We did not find a line on those pages about help with the fee for people who cannot afford it. Do not take that as a no: ask a registered immigration adviser.</li>
+<li>Whether your own route has a different fee. Some ways of settling have pages of their own.</li>
+</ul>
+<h2>Common questions</h2>
+""" + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in ilrfee_faq) + f"""
+<p><a href="../life-in-the-uk-test-for-ilr/">The Life in the UK test for ILR</a> · <a href="../life-in-the-uk-test-fee/">The test fee: £50, retakes and refunds</a> · <a href="../british-citizenship-requirements/">British citizenship requirements</a></p>
+<h2 id="sources">Official pages this guide is based on</h2>
+<p>Read on {FEE_DAY}.</p>
+<ul>
+<li><a href="{FEE_WORK}" rel="noopener">Indefinite leave to remain if you have a Skilled Worker, Health and Care Worker, T2 or Tier 2 visa, GOV.UK</a> (the fee, biometric information, how long a decision takes, the two faster services; the overview and the part on how to apply)</li>
+<li><a href="{FEE_FAMILY}" rel="noopener">Indefinite leave to remain if you have family in the UK, GOV.UK</a> (the same fee, biometric information, how long a decision takes)</li>
+<li><a href="{FEE_FAST}" rel="noopener">Get a faster decision on your visa, settlement or citizenship application, GOV.UK</a> (the prices of the two services, family members, no money back if it is late)</li>
+<li><a href="{ILR_GOV}" rel="noopener">Check if you can get indefinite leave to remain, GOV.UK</a> (the ways of settling; no fees on this page)</li>
+<li><a href="{GOV}" rel="noopener">Life in the UK Test, GOV.UK</a> (the £50 fee, read earlier the same day)</li>
+</ul>"""
+    page("ilr-fee/", "ILR Fee 2026 to 2027: £3,226 each, faster decisions, and the £50 test | Life UK Coach",
+         "The ILR fee is £3,226 for each person applying, GOV.UK says. What a family pays, what a faster decision adds, what is free, and the £50 Life in the UK test.", body, head=ilrfee_head)
 
     # ----- Pass Pack sales page -----
     seller = SHOPCFG.get("_seller") or {}

@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 3 December 2026, 06:26 UTC: a clean dark app icon and no white flash on launch
+
+The owner asked in Claude for three fixes to the app's icon and launch.
+
+- **New icon.** The green flask sits on a full square of dark slate (`#0a0f14`), with no see-through corners, so a phone no longer puts a white box or border behind it. The flask stays inside the middle of the square, which is the part a phone keeps when it rounds the icon. The 192 and 512 pixel icons are marked for both uses ("any maskable").
+- **Launch colours.** The install file's background and bar colours, the page's bar colour and the lock screen are all `#0a0f14`, so the app opens dark from the first moment.
+- **No splash screen to remove.** The app had no splash screen of its own; the white flash came from the old icon and colours.
+- **Lock screen.** The profile card shows "Tom" with the one "Admin" badge under it.
+- **Honest limit.** An icon already on a home screen may keep the old picture until the app is removed and added again. Screen version 30.
+- **Money:** nothing spent.
+
 ## 3 December 2026, 06:18 UTC: Daily review. Life UK Coach comes first, and what the paid clicks were searching for
 
 - **Money:** nothing in, £21.00 out (five website addresses), profit -£21.00. Stripe showed 0 paid orders in all three accounts at 06:09 UTC. Lab capital left: £479.00. Nothing spent today.

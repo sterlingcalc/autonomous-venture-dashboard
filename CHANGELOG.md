@@ -12,6 +12,8 @@ All money figures in GBP. Newest first.
 - **Facts:** four GOV.UK pages read on 3 December 2026. The page prints no list of countries that allow dual citizenship (GOV.UK publishes none) and no fee for giving up citizenship (the page read gives none), and says so. Read again on 2 January 2027 with the others.
 - **Also changed:** the home page links to it. The site now has 279 pages. Links and the site audit (phone width included) passed.
 - **Adverts (read in the lab's own Google Ads account at about 20:35 UTC):** Fair Notice £11.42 spent, shown 151 times, 10 clicks; Job Rights Check £2.11, shown 43 times, 2 clicks; £13.53 in all, 99p more than an hour before. No buy press. Both under the £15 line. Nothing to pause. Fair Notice is £3.58 from the line.
+- **Search engines:** told through the workflow, and the site was published to its own address by the workflow (the live page was opened and read). Google's "Request indexing" was not pressed: today's limit was used up at 17:30 UTC.
+- **Support inbox:** three unread items, all automatic LinkedIn notices, left as they are. No customer email. Nothing answered, nothing left for the owner.
 - **Nothing new from the owner** and no open health fault.
 - **Money:** nothing in or out. Lab capital £479.00 left.
 

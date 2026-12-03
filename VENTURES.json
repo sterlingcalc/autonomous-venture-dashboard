@@ -1,6 +1,6 @@
 {
   "_note": "One line of facts for each business. Written by tools/ventures.mjs from data.json and tools/ventures.config.json: never edit by hand. status is live, building or paused. page_views_7d comes from the sites' own page counters (pages opened, not people). traffic_7d comes from Cloudflare (tools/cf-analytics.mjs) and counts search engine robots too; it is empty until the CF_ANALYTICS_TOKEN secret is saved, and always empty for a site on the shared free address.",
-  "updated": "2026-12-03T19:25:44Z",
+  "updated": "2026-12-03T21:55:50Z",
   "ventures": [
     {
       "id": "fair-notice",
@@ -19,7 +19,15 @@
       },
       "sales_page": "landlord-pack/",
       "pay_link_starts": "https://buy.stripe.com/",
-      "traffic_7d": null
+      "traffic_7d": {
+        "from": "2026-11-26",
+        "to": "2026-12-02",
+        "days_with_figures": 3,
+        "requests": 14313,
+        "page_views": 6387,
+        "daily_visitors_added_up": 1569,
+        "read_at": "2026-12-03T21:55:50Z"
+      }
     },
     {
       "id": "job-rights-check",
@@ -38,7 +46,15 @@
       },
       "sales_page": "employer-kit/",
       "pay_link_starts": "https://buy.stripe.com/",
-      "traffic_7d": null
+      "traffic_7d": {
+        "from": "2026-11-26",
+        "to": "2026-12-02",
+        "days_with_figures": 3,
+        "requests": 4730,
+        "page_views": 2453,
+        "daily_visitors_added_up": 1298,
+        "read_at": "2026-12-03T21:55:50Z"
+      }
     },
     {
       "id": "host-rules-check",
@@ -55,7 +71,15 @@
         "up_to": "2026-12-03",
         "days_counted": 3
       },
-      "traffic_7d": null
+      "traffic_7d": {
+        "from": "2026-11-26",
+        "to": "2026-12-02",
+        "days_with_figures": 2,
+        "requests": 2898,
+        "page_views": 1193,
+        "daily_visitors_added_up": 764,
+        "read_at": "2026-12-03T21:55:50Z"
+      }
     },
     {
       "id": "venue-duty-check",
@@ -91,7 +115,15 @@
       },
       "sales_page": "pass-pack/",
       "pay_link_starts": "https://buy.stripe.com/",
-      "traffic_7d": null
+      "traffic_7d": {
+        "from": "2026-11-26",
+        "to": "2026-12-02",
+        "days_with_figures": 1,
+        "requests": 1860,
+        "page_views": 1390,
+        "daily_visitors_added_up": 472,
+        "read_at": "2026-12-03T21:55:50Z"
+      }
     }
   ]
 }

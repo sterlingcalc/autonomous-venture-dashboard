@@ -1,10 +1,14 @@
 {
   "ui_version": 29,
-  "last_updated": "2026-12-03T05:28:00Z",
+  "last_updated": "2026-12-03T06:18:00Z",
   "total_profit_gbp": -21,
   "active_streams": 0,
-  "working_on_now": "New on 2 December: Life UK Coach, free practice tests for the Life in the UK test. It was picked because about 201,000 people a month search for the test in the UK, against 40 to 70 for what the two packs cover. A £4.99 Pass Pack is built and waits for a Stripe account. Morning review, 2 December. No sale yet: money earned £0.00, £16.80 spent on four website addresses, lab capital left £483.20. Pages opened so far: Fair Notice 279, Job Rights Check 261, Host Rules Check 173, Venue Duty Check 23. The two sales pages have been opened 24 and 14 times, mostly by the lab's own checks as far as can be told, and the buy button has not been pressed. The two Google adverts began today: shown 4 times by 6am, no clicks, £0.00 spent, nothing to pause. Google and Bing do not yet show which searches bring people, so the main gap is visitors, not the sales pages. Today's work: new pages for three things people search for (withdrawing a job offer, pay in lieu of notice, belongings a tenant leaves behind), and a clear 'start here' box for landlords and employers on the two home pages. Each selling site needs £104.20 more profit to reach £100, so no new ventures. Nothing waits on you.",
+  "working_on_now": "Morning review, 3 December. No sale yet: money earned £0.00, £21.00 spent on five website addresses, lab capital left £479.00. Pages opened so far: Fair Notice 325, Job Rights Check 348, Life UK Coach 200, Host Rules Check 184, Venue Duty Check 24. The adverts have used £6.76 of £70 and brought 6 clicks, none of which pressed a buy button; nothing needed pausing. Two things learned today. First, every paid click for Fair Notice came from someone searching for Form 4A (the rent increase form), and the sales page does not open with it, so that is Monday's sales test. Second, Google finds Job Rights Check for workers' questions while its kit is for employers, and its free calculators answer far bigger searches than its guide pages. Search counts were measured for 100 phrases: 'life in the uk test book' has 74,000 searches a month and 'section 13 notice' 3,600. So Life UK Coach comes first today (a page on the test book, then one on what citizenship costs), then a worked example of the Section 13 notice for Fair Notice. A new idea is in the queue with its figures: practice tests for the CSCS building site card. Nothing waits on you.",
   "completed_today": [
+    {
+      "text": "Morning review, 3 December: search counts measured, the adverts and Google's search figures read, the queue set with Life UK Coach first",
+      "time": "2026-12-03T06:18:00Z"
+    },
     {
       "text": "Life UK Coach: free practice test 10 published, 24 new questions (the site now has 267 pages and 240 free questions, and the 10 free tests planned are all there)",
       "time": "2026-12-03T05:28:00Z"
@@ -1545,7 +1549,7 @@
       "visitors": "325 page views",
       "leads": 0,
       "revenue_gbp": 0,
-      "next_step": "No sale yet. 279 page views so far, 24 of them on the pack's sales page; the buy button has not been pressed. The advert test runs until 8 December (shown 40 times so far, £2.37 spent). Next: a page for landlords on a tenant in a debt 'Breathing Space'.",
+      "next_step": "No sale yet. 325 page views, 33 on the pack's sales page; the buy button and the free sample have not been pressed. Advert so far: shown 116 times, 5 clicks, £5.85, all from Form 4A searches. Next: a worked example of the Section 13 notice (Form 4A), and on Monday a sales page that opens with Form 4A.",
       "playbook": {
         "updated": "2026-12-02T20:30:00Z",
         "site": "https://fairnoticecheck.co.uk/",
@@ -1961,7 +1965,7 @@
       "what": "Free checkers and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, how probation periods fit with them, the steps for dismissing someone fairly, the time limit for a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. 39 pages. https://jobrightscheck.co.uk/",
       "leads": 0,
       "revenue_gbp": 0,
-      "next_step": "No sale yet. 278 page views so far, 14 of them on the kit's sales page; the buy button has not been pressed. The advert test runs until 8 December (£0.91 spent so far). Next: a page for employers on final pay when someone leaves.",
+      "next_step": "No sale yet. 348 page views, 16 on the kit's sales page; the buy button has not been pressed. Advert so far: shown 27 times, 1 click, £0.91. Google shows the site mostly to workers. Next: make the calculators' titles match what people type; no new guide pages this week.",
       "playbook": {
         "updated": "2026-12-02T20:30:00Z",
         "site": "https://jobrightscheck.co.uk/",
@@ -2465,7 +2469,7 @@
       "what": "Free plain-English guides for people who let a holiday home, a room or a small B&B: which places in the UK charge a visitor levy, the rate, the start day, which bookings already count and what the host must do. 14 pages, with a levy calculator and a free record sheet. https://hostrulescheck.co.uk/",
       "leads": 0,
       "revenue_gbp": 0,
-      "next_step": "Live at https://hostrulescheck.co.uk/ since 1 December 2026, with 33 pages. Nothing to sell yet, on purpose: first see whether hosts read it.",
+      "next_step": "184 page views. Nothing to sell yet, on purpose. Google has shown it once so far. Only the dated re-reads until it is judged on 31 January 2027.",
       "playbook": {
         "updated": "2026-12-02T20:30:00Z",
         "site": "https://hostrulescheck.co.uk/",
@@ -2683,7 +2687,7 @@
       "what": "A free website for people who run village halls, churches, clubs, pubs and other venues: a checker that says whether Martyn's Law (the Terrorism (Protection of Premises) Act 2025) is likely to cover the venue and in which tier, and plain-English guides to what a venue will have to do. 4 pages. The law is expected to start in spring 2027. https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/venue-duty-check/",
       "leads": 0,
       "revenue_gbp": 0,
-      "next_step": "Live since 1 December 2026 with 4 pages. Nothing to sell, on purpose: the government's own tools are free, so first see whether venue managers read it. Looked at again on 28 February 2027.",
+      "next_step": "24 page views, on a shared address. 'Martyn's law' is searched 22,200 times a month, so an address of its own (about £4.20) is being looked up; you will be asked to pay if the name is free.",
       "playbook": {
         "updated": "2026-12-02T20:30:00Z",
         "site": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/venue-duty-check/",
@@ -2788,7 +2792,7 @@
       "what": "Free practice tests for the Life in the UK test, which people must pass to settle in the UK or become British citizens. 267 pages: 10 full practice tests, 240 questions each with its own answer page, 5 study pages and 8 guides. A paid Pass Pack (£4.99, 7 more tests and 5 pages of revision notes) is on sale since 2 December 2026 through a Stripe pay link. https://lifeukcoach.co.uk/",
       "leads": 0,
       "revenue_gbp": 0,
-      "next_step": "At its own address, lifeukcoach.co.uk, since 2 December 2026, with the £4.99 Pass Pack on sale. Next: new free tests and pages for what people search for.",
+      "next_step": "No sale yet. 200 page views, 10 on the Pass Pack page, buy button pressed 1 time with no order. Comes first from today: a page on the test book (74,000 searches a month), then one on what citizenship costs.",
       "playbook": {
         "updated": "2026-12-03T05:28:00Z",
         "site": "https://lifeukcoach.co.uk/",
@@ -2954,6 +2958,12 @@
     }
   ],
   "queue": [
+    "Life UK Coach: a page on the Life in the UK test book (74,000 searches a month): which one is official and whether you need it, leading to the free tests and the Pass Pack",
+    "Life UK Coach: a page on what British citizenship costs in total, every figure from GOV.UK (8,100 and 12,100 searches a month)",
+    "Fair Notice: a worked example of the Section 13 rent increase notice (Form 4A), box by box, leading to the pack (3,600 searches a month)",
+    "Job Rights Check: make the five calculators' titles match the words people type ('redundancy calculator' has 40,500 searches a month)",
+    "New business idea, measured: practice tests for the CSCS building site card ('cscs mock test' and 'cscs test practice' have 12,100 searches a month each), built on the Life UK Coach engine",
+    "Venue Duty Check: look up an address of its own ('martyn's law' has 22,200 searches a month); you will be asked to pay about £4.20 if the name is free",
     "Life UK Coach: new pages for what people search for (dates and kings and queens done; next: history questions by chapter, who does not have to take the test)",
     "Fair Notice: next new page for landlords, on the new ombudsman for private landlords, only if GOV.UK has published who must join and when, leading to the pack",
     "On 4 December: if the adverts are hardly being shown, add wider search phrases inside the same £35 budget",

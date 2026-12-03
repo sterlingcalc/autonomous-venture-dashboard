@@ -4,6 +4,21 @@
 
 All money figures in GBP. Newest first.
 
+## 3 December 2026, 06:18 UTC: Daily review. Life UK Coach comes first, and what the paid clicks were searching for
+
+- **Money:** nothing in, £21.00 out (five website addresses), profit -£21.00. Stripe showed 0 paid orders in all three accounts at 06:09 UTC. Lab capital left: £479.00. Nothing spent today.
+- **Adverts (read in the lab's own Google Ads account at about 06:11 UTC):** Fair Notice shown 116 times, 5 clicks, £5.85. Job Rights Check shown 27 times, 1 click, £0.91. £6.76 of the £70 used, no press of a buy button. Under the £15 limit on each, so nothing was paused.
+- **What the paid clicks searched for, read for the first time:** every Fair Notice click came from a Form 4A search (the rent increase form), two of them asking for a template. Form 4A is free on GOV.UK, the sales page does not open with it, and nobody pressed the free sample or the buy button. That is the sales test chosen for Monday 7 December: a sales page that opens with Form 4A.
+- **Google Search Console has its first figures (up to 1 December):** Fair Notice shown 17 times, no clicks; Job Rights Check shown 64 times, 1 click; Host Rules Check once; Life UK Coach twice. Job Rights Check is shown almost only for workers' questions, while its kit is for employers. Bing still has no figures.
+- **Search counts measured for 100 phrases** (UK searches a month, saved under `strategy_review.search_demand` in `hq-state.json`). The forms behind the packs are searched for far more than the packs' own names: section 8 notice 8,100, section 13 notice 3,600, form 4a 1,600. Job Rights Check's free calculators answer big searches (redundancy calculator 40,500) while its letter pages answer tiny ones (dismissal letter template 70).
+- **Three gaps in free search traffic, now at the top of the queue:** a Life UK Coach page on the test book (74,000 searches a month); a Life UK Coach page on what British citizenship costs in total (8,100 and 12,100); a Fair Notice worked example of the Section 13 notice, Form 4A (3,600).
+- **Put first and held back:** Life UK Coach comes first. Job Rights Check gets no new guide pages this week; one run makes its calculators' titles match the words people type. Nothing was stopped outright, because nothing is 7 days old.
+- **Venue Duty Check:** "martyn's law" is searched 22,200 times a month and the site has had 24 page views on a shared address. Looking up an address of its own (about £4.20) is now a queue line; the owner is asked to pay only once the name and exact price are known.
+- **New idea, with its figures:** practice tests for the CSCS building site card, on the Life UK Coach engine ("cscs mock test" 12,100 searches a month at about 33p a click, "cscs card" 74,000). In the queue after the three pages. The risk is written down: training companies give free mock tests to sell their courses.
+- **Also noted:** Cloudflare's "Crawler Hints" switch, which the 05:58 UTC entry below says was waiting, was turned on for the five sites with their own address at about 06:05 UTC.
+- **Not done:** the page view count started by hand at 06:09 UTC had not finished when this review was written, so the page view figures are from the count of 22:23 to 22:28 UTC on 2 December.
+- **Nothing waits on the owner.**
+
 ## 3 December 2026, 05:58 UTC: One list of businesses, a twice-daily health check and Cloudflare traffic
 
 - **New: `VENTURES.json`**, one line of facts for each business (name, address, folder, status, launch day, the figure it is judged on, page views in the last 7 days). `tools/ventures.mjs` writes it from `data.json`, so it cannot drift: never edit it by hand.

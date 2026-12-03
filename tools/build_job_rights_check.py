@@ -595,7 +595,7 @@ ALL_PAGES = [
     ("unfair-dismissal-changes-2027/", "Compensation limit, written reasons and time limits: the other changes"),
     ("employment-tribunal-time-limit-calculator/", "Employment tribunal time limit calculator"),
     ("notice-period-calculator/", "Notice period calculator: how much notice must an employer give?"),
-    ("redundancy-pay-calculator/", "Redundancy pay calculator: how much statutory redundancy pay?"),
+    ("redundancy-pay-calculator/", "Redundancy calculator: how much statutory redundancy pay will I get?"),
     ("statutory-sick-pay-calculator/", "Statutory sick pay calculator: how much SSP will I get?"),
     ("holiday-entitlement-calculator/", "Holiday entitlement calculator: how much paid holiday do I get?"),
     ("holiday-pay-calculator/", "Holiday pay calculator: how much holiday pay should I get?"),
@@ -1406,8 +1406,8 @@ RP_MAX = f'£{RP["most_you_can_get_gbp"]:,}'
 RP_NOT = "\n".join(f"<li>{x}</li>" for x in RP["official_pages_do_not_say"])
 
 g6 = f"""
-<h1>Redundancy pay calculator: how much statutory redundancy pay?</h1>
-<p class="lead">Enter your age, the full years you have worked for your employer and your weekly pay before tax. See the legal minimum redundancy pay and how it is worked out, line by line. Free, in plain English, for employees and small employers. Figures for people made redundant on or after 6 April 2026.</p>
+<h1>Redundancy calculator: how much statutory redundancy pay will I get?</h1>
+<p class="lead">A free redundancy calculator for the UK. Enter your age, the full years you have worked for your employer and your weekly pay before tax. See the legal minimum redundancy pay and how it is worked out, line by line. In plain English, for employees and small employers. Figures for people made redundant on or after 6 April 2026.</p>
 <dl class="facts">
 <div><dt>Each full year aged under 22</dt><dd>Half a week of pay</dd></div>
 <div><dt>Each full year aged 22 to 40</dt><dd>1 week of pay</dd></div>
@@ -1544,8 +1544,8 @@ faq6 = [
      "GOV.UK says you have 6 months from the date your job ends to apply for statutory redundancy pay. Acas puts the time limit for a tribunal claim at 6 months minus 1 day, starting from the date the job ends."),
 ]
 guide("redundancy-pay-calculator/",
-      "Redundancy pay calculator UK 2026: statutory redundancy pay",
-      f"Free UK redundancy pay calculator. Enter your age, years worked and weekly pay to see your statutory redundancy pay, with the {RP_CAP} weekly limit and {RP_MAX} maximum from 6 April 2026.",
+      "Redundancy calculator UK 2026: work out your statutory redundancy pay",
+      f"Free UK redundancy calculator. Enter your age, years worked and weekly pay to see your statutory redundancy pay, with the {RP_CAP} weekly limit and {RP_MAX} maximum from 6 April 2026.",
       g6, faq6,
       ["govuk_redundancy_pay", "govuk_staff_redundancy_pay", "acas_redundancy_pay", "acas_work_out_redundancy_pay"],
       REDUNDANCY_JS)
@@ -15430,7 +15430,7 @@ home = f"""
 <a href="employers-unfair-dismissal-2027/"><b>Small employers: before 1 January 2027</b>Which staff are covered on the day, December dismissals, probation, fair reasons and a short list to work through.</a>
 <a href="employment-tribunal-time-limit-calculator/"><b>Tribunal time limit calculator</b>The limit for most claims went from 3 months to 6 months on 1 October 2026. Pick the kind of claim, enter the date and see the last day to tell Acas.</a>
 <a href="notice-period-calculator/"><b>Notice period calculator</b>The legal minimum notice from an employer, from 1 week up to 12 weeks by years worked, the notice when you resign, and the last day of the job by our count.</a>
-<a href="redundancy-pay-calculator/"><b>Redundancy pay calculator</b>The legal minimum redundancy pay from your age, years worked and weekly pay, shown line by line, with the weekly limit and the most you can get.</a>
+<a href="redundancy-pay-calculator/"><b>Redundancy calculator</b>The legal minimum redundancy pay from your age, years worked and weekly pay, shown line by line, with the weekly limit and the most you can get.</a>
 <a href="statutory-sick-pay-calculator/"><b>Statutory sick pay calculator</b>The legal minimum sick pay from your pay and days off sick, under the rules from 6 April 2026: paid from the first full day, with no lowest amount of pay needed.</a>
 <a href="holiday-entitlement-calculator/"><b>Holiday entitlement calculator</b>The legal minimum paid holiday from the days you work each week, for a full year or part of one, and for hours that change from week to week.</a>
 <a href="holiday-pay-calculator/"><b>Holiday pay calculator</b>The legal minimum holiday pay: a week's pay for each week of holiday, the 52-week average if your pay or hours change, rolled-up holiday pay, and pay for holiday not taken when a job ends.</a>

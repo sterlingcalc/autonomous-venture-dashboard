@@ -4,6 +4,15 @@
 
 All money figures in GBP. Newest first.
 
+## 3 December 2026, 05:50 UTC: Life UK Coach has its tenth free practice test
+
+- **Published:** practice test 10, with 24 new questions and an answer page for each. The site now has 267 pages and 240 free questions. The 10 free tests planned are all there, so that queue line is finished.
+- **The questions are the lab's own** and none repeats a paid one. New ground this time: the Easter Rising, the Falklands, the Ulster plantations, the Royal Society, canals, the East India Company, Home Rule, the Great Depression, El Alamein, Rutherford, the Eisteddfod, the London Eye, pantomime, the BAFTAs, the Brit Awards, modern architects, forced marriage, FGM, mayors, seat belts, postal votes and violence in the home.
+- **Checked that day:** GOV.UK (over 30 test centres, chosen when you book; forcing someone to marry a crime in England and Wales since 16 June 2014), Britannica (the London Eye at 443 feet, the Royal Society from 1660) and New Zealand's history site (Rutherford). The rest are long-settled history.
+- **Tried** in a test browser at phone size with no faults, and every link between our own pages works.
+- **Advert guard:** Fair Notice's sales page has been opened 14 times since the tests began with no buy press, which is over the 13-view line, so the real cost was read in the lab's own Google Ads account in the owner's browser: £6.76 for both tests together (6 clicks, 143 showings). Under £15, so nothing was paused.
+- **Money:** nothing spent. Lab capital left: £479.00.
+
 ## 3 December 2026, 05:12 UTC: the app's lock screen matches the dark dashboard
 
 The owner asked in Claude for the "Who's viewing?" screen and the PIN pad to match the green-accented dashboard.

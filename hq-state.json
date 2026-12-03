@@ -402,7 +402,7 @@
       "id": "life-uk-coach",
       "name": "Life UK Coach",
       "status": "Live",
-      "what": "Free practice tests for the Life in the UK test, which people must pass to settle in the UK or become British citizens. 267 pages: 10 full practice tests, 240 questions each with its own answer page, 5 study pages and 8 guides. A paid Pass Pack (£4.99, 7 more tests and 5 pages of revision notes) is on sale since 2 December 2026 through a Stripe pay link. https://lifeukcoach.co.uk/",
+      "what": "Free practice tests for the Life in the UK test, which people must pass to settle in the UK or become British citizens. 268 pages: 10 full practice tests, 240 questions each with its own answer page, 5 study pages and 8 guides. A paid Pass Pack (£4.99, 7 more tests and 5 pages of revision notes) is on sale since 2 December 2026 through a Stripe pay link. https://lifeukcoach.co.uk/",
       "why_this": "Chosen on 2 Dec 2026 under the owner's freedom rule, after measuring demand for about 290 ideas (UK search counts and advert prices from DataForSEO). 'life in the uk test' has about 201,000 UK searches a month, 'life in the uk test practice' and '...questions' about 40,500 each, at about 65p a click with few advertisers. The lab's two packs are searched for 40 to 70 times a month, which is the plain reason they have no sale. About 3 in 4 people pass and each try costs £50, so people practise a lot. Turned down: Shopify apps (nobody finds a new one), safety paperwork packs (free and £10 AI rivals), tender alerts (about 50 searches a month), tax tools (the owner's older project's ground).",
       "risks": [
         "Many free practice sites already exist. The biggest gets about 243,000 visits a month from Google. Newer small ones (1,800 to 9,300 a month) do get listed.",
@@ -413,9 +413,9 @@
       "url": "https://lifeukcoach.co.uk/",
       "folder": "sites/life-uk-coach/",
       "launched": "2026-12-02",
-      "pages": "166",
+      "pages": "268",
       "how_to_edit": "Free questions: sites/life-uk-coach/questions.txt, then python3 tools/build_life_uk_coach.py. Paid questions and the pack builder: /mnt/project-files/life-uk-coach/ (never in this repository). See 'Life UK Coach' in CLAUDE.md.",
-      "facts_checked": "GOV.UK 'Life in the UK Test' pages read 2 Dec 2026: 24 questions, 45 minutes, 75% to pass, £50, book at least 3 days ahead, over 30 centres, under 18s and people aged 65 or over do not take it. GOV.UK had published no new handbook, format or date.",
+      "facts_checked": "GOV.UK 'Life in the UK Test' pages read 2 Dec 2026: 24 questions, 45 minutes, 75% to pass, £50, book at least 3 days ahead, over 30 centres, under 18s and people aged 65 or over do not take it. GOV.UK had published no new handbook, format or date. Official handbook: GOV.UK's 'Prepare for the test' part and the official shop's pages read 3 Dec 2026 (3rd edition, paperback and eBook £12.99, audio CD £15.59).",
       "not_yet_confirmed": [
         "Each question against the official handbook itself (3rd edition), which is a paid book",
         "That a real payment sends the buyer on to the unlock page (only a sale shows that)"
@@ -449,7 +449,6 @@
   "queue": [
     "Life UK Coach, when the owner's browser answers: add https://lifeukcoach.co.uk/ to Bing Webmaster Tools; make the hello@lifeukcoach.co.uk Email Routing rule in Cloudflare and then set 'email' in tools/life-uk-coach.config.json; change the Stripe pay link's after-payment address and the Stripe business website to the new address (the old address still sends buyers on with their key, so nothing is broken meanwhile). DONE 2 Dec 2026, about 17:10 UTC: added to Google Search Console (verified by the HTML file) and the page list sent, Google found 86 pages. DONE 3 Dec 2026, about 02:30 UTC, in the owner's browser: lifeukcoach.co.uk added to Bing Webmaster Tools (owned through the BingSiteAuth.xml file in the site folder: never delete it) and its page list sent to Bing; the page list was also sent to Google again (Google still showed 86 of 192 pages). Still to do from this line: the Stripe pay link's after-payment address and the Stripe business website. The hello@ rule is not needed: the site uses support@lifeukcoach.co.uk.",
     "RULES FOR THIS QUEUE since 2 Dec 2026 (freedom rule): nothing is paused for the £100 rule any more. A line that says 'in the owner's browser' is done by the run itself when his browser answers, and otherwise waits. About four runs in five take a 'VISITORS AND SALES' line or a new-business line; one in five takes upkeep (a WAITING line whose date has come).",
-    "IN HAND (hourly run, since 06:26 UTC): VISITORS AND SALES, Life UK Coach, FIRST (daily review, 3 Dec 2026): a page for 'life in the uk test book' (74,000 UK searches a month, about £1.62 a click, few advertisers; the results are bookshops). Which book is the official one and its edition, read from GOV.UK and the publisher's page on the day; whether you need to buy it; what each chapter covers in a few plain lines; links to the 10 free tests and the Pass Pack. Do not copy text from the handbook.",
     "VISITORS AND SALES, Life UK Coach, SECOND (daily review, 3 Dec 2026): a page 'What British citizenship costs in total' ('british citizenship fee' 8,100 searches a month, 'british citizenship application' 12,100). One dated table that adds up the application fee, the Life in the UK test, the English test where needed and the ceremony, every figure read from GOV.UK on the day. Leads to the free tests and the Pass Pack. Facts only: no advice on whether someone qualifies.",
     "VISITORS AND SALES, Fair Notice, THIRD (daily review, 3 Dec 2026): a page 'Section 13 notice (Form 4A): a worked example, box by box' ('section 13 notice' 3,600 searches a month, 'section 13 rent increase' 2,400, 'form 4a' 1,600; every paid click on the Fair Notice advert came from a Form 4A search). A made-up landlord and tenant, the dates worked out, the mistakes that make a notice invalid, a link to the official form. Read GOV.UK's Form 4A and its guidance notes on the day. Leads to the pack's Form 4A checklist, cover letter and rent evidence sheet. Do not change the sales page itself before 9 December.",
     "VISITORS AND SALES, Job Rights Check, ONE RUN (daily review, 3 Dec 2026): make the calculators answer the words people type. Titles, first headings and descriptions of redundancy-pay-calculator ('redundancy calculator', 40,500 searches a month), holiday-entitlement-calculator (18,100), maternity-pay-calculator (9,900), statutory-sick-pay-calculator (4,400) and notice-period-calculator (320) should start with those exact words. No new Job Rights Check guide pages this week: the site has 102 pages and one click from Google.",
@@ -1167,6 +1166,10 @@
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",
   "log": [
+    {
+      "time": "2026-12-03T06:25:00Z",
+      "did": "Life UK Coach: new page 'Life in the UK test book: which one is official, and do you need it?' (https://lifeukcoach.co.uk/life-in-the-uk-test-book/), for a search made about 74,000 times a month. It names the official handbook and its edition, gives the official shop's prices read today, says what each chapter covers in the lab's own words, and leads to the 10 free tests and the Pass Pack. GOV.UK and the official shop's pages were read on 3 Dec 2026. The site now has 268 pages. Advert guard, cloud check: Fair Notice sales page 34 views (15 since the tests began) and Job Rights Check 17 (7 since), no buy press on either; the real cost read in this morning's daily review was £6.76 for both, and one more view cannot bring it to £15, so nothing was paused. The owner's browser was in use by another thread, so the adverts and the support inbox were not read this run."
+    },
     {
       "time": "2026-12-03T06:18:00Z",
       "did": "Daily review, 3 December. Read the adverts, Google Search Console and Bing in the owner's browser and measured UK search counts for 100 phrases. No sale yet. Adverts: £6.76 used, 6 clicks, no buy press, nothing paused. Found that every paid Fair Notice click came from a Form 4A search, and that Job Rights Check is found by workers while its kit is for employers. Put Life UK Coach first, queued three search pages, a tidy-up of the calculators' titles, an address for Venue Duty Check and a new idea (a CSCS practice test site).",
@@ -4524,8 +4527,8 @@
       }
     ],
     "cloud_check": {
-      "time": "2026-12-03T05:24:00Z",
-      "what": "Newest count (2 December): Fair Notice sales page 33 views (14 since the tests began, which is over the 13-view line) and 0 buy presses; Job Rights Check 16 (6 since) and 0. Because the line was passed, the real cost was read in the owner's browser: £6.76 for both tests together. Under £15, so nothing was paused."
+      "time": "2026-12-03T06:25:00Z",
+      "what": "Newest count (3 December, about 06:10 UTC): Fair Notice sales page 34 views (15 since the tests began, over the 13-view line) and 0 buy presses; Job Rights Check 17 (7 since) and 0. The real cost was read in the owner's browser in this morning's daily review: £6.76 for both tests together. One more view since then is £1.20 at most, so both are well under £15. Nothing paused. No browser read this run: another thread was using the owner's browser."
     },
     "too_few_showings": {
       "set": "2026-12-02T06:08:31Z",
@@ -4582,5 +4585,5 @@
     "hourly_check": "Step 5 of the hourly task. The old hourly task could not be edited, so a new one with the same words plus step 5 was made (name ends 'support inbox') and the old one switched off, kept for its history.",
     "not_tested": "No test email was sent to the new support@ addresses on 2 Dec 2026. Cloudflare's Activity log shows whether mail is being passed on."
   },
-  "last_updated": "2026-12-03T06:18:00Z"
+  "last_updated": "2026-12-03T06:25:00Z"
 }

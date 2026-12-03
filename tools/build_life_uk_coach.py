@@ -334,7 +334,7 @@ def build():
 <li><b>Book only on GOV.UK.</b> It is the only official booking service. <a href="{GOV}" rel="noopener">Book the Life in the UK test on GOV.UK</a>.</li>
 <li><b>You are only tested on the official handbook.</b> Read it. Practice tests like ours help you check what you remember, but they do not replace the book.</li>
 </ul>
-<p><a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="life-in-the-uk-test-book/">Which book you need</a> · <a href="british-citizenship-cost/">What British citizenship costs in total</a> · <a href="who-needs-to-take-the-life-in-the-uk-test/">Who needs the test, and who does not</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
+<p><a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="life-in-the-uk-test-book/">Which book you need</a> · <a href="british-citizenship-cost/">What British citizenship costs in total</a> · <a href="who-needs-to-take-the-life-in-the-uk-test/">Who needs the test, and who does not</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="life-in-the-uk-test-centres/">Test centres: how to find and choose one</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
 <h2>Common questions</h2>
 """ + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in faq)
     page("", "Life in the UK Test Practice 2027: free tests with explanations | Life UK Coach",
@@ -735,7 +735,7 @@ def build():
 <h2>Step 4: type your name exactly as it is on your ID</h2>
 <p>GOV.UK says: "The name you give on your test booking must be an exact match with the name on the ID you use to book the test." Copy it letter for letter, with every middle name, in the same order.</p>
 <h2>Step 5: pick a test centre and a day</h2>
-<p>GOV.UK says there are over 30 test centres in the UK and you choose where to take the test when you book. You must book at least 3 days in advance, so the soonest test is 3 days away. The booking service shows the days each centre has free.</p>
+<p>GOV.UK says there are over 30 test centres in the UK and you choose where to take the test when you book. You must book at least 3 days in advance, so the soonest test is 3 days away. The booking service shows the days each centre has free. <a href="../life-in-the-uk-test-centres/">How to find a test centre and choose well</a>.</p>
 <h2>Step 6: pay £50</h2>
 <p>The test costs £50, paid by card when you book. You pay the full £50 again for every new booking, so it is worth being ready before you pay.</p>
 <p><a class="btn" href="../life-in-the-uk-practice-test-1/">See if you are ready: free practice test</a></p>
@@ -1121,6 +1121,80 @@ def build():
 </ul>"""
     page("who-needs-to-take-the-life-in-the-uk-test/", "Who Needs the Life in the UK Test? Exemptions | Life UK Coach",
          "GOV.UK says you do not need the Life in the UK test if you are under 18, 65 or over, passed it before, or have a long-term condition. What each means.", body, head=who_head)
+
+    # ----- Test centres (added 3 Dec 2026, from all three parts of GOV.UK's guide read that day) -----
+    CEN_DAY = "3 December 2026"
+    cen_faq = [
+        ("How many Life in the UK test centres are there?", f"GOV.UK says there are over 30 test centres in the UK. It gives no exact number. Read on {CEN_DAY}."),
+        ("Where can I see the list of Life in the UK test centres?", "GOV.UK does not publish a list on its guide. It says you can choose where to take your test when you book, so you see the centres inside the official booking service, which you reach from GOV.UK."),
+        ("Can I choose which test centre I go to?", "GOV.UK says: \"You can choose where to take your test when you book.\" Its guide does not say how many centres you are offered or how near they are."),
+        ("Can I change my test centre after booking?", "GOV.UK says that if you are unable to attend your test, you can rearrange it or cancel it. You get a refund if you cancel at least 3 days (72 hours) before the test, and you can then book a test on another date. You will not get a refund if you cancel or rearrange within 3 days of your test."),
+        ("Can I bring my children to the test centre?", "No. GOV.UK says you cannot bring children or other family members with you to the centre."),
+        ("Does it cost more at some test centres?", "GOV.UK gives one price, £50, and names no difference between centres."),
+    ]
+    cen_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+              "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in cen_faq]}
+    cen_head = '<script type="application/ld+json">' + json.dumps(cen_ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+    body = f"""<h1>Life in the UK test centres: how to find one and choose well</h1>
+<p class="lead">GOV.UK says there are over 30 test centres in the UK, and that you choose yours when you book. Here is how to see them, what to check before you pick, and what to know before you travel. Read on GOV.UK on {CEN_DAY}.</p>
+<p class="note"><b>The short answer.</b> There is no public list on GOV.UK's guide. You see the centres, and the days each one has free, inside the official booking service. Start from <a href="{GOV}" rel="noopener">GOV.UK's Life in the UK Test page</a>, which calls it the only official government service for booking the test. You must book at least 3 days ahead, and it costs £50.</p>
+<p>We are an independent practice site. We are not part of the Home Office or GOV.UK, we do not run any test centre, and you cannot book a test with us.</p>
+<h2>How to see the test centres</h2>
+<ol>
+<li>Open <a href="{GOV}" rel="noopener">GOV.UK's Life in the UK Test page</a> and press its "Start now" button. Do not book through any other website.</li>
+<li>Have ready what GOV.UK says you need to book: an email address, a debit or credit card, and an accepted form of ID. If you have an eVisa, GOV.UK says to use a share code.</li>
+<li>Choose where to take your test when the booking service asks. GOV.UK says: "You can choose where to take your test when you book."</li>
+</ol>
+<p>Our <a href="../how-to-book-the-life-in-the-uk-test/">step-by-step guide to booking</a> covers the ID rules in full.</p>
+<h2>Why we do not print a list of centres</h2>
+<p>GOV.UK's guide names no centres, and centres can open, close or move. A list copied onto a site like ours could be out of date on the day you travel, and a wasted journey costs you £50. The booking service always shows the centres that are open for booking now, so that is the list to trust.</p>
+<h2>What to check before you pick a centre</h2>
+<table>
+<tr><th>Check</th><th>Why it matters</th></tr>
+<tr><td>How you will get there, and how long it takes</td><td>GOV.UK lists being late among the reasons you will not get a refund. Plan the journey before you pay.</td></tr>
+<tr><td>The days and times it has free</td><td>You must book at least 3 days in advance. A centre a little further away may have an earlier day.</td></tr>
+<tr><td>Who will look after your children</td><td>GOV.UK says: "You cannot bring children or other family members with you to the centre."</td></tr>
+<tr><td>Any help you need at the centre</td><td>GOV.UK says you can make special requests when you book, for example if you have a disability and need extra equipment or help getting into the centre.</td></tr>
+<tr><td>The name on your booking</td><td>GOV.UK says it must be an exact match with the name on the ID you use to book.</td></tr>
+</table>
+<h2>On the day, at the centre</h2>
+<ul>
+<li><b>Bring the same ID you booked with.</b> GOV.UK says it must be your original ID, not a copy or screenshot.</li>
+<li><b>Your photo is taken.</b> GOV.UK says your photo will be taken on the day to confirm your ID.</li>
+<li><b>No ID, no test, no refund.</b> GOV.UK says you will not be able to take the test and will not get a refund if you do not bring the correct ID or if you refuse to have your photo taken.</li>
+<li><b>The test itself</b> is 24 questions in 45 minutes, and you must score 75% or more to pass.</li>
+</ul>
+<p>GOV.UK's guide does not say how early to arrive. Check the details you are sent when you book. <a href="../what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day, in full</a>.</p>
+<h2>If you need to change the centre or the day</h2>
+<p>GOV.UK says that if you are unable to attend your test, you can rearrange it or cancel it.</p>
+<ul>
+<li><b>At least 3 days (72 hours) before the test:</b> you get a refund if you cancel, paid to the card you used to book. You can then book a test on another date.</li>
+<li><b>Within 3 days of the test:</b> GOV.UK says you will not get a refund if you cancel or rearrange.</li>
+<li><b>If the test centre cancels the test:</b> GOV.UK says you can ask for a refund, and that you must ask within 3 months of the test date.</li>
+</ul>
+<p>You cancel by signing in to your Life in the UK account on the booking service. GOV.UK's guide gives the steps and the helpline for the test.</p>
+<h2>What GOV.UK's guide does not say</h2>
+<ul>
+<li>It gives no list of centres, no exact number and no addresses.</li>
+<li>It does not say how many centres you are offered when you book, or how near to your home they are.</li>
+<li>It does not mention the Isle of Man or the Channel Islands. If you live there, check the guidance for your own application.</li>
+</ul>
+<h2>Do not travel until you are passing at home</h2>
+<p>The journey and the £50 are the same whether you pass or fail, and GOV.UK says you pay each time you take the test. You need 18 of the 24 questions right. Find out today how close you are.</p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Take a free practice test</a></p>
+{pack_box("../")}
+<h2>Common questions</h2>
+""" + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in cen_faq) + f"""
+<p><a href="../how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="../what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="../what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
+<h2 id="sources">Official pages this guide is based on</h2>
+<p>All three parts of GOV.UK's guide, read on {CEN_DAY}.</p>
+<ul>
+<li><a href="{GOV}" rel="noopener">Life in the UK Test: book the test, GOV.UK</a> (the number of centres, choosing one, booking 3 days ahead, the £50 fee, what you need to book, special requests)</li>
+<li><a href="{GOV}/what-happens-test" rel="noopener">What happens at the test, GOV.UK</a> (ID on the day, your photo, children and family, the 24 questions)</li>
+<li><a href="{GOV}/cancellations-refunds-complaints" rel="noopener">Cancellations, refunds and complaints, GOV.UK</a> (rearranging, cancelling and refunds)</li>
+</ul>"""
+    page("life-in-the-uk-test-centres/", "Life in the UK Test Centres: how to find and choose one | Life UK Coach",
+         "GOV.UK says there are over 30 Life in the UK test centres and you choose yours when you book. How to see them, what to check first, and the refund rules.", body, head=cen_head)
 
     # ----- Pass Pack sales page -----
     seller = SHOPCFG.get("_seller") or {}

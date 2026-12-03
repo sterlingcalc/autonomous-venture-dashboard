@@ -1546,7 +1546,7 @@
       "name": "Fair Notice",
       "status": "Live",
       "what": "Free checkers and plain-English guides for eviction notices, rent increases (for tenants and for landlords), giving a Form 3A notice (for landlords), tenants giving notice to leave, the new landlord register, a checklist for private landlords, protecting a tenancy deposit and other renting rules in England. 24 pages. https://fairnoticecheck.co.uk/",
-      "visitors": "325 page views",
+      "visitors": "329 page views",
       "leads": 0,
       "revenue_gbp": 0,
       "next_step": "No sale yet. 325 page views, 33 on the pack's sales page; the buy button and the free sample have not been pressed. Advert so far: shown 116 times, 5 clicks, £5.85, all from Form 4A searches. Next: a worked example of the Section 13 notice (Form 4A), and on Monday a sales page that opens with Form 4A.",
@@ -1903,16 +1903,16 @@
         ]
       },
       "page_views": {
-        "updated": "2026-12-02T22:23:08Z",
-        "total": 325,
+        "updated": "2026-12-03T06:10:32Z",
+        "total": 329,
         "top": [
           {
             "page": "home",
-            "views": 47
+            "views": 50
           },
           {
             "page": "landlord-pack",
-            "views": 33
+            "views": 34
           },
           {
             "page": "eviction-notice-checker",
@@ -1951,6 +1951,13 @@
             "date": "2026-12-02",
             "total": 325,
             "sales_page": 33,
+            "buy": 0,
+            "sample": 0
+          },
+          {
+            "date": "2026-12-03",
+            "total": 329,
+            "sales_page": 34,
             "buy": 0,
             "sample": 0
           }
@@ -2405,22 +2412,22 @@
           "Buyer emails to hello@jobrightscheck.co.uk arrive in your own inbox. Reply from there, or ask the lab to help with an answer."
         ]
       },
-      "visitors": "348 page views",
+      "visitors": "350 page views",
       "page_views": {
-        "updated": "2026-12-02T22:24:54Z",
-        "total": 348,
+        "updated": "2026-12-03T06:12:23Z",
+        "total": 350,
         "top": [
           {
             "page": "home",
-            "views": 56
+            "views": 57
+          },
+          {
+            "page": "employer-kit",
+            "views": 17
           },
           {
             "page": "unfair-dismissal-checker",
             "views": 17
-          },
-          {
-            "page": "employer-kit",
-            "views": 16
           },
           {
             "page": "employers-unfair-dismissal-2027",
@@ -2455,6 +2462,13 @@
             "date": "2026-12-02",
             "total": 348,
             "sales_page": 16,
+            "buy": 0,
+            "sample": 0
+          },
+          {
+            "date": "2026-12-03",
+            "total": 350,
+            "sales_page": 17,
             "buy": 0,
             "sample": 0
           }
@@ -2640,10 +2654,10 @@
           "Nothing right now."
         ]
       },
-      "visitors": "184 page views",
+      "visitors": "185 page views",
       "page_views": {
-        "updated": "2026-12-02T22:25:32Z",
-        "total": 184,
+        "updated": "2026-12-03T06:13:02Z",
+        "total": 185,
         "top": [
           {
             "page": "home",
@@ -2675,6 +2689,10 @@
           {
             "date": "2026-12-02",
             "total": 184
+          },
+          {
+            "date": "2026-12-03",
+            "total": 185
           }
         ],
         "by_day_note": "One line for each day the count ran: the running totals at the last count of that day (UTC), so the rise from one line to the next is roughly what that day brought. 'total' is all page views; 'sales_page', 'sample' and 'buy' are the sales page, the free sample and the buy button. Pages opened and buttons pressed, not people and not sales."
@@ -2751,7 +2769,7 @@
       },
       "visitors": "24 page views",
       "page_views": {
-        "updated": "2026-12-02T22:25:51Z",
+        "updated": "2026-12-03T06:13:21Z",
         "total": 24,
         "top": [
           {
@@ -2779,6 +2797,10 @@
           },
           {
             "date": "2026-12-02",
+            "total": 24
+          },
+          {
+            "date": "2026-12-03",
             "total": 24
           }
         ],
@@ -2911,14 +2933,14 @@
           "Nothing right now."
         ]
       },
-      "visitors": "200 page views",
+      "visitors": "476 page views",
       "page_views": {
-        "updated": "2026-12-02T22:28:52Z",
-        "total": 200,
+        "updated": "2026-12-03T06:18:40Z",
+        "total": 476,
         "top": [
           {
             "page": "home",
-            "views": 22
+            "views": 27
           },
           {
             "page": "pass-pack",
@@ -2929,11 +2951,11 @@
             "views": 9
           },
           {
-            "page": "life-in-the-uk-practice-test-4",
-            "views": 7
+            "page": "study",
+            "views": 8
           },
           {
-            "page": "study",
+            "page": "life-in-the-uk-practice-test-4",
             "views": 7
           }
         ],
@@ -2941,7 +2963,7 @@
         "presses": [
           {
             "what": "Buy button pressed on the sales page",
-            "count": 1
+            "count": 2
           }
         ],
         "presses_note": "Button presses on the sales page since counting began on 1 December 2026. One press is counted for each page visit. A press of the buy button is not a sale: only Stripe shows sales.",
@@ -2951,6 +2973,12 @@
             "total": 200,
             "sales_page": 10,
             "buy": 1
+          },
+          {
+            "date": "2026-12-03",
+            "total": 476,
+            "sales_page": 10,
+            "buy": 2
           }
         ],
         "by_day_note": "One line for each day the count ran: the running totals at the last count of that day (UTC), so the rise from one line to the next is roughly what that day brought. 'total' is all page views; 'sales_page', 'sample' and 'buy' are the sales page, the free sample and the buy button. Pages opened and buttons pressed, not people and not sales."

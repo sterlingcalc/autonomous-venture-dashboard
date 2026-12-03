@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 3 December 2026, 04:30 UTC: Life UK Coach, free practice test 9
+
+- **Published a ninth free practice test:** 24 new questions, each with its own answer page. The site now has 242 pages and 216 free questions (9 of the 10 free tests planned). Live at https://lifeukcoach.co.uk/life-in-the-uk-practice-test-9/
+- **Checked before writing:** every free and paid question was listed first, so no new question repeats one. The less certain facts were looked up today. One was changed: the first cash machine in a bank (1967) used another inventor's design, so the question now asks only what James Goodfellow patented in 1966.
+- **Tried in a test browser** at phone size, in practice mode, from the first question to the score.
+- **Advert tests, read in the lab's own Google Ads account at about 04:27 UTC:** Fair Notice shown 115 times, £5.85 spent; Job Rights Check shown 27 times, £0.91 spent. £6.76 in all, 6 clicks, no press of a buy button. Under the £15 limit, so nothing was paused.
+- **Money:** nothing moved. Lab capital left: £479.00. Ledger and state files agree.
+
 ## 3 December 2026, 04:18 UTC: the app is redesigned as a command center
 
 The owner asked in Claude for a cleaner, card-based app that is easy to use on a phone and a PC, with everything it does kept.

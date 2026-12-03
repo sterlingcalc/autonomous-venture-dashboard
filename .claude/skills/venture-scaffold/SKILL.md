@@ -5,7 +5,12 @@ description: Start a new Autonomous Venture Lab website the standard way - folde
 
 # Starting a new venture site
 
-Every lab site is a folder of plain pages under `sites/<id>/`, written by one build script. GitHub Pages publishes it at the shared free address; Cloudflare Pages shows it at its own address once it has one (`connect-own-addresses.yml`). **There is no Worker and no `wrangler` file: do not add one unless the venture really runs code on Cloudflare.**
+Every lab site is a folder of plain pages under `sites/<id>/`, written by one build script. GitHub Pages publishes it at the shared free address straight away, at no cost.
+
+**Which Cloudflare set-up for its own address:**
+- The five sites live on 3 Dec 2026 are Cloudflare Pages projects, published by `wrangler pages deploy` in `connect-own-addresses.yml`. Leave them there.
+- **A new venture targets a Cloudflare Worker with static assets** (the owner's standard since 3 Dec 2026): copy `wrangler.example.jsonc` from this folder to `sites/<id>/wrangler.jsonc`, with `assets.directory` set to the folder of built pages, `not_found_handling` set to `404-page`, and preview addresses on. Check it with `npx --yes wrangler@4 deploy --dry-run` before the first publish. The first Worker needs one more permission on the saved Cloudflare key (Workers Scripts: Edit), which is the owner's step: see `SETUP_TODO.md`. Until then the site runs on the shared free address, and nothing is lost.
+- A site that needs no address of its own yet needs no Cloudflare set-up at all.
 
 Read `CLAUDE.md` first (freedom rule: choose from measured demand, and write the search figures into the venture's `why_this`). Then work down this list. `<id>` is lower-case words joined by hyphens, the same in every place.
 
@@ -35,6 +40,7 @@ Read `CLAUDE.md` first (freedom rule: choose from measured demand, and write the
 | --- | --- |
 | `hq-state.json` and `data.json`, under `ventures` | the business, with its `id`, `status`, `why_this` and (in `data.json`) a full `playbook` including `playbook.site` |
 | `tools/page-views.config.json`, under `sites` | the counter space, and `address` when it has its own |
+| `tools/ventures.config.json` | the day it went live, the one figure it is judged on, and its sales page if it sells; then `node tools/ventures.mjs` writes `VENTURES.json` |
 | `tools/lab-site.config.json` | a line under `lines` and a colour under `colours`, then `python3 tools/build_lab_site.py` |
 | `tools/share-pictures.cjs` | the share picture line |
 | `404.html` at the top of the repository | a line so a wrong address under the site still lands somewhere |
@@ -42,7 +48,9 @@ Read `CLAUDE.md` first (freedom rule: choose from measured demand, and write the
 | `CLAUDE.md`, the table under "Where the detailed rules are" | the new rule file's name |
 | `data.json`, `schedule` | only if a new timed job was added |
 
-**The health check** is the website check in `tools/notify.mjs`: it opens `playbook.site` of every business and writes `health.json`. A site with no `playbook.site` is never checked, so set it. A static site has no health endpoint of its own and needs none.
+**Layout and colours** follow `.claude/rules/design-tokens.md`: the spacing and type scales, break points at 480, 768 and 1024 pixels, 4.5 to 1 contrast and 44 pixel tap sizes.
+
+**Two health checks pick the site up by themselves.** `venture-health.yml` (06:10 and 18:10 UTC) opens every business marked live in `VENTURES.json` and checks the home page, the page list, `robots.txt`, a made-up address and the buy link, and opens a GitHub issue on a fault. The quicker one is the website check in `tools/notify.mjs`: it opens `playbook.site` of every business and writes `health.json`. A site with no `playbook.site` is never checked, so set it. A static site has no health endpoint of its own and needs none.
 
 ## 5. Something to sell (only if the venture sells)
 
@@ -57,7 +65,10 @@ Follow `.claude/rules/own-addresses.md`: check the name is free with the `Check 
 ```bash
 python3 tools/build_<id_with_underscores>.py
 bash .claude/skills/venture-scaffold/registered.sh <id>   # every place in step 4
+node tools/ventures.mjs && node tools/ventures.mjs --check # the list of businesses
 bash .claude/skills/venture-audit/audit.sh <id>           # links, keys, phone width
 ```
+
+**Done means:** all three commands above exit 0, `bash .claude/hooks/verify.sh < /dev/null` exits 0, and after the push `node tools/venture-health.mjs` shows the new business as ok.
 
 Proofread two built pages as plain text. Then push, start the `Tell search engines` workflow if it did not start by itself, add the changelog entry and the log line ("<Business name>: ..."), and run `node tools/money.mjs`.

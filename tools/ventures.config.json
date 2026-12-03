@@ -1,0 +1,10 @@
+{
+  "_note": "The few facts about each business that VENTURES.json needs and data.json does not hold: the day it went live and the one figure it is judged on. tools/ventures.mjs reads this and data.json and writes VENTURES.json. A new business needs a line here. 'sales_page' is the folder of the page with the buy button, if it sells something: the health check looks for 'pay_link_starts' on that page. This file is public: never put a key or an account number here.",
+  "ventures": {
+    "fair-notice": { "launched": "2026-11-30", "primary_kpi": "Presses of the buy button on the Landlord Paperwork Pack page", "sales_page": "landlord-pack/", "pay_link_starts": "https://buy.stripe.com/" },
+    "job-rights-check": { "launched": "2026-11-30", "primary_kpi": "Presses of the buy button on the Six-Month Rule Kit page", "sales_page": "employer-kit/", "pay_link_starts": "https://buy.stripe.com/" },
+    "host-rules-check": { "launched": "2026-12-01", "primary_kpi": "Page views a week (judged on 31 January 2027)" },
+    "venue-duty-check": { "launched": "2026-12-01", "primary_kpi": "Page views a week (judged on 28 February 2027)" },
+    "life-uk-coach": { "launched": "2026-12-02", "primary_kpi": "Presses of the buy button on the Pass Pack page", "sales_page": "pass-pack/", "pay_link_starts": "https://buy.stripe.com/" }
+  }
+}

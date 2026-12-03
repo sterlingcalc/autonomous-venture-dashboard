@@ -1,0 +1,97 @@
+{
+  "_note": "One line of facts for each business. Written by tools/ventures.mjs from data.json and tools/ventures.config.json: never edit by hand. status is live, building or paused. page_views_7d comes from the sites' own page counters (pages opened, not people). traffic_7d comes from Cloudflare (tools/cf-analytics.mjs) and counts search engine robots too; it is empty until the CF_ANALYTICS_TOKEN secret is saved, and always empty for a site on the shared free address.",
+  "updated": "2026-12-03T05:49:30Z",
+  "ventures": [
+    {
+      "id": "fair-notice",
+      "name": "Fair Notice",
+      "status": "live",
+      "url": "https://fairnoticecheck.co.uk/",
+      "domain": "fairnoticecheck.co.uk",
+      "own_address": true,
+      "path": "sites/fair-notice/",
+      "launched": "2026-11-30",
+      "primary_kpi": "Presses of the buy button on the Landlord Paperwork Pack page",
+      "page_views_7d": {
+        "page_views": 325,
+        "up_to": "2026-12-02",
+        "days_counted": 2
+      },
+      "sales_page": "landlord-pack/",
+      "pay_link_starts": "https://buy.stripe.com/",
+      "traffic_7d": null
+    },
+    {
+      "id": "job-rights-check",
+      "name": "Job Rights Check",
+      "status": "live",
+      "url": "https://jobrightscheck.co.uk/",
+      "domain": "jobrightscheck.co.uk",
+      "own_address": true,
+      "path": "sites/job-rights-check/",
+      "launched": "2026-11-30",
+      "primary_kpi": "Presses of the buy button on the Six-Month Rule Kit page",
+      "page_views_7d": {
+        "page_views": 348,
+        "up_to": "2026-12-02",
+        "days_counted": 2
+      },
+      "sales_page": "employer-kit/",
+      "pay_link_starts": "https://buy.stripe.com/",
+      "traffic_7d": null
+    },
+    {
+      "id": "host-rules-check",
+      "name": "Host Rules Check",
+      "status": "live",
+      "url": "https://hostrulescheck.co.uk/",
+      "domain": "hostrulescheck.co.uk",
+      "own_address": true,
+      "path": "sites/host-rules-check/",
+      "launched": "2026-12-01",
+      "primary_kpi": "Page views a week (judged on 31 January 2027)",
+      "page_views_7d": {
+        "page_views": 184,
+        "up_to": "2026-12-02",
+        "days_counted": 2
+      },
+      "traffic_7d": null
+    },
+    {
+      "id": "venue-duty-check",
+      "name": "Venue Duty Check",
+      "status": "live",
+      "url": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/venue-duty-check/",
+      "domain": "sterlingcalc.github.io",
+      "own_address": false,
+      "path": "sites/venue-duty-check/",
+      "launched": "2026-12-01",
+      "primary_kpi": "Page views a week (judged on 28 February 2027)",
+      "page_views_7d": {
+        "page_views": 24,
+        "up_to": "2026-12-02",
+        "days_counted": 2
+      },
+      "traffic_7d": null
+    },
+    {
+      "id": "life-uk-coach",
+      "name": "Life UK Coach",
+      "status": "live",
+      "url": "https://lifeukcoach.co.uk/",
+      "domain": "lifeukcoach.co.uk",
+      "own_address": true,
+      "path": "sites/life-uk-coach/",
+      "launched": "2026-12-02",
+      "primary_kpi": "Presses of the buy button on the Pass Pack page",
+      "page_views_7d": {
+        "page_views": 200,
+        "up_to": "2026-12-02",
+        "days_counted": 1
+      },
+      "sales_page": "pass-pack/",
+      "pay_link_starts": "https://buy.stripe.com/",
+      "traffic_7d": null
+    }
+  ]
+}

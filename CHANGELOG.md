@@ -4,6 +4,18 @@
 
 All money figures in GBP. Newest first.
 
+## 3 December 2026, 05:58 UTC: One list of businesses, a twice-daily health check and Cloudflare traffic
+
+- **New: `VENTURES.json`**, one line of facts for each business (name, address, folder, status, launch day, the figure it is judged on, page views in the last 7 days). `tools/ventures.mjs` writes it from `data.json`, so it cannot drift: never edit it by hand.
+- **New: a health check twice a day** (`venture-health.yml`, 06:10 and 18:10 UTC). It opens each live business and checks the home page, the page list, `robots.txt`, a made-up address and the buy link. A fault opens one GitHub issue for that business, with a short first look by Claude that only reads; the issue closes by itself when the business is well. The owner starts a fix by commenting "@claude fix this", and every run now reads the open issues first.
+- **New: 7 days of traffic from Cloudflare** (`tools/cf-analytics.mjs`), shown on each business card under "Last 7 days". **It needs a read-only key the owner has not saved yet** (`CF_ANALYTICS_TOKEN`, steps in `owner-steps/cloudflare-analytics-token.md`). Until then the row shows our own page counters only. Cloudflare counts search engine robots too, and the app says so.
+- **The app (screen version 29)** has the "Last 7 days" row on each business and an "Automatic runs" card that appears once Claude has been run from a script. Tried at phone and PC size with made-up figures.
+- **Design tokens for new sites** (`.claude/rules/design-tokens.md`): spacing, type sizes, break points, contrast and tap sizes. The audit now fails text too faint to read. All 42 sampled pages of the six live sites passed.
+- **New ventures will be Cloudflare Workers with static assets** (pattern in the `venture-scaffold` skill, proved with a wrangler dry run). The five live sites stay on Cloudflare Pages: their deploy already uses `wrangler`, nothing was out of date, and moving them would mean attaching each address again.
+- **`CLAUDE.md`** (187 lines) now has a "Done means" list of commands that must pass before a task is called finished.
+- **Search engines:** nothing new was needed. `tell-search-engines.yml` already sends each site's page list to IndexNow when it changes. Cloudflare's "Crawler Hints" switch can be turned on for the five sites with their own address (not Venue Duty Check, which is on the shared address): waiting for the owner's browser.
+- **Not proved yet:** the health workflow has not run on GitHub's machines, and no real Cloudflare figure has been read.
+
 ## 3 December 2026, 05:37 UTC: The rules file is shorter, and tasks can be started from a GitHub issue
 
 - **`CLAUDE.md` went from 491 lines to 168** (the owner asked for under 200). No rule was dropped: the rules for one site or one tool were moved, word for word, into 14 files under `.claude/rules/`, and each loads by itself when a run opens a file it covers. `CLAUDE.md` has a table saying which file to read before which job.

@@ -4,6 +4,15 @@
 
 All money figures in GBP. Newest first.
 
+## 3 December 2026, about 01:30 UTC: Life UK Coach has a seventh free practice test
+
+- **New free test:** https://lifeukcoach.co.uk/life-in-the-uk-practice-test-7/ . 24 new questions in the same mix as the real test, each with its own answer page. The site now has 191 pages and 168 free questions (7 of the 10 free tests planned).
+- **The questions are the lab's own,** and none repeats a free or a paid question (both lists were read first).
+- **Fact-checked today:** eight of the less certain facts were read on a page that day (Loch Lomond, Dolly the sheep, Dame Kelly Holmes, the hovercraft, the structure of DNA, Edward VI, the union with Ireland in 1801, and which matters stay with the UK government). The £50 price is from GOV.UK's guide, read earlier today. The rest are long-settled facts. One was not read on a page today because Parliament's glossary would not open: what party whips do.
+- **Tried in a test browser at phone size:** the new test was played through in practice mode and in exam mode (24 out of 24 both times), with no sideways scrolling. The links between pages were checked after the build.
+- **Adverts (read in the lab's own Google Ads account at about 01:27 UTC):** no change in the last hour. £6.76 spent in all across the two tests, 142 showings. No press of a buy button on either pack's page. Well under the £15 limit, so nothing was paused.
+- **Money:** nothing spent this run. Money in £0.00, spent so far £21.00, lab capital left £479.00.
+
 ## 3 December 2026, about 00:35 UTC: Life UK Coach has a page on how hard the test is
 
 - **New page:** https://lifeukcoach.co.uk/how-hard-is-the-life-in-the-uk-test/ . For people who search "how hard is the life in the uk test". Short answer on the page: 18 right out of 24 is a pass, so 6 wrong still passes, and there is a little under two minutes for each question. The site now has 166 pages.

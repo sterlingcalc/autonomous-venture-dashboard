@@ -4,6 +4,16 @@
 
 All money figures in GBP. Newest first.
 
+## 3 December 2026, 19:10 UTC: the owner's Reinvestment card, its log and its three rules
+
+The owner made a Monzo Business virtual card called "Reinvestment", tied to a pot that 10% is swept into, and asked for a log of every payment and three hard rules.
+
+- **New: `spend_log.json`.** One line for each payment made with the card: the day, who was paid, the amount in pounds, what it was for and what the pot had left. No payments yet. The pot balance is not known to the lab (only he can read it in Monzo), so it is recorded as not known.
+- **His three rules, written in for every run** (`CLAUDE.md` "Focus rules" point 5, `.claude/rules/money.md` "Reinvestment card", `reinvestment_card` in `hq-state.json`): the card is for lab costs only (addresses, API credits, hosting and tools); more than £20.00 in one payment needs his yes first; never more than the pot holds. Until he gives the pot balance, nothing is bought with the card.
+- **New check: `node tools/spend-log.mjs`.** It runs by itself before every session finishes, and fails if a payment over £20.00 has no yes, if the pot goes below £0.00, or if anything that looks like card details is in the log. `--can <price>` says whether a payment is allowed. 13 tests pass.
+- **Not done, on purpose: saving the card's number, expiry date and security code in a `.env` file.** The lab never holds card details (hard rules 3 and 5). Nothing from his message was copied into any file. He types them himself at the checkout.
+- No money moved. Lab capital left: £479.00 by the ledger.
+
 ## 3 December 2026, 18:50 UTC: Arthur, the voice assistant and "Action needed" inbox (built, not switched on yet)
 
 The owner asked for a two-way voice assistant and inbox in the app, backed by GitHub issues, and then for push alerts with "Answer Call" and "Approve". All of it is written and tested with the outside services faked. **None of it has run against the real services yet: that needs the owner's setup steps (`SETUP_TODO.md`, step 3).**

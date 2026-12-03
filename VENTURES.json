@@ -1,6 +1,6 @@
 {
   "_note": "One line of facts for each business. Written by tools/ventures.mjs from data.json and tools/ventures.config.json: never edit by hand. status is live, building or paused. page_views_7d comes from the sites' own page counters (pages opened, not people). traffic_7d comes from Cloudflare (tools/cf-analytics.mjs) and counts search engine robots too; it is empty until the CF_ANALYTICS_TOKEN secret is saved, and always empty for a site on the shared free address.",
-  "updated": "2026-12-03T06:26:01Z",
+  "updated": "2026-12-03T07:31:31Z",
   "ventures": [
     {
       "id": "fair-notice",
@@ -85,7 +85,7 @@
       "launched": "2026-12-02",
       "primary_kpi": "Presses of the buy button on the Pass Pack page",
       "page_views_7d": {
-        "page_views": 476,
+        "page_views": 490,
         "up_to": "2026-12-03",
         "days_counted": 2
       },

@@ -4,6 +4,18 @@
 
 All money figures in GBP. Newest first.
 
+## 3 December 2026, 07:31 UTC: Life UK Coach, a new page on what British citizenship costs in total
+
+- **New page, live at https://lifeukcoach.co.uk/british-citizenship-cost/ :** "British citizenship fee: what it costs in total". People search for the citizenship fee about 8,100 times a month in the UK, and for the application about 12,100 times. One table adds up every official cost for an adult: £1,709 to apply and £130 for the ceremony (£1,839 together), and £50 for the Life in the UK test, which makes £1,889 before any English test. A first passport is £102 more. The page also says what is refunded if an application fails, what a child's application costs, and which costs the table leaves out. It gives the costs only, with no advice on who qualifies.
+- **Why it leads to a sale:** the test is the one cost a reader can avoid paying twice, so the page leads to the free practice tests and the Pass Pack.
+- **Facts checked today on six GOV.UK pages:** the apply guide, the citizenship fee table, citizenship ceremonies, the Life in the UK test, proving your knowledge of English and passport fees. GOV.UK gives no single price for the English test, and the page says so.
+- **Linked from** the home page and the test book page. The site now has 269 pages. Links and the site audit (phone width included) passed. A line in the queue has the figures read again on 2 January 2027, or sooner if new fees are announced.
+- **In the owner's browser:** Google was asked to list this page and the test book page from the last run ("Request indexing", both accepted).
+- **Advert guard:** read in the lab's own Google Ads account. Fair Notice £5.85 and Job Rights Check £0.91, the same as at 06:11 UTC, with no buy press. Both under £15, so nothing was paused.
+- **Life UK Coach buy button:** pressed 2 times so far with no order. Worth watching: if presses keep coming with no sale, the pay page is the next thing to test.
+- **Support inbox:** checked. No unread customer email, so none answered and none left for the owner.
+- **Money:** nothing in or out. Lab capital left: £479.00.
+
 ## 3 December 2026, 06:29 UTC: a clean dark app icon and no white flash on launch
 
 The owner asked in Claude for three fixes to the app's icon and launch.

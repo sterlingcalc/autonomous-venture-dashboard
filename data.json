@@ -1,10 +1,14 @@
 {
   "ui_version": 30,
-  "last_updated": "2026-12-03T06:29:00Z",
+  "last_updated": "2026-12-03T07:31:00Z",
   "total_profit_gbp": -21,
   "active_streams": 0,
-  "working_on_now": "Next for Life UK Coach: a page on what British citizenship costs in total, every figure from GOV.UK",
+  "working_on_now": "Next for Fair Notice: a worked example of the Section 13 rent increase notice (Form 4A), box by box",
   "completed_today": [
+    {
+      "text": "Life UK Coach: new page on what British citizenship costs in total (searched about 8,100 times a month): every official fee added up in one table, leading to the free tests and the Pass Pack. Google was asked to list it",
+      "time": "2026-12-03T07:31:00Z"
+    },
     {
       "text": "App: new full-square dark icon with no white box, launch colours matched to the lock screen, and the lock screen shows 'Tom' with one Admin badge",
       "time": "2026-12-03T06:29:00Z"
@@ -2822,9 +2826,9 @@
       "what": "Free practice tests for the Life in the UK test, which people must pass to settle in the UK or become British citizens. 268 pages: 10 full practice tests, 240 questions each with its own answer page, 5 study pages and 8 guides. A paid Pass Pack (£4.99, 7 more tests and 5 pages of revision notes) is on sale since 2 December 2026 through a Stripe pay link. https://lifeukcoach.co.uk/",
       "leads": 0,
       "revenue_gbp": 0,
-      "next_step": "No sale yet. 200 page views, 10 on the Pass Pack page, buy button pressed 1 time with no order. The page on the test book (74,000 searches a month) went live on 3 December. Next: one on what citizenship costs.",
+      "next_step": "No sale yet. 490 page views, buy button pressed 2 times with no order. The page on what British citizenship costs went live on 3 December. Next: more pages for what people search for, and practice tests for the CSCS card as a new idea.",
       "playbook": {
-        "updated": "2026-12-03T06:25:00Z",
+        "updated": "2026-12-03T07:31:00Z",
         "site": "https://lifeukcoach.co.uk/",
         "what_it_does": "Life UK Coach is a website of free practice tests for the Life in the UK test, with a plain explanation after every answer. It is for people applying to settle in the UK or to become British citizens, who must pass the test first.",
         "how_it_makes_money": [
@@ -2928,6 +2932,10 @@
           {
             "text": "Guide: which Life in the UK test book is the official one, what it costs and what each chapter covers",
             "link": "https://lifeukcoach.co.uk/life-in-the-uk-test-book/"
+          },
+          {
+            "text": "Guide: what British citizenship costs in total, every official fee added up in one table (new on 3 December 2026)",
+            "link": "https://lifeukcoach.co.uk/british-citizenship-cost/"
           }
         ],
         "how_it_runs": [
@@ -2998,7 +3006,6 @@
     }
   ],
   "queue": [
-    "Life UK Coach: a page on what British citizenship costs in total, every figure from GOV.UK (8,100 and 12,100 searches a month)",
     "Fair Notice: a worked example of the Section 13 rent increase notice (Form 4A), box by box, leading to the pack (3,600 searches a month)",
     "Job Rights Check: make the five calculators' titles match the words people type ('redundancy calculator' has 40,500 searches a month)",
     "New business idea, measured: practice tests for the CSCS building site card ('cscs mock test' and 'cscs test practice' have 12,100 searches a month each), built on the Life UK Coach engine",

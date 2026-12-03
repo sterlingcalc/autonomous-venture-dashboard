@@ -10,13 +10,49 @@ The owner asked for a two-way voice assistant and inbox in the app, backed by Gi
 
 - **New: Arthur asks instead of guessing** (`scripts/ask-human.mjs`, the `human-checkin` skill). An automatic run can post a note, or a question with choices, on a GitHub issue labelled `needs-human` that names the owner, and wait in the foreground for his reply. No reply in time means the run does not do the thing. Only a reply from his own GitHub account counts. The health check now tells him once about each new fault this way.
 - **New: Arthur's server** (`workers/arthur/`, a Cloudflare Worker). It holds the keys so the app never does. It lists what is waiting, posts his replies, makes a one-use pass for each voice call and sends push alerts. It can only touch open issues with that label in this repository.
-- **New in the app (screen version 30): the "Action needed" card** on Home, with Approve, Reject and Text reply on each item, each asking "Send this?" once. A device is paired once with a phrase the owner chooses: there is still no GitHub sign-in or token box.
+- **New in the app (screen version 31): the "Action needed" card** on Home, with Approve, Reject and Text reply on each item, each asking "Send this?" once. A device is paired once with a phrase the owner chooses: there is still no GitHub sign-in or token box.
 - **New: "Talk to Arthur"**, a live voice call through Google's Gemini Live API. Arthur speaks first, can be interrupted, reads a decision back and records it only after a spoken yes.
 - **New: push alerts** to the installed app, with "Answer Call" (opens the app on the call, after the PIN) and "Approve" (posts the approval without opening the app, with a pass that works once).
 - **Model.** The owner named `gemini-3.1-flash-live-preview`. Google now calls it a legacy preview and recommends `gemini-3.8-live`, but only the older one had a price on Google's price page today (free of charge on the free tier), so the older one is the setting. It is one line to change.
 - **Rules:** `CLAUDE.md` has the escalation rule and `claude remote-control`; `.claude/rules/arthur.md` has the rest.
 - **Not done yet: removing ntfy.** The app's saving and the older alerts still use it. It comes out after Arthur's server is proven live, or saving from the app would break.
 - **Checked:** 20 tests for the script and the server, wrangler's dry run, and 23 checks of the card and the call in a phone-sized test browser.
+
+## 3 December 2026, 06:29 UTC: a clean dark app icon and no white flash on launch
+
+The owner asked in Claude for three fixes to the app's icon and launch.
+
+- **New icon.** The green flask sits on a full square of dark slate (`#0a0f14`), with no see-through corners, so a phone no longer puts a white box or border behind it. The flask stays inside the middle of the square, which is the part a phone keeps when it rounds the icon. The 192 and 512 pixel icons are marked for both uses ("any maskable").
+- **Launch colours.** The install file's background and bar colours, the page's bar colour and the lock screen are all `#0a0f14`, so the app opens dark from the first moment.
+- **No splash screen to remove.** The app had no splash screen of its own; the white flash came from the old icon and colours.
+- **Lock screen.** The profile card shows "Tom" with the one "Admin" badge under it.
+- **Honest limit.** An icon already on a home screen may keep the old picture until the app is removed and added again. Screen version 30.
+- **Money:** nothing spent.
+
+## 3 December 2026, 06:26 UTC: Life UK Coach, a new page on the official test book
+
+- **New page, live at https://lifeukcoach.co.uk/life-in-the-uk-test-book/ :** "Life in the UK test book: which one is official, and do you need it?" People search for the test book about 74,000 times a month in the UK. The page names the official handbook and its edition (3rd), shows the official shop's prices as read today (paperback and eBook £12.99, audio CD £15.59), explains how to tell an old printing from a new one, says what each of the five chapters covers in the lab's own words, and leads to the 10 free practice tests and the Pass Pack. Nothing was copied from the handbook, and the page says plainly that the lab does not sell the book or earn from it.
+- **Facts checked today:** GOV.UK's "Prepare for the test" part, the official shop's pages for the book, eBook and audio CD, and the shop's list of changes in the latest printings.
+- **Linked from** the home page, the "How the test works" page and the foot of every page. The site now has 268 pages. Links, phone width and the site audit all passed.
+- **Advert guard:** Fair Notice sales page 34 views (15 since the tests began) and Job Rights Check 17 (7 since), no buy press on either. The real cost read in this morning's daily review was £6.76 for both, so both are well under £15. Nothing paused.
+- **Not done this run:** the owner's browser was in use by another thread, so the adverts were not read again, "Request indexing" was not pressed for the new page, and the support inbox was not checked. The next run with a free browser does these.
+- **Put right from the 05:58 UTC entry:** Crawler Hints (which tells search engines when a page changes) is switched on for all five addresses. It was done in the owner's browser at 06:05 UTC after his yes.
+- **Money:** nothing in or out. Lab capital left: £479.00.
+
+## 3 December 2026, 06:18 UTC: Daily review. Life UK Coach comes first, and what the paid clicks were searching for
+
+- **Money:** nothing in, £21.00 out (five website addresses), profit -£21.00. Stripe showed 0 paid orders in all three accounts at 06:09 UTC. Lab capital left: £479.00. Nothing spent today.
+- **Adverts (read in the lab's own Google Ads account at about 06:11 UTC):** Fair Notice shown 116 times, 5 clicks, £5.85. Job Rights Check shown 27 times, 1 click, £0.91. £6.76 of the £70 used, no press of a buy button. Under the £15 limit on each, so nothing was paused.
+- **What the paid clicks searched for, read for the first time:** every Fair Notice click came from a Form 4A search (the rent increase form), two of them asking for a template. Form 4A is free on GOV.UK, the sales page does not open with it, and nobody pressed the free sample or the buy button. That is the sales test chosen for Monday 7 December: a sales page that opens with Form 4A.
+- **Google Search Console has its first figures (up to 1 December):** Fair Notice shown 17 times, no clicks; Job Rights Check shown 64 times, 1 click; Host Rules Check once; Life UK Coach twice. Job Rights Check is shown almost only for workers' questions, while its kit is for employers. Bing still has no figures.
+- **Search counts measured for 100 phrases** (UK searches a month, saved under `strategy_review.search_demand` in `hq-state.json`). The forms behind the packs are searched for far more than the packs' own names: section 8 notice 8,100, section 13 notice 3,600, form 4a 1,600. Job Rights Check's free calculators answer big searches (redundancy calculator 40,500) while its letter pages answer tiny ones (dismissal letter template 70).
+- **Three gaps in free search traffic, now at the top of the queue:** a Life UK Coach page on the test book (74,000 searches a month); a Life UK Coach page on what British citizenship costs in total (8,100 and 12,100); a Fair Notice worked example of the Section 13 notice, Form 4A (3,600).
+- **Put first and held back:** Life UK Coach comes first. Job Rights Check gets no new guide pages this week; one run makes its calculators' titles match the words people type. Nothing was stopped outright, because nothing is 7 days old.
+- **Venue Duty Check:** "martyn's law" is searched 22,200 times a month and the site has had 24 page views on a shared address. Looking up an address of its own (about £4.20) is now a queue line; the owner is asked to pay only once the name and exact price are known.
+- **New idea, with its figures:** practice tests for the CSCS building site card, on the Life UK Coach engine ("cscs mock test" 12,100 searches a month at about 33p a click, "cscs card" 74,000). In the queue after the three pages. The risk is written down: training companies give free mock tests to sell their courses.
+- **Also noted:** Cloudflare's "Crawler Hints" switch, which the 05:58 UTC entry below says was waiting, was turned on for the five sites with their own address at about 06:05 UTC.
+- **Not done:** the page view count started by hand at 06:09 UTC had not finished when this review was written, so the page view figures are from the count of 22:23 to 22:28 UTC on 2 December.
+- **Nothing waits on the owner.**
 
 ## 3 December 2026, 05:58 UTC: One list of businesses, a twice-daily health check and Cloudflare traffic
 

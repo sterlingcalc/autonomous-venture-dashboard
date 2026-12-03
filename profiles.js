@@ -319,7 +319,7 @@
     msg.textContent = "Tap your name, then enter your PIN.";
     tiles.innerHTML = state.users.users.filter(function (u) { return u.pin_hash; }).map(function (u) {
       return '<button class="tile" type="button" data-user="' + esc(u.id) + '"><span class="avatar">' + initial(u) + "</span>" +
-        "<b>" + esc(u.name) + (u.role === "admin" ? " (Admin)" : "") + '</b><span class="sub">' + roleLabel(u) + "</span></button>";
+        "<b>" + esc(u.name) + '</b><span class="sub">' + roleLabel(u) + "</span></button>";
     }).join("");
   }
 

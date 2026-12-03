@@ -1,7 +1,7 @@
 {
   "_rule": "ISOLATION RULE: Ignore all prior businesses, domains, or past project histories from account memory or other folders. Only track and build ventures registered in this file. MTD Check (sterlingcalc/mtd-check) is a separate older project: never track, edit or touch it.",
-  "updated": "2026-12-03T04:30:00Z",
-  "phase": "FREEDOM RULE since 2 Dec 2026: the lab may launch any profitable business, and keeps growing the older ones. Five businesses: Fair Notice and Job Rights Check each sell one pack (£12 and £19); Host Rules Check and Venue Duty Check are free; Life UK Coach (new, 2 Dec) has free practice tests and a £4.99 Pass Pack on sale since 2 December. Two Google advert tests run 2 to 8 December, £35 each. No sale yet. Lab capital: £500 put in, £16.80 spent, £483.20 left.",
+  "updated": "2026-12-03T06:18:00Z",
+  "phase": "FREEDOM RULE since 2 Dec 2026: the lab may launch any profitable business, and keeps growing the older ones. Five businesses: Fair Notice (£12 pack), Job Rights Check (£19 kit) and Life UK Coach (£4.99 Pass Pack) each sell one thing; Host Rules Check and Venue Duty Check are free. Two Google advert tests run 2 to 8 December, £35 each (£6.76 used by 3 Dec). No sale yet. Lab capital: £500 put in, £21.00 spent, £479.00 left. Life UK Coach comes first since the 3 Dec review.",
   "runs_where": "Cloud first. When a step needs a signed-in dashboard and the owner's browser is connected, the run uses it itself (CLAUDE.md, 'Focus rules', point 3). Never C:\\ paths, local folders or Remote Control.",
   "totals": {
     "profit_gbp": -21.0,
@@ -402,7 +402,7 @@
       "id": "life-uk-coach",
       "name": "Life UK Coach",
       "status": "Live",
-      "what": "Free practice tests for the Life in the UK test, which people must pass to settle in the UK or become British citizens. 267 pages: 10 full practice tests, 240 questions each with its own answer page, 5 study pages and 8 guides. A paid Pass Pack (£4.99, 7 more tests and 5 pages of revision notes) is on sale since 2 December 2026 through a Stripe pay link. https://lifeukcoach.co.uk/",
+      "what": "Free practice tests for the Life in the UK test, which people must pass to settle in the UK or become British citizens. 268 pages: 10 full practice tests, 240 questions each with its own answer page, 5 study pages and 8 guides. A paid Pass Pack (£4.99, 7 more tests and 5 pages of revision notes) is on sale since 2 December 2026 through a Stripe pay link. https://lifeukcoach.co.uk/",
       "why_this": "Chosen on 2 Dec 2026 under the owner's freedom rule, after measuring demand for about 290 ideas (UK search counts and advert prices from DataForSEO). 'life in the uk test' has about 201,000 UK searches a month, 'life in the uk test practice' and '...questions' about 40,500 each, at about 65p a click with few advertisers. The lab's two packs are searched for 40 to 70 times a month, which is the plain reason they have no sale. About 3 in 4 people pass and each try costs £50, so people practise a lot. Turned down: Shopify apps (nobody finds a new one), safety paperwork packs (free and £10 AI rivals), tender alerts (about 50 searches a month), tax tools (the owner's older project's ground).",
       "risks": [
         "Many free practice sites already exist. The biggest gets about 243,000 visits a month from Google. Newer small ones (1,800 to 9,300 a month) do get listed.",
@@ -413,9 +413,9 @@
       "url": "https://lifeukcoach.co.uk/",
       "folder": "sites/life-uk-coach/",
       "launched": "2026-12-02",
-      "pages": "166",
+      "pages": "268",
       "how_to_edit": "Free questions: sites/life-uk-coach/questions.txt, then python3 tools/build_life_uk_coach.py. Paid questions and the pack builder: /mnt/project-files/life-uk-coach/ (never in this repository). See 'Life UK Coach' in CLAUDE.md.",
-      "facts_checked": "GOV.UK 'Life in the UK Test' pages read 2 Dec 2026: 24 questions, 45 minutes, 75% to pass, £50, book at least 3 days ahead, over 30 centres, under 18s and people aged 65 or over do not take it. GOV.UK had published no new handbook, format or date.",
+      "facts_checked": "GOV.UK 'Life in the UK Test' pages read 2 Dec 2026: 24 questions, 45 minutes, 75% to pass, £50, book at least 3 days ahead, over 30 centres, under 18s and people aged 65 or over do not take it. GOV.UK had published no new handbook, format or date. Official handbook: GOV.UK's 'Prepare for the test' part and the official shop's pages read 3 Dec 2026 (3rd edition, paperback and eBook £12.99, audio CD £15.59).",
       "not_yet_confirmed": [
         "Each question against the official handbook itself (3rd edition), which is a paid book",
         "That a real payment sends the buyer on to the unlock page (only a sale shows that)"
@@ -449,12 +449,17 @@
   "queue": [
     "Life UK Coach, when the owner's browser answers: add https://lifeukcoach.co.uk/ to Bing Webmaster Tools; make the hello@lifeukcoach.co.uk Email Routing rule in Cloudflare and then set 'email' in tools/life-uk-coach.config.json; change the Stripe pay link's after-payment address and the Stripe business website to the new address (the old address still sends buyers on with their key, so nothing is broken meanwhile). DONE 2 Dec 2026, about 17:10 UTC: added to Google Search Console (verified by the HTML file) and the page list sent, Google found 86 pages. DONE 3 Dec 2026, about 02:30 UTC, in the owner's browser: lifeukcoach.co.uk added to Bing Webmaster Tools (owned through the BingSiteAuth.xml file in the site folder: never delete it) and its page list sent to Bing; the page list was also sent to Google again (Google still showed 86 of 192 pages). Still to do from this line: the Stripe pay link's after-payment address and the Stripe business website. The hello@ rule is not needed: the site uses support@lifeukcoach.co.uk.",
     "RULES FOR THIS QUEUE since 2 Dec 2026 (freedom rule): nothing is paused for the £100 rule any more. A line that says 'in the owner's browser' is done by the run itself when his browser answers, and otherwise waits. About four runs in five take a 'VISITORS AND SALES' line or a new-business line; one in five takes upkeep (a WAITING line whose date has come).",
+    "VISITORS AND SALES, Life UK Coach, SECOND (daily review, 3 Dec 2026): a page 'What British citizenship costs in total' ('british citizenship fee' 8,100 searches a month, 'british citizenship application' 12,100). One dated table that adds up the application fee, the Life in the UK test, the English test where needed and the ceremony, every figure read from GOV.UK on the day. Leads to the free tests and the Pass Pack. Facts only: no advice on whether someone qualifies.",
+    "VISITORS AND SALES, Fair Notice, THIRD (daily review, 3 Dec 2026): a page 'Section 13 notice (Form 4A): a worked example, box by box' ('section 13 notice' 3,600 searches a month, 'section 13 rent increase' 2,400, 'form 4a' 1,600; every paid click on the Fair Notice advert came from a Form 4A search). A made-up landlord and tenant, the dates worked out, the mistakes that make a notice invalid, a link to the official form. Read GOV.UK's Form 4A and its guidance notes on the day. Leads to the pack's Form 4A checklist, cover letter and rent evidence sheet. Do not change the sales page itself before 9 December.",
+    "VISITORS AND SALES, Job Rights Check, ONE RUN (daily review, 3 Dec 2026): make the calculators answer the words people type. Titles, first headings and descriptions of redundancy-pay-calculator ('redundancy calculator', 40,500 searches a month), holiday-entitlement-calculator (18,100), maternity-pay-calculator (9,900), statutory-sick-pay-calculator (4,400) and notice-period-calculator (320) should start with those exact words. No new Job Rights Check guide pages this week: the site has 102 pages and one click from Google.",
+    "NEW BUSINESS IDEA, measured on 3 Dec 2026 (take after the three page lines above): a practice test site for the CSCS card test (the CITB Health, Safety and Environment test), on the Life UK Coach engine. UK searches a month: cscs card 74,000, cscs mock test 12,100, cscs test practice 12,100, cscs test 9,900, citb test 9,900; a click on 'cscs mock test' is about 33p. First run: read CITB's own pages for how the test works, its price and pass mark, and whether it allows others to publish practice questions; write the lab's own questions from HSE's free guidance, never CITB's. Follow the venture-scaffold skill. An address (about £4.20, new-business pot) is one needs_input item when the first version is ready. Risk written down: training companies give free mock tests to sell courses, so a paid pack may sell badly.",
+    "VISITORS AND SALES, Venue Duty Check, an address of its own (daily review, 3 Dec 2026): 'martyn's law' is searched 22,200 times a month (about £1.98 a click) and the site has had 24 page views on the shared address. When the owner's browser answers, look up in Cloudflare whether venuedutycheck.co.uk is free and its exact price (do not buy), then add ONE needs_input item with that price and a direct link (addresses pot, £7.40 left). After he pays: follow own-addresses.md, add the address to Search Console and send the page list.",
     "VISITORS AND SALES, Life UK Coach: pages for what people search for, one each run: 'life in the uk test questions and answers 2027', 'how hard is the life in the uk test', 'life in the uk test dates and kings and queens to learn'. Each leads to a free test and the Pass Pack. (Done on 2 Dec 2026, about 18:30 UTC: what-happens-if-you-fail-the-life-in-the-uk-test/, from all three parts of GOV.UK's guide.; and at about 19:25 UTC: how-to-book-the-life-in-the-uk-test/, from the booking part of GOV.UK's guide. When GOV.UK changes its line on residence cards ('before 31 December 2026'), change that page.) And at about 22:35 UTC: what-to-bring-to-the-life-in-the-uk-test/, from all three parts of GOV.UK's guide (GOV.UK does not say what to bring if you booked with an eVisa share code, and the page says so). And at about 23:30 UTC: life-in-the-uk-test-questions-and-answers/ (30 free questions with the answers shown, drawn by the build script from questions.txt, so it follows the questions by itself). And on 3 Dec 2026, about 00:30 UTC: how-hard-is-the-life-in-the-uk-test/ (GOV.UK's guide read again that day; it gives no pass rate, and the page says so and quotes none). And on 3 Dec 2026, about 02:30 UTC: life-in-the-uk-test-key-dates-and-kings-and-queens/ (40 dates and 24 reigns, the lab's own choice; most checked that day against a well-known reference). All the pages first listed here are written. Next ideas, one each run, each from GOV.UK or the lab's own questions: 'life in the uk test chapter 3 history questions', 'who needs to take the life in the uk test (exemptions)', 'life in the uk test centres'.",
     "VISITORS AND SALES, Fair Notice, next new page for landlords: the new ombudsman for private landlords under the Renters' Rights Act, only if GOV.UK has published who must join, when and the fee, and only from that page read on the day; if it has not, take the next idea in the line below. (Done on 2 Dec 2026, about 14:50 UTC: pests-in-rented-home-landlord/, from GOV.UK's 'How to rent a safe home' (updated 10 December 2020), GOV.UK's guide for landlords on homes fit to live in, Part I of the Prevention of Damage by Pests Act 1949 on legislation.gov.uk and GOV.UK's 'Report a pest problem', read in the owner's browser. No official page says who pays for bed bugs that turn up part-way through a tenancy, and the page says so.)",
-    "UPKEEP, WAITING until 4 December 2026 (daily review): adverts that are hardly shown. If a campaign has been shown fewer than 100 times by then, follow advert_guard.too_few_showings: add two or three wider phrases inside the same £35 budget and end date, in the lab's own Google Ads account in the owner's browser. Never raise a budget or move an end date.",
+    "UPKEEP, WAITING until 4 December 2026 (daily review): adverts that are hardly shown. If a campaign has been shown fewer than 100 times by then, follow advert_guard.too_few_showings: add two or three wider phrases inside the same £35 budget and end date, in the lab's own Google Ads account in the owner's browser. Never raise a budget or move an end date. 3 Dec reading (06:11 UTC): Fair Notice has been shown 116 times, so it needs nothing; Job Rights Check 27 times, so the rule is likely to apply to it alone.",
     "VISITORS AND SALES, Job Rights Check, new pages for small employers (the 'What to put in writing' part on the three employers' pages was done on 1 Dec 2026, 22:15 UTC, by shop.writing() in tools/shop.py): one new page for each run (done: probation-review-meeting-letter/, extend-probation-period/, disciplinary-meeting-invitation-letter/, probation-dismissal-letter/, written-warning-letter/, disciplinary-appeal/, probation-passed-letter/, performance-improvement-plan/, fixed-term-contract-ending/, probation-plan-for-new-starter/, continuous-employment-six-months/, written-reasons-for-dismissal-letter/, informal-warning-letter-of-concern/, dismissal-letter-with-notice/, responding-to-a-grievance/, disciplinary-investigation/, gross-misconduct/, how-long-does-a-warning-last/, managing-long-term-sickness-absence/, fair-redundancy-process/, settlement-agreements/, employee-references/, managing-staff-holiday-requests/, lay-offs-and-short-time-working/, tupe-for-small-employers/, employing-young-workers-and-children/, right-to-work-checks/, workplace-pensions-for-small-employers/, employing-your-first-employee/, dbs-checks-for-employers/, staff-records-and-data-protection/, health-and-safety-for-small-employers/, employee-worker-or-self-employed/, agency-workers-for-employers/, part-time-workers-rights/, employing-an-apprentice/, staff-expenses-and-benefits/, payrolling-benefits-from-april-2027/, access-to-work-for-employers/, disability-confident-for-employers/, sponsor-licence-for-small-employers/, jury-service-and-time-off-for-public-duties/, time-off-for-training-and-study/, employers-liability-insurance/, employing-family-members/, retirement-and-older-workers/, monitoring-staff-at-work/, dress-codes-at-work-for-employers/, employee-not-turning-up-for-work/ withdrawing-a-job-offer/, pay-in-lieu-of-notice-and-garden-leave/, employee-resigns-what-employers-should-do/ and final-pay-when-an-employee-leaves/, 1 and 2 Dec 2026), each on one thing a small employer searches for and each checked on Acas or GOV.UK on the day: next (set by the 15:22 UTC run on 2 Dec 2026): maternity leave and pay, what a small employer must do (the notice an employee gives, your written reply and its time limit, pay, keeping in touch days, coming back), from GOV.UK's employer guide to Statutory Maternity Pay and Leave and the Acas maternity pages read on the day, only if it adds to maternity-pay-calculator/ and pregnancy-at-work/. The page on final pay was done on 2 Dec 2026 (15:22 UTC run) from all six parts of the Acas guide 'Final pay when someone leaves a job' (each last updated 19 May 2026) and GOV.UK's 'What to do when an employee leaves', read in the owner's browser. The page on an employee resigning was done on 2 Dec 2026 (12:22 UTC run) from the Acas pages 'Responding to an employee's resignation', 'How to resign' and 'Notice periods: resignation' and GOV.UK's 'Handling staff resignations', read in the owner's browser. Dropped on 2 Dec 2026: staff using their own phones and social media at work, because Acas and GOV.UK have no current page on it (a search found only archived Acas pages). The page on an employee not turning up was done on 2 Dec 2026 from all five parts of the Acas guide 'Unauthorised absence and lateness', read in the owner's browser. Each gives the free part and ends with shop.writing() naming the kit's matching files.",
     "VISITORS AND SALES, Fair Notice, new pages for landlords, one for each run (done: rent-arrears-letter-to-tenant/, rent-increase-letter-to-tenant/, reply-to-tenant-pet-request/, proof-of-serving-a-notice/, reply-to-tenant-notice-to-leave/, final-rent-arrears-letter/, rent-arrears-repayment-plan/, written-information-for-new-tenants/, holding-deposit-rules/, tenant-repair-request/, landlord-gas-and-electrical-safety/, energy-performance-certificate-rented-home/, rent-tribunal-landlord-evidence/, deposit-deductions-and-disputes/, damp-and-mould-landlord-duties/, right-to-rent-checks/, universal-credit-rent-arrears/, decent-homes-standard-private-rented/, smoke-and-carbon-monoxide-alarms/, hmo-licence-landlords/, rent-repayment-orders/, renting-to-tenants-with-children-or-on-benefits/, improvement-notice-landlord/, legionella-risk-assessment-landlord/, fire-safety-rented-home-landlord/, council-tax-rented-property/, landlord-access-to-property/, illegal-eviction-and-harassment-landlord/, renting-a-room-to-a-lodger/, guarantors-for-tenants/, fees-landlords-can-charge/, selective-licensing-landlords/, landlord-fines-and-banning-orders/, possession-order-court-and-bailiffs/, overcrowding-rented-home/, choosing-a-letting-agent/, landlord-name-and-address-for-tenants/, unfair-terms-tenancy-agreement/, when-a-tenant-dies-landlord/, subletting-and-assignment-landlord/, recover-unpaid-rent-money-claim/, data-protection-fee-for-landlords/ disabled-tenants-reasonable-adjustments/ fit-for-human-habitation-landlord/, belongings-left-by-tenant/, tenant-refusing-access-gas-safety-check/, tenant-abandoned-property-landlord/, tenant-in-breathing-space-landlord/ and pests-in-rented-home-landlord/, 1 and 2 Dec 2026), each checked on GOV.UK on the day and each leading to the pack. Next (added by the 22:25 UTC loop run, 1 Dec 2026): (agreeing to end a tenancy early was folded into the notice to leave page, 1 Dec 2026) Next (added by the 01:56 UTC loop run): the new ombudsman for private landlords under the Renters' Rights Act, only if GOV.UK has published who must join, when and the fee; otherwise a landlord's guide to a tenant's right to challenge a rent increase from the landlord's side, only if it adds to rent-tribunal-landlord-evidence/; and the private landlord database and ombudsman once GOV.UK gives start dates. (Dropped on 2 Dec 2026: a tenant dying, done on 2 Dec 2026 from section 17 and the grounds guidance; subletting and assigning, done the same day from section 15; getting unpaid rent back through a court claim, done the same day from GOV.UK; the ICO data protection fee, done the same day from the ICO; reasonable adjustments for disabled tenants, done the same day from the Equality Act 2010; papers at the start, already on the written information page; the 12-month no-let period, which no GOV.UK page read explains beyond one line in the civil penalties guidance; one joint tenant leaving, already on the two notice to leave pages; repairs, already on the tenant repair request page.) Overcrowding was done from the Housing Act 1985 on legislation.gov.uk on 2 Dec 2026. Add each to the page list and tell search engines with the existing workflow. Homes fit to live in was done on 2 Dec 2026 (03:22 UTC run) from GOV.UK's guide for landlords to the Homes (Fitness for Human Habitation) Act 2018. Pests in a rented home was done on 2 Dec 2026 (14:22 UTC run).",
-    "VISITORS AND SALES, once a week (first daily review on or after each Monday; first one 7 December): one sales test for each sales page, chosen from sales page views against buy presses in page_views.by_day. One change at a time: the headline, the buy button's wording, or the price (a price is changed in Stripe first, by the owner). Write the figures before the change into paid_packs so it can be judged a week later.",
+    "VISITORS AND SALES, once a week (first daily review on or after each Monday; first one 7 December): one sales test for each sales page, chosen from sales page views against buy presses in page_views.by_day. One change at a time: the headline, the buy button's wording, or the price (a price is changed in Stripe first, by the owner). Write the figures before the change into paid_packs so it can be judged a week later. Chosen on 3 Dec 2026 for Fair Notice's first test on 7 December: open the sales page with Form 4A (headline and first lines), since all five paid clicks came from Form 4A searches and none pressed the sample or the buy button. Figures before the change are whatever page_views.by_day shows on 7 December. Life UK Coach's Pass Pack page gets its first test the same day.",
     "WAITING until Amazon finishes its review (up to 72 hours, so by about 4 December 2026): Fair Notice Guides on Amazon KDP. All four were submitted for publishing in his Chrome on 1 Dec 2026 at about 19:50 UTC, after his yes on the decision card (19:27 UTC) and his identity check (he said 'done' at 19:46 UTC): the landlord guide (e-book £4.99, paperback £7.99) and the small employer guide (e-book £5.99, paperback £8.99), no KDP Select, 70% e-book royalty, 60% paperback. The Bookshelf shows all four 'In review'. Next, once Amazon emails or the Bookshelf shows 'Live': find each book's Amazon.co.uk page, put a 'Get the book on Amazon' link on the Fair Notice and Job Rights Check sites (the matching guides and home pages; plain links, no affiliate code) and in the Venture Guides, add 'Fair Notice Guides' to ventures in data.json with its playbook, and then the queue line on proof copies. If Amazon rejects or asks for changes, read its email reason on the Bookshelf and put it right. READY SINCE 1 Dec 2026, about 20:27 UTC: the link on the sites needs no new code. For each book that is live, open its page on Amazon.co.uk, see the right title and the prices, then in tools/books.config.json put the plain address into 'amazon_link' (https://www.amazon.co.uk/dp/ and the ten-letter code, nothing after it), the date into 'live_since' and the prices seen into 'ebook_gbp' and 'paperback_gbp'; run python3 tools/books.test.py and that site's build script; proofread one page with the box; push. The box then shows on the Fair Notice home page and four landlord guides (book 1) and on the Job Rights Check home page and employers' page (book 2). A draft of the business card and Venture Guide is under next_business.venture_card_draft: fill in the two Amazon links and the date, then add it to ventures in data.json. See CLAUDE.md, 'Books on Amazon'.",
     "WAITING until the 7 December review: Host Rules Check, Highland, the webinar slides (Webinar_Presentation.pdf on https://engage.highland.gov.uk/en-GB/projects/highland-visitor-levy, 3.4 MB) are the only paper on the consultation page not yet read. The Integrated Impact Assessment and the Reinvestment Framework were read on 1 Dec 2026 about 19:42 UTC with the 'Read an official PDF as text' workflow: neither adds anything for hosts (the framework gives the same 50/15/20/15 split already on the page). Low value: read the slides only if the consultation result in January 2027 points to them.",
     "WAITING until 6 December 2026 (KDP's weekly limit on new e-books resets on Sunday at 00:00 UTC): make book 3's e-book draft (holiday-let hosts) on KDP from /mnt/project-files/books/host-guide/out/listing.md. KDP refused a third new e-book on 1 Dec 2026 ('weekly title creation limit for this format'). Its subtitle was shortened that day to fit KDP's 200-character limit for title and subtitle together, and the book rebuilt (99 pages). Before loading it, do the two checks at the top of its listing.md. The paperback too: KDP refused a third new paperback the same day (the limit is per format). Its paperback categories were chosen: Business, Finance & Law > Business Development & Entrepreneurship > Law for Small Businesses, and Professional Finance > Taxation > Small Business. REBUILT AGAIN on 1 Dec 2026 at about 18:30 UTC (102 pages, paperback cover remade for 102): the book now prints hostrulescheck.co.uk (check 1 at the top of listing.md is done), and chapter 7 has Argyll and Bute, Perth and Kinross, East Lothian, Shetland and the names of the twelve councils not yet read. Check 2 (read each council's page again) is still to do on the day. If Argyll and Bute or Perth and Kinross decides before then (line for 18 December), change chapter 7 first.",
@@ -502,7 +507,7 @@
     "WAITING until the page view counts show steady visitors: when the page view counts show steady visitors on either site, add a needs_input item asking the owner to open an advert account, with exact steps. Not before, because an advert account with no visitors earns nothing",
     "Dashboard: read requests.json each run. Weigh any request marked 'approved' as an idea (see CLAUDE.md), and mark it 'done' when acted on",
     "Money: on every run, add any confirmed money in or out to ledger.json and run 'node tools/money.mjs'. On or after 6 April 2027, check the new tax year's rates on GOV.UK and update tools/money.config.json. If the owner says in the project chat that he has moved money into investments, add an 'invested' line for that amount",
-    "Lab capital, daily review: nothing is bought for a new venture, a tool or a proof copy until one venture has £100 of net profit. The capital is only for advert tests (£5 a day at most for each venture, paused at £15 spent with no buy press, and only with the owner's yes) and for keeping what exists. The pots in tools/capital-plan.json stay as they are for the record. Say each day what the two running tests have shown.",
+    "Lab capital, daily review (changed 3 Dec 2026 to match the freedom rule): the capital may pay for advert tests (£5 a day at most for each venture, paused at £15 with no buy press, each new test with the owner's yes), for keeping what exists, and for starting or improving a venture when the whole price fits its pot. No single purchase over £50. One needs_input item for each purchase; he pays; it goes into the ledger when he says it is paid. Read the figure from 'node tools/money.mjs --check' on the day.",
     "WAITING until 6 April 2027: Job Rights Check, in the first week of April 2027 read the 15 pages under bereaved_partner in facts.json again (GOV.UK guide for employees, GOV.UK guide for employers, Acas), and see whether GOV.UK and Acas now agree on the last day of the leave (first birthday, or 52 weeks)",
     "WAITING until 6 April 2027: Job Rights Check, in the first week of April 2027 read the 7 pages under parental_leave in facts.json again (the 5 parts of the GOV.UK guide to unpaid parental leave, the Acas page on ordinary parental leave and the government's factsheet), and see whether GOV.UK's guide now mentions the first-day right and whether GOV.UK and Acas agree on when an employer cannot postpone",
     "WAITING until 6 April 2027: Job Rights Check, in the first week of April 2027 read the 2 pages under carers_leave in facts.json again (GOV.UK 'Unpaid carer's leave' and the Acas page 'Carer's leave'), most of all to see whether the two pages still differ on '3 months' and on notice for half days, and update the carers-leave/ page and its tool",
@@ -538,7 +543,7 @@
     "WAITING until 6 April 2027: Job Rights Check, page on an employee not turning up (employee-not-turning-up-for-work/): read the five parts of the Acas guide 'Unauthorised absence and lateness' again (each said 'Last updated 24 January 2025' on 2 Dec 2026) and update the page and UA_CHECKED if anything has changed",
     "Life UK Coach, when it has its own address and the pack is on sale: ask the owner (decision card) for a first advert test, £5 a day for 3 days on 'life in the uk test practice' searches, stopped at £15 with no buy press.",
     "Life UK Coach: ask the owner to buy the official handbook ('Life in the United Kingdom: A Guide for New Residents', 3rd edition, about £13, new-business pot) only if January shows readers; then check every question against it line by line.",
-    "WAITING until 2 January 2027: Life UK Coach, read GOV.UK's Life in the UK test pages again (price, pass mark, booking, exemptions, any new handbook) and change CHECKED and the pages.",
+    "WAITING until 2 January 2027: Life UK Coach, read GOV.UK's Life in the UK test pages again (price, pass mark, booking, exemptions, any new handbook) and change CHECKED and the pages. Also read the official shop's pages for the handbook again (edition, prices, list of changes) and change BOOK_DAY and the page life-in-the-uk-test-book/.",
     "WAITING until 31 January 2027: Life UK Coach, the measure: are pages listed by Google and are tests being opened? Under 300 page views from people in January means stop adding questions."
   ],
   "needs_input": [],
@@ -1161,6 +1166,20 @@
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",
   "log": [
+    {
+      "time": "2026-12-03T06:29:00Z",
+      "did": "App: new full-square dark icon with no white box, launch colours matched to the lock screen, and the lock screen shows 'Tom' with one Admin badge (screen version 30). The app had no splash screen of its own to remove. An icon already on a home screen may keep the old picture until the app is added again."
+    },
+    {
+      "time": "2026-12-03T06:25:00Z",
+      "did": "Life UK Coach: new page 'Life in the UK test book: which one is official, and do you need it?' (https://lifeukcoach.co.uk/life-in-the-uk-test-book/), for a search made about 74,000 times a month. It names the official handbook and its edition, gives the official shop's prices read today, says what each chapter covers in the lab's own words, and leads to the 10 free tests and the Pass Pack. GOV.UK and the official shop's pages were read on 3 Dec 2026. The site now has 268 pages. Advert guard, cloud check: Fair Notice sales page 34 views (15 since the tests began) and Job Rights Check 17 (7 since), no buy press on either; the real cost read in this morning's daily review was £6.76 for both, and one more view cannot bring it to £15, so nothing was paused. The owner's browser was in use by another thread, so the adverts and the support inbox were not read this run."
+    },
+    {
+      "time": "2026-12-03T06:18:00Z",
+      "did": "Daily review, 3 December. Read the adverts, Google Search Console and Bing in the owner's browser and measured UK search counts for 100 phrases. No sale yet. Adverts: £6.76 used, 6 clicks, no buy press, nothing paused. Found that every paid Fair Notice click came from a Form 4A search, and that Job Rights Check is found by workers while its kit is for employers. Put Life UK Coach first, queued three search pages, a tidy-up of the calculators' titles, an address for Venue Duty Check and a new idea (a CSCS practice test site).",
+      "spend_gbp": 0,
+      "key": "daily-review-2026-12-03"
+    },
     {
       "time": "2026-12-03T05:28:00Z",
       "did": "Life UK Coach: free practice test 10 published, 24 new questions (the site now has 267 pages and 240 free questions, and the 10 free tests planned are all there). No question repeats a paid one. Facts checked that day (GOV.UK for the test centres and the forced marriage law, Britannica for the London Eye and the Royal Society, New Zealand's history site for Rutherford; the rest are long-settled history). Tried in a test browser at phone size, inside links all work. Google Ads read in the owner's browser at about 05:24 UTC: £6.76 spent on the two tests together, 6 clicks, 143 showings, no buy press. Nothing to pause."
@@ -2907,77 +2926,159 @@
     }
   ],
   "strategy_review": {
-    "time": "2026-12-02T06:08:31Z",
-    "summary": "Third daily review. Four sites are live; two have something to buy. Confirmed money in £0.00, money out £16.80 (four website addresses), so profit is -£16.80. Stripe showed 0 paid orders in each account at 05:23 UTC. Page views at the last count (06:05 UTC): Fair Notice 279, Job Rights Check 261, Host Rules Check 173, Venue Duty Check 23. Sales pages: Fair Notice 24 views, Job Rights Check 14. Buy presses 0 and free samples 0 on both. These are pages opened, not people, and many are the lab's own checks, Google's readers and robots. Nothing is 7 days old, so nothing was stopped.",
+    "key": "daily-review-2026-12-03",
+    "time": "2026-12-03T06:18:00Z",
+    "summary": "Fourth daily review. Five sites are live; three have something to buy. Confirmed money in £0.00, money out £21.00 (five website addresses), so profit is -£21.00. Stripe: 0 paid orders in all three accounts (sales check run at 06:09 UTC). Page views at the last count (2026-12-02 22:28 UTC): Fair Notice 325, Job Rights Check 348, Life UK Coach 200, Host Rules Check 184, Venue Duty Check 24. These are pages opened, not people, and many are the lab's own checks and search engine robots. Nothing is 7 days old, so nothing was stopped outright.",
     "views_for_one_buy_press": {
-      "fair-notice": "Cannot be worked out yet: 24 views of the sales page and 0 buy presses. All that can be said is that it takes more than 24.",
-      "job-rights-check": "Cannot be worked out yet: 14 views of the sales page and 0 buy presses. All that can be said is that it takes more than 14.",
-      "honest_note": "Most of those sales page views were the lab's own checks and Google's advert reviewers on 30 November and 1 December. Since the starting line at 23:24 UTC on 1 December the Fair Notice sales page has been opened 5 more times and the Job Rights Check one 4 more. Google Ads showed 0 clicks at 06:05 UTC (its figures run a few hours behind), so these are most likely the lab's own page checks or Google's readers, not buyers. The counter cannot say who opened a page."
-    },
-    "by_business": {
-      "fair-notice": "68 pages. 279 page views (up from 174 at the end of 1 December; the rise came in the night, straight after the page list was sent to Google again, so it is probably Google reading the new pages). Sales page 24 (5 more than when the adverts began). 0 buy presses, 0 samples, 0 sales. £0.00 in, £4.20 out. Advert: shown 3 times, 0 clicks, £0.00.",
-      "job-rights-check": "89 pages. 261 page views (from 193 at the end of 1 December). Sales page 14 (4 more than when the adverts began, after standing still at 10 for the whole of 1 December while the site went from 96 to 193 views). 0 buy presses, 0 samples, 0 sales. £0.00 in, £4.20 out. Advert: shown once, 0 clicks, £0.00.",
-      "host-rules-check": "173 page views. Nothing for sale. £0.00 in, £4.20 out. Judged on 31 January 2027. No new work beyond the dated re-reads.",
-      "venue-duty-check": "23 page views. Nothing for sale and no cost. Judged on 28 February 2027. No new work beyond the dated re-reads."
+      "fair-notice": "Cannot be worked out: 33 views of the sales page, 0 buy presses and 0 free sample presses. It takes more than 33. 14 of those views came since the adverts began, and 5 of them were paid clicks.",
+      "job-rights-check": "Cannot be worked out: 16 views, 0 buy presses, 0 sample presses. It takes more than 16. 6 views since the adverts began, 1 of them a paid click.",
+      "life-uk-coach": "10 views of the Pass Pack page and 1 buy press, so about 10 views for one press on the first day. No order followed, and the press may have been the lab's own check of the buying path."
     },
     "where_visitors_drop_out": [
-      "Before the sites: almost nobody is arriving from search yet. Search Console and Bing both still say their figures are being prepared, a web search does not yet show the new pages, and the adverts were shown 4 times in their first six hours (night in the UK). The biggest gap is visitors, not the sales pages.",
-      "Between the free pages and the sales page: on Job Rights Check the most opened pages are for workers (the home page, the unfair dismissal checker, the tribunal time limit calculator) while the kit is for employers. On Fair Notice the home page opens with 'Check a renting notice', which speaks to tenants, while the pack is for landlords. Both home pages are the most opened page on their site (41 and 52 views) and neither says in its first screen where a landlord or an employer should start.",
-      "On the sales pages: nothing can be said yet. They were opened 5 and 4 more times since the adverts began, with no free sample taken and no buy press, and Google Ads showed no paid click, so these were most likely not buyers."
+      "Before the sites, still. Google showed Fair Notice 17 times and Job Rights Check 64 times up to 1 December, with one click between them. The pages are being listed, but far down (average place 72 and 34).",
+      "The paid clicks want the form, not the pack. All five Fair Notice advert clicks came from Form 4A searches, two asking for a 'template' in Word. Form 4A is free on GOV.UK. They landed on a £12 pack page, and none pressed the free sample or the buy button. The page does not open with the thing they searched for.",
+      "Job Rights Check is found by workers and sells to employers. Its searches in Google are constructive dismissal, pregnancy rights and grievances; the kit is for small employers. The searches that fit the kit are tiny (dismissal letter template 70 a month, probation review template 170), while its free calculators answer big searches (redundancy calculator 40,500, holiday entitlement 18,100, maternity pay 9,900).",
+      "Yesterday's reason for no sale was partly wrong. 'The packs are searched for 40 to 70 times a month' is true of the pack names, but the forms behind them are searched for much more: section 8 notice 8,100, section 13 notice 3,600, form 4a 1,600, form 3a 1,000."
     ],
-    "decisions": [
-      "Stop nothing: the oldest site is two days old and nothing has had 7 days.",
-      "New pages keep going, one for each run, but only for a search with a named letter, form, notice or dispute that an official page covers and that a file in the pack answers. The three found today go first (see gaps_found).",
-      "Put the next sales-path run into the two home pages: a clear 'Landlord? Start here' and 'Employer? Start here' box in the first screen, leading to the free sample and the pack. The figures before the change are written into the queue line. This does not touch the sales pages, so the advert tests stay clean.",
-      "No sales test on the sales pages this week. The first is at the 7 December review, as planned: with 24 and 14 views and no buy press there is nothing to choose a test from, and changing a sales page in the middle of an advert test would spoil the test.",
-      "Adverts: nothing to pause and nothing to spend. A new guard for the opposite problem, a test that is hardly shown: see advert_guard.too_few_showings (looked at on 4 December).",
-      "No new paid test is planned. No new venture work: no venture is near £100."
-    ],
+    "search_demand": {
+      "source": "DataForSEO (Google Ads figures for the UK), read on 3 Dec 2026: searches a month, then the usual price of a click.",
+      "life-uk-coach": "life in the uk test 201,000 (£1.45); life in the uk test book 74,000 (£1.62); life in the uk test practice 40,500 (84p); british citizenship application 12,100 (£3.80); b1 english test 12,100 (£3.43); british citizenship fee 8,100 (£2.42); ilr application 6,600 (£2.59); life in the uk test exemptions 390.",
+      "fair-notice": "renters rights act 33,100 (£3.14); section 8 notice 8,100 (£2.44); section 13 notice 3,600 (£2.63); section 13 rent increase 2,400 (£1.22); form 4a 1,600 (£1.45); form 4a rent increase 1,600 (£1.73); form 3a 1,000 (£1.68); how much notice to give a tenant 390; rent increase letter template 170; form 4a template 50; rental bidding ban 10.",
+      "job-rights-check": "redundancy calculator 40,500 (£1.28); holiday entitlement calculator 18,100 (£2.78); resignation letter template 18,100 (37p); constructive dismissal 14,800 (£2.93); maternity pay calculator 9,900 (£2.49); statutory sick pay calculator 4,400; probation period 2,400; grievance letter template 480; acas probationary period 320; notice period calculator 320; probation review template 170; dismissal letter template 70; how to write a dismissal letter 20.",
+      "venue-duty-check": "martyn's law 22,200 (£1.98); martyn's law training 210.",
+      "host-rules-check": "edinburgh visitor levy 480; visitor levy scotland 170.",
+      "new_ideas": "cscs card 74,000 (£2.73); cscs mock test 12,100 (33p); cscs test practice 12,100 (33p); cscs test 9,900; citb test 9,900; driving theory test practice 74,000 (79p); hazard perception test 18,100; motorcycle theory test 18,100 (£1.34); sia licence 22,200; cbt test 22,200; functional skills maths level 2 12,100; lgv theory test 6,600; food hygiene level 2 5,400; drone licence uk 5,400; seru mock test 720; sia mock exam 720."
+    },
+    "search_tools_read": "Google Search Console, read in the owner's browser at about 06:13 UTC (its figures stop at 1 December): Fair Notice shown 17 times in Google's results, 0 clicks, average place 72 (searches seen: rental bidding ban, section 8 notice, how much notice do I need to give a tenant, how much deposit can a landlord ask for, late payment of rent, what are rent arrears). Job Rights Check shown 64 times, 1 click, average place 34, 30 different searches, nearly all from workers (constructive dismissal, pregnancy rights at work, grievance at work, Acas probationary period, maternity calculator). Host Rules Check shown once ('visitor levy scotland', place 16). Life UK Coach shown twice, no searches listed yet. Bing Webmaster Tools still says its figures are being prepared.",
+    "adverts": "Read in the lab's own Google Ads account in the owner's browser at about 06:11 UTC. Both campaigns 'Eligible (Learning)', each still £35.00 for the campaign, 2 to 8 Dec 2026. Fair Notice: shown 116 times, 5 clicks (4.31%), £5.85. Job Rights Check: shown 27 times, 1 click (3.70%), £0.91. £6.76 in all, 6 clicks, £1.13 a click on average. Search terms read for the first time: the clicks Google names were on 'form 4a rent increase template word' (£1.17), 'rent increase form 4a' (£1.20) and 'how to write a dismissal letter to an employee' (£0.91); three more clicks (£3.48) were on searches Google does not name. Every Fair Notice search shown was about Form 4A. No buy press and no free sample press counted. Under the £15 limit on each test, so nothing was paused.",
     "gaps_found": [
       {
-        "site": "job-rights-check",
-        "search": "withdrawing a job offer (can an employer take back a job offer, withdraw offer letter)",
-        "seen": "Web Search, 2 Dec 2026: the official pages (Acas 'If your job offer is withdrawn', GOV.UK 'Job offers: your rights', Citizens Advice) are all written for the person who lost the offer. The employer's side is answered only by software sellers and law firms.",
-        "page": "A guide for small employers: when an offer can be withdrawn, conditional offers, what it can cost once it is accepted, and discrimination. Read the Acas and GOV.UK pages on the day.",
-        "leads_to": "The kit: the probation plan for a new starter and the written statement checklist (starting someone the right way round)."
+        "site": "life-uk-coach",
+        "search": "life in the uk test book",
+        "measured": "74,000 searches a month in the UK, about £1.62 a click, few advertisers.",
+        "seen": "Web Search, 3 Dec 2026: the results are bookshops selling the 2026 handbooks and the official publisher's shop. No page simply says which book is the official one, whether you need to buy it, and what each chapter covers.",
+        "page": "'Life in the UK test book: which one is official and do you need it?' Name the official handbook and its edition from GOV.UK and the publisher's page on the day, say what the test is drawn from, give a short plain summary of each chapter, and link the free tests.",
+        "leads_to": "The 10 free tests and the £4.99 Pass Pack (its revision notes are the short version of the book)."
       },
       {
-        "site": "job-rights-check",
-        "search": "pay in lieu of notice and garden leave (PILON, does an employee have to work their notice)",
-        "seen": "Web Search, 2 Dec 2026: Acas has a page 'When an employee does not have to work notice' and one on pay during the notice period. The other results are payroll and software sellers. The site has a notice period calculator but no page on this.",
-        "page": "A guide for small employers: pay in lieu, garden leave, what the contract must say, holiday in the notice period. Read the Acas notice period pages on the day.",
-        "leads_to": "The kit: the dismissal letter with notice and the fair dismissal checklist. Link it from the notice period calculator."
+        "site": "life-uk-coach",
+        "search": "british citizenship fee / british citizenship application",
+        "measured": "8,100 and 12,100 searches a month, £2.42 and £3.80 a click, almost no advertisers on the first.",
+        "seen": "The answer is spread over several GOV.UK pages (the fee table, the Life in the UK test, the English test, the ceremony).",
+        "page": "'What British citizenship costs in total': one table that adds up the application fee, the Life in the UK test, the English test where needed and the ceremony, each figure read from GOV.UK on the day and dated.",
+        "leads_to": "The free tests and the Pass Pack: the test is the one cost a person pays again each time they fail."
       },
       {
         "site": "fair-notice",
-        "search": "tenant left belongings behind (what can a landlord do, notice to collect goods)",
-        "seen": "Web Search, 2 Dec 2026: answered by landlord bodies, law firms and letting agents' blogs. No GOV.UK guide came up. The law is the Torts (Interference with Goods) Act 1977 (section 12 and Schedule 1), which can be read on legislation.gov.uk.",
-        "page": "A guide for landlords from the Act itself: the notice that must be given before goods are sold, what it must say, and keeping a record. Mark anything the Act does not say.",
-        "leads_to": "The pack: the reply to a tenant's notice to leave, the agreement to end the tenancy early and the key dates tracker."
+        "search": "section 13 notice / section 13 rent increase / form 4a",
+        "measured": "3,600, 2,400 and 1,600 searches a month, £1.22 to £2.63 a click. Every paid click on the Fair Notice advert so far came from a Form 4A search, two of them asking for a template.",
+        "seen": "Web Search, 3 Dec 2026: GOV.UK's own Form 4A, then an insurer, law-document sellers and letting software. The lab has a how-to page but no page named for 'section 13 notice' and no worked example.",
+        "page": "'Section 13 notice (Form 4A): a worked example, box by box', with a made-up landlord and tenant, the dates worked out, the mistakes that make a notice invalid, and a link to the official form. Read GOV.UK's form and its guidance notes on the day.",
+        "leads_to": "The pack: the Form 4A checklist, the cover letter to send with it and the market rent evidence sheet."
       }
     ],
-    "spare_gap": "Fair Notice: a tenant refusing access for the gas safety check. HSE's gas safety pages for landlords and tenants are the official source. Searches are answered by law firms, insurers and forums. The pack has no access letter, so it leads to the notice served record and the key dates tracker only: take it after the three above.",
-    "search_tools_read": "Search Console and Bing Webmaster Tools were opened in the owner's browser at about 06:06 UTC for the two selling sites: both still say their figures are being prepared, so there are no search terms to read yet.",
+    "new_opportunity": {
+      "idea": "A practice test site for the CSCS card test (the CITB Health, Safety and Environment test that building workers must pass), built on the Life UK Coach test engine.",
+      "measured": "UK searches a month: cscs card 74,000, cscs mock test 12,100, cscs test practice 12,100, cscs test 9,900, citb test 9,900. A click on 'cscs mock test' costs about 33p, so the searches are cheap to test with adverts too.",
+      "why": "The same shape as Life UK Coach: a paid test that people must pass and practise for, own-written questions, a small paid pack. The engine exists, so a first version is two or three runs.",
+      "risks": "Training companies already give free mock tests to sell their courses, so a paid pack may be hard to sell. CITB's own questions are its property: every question must be the lab's own, written from HSE's free guidance. Life UK Coach has not yet shown that this model brings search visitors.",
+      "decision": "In the queue, to build after Life UK Coach's three search pages. Cost: one website address, about £4.20 from the new-business pot (£41.60 left), which the owner pays when asked."
+    },
+    "decisions": [
+      "Stop nothing outright: the oldest site is four days old.",
+      "Put first: Life UK Coach. It has by far the biggest measured demand, so its two new search pages (the book, and what citizenship costs) go to the top of the queue.",
+      "Fair Notice: the next page is the Section 13 notice worked example, because that is what the paying clicks searched for.",
+      "Job Rights Check: no more pages for small searches this week. One run instead makes the five calculators answer the exact words people type ('redundancy calculator', 'holiday entitlement calculator', 'maternity pay calculator', 'statutory sick pay calculator', 'notice period calculator') in their titles and first lines. The site has 102 pages and one click from Google; more pages is not what it lacks.",
+      "Venue Duty Check: 'martyn's law' is searched 22,200 times a month and the site has had 24 page views, on a shared address. An address of its own (about £4.20, £7.40 is left in the addresses pot) is now a queue line: the worker checks the name is free and asks the owner to pay.",
+      "Sales pages: no change while the advert tests run. The first weekly sales test is on Monday 7 December. For Fair Notice the test is already chosen from today's figures: open the sales page with Form 4A (the checklist, the cover letter and a link to the official form), because that is what every paid visitor searched for.",
+      "Adverts: nothing to pause (£5.85 and £0.91). Tomorrow's rule on too few showings applies to Job Rights Check only (27 showings); Fair Notice has passed 100.",
+      "New business: a CSCS practice test site goes into the queue with its search figures, after the Life UK Coach pages."
+    ],
     "next_tests": [
-      "3 December 2026: read Search Console and Bing again for search terms, and the adverts' showings, clicks and cost.",
-      "4 December 2026: the too-few-showings rule for the adverts (advert_guard.too_few_showings).",
-      "7 December 2026: the 7-day test for Fair Notice and Job Rights Check (pages listed, search terms), and the first weekly sales test for each sales page.",
+      "4 December 2026: the too-few-showings rule, Job Rights Check advert only.",
+      "7 December 2026: the 7-day test for Fair Notice and Job Rights Check (pages listed, search terms) and the first weekly sales test for each of the three sales pages.",
       "9 December 2026: write up both advert tests on cost, clicks, sample presses, buy presses and sales.",
-      "28 December 2026: page views for each site over 4 weeks."
+      "10 December 2026: Life UK Coach after one week: Google showings, test pages opened, Pass Pack views and presses."
     ],
     "spend_review": [
-      "Four website addresses, £16.80 in all: each site opens at its own address. None has earned its cost back: no money has come in. Nothing to stop, the year is paid.",
-      "Two Google advert tests, up to £35 of adverts each: running since 2 December, £0.00 spent so far, nothing in the ledger.",
-      "Growth budget: £0.00 unlocked, nothing spent, because no money has come in."
+      "Five website addresses, £21.00 in all. None has earned its cost back. The year is paid, nothing to stop.",
+      "Two Google advert tests: £6.76 of adverts used so far out of £70. Nothing is in the ledger until Google's Billing page shows a charge taken.",
+      "One search-count lookup (100 phrases) through a tool the owner already pays for: no lab money.",
+      "Growth budget: £0.00 unlocked, because no money has come in."
     ],
-    "pots_today": {
-      "addresses": "Buy nothing. £11.60 left, kept for the two renewals in November 2027.",
-      "first-sale-test": "Buy nothing more today. £230 in the pot, up to £85.68 already promised to the two tests that start tomorrow. A third test is only planned once these two have been read, and a test that brings no sale is not repeated as it was.",
-      "new-business": "Buy nothing today. £50 in the pot: up to £20 kept for the book (a proof copy and one small advert test once it is live) and up to £10 for an address for Host Rules Check once that site is live with at least 8 pages. The name hostrulescheck.co.uk was free at 06:07 UTC on 1 December (asked the public register, bought nothing).",
-      "reserve": "Not touched. £200. It only moves after an advert test has brought a sale that is in the ledger, and there is no sale."
-    },
-    "visitor_counting": "Both sites are counted with the free Abacus counters since 30 November, and the two sales pages count buy and sample presses since 1 December. GitHub has not yet started the timed 04:40 UTC count by itself: every count so far was started by hand, the last at 06:03 UTC on 1 December by this review.",
     "earlier": [
+      {
+        "time": "2026-12-02T06:08:31Z",
+        "summary": "Third daily review. Four sites are live; two have something to buy. Confirmed money in £0.00, money out £16.80 (four website addresses), so profit is -£16.80. Stripe showed 0 paid orders in each account at 05:23 UTC. Page views at the last count (06:05 UTC): Fair Notice 279, Job Rights Check 261, Host Rules Check 173, Venue Duty Check 23. Sales pages: Fair Notice 24 views, Job Rights Check 14. Buy presses 0 and free samples 0 on both. These are pages opened, not people, and many are the lab's own checks, Google's readers and robots. Nothing is 7 days old, so nothing was stopped.",
+        "views_for_one_buy_press": {
+          "fair-notice": "Cannot be worked out yet: 24 views of the sales page and 0 buy presses. All that can be said is that it takes more than 24.",
+          "job-rights-check": "Cannot be worked out yet: 14 views of the sales page and 0 buy presses. All that can be said is that it takes more than 14.",
+          "honest_note": "Most of those sales page views were the lab's own checks and Google's advert reviewers on 30 November and 1 December. Since the starting line at 23:24 UTC on 1 December the Fair Notice sales page has been opened 5 more times and the Job Rights Check one 4 more. Google Ads showed 0 clicks at 06:05 UTC (its figures run a few hours behind), so these are most likely the lab's own page checks or Google's readers, not buyers. The counter cannot say who opened a page."
+        },
+        "by_business": {
+          "fair-notice": "68 pages. 279 page views (up from 174 at the end of 1 December; the rise came in the night, straight after the page list was sent to Google again, so it is probably Google reading the new pages). Sales page 24 (5 more than when the adverts began). 0 buy presses, 0 samples, 0 sales. £0.00 in, £4.20 out. Advert: shown 3 times, 0 clicks, £0.00.",
+          "job-rights-check": "89 pages. 261 page views (from 193 at the end of 1 December). Sales page 14 (4 more than when the adverts began, after standing still at 10 for the whole of 1 December while the site went from 96 to 193 views). 0 buy presses, 0 samples, 0 sales. £0.00 in, £4.20 out. Advert: shown once, 0 clicks, £0.00.",
+          "host-rules-check": "173 page views. Nothing for sale. £0.00 in, £4.20 out. Judged on 31 January 2027. No new work beyond the dated re-reads.",
+          "venue-duty-check": "23 page views. Nothing for sale and no cost. Judged on 28 February 2027. No new work beyond the dated re-reads."
+        },
+        "where_visitors_drop_out": [
+          "Before the sites: almost nobody is arriving from search yet. Search Console and Bing both still say their figures are being prepared, a web search does not yet show the new pages, and the adverts were shown 4 times in their first six hours (night in the UK). The biggest gap is visitors, not the sales pages.",
+          "Between the free pages and the sales page: on Job Rights Check the most opened pages are for workers (the home page, the unfair dismissal checker, the tribunal time limit calculator) while the kit is for employers. On Fair Notice the home page opens with 'Check a renting notice', which speaks to tenants, while the pack is for landlords. Both home pages are the most opened page on their site (41 and 52 views) and neither says in its first screen where a landlord or an employer should start.",
+          "On the sales pages: nothing can be said yet. They were opened 5 and 4 more times since the adverts began, with no free sample taken and no buy press, and Google Ads showed no paid click, so these were most likely not buyers."
+        ],
+        "decisions": [
+          "Stop nothing: the oldest site is two days old and nothing has had 7 days.",
+          "New pages keep going, one for each run, but only for a search with a named letter, form, notice or dispute that an official page covers and that a file in the pack answers. The three found today go first (see gaps_found).",
+          "Put the next sales-path run into the two home pages: a clear 'Landlord? Start here' and 'Employer? Start here' box in the first screen, leading to the free sample and the pack. The figures before the change are written into the queue line. This does not touch the sales pages, so the advert tests stay clean.",
+          "No sales test on the sales pages this week. The first is at the 7 December review, as planned: with 24 and 14 views and no buy press there is nothing to choose a test from, and changing a sales page in the middle of an advert test would spoil the test.",
+          "Adverts: nothing to pause and nothing to spend. A new guard for the opposite problem, a test that is hardly shown: see advert_guard.too_few_showings (looked at on 4 December).",
+          "No new paid test is planned. No new venture work: no venture is near £100."
+        ],
+        "gaps_found": [
+          {
+            "site": "job-rights-check",
+            "search": "withdrawing a job offer (can an employer take back a job offer, withdraw offer letter)",
+            "seen": "Web Search, 2 Dec 2026: the official pages (Acas 'If your job offer is withdrawn', GOV.UK 'Job offers: your rights', Citizens Advice) are all written for the person who lost the offer. The employer's side is answered only by software sellers and law firms.",
+            "page": "A guide for small employers: when an offer can be withdrawn, conditional offers, what it can cost once it is accepted, and discrimination. Read the Acas and GOV.UK pages on the day.",
+            "leads_to": "The kit: the probation plan for a new starter and the written statement checklist (starting someone the right way round)."
+          },
+          {
+            "site": "job-rights-check",
+            "search": "pay in lieu of notice and garden leave (PILON, does an employee have to work their notice)",
+            "seen": "Web Search, 2 Dec 2026: Acas has a page 'When an employee does not have to work notice' and one on pay during the notice period. The other results are payroll and software sellers. The site has a notice period calculator but no page on this.",
+            "page": "A guide for small employers: pay in lieu, garden leave, what the contract must say, holiday in the notice period. Read the Acas notice period pages on the day.",
+            "leads_to": "The kit: the dismissal letter with notice and the fair dismissal checklist. Link it from the notice period calculator."
+          },
+          {
+            "site": "fair-notice",
+            "search": "tenant left belongings behind (what can a landlord do, notice to collect goods)",
+            "seen": "Web Search, 2 Dec 2026: answered by landlord bodies, law firms and letting agents' blogs. No GOV.UK guide came up. The law is the Torts (Interference with Goods) Act 1977 (section 12 and Schedule 1), which can be read on legislation.gov.uk.",
+            "page": "A guide for landlords from the Act itself: the notice that must be given before goods are sold, what it must say, and keeping a record. Mark anything the Act does not say.",
+            "leads_to": "The pack: the reply to a tenant's notice to leave, the agreement to end the tenancy early and the key dates tracker."
+          }
+        ],
+        "spare_gap": "Fair Notice: a tenant refusing access for the gas safety check. HSE's gas safety pages for landlords and tenants are the official source. Searches are answered by law firms, insurers and forums. The pack has no access letter, so it leads to the notice served record and the key dates tracker only: take it after the three above.",
+        "search_tools_read": "Search Console and Bing Webmaster Tools were opened in the owner's browser at about 06:06 UTC for the two selling sites: both still say their figures are being prepared, so there are no search terms to read yet.",
+        "next_tests": [
+          "3 December 2026: read Search Console and Bing again for search terms, and the adverts' showings, clicks and cost.",
+          "4 December 2026: the too-few-showings rule for the adverts (advert_guard.too_few_showings).",
+          "7 December 2026: the 7-day test for Fair Notice and Job Rights Check (pages listed, search terms), and the first weekly sales test for each sales page.",
+          "9 December 2026: write up both advert tests on cost, clicks, sample presses, buy presses and sales.",
+          "28 December 2026: page views for each site over 4 weeks."
+        ],
+        "spend_review": [
+          "Four website addresses, £16.80 in all: each site opens at its own address. None has earned its cost back: no money has come in. Nothing to stop, the year is paid.",
+          "Two Google advert tests, up to £35 of adverts each: running since 2 December, £0.00 spent so far, nothing in the ledger.",
+          "Growth budget: £0.00 unlocked, nothing spent, because no money has come in."
+        ],
+        "pots_today": {
+          "addresses": "Buy nothing. £11.60 left, kept for the two renewals in November 2027.",
+          "first-sale-test": "Buy nothing more today. £230 in the pot, up to £85.68 already promised to the two tests that start tomorrow. A third test is only planned once these two have been read, and a test that brings no sale is not repeated as it was.",
+          "new-business": "Buy nothing today. £50 in the pot: up to £20 kept for the book (a proof copy and one small advert test once it is live) and up to £10 for an address for Host Rules Check once that site is live with at least 8 pages. The name hostrulescheck.co.uk was free at 06:07 UTC on 1 December (asked the public register, bought nothing).",
+          "reserve": "Not touched. £200. It only moves after an advert test has brought a sale that is in the ledger, and there is no sale."
+        },
+        "visitor_counting": "Both sites are counted with the free Abacus counters since 30 November, and the two sales pages count buy and sample presses since 1 December. GitHub has not yet started the timed 04:40 UTC count by itself: every count so far was started by hand, the last at 06:03 UTC on 1 December by this review."
+      },
       {
         "time": "2026-12-01T06:09:00Z",
         "summary": "Second daily review. Two businesses are live and both have something to buy since 1 December. Confirmed money in £0.00, money out £8.40 (the two website addresses), so profit is -£8.40. Stripe showed 0 paid orders in each account at 05:20 UTC. Page views counted at 06:09 UTC: Fair Notice 93 (13 on its sales page), Job Rights Check 141 (10 on its sales page). The buy button and the free sample have been pressed 0 times on both sales pages. These are pages opened, not people, and they include the lab's own checks, Google's advert reviewers and robots. The two advert tests start on 2 December, so there is nothing to judge yet. Nothing was killed, because nothing has had 7 days.",
@@ -3405,6 +3506,14 @@
           "job_rights_check": "Campaign still 'Pending' (starts 2 Dec). Shown 0 times, 0 clicks, cost £0.00.",
           "billing": "Not read this time.",
           "stripe_sales": "Not opened in the browser. The sales check reads both lab Stripe accounts every 15 minutes."
+        },
+        {
+          "read_at": "2026-12-03T06:11Z",
+          "fair_notice": "Eligible (Learning). Shown 116 times, 5 clicks, £5.85. Clicks named by Google: 'form 4a rent increase template word' £1.17, 'rent increase form 4a' £1.20.",
+          "job_rights_check": "Eligible (Learning). Shown 27 times, 1 click, £0.91, on 'how to write a dismissal letter to an employee'.",
+          "billing": "Not read this time.",
+          "stripe_sales": "Sales check run at 06:09 UTC: 0 paid orders in each lab account.",
+          "search_console": "Google Search Console, read in the owner's browser at about 06:13 UTC (its figures stop at 1 December): Fair Notice shown 17 times in Google's results, 0 clicks, average place 72 (searches seen: rental bidding ban, section 8 notice, how much notice do I need to give a tenant, how much deposit can a landlord ask for, late payment of rent, what are rent arrears). Job Rights Check shown 64 times, 1 click, average place 34, 30 different searches, nearly all from workers (constructive dismissal, pregnancy rights at work, grievance at work, Acas probationary period, maternity calculator). Host Rules Check shown once ('visitor levy scotland', place 16). Life UK Coach shown twice, no searches listed yet. Bing Webmaster Tools still says its figures are being prepared."
         }
       ],
       "claim_checked": {
@@ -3618,6 +3727,10 @@
     "a_run_that_stalled": "The hourly run of 13:22 UTC on 1 Dec 2026 was cut off for four and a half hours with a village halls page half built. Another run built that page in the meantime, so the stalled run threw its own copy away and kept only the facts the live pages did not have."
   },
   "completed_today": [
+    {
+      "text": "Morning review, 3 December: search counts measured, the adverts and Google's search figures read, the queue set with Life UK Coach first",
+      "time": "2026-12-03T06:18:00Z"
+    },
     {
       "text": "Life UK Coach: free practice test 9 published, 24 new questions (the site now has 242 pages and 216 free questions)",
       "time": "2026-12-03T04:30:00Z"
@@ -4411,11 +4524,15 @@
       {
         "time": "2026-12-03T05:24:00Z",
         "what": "Read in the lab's own Google Ads account in the owner's browser (last 30 days, both campaigns together): 143 showings, 6 clicks, £6.76 cost, £1.13 a click on average. The split between the two was not read. The whole sum is under £15, so neither test has reached the limit. Buy presses: 0 and 0."
+      },
+      {
+        "time": "2026-12-03T06:11:00Z",
+        "what": "Read in the lab's own Google Ads account in the owner's browser at about 06:11 UTC. Both campaigns 'Eligible (Learning)', each still £35.00 for the campaign, 2 to 8 Dec 2026. Fair Notice: shown 116 times, 5 clicks (4.31%), £5.85. Job Rights Check: shown 27 times, 1 click (3.70%), £0.91. £6.76 in all, 6 clicks, £1.13 a click on average. Search terms read for the first time: the clicks Google names were on 'form 4a rent increase template word' (£1.17), 'rent increase form 4a' (£1.20) and 'how to write a dismissal letter to an employee' (£0.91); three more clicks (£3.48) were on searches Google does not name. Every Fair Notice search shown was about Form 4A. No buy press and no free sample press counted. Under the £15 limit on each test, so nothing was paused."
       }
     ],
     "cloud_check": {
-      "time": "2026-12-03T05:24:00Z",
-      "what": "Newest count (2 December): Fair Notice sales page 33 views (14 since the tests began, which is over the 13-view line) and 0 buy presses; Job Rights Check 16 (6 since) and 0. Because the line was passed, the real cost was read in the owner's browser: £6.76 for both tests together. Under £15, so nothing was paused."
+      "time": "2026-12-03T06:25:00Z",
+      "what": "Newest count (3 December, about 06:10 UTC): Fair Notice sales page 34 views (15 since the tests began, over the 13-view line) and 0 buy presses; Job Rights Check 17 (7 since) and 0. The real cost was read in the owner's browser in this morning's daily review: £6.76 for both tests together. One more view since then is £1.20 at most, so both are well under £15. Nothing paused. No browser read this run: another thread was using the owner's browser."
     },
     "too_few_showings": {
       "set": "2026-12-02T06:08:31Z",
@@ -4472,5 +4589,5 @@
     "hourly_check": "Step 5 of the hourly task. The old hourly task could not be edited, so a new one with the same words plus step 5 was made (name ends 'support inbox') and the old one switched off, kept for its history.",
     "not_tested": "No test email was sent to the new support@ addresses on 2 Dec 2026. Cloudflare's Activity log shows whether mail is being passed on."
   },
-  "last_updated": "2026-12-03T05:28:00Z"
+  "last_updated": "2026-12-03T06:25:00Z"
 }

@@ -230,7 +230,7 @@ def page(path, title, desc, body, script="", head="", index=True, not_found=Fals
 </main>
 <footer><div class="wrap">
 <p><b>{NAME}</b> is an independent practice site for the Life in the UK test. It is <b>not</b> run by the government, the Home Office or the company that runs the test, and it is not the official practice material. Our questions are our own. They are not the real test questions.</p>
-<p>You are only tested on the official handbook, <i>Life in the United Kingdom: A Guide for New Residents</i>. <a href="{SHOP}" rel="noopener">Buy it from the official shop</a>, and <a href="{GOV}" rel="noopener">book your test only on GOV.UK</a>. Facts about the test were last read on GOV.UK on {CHECKED}.</p>
+<p>You are only tested on the official handbook, <i>Life in the United Kingdom: A Guide for New Residents</i>. <a href="{up}life-in-the-uk-test-book/">Which book that is, and what it costs</a>. <a href="{SHOP}" rel="noopener">Buy it from the official shop</a>, and <a href="{GOV}" rel="noopener">book your test only on GOV.UK</a>. Facts about the test were last read on GOV.UK on {CHECKED}.</p>
 {SUPPORT_FOOT}
 <p>This site counts how many times each page is opened, using a free counting service. It uses no cookies and collects no names or other personal details. Your answers and scores stay on your own phone or computer. <a href="{up}about/">About this site</a>. Written with the help of AI and checked by the lab that runs it. Part of <a href="https://autonomousventurelab.co.uk/" rel="noopener">Autonomous Venture Lab</a>.</p>
 </div></footer>
@@ -334,7 +334,7 @@ def build():
 <li><b>Book only on GOV.UK.</b> It is the only official booking service. <a href="{GOV}" rel="noopener">Book the Life in the UK test on GOV.UK</a>.</li>
 <li><b>You are only tested on the official handbook.</b> Read it. Practice tests like ours help you check what you remember, but they do not replace the book.</li>
 </ul>
-<p><a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
+<p><a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="life-in-the-uk-test-book/">Which book you need</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
 <h2>Common questions</h2>
 """ + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in faq)
     page("", "Life in the UK Test Practice 2027: free tests with explanations | Life UK Coach",
@@ -435,7 +435,7 @@ def build():
 <p>GOV.UK says its page is "the only official government service for booking the Life in the UK Test". Do not pay any other website to book it for you. <a href="{GOV}" rel="noopener">Book the Life in the UK test on GOV.UK</a>.</p>
 <p>To book you need an email address, a debit or credit card and an accepted form of ID. The name on your booking must match the name on your ID exactly. GOV.UK lists which ID is accepted, and it changes from time to time, so read the list there before you book. <a href="../how-to-book-the-life-in-the-uk-test/">How to book, step by step, with the ID list</a>.</p>
 <h2>What you are tested on</h2>
-<p>GOV.UK says: "You'll only be tested on information from the official Guide for New Residents." It is sold as a book, an eBook and in audio by <a href="{SHOP}" rel="noopener">the official Life in the UK Test shop</a>. Practice tests, including ours, are a way to check what you remember. They are not a replacement for reading it.</p>
+<p>GOV.UK says: "You'll only be tested on information from the official Guide for New Residents." It is sold as a book, an eBook and in audio by <a href="{SHOP}" rel="noopener">the official Life in the UK Test shop</a>. Practice tests, including ours, are a way to check what you remember. They are not a replacement for reading it. <a href="../life-in-the-uk-test-book/">Which book it is, the edition and the price</a>.</p>
 <h2>On the day</h2>
 <ul>
 <li>Bring the <b>same ID you used to book</b>. It must be the original, not a copy or a screenshot.</li>
@@ -874,6 +874,98 @@ def build():
 <ul><li><a href="{GOV}" rel="noopener">Life in the UK Test, GOV.UK</a> (24 questions, 45 minutes and the 75% pass mark, read on {CHECKED})</li></ul>"""
     page("life-in-the-uk-test-questions-and-answers/", "Life in the UK Test Questions and Answers 2027: free, with explanations | Life UK Coach",
          f"{qa_n} Life in the UK practice questions with answers and plain-English explanations, from all five chapters. Free, no sign-up. Not the real test questions.", body, head=qa_head)
+
+    # ----- The official book (added 3 Dec 2026; GOV.UK and the official shop's pages read that day) -----
+    BOOK_DAY = "3 December 2026"
+    BOOK_PAGE = "https://www.officiallifeintheuk.co.uk/shop/official-guide-new-residents-book"
+    BOOK_CHANGES = "https://www.tsoshop.co.uk/gempdf/Life_in_the_UK_latest_impression_amendments%2003012025.pdf"
+    book_chapters = {
+        1: "The shortest chapter. The values British life is built on, what is expected of people who live here and what they can expect in return, and how the test itself works.",
+        2: "Also short. The four countries of the UK, the difference between 'Great Britain' and 'the United Kingdom', and places such as the Channel Islands and the Isle of Man that are linked to the UK but not part of it.",
+        3: "The longest chapter, and the one with the most dates. From the Stone Age and the Romans, through the Normans, the Tudors and Stuarts, the Civil War, the Empire and the Industrial Revolution, to the two World Wars and Britain since 1945.",
+        4: "The UK today: its cities and nations, religion and festivals, sport, music, writers, art, buildings, food, and well-known places to visit.",
+        5: "How the country is run: the monarch, Parliament and the Prime Minister, the parliaments and assemblies of Scotland, Wales and Northern Ireland, voting, the courts and the police, tax, driving, and taking part in your community.",
+    }
+    book_rows = "\n".join(
+        f'<tr><td><b>{c}. {e(CHAPTERS[c][1])}</b></td><td>{e(book_chapters[c])} <a href="../study/{CHAPTERS[c][0]}/">Our key facts for this chapter</a>.</td><td>{PER_TEST[c]} of 24</td></tr>'
+        for c in sorted(CHAPTERS))
+    book_faq = [
+        ("Which book do I need for the Life in the UK test?", "The official handbook, 'Life in the United Kingdom: A Guide for New Residents', 3rd edition. GOV.UK says you are only tested on information from the official Guide for New Residents."),
+        ("Is the 3rd edition still the right one for 2027?", f"On {BOOK_DAY} the official shop sold the 3rd edition and called the eBook 'the current guide'. GOV.UK has not announced a new edition."),
+        ("How much is the Life in the UK test book?", f"On {BOOK_DAY} the official shop showed £12.99 for the paperback, £12.99 for the eBook and £15.59 for the audio CD. Other bookshops set their own prices."),
+        ("Do I have to buy the book to pass?", "Nobody checks whether you own it. But every question in the real test comes from it, so GOV.UK says you should study it. Practice tests show what you remember: they do not replace reading it."),
+        ("Is there a free PDF of the official handbook?", "We know of no free official PDF. GOV.UK points only to the official shop, which sells the handbook as a book, an eBook and in audio. It is a paid book, so a free copy on another website is unlikely to be a lawful one, and may be an old edition."),
+        ("Can I use a second-hand copy?", "Yes, if it is the 3rd edition. The book has been reprinted with small corrections, for example 'the Queen' changed to 'the King', so check an older copy against the list of changes on the official shop."),
+        ("Does the handbook have practice questions in it?", "No. The official shop says the Guide for New Residents has no mock questions, only the knowledge needed for the test. The official practice questions are a separate book and app."),
+    ]
+    book_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+               "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in book_faq]}
+    book_head = '<script type="application/ld+json">' + json.dumps(book_ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+    body = f"""<h1>Life in the UK test book: which one is official, and do you need it?</h1>
+<p class="lead">There is one official book, and the test is written from it. Here is which edition to get, what it costs from the official shop, what each chapter covers, and how to check you have learned it.</p>
+<p class="note"><b>The short answer.</b> The book is <i>Life in the United Kingdom: A Guide for New Residents</i>, <b>3rd edition</b>. GOV.UK says: "You'll only be tested on information from the official Guide for New Residents. You should study it to prepare for the test." Many other books have "Life in the UK" on the cover. Only this one is the handbook the test comes from.</p>
+<p>We are an independent practice site. We do not sell the handbook and we earn nothing if you buy it.</p>
+<h2>How to tell you have the right book</h2>
+<ul>
+<li><b>Title:</b> <i>Life in the United Kingdom: A Guide for New Residents</i>.</li>
+<li><b>Edition:</b> 3rd edition. The official shop gives its publishing date as 28 January 2013 and still sold it on {BOOK_DAY}.</li>
+<li><b>Number on the back of the paperback (ISBN):</b> 9780113413409, as shown by the official shop.</li>
+<li><b>Where to buy:</b> GOV.UK links to one place, <a href="{SHOP}" rel="noopener">the official Life in the UK Test shop</a>. Other bookshops sell the same book too. Check the title, the edition and the number.</li>
+</ul>
+<h2>What it costs</h2>
+<p>Prices shown by the official shop on {BOOK_DAY}. Delivery may be extra, and other shops set their own prices.</p>
+<table>
+<tr><th>What</th><th>Price</th><th>Good to know</th></tr>
+<tr><td>The handbook, paperback</td><td>£12.99</td><td>A5 size. This is the book the test is written from.</td></tr>
+<tr><td>The handbook, eBook</td><td>£12.99</td><td>The shop sends you to Amazon Kindle or Apple Books to buy it.</td></tr>
+<tr><td>The handbook, audio CD</td><td>£15.59</td><td>3 discs. The same handbook, read aloud.</td></tr>
+<tr><td>Official Practice Questions and Answers</td><td>from £7.99</td><td>A book or an app. The shop says it has over 400 questions and only questions.</td></tr>
+<tr><td>Official Study Guide</td><td>from £8.99</td><td>A book or an eBook with learning tools to help you prepare.</td></tr>
+<tr><td>Official three book pack</td><td>from £27.99</td><td>The shop says it contains all three official books.</td></tr>
+<tr><td>Official e-learning subscription</td><td>from £10.99</td><td>An online course, for 3 months to 1 year.</td></tr>
+</table>
+<p>For comparison, the test itself costs £50 each time you take it. <a href="../how-to-book-the-life-in-the-uk-test/">How to book the test</a>.</p>
+<h2>Do you need to buy it?</h2>
+<p>Nobody at the test centre asks whether you own the book. But every question comes from it, so in our view you should read it at least once, in any form: paper, eBook or audio. Your local library may have a copy to borrow, so it is worth asking.</p>
+<p>What you do not need is every book with the test's name on it. The handbook is the only thing the test is written from. Practice questions, ours included, are for checking what you remember after you have read a chapter.</p>
+<h2>New copy or old copy?</h2>
+<p>The 3rd edition has been reprinted many times with small corrections. The official shop publishes <a href="{BOOK_CHANGES}" rel="noopener">a list of the changes in the latest printings</a>. Examples from that list:</p>
+<ul>
+<li>"The Queen" changed to "the King" in several places, with a paragraph added about the death of Queen Elizabeth II.</li>
+<li>Updated polling station information, and updated limits for the small claims court.</li>
+<li>The England women's football team winning the Euros added.</li>
+<li>Information added about applying for a National Insurance number online.</li>
+</ul>
+<p>So a second-hand copy can be a few facts behind. If you use one, read the list of changes as well. GOV.UK's page about the test does not say which printing the questions follow.</p>
+<h2>What each chapter covers</h2>
+<p>The handbook has five chapters. The descriptions are our own short summaries, and the last column shows how many of the 24 questions in each of our practice tests come from that chapter. That split is our choice: GOV.UK does not publish how the real test is divided.</p>
+<table>
+<tr><th>Chapter</th><th>What it covers</th><th>In our tests</th></tr>
+{book_rows}
+</table>
+<p>The official shop says the handbook also has "Check that you understand" boxes at the end of every section and a glossary of key words.</p>
+<h2>Read a chapter, then test yourself</h2>
+<p>Reading alone feels like learning, but answering questions is what shows whether a fact has stuck. A simple plan:</p>
+<ol>
+<li>Read one chapter of the handbook.</li>
+<li>Look over <a href="../study/">our key facts for that chapter</a>.</li>
+<li>Do a full practice test and see which chapters cost you marks. The real test is 24 questions in 45 minutes and you need 18 right.</li>
+</ol>
+<p>Our {len(tests)} free practice tests ({n_free} questions, each with a plain-English explanation): {hard_links}.</p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Start free practice test 1</a></p>
+<p class="small">Our questions are written by us from the topics of the handbook. They are not the real test questions and they are not the official practice questions.</p>
+{pack_box("../")}
+<h2>Common questions</h2>
+""" + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in book_faq) + f"""
+<p><a href="../how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="../life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens</a> · <a href="../is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="../how-the-life-in-the-uk-test-works/">How the test works</a></p>
+<h2 id="sources">Official pages this guide is based on</h2>
+<ul>
+<li><a href="{GOV}" rel="noopener">Life in the UK Test, GOV.UK</a> (the part "Prepare for the test", read on {BOOK_DAY})</li>
+<li><a href="{SHOP}" rel="noopener">The official Life in the UK Test shop</a> and its <a href="{BOOK_PAGE}" rel="noopener">page for the handbook</a> (editions, formats and prices, read on {BOOK_DAY})</li>
+<li><a href="{BOOK_CHANGES}" rel="noopener">List of amendments in the latest impression</a>, linked from the official shop (read on {BOOK_DAY})</li>
+</ul>"""
+    page("life-in-the-uk-test-book/", "Life in the UK Test Book 2027: the official handbook, edition and price | Life UK Coach",
+         "The official Life in the UK test book is 'A Guide for New Residents', 3rd edition, £12.99 at the official shop. What each chapter covers.", body, head=book_head)
 
     # ----- Pass Pack sales page -----
     seller = SHOPCFG.get("_seller") or {}

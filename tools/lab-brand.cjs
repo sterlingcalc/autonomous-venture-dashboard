@@ -18,13 +18,18 @@ const b64 = f => fs.readFileSync(path.join(dir, 'fonts', f)).toString('base64');
 const fonts = `@font-face{font-family:"Space Grotesk";src:url(data:font/woff2;base64,${b64('space-grotesk.woff2')}) format("woff2");font-weight:300 700}@font-face{font-family:"JetBrains Mono";src:url(data:font/woff2;base64,${b64('jetbrains-mono.woff2')}) format("woff2");font-weight:100 800}`;
 const address = C.address_of_site.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
+// The app's own icons, at the top of the repository: the flask alone on a full square of the lock screen's slate,
+// with no see-through corners and no border, so a phone never puts a white box behind it. The flask stays inside
+// the middle of the square (the part a phone keeps when it cuts the icon into a circle). Same colour as
+// background_color and theme_color in manifest.webmanifest: change them together.
+const APP_BG = '#0a0f14';
 const shots = [
   { file: 'logo-512.png', w: 512, h: 512, html: `<style>${base()}svg{width:512px;height:512px;display:block}</style>${svg.replace('rx="104"', 'rx="0"')}` },
   // The app's own icons, at the top of the repository (the phone and PC app uses the same logo).
-  { out: path.join(__dirname, '..'), file: 'icon-192.png', w: 192, h: 192, html: `<style>${base()}svg{width:192px;height:192px;display:block}</style>${svg}`, clear: true },
-  { out: path.join(__dirname, '..'), file: 'icon-512.png', w: 512, h: 512, html: `<style>${base()}svg{width:512px;height:512px;display:block}</style>${svg}`, clear: true },
-  { out: path.join(__dirname, '..'), file: 'icon-maskable-512.png', w: 512, h: 512, html: `<style>${base()}body{background:#0B0F17;width:512px;height:512px;display:flex;align-items:center;justify-content:center}svg{width:372px;height:372px;display:block}</style>${svg}` },
-  { out: path.join(__dirname, '..'), file: 'apple-touch-icon.png', w: 180, h: 180, html: `<style>${base()}svg{width:180px;height:180px;display:block}</style>${svg.replace('rx="104"', 'rx="0"')}` },
+  ...[['icon-192.png', 192, 0.62], ['icon-512.png', 512, 0.62], ['icon-maskable-512.png', 512, 0.62], ['apple-touch-icon.png', 180, 0.7]].map(([file, w, part]) => ({
+    out: path.join(__dirname, '..'), file, w, h: w,
+    html: `<style>${base()}body{background:${APP_BG};width:${w}px;height:${w}px;display:flex;align-items:center;justify-content:center}svg{width:${Math.round(w * part)}px;height:${Math.round(w * part)}px;display:block}</style>${mark}`,
+  })),
   { file: 'share.png', w: 1200, h: 630, html: `<style>${base()}
 body{width:1200px;height:630px;padding:70px 80px;display:flex;flex-direction:column}
 .top{display:flex;align-items:center;gap:22px;font-size:38px;font-weight:600;letter-spacing:-1px}

@@ -4,6 +4,18 @@
 
 All money figures in GBP. Newest first.
 
+## 3 December 2026, 11:32 UTC: Fair Notice, a worked example of a section 8 notice (Form 3A)
+
+- **New page, live at https://fairnoticecheck.co.uk/section-8-notice-form-3a-example/ :** "Section 8 notice (Form 3A): a worked example, question by question". People search for "section 8 notice" about 8,100 times a month in the UK, the most of any Fair Notice phrase after the name of the Act, and the site had no page with those words in its title. The page says what a section 8 notice is now, fills in a made-up notice for unpaid rent question by question, works out the earliest court date (4 weeks), gives a second example for a landlord who is selling (4 months, and not inside the first 12 months), and lists the mistakes to check for.
+- **Why it leads to a sale:** the form is free and the page says so. A box on the page names what the pack adds: the checklist before giving Form 3A, the cover letter, the arrears log and the record of how the notice was given.
+- **Facts:** four GOV.UK pages read on 3 December 2026 (the assured tenancy forms page, "Giving notice to evict tenants", the guide to the grounds and the guide to repossessing after 1 May 2026). **Honest note:** the form's own questions (1.1 to 5.7) and the ways to hand it over were not read again today. They are as read on 1 December, and the page says so. The people, the address and the sums in the examples are invented, and the page says so.
+- **Linked from** the home page, the Form 3A step-by-step guide and the list of guides on every page. The site now has 75 pages. Links and the site audit (phone width included) passed. The page opens at its own address.
+- **In the owner's browser:** Google was asked to list the new page ("Request indexing", accepted).
+- **Advert guard:** read in the lab's own Google Ads account at about 11:27 UTC. Fair Notice shown 127 times, 6 clicks, £6.93. Job Rights Check shown 32 times, 2 clicks, £2.11. £9.04 in all, no buy press. Both under £15, so nothing was paused.
+- **Support inbox:** no unread customer email. None answered, none left for the owner.
+- **Nothing new from the owner** and no open health fault.
+- **Money:** nothing in or out. Lab capital left: £479.00.
+
 ## 3 December 2026, 10:30 UTC: Life UK Coach, a new page on who needs the test and who does not
 
 - **New, live at https://lifeukcoach.co.uk/who-needs-to-take-the-life-in-the-uk-test/ :** the four groups GOV.UK says do not need to take the test (under 18, 65 or over, passed it before, a long-term physical or mental condition with a form or a doctor's letter), what GOV.UK says about the exemption form, and a table that sets the test's list beside the separate list for proving English. Being from an English-speaking country, or holding a degree taught in English, is on the English list only, and the page says so. It leads to the free tests and the Pass Pack.

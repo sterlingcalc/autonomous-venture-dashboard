@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 3 Dec 2026, 22:50 UTC: the phone app gets an address of its own
+
+- The owner did not like alerts from Arthur showing "sterlingcalc.github.io". Chrome prints the site's address on every alert and that cannot be hidden.
+- The app's screen is now also shown at app.autonomousventurelab.co.uk (a free Cloudflare Pages project, `avl-app`, uploaded by `connect-own-addresses.yml` when a screen file changes). Alerts switched on there show the lab's address.
+- The figures are still read from the old address, so nothing else moved. The old address keeps working. Search engines are told not to list the new one.
+- Arthur's server accepts the new address. Screen version 33.
+- Not proven until the first upload has run and the owner has paired his phone at the new address.
+
 ## 3 December 2026, 22:29 UTC: Fair Notice, the Renters' Rights Act on one page; the CSCS idea put on hold
 
 - **New page:** "The Renters' Rights Act: what it means for landlords, date by date" at https://fairnoticecheck.co.uk/renters-rights-act-summary-for-landlords/ . "renters rights act" is searched about 33,100 times a month in the UK (measured today), and the site had no page that answers the plain question "what is it and when does each part start".

@@ -12,9 +12,11 @@
 
   // When running inside the phone app, always read the live copy online.
   var LIVE_BASE = "https://sterlingcalc.github.io/autonomous-venture-dashboard/";
-  var onLiveSite = location.hostname.indexOf("github.io") !== -1;
+  // The app is shown at two addresses: the old one, which also holds the figures, and the lab's own.
+  var onDataSite = location.hostname.indexOf("github.io") !== -1;
+  var onLiveSite = onDataSite || location.hostname === "app.autonomousventurelab.co.uk";
   // The public copy: needs no sign-in, and can be a minute or two behind.
-  var PUBLIC_URL = (onLiveSite ? "" : LIVE_BASE) + "data.json";
+  var PUBLIC_URL = (onDataSite ? "" : LIVE_BASE) + "data.json";
   var REFRESH_MS = 60 * 1000;
   var TIMEOUT_MS = 10 * 1000;
   var CACHE_KEY = "vt-data";

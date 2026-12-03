@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 3 December 2026, 19:25 UTC: Life UK Coach, a new page on the English test for citizenship and ILR
+
+- **Measured first:** "english test for citizenship" is searched about 2,400 times a month in the UK and "english test for ilr" about 1,600 (looked up earlier today). The site had no page of its own for them.
+- **New page:** [The English test for British citizenship and ILR](https://lifeukcoach.co.uk/english-test-for-british-citizenship/). It says what GOV.UK asks for (level B1 or higher, speaking and listening, from an approved test provider, or a degree taught or researched in English), names the approved providers and their tests, lists the 19 nationalities that are let off, and says when an old certificate still counts. A table sets the English test beside the Life in the UK test, because people mix the two up. It leads to a free practice test and the Pass Pack.
+- **Facts:** from five GOV.UK pages read today (the four parts of the guide to proving your knowledge of English, and the page on approved tests, which GOV.UK last changed on 2 December). GOV.UK gives no price for an English test, so the page prints none and says so.
+- **Also changed:** the home page links to it. The site now has 278 pages. Links and the site audit (phone width included) passed.
+- **Adverts (read in the lab's own Google Ads account at about 19:24 UTC):** Fair Notice £10.43 spent, shown 147 times, 9 clicks; Job Rights Check £2.11, shown 38 times, 2 clicks; £12.54 in all, the same as the two readings before. No buy press. Both under the £15 line. Nothing to pause.
+- **Support inbox:** no unread customer email (the one unread message was an automatic one, left as it was). Nothing answered, nothing left for the owner.
+- **Nothing new from the owner** and no open health fault.
+- **Money:** nothing in or out. Lab capital £479.00 left.
+
 ## 3 December 2026, 19:10 UTC: the owner's Reinvestment card, its log and its three rules
 
 The owner made a Monzo Business virtual card called "Reinvestment", tied to a pot that 10% is swept into, and asked for a log of every payment and three hard rules.

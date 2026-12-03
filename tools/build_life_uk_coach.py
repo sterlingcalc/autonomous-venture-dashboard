@@ -334,7 +334,7 @@ def build():
 <li><b>Book only on GOV.UK.</b> It is the only official booking service. <a href="{GOV}" rel="noopener">Book the Life in the UK test on GOV.UK</a>.</li>
 <li><b>You are only tested on the official handbook.</b> Read it. Practice tests like ours help you check what you remember, but they do not replace the book.</li>
 </ul>
-<p><a href="british-citizenship-test/">The British citizenship test, in short</a> · <a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="life-in-the-uk-test-book/">Which book you need</a> · <a href="life-in-the-uk-test-fee/">The test fee: £50, retakes and refunds</a> · <a href="british-citizenship-cost/">What British citizenship costs in total</a> · <a href="british-citizenship-requirements/">British citizenship requirements, the full list</a> · <a href="who-needs-to-take-the-life-in-the-uk-test/">Who needs the test, and who does not</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="life-in-the-uk-test-pass-mark/">Pass mark and number of questions</a> · <a href="life-in-the-uk-test-result/">Your result, and how long a pass lasts</a> · <a href="life-in-the-uk-test-for-ilr/">The test for indefinite leave to remain (ILR)</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="life-in-the-uk-test-centres/">Test centres: how to find and choose one</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
+<p><a href="british-citizenship-test/">The British citizenship test, in short</a> · <a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="life-in-the-uk-test-book/">Which book you need</a> · <a href="life-in-the-uk-test-fee/">The test fee: £50, retakes and refunds</a> · <a href="british-citizenship-cost/">What British citizenship costs in total</a> · <a href="british-citizenship-requirements/">British citizenship requirements, the full list</a> · <a href="english-test-for-british-citizenship/">The English test for citizenship and ILR</a> · <a href="who-needs-to-take-the-life-in-the-uk-test/">Who needs the test, and who does not</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="life-in-the-uk-test-pass-mark/">Pass mark and number of questions</a> · <a href="life-in-the-uk-test-result/">Your result, and how long a pass lasts</a> · <a href="life-in-the-uk-test-for-ilr/">The test for indefinite leave to remain (ILR)</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="life-in-the-uk-test-centres/">Test centres: how to find and choose one</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
 <h2>Common questions</h2>
 """ + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in faq)
     page("", "Life in the UK Test Practice 2027: free tests with explanations | Life UK Coach",
@@ -1675,6 +1675,111 @@ def build():
 </ul>"""
     page("british-citizenship-requirements/", "British Citizenship Requirements: the full list for 2027 | Life UK Coach",
          "British citizenship requirements for adults: 5 years in the UK (3 if married to a British citizen), days abroad, English, the Life in the UK test and good character.", body, head=req_head)
+
+    # ----- The English test for citizenship and ILR (added 3 Dec 2026, from five GOV.UK pages read that day) -----
+    ENG_DAY = "3 December 2026"
+    ENG = "https://www.gov.uk/english-language"
+    ENG_SELT = "https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt"
+    eng_faq = [
+        ("What English test do I need for British citizenship?", f"GOV.UK says you can prove your knowledge of English with an English qualification at B1, B2, C1 or C2 level, or with a degree taught or researched in English. A test must be a Secure English Language Test (SELT) from an approved provider. For citizenship and settlement, GOV.UK says the test assesses your speaking and listening. Read on {ENG_DAY}."),
+        ("Is the English test the same as the Life in the UK test?", "No. They are two separate requirements. The Life in the UK test is 24 questions about British life and history. The English requirement is a language qualification or a degree. Most adults applying for citizenship or to settle need both."),
+        ("What level of English do I need for ILR?", "GOV.UK's guide to proving your knowledge of English for citizenship and settling gives the same levels for both: B1, B2, C1 or C2. B1 is the lowest level on that list."),
+        ("Who does not need to prove their English?", "GOV.UK says you do not need to if you are aged 65 or over, or unable to because of a long-term physical or mental condition. Nationals of 19 countries and territories on GOV.UK's list, such as Australia, Canada, Jamaica, New Zealand and the USA, do not need to either. Ireland is on the list for citizenship only."),
+        ("Can I use GCSE English or an A level?", "No. GOV.UK says: \"You cannot use other qualifications, for example GCSEs, A levels or National Vocational Qualifications (NVQs).\""),
+        ("My English test certificate has run out. Can I still use it for citizenship?", "GOV.UK says you can use a B1, B2, C1 or C2 level qualification that has run out if you are applying for citizenship and it was accepted when you settled in the UK. It says you do not need to take another test."),
+        ("I used an English test for ILR. Do I need another one for citizenship?", "GOV.UK says a B1, B2, C1 or C2 level qualification that was accepted when you settled in the UK can be used again for citizenship, even if it has run out and even if the test is no longer on the current list."),
+    ]
+    eng_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+              "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in eng_faq]}
+    eng_head = '<script type="application/ld+json">' + json.dumps(eng_ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+    body = f"""<h1>The English test for British citizenship and ILR: what you need, and who does not need one</h1>
+<p class="lead">How GOV.UK says you prove your English when you apply for citizenship or to settle (indefinite leave to remain): the level, the approved tests, degrees, and who is let off. Read on GOV.UK on {ENG_DAY}.</p>
+<p class="note"><b>The short answer.</b> You need an English qualification at level B1 or higher from an approved test provider, or a degree taught or researched in English. It tests speaking and listening. It is a separate requirement from the Life in the UK test: most adults need both.</p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Practise for the other test: free Life in the UK test</a></p>
+<p class="small">This page is general information, not immigration advice. We are not the government and we do not run English tests. GOV.UK warns: "Your citizenship or settlement application will be refused if you send the wrong qualifications." Check GOV.UK before you book anything.</p>
+<h2>Two tests, not one</h2>
+<div class="scroll"><table>
+<tr><th></th><th>The English requirement</th><th>The Life in the UK test</th></tr>
+<tr><td>What it checks</td><td>Speaking and listening in English</td><td>What you know about British life, history and law</td></tr>
+<tr><td>How you pass it</td><td>A qualification at B1, B2, C1 or C2 level, or a degree taught or researched in English</td><td>24 questions in 45 minutes, 75% to pass</td></tr>
+<tr><td>Who runs it</td><td>Approved test providers. In the UK GOV.UK lists four.</td><td>Booked only on GOV.UK, £50 each time</td></tr>
+<tr><td>Let off at 65 or over</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Let off because of your nationality</td><td>Yes, for 19 countries and territories</td><td>No country is on GOV.UK's list</td></tr>
+<tr><td>Where to practise</td><td>With the test provider you choose</td><td><a href="../life-in-the-uk-practice-test-1/">Here, free</a></td></tr>
+</table></div>
+<p>GOV.UK says you might need to prove your knowledge of English "if you're 18 or over and applying for citizenship or to settle in the UK (known as 'indefinite leave to remain')". Passing one test does not count for the other.</p>
+<h2>Way 1: an approved English test at B1 or higher</h2>
+<p>GOV.UK says: "You can prove your knowledge of English by passing a Secure English Language Test (SELT) with an approved provider." You need "a certificate to prove you have the qualification, or be able to view your results online".</p>
+<p>For citizenship and for settlement, GOV.UK says you take "a test that assesses your speaking and listening abilities". Reading and writing tests are for other visas, such as Skilled Worker and Student.</p>
+<h3>The providers GOV.UK lists for a test taken in the UK</h3>
+<div class="scroll"><table>
+<tr><th>Provider</th><th>The test names GOV.UK says to look for</th></tr>
+<tr><td>IELTS SELT Consortium</td><td>"IELTS for UKVI" or "IELTS Life Skills"</td></tr>
+<tr><td>LANGUAGECERT</td><td>"LANGUAGECERT International ESOL SELT", "LANGUAGECERT Academic SELT" or "LANGUAGECERT General SELT"</td></tr>
+<tr><td>Pearson</td><td>"PTE Academic UKVI" or "PTE Home"</td></tr>
+<tr><td>Trinity College London</td><td>"Secure English Language Tests for UKVI": Integrated Skills in English (ISE) or Graded Examinations in Spoken English (GESE)</td></tr>
+</table></div>
+<p>Outside the UK the list is IELTS SELT Consortium, LANGUAGECERT, Pearson and PSI Services (UK) Ltd. GOV.UK says: "It is for you to decide which test to take."</p>
+<p>Not every test from these providers is at the right level or tests the right skills. GOV.UK publishes a list of approved tests with the level of each. Check that the exact test you book is on that list, at B1 or higher, for speaking and listening. <a href="{ENG_SELT}" rel="noopener">The lists are on GOV.UK</a>.</p>
+<h3>What does not count</h3>
+<p>GOV.UK says: "You cannot use other qualifications, for example GCSEs, A levels or National Vocational Qualifications (NVQs)." An ESOL qualification counts only if it is on the list of approved tests.</p>
+<h3>Booking, in GOV.UK's words</h3>
+<ul>
+<li>"You should be able to take a test within 28 days of booking, but it may not always be at the location nearest to you."</li>
+<li>"The details used to book your test must be the same as on your passport or other identity document."</li>
+<li>If you book through another company, check "their fees are the same as, or lower than, the price on the test provider's website".</li>
+</ul>
+<p>The price is set by each provider. GOV.UK's pages give no fee, so we print none.</p>
+<h2>Way 2: a degree taught or researched in English</h2>
+<p>GOV.UK says the degree "must be academic. You cannot use a vocational degree as proof." You need your degree certificate.</p>
+<ul>
+<li><b>From a UK institution:</b> it counts if it was "taught or researched in English" and "awarded by a UK institution, even if you studied outside the UK".</li>
+<li><b>From an institution outside the UK:</b> GOV.UK says "you'll need to apply for an assessment from Ecctis", which confirms that the degree is equal to a UK bachelor's degree or higher and was taught in English.</li>
+<li><b>Lost certificate, or not graduated yet:</b> GOV.UK accepts an official transcript, or an official letter from your university with your name, your degree and the date it was or will be awarded.</li>
+</ul>
+<h2>Who does not need to prove their English</h2>
+<p>GOV.UK says you do not need to if you are "aged 65 or over" or "unable to, because of a long-term physical or mental condition". For a condition you send an exemption form completed by a doctor. It is the same form used for the Life in the UK test.</p>
+<h3>The 19 nationalities on GOV.UK's list</h3>
+<p>Antigua and Barbuda, Australia, The Bahamas, Barbados, Belize, the British overseas territories, Canada, Dominica, Grenada, Guyana, Jamaica, Ireland (for citizenship only), Malta, New Zealand, St Kitts and Nevis, St Lucia, St Vincent and the Grenadines, Trinidad and Tobago, and the USA.</p>
+<p>GOV.UK adds: "If you're from a country that's not on the list you'll need to prove your knowledge of English, even if English is an official language." So people from countries such as India, Nigeria, Pakistan, Ghana and South Africa still need a test or a degree, unless one of the other reasons on this page applies.</p>
+<p><b>This list does not cover the Life in the UK test.</b> A citizen of Australia or the USA may have nothing to do for English and still has the test to pass. <a href="../who-needs-to-take-the-life-in-the-uk-test/">Who needs the test, and who does not</a>.</p>
+<h3>Extra cases when you apply to settle (ILR)</h3>
+<p>GOV.UK says you do not need to prove your English again if you are applying to settle using one of these visas, "because you proved your knowledge of English when you applied for your current visa": Skilled Worker, T2 or tier 2; Representative of an Overseas Business; Minister of Religion (T2); International Sportsperson; Innovator Founder; International Agreement (Temporary Work); Domestic Worker in a Private Household; Scale-up Worker.</p>
+<p>It also lists other people applying to settle who do not need to, including a refugee living in the UK, someone with humanitarian protection or discretionary leave, a victim of domestic violence who is the partner of a British citizen or settled person, and the partner of a British citizen or settled person who has died. <a href="{ENG}/exemptions" rel="noopener">The full list is on GOV.UK</a>.</p>
+<p>These extra cases are for settling. For citizenship GOV.UK says: "You must have a relevant English qualification when you're applying to become a British citizen." And: "If you were exempt when you were granted settlement, you'll need to submit an exemption form again when you're applying for citizenship."</p>
+<h2>If your English certificate has run out</h2>
+<p>GOV.UK says: "Some recognised test qualifications only last for 2 years." A test result must normally "have been awarded in the two years before the date of your application". There are two ways an older one still counts.</p>
+<div class="scroll"><table>
+<tr><th>You are applying</th><th>You can use a B1, B2, C1 or C2 qualification that has run out if</th></tr>
+<tr><td>For citizenship</td><td>"it was accepted when you settled in the UK". GOV.UK adds: "It does not matter if the test you took is not on the current list of recognised tests. You do not need to take another test."</td></tr>
+<tr><td>To settle (ILR)</td><td>"it's on the current list of recognised tests" and "it was accepted for another UK immigration application, for example when you got permission to enter"</td></tr>
+</table></div>
+<p>So if your B1 test was accepted when you settled, GOV.UK says you do not sit another one for citizenship. Keep the certificate or the reference number.</p>
+<h2>The other half: the Life in the UK test</h2>
+<p>Once English is settled, the Life in the UK test is the part you can practise for at home. It is 24 questions in 45 minutes and you need 75% to pass. It costs £50 each time you book, so it pays to be ready first.</p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Take a free practice test</a></p>
+{pack_box("../")}
+<h2>What the official pages do not say</h2>
+<ul>
+<li>The pages we read give no price for an English test. Each provider sets its own.</li>
+<li>The guide for citizenship and settling does not name the one test to take. It says the choice is yours, from the approved list.</li>
+<li>They do not say how long a provider takes to give you a result.</li>
+</ul>
+<h2>Common questions</h2>
+""" + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in eng_faq) + f"""
+<p><a href="../british-citizenship-requirements/">British citizenship requirements, the full list</a> · <a href="../life-in-the-uk-test-for-ilr/">The test for indefinite leave to remain (ILR)</a> · <a href="../british-citizenship-cost/">What British citizenship costs in total</a></p>
+<h2 id="sources">Official pages this guide is based on</h2>
+<p>Read on {ENG_DAY}.</p>
+<ul>
+<li><a href="{ENG}" rel="noopener">Prove your knowledge of English for citizenship and settling, GOV.UK</a> (who must prove it, the two ways, the warning about wrong qualifications)</li>
+<li><a href="{ENG}/approved-english-language-qualifications" rel="noopener">Proving your knowledge of English with a test, GOV.UK</a> (approved tests only, GCSEs and A levels not accepted, qualifications that have run out)</li>
+<li><a href="{ENG}/degrees-in-english" rel="noopener">If your degree was taught or researched in English, GOV.UK</a> (UK and overseas degrees, Ecctis, lost certificates)</li>
+<li><a href="{ENG}/exemptions" rel="noopener">Who does not need to prove their knowledge of English, GOV.UK</a> (age, conditions, the list of nationalities, the visas and other cases for settling)</li>
+<li><a href="{ENG_SELT}" rel="noopener">Prove your English language abilities with a secure English language test (SELT), GOV.UK</a> (last updated 2 December 2026: speaking and listening for citizenship and settlement, the providers and test names, booking)</li>
+<li><a href="{GOV}" rel="noopener">Life in the UK Test, GOV.UK</a> (the test in numbers, read earlier the same day)</li>
+</ul>"""
+    page("english-test-for-british-citizenship/", "English Test for British Citizenship and ILR: B1 level, approved tests, who is exempt | Life UK Coach",
+         "The English test for British citizenship and ILR: B1 level speaking and listening, the approved test providers, degrees, the 19 exempt nationalities, and old certificates.", body, head=eng_head)
 
     # ----- Pass Pack sales page -----
     seller = SHOPCFG.get("_seller") or {}

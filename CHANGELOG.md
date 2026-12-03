@@ -16,6 +16,7 @@ The owner asked for a two-way voice assistant and inbox in the app, backed by Gi
 - **Model.** The owner named `gemini-3.1-flash-live-preview`. Google now calls it a legacy preview and recommends `gemini-3.8-live`, but only the older one had a price on Google's price page today (free of charge on the free tier), so the older one is the setting. It is one line to change.
 - **Rules:** `CLAUDE.md` has the escalation rule and `claude remote-control`; `.claude/rules/arthur.md` has the rest.
 - **Not done yet: removing ntfy.** The app's saving and the older alerts still use it. It comes out after Arthur's server is proven live, or saving from the app would break.
+- **After the merge (19:10 UTC):** the card is live (screen version 31, live check passed). The first "Publish Arthur" run published nothing because it wanted an account secret the repository does not have. It now finds the account through one of the lab's addresses, and stops with a plain message at the store, which is the owner's step 3a (two more permissions on the Cloudflare key). Tried from the branch: it stops exactly there.
 - **Checked:** 20 tests for the script and the server, wrangler's dry run, and 23 checks of the card and the call in a phone-sized test browser.
 
 ## 3 December 2026, 18:32 UTC: Life UK Coach, a new page on British citizenship requirements

@@ -1,10 +1,14 @@
 {
   "ui_version": 26,
-  "last_updated": "2026-12-03T01:27:00Z",
+  "last_updated": "2026-12-03T02:58:00Z",
   "total_profit_gbp": -21,
   "active_streams": 0,
   "working_on_now": "New on 2 December: Life UK Coach, free practice tests for the Life in the UK test. It was picked because about 201,000 people a month search for the test in the UK, against 40 to 70 for what the two packs cover. A £4.99 Pass Pack is built and waits for a Stripe account. Morning review, 2 December. No sale yet: money earned £0.00, £16.80 spent on four website addresses, lab capital left £483.20. Pages opened so far: Fair Notice 279, Job Rights Check 261, Host Rules Check 173, Venue Duty Check 23. The two sales pages have been opened 24 and 14 times, mostly by the lab's own checks as far as can be told, and the buy button has not been pressed. The two Google adverts began today: shown 4 times by 6am, no clicks, £0.00 spent, nothing to pause. Google and Bing do not yet show which searches bring people, so the main gap is visitors, not the sales pages. Today's work: new pages for three things people search for (withdrawing a job offer, pay in lieu of notice, belongings a tenant leaves behind), and a clear 'start here' box for landlords and employers on the two home pages. Each selling site needs £104.20 more profit to reach £100, so no new ventures. Nothing waits on you.",
   "completed_today": [
+    {
+      "text": "Life UK Coach: a new page of key dates and kings and queens to learn for the test, and the site is now in Bing Webmaster Tools (the site now has 192 pages)",
+      "time": "2026-12-03T02:58:00Z"
+    },
     {
       "text": "Life UK Coach: a new page on how hard the test is (18 of 24 to pass, so 6 wrong is still a pass; what people find hard; how to get ready), with GOV.UK's guide read again today (the site now has 166 pages)",
       "time": "2026-12-03T00:30:00Z"
@@ -2765,12 +2769,12 @@
       "id": "life-uk-coach",
       "name": "Life UK Coach",
       "status": "Live",
-      "what": "Free practice tests for the Life in the UK test, which people must pass to settle in the UK or become British citizens. 191 pages: 7 full practice tests, 168 questions each with its own answer page, 5 study pages and 7 guides. A paid Pass Pack (£4.99, 7 more tests and 5 pages of revision notes) is on sale since 2 December 2026 through a Stripe pay link. https://lifeukcoach.co.uk/",
+      "what": "Free practice tests for the Life in the UK test, which people must pass to settle in the UK or become British citizens. 192 pages: 7 full practice tests, 168 questions each with its own answer page, 5 study pages and 8 guides. A paid Pass Pack (£4.99, 7 more tests and 5 pages of revision notes) is on sale since 2 December 2026 through a Stripe pay link. https://lifeukcoach.co.uk/",
       "leads": 0,
       "revenue_gbp": 0,
       "next_step": "At its own address, lifeukcoach.co.uk, since 2 December 2026, with the £4.99 Pass Pack on sale. Next: new free tests and pages for what people search for.",
       "playbook": {
-        "updated": "2026-12-03T01:27:00Z",
+        "updated": "2026-12-03T02:58:00Z",
         "site": "https://lifeukcoach.co.uk/",
         "what_it_does": "Life UK Coach is a website of free practice tests for the Life in the UK test, with a plain explanation after every answer. It is for people applying to settle in the UK or to become British citizens, who must pass the test first.",
         "how_it_makes_money": [
@@ -2854,7 +2858,11 @@
           "168 question pages, one for each free question, so each can be found in a search",
           "The paid tests and notes are locked files. The questions behind them are kept outside the public files.",
           "The site has its own address, lifeukcoach.co.uk, bought on 2 December 2026 for £4.20 from the lab capital. It renews each December. Anyone who opens the old free address is sent on.",
-          "Contact address for readers and buyers: support@lifeukcoach.co.uk, shown in the footer and under 'Common questions' on every page."
+          "Contact address for readers and buyers: support@lifeukcoach.co.uk, shown in the footer and under 'Common questions' on every page.",
+          {
+            "text": "Key dates and kings and queens to learn, in order on one page (new on 3 December 2026)",
+            "link": "https://lifeukcoach.co.uk/life-in-the-uk-test-key-dates-and-kings-and-queens/"
+          }
         ],
         "how_it_runs": [
           "The hourly runs add new questions and new free tests, each checked before it goes on.",
@@ -2864,7 +2872,8 @@
           "Stripe sales show here every 15 minutes, read with a read-only key.",
           "Three times a day the lab tries the buying path from outside: the sales page, the buy buttons, the price, the locked files and the Stripe payment page. It buys nothing.",
           "Presses of the buy button are counted and shown on this card. A press is not a sale: only Stripe shows sales.",
-          "At the end of each hourly run the lab looks for unread customer emails sent to the support@ address, when your browser is on. It answers general questions from facts on the live site only. Refund requests, payment or download problems and complaints are left unread and listed under 'Things that need you'."
+          "At the end of each hourly run the lab looks for unread customer emails sent to the support@ address, when your browser is on. It answers general questions from facts on the live site only. Refund requests, payment or download problems and complaints are left unread and listed under 'Things that need you'.",
+          "The site is in Bing Webmaster Tools and Google Search Console, and its page list is sent to both (Bing added on 3 December 2026)."
         ],
         "what_you_need_to_do": [
           "Nothing right now."
@@ -2917,8 +2926,8 @@
     }
   ],
   "queue": [
-    "Life UK Coach: one new free practice test each run until there are 10 (6 so far)",
-    "Life UK Coach: new pages for what people search for (next: dates and kings and queens to learn; how hard the test is done)",
+    "Life UK Coach: one new free practice test each run until there are 10 (7 so far)",
+    "Life UK Coach: new pages for what people search for (dates and kings and queens done; next: history questions by chapter, who does not have to take the test)",
     "Fair Notice: next new page for landlords, on the new ombudsman for private landlords, only if GOV.UK has published who must join and when, leading to the pack",
     "On 4 December: if the adverts are hardly being shown, add wider search phrases inside the same £35 budget",
     "Job Rights Check: new pages for small employers, one each run, each leading to the kit (next: maternity leave and pay, what a small employer must do)",

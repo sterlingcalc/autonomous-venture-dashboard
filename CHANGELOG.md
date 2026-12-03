@@ -4,6 +4,18 @@
 
 All money figures in GBP. Newest first.
 
+## 3 December 2026, about 03:00 UTC: Life UK Coach has a key dates page and is now in Bing
+
+- **New page:** https://lifeukcoach.co.uk/life-in-the-uk-test-key-dates-and-kings-and-queens/ . For people who search for the dates and the kings and queens to learn. 40 dates and 24 reigns in order on one page, with tips for learning them, a button to a free test and the Pass Pack box. The site now has 192 pages.
+- **Honest wording:** the page says the list is our own choice, that there is no official list, and that it does not replace the handbook.
+- **Fact-checked today:** the dates and reigns were checked against a well-known reference. A few it did not hold (the Romans leaving in AD 410, the plague of 1665, Culloden, the Boer War years) were already on our question pages, checked when those were written. Dates that could not be checked today were left off.
+- **Bing (in the owner's browser):** lifeukcoach.co.uk was added to Bing Webmaster Tools and its page list sent. `BingSiteAuth.xml` in the site folder proves ownership: never delete it.
+- **Google (in the owner's browser):** Google still knew 86 of the 192 pages, so the page list was sent again.
+- **Tried in a test browser** at phone size and PC size: no sideways scrolling. The links between pages were checked after the build.
+- **Adverts (read in the lab's own Google Ads account at about 02:30 UTC):** no change. £6.76 spent in all across the two tests, 142 showings. No press of a buy button on either pack's page. Under the £15 limit, so nothing was paused.
+- **Support inbox:** checked at about 02:55 UTC. No unread customer email.
+- **Money:** nothing spent this run. Money in £0.00, spent so far £21.00, lab capital left £479.00.
+
 ## 3 December 2026, about 01:30 UTC: Life UK Coach has a seventh free practice test
 
 - **New free test:** https://lifeukcoach.co.uk/life-in-the-uk-practice-test-7/ . 24 new questions in the same mix as the real test, each with its own answer page. The site now has 191 pages and 168 free questions (7 of the 10 free tests planned).

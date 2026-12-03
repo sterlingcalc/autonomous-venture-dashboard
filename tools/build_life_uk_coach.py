@@ -334,7 +334,7 @@ def build():
 <li><b>Book only on GOV.UK.</b> It is the only official booking service. <a href="{GOV}" rel="noopener">Book the Life in the UK test on GOV.UK</a>.</li>
 <li><b>You are only tested on the official handbook.</b> Read it. Practice tests like ours help you check what you remember, but they do not replace the book.</li>
 </ul>
-<p><a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="life-in-the-uk-test-book/">Which book you need</a> · <a href="british-citizenship-cost/">What British citizenship costs in total</a> · <a href="who-needs-to-take-the-life-in-the-uk-test/">Who needs the test, and who does not</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="life-in-the-uk-test-pass-mark/">Pass mark and number of questions</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="life-in-the-uk-test-centres/">Test centres: how to find and choose one</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
+<p><a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="life-in-the-uk-test-book/">Which book you need</a> · <a href="british-citizenship-cost/">What British citizenship costs in total</a> · <a href="who-needs-to-take-the-life-in-the-uk-test/">Who needs the test, and who does not</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="life-in-the-uk-test-pass-mark/">Pass mark and number of questions</a> · <a href="life-in-the-uk-test-result/">Your result, and how long a pass lasts</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="life-in-the-uk-test-centres/">Test centres: how to find and choose one</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
 <h2>Common questions</h2>
 """ + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in faq)
     page("", "Life in the UK Test Practice 2027: free tests with explanations | Life UK Coach",
@@ -1245,7 +1245,7 @@ def build():
 <ul>
 <li>It does not give the pass mark as a number of right answers, only as 75%.</li>
 <li>Its guide does not describe the kinds of question you will be asked.</li>
-<li>Its guide does not say when or how you are told your result. It says that if you pass you get a "unique reference number", which you need for your citizenship or settlement application.</li>
+<li>Its guide does not say when or how you are told your result. It says that if you pass you get a "unique reference number", which you need for your citizenship or settlement application. <a href="../life-in-the-uk-test-result/">Your result, and how long a pass lasts</a>.</li>
 <li>It gives no pass rate, and we quote none.</li>
 </ul>
 <h2>Common questions</h2>
@@ -1259,6 +1259,77 @@ def build():
 </ul>"""
     page("life-in-the-uk-test-pass-mark/", "Life in the UK Test Pass Mark: 24 questions, 18 to pass | Life UK Coach",
          "The Life in the UK test has 24 questions in 45 minutes. GOV.UK says you need 75% or more, which is 18 right. A score table and how high to aim.", body, head=pm_head)
+
+    # ----- The result and how long a pass lasts (added 3 Dec 2026, from GOV.UK's guide and the Home Office's guidance for its staff, read that day) -----
+    RES_DAY = "3 December 2026"
+    KOLL = "https://www.gov.uk/government/publications/knowledge-of-life-and-language-in-the-uk/knowledge-of-language-and-life-in-the-uk-caseworker-guidance-accessible"
+    res_faq = [
+        ("When do I get my Life in the UK test result?", f"On the day. The Home Office's guidance for its own staff says: \"People are told if they have passed or failed on the day they take the test.\" Read on {RES_DAY}."),
+        ("Do I get a certificate when I pass the Life in the UK test?", "Not a paper one for tests taken from 17 December 2019. GOV.UK says you get a \"unique reference number\", and the Home Office uses it to check that you have passed. People who took the test before that date have a letter instead."),
+        ("How long is a Life in the UK test pass valid for?", "GOV.UK gives no end date for a pass. It says you do not need to take the test if you \"have passed it before\", for example if you passed it for settlement and are now applying to become a citizen."),
+        ("Do I need to take the test again for citizenship if I passed it for settlement?", "GOV.UK says no. Its list of people who do not need to take the test includes those who \"have passed it before - for example, if you're applying to become a citizen and already passed it as part of your settlement application\"."),
+        ("I have lost my pass letter. What do I do?", "GOV.UK says: \"If you have lost your letter, send a letter explaining that you have lost it with your citizenship or settlement application.\" This is about the letters given for tests taken before 17 December 2019."),
+        ("What if I fail?", "GOV.UK says you can rebook the test as many times as you need, and that you have to pay each time. It costs £50 to book."),
+    ]
+    res_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+              "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in res_faq]}
+    res_head = '<script type="application/ld+json">' + json.dumps(res_ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+    body = f"""<h1>Life in the UK test result: when you get it, the reference number, and how long a pass lasts</h1>
+<p class="lead">You are told on the day whether you passed. If you pass you get a unique reference number, not a paper certificate, and GOV.UK gives no end date for a pass. Read on GOV.UK on {RES_DAY}.</p>
+<p class="note"><b>The short answer.</b> Result: the same day. Proof: a unique reference number, which you put in your application. Valid for: GOV.UK sets no end date, and says you do not take the test again if you have passed it before.</p>
+<h2>When you are told your result</h2>
+<p>GOV.UK's guide for people taking the test does not say when the result comes. The Home Office's guidance for its own staff does. In its words:</p>
+<ul>
+<li>"People are told if they have passed or failed on the day they take the test."</li>
+<li>"Applicants will also receive an email upon sitting the test with their URN, whether they failed or passed it."</li>
+</ul>
+<p>URN is short for unique reference number. So keep that email. Check your junk folder if you cannot see it, and use an email address you will still have when you apply.</p>
+<h2>What you get if you pass</h2>
+<p>GOV.UK says: "You'll get a 'unique reference number'. You'll need this number to complete your citizenship or settlement application. The Home Office will use it to check that you've passed."</p>
+<p>You need 75% or more to pass, which is 18 of the 24 questions. <a href="../life-in-the-uk-test-pass-mark/">The pass mark, with a score table</a>.</p>
+<h2>Is there a certificate?</h2>
+<p>It depends on when you took the test.</p>
+<div class="scroll"><table>
+<tr><th>When you took the test</th><th>What you have</th></tr>
+<tr><td>On or after 17 December 2019</td><td>A unique reference number. The Home Office's staff guidance says the company that runs the test "will not issue pass notification letters" from that date.</td></tr>
+<tr><td>Before 17 December 2019</td><td>GOV.UK says you will have a letter with a "test reference ID" instead of a unique reference number.</td></tr>
+</table></div>
+<p>The Home Office's staff guidance splits the older tests further (before 1 October 2019, and from then until 17 December 2019). If your pass is that old, read the guidance for your own application form to see what to send.</p>
+<h2>If you have lost your letter</h2>
+<p>GOV.UK says: "If you have lost your letter, send a letter explaining that you have lost it with your citizenship or settlement application."</p>
+<p>GOV.UK's guide does not say what to do if you have lost a unique reference number. It gives a helpline for the test: see <a href="{GOV}" rel="noopener">the guide on GOV.UK</a>.</p>
+<h2>How long a pass is valid for</h2>
+<p>GOV.UK gives no end date for a pass. What it does say is in its list of people who do not need to take the test. That list includes people who:</p>
+<ul>
+<li>"have passed it before - for example, if you're applying to become a citizen and already passed it as part of your settlement application"</li>
+</ul>
+<p>So one pass can serve both applications: settlement first, citizenship later. We found no line on GOV.UK that says a pass runs out. That is not the same as proof for your own case, so check the guidance for the form you are using when you apply.</p>
+<p>This is different from an English language test. Those have their own rules, on a separate GOV.UK page. <a href="../who-needs-to-take-the-life-in-the-uk-test/">Who needs the test, and the separate list for proving English</a>.</p>
+<h2>If you fail</h2>
+<p>GOV.UK says: "You can rebook the test as many times as you need. You'll have to pay each time." It costs £50 to book, and you must book at least 3 days in advance. <a href="../what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail</a>.</p>
+<h2>Get the result you want the first time</h2>
+<p>Every try costs another £50. Before you book, find out what you would score today. Our free tests have 24 questions and a 45 minute timer, and show your score out of 24 at the end.</p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Take a free practice test and see your score</a></p>
+{pack_box("../")}
+<h2>What the official pages do not say</h2>
+<ul>
+<li>GOV.UK's guide does not say how you are told on the day (on a screen, by staff or on paper), or how long the email takes.</li>
+<li>It does not say whether you are told your exact score or which questions you got wrong.</li>
+<li>It gives no end date for a pass.</li>
+<li>It gives no pass rate, and we quote none.</li>
+</ul>
+<h2>Common questions</h2>
+""" + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in res_faq) + f"""
+<p><a href="../how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="../what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="../british-citizenship-cost/">What British citizenship costs in total</a></p>
+<h2 id="sources">Official pages this guide is based on</h2>
+<p>Read on {RES_DAY}.</p>
+<ul>
+<li><a href="{GOV}" rel="noopener">Life in the UK Test: book the test, GOV.UK</a> (who does not need to take the test, the £50 fee, booking 3 days ahead, the helpline)</li>
+<li><a href="{GOV}/what-happens-test" rel="noopener">What happens at the test, GOV.UK</a> (the 75% pass mark, the unique reference number, tests before 17 December 2019, a lost letter, failing)</li>
+<li><a href="{KOLL}" rel="noopener">Knowledge of language and life in the UK: guidance for Home Office staff, GOV.UK</a> (updated 19 December 2025: told on the day, the email with the number, no pass letters from 17 December 2019)</li>
+</ul>"""
+    page("life-in-the-uk-test-result/", "Life in the UK Test Result: when you get it and how long it lasts | Life UK Coach",
+         "You are told your Life in the UK test result on the day. A pass gives a unique reference number, not a certificate, and GOV.UK sets no end date for it.", body, head=res_head)
 
     # ----- Pass Pack sales page -----
     seller = SHOPCFG.get("_seller") or {}

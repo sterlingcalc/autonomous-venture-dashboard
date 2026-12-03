@@ -4,7 +4,7 @@
 
 All money figures in GBP. Newest first.
 
-## 3 December 2026, 06:26 UTC: a clean dark app icon and no white flash on launch
+## 3 December 2026, 06:29 UTC: a clean dark app icon and no white flash on launch
 
 The owner asked in Claude for three fixes to the app's icon and launch.
 
@@ -14,6 +14,16 @@ The owner asked in Claude for three fixes to the app's icon and launch.
 - **Lock screen.** The profile card shows "Tom" with the one "Admin" badge under it.
 - **Honest limit.** An icon already on a home screen may keep the old picture until the app is removed and added again. Screen version 30.
 - **Money:** nothing spent.
+
+## 3 December 2026, 06:26 UTC: Life UK Coach, a new page on the official test book
+
+- **New page, live at https://lifeukcoach.co.uk/life-in-the-uk-test-book/ :** "Life in the UK test book: which one is official, and do you need it?" People search for the test book about 74,000 times a month in the UK. The page names the official handbook and its edition (3rd), shows the official shop's prices as read today (paperback and eBook £12.99, audio CD £15.59), explains how to tell an old printing from a new one, says what each of the five chapters covers in the lab's own words, and leads to the 10 free practice tests and the Pass Pack. Nothing was copied from the handbook, and the page says plainly that the lab does not sell the book or earn from it.
+- **Facts checked today:** GOV.UK's "Prepare for the test" part, the official shop's pages for the book, eBook and audio CD, and the shop's list of changes in the latest printings.
+- **Linked from** the home page, the "How the test works" page and the foot of every page. The site now has 268 pages. Links, phone width and the site audit all passed.
+- **Advert guard:** Fair Notice sales page 34 views (15 since the tests began) and Job Rights Check 17 (7 since), no buy press on either. The real cost read in this morning's daily review was £6.76 for both, so both are well under £15. Nothing paused.
+- **Not done this run:** the owner's browser was in use by another thread, so the adverts were not read again, "Request indexing" was not pressed for the new page, and the support inbox was not checked. The next run with a free browser does these.
+- **Put right from the 05:58 UTC entry:** Crawler Hints (which tells search engines when a page changes) is switched on for all five addresses. It was done in the owner's browser at 06:05 UTC after his yes.
+- **Money:** nothing in or out. Lab capital left: £479.00.
 
 ## 3 December 2026, 06:18 UTC: Daily review. Life UK Coach comes first, and what the paid clicks were searching for
 

@@ -334,7 +334,7 @@ def build():
 <li><b>Book only on GOV.UK.</b> It is the only official booking service. <a href="{GOV}" rel="noopener">Book the Life in the UK test on GOV.UK</a>.</li>
 <li><b>You are only tested on the official handbook.</b> Read it. Practice tests like ours help you check what you remember, but they do not replace the book.</li>
 </ul>
-<p><a href="british-citizenship-test/">The British citizenship test, in short</a> · <a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="life-in-the-uk-test-book/">Which book you need</a> · <a href="british-citizenship-cost/">What British citizenship costs in total</a> · <a href="who-needs-to-take-the-life-in-the-uk-test/">Who needs the test, and who does not</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="life-in-the-uk-test-pass-mark/">Pass mark and number of questions</a> · <a href="life-in-the-uk-test-result/">Your result, and how long a pass lasts</a> · <a href="life-in-the-uk-test-for-ilr/">The test for indefinite leave to remain (ILR)</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="life-in-the-uk-test-centres/">Test centres: how to find and choose one</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
+<p><a href="british-citizenship-test/">The British citizenship test, in short</a> · <a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="life-in-the-uk-test-book/">Which book you need</a> · <a href="life-in-the-uk-test-fee/">The test fee: £50, retakes and refunds</a> · <a href="british-citizenship-cost/">What British citizenship costs in total</a> · <a href="who-needs-to-take-the-life-in-the-uk-test/">Who needs the test, and who does not</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="life-in-the-uk-test-pass-mark/">Pass mark and number of questions</a> · <a href="life-in-the-uk-test-result/">Your result, and how long a pass lasts</a> · <a href="life-in-the-uk-test-for-ilr/">The test for indefinite leave to remain (ILR)</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="life-in-the-uk-test-centres/">Test centres: how to find and choose one</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
 <h2>Common questions</h2>
 """ + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in faq)
     page("", "Life in the UK Test Practice 2027: free tests with explanations | Life UK Coach",
@@ -1506,6 +1506,87 @@ def build():
 </ul>"""
     page("british-citizenship-test/", "British Citizenship Test: what it is, questions and free practice | Life UK Coach",
          "The British citizenship test is the Life in the UK Test: 24 questions, 45 minutes, 75% to pass, £50. What GOV.UK says, five questions to try and free tests.", body, head=bct_head)
+
+    # ----- The test fee (added 3 Dec 2026, from all three parts of GOV.UK's guide read that day) -----
+    FEE_DAY = "3 December 2026"
+    fee_faq = [
+        ("How much is the Life in the UK test?", f"GOV.UK says: \"You must book your test online at least 3 days in advance. It costs £50.\" Read on {FEE_DAY}."),
+        ("How do I pay the Life in the UK test fee?", "You pay when you book online. GOV.UK lists a debit or credit card among the three things you need to book a test, with an email address and an accepted form of ID."),
+        ("Do I pay again if I fail?", "Yes. GOV.UK says: \"You can rebook the test as many times as you need. You'll have to pay each time.\""),
+        ("Can I get the £50 back?", "GOV.UK says you get a refund if you cancel at least 3 days (72 hours) before the test, and that you can ask for one if the test centre cancels the test. It says you cannot ask for a refund if you brought the wrong ID, were ill, were late, did not bring the right documents or refused to have your photo taken."),
+        ("How long do I have to ask for a refund?", "GOV.UK says you must ask for a refund within 3 months of the test date, and that the fee is refunded to the card you used to book the test."),
+        ("Is the test fee part of the citizenship fee?", "No. The £50 is paid to book the test. The fee to apply for citizenship is separate and much larger."),
+    ]
+    fee_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+              "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in fee_faq]}
+    fee_head = '<script type="application/ld+json">' + json.dumps(fee_ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+    body = f"""<h1>Life in the UK test fee: what it costs, how you pay and when you get it back</h1>
+<p class="lead">The Life in the UK test costs £50 each time you book it. This page sets out what GOV.UK says about paying, paying again after a fail, and refunds. Read on GOV.UK on {FEE_DAY}.</p>
+<p class="note"><b>The short answer.</b> £50 for every booking, paid by debit or credit card when you book on GOV.UK. A second try is another £50. You get the money back if you cancel at least 3 days (72 hours) before the test.</p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Check you are ready: free practice test</a></p>
+<p class="small">This page is general information, not immigration advice. We are not the government and we do not take bookings. The test is booked only on GOV.UK.</p>
+<h2>The price</h2>
+<p>GOV.UK says: "You must book your test online at least 3 days in advance. It costs £50."</p>
+<p>GOV.UK gives one price. Its guide lists no cheaper price for a second try, for people over a certain age or for any test centre.</p>
+<h2>How you pay</h2>
+<p>You pay when you book. GOV.UK says you need all of the following to book a test:</p>
+<ul>
+<li>"email address"</li>
+<li>"debit or credit card"</li>
+<li>"an accepted form of ID"</li>
+</ul>
+<p>GOV.UK also says: "This is the only official government service for booking the Life in the UK Test." If another website asks you for more than £50 to book the test for you, that is not GOV.UK's price. <a href="../how-to-book-the-life-in-the-uk-test/">How to book, step by step</a>.</p>
+<h2>What it costs if you fail</h2>
+<p>GOV.UK says: "You can rebook the test as many times as you need. You'll have to pay each time."</p>
+<div class="scroll"><table>
+<tr><th>Tries</th><th>What you have paid (our sum, at £50 a booking)</th></tr>
+<tr><td>1</td><td>£50</td></tr>
+<tr><td>2</td><td>£100</td></tr>
+<tr><td>3</td><td>£150</td></tr>
+<tr><td>4</td><td>£200</td></tr>
+</table></div>
+<p>You must score 75% or more to pass. <a href="../life-in-the-uk-test-pass-mark/">Pass mark and number of questions</a> · <a href="../what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
+<h2>Do not pay twice: practise first</h2>
+<p>The cheapest test is the one you pass first time. Our free tests have 24 questions and a 45 minute timer, like the real one. If you are not passing them comfortably, you are not ready to spend £50.</p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Take a free practice test</a></p>
+{pack_box("../")}
+<h2>When you get the £50 back</h2>
+<div class="scroll"><table>
+<tr><th>What happened</th><th>What GOV.UK says</th></tr>
+<tr><td>You cancel at least 3 days before</td><td>"You'll get a refund if you cancel your test at least 3 days (72 hours) before you're due to take the test."</td></tr>
+<tr><td>You cancel or move the test within 3 days</td><td>"You will not get a refund if you cancel or rearrange within 3 days of your test."</td></tr>
+<tr><td>The test centre cancels</td><td>"You can ask for a refund if the test centre cancels the test."</td></tr>
+<tr><td>Wrong ID, or you refuse the photo</td><td>"You will not be able to take the test and you will not get a refund if you do not bring the correct ID or if you refuse to have your photo taken."</td></tr>
+<tr><td>You were ill or late</td><td>Both are on GOV.UK's list of cases where you cannot ask for a refund.</td></tr>
+<tr><td>You failed</td><td>GOV.UK lists no refund for failing. It says you pay each time you rebook.</td></tr>
+</table></div>
+<h3>How the refund reaches you</h3>
+<p>For a test you cancelled in time, GOV.UK says: "the £50 fee will be refunded to the card you used to book the test. You do not need to contact UK Visas and Immigration." You cancel by signing in to your Life in the UK account, choosing "Confirmed tests" and then "Cancel tests".</p>
+<p>For a refund you have to ask for, GOV.UK says: "You must ask for a refund within 3 months of the test date." You ask PSI, the company named on GOV.UK's page. Its contact details are on <a href="{GOV}/cancellations-refunds-complaints" rel="noopener">GOV.UK's page on cancellations, refunds and complaints</a>.</p>
+<h2>Other costs to plan for</h2>
+<ul>
+<li><b>The handbook.</b> GOV.UK says you are only tested on the official Guide for New Residents, which you buy separately. <a href="../life-in-the-uk-test-book/">Which book you need</a>.</li>
+<li><b>The application itself.</b> The fee to apply for citizenship or to settle is separate from the test fee and much larger. <a href="../british-citizenship-cost/">What British citizenship costs in total</a>.</li>
+<li><b>Getting there.</b> GOV.UK says there are over 30 test centres in the UK and you choose one when you book. <a href="../life-in-the-uk-test-centres/">Test centres: how to find and choose one</a>.</li>
+</ul>
+<h2>What the official pages do not say</h2>
+<ul>
+<li>GOV.UK's guide does not say how many days a refund takes to reach your card.</li>
+<li>It lists no reduced fee and no fee waiver for the test.</li>
+<li>It does not say whether the price will change. On {FEE_DAY} it said £50.</li>
+</ul>
+<h2>Common questions</h2>
+""" + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in fee_faq) + f"""
+<p><a href="../how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="../what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="../who-needs-to-take-the-life-in-the-uk-test/">Who needs the test, and who does not</a></p>
+<h2 id="sources">Official pages this guide is based on</h2>
+<p>Read on {FEE_DAY}.</p>
+<ul>
+<li><a href="{GOV}" rel="noopener">Life in the UK Test: book the test, GOV.UK</a> (the £50 fee, booking 3 days ahead, what you need to book)</li>
+<li><a href="{GOV}/what-happens-test" rel="noopener">What happens at the test, GOV.UK</a> (the pass mark, no refund for the wrong ID, paying each time you rebook)</li>
+<li><a href="{GOV}/cancellations-refunds-complaints" rel="noopener">Cancellations, refunds and complaints, GOV.UK</a> (when you get a refund, when you cannot ask for one, the 3 month limit)</li>
+</ul>"""
+    page("life-in-the-uk-test-fee/", "Life in the UK Test Fee: £50, how you pay, retakes and refunds | Life UK Coach",
+         "The Life in the UK test costs £50 each time you book. How you pay, what a second try costs, and when GOV.UK says you get a refund and when you do not.", body, head=fee_head)
 
     # ----- Pass Pack sales page -----
     seller = SHOPCFG.get("_seller") or {}

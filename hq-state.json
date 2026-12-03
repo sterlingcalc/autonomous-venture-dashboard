@@ -1167,6 +1167,10 @@
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",
   "log": [
     {
+      "time": "2026-12-03T06:29:00Z",
+      "did": "App: new full-square dark icon with no white box, launch colours matched to the lock screen, and the lock screen shows 'Tom' with one Admin badge (screen version 30). The app had no splash screen of its own to remove. An icon already on a home screen may keep the old picture until the app is added again."
+    },
+    {
       "time": "2026-12-03T06:25:00Z",
       "did": "Life UK Coach: new page 'Life in the UK test book: which one is official, and do you need it?' (https://lifeukcoach.co.uk/life-in-the-uk-test-book/), for a search made about 74,000 times a month. It names the official handbook and its edition, gives the official shop's prices read today, says what each chapter covers in the lab's own words, and leads to the 10 free tests and the Pass Pack. GOV.UK and the official shop's pages were read on 3 Dec 2026. The site now has 268 pages. Advert guard, cloud check: Fair Notice sales page 34 views (15 since the tests began) and Job Rights Check 17 (7 since), no buy press on either; the real cost read in this morning's daily review was £6.76 for both, and one more view cannot bring it to £15, so nothing was paused. The owner's browser was in use by another thread, so the adverts and the support inbox were not read this run."
     },

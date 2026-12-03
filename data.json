@@ -1,10 +1,14 @@
 {
-  "ui_version": 29,
-  "last_updated": "2026-12-03T06:25:00Z",
+  "ui_version": 30,
+  "last_updated": "2026-12-03T06:29:00Z",
   "total_profit_gbp": -21,
   "active_streams": 0,
   "working_on_now": "Next for Life UK Coach: a page on what British citizenship costs in total, every figure from GOV.UK",
   "completed_today": [
+    {
+      "text": "App: new full-square dark icon with no white box, launch colours matched to the lock screen, and the lock screen shows 'Tom' with one Admin badge",
+      "time": "2026-12-03T06:29:00Z"
+    },
     {
       "text": "Life UK Coach: new page on the official test book (searched about 74,000 times a month): which book it is, the edition, what it costs and what each chapter covers, leading to the free tests and the Pass Pack",
       "time": "2026-12-03T06:25:00Z"
@@ -3224,6 +3228,10 @@
     }
   ],
   "appUpgrades": [
+    {
+      "date": "2026-12-03",
+      "note": "New app icon: the green flask on a full dark square, with no white box or border. The app opens on the same dark colour as the lock screen, and the lock screen shows your name once with one Admin badge."
+    },
     {
       "date": "2026-12-03",
       "note": "New lock screen: 'Who's viewing?' and the PIN pad now match the dark dashboard, with the flask emblem framed in green, a tidier profile card, and a quiet line at the top showing the date and the last sync. It also fits a phone on its side."

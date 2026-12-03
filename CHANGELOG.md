@@ -4,6 +4,17 @@
 
 All money figures in GBP. Newest first.
 
+## 3 December 2026, 06:29 UTC: a clean dark app icon and no white flash on launch
+
+The owner asked in Claude for three fixes to the app's icon and launch.
+
+- **New icon.** The green flask sits on a full square of dark slate (`#0a0f14`), with no see-through corners, so a phone no longer puts a white box or border behind it. The flask stays inside the middle of the square, which is the part a phone keeps when it rounds the icon. The 192 and 512 pixel icons are marked for both uses ("any maskable").
+- **Launch colours.** The install file's background and bar colours, the page's bar colour and the lock screen are all `#0a0f14`, so the app opens dark from the first moment.
+- **No splash screen to remove.** The app had no splash screen of its own; the white flash came from the old icon and colours.
+- **Lock screen.** The profile card shows "Tom" with the one "Admin" badge under it.
+- **Honest limit.** An icon already on a home screen may keep the old picture until the app is removed and added again. Screen version 30.
+- **Money:** nothing spent.
+
 ## 3 December 2026, 06:26 UTC: Life UK Coach, a new page on the official test book
 
 - **New page, live at https://lifeukcoach.co.uk/life-in-the-uk-test-book/ :** "Life in the UK test book: which one is official, and do you need it?" People search for the test book about 74,000 times a month in the UK. The page names the official handbook and its edition (3rd), shows the official shop's prices as read today (paperback and eBook £12.99, audio CD £15.59), explains how to tell an old printing from a new one, says what each of the five chapters covers in the lab's own words, and leads to the 10 free practice tests and the Pass Pack. Nothing was copied from the handbook, and the page says plainly that the lab does not sell the book or earn from it.

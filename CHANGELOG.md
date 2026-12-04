@@ -10,6 +10,11 @@ All money figures in GBP. Newest first.
 
 
 
+## 4 December 2026, hourly run
+
+- Money checked against the ledger: no change, nothing spent.
+- The owner's browser was busy with another thread, so the advert cost check and the support inbox were left for the next run. The urgent advert item is still on the list.
+
 ## 4 December 2026 (hourly run, about 09:30 UTC)
 
 - Advert guard: the Fair Notice advert may be at the £15 limit (issue 49). The owner's browser did not answer, so it could not be read or paused this run; the next run with his browser on pauses it if Cost is £15 or more.

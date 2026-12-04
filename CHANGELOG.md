@@ -4,6 +4,16 @@
 
 All money figures in GBP. Newest first.
 
+## 4 December 2026, 00:28 UTC: Life UK Coach, a new page on ILR requirements
+
+- **New page:** https://lifeukcoach.co.uk/ilr-requirements/ . "ILR requirements" is searched about 1,900 times a month. The page sets the three most common ways of settling side by side (work visa, partner on a family visa, long residence): how many years, how many days abroad, the Life in the UK test, English, pay and the fee, with a checklist.
+- **Why it leads to a sale:** the test is the one requirement a reader can get done early, so the page sends them to a free practice test and the Pass Pack.
+- **Facts:** GOV.UK's main page on indefinite leave to remain and its guides for workers, family and long residence, read on 4 December 2026. GOV.UK gives two age ranges for the test (18 to 64 on two pages, 18 to 65 on one) and no number of days abroad for partners: the page says both. Other routes were not read and the page says so. Read again on 2 January 2027 with the others.
+- **Also changed:** the home page, the ILR fee page and the page on the test for ILR link to it. The site has 282 pages. Links and the site audit (phone width included) passed.
+- **Adverts (read in the lab's own Google Ads account at about 00:25 UTC):** £13.53 spent in all, unchanged (Fair Notice £11.42, Job Rights Check £2.11). No buy press. Both under the £15 line. Nothing to pause.
+- **Nothing new from the owner** and no open health fault.
+- **Money:** nothing in or out. Lab capital £479.00 left.
+
 ## 4 Dec 2026, 00:25 UTC: a PIN can be up to 16 digits
 
 - The owner asked for a stronger first sign-in now that a device stays unlocked. A PIN may be 4 to 16 digits, set in Admin & Users.

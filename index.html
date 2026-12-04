@@ -720,7 +720,7 @@
         <div class="pin-who">
           <div class="avatar big" id="pin-avatar"></div>
           <h1 id="pin-name"></h1>
-          <p class="sub" id="pin-msg" role="status">Enter your 4-digit PIN</p>
+          <p class="sub" id="pin-msg" role="status">Enter your PIN</p>
           <div class="dots" id="pin-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
         </div>
         <div class="keys" id="pin-keys">
@@ -728,6 +728,7 @@
           <button class="key" type="button" data-key="4">4</button><button class="key" type="button" data-key="5">5</button><button class="key" type="button" data-key="6">6</button>
           <button class="key" type="button" data-key="7">7</button><button class="key" type="button" data-key="8">8</button><button class="key" type="button" data-key="9">9</button>
           <button class="key word" type="button" data-key="back">‹ Profiles</button><button class="key" type="button" data-key="0">0</button><button class="key word" type="button" data-key="del" aria-label="Delete the last digit">⌫ Delete</button>
+          <button class="key word" type="button" data-key="ok" style="grid-column:1 / -1">OK</button>
         </div>
       </div>
     </div>
@@ -1080,8 +1081,8 @@
       <div class="row-head"><b>Add a user</b><span class="sub">They can look, and send you change requests</span></div>
       <label for="new-name">Name</label>
       <input id="new-name" maxlength="24" autocomplete="off" placeholder="Their name">
-      <label for="new-pin">Their 4-digit PIN</label>
-      <input id="new-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password" placeholder="••••">
+      <label for="new-pin">Their PIN (4 to 16 digits)</label>
+      <input id="new-pin" type="password" inputmode="numeric" maxlength="16" autocomplete="new-password" placeholder="••••">
       <div class="btnrow" style="margin-bottom:0"><button class="iconbtn primary" id="user-add" type="button">Add user</button></div>
       <p class="msg" id="add-msg" role="status" style="margin-bottom:0"></p>
     </div>
@@ -1119,10 +1120,10 @@
   </dialog>
   </div>
 
-  <script src="guide.js?v=34"></script>
-  <script src="mailbox.js?v=34"></script>
-  <script src="profiles.js?v=34"></script>
-  <script src="app.js?v=34"></script>
-  <script src="arthur.js?v=34"></script>
+  <script src="guide.js?v=35"></script>
+  <script src="mailbox.js?v=35"></script>
+  <script src="profiles.js?v=35"></script>
+  <script src="app.js?v=35"></script>
+  <script src="arthur.js?v=35"></script>
 </body>
 </html>

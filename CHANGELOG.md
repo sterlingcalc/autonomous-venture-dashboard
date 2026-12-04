@@ -4,6 +4,12 @@
 
 All money figures in GBP. Newest first.
 
+## 4 Dec 2026, 00:25 UTC: a PIN can be up to 16 digits
+
+- The owner asked for a stronger first sign-in now that a device stays unlocked. A PIN may be 4 to 16 digits, set in Admin & Users.
+- The keypad opens the app as soon as the right PIN is complete, and has an OK key. Screen version 35.
+- Unlike 4 digits, a 16-digit PIN cannot be worked out from the public file in any useful time.
+
 ## 4 Dec 2026, 00:10 UTC: Answer Call on an alert no longer asks for the PIN
 
 - The owner's first real call with Arthur worked. He asked for "Answer Call" on an alert to start the call without the PIN.

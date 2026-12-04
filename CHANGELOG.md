@@ -10,6 +10,11 @@ All money figures in GBP. Newest first.
 
 
 
+## 4 Dec 2026, 20:22 UTC: hourly run
+
+- Money checked against the ledger: no change. No open website faults.
+- The owner's browser was already in use by another job, so the advert cost, Search Console reading and support inbox check were left for the next run.
+
 ## 2026-12-04 19:22 UTC (hourly run)
 
 - Checked the money (ledger agrees, no sales yet) and the health checks (no faults open). No browser answered, so the support inbox and the advert cost were not read. No new page this run.

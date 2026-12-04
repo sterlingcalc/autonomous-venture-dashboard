@@ -181,6 +181,8 @@ async function readVentures(env) {
 
 // What the lab is doing, from the dashboard file: so Arthur can answer "what's next?" (owner, 4 Dec 2026).
 export async function readLab(env) {
+  const kept = env.STORE ? await env.STORE.get("lab-brief") : null;
+  if (kept) return kept;
   try {
     const res = await fetch("https://raw.githubusercontent.com/" + env.REPO + "/main/data.json", { cf: { cacheTtl: 120 } });
     const d = await res.json();
@@ -189,13 +191,15 @@ export async function readLab(env) {
     const clip = (t) => String(t || "").replace(/\s+/g, " ").slice(0, 220);
     const q = (d.queue || []).slice(0, 6).map((x) => "- " + clip(typeof x === "string" ? x : x.text || x.title)).join("\n");
     const done = (d.completed_today || []).slice(0, 5).map((x) => "- " + clip(typeof x === "string" ? x : x.text)).join("\n");
-    return "The lab's own work (from the dashboard, updated " + clip(d.last_updated) + "):\nWorking on now: " + clip(d.working_on_now) +
+    const text = "The lab's own work (from the dashboard, updated " + clip(d.last_updated) + "):\nWorking on now: " + clip(d.working_on_now) +
       "\nUp next, in order:\n" + (q || "- nothing queued") + "\nFinished most recently:\n" + (done || "- nothing yet") +
       "\nTotal profit so far: £" + Number(d.total_profit_gbp || 0).toFixed(2) +
       (d.needs_input || []).slice(0, 6).map((x, i) => (i ? "" : "\nWaiting on Tom in the dashboard:") + "\n- " + clip(x.title)).join("") +
       "\nThe businesses:\n" + (d.ventures || []).slice(0, 12).map((v) => "- " + clip((v.name || "") + ": " + (v.status || "") + (v.next ? "; next: " + v.next : ""))).join("\n") +
       (log ? "\nThe latest entries of the lab's diary (CHANGELOG):\n" + log : "") +
       "\nWhen he asks what is next or what you are doing, answer from this, not only from the matters waiting for him. If the answer is not here, say so and use ask_the_team rather than guessing.";
+    if (env.STORE) await env.STORE.put("lab-brief", text, { expirationTtl: 90 });
+    return text;
   } catch (e) { return ""; }
 }
 
@@ -496,23 +500,34 @@ export async function textModel(env, fresh) {
   return pick || null;
 }
 
+// One request to Google, quick by design: thinking kept low (newer models take thinkingLevel, older ones
+// thinkingBudget; a 400 means this model takes neither, so ask again without it), and 25 seconds at most.
+async function ask(env, model, { system, history, tools }) {
+  const kinds = /gemini-(\d+)/.exec(model) && Number(/gemini-(\d+)/.exec(model)[1]) < 3 ? ["budget", "none"] : ["level", "budget", "none"];
+  let res;
+  for (const thinking of kinds) {
+    res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent", {
+      method: "POST", headers: { "x-goog-api-key": env.GEMINI_API_KEY, "content-type": "application/json" },
+      body: JSON.stringify(textRequest({ system, history: history.slice(-30), tools, thinking })),
+      signal: AbortSignal.timeout(25000),
+    }).catch(() => new Response(JSON.stringify({ error: { status: "TOO_SLOW" } }), { status: 504 }));
+    if (res.status !== 400) break;
+  }
+  return { res, model };
+}
+
 // One turn of a text conversation with Gemini, running post_reply (confirmed only) for matters that are waiting.
 export async function converse(env, { system, history, inbox, by, tools }) {
   let words = ""; const cleared = []; let ended = false;
   for (let round = 0; round < 3; round++) {
-    const model = await textModel(env);
-    let res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent", {
-      method: "POST", headers: { "x-goog-api-key": env.GEMINI_API_KEY, "content-type": "application/json" },
-      body: JSON.stringify(textRequest({ system, history: history.slice(-30), tools })),
-    });
+    const t0 = Date.now();
+    let { res, model } = await ask(env, await textModel(env), { system, history, tools });
     if (res.status === 404 && env.STORE) {
       // The model was retired: find a current Flash model from Google's own list, keep it, and try once more.
       const fresh = await textModel(env, true);
-      if (fresh && fresh !== model) res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + fresh + ":generateContent", {
-        method: "POST", headers: { "x-goog-api-key": env.GEMINI_API_KEY, "content-type": "application/json" },
-        body: JSON.stringify(textRequest({ system, history: history.slice(-30), tools })),
-      });
+      if (fresh && fresh !== model) ({ res, model } = await ask(env, fresh, { system, history, tools }));
     }
+    console.log("arthur text", model, res.status, Date.now() - t0 + "ms");
     const d = await res.json().catch(() => ({}));
     // Thinking is off (it used up the word allowance and left an empty answer, 4 Dec 2026). Say why if Google refuses.
     const why = !res.ok ? "Google refused the request (" + res.status + (d.error && d.error.status ? ", " + d.error.status : "") + ")." : "I had no answer that time. Try again?";

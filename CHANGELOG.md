@@ -8,6 +8,11 @@ All money figures in GBP. Newest first.
 
 
 
+
+## 4 Dec 2026, 03:45 UTC: Arthur answers faster
+
+- Google's newer models "think" at length before answering, so a simple "what's next?" sat on "…". Arthur now asks for short thinking, keeps his briefing for 90 seconds instead of re-reading it every message, and gives up after 25 seconds with a reason instead of waiting forever. The app says "Arthur is thinking…" while he works, and stops waiting after 45 seconds.
+
 ## 4 Dec 2026, 03:30 UTC: Arthur knows the lab's to-do list
 
 - Asked "what's next on your to-do list?", Arthur only knew about matters waiting for you, so he said he was "keeping watch". He now reads the dashboard's working-on, up-next and finished lists, what is waiting on you, each business's status and the latest diary entries, in chats and calls.

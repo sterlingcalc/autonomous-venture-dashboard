@@ -1658,7 +1658,7 @@
       "name": "Fair Notice",
       "status": "Live",
       "what": "Free checkers and plain-English guides for eviction notices, rent increases (for tenants and for landlords), giving a Form 3A notice (for landlords), tenants giving notice to leave, the new landlord register, a checklist for private landlords, protecting a tenancy deposit and other renting rules in England. 24 pages. https://fairnoticecheck.co.uk/",
-      "visitors": "360 page views",
+      "visitors": "364 page views",
       "leads": 0,
       "revenue_gbp": 0,
       "next_step": "No sale yet. 360 page views, 40 on the pack's sales page; the buy button and the free sample have not been pressed. Advert at the last reading: shown 151 times, 10 clicks, £11.42, all from Form 4A searches; it will be paused when it reaches £15. Next: the sales page opens with Form 4A, then a page on the Information Sheet landlords must give.",
@@ -2019,8 +2019,8 @@
         ]
       },
       "page_views": {
-        "updated": "2026-12-04T03:25:05Z",
-        "total": 360,
+        "updated": "2026-12-04T07:27:00Z",
+        "total": 364,
         "top": [
           {
             "page": "home",
@@ -2028,7 +2028,7 @@
           },
           {
             "page": "landlord-pack",
-            "views": 40
+            "views": 41
           },
           {
             "page": "eviction-notice-checker",
@@ -2079,8 +2079,8 @@
           },
           {
             "date": "2026-12-04",
-            "total": 360,
-            "sales_page": 40,
+            "total": 364,
+            "sales_page": 41,
             "buy": 0,
             "sample": 0
           }
@@ -2535,14 +2535,14 @@
           "Buyer emails to hello@jobrightscheck.co.uk arrive in your own inbox. Reply from there, or ask the lab to help with an answer."
         ]
       },
-      "visitors": "380 page views",
+      "visitors": "382 page views",
       "page_views": {
-        "updated": "2026-12-04T03:26:54Z",
-        "total": 380,
+        "updated": "2026-12-04T07:28:46Z",
+        "total": 382,
         "top": [
           {
             "page": "home",
-            "views": 69
+            "views": 70
           },
           {
             "page": "employer-kit",
@@ -2597,7 +2597,7 @@
           },
           {
             "date": "2026-12-04",
-            "total": 380,
+            "total": 382,
             "sales_page": 18,
             "buy": 0,
             "sample": 0
@@ -2784,14 +2784,14 @@
           "Nothing right now."
         ]
       },
-      "visitors": "192 page views",
+      "visitors": "200 page views",
       "page_views": {
-        "updated": "2026-12-04T03:27:33Z",
-        "total": 192,
+        "updated": "2026-12-04T07:29:23Z",
+        "total": 200,
         "top": [
           {
             "page": "home",
-            "views": 36
+            "views": 40
           },
           {
             "page": "airbnb-booking-com-vrbo-visitor-levy",
@@ -2826,7 +2826,7 @@
           },
           {
             "date": "2026-12-04",
-            "total": 192
+            "total": 200
           }
         ],
         "by_day_note": "One line for each day the count ran: the running totals at the last count of that day (UTC), so the rise from one line to the next is roughly what that day brought. 'total' is all page views; 'sales_page', 'sample' and 'buy' are the sales page, the free sample and the buy button. Pages opened and buttons pressed, not people and not sales."
@@ -3111,10 +3111,10 @@
           "Nothing right now."
         ]
       },
-      "visitors": "682 page views",
+      "visitors": "684 page views",
       "page_views": {
-        "updated": "2026-12-04T03:33:19Z",
-        "total": 682,
+        "updated": "2026-12-04T07:35:00Z",
+        "total": 684,
         "top": [
           {
             "page": "home",
@@ -3160,7 +3160,7 @@
           },
           {
             "date": "2026-12-04",
-            "total": 682,
+            "total": 684,
             "sales_page": 10,
             "buy": 2
           }

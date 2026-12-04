@@ -10,7 +10,7 @@ All money figures in GBP. Newest first.
 
 
 
-## 4 December 2026, 05:45 UTC: Life UK Coach, a new page on the ILR application
+## 4 December 2026, 05:26 UTC: Life UK Coach, a new page on the ILR application
 
 - **New page:** https://lifeukcoach.co.uk/ilr-application/ . "ILR application" is searched about 6,600 times a month (a click on an advert for it costs about £2.59). The page sets out how to apply for indefinite leave to remain in 7 steps: when you can apply (28 days before your years are up, and no earlier), the online form, £3,226 for each person, fingerprints and photo, what you are asked for, paying for a faster decision, not travelling while you wait, applying with family, and the eVisa at the end.
 - **Why it leads to a sale:** GOV.UK lists proof of passing the Life in the UK test among the things you may be asked for when you apply, so the page tells readers to pass it before they start the form. The first button opens a free practice test and the Pass Pack box sits under that part.

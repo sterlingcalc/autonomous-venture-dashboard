@@ -91,7 +91,7 @@ const ITEMS = () => [
 
   // 3. One tap, one "Send this?", then it is posted and cleared.
   await page.click('#arthur-card [data-a="pick"][data-c="Reject"][data-i="41"]');
-  check('a tap asks before sending', w.replies.length === 0 && /Send “Reject” on #41/.test(await text('#arthur-card')));
+  check('a tap asks before sending', w.replies.length === 0 && /Send “Reject” to Arthur\?/.test(await text('#arthur-card')));
   await shot('phone-send-this.png');
   await page.click('#arthur-card [data-a="cancel"]');
   await page.click('#arthur-card [data-a="text"][data-i="40"]');

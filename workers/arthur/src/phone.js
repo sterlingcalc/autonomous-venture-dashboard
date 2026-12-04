@@ -20,6 +20,7 @@ export function callTwiml({ relay, greeting }) {
 
 export function greetingFor(item) {
   if (!item) return "Tom, it's Arthur. This is a test call. Say anything and I'll answer.";
+  if (item.kind !== "question") return "Tom, it's Arthur. Something you should know: " + String(item.title).replace(/[*_`#]/g, "").slice(0, 120) + ". Want the details?";
   return "Tom, it's Arthur. One matter needs your answer: " + String(item.title).replace(/[*_`#]/g, "").slice(0, 120) + ". Shall I go through it?";
 }
 
@@ -28,7 +29,9 @@ export async function placeCall(env, { origin, number, greeting }) {
   const t = Array.from(crypto.getRandomValues(new Uint8Array(24)), (b) => b.toString(16).padStart(2, "0")).join("");
   await env.STORE.put("relay:" + t, String(number || 0), { expirationTtl: 900 });
   const relay = origin.replace(/^http/, "ws") + "/twilio/relay?t=" + t;
-  const body = new URLSearchParams({ To: env.MY_MOBILE_NUMBER, From: env.TWILIO_FROM_NUMBER, Twiml: callTwiml({ relay, greeting: greeting || "Tom, it's Arthur." }), Timeout: "40" });
+  const m = Array.from(crypto.getRandomValues(new Uint8Array(24)), (b) => b.toString(16).padStart(2, "0")).join("");
+  await env.STORE.put("miss:" + m, String(number || 0), { expirationTtl: 86400 });
+  const body = new URLSearchParams({ StatusCallback: origin + "/twilio/status?t=" + m, StatusCallbackMethod: "POST", To: env.MY_MOBILE_NUMBER, From: env.TWILIO_FROM_NUMBER, Twiml: callTwiml({ relay, greeting: greeting || "Tom, it's Arthur." }), Timeout: "40" });
   const res = await fetch("https://api.twilio.com/2010-04-01/Accounts/" + encodeURIComponent(env.TWILIO_ACCOUNT_SID) + "/Calls.json", {
     method: "POST",
     headers: { authorization: "Basic " + btoa(env.TWILIO_ACCOUNT_SID + ":" + env.TWILIO_AUTH_TOKEN), "content-type": "application/x-www-form-urlencoded" },
@@ -41,7 +44,7 @@ export async function placeCall(env, { origin, number, greeting }) {
 
 // One reply from Gemini's text model, with the same post_reply tool as the voice call in the app.
 export function textRequest({ system, history, tools }) {
-  return { systemInstruction: { parts: [{ text: system }] }, contents: history, tools, generationConfig: { maxOutputTokens: 300, temperature: 0.4 } };
+  return { systemInstruction: { parts: [{ text: system }] }, contents: history, tools, generationConfig: { maxOutputTokens: 800, temperature: 0.4, thinkingConfig: { thinkingBudget: 0 } } };
 }
 
 export function phoneRules() {

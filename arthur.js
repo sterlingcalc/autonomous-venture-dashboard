@@ -138,7 +138,7 @@
     var html = '<div class="a-item"><div class="a-meta"><span class="pill">' + (i.kind === "question" ? "Decision" : "For you") + "</span><span>#" + i.number +
       '</span><span class="t">' + esc(ago(i.updated)) + '</span></div><div class="a-title">' + esc(i.title) + '</div><div class="a-text">' + esc(i.text) + "</div>";
     if (open) {
-      html += '<p class="a-note" role="status">Send “' + esc(pending.choice || pending.text) + '” on #' + i.number + "?</p>" +
+      html += '<p class="a-note" role="status">' + (pending.choice === "Noted" ? "Mark this as read?" : "Send “" + esc(pending.choice || pending.text) + "” to Arthur?") + "</p>" +
         '<div class="a-btns"><button class="iconbtn primary" type="button" data-a="send"' + (busy ? " disabled" : "") + ">" + (busy ? "Sending…" : "Send") +
         '</button><button class="iconbtn" type="button" data-a="cancel"' + (busy ? " disabled" : "") + ">Cancel</button></div>";
     } else if (typing === i.number) {
@@ -237,7 +237,7 @@
       busy = true; paint();
       sendReply(pending).then(function (r) {
         busy = false;
-        if (r.ok) { var gone = pending.issue; items = (items || []).filter(function (x) { return x.number !== gone; }); note = "Sent. #" + gone + " is cleared."; pending = null; setTimeout(refresh, 4000); }
+        if (r.ok) { var gone = pending.issue; items = (items || []).filter(function (x) { return x.number !== gone; }); note = "Done. That's off your list."; pending = null; setTimeout(refresh, 4000); }
         else note = r.error;
         paint();
       });

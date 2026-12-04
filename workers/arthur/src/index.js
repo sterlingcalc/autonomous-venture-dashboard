@@ -230,19 +230,39 @@ export async function sweep(env) {
       const how = await send(env.STORE, sub, pushPayload(item), CONTACT).catch(() => "failed");
       if (how === "gone") await env.STORE.delete(k.name);
     }
-    // Urgent (a question waiting for his answer): ring his mobile, once per matter, at most one call in ten minutes.
-    if (item.kind === "question" && phoneReady(env) && !(await env.STORE.get("rang:" + item.number))) {
-      const origin = await env.STORE.get("origin");
-      if (origin && !(await env.STORE.get("rang:recent"))) {
-        await env.STORE.put("rang:" + item.number, "1", { expirationTtl: 30 * 86400 });
-        await env.STORE.put("rang:recent", "1", { expirationTtl: 600 });
-        await placeCall(env, { origin, number: item.number, greeting: greetingFor(item) }).catch(() => null);
-      }
-    }
     await env.STORE.put(seenKey, item.stamp, { expirationTtl: 60 * 86400 });
     told++;
   }
+  // Every matter rings his mobile once (owner, 4 Dec 2026: "pretty much everything ... should come through Arthur"),
+  // at most one call in ten minutes. A matter that had to wait is rung on a later sweep.
+  if (phoneReady(env) && !(await env.STORE.get("rang:recent"))) {
+    const origin = await env.STORE.get("origin");
+    for (const item of origin ? items : []) {
+      if (await env.STORE.get("rang:" + item.number)) continue;
+      await env.STORE.put("rang:" + item.number, "1", { expirationTtl: 30 * 86400 });
+      await env.STORE.put("rang:recent", "1", { expirationTtl: 600 });
+      await placeCall(env, { origin, number: item.number, greeting: greetingFor(item) }).catch(() => null);
+      break;
+    }
+  }
   return { told };
+}
+
+// He did not pick up: a second alert says so, and the matter waits on the app's card.
+export async function missedCall(env, number) {
+  const item = (await readInbox(env).catch(() => [])).find((i) => i.number === number);
+  if (!item) return 0;
+  const p = pushPayload(item);
+  p.body = ("Missed call. " + p.body).slice(0, 100);
+  let sent = 0;
+  const subs = await env.STORE.list({ prefix: "sub:" });
+  for (const k of subs.keys) {
+    const sub = await env.STORE.get(k.name, "json");
+    if (!sub) continue;
+    const how = await send(env.STORE, sub, p, CONTACT).catch(() => "failed");
+    if (how === "gone") await env.STORE.delete(k.name); else if (how !== "failed") sent++;
+  }
+  return sent;
 }
 
 // ---------- the server ----------
@@ -283,6 +303,18 @@ export default {
 
     try {
       if (env.STORE && url.protocol === "https:" && (await env.STORE.get("origin")) !== url.origin) await env.STORE.put("origin", url.origin);
+      if (url.pathname === "/twilio/status" && request.method === "POST") {
+        // Twilio says how a call ended. The one-use pass in the address was made with the call.
+        const t = url.searchParams.get("t") || "";
+        const number = /^[0-9a-f]{48}$/.test(t) && env.STORE ? await env.STORE.get("miss:" + t) : null;
+        if (!number) return new Response(null, { status: 204 });
+        const f = new URLSearchParams(await request.text());
+        if (/^(no-answer|busy|failed|canceled)$/.test(f.get("CallStatus") || "")) {
+          await env.STORE.delete("miss:" + t);
+          if (Number(number) > 0) await missedCall(env, Number(number)).catch(() => 0);
+        } else if (f.get("CallStatus") === "completed") await env.STORE.delete("miss:" + t);
+        return new Response(null, { status: 204 });
+      }
       if (url.pathname === "/twilio/relay") {
         if (request.headers.get("upgrade") !== "websocket" || !env.CALLS || !env.STORE) return new Response("Expected a WebSocket.", { status: 426 });
         const t = url.searchParams.get("t") || "";
@@ -418,7 +450,9 @@ export async function converse(env, { system, history, inbox, by, tools }) {
       body: JSON.stringify(textRequest({ system, history: history.slice(-30), tools })),
     });
     const d = await res.json().catch(() => ({}));
-    const parts = ((((d.candidates || [])[0] || {}).content || {}).parts) || [{ text: "Sorry, I didn't catch that." }];
+    // Thinking is off (it used up the word allowance and left an empty answer, 4 Dec 2026). Say why if Google refuses.
+    const why = !res.ok ? "Google refused the request (" + res.status + (d.error && d.error.status ? ", " + d.error.status : "") + ")." : "I had no answer that time. Try again?";
+    const parts = ((((d.candidates || [])[0] || {}).content || {}).parts) || [{ text: why }];
     history.push({ role: "model", parts });
     words = (words + " " + parts.map((p) => p.text || "").join(" ")).trim();
     const calls = parts.filter((p) => p.functionCall);

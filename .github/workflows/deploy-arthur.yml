@@ -53,6 +53,10 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ARTHUR_GITHUB_TOKEN: ${{ secrets.ARTHUR_GITHUB_TOKEN }}
           ARTHUR_APP_KEY: ${{ secrets.ARTHUR_APP_KEY }}
+          TWILIO_ACCOUNT_SID: ${{ secrets.TWILIO_ACCOUNT_SID }}
+          TWILIO_AUTH_TOKEN: ${{ secrets.TWILIO_AUTH_TOKEN }}
+          TWILIO_FROM_NUMBER: ${{ secrets.TWILIO_FROM_NUMBER }}
+          MY_MOBILE_NUMBER: ${{ secrets.MY_MOBILE_NUMBER }}
         run: |
           set -u
           if [ -z "${CLOUDFLARE_API_TOKEN:-}" ]; then
@@ -100,9 +104,9 @@ jobs:
           fi
           url=$(grep -o 'https://arthur\.[a-z0-9-]*\.workers\.dev' "$RUNNER_TEMP/deploy.log" | head -1)
           # Hand over only the keys that are saved. The values go down a pipe and are never printed.
-          names=$(jq -n -r '[env.GEMINI_API_KEY, env.ARTHUR_GITHUB_TOKEN, env.ARTHUR_APP_KEY] as $v | ["voice call", "issue replies", "pairing phrase"] | to_entries | map(select(($v[.key] // "") != "") | .value) | join(", ")')
+          names=$(jq -n -r '[env.GEMINI_API_KEY, env.ARTHUR_GITHUB_TOKEN, env.ARTHUR_APP_KEY, env.TWILIO_AUTH_TOKEN] as $v | ["voice call", "issue replies", "pairing phrase", "phone calls"] | to_entries | map(select(($v[.key] // "") != "") | .value) | join(", ")')
           if [ -n "$names" ]; then
-            jq -n '{GEMINI_API_KEY: env.GEMINI_API_KEY, ARTHUR_GITHUB_TOKEN: env.ARTHUR_GITHUB_TOKEN, ARTHUR_APP_KEY: env.ARTHUR_APP_KEY} | with_entries(select((.value // "") != ""))' \
+            jq -n '{GEMINI_API_KEY: env.GEMINI_API_KEY, ARTHUR_GITHUB_TOKEN: env.ARTHUR_GITHUB_TOKEN, ARTHUR_APP_KEY: env.ARTHUR_APP_KEY, TWILIO_ACCOUNT_SID: env.TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN: env.TWILIO_AUTH_TOKEN, TWILIO_FROM_NUMBER: env.TWILIO_FROM_NUMBER, MY_MOBILE_NUMBER: env.MY_MOBILE_NUMBER} | with_entries(select((.value // "") != ""))' \
               | $W secret bulk -c wrangler.deploy.json >/dev/null 2>&1 || { echo "The keys could not be handed to Cloudflare." | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; }
           fi
           rm -f wrangler.deploy.json

@@ -110,26 +110,34 @@ test("only real push services are accepted", async () => {
   assert.equal(goodSubscription({ endpoint: "https://fcm.googleapis.com/x", keys: { p256dh: "AA", auth: "AA" } }), false);
 });
 
-test("a new matter is announced once, with a one-use Approve pass that works once", async () => {
-  const d = await device(); const store = fakeStore(); store.m.set("sub:x", JSON.stringify(d.sub));
-  const e2 = { ...env, STORE: store }; const real = globalThis.fetch; const pushes = []; const posts = [];
+test("a new matter is announced once, as a plain one-line alert, and an urgent one rings his mobile once", async () => {
+  const d = await device(); const store = fakeStore(); store.m.set("sub:x", JSON.stringify(d.sub)); store.m.set("origin", "https://arthur.example.workers.dev");
+  const e2 = { ...env, STORE: store, CALLS: {}, TWILIO_ACCOUNT_SID: "AC1", TWILIO_AUTH_TOKEN: "t", TWILIO_FROM_NUMBER: "+441", MY_MOBILE_NUMBER: "+447" };
+  const real = globalThis.fetch; const pushes = []; const calls = [];
   try {
     globalThis.fetch = async (u, o = {}) => { u = String(u);
       if (u.startsWith("https://fcm.")) { pushes.push(new Uint8Array(o.body)); return new Response(null, { status: 201 }); }
-      if (/issues\?state=open/.test(u)) return Response.json([{ id: 1, number: 9, title: "Raise the price?", html_url: "u", updated_at: "d", comments: 0, body: Q }]);
-      if (/issues\/9$/.test(u)) return Response.json({ state: "open", labels: [{ name: "needs-human" }] });
-      if (/comments$/.test(u)) { posts.push(JSON.parse(o.body).body); return Response.json({ html_url: "c" }); }
+      if (u.startsWith("https://api.twilio.com/")) { calls.push(new URLSearchParams(o.body)); return Response.json({ sid: "CA1" }, { status: 201 }); }
+      if (/issues\?state=open/.test(u)) return Response.json([{ id: 1, number: 9, title: "Raise the price? https://x.y", html_url: "u", updated_at: "d", comments: 0, body: Q }]);
       return new Response(null, { status: 204 }); };
     assert.equal((await sweep(e2)).told, 1);
     assert.equal((await sweep(e2)).told, 0, "not announced twice");
     assert.equal(pushes.length, 1);
     const msg = JSON.parse(await open8291(pushes[0], d.pair, d.auth));
-    assert.equal(msg.issue, 9); assert.ok(msg.approve);
-    const call = () => worker.fetch(new Request("https://a/approve", { method: "POST", headers: { origin: "https://sterlingcalc.github.io" }, body: JSON.stringify({ issue: 9, token: msg.approve }) }), e2);
-    assert.equal((await call()).status, 200); assert.match(posts[0], /Approve/);
-    assert.equal((await call()).status, 410, "the pass works once");
-    const guess = await worker.fetch(new Request("https://a/approve", { method: "POST", body: JSON.stringify({ issue: 9, token: "a".repeat(32) }) }), e2);
-    assert.equal(guess.status, 410);
+    assert.deepEqual(Object.keys(msg).sort(), ["body", "issue", "title"]);
+    assert.equal(msg.title, "Arthur"); assert.doesNotMatch(msg.body, /http/); assert.equal(msg.issue, 9);
+    assert.equal(calls.length, 1, "rang once"); assert.equal(calls[0].get("To"), "+447");
+    assert.match(calls[0].get("Twiml"), /<ConversationRelay url="wss:\/\/arthur\.example\.workers\.dev\/twilio\/relay\?t=[0-9a-f]{48}"/);
+    store.m.delete("seen:9"); await sweep(e2); assert.equal(calls.length, 1, "never rings twice for one matter");
   } finally { globalThis.fetch = real; }
-  assert.equal(pushPayload({ title: "T", text: "**x**", number: 1, kind: "note" }).approve, null);
 });
+
+test("the relay refuses a WebSocket without a valid one-use pass", async () => {
+  const store = fakeStore(); const e2 = { ...env, STORE: store, CALLS: { idFromName: () => 1, get: () => ({ fetch: async () => new Response("ok") }) } };
+  const ws = { upgrade: "websocket" };
+  assert.equal((await worker.fetch(new Request("https://a/twilio/relay?t=" + "a".repeat(48), { headers: ws }), e2)).status, 403);
+  store.m.set("relay:" + "b".repeat(48), "0");
+  assert.equal(await (await worker.fetch(new Request("https://a/twilio/relay?t=" + "b".repeat(48), { headers: ws }), e2)).text(), "ok");
+  assert.equal((await worker.fetch(new Request("https://a/twilio/relay?t=" + "b".repeat(48), { headers: ws }), e2)).status, 403, "works once");
+});
+

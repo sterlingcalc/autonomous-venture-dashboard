@@ -10,11 +10,15 @@
 //   POST /session  everything one voice call needs: a one-use pass, the address and Arthur's briefing. Needs the phrase.
 //   GET  /push/key, POST /push/subscribe, /push/unsubscribe   push alerts for a paired device.
 //   POST /announce send alerts for new matters now. Needs the phrase. A timer also does this every two minutes.
-//   POST /approve  the Approve button on an alert: a one-use pass for one question, sent inside the alert.
+//   POST /approve  older alerts' Approve button (no new passes are made since 4 Dec 2026).
+//   POST /call     ring the owner's mobile now through Twilio (a test call). Needs the phrase.
+//   GET  /twilio/relay  Twilio ConversationRelay WebSocket, handed to the ArthurCall Durable Object. One-use pass in ?t=.
+// An urgent matter (a question) rings his mobile from the timer; everything else is a quiet push alert.
 //
 // It can only touch issues that are open and labelled needs-human. It never returns or logs a key.
 
 import { vapidKeys, send, goodSubscription, b64u } from "./push.js";
+import { phoneReady, placeCall, greetingFor, textRequest, phoneRules } from "./phone.js";
 
 export const LABEL = "needs-human";
 const CONTACT = "https://autonomousventurelab.co.uk/";
@@ -201,14 +205,9 @@ async function postReply(env, number, { choice, text, by }) {
 
 // ---------- push alerts ----------
 
-export function pushPayload(item, approveToken) {
-  return {
-    title: "Arthur: " + item.title.slice(0, 80),
-    body: item.text.replace(/\*\*/g, "").replace(/\s+/g, " ").slice(0, 180),
-    issue: item.number,
-    kind: item.kind,
-    approve: approveToken || null,
-  };
+export function pushPayload(item) {
+  const line = String(item.title || "").replace(/\*\*/g, "").replace(/https?:\/\/\S+/g, "").replace(/\s+/g, " ").trim();
+  return { title: "Arthur", body: (line || "Something needs you.").slice(0, 100), issue: item.number };
 }
 
 async function subKey(endpoint) {
@@ -224,16 +223,20 @@ export async function sweep(env) {
     const seenKey = "seen:" + item.number;
     if ((await env.STORE.get(seenKey)) === item.stamp) continue;
     const subs = await env.STORE.list({ prefix: "sub:" });
-    let token = null;
-    if (item.kind === "question" && item.options.includes("Approve") && subs.keys.length) {
-      token = b64u(crypto.getRandomValues(new Uint8Array(24)));
-      await env.STORE.put("approve:" + item.number + ":" + token, item.stamp, { expirationTtl: 86400 });
-    }
     for (const k of subs.keys) {
       const sub = await env.STORE.get(k.name, "json");
       if (!sub) continue;
-      const how = await send(env.STORE, sub, pushPayload(item, token), CONTACT).catch(() => "failed");
+      const how = await send(env.STORE, sub, pushPayload(item), CONTACT).catch(() => "failed");
       if (how === "gone") await env.STORE.delete(k.name);
+    }
+    // Urgent (a question waiting for his answer): ring his mobile, once per matter, at most one call in ten minutes.
+    if (item.kind === "question" && phoneReady(env) && !(await env.STORE.get("rang:" + item.number))) {
+      const origin = await env.STORE.get("origin");
+      if (origin && !(await env.STORE.get("rang:recent"))) {
+        await env.STORE.put("rang:" + item.number, "1", { expirationTtl: 30 * 86400 });
+        await env.STORE.put("rang:recent", "1", { expirationTtl: 600 });
+        await placeCall(env, { origin, number: item.number, greeting: greetingFor(item) }).catch(() => null);
+      }
     }
     await env.STORE.put(seenKey, item.stamp, { expirationTtl: 60 * 86400 });
     told++;
@@ -278,11 +281,21 @@ export default {
     }
 
     try {
+      if (env.STORE && url.protocol === "https:" && (await env.STORE.get("origin")) !== url.origin) await env.STORE.put("origin", url.origin);
+      if (url.pathname === "/twilio/relay") {
+        if (request.headers.get("upgrade") !== "websocket" || !env.CALLS || !env.STORE) return new Response("Expected a WebSocket.", { status: 426 });
+        const t = url.searchParams.get("t") || "";
+        const number = /^[0-9a-f]{48}$/.test(t) ? await env.STORE.get("relay:" + t) : null;
+        if (number === null) return new Response("That call pass is not valid.", { status: 403 });
+        await env.STORE.delete("relay:" + t);
+        const stub = env.CALLS.get(env.CALLS.idFromName(t));
+        return stub.fetch(new Request("https://call/?issue=" + number, { headers: request.headers }));
+      }
       if (request.method === "GET" && url.pathname === "/inbox") {
         return json({ items: await readInbox(env), read_at: new Date().toISOString() }, 200, origin, { "cache-control": "public, max-age=30" });
       }
       if (request.method === "GET" && url.pathname === "/") {
-        return json({ name: "Arthur", ready: { voice: !!env.GEMINI_API_KEY, replies: !!env.ARTHUR_GITHUB_TOKEN, pairing: String(env.ARTHUR_APP_KEY || "").length >= 16, alerts: !!env.STORE } }, 200, origin);
+        return json({ name: "Arthur", ready: { phone: phoneReady(env), voice: !!env.GEMINI_API_KEY, replies: !!env.ARTHUR_GITHUB_TOKEN, pairing: String(env.ARTHUR_APP_KEY || "").length >= 16, alerts: !!env.STORE } }, 200, origin);
       }
       if (request.method === "GET" && url.pathname === "/push/key") {
         if (!env.STORE) return json({ error: "Push alerts are not set up." }, 503, origin);
@@ -309,6 +322,12 @@ export default {
 
       if (url.pathname === "/pair") return json({ ok: true }, 200, origin);
 
+      if (url.pathname === "/call") {
+        if (!phoneReady(env)) return json({ error: "Twilio is not set up yet." }, 503, origin);
+        const sid = await placeCall(env, { origin: url.origin, number: 0, greeting: greetingFor(null) });
+        return json({ ok: true, placed: !!sid }, 200, origin);
+      }
+
       if (url.pathname === "/reply") {
         if (!env.ARTHUR_GITHUB_TOKEN) return json({ error: "Arthur's GitHub key is not saved yet." }, 503, origin);
         const b = await request.json().catch(() => ({}));
@@ -332,7 +351,7 @@ export default {
         if (url.pathname === "/push/unsubscribe") { await env.STORE.delete(k); return json({ ok: true }, 200, origin); }
         if ((await env.STORE.list({ prefix: "sub:" })).keys.length >= 12 && !(await env.STORE.get(k))) return json({ error: "Too many devices. Switch alerts off on one first." }, 409, origin);
         await env.STORE.put(k, JSON.stringify({ endpoint: sub.endpoint, keys: { p256dh: sub.keys.p256dh, auth: sub.keys.auth } }));
-        if (b.test) await send(env.STORE, sub, { title: "Arthur", body: "Alerts are on. I shall be brief.", issue: 0, kind: "note", approve: null }, CONTACT);
+        if (b.test) await send(env.STORE, sub, { title: "Arthur", body: "Alerts are on. I shall be brief.", issue: 0 }, CONTACT);
         return json({ ok: true }, 200, origin);
       }
 
@@ -358,3 +377,75 @@ export default {
     }
   },
 };
+
+// ---------- one phone call (a Durable Object, so the WebSocket stays inside Cloudflare) ----------
+
+const PHONE_TOOLS = [{ functionDeclarations: [
+  { name: "post_reply", description: "Record Tom's answer on one waiting matter. Call only after reading the answer back and hearing a clear yes.",
+    parameters: { type: "OBJECT", properties: {
+      issue_number: { type: "INTEGER" }, decision: { type: "STRING", enum: ["Approve", "Reject", "Reply"] },
+      message: { type: "STRING" }, confirmed: { type: "BOOLEAN" } }, required: ["issue_number", "decision", "confirmed"] } },
+  { name: "end_call", description: "Hang up after saying goodbye.", parameters: { type: "OBJECT", properties: {} } },
+] }];
+
+export class ArthurCall {
+  constructor(state, env) { this.state = state; this.env = env; this.history = []; this.system = ""; this.busy = Promise.resolve(); }
+
+  async fetch(request) {
+    const pair = new WebSocketPair();
+    const ws = pair[1];
+    ws.accept();
+    const focus = Number(new URL(request.url).searchParams.get("issue")) || 0;
+    ws.addEventListener("message", (ev) => { this.busy = this.busy.then(() => this.onMessage(ws, ev.data, focus)).catch(() => this.say(ws, "Sorry, I lost my place. Try again.")); });
+    return new Response(null, { status: 101, webSocket: pair[0] });
+  }
+
+  say(ws, text) { try { ws.send(JSON.stringify({ type: "text", token: text, last: true })); } catch (e) { /* call has ended */ } }
+
+  async onMessage(ws, raw, focus) {
+    let m; try { m = JSON.parse(raw); } catch (e) { return; }
+    if (m.type === "setup") {
+      const [inbox, ventures] = await Promise.all([readInbox(this.env).catch(() => []), readVentures(this.env)]);
+      this.inbox = inbox;
+      this.system = briefing({ inbox, ventures, now: new Date().toISOString().slice(0, 16).replace("T", " ") }) + "\n\n" + phoneRules() +
+        (focus ? "\n\nThis call is about issue " + focus + ": start with it." : "");
+      this.history = [];
+      return;
+    }
+    if (m.type !== "prompt" || !m.last) return;
+    this.history.push({ role: "user", parts: [{ text: String(m.voicePrompt || "").slice(0, 2000) }] });
+    for (let round = 0; round < 3; round++) {
+      const parts = await this.ask();
+      this.history.push({ role: "model", parts });
+      const calls = parts.filter((p) => p.functionCall);
+      const words = parts.map((p) => p.text || "").join(" ").trim();
+      if (words) this.say(ws, words);
+      if (!calls.length) return;
+      const results = [];
+      for (const c of calls) {
+        const a = c.functionCall.args || {};
+        if (c.functionCall.name === "end_call") { setTimeout(() => { try { ws.send(JSON.stringify({ type: "end" })); } catch (e) { /* gone */ } }, 4000); return; }
+        let out;
+        const waiting = (this.inbox || []).some((i) => i.number === a.issue_number);
+        if (a.confirmed !== true || !waiting) out = { ok: false, why: "Not confirmed, or not a waiting matter." };
+        else {
+          const url = await postReply(this.env, a.issue_number, { choice: a.decision === "Reply" ? "" : a.decision, text: a.message || "", by: "voice" }).catch(() => null);
+          out = url ? { ok: true } : { ok: false, why: "GitHub refused it." };
+        }
+        results.push({ functionResponse: { name: c.functionCall.name, response: out } });
+      }
+      this.history.push({ role: "user", parts: results });
+    }
+  }
+
+  async ask() {
+    const model = this.env.ARTHUR_TEXT_MODEL || "gemini-2.5-flash";
+    const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent", {
+      method: "POST", headers: { "x-goog-api-key": this.env.GEMINI_API_KEY, "content-type": "application/json" },
+      body: JSON.stringify(textRequest({ system: this.system, history: this.history.slice(-30), tools: PHONE_TOOLS })),
+    });
+    const d = await res.json().catch(() => ({}));
+    const parts = (((d.candidates || [])[0] || {}).content || {}).parts;
+    return parts && parts.length ? parts : [{ text: "Sorry, I didn't catch that." }];
+  }
+}

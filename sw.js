@@ -2,7 +2,7 @@
 // It always asks the internet first and only uses the saved copy when that fails.
 // It only looks after the dashboard's own few files (the screen and the printable Venture Guide page). Everything else on this address
 // (the figures in data.json, the profile and alert files, and the websites under sites/) is left completely alone.
-var CACHE = "vt-screen-v8";
+var CACHE = "vt-screen-v9";
 var FILES = ["", "index.html", "app.js", "guide.js", "mailbox.js", "profiles.js", "arthur.js", "guide.html", "icon.svg", "manifest.webmanifest",
   "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png",
   "fonts/space-grotesk.woff2", "fonts/inter.woff2", "fonts/jetbrains-mono.woff2"];
@@ -51,23 +51,19 @@ self.addEventListener("fetch", function (event) {
 });
 
 // ---------- Arthur's push alerts ----------
-// An alert arrives sealed for this device only. It carries the matter's number and, for a yes-or-no
-// question, a one-use pass that lets "Approve" be sent without opening the app.
+// An alert arrives sealed for this device only: title "Arthur", one plain line, no buttons (4 Dec 2026).
+// Urgent matters ring his mobile through Twilio instead; tapping an alert opens the app.
 
 self.addEventListener("push", function (event) {
   var d = {};
   try { d = event.data ? event.data.json() : {}; } catch (e) { d = {}; }
-  var actions = d.issue ? [{ action: "call", title: "Answer Call" }] : [];
-  if (d.issue && d.approve) actions.push({ action: "approve", title: "Approve" });
-  event.waitUntil(self.registration.showNotification(d.title || "Arthur", {
+  event.waitUntil(self.registration.showNotification("Arthur", {
     body: d.body || "Something needs you.",
     tag: "arthur-" + (d.issue || "note"),
     renotify: true,
-    requireInteraction: !!d.issue,
     icon: scope.pathname + "icon-192.png",
     badge: scope.pathname + "icon-192.png",
-    data: { issue: d.issue || null, approve: d.approve || null },
-    actions: actions
+    data: { issue: d.issue || null, approve: null }
   }));
 });
 

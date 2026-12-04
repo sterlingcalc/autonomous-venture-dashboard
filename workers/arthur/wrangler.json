@@ -5,12 +5,35 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "preview_urls": false,
-  "observability": { "enabled": true },
-  "triggers": { "crons": ["*/2 * * * *"] },
+  "observability": {
+    "enabled": true
+  },
+  "triggers": {
+    "crons": [
+      "*/2 * * * *"
+    ]
+  },
   "vars": {
     "REPO": "sterlingcalc/autonomous-venture-dashboard",
     "ARTHUR_MODEL": "gemini-3.1-flash-live-preview",
     "ARTHUR_VOICE": "Charon",
-    "ALLOWED_ORIGINS": "https://sterlingcalc.github.io,https://app.autonomousventurelab.co.uk,https://localhost,capacitor://localhost"
-  }
+    "ALLOWED_ORIGINS": "https://sterlingcalc.github.io,https://app.autonomousventurelab.co.uk,https://localhost,capacitor://localhost",
+    "ARTHUR_TEXT_MODEL": "gemini-2.5-flash"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "CALLS",
+        "class_name": "ArthurCall"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "ArthurCall"
+      ]
+    }
+  ]
 }

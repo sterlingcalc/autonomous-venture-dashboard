@@ -10,6 +10,11 @@ All money figures in GBP. Newest first.
 
 
 
+## 4 December 2026, hourly run (about 15:30 UTC)
+
+- Read the advert costs in the lab's own Google Ads account in the owner's browser: Fair Notice £11.42 (10 clicks), Job Rights Check £2.11 (2 clicks), no buy presses. Both under the £15 limit, so nothing was paused. Written into `advert_guard`.
+- Support inbox checked: no customer emails (one automated email left alone).
+
 ## 4 Dec 2026, hourly run (about 14:30 UTC)
 
 - Life UK Coach: new free guide, British citizenship referees: who can sign your form AN (about 1,900 searches a month). Every line is from the Home Office's Guide AN (July 2026), read today. It leads to a free practice test and the £4.99 Pass Pack, and is in the page list for search engines.

@@ -4916,7 +4916,14 @@
         "time": "2026-12-04T06:26:00Z",
         "what": "No browser answered this run, so the real cost was not read. Last real reading, 02:26 UTC: Fair Notice £11.42, Job Rights Check £2.11, no buy press. Sales page views are unchanged since the daily review (Fair Notice 40, Job Rights Check 18). Nothing new to flag. The Fair Notice sales page changed at about 06:26 UTC (this week's sales test), so advert clicks from now on land on the new opening."
       }
-    ]
+    ],
+    "last_reading": {
+      "at": "2026-12-04T15:24Z",
+      "by": "hourly run, in the owner's browser",
+      "fair-notice": "£11.42 spent, 10 clicks, no buy press: under £15, left running",
+      "job-rights-check": "£2.11 spent, 2 clicks, no buy press",
+      "total": "£13.53, 12 clicks (Google, 1 to 8 Dec view)"
+    }
   },
   "public_presence": {
     "_note": "The lab's own public face: the Autonomous Venture Lab website and LinkedIn page. Asked for by the owner in Claude on 2 Dec 2026 (02:07 UTC), with a correction at 02:10 UTC that lab capital may be used for it, for example for an address. It is not a business: it is not under 'ventures', it sells nothing and it is not counted. See CLAUDE.md, 'Autonomous Venture Lab website and LinkedIn page'.",

@@ -502,17 +502,18 @@ export async function textModel(env, fresh) {
 
 // One request to Google, quick by design: thinking kept low (newer models take thinkingLevel, older ones
 // thinkingBudget; a 400 means this model takes neither, so ask again without it), and 25 seconds at most.
-async function ask(env, model, { system, history, tools }) {
-  const kinds = /gemini-(\d+)/.exec(model) && Number(/gemini-(\d+)/.exec(model)[1]) < 3 ? ["budget", "none"] : ["level", "budget", "none"];
-  let res;
-  for (const thinking of kinds) {
-    res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent", {
-      method: "POST", headers: { "x-goog-api-key": env.GEMINI_API_KEY, "content-type": "application/json" },
-      body: JSON.stringify(textRequest({ system, history: history.slice(-30), tools, thinking })),
-      signal: AbortSignal.timeout(25000),
-    }).catch(() => new Response(JSON.stringify({ error: { status: "TOO_SLOW" } }), { status: 504 }));
-    if (res.status !== 400) break;
-  }
+export const TEXT_MODELS = (env) => [
+  ...(env.ARTHUR_TEXT_MODEL ? [[env.ARTHUR_TEXT_MODEL, "budget"]] : []),
+  ["gemini-3.1-flash-lite", "budget"], ["gemini-3.1-flash-lite-preview", "budget"],
+  ["gemini-3.5-flash-lite", "none"], ["gemini-flash-lite-latest", "none"],
+];
+
+async function ask(env, model, { system, history, tools }, thinking) {
+  const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent", {
+    method: "POST", headers: { "x-goog-api-key": env.GEMINI_API_KEY, "content-type": "application/json" },
+    body: JSON.stringify(textRequest({ system, history: history.slice(-30), tools, thinking })),
+    signal: AbortSignal.timeout(12000),
+  }).catch(() => new Response(JSON.stringify({ error: { status: "TOO_SLOW" } }), { status: 504 }));
   return { res, model };
 }
 
@@ -521,11 +522,12 @@ export async function converse(env, { system, history, inbox, by, tools }) {
   let words = ""; const cleared = []; let ended = false;
   for (let round = 0; round < 3; round++) {
     const t0 = Date.now();
-    let { res, model } = await ask(env, await textModel(env), { system, history, tools });
-    if (res.status === 404 && env.STORE) {
-      // The model was retired: find a current Flash model from Google's own list, keep it, and try once more.
-      const fresh = await textModel(env, true);
-      if (fresh && fresh !== model) ({ res, model } = await ask(env, fresh, { system, history, tools }));
+    let res, model;
+    // Quick, lightweight models first (timed from GitHub on 4 Dec 2026: under half a second), then fallbacks
+    // when Google says a model is busy (503), over its limit (429), retired (404) or too slow.
+    for (const [m, thinking] of TEXT_MODELS(env)) {
+      ({ res, model } = await ask(env, m, { system, history, tools }, thinking));
+      if (res.ok || ![404, 429, 500, 503, 504].includes(res.status)) break;
     }
     console.log("arthur text", model, res.status, Date.now() - t0 + "ms");
     const d = await res.json().catch(() => ({}));

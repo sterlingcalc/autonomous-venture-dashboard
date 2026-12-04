@@ -44,6 +44,29 @@ COPY = {
         "lead": "24 ready-to-use letters, checklists and record sheets for private landlords in England, written for the renting rules that began on 1 May 2026. One payment of {price}. Download it straight away.",
         "covers": "Private renting in England",
         "checked_by": "GOV.UK",
+        # Sales test of 4 Dec 2026 (judged on 11 Dec): all 10 paid clicks came from searches for Form 4A, and none
+        # pressed the free sample or the buy button. So the page opens with Form 4A: what it is, the official form,
+        # the three files that go with it, then the free file and the buy button. Facts read on GOV.UK on "read".
+        # Take "open" away to get the page as it was before the test.
+        "open": {
+            "h1": "Putting the rent up with Form 4A? Here is the paperwork that goes with it",
+            "lead": "Form 4A is the official notice a private landlord in England uses to propose a new rent. The form is free on GOV.UK. This pack gives you the checklist, the cover letter and the evidence sheet that go with it, and {rest} more files for the renting rules that began on 1 May 2026. One payment of {price}.",
+            "read": "4 December 2026",
+            "form_url": "https://www.gov.uk/guidance/assured-tenancy-forms#Form4A",
+            "guide": ("how-to-increase-rent-form-4a/", "how to put the rent up with Form 4A, step by step"),
+            "facts": [
+                "GOV.UK says to use Form 4A if you are a landlord of a privately rented property and want to propose a new rent.",
+                "You must give your tenant the completed form at least 2 months before you want the new rent to start.",
+                "GOV.UK says you need to do this every time you put the rent up, even if you have already agreed the increase with your tenants.",
+            ],
+            "files_h": "The three Form 4A files in the pack",
+            "files": [
+                ("Checklist for Form 4A, question by question", "Go through it before you give the form, so a wrong date or a missed box does not cost you the increase."),
+                ("Cover letter to send with Form 4A", "A Word letter that tells your tenant what the form is and when the new rent starts."),
+                ("Market rent evidence sheet", "A place to keep the rents of homes like yours, in case your tenant asks the tribunal to decide the rent."),
+            ],
+            "sample_h": "See how the files are written before you pay",
+        },
         "inside": [
             ("The rules in short", ["The new rules at a glance: every key number and date on two pages"]),
             ("Putting the rent up", ["Checklist for Form 4A, question by question", "Letter: let's talk about the rent", "Cover letter to send with Form 4A", "Market rent evidence sheet, in case the tenant goes to the tribunal"]),
@@ -319,6 +342,35 @@ def _sample(site):
 """
 
 
+def _open(site, up):
+    """The first screen of a sales page that opens with one form (a sales test: see "open" in COPY).
+    What the form is, the official form, the pack's files for it, then the free file. The buy button follows."""
+    c = CFG[site]
+    o = COPY[site]["open"]
+    sm = c.get("sample")
+    out = f"""<div class="card">
+<h2 style="margin-top:0">Form 4A in short</h2>
+<ul>
+{chr(10).join("<li>" + e(x) + "</li>" for x in o["facts"])}
+</ul>
+<p><a href="{e(o["form_url"])}" rel="noopener">Get Form 4A free on GOV.UK</a>. Always use the official form with its wording unchanged. Our free guide shows <a href="{up}{e(o["guide"][0])}">{e(o["guide"][1])}</a>.</p>
+<p class="buynote">Read on GOV.UK on {e(o["read"])}.</p>
+</div>
+<h2>{e(o["files_h"])}</h2>
+<ul>
+{chr(10).join("<li><b>" + e(n) + ".</b> " + e(w) + "</li>" for n, w in o["files"])}
+</ul>
+<p>The pack does not include Form 4A itself, because the form is free and must not be changed. The other {c["file_count"] - len(o["files"])} files are listed further down this page.</p>
+"""
+    if sm and on_sale(site):
+        out += f"""<div class="sample" id="sample">
+<p><b>{e(o["sample_h"])}.</b> One file from the pack is free: {e(sm["what"])}. It is a Word file you can change, laid out like the Form 4A files. There is nothing to pay and nothing to sign up for.</p>
+<p><a class="try" data-count="sample" href="{e(sm["docx"]["file"])}" download>Free Word file, to edit ({_size(sm["docx"]["bytes"])})</a><a class="try" data-count="sample" href="{e(sm["pdf"]["file"])}" download>Free PDF copy, to read ({_size(sm["pdf"]["bytes"])})</a></p>
+</div>
+"""
+    return out
+
+
 def _email(site):
     """The contact address buyers write to. Each site has its own ('email' under the site in
     tools/shop.config.json), made for buyers in the owner's own Cloudflare account and passed on to his inbox
@@ -464,14 +516,15 @@ def build(site, page, base, checked):
     faq = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in t["faq"])
     kind = "kit" if "Kit" in c["name"] else "pack"
     label = f"Buy the {kind} for {pr}"
+    o = t.get("open")
     em = _email(site)
     ask = (f'Email <a href="mailto:{e(em)}">{e(em)}</a> or reply to your payment receipt and ask.' if em else
            "Reply to your payment receipt and ask.")
     body = f"""
-<h1>{e(t["h1"])}</h1>
-<p class="lead">{e(t["lead"].format(price=pr))}</p>
-{_buy(site, label)}
-{'<p class="buynote"><a href="#sample">Not sure yet? Try one file free first.</a></p>' if on_sale(site) and c.get("sample") else ""}
+<h1>{e(o["h1"] if o else t["h1"])}</h1>
+<p class="lead">{e((o or t)["lead"].format(price=pr, rest=c["file_count"] - len(o["files"]) if o else 0))}</p>
+{_open(site, "../") if o else ""}{_buy(site, label)}
+{'<p class="buynote"><a href="#sample">Not sure yet? Try one file free first.</a></p>' if on_sale(site) and c.get("sample") and not o else ""}
 <dl class="facts">
 <div><dt>Price</dt><dd>{pr}, one payment. No subscription</dd></div>
 <div><dt>What you get</dt><dd>{c["file_count"]} Word and Excel files, plus a {c["pdf_pages"]}-page PDF copy</dd></div>
@@ -488,7 +541,7 @@ def build(site, page, base, checked):
 <div class="previews">
 {previews}
 </div>
-{_sample(site)}{_buy(site, label) if on_sale(site) else ""}
+{"" if o else _sample(site)}{_buy(site, label) if on_sale(site) else ""}
 
 <h2>{e(t["why_h"])}</h2>
 <ul>

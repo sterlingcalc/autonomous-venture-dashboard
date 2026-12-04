@@ -10,6 +10,16 @@ All money figures in GBP. Newest first.
 
 
 
+## 4 December 2026, 06:26 UTC: Fair Notice, the sales page now opens with Form 4A
+
+- **This week's sales test.** All 10 paid visitors to the Landlord Paperwork Pack page searched for Form 4A, and none pressed the free file or the buy button. The page used to open with the whole 24-file pack. It now opens with what they came for: https://fairnoticecheck.co.uk/landlord-pack/
+- **What a visitor sees first:** what Form 4A is, a link to the official form on GOV.UK, the three Form 4A files in the pack (the checklist, the cover letter, the market rent evidence sheet), the free file, and then the buy button.
+- **One change only.** The price (£12), the words on the buy button and the pay link are the same. The rest of the page is as it was.
+- **Checked today on GOV.UK:** who uses Form 4A, the 2 months' notice and that it is needed every time the rent goes up.
+- **Figures before the change:** 40 views of the page, 0 free file presses, 0 buy presses, 0 orders. Judged on 11 December.
+- **Adverts:** no browser answered, so the real cost was not read. The last real reading (02:26 UTC) was £11.42 for Fair Notice and £2.11 for Job Rights Check, both under £15.
+- **Support inbox:** not checked, because no browser answered.
+
 ## 4 December 2026, 06:12 UTC: Daily review. The Fair Notice sales page comes first, and Life UK Coach guides are cut back
 
 - **Money:** £0.00 in, £21.00 out (five website addresses), profit -£21.00. Stripe shows 0 paid orders in all three accounts. Lab capital £479.00 left.

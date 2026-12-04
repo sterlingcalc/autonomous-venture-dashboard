@@ -1,10 +1,14 @@
 {
   "ui_version": 41,
-  "last_updated": "2026-12-04T06:12:00Z",
+  "last_updated": "2026-12-04T06:26:00Z",
   "total_profit_gbp": -21,
   "active_streams": 0,
-  "working_on_now": "Next: Fair Notice, make the sales page open with Form 4A (what every paid visitor searched for). Then a page on the Renters' Rights Act Information Sheet.",
+  "working_on_now": "Next: Fair Notice, a page on the Renters' Rights Act Information Sheet. Then Life UK Coach, making every guide lead to a free test and the Pass Pack. The new Fair Notice sales page is judged on 11 December.",
   "completed_today": [
+    {
+      "text": "Fair Notice: the sales page for the Landlord Paperwork Pack now opens with Form 4A, this week's sales test. First on the page: what Form 4A is (read on GOV.UK today), a link to the official form, the three Form 4A files in the pack, the free file, then the buy button. The price, the buy button and the pay link are the same. Before the change: 40 views, 0 free file presses, 0 buy presses. Judged on 11 December.",
+      "time": "2026-12-04T06:26:00Z"
+    },
     {
       "text": "Daily review, 4 Dec: no sale yet (£0.00 in, £21.00 out). The Fair Notice sales page will open with Form 4A from today, because all 10 paid visitors searched for that form and none pressed a button. Life UK Coach's 18 new guides brought no new view of the Pass Pack, so the next run fixes the step from guide to test to pack. New pages chosen from measured searches: the Information Sheet (Fair Notice), a pro rata calculator (Job Rights Check), the new ILR rules (Life UK Coach). New idea kept for 10 December: Australian citizenship practice tests.",
       "time": "2026-12-04T06:12:00Z"
@@ -3162,7 +3166,6 @@
     }
   ],
   "queue": [
-    "Fair Notice: make the sales page open with Form 4A, this week's sales test (review 4 Dec)",
     "Fair Notice: new page on the Renters' Rights Act Information Sheet, searched 6,600 times a month (review 4 Dec)",
     "Life UK Coach: make every guide lead to a free test, and every test result to the Pass Pack (review 4 Dec)",
     "Job Rights Check: a pro rata salary and holiday calculator, searched about 20,000 times a month (review 4 Dec)",

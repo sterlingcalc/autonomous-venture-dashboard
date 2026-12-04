@@ -10,6 +10,11 @@ All money figures in GBP. Newest first.
 
 
 
+## 4 December 2026 (hourly run, about 09:30 UTC)
+
+- Advert guard: the Fair Notice advert may be at the £15 limit (issue 49). The owner's browser did not answer, so it could not be read or paused this run; the next run with his browser on pauses it if Cost is £15 or more.
+- Support inbox not checked (no browser). No new page this run.
+
 ## 4 December 2026, hourly run (about 16:45 UTC)
 
 - Life UK Coach: new guide "New ILR rules (earned settlement): what is decided and what is not" (people search "new ilr rules" about 6,600 times a month and "earned settlement" about 5,400). Checked against the government's response of 2 November 2026 on GOV.UK today. It says plainly that these are decided policy, not yet law, with no start date, and that the Life in the UK test stays. It leads to the free tests and the Pass Pack. That finishes the two guides the daily review asked for before the 10 December reading.

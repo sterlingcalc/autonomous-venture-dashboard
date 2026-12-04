@@ -467,7 +467,7 @@
 
   // ---------- starting up ----------
 
-  // Opened from an alert: ?autostart=call&issue=7 starts the call once the PIN has been entered.
+  // Opened from an alert: ?autostart=call&issue=7 starts the call straight away on a paired device.
   var auto = null;
   try {
     var q = new URLSearchParams(location.search);
@@ -489,17 +489,18 @@
     if (ok !== wasAllowed) {
       wasAllowed = ok;
       if (ok) { lastRead = 0; alertsCheck(); }
-      else if (call) { if (call.fromAlert && !call.begun) auto = { issue: call.issue }; endCall(""); }
+      else if (call && !call.fromAlert) endCall("");
     }
     // Painted on every tick (it only touches the page when something changed), so a profile check that
     // briefly says "locked" in the middle of a read can never leave the card hidden.
     paint();
+    // A call answered from an alert starts at once, with no PIN (the owner's choice, 4 Dec 2026). The device must
+    // already be paired, and the alert only ever reaches a device he switched alerts on for.
+    if (auto && worker && paired() && !call) { var a0 = auto; auto = null; startCall(a0.issue, true); }
+    else if (auto && !(worker && paired())) { auto = null; note = worker ? "Pair this device to take Arthur's calls." : ""; }
     if (!ok) return;
     // Every minute, or after five seconds when the first read has not come back.
     if (!document.hidden && Date.now() - lastRead > (items === null ? 5000 : 60000)) { lastRead = Date.now(); refresh(); }
-    // Wait until the unlock has held for two ticks: a screen that is still loading can look unlocked for a moment.
-    if (auto && worker && paired() && !call) { if (steady >= 2) { var a = auto; auto = null; startCall(a.issue, true); } }
-    else if (auto && !(worker && paired())) { auto = null; note = worker ? "Pair this device to take Arthur's calls." : ""; paint(); }
   }
   loadConfig().then(function () { paint(); tick(); setInterval(tick, 1500); });
   document.addEventListener("visibilitychange", function () { if (!document.hidden) { lastRead = 0; tick(); } });

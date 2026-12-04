@@ -140,17 +140,15 @@ const ITEMS = () => [
   check('End call closes the screen and the list is empty', (await page.evaluate(() => document.querySelectorAll('#arthur-card .a-item').length)) === 0);
   await shot('phone-nothing-waiting.png');
 
-  // 6. Opened from an alert: the call starts by itself after the PIN, on the right matter.
+  // 6. Opened from an alert on a paired device: the call starts by itself, with no PIN (owner's choice, 4 Dec 2026).
   w.items = ITEMS(); w.sent = []; w.ws = null;
   await page.goto(LIVE + '?autostart=call&issue=41');
   await page.waitForSelector('#lock-tiles [data-user="admin"]');
-  check('an alert link still stops at the PIN lock', await page.evaluate(() => document.body.classList.contains('locked')));
-  await page.click('#lock-tiles [data-user="admin"]');
-  for (const d of '0000') await page.click(`#pin-keys [data-key="${d}"]`);
   for (let i = 0; i < 60 && !(w.ws && w.sent.length); i++) await page.waitForTimeout(100);
   if (w.ws) w.ws.send(JSON.stringify({ setupComplete: {} }));
   for (let i = 0; i < 50 && !w.sent.some(m => m.clientContent); i++) await page.waitForTimeout(100);
-  check('after the PIN the call starts by itself on issue 41', w.sent.some(m => m.clientContent && /Start with issue 41/.test(m.clientContent.turns[0].parts[0].text)));
+  check('from an alert the call starts with no PIN, on issue 41', w.sent.some(m => m.clientContent && /Start with issue 41/.test(m.clientContent.turns[0].parts[0].text)));
+  check('the rest of the app is still behind the PIN lock', await page.evaluate(() => document.body.classList.contains('locked') && !document.getElementById('arthur-call').classList.contains('hidden')));
   check('the alert link is tidied out of the address', !/autostart/.test(page.url()));
 
   // 7. A PC-sized look for the screenshot.

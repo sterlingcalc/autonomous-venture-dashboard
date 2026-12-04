@@ -52,9 +52,11 @@
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage full or blocked */ } }
   };
   var tab = {
-    get: function (k) { try { return JSON.parse(sessionStorage.getItem(k)); } catch (e) { return null; } },
-    set: function (k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* ignore */ } },
-    remove: function (k) { try { sessionStorage.removeItem(k); } catch (e) { /* ignore */ } }
+    // Kept on the device, not just for the tab (the owner's choice, 4 Dec 2026): a device asks for the PIN once
+    // and stays unlocked until Lock is pressed or that person's PIN is changed.
+    get: function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* ignore */ } },
+    remove: function (k) { try { localStorage.removeItem(k); } catch (e) { /* ignore */ } }
   };
 
   function timedFetch(url, options) {

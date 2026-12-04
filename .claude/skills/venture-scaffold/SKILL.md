@@ -9,7 +9,7 @@ Every lab site is a folder of plain pages under `sites/<id>/`, written by one bu
 
 **Which Cloudflare set-up for its own address:**
 - The five sites live on 3 Dec 2026 are Cloudflare Pages projects, published by `wrangler pages deploy` in `connect-own-addresses.yml`. Leave them there.
-- **A new venture targets a Cloudflare Worker with static assets** (the owner's standard since 3 Dec 2026): copy `wrangler.example.jsonc` from this folder to `sites/<id>/wrangler.jsonc`, with `assets.directory` set to the folder of built pages, `not_found_handling` set to `404-page`, and preview addresses on. Check it with `npx --yes wrangler@4 deploy --dry-run` before the first publish. The first Worker needs one more permission on the saved Cloudflare key (Workers Scripts: Edit), which is the owner's step: see `SETUP_TODO.md`. Until then the site runs on the shared free address, and nothing is lost.
+- **A new venture targets a Cloudflare Worker with static assets** (the owner's standard since 3 Dec 2026): copy `wrangler.example.jsonc` from this folder to `sites/<id>/wrangler.jsonc`, with `assets.directory` set to the folder of built pages, `not_found_handling` set to `404-page`, and preview addresses on. Check it with `npx --yes wrangler@4 deploy --dry-run` before the first publish. The saved Cloudflare key already has the permission a Worker needs (Workers Scripts: Edit, added 3 Dec 2026).
 - A site that needs no address of its own yet needs no Cloudflare set-up at all.
 
 Read `CLAUDE.md` first (freedom rule: choose from measured demand, and write the search figures into the venture's `why_this`). Then work down this list. `<id>` is lower-case words joined by hyphens, the same in every place.

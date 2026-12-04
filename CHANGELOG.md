@@ -4,6 +4,12 @@
 
 All money figures in GBP. Newest first.
 
+## 4 December 2026, 02:30 UTC: the setup to-do list is finished
+
+- The owner saved his Claude key in the repository, so writing "@claude" in a GitHub issue can now start a run. It has not been tried for real yet: the first issue he raises is the proof.
+- That was the last step in `SETUP_TODO.md`, so the file and the reminder at the top of `CLAUDE.md` are gone.
+- A late note on 3 December: the "tell search engines sooner" switch in Cloudflare (Crawler Hints) is on for all five lab addresses. The entry of 05:58 UTC that day said it was waiting.
+
 
 ## 4 December 2026, 02:26 UTC: Life UK Coach, a new page on taking the test online
 

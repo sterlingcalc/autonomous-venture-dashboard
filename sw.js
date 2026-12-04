@@ -2,7 +2,7 @@
 // It always asks the internet first and only uses the saved copy when that fails.
 // It only looks after the dashboard's own few files (the screen and the printable Venture Guide page). Everything else on this address
 // (the figures in data.json, the profile and alert files, and the websites under sites/) is left completely alone.
-var CACHE = "vt-screen-v13";
+var CACHE = "vt-screen-v14";
 var FILES = ["", "index.html", "app.js", "guide.js", "mailbox.js", "profiles.js", "arthur.js", "guide.html", "icon.svg", "manifest.webmanifest",
   "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png",
   "fonts/space-grotesk.woff2", "fonts/inter.woff2", "fonts/jetbrains-mono.woff2"];

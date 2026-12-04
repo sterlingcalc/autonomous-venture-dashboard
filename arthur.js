@@ -198,7 +198,7 @@
     var h = '<div class="a-chat" id="arthur-chat" aria-live="polite">';
     if (!chat.length) h += '<p class="a-note">Ask Arthur anything about the businesses, or answer a matter in your own words.</p>';
     chat.forEach(function (m) { h += '<p class="a-msg ' + (m.role === "user" ? "me" : "him") + '">' + esc(m.text) + "</p>"; });
-    if (chatBusy) h += '<p class="a-msg him a-typing">…</p>';
+    if (chatBusy) h += '<p class="a-msg him a-typing">Arthur is thinking…</p>';
     return h + '</div><div class="a-chatbar"><input type="text" id="arthur-msg" autocomplete="off" maxlength="2000" placeholder="Message Arthur" aria-label="Message Arthur">' +
       '<button class="iconbtn primary" type="button" data-a="chat-send"' + (chatBusy ? " disabled" : "") + ">Send</button></div>";
   }
@@ -206,10 +206,11 @@
     var box = $("arthur-msg"), t = box ? (box.value || "").trim() : "";
     if (!t || chatBusy) return;
     chat.push({ role: "user", text: t }); chatBusy = true; chatSave(); box.value = ""; paint();
-    api("/chat", { messages: chat.slice(-20) }).then(function (d) {
+    var slow = new Promise(function (_, no) { setTimeout(function () { no(new Error("slow")); }, 45000); });
+    Promise.race([api("/chat", { messages: chat.slice(-20) }), slow]).then(function (d) {
       chat.push({ role: "arthur", text: d.reply || (d.__status === 401 ? "This device is not paired, or the phrase has changed." : d.error || "I could not answer just now.") });
       if (d.cleared && d.cleared.length) { items = (items || []).filter(function (x) { return d.cleared.indexOf(x.number) < 0; }); }
-    }).catch(function () { chat.push({ role: "arthur", text: "No connection. Try again." }); })
+    }).catch(function (e) { chat.push({ role: "arthur", text: e && e.message === "slow" ? "That took too long. Try again." : "No connection. Try again." }); })
       .then(function () { chatBusy = false; chatSave(); paint(); var c = $("arthur-chat"); if (c) c.scrollTop = c.scrollHeight; var m = $("arthur-msg"); if (m) m.focus(); });
   }
   card.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target && e.target.id === "arthur-msg") { e.preventDefault(); chatSend(); } });

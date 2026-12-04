@@ -5,6 +5,19 @@
 All money figures in GBP. Newest first.
 
 
+## 4 December 2026, 02:26 UTC: Life UK Coach, a new page on taking the test online
+
+- **New page:** https://lifeukcoach.co.uk/life-in-the-uk-test-online/ . "Life in the UK test online" is searched about 1,900 times a month, and "life in the uk test app" another 1,900. The page gives a straight answer: you book online and can practise online, but GOV.UK describes taking the real test at one of over 30 test centres.
+- **Why it leads to a sale:** people who type this mostly want to practise, so the first button opens a free practice test and the Pass Pack box sits under it.
+- **Facts:** GOV.UK's booking page and its page on the test day, read on 4 December 2026. GOV.UK does not say that the test can be taken at home, and does not say that it cannot: the page says so. Read again on 2 January 2027 with the others.
+- **Also changed:** the home page, the booking page and the test centres page link to it. The site has 284 pages. Links and the site audit (phone width included) passed.
+- **Measured before writing:** seventy new phrases. The biggest not yet written: "indefinite leave to remain" 49,500 a month, "british citizenship application" 12,100, "ilr application" 6,600, "mn1 form" 2,900. They are in the queue with their click prices.
+- **Adverts (read in the lab's own Google Ads account):** £13.53 spent in all, unchanged (Fair Notice £11.42, Job Rights Check £2.11). No buy press. Both under the £15 line. Nothing to pause.
+- **Support inbox:** eight unread items, all automatic notices, left as they are. No customer email. Nothing answered, nothing left for the owner.
+- **Seen in passing, not acted on:** one of those notices says a phone call service took a £20.00 top-up overnight. It is not in the ledger or the card log, because money goes in only when the owner says it is paid and which pot it came from.
+- **Nothing new from the owner** and no open health fault (the two open notes are his test alerts).
+- **Money:** nothing in or out. Lab capital £479.00 left.
+
 ## 4 December 2026, 01:25 UTC: Life UK Coach, a new page on British citizenship by marriage
 
 - **New page:** https://lifeukcoach.co.uk/british-citizenship-by-marriage/ . "British citizenship by marriage" is searched about 720 times a month. The page says plainly that marrying a British citizen does not make you British: you settle first, then apply. It sets the rules for a husband, wife or civil partner beside the rules for everyone else: 3 years in place of 5, no 12 month wait after settling, 270 days abroad at most in the 3 years and 90 in the last 12 months.

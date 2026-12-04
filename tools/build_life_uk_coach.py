@@ -334,7 +334,7 @@ def build():
 <li><b>Book only on GOV.UK.</b> It is the only official booking service. <a href="{GOV}" rel="noopener">Book the Life in the UK test on GOV.UK</a>.</li>
 <li><b>You are only tested on the official handbook.</b> Read it. Practice tests like ours help you check what you remember, but they do not replace the book.</li>
 </ul>
-<p><a href="british-citizenship-test/">The British citizenship test, in short</a> · <a href="british-citizenship-ceremony/">The citizenship ceremony</a> · <a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="life-in-the-uk-test-book/">Which book you need</a> · <a href="life-in-the-uk-test-fee/">The test fee: £50, retakes and refunds</a> · <a href="ilr-fee/">The ILR fee: £3,226 each</a> · <a href="ilr-requirements/">ILR requirements, route by route</a> · <a href="british-citizenship-cost/">What British citizenship costs in total</a> · <a href="british-citizenship-requirements/">British citizenship requirements, the full list</a> · <a href="british-citizenship-by-marriage/">British citizenship by marriage</a> · <a href="english-test-for-british-citizenship/">The English test for citizenship and ILR</a> · <a href="dual-citizenship-uk/">Dual citizenship: is it allowed?</a> · <a href="who-needs-to-take-the-life-in-the-uk-test/">Who needs the test, and who does not</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="life-in-the-uk-test-pass-mark/">Pass mark and number of questions</a> · <a href="life-in-the-uk-test-result/">Your result, and how long a pass lasts</a> · <a href="life-in-the-uk-test-for-ilr/">The test for indefinite leave to remain (ILR)</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="life-in-the-uk-test-centres/">Test centres: how to find and choose one</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
+<p><a href="british-citizenship-test/">The British citizenship test, in short</a> · <a href="british-citizenship-ceremony/">The citizenship ceremony</a> · <a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="life-in-the-uk-test-online/">Can you take the test online?</a> · <a href="life-in-the-uk-test-book/">Which book you need</a> · <a href="life-in-the-uk-test-fee/">The test fee: £50, retakes and refunds</a> · <a href="ilr-fee/">The ILR fee: £3,226 each</a> · <a href="ilr-requirements/">ILR requirements, route by route</a> · <a href="british-citizenship-cost/">What British citizenship costs in total</a> · <a href="british-citizenship-requirements/">British citizenship requirements, the full list</a> · <a href="british-citizenship-by-marriage/">British citizenship by marriage</a> · <a href="english-test-for-british-citizenship/">The English test for citizenship and ILR</a> · <a href="dual-citizenship-uk/">Dual citizenship: is it allowed?</a> · <a href="who-needs-to-take-the-life-in-the-uk-test/">Who needs the test, and who does not</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="life-in-the-uk-test-pass-mark/">Pass mark and number of questions</a> · <a href="life-in-the-uk-test-result/">Your result, and how long a pass lasts</a> · <a href="life-in-the-uk-test-for-ilr/">The test for indefinite leave to remain (ILR)</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="life-in-the-uk-test-centres/">Test centres: how to find and choose one</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
 <h2>Common questions</h2>
 """ + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in faq)
     page("", "Life in the UK Test Practice 2027: free tests with explanations | Life UK Coach",
@@ -762,6 +762,7 @@ def build():
 <p>The same ID you used to book, and the original. <a href="../what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a>.</p>
 <h3>What if I fail?</h3>
 <p>You can book again, and you pay again. <a href="../what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail</a>.</p>
+<p>Wondering if it can be done from home? <a href="../life-in-the-uk-test-online/">Can you take the test online?</a></p>
 <h2 id="sources">Official page this guide is based on</h2>
 <ul><li><a href="{GOV}" rel="noopener">Life in the UK Test, GOV.UK</a> (the booking part of the guide, read on {CHECKED})</li></ul>"""
     page("how-to-book-the-life-in-the-uk-test/", "How to Book the Life in the UK Test: step by step, ID and cost | Life UK Coach",
@@ -1188,6 +1189,7 @@ def build():
 <h2>Common questions</h2>
 """ + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in cen_faq) + f"""
 <p><a href="../how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="../what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="../what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
+<p>Wondering if it can be done from home? <a href="../life-in-the-uk-test-online/">Can you take the test online?</a></p>
 <h2 id="sources">Official pages this guide is based on</h2>
 <p>All three parts of GOV.UK's guide, read on {CEN_DAY}.</p>
 <ul>
@@ -2285,6 +2287,72 @@ def build():
 </ul>"""
     page("british-citizenship-by-marriage/", "British Citizenship by Marriage: 3 years, the test and the fee | Life UK Coach",
          "Married to a British citizen? GOV.UK's rules in its own words: settle first, 3 years in the UK, 270 days abroad at most, the Life in the UK test, English and £1,839.", body, head=mar_head)
+
+    # ----- Guide: can you take the test online? (added 4 Dec 2026) -----
+    ONL_DAY = "4 December 2026"
+    onl_faq = [
+        ("Can I take the Life in the UK test online?", f"GOV.UK does not offer it. You book online, but GOV.UK says \"You can choose where to take your test when you book\" and \"There are over 30 test centres in the UK\". Nothing on its pages says the test can be taken online or at home. Read on {ONL_DAY}."),
+        ("Can I take the Life in the UK test at home?", "Nothing on GOV.UK's pages says so. Its page on the test day speaks only of \"the centre\", where your ID is checked and your photo is taken."),
+        ("What part of the Life in the UK test is done online?", "The booking. GOV.UK says: \"You must book your test online at least 3 days in advance. It costs £50.\" You can also practise online, on sites like this one, but practice is not the real test."),
+        ("Is there a free Life in the UK test online?", f"Free practice tests, yes: this site has {len(tests)} of them, with 24 questions each, and you need no account. The real test is never free: GOV.UK says it costs £50."),
+        ("Is Life UK Coach an app?", "No. It is a website that works in the browser on a phone, a tablet or a computer. There is nothing to download and nothing to sign up for."),
+        ("Can I get my result online?", "GOV.UK's page on the test day says that if you pass you get a 'unique reference number', which you need for your citizenship or settlement application. It does not say how the result reaches you if you fail."),
+    ]
+    onl_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+              "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in onl_faq]}
+    onl_head = '<script type="application/ld+json">' + json.dumps(onl_ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+    body = f"""<h1>Life in the UK test online: what you can do online, and what you cannot</h1>
+<p class="lead">You book the test online and you can practise online. The test itself is taken at a test centre. Every official fact here was read on GOV.UK on {ONL_DAY}.</p>
+<p class="note"><b>The short answer.</b> <b>Booking: online</b>, on GOV.UK only, at least 3 days ahead, £50. <b>Practising: online</b>, free, here, as often as you like. <b>The real test: at a test centre</b> you choose when you book. Nothing on GOV.UK says you can take it online or at home.</p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Start a free practice test online now</a></p>
+<p class="small">We are not the government and this is not the real test. No sign-up, no download, and it works on a phone.</p>
+<h2>Online or in person, part by part</h2>
+<div class="scroll"><table>
+<tr><th>Part</th><th>Online?</th><th>What GOV.UK says</th></tr>
+<tr><td><b>Booking</b></td><td>Yes, and only online</td><td>"You must book your test online at least 3 days in advance. It costs £50."</td></tr>
+<tr><td><b>Paying</b></td><td>Yes, when you book</td><td>You need an email address, a debit or credit card and an accepted form of ID to book.</td></tr>
+<tr><td><b>Practising</b></td><td>Yes</td><td>GOV.UK says the test is based on the official handbook. Practice sites like ours are not official.</td></tr>
+<tr><td><b>The test itself</b></td><td>No: at a test centre</td><td>"There are over 30 test centres in the UK." "You can choose where to take your test when you book."</td></tr>
+<tr><td><b>ID check and photo</b></td><td>No: at the centre</td><td>"You must bring the same ID that you used to book the test." "Your photo will also be taken on the day to confirm your ID."</td></tr>
+</table></div>
+<h2>Practise online, free</h2>
+<p>This is the part you can do today, from your sofa. Our practice tests copy the shape of the real one: GOV.UK says "You have 45 minutes to answer 24 questions" and "You must score 75% or more to pass the test". That is 18 right out of 24.</p>
+<ul>
+<li><b>{len(tests)} free practice tests</b>, 24 questions each, with a plain-English reason after every answer.</li>
+<li><b>Practice mode or timed exam mode</b>, with 45 minutes on the clock.</li>
+<li><b>No account, no download.</b> It opens in the browser on any phone or computer, and your scores stay on your own device.</li>
+</ul>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Free practice test 1</a> <a class="btn" href="../life-in-the-uk-test-questions-and-answers/">30 questions with the answers shown</a></p>
+<p>Our questions are written by us from the topics of the official handbook. They are not the real test questions: nobody outside the test has those.</p>
+{pack_box("../")}
+<h2>Book online, on GOV.UK only</h2>
+<p>The real test is booked through GOV.UK, which calls its page the only official government service for booking. It costs £50 for each booking, and you must book at least 3 days ahead. If a website other than GOV.UK offers to book the test for you, or asks for more than £50, go back to GOV.UK and start there.</p>
+<p><a href="{GOV}" rel="noopener">Book the Life in the UK Test on GOV.UK</a> · <a href="../how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="../life-in-the-uk-test-fee/">The fee, retakes and refunds</a></p>
+<h2>The test itself: at a test centre</h2>
+<p>GOV.UK says there are over 30 test centres in the UK and that you choose yours when you book. On the day:</p>
+<ul>
+<li>"You must bring the same ID that you used to book the test. This must be your original ID, not a copy or screenshot."</li>
+<li>"Your photo will also be taken on the day to confirm your ID."</li>
+<li>"You cannot bring children or other family members with you to the centre."</li>
+</ul>
+<p>If getting to a centre or using it is hard for you, GOV.UK says you can make special requests when you book, for example if you have a disability and need extra equipment or help getting into the centre.</p>
+<p><a href="../life-in-the-uk-test-centres/">Test centres: how to find and choose one</a> · <a href="../what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a></p>
+<h2>What GOV.UK does not say</h2>
+<ul>
+<li>It does not say the test can be taken online, by video or at home, and it does not say that it cannot. It only describes taking it at a centre.</li>
+<li>It does not say how you are told if you fail. It says: "You can rebook the test as many times as you need. You'll have to pay each time."</li>
+</ul>
+<h2>Common questions</h2>
+""" + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in onl_faq) + f"""
+<p><a href="../how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="../life-in-the-uk-test-pass-mark/">Pass mark and number of questions</a> · <a href="../how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a></p>
+<h2 id="sources">Official pages this guide is based on</h2>
+<p>Read on {ONL_DAY}.</p>
+<ul>
+<li><a href="{GOV}" rel="noopener">Book the Life in the UK Test, GOV.UK</a></li>
+<li><a href="{GOV}/what-happens-test" rel="noopener">What happens at the test, GOV.UK</a></li>
+</ul>"""
+    page("life-in-the-uk-test-online/", "Life in the UK Test Online: free practice, and where the real test is taken | Life UK Coach",
+         "Can you take the Life in the UK test online? You book online and can practise online free, but GOV.UK describes taking the test at one of over 30 test centres.", body, head=onl_head)
 
     # ----- Pass Pack sales page -----
     seller = SHOPCFG.get("_seller") or {}

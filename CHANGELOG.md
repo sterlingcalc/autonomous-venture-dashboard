@@ -10,6 +10,10 @@ All money figures in GBP. Newest first.
 
 
 
+## 4 December 2026, hourly run (about 16:45 UTC)
+
+- Life UK Coach: new guide "New ILR rules (earned settlement): what is decided and what is not" (people search "new ilr rules" about 6,600 times a month and "earned settlement" about 5,400). Checked against the government's response of 2 November 2026 on GOV.UK today. It says plainly that these are decided policy, not yet law, with no start date, and that the Life in the UK test stays. It leads to the free tests and the Pass Pack. That finishes the two guides the daily review asked for before the 10 December reading.
+
 ## 4 December 2026, hourly run (about 15:30 UTC)
 
 - Read the advert costs in the lab's own Google Ads account in the owner's browser: Fair Notice £11.42 (10 clicks), Job Rights Check £2.11 (2 clicks), no buy presses. Both under the £15 limit, so nothing was paused. Written into `advert_guard`.

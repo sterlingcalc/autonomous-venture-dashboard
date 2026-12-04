@@ -361,7 +361,7 @@ def build():
 <li><b>Book only on GOV.UK.</b> It is the only official booking service. <a href="{GOV}" rel="noopener">Book the Life in the UK test on GOV.UK</a>.</li>
 <li><b>You are only tested on the official handbook.</b> Read it. Practice tests like ours help you check what you remember, but they do not replace the book.</li>
 </ul>
-<p><a href="british-citizenship-test/">The British citizenship test, in short</a> · <a href="british-citizenship-ceremony/">The citizenship ceremony</a> · <a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="life-in-the-uk-test-online/">Can you take the test online?</a> · <a href="life-in-the-uk-test-book/">Which book you need</a> · <a href="life-in-the-uk-test-fee/">The test fee: £50, retakes and refunds</a> · <a href="indefinite-leave-to-remain/">Indefinite leave to remain (ILR), explained</a> · <a href="ilr-application/">ILR application: how to apply</a> · <a href="ilr-fee/">The ILR fee: £3,226 each</a> · <a href="ilr-requirements/">ILR requirements, route by route</a> · <a href="british-citizenship-cost/">What British citizenship costs in total</a> · <a href="british-citizenship-requirements/">British citizenship requirements, the full list</a> · <a href="british-citizenship-by-marriage/">British citizenship by marriage</a> · <a href="british-citizenship-application/">How to apply for British citizenship</a> · <a href="british-citizenship-referees/">Citizenship referees: who can sign</a> · <a href="english-test-for-british-citizenship/">The English test for citizenship and ILR</a> · <a href="dual-citizenship-uk/">Dual citizenship: is it allowed?</a> · <a href="who-needs-to-take-the-life-in-the-uk-test/">Who needs the test, and who does not</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="life-in-the-uk-test-pass-mark/">Pass mark and number of questions</a> · <a href="life-in-the-uk-test-result/">Your result, and how long a pass lasts</a> · <a href="life-in-the-uk-test-for-ilr/">The test for indefinite leave to remain (ILR)</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="life-in-the-uk-test-centres/">Test centres: how to find and choose one</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
+<p><a href="british-citizenship-test/">The British citizenship test, in short</a> · <a href="british-citizenship-ceremony/">The citizenship ceremony</a> · <a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="life-in-the-uk-test-online/">Can you take the test online?</a> · <a href="life-in-the-uk-test-book/">Which book you need</a> · <a href="life-in-the-uk-test-fee/">The test fee: £50, retakes and refunds</a> · <a href="indefinite-leave-to-remain/">Indefinite leave to remain (ILR), explained</a> · <a href="new-ilr-rules-earned-settlement/">New ILR rules (earned settlement): what is decided</a> · <a href="ilr-application/">ILR application: how to apply</a> · <a href="ilr-fee/">The ILR fee: £3,226 each</a> · <a href="ilr-requirements/">ILR requirements, route by route</a> · <a href="british-citizenship-cost/">What British citizenship costs in total</a> · <a href="british-citizenship-requirements/">British citizenship requirements, the full list</a> · <a href="british-citizenship-by-marriage/">British citizenship by marriage</a> · <a href="british-citizenship-application/">How to apply for British citizenship</a> · <a href="british-citizenship-referees/">Citizenship referees: who can sign</a> · <a href="english-test-for-british-citizenship/">The English test for citizenship and ILR</a> · <a href="dual-citizenship-uk/">Dual citizenship: is it allowed?</a> · <a href="who-needs-to-take-the-life-in-the-uk-test/">Who needs the test, and who does not</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="life-in-the-uk-test-pass-mark/">Pass mark and number of questions</a> · <a href="life-in-the-uk-test-result/">Your result, and how long a pass lasts</a> · <a href="life-in-the-uk-test-for-ilr/">The test for indefinite leave to remain (ILR)</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="life-in-the-uk-test-centres/">Test centres: how to find and choose one</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
 <h2>Common questions</h2>
 """ + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in faq)
     page("", "Life in the UK Test Practice 2027: free tests with explanations | Life UK Coach",
@@ -2803,6 +2803,77 @@ def build():
 </ul>"""
     page("british-citizenship-referees/", "British Citizenship Referees: who can sign your form AN | Life UK Coach",
          "Who can be a referee for British citizenship: 2 referees who have known you 3 years, one a professional person, one a British passport holder. From Guide AN.", body, head=ref_head)
+
+    # ----- New ILR rules / earned settlement (added 4 Dec 2026; 'new ilr rules' about 6,600 searches a month, 'earned settlement' 5,400; government response CP 1707 of 2 Nov 2026, read that day) -----
+    ES_DAY = "4 December 2026"
+    ES_RESP = "https://www.gov.uk/government/consultations/earned-settlement/outcome/a-fairer-pathway-to-settlement-government-response-to-the-consultation"
+    ES_PAGE = "https://www.gov.uk/government/consultations/earned-settlement"
+    es_faq = [
+        ("Is the ILR qualifying period going up to 10 years?", "The government has decided that the starting point for settlement will move to 10 years, with shorter and longer paths. Its response of 2 November 2026 is policy: it takes effect only when the Immigration Rules are changed, and the response gives no start date."),
+        ("Will I still need the Life in the UK test for ILR?", "Yes. The response says: \"Under Earned Settlement, the Life in the UK test requirement will continue, with the existing exemptions.\" It adds that the government is reviewing the test."),
+        ("What English level will be needed for ILR?", "B2, up from B1 today, with the existing exemptions for children, people aged 65 and over, and people unable to meet it because of a physical or mental condition."),
+        ("Who can still settle after 5 years?", "Under the response: people earning at least £50,271; eligible health and education workers on national pay scales; partners, parents and children of British citizens; UK Ancestry; and some care and public service workers who came before May 2025. Each must meet the other settlement requirements."),
+        ("Is the Long Residence route closing?", "Yes, under the response: \"Under Earned Settlement, the Long Residence route will close.\""),
+        ("Do the new rules apply to people already in the UK?", "The response says people already in the UK do not have an automatic right to settle under the rules that applied when they arrived. It gives targeted transitional arrangements for some groups, such as care workers who entered the route before May 2025."),
+    ]
+    es_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+             "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in es_faq]}
+    es_head = '<script type="application/ld+json">' + json.dumps(es_ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+    body = f"""<h1>New ILR rules (earned settlement): what is decided and what is not</h1>
+<p class="lead">On 2 November 2026 the government published its response to the earned settlement consultation (A Fairer Pathway to Settlement, CP 1707). This page sets out what it decided, in the government's own words where we can, read on GOV.UK on {ES_DAY}.</p>
+<p class="note"><b>The short answer.</b> These are <b>decided policy, not yet law</b>. They take effect only when the Immigration Rules are changed, and the response gives <b>no start date</b>. Until then, today's rules apply. One thing does not change: the <b>Life in the UK test stays</b> a requirement for settlement.</p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Try a free Life in the UK test</a></p>
+<p class="small">This page is general information, not immigration advice. We are not the government. Read the response yourself, or ask a registered immigration adviser, about your own case.</p>
+<h2>What is decided, and what is still to come</h2>
+<div class="scroll"><table>
+<tr><th>Point</th><th>Status on {ES_DAY}</th></tr>
+<tr><td>Starting point for settlement moves from 5 to 10 years</td><td>Decided (response, 2 Nov 2026). Not yet in the Immigration Rules</td></tr>
+<tr><td>Life in the UK test still required</td><td>Decided. The test itself is being reviewed</td></tr>
+<tr><td>English at B2 instead of B1</td><td>Decided. Not yet in the Immigration Rules</td></tr>
+<tr><td>Earnings of at least £12,571 a year for at least 3 years</td><td>Decided. Not yet in the Immigration Rules</td></tr>
+<tr><td>Long Residence route closes</td><td>Decided. Not yet in the Immigration Rules</td></tr>
+<tr><td>Start date</td><td>Not given. The government says it will publish further guidance before the changes start</td></tr>
+<tr><td>Which benefits count as public funds for the new rules</td><td>Still to be set out</td></tr>
+</table></div>
+<h2>The minimum standards everyone must meet</h2>
+<p>The response says all applicants will need to:</p>
+<ul>
+<li>show good character and suitability</li>
+<li>have no outstanding government debt (including NHS debt, unpaid tax and National Insurance)</li>
+<li>show strong English (B2)</li>
+<li>show that they have <b>passed the Life in the UK test</b></li>
+<li>show sustained contribution to the UK</li>
+</ul>
+<p>On crime, it says: "Any adult applicant with a criminal record in the UK will be refused settlement."</p>
+<h2>How long it takes: faster and slower paths</h2>
+<div class="scroll"><table>
+<tr><th>Who</th><th>Qualifying period in the response</th></tr>
+<tr><td>Earning at least £125,141 a year</td><td>3 years</td></tr>
+<tr><td>Earning at least £50,271 a year</td><td>5 years</td></tr>
+<tr><td>Eligible health and education workers on national pay scales (for example doctors, nurses and teachers)</td><td>5 years</td></tr>
+<tr><td>Partners, parents and children of British citizens, and UK Ancestry</td><td>5 years</td></tr>
+<tr><td>Default, earning at least £12,571 a year</td><td>10 years</td></tr>
+<tr><td>Specified immigration breaches as an adult (for example overstaying)</td><td>20 years</td></tr>
+</table></div>
+<p>The earnings figures follow the income tax thresholds and will move if those change. Children, people aged 65 and over, and people who cannot meet the earnings test because of a physical or mental condition are exempt from it.</p>
+<h2>Families</h2>
+<p>The response says a partner who arrives with the main applicant can still settle at the same time, if they meet the requirements. A partner who joins later must complete the same qualifying period. Children under 18 can still settle with their parents and do not need the Life in the UK test.</p>
+<h2>People already in the UK</h2>
+<p>The response says being in the UK "does not give someone an automatic right to settle under the rules that existed when they first arrived". It keeps a 5-year path for some groups who came before the White Paper of May 2025, including care workers who meet the salary (£25,000 a year), sponsorship and work rules, and some health and education workers below degree level on national pay scales.</p>
+<h2>What to do now</h2>
+<p>Whatever the new rules turn out to be, the Life in the UK test stays. GOV.UK gives no end date for a pass, so passing it now is one step you can take off the list today. <a href="../indefinite-leave-to-remain/">ILR explained</a> · <a href="../ilr-requirements/">ILR requirements under today's rules</a> · <a href="../life-in-the-uk-test-for-ilr/">The test for ILR</a></p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Take a free practice test now</a></p>
+{pack_box("../")}
+<h2>Common questions</h2>
+{"".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in es_faq)}
+<h2 id="sources">Official pages this guide is based on</h2>
+<p>Read on {ES_DAY}.</p>
+<ul>
+<li><a href="{ES_RESP}" rel="noopener">A Fairer Pathway to Settlement: Government response to the consultation (CP 1707, 2 November 2026), GOV.UK</a></li>
+<li><a href="{ES_PAGE}" rel="noopener">Earned settlement consultation page, GOV.UK</a> (page history: government response added 2 November 2026)</li>
+</ul>"""
+    page("new-ilr-rules-earned-settlement/", "New ILR Rules 2026: Earned Settlement, What Is Decided | Life UK Coach",
+         "The new ILR rules (earned settlement): 10 years as the starting point, B2 English, the Life in the UK test kept. What the government decided on 2 Nov 2026, and what is not yet law.", body, head=es_head)
 
     # ----- About -----
     body = f"""<h1>About Life UK Coach</h1>

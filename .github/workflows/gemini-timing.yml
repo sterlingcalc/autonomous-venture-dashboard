@@ -1,0 +1,29 @@
+# One-off check (4 Dec 2026): how long each Gemini text model takes to answer, so Arthur uses a quick one.
+# Prints model names and times only, never the key.
+name: Gemini timing check
+on:
+  push:
+    branches: [claude/gemini-timing]
+permissions: {}
+jobs:
+  time:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Time the models
+        env:
+          K: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          base=https://generativelanguage.googleapis.com/v1beta
+          curl -s -H "x-goog-api-key: $K" "$base/models?pageSize=200" | jq -r '.models[] | select(.supportedGenerationMethods|index("generateContent")) | .name' | sed 's#models/##' | grep -i flash | grep -viE 'live|image|audio|tts|native' > m.txt
+          echo "Flash models:"; cat m.txt
+          for m in $(cat m.txt) gemini-flash-latest gemini-flash-lite-latest; do
+            for t in none low budget0; do
+              case $t in none) tc='';; low) tc=',"thinkingConfig":{"thinkingLevel":"low"}';; budget0) tc=',"thinkingConfig":{"thinkingBudget":0}';; esac
+              body='{"contents":[{"role":"user","parts":[{"text":"In one sentence: what is a good name for a dog?"}]}],"generationConfig":{"maxOutputTokens":200'"$tc"'}}'
+              s=$(date +%s%3N)
+              code=$(curl -s -o r.json -w '%{http_code}' --max-time 40 -H "x-goog-api-key: $K" -H 'content-type: application/json' -d "$body" "$base/models/$m:generateContent")
+              e=$(date +%s%3N)
+              echo "$m $t HTTP $code $((e-s))ms $(jq -r '.error.status // (.candidates[0].content.parts[0].text // "" | .[0:40])' r.json 2>/dev/null)"
+            done
+          done

@@ -53,7 +53,7 @@ async function world(browser, { ntfy = 'up', storage, extra } = {}) {
   page.on('pageerror', e => { console.log('page error:', e.message); fail++; });
   w.ctx = ctx; w.page = page;
   w.locked = () => page.evaluate(() => document.body.classList.contains('locked'));
-  w.enter = async (pin) => { for (const d of pin) await page.click(`#pin-keys [data-key="${d}"]`); await page.waitForTimeout(350); };
+  w.enter = async (pin) => { for (const d of pin) await page.click(`#pin-keys [data-key="${d}"]`); await page.waitForTimeout(350); if (await page.isVisible('#pin-keys [data-key="ok"]')) { await page.click('#pin-keys [data-key="ok"]'); await page.waitForTimeout(350); } };
   w.open = async () => { await page.goto(LIVE); await page.waitForSelector('#lock-tiles [data-user="admin"]'); };
   w.tryPin = async (pin) => {
     if (!(await w.locked())) await page.evaluate(() => document.getElementById('lock-now').click());

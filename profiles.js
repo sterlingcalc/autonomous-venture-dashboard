@@ -333,10 +333,13 @@
   }
 
   function paintPin(message, bad) {
-    var dots = $("pin-dots").children;
+    var want = Math.max(4, typed.length), row = $("pin-dots");
+    while (row.children.length < want) row.appendChild(document.createElement("span"));
+    while (row.children.length > want) row.removeChild(row.lastChild);
+    var dots = row.children;
     for (var i = 0; i < dots.length; i++) dots[i].classList.toggle("on", i < typed.length);
     var left = waitLeft();
-    $("pin-msg").textContent = left ? "Too many wrong tries. Wait " + Math.ceil(left / 1000) + " seconds." : (message || "Enter your 4-digit PIN");
+    $("pin-msg").textContent = left ? "Too many wrong tries. Wait " + Math.ceil(left / 1000) + " seconds." : (message || "Enter your PIN");
     $("pin-msg").classList.toggle("bad", !!bad || !!left);
     if (left) setTimeout(function () { if (picked) paintPin(); }, 1000);
   }
@@ -356,12 +359,20 @@
     if (!picked || waitLeft()) return;
     if (k === "back") { showPicker(); return; }
     if (k === "del") { typed = typed.slice(0, -1); paintPin(); return; }
-    if (!/^[0-9]$/.test(k) || typed.length >= 4) return;
+    var u0 = userById(picked);
+    if (k === "ok") { if (typed.length >= 4) tryPin(u0, typed, true); return; }
+    if (!/^[0-9]$/.test(k) || typed.length >= 16) return;
     typed += k;
     paintPin();
     if (typed.length < 4) return;
-    var pin = typed, u = userById(picked);
-    // A short pause so the fourth dot is seen filling in before the screen changes.
+    // A PIN is 4 to 16 digits. The right one opens the app as soon as it is complete; a wrong one counts
+    // when OK is pressed or 16 digits have been typed.
+    tryPin(u0, typed, typed.length >= 16);
+  }
+
+  function tryPin(u, pin, final) {
+    if (!(u && MB.checkPin(u, pin)) && !final) return;
+    // A short pause so the last dot is seen filling in before the screen changes.
     setTimeout(function () {
       typed = "";
       if (u && MB.checkPin(u, pin)) {
@@ -496,8 +507,8 @@
         '<span class="sub">' + (admin ? "Admin" : "Standard user") + "</span>" +
         (admin ? "" : '<button class="iconbtn remove" type="button" data-remove="' + esc(u.id) + '">Remove</button>') + "</div>" +
         '<label for="' + n + '-name">Name</label><input id="' + n + '-name" data-f="name" maxlength="' + MB.MAX_NAME + '" value="' + esc(u.name) + '" autocomplete="off">' +
-        '<label for="' + n + '-pin">New 4-digit PIN (leave empty to keep the current one)</label>' +
-        '<input id="' + n + '-pin" data-f="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password" placeholder="••••">' +
+        '<label for="' + n + '-pin">New PIN, 4 to 16 digits (leave empty to keep the current one)</label>' +
+        '<input id="' + n + '-pin" data-f="pin" type="password" inputmode="numeric" maxlength="16" autocomplete="new-password" placeholder="••••">' +
         (admin && MB.checkPin(u, STARTING_ADMIN_PIN) ? '<p class="warnline">Still using the starting PIN (' + STARTING_ADMIN_PIN + "). Choose a new one.</p>" : "") +
         "</div>";
     }).join("");
@@ -519,7 +530,7 @@
       var name = MB.tidy(row.querySelector('[data-f="name"]').value, MB.MAX_NAME);
       var pin = row.querySelector('[data-f="pin"]').value.trim();
       if (!name) out.problem = "Every profile needs a name.";
-      if (pin && !MB.PIN_RE.test(pin)) out.problem = "A PIN must be exactly 4 digits.";
+      if (pin && !MB.PIN_RE.test(pin)) out.problem = "A PIN must be 4 to 16 digits.";
       if (pin || name !== u.name) out.edited = true;
       var next = { id: u.id, name: name, salt: u.salt, pin_hash: u.pin_hash };
       if (pin && !out.problem) {
@@ -581,7 +592,7 @@
   function saveUsers() {
     var rows = readUserRows();
     if (rows.problem) { $("users-msg").textContent = rows.problem; show($("users-msg")); return false; }
-    if (!rows.edited) { $("users-msg").textContent = "Nothing to save yet. Type a new name or a new 4-digit PIN first."; show($("users-msg")); return false; }
+    if (!rows.edited) { $("users-msg").textContent = "Nothing to save yet. Type a new name or a new PIN first."; show($("users-msg")); return false; }
     var words = pinWords(rows.newPins);
     if (!commitUsers(rows.list, rows.ownPin, "Saved." + (words ? " " + words : ""))) return false;
     return words || "Your changes are saved.";
@@ -630,7 +641,7 @@
     var pin = $("new-pin").value.trim();
     if (rows.problem) { msg.textContent = rows.problem; return; }
     if (!name) { msg.textContent = "Type the new person's name first."; return; }
-    if (!MB.PIN_RE.test(pin)) { msg.textContent = "Choose a 4-digit PIN for " + name + "."; return; }
+    if (!MB.PIN_RE.test(pin)) { msg.textContent = "Choose a PIN of 4 to 16 digits for " + name + "."; return; }
     if (rows.list.some(function (x) { return x.name.toLowerCase() === name.toLowerCase(); })) { msg.textContent = "There is already a profile called " + name + "."; return; }
     if (rows.list.length > MB.MAX_USERS) { msg.textContent = "That is the most profiles the app can hold. Remove one first."; return; }
     var fresh = MB.newPin(pin);

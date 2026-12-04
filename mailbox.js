@@ -14,7 +14,7 @@
 //    (see "pending" in profiles.js), so a new PIN works on that phone at once and is never lost.
 //
 // Honest limits (please read before trusting this with anything that matters):
-//  - Everything here is public. A 4-digit PIN has only 10,000 possibilities, so anyone who reads
+//  - Everything here is public. A short PIN has few possibilities (10,000 for 4 digits), so anyone who reads
 //    users.json can work a PIN out in a blink. The PIN is a convenience lock that keeps the right
 //    screen in front of the right person. It is not real security.
 //  - Each note is signed with a key made from the sender's PIN. That stops junk and accidents,
@@ -77,7 +77,8 @@
 
   // ---------- PINs ----------
 
-  var PIN_RE = /^[0-9]{4}$/;
+  // 4 to 16 digits (the owner asked for a longer code on 4 Dec 2026). A 16-digit code cannot be guessed from the public file.
+  var PIN_RE = /^[0-9]{4,16}$/;
   // What is saved in users.json for a PIN: SHA-256 of the user's own random "salt" and the PIN.
   function pinHash(salt, pin) { return sha256(salt + ":" + pin); }
   function newUserId() { return "u_" + randomHex(4); }

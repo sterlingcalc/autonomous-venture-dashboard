@@ -440,15 +440,38 @@ export function chatRules() {
   return "This is a text chat in the app, not a phone call: ignore the lines above about a call and about speaking first. Reply in a few short plain sentences, no markdown or lists. Answer what Tom asks. The same rule holds: read a decision back and record it only after he clearly says yes.";
 }
 
+// Which text model to use: the one found last time, else the setting. With fresh, ask Google which models exist
+// and pick a plain Flash model that can generateContent (no live, image, audio or speech models).
+export async function textModel(env, fresh) {
+  const kept = env.STORE ? await env.STORE.get("text-model") : null;
+  if (!fresh) return kept || env.ARTHUR_TEXT_MODEL || "gemini-flash-latest";
+  const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", { headers: { "x-goog-api-key": env.GEMINI_API_KEY } });
+  const list = ((await r.json().catch(() => ({}))).models || [])
+    .filter((m) => (m.supportedGenerationMethods || []).includes("generateContent"))
+    .map((m) => String(m.name || "").replace(/^models\//, ""))
+    .filter((n) => /flash/.test(n) && !/live|image|audio|tts|native|exp|thinking|lite/.test(n));
+  const pick = list.find((n) => n === "gemini-flash-latest") || list.sort((a, b) => b.localeCompare(a, undefined, { numeric: true }))[0];
+  if (pick && env.STORE) await env.STORE.put("text-model", pick, { expirationTtl: 7 * 86400 });
+  return pick || null;
+}
+
 // One turn of a text conversation with Gemini, running post_reply (confirmed only) for matters that are waiting.
 export async function converse(env, { system, history, inbox, by, tools }) {
   let words = ""; const cleared = []; let ended = false;
   for (let round = 0; round < 3; round++) {
-    const model = env.ARTHUR_TEXT_MODEL || "gemini-2.5-flash";
-    const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent", {
+    const model = await textModel(env);
+    let res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent", {
       method: "POST", headers: { "x-goog-api-key": env.GEMINI_API_KEY, "content-type": "application/json" },
       body: JSON.stringify(textRequest({ system, history: history.slice(-30), tools })),
     });
+    if (res.status === 404 && env.STORE) {
+      // The model was retired: find a current Flash model from Google's own list, keep it, and try once more.
+      const fresh = await textModel(env, true);
+      if (fresh && fresh !== model) res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + fresh + ":generateContent", {
+        method: "POST", headers: { "x-goog-api-key": env.GEMINI_API_KEY, "content-type": "application/json" },
+        body: JSON.stringify(textRequest({ system, history: history.slice(-30), tools })),
+      });
+    }
     const d = await res.json().catch(() => ({}));
     // Thinking is off (it used up the word allowance and left an empty answer, 4 Dec 2026). Say why if Google refuses.
     const why = !res.ok ? "Google refused the request (" + res.status + (d.error && d.error.status ? ", " + d.error.status : "") + ")." : "I had no answer that time. Try again?";

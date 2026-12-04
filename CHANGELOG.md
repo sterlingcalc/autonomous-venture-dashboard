@@ -6,6 +6,11 @@ All money figures in GBP. Newest first.
 
 
 
+
+## 4 Dec 2026, 03:25 UTC: Arthur's chat finds a working Google model by itself
+
+- Google no longer serves the model Arthur's chat asked for (it answered "404, NOT_FOUND"). The server now uses Google's latest Flash model and, if a model is ever retired again, looks up Google's list, picks a current one and keeps it.
+
 ## 4 Dec 2026, 03:15 UTC: Arthur rings for everything
 
 - Arthur now rings your mobile for every new matter, not only questions (one call in ten minutes at most). If you do not pick up, a "Missed call" alert follows and the matter waits on the app's card.

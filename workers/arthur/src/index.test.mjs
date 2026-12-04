@@ -141,3 +141,25 @@ test("the relay refuses a WebSocket without a valid one-use pass", async () => {
   assert.equal((await worker.fetch(new Request("https://a/twilio/relay?t=" + "b".repeat(48), { headers: ws }), e2)).status, 403, "works once");
 });
 
+
+test("a text chat answers, and records a decision only when confirmed and waiting", async () => {
+  const real = globalThis.fetch; const posted = []; let turn = 0;
+  try {
+    globalThis.fetch = async (u, o = {}) => { u = String(u);
+      if (/issues\?state=open/.test(u)) return Response.json([{ id: 1, number: 9, title: "Raise the price?", html_url: "u", updated_at: "d", comments: 0, body: Q }]);
+      if (u.includes("VENTURES.json")) return Response.json([]);
+      if (u.includes(":generateContent")) { turn++;
+        if (turn === 1) return Response.json({ candidates: [{ content: { parts: [{ functionCall: { name: "post_reply", args: { issue_number: 9, decision: "Approve", confirmed: true } } }] } }] });
+        return Response.json({ candidates: [{ content: { parts: [{ text: "Done. Number 9 is approved." }] } }] }); }
+      if (/issues\/9$/.test(u)) return Response.json({ state: "open", labels: [{ name: "needs-human" }] });
+      if (/comments$/.test(u)) { posted.push(JSON.parse(o.body).body); return Response.json({ html_url: "c" }); }
+      return new Response(null, { status: 204 }); };
+    const e2 = { ...env, GEMINI_API_KEY: "g" };
+    const H2 = { "x-arthur-key": env.ARTHUR_APP_KEY };
+    const no = await worker.fetch(new Request("https://a/chat", { method: "POST", body: JSON.stringify({ messages: [{ role: "user", text: "hi" }] }) }), e2);
+    assert.equal(no.status, 401, "needs the phrase");
+    const r = await worker.fetch(new Request("https://a/chat", { method: "POST", headers: H2, body: JSON.stringify({ messages: [{ role: "user", text: "Yes, approve 9." }] }) }), e2);
+    const d = await r.json();
+    assert.equal(r.status, 200); assert.match(d.reply, /approved/); assert.deepEqual(d.cleared, [9]); assert.match(posted[0], /Approve/);
+  } finally { globalThis.fetch = real; }
+});

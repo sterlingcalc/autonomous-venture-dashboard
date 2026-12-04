@@ -65,6 +65,13 @@
     "#arthur-card .iconbtn:disabled{opacity:.45}" +
     "#arthur-card .a-no{border-color:var(--line2)}" +
     "#arthur-card textarea,#arthur-card input[type=password]{width:100%;box-sizing:border-box;margin-top:10px;border:1px solid var(--line2);background:var(--bg);color:var(--text);border-radius:10px;padding:10px;font:inherit;font-size:16px}" +
+    "#arthur-card .a-chat{max-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin:8px 0}" +
+    "#arthur-card .a-msg{margin:0;padding:8px 12px;border-radius:14px;font-size:14px;max-width:85%;white-space:pre-line;overflow-wrap:anywhere}" +
+    "#arthur-card .a-msg.me{align-self:flex-end;background:var(--btn);color:var(--btn-text)}" +
+    "#arthur-card .a-msg.him{align-self:flex-start;background:var(--bg);border:1px solid var(--line)}" +
+    "#arthur-card .a-chatbar{display:flex;gap:8px}" +
+    "#arthur-card .a-chatbar input{flex:1;min-width:0;border:1px solid var(--line2);background:var(--bg);color:var(--text);border-radius:10px;padding:10px;font:inherit;font-size:16px}" +
+    "#arthur-card .a-chatbar .iconbtn{min-height:46px;justify-content:center}" +
     "#arthur-card .a-note{font-size:13px;color:var(--muted);margin:8px 0 0}" +
     "#arthur-card .a-foot{display:flex;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:6px;margin-top:10px}" +
     "#arthur-card .a-link{display:inline-flex;align-items:center;background:none;border:0;padding:8px 0;min-height:44px;color:var(--link);font:inherit;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none}" +
@@ -156,7 +163,9 @@
     card.classList.remove("hidden");
     var n = items ? items.length : 0;
     var html = "<h2>Action needed" + (n ? '<span class="count">' + n + "</span>" : "") + "</h2>" +
-      '<div class="a-top"><button class="iconbtn primary a-call" type="button" data-a="call"' + (worker && paired() ? "" : " disabled") + ">Talk to Arthur</button></div>";
+      '<div class="a-top"><button class="iconbtn primary a-call" type="button" data-a="call"' + (worker && paired() ? "" : " disabled") + ">Talk to Arthur</button>" +
+      '<button class="iconbtn a-call" type="button" data-a="chat"' + (worker && paired() ? "" : " disabled") + ">" + (chatOpen ? "Close chat" : "Message Arthur") + "</button></div>";
+    if (chatOpen && worker && paired()) html += chatHtml();
     if (!worker) html += '<p class="a-note">Arthur is not connected yet. The steps are in owner-steps/arthur-setup.md. Until then you can read what is waiting and answer on GitHub.</p>';
     else if (!paired() && !pairing) html += '<p class="a-note">Pair this device once to reply here or to call Arthur.</p>';
     if (note) html += '<p class="a-note" role="status">' + esc(note) + "</p>";
@@ -173,11 +182,37 @@
           '<button class="a-link" type="button" data-a="unpair">Unpair this device</button>'
         : (pairing ? "" : '<button class="a-link" type="button" data-a="pair">Pair this device</button>')) + "</div>";
     }
+    var keepM = $("arthur-msg") ? $("arthur-msg").value : null;
     var keep = $("arthur-text") ? $("arthur-text").value : null, keepP = $("arthur-phrase") ? $("arthur-phrase").value : null;
     if (card.__html !== html) { card.__html = html; card.innerHTML = html; }
     if (keep !== null && $("arthur-text")) $("arthur-text").value = keep;
     if (keepP !== null && $("arthur-phrase")) $("arthur-phrase").value = keepP;
+    if (keepM !== null && $("arthur-msg")) $("arthur-msg").value = keepM;
   }
+
+  // ---------- text chat with Arthur ----------
+  var chat = [], chatOpen = false, chatBusy = false;
+  try { chat = JSON.parse(sessionStorage.getItem("arthur-chat") || "[]"); } catch (e) { chat = []; }
+  function chatSave() { try { sessionStorage.setItem("arthur-chat", JSON.stringify(chat.slice(-20))); } catch (e) { /* ignore */ } }
+  function chatHtml() {
+    var h = '<div class="a-chat" id="arthur-chat" aria-live="polite">';
+    if (!chat.length) h += '<p class="a-note">Ask Arthur anything about the businesses, or answer a matter in your own words.</p>';
+    chat.forEach(function (m) { h += '<p class="a-msg ' + (m.role === "user" ? "me" : "him") + '">' + esc(m.text) + "</p>"; });
+    if (chatBusy) h += '<p class="a-msg him a-typing">…</p>';
+    return h + '</div><div class="a-chatbar"><input type="text" id="arthur-msg" autocomplete="off" maxlength="2000" placeholder="Message Arthur" aria-label="Message Arthur">' +
+      '<button class="iconbtn primary" type="button" data-a="chat-send"' + (chatBusy ? " disabled" : "") + ">Send</button></div>";
+  }
+  function chatSend() {
+    var box = $("arthur-msg"), t = box ? (box.value || "").trim() : "";
+    if (!t || chatBusy) return;
+    chat.push({ role: "user", text: t }); chatBusy = true; chatSave(); box.value = ""; paint();
+    api("/chat", { messages: chat.slice(-20) }).then(function (d) {
+      chat.push({ role: "arthur", text: d.reply || (d.__status === 401 ? "This device is not paired, or the phrase has changed." : d.error || "I could not answer just now.") });
+      if (d.cleared && d.cleared.length) { items = (items || []).filter(function (x) { return d.cleared.indexOf(x.number) < 0; }); }
+    }).catch(function () { chat.push({ role: "arthur", text: "No connection. Try again." }); })
+      .then(function () { chatBusy = false; chatSave(); paint(); var c = $("arthur-chat"); if (c) c.scrollTop = c.scrollHeight; var m = $("arthur-msg"); if (m) m.focus(); });
+  }
+  card.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target && e.target.id === "arthur-msg") { e.preventDefault(); chatSend(); } });
 
   function sendReply(p, by) {
     return api("/reply", { issue: p.issue, choice: p.choice || "", text: p.text || "", by: by || "app" }).then(function (d) {
@@ -223,6 +258,8 @@
     else if (a === "alerts-on") { alertsStart(); return; }
     else if (a === "alerts-off") { alertsOff(); return; }
     else if (a === "call") { startCall(null); return; }
+    else if (a === "chat") { chatOpen = !chatOpen; paint(); if (chatOpen) { var c = $("arthur-chat"); if (c) c.scrollTop = c.scrollHeight; var m = $("arthur-msg"); if (m) m.focus(); } return; }
+    else if (a === "chat-send") { chatSend(); return; }
     paint();
   });
 

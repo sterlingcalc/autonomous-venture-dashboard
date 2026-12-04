@@ -65,3 +65,7 @@ Arthur is the lab's chief of staff: calm, understated, dry, British English, bri
 ## Still to do
 
 - **ntfy.** The app's saving (PINs, "Mark as done", change requests) and the six older phone alerts still go through ntfy.sh (`dashboard-app.md`). The owner asked for ntfy to be removed. It comes out only after Arthur's server is proven live, with saving moved onto the server first, or saving from the app would break.
+
+## Typed chat (4 Dec 2026)
+
+"Message Arthur" on the card posts the last 20 lines to `POST /chat` (needs the phrase). The server answers with the same text model and the same confirmed-only `post_reply` as a phone call (`converse()` in `index.js`). The conversation is kept in the tab's session storage only.

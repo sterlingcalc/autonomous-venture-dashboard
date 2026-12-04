@@ -897,7 +897,7 @@
     // shown underneath as "Marked as done", so he can see it stuck.
     var needs = openNeeds(d);
     var marks = recentMarks();
-    $("needs").classList.toggle("hidden", !needs.length && !marks.length);
+    $("needs").classList.toggle("hidden", !needs.length);
     $("needs-list").innerHTML = needs.length ? needs.map(function (x) {
       var n = x.item;
       return '<li><div><span class="fc-top"><span class="pill paused">Needs you</span>' + (answeredInClaude(n) ? '<span class="tag">Answer in Claude</span>' : "") + "</span><b>" + esc(n.title) + "</b>" + esc(n.detail || "") +

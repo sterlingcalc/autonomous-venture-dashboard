@@ -102,6 +102,9 @@
   .view-head h2 { margin: 0; font-size: 23px; font-weight: 800; letter-spacing: -0.01em; }
   .view-head p { margin: 2px 0 0; }
   #view-home .view-head { display: none; }
+  /* Home kept short (owner, 4 Dec 2026): these stay in the page for the scripts but are not shown. */
+  #view-home .home-extra { display: none !important; }
+  #view-home .home-grid .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   /* ---------- cards and buttons ---------- */
   .card { background: var(--card); border-radius: 18px; padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
@@ -808,6 +811,8 @@
     <section class="view" id="view-home">
       <div class="view-head"><div><h2>Dashboard</h2><p class="sub">Confirmed money and what is happening right now</p></div></div>
 
+      <section class="card hidden" id="arthur-card" aria-label="Action needed"></section>
+
       <div class="home-grid">
         <section class="hero" aria-label="Total profit">
           <div class="hero-top"><span class="hero-lbl">Total profit</span><span class="hero-growth" id="growth"></span></div>
@@ -823,7 +828,7 @@
             <span class="lbl">Businesses live</span>
             <span class="num" id="live-count">0</span>
           </button>
-          <button class="statc" type="button" data-go="businesses">
+          <button class="statc home-extra" type="button" data-go="businesses">
             <span class="ico" data-icon="layers"></span>
             <span class="lbl">Income streams</span>
             <span class="num" id="streams">0</span>
@@ -834,7 +839,7 @@
             <span class="num" id="sales-30">£0.00</span>
             <span class="mini" id="sales-30-orders"></span>
           </button>
-          <button class="statc install-card" id="install-card" type="button">
+          <button class="statc install-card home-extra" id="install-card" type="button">
             <b id="install-card-title">Get the app</b>
             <span id="install-card-sub">Free, no app store</span>
             <span class="chip">Show me how</span>
@@ -842,7 +847,7 @@
         </div>
       </div>
 
-      <button class="card money-card" id="money-card" type="button" data-go="money" aria-label="Open Tax and Profit">
+      <button class="card money-card home-extra" id="money-card" type="button" data-go="money" aria-label="Open Tax and Profit">
         <span class="half"><span class="lbl">Tax pot to set aside</span><span class="num" id="home-pot">£0.00</span></span>
         <span class="half"><span class="lbl">Growth budget left</span><span class="num grow" id="home-grow">£0.00</span></span>
         <span class="half"><span class="lbl">Safe-to-spend profit</span><span class="num safe" id="home-safe">£0.00</span></span>
@@ -850,12 +855,10 @@
         <span class="foot"><span>Tax figures are estimates for budgeting.</span><b>Open Tax &amp; Profit</b></span>
       </button>
 
-      <section class="card hidden" id="arthur-card" aria-label="Action needed"></section>
-
       <section class="card input hidden admin-only" id="needs">
         <h2>Needs your input</h2>
         <ul class="list" id="needs-list"></ul>
-        <div id="done-marks"></div>
+        <div id="done-marks" class="home-extra"></div>
       </section>
 
       <div class="cols">
@@ -1108,10 +1111,10 @@
   </dialog>
   </div>
 
-  <script src="guide.js?v=37"></script>
-  <script src="mailbox.js?v=37"></script>
-  <script src="profiles.js?v=37"></script>
-  <script src="app.js?v=37"></script>
-  <script src="arthur.js?v=37"></script>
+  <script src="guide.js?v=38"></script>
+  <script src="mailbox.js?v=38"></script>
+  <script src="profiles.js?v=38"></script>
+  <script src="app.js?v=38"></script>
+  <script src="arthur.js?v=38"></script>
 </body>
 </html>

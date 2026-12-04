@@ -9,6 +9,11 @@ All money figures in GBP. Newest first.
 
 
 
+
+## 4 Dec 2026, 04:10 UTC: Arthur switched to a quick Google model
+
+- Timed every Google model from GitHub: the one Arthur used ("flash latest") was overloaded and often gave no answer in 30 seconds. Arthur now uses Gemini 3.1 Flash-Lite, which answered in under half a second, and moves to the next quick model if one is busy.
+
 ## 4 Dec 2026, 03:45 UTC: Arthur answers faster
 
 - Google's newer models "think" at length before answering, so a simple "what's next?" sat on "…". Arthur now asks for short thinking, keeps his briefing for 90 seconds instead of re-reading it every message, and gives up after 25 seconds with a reason instead of waiting forever. The app says "Arthur is thinking…" while he works, and stops waiting after 45 seconds.

@@ -44,7 +44,7 @@ export async function placeCall(env, { origin, number, greeting }) {
 
 // One reply from Gemini's text model, with the same post_reply tool as the voice call in the app.
 export function textRequest({ system, history, tools }) {
-  return { systemInstruction: { parts: [{ text: system }] }, contents: history, tools, generationConfig: { maxOutputTokens: 300, temperature: 0.4 } };
+  return { systemInstruction: { parts: [{ text: system }] }, contents: history, tools, generationConfig: { maxOutputTokens: 800, temperature: 0.4, thinkingConfig: { thinkingBudget: 0 } } };
 }
 
 export function phoneRules() {

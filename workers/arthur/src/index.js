@@ -450,7 +450,9 @@ export async function converse(env, { system, history, inbox, by, tools }) {
       body: JSON.stringify(textRequest({ system, history: history.slice(-30), tools })),
     });
     const d = await res.json().catch(() => ({}));
-    const parts = ((((d.candidates || [])[0] || {}).content || {}).parts) || [{ text: "Sorry, I didn't catch that." }];
+    // Thinking is off (it used up the word allowance and left an empty answer, 4 Dec 2026). Say why if Google refuses.
+    const why = !res.ok ? "Google refused the request (" + res.status + (d.error && d.error.status ? ", " + d.error.status : "") + ")." : "I had no answer that time. Try again?";
+    const parts = ((((d.candidates || [])[0] || {}).content || {}).parts) || [{ text: why }];
     history.push({ role: "model", parts });
     words = (words + " " + parts.map((p) => p.text || "").join(" ")).trim();
     const calls = parts.filter((p) => p.functionCall);

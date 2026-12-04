@@ -20,6 +20,8 @@ All money figures in GBP. Newest first.
 - **Measured before writing:** seventy new phrases. The biggest not yet written: "indefinite leave to remain" 49,500 a month, "british citizenship application" 12,100, "ilr application" 6,600, "mn1 form" 2,900. They are in the queue with their click prices.
 - **Adverts (read in the lab's own Google Ads account):** £13.53 spent in all, unchanged (Fair Notice £11.42, Job Rights Check £2.11). No buy press. Both under the £15 line. Nothing to pause.
 - **Support inbox:** eight unread items, all automatic notices, left as they are. No customer email. Nothing answered, nothing left for the owner.
+- **Search engines:** the page list was sent by the usual workflow. Google Search Console refused "Request indexing" for the new page (today's limit is used up): press it on a later run.
+- **Live:** the new page was read at its own address after the sites were published.
 - **Seen in passing, not acted on:** one of those notices says a phone call service took a £20.00 top-up overnight. It is not in the ledger or the card log, because money goes in only when the owner says it is paid and which pot it came from.
 - **Nothing new from the owner** and no open health fault (the two open notes are his test alerts).
 - **Money:** nothing in or out. Lab capital £479.00 left.

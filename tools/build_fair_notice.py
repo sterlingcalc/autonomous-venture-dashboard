@@ -694,6 +694,8 @@ SRC_TENANT_NOTICES = "https://www.gov.uk/guidance/notices-of-possession-served-f
 SRC_WRITTEN_INFO = "https://www.gov.uk/guidance/tenancy-agreements-written-information-for-your-tenant"  # published 1 May 2026
 SRC_WI_PDF = "https://assets.publishing.service.gov.uk/media/69f21946b0c3a4023e5d6e75/Written_information_that_must_be_given_to_tenants-_landlord_guidance.pdf"  # 10 pages, file dated 29 April 2026
 SRC_INFO_SHEET = "https://www.gov.uk/government/publications/the-renters-rights-act-information-sheet-2026"  # last updated 8 June 2026
+SRC_INFO_SHEET_FORMATS = "https://www.gov.uk/guidance/the-renters-rights-act-information-sheet-2026-alternative-formats"  # last updated 8 June 2026, read 4 Dec 2026
+SRC_GUIDE_WRITTEN = "https://www.gov.uk/assured-tenancy-agreements-a-guide-for-landlords/written-information-you-need-to-give-to-your-tenant"  # read 4 Dec 2026
 SRC_TFA_S2 = "https://www.legislation.gov.uk/ukpga/2019/4/schedule/2"  # no known outstanding effects, read 1 December 2026
 SRC_TFA_TENANTS = "https://www.gov.uk/guidance/tenant-fees-act-2019-guidance-for-tenants"  # last updated 12 November 2026
 SRC_REPAIRS = "https://www.gov.uk/private-renting/repairs"  # changed 20 October 2026
@@ -3482,6 +3484,107 @@ $('depgo').addEventListener('click',function(){
                     (SRC_BREATHING, "Debt Respite Scheme (Breathing Space) guidance for creditors")],
     },
     {
+        "path": "renters-rights-act-information-sheet/",
+        "short": "The Information Sheet",
+        "card": "For landlords: who had to give the Renters' Rights Act Information Sheet, the exact PDF and never a link, one copy for each named tenant, the £7,000 fine, and a cover note to copy.",
+        "title": "Renters' Rights Act Information Sheet 2026: who must give it and how",
+        "desc": "For private landlords in England: who had to give tenants the Renters' Rights Act Information Sheet 2026 by 31 May 2026, why it must be the exact PDF and never a link, the fine of up to £7,000, the one-month rule after an old notice, and a cover note to copy.",
+        "h1": "The Renters' Rights Act Information Sheet: who must give it, and how",
+        "lead": "The Renters' Rights Act Information Sheet 2026 is a four-page government PDF that tells tenants how their tenancy changed on 1 May 2026. Most landlords and letting agents in England had to give it to tenants who were already renting, by 31 May 2026. This page sets out what GOV.UK says about who, how and the fine, with a short cover note you can copy.",
+        "checked": "4 December 2026",
+        "checked_iso": "2026-12-04",
+        "facts": [("Deadline", "31 May 2026"),
+                  ("Who gets one", "Every tenant named on the agreement"),
+                  ("How", "The exact PDF: printed, or attached. Never a link"),
+                  ("Fine", "Up to £7,000")],
+        "tool": "",
+        "js": "",
+        "body": f"""
+<p>This guide is written for landlords. If you are a tenant, it tells you what you should have been given.</p>
+
+<h2>Where to get it</h2>
+<p>The Information Sheet is free. GOV.UK says it is only valid when downloaded from its own page, and that you must give the exact PDF found there: <a href="{SRC_INFO_SHEET}" rel="noopener">The Renters' Rights Act Information Sheet 2026 on GOV.UK</a>. The file is 4 pages long. Do not retype it, shorten it or put it into your own document.</p>
+
+<h2>Who had to give it</h2>
+<ul>
+<li><b>Most landlords and letting agents.</b> GOV.UK says most landlords and letting agents must have given the Information Sheet to their tenants by 31 May 2026.</li>
+<li><b>Which tenancies.</b> GOV.UK says it must be given if the tenancy is an assured or assured shorthold tenancy and has a wholly or partly written record of its terms, which includes a written tenancy agreement. In GOV.UK's guide for landlords this is for tenancies that started before 1 May 2026.</li>
+<li><b>If an agent manages the home.</b> GOV.UK says that if a letting agent manages the property for you, the agent must have given the Information Sheet to the tenant, even if you have also given it.</li>
+<li><b>Lodgers.</b> GOV.UK says you do not need to give it to lodgers. See <a href="../renting-a-room-to-a-lodger/">renting a room to a lodger</a>.</li>
+<li><b>Some social landlords.</b> GOV.UK says a social landlord letting a non-social tenancy may have needed to give it.</li>
+<li><b>Your old agreement stays.</b> GOV.UK says the law does not require you to change or re-issue any existing written tenancy agreement.</li>
+</ul>
+
+<h2>Who gets a copy</h2>
+<p>GOV.UK says a copy must be given to <b>every tenant named on the tenancy agreement</b>. With three joint tenants, that is three copies, or one message sent to all three with the PDF attached.</p>
+
+<h2>How to give it</h2>
+<ul>
+<li><b>On paper:</b> GOV.UK says you can print a hard copy and post it or give it to the tenants by hand.</li>
+<li><b>As a file:</b> GOV.UK says you can send the PDF electronically as an attachment, for example to an email or a text message.</li>
+<li><b>Never as a link.</b> GOV.UK says you must not email or text a link to the PDF to the tenant, as this will not be valid.</li>
+<li><b>Large print, easy read or braille.</b> GOV.UK has a large print copy and an easy read copy, and braille on request. It says that if you give a tenant one of these, you must also give them the official Information Sheet PDF. It says it does not provide copies in other languages, or a copy that can be edited.</li>
+</ul>
+
+<h2>The fine</h2>
+<p>GOV.UK says: give the Information Sheet by 31 May 2026, or you could be fined up to £7,000. For the other fines under the new rules, see <a href="../landlord-fines-and-banning-orders/">landlord fines and banning orders</a>.</p>
+
+<h2>If you gave a section 21 or section 8 notice before 1 May 2026</h2>
+<p>GOV.UK has a separate rule for landlords who gave a valid section 21 or section 8 notice to their tenant before 1 May 2026. Where the tenancy becomes an assured periodic tenancy after 1 May 2026, because the notice is no longer valid or the court case ended without possession being granted, GOV.UK says the landlord then has <b>one month</b> to give the tenants the Information Sheet. The month runs from the date the notice is no longer valid, or from when the court process has finished. See <a href="../section-21-notice-still-valid/">is my section 21 notice still valid?</a></p>
+
+<h2>Tenancies with nothing in writing, and new tenancies</h2>
+<ul>
+<li><b>A spoken agreement only, started before 1 May 2026.</b> GOV.UK's guide for landlords says these tenants had to be given written information about the key terms of the tenancy instead, also by 31 May 2026.</li>
+<li><b>A tenancy made after 1 May 2026.</b> GOV.UK says you must give certain written information about the key terms, and could be fined up to £7,000 if you do not. See <a href="../written-information-for-new-tenants/">written information for a new tenant</a>, which lists every item.</li>
+</ul>
+
+<h2>If you missed 31 May</h2>
+<p>GOV.UK's pages give the deadline and the fine. They do not say what a landlord who missed the deadline should do, or whether giving it late changes the fine. So we cannot tell you that giving it now puts things right. Our own view is that a tenant who has the sheet is better informed than one who has not, and that a dated record of what you sent is worth keeping. If you are worried about a fine, speak to a solicitor or a landlord association about your own case.</p>
+
+<h2>A cover note you can copy</h2>
+<p>This wording is ours, not the government's. No official page says a cover note is needed. It simply makes clear what you sent and when. Change the parts in square brackets, attach the PDF itself, and keep a copy.</p>
+<div class="note">
+<p>Dear [tenant's name],</p>
+<p>I attach the government's Renters' Rights Act Information Sheet 2026. It explains how tenancies like yours changed on 1 May 2026 under the Renters' Rights Act 2025.</p>
+<p>It is the official document from GOV.UK, sent as it was published. Your tenancy agreement has not been replaced, and you do not need to sign or return anything.</p>
+<p>[If there is more than one tenant: I have sent a copy to each tenant named on the agreement.]</p>
+<p>Yours sincerely,<br>[your name]<br>[date]</p>
+</div>
+
+<h2>Our own tips</h2>
+<ul>
+<li>Check your sent emails for the attachment. If you only sent a link, GOV.UK says that was not valid.</li>
+<li>Keep a note of the date, how you sent it and to whom, for each named tenant. See <a href="../proof-of-serving-a-notice/">proof you gave a notice</a>.</li>
+<li>If an agent manages the home, ask them in writing for the date they gave it to each tenant.</li>
+<li>For the rest of what changed, see the <a href="../landlord-checklist-renters-rights-act/">landlord checklist</a>.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "The Information Sheet is free from GOV.UK and must be given as the exact PDF, so nobody can sell it to you and the Landlord Paperwork Pack does not contain it. What the pack has is the paperwork that comes after it: every key rule and date in short, a record of how and when you gave something to a tenant, and a tracker for the dates of all your tenancies.", ["The new rules at a glance: every key number and date on two pages", "A record of how and when you gave a notice", "Key dates tracker for all your tenancies, in Excel"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li>What to do if you missed 31 May 2026, or whether giving the sheet late affects a fine.</li>
+<li>Whether a cover note is needed. None is asked for.</li>
+<li>How a council decides the amount of a fine.</li>
+</ul>
+""",
+        "faq": [("Who must give the Renters' Rights Act Information Sheet?",
+                 "GOV.UK says most landlords and letting agents in England must have given it to their tenants by 31 May 2026, where the tenancy is an assured or assured shorthold tenancy with a wholly or partly written record of its terms. If an agent manages the property, the agent must have given it, even if the landlord also did."),
+                ("Can I send a link to the Information Sheet?",
+                 "No. GOV.UK says you must not email or text a link to the PDF, as this will not be valid. Give a printed copy by post or by hand, or send the exact PDF as an attachment to an email or text message."),
+                ("Does every tenant need their own copy?",
+                 "GOV.UK says a copy must be given to every tenant named on the tenancy agreement. You do not need to give it to lodgers."),
+                ("What is the fine for not giving the Information Sheet?",
+                 "GOV.UK says you must give it by 31 May 2026 or you could be fined up to £7,000."),
+                ("What if I gave a section 21 or section 8 notice before 1 May 2026?",
+                 "GOV.UK says that where the tenancy becomes an assured periodic tenancy because the notice is no longer valid or the court case ended without possession, the landlord has one month to give the Information Sheet, from the date the notice stopped being valid or the court process finished."),
+                ("I missed 31 May 2026. What should I do?",
+                 "GOV.UK's pages give the deadline and the fine but do not say what to do if you missed it. Get advice on your own case from a solicitor or a landlord association.")],
+        "sources": [(SRC_INFO_SHEET, "The Renters' Rights Act Information Sheet 2026"),
+                    (SRC_INFO_SHEET_FORMATS, "The Renters' Rights Act Information Sheet 2026: alternative formats"),
+                    (SRC_GUIDE_WRITTEN, "Assured periodic tenancies, a guide for landlords: written information you need to give to your tenant")],
+    },
+    {
         "path": "written-information-for-new-tenants/",
         "short": "Written information for a new tenant",
         "card": "For landlords: the key terms you must give a new tenant in writing before the tenancy is agreed, item by item, the £7,000 fine, and the Information Sheet for older tenancies.",
@@ -3539,6 +3642,7 @@ $('depgo').addEventListener('click',function(){
 <li><b>A verbal tenancy with nothing in writing:</b> GOV.UK says you cannot give the Information Sheet, and had to give the written information about key terms instead, by 31 May 2026.</li>
 <li><b>The fine</b> for not giving the Information Sheet is also up to £7,000, GOV.UK says.</li>
 <li><b>If you missed it,</b> GOV.UK's pages give the deadline but say nothing about giving it late. Get advice on your own case.</li>
+<li>More on this, with a cover note to copy: <a href="../renters-rights-act-information-sheet/">the Information Sheet, who must give it and how</a>.</li>
 </ul>
 
 <h2>Our own tips</h2>
@@ -8268,7 +8372,7 @@ $('psgo').addEventListener('click',function(){
 <tr><td>27 October 2025</td><td>The Act became law (Royal Assent).</td><td>Nothing changed on this day.</td></tr>
 <tr><td>27 December 2025</td><td>Councils got stronger powers to inspect homes, ask for documents and get information from other bodies.</td><td>Answer a council's request when one comes.</td></tr>
 <tr><td>1 May 2026</td><td>The main rules began, for new tenancies and for tenancies that were already running.</td><td>Follow the eight changes listed below.</td></tr>
-<tr><td>31 May 2026</td><td>The last day, under the government's plan, to give tenants who were already renting the official information sheet about the changes.</td><td>If you have not given it, read <a href="../written-information-for-new-tenants/">written information for tenants</a>.</td></tr>
+<tr><td>31 May 2026</td><td>The last day, under the government's plan, to give tenants who were already renting the official information sheet about the changes.</td><td>If you have not given it, read <a href="../renters-rights-act-information-sheet/">the Information Sheet: who must give it and how</a>.</td></tr>
 <tr><td>15 December 2026</td><td>The landlord register ("Register your rental property") opens, in the West Midlands first, then one region a month.</td><td>Find your region's 3 months on the <a href="../landlord-register/">landlord register page</a> and sign up inside them. £65 a year for each property.</td></tr>
 <tr><td>14 November 2027</td><td>The last region's 3 months end. GOV.UK names 15 November 2027 as the date from which all landlords must be registered.</td><td>Be registered, with every let property on the register.</td></tr>
 <tr><td>2027</td><td>The government's plan says the tenancy changes reach social housing.</td><td>Nothing for a private landlord.</td></tr>
@@ -8673,7 +8777,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"renters-rights-act-summary-for-landlords/", "section-8-notice-form-3a-example/", "section-13-notice-form-4a-example/", "pests-in-rented-home-landlord/", "tenant-in-breathing-space-landlord/", "tenant-abandoned-property-landlord/", "tenant-refusing-access-gas-safety-check/", "belongings-left-by-tenant/", "fit-for-human-habitation-landlord/", "disabled-tenants-reasonable-adjustments/", "data-protection-fee-for-landlords/", "recover-unpaid-rent-money-claim/", "subletting-and-assignment-landlord/", "when-a-tenant-dies-landlord/", "unfair-terms-tenancy-agreement/", "landlord-name-and-address-for-tenants/", "choosing-a-letting-agent/", "overcrowding-rented-home/", "possession-order-court-and-bailiffs/", "landlord-fines-and-banning-orders/", "selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"renters-rights-act-summary-for-landlords/", "section-8-notice-form-3a-example/", "section-13-notice-form-4a-example/", "pests-in-rented-home-landlord/", "tenant-in-breathing-space-landlord/", "tenant-abandoned-property-landlord/", "tenant-refusing-access-gas-safety-check/", "belongings-left-by-tenant/", "fit-for-human-habitation-landlord/", "disabled-tenants-reasonable-adjustments/", "data-protection-fee-for-landlords/", "recover-unpaid-rent-money-claim/", "subletting-and-assignment-landlord/", "when-a-tenant-dies-landlord/", "unfair-terms-tenancy-agreement/", "landlord-name-and-address-for-tenants/", "choosing-a-letting-agent/", "overcrowding-rented-home/", "possession-order-court-and-bailiffs/", "landlord-fines-and-banning-orders/", "selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "renters-rights-act-information-sheet/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

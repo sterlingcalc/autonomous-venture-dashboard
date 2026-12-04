@@ -192,9 +192,31 @@ def count_js(path):
 PAGES = []   # (path, lastmod) for the page list
 
 
+def try_box(up, end=False):
+    """A free practice test offered on a guide page: once in the first screen, once at the end (daily review,
+    4 Dec 2026: guides were read but sent nobody on to a test or the Pass Pack)."""
+    if end:
+        return (f'<div class="trybox"><p><b>Ready to check what you know?</b> Free practice test: 24 questions, the same '
+                f'pass mark as the real test, and every answer explained.</p>'
+                f'<p><a class="btn" data-count="guide-try" href="{up}life-in-the-uk-practice-test-1/">Start free practice test 1</a></p></div>')
+    return (f'<p class="trybox"><b>Free practice test:</b> 24 questions, answers explained, no sign-up. '
+            f'<a data-count="guide-try" href="{up}life-in-the-uk-practice-test-1/">Start free test 1</a></p>')
+
+
+def with_try_boxes(path, body, up, on):
+    """Guide pages only: not the home page, a test, a question page, the Pass Pack or the about page."""
+    if not on or path == "" or 'id="quiz"' in body or path.startswith(("pass-pack", "question/", "about", "privacy")):
+        return body
+    if "</h1>" not in body:
+        return body
+    body = body.replace("</h1>", "</h1>\n" + try_box(up), 1)
+    return body + "\n" + try_box(up, end=True)
+
+
 def page(path, title, desc, body, script="", head="", index=True, not_found=False):
     depth = len([p for p in path.split("/") if p])
     up = BASE if not_found else "../" * depth
+    body = with_try_boxes(path, body, up, index and not not_found)
     if path == "" and not not_found:
         head = SITE_LD + head   # the home page tells search engines the site's name
     url = BASE + path
@@ -272,6 +294,11 @@ def plain_list(qs, up):
     return '<ol class="plain">\n' + "\n".join(rows) + "\n</ol>"
 
 
+def pack_adds():
+    return (f"{PACK['tests']} more full practice tests ({PACK['questions']} more questions, each explained) "
+            f"and printable revision notes ({PACK['notes_pages']} pages) with the dates, people and places to remember.")
+
+
 def pack_box(up, short=False):
     if not ON_SALE:
         return (f'<div class="packbox"><h2>The Pass Pack is coming soon</h2><p>More full practice tests and printable revision notes, for one small payment. '
@@ -346,7 +373,7 @@ def build():
         path = f"life-in-the-uk-practice-test-{t}/"
         nxt = (f"../life-in-the-uk-practice-test-{t + 1}/", f"Practice test {t + 1}") if t < len(tests) else ("../pass-pack/", "More tests in the Pass Pack")
         data = {"id": f"free-{t}", "title": f"Practice test {t}", "pass": PASS_MARK, "minutes": 45, "qs": test_data(qs),
-                "next": {"href": nxt[0], "label": nxt[1]}, "pack": {"href": "../pass-pack/", "on": ON_SALE, "price": PRICE}}
+                "next": {"href": nxt[0], "label": nxt[1]}, "pack": {"href": "../pass-pack/", "on": ON_SALE, "price": PRICE, "adds": pack_adds()}}
         others = " · ".join(f'<a href="../life-in-the-uk-practice-test-{o}/">Test {o}</a>' for o in range(1, len(tests) + 1) if o != t)
         body = f"""<h1>Life in the UK practice test {t}</h1>
 <p class="lead">24 questions, like the real test. You need 18 right answers to pass. Free, with an explanation for every answer.</p>
@@ -374,7 +401,7 @@ def build():
         qs = [x for x in free if x["ch"] == c]
         data = {"id": f"chapter-{c}", "title": f"Chapter {c} questions", "pass": 0, "minutes": 0, "qs": test_data(qs),
                 "next": {"href": "../../life-in-the-uk-practice-test-1/", "label": "Try a full practice test"},
-                "pack": {"href": "../../pass-pack/", "on": ON_SALE, "price": PRICE}}
+                "pack": {"href": "../../pass-pack/", "on": ON_SALE, "price": PRICE, "adds": pack_adds()}}
         nav = " · ".join(f'<a href="../{s2}/">Chapter {c2}</a>' for c2, (s2, _) in CHAPTERS.items() if c2 != c)
         body = f"""<h1>Chapter {c}: {e(t)}</h1>
 <p class="lead">Key facts to remember from chapter {c} of the Life in the UK handbook, and {len(qs)} free practice questions on it.</p>

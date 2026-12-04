@@ -106,7 +106,7 @@
       h += '<div class="row"><button class="btn alt" data-go="again">Try this one again</button>';
       if (T.next) h += '<a class="btn" href="' + esc(T.next.href) + '">' + esc(T.next.label) + '</a>';
       h += '</div>';
-      if (T.pack && T.pack.on) h += '<p class="small">Want more tests like this? <a href="' + esc(T.pack.href) + '">The Pass Pack has more, for ' + esc(T.pack.price) + '</a>.</p>';
+      if (T.pack && T.pack.on) h += '<div class="packbox"><h3>' + (T.pass && score >= T.pass ? 'Passed this one? Make sure it was not luck.' : 'Want more practice before the real test?') + '</h3><p>The free tests on this site are a start. <b>The Pass Pack adds ' + esc(T.pack.adds || 'more full practice tests and printable revision notes') + '</b></p><p><a class="btn" data-count="result-pack" href="' + esc(T.pack.href) + '">See the Pass Pack, ' + esc(T.pack.price) + '</a></p><p class="small">One payment. No subscription.</p></div>';
       if (wrong.length) {
         h += '<h3>The ones to look at again</h3><ol class="review">';
         wrong.forEach(function (k) {

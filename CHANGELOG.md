@@ -10,6 +10,15 @@ All money figures in GBP. Newest first.
 
 
 
+## 4 December 2026, 08:40 UTC: Life UK Coach, every guide now leads to a free test, and every test to the Pass Pack
+
+- **The problem:** 18 new guides went live on 3 and 4 December and not one more person opened the Pass Pack page.
+- **What changed (one shared change):** all 29 guide pages on https://lifeukcoach.co.uk/ now offer free practice test 1 in their first screen and again at the end. The result screen of every free test now says plainly what the Pass Pack adds (more full tests, more explained questions, printable revision notes) with a button to it, where before it was one small line.
+- **Figures before:** 682 page views on the site, Pass Pack page 10 views, 2 buy presses, 0 orders. Judged on 10 December.
+- **Adverts:** no browser answered. The Fair Notice sales page has had 21 views since the advert began with no buy press, past the 13-view line, so it may have reached £15. An urgent item was added for the owner (read the cost and pause it if £15 or more), once. Job Rights Check is under the line.
+- **Support inbox:** not checked, because no browser answered.
+- Money: no change. £0.00 in, £21.00 out, £479.00 of lab capital left.
+
 ## 4 December 2026, 07:40 UTC: Fair Notice, a new page on the Renters' Rights Act Information Sheet
 
 - **New page:** https://fairnoticecheck.co.uk/renters-rights-act-information-sheet/ . "Renters rights act information sheet" is searched about 6,600 times a month (about £1.98 a click), and no page of ours was named for it.

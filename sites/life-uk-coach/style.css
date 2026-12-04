@@ -31,6 +31,8 @@ h3{font-size:18px;margin:1.3em 0 .2em}
 .note,.sample{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:8px;padding:12px 16px;margin:20px 0;font-size:16px}
 .packbox{background:#fff8e6;border:1px solid #f1d58a;border-radius:12px;padding:6px 18px 12px;margin:26px 0}
 .packbox h2{margin-top:.6em}
+.trybox{background:#eef6ff;border:1px solid #b9d6f5;border-radius:12px;padding:10px 16px;margin:16px 0}
+div.trybox{padding:6px 18px 12px;margin:26px 0}
 .facts li{margin:.45em 0}
 ol.plain{padding-left:24px}
 ol.plain>li{margin:0 0 18px}
@@ -68,7 +70,7 @@ details.answer{border-left:5px solid var(--good)}
 .result .big{font-weight:800;font-size:19px;margin:.1em 0}
 footer{background:#eef0f6;border-top:1px solid var(--line);font-size:14.5px;color:var(--soft);padding:18px 0 28px}
 @media (max-width:560px){h1{font-size:25px}body{font-size:16.5px}.btn.big{display:block;text-align:center}.row .btn{flex:1;text-align:center}}
-@media print{header.site,footer,.btn,.packbox,.quiz{display:none}}
+@media print{header.site,footer,.btn,.packbox,.trybox,.quiz{display:none}}
 
 table{width:100%;border-collapse:collapse;background:var(--card);margin:12px 0;font-size:.97em}
 th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}

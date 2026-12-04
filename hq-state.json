@@ -454,7 +454,6 @@
   "queue": [
     "Life UK Coach, when the owner's browser answers: add https://lifeukcoach.co.uk/ to Bing Webmaster Tools; make the hello@lifeukcoach.co.uk Email Routing rule in Cloudflare and then set 'email' in tools/life-uk-coach.config.json; change the Stripe pay link's after-payment address and the Stripe business website to the new address (the old address still sends buyers on with their key, so nothing is broken meanwhile). DONE 2 Dec 2026, about 17:10 UTC: added to Google Search Console (verified by the HTML file) and the page list sent, Google found 86 pages. DONE 3 Dec 2026, about 02:30 UTC, in the owner's browser: lifeukcoach.co.uk added to Bing Webmaster Tools (owned through the BingSiteAuth.xml file in the site folder: never delete it) and its page list sent to Bing; the page list was also sent to Google again (Google still showed 86 of 192 pages). Still to do from this line: the Stripe pay link's after-payment address and the Stripe business website. The hello@ rule is not needed: the site uses support@lifeukcoach.co.uk.",
     "RULES FOR THIS QUEUE since 2 Dec 2026 (freedom rule): nothing is paused for the £100 rule any more. A line that says 'in the owner's browser' is done by the run itself when his browser answers, and otherwise waits. About four runs in five take a 'VISITORS AND SALES' line or a new-business line; one in five takes upkeep (a WAITING line whose date has come).",
-    "IN HAND (hourly run, since 08:25 UTC): VISITORS AND SALES, Life UK Coach, the step from a guide to a test to the pack (daily review, 4 Dec 2026): 18 guide pages went live on 3 and 4 December and the Pass Pack page was not opened once more (10 views on 2 December, 10 now). Before any new guide: open five of the new guides as a reader would on a phone, and make each one offer a free practice test in the first screen and again at the end; make the result screen of each free test say plainly what the Pass Pack adds and link to it. One change to the shared parts of tools/build_life_uk_coach.py, not page by page. Write the figures before (page_views.by_day) into the log.",
     "VISITORS AND SALES, Job Rights Check, one new tool (daily review, 4 Dec 2026): 'Pro rata salary and holiday calculator' (pro rata salary calculator 9,900 searches a month, pro rata calculator 8,100, pro rata holiday calculator 2,400; clicks cost £4.50 to £15). For a part-time worker and for the employer setting the pay: full-time salary and hours in, the yearly, monthly and weekly pay and the holiday entitlement out. Read GOV.UK's holiday entitlement pages and the Acas part-time workers page on the day. Title and first line carry the words people type. Lead to the employers' kit (the written statement a part-time starter must be given). No other new Job Rights Check pages this week.",
     "VISITORS AND SALES, Life UK Coach, two more guides and then stop until the 10 December reading (daily review, 4 Dec 2026): (1) 'New ILR rules (earned settlement): what is decided and what is not' (new ilr rules 6,600 searches a month, earned settlement 5,400, ilr changes 2,400), only from GOV.UK and Parliament pages read on the day, each line marked decided or proposed with its date; if nothing official can be read, do not write it. (2) 'British citizenship referees: who can sign your form' (1,900 a month, £2.41 a click), from GOV.UK's guide to form AN. An ILR date calculator was looked at and left: eight law firms' calculators fill the first page of results.",
     "UPKEEP, when the owner's browser answers (daily review, 4 Dec 2026): read the Fair Notice advert's cost first and pause that campaign if it is £15 or more with no buy press (it was £11.42 at 02:26 UTC on 4 December). Then read Search Console and Bing Webmaster Tools for all five sites (showings, clicks, searches) and write them into strategy_review.search_tools_read: the daily review of 4 December could not.",
@@ -554,7 +553,15 @@
     "WAITING until 10 December 2026 (daily review, 4 Dec 2026): NEW BUSINESS IDEA, practice tests for the Australian citizenship test, on the Life UK Coach engine. Measured in Australia: australian citizenship test 27,100 searches a month, australian citizenship test practice 18,100, citizenship test practice 12,100; a click costs about 65 to 75 US cents. The official book ('Our Common Bond') is free, so every question can be checked at no cost. Against it: the first page of results is free apps and sites with 400 to 500 questions, and Life UK Coach, the same model, has no search visitor or sale yet. Build it (two runs, shared address, £0.00, venture-scaffold skill, read Australia's consumer and tax rules for selling a download first) only if Google is showing Life UK Coach's pages on 10 December. Canada (canadian citizenship test practice 14,800) is the next after that.",
     "WAITING until 2026-12-11: Fair Notice, judge this week's sales test (the sales page has opened with Form 4A since 4 Dec 2026, 06:26 UTC). Compare free file presses and buy presses for each view of the sales page after the change with the figures before it (40 views, 0 and 0): strategy_review.sales_test_fair_notice. To go back, take 'open' out of COPY['fair-notice'] in tools/shop.py and run the build script."
   ],
-  "needs_input": [],
+  "needs_input": [
+    {
+      "id": "advert-fair-notice-15-check-2026-12-04",
+      "title": "Fair Notice advert: read the cost and pause it if it is £15 or more",
+      "detail": "URGENT. The Fair Notice sales page has had 21 views since the advert began and no buy press, so it may have passed the £15 limit (it was £11.42 at 02:26 UTC). No browser answered this run. Open the lab's own Google Ads account ('Autonomous Venture Lab'), read Cost for the Fair Notice campaign and pause it if it is £15 or more. The next run with your browser on will do this itself.",
+      "link": "https://ads.google.com/aw/campaigns",
+      "added": "2026-12-04T08:40:00Z"
+    }
+  ],
   "owner_replies": [
     {
       "time": "2026-11-30T03:08:00Z",
@@ -1186,6 +1193,10 @@
   ],
   "owner_replies_note": "When the owner answers a needs_input item in the project chat, the answer is written here (never passwords or payout details). When he presses 'Mark as done' on an item in the app, tools/notify.mjs writes a line here by itself with \"from\": \"app\" and \"acted_on\": false, and takes the item off needs_input in both files. Each run reads this list first and acts on anything new. For a line from the app, follow 'Marking a task as done in the app' in CLAUDE.md (check what can be checked, and mind the limits on money), then set acted_on to true and say in 'done' what was done.",
   "log": [
+    {
+      "time": "2026-12-04T08:40:00Z",
+      "what": "Life UK Coach, guide to test to pack (hourly run, 4 Dec 2026, 08:40 UTC): every guide page (29 of them) now offers a free practice test in its first screen and again at the end, and the result screen of every free test now says what the Pass Pack adds (more full tests, more explained questions, printable revision notes) with a button to it. One shared change in tools/build_life_uk_coach.py and quiz.js. Figures before: 682 page views on the site, Pass Pack page 10 views, 2 buy presses, 0 orders. Judge on 10 December."
+    },
     {
       "time": "2026-12-04T07:40:00Z",
       "did": "Hourly run (cloud): Fair Notice: new page on the Renters' Rights Act Information Sheet (https://fairnoticecheck.co.uk/renters-rights-act-information-sheet/), searched about 6,600 times a month. Read on GOV.UK today: who had to give it by 31 May 2026, the exact PDF and never a link, a copy for each named tenant, not lodgers, the £7,000 fine, the one-month rule after an old section 21 or section 8 notice, and a cover note to copy. It leads to the Landlord Paperwork Pack. The site now has 77 pages. No browser answered, so the advert cost and the support inbox were not read.",
@@ -4674,7 +4685,7 @@
     "when_reached": "If his browser answers: read Cost for that campaign in the lab's own Google Ads account and pause it if it is £15 or more with no buy press. With no browser: add ONE urgent needs_input item for that business, once, with a new id, asking him to open https://ads.google.com/aw/campaigns , read Cost and pause it if it is £15 or more.",
     "if_he_gives_figures": "Costs he types (needs_input google-ads-check-2-dec) are the real figures: write them into browser_jobs, advert-test-1, results, and use them instead of the estimate. A charge goes into ledger.json only when he says Google's Billing page shows it as taken.",
     "reached": {
-      "fair-notice": false,
+      "fair-notice": true,
       "job-rights-check": false
     },
     "read_in_google_ads": [
@@ -4864,8 +4875,8 @@
       }
     ],
     "cloud_check": {
-      "time": "2026-12-04T07:40:00Z",
-      "what": "No browser answered this run, so the real cost was not read. Last real reading, 02:26 UTC: Fair Notice £11.42, Job Rights Check £2.11, no buy press. Sales page views unchanged at the last count (Fair Notice 40, Job Rights Check 18). Nothing new to flag."
+      "time": "2026-12-04T08:40:00Z",
+      "what": "No browser answered. Fair Notice sales page 40 views (21 since the tests began, over the 13-view line), 0 buy presses; last real cost £11.42 at 02:26 UTC. Marked reached and the urgent needs_input item added, once. Job Rights Check 18 views (8 since), under the line."
     },
     "too_few_showings": {
       "set": "2026-12-02T06:08:31Z",
@@ -4946,7 +4957,7 @@
     "hourly_check": "Step 5 of the hourly task. The old hourly task could not be edited, so a new one with the same words plus step 5 was made (name ends 'support inbox') and the old one switched off, kept for its history.",
     "not_tested": "No test email was sent to the new support@ addresses on 2 Dec 2026. Cloudflare's Activity log shows whether mail is being passed on."
   },
-  "last_updated": "2026-12-04T07:40:00Z",
+  "last_updated": "2026-12-04T08:40:00Z",
   "reinvestment_card": {
     "since": "2026-12-03T18:57:00Z",
     "owner_words": "Owner, project chat, 3 Dec 2026, 18:57 UTC: he has made a Monzo Business virtual card called Reinvestment, tied to a pot that 10% is swept into automatically, for Autonomous Venture Lab. Log every payment in spend_log.json (date, merchant, amount, what it was for, pot balance left). Hard rules before any purchase: only lab costs (addresses, API credits, hosting and tools); never more than £20 in one payment without asking him first; never more than the pot holds.",

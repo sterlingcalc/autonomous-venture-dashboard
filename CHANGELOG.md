@@ -10,6 +10,10 @@ All money figures in GBP. Newest first.
 
 
 
+## 2026-12-04 19:22 UTC (hourly run)
+
+- Checked the money (ledger agrees, no sales yet) and the health checks (no faults open). No browser answered, so the support inbox and the advert cost were not read. No new page this run.
+
 ## 4 December 2026, hourly run
 
 - Money checked against the ledger: no change, nothing spent.

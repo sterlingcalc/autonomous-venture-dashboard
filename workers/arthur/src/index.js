@@ -178,6 +178,21 @@ async function readVentures(env) {
   } catch (e) { return []; }
 }
 
+// What the lab is doing, from the dashboard file: so Arthur can answer "what's next?" (owner, 4 Dec 2026).
+export async function readLab(env) {
+  try {
+    const res = await fetch("https://raw.githubusercontent.com/" + env.REPO + "/main/data.json", { cf: { cacheTtl: 120 } });
+    const d = await res.json();
+    const clip = (t) => String(t || "").replace(/\s+/g, " ").slice(0, 220);
+    const q = (d.queue || []).slice(0, 6).map((x) => "- " + clip(typeof x === "string" ? x : x.text || x.title)).join("\n");
+    const done = (d.completed_today || []).slice(0, 5).map((x) => "- " + clip(typeof x === "string" ? x : x.text)).join("\n");
+    return "The lab's own work (from the dashboard, updated " + clip(d.last_updated) + "):\nWorking on now: " + clip(d.working_on_now) +
+      "\nUp next, in order:\n" + (q || "- nothing queued") + "\nFinished most recently:\n" + (done || "- nothing yet") +
+      "\nTotal profit so far: £" + Number(d.total_profit_gbp || 0).toFixed(2) +
+      "\nWhen he asks what is next or what you are doing, answer from this list, not only from the matters waiting for him.";
+  } catch (e) { return ""; }
+}
+
 async function mintPass(env) {
   const now = Date.now();
   const res = await fetch("https://generativelanguage.googleapis.com/v1beta/auth_tokens", {
@@ -362,8 +377,8 @@ export default {
         const history = msgs.filter((m) => m && (m.role === "user" || m.role === "arthur") && typeof m.text === "string" && m.text.trim())
           .map((m) => ({ role: m.role === "user" ? "user" : "model", parts: [{ text: m.text.slice(0, 2000) }] }));
         if (!history.length || history[history.length - 1].role !== "user") return json({ error: "Say something first." }, 400, origin);
-        const [inbox, ventures] = await Promise.all([readInbox(env).catch(() => []), readVentures(env)]);
-        const system = briefing({ inbox, ventures, now: new Date().toISOString().slice(0, 16).replace("T", " ") }) + "\n\n" + chatRules();
+        const [inbox, ventures, lab] = await Promise.all([readInbox(env).catch(() => []), readVentures(env), readLab(env)]);
+        const system = briefing({ inbox, ventures, now: new Date().toISOString().slice(0, 16).replace("T", " ") }) + "\n\n" + lab + "\n\n" + chatRules();
         const out = await converse(env, { system, history, inbox, by: "app", tools: CHAT_TOOLS });
         return json({ reply: out.words || "Sorry, I have nothing useful to add.", cleared: out.cleared }, 200, origin);
       }
@@ -517,9 +532,9 @@ export class ArthurCall {
   async onMessage(ws, raw, focus) {
     let m; try { m = JSON.parse(raw); } catch (e) { return; }
     if (m.type === "setup") {
-      const [inbox, ventures] = await Promise.all([readInbox(this.env).catch(() => []), readVentures(this.env)]);
+      const [inbox, ventures, lab] = await Promise.all([readInbox(this.env).catch(() => []), readVentures(this.env), readLab(this.env)]);
       this.inbox = inbox;
-      this.system = briefing({ inbox, ventures, now: new Date().toISOString().slice(0, 16).replace("T", " ") }) + "\n\n" + phoneRules() +
+      this.system = briefing({ inbox, ventures, now: new Date().toISOString().slice(0, 16).replace("T", " ") }) + "\n\n" + lab + "\n\n" + phoneRules() +
         (focus ? "\n\nThis call is about issue " + focus + ": start with it." : "");
       this.history = [];
       return;

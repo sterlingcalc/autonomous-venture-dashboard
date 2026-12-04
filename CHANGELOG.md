@@ -7,6 +7,11 @@ All money figures in GBP. Newest first.
 
 
 
+
+## 4 Dec 2026, 03:30 UTC: Arthur knows the lab's to-do list
+
+- Asked "what's next on your to-do list?", Arthur only knew about matters waiting for you, so he said he was "keeping watch". He now reads the dashboard's working-on, up-next and finished lists, in chats and calls.
+
 ## 4 Dec 2026, 03:25 UTC: Arthur's chat finds a working Google model by itself
 
 - Google no longer serves the model Arthur's chat asked for (it answered "404, NOT_FOUND"). The server now uses Google's latest Flash model and, if a model is ever retired again, looks up Google's list, picks a current one and keeps it.

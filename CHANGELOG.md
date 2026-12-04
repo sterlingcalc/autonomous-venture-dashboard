@@ -10,6 +10,16 @@ All money figures in GBP. Newest first.
 
 
 
+## 4 December 2026, 04:25 UTC: Life UK Coach, a new page on indefinite leave to remain
+
+- **New page:** https://lifeukcoach.co.uk/indefinite-leave-to-remain/ . "Indefinite leave to remain" is searched about 49,500 times a month, the most searched phrase on the measured list (a click on an advert for it costs about £3.14). The page says what it means, what you can do with it (work, study, healthcare, children born here), the ways to get it, how it ends after 2 years abroad or is taken away, how to prove it now that the cards have gone digital, and how it differs from citizenship.
+- **Why it leads to a sale:** most adults on the main routes must pass the Life in the UK test first, so the first button opens a free practice test and the Pass Pack box sits under that part.
+- **Checked on the day:** GOV.UK's main page on indefinite leave to remain and the Home Office's guidance on rights and status (last updated 8 June 2026). Neither gives a fee, a waiting time or an answer on voting, and the page says so.
+- The home page, the ILR requirements page and the page on the test for ILR link to it, and it is in the page list. The site has 286 pages. Links and the phone-width check pass.
+- **Adverts:** the owner's browser did not answer this run, so the real cost was not read again. The last reading, at 02:26 UTC, was £13.53 in all (Fair Notice £11.42), under the £15 line, with no buy press. Nothing to pause.
+- **Support inbox:** not checked, because no browser answered.
+- Money: no change. £0.00 in, £21.00 out, £479.00 of lab capital left.
+
 ## 4 Dec 2026, 04:10 UTC: Arthur switched to a quick Google model
 
 - Timed every Google model from GitHub: the one Arthur used ("flash latest") was overloaded and often gave no answer in 30 seconds. Arthur now uses Gemini 3.1 Flash-Lite, which answered in under half a second, and moves to the next quick model if one is busy.

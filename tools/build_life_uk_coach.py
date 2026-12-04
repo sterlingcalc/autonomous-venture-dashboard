@@ -334,7 +334,7 @@ def build():
 <li><b>Book only on GOV.UK.</b> It is the only official booking service. <a href="{GOV}" rel="noopener">Book the Life in the UK test on GOV.UK</a>.</li>
 <li><b>You are only tested on the official handbook.</b> Read it. Practice tests like ours help you check what you remember, but they do not replace the book.</li>
 </ul>
-<p><a href="british-citizenship-test/">The British citizenship test, in short</a> · <a href="british-citizenship-ceremony/">The citizenship ceremony</a> · <a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="life-in-the-uk-test-online/">Can you take the test online?</a> · <a href="life-in-the-uk-test-book/">Which book you need</a> · <a href="life-in-the-uk-test-fee/">The test fee: £50, retakes and refunds</a> · <a href="ilr-fee/">The ILR fee: £3,226 each</a> · <a href="ilr-requirements/">ILR requirements, route by route</a> · <a href="british-citizenship-cost/">What British citizenship costs in total</a> · <a href="british-citizenship-requirements/">British citizenship requirements, the full list</a> · <a href="british-citizenship-by-marriage/">British citizenship by marriage</a> · <a href="british-citizenship-application/">How to apply for British citizenship</a> · <a href="english-test-for-british-citizenship/">The English test for citizenship and ILR</a> · <a href="dual-citizenship-uk/">Dual citizenship: is it allowed?</a> · <a href="who-needs-to-take-the-life-in-the-uk-test/">Who needs the test, and who does not</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="life-in-the-uk-test-pass-mark/">Pass mark and number of questions</a> · <a href="life-in-the-uk-test-result/">Your result, and how long a pass lasts</a> · <a href="life-in-the-uk-test-for-ilr/">The test for indefinite leave to remain (ILR)</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="life-in-the-uk-test-centres/">Test centres: how to find and choose one</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
+<p><a href="british-citizenship-test/">The British citizenship test, in short</a> · <a href="british-citizenship-ceremony/">The citizenship ceremony</a> · <a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="life-in-the-uk-test-online/">Can you take the test online?</a> · <a href="life-in-the-uk-test-book/">Which book you need</a> · <a href="life-in-the-uk-test-fee/">The test fee: £50, retakes and refunds</a> · <a href="indefinite-leave-to-remain/">Indefinite leave to remain (ILR), explained</a> · <a href="ilr-fee/">The ILR fee: £3,226 each</a> · <a href="ilr-requirements/">ILR requirements, route by route</a> · <a href="british-citizenship-cost/">What British citizenship costs in total</a> · <a href="british-citizenship-requirements/">British citizenship requirements, the full list</a> · <a href="british-citizenship-by-marriage/">British citizenship by marriage</a> · <a href="british-citizenship-application/">How to apply for British citizenship</a> · <a href="english-test-for-british-citizenship/">The English test for citizenship and ILR</a> · <a href="dual-citizenship-uk/">Dual citizenship: is it allowed?</a> · <a href="who-needs-to-take-the-life-in-the-uk-test/">Who needs the test, and who does not</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="life-in-the-uk-test-pass-mark/">Pass mark and number of questions</a> · <a href="life-in-the-uk-test-result/">Your result, and how long a pass lasts</a> · <a href="life-in-the-uk-test-for-ilr/">The test for indefinite leave to remain (ILR)</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="life-in-the-uk-test-centres/">Test centres: how to find and choose one</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
 <h2>Common questions</h2>
 """ + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in faq)
     page("", "Life in the UK Test Practice 2027: free tests with explanations | Life UK Coach",
@@ -1353,6 +1353,7 @@ def build():
 <p class="note"><b>The short answer.</b> Settlement is also called indefinite leave to remain, or ILR. If your kind of settlement application needs the test and you are 18 to 64, you take it once: 24 questions, 45 minutes, 75% to pass, £50. You do not take it again when you apply to become a citizen.</p>
 <p>The fee to apply is separate from the test: <a href="../ilr-fee/">the ILR fee, £3,226 for each person</a>.</p>
 <p>The test is one requirement among several: <a href="../ilr-requirements/">ILR requirements, route by route</a>.</p>
+<p>New to the words? <a href="../indefinite-leave-to-remain/">Indefinite leave to remain: what it is and what it gives you</a>.</p>
 <p class="small">This page is general information, not immigration advice. The rules for your own application are in the guidance for the form you use.</p>
 <h2>What GOV.UK says</h2>
 <p>GOV.UK's guide to the test says: "You may need to take the test as part of your application for British citizenship or settlement in the UK."</p>
@@ -2169,7 +2170,7 @@ def build():
 </ul>
 <h2>Common questions</h2>
 """ + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in ilrreq_faq) + f"""
-<p><a href="../ilr-fee/">The ILR fee: £3,226 each</a> · <a href="../life-in-the-uk-test-for-ilr/">The Life in the UK test for ILR</a> · <a href="../british-citizenship-requirements/">British citizenship requirements</a></p>
+<p><a href="../indefinite-leave-to-remain/">Indefinite leave to remain, explained</a> · <a href="../ilr-fee/">The ILR fee: £3,226 each</a> · <a href="../life-in-the-uk-test-for-ilr/">The Life in the UK test for ILR</a> · <a href="../british-citizenship-requirements/">British citizenship requirements</a></p>
 <h2 id="sources">Official pages this guide is based on</h2>
 <p>Read on {REQ_DAY}.</p>
 <ul>
@@ -2394,6 +2395,104 @@ def build():
 </ul>"""
     page("british-citizenship-application/", "British Citizenship Application: how to apply, the fee and how long it takes | Life UK Coach",
          "How to apply for British citizenship in 7 steps, in GOV.UK's own words: form AN online, £1,839, fingerprints and photo, and a decision usually within 6 months.", body, head=app_head)
+
+    # ----- Indefinite leave to remain: what it is and what it gives you (added 4 Dec 2026; 'indefinite leave to remain' is searched 49,500 times a month; two GOV.UK pages read that day) -----
+    ILRM_DAY = "4 December 2026"
+    ILRM_RIGHTS = "https://www.gov.uk/guidance/indefinite-leave-to-remain-in-the-uk-your-rights-and-status"
+    ilrm_faq = [
+        ("What is indefinite leave to remain?", f"GOV.UK says: \"Indefinite leave to remain is how you settle in the UK. It's also called 'settlement'. It gives you the right to live, work and study here for as long as you like, and apply for benefits if you're eligible. You can use it to apply for British citizenship.\" Read on {ILRM_DAY}."),
+        ("Is indefinite leave to remain the same as British citizenship?", "No. Indefinite leave to remain is permission to stay with no time limit. Citizenship is a separate application that comes later: GOV.UK says \"you must usually have been living in the UK for at least 12 months after being granted indefinite leave\"."),
+        ("Can you lose indefinite leave to remain?", "Yes. GOV.UK says it will lapse \"if you stay outside the UK for 2 or more years\" at a time. It can also be taken away if you are deported, or if you \"obtained leave by deception\"."),
+        ("How long does it take to get indefinite leave to remain?", "It depends on your route. GOV.UK says that if you work in the UK \"You must usually have lived and worked in the UK for 5 years.\" Long residence is for people who have \"been living here for 10 years or more\"."),
+        ("Do you need the Life in the UK test for indefinite leave to remain?", "On the main routes, most adults do. GOV.UK's pages for workers and for family say: \"If you're 18 to 64 you'll need to book and pass the Life in the UK Test.\""),
+        ("Can you work with indefinite leave to remain?", "Yes. GOV.UK says: \"You are free to work in the UK in any business, profession or employment, including self-employment.\""),
+    ]
+    ilrm_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+               "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in ilrm_faq]}
+    ilrm_head = '<script type="application/ld+json">' + json.dumps(ilrm_ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+    body = f"""<h1>Indefinite leave to remain (ILR): what it is, what it gives you and how to get it</h1>
+<p class="lead">Indefinite leave to remain is permission to live in the UK with no time limit. This page sets out what it means, the ways to get it, what you can do once you have it and how it can be lost, in GOV.UK's own words. Read on GOV.UK on {ILRM_DAY}.</p>
+<p class="note"><b>The short answer.</b> GOV.UK says: "Indefinite leave to remain is how you settle in the UK. It's also called 'settlement'." It lets you <b>live, work and study here for as long as you like</b>. Workers usually need <b>5 years</b> in the UK, partners on a family visa 5 or 10, and long residence <b>10 years</b>. On the main routes most adults must <b>pass the Life in the UK test</b> first. It is not citizenship, and it <b>ends by itself if you stay outside the UK for 2 years or more</b>.</p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Try a free Life in the UK test</a></p>
+<p class="small">This page is general information, not immigration advice. We are not the government and you cannot apply through this site. Your own case may differ: read GOV.UK's page for your own route, or ask a registered immigration adviser, before you apply.</p>
+<h2>What indefinite leave to remain means</h2>
+<p>GOV.UK's guidance on your rights says: "If you have ILR or ILE there is no longer any time limit on your ability to stay in the UK." And: "If you have ILR or ILE and your home is in the UK you are regarded as settled in the UK."</p>
+<p>ILR is short for indefinite leave to remain. ILE is indefinite leave to enter. "Settlement" is another word for the same thing.</p>
+<p>If you or a family member are an EU, EEA or Swiss citizen, GOV.UK says you may be able to apply for settled status under the EU Settlement Scheme instead. That is a separate scheme, and this page does not cover it.</p>
+<h2>What you can do with it</h2>
+<div class="scroll"><table>
+<tr><th>What</th><th>What GOV.UK says</th></tr>
+<tr><td><b>Staying</b></td><td>No time limit on your stay.</td></tr>
+<tr><td><b>Work</b></td><td>"You are free to work in the UK in any business, profession or employment, including self-employment."</td></tr>
+<tr><td><b>Study</b></td><td>"You are free to study in the UK."</td></tr>
+<tr><td><b>Healthcare</b></td><td>"Generally, healthcare is available free to a person who is settled in the UK."</td></tr>
+<tr><td><b>Benefits</b></td><td>You can apply for benefits if you are eligible. Each benefit has rules of its own.</td></tr>
+<tr><td><b>Children born here</b></td><td>"If you have a child in the UK while you are settled here they will normally be a British citizen automatically at birth."</td></tr>
+<tr><td><b>Family</b></td><td>"Family members who are not British citizens may be able to join you in the UK."</td></tr>
+<tr><td><b>Citizenship</b></td><td>You can use it to apply for British citizenship, usually after 12 months.</td></tr>
+</table></div>
+<p>On voting, GOV.UK's guidance gives no yes or no: it points to its page on who can vote in each kind of election. So we give no answer here either.</p>
+<h2>The ways to get it</h2>
+<p>GOV.UK says: "There are different ways to apply for indefinite leave to remain based on your circumstances."</p>
+<div class="scroll"><table>
+<tr><th>Your situation</th><th>What GOV.UK says</th></tr>
+<tr><td><b>You work in the UK</b></td><td>"You must usually have lived and worked in the UK for 5 years." It can be 2 or 3 years with a tier 1 visa, and 3 years with an Innovator Founder or Global Talent visa. You may also need to meet salary or financial requirements.</td></tr>
+<tr><td><b>You have family in the UK</b></td><td>You may be able to apply if you have a partner, parent, child or other relative settled in the UK, as a British citizen or a person with indefinite leave to remain.</td></tr>
+<tr><td><b>You have lived here for 10 years</b></td><td>You may be able to apply if you have been living here for 10 years or more. This is called long residence.</td></tr>
+<tr><td><b>UK Ancestry visa</b></td><td>You can apply if you have been living in the UK for 5 years on that visa.</td></tr>
+<tr><td><b>British National (Overseas) visa</b></td><td>You can apply if you have that visa and have been living in the UK for 5 years.</td></tr>
+<tr><td><b>Other ways</b></td><td>Refugees and people with humanitarian protection or Discretionary Leave, people returning to the UK who had indefinite leave before, people who served in the armed forces, and people with permission to stay as a stateless person.</td></tr>
+</table></div>
+<p>GOV.UK also has other ways to apply if your partner has died, or if your relationship ended because of domestic violence.</p>
+<p>The rules for the three most common routes, side by side: <a href="../ilr-requirements/">ILR requirements, route by route</a>. What it costs: <a href="../ilr-fee/">the ILR fee, £3,226 for each person</a>.</p>
+<h2>The Life in the UK test comes first</h2>
+<p>On the work and family routes GOV.UK says: "If you're 18 to 64 you'll need to book and pass the Life in the UK Test." It is 24 questions in 45 minutes, you need 75% to pass, and it costs £50 each time you book. The years cannot be hurried, but the test can be done early, and the same pass counts again if you apply for citizenship later. <a href="../life-in-the-uk-test-for-ilr/">The test for indefinite leave to remain</a>.</p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Take a free practice test now</a></p>
+{pack_box("../")}
+<h2>How you can lose it</h2>
+<ul>
+<li><b>Time abroad.</b> "If you stay outside the UK, Ireland or the Crown Dependencies (Isle of Man, Guernsey and Jersey), for 2 or more years at a time your ILE or ILR will automatically end."</li>
+<li><b>If that happens.</b> GOV.UK says you will need to apply for entry clearance as a returning resident before coming back to live in the UK.</li>
+<li><b>Deportation.</b> "If you are deported from the UK your indefinite leave will be invalidated."</li>
+<li><b>Revoked.</b> It can also be taken away if you are liable to deportation but cannot be removed for legal reasons, if you "obtained leave by deception", or if you were granted leave as a refugee and cease to be a refugee.</li>
+</ul>
+<p>Settled status under the EU Settlement Scheme has longer limits: 5 or more years outside, or 4 years in a row for a Swiss citizen and their family members.</p>
+<h2>Proving that you have it</h2>
+<ul>
+<li><b>It is now a digital record.</b> GOV.UK says physical documents, such as biometric residence permits (BRPs) and vignette stickers, are being replaced with a digital record of your immigration status, known as an eVisa.</li>
+<li><b>Your old card.</b> "All BRPs are now expired. You can use it for 24 months after the expiry date printed on your card or until 31 December 2026, whichever comes first." GOV.UK says to keep the expired card, "as it may help with future applications to stay in the UK".</li>
+<li><b>You must set it up.</b> If your permission lasts longer than the date on your card, you need to create an account to get an eVisa. "Access to your eVisa will not be automatically set up."</li>
+<li><b>No document at all?</b> If you believe you have indefinite leave but have nothing to prove it, GOV.UK says you can make a "no time limit (NTL) application" for confirmation of your status as an eVisa. This also covers a lost, stolen or expired passport that held your status.</li>
+<li><b>Before you travel.</b> Check that your eVisa is linked to your current passport, and get a share code: "Your carrier may ask for it. A share code is valid for 90 days."</li>
+</ul>
+<h2>Indefinite leave to remain and British citizenship</h2>
+<div class="scroll"><table>
+<tr><th></th><th>Indefinite leave to remain</th><th>British citizenship</th></tr>
+<tr><td><b>What it is</b></td><td>Permission to stay with no time limit</td><td>Being British</td></tr>
+<tr><td><b>Long stays abroad</b></td><td>Ends after 2 or more years outside the UK at a time</td><td>GOV.UK's pages on indefinite leave do not set a limit for citizens</td></tr>
+<tr><td><b>When</b></td><td>Usually after 5 or 10 years in the UK</td><td>Usually at least 12 months after indefinite leave</td></tr>
+<tr><td><b>Life in the UK test</b></td><td>Needed by most adults on the main routes</td><td>Needed, and a pass for ILR counts again</td></tr>
+</table></div>
+<p>GOV.UK says: "To apply for citizenship, you must usually have been living in the UK for at least 12 months after being granted indefinite leave. There are also other requirements." <a href="../british-citizenship-requirements/">British citizenship requirements, the full list</a> · <a href="../british-citizenship-application/">How to apply for British citizenship</a></p>
+<h2>What the pages do not say</h2>
+<ul>
+<li>The two pages we read on {ILRM_DAY} carried no notice of a change to how long it takes to settle. That is not a promise that none is coming: read your route's page again close to the day you apply.</li>
+<li>They do not say whether a person with indefinite leave can vote: GOV.UK points to a separate page, which we did not read.</li>
+<li>They give no fee, no waiting time for a decision and no list of documents. The fee on this page comes from GOV.UK's pages for each route, read for our fee page.</li>
+<li>We did not read the pages for every route in the table above, only the list of routes.</li>
+</ul>
+<h2>Common questions</h2>
+""" + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in ilrm_faq) + f"""
+<p><a href="../ilr-requirements/">ILR requirements, route by route</a> · <a href="../ilr-fee/">The ILR fee: £3,226 each</a> · <a href="../life-in-the-uk-test-for-ilr/">The Life in the UK test for ILR</a> · <a href="../english-test-for-british-citizenship/">The English test for citizenship and ILR</a></p>
+<h2 id="sources">Official pages this guide is based on</h2>
+<p>Read on {ILRM_DAY}.</p>
+<ul>
+<li><a href="{ILR_GOV}" rel="noopener">Check if you can get indefinite leave to remain, GOV.UK</a> (what it is and the ways to apply)</li>
+<li><a href="{ILRM_RIGHTS}" rel="noopener">Indefinite leave to remain in the UK: your rights and status, GOV.UK</a> (last updated by the Home Office on 8 June 2026)</li>
+<li><a href="{FEE_WORK}" rel="noopener">Indefinite leave to remain if you have a Skilled Worker, Health and Care Worker, T2 or Tier 2 visa, GOV.UK</a> (for the line on the Life in the UK test and the fee, read earlier on the same day for our page on ILR requirements)</li>
+</ul>"""
+    page("indefinite-leave-to-remain/", "Indefinite Leave to Remain (ILR): what it is, your rights and how to get it | Life UK Coach",
+         "Indefinite leave to remain in GOV.UK's own words: what it means, what you can do with it, the ways to get it, how it can be lost and how it differs from citizenship.", body, head=ilrm_head)
 
     # ----- Guide: can you take the test online? (added 4 Dec 2026) -----
     ONL_DAY = "4 December 2026"

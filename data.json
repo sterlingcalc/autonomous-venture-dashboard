@@ -1,10 +1,14 @@
 {
   "ui_version": 41,
-  "last_updated": "2026-12-04T04:25:00Z",
+  "last_updated": "2026-12-04T05:45:00Z",
   "total_profit_gbp": -21,
   "active_streams": 0,
   "working_on_now": "Next: Venue Duty Check: look up an address of its own ('martyn's law' has 22,200 searches a month); you will be asked to pay about £4.20 if the name is free",
   "completed_today": [
+    {
+      "text": "Life UK Coach: new page 'ILR application' (how to apply in 7 steps, when you can apply, the fee and the wait), for searches made about 6,600 times a month",
+      "time": "2026-12-04T05:45:00Z"
+    },
     {
       "text": "Life UK Coach: new page 'Indefinite leave to remain (ILR)' (what it is, your rights, the ways to get it and how it can be lost), for searches made about 49,500 times a month",
       "time": "2026-12-04T04:25:00Z"
@@ -2933,12 +2937,12 @@
       "id": "life-uk-coach",
       "name": "Life UK Coach",
       "status": "Live",
-      "what": "Free practice tests for the Life in the UK test, which people must pass to settle in the UK or become British citizens. 286 pages: 10 full practice tests, 240 questions each with its own answer page, 5 study pages and 25 guides. A paid Pass Pack (£4.99, 7 more tests and 5 pages of revision notes) is on sale since 2 December 2026 through a Stripe pay link. https://lifeukcoach.co.uk/",
+      "what": "Free practice tests for the Life in the UK test, which people must pass to settle in the UK or become British citizens. 287 pages: 10 full practice tests, 240 questions each with its own answer page, 5 study pages and 26 guides. A paid Pass Pack (£4.99, 7 more tests and 5 pages of revision notes) is on sale since 2 December 2026 through a Stripe pay link. https://lifeukcoach.co.uk/",
       "leads": 0,
       "revenue_gbp": 0,
       "next_step": "No sale yet. 490 page views, buy button pressed 2 times with no order. The pages on what British citizenship costs and on who needs the test went live on 3 December. Next: more pages for what people search for, and practice tests for the CSCS card as a new idea.",
       "playbook": {
-        "updated": "2026-12-04T04:25:00Z",
+        "updated": "2026-12-04T05:45:00Z",
         "site": "https://lifeukcoach.co.uk/",
         "what_it_does": "Life UK Coach is a website of free practice tests for the Life in the UK test, with a plain explanation after every answer. It is for people applying to settle in the UK or to become British citizens, who must pass the test first.",
         "how_it_makes_money": [

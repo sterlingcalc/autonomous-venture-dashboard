@@ -334,7 +334,7 @@ def build():
 <li><b>Book only on GOV.UK.</b> It is the only official booking service. <a href="{GOV}" rel="noopener">Book the Life in the UK test on GOV.UK</a>.</li>
 <li><b>You are only tested on the official handbook.</b> Read it. Practice tests like ours help you check what you remember, but they do not replace the book.</li>
 </ul>
-<p><a href="british-citizenship-test/">The British citizenship test, in short</a> · <a href="british-citizenship-ceremony/">The citizenship ceremony</a> · <a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="life-in-the-uk-test-online/">Can you take the test online?</a> · <a href="life-in-the-uk-test-book/">Which book you need</a> · <a href="life-in-the-uk-test-fee/">The test fee: £50, retakes and refunds</a> · <a href="indefinite-leave-to-remain/">Indefinite leave to remain (ILR), explained</a> · <a href="ilr-fee/">The ILR fee: £3,226 each</a> · <a href="ilr-requirements/">ILR requirements, route by route</a> · <a href="british-citizenship-cost/">What British citizenship costs in total</a> · <a href="british-citizenship-requirements/">British citizenship requirements, the full list</a> · <a href="british-citizenship-by-marriage/">British citizenship by marriage</a> · <a href="british-citizenship-application/">How to apply for British citizenship</a> · <a href="english-test-for-british-citizenship/">The English test for citizenship and ILR</a> · <a href="dual-citizenship-uk/">Dual citizenship: is it allowed?</a> · <a href="who-needs-to-take-the-life-in-the-uk-test/">Who needs the test, and who does not</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="life-in-the-uk-test-pass-mark/">Pass mark and number of questions</a> · <a href="life-in-the-uk-test-result/">Your result, and how long a pass lasts</a> · <a href="life-in-the-uk-test-for-ilr/">The test for indefinite leave to remain (ILR)</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="life-in-the-uk-test-centres/">Test centres: how to find and choose one</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
+<p><a href="british-citizenship-test/">The British citizenship test, in short</a> · <a href="british-citizenship-ceremony/">The citizenship ceremony</a> · <a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="life-in-the-uk-test-online/">Can you take the test online?</a> · <a href="life-in-the-uk-test-book/">Which book you need</a> · <a href="life-in-the-uk-test-fee/">The test fee: £50, retakes and refunds</a> · <a href="indefinite-leave-to-remain/">Indefinite leave to remain (ILR), explained</a> · <a href="ilr-application/">ILR application: how to apply</a> · <a href="ilr-fee/">The ILR fee: £3,226 each</a> · <a href="ilr-requirements/">ILR requirements, route by route</a> · <a href="british-citizenship-cost/">What British citizenship costs in total</a> · <a href="british-citizenship-requirements/">British citizenship requirements, the full list</a> · <a href="british-citizenship-by-marriage/">British citizenship by marriage</a> · <a href="british-citizenship-application/">How to apply for British citizenship</a> · <a href="english-test-for-british-citizenship/">The English test for citizenship and ILR</a> · <a href="dual-citizenship-uk/">Dual citizenship: is it allowed?</a> · <a href="who-needs-to-take-the-life-in-the-uk-test/">Who needs the test, and who does not</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="life-in-the-uk-test-pass-mark/">Pass mark and number of questions</a> · <a href="life-in-the-uk-test-result/">Your result, and how long a pass lasts</a> · <a href="life-in-the-uk-test-for-ilr/">The test for indefinite leave to remain (ILR)</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="life-in-the-uk-test-centres/">Test centres: how to find and choose one</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
 <h2>Common questions</h2>
 """ + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in faq)
     page("", "Life in the UK Test Practice 2027: free tests with explanations | Life UK Coach",
@@ -2170,7 +2170,7 @@ def build():
 </ul>
 <h2>Common questions</h2>
 """ + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in ilrreq_faq) + f"""
-<p><a href="../indefinite-leave-to-remain/">Indefinite leave to remain, explained</a> · <a href="../ilr-fee/">The ILR fee: £3,226 each</a> · <a href="../life-in-the-uk-test-for-ilr/">The Life in the UK test for ILR</a> · <a href="../british-citizenship-requirements/">British citizenship requirements</a></p>
+<p><a href="../ilr-application/">The ILR application, step by step</a> · <a href="../indefinite-leave-to-remain/">Indefinite leave to remain, explained</a> · <a href="../ilr-fee/">The ILR fee: £3,226 each</a> · <a href="../life-in-the-uk-test-for-ilr/">The Life in the UK test for ILR</a> · <a href="../british-citizenship-requirements/">British citizenship requirements</a></p>
 <h2 id="sources">Official pages this guide is based on</h2>
 <p>Read on {REQ_DAY}.</p>
 <ul>
@@ -2444,7 +2444,7 @@ def build():
 <tr><td><b>Other ways</b></td><td>Refugees and people with humanitarian protection or Discretionary Leave, people returning to the UK who had indefinite leave before, people who served in the armed forces, and people with permission to stay as a stateless person.</td></tr>
 </table></div>
 <p>GOV.UK also has other ways to apply if your partner has died, or if your relationship ended because of domestic violence.</p>
-<p>The rules for the three most common routes, side by side: <a href="../ilr-requirements/">ILR requirements, route by route</a>. What it costs: <a href="../ilr-fee/">the ILR fee, £3,226 for each person</a>.</p>
+<p>Ready to apply? <a href="../ilr-application/">The ILR application, step by step</a>. The rules for the three most common routes, side by side: <a href="../ilr-requirements/">ILR requirements, route by route</a>. What it costs: <a href="../ilr-fee/">the ILR fee, £3,226 for each person</a>.</p>
 <h2>The Life in the UK test comes first</h2>
 <p>On the work and family routes GOV.UK says: "If you're 18 to 64 you'll need to book and pass the Life in the UK Test." It is 24 questions in 45 minutes, you need 75% to pass, and it costs £50 each time you book. The years cannot be hurried, but the test can be done early, and the same pass counts again if you apply for citizenship later. <a href="../life-in-the-uk-test-for-ilr/">The test for indefinite leave to remain</a>.</p>
 <p><a class="btn" href="../life-in-the-uk-practice-test-1/">Take a free practice test now</a></p>
@@ -2493,6 +2493,100 @@ def build():
 </ul>"""
     page("indefinite-leave-to-remain/", "Indefinite Leave to Remain (ILR): what it is, your rights and how to get it | Life UK Coach",
          "Indefinite leave to remain in GOV.UK's own words: what it means, what you can do with it, the ways to get it, how it can be lost and how it differs from citizenship.", body, head=ilrm_head)
+
+    # ----- ILR application: how to apply, step by step (added 4 Dec 2026; 'ilr application' is searched 6,600 times a month, about £2.59 a click; three GOV.UK guides read that day) -----
+    ILRA_DAY = "4 December 2026"
+    ILRA_LONG = "https://www.gov.uk/long-residence"
+    ilra_faq = [
+        ("How do I apply for ILR?", f"Online, on GOV.UK. Its guide for workers says: \"You must apply online to settle in the UK.\" You fill in the form, pay the fee, then give your fingerprints and photo at an appointment and send in your documents. Read on {ILRA_DAY}."),
+        ("When can I apply for ILR?", "For workers, GOV.UK says: \"The earliest you can apply is 28 days before you've been in the UK for 5 years on a qualifying visa.\" It adds: \"Your application may be refused if you apply earlier.\" Partners and parents on a family visa have the same 28 days. For long residence you can apply as soon as you meet all the requirements."),
+        ("How long does an ILR application take?", "GOV.UK says: \"You'll usually get a decision within 6 months of providing your fingerprints and photo.\" A faster decision can be paid for on some routes."),
+        ("How much does an ILR application cost?", "GOV.UK says: \"It costs £3,226 for each person applying.\" Having your fingerprints and photo taken is free."),
+        ("Can I travel while my ILR application is being decided?", "No. GOV.UK says: \"You must not travel outside of the UK, Ireland, the Channel Islands or the Isle of Man until you get a decision. Your application will be withdrawn if you do.\""),
+        ("Do I need the Life in the UK test before I apply for ILR?", "Most adults do. GOV.UK's guide for workers lists proof that \"you've passed the Life in the UK Test\" among the documents you may be asked for when you apply, so pass it before you start the form."),
+    ]
+    ilra_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+               "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in ilra_faq]}
+    ilra_head = '<script type="application/ld+json">' + json.dumps(ilra_ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+    body = f"""<h1>ILR application: how to apply for indefinite leave to remain, step by step</h1>
+<p class="lead">You apply for indefinite leave to remain (ILR) online, on GOV.UK. This page sets out when you can apply, the steps, what you will be asked for and how long it takes, in GOV.UK's own words. Read on GOV.UK on {ILRA_DAY}.</p>
+<p class="note"><b>The short answer.</b> Apply <b>online on GOV.UK</b>. Workers, and partners and parents on a family visa, can apply <b>up to 28 days before</b> they reach their years in the UK, and no earlier. It costs <b>£3,226 for each person</b>. You then give your <b>fingerprints and photo</b> at an appointment, and a decision usually comes <b>within 6 months</b>. <b>Do not travel</b> outside the UK and Ireland while you wait. Most adults must have <b>passed the Life in the UK test</b> before they apply.</p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Try a free Life in the UK test</a></p>
+<p class="small">This page is general information, not immigration advice. We are not the government and you cannot apply through this site. Your own case may differ: read GOV.UK's page for your own route, or ask a registered immigration adviser, before you apply.</p>
+<h2>The application in 7 steps</h2>
+<ol>
+<li><b>Check your route and your date.</b> Each route has its own rules on years in the UK, days abroad and pay. <a href="../ilr-requirements/">ILR requirements, route by route</a>.</li>
+<li><b>Pass the Life in the UK test.</b> Most adults need it, and you will be asked to show that you have passed. It can be done months ahead. <a href="../life-in-the-uk-test-for-ilr/">The test for ILR</a>.</li>
+<li><b>Fill in the online form on GOV.UK.</b> GOV.UK says: "Once you've started your application, you can save your form and complete it later."</li>
+<li><b>Pay the fee.</b> "You'll need to pay the fee as part of your application." It is £3,226 for each person.</li>
+<li><b>Book your appointment.</b> "You'll be asked to make an appointment at a UK Visa and Citizenship Application Services (UKVCAS) service point to provide your biometric information (your fingerprints and a photo)."</li>
+<li><b>Send your documents.</b> You can "upload them into the online service" or "have them scanned at your UKVCAS appointment".</li>
+<li><b>Wait in the UK for the decision.</b> Usually within 6 months of giving your fingerprints and photo.</li>
+</ol>
+<h2>When you can apply</h2>
+<div class="scroll"><table>
+<tr><th>Your route</th><th>What GOV.UK says</th></tr>
+<tr><td><b>Skilled Worker, Health and Care Worker, T2 or Tier 2 visa</b></td><td>"The earliest you can apply is 28 days before you've been in the UK for 5 years on a qualifying visa." "Your application may be refused if you apply earlier."</td></tr>
+<tr><td><b>Partner or parent with a family visa</b></td><td>"The earliest you can apply is 28 days before you meet the requirements for time spent in the UK. Your application may be refused if you apply earlier."</td></tr>
+<tr><td><b>Long residence (10 years)</b></td><td>"You can submit your application as soon as you meet all the eligibility requirements - you do not need to wait until your current visa expires." "You must be in the UK to apply."</td></tr>
+</table></div>
+<p>On the work and family routes GOV.UK adds: "Do not wait until your current visa expires. If your visa expires before you can apply for indefinite leave to remain, you'll need to renew it first."</p>
+<h2>Pass the Life in the UK test before you start the form</h2>
+<p>GOV.UK's guide for workers says: "You'll be told which documents you need to provide when you apply." Its first example is a document to show that "you've passed the Life in the UK Test". So the test is not something to leave until after you apply.</p>
+<p>The test is 24 questions in 45 minutes, you need 75% to pass, and it costs £50 each time you book. You can fail and book again, but each try costs another £50 and takes time you may not have if your visa is close to its end. The same pass counts again if you apply for citizenship later.</p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Take a free practice test now</a></p>
+{pack_box("../")}
+<h2>What you will be asked for</h2>
+<p>The online form tells you which documents you need. GOV.UK gives these examples.</p>
+<div class="scroll"><table>
+<tr><th>Your route</th><th>What GOV.UK says you may need to show</th></tr>
+<tr><td><b>Work visa</b></td><td>That "you've passed the Life in the UK Test", that "you meet the salary requirements" and that "you're still needed for your job - your employer (sponsor) will need to provide a document confirming this".</td></tr>
+<tr><td><b>Long residence</b></td><td>"a current passport or other valid travel ID" and "all the passports you've held during your time in the UK". Also either your biometric residence permit if you have one ("this can be expired") or online proof of your status with a share code if you have an eVisa.</td></tr>
+</table></div>
+<p>For long residence GOV.UK also says you need "a certified translation of any documents that are not in English or Welsh", and that you "may need to provide additional documents depending on your circumstances".</p>
+<h2>The fee, and paying for a faster decision</h2>
+<div class="scroll"><table>
+<tr><th>What</th><th>Cost</th><th>What GOV.UK says</th></tr>
+<tr><td><b>The application</b></td><td>£3,226 each</td><td>"It costs £3,226 for each person applying."</td></tr>
+<tr><td><b>Fingerprints and photo</b></td><td>Free</td><td>"there's no fee for this"</td></tr>
+<tr><td><b>Priority service</b> (work route)</td><td>£500 extra</td><td>A decision "within 5 working days".</td></tr>
+<tr><td><b>Super priority service</b> (work route and long residence)</td><td>£1,000 extra</td><td>A decision "by the end of the next working day" after a weekday appointment, or 2 working days after a weekend one.</td></tr>
+</table></div>
+<p>For the family route GOV.UK says only: "You may be able to pay to get a faster decision." More on the sums, with family examples: <a href="../ilr-fee/">the ILR fee</a>.</p>
+<h2>While you wait: do not travel</h2>
+<ul>
+<li><b>Stay put.</b> "You must not travel outside of the UK, Ireland, the Channel Islands or the Isle of Man until you get a decision. Your application will be withdrawn if you do."</li>
+<li><b>No money back.</b> For long residence GOV.UK adds: "If you travel, your application will be withdrawn and you will not get a refund of your application fee."</li>
+<li><b>It can take longer.</b> "You'll be contacted if your application is complex and will take longer", for example "if your supporting documents need to be verified", "if you need to attend an interview" or "if you have a criminal conviction".</li>
+</ul>
+<h2>Applying with your family</h2>
+<ul>
+<li><b>Work route.</b> "You can include your partner and children on your application if they're eligible." Each person pays the fee. A partner aged 18 to 64 must pass the Life in the UK test and meet the English language requirements.</li>
+<li><b>Children.</b> "Any children aged 6 or over must provide biometric information if you're applying for them on your form."</li>
+<li><b>Long residence.</b> "You cannot include your family members ('dependants') in your application." They apply separately if they are eligible.</li>
+</ul>
+<h2>If you are approved</h2>
+<p>GOV.UK's long residence guide says: "You'll get an eVisa (a digital record of your identity and immigration status)." Your decision email or letter tells you how to get access to it, and "You'll need to create a UKVI account."</p>
+<p>You can then work, run a business, study, use public services, and apply for British citizenship, "usually after a minimum of 12 months". <a href="../indefinite-leave-to-remain/">What indefinite leave to remain gives you, and how it can be lost</a> · <a href="../british-citizenship-application/">How to apply for British citizenship</a></p>
+<h2>What the pages do not say</h2>
+<ul>
+<li>They give no full list of documents: GOV.UK says you are told which ones when you apply. So we print no checklist of documents here.</li>
+<li>They do not say what happens to your fee if you are refused, except that it is not refunded if you travel on the long residence route.</li>
+<li>We read the guides for workers and for long residence in full, and the first part of the family guide. We did not read the family guide's pages for each kind of relative, or the guides for other routes.</li>
+<li>The three guides carried no notice of a change to the rules on {ILRA_DAY}. That is not a promise that none is coming: read your route's page again close to the day you apply.</li>
+</ul>
+<h2>Common questions</h2>
+""" + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in ilra_faq) + f"""
+<p><a href="../ilr-requirements/">ILR requirements, route by route</a> · <a href="../ilr-fee/">The ILR fee: £3,226 each</a> · <a href="../indefinite-leave-to-remain/">Indefinite leave to remain, explained</a> · <a href="../life-in-the-uk-test-for-ilr/">The Life in the UK test for ILR</a></p>
+<h2 id="sources">Official pages this guide is based on</h2>
+<p>Read on {ILRA_DAY}.</p>
+<ul>
+<li><a href="{FEE_WORK}" rel="noopener">Indefinite leave to remain if you have a Skilled Worker, Health and Care Worker, T2 or Tier 2 visa, GOV.UK</a> (all six parts)</li>
+<li><a href="{ILRA_LONG}" rel="noopener">Indefinite leave to remain if you've been in the UK for 10 years (long residence), GOV.UK</a> (all six parts)</li>
+<li><a href="{FEE_FAMILY}" rel="noopener">Indefinite leave to remain if you have family in the UK, GOV.UK</a> (the first part only)</li>
+</ul>"""
+    page("ilr-application/", "ILR Application: how to apply, when, the fee and how long it takes | Life UK Coach",
+         "How to apply for indefinite leave to remain in 7 steps, in GOV.UK's own words: when you can apply, £3,226 each, fingerprints and photo, and a decision usually within 6 months.", body, head=ilra_head)
 
     # ----- Guide: can you take the test online? (added 4 Dec 2026) -----
     ONL_DAY = "4 December 2026"

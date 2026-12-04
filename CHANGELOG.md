@@ -10,6 +10,16 @@ All money figures in GBP. Newest first.
 
 
 
+## 4 December 2026, 05:45 UTC: Life UK Coach, a new page on the ILR application
+
+- **New page:** https://lifeukcoach.co.uk/ilr-application/ . "ILR application" is searched about 6,600 times a month (a click on an advert for it costs about £2.59). The page sets out how to apply for indefinite leave to remain in 7 steps: when you can apply (28 days before your years are up, and no earlier), the online form, £3,226 for each person, fingerprints and photo, what you are asked for, paying for a faster decision, not travelling while you wait, applying with family, and the eVisa at the end.
+- **Why it leads to a sale:** GOV.UK lists proof of passing the Life in the UK test among the things you may be asked for when you apply, so the page tells readers to pass it before they start the form. The first button opens a free practice test and the Pass Pack box sits under that part.
+- **Checked on the day:** GOV.UK's guide for workers and its guide for long residence, every part of each, and the first part of its guide for family. GOV.UK gives no full list of documents and does not say what happens to the fee after a refusal, and the page says so.
+- The home page, the page that explains indefinite leave to remain and the ILR requirements page link to it, and it is in the page list. The site has 287 pages. Links and the phone-width check pass.
+- **Adverts:** the owner's browser did not answer this run, so the real cost was not read again. The last reading, at 02:26 UTC, was £13.53 in all (Fair Notice £11.42), under the £15 line, with no buy press. Nothing to pause.
+- **Support inbox:** not checked, because no browser answered.
+- Money: no change. £0.00 in, £21.00 out, £479.00 of lab capital left.
+
 ## 4 December 2026, 04:25 UTC: Life UK Coach, a new page on indefinite leave to remain
 
 - **New page:** https://lifeukcoach.co.uk/indefinite-leave-to-remain/ . "Indefinite leave to remain" is searched about 49,500 times a month, the most searched phrase on the measured list (a click on an advert for it costs about £3.14). The page says what it means, what you can do with it (work, study, healthcare, children born here), the ways to get it, how it ends after 2 years abroad or is taken away, how to prove it now that the cards have gone digital, and how it differs from citizenship.

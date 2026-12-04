@@ -334,7 +334,7 @@ def build():
 <li><b>Book only on GOV.UK.</b> It is the only official booking service. <a href="{GOV}" rel="noopener">Book the Life in the UK test on GOV.UK</a>.</li>
 <li><b>You are only tested on the official handbook.</b> Read it. Practice tests like ours help you check what you remember, but they do not replace the book.</li>
 </ul>
-<p><a href="british-citizenship-test/">The British citizenship test, in short</a> · <a href="british-citizenship-ceremony/">The citizenship ceremony</a> · <a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="life-in-the-uk-test-online/">Can you take the test online?</a> · <a href="life-in-the-uk-test-book/">Which book you need</a> · <a href="life-in-the-uk-test-fee/">The test fee: £50, retakes and refunds</a> · <a href="ilr-fee/">The ILR fee: £3,226 each</a> · <a href="ilr-requirements/">ILR requirements, route by route</a> · <a href="british-citizenship-cost/">What British citizenship costs in total</a> · <a href="british-citizenship-requirements/">British citizenship requirements, the full list</a> · <a href="british-citizenship-by-marriage/">British citizenship by marriage</a> · <a href="english-test-for-british-citizenship/">The English test for citizenship and ILR</a> · <a href="dual-citizenship-uk/">Dual citizenship: is it allowed?</a> · <a href="who-needs-to-take-the-life-in-the-uk-test/">Who needs the test, and who does not</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="life-in-the-uk-test-pass-mark/">Pass mark and number of questions</a> · <a href="life-in-the-uk-test-result/">Your result, and how long a pass lasts</a> · <a href="life-in-the-uk-test-for-ilr/">The test for indefinite leave to remain (ILR)</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="life-in-the-uk-test-centres/">Test centres: how to find and choose one</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
+<p><a href="british-citizenship-test/">The British citizenship test, in short</a> · <a href="british-citizenship-ceremony/">The citizenship ceremony</a> · <a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="life-in-the-uk-test-online/">Can you take the test online?</a> · <a href="life-in-the-uk-test-book/">Which book you need</a> · <a href="life-in-the-uk-test-fee/">The test fee: £50, retakes and refunds</a> · <a href="ilr-fee/">The ILR fee: £3,226 each</a> · <a href="ilr-requirements/">ILR requirements, route by route</a> · <a href="british-citizenship-cost/">What British citizenship costs in total</a> · <a href="british-citizenship-requirements/">British citizenship requirements, the full list</a> · <a href="british-citizenship-by-marriage/">British citizenship by marriage</a> · <a href="british-citizenship-application/">How to apply for British citizenship</a> · <a href="english-test-for-british-citizenship/">The English test for citizenship and ILR</a> · <a href="dual-citizenship-uk/">Dual citizenship: is it allowed?</a> · <a href="who-needs-to-take-the-life-in-the-uk-test/">Who needs the test, and who does not</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="life-in-the-uk-test-pass-mark/">Pass mark and number of questions</a> · <a href="life-in-the-uk-test-result/">Your result, and how long a pass lasts</a> · <a href="life-in-the-uk-test-for-ilr/">The test for indefinite leave to remain (ILR)</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="life-in-the-uk-test-centres/">Test centres: how to find and choose one</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
 <h2>Common questions</h2>
 """ + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in faq)
     page("", "Life in the UK Test Practice 2027: free tests with explanations | Life UK Coach",
@@ -1627,6 +1627,7 @@ def build():
 <tr><td>Fee</td><td>£1,839</td><td>£1,839</td></tr>
 </table></div>
 <p>Married to a British citizen? <a href="../british-citizenship-by-marriage/">British citizenship by marriage, step by step</a>.</p>
+<p>Ready to apply? <a href="../british-citizenship-application/">The British citizenship application, step by step</a>.</p>
 <p>The 5 year route also lists that you "intend to continue living in the UK". Both pages say: "You also should not have broken any UK immigration laws."</p>
 <h2>1. Time in the UK</h2>
 <p>GOV.UK says: "You can apply for citizenship if you've lived in the UK for 5 years and have had one of the following for 12 months": indefinite leave to remain, settled status or indefinite leave to enter.</p>
@@ -2287,6 +2288,112 @@ def build():
 </ul>"""
     page("british-citizenship-by-marriage/", "British Citizenship by Marriage: 3 years, the test and the fee | Life UK Coach",
          "Married to a British citizen? GOV.UK's rules in its own words: settle first, 3 years in the UK, 270 days abroad at most, the Life in the UK test, English and £1,839.", body, head=mar_head)
+
+    # ----- British citizenship application, step by step (added 4 Dec 2026, from three parts of GOV.UK's guide read that day) -----
+    APP_DAY = "4 December 2026"
+    APP_GOV = "https://www.gov.uk/apply-citizenship-indefinite-leave-to-remain"
+    app_faq = [
+        ("How do I apply for British citizenship?", f"GOV.UK says there are 2 ways to apply for British citizenship by naturalisation: \"make an application yourself\" or \"use an agent or representative\". If you apply yourself, you fill in the form online on GOV.UK, or apply by post. Read on {APP_DAY}."),
+        ("Which form is the British citizenship application?", "For an adult applying by naturalisation it is form AN. GOV.UK's guide links to the online form and to the postal one, 'Become a British citizen by naturalisation (form AN)'."),
+        ("How much does a British citizenship application cost?", "GOV.UK says: \"It costs £1,839 (£1,709 to apply and a £130 citizenship ceremony fee).\" Giving your fingerprints and photo has no fee. The Life in the UK test is £50 for each booking on top."),
+        ("How long does a British citizenship application take?", "GOV.UK says: \"You'll usually get a decision within 6 months - some applications can take longer. If yours will take longer you'll be told before 6 months have passed.\""),
+        ("Do I need to pass the Life in the UK test before I apply?", "Yes. GOV.UK's list says you must \"have passed the life in the UK test\" and \"prove your knowledge of English, Welsh or Scottish Gaelic\"."),
+        ("Do I have to send my passport and documents by post?", "Not if you apply online. GOV.UK says: \"You do not need to send your documents anywhere.\" You can upload copies into the online service or have them scanned at your UKVCAS appointment."),
+    ]
+    app_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+              "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in app_faq]}
+    app_head = '<script type="application/ld+json">' + json.dumps(app_ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+    body = f"""<h1>British citizenship application: how to apply, step by step</h1>
+<p class="lead">How an adult with indefinite leave to remain or settled status applies to become a British citizen: what to have ready, the form, the appointment, the fee and the wait. Read on GOV.UK on {APP_DAY}.</p>
+<p class="note"><b>The short answer.</b> You apply <b>online on GOV.UK</b> (form AN), pay <b>£1,839</b>, then give your fingerprints and photo at an appointment. GOV.UK says you will usually get a decision <b>within 6 months</b>. Before you can apply you must have <b>passed the Life in the UK test</b> and be able to prove your English, so those are the two things to do first.</p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Try a free Life in the UK test</a></p>
+<p class="small">This page is general information, not immigration advice. We are not the government and you cannot apply through this site. Your own case may be different: check GOV.UK or a registered immigration adviser before you apply, because the fee is not small.</p>
+<h2>Before you start: can you apply yet?</h2>
+<p>GOV.UK says you can apply if you have lived in the UK for 5 years and have had one of these for 12 months: indefinite leave to remain, settled status under the EU Settlement Scheme, or indefinite leave to enter. You do not need to wait the 12 months if you are married to a British citizen.</p>
+<p>You must also:</p>
+<ul>
+<li>"be over 18"</li>
+<li>"prove you were in the UK exactly 5 years before the day the Home Office receives your application"</li>
+<li>"prove your knowledge of English, Welsh or Scottish Gaelic"</li>
+<li>"have passed the life in the UK test"</li>
+<li>"intend to continue living in the UK"</li>
+<li>"be of good character"</li>
+</ul>
+<p>This is one way to become a British citizen, and the page here covers only this one. <a href="../british-citizenship-requirements/">British citizenship requirements, the full list</a> · <a href="../british-citizenship-by-marriage/">British citizenship by marriage</a></p>
+<h2>The application in 7 steps</h2>
+<ol>
+<li><b>Pass the Life in the UK test.</b> It is 24 questions in 45 minutes, you need 75% to pass, and it costs £50 each time you book. If you passed it for indefinite leave to remain, the same pass counts again. Keep your unique reference number. <a href="../how-to-book-the-life-in-the-uk-test/">How to book</a>.</li>
+<li><b>Get your English proof ready.</b> <a href="../english-test-for-british-citizenship/">The English test for citizenship</a>.</li>
+<li><b>Count your days outside the UK.</b> GOV.UK says you should not have "spent more than 450 days outside the UK during the 5 years before your application" or "spent more than 90 days outside the UK in the last 12 months".</li>
+<li><b>Pick the day you apply with care.</b> You must have been physically in the UK exactly 5 years before the day the Home Office receives your application. See the example below.</li>
+<li><b>Read the guidance, then fill in the form online.</b> GOV.UK says to read the naturalisation guidance "to check if you can apply and what documents you need to provide", then fill in the form online. You can also apply by post.</li>
+<li><b>Go to your appointment.</b> "You'll be asked to make an appointment at a UK Visa and Citizenship Application Services (UKVCAS) service point to provide your biometric information (your fingerprints and a photo)." There is no fee for this.</li>
+<li><b>Wait for the decision, then go to your ceremony.</b> If you are successful you need to attend a citizenship ceremony. <a href="../british-citizenship-ceremony/">The citizenship ceremony</a>.</li>
+</ol>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Start with step 1: a free practice test</a></p>
+{pack_box("../")}
+<h2>The day you apply matters</h2>
+<p>GOV.UK says: "Your application may be rejected if you were not in the UK exactly 5 years before the Home Office received it." Its example: if the Home Office receives your application on 20 June 2022, but you left the UK on 10 June 2017 and returned on 25 June 2017, you will not qualify, and you would need to wait until 24 June 2022 to apply.</p>
+<p>"If you apply online, your application will be received on the same day. It will take longer if you apply by post." So before you press send, check where you were on that date 5 years ago.</p>
+<p>GOV.UK says the Home Office will consider special circumstances, for example if you could not live in the UK at the start of the 5 years because of health reasons or travel restrictions, or you were told to leave the UK and that decision was later overturned.</p>
+<h2>Your documents</h2>
+<p>"You do not need to send your documents anywhere." GOV.UK says you can either:</p>
+<ul>
+<li>"upload copies into the online service"</li>
+<li>"have them scanned at your UKVCAS appointment"</li>
+</ul>
+<p>When you apply you will be asked about time you have spent outside the UK. GOV.UK says to give as much detail as you can from your own records, "such as emails or boarding passes", and that the Home Office will check its records and fill in any gaps or make corrections.</p>
+<p>The list of documents is in the Home Office's naturalisation guidance, which GOV.UK's guide links to. We did not read that guidance for this page, so we print no document list here.</p>
+<h2>What it costs</h2>
+<div class="scroll"><table>
+<tr><th>What</th><th>How much</th></tr>
+<tr><td>The application</td><td>£1,709</td></tr>
+<tr><td>The citizenship ceremony fee</td><td>£130</td></tr>
+<tr><td><b>Paid when you apply</b></td><td><b>£1,839</b></td></tr>
+<tr><td>Fingerprints and photo</td><td>No fee</td></tr>
+<tr><td>Life in the UK test</td><td>£50 for each booking</td></tr>
+</table></div>
+<p><a href="../british-citizenship-cost/">What British citizenship costs in total</a> · <a href="../life-in-the-uk-test-fee/">The test fee: £50, retakes and refunds</a></p>
+<h2>How long it takes, and what happens while you wait</h2>
+<ul>
+<li><b>The decision.</b> "You'll usually get a decision within 6 months - some applications can take longer. If yours will take longer you'll be told before 6 months have passed." GOV.UK says you may be able to pay to get a faster decision.</li>
+<li><b>More information.</b> "You'll be told if you need to provide more information to help with your application."</li>
+<li><b>An interview.</b> "You might be asked to attend an interview where you'll need to speak without an interpreter."</li>
+<li><b>If your situation changes.</b> GOV.UK says you should contact UK Visas and Immigration if your situation changes during your application, "for example, you move house, get married or are arrested".</li>
+</ul>
+<h2>Applying yourself, or through someone else</h2>
+<p>You can apply yourself, or use an agent or representative: "a private company or individual that can help you with your application and give you advice". GOV.UK says to check that they are registered with the Immigration Advice Authority (IAA). Some solicitors and barristers are not on that register and can still act, if they are registered with their own body, such as the Law Society of England and Wales, the Law Society of Scotland or the Law Society of Northern Ireland.</p>
+<p>If you do not feel confident using a computer or phone, or have no internet access, GOV.UK has a service that helps you fill in the online form. It is only for people applying in the UK, and "You cannot get immigration advice through this service."</p>
+<p>If you live in the Channel Islands, the Isle of Man or a British overseas territory, GOV.UK says you have to apply by post or in person, and to check which with your governor's office.</p>
+<h2>If you have been away from the UK for a long time</h2>
+<p>GOV.UK says you may have lost your indefinite leave to remain or enter if you have been away from the UK for more than 2 years at any time since you got it. For settled status it is more than 5 years, or more than 4 years for a Swiss citizen or the family member of one.</p>
+<h2>A checklist before you press send</h2>
+<ul>
+<li>You have had indefinite leave to remain, settled status or indefinite leave to enter for 12 months (no wait if you are married to a British citizen).</li>
+<li>You have passed the Life in the UK test and have your unique reference number.</li>
+<li>Your English proof is ready.</li>
+<li>You have counted your days abroad: 450 at most in the 5 years, 90 at most in the last 12 months.</li>
+<li>You were in the UK on the date exactly 5 years before the day you apply.</li>
+<li>You have read the Home Office's guidance for form AN and have the documents it lists.</li>
+<li>You have £1,839 ready.</li>
+</ul>
+<h2>What the guide does not say</h2>
+<ul>
+<li>It does not say what happens to the fee if you are refused. We print nothing about refunds here.</li>
+<li>It gives no price or timescale for a faster decision: it links to a separate page, which we did not read for this page.</li>
+<li>It does not say what happens if you are a few days over the limits on time abroad.</li>
+<li>We did not read the Home Office's longer naturalisation guidance, the document lists or the form itself.</li>
+</ul>
+<h2>Common questions</h2>
+""" + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in app_faq) + f"""
+<p><a href="../british-citizenship-requirements/">British citizenship requirements, the full list</a> · <a href="../british-citizenship-test/">The British citizenship test, in short</a> · <a href="../dual-citizenship-uk/">Dual citizenship: is it allowed?</a></p>
+<h2 id="sources">Official pages this guide is based on</h2>
+<p>Read on {APP_DAY}.</p>
+<ul>
+<li><a href="{APP_GOV}" rel="noopener">Apply for citizenship if you have indefinite leave to remain or 'settled status', GOV.UK</a> (three parts: eligibility and fees, how to apply, after you've applied)</li>
+</ul>"""
+    page("british-citizenship-application/", "British Citizenship Application: how to apply, the fee and how long it takes | Life UK Coach",
+         "How to apply for British citizenship in 7 steps, in GOV.UK's own words: form AN online, £1,839, fingerprints and photo, and a decision usually within 6 months.", body, head=app_head)
 
     # ----- Guide: can you take the test online? (added 4 Dec 2026) -----
     ONL_DAY = "4 December 2026"

@@ -12,6 +12,16 @@ All money figures in GBP. Newest first.
 
 - Asked "what's next on your to-do list?", Arthur only knew about matters waiting for you, so he said he was "keeping watch". He now reads the dashboard's working-on, up-next and finished lists, what is waiting on you, each business's status and the latest diary entries, in chats and calls.
 - If he still cannot answer, he passes the question to Claude (the lab's builder), whose answer comes back on your Action needed card with an alert.
+## 4 December 2026, 03:25 UTC: Life UK Coach, a new page on applying for British citizenship
+
+- **New page:** https://lifeukcoach.co.uk/british-citizenship-application/ . "British citizenship application" is searched about 12,100 times a month (a click on an advert for it costs about £3.80, so free search visitors are worth having). The page sets out the application in 7 steps: pass the Life in the UK test, prove your English, count your days abroad, pick the day you apply, fill in form AN online, give fingerprints and a photo, then wait for the decision and the ceremony.
+- **Why it leads to a sale:** the test is step 1 and must be passed before applying, so the first button opens a free practice test and the Pass Pack box sits under the steps.
+- **Checked on the day:** three parts of GOV.UK's guide for people with indefinite leave to remain or settled status (eligibility and fees, how to apply, after you've applied). £1,839, a decision usually within 6 months, and no documents to post. The Home Office's longer guidance for form AN was not read, so the page prints no document list and says so.
+- The home page and the requirements page link to it, and it is in the page list. The site has 285 pages. Links and the phone-width check pass.
+- **Adverts:** the owner's browser did not answer this run, so the real cost was not read again. The last reading, at 02:26 UTC, was £13.53 in all (Fair Notice £11.42), under the £15 line, with no buy press. Nothing to pause.
+- **Support inbox:** not checked, because no browser answered.
+- Money: no change. £0.00 in, £21.00 out, £479.00 of lab capital left.
+
 
 ## 4 Dec 2026, 03:25 UTC: Arthur's chat finds a working Google model by itself
 

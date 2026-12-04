@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+
+## 4 Dec 2026: Arthur can ring the owner's mobile
+
+- Arthur's server can now place a real phone call through Twilio when a matter needs an answer, once per matter and no more than one call in ten minutes. On the call, Twilio does the listening and speaking and Arthur (Gemini) answers. He records an answer only after a clear yes, as before.
+- Phone alerts are now plain: the title is "Arthur", there is one short line, and there are no buttons.
+- Waiting on the owner: a Twilio account, the UK address bundle, a +44 number and four secrets. Nothing has rung a real phone yet.
+
 ## 4 December 2026, 00:28 UTC: Life UK Coach, a new page on ILR requirements
 
 - **New page:** https://lifeukcoach.co.uk/ilr-requirements/ . "ILR requirements" is searched about 1,900 times a month. The page sets the three most common ways of settling side by side (work visa, partner on a family visa, long residence): how many years, how many days abroad, the Life in the UK test, English, pay and the fee, with a checklist.

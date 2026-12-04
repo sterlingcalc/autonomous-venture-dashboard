@@ -129,6 +129,13 @@ test("a new matter is announced once, as a plain one-line alert, and an urgent o
     assert.equal(calls.length, 1, "rang once"); assert.equal(calls[0].get("To"), "+447");
     assert.match(calls[0].get("Twiml"), /<ConversationRelay url="wss:\/\/arthur\.example\.workers\.dev\/twilio\/relay\?t=[0-9a-f]{48}"/);
     store.m.delete("seen:9"); await sweep(e2); assert.equal(calls.length, 1, "never rings twice for one matter");
+    const cb = new URL(calls[0].get("StatusCallback")); assert.equal(cb.pathname, "/twilio/status");
+    const before = pushes.length;
+    const r = await worker.fetch(new Request(cb.href, { method: "POST", body: "CallStatus=no-answer" }), e2);
+    assert.equal(r.status, 204); assert.equal(pushes.length, before + 1, "a missed call sends a second alert");
+    const miss = JSON.parse(await open8291(pushes[pushes.length - 1], d.pair, d.auth)); assert.match(miss.body, /^Missed call\. /);
+    await worker.fetch(new Request(cb.href, { method: "POST", body: "CallStatus=no-answer" }), e2);
+    assert.equal(pushes.length, before + 1, "the pass works once");
   } finally { globalThis.fetch = real; }
 });
 

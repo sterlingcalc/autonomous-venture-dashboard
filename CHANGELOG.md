@@ -5,6 +5,12 @@
 All money figures in GBP. Newest first.
 
 
+
+## 4 Dec 2026, 03:15 UTC: Arthur rings for everything
+
+- Arthur now rings your mobile for every new matter, not only questions (one call in ten minutes at most). If you do not pick up, a "Missed call" alert follows and the matter waits on the app's card.
+- Rule for every run: anything needing you (faults, merges, choices) is raised through Arthur.
+
 ## 4 Dec 2026, 03:10 UTC: Message Arthur from the app, and a shorter Home screen
 
 - The Action needed card has a new "Message Arthur" button: type to Arthur and he answers in the app. He can record an Approve or Reject only after you confirm it, the same rule as on a call. It works once the server is published again.

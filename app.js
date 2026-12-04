@@ -120,8 +120,6 @@
   $("refresh").insertAdjacentHTML("afterbegin", icon("refresh"));
   $("open-alerts").insertAdjacentHTML("afterbegin", icon("bell"));
   $("open-menu").insertAdjacentHTML("afterbegin", icon("menu"));
-  // "Open in Claude" is a plain link in index.html: it opens the project chat in the Claude app or a new tab.
-  $("open-claude").insertAdjacentHTML("afterbegin", icon("chat"));
 
   // ---------- the standard card ----------
 

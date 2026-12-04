@@ -245,18 +245,6 @@ async function world(browser, { ntfy = 'up', storage, extra } = {}) {
   check('sent once the signal is back, only once', w.mailbox.length === 1 && (await w.workflow()) === 1 && JSON.parse(w.data).needs_input.length === 1);
   await w.ctx.close();
 
-  // 9. "Open in Claude" in the top bar (admin only).
-  w = await world(browser); await w.open(); await w.tryPin('0000'); await w.page.waitForSelector('#needs-list [data-done]');
-  const claude = await w.page.evaluate(() => { const a = document.getElementById('open-claude'); const r = a.getBoundingClientRect(); return { href: a.href, target: a.target, rel: a.rel, right: r.right, wide: document.documentElement.scrollWidth, screen: window.innerWidth }; });
-  check('"Open in Claude" opens the project chat in a new tab', await w.page.isVisible('#open-claude') && /^https:\/\/claude\.ai\/code\/project\/chan_[A-Za-z0-9]+$/.test(claude.href) && claude.target === '_blank' && claude.rel === 'noopener noreferrer');
-  check('it fits on a phone', claude.right <= claude.screen && claude.wide <= claude.screen);
-  await w.ctx.close();
-  w = await world(browser);
-  w.users = JSON.stringify({ updated: '2026-01-01T00:00:00Z', mailbox: 'vt-mail-check0000', users: [ADMIN_0000, { id: 'user1', name: 'Sam', role: 'standard', ...MB.newPin('1111') }] });
-  await w.open(); await w.page.click('#lock-tiles [data-user="user1"]'); await w.enter('1111');
-  check('a standard user does not see the button', !(await w.locked()) && !(await w.page.isVisible('#open-claude')));
-  await w.ctx.close();
-
   await browser.close();
   console.log(`\n${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);

@@ -4,6 +4,11 @@
 
 All money figures in GBP. Newest first.
 
+
+## 4 Dec 2026: "Open in Claude" button taken out of the app
+
+- The owner asked for it to go now that Arthur is in the app. Screen version 37.
+
 ## 4 December 2026, 02:30 UTC: the setup to-do list is finished
 
 - The owner saved his Claude key in the repository, so writing "@claude" in a GitHub issue can now start a run. It has not been tried for real yet: the first issue he raises is the proof.

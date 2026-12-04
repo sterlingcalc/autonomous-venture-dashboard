@@ -63,7 +63,7 @@
   /* ---------- the frame: header, tabs along the bottom, menu down the left ---------- */
   .main { max-width: 620px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 104px); }
   .side { display: none; }
-  .top { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "brand btns" "quick quick" "status status"; align-items: center; gap: 12px 10px; margin-bottom: 16px; }
+  .top { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "brand btns" "status status"; align-items: center; gap: 12px 10px; margin-bottom: 16px; }
   .brand { grid-area: brand; display: flex; align-items: center; gap: 12px; min-width: 0; }
   .logo { flex: none; width: 44px; height: 44px; border-radius: 12px; background: #0B0F17; box-shadow: 0 0 0 1px rgba(255, 255, 255, .14); display: inline-flex; align-items: center; justify-content: center; overflow: hidden; }
   .logo img { width: 100%; height: 100%; display: block; }
@@ -71,12 +71,6 @@
   .brand-name { font-size: 17px; font-weight: 800; line-height: 1.15; letter-spacing: .02em; text-transform: uppercase; }
   .top-btns { grid-area: btns; display: flex; gap: 8px; align-items: center; }
   .status { grid-area: status; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-width: 0; }
-  /* "Open in Claude" (admin only). On a phone it sits in its own row under the name;
-     on a wide screen it sits in the top bar beside the bell. */
-  .quick { grid-area: quick; display: flex; gap: 8px; min-width: 0; }
-  .quick .iconbtn { flex: 1 1 auto; min-height: 42px; padding: 8px 16px; font-size: 14px; font-weight: 700; border-radius: 999px; box-shadow: var(--shadow); }
-  .quick .iconbtn:active { opacity: .7; }
-  .quick svg.i { width: 18px; height: 18px; }
   .roundbtn { position: relative; flex: none; width: 42px; height: 42px; border-radius: 50%; border: 0; background: var(--card); color: var(--text); box-shadow: var(--shadow);
     display: inline-flex; align-items: center; justify-content: center; padding: 0; }
   .roundbtn:active, .statc:active, .tabs button:active { opacity: .7; }
@@ -440,10 +434,8 @@
     .side-profile span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .main { margin: 0 0 0 236px; max-width: none; padding: 22px 40px 48px; }
     .main-in { max-width: 1240px; margin: 0 auto; }
-    .top { grid-template-columns: 1fr auto auto; grid-template-areas: "status quick btns"; margin: 0 -40px 26px; padding: 0 40px 20px; border-bottom: 1px solid var(--line); }
+    .top { grid-template-columns: 1fr auto; grid-template-areas: "status btns"; margin: 0 -40px 26px; padding: 0 40px 20px; border-bottom: 1px solid var(--line); }
     .top .brand { display: none; }
-    .quick { margin-right: 6px; }
-    .quick .iconbtn { flex: none; box-shadow: none; font-size: 13.5px; }
     .roundbtn { box-shadow: none; background: none; }
     .roundbtn:hover { background: var(--accent-bg); }
     #open-menu svg { display: none; }
@@ -619,7 +611,6 @@
   .tabs button { min-height: 58px; border-top-width: 2px; font-size: 11px; }
   .brand-name { font-size: 15px; font-weight: 700; letter-spacing: .04em; }
   .logo { border-radius: 10px; }
-  .quick .iconbtn { box-shadow: none; border-radius: 10px; min-height: 44px; }
   .side nav button[aria-current="page"] { background: var(--good-bg); color: var(--good); font-weight: 600; }
   .side nav button, .side-profile { border-radius: 10px; font-size: 15px; min-height: 44px; }
   dialog { background: var(--card2); box-shadow: 0 0 0 1px var(--line2), 0 24px 60px rgba(0, 0, 0, .5); border-radius: 16px; }
@@ -805,9 +796,6 @@
       <button class="roundbtn" id="refresh" type="button" aria-label="Refresh now" title="Refresh now"></button>
       <button class="roundbtn" id="open-alerts" type="button" aria-label="Things that need you" title="Things that need you"><span class="dot hidden" id="bell-dot"></span></button>
       <button class="roundbtn" id="open-menu" type="button" aria-label="Menu and profile" title="Menu and profile" data-open="menu"><span class="avatar" id="top-avatar"></span></button>
-    </div>
-    <div class="quick admin-only" id="quick">
-      <a class="iconbtn primary" id="open-claude" href="https://claude.ai/code/project/chan_019pdrgzt1rr1PCqrTiWBUZH" target="_blank" rel="noopener noreferrer" title="Open the project chat in Claude">Open in Claude</a>
     </div>
     <div class="status">
       <div class="badge checking" id="sync" role="status">Checking for new figures…</div>
@@ -1120,10 +1108,10 @@
   </dialog>
   </div>
 
-  <script src="guide.js?v=36"></script>
-  <script src="mailbox.js?v=36"></script>
-  <script src="profiles.js?v=36"></script>
-  <script src="app.js?v=36"></script>
-  <script src="arthur.js?v=36"></script>
+  <script src="guide.js?v=37"></script>
+  <script src="mailbox.js?v=37"></script>
+  <script src="profiles.js?v=37"></script>
+  <script src="app.js?v=37"></script>
+  <script src="arthur.js?v=37"></script>
 </body>
 </html>

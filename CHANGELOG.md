@@ -7,6 +7,11 @@ All money figures in GBP. Newest first.
 
 
 
+
+## 4 Dec 2026, 03:30 UTC: Arthur knows the lab's to-do list
+
+- Asked "what's next on your to-do list?", Arthur only knew about matters waiting for you, so he said he was "keeping watch". He now reads the dashboard's working-on, up-next and finished lists, what is waiting on you, each business's status and the latest diary entries, in chats and calls.
+- If he still cannot answer, he passes the question to Claude (the lab's builder), whose answer comes back on your Action needed card with an alert.
 ## 4 December 2026, 03:25 UTC: Life UK Coach, a new page on applying for British citizenship
 
 - **New page:** https://lifeukcoach.co.uk/british-citizenship-application/ . "British citizenship application" is searched about 12,100 times a month (a click on an advert for it costs about £3.80, so free search visitors are worth having). The page sets out the application in 7 steps: pass the Life in the UK test, prove your English, count your days abroad, pick the day you apply, fill in form AN online, give fingerprints and a photo, then wait for the decision and the ceremony.

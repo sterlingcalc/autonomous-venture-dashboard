@@ -230,7 +230,7 @@
     "govuk_holiday": {
       "url": "https://www.gov.uk/holiday-entitlement-rights",
       "name": "GOV.UK: Holiday entitlement, Entitlement",
-      "page_date": "No date shown on the page"
+      "page_date": "Updated 18 November 2026 (page details); read 4 December 2026"
     },
     "govuk_holiday_calc": {
       "url": "https://www.gov.uk/holiday-entitlement-rights/calculate-leave-entitlement",
@@ -2734,6 +2734,11 @@
       "url": "https://www.gov.uk/employee-leaving",
       "name": "GOV.UK: what to do when an employee leaves",
       "page_date": "No date shown"
+    },
+    "acas_part_time": {
+      "url": "https://www.acas.org.uk/part-time-workers",
+      "name": "Acas: Part-time workers",
+      "page_date": "Last updated 1 August 2024; read 4 December 2026"
     }
   },
   "unfair_dismissal": {

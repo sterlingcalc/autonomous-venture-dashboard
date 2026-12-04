@@ -597,6 +597,7 @@ ALL_PAGES = [
     ("notice-period-calculator/", "Notice period calculator: how much notice must an employer give?"),
     ("redundancy-pay-calculator/", "Redundancy calculator: how much statutory redundancy pay will I get?"),
     ("statutory-sick-pay-calculator/", "Statutory sick pay calculator: how much SSP will I get?"),
+    ("pro-rata-salary-calculator/", "Pro rata salary and holiday calculator: part-time pay and leave"),
     ("holiday-entitlement-calculator/", "Holiday entitlement calculator: how much paid holiday do I get?"),
     ("holiday-pay-calculator/", "Holiday pay calculator: how much holiday pay should I get?"),
     ("minimum-wage-checker/", "Minimum wage checker: am I being paid the minimum wage?"),
@@ -7357,6 +7358,83 @@ guide("part-time-workers-rights/",
       g_pt, faq_pt, [], PT_JS, checked=PT_CHECKED,
       sources_html=(f'<p>Sources: GOV.UK\'s <a href="{SRC["govuk_part_time"]}" rel="noopener">part-time workers\' rights</a> and Acas\'s '
                     f'<a href="{SRC["acas_holiday"]}" rel="noopener">how much holiday someone gets</a> (last updated 1 October 2026). Checked on {PT_CHECKED}.</p>'))
+
+# ----- Tool: pro rata salary and holiday calculator (read 4 Dec 2026) -----
+# Facts: GOV.UK holiday entitlement (5.6 weeks, 28-day cap, "3 days a week ... 16.8 days (3 x 5.6)"),
+# GOV.UK part-time workers' rights ("pro rata (in proportion to hours worked)", the £1,000 bonus example),
+# Acas part-time workers ("Pro rata means in proportion to hours worked", pay and leave given pro rata).
+PR_CHECKED = "4 December 2026"
+PR_JS = """
+(function(){
+var $=function(i){return document.getElementById(i);};
+function n(id){var v=$(id).value;return v===''?NaN:parseFloat(v);}
+function m(x){return '£'+x.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function d(x){return (Math.round(x*100)/100).toLocaleString('en-GB',{maximumFractionDigits:2});}
+function box(cls,big,items){var h='<div class="result '+cls+'"><div class="big">'+big+'</div>';
+ if(items&&items.length)h+='<ul>'+items.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>';
+ $('pout').innerHTML=h+'</div>';$('pout').scrollIntoView({behavior:'smooth',block:'nearest'});}
+$('pgo').addEventListener('click',function(){
+ var sal=n('psal'),fh=n('pfh'),ph=n('pph'),days=n('pdays');
+ if(isNaN(sal)||sal<=0){box('warn','Please enter the full-time salary for the job, per year, before tax.');return;}
+ if(isNaN(fh)||fh<=0||fh>100){box('warn','Please enter the full-time hours a week for the job, for example 37.5.');return;}
+ if(isNaN(ph)||ph<=0||ph>fh){box('warn','Please enter the part-time hours a week. They should be more than 0 and not more than the full-time hours.');return;}
+ var r=ph/fh,y=sal*r,it=[];
+ it.push('<b>The sum:</b> '+m(sal)+' × '+d(ph)+' ÷ '+d(fh)+' hours = '+m(y)+' a year. Acas says pro rata means "in proportion to hours worked".');
+ it.push('<b>About '+m(y/12)+' a month and '+m(y/52)+' a week</b>, before tax and National Insurance (a year counted as 12 months or 52 weeks).');
+ it.push('<b>Hourly rate:</b> '+m(sal/52/fh)+' an hour, the same for full-time and part-time. Check it is not below the <a href="../minimum-wage-checker/">minimum wage</a>.');
+ if(!isNaN(days)&&days>0&&days<=7){var h=Math.min(days*5.6,28);
+  it.push('<b>Holiday: at least '+d(h)+' days a year</b> ('+d(days)+' days × 5.6'+(days*5.6>28?', which GOV.UK caps at 28 days':'')+'). GOV.UK\\'s example: 3 days a week gives at least 16.8 days.');
+ }else{it.push('<b>Holiday:</b> enter the days worked each week to see the legal minimum days.');}
+ it.push('<b>In hours:</b> at least '+d(Math.min(ph*5.6,ph/ (isNaN(days)||days<=0?1:days)*28))+' hours of paid holiday a year (5.6 weeks of '+d(ph)+' hours, never more than 28 days\\' worth).');
+ box('good','Pro rata salary: '+m(y)+' a year ('+d(r*100)+'% of full time)',it);
+});
+})();
+"""
+g_pr = f"""<h1>Pro rata salary and holiday calculator</h1>
+<p class="lead">Work out a part-time salary from the full-time salary and hours, with the monthly and weekly pay, the hourly rate and the legal minimum holiday. Free, for workers and employers in England, Scotland and Wales.</p>
+<div class="tool">
+<label for="psal">Full-time salary, per year (£)<span class="hint">Before tax. The salary the job pays for full-time hours.</span></label>
+<input type="number" id="psal" min="0" step="1" inputmode="decimal" placeholder="e.g. 28000">
+<label for="pfh">Full-time hours a week<span class="hint">For the same job, for example 37.5 or 40.</span></label>
+<input type="number" id="pfh" min="0" step="0.25" inputmode="decimal" placeholder="e.g. 37.5">
+<label for="pph">Part-time hours a week</label>
+<input type="number" id="pph" min="0" step="0.25" inputmode="decimal" placeholder="e.g. 22.5">
+<label for="pdays">Days worked each week (part-time)<span class="hint">For the holiday figure. Leave empty to skip it.</span></label>
+<input type="number" id="pdays" min="0" max="7" step="0.5" inputmode="decimal" placeholder="e.g. 3">
+<button id="pgo" type="button">Show the pro rata pay</button>
+<div id="pout" aria-live="polite"></div>
+</div>
+<p>Nothing you enter leaves your phone or computer.</p>
+<h2>What pro rata means</h2>
+<ul>
+<li>Acas says: "Pro rata means in proportion to hours worked." Its example: someone in the same role for half the hours of a £28,000 job "should get paid £14,000."</li>
+<li>Acas says benefits such as pay and leave are given pro rata for part-time employees and workers.</li>
+<li>GOV.UK says part-time workers should get the same treatment as full-time workers for a list of things that includes holidays, and gives the example of a £1,000 Christmas bonus becoming £500 for someone on half the hours.</li>
+</ul>
+<h2>Holiday for part-time workers</h2>
+<ul>
+<li>GOV.UK says almost all workers are entitled to 5.6 weeks' paid holiday a year, and part-time workers who work regular hours for the whole year get at least 5.6 weeks too.</li>
+<li>In days, that is the days worked each week × 5.6. GOV.UK's example: "if they work 3 days a week, they must get at least 16.8 days' leave a year (3 × 5.6)."</li>
+<li>GOV.UK says statutory paid holiday is limited to 28 days, so someone working 6 days a week still gets 28 days.</li>
+<li>If the hours change from week to week, use our <a href="../holiday-entitlement-calculator/">holiday entitlement calculator</a> instead.</li>
+</ul>
+<h2>For employers taking on a part-time starter</h2>
+<p>Put the pro rata salary, the hours and the holiday in writing. Every new employee must get a written statement of their terms from day one: see <a href="../written-statement-of-employment/">the written statement</a> and <a href="../part-time-workers-rights/">part-time workers' rights for small employers</a>.</p>
+"""
+faq_pr = [
+    ("How do I work out a pro rata salary?",
+     "Divide the part-time hours by the full-time hours and multiply the full-time salary by that. For example, 22.5 hours on a 37.5-hour, £28,000 job is £28,000 × 22.5 ÷ 37.5 = £16,800 a year. Acas says pro rata means in proportion to hours worked."),
+    ("How much holiday does a part-time worker get?",
+     "At least 5.6 weeks a year. In days, that is days worked each week × 5.6, so 3 days a week gives at least 16.8 days, GOV.UK says. Statutory paid holiday is capped at 28 days."),
+    ("Is a part-time worker paid the same hourly rate?",
+     "Acas says pay is given pro rata, in proportion to hours worked, so a part-time worker in the same role gets the same rate for each hour and a salary in proportion to the hours."),
+]
+guide("pro-rata-salary-calculator/",
+      "Pro rata salary calculator UK: part-time pay and holiday",
+      "Free UK pro rata salary calculator: enter the full-time salary and hours to see the part-time yearly, monthly and weekly pay, the hourly rate and the legal minimum holiday (days a week x 5.6, up to 28 days).",
+      g_pr, faq_pr, [], PR_JS, checked=PR_CHECKED,
+      sources_html=(f'<p>Sources: GOV.UK\'s <a href="{SRC["govuk_holiday"]}" rel="noopener">holiday entitlement</a> and <a href="{SRC["govuk_part_time"]}" rel="noopener">part-time workers\' rights</a>, and Acas\'s '
+                    f'<a href="{SRC["acas_part_time"]}" rel="noopener">part-time workers</a> (last updated 1 August 2024). Checked on {PR_CHECKED}.</p>'))
 
 # ----- Guide: employing an apprentice, for small employers -----
 # Facts: GOV.UK's guide "Employing an apprentice" (overview, pay and conditions, agreement, funding, extra payments),
@@ -15493,7 +15571,7 @@ SHOP_PATH = shop.build(SITE_ID, page, BASE, CHECKED)
 # ---------- Sitemap ----------
 urls = [""] + [p for p, _ in ALL_PAGES] + [SHOP_PATH]
 # Pages whose facts were read on a later day than CHECKED carry their own date.
-LASTMOD = {"final-pay-when-an-employee-leaves/": "2026-12-02", "employee-resigns-what-employers-should-do/": "2026-12-02", "pay-in-lieu-of-notice-and-garden-leave/": "2026-12-02", "withdrawing-a-job-offer/": "2026-12-02", "employee-not-turning-up-for-work/": "2026-12-02", "how-to-dismiss-an-employee-fairly/": "2026-12-01", "neonatal-care-leave-pay-calculator/": "2026-12-01",
+LASTMOD = {"pro-rata-salary-calculator/": "2026-12-04", "final-pay-when-an-employee-leaves/": "2026-12-02", "employee-resigns-what-employers-should-do/": "2026-12-02", "pay-in-lieu-of-notice-and-garden-leave/": "2026-12-02", "withdrawing-a-job-offer/": "2026-12-02", "employee-not-turning-up-for-work/": "2026-12-02", "how-to-dismiss-an-employee-fairly/": "2026-12-01", "neonatal-care-leave-pay-calculator/": "2026-12-01",
            "paternity-pay-calculator/": "2026-12-01", "shared-parental-leave-pay-calculator/": "2026-12-01", "adoption-pay-leave-calculator/": "2026-12-01",
            "bereaved-partners-paternity-leave/": "2026-12-01", "unpaid-parental-leave/": "2026-12-01", "carers-leave/": "2026-12-01", "time-off-for-dependants/": "2026-12-01", "flexible-working-request/": "2026-12-01", "time-off-for-bereavement/": "2026-12-01", "zero-hours-contracts/": "2026-12-01", "written-statement-of-employment/": "2026-12-01", "right-to-be-accompanied/": "2026-12-01", "payslips-and-deductions-from-pay/": "2026-12-01", "raise-a-grievance-at-work/": "2026-12-01", "working-hours-and-rest-breaks/": "2026-12-01", "suspended-from-work/": "2026-12-01", "redundancy-rights/": "2026-12-01", "changes-to-employment-contract/": "2026-12-01", "sick-leave-and-fit-notes/": "2026-12-01", "pregnancy-at-work/": "2026-12-01", "constructive-dismissal/": "2026-12-01", "discrimination-at-work/": "2026-12-01", "bullying-and-harassment-at-work/": "2026-12-01"}
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:

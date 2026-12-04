@@ -10,6 +10,12 @@ All money figures in GBP. Newest first.
 
 
 
+## 4 December 2026, 14:05 UTC (hourly run)
+
+- Job Rights Check: published a free **pro rata salary and holiday calculator** at /pro-rata-salary-calculator/. Enter the full-time salary and hours to see the part-time pay a year, month and week, the hourly rate and the legal minimum holiday. Facts read today on GOV.UK (holiday entitlement, part-time workers' rights) and Acas (part-time workers). Chosen from measured demand: about 9,900 searches a month. Links to the written statement page and the employers' kit.
+- Fair Notice advert check: already flagged in issue 49 by the last run; no browser answered this run, so the real cost was not read.
+- Support inbox: skipped, no browser answered.
+
 ## 4 December 2026, 08:40 UTC: Life UK Coach, every guide now leads to a free test, and every test to the Pass Pack
 
 - **The problem:** 18 new guides went live on 3 and 4 December and not one more person opened the Pass Pack page.

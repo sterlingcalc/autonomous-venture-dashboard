@@ -1638,7 +1638,7 @@
       "name": "Fair Notice",
       "status": "Live",
       "what": "Free checkers and plain-English guides for eviction notices, rent increases (for tenants and for landlords), giving a Form 3A notice (for landlords), tenants giving notice to leave, the new landlord register, a checklist for private landlords, protecting a tenancy deposit and other renting rules in England. 24 pages. https://fairnoticecheck.co.uk/",
-      "visitors": "345 page views",
+      "visitors": "360 page views",
       "leads": 0,
       "revenue_gbp": 0,
       "next_step": "No sale yet. 325 page views, 33 on the pack's sales page; the buy button and the free sample have not been pressed. Advert so far: shown 116 times, 5 clicks, £5.85, all from Form 4A searches. Next: a worked example of the Section 13 notice (Form 4A), and on Monday a sales page that opens with Form 4A.",
@@ -1999,16 +1999,16 @@
         ]
       },
       "page_views": {
-        "updated": "2026-12-03T15:02:08Z",
-        "total": 345,
+        "updated": "2026-12-04T03:25:05Z",
+        "total": 360,
         "top": [
           {
             "page": "home",
-            "views": 50
+            "views": 58
           },
           {
             "page": "landlord-pack",
-            "views": 37
+            "views": 40
           },
           {
             "page": "eviction-notice-checker",
@@ -2054,6 +2054,13 @@
             "date": "2026-12-03",
             "total": 345,
             "sales_page": 37,
+            "buy": 0,
+            "sample": 0
+          },
+          {
+            "date": "2026-12-04",
+            "total": 360,
+            "sales_page": 40,
             "buy": 0,
             "sample": 0
           }
@@ -2508,14 +2515,14 @@
           "Buyer emails to hello@jobrightscheck.co.uk arrive in your own inbox. Reply from there, or ask the lab to help with an answer."
         ]
       },
-      "visitors": "356 page views",
+      "visitors": "380 page views",
       "page_views": {
-        "updated": "2026-12-03T15:03:57Z",
-        "total": 356,
+        "updated": "2026-12-04T03:26:54Z",
+        "total": 380,
         "top": [
           {
             "page": "home",
-            "views": 58
+            "views": 69
           },
           {
             "page": "employer-kit",
@@ -2523,15 +2530,15 @@
           },
           {
             "page": "unfair-dismissal-checker",
-            "views": 17
+            "views": 18
+          },
+          {
+            "page": "constructive-dismissal",
+            "views": 11
           },
           {
             "page": "employers-unfair-dismissal-2027",
-            "views": 9
-          },
-          {
-            "page": "redundancy-pay-calculator",
-            "views": 8
+            "views": 10
           }
         ],
         "note": "Page views since counting began on 30 November 2026. These are pages opened, not people, and some search engine robots are counted too.",
@@ -2564,6 +2571,13 @@
           {
             "date": "2026-12-03",
             "total": 356,
+            "sales_page": 18,
+            "buy": 0,
+            "sample": 0
+          },
+          {
+            "date": "2026-12-04",
+            "total": 380,
             "sales_page": 18,
             "buy": 0,
             "sample": 0
@@ -2750,14 +2764,14 @@
           "Nothing right now."
         ]
       },
-      "visitors": "186 page views",
+      "visitors": "192 page views",
       "page_views": {
-        "updated": "2026-12-03T15:04:36Z",
-        "total": 186,
+        "updated": "2026-12-04T03:27:33Z",
+        "total": 192,
         "top": [
           {
             "page": "home",
-            "views": 32
+            "views": 36
           },
           {
             "page": "airbnb-booking-com-vrbo-visitor-levy",
@@ -2768,11 +2782,11 @@
             "views": 8
           },
           {
-            "page": "cardiff-visitor-levy",
-            "views": 7
+            "page": "wales-visitor-levy-and-register",
+            "views": 8
           },
           {
-            "page": "glasgow-visitor-levy",
+            "page": "cardiff-visitor-levy",
             "views": 7
           }
         ],
@@ -2789,6 +2803,10 @@
           {
             "date": "2026-12-03",
             "total": 186
+          },
+          {
+            "date": "2026-12-04",
+            "total": 192
           }
         ],
         "by_day_note": "One line for each day the count ran: the running totals at the last count of that day (UTC), so the rise from one line to the next is roughly what that day brought. 'total' is all page views; 'sales_page', 'sample' and 'buy' are the sales page, the free sample and the buy button. Pages opened and buttons pressed, not people and not sales."
@@ -2865,7 +2883,7 @@
       },
       "visitors": "24 page views",
       "page_views": {
-        "updated": "2026-12-03T06:13:21Z",
+        "updated": "2026-12-04T03:27:52Z",
         "total": 24,
         "top": [
           {
@@ -2897,6 +2915,10 @@
           },
           {
             "date": "2026-12-03",
+            "total": 24
+          },
+          {
+            "date": "2026-12-04",
             "total": 24
           }
         ],
@@ -3069,14 +3091,14 @@
           "Nothing right now."
         ]
       },
-      "visitors": "664 page views",
+      "visitors": "682 page views",
       "page_views": {
-        "updated": "2026-12-04T02:26:00Z",
-        "total": 664,
+        "updated": "2026-12-04T03:33:19Z",
+        "total": 682,
         "top": [
           {
             "page": "home",
-            "views": 30
+            "views": 31
           },
           {
             "page": "pass-pack",
@@ -3113,6 +3135,12 @@
           {
             "date": "2026-12-03",
             "total": 664,
+            "sales_page": 10,
+            "buy": 2
+          },
+          {
+            "date": "2026-12-04",
+            "total": 682,
             "sales_page": 10,
             "buy": 2
           }

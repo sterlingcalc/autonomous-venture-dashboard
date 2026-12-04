@@ -215,8 +215,8 @@
   // The list of finished work on the Tasks screen: filter buttons, a search box, and back-to-back updates
   // to the same site folded into one card.
   var FILTERS = [["all", "All"], ["launch", "Launches"], ["content", "Content / Pages"], ["ops", "Comms / Ops"]];
-  var feed = { filter: "all", group: store.get("vt-feed-group") !== "off", q: "", limit: 30 };
-  var limits = { queue: 12, ups: 5 };
+  var feed = { filter: "all", group: store.get("vt-feed-group") !== "off", q: "", limit: 8 };
+  var limits = { queue: 5, ups: 3 };
   var parsedFrom = null, parsedNames = "", parsed = [];
   function paintFeed() {
     var d = current;
@@ -263,15 +263,15 @@
     var t = e.target.closest ? e.target.closest("button") : null;
     if (!t) return;
     if (t.hasAttribute("data-group")) { feed.group = !feed.group; store.set("vt-feed-group", feed.group ? "on" : "off"); }
-    else { feed.filter = t.getAttribute("data-filter"); feed.limit = 30; }
+    else { feed.filter = t.getAttribute("data-filter"); feed.limit = 8; }
     paintFeed();
   });
-  $("feed-q").addEventListener("input", function () { feed.q = this.value; feed.limit = 30; paintFeed(); });
+  $("feed-q").addEventListener("input", function () { feed.q = this.value; feed.limit = 8; paintFeed(); });
   document.addEventListener("click", function (e) {
     var t = e.target.closest ? e.target.closest("[data-more]") : null;
     if (!t || !current) return;
     var which = t.getAttribute("data-more");
-    if (which === "feed") { feed.limit += 30; paintFeed(); } else { limits[which] = 9999; paintLists(current); }
+    if (which === "feed") { feed.limit += 10; paintFeed(); } else { limits[which] = 9999; paintLists(current); }
   });
 
   // "Up next" and "App upgrades" on the Tasks screen, as the same cards.

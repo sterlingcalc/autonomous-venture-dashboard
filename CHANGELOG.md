@@ -10,6 +10,7 @@ All money figures in GBP. Newest first.
 
 - Arthur now rings your mobile for every new matter, not only questions (one call in ten minutes at most). If you do not pick up, a "Missed call" alert follows and the matter waits on the app's card.
 - The card no longer shows issue numbers or "Noted": a note asks "Mark this as read?" and then says "Done. That's off your list."
+- Tasks tab shortened: 8 finished items and 5 coming next, with Show more; the filter buttons are gone.
 - Rule for every run: anything needing you (faults, merges, choices) is raised through Arthur.
 
 ## 4 Dec 2026, 03:10 UTC: Message Arthur from the app, and a shorter Home screen

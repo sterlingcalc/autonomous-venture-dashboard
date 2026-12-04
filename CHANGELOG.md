@@ -5,6 +5,11 @@
 All money figures in GBP. Newest first.
 
 
+## 4 Dec 2026, 03:10 UTC: Message Arthur from the app, and a shorter Home screen
+
+- The Action needed card has a new "Message Arthur" button: type to Arthur and he answers in the app. He can record an Approve or Reject only after you confirm it, the same rule as on a call. It works once the server is published again.
+- Home now opens with Arthur, then total profit, Businesses live and Shop sales, then what is being worked on. The Income streams tile, the Get the app card (still in Settings), the money card (still in the Tax tab) and the "Marked as done" history are gone from Home.
+
 ## 4 Dec 2026: "Open in Claude" button taken out of the app
 
 - The owner asked for it to go now that Arthur is in the app. Screen version 37.

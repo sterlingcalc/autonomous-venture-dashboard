@@ -11,6 +11,7 @@
 //   GET  /push/key, POST /push/subscribe, /push/unsubscribe   push alerts for a paired device.
 //   POST /announce send alerts for new matters now. Needs the phrase. A timer also does this every two minutes.
 //   POST /approve  older alerts' Approve button (no new passes are made since 4 Dec 2026).
+//   POST /chat     a text conversation with Arthur from the app. Needs the phrase.
 //   POST /call     ring the owner's mobile now through Twilio (a test call). Needs the phrase.
 //   GET  /twilio/relay  Twilio ConversationRelay WebSocket, handed to the ArthurCall Durable Object. One-use pass in ?t=.
 // An urgent matter (a question) rings his mobile from the timer; everything else is a quiet push alert.
@@ -322,6 +323,19 @@ export default {
 
       if (url.pathname === "/pair") return json({ ok: true }, 200, origin);
 
+      if (url.pathname === "/chat") {
+        if (!env.GEMINI_API_KEY) return json({ error: "The Gemini key is not saved yet." }, 503, origin);
+        const b = await request.json().catch(() => ({}));
+        const msgs = Array.isArray(b.messages) ? b.messages.slice(-20) : [];
+        const history = msgs.filter((m) => m && (m.role === "user" || m.role === "arthur") && typeof m.text === "string" && m.text.trim())
+          .map((m) => ({ role: m.role === "user" ? "user" : "model", parts: [{ text: m.text.slice(0, 2000) }] }));
+        if (!history.length || history[history.length - 1].role !== "user") return json({ error: "Say something first." }, 400, origin);
+        const [inbox, ventures] = await Promise.all([readInbox(env).catch(() => []), readVentures(env)]);
+        const system = briefing({ inbox, ventures, now: new Date().toISOString().slice(0, 16).replace("T", " ") }) + "\n\n" + chatRules();
+        const out = await converse(env, { system, history, inbox, by: "app", tools: CHAT_TOOLS });
+        return json({ reply: out.words || "Sorry, I have nothing useful to add.", cleared: out.cleared }, 200, origin);
+      }
+
       if (url.pathname === "/call") {
         if (!phoneReady(env)) return json({ error: "Twilio is not set up yet." }, 503, origin);
         const sid = await placeCall(env, { origin: url.origin, number: 0, greeting: greetingFor(null) });
@@ -388,6 +402,47 @@ const PHONE_TOOLS = [{ functionDeclarations: [
   { name: "end_call", description: "Hang up after saying goodbye.", parameters: { type: "OBJECT", properties: {} } },
 ] }];
 
+const CHAT_TOOLS = [{ functionDeclarations: [PHONE_TOOLS[0].functionDeclarations[0]] }];
+
+export function chatRules() {
+  return "This is a text chat in the app, not a phone call: ignore the lines above about a call and about speaking first. Reply in a few short plain sentences, no markdown or lists. Answer what Tom asks. The same rule holds: read a decision back and record it only after he clearly says yes.";
+}
+
+// One turn of a text conversation with Gemini, running post_reply (confirmed only) for matters that are waiting.
+export async function converse(env, { system, history, inbox, by, tools }) {
+  let words = ""; const cleared = []; let ended = false;
+  for (let round = 0; round < 3; round++) {
+    const model = env.ARTHUR_TEXT_MODEL || "gemini-2.5-flash";
+    const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent", {
+      method: "POST", headers: { "x-goog-api-key": env.GEMINI_API_KEY, "content-type": "application/json" },
+      body: JSON.stringify(textRequest({ system, history: history.slice(-30), tools })),
+    });
+    const d = await res.json().catch(() => ({}));
+    const parts = ((((d.candidates || [])[0] || {}).content || {}).parts) || [{ text: "Sorry, I didn't catch that." }];
+    history.push({ role: "model", parts });
+    words = (words + " " + parts.map((p) => p.text || "").join(" ")).trim();
+    const calls = parts.filter((p) => p.functionCall);
+    if (!calls.length) break;
+    const results = [];
+    for (const c of calls) {
+      const a = c.functionCall.args || {};
+      if (c.functionCall.name === "end_call") { ended = true; continue; }
+      let out;
+      const waiting = (inbox || []).some((i) => i.number === a.issue_number);
+      if (a.confirmed !== true || !waiting) out = { ok: false, why: "Not confirmed, or not a waiting matter." };
+      else {
+        const url = await postReply(env, a.issue_number, { choice: a.decision === "Reply" ? "" : a.decision, text: a.message || "", by }).catch(() => null);
+        out = url ? { ok: true } : { ok: false, why: "GitHub refused it." };
+        if (url) cleared.push(a.issue_number);
+      }
+      results.push({ functionResponse: { name: c.functionCall.name, response: out } });
+    }
+    if (ended || !results.length) break;
+    history.push({ role: "user", parts: results });
+  }
+  return { words, cleared, ended };
+}
+
 export class ArthurCall {
   constructor(state, env) { this.state = state; this.env = env; this.history = []; this.system = ""; this.busy = Promise.resolve(); }
 
@@ -414,38 +469,8 @@ export class ArthurCall {
     }
     if (m.type !== "prompt" || !m.last) return;
     this.history.push({ role: "user", parts: [{ text: String(m.voicePrompt || "").slice(0, 2000) }] });
-    for (let round = 0; round < 3; round++) {
-      const parts = await this.ask();
-      this.history.push({ role: "model", parts });
-      const calls = parts.filter((p) => p.functionCall);
-      const words = parts.map((p) => p.text || "").join(" ").trim();
-      if (words) this.say(ws, words);
-      if (!calls.length) return;
-      const results = [];
-      for (const c of calls) {
-        const a = c.functionCall.args || {};
-        if (c.functionCall.name === "end_call") { setTimeout(() => { try { ws.send(JSON.stringify({ type: "end" })); } catch (e) { /* gone */ } }, 4000); return; }
-        let out;
-        const waiting = (this.inbox || []).some((i) => i.number === a.issue_number);
-        if (a.confirmed !== true || !waiting) out = { ok: false, why: "Not confirmed, or not a waiting matter." };
-        else {
-          const url = await postReply(this.env, a.issue_number, { choice: a.decision === "Reply" ? "" : a.decision, text: a.message || "", by: "voice" }).catch(() => null);
-          out = url ? { ok: true } : { ok: false, why: "GitHub refused it." };
-        }
-        results.push({ functionResponse: { name: c.functionCall.name, response: out } });
-      }
-      this.history.push({ role: "user", parts: results });
-    }
-  }
-
-  async ask() {
-    const model = this.env.ARTHUR_TEXT_MODEL || "gemini-2.5-flash";
-    const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent", {
-      method: "POST", headers: { "x-goog-api-key": this.env.GEMINI_API_KEY, "content-type": "application/json" },
-      body: JSON.stringify(textRequest({ system: this.system, history: this.history.slice(-30), tools: PHONE_TOOLS })),
-    });
-    const d = await res.json().catch(() => ({}));
-    const parts = (((d.candidates || [])[0] || {}).content || {}).parts;
-    return parts && parts.length ? parts : [{ text: "Sorry, I didn't catch that." }];
+    const out = await converse(this.env, { system: this.system, history: this.history, inbox: this.inbox, by: "voice", tools: PHONE_TOOLS });
+    if (out.words) this.say(ws, out.words);
+    if (out.ended) setTimeout(() => { try { ws.send(JSON.stringify({ type: "end" })); } catch (e) { /* gone */ } }, 4000);
   }
 }

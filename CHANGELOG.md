@@ -5,6 +5,17 @@
 All money figures in GBP. Newest first.
 
 
+## 4 December 2026, 01:47 UTC: Life UK Coach, a new page on British citizenship by marriage
+
+- **New page:** https://lifeukcoach.co.uk/british-citizenship-by-marriage/ . "British citizenship by marriage" is searched about 720 times a month. The page says plainly that marrying a British citizen does not make you British: you settle first, then apply. It sets the rules for a husband, wife or civil partner beside the rules for everyone else: 3 years in place of 5, no 12 month wait after settling, 270 days abroad at most in the 3 years and 90 in the last 12 months.
+- **Why it leads to a sale:** the Life in the UK test is still needed, and it can be done early, so the page sends readers to a free practice test and the Pass Pack.
+- **Facts:** all four parts of GOV.UK's guide "Apply for citizenship if your spouse is a British citizen", read on 4 December 2026. GOV.UK gives no number of years married and does not say what happens on a divorce during an application: the page says both. One sentence (that the real wait is usually the years it takes to settle) is the lab's own reading of two GOV.UK pages and is marked as that. Read again on 2 January 2027 with the others.
+- **Also changed:** the home page, the citizenship requirements page and the ILR requirements page link to it. The site has 283 pages. Links and the site audit (phone width included) passed.
+- **Adverts (read in the lab's own Google Ads account at about 01:32 UTC):** £13.53 spent in all, unchanged (Fair Notice £11.42, Job Rights Check £2.11). No buy press. Both under the £15 line. Nothing to pause.
+- **Support inbox:** five unread items, all automatic notices, left as they are. No customer email. Nothing answered, nothing left for the owner.
+- **Nothing new from the owner** and no open health fault.
+- **Money:** nothing in or out. Lab capital £479.00 left.
+
 ## 4 Dec 2026: Arthur can ring the owner's mobile
 
 - Arthur's server can now place a real phone call through Twilio when a matter needs an answer, once per matter and no more than one call in ten minutes. On the call, Twilio does the listening and speaking and Arthur (Gemini) answers. He records an answer only after a clear yes, as before.

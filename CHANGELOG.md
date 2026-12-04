@@ -4,6 +4,12 @@
 
 All money figures in GBP. Newest first.
 
+## 4 Dec 2026, 00:10 UTC: Answer Call on an alert no longer asks for the PIN
+
+- The owner's first real call with Arthur worked. He asked for "Answer Call" on an alert to start the call without the PIN.
+- On a paired device the call now starts at once. The rest of the app stays behind the PIN. Screen version 34.
+- A test note (issue 28) was opened at his request to see whether the alert shows on his phone and in his car.
+
 ## 3 December 2026, 23:29 UTC: Life UK Coach, a new page on the ILR fee
 
 - **New page:** "ILR fee: what indefinite leave to remain costs, person by person" at https://lifeukcoach.co.uk/ilr-fee/ . "ilr fee" is searched about 4,400 times a month in the UK (measured earlier today) and the site had no page for it.

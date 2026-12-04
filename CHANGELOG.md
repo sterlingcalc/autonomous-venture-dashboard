@@ -10,7 +10,8 @@ All money figures in GBP. Newest first.
 
 ## 4 Dec 2026, 03:30 UTC: Arthur knows the lab's to-do list
 
-- Asked "what's next on your to-do list?", Arthur only knew about matters waiting for you, so he said he was "keeping watch". He now reads the dashboard's working-on, up-next and finished lists, in chats and calls.
+- Asked "what's next on your to-do list?", Arthur only knew about matters waiting for you, so he said he was "keeping watch". He now reads the dashboard's working-on, up-next and finished lists, what is waiting on you, each business's status and the latest diary entries, in chats and calls.
+- If he still cannot answer, he passes the question to Claude (the lab's builder), whose answer comes back on your Action needed card with an alert.
 
 ## 4 Dec 2026, 03:25 UTC: Arthur's chat finds a working Google model by itself
 

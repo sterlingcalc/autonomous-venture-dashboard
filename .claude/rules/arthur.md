@@ -69,3 +69,8 @@ Arthur is the lab's chief of staff: calm, understated, dry, British English, bri
 ## Typed chat (4 Dec 2026)
 
 "Message Arthur" on the card posts the last 20 lines to `POST /chat` (needs the phrase). The server answers with the same text model and the same confirmed-only `post_reply` as a phone call (`converse()` in `index.js`). The conversation is kept in the tab's session storage only.
+
+## What Arthur knows, and asking Claude (4 Dec 2026)
+
+- Every chat and call briefing adds `readLab()`: from `data.json` the work in hand, the next six queue lines, the last five finished, total profit, `needs_input` and each business's status, plus the newest five `CHANGELOG.md` entries.
+- For anything not in that, Arthur's `ask_the_team` tool opens a `needs-human` issue starting `@claude` (written with the owner's own token, so `claude.yml` runs). The run answers read-only in one comment starting `<!-- arthur:note -->`, which reaches the card and sends an alert. Arthur marks that issue as rung and seen, so Tom is not rung about his own question. Untested against the real workflow.

@@ -22,6 +22,7 @@ import { vapidKeys, send, goodSubscription, b64u } from "./push.js";
 import { phoneReady, placeCall, greetingFor, textRequest, phoneRules } from "./phone.js";
 
 export const LABEL = "needs-human";
+const MARK_NOTE = "<!-- arthur:note -->";
 const CONTACT = "https://autonomousventurelab.co.uk/";
 const MARKS = /<!--\s*arthur:(question|note|reply)\s*-->/g;
 const SIGN = /\n*_Arthur, chief of staff, Autonomous Venture Lab_\s*$/;
@@ -183,13 +184,18 @@ export async function readLab(env) {
   try {
     const res = await fetch("https://raw.githubusercontent.com/" + env.REPO + "/main/data.json", { cf: { cacheTtl: 120 } });
     const d = await res.json();
+    const log = await fetch("https://raw.githubusercontent.com/" + env.REPO + "/main/CHANGELOG.md", { cf: { cacheTtl: 120 } })
+      .then((r) => r.text()).then((t) => t.split(/\n## /).slice(1, 6).join("\n## ").slice(0, 4000)).catch(() => "");
     const clip = (t) => String(t || "").replace(/\s+/g, " ").slice(0, 220);
     const q = (d.queue || []).slice(0, 6).map((x) => "- " + clip(typeof x === "string" ? x : x.text || x.title)).join("\n");
     const done = (d.completed_today || []).slice(0, 5).map((x) => "- " + clip(typeof x === "string" ? x : x.text)).join("\n");
     return "The lab's own work (from the dashboard, updated " + clip(d.last_updated) + "):\nWorking on now: " + clip(d.working_on_now) +
       "\nUp next, in order:\n" + (q || "- nothing queued") + "\nFinished most recently:\n" + (done || "- nothing yet") +
       "\nTotal profit so far: £" + Number(d.total_profit_gbp || 0).toFixed(2) +
-      "\nWhen he asks what is next or what you are doing, answer from this list, not only from the matters waiting for him.";
+      (d.needs_input || []).slice(0, 6).map((x, i) => (i ? "" : "\nWaiting on Tom in the dashboard:") + "\n- " + clip(x.title)).join("") +
+      "\nThe businesses:\n" + (d.ventures || []).slice(0, 12).map((v) => "- " + clip((v.name || "") + ": " + (v.status || "") + (v.next ? "; next: " + v.next : ""))).join("\n") +
+      (log ? "\nThe latest entries of the lab's diary (CHANGELOG):\n" + log : "") +
+      "\nWhen he asks what is next or what you are doing, answer from this, not only from the matters waiting for him. If the answer is not here, say so and use ask_the_team rather than guessing.";
   } catch (e) { return ""; }
 }
 
@@ -447,9 +453,29 @@ const PHONE_TOOLS = [{ functionDeclarations: [
       issue_number: { type: "INTEGER" }, decision: { type: "STRING", enum: ["Approve", "Reject", "Reply"] },
       message: { type: "STRING" }, confirmed: { type: "BOOLEAN" } }, required: ["issue_number", "decision", "confirmed"] } },
   { name: "end_call", description: "Hang up after saying goodbye.", parameters: { type: "OBJECT", properties: {} } },
+  { name: "ask_the_team", description: "Pass a question you cannot answer from your briefing to Claude, the lab's builder, who can read the whole repository. The answer arrives on Tom's Action needed card and as an alert within a few minutes. Use it instead of guessing.",
+    parameters: { type: "OBJECT", properties: { question: { type: "STRING" } }, required: ["question"] } },
 ] }];
 
-const CHAT_TOOLS = [{ functionDeclarations: [PHONE_TOOLS[0].functionDeclarations[0]] }];
+const CHAT_TOOLS = [{ functionDeclarations: [PHONE_TOOLS[0].functionDeclarations[0], PHONE_TOOLS[0].functionDeclarations[2]] }];
+
+// Arthur hands a question to Claude through the @claude workflow (owner, 4 Dec 2026: "he needs to communicate with you").
+// The answer comes back as a note on the same issue, so it reaches Tom like any other matter, without ringing him.
+export async function askTheTeam(env, question) {
+  const q = String(question || "").replace(/@/g, "").trim().slice(0, 600);
+  if (!q) return null;
+  const issue = await gh(env, "POST", "/issues", {
+    title: "Tom asked: " + q.slice(0, 70),
+    labels: [LABEL],
+    body: MARK_NOTE + "\n@claude Tom asked Arthur this, and Arthur could not answer it from his briefing:\n\n> " + q +
+      "\n\nAnswer Tom in ONE issue comment whose first line is exactly `" + MARK_NOTE + "`, then a few plain-English sentences (no jargon, no headings). Read the repository (hq-state.json, data.json, CHANGELOG.md, ledger.json) to answer. Read only: do not change files, push or open a pull request.",
+  });
+  if (issue && env.STORE) {
+    await env.STORE.put("rang:" + issue.number, "1", { expirationTtl: 30 * 86400 });
+    await env.STORE.put("seen:" + issue.number, "issue-" + issue.id, { expirationTtl: 60 * 86400 });
+  }
+  return issue ? issue.number : null;
+}
 
 export function chatRules() {
   return "This is a text chat in the app, not a phone call: ignore the lines above about a call and about speaking first. Reply in a few short plain sentences, no markdown or lists. Answer what Tom asks. The same rule holds: read a decision back and record it only after he clearly says yes.";
@@ -499,6 +525,11 @@ export async function converse(env, { system, history, inbox, by, tools }) {
     for (const c of calls) {
       const a = c.functionCall.args || {};
       if (c.functionCall.name === "end_call") { ended = true; continue; }
+      if (c.functionCall.name === "ask_the_team") {
+        const n = await askTheTeam(env, a.question).catch(() => null);
+        results.push({ functionResponse: { name: "ask_the_team", response: n ? { ok: true, note: "Asked. The answer will reach his card and phone within a few minutes." } : { ok: false, why: "GitHub refused it." } } });
+        continue;
+      }
       let out;
       const waiting = (inbox || []).some((i) => i.number === a.issue_number);
       if (a.confirmed !== true || !waiting) out = { ok: false, why: "Not confirmed, or not a waiting matter." };

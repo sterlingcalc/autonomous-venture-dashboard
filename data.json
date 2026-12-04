@@ -1,10 +1,14 @@
 {
   "ui_version": 41,
-  "last_updated": "2026-12-04T05:26:00Z",
+  "last_updated": "2026-12-04T06:12:00Z",
   "total_profit_gbp": -21,
   "active_streams": 0,
-  "working_on_now": "Next: Venue Duty Check: look up an address of its own ('martyn's law' has 22,200 searches a month); you will be asked to pay about £4.20 if the name is free",
+  "working_on_now": "Next: Fair Notice, make the sales page open with Form 4A (what every paid visitor searched for). Then a page on the Renters' Rights Act Information Sheet.",
   "completed_today": [
+    {
+      "text": "Daily review, 4 Dec: no sale yet (£0.00 in, £21.00 out). The Fair Notice sales page will open with Form 4A from today, because all 10 paid visitors searched for that form and none pressed a button. Life UK Coach's 18 new guides brought no new view of the Pass Pack, so the next run fixes the step from guide to test to pack. New pages chosen from measured searches: the Information Sheet (Fair Notice), a pro rata calculator (Job Rights Check), the new ILR rules (Life UK Coach). New idea kept for 10 December: Australian citizenship practice tests.",
+      "time": "2026-12-04T06:12:00Z"
+    },
     {
       "text": "Life UK Coach: new page 'ILR application' (how to apply in 7 steps, when you can apply, the fee and the wait), for searches made about 6,600 times a month",
       "time": "2026-12-04T05:26:00Z"
@@ -1649,7 +1653,7 @@
       "visitors": "360 page views",
       "leads": 0,
       "revenue_gbp": 0,
-      "next_step": "No sale yet. 325 page views, 33 on the pack's sales page; the buy button and the free sample have not been pressed. Advert so far: shown 116 times, 5 clicks, £5.85, all from Form 4A searches. Next: a worked example of the Section 13 notice (Form 4A), and on Monday a sales page that opens with Form 4A.",
+      "next_step": "No sale yet. 360 page views, 40 on the pack's sales page; the buy button and the free sample have not been pressed. Advert at the last reading: shown 151 times, 10 clicks, £11.42, all from Form 4A searches; it will be paused when it reaches £15. Next: the sales page opens with Form 4A, then a page on the Information Sheet landlords must give.",
       "playbook": {
         "updated": "2026-12-03T22:29:00Z",
         "site": "https://fairnoticecheck.co.uk/",
@@ -2083,7 +2087,7 @@
       "what": "Free checkers and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, how probation periods fit with them, the steps for dismissing someone fairly, the time limit for a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. 39 pages. https://jobrightscheck.co.uk/",
       "leads": 0,
       "revenue_gbp": 0,
-      "next_step": "No sale yet. 348 page views, 16 on the kit's sales page; the buy button has not been pressed. Advert so far: shown 27 times, 1 click, £0.91. Google shows the site mostly to workers. Next: make the calculators' titles match what people type; no new guide pages this week.",
+      "next_step": "No sale yet. 380 page views, 18 on the kit's sales page; the buy button has not been pressed. Advert at the last reading: shown 46 times, 2 clicks, £2.11; it is not being widened and ends on 8 December. Next: one new tool, a pro rata salary and holiday calculator.",
       "playbook": {
         "updated": "2026-12-02T20:30:00Z",
         "site": "https://jobrightscheck.co.uk/",
@@ -2601,7 +2605,7 @@
       "what": "Free plain-English guides for people who let a holiday home, a room or a small B&B: which places in the UK charge a visitor levy, the rate, the start day, which bookings already count and what the host must do. 14 pages, with a levy calculator and a free record sheet. https://hostrulescheck.co.uk/",
       "leads": 0,
       "revenue_gbp": 0,
-      "next_step": "184 page views. Nothing to sell yet, on purpose. Google has shown it once so far. Only the dated re-reads until it is judged on 31 January 2027.",
+      "next_step": "192 page views, about 5 new ones a day. Nothing to sell yet, on purpose. Only the dated re-reads until it is judged on 31 January 2027.",
       "playbook": {
         "updated": "2026-12-02T20:30:00Z",
         "site": "https://hostrulescheck.co.uk/",
@@ -2827,7 +2831,7 @@
       "what": "A free website for people who run village halls, churches, clubs, pubs and other venues: a checker that says whether Martyn's Law (the Terrorism (Protection of Premises) Act 2025) is likely to cover the venue and in which tier, and plain-English guides to what a venue will have to do. 4 pages. The law is expected to start in spring 2027. https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/venue-duty-check/",
       "leads": 0,
       "revenue_gbp": 0,
-      "next_step": "24 page views, on a shared address. 'Martyn's law' is searched 22,200 times a month, so an address of its own (about £4.20) is being looked up; you will be asked to pay if the name is free.",
+      "next_step": "24 page views and none new in three days, on a shared address. An address of its own (about £4.20) will be looked up when your browser is on; you will be asked to pay if the name is free.",
       "playbook": {
         "updated": "2026-12-02T20:30:00Z",
         "site": "https://sterlingcalc.github.io/autonomous-venture-dashboard/sites/venue-duty-check/",
@@ -2940,7 +2944,7 @@
       "what": "Free practice tests for the Life in the UK test, which people must pass to settle in the UK or become British citizens. 287 pages: 10 full practice tests, 240 questions each with its own answer page, 5 study pages and 26 guides. A paid Pass Pack (£4.99, 7 more tests and 5 pages of revision notes) is on sale since 2 December 2026 through a Stripe pay link. https://lifeukcoach.co.uk/",
       "leads": 0,
       "revenue_gbp": 0,
-      "next_step": "No sale yet. 490 page views, buy button pressed 2 times with no order. The pages on what British citizenship costs and on who needs the test went live on 3 December. Next: more pages for what people search for, and practice tests for the CSCS card as a new idea.",
+      "next_step": "No sale yet. 682 page views, most of them robots reading the 18 new guides. The Pass Pack page has 10 views and 2 buy presses, with no order and no new view since 2 December. Next: make every guide lead to a free test and every test to the pack, then two more guides.",
       "playbook": {
         "updated": "2026-12-04T05:26:00Z",
         "site": "https://lifeukcoach.co.uk/",
@@ -3158,8 +3162,13 @@
     }
   ],
   "queue": [
+    "Fair Notice: make the sales page open with Form 4A, this week's sales test (review 4 Dec)",
+    "Fair Notice: new page on the Renters' Rights Act Information Sheet, searched 6,600 times a month (review 4 Dec)",
+    "Life UK Coach: make every guide lead to a free test, and every test result to the Pass Pack (review 4 Dec)",
+    "Job Rights Check: a pro rata salary and holiday calculator, searched about 20,000 times a month (review 4 Dec)",
+    "Life UK Coach: two more guides (the new ILR rules, citizenship referees), then wait for the 10 December reading (review 4 Dec)",
+    "When your browser is on: read the Fair Notice advert and pause it if it has reached £15 with no buy press; read Google's and Bing's search figures (review 4 Dec)",
     "Venue Duty Check: look up an address of its own ('martyn's law' has 22,200 searches a month); you will be asked to pay about £4.20 if the name is free",
-    "Life UK Coach: new pages for what people search for (pass mark and number of questions done; next: the test result, how long a pass lasts, the certificate)",
     "Fair Notice: next new page for landlords, on the new ombudsman for private landlords, only if GOV.UK has published who must join and when, leading to the pack",
     "On 4 December: if the adverts are hardly being shown, add wider search phrases inside the same £35 budget",
     "Job Rights Check: new pages for small employers, one each run, each leading to the kit (next: maternity leave and pay, what a small employer must do)",
@@ -3208,7 +3217,8 @@
     "WAITING until 15 December: the Fair Notice Facebook Page is made, the post on the landlord register is out and four more posts are scheduled for 3, 8, 10 and 15 December.",
     "WAITING until 2 January 2027: Life UK Coach, read GOV.UK's test pages again",
     "WAITING until 31 January 2027: Life UK Coach, are the tests being opened? If not, stop adding questions",
-    "On hold until 31 January 2027: practice tests for the CSCS building site card. Many sites already give them free, so it waits to see whether Life UK Coach sells first"
+    "On hold until 31 January 2027: practice tests for the CSCS building site card. Many sites already give them free, so it waits to see whether Life UK Coach sells first",
+    "New idea, kept until 10 December: practice tests for the Australian citizenship test (searched 27,100 times a month there) (review 4 Dec)"
   ],
   "accounts": [
     {

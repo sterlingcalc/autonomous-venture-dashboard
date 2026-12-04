@@ -10,6 +10,18 @@ All money figures in GBP. Newest first.
 
 
 
+## 4 December 2026, 06:12 UTC: Daily review. The Fair Notice sales page comes first, and Life UK Coach guides are cut back
+
+- **Money:** £0.00 in, £21.00 out (five website addresses), profit -£21.00. Stripe shows 0 paid orders in all three accounts. Lab capital £479.00 left.
+- **Page views** (pages opened, not people, and mostly robots): Life UK Coach 682, Job Rights Check 380, Fair Notice 360, Host Rules Check 192, Venue Duty Check 24.
+- **Sales pages:** Fair Notice 40 views, 0 free sample presses, 0 buy presses. Job Rights Check 18 views, 0 presses. Life UK Coach 10 views, 2 buy presses, no order, and no new view of the Pass Pack page since 2 December.
+- **Adverts:** no browser answered, so they were not read this morning. Last real reading (02:26 UTC): Fair Notice £11.42 for 10 clicks, Job Rights Check £2.11 for 2 clicks, no buy press. Fair Notice will reach the £15 limit today; the first run with a browser pauses it there.
+- **Where people drop out:** all 10 paid visitors to Fair Notice searched for Form 4A and landed on a £12 pack page; none pressed anything. Life UK Coach's 18 new guides did not send one more reader to the Pass Pack.
+- **Decided:** the Fair Notice sales page opens with Form 4A from today (this week's sales test, figures before it written down). Life UK Coach: fix the step from guide to free test to pack before more guides. The Job Rights Check advert is not widened: the searches that fit its kit are too small.
+- **Three search gaps, measured today:** "renters rights act information sheet" (6,600 searches a month, Fair Notice has no page for it); "new ilr rules" and "earned settlement" (12,000 together, Life UK Coach); "pro rata salary calculator" and "pro rata calculator" (18,000 together, Job Rights Check).
+- **New idea:** practice tests for the Australian citizenship test (27,100 searches a month there, and the official book is free). Kept until 10 December, when Life UK Coach has had a week on Google.
+- **Not done:** Search Console and Bing were not read (no browser). The weekly sales tests for the other two sales pages are on Monday 7 December.
+
 ## 4 December 2026, 05:26 UTC: Life UK Coach, a new page on the ILR application
 
 - **New page:** https://lifeukcoach.co.uk/ilr-application/ . "ILR application" is searched about 6,600 times a month (a click on an advert for it costs about £2.59). The page sets out how to apply for indefinite leave to remain in 7 steps: when you can apply (28 days before your years are up, and no earlier), the online form, £3,226 for each person, fingerprints and photo, what you are asked for, paying for a faster decision, not travelling while you wait, applying with family, and the eVisa at the end.

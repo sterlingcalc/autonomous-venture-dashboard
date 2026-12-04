@@ -361,7 +361,7 @@ def build():
 <li><b>Book only on GOV.UK.</b> It is the only official booking service. <a href="{GOV}" rel="noopener">Book the Life in the UK test on GOV.UK</a>.</li>
 <li><b>You are only tested on the official handbook.</b> Read it. Practice tests like ours help you check what you remember, but they do not replace the book.</li>
 </ul>
-<p><a href="british-citizenship-test/">The British citizenship test, in short</a> · <a href="british-citizenship-ceremony/">The citizenship ceremony</a> · <a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="life-in-the-uk-test-online/">Can you take the test online?</a> · <a href="life-in-the-uk-test-book/">Which book you need</a> · <a href="life-in-the-uk-test-fee/">The test fee: £50, retakes and refunds</a> · <a href="indefinite-leave-to-remain/">Indefinite leave to remain (ILR), explained</a> · <a href="ilr-application/">ILR application: how to apply</a> · <a href="ilr-fee/">The ILR fee: £3,226 each</a> · <a href="ilr-requirements/">ILR requirements, route by route</a> · <a href="british-citizenship-cost/">What British citizenship costs in total</a> · <a href="british-citizenship-requirements/">British citizenship requirements, the full list</a> · <a href="british-citizenship-by-marriage/">British citizenship by marriage</a> · <a href="british-citizenship-application/">How to apply for British citizenship</a> · <a href="english-test-for-british-citizenship/">The English test for citizenship and ILR</a> · <a href="dual-citizenship-uk/">Dual citizenship: is it allowed?</a> · <a href="who-needs-to-take-the-life-in-the-uk-test/">Who needs the test, and who does not</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="life-in-the-uk-test-pass-mark/">Pass mark and number of questions</a> · <a href="life-in-the-uk-test-result/">Your result, and how long a pass lasts</a> · <a href="life-in-the-uk-test-for-ilr/">The test for indefinite leave to remain (ILR)</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="life-in-the-uk-test-centres/">Test centres: how to find and choose one</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
+<p><a href="british-citizenship-test/">The British citizenship test, in short</a> · <a href="british-citizenship-ceremony/">The citizenship ceremony</a> · <a href="life-in-the-uk-test-questions-and-answers/">Questions and answers from every chapter</a> · <a href="life-in-the-uk-test-online/">Can you take the test online?</a> · <a href="life-in-the-uk-test-book/">Which book you need</a> · <a href="life-in-the-uk-test-fee/">The test fee: £50, retakes and refunds</a> · <a href="indefinite-leave-to-remain/">Indefinite leave to remain (ILR), explained</a> · <a href="ilr-application/">ILR application: how to apply</a> · <a href="ilr-fee/">The ILR fee: £3,226 each</a> · <a href="ilr-requirements/">ILR requirements, route by route</a> · <a href="british-citizenship-cost/">What British citizenship costs in total</a> · <a href="british-citizenship-requirements/">British citizenship requirements, the full list</a> · <a href="british-citizenship-by-marriage/">British citizenship by marriage</a> · <a href="british-citizenship-application/">How to apply for British citizenship</a> · <a href="british-citizenship-referees/">Citizenship referees: who can sign</a> · <a href="english-test-for-british-citizenship/">The English test for citizenship and ILR</a> · <a href="dual-citizenship-uk/">Dual citizenship: is it allowed?</a> · <a href="who-needs-to-take-the-life-in-the-uk-test/">Who needs the test, and who does not</a> · <a href="how-the-life-in-the-uk-test-works/">How the test works, step by step</a> · <a href="life-in-the-uk-test-pass-mark/">Pass mark and number of questions</a> · <a href="life-in-the-uk-test-result/">Your result, and how long a pass lasts</a> · <a href="life-in-the-uk-test-for-ilr/">The test for indefinite leave to remain (ILR)</a> · <a href="how-hard-is-the-life-in-the-uk-test/">How hard is the test?</a> · <a href="life-in-the-uk-test-key-dates-and-kings-and-queens/">Key dates and kings and queens</a> · <a href="is-the-life-in-the-uk-test-changing-2027/">Is the test changing in 2027?</a> · <a href="how-to-book-the-life-in-the-uk-test/">How to book, step by step</a> · <a href="life-in-the-uk-test-centres/">Test centres: how to find and choose one</a> · <a href="what-to-bring-to-the-life-in-the-uk-test/">What to bring on the day</a> · <a href="what-happens-if-you-fail-the-life-in-the-uk-test/">What happens if you fail?</a></p>
 <h2>Common questions</h2>
 """ + "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in faq)
     page("", "Life in the UK Test Practice 2027: free tests with explanations | Life UK Coach",
@@ -2744,6 +2744,65 @@ def build():
 <noscript><p class="note">This page needs JavaScript switched on to open your tests.</p></noscript>"""
     script = f'<script>window.LUC_PACK={json.dumps(data)};</script>\n<script src="../../quiz.js?v={JS_V}"></script>\n<script src="../../pack.js?v={JS_V}"></script>'
     page("pass-pack/open/", "Your Pass Pack | Life UK Coach", "The page a buyer is sent to after paying for the Pass Pack.", body, script=script, index=False)
+
+    # ----- British citizenship referees (added 4 Dec 2026; 'british citizenship referees' is searched about 1,900 times a month, about £2.41 a click; Guide AN, July 2026, read that day) -----
+    REF_DAY = "4 December 2026"
+    REF_GUIDE = "https://assets.publishing.service.gov.uk/media/6a4d01bdb7203c4c023fd310/Guide_AN_-_July_2026.pdf"
+    ref_faq = [
+        ("How many referees do you need for British citizenship?", "Two. Guide AN says: \"Your application must be endorsed by 2 referees.\""),
+        ("Who can be a referee for British citizenship?", "One referee can be of any nationality but must be a professional person, such as a minister of religion, a civil servant, or a member of a professional body such as an accountant or a solicitor. The other must hold a British citizen passport and be either a professional person or over the age of 25."),
+        ("How long must a referee have known you?", "Guide AN says: \"Each referee must have known you for at least 3 years.\""),
+        ("Can a family member be a referee?", "No. A referee must not be related to you, and must not be related to the other referee."),
+        ("Can my solicitor be my referee?", "Not if they are representing you with this application. Guide AN says a referee must not be \"your solicitor or agent representing you with this application\"."),
+        ("Can a referee have a criminal record?", "Guide AN says: \"We will not usually accept a referee who has been convicted of an imprisonable offence during the last 10 years.\" The Home Office may check that referees have no unspent convictions."),
+    ]
+    ref_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+              "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in ref_faq]}
+    ref_head = '<script type="application/ld+json">' + json.dumps(ref_ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+    body = f"""<h1>British citizenship referees: who can sign for you</h1>
+<p class="lead">Your application for British citizenship (form AN) must be backed by two referees. This page sets out who can be one and who cannot, in the Home Office's own words from Guide AN (July 2026), read on {REF_DAY}.</p>
+<p class="note"><b>The short answer.</b> You need <b>2 referees</b>, and each must have <b>known you for at least 3 years</b>. <b>One</b> can be any nationality but must be a <b>professional person</b>. <b>The other</b> must hold a <b>British citizen passport</b> and be either a professional person <b>or over 25</b>. Neither can be <b>related to you</b> or to each other, <b>your solicitor or agent</b> on this application, or <b>employed by the Home Office</b>.</p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Try a free Life in the UK test</a></p>
+<p class="small">This page is general information, not immigration advice. We are not the government and you cannot apply through this site. Read Guide AN yourself, or ask a registered immigration adviser, before you apply.</p>
+<h2>The two referees side by side</h2>
+<div class="scroll"><table>
+<tr><th></th><th>Referee 1</th><th>Referee 2</th></tr>
+<tr><td><b>Nationality</b></td><td>Any</td><td>Must hold a British citizen passport</td></tr>
+<tr><td><b>Who they are</b></td><td>Must be a professional person</td><td>A professional person, or anyone over the age of 25</td></tr>
+<tr><td><b>How long they have known you</b></td><td>At least 3 years</td><td>At least 3 years</td></tr>
+</table></div>
+<h2>What counts as a "professional person"</h2>
+<p>Guide AN says a professional person "could include":</p>
+<ul>
+<li>a minister of religion</li>
+<li>a civil servant</li>
+<li>a member of a professional body such as an accountant or a solicitor (but not one who is representing you with this application)</li>
+</ul>
+<p>The words "could include" mean the list is examples, not a complete list. Guide AN gives no longer list, so we do not add to it here. If you are unsure whether someone counts, read Guide AN or ask a registered adviser.</p>
+<h2>Who cannot be a referee</h2>
+<p>Guide AN says each referee must not be:</p>
+<ul>
+<li>related to you</li>
+<li>related to the other referee</li>
+<li>your solicitor or agent representing you with this application</li>
+<li>employed by the Home Office</li>
+</ul>
+<p>It also says: "We will not usually accept a referee who has been convicted of an imprisonable offence during the last 10 years."</p>
+<h2>Checks on referees</h2>
+<p>Guide AN says: "Checks may be carried out to ensure that the referees do not have unspent convictions and are qualified to act for you and that their signatures are genuine." Giving false information knowingly or recklessly is a criminal offence, with up to 3 months in prison, a fine of up to £5,000, or both.</p>
+<h2>Before you ask your referees</h2>
+<p>Most people who apply for citizenship must also have passed the Life in the UK test. The application fee is far more than the £50 test fee, so it pays to have the pass in hand first. <a href="../british-citizenship-requirements/">British citizenship requirements, the full list</a> · <a href="../british-citizenship-application/">How to apply for British citizenship</a></p>
+<p><a class="btn" href="../life-in-the-uk-practice-test-1/">Take a free practice test now</a></p>
+{pack_box("../")}
+<h2>Common questions</h2>
+{"".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in ref_faq)}
+<h2 id="sources">Official pages this guide is based on</h2>
+<p>Read on {REF_DAY}.</p>
+<ul>
+<li><a href="{REF_GUIDE}" rel="noopener">Guide AN: Naturalisation booklet, the requirements and the process (July 2026), GOV.UK</a>, section "Referees"</li>
+</ul>"""
+    page("british-citizenship-referees/", "British Citizenship Referees: who can sign your form AN | Life UK Coach",
+         "Who can be a referee for British citizenship: 2 referees who have known you 3 years, one a professional person, one a British passport holder. From Guide AN.", body, head=ref_head)
 
     # ----- About -----
     body = f"""<h1>About Life UK Coach</h1>

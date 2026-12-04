@@ -10,6 +10,11 @@ All money figures in GBP. Newest first.
 
 
 
+## 4 Dec 2026, hourly run (about 14:30 UTC)
+
+- Life UK Coach: new free guide, British citizenship referees: who can sign your form AN (about 1,900 searches a month). Every line is from the Home Office's Guide AN (July 2026), read today. It leads to a free practice test and the £4.99 Pass Pack, and is in the page list for search engines.
+- No open website faults. Money unchanged. No browser answered, so no support inbox check this run.
+
 ## 4 December 2026, 14:05 UTC (hourly run)
 
 - Job Rights Check: published a free **pro rata salary and holiday calculator** at /pro-rata-salary-calculator/. Enter the full-time salary and hours to see the part-time pay a year, month and week, the hourly rate and the legal minimum holiday. Facts read today on GOV.UK (holiday entitlement, part-time workers' rights) and Acas (part-time workers). Chosen from measured demand: about 9,900 searches a month. Links to the written statement page and the employers' kit.

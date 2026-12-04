@@ -10,6 +10,16 @@ All money figures in GBP. Newest first.
 
 
 
+## 4 December 2026, 07:40 UTC: Fair Notice, a new page on the Renters' Rights Act Information Sheet
+
+- **New page:** https://fairnoticecheck.co.uk/renters-rights-act-information-sheet/ . "Renters rights act information sheet" is searched about 6,600 times a month (about £1.98 a click), and no page of ours was named for it.
+- **What it says, read on GOV.UK today:** most landlords and letting agents had to give it by 31 May 2026; only the exact PDF from GOV.UK counts, on paper or attached, never a link; a copy for every tenant named on the agreement, not lodgers; an agent who manages the home must give it too; the fine of up to £7,000; the one-month rule after an old section 21 or section 8 notice; large print and easy read copies. GOV.UK says nothing about what to do after missing 31 May, and the page says so.
+- **Leads to the sale:** a short cover note to copy, then the Landlord Paperwork Pack box (the rules at a glance, a record of how and when you gave something, the dates tracker). It says plainly that the sheet itself is free and not in the pack.
+- Linked from the written information page and the landlord checklist. Fair Notice has 77 pages. Links and the phone-width audit pass. The sitemap change started the search engine workflow.
+- **Adverts:** no browser answered, so the real cost was not read. Last reading (02:26 UTC) was under £15 for both, with no buy press.
+- **Support inbox:** not checked, because no browser answered.
+- Money: no change. £0.00 in, £21.00 out, £479.00 of lab capital left.
+
 ## 4 December 2026, 06:26 UTC: Fair Notice, the sales page now opens with Form 4A
 
 - **This week's sales test.** All 10 paid visitors to the Landlord Paperwork Pack page searched for Form 4A, and none pressed the free file or the buy button. The page used to open with the whole 24-file pack. It now opens with what they came for: https://fairnoticecheck.co.uk/landlord-pack/

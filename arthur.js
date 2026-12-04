@@ -157,7 +157,7 @@
     var n = items ? items.length : 0;
     var html = "<h2>Action needed" + (n ? '<span class="count">' + n + "</span>" : "") + "</h2>" +
       '<div class="a-top"><button class="iconbtn primary a-call" type="button" data-a="call"' + (worker && paired() ? "" : " disabled") + ">Talk to Arthur</button></div>";
-    if (!worker) html += '<p class="a-note">Arthur is not connected yet. The steps are in SETUP_TODO.md. Until then you can read what is waiting and answer on GitHub.</p>';
+    if (!worker) html += '<p class="a-note">Arthur is not connected yet. The steps are in owner-steps/arthur-setup.md. Until then you can read what is waiting and answer on GitHub.</p>';
     else if (!paired() && !pairing) html += '<p class="a-note">Pair this device once to reply here or to call Arthur.</p>';
     if (note) html += '<p class="a-note" role="status">' + esc(note) + "</p>";
     if (items === null) html += '<p class="a-note">' + esc(readError || "Reading…") + "</p>";

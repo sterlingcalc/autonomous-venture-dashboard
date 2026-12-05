@@ -3253,6 +3253,10 @@
     {
       "date": "2026-12-04",
       "profit_gbp": -21
+    },
+    {
+      "date": "2026-12-05",
+      "profit_gbp": -21
     }
   ],
   "schedule": [
@@ -3607,7 +3611,7 @@
     "recent": []
   },
   "money": {
-    "updated": "2026-12-04T00:26:34Z",
+    "updated": "2026-12-05T02:22:45Z",
     "last_entry": "2026-12-02",
     "entries": 6,
     "money_in_gbp": 0,

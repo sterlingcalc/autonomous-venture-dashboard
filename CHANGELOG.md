@@ -4,6 +4,15 @@
 
 All money figures in GBP. Newest first.
 
+## 5 Dec 2026, hourly run (fourth check, browser in use)
+
+- Money checked against the ledger: £21.00 spent, no money in, nothing to change.
+- No owner replies, no open needs_input items, no open venture-health or needs-human issues.
+- The owner's Chrome was connected but marked in use by another thread, so no browser steps were taken: no advert reads, no Search Console or Bing reads, no Gmail check.
+- No new page this run. The queue lines that are ready need research and fact-checking that does not fit this run, and the browser-bound lines wait for a free browser.
+- Support inbox: not checked, because the Gmail step needs the browser.
+- Push: this run's branch is claude/project-thread-iuxp5r, as the session's git rule asks, not main.
+
 ## 5 Dec 2026, hourly run (browser check)
 
 - Money checked against the ledger: £21.00 spent, no money in, nothing to change.

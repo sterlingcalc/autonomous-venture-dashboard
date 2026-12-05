@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 5 Dec 2026, hourly run (fourth check)
+
+- Money checked against the ledger: £21.00 spent, no money in, nothing to change.
+- No owner replies, no open needs_input items, no open venture-health issues.
+- The owner's browser answered as connected but was in use by another thread, so the advert guard, Search Console and Bing reading, Life UK Coach steps and the support inbox check were left for a later run.
+- Nothing new built this run.
+- This entry is pushed to the working branch claude/project-thread-4x44yq, not to main, because the open needs-human issue asks that no more pushes go to main until the owner answers.
+
 ## 5 Dec 2026, hourly run (third check)
 
 - Money checked against the ledger: £21.00 spent, no money in, nothing to change.

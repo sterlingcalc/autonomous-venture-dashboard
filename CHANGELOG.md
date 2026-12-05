@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 5 Dec 2026, hourly run (log only)
+
+- Checked `main`: no open blockers and no new owner replies.
+- Advert guard: the Fair Notice test was paused at about 01:50 UTC today at £16.05 spent with no buy press. The Job Rights Check test (£9.19) is still running and under £15.
+- Money check passed: lab capital £479.00 left of £500.00, no profit added, growth budget £0.00.
+- Not done this run: site build and queue work, and the support inbox check (no browser reached Gmail).
+- Nothing was pushed to `main`. This log is on the branch claude/project-thread-rc6pk2 only.
+
 ## 5 Dec 2026, hourly run (third check)
 
 - Money checked against the ledger: £21.00 spent, no money in, nothing to change.

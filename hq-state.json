@@ -449,9 +449,29 @@
       "playbook_note": "The Venture Guide is in data.json under this business.",
       "measure": "31 January 2027: is Google listing the pages, and are the practice tests being opened? If there are under 300 page views in January from people (not the lab's own checks), stop adding questions and say so plainly.",
       "buying_path_check": "Since 2 Dec 2026 (16:36 UTC) the 'Check the buying path' workflow also tries the Pass Pack, and the page view count reads its buy presses."
+    },
+    {
+      "id": "kova-desk",
+      "name": "Kova Desk",
+      "status": "Set up, not yet selling",
+      "what": "UK-only online shop for minimalist home office and desk accessories (laptop stands, desk mats, cable trays, monitor risers), on Shopify, in pounds, with free UK tracked delivery.",
+      "why_this": "Set up on 5 Dec 2026 at Tom's request, under the freedom rule. Demand figures for each product still to be measured before buying stock.",
+      "how_it_can_earn": "Product sales through the Kova Desk Shopify store. Starting catalogue: five products at £24.99 to £34.99. No sales yet.",
+      "url": "https://kovadesk.co.uk/",
+      "email": "support@kovadesk.co.uk",
+      "platform": "Shopify (Tinker theme), dropshipping via AliExpress Choice-fulfilled suppliers",
+      "acquisition": "Google Merchant Center free listings, plus Google Ads Performance Max at £10.00/day (Tom's budget)",
+      "rules": [
+        "Unbranded products only",
+        "Minimum 2.5x to 3x markup",
+        "Ask Tom before raising the ad budget above £10/day, installing paid apps, deleting products with sales, or major theme layout changes"
+      ],
+      "launched": null,
+      "pages": []
     }
   ],
   "queue": [
+    "Kova Desk: baseline check of Shopify, Google Merchant Center and Google Ads; report status and two product ideas (Shopify sign-in needed: reconnect the Shopify connector)",
     "Life UK Coach, when the owner's browser answers: add https://lifeukcoach.co.uk/ to Bing Webmaster Tools; make the hello@lifeukcoach.co.uk Email Routing rule in Cloudflare and then set 'email' in tools/life-uk-coach.config.json; change the Stripe pay link's after-payment address and the Stripe business website to the new address (the old address still sends buyers on with their key, so nothing is broken meanwhile). DONE 2 Dec 2026, about 17:10 UTC: added to Google Search Console (verified by the HTML file) and the page list sent, Google found 86 pages. DONE 3 Dec 2026, about 02:30 UTC, in the owner's browser: lifeukcoach.co.uk added to Bing Webmaster Tools (owned through the BingSiteAuth.xml file in the site folder: never delete it) and its page list sent to Bing; the page list was also sent to Google again (Google still showed 86 of 192 pages). Still to do from this line: the Stripe pay link's after-payment address and the Stripe business website. The hello@ rule is not needed: the site uses support@lifeukcoach.co.uk.",
     "RULES FOR THIS QUEUE since 2 Dec 2026 (freedom rule): nothing is paused for the £100 rule any more. A line that says 'in the owner's browser' is done by the run itself when his browser answers, and otherwise waits. About four runs in five take a 'VISITORS AND SALES' line or a new-business line; one in five takes upkeep (a WAITING line whose date has come).",
     "VISITORS AND SALES, Life UK Coach, two more guides and then stop until the 10 December reading (daily review, 4 Dec 2026): (1, DONE 4 Dec 2026, new-ilr-rules-earned-settlement/, from the government response CP 1707 of 2 Nov 2026) 'New ILR rules (earned settlement): what is decided and what is not' (new ilr rules 6,600 searches a month, earned settlement 5,400, ilr changes 2,400), only from GOV.UK and Parliament pages read on the day, each line marked decided or proposed with its date; if nothing official can be read, do not write it. (2, DONE 4 Dec 2026, british-citizenship-referees/) 'British citizenship referees: who can sign your form' (1,900 a month, £2.41 a click), from GOV.UK's guide to form AN. An ILR date calculator was looked at and left: eight law firms' calculators fill the first page of results.",

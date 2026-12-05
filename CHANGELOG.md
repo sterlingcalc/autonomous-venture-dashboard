@@ -7,7 +7,8 @@ All money figures in GBP. Newest first.
 ## 5 Dec 2026, hourly run
 
 - Money checked against the ledger: £21.00 spent, no money in, no change needed.
-- Owner browser is connected but in use by another thread, so the advert cost check (Fair Notice was £11.42 on 4 Dec, limit £15), the Search Console and Bing reading and the support inbox were left for a later run.
+- Owner browser is connected but in use by another thread, so the Search Console and Bing reading and the support inbox were left for a later run.
+- Correction from the 02:17 UTC run: the Fair Notice advert was already paused at £16.05 with no buy press, and the urgent item is cleared. Job Rights Check advert: £9.19, still running.
 - Nothing new in needs_input or owner_replies. No new page this run.
 
 

@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 5 Dec 2026, 05:22 UTC: hourly run
+
+- Money checked against the ledger: £21.00 spent, no money in, no change needed.
+- No owner replies or needs-human issues to act on at the start of this run.
+- No owner browser or cloud browser was available in this run, so the advert cost check, Search Console and Bing reading and the support inbox check were left for a later run.
+- The live health check did not finish in time from this cloud run. Nothing was changed for it; it runs again on its schedule.
+- No new page this run. Pushed to the session branch claude/project-thread-02opqs rather than main, because the session's git rule names that branch.
+
 ## 5 Dec 2026, hourly run (second check)
 
 - Money checked against the ledger again: £21.00 spent, no money in, nothing to change.

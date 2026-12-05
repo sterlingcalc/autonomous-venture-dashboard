@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 5 Dec 2026, hourly run (second check)
+
+- Money checked against the ledger again: £21.00 spent, no money in, nothing to change.
+- No new owner replies, no new needs_input items. Open needs-human issues were read.
+- Advert guard: Job Rights Check advert at £9.19 with no buy press, under the £15 limit. Fair Notice advert already paused (see the entry above).
+- No new page or queue line taken this run: the Life UK Coach Stripe after-payment step and the Search Console and Bing reading need the owner's browser, which another thread was using.
+
 ## 5 Dec 2026, hourly run
 
 - Money checked against the ledger: £21.00 spent, no money in, no change needed.

@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 5 Dec 2026, hourly run (browser check)
+
+- Money checked against the ledger: £21.00 spent, no money in, nothing to change.
+- The owner's Chrome was connected but marked in use by another thread, so no browser steps were taken this run (no advert reads, no Search Console or Bing reads, no Gmail check).
+- Advert guard: not re-read this run; the last reading in the file stands until the browser answers.
+- No new page and no queue line taken: the open browser-bound lines wait for a free browser.
+- Support inbox: not checked, because no browser answered for the Gmail step.
+
 ## 5 Dec 2026, hourly run (third check)
 
 - Money checked against the ledger: £21.00 spent, no money in, nothing to change.

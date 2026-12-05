@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 5 Dec 2026, hourly run (cloud, 15:23 UTC)
+
+- Money checked against the ledger: £21.00 spent, no money in, £479.00 of lab capital left. Nothing to change.
+- No owner replies and no open needs_input items. The advert guard was not re-read this run: the two advert tests are not yet at the £15 line on the last count (1 Dec), and no signed-in browser was used.
+- Support inbox step skipped: no browser answered this run, so Gmail was not opened.
+- No new page or sales test was made this run. The queue's next ready line (the Life UK Coach Stripe after-payment step) needs the owner's browser, which did not answer. Still waiting on him to connect it.
+- Work was pushed to the branch claude/project-thread-c4fzvw, as this run's git instructions say, rather than to main.
+
 ## 5 Dec 2026, hourly run (third check)
 
 - Money checked against the ledger: £21.00 spent, no money in, nothing to change.

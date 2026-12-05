@@ -1651,15 +1651,7 @@
       "time": "2026-11-30T01:50:00Z"
     }
   ],
-  "needs_input": [
-    {
-      "id": "advert-fair-notice-15-check-2026-12-04",
-      "title": "Fair Notice advert: read the cost and pause it if it is £15 or more",
-      "detail": "URGENT. The Fair Notice sales page has had 21 views since the advert began and no buy press, so it may have passed the £15 limit (it was £11.42 at 02:26 UTC). No browser answered this run. Open the lab's own Google Ads account ('Autonomous Venture Lab'), read Cost for the Fair Notice campaign and pause it if it is £15 or more. The next run with your browser on will do this itself.",
-      "link": "https://ads.google.com/aw/campaigns",
-      "added": "2026-12-04T08:40:00Z"
-    }
-  ],
+  "needs_input": [],
   "ventures": [
     {
       "id": "fair-notice",

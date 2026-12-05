@@ -1,6 +1,6 @@
 {
   "_note": "One line of facts for each business. Written by tools/ventures.mjs from data.json and tools/ventures.config.json: never edit by hand. status is live, building or paused. page_views_7d comes from the sites' own page counters (pages opened, not people). traffic_7d comes from Cloudflare (tools/cf-analytics.mjs) and counts search engine robots too; it is empty until the CF_ANALYTICS_TOKEN secret is saved, and always empty for a site on the shared free address.",
-  "updated": "2026-12-05T07:20:36Z",
+  "updated": "2026-12-05T18:59:17Z",
   "ventures": [
     {
       "id": "fair-notice",
@@ -13,9 +13,9 @@
       "launched": "2026-11-30",
       "primary_kpi": "Presses of the buy button on the Landlord Paperwork Pack page",
       "page_views_7d": {
-        "page_views": 377,
-        "up_to": "2026-12-04",
-        "days_counted": 4
+        "page_views": 401,
+        "up_to": "2026-12-05",
+        "days_counted": 5
       },
       "sales_page": "landlord-pack/",
       "pay_link_starts": "https://buy.stripe.com/",
@@ -40,9 +40,9 @@
       "launched": "2026-11-30",
       "primary_kpi": "Presses of the buy button on the Six-Month Rule Kit page",
       "page_views_7d": {
-        "page_views": 395,
-        "up_to": "2026-12-04",
-        "days_counted": 4
+        "page_views": 408,
+        "up_to": "2026-12-05",
+        "days_counted": 5
       },
       "sales_page": "employer-kit/",
       "pay_link_starts": "https://buy.stripe.com/",
@@ -67,9 +67,9 @@
       "launched": "2026-12-01",
       "primary_kpi": "Page views a week (judged on 31 January 2027)",
       "page_views_7d": {
-        "page_views": 207,
-        "up_to": "2026-12-04",
-        "days_counted": 4
+        "page_views": 216,
+        "up_to": "2026-12-05",
+        "days_counted": 5
       },
       "traffic_7d": {
         "from": "2026-11-28",
@@ -93,8 +93,8 @@
       "primary_kpi": "Page views a week (judged on 28 February 2027)",
       "page_views_7d": {
         "page_views": 24,
-        "up_to": "2026-12-04",
-        "days_counted": 4
+        "up_to": "2026-12-05",
+        "days_counted": 5
       },
       "traffic_7d": null
     },
@@ -109,9 +109,9 @@
       "launched": "2026-12-02",
       "primary_kpi": "Presses of the buy button on the Pass Pack page",
       "page_views_7d": {
-        "page_views": 691,
-        "up_to": "2026-12-04",
-        "days_counted": 3
+        "page_views": 752,
+        "up_to": "2026-12-05",
+        "days_counted": 4
       },
       "sales_page": "pass-pack/",
       "pay_link_starts": "https://buy.stripe.com/",

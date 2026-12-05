@@ -4,6 +4,14 @@
 
 All money figures in GBP. Newest first.
 
+## 5 Dec 2026, hourly run (cloud pass)
+
+- Money checked against the ledger: £21.00 spent, no money in, nothing to change.
+- No owner replies, no open needs_input items. Pulled latest from main before any change.
+- Queue lines left as they are: the open lines need Tom's signed-in browser, and this run did not take one (no browser step was taken, so no advert reads, Search Console or Bing reads, or Gmail check).
+- Nothing new built this run; the WAITING lines (KDP book 3 from 6 December, Highland review, Amazon book links) keep their dates.
+- Support inbox: not checked, because no browser step was taken for the Gmail step.
+
 ## 5 Dec 2026, hourly run (browser check)
 
 - Money checked against the ledger: £21.00 spent, no money in, nothing to change.

@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 5 Dec 2026, hourly run (third check)
+
+- Money checked against the ledger: £21.00 spent, no money in, nothing to change.
+- No owner replies, no open needs_input items, no open venture-health or needs-human issues.
+- Queue lines left as they are: the Life UK Coach Stripe after-payment step and the Search Console and Bing reading need the owner's browser, which was not confirmed to answer on this run. Nothing new was built this run.
+- Support inbox: not checked, because no browser answered for the Gmail step.
+
 ## 5 Dec 2026, hourly run (second check)
 
 - Money checked against the ledger again: £21.00 spent, no money in, nothing to change.

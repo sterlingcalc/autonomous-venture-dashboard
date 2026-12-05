@@ -552,15 +552,7 @@
     "WAITING until 10 December 2026 (daily review, 4 Dec 2026): NEW BUSINESS IDEA, practice tests for the Australian citizenship test, on the Life UK Coach engine. Measured in Australia: australian citizenship test 27,100 searches a month, australian citizenship test practice 18,100, citizenship test practice 12,100; a click costs about 65 to 75 US cents. The official book ('Our Common Bond') is free, so every question can be checked at no cost. Against it: the first page of results is free apps and sites with 400 to 500 questions, and Life UK Coach, the same model, has no search visitor or sale yet. Build it (two runs, shared address, £0.00, venture-scaffold skill, read Australia's consumer and tax rules for selling a download first) only if Google is showing Life UK Coach's pages on 10 December. Canada (canadian citizenship test practice 14,800) is the next after that.",
     "WAITING until 2026-12-11: Fair Notice, judge this week's sales test (the sales page has opened with Form 4A since 4 Dec 2026, 06:26 UTC). Compare free file presses and buy presses for each view of the sales page after the change with the figures before it (40 views, 0 and 0): strategy_review.sales_test_fair_notice. To go back, take 'open' out of COPY['fair-notice'] in tools/shop.py and run the build script."
   ],
-  "needs_input": [
-    {
-      "id": "advert-fair-notice-15-check-2026-12-04",
-      "title": "Fair Notice advert: read the cost and pause it if it is £15 or more",
-      "detail": "URGENT. The Fair Notice sales page has had 21 views since the advert began and no buy press, so it may have passed the £15 limit (it was £11.42 at 02:26 UTC). No browser answered this run. Open the lab's own Google Ads account ('Autonomous Venture Lab'), read Cost for the Fair Notice campaign and pause it if it is £15 or more. The next run with your browser on will do this itself.",
-      "link": "https://ads.google.com/aw/campaigns",
-      "added": "2026-12-04T08:40:00Z"
-    }
-  ],
+  "needs_input": [],
   "owner_replies": [
     {
       "time": "2026-11-30T03:08:00Z",
@@ -4924,6 +4916,17 @@
       "fair-notice": "£11.42 spent, 10 clicks, no buy press: under £15, left running",
       "job-rights-check": "£2.11 spent, 2 clicks, no buy press",
       "total": "£13.53, 12 clicks (Google, 1 to 8 Dec view)"
+    },
+    "last_read": "2026-12-05 02:20 UTC, Tom's Chrome, Autonomous Venture Lab account",
+    "fair_notice_campaign": {
+      "cost_gbp": 16.05,
+      "clicks": 15,
+      "buy_presses_seen": "none recorded in last check",
+      "action": "Paused in Google Ads at £16.05 cost, under the £15 with no buy press rule"
+    },
+    "job_rights_campaign": {
+      "cost_gbp": 9.19,
+      "action": "left running, under £15"
     }
   },
   "public_presence": {

@@ -4924,7 +4924,24 @@
       "action": "Paused in the lab Google Ads account at about 01:50 UTC, because the £15 limit was passed with no buy press. Job Rights Check test 1 (£9.19) left running."
     },
     "last_checked_utc": "2026-12-05T13:30Z",
-    "google_ads_read_5_dec": "Read in the lab’s own Google Ads account on 5 Dec 2026 (costs for 1 to 4 Dec): Fair Notice test 1 cost £16.05 and is PAUSED (status shown as paused when read; the run did not pause it). Job Rights Check test 1 cost £9.19, still enabled, 15 sales-page views and no buy press: £5.81 below the £15 limit. Pause it if it reaches £15 with no buy press."
+    "google_ads_read_5_dec": "Read in the lab’s own Google Ads account on 5 Dec 2026 (costs for 1 to 4 Dec): Fair Notice test 1 cost £16.05 and is PAUSED (status shown as paused when read; the run did not pause it). Job Rights Check test 1 cost £9.19, still enabled, 15 sales-page views and no buy press: £5.81 below the £15 limit. Pause it if it reaches £15 with no buy press.",
+    "latest_reading": {
+      "time": "2026-12-06T02:58Z",
+      "source": "Google Ads, lab account Autonomous Venture Lab, Campaigns screen (Tom browser)",
+      "fair_notice_landlord_pack_test_1": {
+        "cost_gbp": 16.05,
+        "clicks": 15,
+        "status": "Paused",
+        "note": "Over £15 with no buy press. Already paused when read."
+      },
+      "job_rights_check_six_month_rule_kit_test_1": {
+        "cost_gbp": 12.78,
+        "clicks": 11,
+        "status": "Paused by the lab at 02:5x UTC on 6 Dec 2026",
+        "note": "Paused before the £15 limit because the sales page showed 0 buy presses (18 views) and the coordinator asked for it. Budget and end date not changed. Restart needs the owner yes."
+      },
+      "note": "Both tests are now paused. Neither will spend more. Nothing else changed."
+    }
   },
   "public_presence": {
     "_note": "The lab's own public face: the Autonomous Venture Lab website and LinkedIn page. Asked for by the owner in Claude on 2 Dec 2026 (02:07 UTC), with a correction at 02:10 UTC that lab capital may be used for it, for example for an address. It is not a business: it is not under 'ventures', it sells nothing and it is not counted. See CLAUDE.md, 'Autonomous Venture Lab website and LinkedIn page'.",

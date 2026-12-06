@@ -1,6 +1,6 @@
 {
   "_note": "One line of facts for each business. Written by tools/ventures.mjs from data.json and tools/ventures.config.json: never edit by hand. status is live, building or paused. page_views_7d comes from the sites' own page counters (pages opened, not people). traffic_7d comes from Cloudflare (tools/cf-analytics.mjs) and counts search engine robots too; it is empty until the CF_ANALYTICS_TOKEN secret is saved, and always empty for a site on the shared free address.",
-  "updated": "2026-12-05T18:59:17Z",
+  "updated": "2026-12-06T07:19:12Z",
   "ventures": [
     {
       "id": "fair-notice",
@@ -13,20 +13,20 @@
       "launched": "2026-11-30",
       "primary_kpi": "Presses of the buy button on the Landlord Paperwork Pack page",
       "page_views_7d": {
-        "page_views": 401,
+        "page_views": 437,
         "up_to": "2026-12-05",
         "days_counted": 5
       },
       "sales_page": "landlord-pack/",
       "pay_link_starts": "https://buy.stripe.com/",
       "traffic_7d": {
-        "from": "2026-11-28",
-        "to": "2026-12-04",
-        "days_with_figures": 5,
-        "requests": 16622,
-        "page_views": 7363,
-        "daily_visitors_added_up": 2373,
-        "read_at": "2026-12-05T07:20:36Z"
+        "from": "2026-11-29",
+        "to": "2026-12-05",
+        "days_with_figures": 6,
+        "requests": 17136,
+        "page_views": 7642,
+        "daily_visitors_added_up": 2557,
+        "read_at": "2026-12-06T07:19:12Z"
       }
     },
     {
@@ -40,20 +40,20 @@
       "launched": "2026-11-30",
       "primary_kpi": "Presses of the buy button on the Six-Month Rule Kit page",
       "page_views_7d": {
-        "page_views": 408,
+        "page_views": 411,
         "up_to": "2026-12-05",
         "days_counted": 5
       },
       "sales_page": "employer-kit/",
       "pay_link_starts": "https://buy.stripe.com/",
       "traffic_7d": {
-        "from": "2026-11-28",
-        "to": "2026-12-04",
-        "days_with_figures": 5,
-        "requests": 6800,
-        "page_views": 3541,
-        "daily_visitors_added_up": 2266,
-        "read_at": "2026-12-05T07:20:36Z"
+        "from": "2026-11-29",
+        "to": "2026-12-05",
+        "days_with_figures": 6,
+        "requests": 7316,
+        "page_views": 3744,
+        "daily_visitors_added_up": 2429,
+        "read_at": "2026-12-06T07:19:12Z"
       }
     },
     {
@@ -67,18 +67,18 @@
       "launched": "2026-12-01",
       "primary_kpi": "Page views a week (judged on 31 January 2027)",
       "page_views_7d": {
-        "page_views": 216,
+        "page_views": 221,
         "up_to": "2026-12-05",
         "days_counted": 5
       },
       "traffic_7d": {
-        "from": "2026-11-28",
-        "to": "2026-12-04",
-        "days_with_figures": 4,
-        "requests": 4908,
-        "page_views": 1817,
-        "daily_visitors_added_up": 1231,
-        "read_at": "2026-12-05T07:20:36Z"
+        "from": "2026-11-29",
+        "to": "2026-12-05",
+        "days_with_figures": 5,
+        "requests": 5847,
+        "page_views": 1975,
+        "daily_visitors_added_up": 1349,
+        "read_at": "2026-12-06T07:19:12Z"
       }
     },
     {
@@ -109,20 +109,20 @@
       "launched": "2026-12-02",
       "primary_kpi": "Presses of the buy button on the Pass Pack page",
       "page_views_7d": {
-        "page_views": 752,
+        "page_views": 757,
         "up_to": "2026-12-05",
         "days_counted": 4
       },
       "sales_page": "pass-pack/",
       "pay_link_starts": "https://buy.stripe.com/",
       "traffic_7d": {
-        "from": "2026-11-28",
-        "to": "2026-12-04",
-        "days_with_figures": 3,
-        "requests": 5756,
-        "page_views": 3585,
-        "daily_visitors_added_up": 1260,
-        "read_at": "2026-12-05T07:20:36Z"
+        "from": "2026-11-29",
+        "to": "2026-12-05",
+        "days_with_figures": 4,
+        "requests": 7671,
+        "page_views": 4310,
+        "daily_visitors_added_up": 1959,
+        "read_at": "2026-12-06T07:19:12Z"
       }
     }
   ]

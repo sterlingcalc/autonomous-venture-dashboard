@@ -1,3 +1,13 @@
+## 6 Dec 2026, 12:45 UTC - Hourly run: verifications pass, browser unavailable
+
+- Money verified: £0.00 in, £21.00 out, £479.00 of lab capital left (unchanged).
+- All verifications passed: ventures in step, links checked, lab capital intact.
+- Support inbox: not checked (no browser answered after 12:31 UTC Google Ads read).
+- Advert guard: not re-read this run; last reading stands (Fair Notice £16.05 paused, Job Rights Check £12.78 monitored).
+- Next hourly run will retry: Search Console read for all sites, Bing Webmaster Tools read, Gmail support inbox check.
+- Queue work waiting: Life UK Coach Stripe pay link update, Venue Duty Check address lookup (browser-dependent).
+- Cloud work ready: organic SEO review and linking optimization across the seven high-search pages (after Search Console read gives current positions).
+
 ## 6 Dec 2026, 12:25 UTC - Hourly run: new Fair Notice page on how much notice a landlord must give
 
 - New page for landlords: "How much notice does a landlord have to give a tenant?" (https://fairnoticecheck.co.uk/how-much-notice-to-give-a-tenant/). Every notice a landlord gives, on one page: each reason to end a tenancy (none to 4 months), a rent increase (2 months, on Form 4A), entering the home (24 hours), a lodger and the tenant's own notice. It uses the date tool from the Form 3A guide, and the pack's matching files show under the answer. It leads to the Landlord Paperwork Pack. The site now has 78 pages, and its page list (sitemap.xml) includes the new one.

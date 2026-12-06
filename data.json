@@ -1,23 +1,23 @@
 {
   "ui_version": 41,
-  "last_updated": "2026-12-04T14:24:08Z",
+  "last_updated": "2026-12-06T12:25:00Z",
   "total_profit_gbp": -21,
   "active_streams": 0,
-  "working_on_now": "Daily strategy audit: identifying organic SEO gaps and pausing ineffective paid adverts. Fair Notice advert already paused (£16.05, 0 conversions). Reviewing Job Rights Check advert (£9.19, 15 impressions, 0 conversions) for immediate pause. All 5 ventures live but no revenue yet.",
-  "completed_today": "Daily profit and strategy audit run: 437 total page views across 5 live ventures; £0 revenue from 2 advert tests (£25.24 spent, 0 conversions). Fair Notice advert paused at £16.05. Job Rights Check at £9.19 – will reach £15 pause threshold today. Strategy: 100% organic SEO until traction shows, then test paid. 3 search gaps identified for new pages; 1 new opportunity under consideration.",
+  "working_on_now": "Fair Notice: the new notice periods page is live. Next: help the pages people search for most (Form 3A, Form 4A, section 8) show higher in Google, and the weekly sales test from 7 December.",
+  "completed_today": "Fair Notice has a new page on how much notice a landlord must give a tenant (searched about 1,300 times a month), every fact checked on GOV.UK today, leading to the Landlord Paperwork Pack. Earlier today: the daily audit (437 page views, no sale yet) and search figures showing the planned 'gap' pages already existed.",
   "needs_input": [],
   "ventures": [
     {
       "id": "fair-notice",
       "name": "Fair Notice",
       "status": "Live",
-      "what": "Free checkers and plain-English guides for eviction notices, rent increases (for tenants and for landlords), giving a Form 3A notice (for landlords), tenants giving notice to leave, the new landlord register, a checklist for private landlords, protecting a tenancy deposit and other renting rules in England. 24 pages. https://fairnoticecheck.co.uk/",
+      "what": "Free checkers and plain-English guides for eviction notices, rent increases (for tenants and for landlords), giving a Form 3A notice (for landlords), tenants giving notice to leave, the new landlord register, a checklist for private landlords, protecting a tenancy deposit and other renting rules in England. 78 pages. https://fairnoticecheck.co.uk/",
       "visitors": "437 page views",
       "leads": 0,
       "revenue_gbp": 0,
-      "next_step": "No sale yet. 360 page views, 40 on the pack's sales page; the buy button and the free sample have not been pressed. Advert at the last reading: shown 151 times, 10 clicks, £11.42, all from Form 4A searches; it will be paused when it reaches £15. Next: the sales page opens with Form 4A, then a page on the Information Sheet landlords must give.",
+      "next_step": "No sale yet. The Google advert was paused at £16.05 with no buy press. New on 6 Dec: a page on how much notice a landlord must give (searched about 1,300 times a month). Next: help the Form 3A, Form 4A and section 8 pages show higher in Google, then the weekly sales test from 7 December.",
       "playbook": {
-        "updated": "2026-12-03T22:29:00Z",
+        "updated": "2026-12-06T12:25:00Z",
         "site": "https://fairnoticecheck.co.uk/",
         "what_it_does": "Fair Notice is a free website that helps people in England check an eviction notice or a rent increase against the renting rules that began on 1 May 2026. It is used by renters who have been handed a notice, and by landlords who want to get their dates right.",
         "how_it_makes_money": [
@@ -340,11 +340,15 @@
           {
             "text": "New on 3 December 2026: 'The Renters' Rights Act: what it means for landlords, date by date', one page with every date from 27 October 2025 to the stages still to come. 'renters rights act' is searched about 33,100 times a month.",
             "link": "https://fairnoticecheck.co.uk/renters-rights-act-summary-for-landlords/"
+          },
+          {
+            "text": "New on 6 December 2026: 'How much notice does a landlord have to give a tenant?', every notice a landlord gives on one page (each reason to end a tenancy, a rent increase, entering the home, a lodger and the tenant's own notice), with a tool for the dates. 'how much notice does a landlord have to give' is searched about 1,300 times a month.",
+            "link": "https://fairnoticecheck.co.uk/how-much-notice-to-give-a-tenant/"
           }
         ],
         "how_it_runs": [
           "Every hour, at 22 minutes past, a cloud run does the one most useful job for visitors and sales, such as a new page that leads to the pack or a clearer sales page. About one run in five is upkeep. It spends nothing.",
-          "Since the evening of 1 December 2026 nothing new is started until one business has made £100 of profit. The lab works in the cloud, and uses your browser by itself for signed-in pages (Google Ads, Search Console, Bing, Stripe) whenever it is on. It asks you only for a sign-in, a new account, payout details or a yes to spending.",
+          "Since 2 December 2026 the lab may start any new business it finds, chosen from measured searches, and keeps growing this one too. The lab works in the cloud, and uses your browser by itself for signed-in pages (Google Ads, Search Console, Bing, Stripe) whenever it is on. It asks you only for a sign-in, a new account, payout details or a yes to spending.",
           "Every fact is checked against GOV.UK on the day it is published. Anything that cannot be confirmed is left out.",
           "When pages are added, Bing and other search engines are told automatically. Google finds new pages from the page list (sitemap.xml) that the lab sent in to Search Console for this address on 30 November 2026.",
           "Every 10 minutes a check opens the website. The dashboard shows whether it is online, and a phone alert goes out if it goes offline (once you have set up phone alerts in the app).",
@@ -1553,7 +1557,7 @@
   ],
   "queue": [
     "Job Rights Check: pause the Google advert at once if it reaches £15 (currently £9.19 with no buy press) – advert spend not effective without organic SEO first",
-    "Fair Notice: add high-intent page for 'breathing space rent arrears letter' (high UK search volume; rent arrears is core pain point)",
+    "Fair Notice: done 6 Dec, a page on how much notice a landlord must give (about 1,300 searches a month). The breathing space page already existed (about 50 searches a month).",
     "Job Rights Check: add page for 'probation period rights first 90 days' (small employers market; 20,000 searches monthly)",
     "Life UK Coach: complete 3 free guides + build pro rata holiday calculator for Job Rights Check",
     "Strategic gap 1: short-term rental licensing (Scotland) – check Host Rules Check coverage and add 'holiday let licensing scotland' page if missing",
@@ -1592,6 +1596,10 @@
     },
     {
       "date": "2026-12-05",
+      "profit_gbp": -21
+    },
+    {
+      "date": "2026-12-06",
       "profit_gbp": -21
     }
   ],
@@ -1947,7 +1955,7 @@
     "recent": []
   },
   "money": {
-    "updated": "2026-12-05T02:22:45Z",
+    "updated": "2026-12-06T12:19:27Z",
     "last_entry": "2026-12-02",
     "entries": 6,
     "money_in_gbp": 0,

@@ -8442,6 +8442,142 @@ $('psgo').addEventListener('click',function(){
     },
 ]
 
+# ---------- How much notice to give a tenant (added 6 Dec 2026) ----------
+# One page for landlords with every notice period in one place: each reason to end a tenancy (read from grounds.json,
+# so it stays in step with the checker), a rent increase, entering the home, a lodger and the tenant's own notice.
+# It reuses the date tool from the Form 3A guide, with the answer worded for this page and the pack box under it.
+_F3 = next(t for t in TOPICS if t["path"] == "how-to-give-form-3a-notice/")
+_NT_TOOL, _NT_JS = _F3["tool"], _F3["js"]
+for _old, _new in [("<h2>Find the date for question 2.1</h2>", "<h2>Work out the dates for your notice</h2>"),
+                   ('<div id="f3out" aria-live="polite"></div>\n', '<div id="f3out" aria-live="polite"></div>\n' + shop.fit(SITE_ID, "../"))]:
+    assert _NT_TOOL.count(_old) == 1, _old
+    _NT_TOOL = _NT_TOOL.replace(_old, _new)
+for _old, _new in [("'<div class=\"big\">Question 2.1: '+nice(given)+'</div>'", "'<div class=\"big\">Earliest court date: '+nice(given)+'</div>'"),
+                   ("'<div class=\"big\">Question 2.1: '+nice(end)+'</div>'", "'<div class=\"big\">Earliest court date: '+nice(end)+'</div>'"),
+                   ("  out.innerHTML='<div class=\"result\">'+h+", "  items.push('This is also the date to write in question 2.1 of Form 3A.');\n  out.innerHTML='<div class=\"result\">'+h+"),
+                   ("  out.scrollIntoView(", "  if(window.showFit)showFit(gs.some(function(g){return ['8','10','11'].indexOf(g.g)>=0;})?'arrears':'notice');\n  out.scrollIntoView(")]:
+    assert _NT_JS.count(_old) == 1, _old
+    _NT_JS = _NT_JS.replace(_old, _new)
+_NT_BY = {g["g"]: g for g in grounds}
+_NT_KEYS = ["1", "1A", "4A", "6", "7", "9", "8", "10", "11", "7B", "12", "13", "14ZA", "15", "17", "7A", "14"]
+_NT_ROWS = []
+for _label, _shown in [("4 months", "4 months"), ("2 months", "2 months"), ("4 weeks", "4 weeks"), ("2 weeks", "2 weeks"), ("No waiting time", "No notice period")]:
+    _gs = [_NT_BY[k] for k in _NT_KEYS if _NT_BY[k]["notice"] == _label]
+    assert _gs, _label
+    _NT_ROWS.append(f'<tr><td class="n">{e(_shown)}</td><td>' + "<br>".join(f'Ground {e(g["g"])}: {e(g["name"])}' for g in _gs) + "</td></tr>")
+assert sum(r.count("Ground ") for r in _NT_ROWS) == len(_NT_KEYS)
+_NT_PAGE = {
+    "path": "how-much-notice-to-give-a-tenant/",
+    "short": "How much notice to give a tenant",
+    "card": "For landlords: the notice you must give for each reason to end a tenancy, to put the rent up and to enter the home, all on one page. With a tool for your dates.",
+    "title": "How much notice does a landlord have to give a tenant? (England)",
+    "desc": "Landlord notice periods in England under the Renters' Rights Act: ending a tenancy (none to 4 months), a rent increase (2 months), entering the home (24 hours).",
+    "h1": "How much notice does a landlord have to give a tenant?",
+    "lead": "It depends on what the notice is for. Since 1 May 2026, when the Renters' Rights Act changes began, a private landlord in England who wants the home back gives notice on Form 3A, and the least notice allowed depends on the legal reason: from none at all to 4 months. Putting the rent up needs 2 months' notice on Form 4A, and entering the home needs at least 24 hours. This page puts them in one place, with a tool for your dates.",
+    "checked": "6 December 2026",
+    "checked_iso": "2026-12-06",
+    "needs_grounds": True,
+    "facts": [("Ending the tenancy", "None to 4 months, by reason"),
+              ("Moving in or selling", "4 months, cannot end in the first year"),
+              ("Rent increase", "At least 2 months, on Form 4A"),
+              ("Entering the home", "At least 24 hours")],
+    "tool": _NT_TOOL,
+    "js": _NT_JS,
+    "body": f"""
+<p>This guide is written for landlords. If you are a tenant who has been given a notice, use the <a href="../eviction-notice-checker/">eviction notice checker</a>. If you want to leave, see <a href="../tenant-notice-to-leave/">how much notice a tenant has to give</a>.</p>
+
+<h2>The short answer</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>What the notice is for</th><th>Least notice</th><th>How</th></tr></thead>
+<tbody>
+<tr><td>You or close family will move in, or you are selling (Grounds 1 and 1A)</td><td>4 months, and it cannot end in the first 12 months of the tenancy</td><td>Form 3A</td></tr>
+<tr><td>Rent arrears (Grounds 8, 10 and 11)</td><td>4 weeks</td><td>Form 3A</td></tr>
+<tr><td>The tenancy agreement is broken, the home or furniture is damaged, or the tenant gave false information (Grounds 12, 13, 15 and 17)</td><td>2 weeks</td><td>Form 3A</td></tr>
+<tr><td>Antisocial behaviour or crime (Grounds 7A and 14)</td><td>None: you can apply to court straight away, but the court cannot make an order until 14 days after the notice</td><td>Form 3A</td></tr>
+<tr><td>Putting the rent up</td><td>2 months</td><td>Form 4A</td></tr>
+<tr><td>Entering the home to inspect it or do repairs</td><td>24 hours</td><td>Notice to the tenant</td></tr>
+</tbody>
+</table></div>
+<p>A section 21 "no-fault" notice can no longer be given. Since 1 May 2026 every notice to get the home back is given on Form 3A and names at least one legal reason, called a ground.</p>
+
+<h2>Ending a tenancy: the notice for each reason</h2>
+<p>These are the reasons a private landlord is most likely to use, grouped by the least notice the law allows. The other {len(grounds) - len(_NT_KEYS)} reasons are for particular landlords or situations, such as social and supported housing, farms, universities, a mortgage lender selling the home or the landlord's own lease coming to an end. The <a href="../eviction-notice-checker/">eviction notice checker</a> lists all {len(grounds)}.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Least notice</th><th>Reasons (grounds)</th></tr></thead>
+<tbody>
+{chr(10).join(_NT_ROWS)}
+</tbody>
+</table></div>
+<p>For Grounds 7A and 14 you can apply to the court as soon as you have given the notice, but GOV.UK's grounds guidance says the court cannot make a possession order until 14 days after the date you gave it.</p>
+
+<h2>Rules that change the date</h2>
+<ul>
+<li><b>Count from the day the notice is served.</b> The Form 3A guidance says the notice period begins on the day the notice is served on the tenant or tenants. It calls handing it over in person the most reliable method, and it does not say which day a posted notice counts as served, so leave extra days if you post it. See <a href="../proof-of-serving-a-notice/">how to prove you gave it</a>.</li>
+<li><b>More than one reason:</b> wait until the longest notice period has run out. The government's example is a notice using Ground 8 (4 weeks) and Ground 7 (2 months) served on 1 June 2026: the landlord must wait until 1 August 2026. The one exception is antisocial behaviour: with Ground 7A or 14 on the notice you can apply to the court on the day you serve it, even if other reasons on it need longer.</li>
+<li><b>Moving in and selling (Grounds 1 and 1A)</b> cannot be used in the first 12 months of a tenancy. You can give the notice during that time, but it cannot end before the 12 months are over.</li>
+<li><b>More notice is allowed, less is not.</b> Form 3A's own notes say you must give at least the least notice for your reasons, though you may choose to give more.</li>
+<li><b>Ground 8 also needs a level of arrears:</b> at least 3 months' rent owed if rent is paid monthly, or 13 weeks' rent if it is paid weekly or fortnightly, both when you give the notice and at the court hearing. See <a href="../rent-arrears-eviction/">eviction for rent arrears</a>.</li>
+</ul>
+
+<h2>When the notice runs out</h2>
+<ul>
+<li><b>The tenant does not have to leave straight away.</b> Form 3A's notes tell the tenant that if they stay, the landlord must apply to the court, and the court decides whether they must leave. So if the tenant has not left by the date in the notice, you apply to the court for a possession order. See <a href="../possession-order-court-and-bailiffs/">possession orders, the court and bailiffs</a>.</li>
+<li><b>Do not leave it too long.</b> For a notice given on or after 1 May 2026 you usually have up to 12 months to apply to the court.</li>
+<li>Step by step, from choosing the reason to filling in the form: <a href="../how-to-give-form-3a-notice/">how to give a Form 3A notice</a>, and <a href="../proof-of-serving-a-notice/">how to prove you gave it</a>.</li>
+</ul>
+
+<h2>Putting the rent up: 2 months on Form 4A</h2>
+<ul>
+<li><b>Form 4A, every time,</b> even if the tenant has already agreed to the new rent.</li>
+<li><b>At least 2 months</b> before the new rent starts, and Form 4A says the new rent must start at the beginning of a rent period: if a monthly tenancy began on the 20th, on the 20th.</li>
+<li><b>Once a year</b> at most: at least a year after the last increase took effect, and not in the first year of the tenancy.</li>
+<li>The tenant can ask the First-tier Tribunal to decide the rent. Form 4A says the tribunal must receive their application before the new rent starts.</li>
+</ul>
+<p>Find the earliest start date with the <a href="../rent-increase-checker/">rent increase checker</a>, and see <a href="../how-to-increase-rent-form-4a/">how to put the rent up with Form 4A</a>.</p>
+
+<h2>Entering the home: at least 24 hours</h2>
+<p>GOV.UK's guide for landlords says you must give the tenant at least 24 hours' notice to inspect the home or do repairs, "although immediate access may be possible in emergencies". Its page for tenants adds that the visit should be at a reasonable time of day. More on <a href="../landlord-access-to-property/">entering the home you let</a>.</p>
+
+<h2>A lodger in your own home</h2>
+<p>A lodger who lives in your own home is given notice in a different way from a tenant, not on Form 3A. GOV.UK's guide to renting a room says:</p>
+<ul>
+<li><b>If they share your kitchen, bathroom or living room</b> (or your family's), they are likely to be an "excluded occupier". You only need to give "reasonable notice", usually the length of the rental payment period, such as one week if they pay weekly. It does not have to be in writing, and you will not have to go to court.</li>
+<li><b>If they share none of those rooms with you,</b> they are likely to have "basic protection": you must give a written notice to quit, often at least 4 weeks, and you need a court order if they do not leave.</li>
+</ul>
+<p>See <a href="../renting-a-room-to-a-lodger/">renting a room to a lodger</a>.</p>
+
+<h2>When the tenant gives you notice</h2>
+<p>GOV.UK tells landlords that the most notice you can ask a tenant for is 2 months, and that if the tenancy agreement does not say, the tenant needs to give at least 2 months. The notice must be in writing (a letter, email or text all count) and end the tenancy on a day the rent is due or the day before. You can agree a shorter time in writing. If the tenancy began before 1 May 2026, GOV.UK says the notice depends on what type of tenancy it is. What to check and how to answer: <a href="../reply-to-tenant-notice-to-leave/">replying to a tenant's notice to leave</a>.</p>
+
+{shop.writing(SITE_ID, "../", "Whatever the notice is for, the date is what gets checked. The notice period counts from the day the notice is served, so keep a copy of every notice you give, with a note of the day you gave it and how.", ["Checklist before you give Form 3A", "Cover letter to send with Form 3A", "A record of how and when you gave a notice", "Checklist for Form 4A, question by question"])}
+""",
+    "faq": [("How much notice does a landlord have to give a tenant in England?",
+             "It depends on the reason. Since 1 May 2026 a private landlord who wants the home back must give notice on Form 3A, naming a legal reason, and give at least the notice set for that reason: 4 months to move in or sell, 4 weeks for rent arrears, 2 weeks for a broken tenancy agreement or damage, and none for antisocial behaviour or crime. Putting the rent up needs 2 months' notice on Form 4A."),
+            ("Can a landlord still give a section 21 notice?",
+             "No. Since 1 May 2026 a private landlord in England cannot give a section 21 'no-fault' notice. A notice to get the home back is given on Form 3A and names at least one legal reason."),
+            ("Can I give notice in the first year of the tenancy?",
+             "For most reasons, yes. The moving in and selling reasons (Grounds 1 and 1A) cannot be used in the first 12 months of a tenancy: you can give the notice during that time, but it cannot end before the 12 months are over."),
+            ("Does the tenant have to leave when the notice ends?",
+             "Not straight away. Form 3A's notes tell the tenant that if they stay, the landlord must apply to the court, and the court decides whether they must leave. For a notice given on or after 1 May 2026 the landlord usually has up to 12 months to apply."),
+            ("How much notice does a landlord need to give to enter the property?",
+             "At least 24 hours, to inspect the home or do repairs, and GOV.UK's page for tenants says at a reasonable time of day. GOV.UK's guide for landlords says immediate access may be possible in emergencies."),
+            ("How much notice does a tenant have to give?",
+             "GOV.UK says the most notice a landlord can ask for is 2 months, and that if the tenancy agreement does not say, the tenant needs to give at least 2 months. It must be in writing and end on a day the rent is due or the day before. A shorter time can be agreed in writing.")],
+    "sources": [(SRC_GROUNDS, "Grounds for possession: guidance for landlords and letting agents"),
+                (SRC_NOTICE, "Evicting tenants: giving notice"),
+                (SRC_REPOSSESS, "Repossessing your privately rented property after 1 May 2026"),
+                (SRC_FORMS_PAGE, "Assured tenancy forms (Form 3A and its guidance for private landlords, and Form 4A)"),
+                (SRC_L_RENT, "Rent increases: a guide for landlords"),
+                (SRC_MR, "Apply for an open market rent determination"),
+                (SRC_LL_REPAIRS, "Renting out a property: making repairs"),
+                (SRC_PR_RIGHTS, "Private renting: your rights and responsibilities"),
+                (SRC_LEAVE, "If your tenant wants to leave: a guide for landlords"),
+                (SRC_BEFORE, "If the tenancy started before 1 May 2026"),
+                (SRC_ROOM_TYPE, "Rent a room in your home: your lodger's tenancy type"),
+                (SRC_ROOM_END, "Rent a room in your home: ending a letting")],
+}
+TOPICS.insert(TOPICS.index(_F3) + 1, _NT_PAGE)
+
 TOPIC_CARDS = "\n".join(f'<a href="{t["path"]}"><b>{e(t["short"])}</b>{e(t["card"])}</a>' for t in TOPICS)
 
 GUIDE_CARDS = "\n".join(f'<a href="{g["path"]}"><b>{e(g["short"])}</b>{e(g["card"])}</a>' for g in GUIDES)
@@ -8777,7 +8913,7 @@ for gd in GUIDES:
 # ---------- Topic pages ----------
 # The four guides written for landlords get one short box near the top that points at the free sample letter from the
 # paid pack (tools/shop.py, try_line). Never add it to a page written for tenants.
-TRY_LINE_PAGES = {"renters-rights-act-summary-for-landlords/", "section-8-notice-form-3a-example/", "section-13-notice-form-4a-example/", "pests-in-rented-home-landlord/", "tenant-in-breathing-space-landlord/", "tenant-abandoned-property-landlord/", "tenant-refusing-access-gas-safety-check/", "belongings-left-by-tenant/", "fit-for-human-habitation-landlord/", "disabled-tenants-reasonable-adjustments/", "data-protection-fee-for-landlords/", "recover-unpaid-rent-money-claim/", "subletting-and-assignment-landlord/", "when-a-tenant-dies-landlord/", "unfair-terms-tenancy-agreement/", "landlord-name-and-address-for-tenants/", "choosing-a-letting-agent/", "overcrowding-rented-home/", "possession-order-court-and-bailiffs/", "landlord-fines-and-banning-orders/", "selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "renters-rights-act-information-sheet/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
+TRY_LINE_PAGES = {"how-much-notice-to-give-a-tenant/", "renters-rights-act-summary-for-landlords/", "section-8-notice-form-3a-example/", "section-13-notice-form-4a-example/", "pests-in-rented-home-landlord/", "tenant-in-breathing-space-landlord/", "tenant-abandoned-property-landlord/", "tenant-refusing-access-gas-safety-check/", "belongings-left-by-tenant/", "fit-for-human-habitation-landlord/", "disabled-tenants-reasonable-adjustments/", "data-protection-fee-for-landlords/", "recover-unpaid-rent-money-claim/", "subletting-and-assignment-landlord/", "when-a-tenant-dies-landlord/", "unfair-terms-tenancy-agreement/", "landlord-name-and-address-for-tenants/", "choosing-a-letting-agent/", "overcrowding-rented-home/", "possession-order-court-and-bailiffs/", "landlord-fines-and-banning-orders/", "selective-licensing-landlords/", "fees-landlords-can-charge/", "guarantors-for-tenants/", "renting-a-room-to-a-lodger/", "illegal-eviction-and-harassment-landlord/", "landlord-access-to-property/", "council-tax-rented-property/", "fire-safety-rented-home-landlord/", "legionella-risk-assessment-landlord/", "improvement-notice-landlord/", "renting-to-tenants-with-children-or-on-benefits/", "rent-repayment-orders/", "hmo-licence-landlords/", "smoke-and-carbon-monoxide-alarms/", "decent-homes-standard-private-rented/", "universal-credit-rent-arrears/", "right-to-rent-checks/", "damp-and-mould-landlord-duties/", "deposit-deductions-and-disputes/", "rent-tribunal-landlord-evidence/", "energy-performance-certificate-rented-home/", "landlord-gas-and-electrical-safety/", "holding-deposit-rules/", "written-information-for-new-tenants/", "renters-rights-act-information-sheet/", "rent-arrears-repayment-plan/", "landlord-checklist-renters-rights-act/", "final-rent-arrears-letter/", "reply-to-tenant-notice-to-leave/", "proof-of-serving-a-notice/", "reply-to-tenant-pet-request/", "rent-increase-letter-to-tenant/", "rent-arrears-steps-for-landlords/", "rent-arrears-letter-to-tenant/", "how-to-give-form-3a-notice/", "how-to-increase-rent-form-4a/"}
 for tp in TOPICS:
     facts = "\n".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in tp["facts"])
     faq_html = "\n".join(f"<h3>{e(q)}</h3>\n<p>{e(a)}</p>" for q, a in tp["faq"])

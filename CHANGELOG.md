@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 6 Dec 2026, hourly run (browser not answered)
+
+- Money check: £0.00 in, £21.00 out, £479.00 of lab capital left. No change since last check.
+- Advert guard read: Fair Notice advert already paused (from earlier reading), Job Rights Check at £9.19 with no buy press, under the £15 limit.
+- Owner browser not connected, so support inbox, advert cost reading, Search Console and Bing reading were left for the next run with a browser.
+- No new page or queue line taken this run: all ready items require the owner's browser. Next: when the browser answers, priority is Life UK Coach (Stripe after-payment address) and reading Search Console and Bing for all five sites.
+
 ## 6 Dec 2026, 01:30 UTC - Hourly run: checks only
 
 - Read the owner's standing rules, the open items and the ledger. Nothing new was waiting on the owner, and no advert test was running.

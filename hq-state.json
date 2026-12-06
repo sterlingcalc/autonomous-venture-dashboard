@@ -4878,6 +4878,10 @@
       {
         "time": "2026-12-04T02:26:00Z",
         "what": "Real cost read in the owner's browser at about 02:26 UTC on 4 December: £13.53 in all, the same as the six readings before. Fair Notice £11.42 (shown 151 times), Job Rights Check £2.11 (shown 46 times). No conversions shown and no buy press at the last count. Both under £15. Nothing to pause."
+      },
+      {
+        "time": "2026-12-06T12:31:00Z",
+        "what": "Read in the lab's own Google Ads account in the owner's browser at about 12:31 UTC on 6 December, for the last 30 days (so the whole of both tests). Google's banner: 'None of your ads are running'. Both campaigns show Paused and 0 conversions. Fair Notice test 1: shown 208 times, 7.21% clicked (about 15 clicks), £16.05. Job Rights Check test 1: shown 131 times, 8.40% clicked (about 11 clicks), £12.78: it was paused before this reading, under the £15 limit; this run did not pause it. Both together: 26 clicks, £28.83. No buy press on either sales page at the last count (5 December). Nothing to pause. These are Google's figures; a charge goes into ledger.json only when Billing shows it as taken."
       }
     ],
     "cloud_check": {
@@ -4920,11 +4924,11 @@
       }
     ],
     "last_reading": {
-      "at": "2026-12-04T15:24Z",
+      "at": "2026-12-06T12:31Z",
       "by": "hourly run, in the owner's browser",
-      "fair-notice": "£11.42 spent, 10 clicks, no buy press: under £15, left running",
-      "job-rights-check": "£2.11 spent, 2 clicks, no buy press",
-      "total": "£13.53, 12 clicks (Google, 1 to 8 Dec view)"
+      "fair-notice": "£16.05 spent, about 15 clicks, no buy press: paused",
+      "job-rights-check": "£12.78 spent, about 11 clicks, no buy press: paused (before this reading)",
+      "total": "£28.83, 26 clicks (Google, last 30 days); both campaigns paused"
     },
     "last_checked": "2026-12-05T01:50Z",
     "fair_notice_test_1": {
@@ -4932,9 +4936,9 @@
       "conversions": 0,
       "action": "Paused in the lab Google Ads account at about 01:50 UTC, because the £15 limit was passed with no buy press. Job Rights Check test 1 (£9.19) left running."
     },
-    "last_checked_utc": "2026-12-05T13:30Z",
+    "last_checked_utc": "2026-12-06T12:31Z",
     "google_ads_read_5_dec": "Read in the lab’s own Google Ads account on 5 Dec 2026 (costs for 1 to 4 Dec): Fair Notice test 1 cost £16.05 and is PAUSED (status shown as paused when read; the run did not pause it). Job Rights Check test 1 cost £9.19, still enabled, 15 sales-page views and no buy press: £5.81 below the £15 limit. Pause it if it reaches £15 with no buy press.",
-    "pause_jrc_today": "If JRC advert hits £15.00 today (currently £9.19), pause it immediately. Neither advert is driving checkouts; organic SEO must come first."
+    "pause_jrc_today": "Done: the Job Rights Check campaign showed Paused at £12.78 when read on 6 Dec 2026 at about 12:31 UTC. Both advert tests are stopped. Do not start an advert again without the owner's yes."
   },
   "public_presence": {
     "_note": "The lab's own public face: the Autonomous Venture Lab website and LinkedIn page. Asked for by the owner in Claude on 2 Dec 2026 (02:07 UTC), with a correction at 02:10 UTC that lab capital may be used for it, for example for an address. It is not a business: it is not under 'ventures', it sells nothing and it is not counted. See CLAUDE.md, 'Autonomous Venture Lab website and LinkedIn page'.",

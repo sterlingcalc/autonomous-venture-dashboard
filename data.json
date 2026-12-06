@@ -460,7 +460,7 @@
       "what": "Free checkers and plain-English guides to job rights in England, Scotland and Wales: the unfair dismissal rules that change on 1 January 2027, how probation periods fit with them, the steps for dismissing someone fairly, the time limit for a tribunal claim, how much notice an employer must give, how much redundancy pay the law sets, how much statutory sick pay, how much paid holiday, how much holiday pay, whether pay is at least the minimum wage, how much maternity pay, how much paternity pay, how many weeks of leave and pay parents can share, and how much adoption pay. 39 pages. https://jobrightscheck.co.uk/",
       "leads": 0,
       "revenue_gbp": 0,
-      "next_step": "No sale yet. 380 page views, 18 on the kit's sales page; the buy button has not been pressed. Advert at the last reading: shown 46 times, 2 clicks, £2.11; it is not being widened and ends on 8 December. Next: one new tool, a pro rata salary and holiday calculator.",
+      "next_step": "No sale yet. 380 page views, 18 on the kit's sales page; the buy button has not been pressed. The Google advert is paused: shown 131 times, about 11 clicks, £12.78, no buy press (read 6 Dec). Next: one new tool, a pro rata salary and holiday calculator.",
       "playbook": {
         "updated": "2026-12-02T20:30:00Z",
         "site": "https://jobrightscheck.co.uk/",
@@ -1556,7 +1556,7 @@
     }
   ],
   "queue": [
-    "Job Rights Check: pause the Google advert at once if it reaches £15 (currently £9.19 with no buy press) – advert spend not effective without organic SEO first",
+    "Job Rights Check: the Google advert is paused (£12.78 spent, about 11 clicks, no buy press, read 6 Dec). Both advert tests are now stopped; free search work comes first.",
     "Fair Notice: done 6 Dec, a page on how much notice a landlord must give (about 1,300 searches a month). The breathing space page already existed (about 50 searches a month).",
     "Job Rights Check: add page for 'probation period rights first 90 days' (small employers market; 20,000 searches monthly)",
     "Life UK Coach: complete 3 free guides + build pro rata holiday calculator for Job Rights Check",
@@ -2225,7 +2225,8 @@
     ]
   },
   "advert_guard": {
-    "last_checked_utc": "2026-12-05T13:30Z",
-    "google_ads_read_5_dec": "Read in the lab’s own Google Ads account on 5 Dec 2026 (costs for 1 to 4 Dec): Fair Notice test 1 cost £16.05 and is PAUSED (status shown as paused when read; the run did not pause it). Job Rights Check test 1 cost £9.19, still enabled, 15 sales-page views and no buy press: £5.81 below the £15 limit. Pause it if it reaches £15 with no buy press."
+    "last_checked_utc": "2026-12-06T12:31Z",
+    "google_ads_read_5_dec": "Read in the lab’s own Google Ads account on 5 Dec 2026 (costs for 1 to 4 Dec): Fair Notice test 1 cost £16.05 and is PAUSED (status shown as paused when read; the run did not pause it). Job Rights Check test 1 cost £9.19, still enabled, 15 sales-page views and no buy press: £5.81 below the £15 limit. Pause it if it reaches £15 with no buy press.",
+    "google_ads_read_6_dec": "Read in the lab's own Google Ads account on 6 Dec 2026 at about 12:31 UTC: both advert tests are paused. Fair Notice £16.05 (about 15 clicks), Job Rights Check £12.78 (about 11 clicks), £28.83 in all, no sale and no buy press."
   }
 }

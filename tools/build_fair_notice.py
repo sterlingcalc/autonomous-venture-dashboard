@@ -8440,6 +8440,126 @@ $('psgo').addEventListener('click',function(){
                     (SRC_RRA_GUIDE, "Guide to the Renters' Rights Act (last updated 6 November 2025)"),
                     (SRC_REGISTER, "Register your rental property service: guidance for landlords (published 29 October 2026)")],
     },
+    {
+        "path": "breathing-space-rent-arrears/",
+        "short": "Breathing space and eviction for rent arrears",
+        "card": "If you owe rent and get free debt advice, you can apply for a breathing space: a free 60-day pause on enforcement action and creditor contact. How it protects you, the timeline, and where to get help.",
+        "title": "Breathing space if you owe rent in England: protection from eviction",
+        "desc": "Breathing space is a free 60-day protection from enforcement action and creditor contact when you are in debt and get free debt advice. What it means for rent arrears and eviction, and where to get help.",
+        "h1": "Breathing space: how it protects tenants in rent arrears",
+        "lead": "If you owe your landlord rent in England or Wales and you get free debt advice, you can apply for a breathing space. It is a free, temporary protection that stops your landlord from taking enforcement action on the debt while you sort out your finances. Breathing space is part of the Debt Respite Scheme. This page explains how it works, what happens when it ends, and where to get help.",
+        "checked": "6 December 2026",
+        "checked_iso": "2026-12-06",
+        "facts": [("What breathing space is", "A free 60-day pause on enforcement and creditor contact; longer (60+ days) if in mental health crisis treatment"),
+                  ("Where to apply", "Through a free debt adviser, not directly to your landlord"),
+                  ("Rent still due", "Breathing space pauses old debt but rent coming due must still be paid if you can"),
+                  ("After it ends", "If the landlord starts eviction after breathing space, the earliest court date is usually 8 weeks from the end")],
+        "tool": "",
+        "js": "",
+        "body": f"""
+<h2>What breathing space is</h2>
+<p>Breathing space is a legal protection under the Debt Respite Scheme, run by the government. GOV.UK says:</p>
+<ul>
+<li><b>It is free.</b> You do not pay to set it up or use it.</li>
+<li><b>It lasts 60 days.</b> A standard breathing space runs for 60 days from the day a debt adviser sets it up.</li>
+<li><b>It can last longer in a mental health crisis.</b> If you are in mental health crisis treatment, the breathing space runs as long as your treatment lasts, plus 30 extra days.</li>
+<li><b>It stops enforcement action.</b> Your landlord must not serve an eviction notice, take court action, or use other enforcement while your breathing space is running.</li>
+<li><b>It stops creditor contact on old debt.</b> Your landlord cannot contact you about rent you owed when the breathing space started.</li>
+</ul>
+
+<h2>How to get breathing space</h2>
+<p>You apply through a free debt adviser, not to your landlord or the court. GOV.UK lists:</p>
+<ul>
+<li><b>MoneyHelper debt advisers:</b> <a href="https://www.moneyhelper.org.uk/en/about-us/contact-us" rel="noopener">moneyhelper.org.uk</a>. They handle most breathing space applications.</li>
+<li><b>Shelter:</b> <a href="https://www.shelter.org.uk/get_help" rel="noopener">shelter.org.uk</a>. Free housing advice and support.</li>
+<li><b>Citizens Advice:</b> <a href="https://www.citizensadvice.org.uk/" rel="noopener">citizensadvice.org.uk</a>. Free local advice services.</li>
+<li><b>StepChange Debt Charity:</b> <a href="https://www.stepchange.org/" rel="noopener">stepchange.org</a>. Phone and online debt advice.</li>
+</ul>
+<p>Tell the adviser you want to apply for a breathing space. They will check that you:</p>
+<ul>
+<li>Are not an undischarged bankrupt or in a formal insolvency arrangement.</li>
+<li>Are in financial difficulty and need breathing space to sort it out.</li>
+<li>Have not had a breathing space in the last 12 months.</li>
+</ul>
+
+<h2>Rent that falls due during breathing space</h2>
+<p>Breathing space stops your landlord chasing rent you owed before it starts. But it does not pause rent coming due during those 60 days.</p>
+<ul>
+<li><b>Rent coming due is still due.</b> GOV.UK calls this "ongoing liability". You must pay it if you can.</li>
+<li><b>Your landlord can contact you about it.</b> While your breathing space is running, your landlord can contact you about rent coming due, but not about old arrears.</li>
+<li><b>If you do not pay new rent,</b> a standard (60-day) breathing space may end early. The government's guidance says the adviser might cancel it. This does not apply to mental health crisis breathing space.</li>
+</ul>
+
+<h2>What happens when breathing space ends</h2>
+<p>Breathing space runs for 60 days (or longer in a mental health crisis). After it ends, the protection stops and your landlord can act again.</p>
+<ul>
+<li><b>If a notice was given before breathing space started:</b> Any eviction notice given before your breathing space begins stays stopped during those 60 days. After breathing space ends, your landlord has 8 weeks from the end date to give you possession by any means — court order, bailiffs or any other way. If they do not act in that 8 weeks, they must start the whole process again, giving a new notice.</li>
+<li><b>If no notice was given yet:</b> After breathing space ends, your landlord can serve a new notice. The usual notice periods apply (see the <a href="../rent-arrears-eviction/">guide to eviction for rent arrears</a>).</li>
+</ul>
+
+<h2>What happens during breathing space</h2>
+<p>GOV.UK says your landlord <b>must not</b>:</p>
+<ul>
+<li>Serve an eviction notice for rent owed before the breathing space started, unless a court has given permission.</li>
+<li>Take court proceedings, or any other action to recover the property or the money, unless a court has given permission.</li>
+<li>Contact you to ask for payment of that debt, unless a court has given permission.</li>
+<li>Charge interest or other charges on the debt.</li>
+</ul>
+<p>Your landlord can still:</p>
+<ul>
+<li>Contact you about rent due during the breathing space (ongoing rent).</li>
+<li>Contact you if you ask them to, or to answer your questions.</li>
+<li>Accept payments if you offer them (breathing space is not a payment holiday).</li>
+<li>Serve a notice for a reason that is not about rent (for example, breach of tenancy or antisocial behaviour), if a court has given permission.</li>
+</ul>
+
+<h2>After breathing space ends: sorting out your debt</h2>
+<p>Breathing space gives you time to sort out your finances, but it ends. At the end of those 60 days (or longer), you will need a plan.</p>
+<ul>
+<li><b>Talk to your adviser before it ends.</b> They can help you work out a repayment plan with your landlord, or look at other options.</li>
+<li><b>Keep making payments if you can.</b> Even during breathing space, any rent you can pay will reduce what you owe.</li>
+<li><b>Ask about an arrangement with your landlord.</b> Some landlords will agree to a repayment plan instead of going to court. Your adviser can help negotiate.</li>
+<li><b>Get advice in time.</b> As breathing space is about to end, do not wait — contact your adviser to discuss next steps.</li>
+</ul>
+
+<h2>Important things to know</h2>
+<ul>
+<li><b>Breathing space is for England and Wales.</b> The scheme runs in both countries under the same rules.</li>
+<li><b>It is not about being in arrears.</b> You can apply for breathing space even if you have never missed a payment, as long as a debt adviser thinks you are in financial difficulty.</li>
+<li><b>Your landlord finds out when you tell them or when the adviser does.</b> You should tell your landlord in writing that you are in a breathing space, so they know the protection has started.</li>
+<li><b>It stays confidential.</b> Your landlord cannot tell other creditors or tenants about it.</li>
+</ul>
+
+<h2 id="questions">Common questions</h2>
+<dl>
+<dt>What is the difference between breathing space and an arrangement with my landlord?</dt>
+<dd>An arrangement is a plan agreed between you and your landlord to repay arrears over time. Breathing space is a legal protection that stops your landlord acting. You can use breathing space to get advice and work toward an arrangement.</dd>
+<dt>What happens if I cannot pay the rent coming due during breathing space?</dt>
+<dd>You should tell your landlord and your adviser straight away. For a standard (60-day) breathing space, the adviser might cancel it if you do not pay. For a mental health crisis breathing space, it stays in place.</dd>
+<dt>Can my landlord go to court during breathing space?</dt>
+<dd>Not for rent arrears or money owed before the breathing space started, unless a court has given permission. For other reasons (breach of tenancy, for example), a court can give permission.</dd>
+<dt>What is "ongoing liability"?</dt>
+<dd>It is rent that comes due during the breathing space. It is not part of the protected debt, so your landlord can contact you about it and you must try to pay it if you can.</dd>
+<dt>How long does the 8-week period after breathing space last?</dt>
+<dd>8 weeks from the last day of your breathing space. If your landlord served a notice before breathing space started, they have those 8 weeks to enforce it. After 8 weeks, the notice is out of date and they would need to start again.</dd>
+</dl>
+{SUPPORT_FAQ}
+""",
+        "faq": [("What is the Debt Respite Scheme?",
+                 "The government scheme that runs breathing space. GOV.UK says it gives people in debt a temporary breathing space while they seek debt advice and work out a plan."),
+                ("Can I get breathing space if I owe other debts as well as rent?",
+                 "Yes. Breathing space is for all your debts, not just rent. The adviser will help you understand all of them and sort out a plan."),
+                ("Can my landlord refuse to accept breathing space?",
+                 "No. Breathing space is a legal right. Your landlord must follow the rules once you apply through an adviser, even if they disagree."),
+                ("What if my landlord does not know about breathing space?",
+                 "You should tell them in writing. Send a letter or email saying you have a breathing space, the start and end dates, and that it means they cannot take enforcement action on the old debt. Keep a copy."),
+                ("Can I cancel my breathing space early?",
+                 "Yes, you can ask the adviser to end it early if you want to. But once it is ended, you cannot start another one for 12 months.")],
+        "sources": [(SRC_BREATHING, "Debt Respite Scheme (Breathing Space) guidance for creditors (the Insolvency Service, updated 9 June 2023)"),
+                    ("https://www.gov.uk/government/publications/breathing-space-a-debt-respite-scheme", "Breathing Space: A Debt Respite Scheme (Insolvency Service)"),
+                    ("https://www.moneyhelper.org.uk/en", "MoneyHelper: free debt and money advice"),
+                    ("https://www.shelter.org.uk/get_help", "Shelter: free housing advice")],
+    },
 ]
 
 # ---------- How much notice to give a tenant (added 6 Dec 2026) ----------

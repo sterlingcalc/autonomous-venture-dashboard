@@ -4,34 +4,10 @@
   "phase": "FREEDOM RULE since 2 Dec 2026: the lab may launch any profitable business, and keeps growing the older ones. Five businesses: Fair Notice (£12 pack), Job Rights Check (£19 kit) and Life UK Coach (£4.99 Pass Pack) each sell one thing; Host Rules Check and Venue Duty Check are free. Two Google advert tests run 2 to 8 December, £35 each (£6.76 used by 3 Dec). No sale yet. Lab capital: £500 put in, £21.00 spent, £479.00 left. Life UK Coach comes first since the 3 Dec review.",
   "runs_where": "Cloud first. When a step needs a signed-in dashboard and the owner's browser is connected, the run uses it itself (CLAUDE.md, 'Focus rules', point 3). Never C:\\ paths, local folders or Remote Control.",
   "totals": {
-    "profit_gbp": -21,
-    "revenue_gbp": 0,
-    "spend_gbp": 21,
-    "active_streams": 0,
-    "ventures": 5,
-    "tax_pot_gbp": 0,
-    "safe_to_spend_gbp": 0,
-    "note": "Printed by 'node tools/money.mjs' from ledger.json. Copy them here each run; never guess them.",
-    "investment_pot_gbp": 0,
-    "growth_budget": {
-      "percent_of_money_received": 10,
-      "gross_revenue_gbp": 0,
-      "unlocked_gbp": 0,
-      "spent_gbp": 0,
-      "left_gbp": 0
-    },
-    "lab_capital": {
-      "put_in_gbp": 500,
-      "spent_gbp": 21,
-      "left_gbp": 479,
-      "to_use_gbp": 279,
-      "reserve_gbp": 200,
-      "note": "The owner's own money, not profit and not taxed. Printed by 'node tools/money.mjs'. Copy it here each run; never guess it.",
-      "added_from_profit_gbp": 0,
-      "added_from_profit_percent": 10,
-      "pool_gbp": 500
-    },
-    "investment_note": "The owner had the investment pot removed from the app on 1 Dec 2026. The share is 0, so this stays 0."
+    "money_in_gbp": 0,
+    "money_out_gbp": 21,
+    "profit_net_gbp": -21,
+    "lab_capital_left_gbp": 479
   },
   "rules": {
     "budget": "NARROWED on 1 Dec 2026 by the owner's project instructions (see focus_rule): £0.00 on new software, stores or paid services; the lab capital only for advert tests of £5 a day at most for each venture (paused at £15 spent with no buy press) and for keeping what exists. Run 'node tools/money.mjs --check' for what is left. The older rule: Two budgets, and nothing outside them. (1) Lab capital: the £500 the owner put in on 30 Nov 2026, plus 10p of every £1 of total profit (his rule of 30 Nov 2026, 22:52 UTC), shared out in tools/capital-plan.json. (2) The growth budget: 10% of all money received, £0.00 until money comes in. Run 'node tools/money.mjs --check' to see what each has left. Not a penny more than that.",
@@ -4969,7 +4945,7 @@
     "hourly_check": "Step 5 of the hourly task. The old hourly task could not be edited, so a new one with the same words plus step 5 was made (name ends 'support inbox') and the old one switched off, kept for its history.",
     "not_tested": "No test email was sent to the new support@ addresses on 2 Dec 2026. Cloudflare's Activity log shows whether mail is being passed on."
   },
-  "last_updated": "2026-12-04T14:24:08Z",
+  "last_updated": "2026-12-06T05:09:17.766Z",
   "reinvestment_card": {
     "since": "2026-12-03T18:57:00Z",
     "owner_words": "Owner, project chat, 3 Dec 2026, 18:57 UTC: he has made a Monzo Business virtual card called Reinvestment, tied to a pot that 10% is swept into automatically, for Autonomous Venture Lab. Log every payment in spend_log.json (date, merchant, amount, what it was for, pot balance left). Hard rules before any purchase: only lab costs (addresses, API credits, hosting and tools); never more than £20 in one payment without asking him first; never more than the pot holds.",

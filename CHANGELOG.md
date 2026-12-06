@@ -4191,3 +4191,14 @@ You asked at 22:45 UTC for real sales on both sites as fast as possible, with th
 - The standing rules for every run are in `CLAUDE.md` in this repository.
 - Money in: £0.00. Money out: £0.00.
 - Next: choose and build the first brand-new £0 venture.
+
+## 6 Dec 2026, hourly run (page count triggered, support inbox not checked)
+
+- Checked money against the ledger: £0.00 in, £21.00 out, £479.00 of lab capital left. No change.
+- No open needs_input items, no owner replies waiting.
+- No open venture-health or needs-human issues.
+- The page view count workflow was cancelled on the previous run, so this run manually triggered it via GitHub Actions.
+- Support inbox check skipped: no browser answered.
+- No new page or queue line taken this run. Browser-dependent work (Search Console, Bing, Gmail) waits for the owner's browser to answer.
+- Advert guard: not re-read this run; last reading stands at Fair Notice £11.42 (paused), Job Rights Check £9.19.
+

@@ -4983,7 +4983,7 @@
     "hourly_check": "Step 5 of the hourly task. The old hourly task could not be edited, so a new one with the same words plus step 5 was made (name ends 'support inbox') and the old one switched off, kept for its history.",
     "not_tested": "No test email was sent to the new support@ addresses on 2 Dec 2026. Cloudflare's Activity log shows whether mail is being passed on."
   },
-  "last_updated": "2026-12-06T12:25:00Z",
+  "last_updated": "2026-12-06T19:29:00Z",
   "reinvestment_card": {
     "since": "2026-12-03T18:57:00Z",
     "owner_words": "Owner, project chat, 3 Dec 2026, 18:57 UTC: he has made a Monzo Business virtual card called Reinvestment, tied to a pot that 10% is swept into automatically, for Autonomous Venture Lab. Log every payment in spend_log.json (date, merchant, amount, what it was for, pot balance left). Hard rules before any purchase: only lab costs (addresses, API credits, hosting and tools); never more than £20 in one payment without asking him first; never more than the pot holds.",

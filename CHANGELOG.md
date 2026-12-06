@@ -4,6 +4,13 @@
 
 All money figures in GBP. Newest first.
 
+## 6 Dec 2026, 01:30 UTC - Hourly run: checks only
+
+- Read the owner's standing rules, the open items and the ledger. Nothing new was waiting on the owner, and no advert test was running.
+- Money check: £0.00 in, £21.00 out, £479.00 of lab capital left. The ledger and the state file agree.
+- Support inbox: checked the owner's Gmail for unread mail sent to the five support addresses. None was waiting, so no reply was sent and nothing was left for the owner.
+- No new page or business was built this hour, because no queue line was ready to take in the time available.
+
 ## 5 Dec 2026, hourly run (browser check)
 
 - Money checked against the ledger: £21.00 spent, no money in, nothing to change.

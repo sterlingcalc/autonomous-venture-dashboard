@@ -5082,6 +5082,107 @@ $('rrgo').addEventListener('click',function(){
                     (SRC_RRA_ROADMAP, "Implementing the Renters' Rights Act 2025: our roadmap (published 13 November 2025)")],
     },
     {
+        "path": "prs-landlord-ombudsman/",
+        "short": "PRS Landlord Ombudsman",
+        "card": "For landlords: the new mandatory private rented sector ombudsman scheme to come in 2028, what it does, the fee for landlords, dispute resolution and landlord support resources.",
+        "title": "PRS Landlord Ombudsman: mandatory membership from 2028 (England)",
+        "desc": "For private landlords in England: the government's plans for the mandatory Private Rented Sector Landlord Ombudsman from 2028, what it does, the charging model for landlords, dispute resolution outside courts, and support resources for landlords.",
+        "h1": "The Private Rented Sector Landlord Ombudsman: what landlords need to know",
+        "lead": "The Renters' Rights Act 2025 will establish a new mandatory Landlord Ombudsman for the private rented sector in England. The government's implementation roadmap, published November 2025, says membership will be required from 2028. This page sets out what the government says about the scheme, when it starts, and what it does.",
+        "checked": "6 December 2026",
+        "checked_iso": "2026-12-06",
+        "facts": [("When membership is required", "2028"),
+                  ("Who must join", "All private rented sector landlords"),
+                  ("What it does", "Provides dispute resolution between landlords and tenants"),
+                  ("The fee", "Fair and proportionate model (confirmed closer to launch)")],
+        "tool": "",
+        "js": "",
+        "body": f"""
+<p>This guide is written for landlords.</p>
+
+<h2>What is the PRS Landlord Ombudsman?</h2>
+<ul>
+<li>The government's implementation roadmap for the Renters' Rights Act 2025 says: "We will establish the PRS Landlord Ombudsman during Phase 2. The Ombudsman will provide a redress service for private rented sector tenants when things go wrong."</li>
+<li>It says the scheme "will also support landlords with tools, guidance and training on handling complaints from tenants early."</li>
+<li>It applies in England.</li>
+</ul>
+
+<h2>When you must join</h2>
+<ul>
+<li>The government's roadmap says membership will be <b>mandatory for all PRS landlords.</b></li>
+<li>It sets out the implementation in stages: "Stage 1 will happen at least 12 to 18 months before implementation. The Secretary of State will choose a scheme administrator to run the new service, which will then need time to scale up."</li>
+<li>It says: "Stage 2 will require landlords to be members of the new service – we expect this to be in 2028, when the Secretary of State is confident the service is ready for delivery. We will make sure landlords are given sufficient notice in advance of requiring them to be members of the scheme."</li>
+<li><b>Not before the database.</b> The roadmap says ombudsman implementation happens after the introduction of the PRS Database (which is expected from late 2026).</li>
+</ul>
+
+<h2>What the ombudsman does</h2>
+<ul>
+<li>The roadmap says it provides "a redress service for private rented sector tenants when things go wrong."</li>
+<li>It is an alternative to court for disputes between landlords and tenants, so tenants can resolve issues "without costly court proceedings," according to the roadmap.</li>
+<li>It is part of the government's plan to improve dispute resolution, alongside expanding the role of local councils and courts.</li>
+</ul>
+
+<h2>What support you will get</h2>
+<ul>
+<li>The roadmap says the ombudsman scheme "will also support landlords with tools, guidance and training on handling complaints from tenants early."</li>
+<li>This means landlords will have resources to help avoid disputes or resolve them quickly before they reach the ombudsman.</li>
+</ul>
+
+<h2>The fee for landlords</h2>
+<ul>
+<li>The government's roadmap says: "Landlords will be required to fund the service through a fair and proportionate charging model, confirmed closer to launch."</li>
+<li>The fee has not been announced yet. The government says it will confirm the amount before landlords are required to join.</li>
+<li>This is a mandatory cost for all landlords once membership is required in 2028.</li>
+</ul>
+
+<h2>What happens if a landlord does not join</h2>
+<ul>
+<li>The roadmap confirms the scheme is mandatory: "Landlords will be required to sign up to a scheme, after it has scaled up and is ready to accept members."</li>
+<li>The government's guide to the Renters' Rights Act says tenants can seek rent repayment orders if a landlord "persistently fails to join the new ombudsman."</li>
+<li>Non-membership can be a breach that leads to fines and other enforcement action.</li>
+</ul>
+
+<h2>How it fits with other changes</h2>
+<ul>
+<li>The ombudsman is part of Phase 2 of the Renters' Rights Act, alongside the PRS Database and other measures. Phase 1 (which came into force on 1 May 2026) focused on tenancy rights and landlord duties.</li>
+<li>The roadmap says the government will continue to explore ways to share information between the Database and the Ombudsman to minimize the burden on landlords.</li>
+<li>Unlike rent repayment orders, which go to a tribunal, the ombudsman is a faster, less formal way to resolve disputes between landlords and tenants.</li>
+</ul>
+
+<h2>Our own tips</h2>
+<ul>
+<li>Keep an eye on government announcements about the ombudsman once a scheme administrator is chosen, expected sometime in 2027.</li>
+<li>Treat tenant complaints seriously and try to resolve them early. The ombudsman's support resources will help with this.</li>
+<li>Budget for the ombudsman fee once the charging model is announced, in advance of 2028 membership.</li>
+<li>Make sure your records show how and when you responded to tenant concerns: this will be important if a complaint reaches the ombudsman.</li>
+</ul>
+
+{shop.writing(SITE_ID, "../", "The government says the ombudsman will support landlords with guidance and training on handling complaints early. The Landlord Paperwork Pack includes templates for handling tenants' requests and a full record system to track all your landlord actions and dates.", ["Reply to a tenant's notice to leave", "The new rules at a glance: every key number and date on two pages", "Key dates tracker for all your tenancies, in Excel"])}
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li><b>The fee amount</b> for joining the ombudsman.</li>
+<li><b>Exact details of the scheme's scope</b> – what types of disputes it will handle, and what it will not.</li>
+<li><b>The name of the scheme administrator</b> – the government will announce this once chosen.</li>
+<li><b>How it will interact with letting agent redress schemes</b> that already exist.</li>
+</ul>
+""",
+        "faq": [("When do landlords have to join the PRS Landlord Ombudsman?",
+                 "The government's roadmap says membership will be required in 2028, once the scheme administrator has had time to scale up the service. Landlords will be given sufficient notice before membership becomes mandatory."),
+                ("What does the ombudsman do?",
+                 "It provides a redress service for private rented sector tenants when disputes arise with landlords, offering an alternative to costly court proceedings. It also provides landlords with tools, guidance and training for handling complaints early."),
+                ("Who must join?",
+                 "All private rented sector landlords in England will be required to be members once the scheme comes into force in 2028."),
+                ("How much does it cost?",
+                 "The government says landlords will fund the service through a 'fair and proportionate charging model' that will be confirmed closer to launch. The fee amount has not been announced yet."),
+                ("What if I do not join?",
+                 "The roadmap confirms membership is mandatory. The government's guide says tenants can seek rent repayment orders if a landlord persistently fails to join, and non-membership could lead to fines and other enforcement action."),
+                ("How does it fit with the other Renters' Rights Act changes?",
+                 "The ombudsman is part of Phase 2 of the reforms, alongside the PRS Database, and comes after Phase 1 changes (which took effect 1 May 2026) on tenancy rights and possession grounds.")],
+        "sources": [(SRC_RRA_ROADMAP, "Implementing the Renters' Rights Act 2025: our roadmap (published 13 November 2025)"),
+                    (SRC_RRA_GUIDE, "Guide to the Renters' Rights Act (published 6 November 2025)")],
+    },
+    {
         "path": "renting-to-tenants-with-children-or-on-benefits/",
         "short": "Children and benefits",
         "card": "For landlords and agents: the ban on refusing renters with children or on benefits, 'No DSS' adverts, what you can still check, mortgage and insurance terms, and fines of up to £7,000. With an advert checker.",

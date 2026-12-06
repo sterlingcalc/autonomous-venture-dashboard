@@ -528,7 +528,14 @@
     "WAITING until 10 December 2026 (daily review, 4 Dec 2026): NEW BUSINESS IDEA, practice tests for the Australian citizenship test, on the Life UK Coach engine. Measured in Australia: australian citizenship test 27,100 searches a month, australian citizenship test practice 18,100, citizenship test practice 12,100; a click costs about 65 to 75 US cents. The official book ('Our Common Bond') is free, so every question can be checked at no cost. Against it: the first page of results is free apps and sites with 400 to 500 questions, and Life UK Coach, the same model, has no search visitor or sale yet. Build it (two runs, shared address, £0.00, venture-scaffold skill, read Australia's consumer and tax rules for selling a download first) only if Google is showing Life UK Coach's pages on 10 December. Canada (canadian citizenship test practice 14,800) is the next after that.",
     "WAITING until 2026-12-11: Fair Notice, judge this week's sales test (the sales page has opened with Form 4A since 4 Dec 2026, 06:26 UTC). Compare free file presses and buy presses for each view of the sales page after the change with the figures before it (40 views, 0 and 0): strategy_review.sales_test_fair_notice. To go back, take 'open' out of COPY['fair-notice'] in tools/shop.py and run the build script."
   ],
-  "needs_input": [],
+  "needs_input": [
+    {
+      "id": "advert-pause-job-rights-check-6-dec",
+      "title": "Check and pause Job Rights Check advert if £15+ spent",
+      "reason": "Estimated 20 new sales page views since advert started (up to £24.00). Zero buy presses so far. Read the actual cost in Google Ads and pause the campaign if it shows £15 or more.",
+      "link": "https://ads.google.com/aw/campaigns"
+    }
+  ],
   "owner_replies": [
     {
       "time": "2026-11-30T03:08:00Z",

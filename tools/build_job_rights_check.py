@@ -623,6 +623,7 @@ ALL_PAGES = [
     ("changes-to-employment-contract/", "Changes to your employment contract: can my employer change my pay or hours?"),
     ("sick-leave-and-fit-notes/", "Sick leave and fit notes: when you need one and going back to work"),
     ("pregnancy-at-work/", "Pregnancy at work: your rights, antenatal appointments and telling your employer"),
+    ("maternity-leave-and-pay-employer/", "Maternity leave and pay: what a small employer must do"),
     ("constructive-dismissal/", "Constructive dismissal: what counts, what to do first and the time limit"),
     ("discrimination-at-work/", "Discrimination at work: protected characteristics, the four kinds and what to do"),
     ("bullying-and-harassment-at-work/", "Bullying and harassment at work: what counts, the law and what to do"),
@@ -15437,6 +15438,97 @@ guide("bullying-and-harassment-at-work/",
       "Bullying and harassment at work: what counts, the law and what to do",
       "Plain-English guide to bullying and harassment at work: what counts, whether it is against the law, sexual harassment, harassment by customers since 30 October 2026, what to do and what an employer must do. With a short checker.",
       g_bh, faq_bh, [], BH_JS, checked=BH_CHECKED, sources_html=BH_SOURCES)
+
+
+# ---------- Maternity leave and pay (employer) ----------
+MLP_CHECKED = "6 December 2026"
+mlp = f"""
+<h1>Maternity leave and pay: what a small employer must do</h1>
+<p class="lead">An employee must tell you they are pregnant at least 15 weeks before they expect their baby. Here is what you must do at each stage, the pay you must give, keeping in touch days, and their right to return to their job.</p>
+
+<h2>When an employee tells you they are pregnant</h2>
+<dl class="facts">
+<div><dt>Notice period</dt><dd>At least 15 weeks before the expected week of childbirth</dd></div>
+<div><dt>Must include</dt><dd>They are pregnant, expected week of childbirth, when they want to start leave</dd></div>
+<div><dt>Can be verbal</dt><dd>Unless you ask for it in writing</dd></div>
+<div><dt>Medical evidence</dt><dd>MAT B1 form from their doctor or midwife (available from 20 weeks pregnant)</dd></div>
+</dl>
+
+<h2>Your reply within 28 days</h2>
+<ul>
+<li>Best practice: reply in writing (letter or email) to keep a record.</li>
+<li>Tell them they are entitled to up to 52 weeks' statutory maternity leave (26 weeks Ordinary Maternity Leave, then 26 weeks Additional Maternity Leave).</li>
+<li>Confirm their return-to-work date.</li>
+<li>If you do not confirm a return date, you cannot stop them returning early without notice or refuse to pay them.</li>
+</ul>
+
+<h2>Statutory maternity leave (52 weeks)</h2>
+<ul>
+<li><b>Start date:</b> earliest is 11 weeks before the expected week of childbirth; latest is the day after the baby is born (or as early as day one if the baby arrives early).</li>
+<li><b>Mandatory:</b> at least 2 weeks after birth (4 weeks if they work in a factory).</li>
+<li><b>Their right to return:</b> if they take 26 weeks or less, they have the right to their same job. If more than 26 weeks, they have the right to their same job or a suitable alternative (same pay, benefits, holiday, location, seniority). This applies even if someone else has covered the job well.</li>
+<li><b>Automatically starts:</b> if they are absent from work for a pregnancy-related illness in the 4 weeks before the week the baby is due.</li>
+</ul>
+
+<h2>Statutory maternity pay (SMP)</h2>
+<dl class="facts">
+<div><dt>Length of pay</dt><dd>Up to 39 weeks</dd></div>
+<div><dt>First 6 weeks</dt><dd>90% of their average weekly earnings</dd></div>
+<div><dt>Remaining 33 weeks</dt><dd>£194.32 per week or 90% average weekly earnings (whichever is lower)</dd></div>
+<div><dt>Deductions</dt><dd>Tax and National Insurance must be deducted</dd></div>
+<div><dt>Recovery</dt><dd>You can usually reclaim 92% of SMP paid (109% if you qualify for Small Employers' Relief)</dd></div>
+<div><dt>Must pay even if...</dt><dd>Your business stops trading</dd></div>
+</dl>
+
+<h2>Keeping in touch (KIT) days</h2>
+<ul>
+<li><b>Up to 10 days allowed</b> during maternity leave, by agreement with the employee.</li>
+<li><b>Purpose:</b> help them stay in contact with the organisation (training, team meetings, etc).</li>
+<li><b>Agreement should cover:</b> whether they want to work KIT days, how many days, what type of work, and pay for the work.</li>
+<li><b>Pay:</b> agree in advance. The easiest option is normal pay. Payment must be at least the minimum wage. Paying less than normal pay for the same work could be discrimination.</li>
+<li><b>Counting:</b> if they work part of a day, it counts as a full day.</li>
+<li><b>Limit:</b> cannot work more than 10 KIT days (SMP ends automatically if they do).</li>
+</ul>
+
+<h2>During their maternity leave</h2>
+<ul>
+<li><b>You must tell them about:</b> important changes that affect them (promotions, training, redundancies, reorganisation).</li>
+<li><b>You should tell them about:</b> social events, colleagues leaving/joining, arrangements for their return.</li>
+<li><b>Keep it confidential:</b> unless they say you can share it.</li>
+<li><b>Agree on contact:</b> how to keep in touch (email vs phone call, etc) in a way they are comfortable with.</li>
+<li><b>Remind them:</b> they do not have to work during maternity leave.</li>
+</ul>
+
+<h2>Returning to work</h2>
+<ul>
+<li><b>If 26 weeks leave or less:</b> they have the right to their same job.</li>
+<li><b>If more than 26 weeks leave:</b> they have the right to their same job, unless there is a genuine reason this is not possible. If not possible, they have the right to a suitable alternative (same pay, benefits, holiday, location, seniority).</li>
+<li><b>Redundancy protection:</b> you cannot make them redundant for taking maternity leave. If making redundancies, you must offer them a suitable alternative vacancy if one exists.</li>
+<li><b>To change the return date:</b> they must give 8 weeks' notice in writing before the original or new date.</li>
+<li><b>Flexible working:</b> they can make a statutory flexible working request to work different hours or part-time.</li>
+<li><b>Mental health:</b> treat mental health with the same care as physical illness. Postnatal depression affects more than 1 in 10 women in the first year after birth.</li>
+<li><b>Breastfeeding:</b> provide a suitable private area for breastfeeding or expressing milk, with somewhere to rest and a fridge to store milk.</li>
+</ul>
+
+<h2>What the official pages do not say</h2>
+<ul>
+<li>Specific guidance on maternity leave during probation, or how it affects probation end dates.</li>
+<li>What happens if maternity leave overlaps with other types of leave (holiday, compassionate leave, etc).</li>
+<li>Different rules for agency workers or directors (the pages refer to "different employment types" but do not detail what those are).</li>
+</ul>
+"""
+
+mlp_sources = (
+    f'<p>Sources: GOV.UK on <a href="{SRC["govuk_maternity"]}" rel="noopener">Statutory Maternity Pay and Leave: employer guide</a> (last updated 18 November 2026); '
+    f'Acas guides on <a href="{SRC["acas_maternity_planning"]}" rel="noopener">planning leave</a>, '
+    f'<a href="{SRC["acas_maternity_during"]}" rel="noopener">during maternity leave</a> and '
+    f'<a href="{SRC["acas_maternity_return"]}" rel="noopener">returning to work</a> (each last updated 17 April 2026). '
+    f'Checked on {MLP_CHECKED}.</p>')
+
+guide("maternity-leave-and-pay-employer/",
+      "Maternity leave and pay: what a small employer must do",
+      "Plain-English guide for small employers: when to tell you, your reply within 28 days, statutory pay and leave, keeping in touch days, and return to work. Checked 6 December 2026.",
+      mlp, [], [], "", checked=MLP_CHECKED, sources_html=mlp_sources)
 
 # ---------- Home ----------
 home = f"""

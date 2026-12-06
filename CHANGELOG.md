@@ -1,3 +1,10 @@
+## 6 Dec 2026, 11:30 UTC - Search demand measured; the audit's three planned pages already exist
+
+- Measured UK monthly searches (Google Ads figures, 6 Dec 2026): "breathing space rent arrears" 50, "breathing space eviction" 40, "probation period uk" 590, "dismissed during probation" 170, "holiday let licence" 20, "short term let licence" 90.
+- The big searches are elsewhere: "section 8 notice" 8,100, "section 13 notice" 3,600, "rent arrears" 1,900, "form 4a" 1,600, "rent increase notice" 1,600, "form 3a" 1,000, "renters rights act" 33,100.
+- All of these already have a page: tenant-in-breathing-space-landlord/, probation-period-rules/, probation-dismissal-letter/, section-8-notice-form-3a-example/, section-13-notice-form-4a-example/, how-to-increase-rent-form-4a/, how-to-give-form-3a-notice/. No new page was built, to avoid copies of pages that exist.
+- What this means: the sites do not lack pages for the big searches; they are not yet showing high in Google for them. Next work is making those seven pages rank and sell (Search Console positions in the owner's browser, better titles, links between pages), not more pages on small searches.
+
 ## 6 Dec 2026, 10:10 UTC - Hourly run: checks only
 
 - Confirmed money, blockers and queue status: matches the audit's findings from 06:15 UTC.

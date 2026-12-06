@@ -467,6 +467,10 @@ def src_line(keys):
         "govuk_smp_leave": "GOV.UK on maternity leave", "govuk_smp_claim": "GOV.UK on how to claim",
         "govuk_employers_smp": "the GOV.UK maternity pay guide for employers",
         "govuk_employers_smp_eligibility": "its page on eligibility and proof of pregnancy",
+        "govuk_employers_smp_notice": "its page on notice period",
+        "govuk_employers_smp_refuse": "its page on refusing pay",
+        "govuk_employers_smp_records": "its page on record keeping",
+        "govuk_employers_smp_help": "its page on help with statutory pay",
         "govuk_smp_manual": "HMRC on working out maternity pay by hand",
         "govuk_smp_tables": "HMRC's table of dates for 2026",
         "govuk_employer_rates": "HMRC's rates and thresholds for employers 2026 to 2027",
@@ -623,6 +627,7 @@ ALL_PAGES = [
     ("changes-to-employment-contract/", "Changes to your employment contract: can my employer change my pay or hours?"),
     ("sick-leave-and-fit-notes/", "Sick leave and fit notes: when you need one and going back to work"),
     ("pregnancy-at-work/", "Pregnancy at work: your rights, antenatal appointments and telling your employer"),
+    ("maternity-leave-employer/", "Maternity leave and pay: what a small employer must do"),
     ("constructive-dismissal/", "Constructive dismissal: what counts, what to do first and the time limit"),
     ("discrimination-at-work/", "Discrimination at work: protected characteristics, the four kinds and what to do"),
     ("bullying-and-harassment-at-work/", "Bullying and harassment at work: what counts, the law and what to do"),
@@ -14799,6 +14804,109 @@ guide("pregnancy-at-work/",
       "Pregnancy at work: your rights and antenatal appointments",
       "Plain-English guide to your rights at work when pregnant: when to tell your employer, paid time off for antenatal appointments, the health and safety check, sickness, IVF, and protection from dismissal. With a tool for the dates.",
       g_pw, faq_pw, [], PW_JS, checked=PW_CHECKED, sources_html=PW_SOURCES)
+
+# ---------- Employer maternity leave guide ----------
+g_emp_mat = f"""
+<h1>Maternity leave and pay: what a small employer must do</h1>
+<p class="lead">An employee on maternity leave is protected from dismissal and has the right to return to the same job, with some exceptions. This guide covers what an employer must do: how to reply to notice, keeping in touch days, what to tell the employee, and what happens when she returns. Based on Acas and GOV.UK guides read on {CHECKED}.</p>
+<dl class="facts">
+<div><dt>Employee notice</dt><dd>15 weeks before the due date</dd></div>
+<div><dt>Your reply</dt><dd>Within 28 days, in writing</dd></div>
+<div><dt>Keeping in touch</dt><dd>Up to 10 days, by agreement</dd></div>
+<div><dt>Return to work</dt><dd>Same job, unless after 26+ weeks leave</dd></div>
+<div><dt>Change of date</dt><dd>8 weeks notice from the employee</dd></div>
+</dl>
+
+<h2>What the employee must do</h2>
+<ul>
+<li><b>Notice.</b> Acas says the employee must tell you in writing at least 15 weeks before the due date. This is called the "qualifying week".</li>
+<li><b>Proof of pregnancy.</b> Acas says you can ask for a Maternity Certificate (MAT B1) issued by a midwife, GP or hospital, or a letter from an NHS hospital confirming the pregnancy.</li>
+<li><b>Start date.</b> Acas says she can choose any date from 11 weeks before the due date, but maternity leave cannot start more than 2 weeks before the due date unless she is off sick. If she gives birth before maternity leave is due to start, it starts the day after the birth.</li>
+</ul>
+
+<h2>Your reply within 28 days</h2>
+<ul>
+<li><b>You must reply in writing.</b> Acas says this is important: reply within 28 days of the notification or the first day of absence for maternity reasons, whichever is first. The letter must tell her the dates she can return to work and whether the return will be to the same job and on the same terms.</li>
+<li><b>What to cover.</b> Acas says the letter should include: the first date of maternity leave, the expected return date (52 weeks after maternity leave starts), whether she can return to the same job on the same terms, any changes to terms or conditions when she returns, and what she should do if she wants to return early or change her return date.</li>
+<li><b>Keep a copy.</b> The government says you must keep records of when notice was given and when you replied.</li>
+</ul>
+
+<h2>Keeping in touch (KIT) days</h2>
+<ul>
+<li><b>Up to 10 days.</b> Acas says you can agree with the employee to work up to 10 days while she is on maternity leave. These do not count towards her maternity leave.</li>
+<li><b>By agreement.</b> Acas says the employee cannot be forced to work, and she must agree to each day. It must be in writing what will be paid for these days.</li>
+<li><b>Pay must be agreed.</b> Acas says the pay for each KIT day must be agreed between you and the employee. It could be her normal pay, an hourly rate, a fixed amount per day, or nothing at all if she agrees.</li>
+<li><b>Notice.</b> Acas says give the employee notice of the days when you are proposing KIT work, so she can plan.</li>
+</ul>
+
+<h2>What you must tell the employee</h2>
+<ul>
+<li><b>Important changes.</b> Acas says if there is a significant change in the workplace (such as a promotion, a change to terms and conditions, closure of department, training, or redundancy), you should tell the employee about it. This keeps her informed even while she is away.</li>
+<li><b>Contact.</b> Acas says it is good practice to stay in touch with the employee about her return date and any changes at work.</li>
+</ul>
+
+<h2>Employment rights while on maternity leave</h2>
+<ul>
+<li><b>Protection from dismissal.</b> Acas says it is automatically unfair to dismiss an employee for a reason connected with pregnancy or maternity leave. It is also unfair to select someone for redundancy because of pregnancy or maternity leave.</li>
+<li><b>Terms and conditions.</b> Acas says that while she is on maternity leave she is still employed, and her terms and conditions stay the same, except those that cannot apply while she is not at work (like pay).</li>
+<li><b>Benefits.</b> Acas says things like pension contributions continue and holiday still builds up (though some of it can be taken before maternity leave starts).</li>
+<li><b>Notice.</b> Acas says the employee can give notice during maternity leave. If she does, her employment ends on the date she said, not on her return date.</li>
+</ul>
+
+<h2>Return to work</h2>
+<ul>
+<li><b>Same job, same terms.</b> Acas says if she returns on the agreed date without changing her return date, she has the right to return to the same job on the same terms and conditions. This includes the same pay, hours and location.</li>
+<li><b>After 26 weeks of leave.</b> Acas says if she takes more than 26 weeks of maternity leave, you can offer her a suitable alternative job on no less favourable terms. It does not have to be the same job, but it must be broadly similar work at the same location if possible, with the same or better pay and conditions.</li>
+<li><b>No suitable job available.</b> Acas says if there is no job available on her return date, you must pay her full pay from the return date until a job becomes available, up to a maximum of 4 weeks after the end of her maternity leave.</li>
+<li><b>Redundancy.</b> If the job genuinely no longer exists for a reason other than pregnancy or maternity (such as the business closing), and there is no suitable alternative, then she can be made redundant. This must follow a fair procedure.</li>
+</ul>
+
+<h2>Changing the return date</h2>
+<ul>
+<li><b>8 weeks notice.</b> Acas says if the employee wants to change the date she returns to work, she must give you at least 8 weeks notice. If she does not, she will start maternity leave again, and the return date will be extended by the period she did not give notice for.</li>
+<li><b>In writing.</b> The government says she must give notice in writing.</li>
+<li><b>Once.</b> Acas says she can only formally change her return date once, unless you both agree otherwise.</li>
+</ul>
+
+<h2>Flexible working</h2>
+<ul>
+<li><b>Not automatic.</b> There is no automatic right to flexible working when she returns from maternity leave. But Acas says it is good practice to discuss whether this would be possible.</li>
+<li><b>Legal right to ask.</b> Acas says she can make a formal request to work flexibly, and you must consider it and can only refuse for a business reason. Our page on <a href="../flexible-working-request/">flexible working requests</a> covers the process.</li>
+</ul>
+
+<h2>Redundancy during maternity leave</h2>
+<ul>
+<li><b>Protected.</b> Acas says if redundancy happens while she is on maternity leave, she should be offered any suitable alternative work first, before anyone else who is not on maternity leave. She cannot be selected for redundancy because of her pregnancy or maternity leave.</li>
+<li><b>Consultation.</b> Acas says if there is a redundancy, you must still consult with her about it, even though she is away.</li>
+<li><b>Redundancy pay.</b> Acas says if she is made redundant, the amount is worked out up to the last day before maternity leave started (not up to the date the redundancy takes effect). Our <a href="../redundancy-pay-calculator/">redundancy pay calculator</a> shows how to work it out.</li>
+</ul>
+
+<h2>Your records</h2>
+<ul>
+<li>The government says you must keep records of when notice of pregnancy was given, when maternity leave started and ended, and any other relevant dates.</li>
+<li>Keep the written proof of pregnancy and your written reply to the employee.</li>
+</ul>
+"""
+
+faq_emp_mat = [
+    ("What if the employee does not give 15 weeks notice?",
+     "Acas says you should contact her and ask for a due date and when she wants maternity leave to start. Even if notice is late you must follow the rules on pay and leave. If you have not had proper notice you can ask for the Maternity Certificate (MAT B1)."),
+    ("Can I refuse maternity leave?",
+     "No. Acas says everyone who qualifies for maternity leave has the legal right to it. You cannot refuse or question her reasons for taking it."),
+    ("What if she wants to return earlier than expected?",
+     "Acas says she can give you 28 days notice to change her return date to an earlier date. You must agree if she gives enough notice. If she does not, her return date will be extended to cover the notice period she did not give."),
+    ("Can I make her redundant while she is on maternity leave?",
+     "Not because of her maternity leave. Acas says if redundancy happens while she is on maternity leave, she should be offered any suitable alternative work first, before others. She cannot be selected for redundancy because of her pregnancy or maternity leave. The selection must be fair and follow a proper redundancy process."),
+    ("What if the workplace has closed while she is away?",
+     "Acas says if the job or the workplace no longer exists for a reason other than her pregnancy or maternity (such as the business closing), and there is no suitable alternative work available, then she can be made redundant. This must follow a fair procedure, and redundancy pay is worked out to the date before maternity leave started."),
+    ("Can I change her pay or terms while she is on maternity leave?",
+     "Acas says her contract continues and her terms and conditions stay the same, except those that cannot apply while she is not working. She can still build up holiday and benefits like pension contributions continue. Any changes you want to make should be discussed with her, ideally before maternity leave starts."),
+]
+
+guide("maternity-leave-employer/",
+      "Maternity leave and pay: what a small employer must do",
+      "What an employer must do about maternity leave: notice from the employee, your 28-day reply, keeping in touch days, what to tell her, return to work rights, changing dates, redundancy and your records.",
+      g_emp_mat, faq_emp_mat, ["govuk_employers_smp", "govuk_employers_smp_eligibility", "govuk_employers_smp_notice", "acas_maternity_leave"], "", checked=CHECKED)
 
 # ---------- Constructive dismissal ----------
 # How the tool counts (see constructive_dismissal in facts.json): the last day of the job is the last day of the notice period, or the

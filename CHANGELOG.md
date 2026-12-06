@@ -1,3 +1,7 @@
+## 6 Dec 2026, 19:24 UTC - New Job Rights Check page: "Maternity leave and pay: what a small employer must do"
+
+- New guide for employers: "Maternity leave and pay: what a small employer must do" (https://jobrightscheck.co.uk/maternity-leave-employer/). Covers what an employer must do about maternity leave: how to reply to notice (28 days, in writing), keeping in touch days (up to 10 days, by agreement), what to tell the employee about workplace changes, employment rights during maternity leave, return to work (same job, unless after 26+ weeks of leave), changing the return date (8 weeks notice from employee), and redundancy during maternity leave. Includes an FAQ on common employer questions. Sources: Acas and GOV.UK employer guides on maternity leave and pay, all read on 6 December 2026. The site now has 95 pages.
+
 ## 6 Dec 2026, 12:45 UTC - Hourly run: verifications pass, browser unavailable
 
 - Money verified: £0.00 in, £21.00 out, £479.00 of lab capital left (unchanged).

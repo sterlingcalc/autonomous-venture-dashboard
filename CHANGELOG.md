@@ -4211,3 +4211,11 @@ You asked at 22:45 UTC for real sales on both sites as fast as possible, with th
 - The standing rules for every run are in `CLAUDE.md` in this repository.
 - Money in: £0.00. Money out: £0.00.
 - Next: choose and build the first brand-new £0 venture.
+
+## 6 Dec 2026, 03:35 UTC - Hourly run: investigation and checks
+
+- Responded to issue 58 (Tom asked why the queue stalled). The queue is blocked waiting for the browser. All ready queue items require signed-in browser steps (Search Console, Bing, Gmail, Stripe, Google Ads). Browser was in use by other threads since 5 Dec. Cloud work completed on 4 Dec; nothing left to build without browser research. Two adverts are live (Fair Notice paused over £15, Job Rights Check under limit). Amazon is reviewing four books.
+- Money check: £0.00 in, £21.00 out, £479.00 of lab capital left. Ledger and state file agree.
+- No browser answered, so no support inbox check, no advert cost read, no Search Console or Bing read.
+- No new page built this hour. Queue waiting for browser.
+

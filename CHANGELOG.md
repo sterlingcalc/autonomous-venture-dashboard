@@ -1,3 +1,11 @@
+## 6 Dec 2026, 10:10 UTC - Hourly run: checks only
+
+- Confirmed money, blockers and queue status: matches the audit's findings from 06:15 UTC.
+- Fair Notice advert confirmed paused at £16.05 (by the 06:15 audit).
+- Job Rights Check advert at £9.19, monitored.
+- No new cloud-ready work this hour (pages written, dates pending 7 Dec, queue restructured by audit).
+- Browser unavailable after process restart; support inbox not checked.
+
 ## 6 Dec 2026, 06:15 UTC - Daily profit and strategy audit
 
 **Audit findings:**

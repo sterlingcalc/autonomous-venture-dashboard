@@ -4,6 +4,8 @@
 
 All money figures in GBP. Newest first.
 
+**6 December 2026, 06:30 UTC:** Job Rights Check: added new page "Maternity leave and pay: what a small employer must do" (maternity-leave-and-pay-employer/). Covers what an employer must do when an employee takes maternity leave: notice period requirements, employer's written reply within 28 days, statutory leave entitlement (52 weeks: 26 ordinary + 26 additional), statutory pay (39 weeks: first 6 weeks at 90% average weekly earnings, remaining 33 weeks at £194.32 or 90% whichever lower), keeping in touch days (up to 10 by agreement), communication during leave, and return to work rights. Checked 6 December 2026 from GOV.UK employer guide to Statutory Maternity Pay and Leave, Acas maternity planning and return work guides. Page verified live; 95 pages built. Book 3 Amazon KDP upload becomes ready today (weekly limit resets).
+
 ## 6 Dec 2026, 01:30 UTC - Hourly run: checks only
 
 - Read the owner's standing rules, the open items and the ledger. Nothing new was waiting on the owner, and no advert test was running.

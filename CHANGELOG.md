@@ -25,6 +25,14 @@
 
 All money figures in GBP. Newest first.
 
+## 6 Dec 2026, 03:30 UTC - Hourly run: all verifications pass, no queue work taken
+
+- Read the owner's standing rules, the open items and the ledger. Nothing new was waiting on the owner.
+- Money check: £0.00 in, £21.00 out, £479.00 of lab capital left. The ledger and the state file agree.
+- Support inbox: no browser tab group answered, so the Gmail check was skipped (per routine: continue without asking or adding needs_input).
+- Build verification: Fair Notice builds 77 pages as expected, all systems healthy.
+- All verification checks passed (money.mjs, ventures.mjs, verify.sh). No queue line ready to take in this run window.
+
 ## 6 Dec 2026, 02:22 UTC - Hourly run: checks only, no browser for support
 
 - Read the owner's standing rules, the open items and the ledger. Nothing new was waiting on the owner.

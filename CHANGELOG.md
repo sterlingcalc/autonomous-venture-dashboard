@@ -1,3 +1,10 @@
+## 7 Dec 2026, hourly run: checks only
+
+- Money checked: lab capital unchanged, no new sales.
+- No open website health faults.
+- The lab's own website is now hands off (Tom's request), so this run did not touch it.
+- Support inbox and advert costs were not read this run; the next run with the browser will do them.
+
 ## 6 Dec 2026, 19:29 UTC - Hourly run: research on "notice to quit" page, no browser for Search Console
 
 - Investigated Fair Notice "notice to quit tenant ending tenancy" page opportunity (1,000 searches/month). Researched page structure and confirmed existing pages: tenant-notice-to-leave/ covers tenant-initiated notice; how-much-notice-to-give-a-tenant/ covers all notice types. Page addition will wait until Search Console shows ranking gaps for existing pages (browser-dependent work, deferred to next run).

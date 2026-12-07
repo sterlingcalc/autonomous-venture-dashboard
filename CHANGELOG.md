@@ -1,3 +1,8 @@
+## 7 Dec 2026, 12:22 UTC hourly run: checks only
+
+- Money checked: lab capital unchanged, no new sales. No website health faults open.
+- The ready queue lines all need the owner's browser (Life UK Coach pay link, Bing, advert cost); no browser answered, so they wait. No support inbox check.
+
 ## 7 Dec 2026, 10:22 UTC hourly run
 
 - Marked the "notice to quit" queue line as done: the 09:22 run had already re-aimed the lodger page at it. No faults open on any live business. Browser jobs (Life UK Coach pay link, advert cost) wait for the owner's browser.

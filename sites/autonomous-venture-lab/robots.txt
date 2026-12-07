@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://autonomousventurelab.co.uk/sitemap.xml

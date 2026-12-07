@@ -1,6 +1,6 @@
 // Makes the pictures for the Autonomous Venture Lab name: the square logo (PNG), the picture shown when
 // the site's link is shared (1200 by 630) and the LinkedIn banner (1128 by 191).
-// The logo itself is sites/autonomous-venture-lab/logo.svg, drawn by hand: change it there.
+// The logo itself is brand/logo.svg (the lab site's folder was deleted 7 Dec 2026), drawn by hand: change it there.
 //
 // Run from the top of the repository:   NODE_PATH=$(npm root -g) node tools/lab-brand.cjs
 // Needs the Playwright test browser the cloud workspace already has. Nothing is sent anywhere.
@@ -8,7 +8,7 @@
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
-const dir = path.join(__dirname, '..', 'sites', 'autonomous-venture-lab');
+const dir = path.join(__dirname, '..', 'brand');
 const C = JSON.parse(fs.readFileSync(path.join(__dirname, 'lab-site.config.json'), 'utf8'));
 const svg = fs.readFileSync(path.join(dir, 'logo.svg'), 'utf8');
 const mark = svg.replace(/<rect[^>]*\/>/, '');           // the flask with no navy square behind it

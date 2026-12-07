@@ -32,8 +32,6 @@ say(i in json.dumps(h.get('ventures','')),'hq-state.json: the business under ven
 say(i in json.load(open('tools/page-views.config.json')).get('sites',{}),'tools/page-views.config.json')
 say(i in json.load(open('tools/ventures.config.json')).get('ventures',{}),'tools/ventures.config.json: launch day and main figure')
 say(any(x.get('id')==i for x in json.load(open('VENTURES.json')).get('ventures',[])),'VENTURES.json (run: node tools/ventures.mjs)')
-L=json.load(open('tools/lab-site.config.json'))
-say(i in L.get('lines',{}) and i in L.get('colours',{}),'tools/lab-site.config.json: lines and colours')
 sys.exit(1 if bad else 0)
 P
 grep -q "'$id'" tools/share-pictures.cjs && ok "tools/share-pictures.cjs" || no "tools/share-pictures.cjs"

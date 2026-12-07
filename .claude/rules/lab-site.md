@@ -1,7 +1,7 @@
 ---
 paths: []
 ---
-**RETIRED 7 Dec 2026: Tom manages this site himself. See HANDS OFF in CLAUDE.md. Do nothing below.**
+**RETIRED 7 Dec 2026: Tom manages this site himself and the folder and build script were deleted from the repo. See HANDS OFF in CLAUDE.md. Do nothing below.**
 
 ---
 description: The lab's own public page and LinkedIn page

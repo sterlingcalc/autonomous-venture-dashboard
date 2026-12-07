@@ -1,3 +1,7 @@
+## 7 Dec 2026, 10:22 UTC hourly run
+
+- Marked the "notice to quit" queue line as done: the 09:22 run had already re-aimed the lodger page at it. No faults open on any live business. Browser jobs (Life UK Coach pay link, advert cost) wait for the owner's browser.
+
 ## 7 Dec 2026 (hourly run)
 
 - Fair Notice: the lodger page's title and main heading now say "notice to quit" (about 1,000 searches a month, measured 7 Dec 2026). No facts changed. One change only, so it can be read against search visits later.

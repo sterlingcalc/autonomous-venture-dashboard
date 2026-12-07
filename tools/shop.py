@@ -112,7 +112,9 @@ COPY = {
         "footer": "The guides and calculators are free. We also sell a kit of letters and checklists for small employers.",
         "title": "Six-Month Rule Kit: probation and dismissal letters",
         "desc": "19 Word and Excel letters, forms and checklists for small employers, written for the 6-month unfair dismissal rule due on 1 January 2027. Instant download.",
-        "h1": "The Six-Month Rule Kit for small employers",
+        # Sales test of 7 Dec 2026 (judged 14 Dec): before it, 31 sales page views, 0 free sample, 0 buy presses.
+        # One change: the headline names the problem instead of the product. Old: "The Six-Month Rule Kit for small employers".
+        "h1": "Staff can claim unfair dismissal after 6 months from 1 January 2027: the paperwork to get probation right",
         "lead": "From 1 January 2027 staff are due to be able to claim unfair dismissal after 6 months, not 2 years. This kit is the paperwork for that: 19 ready-to-use letters, forms and checklists for running probation properly and, if you have to, dismissing fairly. One payment of {price}. Download it straight away.",
         "covers": "England, Scotland and Wales",
         "checked_by": "GOV.UK and Acas",

@@ -453,6 +453,8 @@
   ],
   "queue": [
     "Life UK Coach, when the owner's browser answers: add https://lifeukcoach.co.uk/ to Bing Webmaster Tools; make the hello@lifeukcoach.co.uk Email Routing rule in Cloudflare and then set 'email' in tools/life-uk-coach.config.json; change the Stripe pay link's after-payment address and the Stripe business website to the new address (the old address still sends buyers on with their key, so nothing is broken meanwhile). DONE 2 Dec 2026, about 17:10 UTC: added to Google Search Console (verified by the HTML file) and the page list sent, Google found 86 pages. DONE 3 Dec 2026, about 02:30 UTC, in the owner's browser: lifeukcoach.co.uk added to Bing Webmaster Tools (owned through the BingSiteAuth.xml file in the site folder: never delete it) and its page list sent to Bing; the page list was also sent to Google again (Google still showed 86 of 192 pages). Still to do from this line: the Stripe pay link's after-payment address and the Stripe business website. The hello@ rule is not needed: the site uses support@lifeukcoach.co.uk.",
+    "VISITORS AND SALES, Fair Notice (daily review 7 Dec 2026): a page for \"notice to quit\" (1,000 searches a month, about $3.54 a click, measured 7 Dec 2026), aimed at landlords of lodgers and tenants whose tenancy is not an assured one, only from GOV.UK read on the day, ending with the pack. Every bigger search measured that day (statutory sick pay calculator 4,400, section 13 rent increase 2,400, life in the uk test booking 74,000) already has a page: the gap is ranking, not pages.",
+    "VISITORS AND SALES, Life UK Coach (daily review 7 Dec 2026): 2 buy presses from 11 sales page views but no paid order. When the owner's browser answers, open the Stripe pay link for the Pass Pack and check it loads, shows £4.99 and its after-payment address is lifeukcoach.co.uk; write what was seen into browser_jobs.",
     "RULES FOR THIS QUEUE since 2 Dec 2026 (freedom rule): nothing is paused for the £100 rule any more. A line that says 'in the owner's browser' is done by the run itself when his browser answers, and otherwise waits. About four runs in five take a 'VISITORS AND SALES' line or a new-business line; one in five takes upkeep (a WAITING line whose date has come).",
     "VISITORS AND SALES, Life UK Coach, two more guides and then stop until the 10 December reading (daily review, 4 Dec 2026): (1, DONE 4 Dec 2026, new-ilr-rules-earned-settlement/, from the government response CP 1707 of 2 Nov 2026) 'New ILR rules (earned settlement): what is decided and what is not' (new ilr rules 6,600 searches a month, earned settlement 5,400, ilr changes 2,400), only from GOV.UK and Parliament pages read on the day, each line marked decided or proposed with its date; if nothing official can be read, do not write it. (2, DONE 4 Dec 2026, british-citizenship-referees/) 'British citizenship referees: who can sign your form' (1,900 a month, £2.41 a click), from GOV.UK's guide to form AN. An ILR date calculator was looked at and left: eight law firms' calculators fill the first page of results.",
     "UPKEEP, when the owner's browser answers (daily review, 4 Dec 2026): read the Fair Notice advert's cost first and pause that campaign if it is £15 or more with no buy press (it was £11.42 at 02:26 UTC on 4 December). Then read Search Console and Bing Webmaster Tools for all five sites (showings, clicks, searches) and write them into strategy_review.search_tools_read: the daily review of 4 December could not.",
@@ -3295,7 +3297,21 @@
           "Do not ask the owner for an advert account until there are visitors."
         ]
       }
-    ]
+    ],
+    "daily_7_dec": {
+      "time": "2026-12-07T06:05:14Z",
+      "sales_tests": "Fair Notice test of 4 Dec (Form 4A opening) runs to 11 Dec: 50 sales page views, 1 sample, 0 buy at 6 Dec. New test 7 Dec on Job Rights Check: headline only, before = 31 sales page views, 0 sample, 0 buy; judged 14 Dec. Life UK Coach left alone: 11 views, 2 buy presses (1 in 5.5), the drop is after the press.",
+      "adverts": "Both Google tests ended paused: £28.83 in all, 26 clicks, 0 buy presses (Google figures 6 Dec). Not counted in the ledger until Billing shows the charge. No new paid test.",
+      "search_demand_7_dec": {
+        "notice to quit": 1000,
+        "section 13 rent increase": 2400,
+        "statutory sick pay calculator": 4400,
+        "life in the uk test booking": 74000,
+        "landlord ombudsman": 390,
+        "cscs mock test": 12100,
+        "food hygiene certificate": 9900
+      }
+    }
   },
   "growth_budget": {
     "owner_rule": "Owner's standing rule, 30 Nov 2026 08:38 UTC: once the lab starts making money, it may allocate and spend up to 10% of gross revenue, worked out before tax and before any investments, however it sees fit to grow, improve or benefit the lab and its businesses, inside the balance left and the existing safety rules. Every spend is logged with a plain-English reason, and the dashboard always shows the live figures.",
@@ -4995,7 +5011,7 @@
     "hourly_check": "Step 5 of the hourly task. The old hourly task could not be edited, so a new one with the same words plus step 5 was made (name ends 'support inbox') and the old one switched off, kept for its history.",
     "not_tested": "No test email was sent to the new support@ addresses on 2 Dec 2026. Cloudflare's Activity log shows whether mail is being passed on."
   },
-  "last_updated": "2026-12-06T19:29:00Z",
+  "last_updated": "2026-12-07T06:05:14Z",
   "reinvestment_card": {
     "since": "2026-12-03T18:57:00Z",
     "owner_words": "Owner, project chat, 3 Dec 2026, 18:57 UTC: he has made a Monzo Business virtual card called Reinvestment, tied to a pot that 10% is swept into automatically, for Autonomous Venture Lab. Log every payment in spend_log.json (date, merchant, amount, what it was for, pot balance left). Hard rules before any purchase: only lab costs (addresses, API credits, hosting and tools); never more than £20 in one payment without asking him first; never more than the pot holds.",

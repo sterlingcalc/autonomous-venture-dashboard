@@ -1,10 +1,10 @@
 {
   "ui_version": 41,
-  "last_updated": "2026-12-06T12:25:00Z",
+  "last_updated": "2026-12-07T06:05:19Z",
   "total_profit_gbp": -21,
   "active_streams": 0,
-  "working_on_now": "Fair Notice: the new notice periods page is live. Next: help the pages people search for most (Form 3A, Form 4A, section 8) show higher in Google, and the weekly sales test from 7 December.",
-  "completed_today": "Fair Notice has a new page on how much notice a landlord must give a tenant (searched about 1,300 times a month), every fact checked on GOV.UK today, leading to the Landlord Paperwork Pack. Earlier today: the daily audit (437 page views, no sale yet) and search figures showing the planned 'gap' pages already existed.",
+  "working_on_now": "Daily review 7 Dec: new headline test on the Job Rights Check employer kit page; next, a notice to quit page for Fair Notice.",
+  "completed_today": "Daily review 7 Dec: started this week's sales test on the Job Rights Check kit page (new headline). No sales yet. Fair Notice has a new page on how much notice a landlord must give a tenant (searched about 1,300 times a month), every fact checked on GOV.UK today, leading to the Landlord Paperwork Pack. Earlier today: the daily audit (437 page views, no sale yet) and search figures showing the planned 'gap' pages already existed.",
   "needs_input": [],
   "ventures": [
     {
@@ -1629,6 +1629,10 @@
     {
       "date": "2026-12-06",
       "profit_gbp": -21
+    },
+    {
+      "date": "2026-12-07",
+      "profit_gbp": -21
     }
   ],
   "schedule": [
@@ -1983,7 +1987,7 @@
     "recent": []
   },
   "money": {
-    "updated": "2026-12-06T12:19:27Z",
+    "updated": "2026-12-07T06:05:14Z",
     "last_entry": "2026-12-02",
     "entries": 6,
     "money_in_gbp": 0,

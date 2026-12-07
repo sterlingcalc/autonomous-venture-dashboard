@@ -1,3 +1,10 @@
+## 7 Dec 2026, daily review
+
+- No sales yet. Views to buy press: Fair Notice 50 to 0, Job Rights Check 31 to 0, Life UK Coach 11 to 2 (no order, so the pay link is checked next).
+- Both advert tests ended paused: about £28.83, 26 clicks, no buy press. No new paid test.
+- Sales test: the Job Rights Check kit page has a new headline that names the 6-month rule (judged 14 Dec). Fair Notice's Form 4A test runs to 11 Dec.
+- Searches measured: the big ones already have pages. Next page: notice to quit (1,000 a month).
+
 ## 7 Dec 2026, hourly run: checks only
 
 - Money checked: lab capital unchanged, no new sales.

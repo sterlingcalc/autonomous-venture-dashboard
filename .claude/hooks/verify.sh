@@ -21,7 +21,7 @@ $(printf '%s' "$out" | tail -n 15)"
 run "Money check"       node tools/money.mjs --check
 run "Reinvestment card spend log" node tools/spend-log.mjs
 run "Links between our own pages" node tools/check-links.mjs --inside-only
-run "Lab site in step"  python3 tools/build_lab_site.py --check
+# Lab site check removed 7 Dec 2026: Tom manages autonomousventurelab.co.uk himself.
 run "List of businesses in step" node tools/ventures.mjs --check
 
 if [ -n "$failed" ]; then

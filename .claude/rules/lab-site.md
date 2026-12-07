@@ -1,4 +1,9 @@
 ---
+paths: []
+---
+**RETIRED 7 Dec 2026: Tom manages this site himself. See HANDS OFF in CLAUDE.md. Do nothing below.**
+
+---
 description: The lab's own public page and LinkedIn page
 paths:
   - "sites/autonomous-venture-lab/**"

@@ -20,7 +20,6 @@ on:
       - "sites/fair-notice/**"
       - "sites/job-rights-check/**"
       - "sites/host-rules-check/**"
-      - "sites/autonomous-venture-lab/**"
       - "sites/life-uk-coach/**"
       # The phone app's own screen, shown at app.autonomousventurelab.co.uk (the figures stay where they are).
       - "index.html"
@@ -54,9 +53,7 @@ jobs:
           - project: host-rules-check
             folder: sites/host-rules-check
             address: hostrulescheck.co.uk
-          - project: autonomous-venture-lab
-            folder: sites/autonomous-venture-lab
-            address: autonomousventurelab.co.uk
+          # autonomousventurelab.co.uk (project autonomous-venture-lab) is Tom's own since 7 Dec 2026: never deploy it from here.
           - project: life-uk-coach
             folder: sites/life-uk-coach
             address: lifeukcoach.co.uk

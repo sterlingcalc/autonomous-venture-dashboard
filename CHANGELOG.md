@@ -1,3 +1,8 @@
+## 7 Dec 2026 (hourly run)
+
+- Fair Notice: the lodger page's title and main heading now say "notice to quit" (about 1,000 searches a month, measured 7 Dec 2026). No facts changed. One change only, so it can be read against search visits later.
+- No support inbox check: no browser answered.
+
 ## 7 Dec 2026, daily review
 
 - No sales yet. Views to buy press: Fair Notice 50 to 0, Job Rights Check 31 to 0, Life UK Coach 11 to 2 (no order, so the pay link is checked next).

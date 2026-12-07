@@ -1,3 +1,8 @@
+## 7 Dec 2026, 20:22 UTC hourly run: checks only
+
+- Money checked: lab capital unchanged, no new sales. No website health faults open.
+- Ready queue lines still need the owner's browser, which was not used this run, so they wait. No support inbox check.
+
 ## 7 Dec 2026, 19:23 UTC hourly run: checks only
 
 - Money checked: lab capital unchanged, no new sales. No website health faults open.

@@ -1,6 +1,6 @@
 {
   "_note": "One line of facts for each business. Written by tools/ventures.mjs from data.json and tools/ventures.config.json: never edit by hand. status is live, building or paused. page_views_7d comes from the sites' own page counters (pages opened, not people). traffic_7d comes from Cloudflare (tools/cf-analytics.mjs) and counts search engine robots too; it is empty until the CF_ANALYTICS_TOKEN secret is saved, and always empty for a site on the shared free address.",
-  "updated": "2026-12-07T07:44:28Z",
+  "updated": "2026-12-08T07:28:07Z",
   "ventures": [
     {
       "id": "fair-notice",
@@ -13,20 +13,20 @@
       "launched": "2026-11-30",
       "primary_kpi": "Presses of the buy button on the Landlord Paperwork Pack page",
       "page_views_7d": {
-        "page_views": 442,
+        "page_views": 268,
         "up_to": "2026-12-06",
-        "days_counted": 6
+        "days_counted": 7
       },
       "sales_page": "landlord-pack/",
       "pay_link_starts": "https://buy.stripe.com/",
       "traffic_7d": {
-        "from": "2026-11-30",
-        "to": "2026-12-06",
+        "from": "2026-12-01",
+        "to": "2026-12-07",
         "days_with_figures": 7,
-        "requests": 17531,
-        "page_views": 7873,
-        "daily_visitors_added_up": 2802,
-        "read_at": "2026-12-07T07:44:28Z"
+        "requests": 13452,
+        "page_views": 4923,
+        "daily_visitors_added_up": 3026,
+        "read_at": "2026-12-08T07:28:07Z"
       }
     },
     {
@@ -40,20 +40,20 @@
       "launched": "2026-11-30",
       "primary_kpi": "Presses of the buy button on the Six-Month Rule Kit page",
       "page_views_7d": {
-        "page_views": 413,
+        "page_views": 220,
         "up_to": "2026-12-06",
-        "days_counted": 6
+        "days_counted": 7
       },
       "sales_page": "employer-kit/",
       "pay_link_starts": "https://buy.stripe.com/",
       "traffic_7d": {
-        "from": "2026-11-30",
-        "to": "2026-12-06",
+        "from": "2026-12-01",
+        "to": "2026-12-07",
         "days_with_figures": 7,
-        "requests": 7671,
-        "page_views": 3972,
-        "daily_visitors_added_up": 2681,
-        "read_at": "2026-12-07T07:44:28Z"
+        "requests": 8243,
+        "page_views": 4081,
+        "daily_visitors_added_up": 2789,
+        "read_at": "2026-12-08T07:28:07Z"
       }
     },
     {
@@ -67,18 +67,18 @@
       "launched": "2026-12-01",
       "primary_kpi": "Page views a week (judged on 31 January 2027)",
       "page_views_7d": {
-        "page_views": 225,
+        "page_views": 66,
         "up_to": "2026-12-06",
-        "days_counted": 6
+        "days_counted": 7
       },
       "traffic_7d": {
-        "from": "2026-11-30",
-        "to": "2026-12-06",
-        "days_with_figures": 6,
-        "requests": 7615,
-        "page_views": 2148,
-        "daily_visitors_added_up": 1496,
-        "read_at": "2026-12-07T07:44:28Z"
+        "from": "2026-12-01",
+        "to": "2026-12-07",
+        "days_with_figures": 7,
+        "requests": 7892,
+        "page_views": 2275,
+        "daily_visitors_added_up": 1643,
+        "read_at": "2026-12-08T07:28:07Z"
       }
     },
     {
@@ -92,9 +92,9 @@
       "launched": "2026-12-01",
       "primary_kpi": "Page views a week (judged on 28 February 2027)",
       "page_views_7d": {
-        "page_views": 24,
+        "page_views": 11,
         "up_to": "2026-12-06",
-        "days_counted": 6
+        "days_counted": 7
       },
       "traffic_7d": null
     },
@@ -116,13 +116,13 @@
       "sales_page": "pass-pack/",
       "pay_link_starts": "https://buy.stripe.com/",
       "traffic_7d": {
-        "from": "2026-11-30",
-        "to": "2026-12-06",
-        "days_with_figures": 5,
-        "requests": 10077,
-        "page_views": 4689,
-        "daily_visitors_added_up": 2266,
-        "read_at": "2026-12-07T07:44:28Z"
+        "from": "2026-12-01",
+        "to": "2026-12-07",
+        "days_with_figures": 6,
+        "requests": 11076,
+        "page_views": 5315,
+        "daily_visitors_added_up": 2661,
+        "read_at": "2026-12-08T07:28:07Z"
       }
     }
   ]

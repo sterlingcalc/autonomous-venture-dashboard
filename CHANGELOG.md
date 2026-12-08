@@ -1,5 +1,11 @@
 ## 8 Dec 2026, 03:22 UTC hourly run: checks only
 
+## 08 Dec 2026, 04:23 UTC (hourly run)
+
+- Support inbox checked in the owner's browser: no customer emails to the lab's addresses, nothing answered, nothing left for the owner.
+- Money check run: figures match the ledger. No new page this run.
+
+
 - Money checked: lab capital unchanged, no new sales. No website health faults open.
 - The owner's browser was not used this run, so browser queue lines, the advert cost check and the support inbox wait for the next run.
 

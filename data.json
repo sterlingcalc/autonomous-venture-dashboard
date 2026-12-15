@@ -12,7 +12,7 @@
       "name": "Fair Notice",
       "status": "Live",
       "what": "Free checkers and plain-English guides for eviction notices, rent increases (for tenants and for landlords), giving a Form 3A notice (for landlords), tenants giving notice to leave, the new landlord register, a checklist for private landlords, protecting a tenancy deposit and other renting rules in England. 78 pages. https://fairnoticecheck.co.uk/",
-      "visitors": "442 page views",
+      "visitors": "493 page views",
       "leads": 0,
       "revenue_gbp": 0,
       "next_step": "No sale yet. The Google advert was paused at £16.05 with no buy press. New on 6 Dec: a page on how much notice a landlord must give (searched about 1,300 times a month). Next: help the Form 3A, Form 4A and section 8 pages show higher in Google, then the weekly sales test from 7 December.",
@@ -377,20 +377,20 @@
         ]
       },
       "page_views": {
-        "updated": "2026-12-06T13:44:13Z",
-        "total": 442,
+        "updated": "2026-12-15T21:48:08Z",
+        "total": 493,
         "top": [
           {
             "page": "home",
-            "views": 66
+            "views": 85
           },
           {
             "page": "landlord-pack",
-            "views": 50
+            "views": 56
           },
           {
             "page": "eviction-notice-checker",
-            "views": 14
+            "views": 16
           },
           {
             "page": "landlord-register",
@@ -453,6 +453,13 @@
             "date": "2026-12-06",
             "total": 442,
             "sales_page": 50,
+            "buy": 0,
+            "sample": 1
+          },
+          {
+            "date": "2026-12-15",
+            "total": 493,
+            "sales_page": 56,
             "buy": 0,
             "sample": 1
           }
@@ -907,18 +914,18 @@
           "Buyer emails to hello@jobrightscheck.co.uk arrive in your own inbox. Reply from there, or ask the lab to help with an answer."
         ]
       },
-      "visitors": "413 page views",
+      "visitors": "529 page views",
       "page_views": {
-        "updated": "2026-12-06T13:46:00Z",
-        "total": 413,
+        "updated": "2026-12-15T21:49:56Z",
+        "total": 529,
         "top": [
           {
             "page": "home",
-            "views": 78
+            "views": 96
           },
           {
             "page": "employer-kit",
-            "views": 31
+            "views": 37
           },
           {
             "page": "unfair-dismissal-checker",
@@ -926,11 +933,11 @@
           },
           {
             "page": "constructive-dismissal",
-            "views": 12
+            "views": 13
           },
           {
-            "page": "employers-unfair-dismissal-2027",
-            "views": 10
+            "page": "written-reasons-for-dismissal-letter",
+            "views": 12
           }
         ],
         "note": "Page views since counting began on 30 November 2026. These are pages opened, not people, and some search engine robots are counted too.",
@@ -985,6 +992,13 @@
             "date": "2026-12-06",
             "total": 413,
             "sales_page": 31,
+            "buy": 0,
+            "sample": 0
+          },
+          {
+            "date": "2026-12-15",
+            "total": 529,
+            "sales_page": 37,
             "buy": 0,
             "sample": 0
           }
@@ -1170,18 +1184,22 @@
           "Nothing right now."
         ]
       },
-      "visitors": "225 page views",
+      "visitors": "263 page views",
       "page_views": {
-        "updated": "2026-12-06T13:46:50Z",
-        "total": 225,
+        "updated": "2026-12-15T21:50:46Z",
+        "total": 263,
         "top": [
           {
             "page": "home",
-            "views": 55
+            "views": 70
           },
           {
             "page": "airbnb-booking-com-vrbo-visitor-levy",
-            "views": 11
+            "views": 13
+          },
+          {
+            "page": "register-holiday-let-wales",
+            "views": 9
           },
           {
             "page": "visitor-levy-calculator",
@@ -1189,10 +1207,6 @@
           },
           {
             "page": "cardiff-visitor-levy",
-            "views": 8
-          },
-          {
-            "page": "edinburgh-visitor-levy",
             "views": 8
           }
         ],
@@ -1221,6 +1235,10 @@
           {
             "date": "2026-12-06",
             "total": 225
+          },
+          {
+            "date": "2026-12-15",
+            "total": 263
           }
         ],
         "by_day_note": "One line for each day the count ran: the running totals at the last count of that day (UTC), so the rise from one line to the next is roughly what that day brought. 'total' is all page views; 'sales_page', 'sample' and 'buy' are the sales page, the free sample and the buy button. Pages opened and buttons pressed, not people and not sales."
@@ -1297,7 +1315,7 @@
       },
       "visitors": "24 page views",
       "page_views": {
-        "updated": "2026-12-06T13:46:56Z",
+        "updated": "2026-12-15T21:50:53Z",
         "total": 24,
         "top": [
           {
@@ -1341,6 +1359,10 @@
           },
           {
             "date": "2026-12-06",
+            "total": 24
+          },
+          {
+            "date": "2026-12-15",
             "total": 24
           }
         ],
@@ -1513,37 +1535,37 @@
           "Nothing right now."
         ]
       },
-      "visitors": "763 page views",
+      "visitors": "867 page views",
       "page_views": {
-        "updated": "2026-12-06T13:52:18Z",
-        "total": 763,
+        "updated": "2026-12-15T21:56:27Z",
+        "total": 867,
         "top": [
           {
             "page": "home",
-            "views": 49
+            "views": 94
+          },
+          {
+            "page": "is-the-life-in-the-uk-test-changing-2027",
+            "views": 19
           },
           {
             "page": "life-in-the-uk-practice-test-1",
-            "views": 12
+            "views": 16
+          },
+          {
+            "page": "life-in-the-uk-practice-test-2",
+            "views": 15
           },
           {
             "page": "pass-pack",
-            "views": 11
-          },
-          {
-            "page": "how-to-book-the-life-in-the-uk-test",
-            "views": 8
-          },
-          {
-            "page": "study",
-            "views": 8
+            "views": 12
           }
         ],
         "note": "Page views since counting began on 30 November 2026. These are pages opened, not people, and some search engine robots are counted too.",
         "presses": [
           {
             "what": "Buy button pressed on the sales page",
-            "count": 2
+            "count": 3
           }
         ],
         "presses_note": "Button presses on the sales page since counting began on 1 December 2026. One press is counted for each page visit. A press of the buy button is not a sale: only Stripe shows sales.",
@@ -1577,6 +1599,12 @@
             "total": 763,
             "sales_page": 11,
             "buy": 2
+          },
+          {
+            "date": "2026-12-15",
+            "total": 867,
+            "sales_page": 12,
+            "buy": 3
           }
         ],
         "by_day_note": "One line for each day the count ran: the running totals at the last count of that day (UTC), so the rise from one line to the next is roughly what that day brought. 'total' is all page views; 'sales_page', 'sample' and 'buy' are the sales page, the free sample and the buy button. Pages opened and buttons pressed, not people and not sales."

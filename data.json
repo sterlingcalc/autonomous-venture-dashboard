@@ -12,7 +12,7 @@
       "name": "Fair Notice",
       "status": "Live",
       "what": "Free checkers and plain-English guides for eviction notices, rent increases (for tenants and for landlords), giving a Form 3A notice (for landlords), tenants giving notice to leave, the new landlord register, a checklist for private landlords, protecting a tenancy deposit and other renting rules in England. 78 pages. https://fairnoticecheck.co.uk/",
-      "visitors": "499 page views",
+      "visitors": "501 page views",
       "leads": 0,
       "revenue_gbp": 0,
       "next_step": "No sale yet. The Google advert was paused at £16.05 with no buy press. New on 6 Dec: a page on how much notice a landlord must give (searched about 1,300 times a month). Next: help the Form 3A, Form 4A and section 8 pages show higher in Google, then the weekly sales test from 7 December.",
@@ -377,8 +377,8 @@
         ]
       },
       "page_views": {
-        "updated": "2026-12-16T05:19:43Z",
-        "total": 499,
+        "updated": "2026-12-16T13:37:43Z",
+        "total": 501,
         "top": [
           {
             "page": "home",
@@ -465,7 +465,7 @@
           },
           {
             "date": "2026-12-16",
-            "total": 499,
+            "total": 501,
             "sales_page": 56,
             "buy": 0,
             "sample": 1
@@ -921,10 +921,10 @@
           "Buyer emails to hello@jobrightscheck.co.uk arrive in your own inbox. Reply from there, or ask the lab to help with an answer."
         ]
       },
-      "visitors": "532 page views",
+      "visitors": "534 page views",
       "page_views": {
-        "updated": "2026-12-16T05:21:30Z",
-        "total": 532,
+        "updated": "2026-12-16T13:39:30Z",
+        "total": 534,
         "top": [
           {
             "page": "home",
@@ -936,7 +936,7 @@
           },
           {
             "page": "unfair-dismissal-checker",
-            "views": 20
+            "views": 21
           },
           {
             "page": "constructive-dismissal",
@@ -1011,7 +1011,7 @@
           },
           {
             "date": "2026-12-16",
-            "total": 532,
+            "total": 534,
             "sales_page": 37,
             "buy": 0,
             "sample": 0
@@ -1198,14 +1198,14 @@
           "Nothing right now."
         ]
       },
-      "visitors": "263 page views",
+      "visitors": "267 page views",
       "page_views": {
-        "updated": "2026-12-16T05:22:20Z",
-        "total": 263,
+        "updated": "2026-12-16T13:40:19Z",
+        "total": 267,
         "top": [
           {
             "page": "home",
-            "views": 70
+            "views": 72
           },
           {
             "page": "airbnb-booking-com-vrbo-visitor-levy",
@@ -1213,7 +1213,7 @@
           },
           {
             "page": "register-holiday-let-wales",
-            "views": 9
+            "views": 10
           },
           {
             "page": "visitor-levy-calculator",
@@ -1256,7 +1256,7 @@
           },
           {
             "date": "2026-12-16",
-            "total": 263
+            "total": 267
           }
         ],
         "by_day_note": "One line for each day the count ran: the running totals at the last count of that day (UTC), so the rise from one line to the next is roughly what that day brought. 'total' is all page views; 'sales_page', 'sample' and 'buy' are the sales page, the free sample and the buy button. Pages opened and buttons pressed, not people and not sales."
@@ -1557,14 +1557,14 @@
           "Nothing right now."
         ]
       },
-      "visitors": "868 page views",
+      "visitors": "881 page views",
       "page_views": {
-        "updated": "2026-12-16T05:28:01Z",
-        "total": 868,
+        "updated": "2026-12-16T13:45:59Z",
+        "total": 881,
         "top": [
           {
             "page": "home",
-            "views": 94
+            "views": 100
           },
           {
             "page": "is-the-life-in-the-uk-test-changing-2027",
@@ -1630,7 +1630,7 @@
           },
           {
             "date": "2026-12-16",
-            "total": 868,
+            "total": 881,
             "sales_page": 13,
             "buy": 3
           }

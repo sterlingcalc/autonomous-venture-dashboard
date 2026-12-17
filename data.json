@@ -377,7 +377,7 @@
         ]
       },
       "page_views": {
-        "updated": "2026-12-16T13:37:43Z",
+        "updated": "2026-12-17T05:22:34Z",
         "total": 501,
         "top": [
           {
@@ -465,6 +465,13 @@
           },
           {
             "date": "2026-12-16",
+            "total": 501,
+            "sales_page": 56,
+            "buy": 0,
+            "sample": 1
+          },
+          {
+            "date": "2026-12-17",
             "total": 501,
             "sales_page": 56,
             "buy": 0,
@@ -923,7 +930,7 @@
       },
       "visitors": "535 page views",
       "page_views": {
-        "updated": "2026-12-16T21:20:28Z",
+        "updated": "2026-12-17T05:24:24Z",
         "total": 535,
         "top": [
           {
@@ -1011,6 +1018,13 @@
           },
           {
             "date": "2026-12-16",
+            "total": 535,
+            "sales_page": 37,
+            "buy": 0,
+            "sample": 0
+          },
+          {
+            "date": "2026-12-17",
             "total": 535,
             "sales_page": 37,
             "buy": 0,
@@ -1198,30 +1212,30 @@
           "Nothing right now."
         ]
       },
-      "visitors": "273 page views",
+      "visitors": "306 page views",
       "page_views": {
-        "updated": "2026-12-16T21:21:18Z",
-        "total": 273,
+        "updated": "2026-12-17T05:25:14Z",
+        "total": 306,
         "top": [
           {
             "page": "home",
-            "views": 74
+            "views": 75
           },
           {
             "page": "airbnb-booking-com-vrbo-visitor-levy",
-            "views": 14
+            "views": 15
           },
           {
             "page": "register-holiday-let-wales",
-            "views": 10
+            "views": 11
           },
           {
             "page": "edinburgh-visitor-levy",
-            "views": 9
+            "views": 10
           },
           {
             "page": "visitor-levy-calculator",
-            "views": 9
+            "views": 10
           }
         ],
         "note": "Page views since counting began on 30 November 2026. These are pages opened, not people, and some search engine robots are counted too.",
@@ -1257,6 +1271,10 @@
           {
             "date": "2026-12-16",
             "total": 273
+          },
+          {
+            "date": "2026-12-17",
+            "total": 306
           }
         ],
         "by_day_note": "One line for each day the count ran: the running totals at the last count of that day (UTC), so the rise from one line to the next is roughly what that day brought. 'total' is all page views; 'sales_page', 'sample' and 'buy' are the sales page, the free sample and the buy button. Pages opened and buttons pressed, not people and not sales."
@@ -1333,7 +1351,7 @@
       },
       "visitors": "24 page views",
       "page_views": {
-        "updated": "2026-12-16T05:22:27Z",
+        "updated": "2026-12-17T05:25:21Z",
         "total": 24,
         "top": [
           {
@@ -1385,6 +1403,10 @@
           },
           {
             "date": "2026-12-16",
+            "total": 24
+          },
+          {
+            "date": "2026-12-17",
             "total": 24
           }
         ],
@@ -1559,7 +1581,7 @@
       },
       "visitors": "905 page views",
       "page_views": {
-        "updated": "2026-12-16T21:26:58Z",
+        "updated": "2026-12-17T05:30:59Z",
         "total": 905,
         "top": [
           {
@@ -1630,6 +1652,12 @@
           },
           {
             "date": "2026-12-16",
+            "total": 905,
+            "sales_page": 13,
+            "buy": 3
+          },
+          {
+            "date": "2026-12-17",
             "total": 905,
             "sales_page": 13,
             "buy": 3

@@ -12,7 +12,7 @@
       "name": "Fair Notice",
       "status": "Live",
       "what": "Free checkers and plain-English guides for eviction notices, rent increases (for tenants and for landlords), giving a Form 3A notice (for landlords), tenants giving notice to leave, the new landlord register, a checklist for private landlords, protecting a tenancy deposit and other renting rules in England. 78 pages. https://fairnoticecheck.co.uk/",
-      "visitors": "559 page views",
+      "visitors": "570 page views",
       "leads": 0,
       "revenue_gbp": 0,
       "next_step": "No sale yet. The Google advert was paused at £16.05 with no buy press. New on 6 Dec: a page on how much notice a landlord must give (searched about 1,300 times a month). Next: help the Form 3A, Form 4A and section 8 pages show higher in Google, then the weekly sales test from 7 December.",
@@ -377,20 +377,20 @@
         ]
       },
       "page_views": {
-        "updated": "2026-12-22T13:41:13Z",
-        "total": 559,
+        "updated": "2026-12-22T21:16:40Z",
+        "total": 570,
         "top": [
           {
             "page": "home",
-            "views": 90
+            "views": 93
           },
           {
             "page": "landlord-pack",
-            "views": 59
+            "views": 60
           },
           {
             "page": "eviction-notice-checker",
-            "views": 17
+            "views": 18
           },
           {
             "page": "landlord-register",
@@ -486,8 +486,8 @@
           },
           {
             "date": "2026-12-22",
-            "total": 559,
-            "sales_page": 59,
+            "total": 570,
+            "sales_page": 60,
             "buy": 0,
             "sample": 1
           }
@@ -942,22 +942,22 @@
           "Buyer emails to hello@jobrightscheck.co.uk arrive in your own inbox. Reply from there, or ask the lab to help with an answer."
         ]
       },
-      "visitors": "586 page views",
+      "visitors": "594 page views",
       "page_views": {
-        "updated": "2026-12-22T13:43:00Z",
-        "total": 586,
+        "updated": "2026-12-22T21:18:27Z",
+        "total": 594,
         "top": [
           {
             "page": "home",
-            "views": 102
+            "views": 105
           },
           {
             "page": "employer-kit",
-            "views": 39
+            "views": 40
           },
           {
             "page": "unfair-dismissal-checker",
-            "views": 21
+            "views": 22
           },
           {
             "page": "lay-offs-and-short-time-working",
@@ -1053,8 +1053,8 @@
           },
           {
             "date": "2026-12-22",
-            "total": 586,
-            "sales_page": 39,
+            "total": 594,
+            "sales_page": 40,
             "buy": 0,
             "sample": 0
           }
@@ -1240,18 +1240,18 @@
           "Nothing right now."
         ]
       },
-      "visitors": "351 page views",
+      "visitors": "356 page views",
       "page_views": {
-        "updated": "2026-12-22T05:31:10Z",
-        "total": 351,
+        "updated": "2026-12-22T21:19:16Z",
+        "total": 356,
         "top": [
           {
             "page": "home",
-            "views": 76
+            "views": 79
           },
           {
             "page": "wales-visitor-levy-and-register",
-            "views": 24
+            "views": 25
           },
           {
             "page": "airbnb-booking-com-vrbo-visitor-levy",
@@ -1310,7 +1310,7 @@
           },
           {
             "date": "2026-12-22",
-            "total": 351
+            "total": 356
           }
         ],
         "by_day_note": "One line for each day the count ran: the running totals at the last count of that day (UTC), so the rise from one line to the next is roughly what that day brought. 'total' is all page views; 'sales_page', 'sample' and 'buy' are the sales page, the free sample and the buy button. Pages opened and buttons pressed, not people and not sales."
@@ -1627,10 +1627,10 @@
           "Nothing right now."
         ]
       },
-      "visitors": "997 page views",
+      "visitors": "1,159 page views",
       "page_views": {
-        "updated": "2026-12-22T13:49:29Z",
-        "total": 997,
+        "updated": "2026-12-22T21:24:55Z",
+        "total": 1159,
         "top": [
           {
             "page": "home",
@@ -1638,7 +1638,7 @@
           },
           {
             "page": "life-in-the-uk-practice-test-1",
-            "views": 25
+            "views": 26
           },
           {
             "page": "is-the-life-in-the-uk-test-changing-2027",
@@ -1718,8 +1718,8 @@
           },
           {
             "date": "2026-12-22",
-            "total": 997,
-            "sales_page": 13,
+            "total": 1159,
+            "sales_page": 14,
             "buy": 3
           }
         ],

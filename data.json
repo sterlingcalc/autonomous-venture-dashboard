@@ -12,7 +12,7 @@
       "name": "Fair Notice",
       "status": "Live",
       "what": "Free checkers and plain-English guides for eviction notices, rent increases (for tenants and for landlords), giving a Form 3A notice (for landlords), tenants giving notice to leave, the new landlord register, a checklist for private landlords, protecting a tenancy deposit and other renting rules in England. 78 pages. https://fairnoticecheck.co.uk/",
-      "visitors": "554 page views",
+      "visitors": "559 page views",
       "leads": 0,
       "revenue_gbp": 0,
       "next_step": "No sale yet. The Google advert was paused at £16.05 with no buy press. New on 6 Dec: a page on how much notice a landlord must give (searched about 1,300 times a month). Next: help the Form 3A, Form 4A and section 8 pages show higher in Google, then the weekly sales test from 7 December.",
@@ -377,16 +377,16 @@
         ]
       },
       "page_views": {
-        "updated": "2026-12-22T05:28:29Z",
-        "total": 554,
+        "updated": "2026-12-22T13:41:13Z",
+        "total": 559,
         "top": [
           {
             "page": "home",
-            "views": 88
+            "views": 90
           },
           {
             "page": "landlord-pack",
-            "views": 58
+            "views": 59
           },
           {
             "page": "eviction-notice-checker",
@@ -486,8 +486,8 @@
           },
           {
             "date": "2026-12-22",
-            "total": 554,
-            "sales_page": 58,
+            "total": 559,
+            "sales_page": 59,
             "buy": 0,
             "sample": 1
           }
@@ -942,10 +942,10 @@
           "Buyer emails to hello@jobrightscheck.co.uk arrive in your own inbox. Reply from there, or ask the lab to help with an answer."
         ]
       },
-      "visitors": "572 page views",
+      "visitors": "586 page views",
       "page_views": {
-        "updated": "2026-12-22T05:30:19Z",
-        "total": 572,
+        "updated": "2026-12-22T13:43:00Z",
+        "total": 586,
         "top": [
           {
             "page": "home",
@@ -960,12 +960,12 @@
             "views": 21
           },
           {
-            "page": "constructive-dismissal",
-            "views": 14
+            "page": "lay-offs-and-short-time-working",
+            "views": 15
           },
           {
-            "page": "written-reasons-for-dismissal-letter",
-            "views": 12
+            "page": "constructive-dismissal",
+            "views": 14
           }
         ],
         "note": "Page views since counting began on 30 November 2026. These are pages opened, not people, and some search engine robots are counted too.",
@@ -1053,7 +1053,7 @@
           },
           {
             "date": "2026-12-22",
-            "total": 572,
+            "total": 586,
             "sales_page": 39,
             "buy": 0,
             "sample": 0
@@ -1627,10 +1627,10 @@
           "Nothing right now."
         ]
       },
-      "visitors": "971 page views",
+      "visitors": "997 page views",
       "page_views": {
-        "updated": "2026-12-22T05:36:58Z",
-        "total": 971,
+        "updated": "2026-12-22T13:49:29Z",
+        "total": 997,
         "top": [
           {
             "page": "home",
@@ -1649,8 +1649,8 @@
             "views": 17
           },
           {
-            "page": "life-in-the-uk-practice-test-2",
-            "views": 16
+            "page": "question_what-is-big-ben",
+            "views": 17
           }
         ],
         "note": "Page views since counting began on 30 November 2026. These are pages opened, not people, and some search engine robots are counted too.",
@@ -1718,7 +1718,7 @@
           },
           {
             "date": "2026-12-22",
-            "total": 971,
+            "total": 997,
             "sales_page": 13,
             "buy": 3
           }

@@ -12,7 +12,7 @@
       "name": "Fair Notice",
       "status": "Live",
       "what": "Free checkers and plain-English guides for eviction notices, rent increases (for tenants and for landlords), giving a Form 3A notice (for landlords), tenants giving notice to leave, the new landlord register, a checklist for private landlords, protecting a tenancy deposit and other renting rules in England. 78 pages. https://fairnoticecheck.co.uk/",
-      "visitors": "579 page views",
+      "visitors": "635 page views",
       "leads": 0,
       "revenue_gbp": 0,
       "next_step": "No sale yet. The Google advert was paused at £16.05 with no buy press. New on 6 Dec: a page on how much notice a landlord must give (searched about 1,300 times a month). Next: help the Form 3A, Form 4A and section 8 pages show higher in Google, then the weekly sales test from 7 December.",
@@ -377,12 +377,12 @@
         ]
       },
       "page_views": {
-        "updated": "2026-12-23T21:16:39Z",
-        "total": 579,
+        "updated": "2026-12-24T13:40:30Z",
+        "total": 635,
         "top": [
           {
             "page": "home",
-            "views": 95
+            "views": 97
           },
           {
             "page": "landlord-pack",
@@ -390,15 +390,15 @@
           },
           {
             "page": "eviction-notice-checker",
-            "views": 18
+            "views": 19
           },
           {
             "page": "landlord-register",
-            "views": 12
+            "views": 13
           },
           {
             "page": "section-21-notice-still-valid",
-            "views": 12
+            "views": 13
           }
         ],
         "note": "Page views since counting began on 30 November 2026. These are pages opened, not people, and some search engine robots are counted too.",
@@ -494,6 +494,13 @@
           {
             "date": "2026-12-23",
             "total": 579,
+            "sales_page": 60,
+            "buy": 0,
+            "sample": 1
+          },
+          {
+            "date": "2026-12-24",
+            "total": 635,
             "sales_page": 60,
             "buy": 0,
             "sample": 1
@@ -949,14 +956,14 @@
           "Buyer emails to hello@jobrightscheck.co.uk arrive in your own inbox. Reply from there, or ask the lab to help with an answer."
         ]
       },
-      "visitors": "600 page views",
+      "visitors": "604 page views",
       "page_views": {
-        "updated": "2026-12-23T21:18:26Z",
-        "total": 600,
+        "updated": "2026-12-24T13:42:21Z",
+        "total": 604,
         "top": [
           {
             "page": "home",
-            "views": 105
+            "views": 106
           },
           {
             "page": "employer-kit",
@@ -1068,6 +1075,13 @@
           {
             "date": "2026-12-23",
             "total": 600,
+            "sales_page": 41,
+            "buy": 0,
+            "sample": 0
+          },
+          {
+            "date": "2026-12-24",
+            "total": 604,
             "sales_page": 41,
             "buy": 0,
             "sample": 0
@@ -1254,10 +1268,10 @@
           "Nothing right now."
         ]
       },
-      "visitors": "371 page views",
+      "visitors": "373 page views",
       "page_views": {
-        "updated": "2026-12-23T21:19:15Z",
-        "total": 371,
+        "updated": "2026-12-24T13:43:12Z",
+        "total": 373,
         "top": [
           {
             "page": "home",
@@ -1329,6 +1343,10 @@
           {
             "date": "2026-12-23",
             "total": 371
+          },
+          {
+            "date": "2026-12-24",
+            "total": 373
           }
         ],
         "by_day_note": "One line for each day the count ran: the running totals at the last count of that day (UTC), so the rise from one line to the next is roughly what that day brought. 'total' is all page views; 'sales_page', 'sample' and 'buy' are the sales page, the free sample and the buy button. Pages opened and buttons pressed, not people and not sales."
@@ -1403,10 +1421,10 @@
           "Nothing right now."
         ]
       },
-      "visitors": "25 page views",
+      "visitors": "26 page views",
       "page_views": {
-        "updated": "2026-12-23T05:31:14Z",
-        "total": 25,
+        "updated": "2026-12-24T13:43:19Z",
+        "total": 26,
         "top": [
           {
             "page": "home",
@@ -1414,7 +1432,7 @@
           },
           {
             "page": "martyns-law-how-to-count-people",
-            "views": 4
+            "views": 5
           },
           {
             "page": "martyns-law-standard-tier-what-to-do",
@@ -1478,6 +1496,10 @@
           {
             "date": "2026-12-23",
             "total": 25
+          },
+          {
+            "date": "2026-12-24",
+            "total": 26
           }
         ],
         "by_day_note": "One line for each day the count ran: the running totals at the last count of that day (UTC), so the rise from one line to the next is roughly what that day brought. 'total' is all page views; 'sales_page', 'sample' and 'buy' are the sales page, the free sample and the buy button. Pages opened and buttons pressed, not people and not sales."
@@ -1649,30 +1671,30 @@
           "Nothing right now."
         ]
       },
-      "visitors": "1,176 page views",
+      "visitors": "1,204 page views",
       "page_views": {
-        "updated": "2026-12-23T21:24:54Z",
-        "total": 1176,
+        "updated": "2026-12-24T13:49:03Z",
+        "total": 1204,
         "top": [
           {
             "page": "home",
-            "views": 128
+            "views": 129
           },
           {
             "page": "life-in-the-uk-practice-test-1",
-            "views": 27
+            "views": 31
           },
           {
             "page": "is-the-life-in-the-uk-test-changing-2027",
             "views": 21
           },
           {
-            "page": "life-in-the-uk-test-book",
-            "views": 17
+            "page": "life-in-the-uk-practice-test-2",
+            "views": 18
           },
           {
-            "page": "question_what-is-big-ben",
-            "views": 17
+            "page": "life-in-the-uk-test-book",
+            "views": 18
           }
         ],
         "note": "Page views since counting began on 30 November 2026. These are pages opened, not people, and some search engine robots are counted too.",
@@ -1748,6 +1770,12 @@
             "date": "2026-12-23",
             "total": 1176,
             "sales_page": 14,
+            "buy": 3
+          },
+          {
+            "date": "2026-12-24",
+            "total": 1204,
+            "sales_page": 15,
             "buy": 3
           }
         ],

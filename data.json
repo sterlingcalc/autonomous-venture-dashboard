@@ -1268,10 +1268,10 @@
           "Nothing right now."
         ]
       },
-      "visitors": "373 page views",
+      "visitors": "376 page views",
       "page_views": {
-        "updated": "2026-12-24T13:43:12Z",
-        "total": 373,
+        "updated": "2026-12-24T21:18:50Z",
+        "total": 376,
         "top": [
           {
             "page": "home",
@@ -1346,7 +1346,7 @@
           },
           {
             "date": "2026-12-24",
-            "total": 373
+            "total": 376
           }
         ],
         "by_day_note": "One line for each day the count ran: the running totals at the last count of that day (UTC), so the rise from one line to the next is roughly what that day brought. 'total' is all page views; 'sales_page', 'sample' and 'buy' are the sales page, the free sample and the buy button. Pages opened and buttons pressed, not people and not sales."
@@ -1671,10 +1671,10 @@
           "Nothing right now."
         ]
       },
-      "visitors": "1,204 page views",
+      "visitors": "1,205 page views",
       "page_views": {
-        "updated": "2026-12-24T13:49:03Z",
-        "total": 1204,
+        "updated": "2026-12-24T21:24:29Z",
+        "total": 1205,
         "top": [
           {
             "page": "home",
@@ -1774,7 +1774,7 @@
           },
           {
             "date": "2026-12-24",
-            "total": 1204,
+            "total": 1205,
             "sales_page": 15,
             "buy": 3
           }

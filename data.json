@@ -377,7 +377,7 @@
         ]
       },
       "page_views": {
-        "updated": "2026-12-24T13:40:30Z",
+        "updated": "2026-12-25T05:31:21Z",
         "total": 635,
         "top": [
           {
@@ -500,6 +500,13 @@
           },
           {
             "date": "2026-12-24",
+            "total": 635,
+            "sales_page": 60,
+            "buy": 0,
+            "sample": 1
+          },
+          {
+            "date": "2026-12-25",
             "total": 635,
             "sales_page": 60,
             "buy": 0,
@@ -956,14 +963,14 @@
           "Buyer emails to hello@jobrightscheck.co.uk arrive in your own inbox. Reply from there, or ask the lab to help with an answer."
         ]
       },
-      "visitors": "604 page views",
+      "visitors": "606 page views",
       "page_views": {
-        "updated": "2026-12-24T13:42:21Z",
-        "total": 604,
+        "updated": "2026-12-25T05:33:08Z",
+        "total": 606,
         "top": [
           {
             "page": "home",
-            "views": 106
+            "views": 107
           },
           {
             "page": "employer-kit",
@@ -1082,6 +1089,13 @@
           {
             "date": "2026-12-24",
             "total": 604,
+            "sales_page": 41,
+            "buy": 0,
+            "sample": 0
+          },
+          {
+            "date": "2026-12-25",
+            "total": 606,
             "sales_page": 41,
             "buy": 0,
             "sample": 0
@@ -1268,10 +1282,10 @@
           "Nothing right now."
         ]
       },
-      "visitors": "376 page views",
+      "visitors": "377 page views",
       "page_views": {
-        "updated": "2026-12-24T21:18:50Z",
-        "total": 376,
+        "updated": "2026-12-25T05:33:57Z",
+        "total": 377,
         "top": [
           {
             "page": "home",
@@ -1347,6 +1361,10 @@
           {
             "date": "2026-12-24",
             "total": 376
+          },
+          {
+            "date": "2026-12-25",
+            "total": 377
           }
         ],
         "by_day_note": "One line for each day the count ran: the running totals at the last count of that day (UTC), so the rise from one line to the next is roughly what that day brought. 'total' is all page views; 'sales_page', 'sample' and 'buy' are the sales page, the free sample and the buy button. Pages opened and buttons pressed, not people and not sales."
@@ -1423,7 +1441,7 @@
       },
       "visitors": "26 page views",
       "page_views": {
-        "updated": "2026-12-24T13:43:19Z",
+        "updated": "2026-12-25T05:34:04Z",
         "total": 26,
         "top": [
           {
@@ -1499,6 +1517,10 @@
           },
           {
             "date": "2026-12-24",
+            "total": 26
+          },
+          {
+            "date": "2026-12-25",
             "total": 26
           }
         ],
@@ -1673,7 +1695,7 @@
       },
       "visitors": "1,205 page views",
       "page_views": {
-        "updated": "2026-12-24T21:24:29Z",
+        "updated": "2026-12-25T05:39:34Z",
         "total": 1205,
         "top": [
           {
@@ -1701,7 +1723,7 @@
         "presses": [
           {
             "what": "Buy button pressed on the sales page",
-            "count": 3
+            "count": 4
           }
         ],
         "presses_note": "Button presses on the sales page since counting began on 1 December 2026. One press is counted for each page visit. A press of the buy button is not a sale: only Stripe shows sales.",
@@ -1777,6 +1799,12 @@
             "total": 1205,
             "sales_page": 15,
             "buy": 3
+          },
+          {
+            "date": "2026-12-25",
+            "total": 1205,
+            "sales_page": 15,
+            "buy": 4
           }
         ],
         "by_day_note": "One line for each day the count ran: the running totals at the last count of that day (UTC), so the rise from one line to the next is roughly what that day brought. 'total' is all page views; 'sales_page', 'sample' and 'buy' are the sales page, the free sample and the buy button. Pages opened and buttons pressed, not people and not sales."

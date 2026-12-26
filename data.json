@@ -12,7 +12,7 @@
       "name": "Fair Notice",
       "status": "Live",
       "what": "Free checkers and plain-English guides for eviction notices, rent increases (for tenants and for landlords), giving a Form 3A notice (for landlords), tenants giving notice to leave, the new landlord register, a checklist for private landlords, protecting a tenancy deposit and other renting rules in England. 78 pages. https://fairnoticecheck.co.uk/",
-      "visitors": "642 page views",
+      "visitors": "648 page views",
       "leads": 0,
       "revenue_gbp": 0,
       "next_step": "No sale yet. The Google advert was paused at £16.05 with no buy press. New on 6 Dec: a page on how much notice a landlord must give (searched about 1,300 times a month). Next: help the Form 3A, Form 4A and section 8 pages show higher in Google, then the weekly sales test from 7 December.",
@@ -377,8 +377,8 @@
         ]
       },
       "page_views": {
-        "updated": "2026-12-25T21:15:55Z",
-        "total": 642,
+        "updated": "2026-12-26T13:27:24Z",
+        "total": 648,
         "top": [
           {
             "page": "home",
@@ -386,11 +386,11 @@
           },
           {
             "page": "landlord-pack",
-            "views": 61
+            "views": 62
           },
           {
             "page": "eviction-notice-checker",
-            "views": 19
+            "views": 20
           },
           {
             "page": "section-21-notice-still-valid",
@@ -509,6 +509,13 @@
             "date": "2026-12-25",
             "total": 642,
             "sales_page": 61,
+            "buy": 0,
+            "sample": 1
+          },
+          {
+            "date": "2026-12-26",
+            "total": 648,
+            "sales_page": 62,
             "buy": 0,
             "sample": 1
           }
@@ -963,22 +970,22 @@
           "Buyer emails to hello@jobrightscheck.co.uk arrive in your own inbox. Reply from there, or ask the lab to help with an answer."
         ]
       },
-      "visitors": "609 page views",
+      "visitors": "616 page views",
       "page_views": {
-        "updated": "2026-12-25T21:17:46Z",
-        "total": 609,
+        "updated": "2026-12-26T13:29:16Z",
+        "total": 616,
         "top": [
           {
             "page": "home",
-            "views": 109
+            "views": 111
           },
           {
             "page": "employer-kit",
-            "views": 41
+            "views": 42
           },
           {
             "page": "unfair-dismissal-checker",
-            "views": 22
+            "views": 23
           },
           {
             "page": "constructive-dismissal",
@@ -1097,6 +1104,13 @@
             "date": "2026-12-25",
             "total": 609,
             "sales_page": 41,
+            "buy": 0,
+            "sample": 0
+          },
+          {
+            "date": "2026-12-26",
+            "total": 616,
+            "sales_page": 42,
             "buy": 0,
             "sample": 0
           }
@@ -1282,10 +1296,10 @@
           "Nothing right now."
         ]
       },
-      "visitors": "388 page views",
+      "visitors": "393 page views",
       "page_views": {
-        "updated": "2026-12-25T21:18:37Z",
-        "total": 388,
+        "updated": "2026-12-26T13:30:07Z",
+        "total": 393,
         "top": [
           {
             "page": "home",
@@ -1293,7 +1307,7 @@
           },
           {
             "page": "wales-visitor-levy-and-register",
-            "views": 25
+            "views": 27
           },
           {
             "page": "airbnb-booking-com-vrbo-visitor-levy",
@@ -1365,6 +1379,10 @@
           {
             "date": "2026-12-25",
             "total": 388
+          },
+          {
+            "date": "2026-12-26",
+            "total": 393
           }
         ],
         "by_day_note": "One line for each day the count ran: the running totals at the last count of that day (UTC), so the rise from one line to the next is roughly what that day brought. 'total' is all page views; 'sales_page', 'sample' and 'buy' are the sales page, the free sample and the buy button. Pages opened and buttons pressed, not people and not sales."
@@ -1441,7 +1459,7 @@
       },
       "visitors": "26 page views",
       "page_views": {
-        "updated": "2026-12-25T05:34:04Z",
+        "updated": "2026-12-26T13:30:14Z",
         "total": 26,
         "top": [
           {
@@ -1521,6 +1539,10 @@
           },
           {
             "date": "2026-12-25",
+            "total": 26
+          },
+          {
+            "date": "2026-12-26",
             "total": 26
           }
         ],
@@ -1693,10 +1715,10 @@
           "Nothing right now."
         ]
       },
-      "visitors": "1,212 page views",
+      "visitors": "1,218 page views",
       "page_views": {
-        "updated": "2026-12-25T21:24:27Z",
-        "total": 1212,
+        "updated": "2026-12-26T13:36:00Z",
+        "total": 1218,
         "top": [
           {
             "page": "home",
@@ -1708,7 +1730,7 @@
           },
           {
             "page": "is-the-life-in-the-uk-test-changing-2027",
-            "views": 21
+            "views": 22
           },
           {
             "page": "life-in-the-uk-test-book",
@@ -1803,6 +1825,12 @@
           {
             "date": "2026-12-25",
             "total": 1212,
+            "sales_page": 16,
+            "buy": 4
+          },
+          {
+            "date": "2026-12-26",
+            "total": 1218,
             "sales_page": 16,
             "buy": 4
           }

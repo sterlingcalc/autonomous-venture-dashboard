@@ -1,6 +1,6 @@
 {
   "_note": "One line of facts for each business. Written by tools/ventures.mjs from data.json and tools/ventures.config.json: never edit by hand. status is live, building or paused. page_views_7d comes from the sites' own page counters (pages opened, not people). traffic_7d comes from Cloudflare (tools/cf-analytics.mjs) and counts search engine robots too; it is empty until the CF_ANALYTICS_TOKEN secret is saved, and always empty for a site on the shared free address.",
-  "updated": "2026-12-28T16:29:04Z",
+  "updated": "2026-12-29T01:49:11Z",
   "ventures": [
     {
       "id": "fair-notice",
@@ -13,20 +13,20 @@
       "launched": "2026-11-30",
       "primary_kpi": "Presses of the buy button on the Landlord Paperwork Pack page",
       "page_views_7d": {
-        "page_views": 131,
+        "page_views": 113,
         "up_to": "2026-12-28",
         "days_counted": 7
       },
       "sales_page": "landlord-pack/",
       "pay_link_starts": "https://buy.stripe.com/",
       "traffic_7d": {
-        "from": "2026-12-21",
-        "to": "2026-12-27",
+        "from": "2026-12-22",
+        "to": "2026-12-28",
         "days_with_figures": 7,
-        "requests": 3058,
-        "page_views": 1973,
-        "daily_visitors_added_up": 1378,
-        "read_at": "2026-12-28T16:29:04Z"
+        "requests": 3161,
+        "page_views": 1905,
+        "daily_visitors_added_up": 1375,
+        "read_at": "2026-12-29T01:49:11Z"
       }
     },
     {
@@ -40,20 +40,20 @@
       "launched": "2026-11-30",
       "primary_kpi": "Presses of the buy button on the Six-Month Rule Kit page",
       "page_views_7d": {
-        "page_views": 60,
+        "page_views": 33,
         "up_to": "2026-12-28",
         "days_counted": 7
       },
       "sales_page": "employer-kit/",
       "pay_link_starts": "https://buy.stripe.com/",
       "traffic_7d": {
-        "from": "2026-12-21",
-        "to": "2026-12-27",
+        "from": "2026-12-22",
+        "to": "2026-12-28",
         "days_with_figures": 7,
-        "requests": 4544,
-        "page_views": 2835,
-        "daily_visitors_added_up": 1668,
-        "read_at": "2026-12-28T16:29:04Z"
+        "requests": 4558,
+        "page_views": 2797,
+        "daily_visitors_added_up": 1661,
+        "read_at": "2026-12-29T01:49:11Z"
       }
     },
     {
@@ -67,18 +67,18 @@
       "launched": "2026-12-01",
       "primary_kpi": "Page views a week (judged on 31 January 2027)",
       "page_views_7d": {
-        "page_views": 109,
+        "page_views": 83,
         "up_to": "2026-12-28",
         "days_counted": 7
       },
       "traffic_7d": {
-        "from": "2026-12-21",
-        "to": "2026-12-27",
+        "from": "2026-12-22",
+        "to": "2026-12-28",
         "days_with_figures": 7,
-        "requests": 2872,
-        "page_views": 1702,
-        "daily_visitors_added_up": 1362,
-        "read_at": "2026-12-28T16:29:04Z"
+        "requests": 2700,
+        "page_views": 1567,
+        "daily_visitors_added_up": 1287,
+        "read_at": "2026-12-29T01:49:11Z"
       }
     },
     {
@@ -92,7 +92,7 @@
       "launched": "2026-12-01",
       "primary_kpi": "Page views a week (judged on 28 February 2027)",
       "page_views_7d": {
-        "page_views": 2,
+        "page_views": 1,
         "up_to": "2026-12-28",
         "days_counted": 7
       },
@@ -109,20 +109,20 @@
       "launched": "2026-12-02",
       "primary_kpi": "Presses of the buy button on the Pass Pack page",
       "page_views_7d": {
-        "page_views": 296,
+        "page_views": 79,
         "up_to": "2026-12-28",
         "days_counted": 7
       },
       "sales_page": "pass-pack/",
       "pay_link_starts": "https://buy.stripe.com/",
       "traffic_7d": {
-        "from": "2026-12-21",
-        "to": "2026-12-27",
+        "from": "2026-12-22",
+        "to": "2026-12-28",
         "days_with_figures": 7,
-        "requests": 3428,
-        "page_views": 2274,
-        "daily_visitors_added_up": 1536,
-        "read_at": "2026-12-28T16:29:04Z"
+        "requests": 3291,
+        "page_views": 2242,
+        "daily_visitors_added_up": 1520,
+        "read_at": "2026-12-29T01:49:11Z"
       }
     }
   ]

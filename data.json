@@ -12,7 +12,7 @@
       "name": "Fair Notice",
       "status": "Live",
       "what": "Free checkers and plain-English guides for eviction notices, rent increases (for tenants and for landlords), giving a Form 3A notice (for landlords), tenants giving notice to leave, the new landlord register, a checklist for private landlords, protecting a tenancy deposit and other renting rules in England. 78 pages. https://fairnoticecheck.co.uk/",
-      "visitors": "707 page views",
+      "visitors": "713 page views",
       "leads": 0,
       "revenue_gbp": 0,
       "next_step": "No sale yet. The Google advert was paused at £16.05 with no buy press. New on 6 Dec: a page on how much notice a landlord must give (searched about 1,300 times a month). Next: help the Form 3A, Form 4A and section 8 pages show higher in Google, then the weekly sales test from 7 December.",
@@ -377,8 +377,8 @@
         ]
       },
       "page_views": {
-        "updated": "2027-01-01T01:38:59Z",
-        "total": 707,
+        "updated": "2027-01-01T13:10:52Z",
+        "total": 713,
         "top": [
           {
             "page": "home",
@@ -386,7 +386,7 @@
           },
           {
             "page": "landlord-pack",
-            "views": 62
+            "views": 63
           },
           {
             "page": "eviction-notice-checker",
@@ -556,8 +556,8 @@
           },
           {
             "date": "2027-01-01",
-            "total": 707,
-            "sales_page": 62,
+            "total": 713,
+            "sales_page": 63,
             "buy": 0,
             "sample": 1
           }
@@ -1012,10 +1012,10 @@
           "Buyer emails to hello@jobrightscheck.co.uk arrive in your own inbox. Reply from there, or ask the lab to help with an answer."
         ]
       },
-      "visitors": "715 page views",
+      "visitors": "717 page views",
       "page_views": {
-        "updated": "2027-01-01T01:40:11Z",
-        "total": 715,
+        "updated": "2027-01-01T13:12:02Z",
+        "total": 717,
         "top": [
           {
             "page": "home",
@@ -1193,7 +1193,7 @@
           },
           {
             "date": "2027-01-01",
-            "total": 715,
+            "total": 717,
             "sales_page": 46,
             "buy": 0,
             "sample": 0
@@ -1565,10 +1565,10 @@
           "Nothing right now."
         ]
       },
-      "visitors": "26 page views",
+      "visitors": "27 page views",
       "page_views": {
-        "updated": "2027-01-01T01:40:43Z",
-        "total": 26,
+        "updated": "2027-01-01T13:12:34Z",
+        "total": 27,
         "top": [
           {
             "page": "home",
@@ -1576,7 +1576,7 @@
           },
           {
             "page": "martyns-law-how-to-count-people",
-            "views": 5
+            "views": 6
           },
           {
             "page": "martyns-law-standard-tier-what-to-do",
@@ -1675,7 +1675,7 @@
           },
           {
             "date": "2027-01-01",
-            "total": 26
+            "total": 27
           }
         ],
         "by_day_note": "One line for each day the count ran: the running totals at the last count of that day (UTC), so the rise from one line to the next is roughly what that day brought. 'total' is all page views; 'sales_page', 'sample' and 'buy' are the sales page, the free sample and the buy button. Pages opened and buttons pressed, not people and not sales."
@@ -1847,10 +1847,10 @@
           "Nothing right now."
         ]
       },
-      "visitors": "1,302 page views",
+      "visitors": "1,318 page views",
       "page_views": {
-        "updated": "2027-01-01T01:44:16Z",
-        "total": 1302,
+        "updated": "2027-01-01T13:16:05Z",
+        "total": 1318,
         "top": [
           {
             "page": "home",
@@ -1858,19 +1858,19 @@
           },
           {
             "page": "life-in-the-uk-practice-test-1",
-            "views": 39
+            "views": 41
+          },
+          {
+            "page": "life-in-the-uk-practice-test-4",
+            "views": 23
           },
           {
             "page": "is-the-life-in-the-uk-test-changing-2027",
             "views": 22
           },
           {
-            "page": "life-in-the-uk-practice-test-4",
-            "views": 22
-          },
-          {
             "page": "life-in-the-uk-practice-test-2",
-            "views": 20
+            "views": 22
           }
         ],
         "note": "Page views since counting began on 30 November 2026. These are pages opened, not people, and some search engine robots are counted too.",
@@ -1998,7 +1998,7 @@
           },
           {
             "date": "2027-01-01",
-            "total": 1302,
+            "total": 1318,
             "sales_page": 18,
             "buy": 4
           }
